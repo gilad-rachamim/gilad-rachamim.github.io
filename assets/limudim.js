@@ -69,14 +69,13 @@
   // 1. כרטיסיות חזרה (חזרה מרווחת בשיטת הקופסאות)
   // =====================================================================
   function flashcards() {
-    var KEY = 'limudim-cards' + L10N({ he: '', fr: '-fr' });
+    var KEY = 'limudim-cards' + L10N({ he: '', fr: '-fr', en: '-en' });
     var INT = [0, 1, 3, 7, 14, 30]; // כמה ימים עד החזרה הבאה בכל קופסה
     var st = load(KEY, null);
     if (!st || !st.decks) {
-      st = { decks: [{ id: 'd1', name: L10N({ he: 'דוגמה: מילים באנגלית', fr: 'Exemple : mots anglais' }), cards: L10N({
+      st = { decks: [{ id: 'd1', name: L10N({ he: 'דוגמה: מילים באנגלית', fr: 'Exemple : mots anglais', en: 'Sample: Hebrew words' }), cards: L10N({
         he: [['apple', 'תפוח'], ['to borrow', 'לשאול (חפץ), ללוות'], ['although', 'למרות ש...'], ['improve', 'לשפר'], ['knowledge', 'ידע']],
-        fr: [['apple', 'pomme'], ['to borrow', 'emprunter'], ['although', 'bien que'], ['improve', 'améliorer'], ['knowledge', 'connaissance, savoir']]
-      }).map(function (p) { return { q: p[0], a: p[1], b: 0, due: today() }; }) }], cur: 'd1' };
+        fr: [['apple', 'pomme'], ['to borrow', 'emprunter'], ['although', 'bien que'], ['improve', 'améliorer'], ['knowledge', 'connaissance, savoir']], en: [['תפוח', 'apple'], ['לשאול', 'to borrow'], ['למרות ש...', 'although'], ['לשפר', 'to improve'], ['ידע', 'knowledge']] }).map(function (p) { return { q: p[0], a: p[1], b: 0, due: today() }; }) }], cur: 'd1' };
     }
     function persist() { save(KEY, st); }
     function deck() { var d = st.decks.filter(function (x) { return x.id === st.cur; })[0]; if (!d && st.decks.length) { d = st.decks[0]; st.cur = d.id; } return d; }
@@ -84,32 +83,32 @@
 
     var sel = $('fc-deck'), play = $('fc-play'), home = $('fc-home');
     function renderDecks() {
-      sel.innerHTML = st.decks.map(function (d) { return '<option value="' + d.id + '"' + (d.id === st.cur ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.cards.length + ')</option>'; }).join('') || '<option value="">' + L10N({ he: 'אין עדיין חפיסות', fr: 'Aucun paquet pour le moment' }) + '</option>';
+      sel.innerHTML = st.decks.map(function (d) { return '<option value="' + d.id + '"' + (d.id === st.cur ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.cards.length + ')</option>'; }).join('') || '<option value="">' + L10N({ he: 'אין עדיין חפיסות', fr: 'Aucun paquet pour le moment', en: 'No decks yet' }) + '</option>';
       var d = deck();
       var due = d ? dueCards(d).length : 0, total = d ? d.cards.length : 0, known = d ? d.cards.filter(function (c) { return c.b >= 3; }).length : 0;
       $('fc-n-due').textContent = due; $('fc-n-all').textContent = total; $('fc-n-known').textContent = known;
-      $('fc-start').textContent = due ? L10N({ he: 'להתחיל חזרה (' + due + ' להיום)', fr: 'Commencer la révision (' + due + ' aujourd\'hui)' }) : L10N({ he: 'אין כרטיסים להיום ✓', fr: 'Aucune carte pour aujourd\'hui ✓' });
+      $('fc-start').textContent = due ? L10N({ he: 'להתחיל חזרה (' + due + ' להיום)', fr: 'Commencer la révision (' + due + ' aujourd\'hui)', en: 'Start reviewing (' + due + ' due today)' }) : L10N({ he: 'אין כרטיסים להיום ✓', fr: 'Aucune carte pour aujourd\'hui ✓', en: 'No cards due today ✓' });
       $('fc-start').disabled = !due;
       $('fc-all').disabled = !total;
       var list = $('fc-list');
       $('fc-list-n').textContent = total;
       list.innerHTML = d ? d.cards.map(function (c, i) {
-        return '<li><span>' + esc(c.q) + L10N({ he: ' ← ', fr: ' → ' }) + esc(c.a) + '</span><small>' + (c.b >= 3 ? L10N({ he: 'יודע', fr: 'acquise' }) : c.due <= today() ? L10N({ he: 'להיום', fr: 'aujourd\'hui' }) : L10N({ he: longDate(c.due).replace(/ \d{4}$/, ''), fr: parse(c.due).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) })) + '</small><button type="button" data-del="' + i + '" aria-label="' + L10N({ he: 'למחוק', fr: 'Supprimer' }) + '">×</button></li>';
+        return '<li><span>' + esc(c.q) + L10N({ he: ' ← ', fr: ' → ', en: ' → ' }) + esc(c.a) + '</span><small>' + (c.b >= 3 ? L10N({ he: 'יודע', fr: 'acquise', en: 'known' }) : c.due <= today() ? L10N({ he: 'להיום', fr: 'aujourd\'hui', en: 'due today' }) : L10N({ he: longDate(c.due).replace(/ \d{4}$/, ''), fr: parse(c.due).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }), en: parse(c.due).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) })) + '</small><button type="button" data-del="' + i + '" aria-label="' + L10N({ he: 'למחוק', fr: 'Supprimer', en: 'Delete' }) + '">×</button></li>';
       }).join('') : '';
     }
     sel.addEventListener('change', function () { st.cur = sel.value; persist(); renderDecks(); });
     $('fc-new').addEventListener('click', function () {
-      var n = prompt(L10N({ he: 'שם החפיסה החדשה (למשל: אנגלית יחידה 3, הלכות שבת)', fr: 'Nom du nouveau paquet (par exemple : anglais unité 3, lois du Chabbat)' }));
+      var n = prompt(L10N({ he: 'שם החפיסה החדשה (למשל: אנגלית יחידה 3, הלכות שבת)', fr: 'Nom du nouveau paquet (par exemple : anglais unité 3, lois du Chabbat)', en: 'Name of the new deck (for example: English unit 3, laws of Shabbat)' }));
       if (!n || !n.trim()) return;
       var id = 'd' + Date.now(); st.decks.push({ id: id, name: n.trim().slice(0, 50), cards: [] }); st.cur = id; persist(); renderDecks();
       $('fc-text').focus();
     });
     $('fc-ren').addEventListener('click', function () {
-      var d = deck(); if (!d) return; var n = prompt(L10N({ he: 'שם חדש לחפיסה', fr: 'Nouveau nom du paquet' }), d.name); if (!n || !n.trim()) return; d.name = n.trim().slice(0, 50); persist(); renderDecks();
+      var d = deck(); if (!d) return; var n = prompt(L10N({ he: 'שם חדש לחפיסה', fr: 'Nouveau nom du paquet', en: 'New name for the deck' }), d.name); if (!n || !n.trim()) return; d.name = n.trim().slice(0, 50); persist(); renderDecks();
     });
     $('fc-delete').addEventListener('click', function () {
       var d = deck(); if (!d) return;
-      if (!confirm(L10N({ he: 'למחוק את החפיסה "' + d.name + '" עם ' + d.cards.length + ' כרטיסים? אי אפשר לבטל.', fr: 'Supprimer le paquet « ' + d.name + ' » avec ' + d.cards.length + ' cartes ? Cette action est irréversible.' }))) return;
+      if (!confirm(L10N({ he: 'למחוק את החפיסה "' + d.name + '" עם ' + d.cards.length + ' כרטיסים? אי אפשר לבטל.', fr: 'Supprimer le paquet « ' + d.name + ' » avec ' + d.cards.length + ' cartes ? Cette action est irréversible.', en: 'Delete the deck “' + d.name + '” with ' + d.cards.length + ' cards? This can’t be undone.' }))) return;
       st.decks = st.decks.filter(function (x) { return x !== d; }); st.cur = st.decks[0] ? st.decks[0].id : ''; persist(); renderDecks();
     });
     $('fc-list').addEventListener('click', function (e) {
@@ -131,9 +130,9 @@
     $('fc-sep').addEventListener('change', function () { $('fc-sep-c-wrap').hidden = $('fc-sep').value !== 'custom'; });
     $('fc-add').addEventListener('click', function () {
       var lines = $('fc-text').value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-      if (!lines.length) { $('fc-add-st').textContent = L10N({ he: 'צריך להדביק לפחות שורה אחת: שאלה, מפריד, תשובה.', fr: 'Collez au moins une ligne : question, séparateur, réponse.' }); return; }
+      if (!lines.length) { $('fc-add-st').textContent = L10N({ he: 'צריך להדביק לפחות שורה אחת: שאלה, מפריד, תשובה.', fr: 'Collez au moins une ligne : question, séparateur, réponse.', en: 'Paste at least one line: question, separator, answer.' }); return; }
       var d = deck();
-      if (!d) { d = { id: 'd' + Date.now(), name: L10N({ he: 'החפיסה שלי', fr: 'Mon paquet' }), cards: [] }; st.decks.push(d); st.cur = d.id; }
+      if (!d) { d = { id: 'd' + Date.now(), name: L10N({ he: 'החפיסה שלי', fr: 'Mon paquet', en: 'My deck' }), cards: [] }; st.decks.push(d); st.cur = d.id; }
       var how = $('fc-sep').value, ok = 0, bad = [];
       lines.forEach(function (l) {
         var p = splitLine(l, how);
@@ -141,7 +140,7 @@
         d.cards.push({ q: p[0].trim().slice(0, 400), a: p[1].trim().slice(0, 600), b: 0, due: today() }); ok++;
       });
       persist(); renderDecks();
-      $('fc-add-st').textContent = L10N({ he: 'נוספו ' + ok + ' כרטיסים לחפיסה "' + d.name + '".', fr: ok + ' cartes ajoutées au paquet « ' + d.name + ' ».' }) + (bad.length === 1 ? L10N({ he: ' שורה אחת בלי מפריד נשארה בתיבה, לתקן ולהוסיף שוב.', fr: ' Une ligne sans séparateur est restée dans la zone de texte : corrigez-la et ajoutez-la à nouveau.' }) : bad.length ? L10N({ he: ' ' + bad.length + ' שורות בלי מפריד נשארו בתיבה, לתקן ולהוסיף שוב.', fr: ' ' + bad.length + ' lignes sans séparateur sont restées dans la zone de texte : corrigez-les et ajoutez-les à nouveau.' }) : '');
+      $('fc-add-st').textContent = L10N({ he: 'נוספו ' + ok + ' כרטיסים לחפיסה "' + d.name + '".', fr: ok + ' cartes ajoutées au paquet « ' + d.name + ' ».', en: ok + ' cards added to the deck “' + d.name + '”.' }) + (bad.length === 1 ? L10N({ he: ' שורה אחת בלי מפריד נשארה בתיבה, לתקן ולהוסיף שוב.', fr: ' Une ligne sans séparateur est restée dans la zone de texte : corrigez-la et ajoutez-la à nouveau.', en: ' One line without a separator stayed in the text box: fix it and add it again.' }) : bad.length ? L10N({ he: ' ' + bad.length + ' שורות בלי מפריד נשארו בתיבה, לתקן ולהוסיף שוב.', fr: ' ' + bad.length + ' lignes sans séparateur sont restées dans la zone de texte : corrigez-les et ajoutez-les à nouveau.', en: ' ' + bad.length + ' lines without a separator stayed in the text box: fix them and add them again.' }) : '');
       $('fc-text').value = bad.join('\n');
       if (ok) used('kartisiot', { action: 'add', n: ok });
     });
@@ -170,7 +169,7 @@
       $('fc-q').textContent = reversed ? cur.a : cur.q;
       $('fc-a').textContent = reversed ? cur.q : cur.a;
       $('fc-a').hidden = true; $('fc-show').hidden = false; $('fc-judge').hidden = true;
-      $('fc-pos').textContent = L10N({ he: 'כרטיס ' + (pos + 1) + ' מתוך ' + queue.length, fr: 'Carte ' + (pos + 1) + ' sur ' + queue.length });
+      $('fc-pos').textContent = L10N({ he: 'כרטיס ' + (pos + 1) + ' מתוך ' + queue.length, fr: 'Carte ' + (pos + 1) + ' sur ' + queue.length, en: 'Card ' + (pos + 1) + ' of ' + queue.length });
       $('fc-say').hidden = !speakable(cur.q);
     }
     function reveal() { $('fc-a').hidden = false; $('fc-show').hidden = true; $('fc-judge').hidden = false; $('fc-yes').focus(); }
@@ -191,11 +190,11 @@
       $('fc-cardbox').hidden = true; $('fc-end').hidden = false;
       var d = deck(), tm = ymd(addDays(new Date(), 1));
       var next = d.cards.filter(function (c) { return c.due <= tm; }).length;
-      $('fc-end-t').textContent = L10N({ he: 'סיימת את הסבב! ', fr: 'Série terminée ! ' }) + (right + wrong ? L10N({ he: 'ידעת ' + right + ' מתוך ' + (right + wrong) + ' כבר בפעם הראשונה.', fr: 'Vous en saviez ' + right + ' sur ' + (right + wrong) + ' du premier coup.' }) : '');
-      $('fc-end-n').textContent = next ? L10N({ he: 'מחר מחכים לך ' + next + ' כרטיסים לחזרה.', fr: 'Demain, ' + next + ' cartes à réviser vous attendent.' }) : L10N({ he: 'מחר אין כרטיסים לחזרה. כל הכבוד.', fr: 'Aucune carte à réviser demain. Bravo.' });
+      $('fc-end-t').textContent = L10N({ he: 'סיימת את הסבב! ', fr: 'Série terminée ! ', en: 'Round complete! ' }) + (right + wrong ? L10N({ he: 'ידעת ' + right + ' מתוך ' + (right + wrong) + ' כבר בפעם הראשונה.', fr: 'Vous en saviez ' + right + ' sur ' + (right + wrong) + ' du premier coup.', en: 'You knew ' + right + ' of ' + (right + wrong) + ' on the first try.' }) : '');
+      $('fc-end-n').textContent = next ? L10N({ he: 'מחר מחכים לך ' + next + ' כרטיסים לחזרה.', fr: 'Demain, ' + next + ' cartes à réviser vous attendent.', en: 'Tomorrow you have ' + next + ' cards to review.' }) : L10N({ he: 'מחר אין כרטיסים לחזרה. כל הכבוד.', fr: 'Aucune carte à réviser demain. Bravo.', en: 'No cards to review tomorrow. Well done.' });
       used('kartisiot', { action: 'done', right: right, wrong: wrong });
       // התקדמות יומית: סבב שהסתיים = יום של חזרה (assets/hitkadmut.js)
-      if (window.HK && right + wrong) HK.done('kartisiot', { el: $('fc-hk'), title: L10N({ he: 'עוד יום של חזרה ✓', fr: 'Encore un jour de révision ✓' }), help: L10N({ he: 'הכרטיסיות כאן בחינם ובלי פרסומות', fr: 'Les cartes sont gratuites et sans publicité' }), share: L10N({ he: 'סיימתי היום סבב חזרה בכרטיסיות החכמות, בחינם. מתרגלים כמה דקות ביום וזוכרים לאורך זמן:', fr: 'J\'ai terminé aujourd\'hui une série de révision avec les cartes mémoire, gratuitement. Quelques minutes par jour et on retient durablement :' }) });
+      if (window.HK && right + wrong) HK.done('kartisiot', { el: $('fc-hk'), title: L10N({ he: 'עוד יום של חזרה ✓', fr: 'Encore un jour de révision ✓', en: 'Another day of review ✓' }), help: L10N({ he: 'הכרטיסיות כאן בחינם ובלי פרסומות', fr: 'Les cartes sont gratuites et sans publicité', en: 'The flashcards here are free and ad-free' }), share: L10N({ he: 'סיימתי היום סבב חזרה בכרטיסיות החכמות, בחינם. מתרגלים כמה דקות ביום וזוכרים לאורך זמן:', fr: 'J\'ai terminé aujourd\'hui une série de révision avec les cartes mémoire, gratuitement. Quelques minutes par jour et on retient durablement :', en: 'I finished a review round today with these free flashcards. A few minutes a day and it really sticks:' }) });
       renderDecks();
     }
     function back() { play.hidden = true; home.hidden = false; renderDecks(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -223,15 +222,15 @@
         try {
           var x = JSON.parse(r.result); if (!x.decks) throw 0;
           x.decks.forEach(function (d) { d.id = 'd' + Date.now() + Math.random().toString(36).slice(2, 5); st.decks.push(d); });
-          persist(); renderDecks(); $('fc-add-st').textContent = L10N({ he: 'נוספו ' + x.decks.length + ' חפיסות מהקובץ.', fr: x.decks.length + ' paquets ajoutés depuis le fichier.' });
-        } catch (e) { $('fc-add-st').textContent = L10N({ he: 'הקובץ לא נראה כמו גיבוי של הכרטיסיות.', fr: 'Ce fichier ne ressemble pas à une sauvegarde des cartes.' }); }
+          persist(); renderDecks(); $('fc-add-st').textContent = L10N({ he: 'נוספו ' + x.decks.length + ' חפיסות מהקובץ.', fr: x.decks.length + ' paquets ajoutés depuis le fichier.', en: x.decks.length + ' decks added from the file.' });
+        } catch (e) { $('fc-add-st').textContent = L10N({ he: 'הקובץ לא נראה כמו גיבוי של הכרטיסיות.', fr: 'Ce fichier ne ressemble pas à une sauvegarde des cartes.', en: 'This file doesn’t look like a flashcard backup.' }); }
       };
       r.readAsText(f);
     });
     $('fc-copy').addEventListener('click', function () {
       var d = deck(); if (!d) return; var t = d.cards.map(function (c) { return c.q + ' - ' + c.a; }).join('\n');
       var btn = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = L10N({ he: 'הועתק ✓ אפשר להדביק לחבר בווטסאפ', fr: 'Copié ✓ Vous pouvez le coller à un ami sur WhatsApp' }); }).catch(function () { $('fc-text').value = t; btn.textContent = L10N({ he: 'הטקסט בתיבה למעלה, להעתיק משם', fr: 'Le texte est dans la zone ci-dessus, copiez-le de là' }); });
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = L10N({ he: 'הועתק ✓ אפשר להדביק לחבר בווטסאפ', fr: 'Copié ✓ Vous pouvez le coller à un ami sur WhatsApp', en: 'Copied ✓ You can paste it to a friend on WhatsApp' }); }).catch(function () { $('fc-text').value = t; btn.textContent = L10N({ he: 'הטקסט בתיבה למעלה, להעתיק משם', fr: 'Le texte est dans la zone ci-dessus, copiez-le de là', en: 'The text is in the box above, copy it from there' }); });
     });
     // ---------- שיתוף חפיסה בקישור (הכרטיסים בתוך הקישור עצמו, בלי שרת) ----------
     function b64u(bytes) { var bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -248,29 +247,29 @@
       return p.then(function (u) { var x = JSON.parse(new TextDecoder().decode(u)); if (!x.n || !Array.isArray(x.c)) throw 0; return x; });
     }
     $('fc-share').addEventListener('click', function () {
-      var d = deck(); if (!d || !d.cards.length) { $('fc-add-st').textContent = L10N({ he: 'אין עדיין כרטיסים בחפיסה לשתף.', fr: 'Ce paquet ne contient pas encore de cartes à partager.' }); return; }
+      var d = deck(); if (!d || !d.cards.length) { $('fc-add-st').textContent = L10N({ he: 'אין עדיין כרטיסים בחפיסה לשתף.', fr: 'Ce paquet ne contient pas encore de cartes à partager.', en: 'There are no cards in this deck to share yet.' }); return; }
       encodeDeck(d).then(function (code) {
         var url = location.origin + '/limudim/kartisiot/' + (document.documentElement.lang === 'fr' ? 'fr/' : '') + '#d=' + code;
         var box = $('fc-share-box'); box.hidden = false;
         $('fc-share-url').value = url;
-        $('fc-share-n').textContent = d.cards.length + L10N({ he: ' כרטיסים', fr: ' cartes' }) + (url.length > 6000 ? L10N({ he: '. החפיסה גדולה, ואם הקישור לא נפתח, עדיף לשלוח גיבוי בקובץ', fr: '. Le paquet est volumineux ; si le lien ne s\'ouvre pas, mieux vaut envoyer un fichier de sauvegarde' }) : '');
-        $('fc-share-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(L10N({ he: 'חפיסת כרטיסיות לחזרה: ' + d.name + ' (' + d.cards.length + ' כרטיסים). לוחצים על הקישור, והיא נכנסת לטלפון:\n', fr: 'Paquet de cartes à réviser : ' + d.name + ' (' + d.cards.length + ' cartes). Touchez le lien pour l\'ajouter à votre téléphone :\n' }) + url);
+        $('fc-share-n').textContent = d.cards.length + L10N({ he: ' כרטיסים', fr: ' cartes', en: ' cards' }) + (url.length > 6000 ? L10N({ he: '. החפיסה גדולה, ואם הקישור לא נפתח, עדיף לשלוח גיבוי בקובץ', fr: '. Le paquet est volumineux ; si le lien ne s\'ouvre pas, mieux vaut envoyer un fichier de sauvegarde', en: '. The deck is large; if the link doesn’t open, it’s better to send a backup file' }) : '');
+        $('fc-share-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(L10N({ he: 'חפיסת כרטיסיות לחזרה: ' + d.name + ' (' + d.cards.length + ' כרטיסים). לוחצים על הקישור, והיא נכנסת לטלפון:\n', fr: 'Paquet de cartes à réviser : ' + d.name + ' (' + d.cards.length + ' cartes). Touchez le lien pour l\'ajouter à votre téléphone :\n', en: 'Flashcard deck to review: ' + d.name + ' (' + d.cards.length + ' cards). Tap the link to add it to your phone:\n' }) + url);
         box.scrollIntoView({ behavior: 'smooth', block: 'center' });
         used('kartisiot', { action: 'share_link', n: d.cards.length });
       });
     });
     $('fc-share-copy').addEventListener('click', function () {
       var b = this, v = $('fc-share-url').value;
-      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓' }); }).catch(function () { $('fc-share-url').select(); b.textContent = L10N({ he: 'לסמן ולהעתיק', fr: 'Sélectionnez et copiez' }); });
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓', en: 'Copied ✓' }); }).catch(function () { $('fc-share-url').select(); b.textContent = L10N({ he: 'לסמן ולהעתיק', fr: 'Sélectionnez et copiez', en: 'Select and copy' }); });
     });
     var incoming = null;
     if (/^#d=/.test(location.hash)) {
       decodeDeck(location.hash.slice(3)).then(function (x) {
         incoming = x;
-        $('fc-in-t').textContent = L10N({ he: 'קיבלת חפיסה: "' + x.n + '", ' + x.c.length + ' כרטיסים', fr: 'Vous avez reçu un paquet : « ' + x.n + ' », ' + x.c.length + ' cartes' });
-        $('fc-in-ex').textContent = x.c.slice(0, 3).map(function (c) { return c[0] + L10N({ he: ' ← ', fr: ' → ' }) + c[1]; }).join(' · ');
+        $('fc-in-t').textContent = L10N({ he: 'קיבלת חפיסה: "' + x.n + '", ' + x.c.length + ' כרטיסים', fr: 'Vous avez reçu un paquet : « ' + x.n + ' », ' + x.c.length + ' cartes', en: 'You’ve received a deck: “' + x.n + '”, ' + x.c.length + ' cards' });
+        $('fc-in-ex').textContent = x.c.slice(0, 3).map(function (c) { return c[0] + L10N({ he: ' ← ', fr: ' → ', en: ' → ' }) + c[1]; }).join(' · ');
         $('fc-incoming').hidden = false;
-      }).catch(function () { $('fc-add-st').textContent = L10N({ he: 'הקישור נקטע או לא תקין. אפשר לבקש מהשולח לשלוח שוב.', fr: 'Le lien est tronqué ou invalide. Demandez à l\'expéditeur de le renvoyer.' }); });
+      }).catch(function () { $('fc-add-st').textContent = L10N({ he: 'הקישור נקטע או לא תקין. אפשר לבקש מהשולח לשלוח שוב.', fr: 'Le lien est tronqué ou invalide. Demandez à l\'expéditeur de le renvoyer.', en: 'The link is cut off or invalid. Ask the sender to send it again.' }); });
     }
     $('fc-in-add').addEventListener('click', function () {
       if (!incoming) return;
@@ -278,7 +277,7 @@
       st.decks.push({ id: id, name: String(incoming.n).slice(0, 50), cards: incoming.c.filter(function (c) { return c && c[0] && c[1]; }).map(function (c) { return { q: String(c[0]).slice(0, 400), a: String(c[1]).slice(0, 600), b: 0, due: today() }; }) });
       st.cur = id; persist(); renderDecks();
       $('fc-incoming').hidden = true; history.replaceState(null, '', location.pathname);
-      $('fc-add-st').textContent = L10N({ he: 'החפיסה נוספה ✓ אפשר להתחיל חזרה.', fr: 'Paquet ajouté ✓ Vous pouvez commencer à réviser.' });
+      $('fc-add-st').textContent = L10N({ he: 'החפיסה נוספה ✓ אפשר להתחיל חזרה.', fr: 'Paquet ajouté ✓ Vous pouvez commencer à réviser.', en: 'Deck added ✓ You can start reviewing.' });
       used('kartisiot', { action: 'import_link', n: incoming.c.length });
     });
     $('fc-in-no').addEventListener('click', function () { $('fc-incoming').hidden = true; history.replaceState(null, '', location.pathname); });
