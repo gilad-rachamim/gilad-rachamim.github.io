@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "long-division_fr",
+ "title": "Division euclidienne : résolvez-la étape par étape",
+ "description": "Division euclidienne posée étape par étape : voyez chaque soustraction, le quotient et le reste. Avec des exercices aléatoires, gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal42.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une division euclidienne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une méthode pour diviser par étapes un grand nombre sur papier : on divise, on multiplie, on soustrait et on abaisse un chiffre, jusqu’à épuiser les chiffres. On obtient un quotient entier et un reste.\"}}, {\"@type\": \"Question\", \"name\": \"Que fait-on du reste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On peut le laisser comme reste, l’écrire sous forme de fraction (reste sur diviseur), ou ajouter une virgule et continuer à diviser.\"}}, {\"@type\": \"Question\", \"name\": \"Le calculateur accepte-t-il un diviseur à deux chiffres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, et même à plusieurs chiffres. Le dividende peut compter jusqu’à 9 chiffres.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on diviser par zéro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La division par zéro n’est pas définie : le diviseur doit valoir au moins 1.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre division posée et division abrégée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans la division abrégée, on fait les soustractions de tête et on ne note que le quotient et les restes. Dans la division posée, on écrit chaque étape : elle convient à l’apprentissage et aux grands diviseurs.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi ai-je un zéro au milieu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu’après avoir abaissé un chiffre, le nombre reste plus petit que le diviseur. Écrivez 0 et abaissez le chiffre suivant.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal42-fr.js\" defer></script>",
+ "og_title": "Division euclidienne : résolvez-la étape par étape",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Le projet d’outils (en hébreu)",
+   "/kelim/"
+  ],
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Division euclidienne",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Division euclidienne</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Saisissez deux nombres et voyez la méthode, pas seulement la réponse.</p>
+</header>
+
+<section class="k-sec g42" data-g42="division">
+<div class="g42-card"><div class="g42-fields"><label class="g42-f">Dividende<input class="g42-in" data-g42-a inputmode="numeric" autocomplete="off" value="7425"></label><label class="g42-f">Diviseur<input class="g42-in" data-g42-d inputmode="numeric" autocomplete="off" value="6"></label></div><div class="g42-btns" role="group" aria-label="Division"><button type="button" class="g42-b g42-main" data-g42-go>➗ Résoudre étape par étape</button><button type="button" class="g42-b" data-g42-rand>🎲 Exercice au hasard</button></div><div class="g42-out" data-g42-out aria-live="polite">—</div><p class="g42-label" data-g42-dec></p><ol class="g42-steps" data-g42-steps></ol><p class="g42-status" data-g42-status aria-live="polite"></p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Comment poser une division euclidienne</h2>
+  <p>La division posée découpe un grand nombre en petites étapes. On travaille un chiffre à la fois, de gauche à droite, en répétant quatre opérations : diviser, multiplier, soustraire et abaisser le chiffre suivant. On continue jusqu’à épuiser les chiffres ; ce qui reste à la fin est le reste.</p><ol><li>['On cherche combien de fois le diviseur entre dans le premier chiffre ou groupe de chiffres.', 'On écrit ce chiffre au quotient.', 'On le multiplie par le diviseur et on soustrait du nombre sur lequel on travaillait.', 'On abaisse le chiffre suivant à côté du reste et on recommence.']</li></ol>
+<h2>Exemple : 7425 divisé par 6</h2>
+  <table class="g36-table"><tr><th scope="col">Étape</th><th scope="col">On travaille sur</th><th scope="col">Chiffre du quotient</th><th scope="col">Reste</th></tr><tr><td>1</td><td>7</td><td>1</td><td>1</td></tr><tr><td>2</td><td>14</td><td>2</td><td>2</td></tr><tr><td>3</td><td>22</td><td>3</td><td>4</td></tr><tr><td>4</td><td>45</td><td>7</td><td>3</td></tr></table><p>Le quotient est 1237 et le reste 3. Vérification : 1237 fois 6 font 7422, plus 3 font 7425.</p>
+<h2>Les erreurs fréquentes</h2>
+  <ul><li>['On oublie d’écrire un zéro au quotient quand le diviseur n’entre pas. Sans ce zéro, tout le résultat se décale.', 'Le reste est plus grand que le diviseur. C’est le signe que le chiffre du quotient est trop petit.', 'On ne vérifie pas. Le quotient multiplié par le diviseur, plus le reste, doit redonner le nombre de départ.']</li></ul>
+<h2>Division euclidienne au primaire (CM1, CM2)</h2>
+  <p>On commence généralement la division posée à l’école primaire, d’abord avec un diviseur à un chiffre, puis à deux chiffres. Au début, il est important que l’enfant dise chaque opération à voix haute : « combien de fois, je multiplie, je soustrais, j’abaisse ». Ces quatre mots donnent l’ordre, et celui qui les retient ne reste presque jamais bloqué.</p>
+<h2>Diviseur à deux chiffres</h2>
+  <p>Quand on divise par 24, par exemple, il est difficile de deviner combien de fois il entre. On arrondit le diviseur à une valeur proche (20 ou 25), on estime, puis on vérifie par la multiplication. Si le produit dépasse le nombre, on diminue le chiffre de un. Si après la soustraction il reste un nombre supérieur ou égal au diviseur, on l’augmente.</p><p>Exemple, 864 divisé par 24 : dans 86, le nombre 24 entre 3 fois (72), il reste 14 ; on abaisse le 4 et on obtient 144, où 24 entre exactement 6 fois. Le quotient est 36.</p>
+<h2>Un zéro au milieu du quotient</h2>
+  <p>C’est l’erreur la plus fréquente. Pour 618 divisé par 6 : 6 entre une fois dans 6. On abaisse le 1, et 6 n’entre pas dans 1 : on écrit donc 0 au quotient. On abaisse le 8, on obtient 18, et 6 y entre 3 fois. Le quotient est 103 et non 13. Règle simple : après le premier chiffre, chaque chiffre abaissé ajoute exactement un chiffre au quotient.</p>
+<h2>La division avec un quotient décimal</h2>
+  <p>S’il y a un reste et que l’on veut une réponse plus précise, on met une virgule au quotient et on ajoute un zéro à droite du reste. On continue exactement comme avant. Par exemple, 7 divisé par 4 : une fois, reste 3 ; 30 divisé par 4 donne 7, reste 2 ; 20 divisé par 4 donne 5. Résultat : 1,75. Certaines divisions ne se terminent jamais, comme 1 divisé par 3 : on s’arrête après quelques chiffres et on arrondit.</p>
+<h2>Comment vérifier la réponse</h2>
+  <ul><li>['On multiplie le quotient par le diviseur et on ajoute le reste. On doit retrouver le nombre de départ.', 'On vérifie que le reste est plus petit que le diviseur.', 'On estime à l’avance : 7425 divisé par 6 doit donner un peu plus de 1200.']</li></ul>
+<h2>Des critères utiles avant de commencer</h2>
+  <table class="g36-table"><tr><th scope="col">Divisible par</th><th scope="col">Quand</th></tr><tr><td>2</td><td>Le chiffre des unités est pair</td></tr><tr><td>3</td><td>La somme des chiffres est divisible par 3</td></tr><tr><td>4</td><td>Les deux derniers chiffres forment un nombre divisible par 4</td></tr><tr><td>5</td><td>Le nombre se termine par 0 ou 5</td></tr><tr><td>9</td><td>La somme des chiffres est divisible par 9</td></tr><tr><td>10</td><td>Le nombre se termine par 0</td></tr></table><p>Si le nombre ne respecte pas le critère, on sait d’avance qu’il y aura un reste.</p>
+<h2>Comment s’entraîner avec l’enfant</h2>
+  <p>Cliquez sur « Exercice au hasard », résolvez-le d’abord sur papier, puis comparez avec les étapes affichées. Quand les étapes concordent, passez à un diviseur à deux chiffres. Consolidez d’abord les tables de multiplication : la plupart des blocages dans la division viennent de là.</p><p><a class="gold" href="/kelim/cheshbon/kefel-bamaunach/">Multiplication posée (en hébreu)</a> · <a class="gold" href="/limudim/luach-hakefel/hadpasa/">Table de multiplication à imprimer (en hébreu)</a> · <a class="gold" href="/limudim/shvarim/fr/">Calculateur de fractions</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’est-ce qu’une division euclidienne ?</summary><p>Une méthode pour diviser par étapes un grand nombre sur papier : on divise, on multiplie, on soustrait et on abaisse un chiffre, jusqu’à épuiser les chiffres. On obtient un quotient entier et un reste.</p></details>
+  <details><summary>Que fait-on du reste ?</summary><p>On peut le laisser comme reste, l’écrire sous forme de fraction (reste sur diviseur), ou ajouter une virgule et continuer à diviser.</p></details>
+  <details><summary>Le calculateur accepte-t-il un diviseur à deux chiffres ?</summary><p>Oui, et même à plusieurs chiffres. Le dividende peut compter jusqu’à 9 chiffres.</p></details>
+  <details><summary>Peut-on diviser par zéro ?</summary><p>Non. La division par zéro n’est pas définie : le diviseur doit valoir au moins 1.</p></details>
+  <details><summary>Quelle différence entre division posée et division abrégée ?</summary><p>Dans la division abrégée, on fait les soustractions de tête et on ne note que le quotient et les restes. Dans la division posée, on écrit chaque étape : elle convient à l’apprentissage et aux grands diviseurs.</p></details>
+  <details><summary>Pourquoi ai-je un zéro au milieu ?</summary><p>Parce qu’après avoir abaissé un chiffre, le nombre reste plus petit que le diviseur. Écrivez 0 et abaissez le chiffre suivant.</p></details>
+</section>
+<!--/seo-txt-->
