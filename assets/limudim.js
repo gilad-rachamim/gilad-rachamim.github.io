@@ -18,7 +18,8 @@
   function today() { return ymd(new Date()); }
   var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'שבת'];
   var MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
-  function dayLabel(s) { var d = parse(s); var w = d.getDay(); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
+  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), FOREIGN = LANG === 'en' || LANG === 'fr';
+  function dayLabel(s) { var d = parse(s); var w = d.getDay(); if (FOREIGN) return d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
   function longDate(s) { var d = parse(s); return d.getDate() + ' ב' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
@@ -809,31 +810,147 @@
   // =====================================================================
   function olami() {
     var KEY = 'limudim-olami';
+    // כל הטקסט שהגולש רואה, לפי שפת הדף (שמות המסכתות והמקורות מגיעים מהספרייה ומספריא)
+    var T = L10N({
+      he: {
+        cyc: {
+          dafyomi: ['הדף היומי', 'תלמוד בבלי, דף ביום', 'מסכת חדשה'],
+          rambam3: ['רמב״ם יומי, 3 פרקים', 'משנה תורה בשנה', 'ספר חדש'],
+          rambam1: ['רמב״ם יומי, פרק אחד', 'משנה תורה בשלוש שנים', 'ספר חדש'],
+          mishnayomi: ['משנה יומית', 'שתי משניות ביום', 'מסכת חדשה'],
+          perekyomi: ['פרק משנה ביום', 'פרק אחד ביום', 'מסכת חדשה'],
+          '929': ['תנ״ך ביחד (929)', 'פרק תנ״ך ביום', 'ספר חדש'],
+          nachyomi: ['נ״ך יומי', 'פרק נביאים וכתובים ביום', 'ספר חדש'],
+          'yerushalmi-vilna': ['ירושלמי יומי', 'דף ביום', 'מסכת חדשה'],
+          psalms: ['תהילים לפי ימי החודש', 'כל התהילים בכל חודש', 'חודש חדש'],
+          chofetzchaim: ['חפץ חיים יומי', 'הלכות שמירת הלשון', 'פרק חדש']
+        },
+        sefer: { madda: 'ספר המדע', ahavah: 'ספר אהבה', zemanim: 'ספר זמנים', nashim: 'ספר נשים', kedushah: 'ספר קדושה', haflaah: 'ספר הפלאה', zeraim: 'ספר זרעים', avodah: 'ספר עבודה', korbanot: 'ספר קרבנות', taharah: 'ספר טהרה', nezikim: 'ספר נזיקין', kinyan: 'ספר קנין', mishpatim: 'ספר משפטים', shoftim: 'ספר שופטים' },
+        newRambam: 'מחזור חדש של הרמב״ם',
+        loading: 'טוען את לוח הלימוד העולמי…',
+        loadFail: 'לא הצלחתי לטעון את הלוח. צריך אינטרנט בפעם הראשונה. לנסות שוב בעוד רגע.',
+        inDays: function (k) { return k === 0 ? 'היום' : k === 1 ? 'מחר' : 'בעוד ' + k + ' ימים'; },
+        today: function (h, d) { return 'היום ' + h + ' · ' + d; },
+        freshTitle: function (now, c) { return (now ? 'היום' : 'מחר') + ' מתחילים ' + c.fresh + ' ב' + c.name; },
+        freshText: 'לא משנה מה היה עד עכשיו. זה הרגע להצטרף מחדש, בכל הכוח.',
+        cleanFrom: function (now) { return 'להתחיל נקי מ' + (now ? 'היום' : 'מחר'); },
+        learned: 'למדתי היום ✓', textHere: '📜 הטקסט כאן', sefaria: 'בספריא', read: 'לקריאה',
+        streak: function (n) { return '🔥 רצף: ' + n + (n === 1 ? ' יום' : ' ימים') + ' · '; },
+        next: function (c, when, date, what) { return c.fresh + ' ' + when + ' (' + date + '): ' + what; },
+        behind: function (n, c, when) { return 'יש ' + (n === 1 ? 'יום אחד' : n + ' ימים') + ' שלא סומנו. לא צריך להשלים הכול כדי להמשיך. ' + (when ? 'כשמתחילים ' + c.fresh + ' (' + when + ') אפשר להצטרף מחדש בלי פיגור, ' : '') + 'או ממש עכשיו:'; },
+        resetNow: 'להתחיל נקי מהיום, בלי הפיגור',
+        none: 'בוחרים למטה מה ללמוד.',
+        pickHead: 'מה ללמוד?', pickNote: 'אפשר כמה. כל מחזור מתחיל לספור מהיום שבחרת בו.',
+        upHead: '🌱 מתי מתחילים מחדש', upNote: 'כל מסכת חדשה וכל ספר חדש הם הזדמנות להצטרף בלי פיגור.',
+        remHead: 'תזכורות ביומן', time: 'באיזו שעה?', icsFresh: '🌱 התראה לכל התחלה חדשה (שנה קדימה)', icsDaily: 'תזכורת יומית עם מה לומדים (חודש קדימה)',
+        icsNote: 'ההתראה על התחלה חדשה מגיעה גם בערב שלפני, כדי שתהיה מוכן להתחיל בכל הכוח.',
+        icsTip: 'הקובץ ירד. פותחים אותו, והיומן מציע להוסיף את האירועים. ביומן גוגל במחשב: הגדרות ← ייבוא.',
+        textLoading: 'טוען מספריא…', textFail: 'לא הצלחתי לטעון. אפשר לפתוח בספריא.', side: ['עמוד א', 'עמוד ב'], textCredit: 'הטקסט מספריא (sefaria.org), ברישיון פתוח.',
+        evFresh: function (c, what) { return '🌱 מתחילים ' + c.fresh + ' ב' + c.name + ': ' + what; },
+        calFresh: 'מתחילים מחדש', calDaily: 'הלימוד היומי שלי'
+      },
+      en: {
+        cyc: {
+          dafyomi: ['Daf Yomi', 'Talmud Bavli, a page a day', 'New tractate'],
+          rambam3: ['Daily Rambam, 3 chapters', 'Mishneh Torah in a year', 'New book'],
+          rambam1: ['Daily Rambam, 1 chapter', 'Mishneh Torah in three years', 'New book'],
+          mishnayomi: ['Mishnah Yomit', 'Two mishnayot a day', 'New tractate'],
+          perekyomi: ['Daily Mishnah chapter', 'One chapter a day', 'New tractate'],
+          '929': ['Tanakh together (929)', 'A Tanakh chapter a day', 'New book'],
+          nachyomi: ['Nach Yomi', 'A chapter of Prophets and Writings a day', 'New book'],
+          'yerushalmi-vilna': ['Yerushalmi Yomi', 'A page a day', 'New tractate'],
+          psalms: ['Tehillim by day of the month', 'All of Psalms every month', 'New month'],
+          chofetzchaim: ['Daily Chofetz Chaim', 'The laws of proper speech', 'New section']
+        },
+        sefer: { madda: 'Sefer HaMadda', ahavah: 'Sefer Ahavah', zemanim: 'Sefer Zemanim', nashim: 'Sefer Nashim', kedushah: 'Sefer Kedushah', haflaah: 'Sefer Haflaah', zeraim: 'Sefer Zeraim', avodah: 'Sefer Avodah', korbanot: 'Sefer Korbanot', taharah: 'Sefer Taharah', nezikim: 'Sefer Nezikin', kinyan: 'Sefer Kinyan', mishpatim: 'Sefer Mishpatim', shoftim: 'Sefer Shoftim' },
+        newRambam: 'A new Rambam cycle',
+        loading: 'Loading the worldwide study calendar…',
+        loadFail: 'The calendar did not load. You need an internet connection the first time. Please try again in a moment.',
+        inDays: function (k) { return k === 0 ? 'today' : k === 1 ? 'tomorrow' : 'in ' + k + ' days'; },
+        today: function (h, d) { return 'Today: ' + h + ' · ' + d; },
+        freshTitle: function (now, c) { return (now ? 'Today' : 'Tomorrow') + ' a ' + c.fresh.toLowerCase() + ' starts in ' + c.name; },
+        freshText: 'Whatever happened until now, this is the moment to join again at full strength.',
+        cleanFrom: function (now) { return 'Start fresh from ' + (now ? 'today' : 'tomorrow'); },
+        learned: 'I learned today ✓', textHere: '📜 Read the text here', sefaria: 'On Sefaria', read: 'Read',
+        streak: function (n) { return '🔥 Streak: ' + n + (n === 1 ? ' day' : ' days') + ' · '; },
+        next: function (c, when, date, what) { return c.fresh + ' ' + when + ' (' + date + '): ' + what; },
+        behind: function (n, c, when) { return (n === 1 ? 'One day is' : n + ' days are') + ' not marked. You do not have to catch up on everything to continue. ' + (when ? 'When the ' + c.fresh.toLowerCase() + ' starts (' + when + ') you can join again with no backlog, ' : '') + 'or right now:'; },
+        resetNow: 'Start fresh from today, without the backlog',
+        none: 'Choose below what to learn.',
+        pickHead: 'What do you want to learn?', pickNote: 'You can choose several. Each cycle starts counting from the day you chose it.',
+        upHead: '🌱 Upcoming fresh starts', upNote: 'Every new tractate and every new book is a chance to join with no backlog.',
+        remHead: 'Calendar reminders', time: 'At what time?', icsFresh: '🌱 A reminder for every fresh start (one year ahead)', icsDaily: 'A daily reminder with what to learn (one month ahead)',
+        icsNote: 'The fresh-start reminder also arrives the evening before, so you are ready to begin.',
+        icsTip: 'The file was downloaded. Open it and your calendar will offer to add the events. In Google Calendar on a computer: Settings, then Import.',
+        textLoading: 'Loading from Sefaria…', textFail: 'The text did not load. You can open it on Sefaria.', side: ['Side a', 'Side b'], textCredit: 'Text from Sefaria (sefaria.org), under an open license.',
+        evFresh: function (c, what) { return '🌱 ' + c.fresh + ' in ' + c.name + ': ' + what; },
+        calFresh: 'Fresh starts', calDaily: 'My daily learning'
+      },
+      fr: {
+        cyc: {
+          dafyomi: ['Daf Yomi', 'Talmud de Babylone, une page par jour', 'Nouveau traité'],
+          rambam3: ['Rambam quotidien, 3 chapitres', 'Le Michné Torah en un an', 'Nouveau livre'],
+          rambam1: ['Rambam quotidien, 1 chapitre', 'Le Michné Torah en trois ans', 'Nouveau livre'],
+          mishnayomi: ['Michna Yomit', 'Deux michnayot par jour', 'Nouveau traité'],
+          perekyomi: ['Un chapitre de Michna par jour', 'Un chapitre par jour', 'Nouveau traité'],
+          '929': ['La Bible ensemble (929)', 'Un chapitre de la Bible par jour', 'Nouveau livre'],
+          nachyomi: ['Nakh Yomi', 'Un chapitre des Prophètes et Hagiographes par jour', 'Nouveau livre'],
+          'yerushalmi-vilna': ['Yerouchalmi Yomi', 'Une page par jour', 'Nouveau traité'],
+          psalms: ['Tehilim selon le jour du mois', 'Tous les Psaumes chaque mois', 'Nouveau mois'],
+          chofetzchaim: ['Hafets Haïm quotidien', 'Les lois de la parole', 'Nouveau chapitre']
+        },
+        sefer: { madda: 'Sefer HaMadda', ahavah: 'Sefer Ahavah', zemanim: 'Sefer Zemanim', nashim: 'Sefer Nashim', kedushah: 'Sefer Kedushah', haflaah: 'Sefer Haflaah', zeraim: 'Sefer Zeraim', avodah: 'Sefer Avodah', korbanot: 'Sefer Korbanot', taharah: 'Sefer Taharah', nezikim: 'Sefer Nezikin', kinyan: 'Sefer Kinyan', mishpatim: 'Sefer Mishpatim', shoftim: 'Sefer Shoftim' },
+        newRambam: 'Un nouveau cycle du Rambam',
+        loading: 'Chargement du calendrier d’étude mondial…',
+        loadFail: 'Le calendrier n’a pas pu être chargé. Une connexion internet est nécessaire la première fois. Réessayez dans un instant.',
+        inDays: function (k) { return k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : 'dans ' + k + ' jours'; },
+        today: function (h, d) { return 'Aujourd’hui : ' + h + ' · ' + d; },
+        freshTitle: function (now, c) { return (now ? 'Aujourd’hui' : 'Demain') + ' commence un ' + c.fresh.toLowerCase() + ' (' + c.name + ')'; },
+        freshText: 'Peu importe ce qui s’est passé jusqu’ici, c’est le moment de reprendre avec tout le monde.',
+        cleanFrom: function (now) { return 'Repartir de zéro dès ' + (now ? 'aujourd’hui' : 'demain'); },
+        learned: 'J’ai étudié aujourd’hui ✓', textHere: '📜 Le texte ici', sefaria: 'Sur Sefaria', read: 'Lire',
+        streak: function (n) { return '🔥 Série : ' + n + (n === 1 ? ' jour' : ' jours') + ' · '; },
+        next: function (c, when, date, what) { return c.fresh + ' ' + when + ' (' + date + ') : ' + what; },
+        behind: function (n, c, when) { return (n === 1 ? 'Un jour n’est pas coché. ' : n + ' jours ne sont pas cochés. ') + 'Inutile de tout rattraper pour continuer. ' + (when ? 'Au prochain ' + c.fresh.toLowerCase() + ' (' + when + '), vous pourrez reprendre sans retard, ' : '') + 'ou tout de suite :'; },
+        resetNow: 'Repartir d’aujourd’hui, sans le retard',
+        none: 'Choisissez ci-dessous ce que vous voulez étudier.',
+        pickHead: 'Qu’étudier ?', pickNote: 'Vous pouvez en choisir plusieurs. Chaque cycle compte à partir du jour où vous l’avez choisi.',
+        upHead: '🌱 Les prochains nouveaux départs', upNote: 'Chaque nouveau traité et chaque nouveau livre permet de rejoindre sans retard.',
+        remHead: 'Rappels dans l’agenda', time: 'À quelle heure ?', icsFresh: '🌱 Un rappel à chaque nouveau départ (sur un an)', icsDaily: 'Un rappel quotidien avec l’étude du jour (sur un mois)',
+        icsNote: 'Le rappel d’un nouveau départ arrive aussi la veille au soir, pour être prêt à commencer.',
+        icsTip: 'Le fichier est téléchargé. Ouvrez-le et l’agenda proposera d’ajouter les événements. Dans Google Agenda sur ordinateur : Paramètres, puis Importer.',
+        textLoading: 'Chargement depuis Sefaria…', textFail: 'Le texte n’a pas pu être chargé. Vous pouvez l’ouvrir sur Sefaria.', side: ['Page a', 'Page b'], textCredit: 'Texte de Sefaria (sefaria.org), sous licence libre.',
+        evFresh: function (c, what) { return '🌱 ' + c.fresh + ' (' + c.name + ') : ' + what; },
+        calFresh: 'Nouveaux départs', calDaily: 'Mon étude quotidienne'
+      }
+    });
+    var PAGE = 'https://hakelim.com/limudim/olami/' + (LANG === 'en' ? 'en/' : '');
     var CYC = [
-      { id: 'dafyomi', name: 'הדף היומי', sub: 'תלמוד בבלי, דף ביום', fresh: 'מסכת חדשה', key: function (e) { return e.daf.name; } },
-      { id: 'rambam3', name: 'רמב״ם יומי, 3 פרקים', sub: 'משנה תורה בשנה', fresh: 'ספר חדש', key: function (e) { return sefer(e.readings[e.readings.length - 1].name); }, pre: function (e) { return seferName(e.readings[e.readings.length - 1].name); } },
-      { id: 'rambam1', name: 'רמב״ם יומי, פרק אחד', sub: 'משנה תורה בשלוש שנים', fresh: 'ספר חדש', key: function (e) { return sefer(e.reading.name); }, pre: function (e) { return seferName(e.reading.name); } },
-      { id: 'mishnayomi', name: 'משנה יומית', sub: 'שתי משניות ביום', fresh: 'מסכת חדשה', key: function (e) { return e.mishnaYomi[e.mishnaYomi.length - 1].k; } },
-      { id: 'perekyomi', name: 'פרק משנה ביום', sub: 'פרק אחד ביום', fresh: 'מסכת חדשה', key: function (e) { return e.k; } },
-      { id: '929', name: 'תנ״ך ביחד (929)', sub: 'פרק תנ״ך ביום', fresh: 'ספר חדש', key: function (e) { return e.reading.book; } },
-      { id: 'nachyomi', name: 'נ״ך יומי', sub: 'פרק נביאים וכתובים ביום', fresh: 'ספר חדש', key: function (e) { return e.k; } },
-      { id: 'yerushalmi-vilna', name: 'ירושלמי יומי', sub: 'דף ביום', fresh: 'מסכת חדשה', key: function (e) { return e.daf.name; } },
-      { id: 'psalms', name: 'תהילים לפי ימי החודש', sub: 'כל התהילים בכל חודש', fresh: 'חודש חדש', key: function (e, hd) { return hd.getMonth(); } },
-      { id: 'chofetzchaim', name: 'חפץ חיים יומי', sub: 'הלכות שמירת הלשון', fresh: 'פרק חדש', key: function (e) { return e.reading.k; } }
+      { id: 'dafyomi', key: function (e) { return e.daf.name; } },
+      { id: 'rambam3', key: function (e) { return sefer(e.readings[e.readings.length - 1].name); }, pre: function (e) { return seferName(e.readings[e.readings.length - 1].name); } },
+      { id: 'rambam1', key: function (e) { return sefer(e.reading.name); }, pre: function (e) { return seferName(e.reading.name); } },
+      { id: 'mishnayomi', key: function (e) { return e.mishnaYomi[e.mishnaYomi.length - 1].k; } },
+      { id: 'perekyomi', key: function (e) { return e.k; } },
+      { id: '929', key: function (e) { return e.reading.book; } },
+      { id: 'nachyomi', key: function (e) { return e.k; } },
+      { id: 'yerushalmi-vilna', key: function (e) { return e.daf.name; } },
+      { id: 'psalms', key: function (e, hd) { return hd.getMonth(); } },
+      { id: 'chofetzchaim', key: function (e) { return e.reading.k; } }
     ];
+    CYC.forEach(function (c) { var x = T.cyc[c.id]; c.name = x[0]; c.sub = x[1]; c.fresh = x[2]; });
     // ברמב"ם, "התחלה חדשה" היא ספר חדש (14 ספרים), לא כל הלכות: לפי רשימת ספריא ב-limudim-data.js
-    var SEFER = { madda: 'ספר המדע', ahavah: 'ספר אהבה', zemanim: 'ספר זמנים', nashim: 'ספר נשים', kedushah: 'ספר קדושה', haflaah: 'ספר הפלאה', zeraim: 'ספר זרעים', avodah: 'ספר עבודה', korbanot: 'ספר קרבנות', taharah: 'ספר טהרה', nezikim: 'ספר נזיקין', kinyan: 'ספר קנין', mishpatim: 'ספר משפטים', shoftim: 'ספר שופטים' };
+    var SEFER = T.sefer;
     var RB = {};
     if (window.LIMUD_EN && window.LIMUD_EN.rambam) window.LIMUD_EN.rambam.forEach(function (en, i) { RB[en.replace('Mishneh Torah, ', '').toLowerCase()] = window.LIMUD_BOOKS.rambam[i][2]; });
     function sefer(name) { return RB[String(name).toLowerCase()] || name; }
-    function seferName(name) { if (/Transmission of the Oral Law/i.test(name)) return 'מחזור חדש של הרמב״ם'; var k = RB[String(name).toLowerCase()]; return k ? SEFER[k] : ''; }
+    function seferName(name) { if (/Transmission of the Oral Law/i.test(name)) return T.newRambam; var k = RB[String(name).toLowerCase()]; return k ? SEFER[k] : ''; }
     var st = load(KEY, { sel: ['dafyomi', 'rambam3'], since: {}, done: {}, time: '07:00' });
     var t = today();
     st.sel.forEach(function (id) { if (!st.since[id]) st.since[id] = t; });
     save(KEY, st);
     var H = null, DL = null;
     var box = $('ol-app');
-    box.innerHTML = '<p class="note">טוען את לוח הלימוד העולמי…</p>';
+    box.innerHTML = '<p class="note">' + T.loading + '</p>';
     Promise.all([
       import('/assets/vendor/hebcal/hebcal_hdate0-23-1.js'),
       import('/assets/vendor/hebcal/hebcal_learning6-13-1.js')
@@ -841,14 +958,16 @@
       H = m[0];
       return import('/assets/vendor/hebcal/hebcal_core6-14-7_dist_esm_DailyLearning.js');
     }).then(function (m) { DL = m.DailyLearning; render(); }).catch(function () {
-      box.innerHTML = '<p class="status">לא הצלחתי לטעון את הלוח. צריך אינטרנט בפעם הראשונה. לנסות שוב בעוד רגע.</p>';
+      box.innerHTML = '<p class="status">' + T.loadFail + '</p>';
     });
 
     function cyc(id) { return CYC.filter(function (c) { return c.id === id; })[0]; }
     function hd(dateStr) { return new H.HDate(parse(dateStr)); }
     function ev(id, dateStr) { try { return DL.lookup(id, hd(dateStr)); } catch (e) { return null; } }
-    function heb(dateStr) { return hd(dateStr).renderGematriya(true).replace(/[֑-ׇ]/g, ''); }
+    function heb(dateStr) { var x = hd(dateStr); if (FOREIGN) return x.getDate() + ' ' + x.getMonthName() + ' ' + x.getFullYear(); return x.renderGematriya(true).replace(/[֑-ׇ]/g, ''); }
+    function noYear(s) { return s.replace(FOREIGN ? / \d{4}$/ : / ת[^ ]*$/, ''); }
     function txt(e) {
+      if (FOREIGN) return e.render('en').replace(/^Daf Yomi:\s*/, '').replace(/\s*\(\d+\)\s*$/, '');
       var s = e.render('he').replace(/[֑-ֽֿ-ׇ]/g, '').replace(/^דף יומי:\s*/, '').replace(/\s*\(\d+\)\s*$/, '');
       return s.replace(/\d+/g, function (n) { return H.gematriya(+n).replace(/[׳״]/g, ''); });
     }
@@ -874,7 +993,7 @@
       while (done[ymd(d)]) { n++; d = addDays(d, -1); }
       return n;
     }
-    function inDays(d) { var k = daysBetween(t, d); return k === 0 ? 'היום' : k === 1 ? 'מחר' : 'בעוד ' + k + ' ימים'; }
+    function inDays(d) { return T.inDays(daysBetween(t, d)); }
 
     function render() {
       var chips = CYC.map(function (c) { return '<button type="button" data-cyc="' + c.id + '" aria-pressed="' + (st.sel.indexOf(c.id) >= 0) + '">' + c.name + '</button>'; }).join('');
@@ -883,10 +1002,10 @@
         var c = cyc(id);
         [t, ymd(addDays(parse(t), 1))].forEach(function (d) { if (isFresh(c, d)) { var e = ev(id, d); fresh.push({ c: c, d: d, e: e }); } });
       });
-      var html = '<div class="today-heb">היום ' + esc(heb(t)) + ' · ' + dayLabel(t) + '</div>';
+      var html = '<div class="today-heb">' + T.today(esc(heb(t)), dayLabel(t)) + '</div>';
       if (fresh.length) html += fresh.map(function (f) {
-        return '<div class="fresh">🌱 <b>' + (f.d === t ? 'היום' : 'מחר') + ' מתחילים ' + f.c.fresh + ' ב' + f.c.name + ': ' + esc(full(f.c, f.e)) + '.</b><br>לא משנה מה היה עד עכשיו. זה הרגע להצטרף מחדש, בכל הכוח.' +
-          (behind(f.c.id) ? '<br><button class="btn btn-gold btn-sm" type="button" data-reset="' + f.c.id + '" data-from="' + f.d + '" style="margin-top:.5rem">להתחיל נקי מ' + (f.d === t ? 'היום' : 'מחר') + '</button>' : '') + '</div>';
+        return '<div class="fresh">🌱 <b>' + T.freshTitle(f.d === t, f.c) + ': ' + esc(full(f.c, f.e)) + '.</b><br>' + T.freshText +
+          (behind(f.c.id) ? '<br><button class="btn btn-gold btn-sm" type="button" data-reset="' + f.c.id + '" data-from="' + f.d + '" style="margin-top:.5rem">' + T.cleanFrom(f.d === t) + '</button>' : '') + '</div>';
       }).join('');
       html += st.sel.map(function (id) {
         var c = cyc(id), e = ev(id, t); if (!e) return '';
@@ -894,22 +1013,22 @@
         var sef = /sefaria\.org/.test(url);
         return '<div class="ol-card' + (done ? ' is-done' : '') + '"><div class="ol-h"><b>' + c.name + '</b><span class="pill">' + c.sub + '</span></div>' +
           '<div class="ol-today">' + esc(txt(e)) + '</div>' +
-          '<div class="btns"><label class="checks" style="display:flex"><input type="checkbox" data-done="' + id + '"' + (done ? ' checked' : '') + '> <span>למדתי היום ✓</span></label>' +
-          (sef ? '<button class="btn btn-gold btn-sm" type="button" data-text="' + id + '">📜 הטקסט כאן</button>' : '') + (url ? '<a class="btn btn-line btn-sm" href="' + esc(url.replace('lang=bi', 'lang=he')) + '" target="_blank" rel="noopener">' + (sef ? 'בספריא' : 'לקריאה') + '</a>' : '') + '</div>' +
-          '<div class="ol-meta">' + (sk ? '🔥 רצף: ' + sk + (sk === 1 ? ' יום' : ' ימים') + ' · ' : '') + (nf ? c.fresh + ' ' + inDays(nf) + ' (' + esc(heb(nf).replace(/ ת[^ ]*$/, '')) + '): ' + esc(full(c, ev(id, nf))) : '') + '</div>' +
-          (b ? '<div class="ol-back">יש ' + (b === 1 ? 'יום אחד' : b + ' ימים') + ' שלא סומנו. לא צריך להשלים הכול כדי להמשיך. ' + (nf ? 'כשמתחילים ' + c.fresh + ' (' + inDays(nf) + ') אפשר להצטרף מחדש בלי פיגור, ' : '') + 'או ממש עכשיו:' +
-            '<br><button class="linkish" type="button" data-reset="' + id + '" data-from="' + t + '">להתחיל נקי מהיום, בלי הפיגור</button></div>' : '') +
+          '<div class="btns"><label class="checks" style="display:flex"><input type="checkbox" data-done="' + id + '"' + (done ? ' checked' : '') + '> <span>' + T.learned + '</span></label>' +
+          (sef ? '<button class="btn btn-gold btn-sm" type="button" data-text="' + id + '">' + T.textHere + '</button>' : '') + (url ? '<a class="btn btn-line btn-sm" href="' + esc(FOREIGN ? url : url.replace('lang=bi', 'lang=he')) + '" target="_blank" rel="noopener">' + (sef ? T.sefaria : T.read) + '</a>' : '') + '</div>' +
+          '<div class="ol-meta">' + (sk ? T.streak(sk) : '') + (nf ? T.next(c, inDays(nf), esc(noYear(heb(nf))), esc(full(c, ev(id, nf)))) : '') + '</div>' +
+          (b ? '<div class="ol-back">' + T.behind(b, c, nf ? inDays(nf) : '') +
+            '<br><button class="linkish" type="button" data-reset="' + id + '" data-from="' + t + '">' + T.resetNow + '</button></div>' : '') +
           '<div class="ol-text" id="ol-text-' + id + '" hidden></div></div>';
-      }).join('') || '<p class="note">בוחרים למטה מה ללמוד.</p>';
-      html += '<div class="panel"><h3>מה ללמוד?</h3><p class="note">אפשר כמה. כל מחזור מתחיל לספור מהיום שבחרת בו.</p><div class="modes" style="justify-content:flex-start">' + chips + '</div></div>';
+      }).join('') || '<p class="note">' + T.none + '</p>';
+      html += '<div class="panel"><h3>' + T.pickHead + '</h3><p class="note">' + T.pickNote + '</p><div class="modes" style="justify-content:flex-start">' + chips + '</div></div>';
       var up = [];
       st.sel.forEach(function (id) { var c = cyc(id); nextFresh(c, ymd(addDays(parse(t), 1)), 3).forEach(function (d) { up.push({ d: d, c: c }); }); });
       up.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
-      if (up.length) html += '<div class="panel"><h3>🌱 מתי מתחילים מחדש</h3><p class="note">כל מסכת חדשה וכל ספר חדש הם הזדמנות להצטרף בלי פיגור.</p><table class="plan"><tbody>' +
-        up.slice(0, 10).map(function (u) { return '<tr><td class="d">' + dayLabel(u.d) + '<br><small>' + esc(heb(u.d).replace(/ ת[^ ]*$/, '')) + '</small></td><td><b>' + u.c.name + '</b><br>' + esc(full(u.c, ev(u.c.id, u.d))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      html += '<div class="panel"><h3>תזכורות ביומן</h3><div class="row2"><div class="field"><label for="ol-time">באיזו שעה?</label><input id="ol-time" type="time" value="' + (st.time || '07:00') + '"></div></div>' +
-        '<div class="btns"><button class="btn btn-gold btn-sm" type="button" id="ol-ics-fresh">🌱 התראה לכל התחלה חדשה (שנה קדימה)</button><button class="btn btn-line btn-sm" type="button" id="ol-ics-daily">תזכורת יומית עם מה לומדים (חודש קדימה)</button></div>' +
-        '<p class="note">ההתראה על התחלה חדשה מגיעה גם בערב שלפני, כדי שתהיה מוכן להתחיל בכל הכוח.</p><p class="ios-tip" id="ol-tip" hidden>הקובץ ירד. פותחים אותו, והיומן מציע להוסיף את האירועים. ביומן גוגל במחשב: הגדרות ← ייבוא.</p></div>';
+      if (up.length) html += '<div class="panel"><h3>' + T.upHead + '</h3><p class="note">' + T.upNote + '</p><table class="plan"><tbody>' +
+        up.slice(0, 10).map(function (u) { return '<tr><td class="d">' + dayLabel(u.d) + '<br><small>' + esc(noYear(heb(u.d))) + '</small></td><td><b>' + u.c.name + '</b><br>' + esc(full(u.c, ev(u.c.id, u.d))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      html += '<div class="panel"><h3>' + T.remHead + '</h3><div class="row2"><div class="field"><label for="ol-time">' + T.time + '</label><input id="ol-time" type="time" value="' + (st.time || '07:00') + '"></div></div>' +
+        '<div class="btns"><button class="btn btn-gold btn-sm" type="button" id="ol-ics-fresh">' + T.icsFresh + '</button><button class="btn btn-line btn-sm" type="button" id="ol-ics-daily">' + T.icsDaily + '</button></div>' +
+        '<p class="note">' + T.icsNote + '</p><p class="ios-tip" id="ol-tip" hidden>' + T.icsTip + '</p></div>';
       box.innerHTML = html;
     }
 
@@ -918,16 +1037,16 @@
       var m = (e.url() || '').match(/sefaria\.org\/([^?]+)/); if (!m) return;
       var ref = decodeURIComponent(m[1]).replace(/_/g, ' '), refs = [ref];
       if (/\d+a$/.test(ref)) refs.push(ref.replace(/a$/, 'b'));
-      el.hidden = false; el.innerHTML = '<p class="note">טוען מספריא…</p>';
+      el.hidden = false; el.innerHTML = '<p class="note">' + T.textLoading + '</p>';
       Promise.all(refs.map(function (r) {
         return fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(r) + '?version=hebrew').then(function (x) { return x.ok ? x.json() : null; }).catch(function () { return null; });
       })).then(function (res) {
         var flat = function (a) { return Array.isArray(a) ? a.reduce(function (o, x) { return o.concat(flat(x)); }, []) : [a]; };
         var html = res.map(function (d, i) {
-          if (!d || !d.versions || !d.versions.length) return '<p class="note">לא הצלחתי לטעון. אפשר לפתוח בספריא.</p>';
-          return (refs.length > 1 ? '<h3>' + (i ? 'עמוד ב' : 'עמוד א') + '</h3>' : '') + flat(d.versions[0].text).map(function (h) { var x = document.createElement('div'); x.innerHTML = String(h || '').replace(/<sup[^>]*>.*?<\/sup>/g, '').replace(/<i class="footnote"[^>]*>.*?<\/i>/g, ''); return x.textContent.trim(); }).filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+          if (!d || !d.versions || !d.versions.length) return '<p class="note">' + T.textFail + '</p>';
+          return (refs.length > 1 ? '<h3>' + T.side[i ? 1 : 0] + '</h3>' : '') + '<div lang="he" dir="rtl">' + flat(d.versions[0].text).map(function (h) { var x = document.createElement('div'); x.innerHTML = String(h || '').replace(/<sup[^>]*>.*?<\/sup>/g, '').replace(/<i class="footnote"[^>]*>.*?<\/i>/g, ''); return x.textContent.trim(); }).filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
         }).join('');
-        el.innerHTML = '<div class="txt-body">' + html + '<p class="note">הטקסט מספריא (sefaria.org), ברישיון פתוח.</p></div>';
+        el.innerHTML = '<div class="txt-body">' + html + '<p class="note">' + T.textCredit + '</p></div>';
         used('olami', { action: 'text', cycle: id });
       });
     }
@@ -950,18 +1069,18 @@
             var c = cyc(id);
             nextFresh(c, t, 40).forEach(function (d) {
               if (daysBetween(t, d) > 366) return;
-              evs.push({ date: d, time: time, mins: 30, alarm: 720, title: '🌱 מתחילים ' + c.fresh + ' ב' + c.name + ': ' + full(c, ev(id, d)), desc: 'לא משנה מה היה עד עכשיו. זה הרגע להצטרף מחדש, בכל הכוח.\nhttps://hakelim.com/limudim/olami/' });
+              evs.push({ date: d, time: time, mins: 30, alarm: 720, title: T.evFresh(c, full(c, ev(id, d))), desc: T.freshText + '\n' + PAGE });
             });
           });
           evs.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-          icsDownload('matchilim-mechadash.ics', 'מתחילים מחדש', evs);
+          icsDownload('matchilim-mechadash.ics', T.calFresh, evs);
         } else {
           for (var k = 0; k < 31; k++) {
             var d = ymd(addDays(parse(t), k));
             var lines = st.sel.map(function (id) { var q = ev(id, d); return q ? cyc(id).name + ': ' + txt(q) : ''; }).filter(Boolean);
-            if (lines.length) evs.push({ date: d, time: time, mins: 20, alarm: 0, title: '📖 ' + lines.join(' · '), desc: lines.join('\n') + '\nhttps://hakelim.com/limudim/olami/' });
+            if (lines.length) evs.push({ date: d, time: time, mins: 20, alarm: 0, title: '📖 ' + lines.join(' · '), desc: lines.join('\n') + '\n' + PAGE });
           }
-          icsDownload('limud-olami.ics', 'הלימוד היומי שלי', evs);
+          icsDownload('limud-olami.ics', T.calDaily, evs);
         }
         $('ol-tip').hidden = false; used('olami', { action: 'ics', kind: e.target.id, n: evs.length });
       }
