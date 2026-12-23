@@ -358,7 +358,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var c = cfgFromForm(), msg = $('mv-st');
-      if (!c.exam) { msg.textContent = document.documentElement.lang === 'fr' ? 'Choisissez la date de l’examen.' : 'צריך לבחור את תאריך המבחן.'; return; }
+      if (!c.exam) { msg.textContent = document.documentElement.lang === 'fr' ? 'Choisissez la date de l’examen.' : document.documentElement.lang === 'en' ? 'Please choose the exam date.' : 'צריך לבחור את תאריך המבחן.'; return; }
       if (!c.topics.length) { msg.textContent = 'צריך לכתוב לפחות נושא אחד, שורה לכל נושא.'; return; }
       if (c.exam <= c.start) { msg.textContent = 'תאריך המבחן צריך להיות אחרי היום שמתחילים.'; return; }
       if (!build(c)) { msg.textContent = 'אין ימי לימוד בין ההתחלה למבחן. אולי לבטל את הדילוג על שישי או שבת?'; return; }
