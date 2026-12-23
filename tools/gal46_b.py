@@ -22,12 +22,12 @@ D = json.loads(subprocess.run(['node', '-e', NODE], cwd=ROOT, capture_output=Tru
 
 # ---------- אימות הפסוקים מול הטקסט שנשמר מ-Sefaria (tools/gal46_b_psukim.json) ----------
 PS = json.load(open(os.path.join(ROOT, 'tools', 'gal46_b_psukim.json'), encoding='utf-8'))
-ALL = ' | '.join(v.replace('[', '').replace(']', '').replace('יהוה', "ה'") for vs in PS.values() for v in vs)
+ALL = ' | '.join(v.replace('[', '').replace(']', '') for vs in PS.values() for v in vs)
 quotes = [m for d in D['DATA'].values() for c in d for t in c[2] for m in re.findall(r'^"([^"]+)" \(', t)]
 quotes += D['verses']
 for q in quotes:
     assert q in ALL, ('פסוק לא תואם', q)
-assert D['verses'] == [v.replace('[', '').replace(']', '').replace('יהוה', "ה'") for v in PS['Proverbs.31.10-31']]
+assert D['verses'] == [v.replace('[', '').replace(']', '') for v in PS['Proverbs.31.10-31']]
 
 
 def esc(t):
