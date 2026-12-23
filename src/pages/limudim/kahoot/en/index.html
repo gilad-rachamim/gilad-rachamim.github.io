@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kahoot",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kahoot_en",
+ "title": "Quiz Maker for Jewish Topics – Try It Free | Gilad Rachamim's tools",
+ "description": "Quiz maker for Kahoot: pick a Jewish topic and a level and get a ready-made quiz in English. Free, unlimited, no ads, plus hundreds more free tools.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-kahoot.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I get the quiz into Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Download the file. In Kahoot, click Create and then Kahoot, and in the question sidebar click Add question and then Import spreadsheet. Choose the downloaded file and click Add questions.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the quiz without Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. “Present in class without Kahoot” shows the questions on screen one after another, with a button to reveal the answer. You can also print a question sheet.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add my own questions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can edit any of the questions and add more with the “Add my own question” button.\"}}, {\"@type\": \"Question\", \"name\": \"Does the quiz maker cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The quiz maker is free and needs no sign-up. Kahoot itself is a separate service with its own terms.\"}}, {\"@type\": \"Question\", \"name\": \"How can I make a Kahoot quiz in a few minutes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick a topic, a level and the number of questions, and the quiz maker prepares a ready-made quiz. You can review the questions and then bring the quiz into Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up to make a quiz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The quiz maker is open for free with no sign-up. You only need a Kahoot account to run the quiz inside Kahoot itself.\"}}, {\"@type\": \"Question\", \"name\": \"How do I create a free Kahoot quiz in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick a topic, a level and the number of questions here and get a ready-made quiz in English, free and without signing up. Then import it into Kahoot. Kahoot itself has a separate account with its own terms, set by Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"What is a Kahoot game PIN?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Game PIN is a number Kahoot creates when a game starts. Students go to kahoot.it and type it in to join. The PIN is created in Kahoot, not in this quiz maker.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a Kahoot about animals or countries of the world?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"This quiz maker has quizzes about the Jewish holidays, Tanakh and the Land of Israel. There is no quiz about animals or countries yet. You can add your own questions to any quiz, or request a new topic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-en.js\" defer></script><script src=\"/assets/limudim-kahoot-en.js\" defer></script>",
+ "og_title": "Quiz Maker for Jewish Topics – Try It Free | Gilad Rachamim's tools",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Quiz maker for Kahoot",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Quiz maker: free ready-made Jewish quizzes</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads · <a href="/kelim/" style="color:#fff;text-decoration:underline">And hundreds more free tools (Hebrew)</a></p>
+  <p class="sub">For teachers and group leaders. Pick a topic from the Jewish holidays, Tanakh or the Land of Israel and get a ready-made quiz. Edit whatever you like and download a file that goes straight into Kahoot.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <form class="panel no-print" id="kh-form" novalidate>
+    <h2>1. What is the quiz about?</h2>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="kh-season">The upcoming holiday</button><button class="linkish" type="button" id="kh-all">All topics</button></div>
+    <div id="kh-topics" style="display:grid;gap:.8rem"></div>
+    <p class="kh-hint" id="kh-avail" aria-live="polite"></p>
+    <div class="kh-row">
+      <div><label for="kh-n">Number of questions</label><select id="kh-n"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div><label for="kh-lvl">Level</label><select id="kh-lvl"><option value="easy">Easy (preschool and elementary)</option><option value="mid">Medium</option><option value="mix" selected>Mixed</option><option value="hard">Challenging</option></select></div>
+      <div><label for="kh-time">Time per question</label><select id="kh-time"><option value="10">10 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div>
+    </div>
+    <div><label class="kh-lbl" for="kh-title">Quiz name (optional)</label><input class="kh-title" id="kh-title" type="text" maxlength="80" placeholder="For example: Chanukah quiz for 5th grade"></div>
+    <button class="btn btn-gold" type="submit">Build my quiz</button>
+  </form>
+
+  <section id="kh-out" hidden style="margin-top:1.4rem">
+    <div class="sum-box">
+      <p class="kh-hint" id="kh-example" hidden>This is a sample about the upcoming holiday. You can edit it, or choose a topic above and build a new one.</p>
+      <label class="kh-lbl" for="kh-qtitle" style="margin-top:.3rem">Quiz name</label>
+      <input class="kh-title" id="kh-qtitle" type="text" maxlength="80">
+      <p class="big-n" id="kh-count" style="margin-top:.5rem"></p>
+      <p class="kh-hint" id="kh-short"></p>
+      <div class="btns no-print" style="margin-top:.8rem">
+        <button class="btn btn-gold" type="button" id="kh-xlsx">Download file for Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-present">Present in class without Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-print-btn">Print a question sheet</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-copy">Copy as text</button>
+      </div>
+      <p class="kh-hint" id="kh-msg" aria-live="polite" style="color:var(--no)"></p>
+    </div>
+
+    <div class="kh-how no-print" id="kh-done" hidden style="margin-top:1rem">
+      <b>The file has downloaded. Here is how to import it into Kahoot:</b>
+      <ol>
+        <li>Go to kahoot.com and click <b>Create</b> → <b>Kahoot</b>.</li>
+        <li>In the question sidebar, click <b>Add question</b> → <b>Import spreadsheet</b> (this imports a spreadsheet).</li>
+        <li>Choose the downloaded file and click <b>Add questions</b>. The questions come in with their answers and time limits.</li>
+      </ol>
+      <p class="kh-hint" style="margin-top:.4rem">Before you start playing in class, check in Kahoot that the first question looks right.</p>
+    </div>
+
+    <div class="kh-list" id="kh-list"></div>
+    <div class="btns no-print" style="margin-top:1rem">
+      <button class="btn btn-line btn-sm" type="button" id="kh-add">+ Add my own question</button>
+      <button class="linkish" type="button" id="kh-reset">Start a new quiz</button>
+    </div>
+  </section>
+
+  <div id="kh-print"></div>
+
+  <div class="kh-show" id="kh-show" hidden role="dialog" aria-label="Quiz presentation for the class">
+    <div class="bar"><span id="kh-s-pos"></span><span class="clock" id="kh-s-clock"></span><button class="x" type="button" id="kh-s-x">Exit ✕</button></div>
+    <div class="mid"><h2 id="kh-s-q"></h2><div class="tiles" id="kh-s-tiles"></div></div>
+    <div class="nav"><button class="sec" type="button" id="kh-s-prev">← Previous</button><button type="button" id="kh-s-rev">Reveal the answer</button><button type="button" id="kh-s-next">Next question →</button></div>
+  </div>
+
+  <div class="share-row no-print" style="margin-top:1.6rem"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="A quiz maker for Kahoot on the Jewish holidays, Tanakh and the Land of Israel. Pick a topic and get a ready-made quiz, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a teacher or group leader on WhatsApp</a></div>
+  <p class="disclaimer no-print">More than 200 questions in the bank, with more being added. Found a mistake in a question, or want a new topic? <a class="gold" href="/kelim/bakasha/en/">Write to me</a>. This tool is not affiliated with the Kahoot company. Part of<a class="gold" href="/kelim/">Gilad Rachamim's tools project (Hebrew)</a> · Free · Saved only on your device.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A quiz ready for class within a minute</h2>
+  <p>The quiz maker is built for teachers, preschool teachers, youth movement leaders and parents preparing a quiz for the holiday table. Instead of writing twenty questions yourself, pick a topic and get a ready-made multiple-choice quiz with four answers to every question.</p>
+  <h3>How to make a quiz</h3>
+  <p>Choose what the quiz is about: the upcoming holiday, or a topic from the holidays, Tanakh and the Land of Israel. Choose the number of questions, from 5 to 30, a level from preschool and elementary up to challenging, and a time limit per question. Once the quiz is ready you can edit any question and add your own. Then there are four ways to use it: download an Excel file and import it into Kahoot, present it in class straight from the page without Kahoot, print a question sheet, or copy it as text and send it.</p>
+  <h3>Ready-made Kahoot quizzes in English: what you can adjust</h3>
+  <p>The quickest way to a Kahoot quiz is not to type it question by question. Pick a ready-made topic, get a quiz in English with four answers to each question, and look it over. You can change an answer, delete a question that does not suit your class, or add one of your own. That way the quiz fits your group, their age and the time you have. Finally, download one file and get it into Kahoot in three clicks, or show the questions on screen without Kahoot at all, when the classroom has no internet or you want a quiet game.</p>
+  <p>Tip for teachers: before playing in class, run through the quiz once on your own. That shows you whether the first question looks right and whether the time per question suits the age group. A 10-question quiz at twenty seconds per question takes about 4 minutes, which is enough to open or wrap up a lesson.</p>
+  <h3>Good to know</h3>
+  <p>The bank has more than 200 questions, with more being added. This tool is not affiliated with the Kahoot company. It only prepares a file in a format Kahoot can import. Check in Kahoot that the first question looks right before you start playing in class. Found a mistake in a question, or want a new topic? You can write to me from the page.</p>
+  <h3>Ideas for using it</h3>
+  <p>A short quiz about the upcoming holiday to open a lesson, a review of a parsha or a book of Tanakh before a test, a family evening around the holiday table, or a youth movement activity. At the easy level the questions suit preschool and the lower grades, and at the challenging level adults too. With no projector, you can print a question sheet and hand it out to teams, or copy the quiz as text and send it to the class WhatsApp group. It is all free, and your quizzes are saved only on your device.</p>
+  <p>Need more general knowledge questions? <a class="gold" href="/kelim/chashiva/chidon/sheelot/en/">Trivia questions with answers</a>, ready to copy and print.</p>
+  <h3>From Kahoot to a classroom game</h3>
+  <p>Copy the questions into Kahoot and carry on as usual.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I get the quiz into Kahoot?</summary><p>Download the file. In Kahoot, click Create and then Kahoot, and in the question sidebar click Add question and then Import spreadsheet. Choose the downloaded file and click Add questions.</p></details>
+  <details><summary>Can I use the quiz without Kahoot?</summary><p>Yes. “Present in class without Kahoot” shows the questions on screen one after another, with a button to reveal the answer. You can also print a question sheet.</p></details>
+  <details><summary>Can I add my own questions?</summary><p>Yes. You can edit any of the questions and add more with the “Add my own question” button.</p></details>
+  <details><summary>Does the quiz maker cost money?</summary><p>No. The quiz maker is free and needs no sign-up. Kahoot itself is a separate service with its own terms.</p></details>
+  <details><summary>How can I make a Kahoot quiz in a few minutes?</summary><p>Pick a topic, a level and the number of questions, and the quiz maker prepares a ready-made quiz. You can review the questions and then bring the quiz into Kahoot.</p></details>
+  <details><summary>Do I need to sign up to make a quiz?</summary><p>No. The quiz maker is open for free with no sign-up. You only need a Kahoot account to run the quiz inside Kahoot itself.</p></details>
+  <details><summary>How do I create a free Kahoot quiz in English?</summary><p>Pick a topic, a level and the number of questions here and get a ready-made quiz in English, free and without signing up. Then import it into Kahoot. Kahoot itself has a separate account with its own terms, set by Kahoot.</p></details>
+  <details><summary>What is a Kahoot game PIN?</summary><p>The Game PIN is a number Kahoot creates when a game starts. Students go to kahoot.it and type it in to join. The PIN is created in Kahoot, not in this quiz maker.</p></details>
+  <details><summary>Is there a Kahoot about animals or countries of the world?</summary><p>This quiz maker has quizzes about the Jewish holidays, Tanakh and the Land of Israel. There is no quiz about animals or countries yet. You can add your own questions to any quiz, or request a new topic.</p></details>
+</section>
+<!--/seo-txt-->

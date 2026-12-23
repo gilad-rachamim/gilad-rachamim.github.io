@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "krav_eng_en",
+ "title": "English Word Game – Challenge a Friend Free",
+ "description": "English word game for Bagrut students: invite a friend or your class to the same questions on words, sentences and short reading. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What types of questions are there?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"What a word means, how to say it in English, sentence completion and a short reading passage. Each question has four answers and one is correct.\"}}, {\"@type\": \"Question\", \"name\": \"What level is it for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For the 3-, 4- and 5-unit Bagrut. You choose the level before starting the race.\"}}, {\"@type\": \"Question\", \"name\": \"How many points is a correct answer worth?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Correct answer: 3 points. A correct answer within 15 seconds (reading passage: 40 seconds): one extra point. There is one try per question.\"}}, {\"@type\": \"Question\", \"name\": \"How long does a race last?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose 10 minutes, 20 minutes or an hour. Anyone who joins through the link gets the same questions until the same end time.\"}}, {\"@type\": \"Question\", \"name\": \"How can I learn English vocabulary quickly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A little every day, words inside sentences rather than lists, and going back over your mistakes. A short race each evening and a few more minutes with flashcards do the job.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is free, with no sign-up and no ads, and only a nickname on the board.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser of your phone or computer, and there is nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-krav-anglit-en.js\"></script><script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/limudim-nekudot-en.js\" defer></script><script src=\"/assets/limudim-krav-en.js\" defer></script>",
+ "og_title": "English word game duel: who gets more right?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "English word game duel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>⚔️ English word game: Bagrut vocabulary duel</h1>
+  <p class="sub">Vocabulary, sentence completion and reading comprehension. Invite a friend, get exactly the same questions, and see who scores more by the end of the hour.</p>
+</header>
+
+<div class="tool" id="kv-app" data-subject="eng">
+  <div id="kv-home">
+    <div class="kv-banner" id="kv-banner" hidden></div>
+    <div class="kv-resume" id="kv-resume" hidden></div>
+    <div class="kv-card">
+      <h2>New race</h2>
+      <span class="kv-lbl">How many units?</span>
+      <div class="kv-chips" id="kv-levels"></div>
+      <span class="kv-lbl">How long?</span>
+      <div class="kv-chips" id="kv-durs"></div>
+      <span class="kv-lbl">Your nickname on the board (optional)</span>
+      <input class="kv-nick" id="kv-nick" type="text" maxlength="20" placeholder="Nickname only, no full name" aria-label="Nickname">
+      <button class="btn btn-gold kv-go" type="button" data-start>⚔️ Start a race</button>
+      <p class="kv-note">After you start, send a friend the link and they get the same questions until the same end time.</p>
+    </div>
+    <div data-pts></div>
+    <div id="kv-recent"></div>
+    <details class="kv-card">
+      <summary><b>How do you score?</b></summary>
+      <ul class="kv-how">
+        <li>Each question has four answers and one is correct. You get one try.</li>
+        <li><b>Correct answer: 3 points.</b> Fast, within 15 seconds (reading passage: 40 seconds): one extra point.</li>
+        <li>After each question you see the correct answer, sometimes with a short explanation.</li>
+        <li>Question types rotate: what a word means (in Hebrew), how to say it in English, sentence completion and a short reading passage.</li>
+        <li>Points add up in "My points", together with points from the math duel and the quiz.</li>
+      </ul>
+      <p class="kv-small">All sentences and reading passages were written specially for this site. They are not copied from exams or books.</p>
+    </details>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>⏱ Time left<b id="kv-clock">0:00</b></span><span>⭐ Points<b id="kv-pts">0</b></span><span>✓ Correct<b id="kv-solved">0</b></span></div>
+    <div class="kv-tools"><button class="btn btn-line btn-sm" type="button" data-invite>📨 Invite a friend to the race</button><button class="btn btn-line btn-sm" type="button" id="kv-stop">🏁 Finish and see the board</button></div>
+    <div id="kv-invite" hidden></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Next question →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Skip the question</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+</div>
+
+<section class="k-sec">
+  <h2>More to practice</h2>
+  <div class="lcards">
+    <a href="/limudim/krav/"><span class="em" aria-hidden="true">➗</span><b>Bagrut math duel</b><span class="d">The same race, with step-by-step exercises for 3, 4 and 5 units.</span></a>
+    <a href="/kelim/chashiva/chidon/"><span class="em" aria-hidden="true">❓</span><b>Quiz and trivia with a friend</b><span class="d">Ten questions a day, and you can challenge a friend to the same quiz.</span></a>
+    <a href="/limudim/kartisiot/"><span class="em" aria-hidden="true">🃏</span><b>Smart flashcards</b><span class="d">Paste a word list and practice; what you did not know comes back tomorrow.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="English word game for the Bagrut: who gets more right in the next hour? Free, no sign-up" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <p class="disclaimer">Part of<a class="gold" href="/kelim/">Gilad Rachamim's tools project (Hebrew)</a> · Free · No sign-up · Nickname only, no full name or phone · Points are saved on your phone</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">An English word game you play against a friend</h2>
+  <p>The duel suits anyone preparing for the 3-, 4- or 5-unit English Bagrut (Israeli matriculation) who wants to build vocabulary and reading comprehension without poring over a book. It is good for friends who study together, and for English teachers who want a short class competition. Word meanings are given in Hebrew.</p>
+  <h3>How to play</h3>
+  <p>Pick a level and a length: 10 minutes, 20 minutes or an hour, and start a race. Send the link to a friend or the class group, and everyone gets the same questions until the same end time. Question types rotate: what a word means, how to say it in English, sentence completion and a short reading passage with a question. Each question has four answers and you get one try. A correct answer is worth 3 points, and a fast one adds another. After each question you see the correct answer, sometimes with a short explanation, so every mistake is a chance to learn a new word.</p>
+  <h3>Three levels, by number of units</h3>
+  <p>The 3-unit level has everyday words, such as choose, careful, dangerous and early, in short sentences from daily life. At 4 units the words are more abstract and the sentences longer. At 5 units you meet words from academic texts, like those in articles and in the exam's reading passages. Every word comes with an example sentence, because a word inside a sentence is remembered much better than a word in a list. Start at your level, and if it all feels easy, move up.</p>
+  <h3>How to remember words over time</h3>
+  <ul>
+    <li><b>A little every day:</b> A 10-minute race each evening beats two hours before the test.</li>
+    <li><b>Go back over your mistakes:</b> Write down the words you got wrong and practice them in the<a class="gold" href="/limudim/kartisiot/en/">smart flashcards</a>. What you did not know comes back tomorrow.</li>
+    <li><b>Word families:</b> Learn a verb and learn its noun and adjective too. One word becomes three.</li>
+    <li><b>Watch for linking words:</b> Words like "but", "therefore", "although" and "in addition" show where the text is going, and in reading comprehension they are worth a lot.</li>
+    <li><b>Don't translate every word:</b> In a reading passage, try to work out an unfamiliar word from the sentence around it, and only then check.</li>
+  </ul>
+  <h3>Common practice mistakes</h3>
+  <p>Answering too fast just for the extra point and losing the 3 points of the correct answer. Skipping the explanation after a mistake. And practicing only words you already know, because it feels good. The race helps precisely when it is a little hard.</p>
+  <h3>For parents and teachers</h3>
+  <p>A teacher can open a 10-minute race at the start of a lesson as a warm-up, and see on the board who took part. Students join with a nickname only, no full name or phone. All sentences and reading passages were written specially for the site, not copied from exams or books. A parent can compete against their child: even someone who has not spoken English in years enjoys finding out how much they remember.</p>
+  <h3>Why it helps with the Bagrut</h3>
+  <p>On the English exam many points depend on vocabulary and quick reading. The race practices exactly that: recognizing a word, understanding a sentence and answering in time. A word seen once is soon forgotten. A word you meet several times, in different contexts and under a little time pressure, stays. Points add up in "My points", together with points from the<a class="gold" href="/limudim/krav/">math duel (Hebrew)</a> and the quiz. It is all free, with no sign-up and no ads.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What types of questions are there?</summary><p>What a word means, how to say it in English, sentence completion and a short reading passage. Each question has four answers and one is correct.</p></details>
+  <details><summary>What level is it for?</summary><p>For the 3-, 4- and 5-unit Bagrut. You choose the level before starting the race.</p></details>
+  <details><summary>How many points is a correct answer worth?</summary><p>Correct answer: 3 points. A correct answer within 15 seconds (reading passage: 40 seconds): one extra point. There is one try per question.</p></details>
+  <details><summary>How long does a race last?</summary><p>Choose 10 minutes, 20 minutes or an hour. Anyone who joins through the link gets the same questions until the same end time.</p></details>
+  <details><summary>How can I learn English vocabulary quickly?</summary><p>A little every day, words inside sentences rather than lists, and going back over your mistakes. A short race each evening and a few more minutes with flashcards do the job.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. It is free, with no sign-up and no ads, and only a nickname on the board.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser of your phone or computer, and there is nothing to install.</p></details>
+</section>
+<!--/seo-txt-->
