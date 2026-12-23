@@ -20,3 +20,6 @@
 .g47-cal .g47-today{background:#ffe9a8}
 .g47-cal .g47-shabat{background:#eef3ff}
 @media print{.g47-btns{display:none!important}}
+
+.g47-card h2{color:#14213d;font-size:1.15rem}
+.g47-card a:not(.g47-b){display:inline-block;min-height:24px}
