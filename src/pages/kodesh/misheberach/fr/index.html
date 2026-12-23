@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "misheberach_fr",
+ "title": "Michebérakh malade : texte complet avec les noms | Les outils de Gilad Rachamim",
+ "description": "Michebérakh malade : le texte complet en hébreu avec les noms déjà insérés, pour un ou une malade, un olé, une bar-mitsva, une naissance et les soldats.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.mb-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}#mb-box{margin-top:1rem;border:1px solid var(--gold-soft);border-radius:16px;padding:1.2rem 1.3rem;background:rgba(216,179,95,.05);font-size:1.4rem;line-height:1.9}#mb-box:fullscreen{background:#0e1628;color:#fbfaf4;padding:4vh 5vw;overflow:auto;font-size:4.2vmin!important}#mb-title{font:700 1.05em var(--serif);color:var(--gold);margin:0 0 .5rem}#mb-text{font-family:var(--serif);color:var(--cream)}#mb-text mark{background:rgba(216,179,95,.28);color:inherit;border-radius:4px;padding:0 .15em;font-weight:700}#mb-after{font-size:.8em;opacity:.85;margin-top:.8rem}@media print{body *{visibility:hidden}#mb-box,#mb-box *{visibility:visible}#mb-box{position:absolute;inset:0;border:0;background:#fff;color:#000;font-size:20pt!important}#mb-text{color:#000}#mb-text mark{background:none;text-decoration:underline}#mb-title{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrire un Michebérakh pour un malade ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Pour un malade », homme ou femme, puis tapez le prénom du malade et celui de sa mère. Le texte complet s’écrit avec le nom au bon endroit.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un Michebérakh pour une bar-mitsva ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, dans les trois noussa’h. Le noussa’h marocain en a aussi un pour la bat-mitsva.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi est-il écrit ה' et non le Nom complet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que le texte est envoyé et imprimé ; le nom de D.ieu est donc abrégé.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on agrandir les lettres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il y a trois tailles et un mode plein écran, pratique pour lire près de la bima.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans paiement, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Quel nom cite-t-on dans le Michebérakh pour un malade ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le prénom du malade et celui de sa mère. Saisissez les noms sur la page et le texte sort complet, prêt à lire.\"}}]}</script>",
+ "foot": "<script src=\"/assets/misheberach-maroko-fr.js\" defer></script><script src=\"/assets/misheberach-fr.js\" defer></script>",
+ "og_title": "Michebérakh pour le gabbaï, les noms déjà insérés",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Michebérakh pour le gabbaï",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Michebérakh malade, soldats et gabbaï</h1>
+  <p class="sub">Choisissez le noussa’h, tapez les noms et obtenez le Michebérakh complet, noms inclus. Lisez-le sur le téléphone près de la bima, imprimez-le ou envoyez-le.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mb-form" novalidate onsubmit="return false">
+    <div class="mb-row">
+      <div class="field" id="mb-nusach-wrap"><label for="mb-nusach">Noussa’h</label><select id="mb-nusach" name="nusach"><option value="ashkenaz">Ashkénaze</option><option value="sefard">Sfard</option><option value="maroko">Marocain</option></select></div>
+      <div class="field"><label for="mb-k">Quel Michebérakh ?</label><select id="mb-k" name="k"><option value="oleh">Pour le olé à la Torah</option><option value="barmitzva">Pour une bar-mitsva</option><option value="choleh">Pour un malade</option><option value="ben">Accouchée d’un garçon</option><option value="bat">Accouchée d’une fille et nom du bébé</option><option value="tzahal">Pour les soldats de Tsahal</option><option value="kahal">Pour la communauté (Edot HaMizra’h)</option></select></div>
+      <div class="field" id="mb-gender-wrap" hidden><label for="mb-gender" id="mb-gender-l">Le malade</label><select id="mb-gender" name="gender"><option value="m">Homme</option><option value="f">Femme</option></select></div>
+    </div>
+    <div class="field" id="mb-name-wrap"><label for="mb-name" id="mb-name-l">Nom du olé</label><input id="mb-name" name="name" type="text" maxlength="50" placeholder="Yaakov ben Avraham"></div>
+    <div class="field" id="mb-baby-wrap" hidden><label for="mb-baby">Nom du bébé et de son père</label><input id="mb-baby" name="baby" type="text" maxlength="50" placeholder="Myriam bat Yaakov"></div>
+    <div class="field" id="mb-donor-wrap" hidden><label for="mb-donor">Qui promet la tsedaka</label><input id="mb-donor" name="donor" type="text" maxlength="50" placeholder="Son père / son mari / nom de l’officiant"></div>
+    <div class="field" id="mb-occ-wrap"><label>Quand <span class="opt">(ajoute les mots appropriés)</span></label>
+      <div class="mb-checks"><label class="check" id="mb-sh-wrap"><input type="checkbox" name="sh"> <span>Chabbat</span></label><label class="check" id="mb-yt-wrap"><input type="checkbox" name="yt"> <span>Yom Tov</span></label><label class="check" id="mb-rh-wrap"><input type="checkbox" name="rh"> <span id="mb-rh-l">Roch Hachana et Yom Kippour</span></label><label class="check" id="mb-short-wrap" hidden><input type="checkbox" name="short"> <span>Version courte</span></label><label class="check" id="mb-yol-wrap" hidden><input type="checkbox" name="yol"> <span>Accouchée</span></label><label class="check" id="mb-gadol-wrap" hidden><input type="checkbox" name="gadol"> <span>Pour un grand Sage, craignant le Ciel</span></label></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <label class="opt" for="mb-size" style="align-self:center">Taille des lettres</label>
+    <select id="mb-size" class="btn btn-line btn-sm"><option value="1.2">Normale</option><option value="1.4" selected>Grande</option><option value="1.8">Très grande</option></select>
+  </div>
+  <div id="mb-box" aria-live="polite"><p id="mb-title"></p><div id="mb-text"></div><p id="mb-after" hidden></p></div>
+  <p class="disclaimer" id="mb-note"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mb-full">Plein écran pour la lecture</button>
+    <button class="btn btn-line btn-sm" type="button" id="mb-copy">Copier</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="mb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mb-print">Imprimer</button>
+  </div>
+  <p class="disclaimer">Les noms remplacent « Ploni ben Ploni » ; les autres mots ne changent pas. Le nom de D.ieu est écrit « ה' », car le texte est envoyé et imprimé. Noussa’h ashkénaze : siddour « Daat ». Noussa’h séfarade : siddour « Torat Emet ». Noussa’h marocain : siddour selon la coutume du Maroc, « Chaar HaGabbaï », mot pour mot (y compris bar et bat-mitsva, hachkava, Yizkor pour les soldats de Tsahal tombés et Michebérakh pour les disparus et les captifs). Pour les Edot HaMizra’h, il y a aussi un Michebérakh pour la communauté. En cas de doute, suivez la coutume de la synagogue et le rav.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/fr/">Kelé Kodech</a>. Messages de vœux courts à envoyer (bar-mitsva, mariage, naissance) : <a class="gold" href="/kodesh/brachot/fr/">Vœux pour toutes les occasions</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un Michebérakh prêt, avec les noms</h2>
+  <p>Le gabbaï se tient à la bima, le olé donne son nom, et pas le temps de chercher dans le siddour où placer « Ploni ben Ploni ». Ici, vous tapez les noms à l’avance et recevez le Michebérakh complet, net, prêt à lire sur le téléphone.</p>
+  <h3>Pour chaque occasion</h3>
+  <p>Michebérakh pour le olé à la Torah (Chabbat, Yom Tov, Roch Hachana et Yom Kippour), pour une bar-mitsva, pour un ou une malade, pour l’accouchée d’un garçon ou d’une fille avec l’attribution du nom, et pour les soldats de Tsahal. Le noussa’h oriental comprend aussi un Michebérakh pour la communauté.</p>
+  <h3>Ashkénaze, séfarade et marocain</h3>
+  <p>Noussa’h ashkénaze selon le siddour « Daat », séfarade selon « Torat Emet » et marocain mot pour mot selon « Chaar HaGabbaï », avec bar et bat-mitsva, hachkava et Michebérakh pour les disparus et les captifs. En cas de doute, suivez la coutume de la synagogue et le rav.</p>
+  <h3>À lire, imprimer et envoyer</h3>
+  <p>Trois tailles de lettres et un mode plein écran pour lire près de la bima. Vous pouvez aussi imprimer, copier ou envoyer par WhatsApp à la famille du malade.</p>
+  <h3>Michebérakh malade : ce qu’il faut savoir</h3>
+  <p>Dans le Michebérakh pour un malade, on cite son prénom et celui de sa mère. Choisissez homme ou femme et le texte s’adapte. Le Chabbat et le Yom Tov, le texte comporte un ajout particulier, que la page insère quand vous choisissez « Quand ». Si quelqu’un promet de la tsedaka en faveur du malade, écrivez son nom dans le champ prévu.</p>
+  <h3>Pour le gabbaï debout à la bima</h3>
+  <p>Préparez les noms avant la lecture. Ouvrez la page au début de l’office, saisissez les noms des olim et des malades et laissez le téléphone en plein écran. Les lettres sont grandes et nettes, faciles à lire sans lunettes. Si vous préférez le papier, imprimez le texte à l’avance.</p>
+  <p>Il y a aussi un Michebérakh pour le olé à la Torah, la bar-mitsva, l’accouchée et les soldats de Tsahal, dans les trois noussa’h.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. L’outil est conçu comme un acte de ‘hessed, sans publicité et sans collecte de données. Utilisez-le autant que vous voulez et envoyez-le au gabbaï, au rav ou à vos amis.</p>
+  <h3>Préparer les noms avant Chabbat</h3><p>Le Chabbat et le Yom Tov, on n’utilise pas le téléphone : pour la lecture à la synagogue, imprimez donc le texte à l’avance, le vendredi. Beaucoup de gabbaïm rassemblent pendant la semaine les noms des malades que les fidèles demandent de citer, les saisissent ici le vendredi et impriment une page bien ordonnée à poser sur la bima. Plus besoin de chercher des petits papiers au moment de la lecture, et aucun nom n’est oublié.</p>
+  <p>Vous pouvez aussi garder le lien de la page dans le groupe WhatsApp de la synagogue, pour que chaque fidèle ajoute à temps le nom d’un malade et que le gabbaï reçoive la liste complète avant Chabbat.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment écrire un Michebérakh pour un malade ?</summary><p>Choisissez « Pour un malade », homme ou femme, puis tapez le prénom du malade et celui de sa mère. Le texte complet s’écrit avec le nom au bon endroit.</p></details>
+  <details><summary>Y a-t-il un Michebérakh pour une bar-mitsva ?</summary><p>Oui, dans les trois noussa’h. Le noussa’h marocain en a aussi un pour la bat-mitsva.</p></details>
+  <details><summary>Pourquoi est-il écrit ה' et non le Nom complet ?</summary><p>Parce que le texte est envoyé et imprimé ; le nom de D.ieu est donc abrégé.</p></details>
+  <details><summary>Peut-on agrandir les lettres ?</summary><p>Oui. Il y a trois tailles et un mode plein écran, pratique pour lire près de la bima.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Sans paiement, sans inscription et sans publicité.</p></details>
+  <details><summary>Quel nom cite-t-on dans le Michebérakh pour un malade ?</summary><p>Le prénom du malade et celui de sa mère. Saisissez les noms sur la page et le texte sort complet, prêt à lire.</p></details>
+</section>
+<!--/seo-txt-->
