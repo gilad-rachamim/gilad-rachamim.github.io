@@ -1,0 +1,105 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "en",
+ "alt": {"he": "/mohel/hachana/achrei/maakav/", "en": "/mohel/en/hachana/achrei/maakav/"},
+ "dock_label": "To the preparation guide",
+ "crumb_root": "Brit milah",
+ "tool": "mohel_hachana_achrei_maakav_en",
+ "title": "Circumcision Healing Tracker – Log It in One Tap | Gilad Rachamim, mohel",
+ "description": "Circumcision healing tracker on your phone: log urine, feeding, oil and pain relief, see the time passed and get a gentle diaper reminder. Saved only with you.",
+ "head": "<style>.mk{display:grid;gap:1rem}.mk[hidden],.mk [hidden]{display:none!important}.mk .card-box{padding:1.05rem 1.1rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.mk-clock{font-family:var(--serif);font-size:1.5rem;color:var(--gold);text-align:center}.mk-sub{color:var(--body);text-align:center;margin-top:.2rem}.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mk-grid .btn{min-height:3.4rem;font-size:1.05rem}.mk-grid .btn small{display:block;font-size:.82rem;opacity:.85;font-weight:400}.mk-alert{padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(240,185,160,.5);background:rgba(240,150,90,.1);color:var(--cream)}.mk-alert.strong{border-color:#e8a066;background:rgba(240,150,90,.2)}.mk-alert .btn{margin-top:.6rem}.mk-info{padding:.8rem 1rem;border-radius:12px;background:rgba(201,165,92,.08);color:var(--cream)}.mk-log{list-style:none;display:grid;gap:.35rem;margin:.5rem 0 0;padding:0}.mk-log li{display:flex;justify-content:space-between;gap:.6rem;color:var(--parchment);padding:.3rem .2rem;border-bottom:1px solid var(--line)}.mk-log button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}.mk-start input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(244,237,226,.06);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;color-scheme:dark}.mk-tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}@media(max-width:380px){.mk-grid{grid-template-columns:1fr}}</style>",
+ "foot": "<script src=\"/assets/maakav-en.js\" defer></script>",
+ "og_title": "Circumcision healing tracker – calm first hours",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Preparing for the brit",
+   "/mohel/en/hachana/"
+  ],
+  [
+   "Care After the Bris",
+   "/mohel/en/hachana/achrei/"
+  ],
+  [
+   "Brit tracker",
+   null
+  ]
+ ],
+ "og_image": "og-mohel.jpg",
+ "dock_href": "#mk-app"
+} -->
+<header class="hero">
+  <span class="bsd">B"H</span>
+  <p class="slogan">A tool for parents</p>
+  <h1>Circumcision healing tracker</h1>
+  <!--לאישור--><p class="sub">Free, with no sign-up. Tap to mark when the baby passed urine, ate and got oil, and see how much time has passed. That way you can stay calm, even when tiredness sets in.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <div class="mk" id="mk-app">
+    <div class="card-box mk-start" id="mk-start">
+      <label for="mk-when" style="font-weight:600;color:var(--cream)">When was the brit?</label>
+      <input id="mk-when" type="datetime-local">
+      <div style="margin-top:.8rem"><button class="btn btn-gold btn-block" type="button" id="mk-go">Start tracking</button></div>
+    </div>
+
+    <div class="mk" id="mk-main" hidden>
+      <div class="card-box">
+        <div class="mk-clock" id="mk-clock"></div>
+        <div class="mk-sub" id="mk-since"></div>
+      </div>
+      <div id="mk-alerts" class="mk"></div>
+      <div class="mk-grid">
+        <button class="btn btn-gold" type="button" data-k="urine">Passed urine</button>
+        <button class="btn btn-gold" type="button" data-k="fed">Fed</button>
+        <button class="btn btn-line" type="button" data-k="oil">I dripped oil</button>
+        <button class="btn btn-line" type="button" data-k="novimol">I gave Novimol</button>
+        <button class="btn btn-line" type="button" data-k="bath" id="mk-bath" style="grid-column:1/-1">I rinsed around it<small>Without wetting the bandage</small></button>
+      </div>
+      <div class="card-box">
+        <strong style="color:var(--gold)">What I marked</strong>
+        <ul class="mk-log" id="mk-log"></ul>
+      </div>
+      <div class="mk-tools">
+        <button class="btn btn-gold" type="button" id="mk-send" data-maasi-send="maakav"><svg class="ic"><use href="#wa"/></svg> Send Gilad Rachamim the tracking summary (WhatsApp)</button>
+        <button class="btn btn-line" type="button" id="mk-edit">Change the time of the brit</button>
+        <button class="btn btn-line" type="button" id="mk-reset">Reset</button>
+      </div>
+      <!--לאישור--><p class="note" style="text-align:center">The entries are saved only on this phone, with no sign-up and no notifications.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>What is normal and what is not</h2>
+    <ul class="list">
+      <li><!--לאישור--><div><span>A few blood stains in the diaper – normal.</span></div></li>
+      <li><!--לאישור--><div><span>The baby sleeps a lot after the brit – normal, and then you wake him to eat every three or four hours.</span></div></li>
+      <li><!--לאישור--><div><span>At least one urine within six to eight hours. If not – call me (WhatsApp).</span></div></li>
+      <li><!--לאישור--><div><span>Bleeding that does not stop, or a bandage that fell off – write to me at once.</span></div></li>
+    </ul>
+    <!--לאישור--><p class="note">You will find all the instructions, day by day, on the <a class="gold" href="/mohel/en/hachana/achrei/">brit aftercare page</a>. This tool helps you remember and does not replace a doctor: for any health concern, fever or bleeding that does not stop, go to a doctor or the emergency room. If another mohel performed the brit, his instructions come first.</p>
+    <blockquote class="quote">"When the mother is calm, the baby is calm too"</blockquote>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details><summary>How long after the brit should the baby pass urine?</summary><p>Usually at least once within six to eight hours. If more time has passed and there is no urine in the diaper, write or call me.</p></details>
+    <details><summary>How often do you feed a baby after circumcision?</summary><p>As usual. A sleepy baby after the brit may skip a meal, so wake him gently to eat every three or four hours.</p></details>
+    <details><summary>Can the baby be washed on the day of the brit?</summary><p>You can rinse him about eight hours after the brit, only around the area and without wetting the bandage. The first full bath is only after the bandage comes off the next day.</p></details>
+    <details><summary>Is a little blood in the diaper normal?</summary><p>A few blood stains are normal. If bleeding does not stop, or the stain keeps growing, contact the mohel at once.</p></details>
+    <details><summary>What if the bandage falls off early?</summary><p>Contact the mohel right away and follow their instructions. Do not wait until the next day.</p></details>
+    <details><summary>When should we see a doctor?</summary><p>For fever, any health concern or bleeding that does not stop, go to a doctor or the emergency room.</p></details>
+  </section>
+
+    <section><h2>Circumcision healing: what to watch in the first day</h2><p>In the first hours of circumcision healing, parents mostly need to notice a few simple things. A few blood stains in the diaper are normal, and so is a baby who sleeps a lot after the brit. Wake him gently to eat every three or four hours, and make sure he passes urine at least once within six to eight hours. You can rinse around the area about eight hours after the brit without wetting the bandage, and the first full bath comes only after the bandage is off the next day. If there is no urine in that time, if bleeding does not stop or if the bandage falls off, contact the mohel right away. For fever or any health concern, go to a doctor or the emergency room. If another mohel performed the brit, follow his instructions first.</p></section>
+
+<section>
+    <h2>Keep reading</h2>
+    <div class="cards c3">
+      <a class="card" href="/mohel/en/hachana/achrei/"><svg class="ic"><use href="#heart"/></svg><strong>Care after the brit</strong><span>The instructions day by day</span></a>
+      <a class="card" href="/mohel/en/hachana/keev/"><svg class="ic"><use href="#heart"/></svg><strong>Pain and soothing at a brit</strong><span>What really calms the baby</span></a>
+      <a class="card" href="/mohel/en/checklist/"><svg class="ic"><use href="#list"/></svg><strong>The preparation list on your phone</strong><span>All the items, to check off and save</span></a>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Circumcision healing tracker – calm first hours", "inLanguage": "en", "author": {"@type": "Person", "name": "Gilad Rachamim Aviad"}, "mainEntityOfPage": "https://hakelim.com/mohel/en/hachana/achrei/maakav/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long after the brit should the baby pass urine?", "acceptedAnswer": {"@type": "Answer", "text": "Usually at least once within six to eight hours. If more time has passed and there is no urine in the diaper, write or call me."}}, {"@type": "Question", "name": "How often do you feed a baby after circumcision?", "acceptedAnswer": {"@type": "Answer", "text": "As usual. A sleepy baby after the brit may skip a meal, so wake him gently to eat every three or four hours."}}, {"@type": "Question", "name": "Can the baby be washed on the day of the brit?", "acceptedAnswer": {"@type": "Answer", "text": "You can rinse him about eight hours after the brit, only around the area and without wetting the bandage. The first full bath is only after the bandage comes off the next day."}}, {"@type": "Question", "name": "Is a little blood in the diaper normal?", "acceptedAnswer": {"@type": "Answer", "text": "A few blood stains are normal. If bleeding does not stop, or the stain keeps growing, contact the mohel at once."}}, {"@type": "Question", "name": "What if the bandage falls off early?", "acceptedAnswer": {"@type": "Answer", "text": "Contact the mohel right away and follow their instructions. Do not wait until the next day."}}, {"@type": "Question", "name": "When should we see a doctor?", "acceptedAnswer": {"@type": "Answer", "text": "For fever, any health concern or bleeding that does not stop, go to a doctor or the emergency room."}}]}]}</script>
