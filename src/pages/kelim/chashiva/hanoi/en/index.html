@@ -1,0 +1,58 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_hanoi_en",
+ "title": "Tower of Hanoi Game with Solution – Play Now",
+ "description": "Tower of Hanoi online with 3 to 8 discs, personal best and an animated solution. Play now and see how few moves you need to move the tower.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal40.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the minimum number of moves?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Two to the power of the number of discs, minus one. 7 moves for three discs, 255 for eight.\"}}, {\"@type\": \"Question\", \"name\": \"What age is the game suitable for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Three discs suit children from about age five. Five discs or more challenge adults too.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see the solution?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Click \\\"Show me the solution\\\" and the tower moves step by step. That game is not recorded as a best.\"}}, {\"@type\": \"Question\", \"name\": \"Is my best score saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in your browser only, separately for each number of discs.\"}}, {\"@type\": \"Question\", \"name\": \"Why can't a large disc go on a small one?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is the rule that turns the game into a puzzle. Without it you could move the discs in any order.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the name come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The puzzle was published in the nineteenth century by the French mathematician Édouard Lucas, who called it the \\\"Tower of Hanoi\\\".\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal40-en.js\" defer></script>",
+ "og_title": "Tower of Hanoi Game with Solution – Play Now",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Brain games",
+   "/kelim/chashiva/en/"
+  ],
+  [
+   "Tower of Hanoi",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tower of Hanoi</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A kindness project: free, unlimited, no sign-up, no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Click a peg to pick up a disc, then another peg to put it down.</p>
+</header>
+
+<section class="k-sec g40" data-g40="hanoi">
+<div class="g40-card"><p class="g40-label">Number of discs:</p><div class="g40-btns" role="group" aria-label="Discs"><button type="button" class="g40-b" data-g40-disks="3" aria-pressed="true">3</button><button type="button" class="g40-b" data-g40-disks="4" aria-pressed="false">4</button><button type="button" class="g40-b" data-g40-disks="5" aria-pressed="false">5</button><button type="button" class="g40-b" data-g40-disks="6" aria-pressed="false">6</button><button type="button" class="g40-b" data-g40-disks="7" aria-pressed="false">7</button><button type="button" class="g40-b" data-g40-disks="8" aria-pressed="false">8</button></div><div class="g40-stats"><span>Moves: <b data-g40-moves>0</b></span><span>Minimum: <b data-g40-min>7</b></span><span>Time: <b data-g40-sec>0</b></span><span>Best: <b data-g40-best>–</b></span></div><div class="g40-pegs" data-g40-pegs><button type="button" class="g40-peg" data-g40-peg="0" aria-label="Peg 1"></button><button type="button" class="g40-peg" data-g40-peg="1" aria-label="Peg 2"></button><button type="button" class="g40-peg" data-g40-peg="2" aria-label="Peg 3"></button></div><div class="g40-btns" role="group" aria-label="Actions"><button type="button" class="g40-b g40-main" data-g40-reset>🔄 Restart</button><button type="button" class="g40-b" data-g40-undo>↩️ Undo move</button><button type="button" class="g40-b" data-g40-solve>🤖 Show me the solution</button></div><p class="g40-status" data-g40-status aria-live="polite"></p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Tower of Hanoi: rules of the game</h2>
+  <p>Three pegs and a stack of discs on the right peg, largest at the bottom and smallest on top. The goal: move the whole tower to the left peg.</p><ul><li>Move only one disc at a time, the top one on a peg.</li><li>A large disc may never be placed on a smaller one.</li><li>Use the middle peg as a stopover.</li></ul><p>Click the peg you are taking from, then the peg you are putting it on.</p>
+<h2>Tower of Hanoi: the solution</h2>
+  <p>To move a tower of n discs, move the top n−1 to the spare peg, move the largest to the target, then move the n−1 on top of it. It is a classic example of recursion: a big problem solved by the same problem on a smaller scale.</p><p>A handy rule of thumb: on every odd move, move the smallest disc, always in the same direction. On an even move, make the only legal move that does not involve it.</p>
+<h2>How many moves it takes</h2>
+  <table class="g36-table"><tr><th scope="col">Discs</th><th scope="col">Minimum moves</th><th scope="col">Level</th></tr><tr><td>3</td><td>7</td><td>Getting started</td></tr><tr><td>4</td><td>15</td><td>Easy</td></tr><tr><td>5</td><td>31</td><td>Medium</td></tr><tr><td>6</td><td>63</td><td>Challenging</td></tr><tr><td>7</td><td>127</td><td>Hard</td></tr><tr><td>8</td><td>255</td><td>For the persistent</td></tr></table><p>The formula is 2 to the power of n, minus 1. Each extra disc roughly doubles the number of moves.</p>
+<h2>What the game develops</h2>
+  <ul><li>Planning several steps ahead.</li><li>Breaking a big problem into small parts.</li><li>Patience, and recovering from mistakes without giving up.</li><li>Understanding powers and patterns in math.</li></ul>
+<h2>More brain games</h2>
+  <p>If you enjoyed it, also try the<a class="gold" href="/kelim/chashiva/puzzle/en/">sliding puzzle</a> and <a class="gold" href="/kelim/chashiva/sudoku/en/">Sudoku</a>.</p><p><a class="gold" href="/kelim/chashiva/arba-beshura/en/">Connect Four</a> · <a class="gold" href="/kelim/chashiva/kakuro/en/">Kakuro</a> · <a class="gold" href="/kelim/chashiva/shaon-shachmat/en/">Chess clock</a> · <a class="gold" href="/kelim/chashiva/en/">All games</a></p>
+</section>
+<section class="k-sec"><h2>How to get better at the Tower of Hanoi puzzle</h2><p>Start with three discs and do not worry about speed. Before each move, ask where the biggest disc that still has to travel needs to go, and which smaller discs are blocking it. Those smaller discs must first be parked together on the third peg. Once three discs feel easy, try four and notice that you are repeating the three-disc solution twice, with one move of the large disc in between. This pattern continues for every size. Compare your number of moves with the minimum: if you used many more, you probably sent the smallest disc to the wrong peg at the start. With an odd number of discs it goes first to the target peg, and with an even number it goes first to the spare peg. Parents and teachers can ask a child to explain the plan aloud before clicking, which turns the game into a short lesson in logical thinking.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the minimum number of moves?</summary><p>Two to the power of the number of discs, minus one. 7 moves for three discs, 255 for eight.</p></details>
+  <details><summary>What age is the game suitable for?</summary><p>Three discs suit children from about age five. Five discs or more challenge adults too.</p></details>
+  <details><summary>Can I see the solution?</summary><p>Yes. Click "Show me the solution" and the tower moves step by step. That game is not recorded as a best.</p></details>
+  <details><summary>Is my best score saved?</summary><p>Yes, in your browser only, separately for each number of discs.</p></details>
+  <details><summary>Why can't a large disc go on a small one?</summary><p>It is the rule that turns the game into a puzzle. Without it you could move the discs in any order.</p></details>
+  <details><summary>Where does the name come from?</summary><p>The puzzle was published in the nineteenth century by the French mathematician Édouard Lucas, who called it the "Tower of Hanoi".</p></details>
+</section>
+<!--/seo-txt-->
