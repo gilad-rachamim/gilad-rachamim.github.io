@@ -137,7 +137,7 @@ function bakashaMail(p) {
   }
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + inner +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + LOGO_MAIL + '<span style="display:inline-block;vertical-align:middle">גילעד רחמים<br>מיזם הכלים · <a href="https://hakelim.com/kelim/" style="color:#666">hakelim.com/kelim</a></span></div></div>';
-  var msg = { to: to, subject: subject, htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים', replyTo: CFG.OWNER_EMAIL };
+  var msg = { to: to, subject: subject, htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים', replyTo: SENDER_FROM };
   var code = dress_(msg);
   MailApp.sendEmail(msg);
   countSent_(code);
@@ -296,7 +296,7 @@ function sendGuideEmail(name, email, token, consent) {
     'בברכת מזל טוב,<br>גילעד רחמים';
   var unsub = consent === 'כן' ? unsubLink(token) : '';
   var html = wrapHtml(inner, unsub);
-  deliver_({ to: email, subject: 'המדריך להולדת הבן מחכה לכם כאן', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'המדריך להולדת הבן מחכה לכם כאן', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
 }
 // מי שנרשם במחולל ההזמנות לברית: הבן כבר נולד, אז במקום מייל ההריון – מה שעוזר עד הברית ואחריה
 function sendHazmanaEmail(name, email) {
@@ -312,7 +312,7 @@ function sendHazmanaEmail(name, email) {
     'ואם עוד לא סגרתם מוהל, או שיש לכם שאלה – אני כאן ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד רחמים, הכנתי באתר הזמנה לברית. '), 'ווטסאפ') + ', או פשוט ענו למייל הזה.<br><br>' +
     'שתזכו לגדל אותו לתורה, לחופה ולמעשים טובים,<br>גילעד רחמים';
   var html = wrapHtml(inner, '');
-  deliver_({ to: email, subject: 'מזל טוב! ההזמנה לברית מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב! ההזמנה לברית מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
 }
 // מי שנרשם במחולל לזבד הבת: נולדה בת, אין ברית ואין מדריך – ברכה קצרה, חזרה להודעה, ואיפה מוצאים אותי
 function sendZevedEmail(name, email) {
@@ -323,7 +323,7 @@ function sendZevedEmail(name, email) {
     'שאלה? פשוט ענו למייל הזה, או ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד רחמים, הכנתי באתר הודעה לזבד הבת. '), 'ווטסאפ') + '.<br><br>' +
     'שתזכו לגדל אותה לתורה, לחופה ולמעשים טובים,<br>גילעד רחמים';
   var html = wrapHtml(inner, '');
-  deliver_({ to: email, subject: 'מזל טוב על הבת! ההודעה לזבד הבת מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב על הבת! ההודעה לזבד הבת מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
 }
 // מי שנרשם במחולל לפדיון הבן: הברית כבר מאחוריהם – ברכה, חזרה להודעה, הפרק על פדיון הבן
 function sendPidyonEmail(name, email) {
@@ -335,7 +335,7 @@ function sendPidyonEmail(name, email) {
     'שאלה? פשוט ענו למייל הזה, או ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד רחמים, הכנתי באתר הודעה לפדיון הבן. '), 'ווטסאפ') + '.<br><br>' +
     'שתזכו לגדל אותו לתורה, לחופה ולמעשים טובים,<br>גילעד רחמים';
   var html = wrapHtml(inner, '');
-  deliver_({ to: email, subject: 'מזל טוב! ההודעה לפדיון הבן מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב! ההודעה לפדיון הבן מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
 }
 // כתובת קבועה: בהרצה מהעורך getUrl() מחזיר /dev, שעובד רק לבעל הסקריפט
 var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
@@ -572,7 +572,7 @@ function dailyNurtureRun_(dryRun) {
     if (dryRun) { sent.push((i + 1) + ':' + ds.step[0] + (bridge ? ':bridge' : '')); continue; }
     if (!takeSeries_()) break;
     try {
-      deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: bridge ? SENDER_FROM : CFG.OWNER_EMAIL });
+      deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
       if (bridge && !/גשר/.test(String(r[C['הערות']] || ''))) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(String(r[C['הערות']] || ''), 'גשר ' + today_()));
       sent.push((i + 1) + ':' + ds.step[0]);
       sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[ds.step[0], ds.next ? ds.next[1] : '']]);
@@ -858,7 +858,7 @@ function sendYoutubeEmail(name, email) {
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br>hakelim.com/kelim</div></div>';
-  deliver_({ to: email, subject: 'יוטיוב בלי פרסומות: ההוראות בפנים', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'יוטיוב בלי פרסומות: ההוראות בפנים', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: SENDER_FROM });
 }
 // מנהלים שעברו למעקב: סטטוס "קנה" = סדרת הקונים (בלי הצעות)
 function isGift_(src) { return /^מתנה:/.test(String(src || '')); }
@@ -878,7 +878,7 @@ function wrapGift(inner, unsub, slug, pre) {
 function giftSend(email, subject, html, slug, replyTo) {
   // משפך קלוד נשלח מתיבת הכלים, בשם "גילעד רחמים – לומדים קלוד"
   var nm = slug === 'claude' ? 'גילעד רחמים – לומדים קלוד' : CFG.OWNER_NAME;
-  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: nm, replyTo: replyTo || CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: nm, replyTo: replyTo || SENDER_FROM });
 }
 
 // 12 הפרומפטים (מתנת Claude) – מועתקים מדף קבוצת Claude באתר
@@ -1236,7 +1236,7 @@ function kursLast_(dryRun) {
     try {
       var m = kursLastMail_(r[C['שם']]);
       var html = wrapGift(m[1], unsubLink(r[C['טוקן']]), 'claude');
-      var msg = { to: raw, subject: m[0], htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם חסד', replyTo: CFG.OWNER_EMAIL };
+      var msg = { to: raw, subject: m[0], htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם חסד', replyTo: SENDER_FROM };
       adLabel_(msg); salesFooter_(msg);
       var code = dress_(msg);
       var wait = API_LAST + API_GAP_MS - Date.now(); if (wait > 0) Utilities.sleep(wait);
@@ -1780,7 +1780,7 @@ function parashaShare_() {
 // ask: קופסת "ענו עם השם" (7.12.2026) והתשובה חוזרת ל-gilad@hakelim.com
 function parashaSend_(email, subject, inner, unsub, ask) {
   var html = wrapGift(inner + (ask ? REPLY_ASK : ''), unsub, PARASHA_SLUG);
-  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: ask ? SENDER_FROM : CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM });
 }
 // סיפור פרשה בהמשכים לילדים (14.12.2026): רק בערכה של שבת 19.12 (ויגש) – הסיפור על פרשת ויחי נפתח במוצ"ש שאחריה
 function sipurShavua_(kit) {
@@ -2420,7 +2420,7 @@ function mimePart_(type, content) {
 function buildMime_(m, from) {
   var b = 'kelim-' + Utilities.getUuid(), unsub = String(m.htmlBody).match(/href="(https:[^"]+\?u=[^"]+)"/);
   var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + (from || CFG.OWNER_EMAIL) + '>', 'To: ' + oneLine_(m.to),
-    'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
+    'Reply-To: ' + oneLine_(m.replyTo || SENDER_FROM), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
   if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click');
   if (m.inReplyTo) head.push('In-Reply-To: ' + m.inReplyTo, 'References: ' + (m.references || m.inReplyTo));
   head.push('Content-Type: multipart/alternative;\r\n boundary="' + b + '"');
@@ -3237,7 +3237,7 @@ function sipurAsk_(code) {
 }
 function sipurSend_(email, subject, inner, unsub) {
   var html = wrapGift(inner, unsub, SIPUR_SLUG);
-  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM });
 }
 function sendSipurGift_(name, email, token, consent) {
   var BR = '<br><br>', w = SIPUR_WEEKS[SIPUR_WEEKS.length - 1], yes = consent === 'כן';
