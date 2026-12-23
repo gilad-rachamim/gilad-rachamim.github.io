@@ -20,3 +20,6 @@
 .g48-cal .g48-today{background:#ffe9a8}
 .g48-cal .g48-shabat{background:#eef3ff}
 @media print{.g48-btns{display:none!important}}
+
+.g48-card h2{color:#14213d;font-size:1.15rem}
+.g48-card a:not(.g48-b){display:inline-block;min-height:24px}
