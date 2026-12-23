@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "siyum-masechet",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "siyum_masechet_en",
+ "title": "Siyum Masechet Tracker – Free Chavruta Board | Study Tools",
+ "description": "Siyum masechet tracker: mark each daf with your chavruta, see who learned what and how many dapim a day you need to finish. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/seo-tbl.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-siyum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I finish a tractate together with a chavruta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the tractate and type the learners’ names. Each person marks the pages they have learned, and the board shows how much each one learned and how many pages both learned together. Send your chavruta the updated link; they open it, mark and send it back.\"}}, {\"@type\": \"Question\", \"name\": \"How many pages a day do I need to finish a tractate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add a target date and the board works it out. For example, Sukkah has 55 pages (from page 2 to page 56): one page a day finishes in just under two months, and two pages a day in about a month.\"}}, {\"@type\": \"Question\", \"name\": \"How do the marks stay shared without signing up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The whole board sits inside the link, with no server and no names stored by us. When you open your chavruta’s link, their marks merge with yours. Each person marks only themselves, so nothing clashes.\"}}, {\"@type\": \"Question\", \"name\": \"Can I also learn Mishnah, Tanakh or another book this way?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can choose a tractate of Mishnah, a book of Tanakh, or type another book and the number of chapters or parts in it.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a daily study reminder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap “Add a calendar reminder” and you get a daily event until the finish date, with the next page to learn.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a siyum certificate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. When you finish, a link appears to print a siyum masechet certificate.\"}}, {\"@type\": \"Question\", \"name\": \"What if one of us moves ahead faster?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No problem. The board shows each person’s own progress, and separately how many pages both have learned. Whoever is ahead can keep going, and go back to the pages the chavruta has not reached yet.\"}}, {\"@type\": \"Question\", \"name\": \"Can more than two people learn together?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, up to eight learners on one board. Each person marks themselves, and the board shows how many pages everyone has learned.\"}}, {\"@type\": \"Question\", \"name\": \"What if I changed phones or cleared my browser?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The board stays in the last link you sent or received. Open it and your progress comes back. So it is worth keeping the latest WhatsApp message.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-en.js\"></script><script src=\"/assets/limudim-siyum-en.js\"></script>",
+ "og_title": "Siyum masechet tracker – a shared board",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Siyum masechet with a chavruta",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Siyum masechet tracker: a shared board for your chavruta</h1>
+  <p class="sub">Pick a tractate, mark daf by daf, and see how much each person has learned and how much is left until the siyum. Your chavruta (study partner) gets a link and marks on their side.</p>
+</header>
+
+<div class="tool">
+  <p class="status sm-note" id="sm-note" hidden aria-live="polite"></p>
+  <div id="sm-board" hidden>
+    <div class="panel" id="sm-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="sm-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to your chavruta</a>
+        <button class="btn btn-line" type="button" id="sm-ics">Add a calendar reminder</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="sm-copy">Copy updated link</button><button class="linkish" type="button" id="sm-again">New board</button></div>
+      <p class="status" id="sm-copy-st" aria-live="polite"></p>
+      <p class="note">After marking, send your chavruta the updated link. When they open it, your marks merge with theirs.</p>
+    </div>
+  </div>
+
+  <form class="panel no-print" id="sm-form" novalidate>
+    <div id="sm-new" style="display:grid;gap:.9rem">
+      <h2>New board</h2>
+      <div class="row2">
+        <div class="field"><label for="sm-type">What are you learning</label><select id="sm-type"><option value="g">Gemara (Bavli)</option><option value="m">Mishnah</option><option value="t">Tanakh</option><option value="o">Another book</option></select></div>
+        <div class="field" id="sm-book-w"><label for="sm-book">Which tractate / book</label><select id="sm-book"></select></div>
+      </div>
+      <div id="sm-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="sm-oname">Book name</label><input id="sm-oname" type="text" maxlength="40" placeholder="For example: Rambam, Hilchot Shabbat"></div>
+        <div class="row2">
+          <div class="field"><label for="sm-ocount">How many parts it has</label><input id="sm-ocount" type="number" min="1" max="2000" inputmode="numeric" placeholder="For example 30"></div>
+          <div class="field"><label for="sm-ounit">Of what</label><select id="sm-ounit"><option>Chapters</option><option>Dapim</option><option>Simanim</option><option>Pages</option></select></div>
+        </div>
+      </div>
+      <div class="field"><label for="sm-names">Learner names, one per line</label><textarea id="sm-names" rows="3" placeholder="Hadar Shmuel"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="sm-goal">Finish by <span class="opt">(optional)</span></label><input id="sm-goal" type="date"></div>
+        <div class="field"><label for="sm-title">Board name <span class="opt">(optional)</span></label><input id="sm-title" type="text" maxlength="50" placeholder="Siyum on Sukkah soon"></div>
+      </div>
+      <p class="status" id="sm-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Open a tracker board</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 No sign-up and no server. The board lives only in the link you send.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Siyum masechet with a chavruta: a shared tracker, daf after daf" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/en/">All study tools</a> · Gilad Rachamim’s tools project · free, unlimited, no sign-up, no ads</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Siyum masechet with a chavruta: daf after daf until the siyum</h2>
+  <p>Anyone who starts a tractate with a chavruta knows the story: at first you learn with enthusiasm, and after a week it is no longer clear who is where. Here is one board that shows exactly that. Pick a tractate, such as Sukkah, Berachot or Bava Metzia, type the learners’ names, and each person marks the pages they have learned. The board shows how many pages each one learned, how many both learned together, and how much is left until the siyum.</p>
+  <h3>How many dapim are in each tractate</h3>
+  <p>The board knows the number of pages in every tractate of the Babylonian Talmud, from page 2 to the last page, and in Tractate Tamid from page 26. The whole Talmud has about 2,700 pages, and the large tractates such as Bava Batra and Shabbat have more than 150 pages each. At one daf a day, six days a week, a small tractate is finished in two to three weeks, and a large one takes half a year or more.</p>
+  <div class="seo-tbl-wrap"><table class="seo-tbl"><thead><tr><th>Tractate</th><th>Pages to learn</th><th>Weeks at one daf a day (six days a week)</th></tr></thead><tbody><tr><td>Berachot</td><td>63</td><td>11</td></tr><tr><td>Shabbat</td><td>156</td><td>26</td></tr><tr><td>Sukkah</td><td>55</td><td>10</td></tr><tr><td>Rosh Hashanah</td><td>34</td><td>6</td></tr><tr><td>Megillah</td><td>31</td><td>6</td></tr><tr><td>Bava Metzia</td><td>118</td><td>20</td></tr><tr><td>Bava Batra</td><td>175</td><td>30</td></tr><tr><td>Makkot</td><td>23</td><td>4</td></tr><tr><td>Horayot</td><td>13</td><td>3</td></tr></tbody></table></div>
+  <h3>How to work out your daily pace</h3>
+  <p>Add a target date, for example before a holiday or for a memorial, and you will see how many pages a day you need to reach it. Without a target date, the board shows a forecast based on your pace so far: if you learned ten pages in two weeks, it tells you when you will finish if you keep it up. Miss a few days and you see at once how it changes the date, so you can catch up.</p>
+  <h3>How your chavruta marks without signing up</h3>
+  <p>There is no account and no server. The whole board is inside the link. After marking, tap “Send to your chavruta” and send the updated link on WhatsApp. When your chavruta opens it, your marks merge with theirs, and each person marks only themselves, so nothing clashes. The names stay between the learners.</p>
+  <h3>A daily reminder with the next daf</h3>
+  <p>Tap “Add a calendar reminder” and you get a daily event at 8 a.m. until the finish date, with the tractate name and the next page to learn. If you prefer another fixed time, change it in your calendar. Next to every page there is a link to open it on Sefaria, so on your phone you go straight from the board to learning.</p>
+  <h3>Mishnah, Tanakh and other books too</h3>
+  <p>The same board works for a tractate of Mishnah, a book of Tanakh, or any book once you type its name and number of chapters. When you finish there is a link to print a <a class="gold" href="/kodesh/teuda/">siyum certificate (Hebrew)</a>.</p>
+  <h3>Tips for chavruta learning that works</h3>
+  <p>Set a fixed time, even half an hour. Decide in advance what happens when one of you misses a day: catch up on Shabbat or just move on. Sum up each page you learn in a few words. And set a finish date and a small get-together to mark it, because a target date is what keeps learning going over time.</p>
+  <h3>What to do on the day of the siyum</h3>
+  <p>It is customary to hold a small seudat mitzvah (festive meal) with family and friends, share words of Torah and finish with the Hadran text and Kaddish. Siyum texts differ between communities, so ask your rabbi or choose the version your community uses. For a large group that divides the material among everyone, there is <a class="gold" href="/limudim/kvutza/">Shared group study (Hebrew)</a>, and for a daily pace by date there is <a class="gold" href="/limudim/yomi/">Daily study (Hebrew)</a>. To learn along with the whole world, see <a class="gold" href="/limudim/olami/en/">Daf Yomi</a>, and to dedicate your learning there is <a class="gold" href="/limudim/ilui/">Study in memory or merit (Hebrew)</a>. A group completion of Psalms is waiting at<a class="gold" href="/kodesh/tehillim/en/">Psalms siyum by link</a>.</p>
+  <h3>Study that anyone can do</h3>
+  <p>The board is deliberately simple: no scores, no rankings, no competitors. Just who learned what, and when you finish. It suits two friends, a father and son, a teacher and student, or a small group at the synagogue, on any phone.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <p><strong>Do you learn in a regular group every week?</strong> With<a href="/limudim/chaluka/">shared study division (Hebrew)</a> you open a board with one link, each person takes a part and marks “learned”, and the board refreshes every week.</p>
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I finish a tractate together with a chavruta?</summary><p>Choose the tractate and type the learners’ names. Each person marks the pages they have learned, and the board shows how much each one learned and how many pages both learned together. Send your chavruta the updated link; they open it, mark and send it back.</p></details>
+  <details><summary>How many pages a day do I need to finish a tractate?</summary><p>Add a target date and the board works it out. For example, Sukkah has 55 pages (from page 2 to page 56): one page a day finishes in just under two months, and two pages a day in about a month.</p></details>
+  <details><summary>How do the marks stay shared without signing up?</summary><p>The whole board sits inside the link, with no server and no names stored by us. When you open your chavruta’s link, their marks merge with yours. Each person marks only themselves, so nothing clashes.</p></details>
+  <details><summary>Can I also learn Mishnah, Tanakh or another book this way?</summary><p>Yes. You can choose a tractate of Mishnah, a book of Tanakh, or type another book and the number of chapters or parts in it.</p></details>
+  <details><summary>How do I get a daily study reminder?</summary><p>Tap “Add a calendar reminder” and you get a daily event until the finish date, with the next page to learn.</p></details>
+  <details><summary>Is there a siyum certificate?</summary><p>Yes. When you finish, a link appears to print a siyum masechet certificate.</p></details>
+  <details><summary>What if one of us moves ahead faster?</summary><p>No problem. The board shows each person’s own progress, and separately how many pages both have learned. Whoever is ahead can keep going, and go back to the pages the chavruta has not reached yet.</p></details>
+  <details><summary>Can more than two people learn together?</summary><p>Yes, up to eight learners on one board. Each person marks themselves, and the board shows how many pages everyone has learned.</p></details>
+  <details><summary>What if I changed phones or cleared my browser?</summary><p>The board stays in the last link you sent or received. Open it and your progress comes back. So it is worth keeping the latest WhatsApp message.</p></details>
+</section>
+<!--/seo-txt-->

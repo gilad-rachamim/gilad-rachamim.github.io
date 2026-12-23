@@ -1,0 +1,142 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "kranot",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kranot_en",
+ "title": "Compare Pension Funds in Israel – Fees & Returns | Money Tools",
+ "description": "Compare pension funds in Israel, keren hishtalmut and gemel: see returns and fees against similar tracks, from Gemel Net and Pensia Net. Not advice.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you compare a keren hishtalmut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the company and track, and see the return and management fees against all similar tracks, based on Gemel Net.\"}}, {\"@type\": \"Question\", \"name\": \"When is a keren hishtalmut liquid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually six years after opening the fund. Enter the opening year and see when it becomes liquid. For exact details, contact the company.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the data come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From the Ministry of Finance's Gemel Net and Pensia Net. It is updated once a month.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool recommend switching funds?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only shows data. Before deciding, speak to a licensed pension advisor.\"}}, {\"@type\": \"Question\", \"name\": \"What is a management fee on the balance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A percentage the company charges each year on all the money accumulated in the fund. Enter on the page how much is in the fund and the percentage from the annual report, and see what it comes to in shekels.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "og_title": "Keren hishtalmut, gemel and pension tracker",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Keren hishtalmut, gemel and pension tracker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Compare pension funds in Israel, keren hishtalmut and gemel</h1>
+  <p class="sub">Choose your fund and see how its track performed against all similar tracks in the market, and how much you are charged in management fees. Based on the Ministry of Finance's "Gemel Net" and "Pensia Net" data.</p>
+</header>
+
+<div class="tool" id="kranot">
+  <section class="box">
+    <h2>Which fund</h2>
+    <div class="seg" id="f-kind" role="group" aria-label="Fund type"></div>
+    <label class="field" style="margin-top:.7rem"><span>Company</span><select id="f-corp"></select></label>
+    <label class="field"><span>Track</span><select id="f-fund"></select></label>
+    <p class="note" id="f-src">Loading data…</p>
+  </section>
+
+  <div id="f-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="f-name"></div>
+      <div class="big" id="f-y1">-</div>
+      <div class="sub2" id="f-sub"></div>
+      <div class="stats">
+        <div><b id="f-y3">-</b><span>Annual average, 3 years</span></div>
+        <div><b id="f-y5">-</b><span>Annual average, 5 years</span></div>
+        <div><b id="f-fee">-</b><span>Management fee on balance</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="f-flag" hidden></section>
+
+    <section class="box">
+      <h2>Against similar tracks</h2>
+      <p class="note" id="f-grp"></p>
+      <div class="whatif"><table>
+        <thead><tr><th></th><th>Yours</th><th>Market median</th><th>Your position</th></tr></thead>
+        <tbody id="f-cmp"></tbody>
+      </table></div>
+      <details class="years"><summary>All similar tracks</summary><div class="whatif"><table>
+        <thead><tr><th>Track</th><th>5 years</th><th>12 months</th><th>Management fees</th></tr></thead>
+        <tbody id="f-all"></tbody>
+      </table></div></details>
+    </section>
+
+    <section class="box">
+      <h2>What your management fees cost you</h2>
+      <div class="grid2">
+        <label class="field"><span>Current balance in the fund</span><input id="f-bal" class="num-in" inputmode="decimal" placeholder="₪"></label>
+        <label class="field"><span>Your management fee <small class="note">From the report, %</small></span><input id="f-myfee" class="num-in" inputmode="decimal" placeholder="0.5"></label>
+      </div>
+      <p class="sub2" id="f-cost" style="margin-top:.6rem"></p>
+    </section>
+
+    <section class="box" id="f-liq-box">
+      <h2>When the fund is liquid</h2>
+      <label class="field"><span>Year the fund was opened</span><input id="f-open" class="num-in" inputmode="numeric" placeholder="2021"></label>
+      <p class="sub2" id="f-liq" style="margin-top:.6rem"></p>
+    </section>
+
+    <p class="cancel-box" id="f-old" hidden>⏰ <b>A year has passed</b> since you saved this fund. It's worth checking the numbers again, then saving again.</p>
+    <button class="big-btn" type="button" id="f-keep">Save the fund to my list</button>
+    <p class="saved" id="f-saved" role="status"></p>
+  </div>
+
+  <section class="box" id="f-mine-box" hidden>
+    <h2>My funds</h2>
+    <p class="cancel-box" id="f-mine-old" hidden></p>
+    <div class="log" id="f-mine"></div>
+  </section>
+
+  <section class="box">
+    <h2>What are the tracks?</h2>
+    <ul class="why">
+      <li><b>General</b>: a mix of stocks, bonds and loans. The most common.</li>
+      <li><b>Stocks</b>: most of the money is in stocks. Rises and falls more sharply, usually for the long term.</li>
+      <li><b>Bonds / shekel</b>: less volatility, and usually lower returns.</li>
+      <li><b>Index-tracking</b> (e.g. S&amp;P 500): tied to a specific index, with no manager picking stocks.</li>
+      <li><b>Halachic</b>: managed according to halachic guidance (interest, Shabbat).</li>
+      <li><b>Age-based</b>: a track that changes automatically with age. More stocks when young.</li>
+      <li><b>Comprehensive pension (makifa)</b>: the regular fund, with disability and survivors' insurance. <b>Supplementary (general) pension</b>: for money above the comprehensive fund's ceiling, without the insurance.</li>
+    </ul>
+  </section>
+
+  <section class="cancel-box">
+    <b>What to ask the company or your advisor</b>
+    <ul>
+      <li>What are my management fees on the balance and on deposits, and can they be lowered?</li>
+      <li>Which track am I in, and does it suit my age and when I'll need the money?</li>
+      <li>When is the fund liquid, and what is the tax if I withdraw?</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Past returns don't tell you what will happen. The data is updated once a month from Gemel Net and Pensia Net. Tracks for pension recipients are not included in the comparison.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>What you choose and type is saved only on your phone.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://gemelnet.cma.gov.il/" target="_blank" rel="noopener">Gemel Net</a><a class="linkish" href="https://pensyanet.cma.gov.il/" target="_blank" rel="noopener">Pensia Net</a><button class="linkish" type="button" data-wipe="kranot">Delete from the phone</button></div>
+</div>
+
+<p class="not-advice"><b>This shows data, not advice.</b> Pension advice is a licensed profession. The tool doesn't recommend switching funds or tracks. Before deciding, speak to a licensed pension advisor.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Compare pension funds in Israel, keren hishtalmut and gemel</h2>
+  <p>Most people don't know how much their fund earned compared with others, or how much they pay in management fees. Here you choose the company and track and see the return and management fees against all similar tracks in the market, based on the Ministry of Finance's Gemel Net and Pensia Net data.</p>
+  <h3>Your position in the market</h3>
+  <p>The 12-month return and the annual average over 3 and 5 years, against the market median. You see right away whether your track is at the top or the bottom.</p>
+  <h3>What the management fees cost you</h3>
+  <p>Enter how much is in the fund and the management fee from the annual report, and see what it comes to in shekels. You can also check when a keren hishtalmut (study fund) becomes liquid, and save your funds in a list, with a reminder to check again in a year.</p>
+  <p>Past returns don't tell you what will happen. The tool shows data and doesn't give advice or recommend switching funds or tracks. Before deciding, speak to a licensed pension advisor. More: <a class="gold" href="/kesef/ribit-dribit/en/">Compound interest calculator</a>.</p>
+  <h2>Comparing keren hishtalmut funds: what to check</h2>
+  <p>When comparing keren hishtalmut funds, look at two numbers: the return over time and the management fees. Compare a track with similar tracks, a stock track with stock tracks and a general track with general ones, because different tracks take different risks. That's why the tool shows your track only against similar ones, and where it stands relative to the market median.</p>
+  <h3>What is the difference between the tracks?</h3>
+  <p>The page has a short explanation of each type: general, stocks, bonds, index-tracking, halachic and age-based, as well as the difference between a comprehensive and a supplementary pension. There's also a list of questions worth asking the company or your advisor, such as what your management fees are and whether they can be lowered.</p>
+  <h3>Why it's free</h3>
+  <p>Gemel Net and Pensia Net data is open to the public but not easy to read. The tool presents it in plain language, with no sign-up, no ads and without anyone trying to sell you a fund.</p>
+  <h3>How to use the comparison, step by step</h3>
+  <p>Choose the fund type, company and track, as they are written on the annual report you get from the fund. The tool shows the average annual return over three and five years and the management fee on the balance, next to similar tracks in the market. You can save the fund to your list, so next time you see it right away. What you choose and type is saved only on your phone. The data comes from the Ministry of Finance's Gemel Net and Pensia Net, and the comparison is information only, not advice.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you compare a keren hishtalmut?</summary><p>Choose the company and track, and see the return and management fees against all similar tracks, based on Gemel Net.</p></details>
+  <details><summary>When is a keren hishtalmut liquid?</summary><p>Usually six years after opening the fund. Enter the opening year and see when it becomes liquid. For exact details, contact the company.</p></details>
+  <details><summary>Where does the data come from?</summary><p>From the Ministry of Finance's Gemel Net and Pensia Net. It is updated once a month.</p></details>
+  <details><summary>Does the tool recommend switching funds?</summary><p>No. It only shows data. Before deciding, speak to a licensed pension advisor.</p></details>
+  <details><summary>What is a management fee on the balance?</summary><p>A percentage the company charges each year on all the money accumulated in the fund. Enter on the page how much is in the fund and the percentage from the annual report, and see what it comes to in shekels.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Keren hishtalmut, gemel and pension tracker: returns and management fees against similar tracks, from Gemel Net and Pensia Net. A free tool}}

@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machol_bingo_kids_en",
+ "title": "Picture Bingo Cards for Kids – Free Printable | Gilad Rachamim's tools",
+ "description": "Picture bingo cards for kids: print 3×3 cards with pictures for preschool, plus word and number bingo for class. A different card for every child.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you play bingo with young children?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For young children choose a 3×3 board with a free square in the middle, and words with a small picture for each, so even a child who can't read yet finds the square. The adult draws and reads out, and the children mark. Whoever completes a line calls \\\"Bingo!\\\"\"}}, {\"@type\": \"Question\", \"name\": \"From what age can you play bingo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From about age 3–4, with a 3×3 board and pictures. From 6 you can use a 4×4 board and word bingo for reading practice, and from grades 2–3 also number bingo and the times tables.\"}}, {\"@type\": \"Question\", \"name\": \"Is there Hanukkah and holiday bingo for kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Tap a ready theme – Hanukkah, Purim, Passover, Sukkot, Tu BiShvat, Shavuot and Independence Day – and get words and pictures for the holiday. You can change and add words before printing.\"}}, {\"@type\": \"Question\", \"name\": \"How many cards do I need for a class or preschool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One card per child. The default is 30 different cards, and you can choose up to 200. Print 2, 4 or 6 cards per page to save paper.\"}}, {\"@type\": \"Question\", \"name\": \"Can you play kids' bingo without printing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Send a link in the parents' group, and each child gets their own card on a phone or tablet and marks by tapping. It also suits a birthday party or a family spread over several homes.\"}}, {\"@type\": \"Question\", \"name\": \"Is the kids' bingo free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, free, with no sign-up and no ads. You may print and hand it out in preschool, class, youth groups and at home as much as you like.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-en.js\" defer></script><script src=\"/assets/machol-core-en.js\" defer></script><script src=\"/assets/machol-bingo-en.js\" defer></script>",
+ "og_title": "Bingo for kids – cards with pictures, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Brain games",
+   "/kelim/chashiva/en/"
+  ],
+  [
+   "Bingo card generator",
+   "/kelim/chashiva/bingo/en/"
+  ],
+  [
+   "Bingo for kids",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Picture bingo cards for kids – printable</h1>
+  <p class="sub">Bingo for preschool, class and birthday parties: a 3×3 board with a picture next to each word, ready themes for every holiday, and a different card for each child. Print them, or let each child play on a phone. Free.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w" data-example="chayot" data-z="3" data-wkey="-kids">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 You're invited to bingo</span><b id="bg-from-t">Bingo</b>
+    <p class="note">This is your card. Tap a word when the caller reads it. A full line – down, across or diagonal – is bingo!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Clear marks</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Another card</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Make my own bingo</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> What will be on the cards?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Type of bingo">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Word bingo</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Number bingo</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">From number</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">To number</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Classic bingo: B-I-N-G-O columns, each with its own number range</label></div>
+      <p class="note">Classic: 1 to 75 on a 5×5 board. For young children: 1 to 20 on a 3×3 board. To practice the times tables: in word mode write "6×7" and so on.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> Cards</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Board size</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · for little ones</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · classic</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Number of cards</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Cards per page</label><select id="bg-per"><option value="1">1 – large</option><option value="2">2</option><option value="4">4</option><option value="6">6 – small</option></select></div>
+        <div class="field"><label for="bg-title">Title <span class="opt">(optional)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Grade 3 Hanukkah Bingo"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Free square in the middle</label><input id="bg-ft" type="text" maxlength="14" placeholder="Free ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Free square in the middle (on 3×3 and 5×5 boards)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Small picture next to the word (for young children)</label>
+        <label><input type="checkbox" id="bg-name"> Name line</label>
+        <label><input type="checkbox" id="bg-callp"> Caller sheet with all the items</label>
+        <label><input type="checkbox" id="bg-slips"> Cut-out slips for drawing</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Create the bingo cards</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> Your cards are ready</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="Previous card">›</button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="Next card">‹</button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Print</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 PDF file</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Each on their own phone</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Copy link</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Different cards</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Caller mode: draw and read aloud</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Draw</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 Again</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo">↩ Undo</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">New game</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Read aloud</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="Already drawn"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">Someone called "Bingo!"? Card number:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk">✓ Check the card</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> This is how it will look on the page</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 More generators: <a class="gold" href="/kelim/chashiva/tashbetz/en/">Crossword generator</a> · <a class="gold" href="/kelim/chashiva/tifzoret/en/">Word search generator</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/en/">Color by number</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free bingo generator: different cards for each child, with words, numbers or a theme. Printable or on a phone:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Kids' bingo game: simple, calm and educational</h2>
+  <p>Bingo is a game children understand in a minute: everyone gets a card, someone reads out, and everyone searches. Along the way they practice listening, recognizing words and numbers, and taking turns – without it feeling like a lesson. The generator makes a different card for each child, so no two children reach bingo at exactly the same moment and no one copies from a friend.</p>
+  <h3>Picture bingo for preschool and young children</h3>
+  <p>For children who can't read yet, choose a board of <b>3×3</b> with a free square in the middle. A small picture is printed next to each word – a lion, an apple, a dreidel – and the child finds the square by the picture. That gives 8 squares to fill, a short game of a few minutes that suits the attention span of ages 3–5. The page already has a ready "Animals" theme; tap another theme and the words change at once.</p>
+  <p>After the game you can keep coloring: <a class="gold" href="/kelim/hadpasa/dapei-tzvia/en/">printable coloring pages</a>.</p>
+  <h3>Bingo for grades 1 to 6</h3>
+  <p>From first grade, move on to a board of <b>4×4</b> and word bingo for reading practice: type the words from the lesson, or choose a ready theme. In higher grades you can do number bingo, times-table bingo (write "6×7" on the card and call out "42"), and English bingo for vocabulary. Teachers also get a caller sheet with all the items, and cut-out slips for drawing from a hat.</p>
+  <h3>Bingo for Hanukkah and all the holidays</h3>
+  <p>There are ready themes for Hanukkah, Purim, Passover, Rosh Hashanah, Sukkot, Tu BiShvat, Shavuot and Independence Day – each with matching words and pictures. Hanukkah bingo with dreidels and sufganiyot (doughnuts) is a great activity for a Hanukkah party in preschool or a family get-together around the candles.</p>
+  <h3>At a birthday party and without a printer</h3>
+  <p>For a birthday choose the "Birthday and party" theme, and you can add the names of the invited children. No printer? Send a link in the parents' group, and each child gets a card on the phone. Want more options, such as 1–75 number bingo for adults? Everything is in<a class="gold" href="/kelim/chashiva/bingo/en/">the bingo generator</a> full version. For more children's activities there's <a class="gold" href="/kelim/chashiva/sudoku/yeladim/en/">sudoku for kids</a> with pictures, <a class="gold" href="/kelim/chashiva/tifzoret/en/">printable word search</a> and<a class="gold" href="/kelim/chashiva/galgal/en/">wheel of fortune</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you play bingo with young children?</summary><p>For young children choose a 3×3 board with a free square in the middle, and words with a small picture for each, so even a child who can't read yet finds the square. The adult draws and reads out, and the children mark. Whoever completes a line calls "Bingo!"</p></details>
+  <details><summary>From what age can you play bingo?</summary><p>From about age 3–4, with a 3×3 board and pictures. From 6 you can use a 4×4 board and word bingo for reading practice, and from grades 2–3 also number bingo and the times tables.</p></details>
+  <details><summary>Is there Hanukkah and holiday bingo for kids?</summary><p>Yes. Tap a ready theme – Hanukkah, Purim, Passover, Sukkot, Tu BiShvat, Shavuot and Independence Day – and get words and pictures for the holiday. You can change and add words before printing.</p></details>
+  <details><summary>How many cards do I need for a class or preschool?</summary><p>One card per child. The default is 30 different cards, and you can choose up to 200. Print 2, 4 or 6 cards per page to save paper.</p></details>
+  <details><summary>Can you play kids' bingo without printing?</summary><p>Yes. Send a link in the parents' group, and each child gets their own card on a phone or tablet and marks by tapping. It also suits a birthday party or a family spread over several homes.</p></details>
+  <details><summary>Is the kids' bingo free?</summary><p>Yes, free, with no sign-up and no ads. You may print and hand it out in preschool, class, youth groups and at home as much as you like.</p></details>
+</section>
+<!--/seo-txt-->

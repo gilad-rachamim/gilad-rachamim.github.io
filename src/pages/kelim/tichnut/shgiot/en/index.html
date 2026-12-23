@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_shgiot_en",
+ "title": "Python and CUDA Error Explainer – Paste and Fix | Gilad Rachamim’s tools",
+ "description": "Python and CUDA error explainer: paste a Python, PyTorch or CUDA error and get it in plain English: what happened, which line of your code and what to check.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;min-height:9rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.5;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);resize:vertical;white-space:pre}.tn-lab{display:block;margin:.2rem 0 .35rem;color:var(--cream);font-weight:600}.sh-ex{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}.sh-ex button{border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);padding:.3rem .8rem;font:inherit;font-size:.88rem;cursor:pointer}.sh-ex button:hover{border-color:var(--gold);color:var(--cream)}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}.sh-where{margin-top:1rem;color:var(--parchment)}.sh-where b{color:var(--gold)}.sh-last{margin-top:.4rem;padding:.5rem .7rem;border-right:3px solid #f0a39b;background:rgba(240,163,155,.08);color:#f0c2bb;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;text-align:left;word-break:break-word;border-radius:6px}.sh-card{margin-top:.9rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;background:rgba(216,179,95,.06)}.sh-card h3{color:var(--cream);font-size:1.25rem;margin-bottom:.4rem}.sh-card h4{color:var(--gold);margin:.8rem 0 .3rem;font-size:1rem}.sh-card p,.sh-card li{color:var(--parchment);line-height:1.65}.sh-card ol{padding-right:1.3rem;display:grid;gap:.25rem}.sh-card pre{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.6rem .7rem;border-radius:10px;background:rgba(0,0,0,.3);color:var(--parchment);overflow-x:auto;margin-bottom:.6rem;unicode-bidi:plaintext}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do I do about CUDA out of memory?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Reduce the batch, load the model at lower precision (8 or 4 bit), check in nvidia-smi whether another process is holding memory, and for inference only, wrap with torch.no_grad().\"}}, {\"@type\": \"Question\", \"name\": \"Is my code sent to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything runs in your browser from a fixed dictionary. Nothing is sent.\"}}, {\"@type\": \"Question\", \"name\": \"What if the tool does not recognize the error?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It says it could not identify it and does not invent an explanation. You can search the last line of the error online.\"}}, {\"@type\": \"Question\", \"name\": \"How does it find the problem line?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It reads the traceback and looks for the last line that is in your code, not in a library.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Why does it say No module named when I installed the package?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Almost always the installation went into a different Python, for example another virtual environment. Install with python -m pip install and the package name, so it goes into the Python that runs your code.\"}}, {\"@type\": \"Question\", \"name\": \"What is device-side assert triggered?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An error that happened inside the GPU. In most cases it is an out-of-range label in the loss function. Run again with CUDA_LAUNCH_BLOCKING=1 to see the exact line.\"}}, {\"@type\": \"Question\", \"name\": \"Why does empty_cache not free memory?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because torch.cuda.empty_cache() releases only memory that no tensor holds any more. Tensors still referenced by variables keep taking space, so delete them with del or reduce the batch.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-shgiot-en.js\" defer></script>",
+ "og_title": "Code crashed? Paste the error and get an explanation",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Tools for programmers",
+   "/kelim/tichnut/en/"
+  ],
+  [
+   "Error explainer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Python and CUDA error explainer</h1>
+  <p class="sub">Did your code crash and leave a wall of red text? Paste it here and get it in plain English: what happened, where in your code, and what to check.</p>
+</header>
+<div class="tool">
+  <label class="tn-lab" for="sh-in">The error message (Python, PyTorch or CUDA)</label>
+  <textarea id="sh-in" class="tn-code" spellcheck="false" autocomplete="off"></textarea>
+  <div class="sh-ex" id="sh-ex"><span class="note">Examples:</span>
+    <button type="button" data-ex="oom">CUDA out of memory</button>
+    <button type="button" data-ex="dev">cuda vs cpu</button>
+    <button type="button" data-ex="none">NoneType</button>
+    <button type="button" data-ex="mod">No module named</button>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-go">Explain</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-clear">Clear</button>
+  </div>
+  <div id="sh-out" aria-live="polite"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="sh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the explanation</a>
+  </div>
+  <p class="disclaimer">The tool knows <span id="sh-n">0</span> common errors and runs from a fixed dictionary in your browser: your code and the error are not sent anywhere, and not to any AI. When it does not recognize an error, it says so and does not make things up.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Code crashed? Paste a Python or CUDA error and get a plain English explanation. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What does the error mean? Python, PyTorch and CUDA explained</h2>
+  <p>The code crashed and there is a wall of red text. Paste the error message and get it in plain English: what happened, which file and line in your code, what to check, and a fix example.</p>
+  <h3>Common errors</h3>
+  <p>CUDA out of memory, cuda vs cpu errors, NoneType, No module named, index out of range inside the GPU and more. Some explanations link to a tool that helps, for example <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> when memory runs out.</p>
+  <p>The tool works from a fixed dictionary in your browser. Your code and the error are not sent anywhere, and not to any AI. When it does not recognize an error, it says so and does not invent one. More: <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>.</p>
+  <h3>How to use it</h3>
+  <p>Copy the whole error message, including the lines above it (the traceback), and paste it. Tap “Explain”. You can also tap one of the common errors under the box to see an example.</p>
+  <h3>How to read a traceback</h3>
+  <p>A Python error is read from the bottom up: the last line says what happened, and the lines above show the path through the code. The important file is usually the last one in the list that is yours, not a library’s. The tool marks that line for you.</p>
+  <h3>Errors the tool recognizes</h3>
+  <p>CUDA out of memory, tensors on both cuda and cpu in one operation, NoneType, No module named, index out of range and more. When the tool does not recognize an error, it says so honestly instead of inventing an explanation. Your code is not sent anywhere, including to any AI.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There's no subscription, no premium version and no ads here. The tool is built as a chesed (kindness) project for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time, or to <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+  <h3>What to paste</h3>
+  <p>The whole traceback, from the first line to the last.</p>
+<h3>Six errors every Python programmer meets, and what they mean</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><code>ModuleNotFoundError: No module named 'torch'</code> – The package is not installed in the environment running your code. Usually you installed it into a different Python. Install with <code>python -m pip install torch</code>, so the installation goes into exactly the Python that runs.</li>
+    <li><code>AttributeError: 'NoneType' object has no attribute ...</code> – A variable you expected to hold a value contains <code>None</code>. A classic trap: <code>a = a.sort()</code>. The function sorts in place and returns <code>None</code>, and then <code>a</code> is lost.</li>
+    <li><code>IndexError: list index out of range</code> – You asked for an item that does not exist. In a list of 5 items the last index is 4, not 5.</li>
+    <li><code>TypeError: can only concatenate str (not "int") to str</code> – You are joining text and a number. Wrap the number in<code>str()</code>, or use an f-string.</li>
+    <li><code>RuntimeError: Expected all tensors to be on the same device</code> – Some data is on the GPU and some on the CPU. Move everything to the same place with <code>.to(device)</code>, both the model and the input.</li>
+    <li><code>CUDA error: device-side assert triggered</code> – Something inside the GPU failed, usually an out-of-range label, for example class 10 in a model with 10 categories (0 to 9).</li>
+  </ul>
+  <h3>A trick for CUDA errors: run again with CUDA_LAUNCH_BLOCKING</h3>
+  <p>The GPU works in parallel with the CPU, so a CUDA error sometimes appears on a later line than the one that caused it. Run again with <code>CUDA_LAUNCH_BLOCKING=1 python train.py</code>, so each operation waits for the previous one to finish and the traceback points at the real line. It is slow, so use it only for diagnosis.</p>
+  <h3>Error-handling mistakes</h3>
+  <p>Do not wrap everything in<code>try</code> and<code>except: pass</code>. The error disappears, but the bug stays and shows up later somewhere else. Also <code>torch.cuda.empty_cache()</code> does not fix running out of memory: it frees only memory that no tensor is using. To really free memory, delete large variables with <code>del</code>, or reduce the batch.</p>
+  <p>The explainer is free, with no sign-up and no ads. To watch code run line by line and see where a value becomes <code>None</code>, there is <a class="gold" href="/kelim/tichnut/tzaad/en/">the step-by-step runner</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do I do about CUDA out of memory?</summary><p>Reduce the batch, load the model at lower precision (8 or 4 bit), check in nvidia-smi whether another process is holding memory, and for inference only, wrap with torch.no_grad().</p></details>
+  <details><summary>Is my code sent to a server?</summary><p>No. Everything runs in your browser from a fixed dictionary. Nothing is sent.</p></details>
+  <details><summary>What if the tool does not recognize the error?</summary><p>It says it could not identify it and does not invent an explanation. You can search the last line of the error online.</p></details>
+  <details><summary>How does it find the problem line?</summary><p>It reads the traceback and looks for the last line that is in your code, not in a library.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Why does it say No module named when I installed the package?</summary><p>Almost always the installation went into a different Python, for example another virtual environment. Install with python -m pip install and the package name, so it goes into the Python that runs your code.</p></details>
+  <details><summary>What is device-side assert triggered?</summary><p>An error that happened inside the GPU. In most cases it is an out-of-range label in the loss function. Run again with CUDA_LAUNCH_BLOCKING=1 to see the exact line.</p></details>
+  <details><summary>Why does empty_cache not free memory?</summary><p>Because torch.cuda.empty_cache() releases only memory that no tensor holds any more. Tensors still referenced by variables keep taking space, so delete them with del or reduce the batch.</p></details>
+</section>
+<!--/seo-txt-->
