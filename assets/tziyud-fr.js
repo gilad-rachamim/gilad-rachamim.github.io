@@ -6,29 +6,29 @@
   if (!box) return;
   var LG = (document.documentElement.lang || 'he').slice(0, 2);
   var TX = {
-    he: { mine: 'הפריטים שלי', of: ' מתוך ', del: 'למחוק', miss: 'מה עוד חסר לי (', reset: 'לנקות את כל הסימונים? הפריטים שהוספתם יישארו.' },
+    he: { mine: 'Mes articles', of: ' sur ', del: 'Supprimer', miss: 'Ce qui me manque encore (', reset: 'Décocher toutes les cases ? Les articles que vous avez ajoutés resteront.' },
     en: { mine: 'My own items', of: ' of ', del: 'Delete', miss: 'Still missing (', reset: 'Clear all the ticks? The items you added will stay.' },
     fr: { mine: 'Mes points', of: ' sur ', del: 'Supprimer', miss: 'Ce qui me reste (', reset: 'Effacer toutes les coches ? Les points que vous avez ajoutés resteront.' },
     ru: { mine: 'Мои пункты', of: ' из ', del: 'Удалить', miss: 'Что ещё осталось (', reset: 'Снять все отметки? Добавленные вами пункты останутся.' }
   };
   var T = TX[LG] || TX.he;
   // דף אחר יכול לתת רשימה משלו: <script type="application/json" id="tz-data">, ו-data-key / data-title / data-tool על #tz-list
-  var KEY = box.getAttribute('data-key') || 'kodesh-tziyud', TITLE = box.getAttribute('data-title') || 'רשימת ציוד דת לשטח', TOOL = box.getAttribute('data-tool') || 'tziyud';
-  var UNIT = box.getAttribute('data-unit') || 'ארוזים', DONE = box.getAttribute('data-done') || 'הכול ארוז ✓ צאתכם לשלום';
+  var KEY = box.getAttribute('data-key') || 'kodesh-tziyud', TITLE = box.getAttribute('data-title') || 'Liste d’équipement religieux pour le terrain', TOOL = box.getAttribute('data-tool') || 'tziyud';
+  var UNIT = box.getAttribute('data-unit') || 'emballés', DONE = box.getAttribute('data-done') || 'Tout est emballé ✓ Bon départ et revenez en paix';
   var GROUPS = [
-    ['תפילה', [
-      ['tfilin', 'תפילין', 'בשקית אטומה למים'], ['tzitzit', 'ציצית (טלית קטן) + זוג להחלפה'], ['talit', 'טלית'],
-      ['kipa', 'כיפה + כיפה רזרבית', 'גם כובע מצחייה שמכסה את הראש'], ['sidur', 'סידור כיס'], ['tehilim', 'תהילים כיס'],
-      ['tfiladerech', 'דף תפילת הדרך', 'אפשר להדפיס בכלי "דף לחייל"']]],
-    ['שבת בשטח', [
-      ['nerot', 'נרות שבת + גפרורים', 'נרות בכוסית, עמידים לרוח'], ['yayin', 'מיץ ענבים או יין לקידוש'], ['kos', 'כוס לקידוש'],
-      ['lechem', 'שתי חלות או לחמניות (לחם משנה)'], ['havdala', 'נר הבדלה ובשמים'], ['shaon', 'שעון יד רגיל', 'שלא צריך טלפון כדי לדעת את השעה בשבת'],
-      ['ochel', 'אוכל מוכן לשבת', 'לא צריך בישול בשבת'], ['panas', 'פנס שדולק מערב שבת או מקלון זוהר']]],
-    ['כשרות', [
-      ['manot', 'מנות קרב / אוכל בהכשר מוכר'], ['kelim', 'כלים חד-פעמיים', 'צלחות, כוסות וסכו״ם'], ['netila', 'כוס לנטילת ידיים'],
-      ['bracha', 'ברכון / ברכת המזון בכיס']]],
-    ['לימוד וחיזוק', [
-      ['sefer', 'ספר קטן ללימוד', 'משנה, חומש או ספר הלכה'], ['alon', 'עלוני שבת לחלוקה'], ['tzedaka', 'מטבעות לצדקה']]]
+    ['Prière', [
+      ['tfilin', 'Téfilines', 'Dans un sac étanche'], ['tzitzit', 'Tsitsit (talit katan) + un de rechange'], ['talit', 'Talit'],
+      ['kipa', 'Kippa + kippa de rechange', 'Ainsi qu’une casquette qui couvre la tête'], ['sidur', 'Siddour de poche'], ['tehilim', 'Tehilim de poche'],
+      ['tfiladerech', 'Feuille de la prière du voyage', 'Imprimable avec l’outil « Fiche du soldat »']]],
+    ['Chabbat sur le terrain', [
+      ['nerot', 'Bougies de Chabbat + allumettes', 'Veilleuses en verre, résistantes au vent'], ['yayin', 'Jus de raisin ou vin pour le Kiddouch'], ['kos', 'Verre de Kiddouch'],
+      ['lechem', 'Deux ’halot ou petits pains (lé’hem michné)'], ['havdala', 'Bougie de Havdala et aromates'], ['shaon', 'Montre-bracelet classique', 'Pour connaître l’heure à Chabbat sans téléphone'],
+      ['ochel', 'Nourriture prête pour Chabbat', 'Aucune cuisson nécessaire pendant Chabbat'], ['panas', 'Lampe allumée dès la veille de Chabbat ou bâton lumineux']]],
+    ['Cacherout', [
+      ['manot', 'Rations de combat / nourriture avec une cacherout reconnue'], ['kelim', 'Vaisselle jetable', 'Assiettes, verres et couverts'], ['netila', 'Verre pour les ablutions des mains'],
+      ['bracha', 'Livret de Birkat Hamazone de poche']]],
+    ['Étude et renforcement', [
+      ['sefer', 'Petit livre d’étude', 'Michna, ’Houmach ou livre de halakha'], ['alon', 'Feuillets de Chabbat à distribuer'], ['tzedaka', 'Pièces pour la tsedaka']]]
   ];
   var custom = document.getElementById('tz-data');
   if (custom) try { GROUPS = JSON.parse(custom.textContent); } catch (e) {}
@@ -61,7 +61,7 @@
     var miss = all().map(function (g) { var m = g[1].filter(function (i) { return !st.on[i.id]; }); return m.length ? '*' + g[0] + '*\n' + m.map(function (i) { return '▫️ ' + i.name; }).join('\n') : ''; }).filter(Boolean).join('\n\n');
     var full = all().map(function (g) { return '*' + g[0] + '*\n' + g[1].map(function (i) { return '▫️ ' + i.name; }).join('\n'); }).join('\n\n');
     $('tz-wa-miss').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent((miss ? T.miss + TITLE + '):\n\n' + miss : DONE) + link);
-    $('tz-wa-all').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(TITLE + ':\n\n' + full + '\n\n' + (box.getAttribute('data-mark') || 'לסמן בטלפון מה ארוז:') + link);
+    $('tz-wa-all').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(TITLE + ':\n\n' + full + '\n\n' + (box.getAttribute('data-mark') || 'Cochez sur le téléphone ce qui est emballé :') + link);
   }
   box.addEventListener('change', function (e) {
     var id = e.target.getAttribute('data-id'); if (!id) return;

@@ -55,7 +55,7 @@
     for (var n = 1; n <= 8; n++) {
       var d = add(f, n - 1), z = new H.Zmanim(gl, d, false);
       var o = { n: n, d: d, sunset: z.sunset(), tzeit: up(z.tzeit(7.083)), kind: 'chol',
-        heb: new H.HDate(add(d, 1)).renderGematriya(true).replace(/ תש.*$|\s*\d+$/, '') };
+        heb: (function (h) { return h.getDate() + ' ' + h.getMonthName(); })(new H.HDate(add(d, 1))) };
       if (d.getDay() === 5) { o.kind = 'erev'; o.candle = down(new Date(z.sunset().getTime() - mins * 60000)); o.mins = mins; }
       if (d.getDay() === 6) { o.kind = 'motzash'; o.havdala = up(z.tzeit(8.5)); }
       out.push(o);
