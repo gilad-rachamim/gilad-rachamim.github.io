@@ -169,7 +169,7 @@ w = ('<div class="g54-fields"><label class="g54-f"><span>איזה מאכל?</spa
      '<p class="g54-note" data-g54-none hidden>אין ברשימה פסק של הרב על המאכל הזה. שאלו רב.</p>'
      '<div class="g54-scroll g54-card"><table><thead><tr><th>מאכל</th><th>ברכה ראשונה</th><th>תשובה מתאריך</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
 secs = [('התשובות מאחורי הטבלה', ''.join(qa(i) for i in sorted(set(i for _, _, i in FOODS)))),
-        ('דפים לפי מאכל', more('')), ('הערה', p(RAV))]
+        ('דפים לפי מאכל', more('')), ('אחרי האכילה', p(a('/kodesh/brachot/bracha-acharona/', 'ברכה אחרונה לפי מאכל'))), ('הערה', p(RAV))]
 page(H, 'brachot_ma_mevarchim', 'מה מברכים על כל מאכל? פסקי הרב, בחינם ומיד',
      'מה מברכים על שניצל, במבה, פסטה ועוד: פסקי הרב שאול עזריאל. כתבו שם של מאכל וקבלו מיד את הברכה שהרב פסק.',
      'מה מברכים על… לפי פסקי הרב', 'כותבים מאכל ומקבלים את הברכה שהרב פסק.',
