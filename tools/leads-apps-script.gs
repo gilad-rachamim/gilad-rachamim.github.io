@@ -80,7 +80,7 @@ function doPost(e) {
     sh.appendRow(row.map(sheetSafe));
     sh.getRange(sh.getLastRow(), C['טלפון'] + 1).setNumberFormat('@').setValue(phone); // לשמור את ה-0 המוביל
 
-    if (isParasha_(clean(p['מקור']))) {}                       // ערכת הפרשה: בלי סדרת ימים, יוצאת בימי חמישי (parashaWeekly_)
+    if (isParasha_(clean(p['מקור'])) || isSipur_(clean(p['מקור']))) {}                       // ערכת הפרשה: בלי סדרת ימים, יוצאת בימי חמישי (parashaWeekly_)
     else if (consent === 'כן' && gift) { sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(addDays(new Date(), 2)); }
     else if (consent === 'כן') { var nx = dueStep(row, new Date()).next; sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(nx ? nx[1] : ''); }
     // מייל לנרשם: יוצא מיד. כשמכסת MailApp כמעט נגמרה – דרך Gmail API (30.11.2026).
@@ -535,6 +535,7 @@ function dailyNurtureRun_(dryRun) {
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
   try { first_ = parashaWeekly_(dryRun); } catch (eP) { log('parashaWeekly: ' + eP); }
   try { first_ = first_.concat(parashaFeedback_(dryRun)); } catch (eF) { log('parashaFeedback: ' + eF); }
+  try { first_ = first_.concat(sipurDaily_(dryRun)); } catch (eS2) { log('sipurDaily: ' + eS2); }
   if (!dryRun) {
     try { first_ = first_.concat(catchUp_()); } catch (eU) { log('catchUp: ' + eU); }
     try { first_ = first_.concat(kursOnce_(false)); } catch (eK) { log('kursOnce: ' + eK); }
@@ -607,7 +608,7 @@ function waFirst_(name) {
 }
 // פנייה ראשונה לליד ממתנה (30.11.2026): בלי קישור, רק שואלים אם המייל הגיע
 var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
-  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים', 'parasha': 'ערכת שולחן השבת', 'sheelot': '30 השאלות לפגישה ראשונה' };
+  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים', 'parasha': 'ערכת שולחן השבת', 'sheelot': '30 השאלות לפגישה ראשונה', 'sipur': 'חוברת הסיפורים לילדים' };
 // בלי מייל (5.12.2026) – לא נשלח מייל, אז שולחים ישר את הקישור למתנה במקום לשאול אם המייל הגיע
 function waGiftFirst_(name, slug, email) {
   var hi = 'שלום' + waFirst_(name) + 'כאן גילעד רחמים מהכלים של גילעד רחמים 🙂\n';
@@ -619,7 +620,7 @@ function waGiftFirst_(name, slug, email) {
     'אם לא, אפשר להשיב כאן ואשלח קישור ישיר.';
 }
 // ההודעה המוכנה במייל ההתראה (נוסח של גילעד, 19.12.2026) – כמו ב-lead_new.py בסקיל matana-gift
-var GIFT_WA_LINK = { 'claude': ['את המדריך הקצר ל-Claude', '/go/d/claude/?v=2'], 'kelim': ['את 10 הכלים הכי שימושיים', '/matana/kelim/asara/'] };
+var GIFT_WA_LINK = { 'sipur': ['את חוברת הסיפורים לילדים', '/assets/sipur/shemot-5787.pdf'], 'claude': ['את המדריך הקצר ל-Claude', '/go/d/claude/?v=2'], 'kelim': ['את 10 הכלים הכי שימושיים', '/matana/kelim/asara/'] };
 function waGiftReady_(name, slug, when) {
   var first = String(name || '').trim();
   first = !first || first === 'ללא שם' ? '' : heName_(first.split(/\s+/)[0]);
@@ -637,7 +638,7 @@ function waGiftReady_(name, slug, when) {
 // הקישור למתנה; ל-30 השאלות בפנייה הראשונה – הקישור הקצר שמוביל גם להצטרפות ל"קשר לחיים"
 function giftUrl_(slug, medium) {
   if (slug === 'sheelot' && medium === 'pniya1') return CFG.SITE + '/go/kesher';
-  var path = slug === 'parasha' ? '/matana/parasha/' : slug === 'sheelot' ? '/kelim/matanot/30-sheelot/' : slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
+  var path = slug === 'parasha' ? '/matana/parasha/' : slug === 'sipur' ? '/matana/sipur/' : slug === 'sheelot' ? '/kelim/matanot/30-sheelot/' : slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
     MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
   return CFG.SITE + path + '?utm_source=whatsapp&utm_medium=' + medium;
 }
@@ -716,7 +717,7 @@ function contactKeys_() {
   return keys;
 }
 // התיאור שאחרי השם באנשי הקשר: מי הליד ומאיפה הגיע
-var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה' };
+var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה', 'sipur': 'סיפור לילדים' };
 function leadTag_(src) {
   var s = String(src || '').trim();
   if (isGift_(s)) return ' ליד מתנה ' + (CONTACT_TAGS[giftSlug_(s)] || giftSlug_(s));
@@ -899,6 +900,7 @@ var GIFT_HEAD = {
 };
 function sendGiftEmail(name, email, token, consent, slug) {
   if (slug === PARASHA_SLUG) { sendParashaGift_(name, email, token, consent); return; }
+  if (slug === SIPUR_SLUG) { sendSipurGift_(name, email, token, consent); return; }
   if (slug === SHEELOT_SLUG) { sendSheelotGift_(name, email, token, consent); return; }
   var m = MATANA[slug], h = GIFT_HEAD[slug];
   if (!m || !h) { log('מתנה: דף לא מוכר ' + slug); return; }
@@ -2100,7 +2102,7 @@ function notifyOwner(row, dup, saved) {
 // כפתור ווטסאפ עם פנייה ראשונה לכל ליד, וקובץ אנשי קשר (vcf) לייבוא בלחיצה. לא כותב לגיליון.
 function resendGiftLeads() {
   var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
-  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה' };
+  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה', 'sipur': 'סיפור לילדים' };
   var seen = {}, cards = [], vcf = [], NL = String.fromCharCode(13, 10);
   for (var i = data.length - 1; i > 0; i--) {
     var r = data[i], source = String(r[C['מקור']]), digits = String(r[C['טלפון']]).replace(/[^0-9]/g, '');
@@ -3215,3 +3217,67 @@ function mailStats_() {
   Object.keys(all).forEach(function (k) { if (k.indexOf('ms:') === 0) out[k.slice(3)] = Number(all[k]); });
   return out;
 }
+
+// ---------- סיפור פרשה לילדים לפני השינה: /matana/sipur/ (23.12.2026, ניסוי של שבוע) ----------
+// חוברת מתנה מיד עם ההרשמה, ומייל אחד לכל ערב: ראשון–חמישי בריצת 20:00, שישי בריצת 08:00. בשבת לא שולחים.
+// שבוע חדש: מוסיפים שורה ל-SIPUR_WEEKS (start = יום ראשון) ופורסים. dedication ממולא כשמתקבלת הקדשה.
+var SIPUR_SLUG = 'sipur';
+var SIPUR_WEEKS = [
+  { start: '2026-12-27', name: 'שמות', pdf: 'https://hakelim.com/assets/sipur/shemot-5787.pdf', dedication: '',
+    titles: ['החידה של פועה', 'התיבה הקטנה', 'אחות בין הקנים', 'הביתה, ובחזרה', 'הגדי והסנה', 'שמחה בלב'] }
+];
+function isSipur_(src) { return isGift_(src) && giftSlug_(src) === SIPUR_SLUG; }
+function sipurLink_(path, code, label) { return gBtn(pUrl(CFG.SITE + path, SIPUR_SLUG, code), label); }
+function sipurDedication_(w) {
+  return w && w.dedication ? '<div style="background:#fff3a6;border-radius:8px;padding:10px 12px;font-weight:bold">🕯️ הסיפורים השבוע מוקדשים ' + esc(w.dedication) + '</div><br>' : '';
+}
+function sipurAsk_(code) {
+  return '<div style="border:1px solid #c9a227;background:#fffaf0;border-radius:8px;padding:10px 12px">🕯️ <b>להקדיש את הסיפורים של השבוע</b> לעילוי נשמת, לרפואה או להצלחה? השם יופיע במייל של כל המשפחות, בסיפור ובעלון השבת. בכל סכום, ורק אם מתאים לכם. מיזם חסד, בלי כוונת רווח.<br>' +
+    gBtn(pUrl(CFG.SITE + '/matana/parasha/toda/', SIPUR_SLUG, code) + '#hk-h', 'להקדשת השבוע') + '</div>';
+}
+function sipurSend_(email, subject, inner, unsub) {
+  var html = wrapGift(inner, unsub, SIPUR_SLUG);
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
+}
+function sendSipurGift_(name, email, token, consent) {
+  var BR = '<br><br>', w = SIPUR_WEEKS[SIPUR_WEEKS.length - 1], yes = consent === 'כן';
+  var inner = gHello(name) + ',' + BR + 'החוברת שלכם מוכנה: 6 סיפורים קצרים לפרשת ' + w.name + ', שאלה לפני השינה ודף צביעה לכל ערב.' + BR +
+    gBtn(w.pdf, 'להורדת החוברת (PDF)') + BR +
+    '<b>טיפ:</b> הדפיסו את כולה עכשיו, והשאירו ליד המיטה.' + BR +
+    (yes ? 'ממוצאי שבת אשלח לכם בכל ערב את הסיפור של אותו ערב, גם להאזנה.' + BR : '') +
+    sipurAsk_('G0') + BR + 'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'לילה טוב,<br>גילעד רחמים';
+  sipurSend_(email, 'החוברת שלכם בפנים 🌙 סיפור לכל ערב, פרשת ' + w.name, inner, yes ? unsubLink(token) : '');
+}
+function sipurDaily_(dryRun) {
+  dryRun = dryRun === true;
+  var now = new Date(), u = Number(Utilities.formatDate(now, CFG.TZ, 'u')), h = Number(Utilities.formatDate(now, CFG.TZ, 'H'));
+  if (u === 6 || (u === 5 ? h >= 15 : h < 15)) return [];       // שבת: לא; שישי: רק בבוקר; שאר הימים: רק בערב
+  if (!dryRun && isShabbatOrHoliday(now)) return [];
+  var n = u === 7 ? 1 : u + 1, today = today_();
+  var w = SIPUR_WEEKS.filter(function (k) { var d = Math.round((Date.parse(today) - Date.parse(k.start)) / 864e5); return d >= 0 && d <= 5; })[0];
+  if (!w) return [];
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var props = PropertiesService.getScriptProperties(), blocked = removedEmails_(data), seen = {}, sent = [];
+  for (var i = 1; i < data.length; i++) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!isSipur_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || r[C['סטטוס']] === 'לא רלוונטי') continue;
+    if (blocked[em] || seen[em] || String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    seen[em] = 1;
+    var lock = 'sipur:' + today + ':' + em;
+    if (props.getProperty(lock)) continue;
+    if (dryRun) { sent.push((i + 1) + ':sipur:' + n); continue; }
+    if (!takeSeries_()) { log('sipurDaily: נעצר (מכסה או זמן), נשלחו ' + sent.length); break; }
+    try {
+      var title = w.titles[n - 1], BR = '<br><br>';
+      var inner = sipurDedication_(w) + gHello(r[C['שם']]) + ',' + BR + 'הסיפור של הערב מחכה: <b>' + title + '</b> (פרשת ' + w.name + ', ערב ' + n + ' מתוך 6).' + BR +
+        sipurLink_('/kodesh/sipurim/shavua/', 'D' + n, '🌙 לסיפור של הערב – לקרוא או להאזין') + BR +
+        'בחוברת: השאלה ודף הצביעה של הערב. ' + '<a href="' + w.pdf + '">להורדה שוב</a>.' + BR + sipurAsk_('D' + n) + BR + 'לילה טוב,<br>גילעד רחמים';
+      sipurSend_(raw, '🌙 ' + title + ' – סיפור לפני השינה', inner, unsubLink(r[C['טוקן']]));
+      props.setProperty(lock, '1');
+      sent.push((i + 1) + ':sipur:' + n);
+    } catch (err) { log('sipurDaily, שורה ' + (i + 1) + ': ' + err); }
+  }
+  if (sent.length) log((dryRun ? 'dry ' : '') + 'sipurDaily: ' + sent.join(', '));
+  return sent;
+}
+function sipurDailyDry() { return sipurDaily_(true); }
