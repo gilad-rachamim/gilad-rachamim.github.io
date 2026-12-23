@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "video-parasha_en",
+ "title": "Weekly Parsha Video Template – Ready Each Week",
+ "description": "Weekly parsha video template with the parsha name, opening verse and Shabbat times by city or base. Paste a dvar Torah and get a WhatsApp video. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.vd-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#vp-body{min-height:10rem}.k-form textarea#vp-pasuk{min-height:4.5rem}.vp-mode{display:flex;gap:.5rem;flex-wrap:wrap}.vp-mode label{flex:1;min-width:7.5rem;display:flex;gap:.45rem;align-items:center;justify-content:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;cursor:pointer}.vp-mode input{width:auto;min-height:0;margin:0;flex:none}.vp-chk input{width:auto;min-height:0;margin:0;flex:none}.vp-mode input:checked+span{color:var(--gold-hi,#e6c57e);font-weight:700}.vp-chk{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}.vp-loc{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.vp-st{color:var(--muted,#9aa6bf);font-size:.9rem}.vp-week{border:1px solid var(--gold-soft,rgba(212,176,98,.4));background:rgba(212,176,98,.07);border-radius:12px;padding:.7rem .9rem;margin:0 0 .9rem;line-height:1.55}.vp-week b{color:var(--gold-hi,#e6c57e)}#vd-stage{display:flex;justify-content:center;margin-top:1rem}#vd-canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;border:1px solid var(--line);background:#000}#vd-info{text-align:center;color:var(--muted,#9aa6bf);font-size:.95rem;margin:.6rem 0 0}#vd-prog{width:100%;height:8px;margin-top:.6rem;accent-color:#d4b062}#vd-slides{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#vd-slides li{display:grid;grid-template-columns:76px 1fr;gap:.7rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.4rem}#vd-slides img{width:76px;height:76px;object-fit:cover;border-radius:9px;cursor:pointer}#vd-slides span{font-size:.9rem;line-height:1.45}#vd-slides small{display:block;opacity:.7;font-size:.78rem}#vd-result{margin-top:1rem;text-align:center}#vd-result video{max-width:100%;max-height:70vh;border-radius:14px;background:#000}.vd-credits{font-size:.8rem;line-height:1.6;opacity:.85}.vd-credits li{margin:.1rem 0}[hidden]{display:none!important}@media(max-width:520px){.vd-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a weekly parsha video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool identifies the weekly Torah portion and prepares a skeleton. Paste your dvar Torah and click \\\"Create the video\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Do Shabbat times update automatically?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, by the city you chose or your location.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to fill in everything every week?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The signature, unit and city are saved on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Is the text sent to you?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything stays on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the opening verse come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Sefaria, according to this week's parasha. You can change it if you want a different verse.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/video-parasha-en.js\" defer></script>",
+ "og_title": "Weekly Parsha Video Template – For WhatsApp and Status",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Weekly parsha video template",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Weekly parsha video template</h1>
+  <p class="sub">Every week the framework is ready and waiting: an opening with the parasha name, its first verse, and "Shabbat Shalom" at the end with Shabbat times by city or base. Just paste your dvar Torah and get a video for your group and status.</p>
+</header>
+<div class="tool">
+  <p class="vp-week" id="vp-week" aria-live="polite">Identifying this week's parasha…</p>
+  <form class="k-form lead-form" id="vp-form" novalidate>
+    <div class="field"><span class="label">Who is the video for?</span>
+      <div class="vp-mode">
+        <label><input type="radio" name="mode" value="kehila" checked><span>Community rabbi</span></label>
+        <label><input type="radio" name="mode" value="tzava"><span>Military rabbinate</span></label>
+      </div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-par">Parasha or holiday</label><select id="vp-par" name="par"></select></div>
+      <div class="field"><label for="vp-title">Title <span class="opt">(optional)</span></label><input id="vp-title" name="title" type="text" maxlength="60" placeholder="Go to yourself (Lech Lecha)"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-pon" name="pon" checked> <span>Slide with the opening verse of the parasha</span></label>
+    <div class="field" id="vp-pasuk-f"><label for="vp-pasuk">The verse <span class="opt">(filled in automatically from Sefaria; you can change it)</span></label><textarea id="vp-pasuk" name="pasuk" maxlength="400"></textarea><small class="vp-st" id="vp-ref"></small></div>
+    <div class="field"><label for="vp-body">This week's dvar Torah</label><textarea id="vp-body" name="body" required maxlength="5000" placeholder="Paste the dvar Torah here. Every sentence or two becomes one slide. Up to 8–10 sentences is recommended, to keep the video short."></textarea></div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-rav">Signature</label><input id="vp-rav" name="rav" type="text" maxlength="50" placeholder="Rabbi Moshe Cohen · Ohel Yitzchak Synagogue"></div>
+      <div class="field" id="vp-unit-f" hidden><label for="vp-unit">Unit name</label><input id="vp-unit" name="unit" type="text" maxlength="50" placeholder="Givati Brigade · Tzabar Battalion"></div>
+      <div class="field" id="vp-foot-f"><label for="vp-foot">A short line at the end <span class="opt">(optional)</span></label><input id="vp-foot" name="foot" type="text" maxlength="60" placeholder="In memory of... / to join the group"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-ton" name="ton" checked> <span>Shabbat start and end times at the end of the video</span></label>
+    <div class="field" id="vp-loc-f"><label for="vp-place" id="vp-place-l">City for times</label>
+      <div class="vp-loc"><select id="vp-place" name="place"></select><button class="btn btn-line btn-sm" type="button" id="vp-gps">📍 My location</button><span class="vp-st" id="vp-gps-st"></span></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-size">Shape</label><select id="vp-size" name="size"><option value="story">Portrait (status)</option><option value="square">Square (group)</option></select></div>
+      <div class="field"><label for="vp-pace">Pace</label><select id="vp-pace" name="pace"><option value="1">Normal</option><option value="1.3">Slow, more time to read</option><option value="0.8">Fast</option></select></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-music">Music</label><select id="vp-music" name="music"><option value="soft">Soft melody</option><option value="none">No music</option></select></div>
+      <div class="field"><label for="vp-look">Text look</label><select id="vp-look" name="look"><option value="gold">White with gold headings</option><option value="white">White only</option></select></div>
+    </div>
+  </form>
+
+  <div id="vd-stage"><canvas id="vd-canvas" width="720" height="1280" role="img" aria-label="Video preview"></canvas></div>
+  <p id="vd-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="vd-play">▶ Watch first</button>
+    <button class="btn btn-gold btn-sm" type="button" id="vd-make">Create the video</button>
+    <button class="btn btn-line btn-sm" type="button" id="vd-shuffle">Other pictures</button>
+  </div>
+  <progress id="vd-prog" max="1" value="0" hidden></progress>
+
+  <div id="vd-result" hidden>
+    <video id="vd-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="vd-share"><svg class="ic"><use href="#wa"/></svg> Share on WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Save the video</button>
+    </div>
+    <p class="ios-tip" id="vd-tip" hidden>The video is saved. Now open WhatsApp and attach it from the gallery or your files.</p>
+    <p class="disclaimer" id="vd-fmt"></p>
+  </div>
+
+  <ol id="vd-slides" aria-label="Slides"></ol>
+  <p class="disclaimer">The signature, unit and city are saved on your phone, so next week you just paste the dvar Torah. The text is not sent to us. Tap a picture in the list to replace it. The video is created in real time, so a one-minute video takes a minute: stay on the page until it finishes.</p>
+  <p class="disclaimer">The parasha and times are calculated with the hebcal library by the Land of Israel calendar. Candle lighting follows the city's custom (Jerusalem 40 minutes before sunset, 20 in most places), and Shabbat ends when the sun is 8.5 degrees below the horizon. The verse is from Sefaria (sefaria.org), without vowels.</p>
+  <details class="disclaimer"><summary>Where the pictures and music come from</summary>
+    <p>All the pictures are from Wikimedia Commons, under a CC0 license: free for any use, even without credit. Still, thank you to the photographers:</p>
+    <ul class="vd-credits" id="vd-credits"></ul>
+    <p>The melody is generated in the browser itself, simple notes written for this tool. It contains no one's recording, and you are free to use it.</p>
+  </details>
+  <p class="disclaimer">Want a video from a shiur that isn't on the parasha? <a class="gold" href="/kodesh/video/">From a written shiur to video (Hebrew)</a>. Part of<a class="gold" href="/kodesh/">Kodesh Tools (Hebrew)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A video on the weekly Torah portion, ready every week</h2>
+  <p>The framework is ready: an opening with the parasha name, its first verse from Sefaria, and "Shabbat Shalom" at the end with Shabbat start and end times by city or base. Just paste this week's dvar Torah.</p>
+  <h3>For community rabbis and the military rabbinate</h3>
+  <p>Choose who the video is for. The signature, unit and city are saved on your phone, so next week you just paste the dvar Torah. Pick a format, pace and music, and share on WhatsApp.</p>
+  <p>The parasha and times follow the Land of Israel calendar, and candle lighting follows city custom. For exact halachic times check a local calendar. A video from another shiur: <a class="gold" href="/kodesh/video/">From a written shiur to video (Hebrew)</a>.</p>
+  <h3>New every week</h3>
+  <p>The first time you fill in the signature, unit or community and city. The next week the page already knows the parasha, brings its first verse and calculates Shabbat times. All that is left is to paste the dvar Torah and click create.</p>
+  <h3>A Shabbat video for the unit</h3>
+  <p>For the military rabbinate, choose a unit name; times can be by city or by "My location" when the unit is on a base with no town name. The video is sent to the unit group before Shabbat.</p>
+  <h3>What you see in the video</h3>
+  <p>An opening with the parasha name, a slide with the opening verse, your dvar Torah split into slides, and "Shabbat Shalom" at the end with Shabbat start and end times. You can choose a format, pace and music. The signature, unit and city are saved on your phone, so each week takes just a few minutes. The parasha and times follow the Land of Israel calendar.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool is built as an act of kindness, with no ads and no data collection. Use it as much as you like, and send it to a gabbai, rabbi or friends.</p>
+  <h3>Ready on Thursday</h3>
+  <p>A short video before Shabbat reaches everyone on time.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a weekly parsha video?</summary><p>The tool identifies the weekly Torah portion and prepares a skeleton. Paste your dvar Torah and click "Create the video".</p></details>
+  <details><summary>Do Shabbat times update automatically?</summary><p>Yes, by the city you chose or your location.</p></details>
+  <details><summary>Do I need to fill in everything every week?</summary><p>No. The signature, unit and city are saved on your phone.</p></details>
+  <details><summary>Is the text sent to you?</summary><p>No. Everything stays on your phone.</p></details>
+  <details><summary>Where does the opening verse come from?</summary><p>From Sefaria, according to this week's parasha. You can change it if you want a different verse.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

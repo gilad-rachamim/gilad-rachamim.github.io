@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mas_atzmai_en",
+ "title": "Israel Self Employed Tax Calculator – 2026 Net | Gilad Rachamim's tools",
+ "description": "Israel self employed tax calculator: enter your profit and see your 2026 take-home pay and how much to set aside from every invoice. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-mas-atzmai.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate tax for the self-employed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Take your yearly profit (income excluding VAT minus deductible expenses), subtract eligible deposits and 52% of Bituach Leumi contributions, calculate tax by bracket, and subtract the value of your credit points from the tax. Then add Bituach Leumi and health tax.\"}}, {\"@type\": \"Question\", \"name\": \"How much tax does a self-employed person earning ₪180,000 a year pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a man with 2.25 credit points and no deposits: about ₪17,360 income tax and ₪21,531 Bituach Leumi and health tax. That leaves about ₪11,759 a month. This is an estimate.\"}}, {\"@type\": \"Question\", \"name\": \"How much Bituach Leumi does a self-employed person pay in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On monthly income up to ₪7,703: 7.7% (4.47% National Insurance and 3.23% health tax). Above that and up to ₪51,910: 18% (12.83% and 5.17%).\"}}, {\"@type\": \"Question\", \"name\": \"How much money should I set aside from every invoice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on your yearly profit. The calculator shows your percentage: at a ₪120,000 yearly profit it is about 15%, and at ₪300,000 about 30%. Set VAT aside separately.\"}}, {\"@type\": \"Question\", \"name\": \"Does depositing into a pension and keren hishtalmut lower the tax?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. A pension deposit gives a deduction of up to 11% of income plus a 35% credit on an additional part, and a keren hishtalmut deposit is deducted up to 4.5% of income. The deposit must be made by December 31.\"}}, {\"@type\": \"Question\", \"name\": \"What is the tax difference between osek patur and osek murshe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no difference in income tax or Bituach Leumi: both pay according to profit. The difference is VAT. An osek patur does not charge VAT, up to a 2026 turnover ceiling of ₪122,833.\"}}, {\"@type\": \"Question\", \"name\": \"I am both employed and self-employed. Does the calculator work for me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Open the extra fields and enter your gross salary. Tax is calculated on salary and profit together, and for Bituach Leumi the salary takes the reduced-rate band first. You will see what comes off your pay slip and what is left to pay on the business.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is free, unlimited, no sign-up, no ads. The calculation runs in your browser, and the numbers are not sent anywhere.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-mas-atzmai-yishuvim-en.js\" defer></script><script src=\"/assets/kesef-mas-atzmai-en.js\" defer></script>",
+ "og_title": "How much tax will you pay as self-employed in 2026?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Money calculators Israel: budget, loan and tax | Gilad Rachamim's tools",
+   "/kesef/en/"
+  ],
+  [
+   "Self-employed tax calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel self employed tax calculator 2026</h1>
+  <p class="sub">Type in your profit to see income tax, Bituach Leumi, health tax, how much you take home and how much to set aside.</p>
+</header>
+
+<div class="tool" id="ma-tool">
+  <div class="ns-chips" id="ma-period" role="group" aria-label="The amounts I type are"><button type="button" data-p="year" aria-pressed="true">Yearly amounts</button><button type="button" data-p="month" aria-pressed="false">Monthly amounts</button></div>
+  <div class="field"><label for="ma-profit">Business profit <span class="ma-per">per year</span> (₪): income excluding VAT, minus deductible expenses</label><input id="ma-profit" type="text" inputmode="decimal" autocomplete="off" value="180000" dir="ltr"></div>
+  <div class="ns-chips" id="ma-quick" role="group" aria-label="Sample yearly profit"><button type="button" data-v="60000">60,000</button><button type="button" data-v="120000">120,000</button><button type="button" data-v="180000">180,000</button><button type="button" data-v="300000">300,000</button><button type="button" data-v="500000">500,000</button></div>
+  <div class="field"><label for="ma-points">Tax credit points</label><input id="ma-points" type="text" inputmode="decimal" value="2.25" dir="ltr" aria-describedby="ma-points-h"><small id="ma-points-h">Israeli residents: 2.25 for men, 2.75 for women. Children, a degree or military service add more.</small>
+    <div class="ns-chips" id="ma-pts" role="group" aria-label="Common tax credit points"><button type="button" data-v="2.25" aria-pressed="true">Man: 2.25</button><button type="button" data-v="2.75" aria-pressed="false">Woman: 2.75</button></div></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ma-pension">Pension deposit <span class="ma-per">per year</span> (₪)</label><input id="ma-pension" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    <div class="field"><label for="ma-keren">Keren hishtalmut (study fund) <span class="ma-per">per year</span> (₪)</label><input id="ma-keren" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ma-revenue">Turnover: all income excluding VAT <span class="ma-per">per year</span> (optional)</label><input id="ma-revenue" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-describedby="ma-revenue-h"><small id="ma-revenue-h">Used to work out how much to set aside from each invoice.</small></div>
+  <details class="ma-details" id="ma-more"><summary>Also salaried? Live in a tax-benefit town? Donated? Paid advances?</summary>
+    <div class="field"><label for="ma-salary">Gross salary as an employee <span class="ma-per">per year</span> (₪)</label><input id="ma-salary" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    <div class="field"><label for="ma-yishuv">Tax-benefit town (periphery discount)</label><input id="ma-yishuv" type="text" list="ma-yishuv-list" autocomplete="off" placeholder="Name of the town" aria-describedby="ma-yishuv-h"><datalist id="ma-yishuv-list"></datalist><small id="ma-yishuv-h"></small></div>
+    <div class="field"><label for="ma-don">Donations with a Section 46 receipt <span class="ma-per">per year</span> (₪)</label><input id="ma-don" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="ma-adv-tax">Income tax advances paid <span class="ma-per">per year</span> (₪)</label><input id="ma-adv-tax" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+      <div class="field"><label for="ma-adv-ni">Bituach Leumi advances paid <span class="ma-per">per year</span> (₪)</label><input id="ma-adv-ni" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    </div>
+  </details>
+  <p id="ma-patur" class="ma-note" hidden>Your turnover is above the 2026 osek patur ceiling (₪122,833), so you need to register as an osek murshe (VAT-registered dealer).</p>
+
+  <div id="ma-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>You keep each month, roughly:</span><br><b class="ns-big" id="ma-net-m"></b><br><span id="ma-net-y"></span></div>
+    <div class="ma-kpi"><div><span>Tax and insurance per year</span><b id="ma-total"></b></div><div><span>Share of profit</span><b id="ma-eff"></b></div><div><span>On each extra shekel</span><b id="ma-marg"></b></div></div>
+    <div class="ma-bar" aria-hidden="true"><i id="ma-bar-tax" class="t"></i><i id="ma-bar-bl" class="b"></i><i id="ma-bar-save" class="s"></i><i id="ma-bar-net" class="n"></i></div>
+    <p class="ma-legend" aria-hidden="true"><span class="t">Income tax</span><span class="b">Bituach Leumi and health</span><span class="s">Savings</span><span class="n">Net</span></p>
+    <table class="ns-tbl"><thead><tr><th scope="col">Where the money goes</th><th scope="col">per year</th><th scope="col">Per month</th></tr></thead><tbody>
+        <tr><th scope="row">Income tax</th><td id="ma-tax-y"></td><td id="ma-tax-m"></td></tr>
+        <tr><th scope="row">Bituach Leumi (National Insurance)</th><td id="ma-ni-y"></td><td id="ma-ni-m"></td></tr>
+        <tr><th scope="row">Health tax</th><td id="ma-he-y"></td><td id="ma-he-m"></td></tr>
+        <tr><th scope="row"><b>Total payments</b></th><td id="ma-sum-y"></td><td id="ma-sum-m"></td></tr>
+        <tr><th scope="row">Pension (saved for you)</th><td id="ma-pen-y"></td><td id="ma-pen-m"></td></tr>
+        <tr><th scope="row">Keren hishtalmut (saved for you)</th><td id="ma-ks-y"></td><td id="ma-ks-m"></td></tr>
+        <tr><th scope="row"><b>Take-home net</b></th><td id="ma-net-y"></td><td id="ma-net-m"></td></tr>
+        </tbody></table>
+    <p class="ma-note" id="ma-ni52"></p>
+    <div id="ma-split" hidden><table class="ns-tbl"><caption>Employee and self-employed: what is already deducted and what is left (per year)</caption><tbody><tr><th scope="row">Deducted on your pay slip (estimate)</th><td id="ma-s-slip"></td></tr><tr><th scope="row">Extra income tax due to the business</th><td id="ma-s-tax"></td></tr><tr><th scope="row">Bituach Leumi and health on the business</th><td id="ma-s-ni"></td></tr><tr><th scope="row"><b>To pay on the business</b></th><td id="ma-s-biz"></td></tr></tbody></table></div>
+    <div id="ma-due" hidden><table class="ns-tbl"><caption>After advances: what is still due on the business (per year)</caption><tbody><tr><th scope="row">Income tax</th><td id="ma-due-tax"></td></tr><tr><th scope="row">Bituach Leumi and health</th><td id="ma-due-ni"></td></tr><tr><th scope="row"><b>Together</b></th><td id="ma-due-sum"></td></tr></tbody></table></div>
+    <div class="ma-aside"><span>Set aside from every invoice</span><b id="ma-aside"></b><p id="ma-aside-ex"></p><p id="ma-aside-m"></p></div>
+    <p class="ma-tip" id="ma-tip"></p>
+    <details class="ma-details"><summary>How we got these numbers</summary>
+      <table class="ns-tbl"><tbody><tr><th scope="row">Taxable income</th><td id="ma-d-taxable"></td></tr><tr><th scope="row">Tax before credits</th><td id="ma-d-gross"></td></tr><tr><th scope="row">Reduction from credit points</th><td id="ma-d-points"></td></tr><tr><th scope="row">Pension tax credit</th><td id="ma-d-pcredit"></td></tr><tr><th scope="row">Pension deduction</th><td id="ma-d-pded"></td></tr><tr><th scope="row">Keren hishtalmut deduction</th><td id="ma-d-ksded"></td></tr><tr><th scope="row">Tax-benefit town credit</th><td id="ma-d-settle"></td></tr><tr><th scope="row">Donation credit</th><td id="ma-d-don"></td></tr><tr><th scope="row">Deduction of 52% of Bituach Leumi</th><td id="ma-d-nided"></td></tr><tr><th scope="row">Business income for Bituach Leumi</th><td id="ma-d-nibase"></td></tr></tbody></table>
+    </details>
+    <p class="ma-actions"><button type="button" class="btn btn-line btn-sm" id="ma-copy">Copy the result</button> <span id="ma-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">An estimate only, for business owners (including those who also earn a salary) from age 18 to retirement age. The exact amount is set in your tax assessment. This is not tax advice.</p>
+  <p class="disclaimer">Updated for 2026. 2027 figures will be added once officially published.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Self-employed tax calculator 2026: " target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/bruto-neto/en/">💼 Gross to net for employees</a> · <a href="/kelim/cheshbon/mikdamot/en/">📅 Advances and VAT report</a> · <a href="/kesef/maam/en/">VAT calculator</a> · <a href="/kesef/hechzer/en/">💸 Tax refund</a> · <a href="/kelim/atzmaim/en/">Tools for the self-employed</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Self-employed income tax in Israel: how it works</h2>
+  <p>An employee gets a pay slip every month, and the employer deducts the tax for them. A self-employed person has to work it out alone: how much of the money coming in is theirs, and how much goes to income tax and Bituach Leumi. The calculator above does the whole calculation with 2026 figures and shows each payment on its own line.</p>
+  <p>Start from profit, not turnover: all income excluding VAT, minus the expenses you are allowed to deduct, such as materials, business rent, equipment and part of your car and phone costs. All three payments are calculated on this profit.</p>
+  <h3>2026 income tax brackets for the self-employed</h3>
+  <p>Tax is calculated in brackets: each rate applies only to the part of your income that falls inside that bracket. Business income and salary use the same brackets:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Annual taxable income</th><th scope="col">Tax rate</th></tr></thead><tbody><tr><td>Up to ₪84,120</td><td>10%</td></tr><tr><td>₪84,121 to ₪120,720</td><td>14%</td></tr><tr><td>₪120,721 to ₪228,000</td><td>20%</td></tr><tr><td>₪228,001 to ₪301,200</td><td>31%</td></tr><tr><td>₪301,201 to ₪560,280</td><td>35%</td></tr><tr><td>₪560,281 to ₪721,560</td><td>47%</td></tr><tr><td>Over ₪721,560 (including surtax)</td><td>50%</td></tr></tbody></table>
+  <p>Your credit points are subtracted from the resulting tax. Each point is worth ₪2,904 a year (₪242 a month). So at a low profit there may be no income tax at all, but Bituach Leumi and health tax are still payable.</p>
+  <h2>Bituach Leumi for the self-employed: 2026 rates</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Monthly income</th><th scope="col">Bituach Leumi (National Insurance)</th><th scope="col">Health tax</th><th scope="col">Together</th></tr></thead><tbody><tr><td>Up to ₪7,703</td><td>4.47%</td><td>3.23%</td><td>7.7%</td></tr><tr><td>₪7,704 to ₪51,910</td><td>12.83%</td><td>5.17%</td><td>18%</td></tr></tbody></table>
+  <p>One detail causes confusion: 52% of the Bituach Leumi contributions (not the health tax) count as an expense. They lower both the income on which Bituach Leumi is charged and your taxable income. The calculator solves this the same way as the official National Insurance Institute example. If your profit is below ₪3,442 a month, you pay on a minimum income.</p>
+  <h2>Self-employed take-home pay: examples by annual profit</h2>
+  <p>A man with 2.25 credit points, with no pension or keren hishtalmut deposits:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Annual profit</th><th scope="col">Income tax</th><th scope="col">Bituach Leumi and health</th><th scope="col">Monthly net</th></tr></thead><tbody><tr><td>60,000 ₪</td><td>0 ₪</td><td>4,515 ₪</td><td>4,624 ₪</td></tr><tr><td>120,000 ₪</td><td>6,378 ₪</td><td>11,406 ₪</td><td>8,518 ₪</td></tr><tr><td>180,000 ₪</td><td>17,360 ₪</td><td>21,531 ₪</td><td>11,759 ₪</td></tr><tr><td>240,000 ₪</td><td>28,693 ₪</td><td>31,655 ₪</td><td>14,971 ₪</td></tr><tr><td>300,000 ₪</td><td>46,129 ₪</td><td>41,780 ₪</td><td>17,674 ₪</td></tr><tr><td>400,000 ₪</td><td>78,292 ₪</td><td>58,654 ₪</td><td>21,921 ₪</td></tr></tbody></table>
+  <p>A woman with 2.75 credit points pays up to ₪1,452 less tax a year, as long as there is tax to reduce.</p>
+  <h2>How much to set aside from every invoice</h2>
+  <p>The common first-year mistake is to think that everything that lands in your account is profit. Open a separate account or sub-account, and every time you get paid, move in the percentage the calculator shows. Set VAT aside separately (if you are an osek murshe), because it was never yours. If you pay advances during the year, compare them with the monthly figure above and ask to raise or lower them before a debt builds up. For the periodic payment itself there is the <a href="/kelim/cheshbon/mikdamot/en/">Advances and VAT report calculator</a>.</p>
+  <h2>Depositing before year-end: how much it saves</h2>
+  <p>The self-employed get two pension tax benefits: a deduction from income for deposits of up to 11% (no more than ₪25,608 in 2026), and a 35% tax credit for an additional deposit of up to 5.5% of income, up to ₪11,640 for an eligible member. In a keren hishtalmut, deposits of up to 4.5% of income are deducted as an expense, on income up to ₪293,397. The calculator automatically picks the split between deduction and credit that gives the lowest bill.</p>
+  <p>Example: with a ₪180,000 profit, depositing ₪29,700 into a pension and ₪8,100 into a keren hishtalmut lowers the yearly bill from ₪38,891 to ₪26,752, a saving of about ₪12,100. The deposited money does not disappear: it stays yours as savings, but you cannot use it right away. To get the benefit this year, the deposit must go in by December 31.</p>
+  <h3>Osek patur and osek murshe</h3>
+  <p>Income tax and Bituach Leumi are calculated the same way for both, based on profit. The difference is VAT: an osek patur (exempt dealer) does not charge VAT or reclaim it, which is allowed when annual turnover is no more than ₪122,833 in 2026. Some professions must register as an osek murshe even with low turnover. Check prices with and without VAT in the<a href="/kesef/maam/en/">VAT calculator</a>.</p>
+  <h2>Income tax when you are both employed and self-employed</h2>
+  <p>If you have both a salary and a business, income tax is calculated on the two together, so the business profit falls into higher brackets. For Bituach Leumi the salary is counted first: it uses up the reduced-rate band (up to ₪7,703 a month), and the business profit pays the full rate on anything above it. Nothing is charged on combined income above the maximum of ₪51,910 a month.</p>
+  <p>Example: a salary of ₪120,000 a year and a business profit of ₪60,000, with 2.25 credit points. About ₪14,203 is deducted on the pay slip, about ₪21,331 is left to pay on the business (₪11,206 income tax and ₪10,125 Bituach Leumi and health), and you keep about ₪12,039 a month from both incomes.</p>
+  <h2>Periphery town discount, donations and advances</h2>
+  <p>Residents of a benefit town get a tax credit: a percentage of income from work and business, up to an annual ceiling. In 2026 the rate ranges from 7% to 20%, depending on the town. Choose the town name and the calculator takes the rate and ceiling from the Tax Authority's deductions table. The credit goes to those who meet the residency conditions. Donations to an institution with Section 46 approval, from ₪207 a year, earn a 35% credit, on amounts up to 30% of taxable income. Enter what you have already paid in advances to see how much is left to pay or how much you get back.</p>
+  <h2>What the calculator does not include</h2>
+  <p>The calculator does not cover people under 18 or past retirement age, the exemption for new immigrants and returning residents, the small-business track (esek zair), non-work income, joint calculation for spouses, or carried-forward losses. For employees who are also self-employed it assumes you meet the Bituach Leumi definition of a self-employed worker, calculates pension and keren hishtalmut benefits on business profit only, excludes credit for deposits deducted on the pay slip, and checks the self-employed minimum income against both incomes together. It assumes a keren hishtalmut does not reduce Bituach Leumi. Life insurance and other personal credits are not included. If you are only an employee, you will find the right calculation in the<a href="/kesef/bruto-neto/en/">Gross-to-Net Calculator</a>, and if you paid too much tax you can check the <a href="/kesef/hechzer/en/">Tax refund</a>.</p>
+  <h2>Data sources</h2>
+  <p>Updated on November 29, 2026 according to <a href="https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf" rel="noopener" target="_blank">The Tax Authority's 2026 deductions table (in Hebrew)</a>, <a href="https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/rates.aspx" rel="noopener" target="_blank">Self-employed contribution rates on the National Insurance website (in Hebrew)</a>, <a href="https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/hishov.dmey.bituach.aspx" rel="noopener" target="_blank">The official calculation example (in Hebrew)</a>, <a href="https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx" rel="noopener" target="_blank">Employee contribution rates (in Hebrew)</a>, plus the figures on deposits, donations and the order of charging for employed and self-employed people according to Kol Zchut. The list of towns and ceilings is taken from the deductions table.</p>
+  <p>The calculator is free, unlimited, no sign-up, no ads, and no number is ever sent to any server. It is part of Gilad Rachamim's tools project, a charitable, non-profit initiative. More business tools are on the page <a href="/kelim/atzmaim/en/">Tools for the self-employed</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate tax for the self-employed?</summary><p>Take your yearly profit (income excluding VAT minus deductible expenses), subtract eligible deposits and 52% of Bituach Leumi contributions, calculate tax by bracket, and subtract the value of your credit points from the tax. Then add Bituach Leumi and health tax.</p></details>
+  <details><summary>How much tax does a self-employed person earning ₪180,000 a year pay?</summary><p>For a man with 2.25 credit points and no deposits: about ₪17,360 income tax and ₪21,531 Bituach Leumi and health tax. That leaves about ₪11,759 a month. This is an estimate.</p></details>
+  <details><summary>How much Bituach Leumi does a self-employed person pay in 2026?</summary><p>On monthly income up to ₪7,703: 7.7% (4.47% National Insurance and 3.23% health tax). Above that and up to ₪51,910: 18% (12.83% and 5.17%).</p></details>
+  <details><summary>How much money should I set aside from every invoice?</summary><p>It depends on your yearly profit. The calculator shows your percentage: at a ₪120,000 yearly profit it is about 15%, and at ₪300,000 about 30%. Set VAT aside separately.</p></details>
+  <details><summary>Does depositing into a pension and keren hishtalmut lower the tax?</summary><p>Yes. A pension deposit gives a deduction of up to 11% of income plus a 35% credit on an additional part, and a keren hishtalmut deposit is deducted up to 4.5% of income. The deposit must be made by December 31.</p></details>
+  <details><summary>What is the tax difference between osek patur and osek murshe?</summary><p>There is no difference in income tax or Bituach Leumi: both pay according to profit. The difference is VAT. An osek patur does not charge VAT, up to a 2026 turnover ceiling of ₪122,833.</p></details>
+  <details><summary>I am both employed and self-employed. Does the calculator work for me?</summary><p>Yes. Open the extra fields and enter your gross salary. Tax is calculated on salary and profit together, and for Bituach Leumi the salary takes the reduced-rate band first. You will see what comes off your pay slip and what is left to pay on the business.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>It is free, unlimited, no sign-up, no ads. The calculation runs in your browser, and the numbers are not sent anywhere.</p></details>
+</section>
+<!--/seo-txt-->
