@@ -9,7 +9,7 @@
   }
   function yearsText(y) {
     var n = parseInt(y, 10);
-    if (!n || n < 1 || n > 90) return 'Toutes les années';
+    if (!n || n < 1 || n > 90) return 'toutes ces années';
     return n === 1 ? '1 an' : n === 2 ? '2 ans' : n + ' ans';
   }
   function fill(tpl, name, years, fallback, from) {

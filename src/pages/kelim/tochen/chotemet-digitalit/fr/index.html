@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_chotemet_fr",
+ "title": "Créer un tampon en ligne gratuit : PNG transparent | Les outils de Gilad Rachamim",
+ "description": "Créer un tampon en ligne gratuit : saisissez nom et numéro, choisissez rond ou rectangle et téléchargez un PNG transparent. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ct-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.ct-grid{grid-template-columns:1fr 1fr}}.ct-f label{display:block;font-weight:700;margin:8px 0 3px}.ct-f input[type=text],.ct-f select{width:100%;padding:10px;border:1px solid #c9c9c9;border-radius:10px;font:inherit;background:#fff;color:#111}.ct-cv{display:block;max-width:100%;height:auto;margin:0 auto;border:1px dashed #bbb;border-radius:12px;background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 0 0/20px 20px}.ct-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero,.seo-txt,.seo-faq,.ct-f{display:none!important}.ct-cv{border:0;background:none;margin:0}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer Tampon numérique pour une entreprise ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le nom de l’activité, le numéro et la ligne de détail, choisissez rond ou rectangle et la couleur, puis cliquez pour télécharger. Vous obtenez un fichier PNG à fond transparent à coller dans un document.\"}}, {\"@type\": \"Question\", \"name\": \"Ce tampon a-t-il la valeur d’un tampon officiel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est une image dessinée comme un tampon en caoutchouc. Elle convient aux factures, aux devis et aux documents internes, mais un organisme officiel peut exiger un tampon physique ou une signature électronique certifiée ; dans ce cas, demandez-lui ce qu’il faut.\"}}, {\"@type\": \"Question\", \"name\": \"Comment insérer le tampon dans Word ou un PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans Word : Insertion → Image, puis habillage « Devant le texte » pour la faire glisser sur la signature. Dans un PDF : collez l’image dans l’éditeur de fichiers que vous utilisez, ou imprimez, tamponnez et scannez.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le fond est-il transparent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour que le tampon ressemble à une empreinte sur la page et non à une étiquette blanche. Le fond transparent convient à toute couleur de page.\"}}, {\"@type\": \"Question\", \"name\": \"Les données que je saisis sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout se fait dans votre navigateur et le texte n’est enregistré que sur cet appareil, pour que vous le retrouviez la prochaine fois. Vous pouvez vider les champs à tout moment.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit, sans inscription, sans limite et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-chotemet-fr.js\" defer></script>",
+ "og_title": "Créer un tampon en ligne pour votre activité",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Tampon numérique",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un tampon : votre tampon professionnel gratuit</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de bienfaisance : gratuit, sans limite, sans inscription et sans publicité · <a href="/kelim/" style="color:#fff;text-decoration:underline">Et des centaines d’autres outils offerts (en hébreu)</a></p>
+  <p class="sub">Saisissez le nom de l’activité et le numéro d’entreprise, choisissez la forme et la couleur, puis téléchargez un tampon à fond transparent, prêt à coller sur une facture ou un devis.</p>
+</header>
+<div class="tool" id="ct-app">
+  <div class="ct-grid">
+    <div class="ct-f">
+      <label for="ct-shape">Forme du tampon</label>
+      <select id="ct-shape"><option value="round">Rond</option><option value="rect">Rectangle</option></select>
+      <label for="ct-l1">Ligne du haut (nom de l’activité)</label>
+      <input type="text" id="ct-l1" dir="auto" maxlength="40" value="Studio Exemple">
+      <label for="ct-l2">Grande ligne centrale</label>
+      <input type="text" id="ct-l2" dir="auto" maxlength="30" value="Israël Israéli">
+      <label for="ct-l3">Petite ligne au centre (osek mourché, téléphone)</label>
+      <input type="text" id="ct-l3" dir="auto" maxlength="30" value="TVA 123456789">
+      <label for="ct-l4">Ligne du bas (ville ou adresse)</label>
+      <input type="text" id="ct-l4" dir="auto" maxlength="40" value="Jérusalem">
+      <label for="ct-color">Couleur</label>
+      <select id="ct-color"><option value="blue">Bleu</option><option value="red">Rouge</option><option value="black">Noir</option></select>
+      <label for="ct-ring">Cadre</label>
+      <select id="ct-ring"><option value="double">Double</option><option value="single">Simple</option></select>
+      <label class="ct-chk"><input type="checkbox" id="ct-star" checked> Étoiles sur les côtés (tampon rond)</label>
+    </div>
+    <div>
+      <canvas class="ct-cv" id="ct-cv" width="600" height="600" role="img" aria-label="Aperçu du tampon"></canvas>
+      <div class="ct-row no-print">
+        <a class="btn btn-gold" href="#" id="ct-dl" download>⬇ Télécharger le tampon (PNG transparent)</a>
+        <button class="btn btn-line" type="button" id="ct-print">🖨 Imprimer</button>
+      </div>
+      <p class="tm-safe no-print">🔒 Le tampon est créé dans votre navigateur. Rien n’est envoyé à un serveur.</p>
+    </div>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Besoin d’un tampon pour votre activité ? Créez un tampon en ligne gratuit, à fond transparent, sans inscription :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tampon numérique d’entreprise : qu’est-ce que c’est et pourquoi l’utiliser</h2>
+  <p>Un tampon numérique est une image qui ressemble à un tampon en caoutchouc, avec le nom de l’activité, le numéro d’entreprise et la ville, que l’on appose sur un document à l’ordinateur, sans encre. Un osek patour qui émet des reçus, un indépendant qui envoie des devis ou une association qui délivre des attestations ont en général besoin de la même chose : une marque professionnelle en bas de page, sans acheter de tampon ni l’attendre par la poste.</p>
+  <h3>Comment créer un tampon en trois minutes</h3>
+  <p>Remplissez les champs ci-dessus : la ligne du haut, la ligne centrale et les petits détails, puis choisissez un tampon rond ou rectangulaire. Le tampon rond affiche le nom de l’activité en arc le long de l’anneau supérieur et la ville dans l’arc inférieur ; le rectangulaire dispose tout en lignes droites. L’aperçu se met à jour pendant la saisie. Quand le résultat vous convient, cliquez sur le bouton de téléchargement et vous obtenez un fichier PNG à fond transparent.</p>
+  <h3>Où coller le tampon</h3>
+  <p>Dans Word et Google Docs, insérez l’image normalement et désactivez l’habillage du texte pour pouvoir la faire glisser sur la signature. Dans un PDF, utilisez tout logiciel capable d’ajouter une image, ou imprimez la page, signez et tamponnez à la main. S’il ne vous faut qu’une signature, aucun tampon n’est nécessaire : <a class="gold" href="/kelim/machshev/chatima-pdf/fr/">Signer un PDF</a> le fait en un clic, et<a class="gold" href="/kelim/tochen/ktav-yad/digitalit/fr/">Signature numérique gratuite</a> crée un fichier de signature transparent.</p>
+  <h3>Ce que le tampon ne fait pas</h3>
+  <p>C’est le dessin d’un tampon, pas une preuve d’identité. Il ne remplace pas une signature électronique certifiée délivrée par une société agréée, et si une administration ou une banque exige un tampon original ou une signature certifiée, le tampon numérique ne sera pas accepté. Réservez-le aux documents où une présentation soignée suffit : factures, devis, lettres de recommandation et documents internes. Et ne créez pas de tampon au nom d’un autre organisme ou d’une autre personne.</p>
+  <h3>Quelle couleur et quelle forme choisir</h3>
+  <p>Le bleu est la couleur habituelle des tampons professionnels et reste lisible en impression noir et blanc. Le rouge convient aux tampons qui doivent ressortir, comme « Payé » ou « Approuvé ». Le noir est le choix sobre pour les documents officiels. Le tampon rond convient à un nom d’activité court ; le rectangulaire est préférable pour les noms longs ou quand il faut trois lignes.</p>
+  <h3>D’autres outils pour une petite activité</h3>
+  <p>Préparez une signature pour vos e-mails avec<a class="gold" href="/kelim/tochen/chatimat-mail/fr/">Signature d’e-mail</a>, remplissez des formulaires avec<a class="gold" href="/kelim/machshev/milui-tofes-pdf/fr/">Remplir un formulaire PDF</a> et allégez un fichier lourd avec la compression PDF. Pour créer une signature manuscrite, il y a <a class="gold" href="/kelim/tochen/ktav-yad/fr/">Créer une signature manuscrite</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer Tampon numérique pour une entreprise ?</summary><p>Saisissez le nom de l’activité, le numéro et la ligne de détail, choisissez rond ou rectangle et la couleur, puis cliquez pour télécharger. Vous obtenez un fichier PNG à fond transparent à coller dans un document.</p></details>
+  <details><summary>Ce tampon a-t-il la valeur d’un tampon officiel ?</summary><p>C’est une image dessinée comme un tampon en caoutchouc. Elle convient aux factures, aux devis et aux documents internes, mais un organisme officiel peut exiger un tampon physique ou une signature électronique certifiée ; dans ce cas, demandez-lui ce qu’il faut.</p></details>
+  <details><summary>Comment insérer le tampon dans Word ou un PDF ?</summary><p>Dans Word : Insertion → Image, puis habillage « Devant le texte » pour la faire glisser sur la signature. Dans un PDF : collez l’image dans l’éditeur de fichiers que vous utilisez, ou imprimez, tamponnez et scannez.</p></details>
+  <details><summary>Pourquoi le fond est-il transparent ?</summary><p>Pour que le tampon ressemble à une empreinte sur la page et non à une étiquette blanche. Le fond transparent convient à toute couleur de page.</p></details>
+  <details><summary>Les données que je saisis sont-elles conservées chez vous ?</summary><p>Non. Tout se fait dans votre navigateur et le texte n’est enregistré que sur cet appareil, pour que vous le retrouviez la prochaine fois. Vous pouvez vider les champs à tout moment.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. Gratuit, sans inscription, sans limite et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

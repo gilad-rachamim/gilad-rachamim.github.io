@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "prompts_ech_kotvim_fr",
+ "title": "Comment faire un prompt : testez le vôtre gratuitement | Les outils de Gilad Rachamim",
+ "description": "Comment faire un prompt efficace pour l’IA : huit éléments, un avant/après et un testeur qui montre ce qui manque au vôtre. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrire un bon prompt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Définissez un rôle, un seul objectif, le contexte, le public, le format, la longueur et le ton, et demandez à l’IA de poser des questions s’il manque une information. Le testeur de la page montre les éléments absents de votre prompt.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle longueur pour un prompt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il n’y a pas de longueur idéale. Un prompt doit être assez long pour contenir le contexte et les exigences, sans plus. Trois à dix lignes suffisent le plus souvent.\"}}, {\"@type\": \"Question\", \"name\": \"Le testeur envoie-t-il mon prompt quelque part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’analyse se fait uniquement dans votre navigateur, et aucun texte n’est envoyé à un serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi un prompt en hébreu donne-t-il parfois une moins bonne réponse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les modèles ont été entraînés sur bien plus de textes en anglais, mais les principaux outils écrivent un bon hébreu. Il est utile de demander « un hébreu correct et naturel », de préciser le public, et aussi de demander une reformulation si la réponse sonne comme une traduction.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il écrire « s’il te plaît » à l’IA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela ne change pas vraiment le résultat. Ce qui compte, c’est la clarté : quoi faire, pour qui et sous quel format.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un ingénieur de prompts ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est le métier de celui qui se spécialise dans la rédaction d’instructions pour les modèles de langage et dans le contrôle des résultats. Pour un usage quotidien, aucune formation n’est nécessaire : les huit éléments de la page suffisent pour commencer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-fr.js\" defer></script>",
+ "og_title": "Comment faire un prompt – guide et testeur",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Générateur de prompt",
+   "/kelim/prompts/fr/"
+  ],
+  [
+   "Comment faire un prompt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Comment faire un prompt</h1><p class="sub">Collez un prompt que vous avez écrit : le testeur indique lesquels des huit éléments d’un bon prompt il contient déjà et ce qui manque. En dessous, un court guide avec un avant/après.</p></header>
+<div class="tool pg-tool">
+<div class="field"><label for="pg-in">Collez ici un prompt à tester</label><textarea id="pg-in" rows="7" maxlength="4000">Écris-moi un mail pour mon chef</textarea></div>
+<button class="btn btn-gold" type="button" id="pg-go">Tester le prompt</button>
+<ul class="pg-checks" id="pg-res"><li data-k="role"><b>Rôle</b> – avez-vous précisé quel rôle l’IA doit jouer (professeur, avocat, artisan, correcteur) ?</li><li data-k="goal"><b>Objectif clair</b> – y a-t-il un verbe qui dit quoi faire (écris, résume, planifie, explique, compare) ?</li><li data-k="context"><b>Contexte</b> – avez-vous décrit la situation : qui, où, ce que vous avez déjà essayé, les contraintes ?</li><li data-k="audience"><b>Public</b> – avez-vous indiqué qui lira le résultat ?</li><li data-k="format"><b>Format</b> – avez-vous demandé une forme : liste, tableau, mail, étapes, titres ?</li><li data-k="length"><b>Longueur</b> – avez-vous limité la longueur (100 mots maximum, une demi-page, trois lignes) ?</li><li data-k="tone"><b>Ton</b> – avez-vous précisé le style : formel, chaleureux, factuel, léger ?</li><li data-k="guard"><b>Contre les inventions</b> – avez-vous demandé de ne rien inventer et de poser des questions s’il manque une information ?</li></ul>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_ech_kotvim", "checks": [["role", "Rôle", "([Tt]u es |[Vv]ous êtes|[Aa]gis |[Cc]omporte-toi|[Dd]ans le rôle|[Ee]n tant qu|[Cc]omme un)"], ["goal", "Objectif clair", "([ÉéEe]cris|[ÉéEe]criv|[Rr]édige|[Rr]ésume|[Pp]lanifie|[Ee]xplique|[Cc]ompare|[Cc]onstruis|[Pp]ropose|[Ff]ormule|[Tt]raduis|[Aa]méliore|[Cc]rée)"], ["context", "Contexte", "([Cc]ontexte|[Ss]ituation|[Jj]e suis|[Jj]['’]ai|[Nn]ous |[Ll]e client|[Àà] cause|[Pp]arce qu|[Éé]tant donné)"], ["audience", "Public", "([Pp]ublic|[Ll]ecteur|lira|client|enfant|parents|élèves|chef|[Dd]irecteur|[Dd]estiné)"], ["format", "Format", "([Ll]iste|[Tt]ableau|[Pp]uces|[ÉéEe]tapes|[Tt]itres|[Pp]aragraphes|[Mm]ail|[Nn]uméroté|[Ff]ormat)"], ["length", "Longueur", "(\\d+\\s*(mots|lignes|pages?|points|puces|paragraphes)|[Cc]ourt|[Cc]oncis|[Bb]ref|maximum \\d+|max \\d+)"], ["tone", "Ton", "([Tt]on (formel|chaleureux|léger|professionnel|amical|poli|direct|factuel)|[Ss]ur un ton|[Ss]tyle|[Ff]ormel|[Cc]haleureux|[Ll]éger|[Ff]actuel|[Pp]rofessionnel|[Aa]mical)"], ["guard", "Contre les inventions", "([Nn]['’]invente|[Nn]e devine|[Dd]emande-moi|[Dd]emandez-moi|[Ss]ignale|[Ss]['’]il manque|entre crochets)"]]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Comment faire un prompt : un testeur qui montre ce qui manque au vôtre, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Comment faire un prompt qui marche</h2>
+<p>Quand on cherche comment faire un prompt, on cherche en général une formule. Il n’y en a pas une seule, mais huit éléments reviennent dans tout bon prompt, et le testeur ci-dessus aide à repérer ceux qui manquent. Il se base sur des mots et des tournures courants en français : ce n’est donc qu’une estimation approximative. Un prompt peut obtenir un score faible et rester excellent pour une tâche simple. Un score élevé ne garantit pas non plus une bonne réponse. Le testeur vous donne une courte liste de contrôle avant d’envoyer.</p>
+<h3>Les huit éléments</h3>
+<p><b>Rôle :</b> « Tu es un professeur de mathématiques expérimenté » change le niveau et le style de la réponse. <b>Objectif :</b> un verbe clair, comme écris, résume ou planifie. <b>Contexte :</b> quelle est votre situation, ce que vous avez déjà essayé. <b>Public :</b> qui va lire. <b>Format :</b> liste, tableau, mail ou étapes. <b>Longueur :</b> nombre de mots ou de lignes. <b>Ton :</b> formel, chaleureux, factuel. <b>Contre les inventions :</b> demander de ne rien inventer et de poser des questions s’il manque une information.</p>
+<h3>Avant et après</h3>
+<p>Avant : « Écris-moi un mail pour mon chef ». Après : « Tu es un assistant personnel qui rédige des mails professionnels. Écris un court mail à mon supérieur direct pour demander de reporter la réunion de mardi à 14 h en raison d’un rendez-vous médical pour mon enfant. Ton poli et direct, 70 mots maximum, l’objet en tête, et n’invente aucun détail que je n’ai pas donné. » La différence n’est pas la longueur mais l’information : dans la seconde version, l’IA sait à qui, pourquoi, quand et comment.</p>
+<h3>Les erreurs fréquentes</h3>
+<p>L’erreur la plus courante est de demander beaucoup de choses à la fois. Un prompt qui réclame un mail, un post et un plan marketing donnera trois résultats moyens. Une seule demande par prompt, puis on poursuit la conversation. La deuxième erreur est de taire un contexte important en supposant que l’IA « comprendra ». Elle ignore ce que vous n’avez pas dit. La troisième est de prendre la première réponse pour définitive : la première réponse de l’IA est un brouillon, et une conversation de trois messages vaut presque toujours mieux qu’un seul.</p>
+<p>Si vous ne voulez pas partir de zéro, <a class="gold" href="/kelim/prompts/fr/">le générateur de prompts</a> assemble tous les éléments à partir de champs courts, et<a class="gold" href="/kelim/prompts/muchanim/fr/">les prompts tout prêts</a> offrent un point de départ sur trente sujets. Le tout gratuit, sans inscription et sans publicité.</p>
+<h3>Comment améliorer un prompt déjà écrit</h3>
+<p>Quand le testeur a signalé ce qui manque, ajoutez seulement un ou deux éléments et testez à nouveau. Les huit n’ont pas à figurer dans chaque prompt : une tâche simple, comme traduire une phrase, n’a besoin que d’un objectif et d’un public. Une tâche complexe, comme un business plan, les demande tous.</p>
+<h3>Une conversation plutôt qu’un seul prompt</h3>
+<p>Le premier prompt est une ouverture. Après la réponse, continuez avec de courtes demandes : « Plus court », « Donne trois exemples », « Adopte un ton moins formel ». On arrive ainsi à un bon résultat sans tout reformuler.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Questions et réponses</h2>
+<details><summary>Comment écrire un bon prompt ?</summary><p>Définissez un rôle, un seul objectif, le contexte, le public, le format, la longueur et le ton, et demandez à l’IA de poser des questions s’il manque une information. Le testeur de la page montre les éléments absents de votre prompt.</p></details>
+<details><summary>Quelle longueur pour un prompt ?</summary><p>Il n’y a pas de longueur idéale. Un prompt doit être assez long pour contenir le contexte et les exigences, sans plus. Trois à dix lignes suffisent le plus souvent.</p></details>
+<details><summary>Le testeur envoie-t-il mon prompt quelque part ?</summary><p>Non. L’analyse se fait uniquement dans votre navigateur, et aucun texte n’est envoyé à un serveur.</p></details>
+<details><summary>Pourquoi un prompt en hébreu donne-t-il parfois une moins bonne réponse ?</summary><p>Les modèles ont été entraînés sur bien plus de textes en anglais, mais les principaux outils écrivent un bon hébreu. Il est utile de demander « un hébreu correct et naturel », de préciser le public, et aussi de demander une reformulation si la réponse sonne comme une traduction.</p></details>
+<details><summary>Faut-il écrire « s’il te plaît » à l’IA ?</summary><p>Cela ne change pas vraiment le résultat. Ce qui compte, c’est la clarté : quoi faire, pour qui et sous quel format.</p></details>
+<details><summary>Qu’est-ce qu’un ingénieur de prompts ?</summary><p>C’est le métier de celui qui se spécialise dans la rédaction d’instructions pour les modèles de langage et dans le contrôle des résultats. Pour un usage quotidien, aucune formation n’est nécessaire : les huit éléments de la page suffisent pour commencer.</p></details>
+</section>
+<!--/seo-txt-->
