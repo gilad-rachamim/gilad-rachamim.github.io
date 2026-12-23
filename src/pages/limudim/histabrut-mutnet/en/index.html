@@ -1,0 +1,64 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "מחשבון הסתברות מותנית_en",
+ "title": "Conditional Probability Calculator + Bayes, Free",
+ "description": "Conditional probability calculator with Bayes’ theorem, formulas and solved examples. Enter your data and get a clear answer right away, for free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal52.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the formula for conditional probability?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"P(A|B) equals the probability of both A and B divided by the probability of B.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between conditional probability and Bayes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bayes is a way to calculate the reverse conditional probability from the data you have.\"}}, {\"@type\": \"Question\", \"name\": \"What happens when P(B) equals zero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The conditional probability is undefined, because you cannot assume that something impossible happened.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know if events are independent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check whether P(A|B) equals P(A), or whether the product equals the probability of the intersection.\"}}, {\"@type\": \"Question\", \"name\": \"Why does an accurate test give many false results?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When the disease is rare, most positives come from healthy people, who are the large majority.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator send my numbers anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything is calculated in your browser.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal52-en.js\" defer></script>",
+ "og_title": "Conditional Probability Calculator + Bayes, Free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Studies",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Conditional probability calculator</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">An act of kindness: free, unlimited, no sign-up and no ads. And hundreds more tools as a gift.</p>
+  <p class="sub">The formula, Bayes’ theorem, a two-way table and solved examples.</p>
+</header>
+
+<section class="k-sec g52" data-g52="box">
+<div class="g52-card"><h2 class="g52-sub">Conditional probability</h2><div class="g52-fields"><label class="g52-f">P(A∩B)<input class="g52-in" inputmode="decimal" data-g52-in="ab" value="0.12"></label><label class="g52-f">P(B)<input class="g52-in" inputmode="decimal" data-g52-in="b" value="0.3"></label></div><p class="g52-out" data-g52-res="cond">P(A|B) = 0.4</p><h2 class="g52-sub">Bayes’ theorem</h2><div class="g52-fields"><label class="g52-f">P(A)<input class="g52-in" inputmode="decimal" data-g52-in="a" value="0.01"></label><label class="g52-f">P(B|A)<input class="g52-in" inputmode="decimal" data-g52-in="ba" value="0.99"></label><label class="g52-f">P(B|not A)<input class="g52-in" inputmode="decimal" data-g52-in="bn" value="0.05"></label></div><p class="g52-out" data-g52-res="bayes">P(B) = 0.0594 · P(A|B) = 0.1667</p><p class="g52-note">The example: a test for a rare disease. Change the numbers and the result updates.</p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>What is conditional probability?</h2>
+  <p>Conditional probability is the chance that event A happens when you already know that event B happened. This knowledge narrows the sample space: instead of checking all possible outcomes, you check only the outcomes where B holds, and ask what share of them also satisfy A. It is written P(A|B) and read “the probability of A given B”.</p>
+<h2>The formula</h2>
+  <p><span class="g52-ltr">P(A|B) = P(A∩B) / P(B)</span>, provided that<span class="g52-ltr">P(B) &gt; 0</span>. This also gives the multiplication rule: <span class="g52-ltr">P(A∩B) = P(B) · P(A|B)</span>. Do not confuse <span class="g52-ltr">P(A|B)</span> with <span class="g52-ltr">P(B|A)</span>; these are usually different numbers.</p>
+<h2>Solved example: balls in an urn</h2>
+  <p>An urn holds 5 red balls and 3 blue ones. Two are drawn without replacement. You know the first is red. What is the chance that the second is also red? After the first draw 7 balls remain, 4 of them red, so the answer is 4/7. If you want the chance that both are red, multiply: 5/8 · 4/7 = 5/14.</p>
+<h2>Example with a two-way table</h2>
+  <p>A class has 30 students: 18 girls and 12 boys. 9 girls and 3 boys study physics. You pick a student who studies physics. What is the chance it is a girl? Look only at the 12 physics students: 9 of them are girls, so 9/12 = 0.75.</p><table class="g36-table"><tr><th scope="col"></th><th scope="col">Study physics</th><th scope="col">Do not study it</th><th scope="col">Total</th></tr><tr><td>Girls</td><td>9</td><td>9</td><td>18</td></tr><tr><td>Boys</td><td>3</td><td>9</td><td>12</td></tr><tr><td>Total</td><td>12</td><td>18</td><td>30</td></tr></table>
+<h2>Bayes’ theorem</h2>
+  <p>When you know <span class="g52-ltr">P(B|A)</span> and want the reverse, use Bayes’ theorem: <span class="g52-ltr">P(A|B) = P(B|A)·P(A) / P(B)</span>. <span class="g52-ltr">P(B)</span> is calculated with the law of total probability: <span class="g52-ltr">P(B) = P(A)·P(B|A) + P(not A)·P(B|not A)</span>.</p>
+<h2>The medical test example</h2>
+  <p>A rare disease has a prevalence of 1%. The test detects 99% of those who are sick, but gives a false positive for 5% of healthy people. A person gets a positive result. What is the chance they are sick? Only about 16.7%. The reason: there are far more healthy people than sick ones, so even 5% of them is a large group. This is the most common mistake: assuming the chance is 99%.</p>
+<h2>Independent events</h2>
+  <p>If <span class="g52-ltr">P(A|B) = P(A)</span>, knowing B does not change the chance of A, and the events are independent. In that case <span class="g52-ltr">P(A∩B) = P(A)·P(B)</span>. For example, two coin tosses: the first result does not affect the second. Note: mutually exclusive events (which cannot happen together) are not independent.</p>
+<h2>Probability tree</h2>
+  <p>In school exams and the psychometric exam it is handy to draw a tree: the first branches are A and not A with their probabilities, and from each of them branches B and not B with the conditional probability. Multiply along a path and add between paths. That is all most questions need.</p><p>A self-check tip: the probabilities on all branches leaving one point must add up to 1, and so must the probabilities of all the paths in the whole tree. If you get another number, there is a mistake in one of the multiplications or in a conditional probability, so go back one step.</p>
+<h2>Common mistakes</h2>
+  <ul><li>Swapping <span class="g52-ltr">P(A|B)</span> with<span class="g52-ltr">P(B|A)</span></li><li>Forgetting to shrink the sample space when drawing without replacement</li><li>Treating mutually exclusive events as independent</li><li>Forgetting to multiply by the prevalence in Bayes’ theorem</li></ul>
+<h2>Practice on your own</h2>
+  <p>Roll two dice: what is the chance the sum is 8, given that the first die showed 5? (Answer: 1/6, because you need a 3 on the second.) Check random results with the tools below.</p>
+<h2>Keep learning</h2>
+  <ul><li><a class="gold" href="/limudim/nuschat-bernoulli/en/">Bernoulli formula</a></li><li><a class="gold" href="/limudim/sdarot/en/">Sequences</a></li><li><a class="gold" href="/limudim/matematika/">Math (Hebrew)</a></li><li><a class="gold" href="/kelim/chashiva/matbea/en/">Coin toss</a></li><li><a class="gold" href="/kelim/madrichim/kubiya/">Dice (Hebrew)</a></li></ul>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the formula for conditional probability?</summary><p>P(A|B) equals the probability of both A and B divided by the probability of B.</p></details>
+  <details><summary>What is the difference between conditional probability and Bayes?</summary><p>Bayes is a way to calculate the reverse conditional probability from the data you have.</p></details>
+  <details><summary>What happens when P(B) equals zero?</summary><p>The conditional probability is undefined, because you cannot assume that something impossible happened.</p></details>
+  <details><summary>How do I know if events are independent?</summary><p>Check whether P(A|B) equals P(A), or whether the product equals the probability of the intersection.</p></details>
+  <details><summary>Why does an accurate test give many false results?</summary><p>When the disease is rare, most positives come from healthy people, who are the large majority.</p></details>
+  <details><summary>Does the calculator send my numbers anywhere?</summary><p>No. Everything is calculated in your browser.</p></details>
+</section>
+<!--/seo-txt-->

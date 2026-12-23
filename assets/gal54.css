@@ -1,0 +1,40 @@
+/* גל 54 */
+.g54 [hidden]{display:none!important}
+.g54-card{background:#fff;color:#14213d;border:2px solid #0a5cff;border-radius:14px;padding:10px 8px;margin:10px 0}
+.g54-card label,.g54-card p,.g54-card span,.g54-card small,.g54-card h3,.g54-card td,.g54-card th,.g54-card li,.g54-card dt,.g54-card dd{color:#14213d}
+.g54-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:center;align-items:center}
+.g54-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:6px 14px;border-radius:10px;border:2px solid #0a3fb5;background:#fff;color:#0a3fb5;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.g54-b.g54-main,.g54-b[aria-pressed=true]{background:#0a3fb5;color:#fff}
+.g54-b:focus-visible,.g54-in:focus-visible{outline:3px solid #ff7a00}
+.g54-in{font:inherit;font-size:1.1rem;min-height:44px;width:8em;max-width:100%;box-sizing:border-box;padding:6px 8px;border:2px solid #64748b;border-radius:10px;background:#fff;color:#0b1330}
+.g54-f{display:flex;flex-direction:column;gap:3px;font-weight:700;align-items:center}
+.g54-fields{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0}
+.g54-out{font-size:1.2rem;font-weight:800;text-align:center;background:#eef3ff;color:#0b1330!important;border-radius:12px;padding:12px 8px;min-height:2.6em;margin:8px 0;overflow-wrap:anywhere}
+.g54-note{text-align:center;font-size:.95rem}
+.g54-scroll{overflow-x:auto}
+.g54-card table{width:100%;border-collapse:collapse;text-align:center}
+.g54-card td,.g54-card th{border:1px solid #c7d2e8;padding:6px 3px}
+.g54-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.g54-cal td{height:3em;vertical-align:top;font-weight:700}
+.g54-cal td small{display:block;font-weight:400;font-size:.72rem;line-height:1.2}
+.g54-cal .g54-today{background:#ffe9a8}
+.g54-cal .g54-shabat{background:#eef3ff}
+@media print{.g54-btns{display:none!important}}
+.g54-text{font-family:'Frank Ruhl Libre','David Libre',David,serif;font-size:var(--g54fs,1.45rem);line-height:1.9;text-align:justify;color:#14213d}
+.g54-text p{margin:8px 0}
+.g54-text .g54-rub{font-size:.65em;font-family:inherit;color:#475569;text-align:center}
+.g54-frame{border:6px double #b8860b;border-radius:14px;padding:12px}
+.g54-frame h2{text-align:center;margin:4px 0;color:#14213d}
+@media print{body *{visibility:hidden}.g54-print,.g54-print *{visibility:visible}.g54-print{position:absolute;inset:0 0 auto 0;font-size:1.5rem}}
+.g54-card ul.g54-list{list-style:none;padding:0;margin:8px 0;text-align:right}
+.g54-card ul.g54-list li{padding:2px 0}
+.g54-card ul.g54-list label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.g54-card input[type=checkbox]{width:24px;height:24px;flex:none}
+.g54-card li.g54-best{font-weight:800}
+.g54-set{border:2px solid #c7d2e8;border-radius:12px;margin:10px 0;padding:4px 10px}
+.g54-set legend{font-weight:800;color:#0a3fb5;padding:0 6px}
+.g54-wide{width:14em}
+.g54-note label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.g54-ans{font-size:1.25rem;font-weight:800;text-align:center;background:#eef3ff;color:#0b1330!important;border-radius:12px;padding:12px 8px;margin:8px 0}
+.g54-br{display:block;font-family:'Frank Ruhl Libre','David Libre',David,serif;font-weight:500;font-size:1.35rem;line-height:1.7;margin-top:6px}
+.g54-card td{text-align:center}

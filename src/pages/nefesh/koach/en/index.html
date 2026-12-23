@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "koach",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "koach_en",
+ "title": "Words of Encouragement: How Strong Are You Today?",
+ "description": "Words of encouragement for low days: mark your strength from 1 to 5, choose what can wait without guilt, see your week and share it with your partner.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the strength meter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A simple way to mark how much strength you have today, from 1 to 5, and choose what can wait. At the end of the week you see a graph.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share it with my partner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send a link on WhatsApp. They see your week and what was put off today, with no account and no app.\"}}, {\"@type\": \"Question\", \"name\": \"Is my information stored by you?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is on your phone, and when you share, only inside the link.\"}}, {\"@type\": \"Question\", \"name\": \"What can I put off on a day with no strength?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Things that can be done tomorrow: answering messages, a get-together, errands, paperwork. In the tool you choose what is put off today, without guilt. Do not put off food, drink or medicine your doctor prescribed.\"}}, {\"@type\": \"Question\", \"name\": \"How do I explain to my family that I have no strength today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send them the link. They see your week and what was put off today, and the page also has a few words for family on how to help.\"}}, {\"@type\": \"Question\", \"name\": \"Does this replace therapy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is an everyday tool that helps you listen to yourself and share. The graph can help in a conversation with a doctor or therapist, but it does not replace them.\"}}, {\"@type\": \"Question\", \"name\": \"And what if there are many days without strength?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is a good idea to talk to your family doctor or a professional. You can also call ERAN at 1201. In an emergency – MDA 101.\"}}]}</script>",
+ "og_title": "Words of encouragement – how much strength do you have today?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Strength meter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Words of encouragement and a strength meter</h1>
+  <p class="sub">Some days you have strength, and some days you do not. When you know how much you have today, it is easier to choose, and to let go.</p>
+</header>
+
+<div class="tool" id="koach">
+  <section class="shared-view" id="k-shared" hidden aria-live="polite" style="margin-bottom:1.4rem">
+    <h2 id="k-shared-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem"></h2>
+    <div class="chart" id="k-shared-chart" style="margin-top:.7rem"></div>
+    <p id="k-shared-today" style="margin-top:.7rem;color:var(--parchment)"></p>
+    <p class="note" style="margin-top:.6rem">How to help: on days marked 1–2, fewer questions and fewer plans. You can offer one concrete thing (“I’ll do the shopping today”, “I’ll take the kids”) and stay close. There is no need to fix anything; being there is enough. <a class="gold" href="/nefesh/mishpacha/#zug">More about this</a></p>
+  </section>
+
+  <div class="panel lead-form">
+    <div class="field"><span class="label">How much strength do I have today?</span>
+      <div class="scale" id="k-scale" role="group" aria-label="How much strength, from 1 to 5">
+        <button type="button" data-v="1" aria-pressed="false"><b>1</b><span>Almost none</span></button>
+        <button type="button" data-v="2" aria-pressed="false"><b>2</b><span>A little</span></button>
+        <button type="button" data-v="3" aria-pressed="false"><b>3</b><span>Medium</span></button>
+        <button type="button" data-v="4" aria-pressed="false"><b>4</b><span>Good</span></button>
+        <button type="button" data-v="5" aria-pressed="false"><b>5</b><span>A lot</span></button>
+      </div>
+      <p id="k-advice" style="color:var(--parchment);min-height:1.5em"></p>
+    </div>
+    <div id="k-step2" hidden>
+      <div class="field"><span class="label">What may I put off today?</span>
+        <div class="chips" id="k-defer">
+          <label><input type="checkbox" value="סידורים"> Errands</label>
+          <label><input type="checkbox" value="טלפונים"> Phone calls</label>
+          <label><input type="checkbox" value="לענות להודעות"> Answering messages</label>
+          <label><input type="checkbox" value="ניקיון"> Cleaning</label>
+          <label><input type="checkbox" value="בישול"> Cooking</label>
+          <label><input type="checkbox" value="אירוע או מפגש"> An event or get-together</label>
+          <label><input type="checkbox" value="ניירת"> Paperwork</label>
+          <label><input type="checkbox" value="עבודה או לימודים"> Work or studies</label>
+        </div></div>
+      <div class="field" style="margin-top:.7rem"><label for="k-other">Anything else? <span class="opt">(optional)</span></label><input id="k-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="button" id="k-save" style="margin-top:.9rem">Save today</button>
+      <p class="saved" id="k-saved" role="status"></p>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;text-align:center">My week</h2>
+    <div class="chart" id="k-chart" style="margin-top:.6rem"></div>
+  </section>
+
+  <section class="edit-box" style="margin-top:1.2rem">
+    <p style="font-weight:700;color:var(--cream)">Share with your partner</p>
+    <p class="note">Send a link on WhatsApp, and your partner sees your week’s graph and what can wait today. No account, no app. Whenever you want to update, send it again.</p>
+    <div class="field" style="margin-top:.5rem"><label for="k-name">Your name, as it will appear to them <span class="opt">(optional)</span></label><input id="k-name" type="text" maxlength="30"></div>
+    <a class="btn btn-gold btn-block" href="#" id="k-share" target="_blank" rel="noopener" style="margin-top:.7rem"><svg class="ic"><use href="#wa"/></svg> Send my week</a>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved only on your phone. When you share, the week goes into the link itself, and only whoever receives it can see it.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="koach" data-name="Strength meter">Save a copy to a file</button><button class="linkish" type="button" data-wipe="koach,koach-name">Delete from this phone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Rights of disabled IDF veterans – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">on Shikum App</a>, our partner’s site (in Hebrew).</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Strength meter: how much strength do I have today?</h2>
+  <p>Mark how much strength you have today, from 1 (almost none) to 5 (a lot), and choose what can wait today without guilt: answering messages, an event or get-together, work or studies. At the end of the week you see a graph. Free, no sign-up and no ads.</p>
+  <h3>Why measure your strength at all</h3>
+  <p>Often we wake up with the same list, no matter how much strength we have. On a good day that works. On a hard day it ends in a feeling of failure. When you stop for a moment and ask “How much do I have today?”, you can fit the day to your strength instead of the other way around. This is not a test and not a diagnosis. It is just a way of listening to yourself.</p>
+  <h3>What each number can tell you</h3>
+  <ul>
+    <li><b>1 – Almost none:</b> A day for the basics. Eat, drink, rest. Everything else can wait.</li>
+    <li><b>2 – A little:</b> One small thing, and no more. Choose it in advance.</li>
+    <li><b>3 – Medium:</b> You can do some of the things, with breaks.</li>
+    <li><b>4 – Good:</b> A day when you can make progress, without loading everything onto it.</li>
+    <li><b>5 – A lot:</b> Enjoy it, and save a little strength for tomorrow too.</li>
+  </ul>
+  <h3>Putting things off without guilt</h3>
+  <p>Postponing is not giving up. Errands, paperwork and phone calls can wait until tomorrow. In the tool you mark what is put off today, and that helps you let go: it is written down, it will not be forgotten, and you do not need to hold it in your head. What you usually do not put off: food and drink, medicine your doctor prescribed, and asking for help when you need it.</p>
+  <h3>Seeing your week</h3>
+  <p>The week’s graph shows things that are hard to see from inside. Maybe Sundays are always hard. Maybe your strength drops after a short night. Maybe after meeting friends it actually rises. There are no medical conclusions here, only a picture you can bring to a conversation with whoever is supporting you.</p>
+  <h3>Share with your partner</h3>
+  <p>Send a link on WhatsApp, and your partner sees your week’s graph and what can wait today. No account and no app. That way you do not need to explain it all again every morning, and they know without asking. The page they open also has a few words on how to help on low-strength days: fewer questions, one concrete thing, and staying close.</p>
+  <h3>Your privacy</h3>
+  <p>Everything is saved only on your phone. When you share, the week goes into the link itself, and only whoever receives it can see it. You can save a copy to a file, or delete everything from the phone in one tap.</p>
+  <h3>When to reach out for help</h3>
+  <p>The strength meter is an everyday tool, not treatment. If there are many days in a row of 1 and 2, if it is hard to function, or if difficult thoughts come up, do not stay alone with it. Talk to your family doctor or a mental health professional. ERAN, emotional first aid, is available by phone at 1201. In an emergency call Magen David Adom (MDA) immediately at 101.</p>
+  <h3>More small tools for every day</h3>
+  <p>On a low-strength day, <a class="gold" href="/nefesh/hayom/">Today’s most important thing (Hebrew)</a> helps you choose just one thing. To help your family understand, there is an <a class="gold" href="/nefesh/mishpacha/">explanation for the family (Hebrew)</a>. And for an especially hard moment there is <a class="gold" href="/nefesh/rega/en/">Hard moment</a>: breathing, your own words and support lines.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the strength meter?</summary><p>A simple way to mark how much strength you have today, from 1 to 5, and choose what can wait. At the end of the week you see a graph.</p></details>
+  <details><summary>How do I share it with my partner?</summary><p>Send a link on WhatsApp. They see your week and what was put off today, with no account and no app.</p></details>
+  <details><summary>Is my information stored by you?</summary><p>No. It is on your phone, and when you share, only inside the link.</p></details>
+  <details><summary>What can I put off on a day with no strength?</summary><p>Things that can be done tomorrow: answering messages, a get-together, errands, paperwork. In the tool you choose what is put off today, without guilt. Do not put off food, drink or medicine your doctor prescribed.</p></details>
+  <details><summary>How do I explain to my family that I have no strength today?</summary><p>Send them the link. They see your week and what was put off today, and the page also has a few words for family on how to help.</p></details>
+  <details><summary>Does this replace therapy?</summary><p>No. It is an everyday tool that helps you listen to yourself and share. The graph can help in a conversation with a doctor or therapist, but it does not replace them.</p></details>
+  <details><summary>And what if there are many days without strength?</summary><p>It is a good idea to talk to your family doctor or a professional. You can also call ERAN at 1201. In an emergency – MDA 101.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Words of encouragement and a strength meter: how strong you feel today, what can wait, and sharing with your partner. A free tool}}  {{N:join}}

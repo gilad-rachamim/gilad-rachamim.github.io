@@ -1,0 +1,75 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "yoman",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "yoman_en",
+ "title": "Online Journal – Speak and Get Text | Gilad Rachamim's tools",
+ "description": "Online journal without typing: record half a minute on your phone and your words become Hebrew text. Add one good thing from today. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I keep a journal without writing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You record half a minute, and the tool turns your speech into text and saves it in the journal.\"}}, {\"@type\": \"Question\", \"name\": \"Is the recording saved on the server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is sent for transcription and comes back as text. The journal itself is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use it without internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can write in the journal without internet too. Transcription needs a connection.\"}}, {\"@type\": \"Question\", \"name\": \"What if distress comes up while writing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Do not stay alone with it. Turn to a professional or to ERAN at 1201.\"}}, {\"@type\": \"Question\", \"name\": \"Why keep a journal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Writing, even a little, helps sort out thoughts and see over time what helps. When writing is hard, you can simply talk.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save the journal to a file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There is a button to save a copy to a file, and you can also delete everything from the phone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-en.js\" defer></script>",
+ "og_title": "Online journal by voice – speak, and get text",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Voice journal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online journal you can speak into</h1>
+  <p class="sub">When writing is hard, you can simply talk. Half a minute, whatever comes up. It turns into text and is saved in your journal.</p>
+</header>
+
+<div class="tool" id="yoman">
+  <p class="hk-strip" data-hk="yoman" data-gentle="1" data-verb="You wrote in your journal" data-pill="In your journal" data-tool="yoman" hidden></p>
+  <div class="rec">
+    <button class="rec-btn" type="button" id="y-rec">🎙<br>Record</button>
+    <p class="status" id="y-status" role="status" aria-live="polite">Tap, speak, and tap again to finish. Up to 3 minutes.</p>
+    <button class="btn btn-line btn-sm" type="button" id="y-retry" hidden>Try transcribing again</button>
+  </div>
+
+  <div class="lead-form">
+    <div class="field"><label for="y-text">What happened today <span class="opt">(you can also type, or fix a word)</span></label>
+      <textarea id="y-text" maxlength="4000" placeholder="The text from the recording will appear here"></textarea></div>
+    <div class="field"><label for="y-good">🌱 One line: what was good today? <span class="opt">(even something small)</span></label>
+      <input id="y-good" type="text" maxlength="140" placeholder="For example: I had a quiet coffee on the balcony"></div>
+    <button class="big-btn" type="button" id="y-save">Save to the journal</button>
+    <p class="saved" id="y-saved" role="status"></p>
+  </div>
+  <div id="y-hk" hidden></div>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;text-align:center">Your journal</h2>
+    <div class="entries" id="y-list"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>The journal is saved only on your phone. The recording is sent to the cloud for transcription (the project's own server), comes back as text, and is not stored there. Without internet you can type, and the journal itself works.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="yoman" data-name="Voice journal">Save a copy of the journal to a file</button><button class="linkish" type="button" data-wipe="yoman">Delete the journal from this phone</button></div>
+  <p class="note" style="text-align:center;margin-top:.8rem">Need to transcribe a long recording, <a class="gold" href="/kelim/tamlul/sicha/en/">a conversation</a> or <a class="gold" href="/kelim/tamlul/shiur/en/">a lesson</a>? <a class="gold" href="/kelim/tamlul/en/">The full transcription tool</a></p>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Rights of disabled IDF veterans – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">on Shikum App</a>, our partner’s site (in Hebrew).</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A journal without writing: speak, and it becomes text</h2>
+  <p>When writing is hard, you can simply talk. Tap, speak for up to 3 minutes, and your speech becomes Hebrew text. You can fix a word, and add one line: what was good today, even something small.</p>
+  <h3>Your journal</h3>
+  <p>All entries are saved in the journal on your phone. You can save a copy to a file, or delete everything from the phone.</p>
+  <p>The recording is sent to the cloud for transcription, comes back as text and is not stored there. Without internet you can type. More quiet tools: <a class="gold" href="/nefesh/hayom/">Today’s most important thing (Hebrew)</a> and<a class="gold" href="/nefesh/en/">Mind and daily life</a>.</p>
+</section>
+<section class="k-sec"><h2>Ideas for what to say in a journal entry</h2><p>You do not need a plan to start a journal. If nothing comes to mind, begin with where you are and what you are doing right now. Then you might say what took most of your energy today, what you would like to remember, or one thing you want to try tomorrow. Full sentences are not required, and there is no need to sound clever: the entry is for you. Some people record at the same point each day, such as on the way home or before bed, so that it becomes a habit. Others only open the journal when something is weighing on them. Both ways are fine. After a week or two, read back over the entries and notice what comes up again, especially in the line about what was good.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I keep a journal without writing?</summary><p>You record half a minute, and the tool turns your speech into text and saves it in the journal.</p></details>
+  <details><summary>Is the recording saved on the server?</summary><p>No. It is sent for transcription and comes back as text. The journal itself is saved only on your phone.</p></details>
+  <details><summary>Can I use it without internet?</summary><p>You can write in the journal without internet too. Transcription needs a connection.</p></details>
+  <details><summary>What if distress comes up while writing?</summary><p>Do not stay alone with it. Turn to a professional or to ERAN at 1201.</p></details>
+  <details><summary>Why keep a journal?</summary><p>Writing, even a little, helps sort out thoughts and see over time what helps. When writing is hard, you can simply talk.</p></details>
+  <details><summary>Can I save the journal to a file?</summary><p>Yes. There is a button to save a copy to a file, and you can also delete everything from the phone.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Online journal by voice: speak for half a minute and get Hebrew text. A journal saved only on your phone. Free}}  {{N:join}}
