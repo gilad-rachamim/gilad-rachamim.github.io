@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_tzaad_fr",
+ "title": "Python Tutor en ligne : voyez votre code s’exécuter | Les outils de Gilad Rachamim",
+ "description": "Python Tutor en ligne : collez du code Python ou JavaScript et exécutez-le ligne par ligne. Suivez chaque variable, tableau et appel récursif.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tz-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-bottom:.6rem}.tz-top .field{flex:1 1 14rem;margin:0}.tz-in{width:100%;min-height:16rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;resize:vertical;tab-size:2;unicode-bidi:plaintext}.tz-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.tz-grid2{display:grid;gap:.9rem}@media(min-width:900px){.tz-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.tz-code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;line-height:1.55;max-height:24rem;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#cfe3c8;padding:.4rem 0;position:relative}.tz-ln{white-space:pre;padding:0 .7rem 0 0;border-left:3px solid transparent}.tz-ln span{display:inline-block;width:2.4em;text-align:right;margin-right:.8em;color:#6f7d6a;user-select:none}.tz-ln.cur{background:rgba(216,179,95,.2);border-left-color:var(--gold);color:#fff}.tz-ln.was{background:rgba(255,255,255,.04)}.tz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.6rem 0 .3rem}.tz-ctl button{min-width:2.6rem}.tz-ctl select{width:auto;padding:.35rem .5rem}.tz-range{width:100%;accent-color:var(--gold)}.tz-count{color:var(--muted);font-size:.85rem}.tz-ev{padding:.6rem .8rem;border-radius:12px;background:rgba(216,179,95,.08);border:1px solid var(--gold-soft);color:var(--parchment);line-height:1.7;margin-bottom:.6rem}.tz-frame{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-bottom:.5rem;opacity:.7}.tz-frame.top{opacity:1;border-color:var(--gold)}.tz-frame h3{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;color:var(--cream);text-align:left}.tz-frame h3 small{font-family:var(--sans,inherit);color:var(--muted);font-weight:400}.tz-frame dl{display:grid;gap:.3rem;margin-top:.35rem}.tz-var{display:grid;grid-template-columns:minmax(3.2rem,auto) 1fr;gap:.6rem;align-items:baseline;direction:ltr;padding:.15rem .35rem;border-radius:8px}.tz-var.chg{background:rgba(159,211,155,.13);box-shadow:inset 3px 0 0 #9fd39b}.tz-var dt{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-weight:600;font-size:.9rem;margin:0}.tz-var dd{margin:0;min-width:0}.tz-grid2>div{min-width:0}.tz-var dd{font-family:ui-monospace,Consolas,monospace;color:#e9f5e1;font-size:.88rem;overflow-x:auto;text-align:left}.tz-n{color:#9fd3f0}.tz-s{color:#f0d29b}.tz-k{color:#b9a8e6}.tz-p{color:#cfe3c8}.tz-arr{display:inline-flex;flex-wrap:wrap;gap:2px;padding-bottom:.2rem}.tz-cell{display:inline-grid;justify-items:center;min-width:2.2rem}.tz-cell b{display:block;min-width:2.2rem;text-align:center;padding:.25rem .3rem;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.04);font-weight:400}.tz-cell.on b{border-color:var(--gold);background:rgba(216,179,95,.22)}.tz-cell i{font-style:normal;font-size:.7rem;color:#6f7d6a}.tz-cell em{font-style:normal;font-size:.72rem;color:var(--gold);font-weight:700}.tz-grid{border-collapse:collapse}.tz-grid td{border:1px solid var(--line);padding:.2rem .45rem;text-align:center}.tz-grid td.half{background:rgba(216,179,95,.07)}.tz-grid td.on{background:rgba(216,179,95,.3)}.tz-out{margin-top:.5rem}.tz-out b{color:var(--cream);font-size:.9rem}.tz-out pre{margin-top:.3rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.6rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;text-align:left}.tz-tips{display:grid;gap:.3rem;color:var(--body);font-size:.9rem;line-height:1.6;margin-top:.4rem}.tz-draw{border:1px solid var(--line);border-radius:12px;padding:.45rem .4rem .3rem;margin-bottom:.6rem;overflow-x:auto;background:rgba(0,0,0,.28)}.tz-draw svg{display:block;height:auto;margin:0 auto}.tz-dt{font-size:.82rem;color:var(--cream);margin:0 .35rem .25rem}.tz-dt span{color:var(--muted)}.tz-nd{fill:#1d2a22;stroke:#7d8c78;stroke-width:1.5}.tz-nd.on{stroke:var(--gold);stroke-width:3}.tz-nd.vis{fill:#3f6b45}.tz-nd.que{stroke:var(--gold);stroke-dasharray:4 3;stroke-width:2}.tz-nd.on.que{stroke-dasharray:none}.tz-nt{fill:#f2f7ee;font:600 13px ui-monospace,Consolas,monospace}.tz-pl{fill:var(--gold);font:700 11px ui-monospace,Consolas,monospace}.tz-e{stroke:#a7b8a2;stroke-width:1.6;fill:none}.tz-e.new{stroke:#9fd39b;stroke-width:2.6}.tz-e.on{stroke:var(--gold);stroke-width:2.8}.tz-e.nul{stroke:#6f7d6a;stroke-dasharray:2 2}.tz-ah{fill:#a7b8a2}.tz-ahn{fill:#9fd39b}.tz-nl{fill:#8a9785;font:11px ui-monospace,Consolas,monospace}.tz-w{fill:#f0d29b;font:600 11px ui-monospace,Consolas,monospace}.tz-dd{fill:#9fd3f0;font:600 11px ui-monospace,Consolas,monospace}.tz-lgd{display:flex;flex-wrap:wrap;gap:.35rem .9rem;justify-content:center;font-size:.78rem;color:var(--muted);margin:.25rem 0 0}.tz-lgd span{display:inline-flex;align-items:center;gap:.3rem}.tz-lgd b{color:var(--cream);font-weight:600}.tz-lgd i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:1.5px solid #7d8c78}.tz-lgd i.v{background:#3f6b45}.tz-lgd i.q{border:2px dashed var(--gold)}.tz-lgd i.d{border:0;background:#9fd3f0;width:.5rem;height:.5rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment voir ce que fait le code ligne par ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le code avec un appel à la fonction à la fin, puis cliquez sur « Exécuter pas à pas ». Avancez et reculez ensuite avec les flèches.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il avec Python ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Python tourne dans le navigateur grâce à Pyodide. Il n’y a ni input() ni paquets externes.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on visualiser la récursion ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque appel s’affiche comme une boîte dans la pile, avec ses variables. Celle du haut est en cours d’exécution.\"}}, {\"@type\": \"Question\", \"name\": \"Le code est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il s’exécute dans votre navigateur, dans un environnement isolé, et rien n’est envoyé.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on revenir une étape en arrière ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque étape est conservée, et « Précédent » remet le code et toutes les variables exactement dans l’état où ils étaient. C’est ce qui aide à comprendre où une valeur a changé.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l’exécution s’arrête-t-elle au milieu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il y a une limite de 2 000 étapes par exécution, pour qu’une boucle infinie ne bloque pas le navigateur. Si le code est long, réduisez l’entrée, par exemple un tableau de 10 éléments au lieu de 1 000.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/vendor/acorn/acorn.js\" defer></script><script src=\"/assets/tichnut-sim-data-fr.js\" defer></script><script src=\"/assets/tichnut-tzaad-fr.js\" defer></script>",
+ "og_title": "Python Tutor : voyez ce que fait votre code",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour développeurs",
+   "/kelim/tichnut/fr/"
+  ],
+  [
+   "Pas à pas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Python Tutor : voyez ce que fait votre code en Python et JavaScript</h1>
+  <p class="sub">Que fait vraiment votre code ? En Python ou en JavaScript, vous le voyez ici : la ligne en cours, chaque variable et ce qui a changé, les tableaux avec des flèches sur les indices, la pile d’appels en récursion, ainsi que les listes chaînées, les arbres et les graphes dessinés. Pour apprendre, déboguer et préparer un entretien.</p>
+</header>
+<div class="tool">
+  <div id="tz-edit" hidden>
+    <div class="tz-top">
+      <div class="field" style="flex:0 1 9rem"><label for="tz-lang">Langage</label><select id="tz-lang"><option value="js">JavaScript</option><option value="py">Python</option></select></div>
+      <div class="field"><label for="tz-ex">Exemple ou exercice</label><select id="tz-ex"></select></div>
+    </div>
+    <textarea id="tz-in" class="tz-in" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Le code"></textarea>
+    <div class="tz-btns"><button class="btn btn-gold btn-sm" type="button" id="tz-run">▶ Exécuter pas à pas (Ctrl+Enter)</button></div>
+    <p class="note" id="tz-note-js">Écrivez une fonction, puis un appel à la fin, par exemple <code dir="ltr">sum([1, 2, 3]);</code>. On peut aussi <code dir="ltr">console.log</code>.</p>
+    <p class="note" id="tz-note-py" hidden>Écrivez une fonction avec <code dir="ltr">def</code>, puis un appel à la fin, par exemple <code dir="ltr">my_sum([1, 2, 3])</code>. On peut aussi <code dir="ltr">print</code>. L’indentation (les espaces en début de ligne) compte en Python.</p>
+  </div>
+  <div id="tz-msg" aria-live="polite"></div>
+
+  <div id="tz-view" hidden>
+    <div class="tz-grid2">
+      <div>
+        <div class="tz-code" id="tz-code"></div>
+        <div class="tz-ctl">
+          <button class="btn btn-line btn-sm" type="button" id="tz-first" title="Début">⏮</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-prev">← Précédent</button>
+          <button class="btn btn-gold btn-sm" type="button" id="tz-next">Suivant →</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-last" title="Fin">⏭</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-play">▶ Lecture</button>
+          <select id="tz-speed" aria-label="Vitesse"><option value="1200">Lente</option><option value="600" selected>Normale</option><option value="250">Rapide</option></select>
+        </div>
+        <input class="tz-range" type="range" id="tz-range" min="0" max="0" value="0" aria-label="Étape">
+        <p class="tz-count" id="tz-count"></p>
+        <button class="btn btn-line btn-sm" type="button" id="tz-editbtn">✏️ Modifier le code ou choisir un exemple</button>
+      </div>
+      <div aria-live="polite">
+        <div class="tz-ev" id="tz-ev"></div>
+        <div id="tz-draw" hidden></div>
+        <div id="tz-frames"></div>
+        <div id="tz-outbox"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="tn-h" style="margin-top:1.4rem;color:var(--cream);font-size:1.1rem">Comment bien s’en servir</h2>
+  <div class="tz-tips">
+    <p>✦ <b>Avant de cliquer sur « Suivant », devinez</b> ce qui va changer. Quand votre prévision ne correspond pas à ce qui se passe, c’est exactement là que se trouve le bug, ou la partie que vous n’avez pas encore comprise.</p>
+    <p>✦ <b>En vert</b> : la variable qui a changé à la dernière étape. <b>En or</b> : les cases du tableau vers lesquelles pointent les variables i, j, lo, hi, mid, left, right.</p>
+    <p>✦ <b>En récursion</b> , chaque appel a sa propre boîte dans la pile, avec ses propres variables. La boîte du haut, au cadre doré, est celle qui s’exécute en ce moment. En dessous, les appels qui l’attendent.</p>
+    <p>✦ <b>Les listes chaînées, arbres et graphes sont dessinés</b> avec des flèches. Un nom en or au-dessus d’un nœud est une variable qui pointe actuellement vers lui (par exemple <span dir="ltr">prev, curr</span>), et une flèche verte est une flèche créée ou modifiée à cette étape. Dans un graphe : vert = visité, cadre en pointillés = en attente dans la file. Essayez les exemples « Liste chaînée », « Arbre binaire de recherche » et « BFS dans un graphe ».</p>
+    <p>✦ Au clavier : flèche droite pour l’étape suivante, flèche gauche pour la précédente.</p>
+  </div>
+
+  <p class="tn-shut">💛 Cet outil est gratuit et sans publicité. Je le construis seul et le finance de ma poche, avec amour. S’il vous aide, <a class="gold" href="/kelim/tichnut/#shutafim">devenez partenaire du projet</a>: un parrainage, un exercice que vous rédigez ou un petit soutien.</p>
+  <p class="disclaimer">Le code s’exécute uniquement dans votre navigateur, dans un environnement isolé (Web Worker), et rien n’est envoyé. JavaScript ou Python, jusqu’à 2 000 étapes par exécution. Python tourne dans le navigateur grâce à Pyodide : environ 14 Mo se chargent la première fois, puis restent enregistrés. En Python, il n’y a ni input() ni paquets externes. Le code asynchrone (setTimeout, Promise, async) n’est pas affiché pas à pas. Pour vous entraîner : <a class="gold" href="/kelim/tichnut/simulator/">le simulateur d’entretien (en hébreu)</a> · <a class="gold" href="/kelim/tichnut/miunim/fr/">Les tris en mouvement</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un outil qui exécute le code pas à pas et montre les variables, les tableaux et la récursion. Parfait pour apprendre à programmer et comprendre les algorithmes, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami qui apprend la programmation</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Voir le code s’exécuter : un Python Tutor visuel</h2>
+  <p>Collez du code JavaScript ou Python et exécutez-le ligne par ligne. La ligne en cours est surlignée et chaque variable s’affiche avec ce qui a changé à la dernière étape. Dans les tableaux, des flèches marquent les indices i, j, lo, hi et mid ; en récursion, chaque appel a sa propre boîte dans la pile.</p>
+  <h3>Listes, arbres et graphes</h3>
+  <p>Les structures de données sont dessinées avec des flèches : des pointeurs comme prev et curr au-dessus des nœuds, une flèche verte pour ce qui a changé, et dans un graphe on voit les nœuds visités et ceux qui attendent dans la file. Astuce : avant « Suivant », devinez ce qui va changer. Là où votre prévision se trompe, là est le bug.</p>
+  <p>Le code s’exécute uniquement dans votre navigateur, jusqu’à 2 000 étapes par exécution. Python tourne avec Pyodide, et environ 14 Mo se chargent la première fois. Voir aussi : <a class="gold" href="/kelim/tichnut/simulator/">Simulateur d’entretien technique (en hébreu)</a> et<a class="gold" href="/kelim/tichnut/miunim/fr/">Les tris en mouvement</a>.</p>
+  <h3>Piloter l’exécution</h3>
+  <p>« Suivant » et « Précédent » avancent ou reculent d’une étape, ⏮ et ⏭ sautent au début et à la fin, et « Lecture » déroule tout seul à vitesse lente, normale ou rapide. Vous pouvez choisir un exemple tout prêt, comme un tri ou une recherche dichotomique, ou modifier le code et le relancer.</p>
+  <h3>À qui cela sert</h3>
+  <p>Aux étudiants d’un cours d’introduction qui veulent voir ce que fait réellement une boucle ou une récursion, aux enseignants qui expliquent au tableau, et à tous ceux qui cherchent un bug sans comprendre où la valeur a changé.</p>
+  <h3>Exemples prêts à l’emploi</h3>
+  <p>Tri à bulles, recherche dichotomique avec lo, hi et mid, factorielle récursive, listes chaînées, arbres et graphes. Dans chaque exemple, vous voyez les variables évoluer et vous comprenez l’algorithme avec vos yeux. Vous pouvez aussi coller votre propre code.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés par générosité : gratuits, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil</a>.</p>
+  <h3>Boucles et récursion</h3>
+  <p>Voyez chaque appel et chaque variable changer, ligne après ligne.</p>
+<h3>Exemple : trouver un bug dans une recherche dichotomique</h3>
+  <p>Voici une recherche dichotomique avec un petit bug fréquent :</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def search(a, x):
+    lo, hi = 0, len(a) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if a[mid] == x: return mid
+        if a[mid] &lt; x: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+
+print(search([1, 3, 5, 7], 7))</code></pre>
+  <p>Exécutez-la pas à pas en observant les flèches. Après deux tours, <code>lo</code> et<code>hi</code> pointent tous les deux sur 7, mais la condition <code>lo &lt; hi</code> n’est plus vraie et la boucle se termine avec <code>-1</code>. La correction est <code>lo &lt;= hi</code>. À la lecture du code, on passe facilement à côté. En voyant les flèches s’arrêter sur la même case, c’est tout de suite évident.</p>
+  <h3>La différence avec un débogueur classique</h3>
+  <p>Le débogueur d’un environnement de développement, comme celui de VS Code, s’arrête sur des points d’arrêt choisis et convient à un grand projet. Ici, chaque étape est conservée : on peut aussi revenir en arrière, voir les tableaux et les structures de données dessinés, et envoyer un lien à un ami. Cela convient à une fonction ou à un exercice, pas à un logiciel complet.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment voir ce que fait le code ligne par ligne ?</summary><p>Collez le code avec un appel à la fonction à la fin, puis cliquez sur « Exécuter pas à pas ». Avancez et reculez ensuite avec les flèches.</p></details>
+  <details><summary>Cela fonctionne-t-il avec Python ?</summary><p>Oui. Python tourne dans le navigateur grâce à Pyodide. Il n’y a ni input() ni paquets externes.</p></details>
+  <details><summary>Peut-on visualiser la récursion ?</summary><p>Oui. Chaque appel s’affiche comme une boîte dans la pile, avec ses variables. Celle du haut est en cours d’exécution.</p></details>
+  <details><summary>Le code est-il envoyé à un serveur ?</summary><p>Non. Il s’exécute dans votre navigateur, dans un environnement isolé, et rien n’est envoyé.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+  <details><summary>Peut-on revenir une étape en arrière ?</summary><p>Oui. Chaque étape est conservée, et « Précédent » remet le code et toutes les variables exactement dans l’état où ils étaient. C’est ce qui aide à comprendre où une valeur a changé.</p></details>
+  <details><summary>Pourquoi l’exécution s’arrête-t-elle au milieu ?</summary><p>Il y a une limite de 2 000 étapes par exécution, pour qu’une boucle infinie ne bloque pas le navigateur. Si le code est long, réduisez l’entrée, par exemple un tableau de 10 éléments au lieu de 1 000.</p></details>
+</section>
+<!--/seo-txt-->

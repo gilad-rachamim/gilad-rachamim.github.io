@@ -496,7 +496,7 @@
     });
     var sexes = $$('[data-sex]'), style = $('[data-style]'), letter = $('[data-letter]'), short = $('[data-short]');
     var favs = load('g38-dogs', []), cur = '', shown = {};
-    var letters = 'אבגדהוזחטיכלמנסעפצקרשת';
+    var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     letter.innerHTML = '<option value="">Toutes les lettres</option>' + letters.split('').map(function (c) { return '<option>' + c + '</option>'; }).join('');
     function sex() { var on = sexes.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0]; return on ? on.getAttribute('data-sex') : ''; }
     function pool() {
@@ -504,8 +504,8 @@
       return all.filter(function (x) {
         if (s && x.sex !== s && x.sex !== 'u') return false;
         if (style.value && x.style !== style.value) return false;
-        if (letter.value && x.n.charAt(0) !== letter.value) return false;
-        if (short.checked && x.n.replace(/[^א-ת]/g, '').length > 4) return false;
+        if (letter.value && x.n.charAt(0).normalize('NFD').charAt(0) !== letter.value) return false;
+        if (short.checked && x.n.replace(/[^a-zA-ZÀ-ÿ]/g, '').length > 4) return false;
         if (seen[x.n]) return false;
         seen[x.n] = 1; return true;
       });
