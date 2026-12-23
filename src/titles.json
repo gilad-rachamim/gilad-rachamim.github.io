@@ -7352,8 +7352,8 @@
 "description": "Prélèvement de la hallah : calculez selon le poids de farine. Bénédiction vocalisée, déroulement et cas d’oubli."
 },
 "kodesh/havdala": {
-"description": "אומרים הבדלה מנוקדת בנוסח עדות המזרח, ספרד או אשכנז. עם שעת צאת השבת בעיר שלכם והדפסה.",
-"title": "הבדלה – הנוסח המלא מנוקד וצאת השבת בעיר שלך"
+  "description": "הבדלה ספרדי, עדות המזרח ואשכנז, מנוקדת ובאות ברורה. אמרו עם שעת צאת השבת בעיר שלכם, או הדפיסו.",
+  "title": "הבדלה ספרדי: אמרו את הנוסח המלא המנוקד, בחינם"
 },
 "kodesh/havdala/en": {
 "description": "Havdalah blessings for Saturday night, line by line, in large print. With transliteration, English, wine, spices and candle."

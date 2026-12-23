@@ -26,3 +26,4 @@
 .g52-frame{border:6px double #b8860b;border-radius:14px;padding:12px}
 .g52-frame h2{text-align:center;margin:4px 0;color:#14213d}
 @media print{body *{visibility:hidden}.g52-print,.g52-print *{visibility:visible}.g52-print{position:absolute;inset:0 0 auto 0;font-size:1.5rem}}
+.g52-card h2.g52-sub{font-size:1.15rem;color:#14213d;margin:10px 0 6px}

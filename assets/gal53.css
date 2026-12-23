@@ -1,0 +1,37 @@
+/* גל 53 */
+.g53 [hidden]{display:none!important}
+.g53-card{background:#fff;color:#14213d;border:2px solid #0a5cff;border-radius:14px;padding:10px 8px;margin:10px 0}
+.g53-card label,.g53-card p,.g53-card span,.g53-card small,.g53-card h3,.g53-card td,.g53-card th,.g53-card li,.g53-card dt,.g53-card dd{color:#14213d}
+.g53-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:center;align-items:center}
+.g53-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:6px 14px;border-radius:10px;border:2px solid #0a3fb5;background:#fff;color:#0a3fb5;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.g53-b.g53-main,.g53-b[aria-pressed=true]{background:#0a3fb5;color:#fff}
+.g53-b:focus-visible,.g53-in:focus-visible{outline:3px solid #ff7a00}
+.g53-in{font:inherit;font-size:1.1rem;min-height:44px;width:8em;max-width:100%;box-sizing:border-box;padding:6px 8px;border:2px solid #64748b;border-radius:10px;background:#fff;color:#0b1330}
+.g53-f{display:flex;flex-direction:column;gap:3px;font-weight:700;align-items:center}
+.g53-fields{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0}
+.g53-out{font-size:1.2rem;font-weight:800;text-align:center;background:#eef3ff;color:#0b1330!important;border-radius:12px;padding:12px 8px;min-height:2.6em;margin:8px 0;overflow-wrap:anywhere}
+.g53-note{text-align:center;font-size:.95rem}
+.g53-scroll{overflow-x:auto}
+.g53-card table{width:100%;border-collapse:collapse;text-align:center}
+.g53-card td,.g53-card th{border:1px solid #c7d2e8;padding:6px 3px}
+.g53-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.g53-cal td{height:3em;vertical-align:top;font-weight:700}
+.g53-cal td small{display:block;font-weight:400;font-size:.72rem;line-height:1.2}
+.g53-cal .g53-today{background:#ffe9a8}
+.g53-cal .g53-shabat{background:#eef3ff}
+@media print{.g53-btns{display:none!important}}
+.g53-text{font-family:'Frank Ruhl Libre','David Libre',David,serif;font-size:var(--g53fs,1.45rem);line-height:1.9;text-align:justify;color:#14213d}
+.g53-text p{margin:8px 0}
+.g53-text .g53-rub{font-size:.65em;font-family:inherit;color:#475569;text-align:center}
+.g53-frame{border:6px double #b8860b;border-radius:14px;padding:12px}
+.g53-frame h2{text-align:center;margin:4px 0;color:#14213d}
+@media print{body *{visibility:hidden}.g53-print,.g53-print *{visibility:visible}.g53-print{position:absolute;inset:0 0 auto 0;font-size:1.5rem}}
+.g53-card ul.g53-list{list-style:none;padding:0;margin:8px 0;text-align:right}
+.g53-card ul.g53-list li{padding:2px 0}
+.g53-card ul.g53-list label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.g53-card input[type=checkbox]{width:24px;height:24px;flex:none}
+.g53-card li.g53-best{font-weight:800}
+.g53-set{border:2px solid #c7d2e8;border-radius:12px;margin:10px 0;padding:4px 10px}
+.g53-set legend{font-weight:800;color:#0a3fb5;padding:0 6px}
+.g53-wide{width:14em}
+.g53-note label{display:inline-flex;align-items:center;gap:8px;min-height:44px}

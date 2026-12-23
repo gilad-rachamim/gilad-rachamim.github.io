@@ -153,9 +153,9 @@ make(M, tool='מזמור לתודה',
 
 # ---------- 4. עירוב תבשילין ----------
 w = ('<p><b>מתי צריך עירוב תבשילין בשנים הקרובות (ארץ ישראל):</b></p><ul data-g52-eruv><li>טוען…</li></ul>'
-     + tools_row() + '<div class="g52-text g52-print"><h3>ברכה</h3>' + para([(lines('eruv', [2])[0], False)])
-     + '<h3>נוסח העירוב (ארמית)</h3>' + para([(lines('eruv', [3])[0], False)])
-     + '<h3>בעברית פשוטה</h3><p>בעירוב זה יהא מותר לנו לאפות, לבשל, להטמין, להדליק נר ולעשות כל צרכינו מיום טוב לשבת, לנו ולכל ישראל הדרים בעיר הזאת.</p></div>' + p(SRC))
+     + tools_row() + '<div class="g52-text g52-print"><h2 class="g52-sub">ברכה</h2>' + para([(lines('eruv', [2])[0], False)])
+     + '<h2 class="g52-sub">נוסח העירוב (ארמית)</h2>' + para([(lines('eruv', [3])[0], False)])
+     + '<h2 class="g52-sub">בעברית פשוטה</h2><p>בעירוב זה יהא מותר לנו לאפות, לבשל, להטמין, להדליק נר ולעשות כל צרכינו מיום טוב לשבת, לנו ולכל ישראל הדרים בעיר הזאת.</p></div>' + p(SRC))
 make(E_, tool='עירוב תבשילין',
      title='עירוב תבשילין: ברכו נכון והניחו בזמן, בחינם',
      desc='עירוב תבשילין: הברכה והנוסח המלא, איך מניחים ומתי. בדקו באיזה חג בשנים הקרובות צריך להניח אותו.',
@@ -184,8 +184,8 @@ def inp(n, label, v):
     return '<label class="g52-f">%s<input class="g52-in" inputmode="decimal" data-g52-in="%s" value="%s"></label>' % (label, n, v)
 
 
-w = ('<h3>הסתברות מותנית</h3><div class="g52-fields">' + inp('ab', 'P(A∩B)', '0.12') + inp('b', 'P(B)', '0.3')
-     + '</div><p class="g52-out" data-g52-res="cond">P(A|B) = 0.4</p><h3>משפט בייס</h3><div class="g52-fields">'
+w = ('<h2 class="g52-sub">הסתברות מותנית</h2><div class="g52-fields">' + inp('ab', 'P(A∩B)', '0.12') + inp('b', 'P(B)', '0.3')
+     + '</div><p class="g52-out" data-g52-res="cond">P(A|B) = 0.4</p><h2 class="g52-sub">משפט בייס</h2><div class="g52-fields">'
      + inp('a', 'P(A)', '0.01') + inp('ba', 'P(B|A)', '0.99') + inp('bn', 'P(B|לא A)', '0.05')
      + '</div><p class="g52-out" data-g52-res="bayes">P(B) = 0.0594 · P(A|B) = 0.1667</p><p class="g52-note">הדוגמה: בדיקה למחלה נדירה. שנו את המספרים והתוצאה מתעדכנת.</p>')
 make(H, tool='מחשבון הסתברות מותנית',
