@@ -2,7 +2,9 @@ import { DurableObject } from 'cloudflare:workers';
 
 // אישורי הגעה ולוח מעקב למחולל ההזמנות לכל אירוע (/kelim/eruim/hazmana/) – Cloudflare Worker + KV.
 // נפרד משרת הברית של המוהל (tools/rsvp-worker), שלא משתנה.
-// פרטי האירוע והתשובות במפתח KV אחד, ונמחקים מעצמם 30 יום אחרי האירוע.
+// פרטי האירוע במפתח KV אחד, ונמחקים מעצמם 30 יום אחרי האירוע.
+// התשובות ב-Durable Object של האירוע, רשומה לכל תשובה: ב-KV שתי תשובות באותו רגע דרסו זו את זו.
+// תשובות ישנות שנשארו ב-KV (ev.answers) רק נקראות ומתמזגות.
 // רשימת המוזמנים המשותפת (שמות, טלפונים, צדדים, שיוכים) ב-Durable Object לכל אירוע (GuestList):
 // עקביות מלאה כששני בני הזוג עורכים, נגישה רק עם טוקן הניהול, ונמחקת ב-alarm באותו מועד.
 //
@@ -152,8 +154,27 @@ export class GuestList extends DurableObject {
     await this.ctx.storage.setAlarm(exp);
     return st;
   }
+  async answers(old) { // old = תשובות ישנות מ-KV; מה שנשמר כאן גובר
+    const out = Object.assign({}, old);
+    for (const [k, v] of await this.ctx.storage.list({ prefix: 'a:' })) out[k.slice(2)] = v;
+    return out;
+  }
+  async answer(aid, rec, old, exp) { // הוספה או עדכון של תשובה אחת, בלי לגעת באחרות
+    const all = await this.answers(old);
+    if (!all[aid]) {
+      if (Object.keys(all).length >= LIM.answers) return null;
+      aid = 'a' + shortId(6);
+    }
+    const prev = all[aid] || {}, s = rec.s || prev.s, g = rec.g || prev.g;
+    delete rec.s; delete rec.g;
+    if (g) rec.g = g;
+    if (s) rec.s = s;
+    await this.ctx.storage.put('a:' + aid, rec);
+    await this.ctx.storage.setAlarm(exp);
+    return aid;
+  }
   async expire(exp) { // תאריך האירוע השתנה
-    if (await this.ctx.storage.get('list')) await this.ctx.storage.setAlarm(exp);
+    if ((await this.ctx.storage.list({ limit: 1 })).size) await this.ctx.storage.setAlarm(exp);
   }
   async wipe() {
     await this.ctx.storage.deleteAlarm();
@@ -237,14 +258,11 @@ async function rsvp(id, req, env) {
   let c = parseInt(b.c, 10);
   if (!ok) c = 0; else if (!(c >= 1)) c = 1; else if (c > LIM.count) c = LIM.count;
   if (n.length < 2) return json({ error: 'כתבו שם (לפחות 2 אותיות)' }, 400);
-  let aid = clean(b.aid, 12);
-  if (!/^a[a-z0-9]{5,}$/.test(aid) || !ev.answers[aid]) aid = 'a' + shortId(6);
-  if (Object.keys(ev.answers).length >= LIM.answers && !ev.answers[aid]) return json({ error: 'הרשימה מלאה' }, 400);
-  const prev = ev.answers[aid] || {}, s = sideOf(b.s) || prev.s || 0;
-  ev.answers[aid] = { n, c, ok, note, ts: new Date().toISOString() };
-  if (g || prev.g) ev.answers[aid].g = g || prev.g;
-  if (s) ev.answers[aid].s = s;
-  await save(env, ev);
+  const asked = clean(b.aid, 12), rec = { n, c, ok, note, ts: new Date().toISOString() };
+  if (g) rec.g = g;
+  if (sideOf(b.s)) rec.s = sideOf(b.s);
+  const aid = await listStub(env, id).answer(/^a[a-z0-9]{5,}$/.test(asked) ? asked : '', rec, ev.answers || {}, listExpiry(ev.d));
+  if (!aid) return json({ error: 'הרשימה מלאה' }, 400);
   return json({ ok: true, aid }, 201);
 }
 
@@ -253,7 +271,7 @@ async function admin(id, action, url, req, env) {
   if (!ev) return json({ error: 'האירוע לא נמצא, או שהנתונים כבר נמחקו' }, 404);
   const tok = url.searchParams.get('t') || '';
   if (!tok || (await sha(tok)) !== ev.th) return json({ error: 'קישור הניהול לא תקין' }, 403);
-  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS, img: ev.img || null });
+  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: await listStub(env, id).answers(ev.answers || {}), exp: KEEP_DAYS, img: ev.img || null });
   if (action === 'list' && req.method === 'GET') return json(await listStub(env, id).read());
   if (req.method !== 'POST') return json({ error: 'not found' }, 404);
   if (action === 'image') return putImage(ev, url.searchParams.get('og') === '1', url.searchParams.get('auto') || '', req, env);
