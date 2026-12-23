@@ -18,7 +18,7 @@ RAV = 'הפסקים הם של הרב שאול עזריאל, כפי שענה לש
 def rec(i):
     q, ans, d = CON.execute('select question, answer, date from qa where id=?', (i,)).fetchone()
     ans = re.sub(r'^\s*(שלום|שלם|היי)[^\n,]{0,25},\s*', '', ans.strip())
-    return (q or '').strip(), ans.strip(), '.'.join(reversed(d[:10].split('-')))
+    return re.sub(r'תודה דוד', 'תודה', (q or '').strip()), ans.strip(), '.'.join(reversed(d[:10].split('-')))
 
 
 def qa(i):
