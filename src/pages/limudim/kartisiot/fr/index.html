@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kartisiot_fr",
+ "title": "Flashcards en ligne gratuites : collez et révisez | Outils pour les études",
+ "description": "Flashcards en ligne gratuites et sans inscription : collez une question et sa réponse par ligne (même depuis Excel) et révisez en répétition espacée.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce que la répétition espacée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une méthode d’apprentissage dans laquelle une carte que vous savez revient après un délai de plus en plus long, et une carte que vous ne savez pas revient vite. On travaille ainsi surtout ce qui est difficile.\"}}, {\"@type\": \"Question\", \"name\": \"Comment saisir beaucoup de mots d’un coup ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez une liste, une ligne par carte, avec un séparateur entre la question et la réponse : tiret, deux-points, égal ou tabulation d’Excel. Vous pouvez aussi choisir votre propre séparateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on partager un paquet avec des amis ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Partager par lien » crée un lien, et la personne qui l’ouvre reçoit sa propre copie des cartes. Votre progression n’est pas envoyée.\"}}, {\"@type\": \"Question\", \"name\": \"Où les cartes sont-elles enregistrées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement sur votre téléphone ou votre ordinateur. Vous pouvez les sauvegarder dans un fichier et les restaurer à partir de celui-ci.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il réviser par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dix minutes par jour suffisent à la plupart des élèves. Il est plus important de réviser chaque jour que de beaucoup réviser en une seule fois.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on importer une liste depuis Excel ou Google Sheets ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Copiez deux colonnes, question et réponse, puis collez. La tabulation est détectée automatiquement.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-fr.js\" defer></script>",
+ "og_title": "Flashcards de révision intelligentes – gratuites",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Flashcards de révision",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Flashcards en ligne pour réviser intelligemment</h1>
+  <p class="sub">Collez vos questions et réponses, puis révisez quelques minutes par jour. Ce que vous savez déjà revient lentement, ce qui est difficile revient vite.</p>
+</header>
+
+<div class="tool">
+  <div class="share-box" id="fc-incoming" hidden>
+    <b id="fc-in-t" style="color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <span class="note" id="fc-in-ex"></span>
+    <div class="btns"><button class="btn btn-gold" type="button" id="fc-in-add">Ajouter à mes paquets</button><button class="btn btn-line btn-sm" type="button" id="fc-in-no">Pas maintenant</button></div>
+  </div>
+  <div id="fc-home">
+    <p class="hk-strip" data-hk="kartisiot" data-goal="5" data-tool="kartisiot" data-what="Révision" hidden></p>
+    <div class="panel">
+      <div class="field"><label for="fc-deck">Le paquet</label><select id="fc-deck"></select></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="fc-new">+ Nouveau paquet</button><button class="btn btn-line btn-sm" type="button" id="fc-ren">Renommer</button><button class="linkish" type="button" id="fc-delete">Supprimer le paquet</button></div>
+      <div class="stat3"><div><b id="fc-n-due">0</b><span>Pour aujourd’hui</span></div><div><b id="fc-n-all">0</b><span>Dans le paquet</span></div><div><b id="fc-n-known">0</b><span>Déjà su</span></div></div>
+      <button class="btn btn-gold btn-block big" type="button" id="fc-start">Commencer la révision</button>
+      <div class="btns c"><button class="btn btn-line btn-sm" type="button" id="fc-all">Réviser tout le paquet</button><button class="btn btn-line btn-sm" type="button" id="fc-share">🔗 Partager par lien</button></div>
+      <div class="share-box" id="fc-share-box" hidden>
+        <b style="color:var(--cream)">Le lien du paquet est prêt</b>
+        <span class="note" id="fc-share-n"></span>
+        <input type="text" id="fc-share-url" readonly aria-label="Lien du paquet">
+        <div class="btns"><a class="btn btn-gold btn-sm" id="fc-share-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="fc-share-copy">Copier le lien</button></div>
+        <span class="note">Toute personne qui clique sur le lien reçoit sa propre copie des cartes. Votre progression n’est pas envoyée, et les cartes ne passent par aucun serveur : elles sont contenues dans le lien lui-même.</span>
+      </div>
+      <label class="checks"><span style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="fc-rev"> Inverser : afficher la réponse et demander quelle est la question</span></label>
+    </div>
+
+    <div class="panel">
+      <h2>Ajouter des cartes</h2>
+      <div class="field"><label for="fc-text">Une ligne par carte : question, séparateur, réponse</label>
+        <textarea id="fc-text" placeholder="apple - pomme Qu’est-ce que le mouktsé ? - Un objet qu’il est interdit de déplacer pendant Chabbat 2+2 = 4"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="fc-sep">Le séparateur</label><select id="fc-sep">
+          <option value="auto">Détection automatique</option><option value="dash">Tiret ( - )</option><option value="colon">Deux-points ( : )</option><option value="eq">Égal ( = )</option><option value="tab">Tabulation (Excel ou Google Sheets)</option><option value="pipe">Barre ( | )</option><option value="semi">Point-virgule ( ; )</option><option value="custom">Autre…</option></select></div>
+        <div class="field" id="fc-sep-c-wrap" hidden><label for="fc-sep-c">Mon séparateur</label><input id="fc-sep-c" type="text" maxlength="5" placeholder="Par exemple : &gt;&gt;"></div>
+      </div>
+      <button class="btn btn-gold" type="button" id="fc-add">Ajouter au paquet</button>
+      <p class="status" id="fc-add-st" role="status"></p>
+      <details><summary>Toutes les cartes du paquet (<span id="fc-list-n">0</span>)</summary><ul class="clist" id="fc-list" style="margin-top:.6rem"></ul></details>
+    </div>
+
+    <details class="panel"><summary>Comment ça marche ?</summary>
+      <p>Chaque carte se trouve dans l’une des six « boîtes ». Quand vous la savez, elle monte d’une boîte et la prochaine révision s’éloigne : demain, dans 3 jours, une semaine, deux semaines, un mois. Quand vous ne la savez pas, elle revient au début et réapparaît dans la même série. Vous travaillez ainsi surtout ce qui est difficile et vous retenez durablement. La méthode s’appelle la « répétition espacée ».</p>
+      <p>Astuce : en anglais, le bouton 🔊 lit le mot à voix haute. Sur ordinateur, la barre d’espace affiche la réponse, 1 = je savais, 2 = je ne savais pas.</p>
+    </details>
+  </div>
+
+  <div id="fc-play" hidden>
+    <div id="fc-cardbox">
+      <div class="fmeta"><span id="fc-pos"></span><button class="say" type="button" id="fc-say" aria-label="Écouter">🔊</button></div>
+      <div class="fcard" style="margin-top:.5rem" aria-live="polite"><div><div class="q" id="fc-q"></div><div class="a" id="fc-a" hidden></div></div></div>
+      <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="fc-show">Voir la réponse</button></div>
+      <div class="btns" id="fc-judge" hidden style="margin-top:1rem"><button class="btn btn-ok big" type="button" id="fc-yes">Je savais ✓</button><button class="btn btn-no big" type="button" id="fc-no">Je ne savais pas</button></div>
+      <p style="text-align:center;margin-top:1rem"><button class="linkish" type="button" id="fc-stop">Arrêter et revenir aux paquets</button></p>
+    </div>
+    <div id="fc-end" class="sum-box" hidden style="text-align:center">
+      <div class="big-n" id="fc-end-t"></div>
+      <p id="fc-end-n"></p>
+      <div class="btns c" style="margin-top:1rem"><button class="btn btn-gold" type="button" id="fc-back">Retour aux paquets</button><button class="btn btn-line" type="button" id="fc-again">Encore une série sur tout</button></div>
+      <div id="fc-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="local-note"><span>🔒</span><span>Les cartes sont enregistrées uniquement sur ce téléphone. Personne ne les voit, pas même moi.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="fc-copy">Copier le paquet en texte (à envoyer à un ami)</button><button class="linkish" type="button" id="fc-export">Sauvegarder dans un fichier</button><label class="linkish" style="cursor:pointer">Restaurer depuis un fichier<input type="file" id="fc-import" accept=".json,application/json" hidden></label></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Flashcards de révision intelligentes et gratuites : collez vos questions et réponses, puis révisez en répétition espacée" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/fr/">Tous les outils pour les études</a> · Gratuit · Sans inscription</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Des flashcards de révision qui aident à retenir longtemps</h2>
+  <p>Ces flashcards conviennent à tous ceux qui doivent mémoriser beaucoup : vocabulaire anglais, notions d’histoire et de biologie, formules, noms et dates. Elles servent aux élèves dès le primaire comme aux étudiants, et aux parents qui aident un enfant à préparer un contrôle.</p>
+  <h3>Comment l’utiliser</h3>
+  <p>Créez un paquet et collez une ligne par carte : question, séparateur et réponse, par exemple apple - pomme. Le séparateur est détecté automatiquement, et les colonnes copiées depuis Excel ou Google Sheets fonctionnent aussi. Cliquez ensuite sur « Commencer la révision ». Vous voyez la question, vous réfléchissez, puis vous ouvrez la réponse. Vous saviez ? La carte reviendra dans quelques jours. Vous ne saviez pas ? Elle reviendra dans la même série, puis de nouveau demain.</p>
+  <h3>Qu’est-ce que la répétition espacée</h3>
+  <p>Chaque carte se trouve dans l’une des six boîtes. Chaque fois que vous la savez, elle monte d’une boîte et la prochaine révision s’éloigne : demain, dans trois jours, une semaine, deux semaines, un mois. Vous travaillez ainsi surtout ce qui est difficile, et quelques minutes par jour suffisent pour retenir durablement. En anglais, un bouton lit le mot à voix haute, et sur ordinateur vous pouvez réviser au clavier.</p>
+  <h3>Pour les parents et les enseignants</h3>
+  <p>Une enseignante peut préparer un paquet de vocabulaire pour la classe et l’envoyer par lien : chaque élève en reçoit sa propre copie. Les parents peuvent préparer avec leur enfant un paquet pour le prochain contrôle et réviser avec lui cinq minutes chaque soir. Vous pouvez créer plusieurs paquets, un par matière, et inverser un paquet pour voir la réponse et demander quelle est la question. Les cartes sont enregistrées uniquement sur le téléphone, et personne ne les voit, pas même moi. Vous pouvez faire une sauvegarde dans un fichier. Tout est gratuit et sans inscription.</p>
+  <h3>Combien de flashcards par jour</h3>
+  <p>Dix à vingt nouvelles par jour, plus les révisions que l’outil vous propose. Mieux vaut dix minutes chaque jour qu’une heure avant le contrôle. Si vous ajoutez cent cartes en un jour, vous aurez quelques jours plus tard une grosse pile de révisions d’un coup. Un rythme modeste et régulier garde la révision quotidienne courte et agréable. À une semaine du contrôle, cliquez sur « Réviser tout le paquet » et passez tout en revue, même ce qui n’est pas encore à échéance.</p>
+  <h3>Aussi pour l’anglais du bagrout</h3>
+  <p>Collez la liste de mots de votre professeur : le mot en anglais, un tiret et la traduction. Le bouton d’écoute prononce le mot, vous apprenez donc aussi à le dire. Il est utile de réviser aussi dans l’autre sens : cochez « Inverser », regardez la traduction et essayez de retrouver le mot en anglais. C’est plus difficile, et c’est justement pour cela que cela renforce la mémoire. Une fois les mots acquis, vous pouvez vous entraîner contre un ami dans le jeu<a class="gold" href="/limudim/krav-anglit/fr/">Duel de vocabulaire anglais</a>.</p>
+  <h3>Comment écrire une bonne carte</h3>
+  <p>Une bonne carte pose une seule question. « Qu’a fait Herzl en 1897 ? » vaut mieux que « Parlez du sionisme ». Une réponse courte se vérifie facilement : je savais ou je ne savais pas. Découpez un grand sujet en plusieurs petites cartes, chacune avec une question claire. Pour les formules, indiquez dans la question quand on utilise la formule et, dans la réponse, la formule elle-même. Et soyez honnête : si la réponse n’est venue qu’à moitié, cliquez sur « Je ne savais pas ». La carte reviendra vite, et c’est exactement ce qu’il faut.</p>
+  <h3>Flashcards en ligne ou cartes en papier</h3>
+  <p>Les cartes en papier fonctionnent, mais il faut se souvenir soi-même quelle carte réviser et quand. Ici, l’outil s’en charge : il ne montre chaque jour que ce qui est arrivé à échéance et conserve l’ordre. Pas d’inscription ni de publicité, et les cartes ne quittent pas l’appareil. Si vous préparez un programme avant un examen, vous pouvez intégrer la révision quotidienne dans le<a class="gold" href="/limudim/mivchan/fr/">planning de révision pour un examen</a>.</p>
+  <p>Pour réviser en classe : <a class="gold" href="/limudim/kahoot/fr/">Kahoot en hébreu</a> – un quiz prêt à l’emploi par sujet.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’est-ce que la répétition espacée ?</summary><p>Une méthode d’apprentissage dans laquelle une carte que vous savez revient après un délai de plus en plus long, et une carte que vous ne savez pas revient vite. On travaille ainsi surtout ce qui est difficile.</p></details>
+  <details><summary>Comment saisir beaucoup de mots d’un coup ?</summary><p>Collez une liste, une ligne par carte, avec un séparateur entre la question et la réponse : tiret, deux-points, égal ou tabulation d’Excel. Vous pouvez aussi choisir votre propre séparateur.</p></details>
+  <details><summary>Peut-on partager un paquet avec des amis ?</summary><p>Oui. « Partager par lien » crée un lien, et la personne qui l’ouvre reçoit sa propre copie des cartes. Votre progression n’est pas envoyée.</p></details>
+  <details><summary>Où les cartes sont-elles enregistrées ?</summary><p>Uniquement sur votre téléphone ou votre ordinateur. Vous pouvez les sauvegarder dans un fichier et les restaurer à partir de celui-ci.</p></details>
+  <details><summary>Combien de temps faut-il réviser par jour ?</summary><p>Dix minutes par jour suffisent à la plupart des élèves. Il est plus important de réviser chaque jour que de beaucoup réviser en une seule fois.</p></details>
+  <details><summary>Peut-on importer une liste depuis Excel ou Google Sheets ?</summary><p>Oui. Copiez deux colonnes, question et réponse, puis collez. La tabulation est détectée automatiquement.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.</p></details>
+</section>
+<!--/seo-txt-->
