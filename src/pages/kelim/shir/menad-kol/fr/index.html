@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kol_menad_kol_fr",
+ "title": "Test de tessiture vocale : baryton ou ténor ? | Les outils de Gilad Rachamim",
+ "description": "Test de tessiture vocale gratuit sur téléphone : note la plus grave et la plus aiguë, octaves et type de voix, de basse à soprano. Sans inscription.",
+ "head": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment connaître ma tessiture vocale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chantez de la note la plus grave à la plus aiguë face au micro. L’outil repère les deux extrémités et calcule le nombre d’octaves entre elles.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est mon type de voix ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon l’étendue : basse, baryton ou ténor chez les hommes ; alto, mezzo-soprano ou soprano chez les femmes. Le résultat est une estimation, car le type de voix dépend aussi du timbre et du confort.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre baryton et ténor ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le ténor est plus aigu. Le baryton se situe entre la basse et le ténor et se sent à l’aise dans les notes moyennes.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une octave ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La distance entre une note et la même note à la hauteur suivante, par exemple de do à do. La fréquence de la note du haut est le double de celle du bas.\"}}, {\"@type\": \"Question\", \"name\": \"Combien d’octaves pour une bonne tessiture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une octave et demie à deux octaves, c’est courant. Deux et demie et plus, c’est une large étendue.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on élargir sa tessiture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec un travail doux et régulier. La plupart des gens gagnent quelques notes en quelques semaines. En cas de douleur, arrêtez.\"}}, {\"@type\": \"Question\", \"name\": \"L’enregistrement est-il conservé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La voix est analysée uniquement sur votre téléphone et n’est envoyée nulle part. Seul le résultat reste chez vous.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit, sans limite, sans inscription, sans publicité. Un projet de bienfaisance, à but non lucratif.\"}}]}</script><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\">",
+ "foot": "<script src=\"/assets/kol-engine-fr.js\" defer></script><script src=\"/assets/kol-fr.js\" defer></script>",
+ "og_title": "Test de tessiture vocale",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson (en hébreu)",
+   "/kelim/shir/"
+  ],
+  [
+   "Tessiture vocale",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Test de tessiture vocale : quel est mon type de voix ?</h1>
+  <p class="sub">Chantez dans votre téléphone et découvrez votre note la plus grave et la plus aiguë, votre nombre d’octaves et si vous êtes baryton, ténor ou autre. L’enregistrement n’est ni conservé ni envoyé.</p>
+</header>
+
+<div class="tool" id="kv" data-start="range">
+  <div class="ns-chips" role="group" aria-label="Que voulez-vous faire ?">
+    <button type="button" data-tab="range" aria-pressed="true">📏 Ma tessiture</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 Chanter juste</button>
+    <button type="button" data-tab="free" aria-pressed="false">🎵 Quelle note je chante</button>
+    <button type="button" data-tab="history" aria-pressed="false">📈 Mes progrès</button>
+  </div>
+
+  <div data-pane="range">
+    <label for="kv-sex">Qui chante ?</label>
+    <select id="kv-sex"><option value="m">Homme</option><option value="f">Femme</option><option value="child">Enfant</option></select>
+    <p id="kv-step" aria-live="polite">Trois minutes, dans une pièce calme. Inutile de connaître le solfège.</p>
+    <div id="kv-now" aria-live="off"></div>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-start">🎤 Commencer le test</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-next" hidden>✓ Étape terminée</button>
+    <div id="kv-result" hidden></div>
+  </div>
+
+  <div data-pane="game" hidden>
+    <label for="kv-ex">Exercice</label>
+    <select id="kv-ex"><option value="random">Notes au hasard dans ma tessiture</option><option value="scale">Gamme do ré mi</option></select>
+    <label for="kv-level-voice">Étendue de l’exercice (si vous n’avez pas encore fait le test)</label>
+    <select id="kv-level-voice"><option value="m">Voix d’homme</option><option value="f">Voix de femme</option><option value="child">Voix d’enfant</option></select>
+    <label><input type="checkbox" id="kv-any" checked> Une octave au-dessus ou en dessous compte aussi</label>
+    <p class="kv-sub" id="kv-count" dir="rtl"></p>
+    <div id="kv-target"></div>
+    <p id="kv-game-msg" aria-live="polite">Vous entendez une note, vous la chantez et la tenez deux secondes.</p>
+    <p id="kv-live" aria-live="off"></p>
+    <p id="kv-res" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold btn-block" id="kv-game-start">▶ Commencer l’exercice</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-next" hidden>Note suivante →</button>
+    <button type="button" class="btn btn-line btn-block" id="kv-again" hidden>🔁 Rejouer la même note</button>
+  </div>
+
+  <div data-pane="free" hidden>
+    <div class="kv-big" id="kv-note">–</div>
+    <span class="kv-sub" id="kv-sci"></span>
+    <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="kv-needle"></div></div>
+    <p class="ns-sub" id="kv-free-msg" aria-live="polite"></p>
+    <canvas id="kv-trail" width="300" height="180" role="img" aria-label="Courbe de hauteur de votre chant"></canvas>
+    <button type="button" class="btn btn-gold btn-block" id="kv-free-btn">🎤 Commencer à chanter</button>
+  </div>
+
+  <div data-pane="history" hidden><div id="kv-history"></div></div>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Test de tessiture vocale et travail de la voix, gratuits :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Cours de travail vocal à Jérusalem et dans les environs</h2>
+  <p class="lead2"><b>Mike Ferry</b>, professeur de technique vocale avec plus de 20 ans d’expérience et une méthode d’apprentissage originale. Elle rend le chant facile : chanter sans effort et sans forcer, et donc sans s’enrouer.</p>
+  <p class="lead2">« Mike est mon professeur, mon maître » (Gilad Rachamim)</p>
+  <p class="lead2"><b>Avantage pour les visiteurs du projet d’outils (un projet de bienfaisance) :</b> cours d’essai à moitié prix, et pour une inscription d’un mois (4 cours), un cours offert.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Écrire à Mike sur WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Tessiture vocale : définition et test</h2>
+<p>La tessiture, au sens courant, réunit toutes les notes que vous arrivez à chanter, de la plus grave à la plus aiguë. On la mesure généralement en octaves : une octave est la distance entre un « do » et le « do » suivant. Dans ce test, vous chantez dans le téléphone : l’outil reconnaît les notes, les marque sur un clavier de piano et indique votre nombre d’octaves et votre type de voix probable.</p>
+<h2>Comment faire un test de tessiture sur téléphone</h2>
+<p>Le test dure environ trois minutes, en trois étapes. D’abord, dites une phrase de votre voix normale, comme dans une conversation, pour que l’outil connaisse votre hauteur parlée. Ensuite, chantez « ah » en descendant lentement, note après note, le plus bas possible. Enfin, chantez « o » en montant lentement, le plus haut possible sans crier. Une note ne compte que si vous la tenez une demi-seconde, pour qu’un couac ou une toux ne gonfle pas le résultat.</p>
+<h3>Obtenir un résultat précis</h3>
+<p>Installez-vous dans une pièce calme, éteignez télévision et ventilateur, et tenez le téléphone à une largeur de main de la bouche. Échauffez d’abord votre voix quelques minutes : bourdonnement lèvres fermées ou glissando doux de bas en haut. Le matin, on descend en général plus bas ; le soir, les aigus sortent plus facilement. Si vous êtes enrhumé ou enroué, remettez le test à un autre jour.</p>
+<h2>Les types de voix : où vous situez-vous ?</h2>
+<p>Voici les étendues habituellement admises en chant. Elles se chevauchent : une même personne peut donc correspondre à deux types.</p>
+<h3>Basse</h3>
+<p>La voix masculine la plus grave, environ du mi grave (E2) au mi au-dessus du do central (E4). La basse sonne profonde et pleine ; c’est le socle du chœur.</p>
+<h3>Baryton</h3>
+<p>Le baryton est la voix masculine intermédiaire, environ du la (A2) au la (A4). C’est la plus répandue chez les hommes. Si vous avez cette étendue et chantez à l’aise au milieu, vous êtes sans doute baryton. Un chœur compte souvent quatre pupitres, et le baryton rejoint les basses ou les ténors selon la hauteur qui lui convient.</p>
+<h3>Ténor</h3>
+<p>Le ténor est une voix masculine aiguë, environ du do (C3) au do au-dessus du do central (C5). Il est chez lui dans les notes hautes et donne plus difficilement du volume dans le grave.</p>
+<h3>Alto</h3>
+<p>L’alto est la voix féminine grave, environ du fa (F3) au fa (F5). Chaude et riche, elle chante en chœur la ligne située sous les sopranos.</p>
+<h3>Mezzo-soprano</h3>
+<p>La voix féminine intermédiaire, environ du la (A3) au la (A5). Beaucoup de femmes se trouvent ici.</p>
+<h3>Soprano</h3>
+<p>La voix féminine aiguë, environ du do central (C4) au do deux octaves plus haut (C6). Au chœur, la soprano chante le plus souvent la mélodie principale.</p>
+<h2>Combien d’octaves, est-ce beaucoup ?</h2>
+<p>Une personne qui n’a pas appris le chant atteint en général une octave et demie à deux octaves. Deux octaves et demie, c’est une très belle étendue ; trois octaves et plus s’obtiennent le plus souvent avec de l’entraînement. La zone de confort compte tout autant : là où la voix est claire, stable et sans effort. Une chanson qui vous convient reste dans cette zone, pas aux extrémités.</p>
+<h2>Baryton 1, basse 2 : qu’est-ce que cela veut dire ?</h2>
+<p>Dans un chœur, chaque pupitre se divise en première et seconde voix : ténor 1 et ténor 2, basse 1 et basse 2, de même pour les sopranos et les altos. La première chante plus haut. L’outil affiche le groupe qui correspond à l’étendue mesurée, en précisant qu’il s’agit d’un classement selon l’étendue seule. Un professeur de chant examine aussi le timbre, les passages entre les registres et la zone où la voix sonne le mieux : son avis prime donc.</p>
+<h2>La tessiture au sens strict, et pourquoi elle compte</h2>
+<p>Au sens strict, la tessiture est la zone de votre étendue où la voix sonne le mieux et se fatigue le moins. Deux personnes ayant exactement la même étendue peuvent avoir des types de voix différents, car l’une est à l’aise dans le grave et l’autre dans l’aigu. Pour la découvrir, chantez plusieurs fois le même petit air, un demi-ton plus haut à chaque fois, et notez où la voix coule et où elle se crispe. C’est là qu’il convient aussi de placer les chants, prières ou mélodies que vous entonnez.</p>
+<h2>Voix de poitrine, voix de tête et fausset</h2>
+<p>En voix de poitrine, on sent une vibration dans la poitrine ; elle sert en général à la parole et aux notes graves et moyennes. En voix de tête, le son est plus léger et résonne vers le haut. Le fausset est une voix fine et soufflée chez les hommes, au-dessus de l’étendue habituelle. L’outil compte chaque son stable capté, fausset compris. Pour ne mesurer que la voix de poitrine, arrêtez la montée dès que la voix change.</p>
+<h2>Pourquoi le résultat change-t-il à chaque fois ?</h2>
+<p>Un écart d’une ou deux notes entre deux tests est normal. La voix dépend de l’heure, de la fatigue, de ce que vous avez bu, de l’échauffement et de l’humeur. Le micro et la distance influent aussi sur les sons faibles aux extrémités. Refaites donc le test plusieurs jours différents et retenez ce qui revient. Chez les adolescents en pleine mue, la voix change vite et le résultat ne vaut que peu de temps.</p>
+<h2>Comment élargir sa tessiture</h2>
+<p>Travaillez un peu chaque jour : dix minutes valent mieux qu’une heure par semaine. Montez et descendez d’un demi-ton à la fois, sans pousser. Travaillez une respiration basse, par le ventre. Arrêtez immédiatement en cas de douleur ou d’enrouement. Vous pouvez commencer par l’<a href="/kelim/shir/pituach-kol/">exercice de travail vocal (en hébreu)</a> : l’outil joue une note, vous la chantez et recevez un score indiquant votre précision. Refaites le test de tessiture au bout d’un mois. Les résultats sont enregistrés sur le téléphone et vous suivez vos progrès.</p>
+<h2>Après le test : choisir une chanson adaptée à sa voix</h2>
+<p>Une fois votre tessiture connue, il est facile de choisir des chansons dans le<a href="/kelim/shir/karaoke/en/">karaoké (en anglais)</a>, d’enregistrer dans le<a href="/kelim/shir/ulpan/">studio d’enregistrement (en hébreu)</a> et d’adapter les accords à votre hauteur avec le <a href="/kelim/shir/kapo/en/">calculateur de capodastre (en anglais)</a> <span lang="he" dir="rtl">ו</span><a href="/kelim/shir/akordim/fr/">Accords pour les chansons</a>.</p>
+<nav class="gr-links" aria-label="D’autres outils pour la musique"><a href="/kelim/shir/ulpan/">🎙️ Studio d’enregistrement (en hébreu)</a> · <a href="/kelim/shir/karaoke/en/">🎤 Karaoké (en anglais)</a> · <a href="/kelim/shir/kivun-gitara/fr/">🎸 Accordeur de guitare</a> · <a href="/kelim/shir/metronom/fr/">🥁 Métronome</a> · <a href="/kelim/shir/">Créer une chanson (en hébreu)</a></nav>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions-réponses</h2>
+<h3>Comment connaître ma tessiture vocale ?</h3><p>Chantez de la note la plus grave à la plus aiguë face au micro. L’outil repère les deux extrémités et calcule le nombre d’octaves entre elles.</p><h3>Quel est mon type de voix ?</h3><p>Selon l’étendue : basse, baryton ou ténor chez les hommes ; alto, mezzo-soprano ou soprano chez les femmes. Le résultat est une estimation, car le type de voix dépend aussi du timbre et du confort.</p><h3>Quelle différence entre baryton et ténor ?</h3><p>Le ténor est plus aigu. Le baryton se situe entre la basse et le ténor et se sent à l’aise dans les notes moyennes.</p><h3>Qu’est-ce qu’une octave ?</h3><p>La distance entre une note et la même note à la hauteur suivante, par exemple de do à do. La fréquence de la note du haut est le double de celle du bas.</p><h3>Combien d’octaves pour une bonne tessiture ?</h3><p>Une octave et demie à deux octaves, c’est courant. Deux et demie et plus, c’est une large étendue.</p><h3>Peut-on élargir sa tessiture ?</h3><p>Oui, avec un travail doux et régulier. La plupart des gens gagnent quelques notes en quelques semaines. En cas de douleur, arrêtez.</p><h3>L’enregistrement est-il conservé ?</h3><p>Non. La voix est analysée uniquement sur votre téléphone et n’est envoyée nulle part. Seul le résultat reste chez vous.</p><h3>Est-ce payant ?</h3><p>Non. Gratuit, sans limite, sans inscription, sans publicité. Un projet de bienfaisance, à but non lucratif.</p>
+</section>

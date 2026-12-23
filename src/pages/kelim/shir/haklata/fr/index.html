@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_haklata_fr",
+ "title": "Enregistrer sa voix en chantant : karaoké et MP3 | Les outils de Gilad Rachamim",
+ "description": "Enregistrer sa voix en chantant : chantez votre chanson avec accompagnement et paroles à l’écran. L’outil nettoie et ajuste la voix, puis crée un MP3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Peut-on corriger les fausses notes d’un enregistrement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L’outil ajuste la voix à la mélodie. Pas besoin de chanter parfaitement.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il des écouteurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est conseillé, pour que l’accompagnement n’entre pas dans l’enregistrement. On peut aussi s’en passer.\"}}, {\"@type\": \"Question\", \"name\": \"Reçoit-on un fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un MP3 de votre chant.\"}}, {\"@type\": \"Question\", \"name\": \"L’enregistrement est-il envoyé sur un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il reste uniquement sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il un micro spécial ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Celui du téléphone suffit. Avec des écouteurs, le résultat est plus propre.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-core-fr.js\" defer></script><script src=\"/assets/shir-music-fr.js\" defer></script><script src=\"/assets/shir-haklata-fr.js\" defer></script>",
+ "og_title": "Enregistrer sa voix en chantant",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson (en hébreu)",
+   "/kelim/shir/"
+  ],
+  [
+   "Enregistrer et chanter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Enregistrer sa voix en chantant : karaoké et correction de justesse</h1>
+  <p class="sub">Chantez avec l’accompagnement, les paroles défilent à l’écran. L’outil nettoie votre voix et l’ajuste à la mélodie. Pas besoin de chanter parfaitement.</p>
+</header>
+<div class="tool">
+  <nav class="shr-steps" aria-label="Les étapes de la chanson"><a href="/kelim/shir/milim/"><b>1</b>Mots</a><a href="/kelim/shir/lachan/"><b>2</b>Mélodie</a><a class="on" href="/kelim/shir/haklata/"><b>3</b>Enregistrement</a><a href="/kelim/shir/clip/"><b>4</b>Clip</a></nav>
+  <div class="shr-top"><select id="sh-songs" aria-label="Mes chansons"></select><a class="shr-mini" href="/kelim/shir/lachan/">Changer la mélodie (en hébreu)</a></div>
+  <div class="shr-demo" id="sh-demo" hidden><span>Voici la chanson d’exemple. Chantez-la, ou écrivez et composez la vôtre.</span><a class="btn btn-gold btn-sm" href="/kelim/shir/milim/en/">Écrire ma chanson (en anglais)</a></div>
+
+  <div class="shr-kar" id="sh-kar" aria-live="polite"><div><div class="cur" id="sh-cur">Touchez « Enregistrer » à côté de la partie à chanter</div><div class="nx" id="sh-nx"></div></div><div class="cnt" id="sh-cnt" hidden>3</div></div>
+  <div class="shr-meter" aria-hidden="true"><i id="sh-lvl"></i></div>
+
+  <div class="shr-chips" id="sh-phones"><button type="button" data-v="1">🎧 J’ai des écouteurs (conseillé)</button><button type="button" data-v="0">Sans écouteurs</button></div>
+  <label class="shr-mini" style="display:inline-flex;margin-top:.5rem"><input type="checkbox" id="sh-guide" checked> Mélodie guide pendant le chant</label>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);margin:1.2rem 0 .3rem;font-size:1.3rem">Les parties</h2>
+  <p class="hint">Chantez chaque partie séparément. Raté ? « Refaire ». Le refrain s’enregistre une fois et se répète tout seul.</p>
+  <div class="shr-parts" id="sh-parts"></div>
+
+  <div class="k-form" style="margin-top:1rem">
+    <div class="field"><span class="label">Correction de justesse</span><div class="shr-chips" id="sh-str"><button type="button" data-v="0">Aucune</button><button type="button" data-v="0.4">Légère</button><button type="button" data-v="0.7">Moyenne</button><button type="button" data-v="1">Forte</button></div></div>
+    <div class="field"><span class="label">La voix est-elle en avance ou en retard sur l’accompagnement ?</span>
+      <div class="shr-range"><span>En avance</span><input type="range" id="sh-off" min="-250" max="250" step="10" value="0" aria-label="Calage de la voix"><span>En retard</span></div>
+      <p class="hint" id="sh-offv">0 milliseconde. Écoutez et déplacez jusqu’à ce que la voix colle à l’accompagnement.</p></div>
+  </div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="sh-ab">▶ Avant / après</button>
+    <button class="btn btn-gold btn-sm" type="button" id="sh-listen">▶ Écouter la chanson</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-stop" hidden>■ Arrêter</button>
+  </div>
+  <p class="shr-msg" id="sh-msg" aria-live="polite"></p>
+
+  <div class="shr-yt" id="sh-out">
+    <b style="color:var(--cream)">Le fichier de la chanson</b>
+    <p class="hint" id="sh-outhint">Vous ne voulez pas chanter ? « Voix témoin » : l’outil joue la mélodie avec l’accompagnement. <br><b style="color:var(--gold)">🎙️ En préparation : une voix d’intelligence artificielle qui chante en hébreu votre chanson, sur votre mélodie. Bientôt !</b></p>
+    <div class="share-row" style="justify-content:flex-start">
+      <button class="btn btn-gold btn-sm" type="button" id="sh-mp3">Créer le MP3 de mon chant</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-demo-mp3">MP3 avec voix témoin</button>
+    </div>
+    <div class="shr-prog" hidden id="sh-prog"><i></i></div>
+    <div id="sh-file"></div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:1rem">Vous voulez chanter toute la chanson d’une traite, ou sur une musique provenant d’un fichier ? <a class="gold" href="/kelim/shir/ulpan/">Vers le studio d’enregistrement → (en hébreu)</a></p>
+  <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/clip/" id="sh-go">Étape suivante : le clip → (en hébreu)</a></div>
+  <p class="disclaimer">L’enregistrement reste uniquement sur ce téléphone et n’est envoyé sur aucun serveur. Le micro ne fonctionne que lorsque vous touchez « Enregistrer ». La voix sort propre et ajustée, pas « parfaite », et c’est mieux ainsi : c’est la vôtre.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Outil gratuit pour enregistrer votre chanson avec accompagnement et correction de justesse :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Cours de travail vocal à Jérusalem et dans les environs</h2>
+  <p class="lead2"><b>Mike Ferry</b>, professeur de technique vocale avec plus de 20 ans d’expérience et une méthode d’apprentissage originale. Elle rend le chant facile : chanter sans effort et sans forcer, et donc sans s’enrouer.</p>
+  <p class="lead2">« Mike est mon professeur, mon maître » (Gilad Rachamim)</p>
+  <p class="lead2"><b>Avantage pour les visiteurs du projet d’outils (un projet de bienfaisance) :</b> cours d’essai à moitié prix, et pour une inscription d’un mois (4 cours), un cours offert.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Écrire à Mike sur WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Enregistrez votre chanson, avec accompagnement et correction de justesse</h2>
+  <p>Chantez avec l’accompagnement, les paroles défilent comme au karaoké. Enregistrez chaque partie séparément, et si c’est raté touchez « Refaire ». Le refrain s’enregistre une fois et se répète tout seul.</p>
+  <h3>Une voix propre et ajustée</h3>
+  <p>L’outil nettoie votre voix et l’ajuste à la mélodie. Vous pouvez la décaler si elle est en avance ou en retard, écouter avant et après, et créer un MP3. Si vous ne voulez pas chanter, créez un MP3 avec voix témoin.</p>
+  <p>L’enregistrement reste sur le téléphone, et le micro ne fonctionne que lorsque vous touchez « Enregistrer ». Écouteurs conseillés. Étape suivante : <a class="gold" href="/kelim/shir/clip/">le clip de la chanson (en hébreu)</a>.</p>
+  <h3>Avec ou sans écouteurs</h3>
+  <p>Avec des écouteurs, l’accompagnement n’entre pas dans le micro et la voix est plus propre. Sans écouteurs c’est possible, mais baissez l’accompagnement. Vous pouvez ajouter une mélodie guide légère, moyenne ou forte pour ne pas perdre l’air.</p>
+  <h3>Nettoyage et ajustement de la voix</h3>
+  <p>Après l’enregistrement, l’outil nettoie et ajuste la voix. « Avant » et « après » font entendre la différence. Si la voix est en avance ou en retard, déplacez-la.</p>
+  <h3>Un fichier à garder et à envoyer</h3>
+  <p>« Créer le MP3 de mon chant » donne un fichier à garder et à envoyer. « MP3 avec voix témoin » donne une version à envoyer à celui qui apprendra la chanson. On continue ensuite avec le clip.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le site est un projet de bienfaisance, sans publicité ni collecte de données, et sans inscription. Si l’outil vous a aidé, envoyez-le à un ami. Et s’il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/fr/">dites-nous quel outil créer</a>.</p>
+  <h3>Correction de justesse légère</h3>
+  <p>La correction rapproche la voix de la bonne note sans la rendre robotique. Pour un enregistrement en plusieurs parties, avec retouches : <a class="gold" href="/kelim/shir/ulpan/">studio d’enregistrement en ligne (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions-réponses</h2>
+  <details><summary>Peut-on corriger les fausses notes d’un enregistrement ?</summary><p>Oui. L’outil ajuste la voix à la mélodie. Pas besoin de chanter parfaitement.</p></details>
+  <details><summary>Faut-il des écouteurs ?</summary><p>C’est conseillé, pour que l’accompagnement n’entre pas dans l’enregistrement. On peut aussi s’en passer.</p></details>
+  <details><summary>Reçoit-on un fichier ?</summary><p>Oui, un MP3 de votre chant.</p></details>
+  <details><summary>L’enregistrement est-il envoyé sur un serveur ?</summary><p>Non. Il reste uniquement sur le téléphone.</p></details>
+  <details><summary>Faut-il un micro spécial ?</summary><p>Non. Celui du téléphone suffit. Avec des écouteurs, le résultat est plus propre.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
