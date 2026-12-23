@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "omer-avot_en",
+ "title": "Pirkei Avot Omer Daily – A Short Portion a Day | Gilad Rachamim's tools",
+ "description": "Pirkei Avot Omer daily: one or two mishnayot with vowels and a light commentary (in Hebrew) for each of the 49 days, plus phone reminders. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/omer-avot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How is Pirkei Avot divided over the days of the Omer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Each chapter is divided into seven days by length, and in the seventh week you learn Derech Eretz Zuta.\"}}, {\"@type\": \"Question\", \"name\": \"Can I get a reminder to count the Omer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add it to your phone calendar and choose the count, the mishnayot or both.\"}}, {\"@type\": \"Question\", \"name\": \"Are there reminders on Shabbat and Yom Tov?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can tick that you don't want them, and they move to the preceding day at noon.\"}}, {\"@type\": \"Question\", \"name\": \"Do the mishnayot have vowels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, following the \\\"Torat Emet\\\" edition.\"}}, {\"@type\": \"Question\", \"name\": \"How long does the daily learning take?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A few minutes. Each day is a mishnah or two, with a short light commentary.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-en.js\" defer></script><script src=\"/assets/omer-avot-en.js\" defer></script>",
+ "og_title": "Pirkei Avot Omer Daily – A Short Portion Each Day, with Reminders",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Pirkei Avot Omer Daily",
+   null
+  ]
+ ]
+} -->
+<div class="oa" id="oa" data-theme="gold">
+<header class="k-hero oa-hero">
+  <h1>Pirkei Avot Omer Daily</h1>
+  <p class="sub">49 days, a short portion each day. One chapter each week, and Derech Eretz Zuta in the seventh week. With a light commentary in Hebrew and a phone reminder to count and to learn the day's mishnayot.</p>
+</header>
+
+<p class="hk-strip" data-hk="omer" data-goal="5" data-tool="omer-avot" data-what="Learning" hidden></p>
+<section class="oa-today" id="oa-today" aria-live="polite">
+  <p class="oa-loading">Loading today's portion…</p>
+</section>
+<div id="oa-hk" hidden></div>
+
+<section class="oa-set" aria-label="Display settings">
+  <div class="oa-themes" role="radiogroup" aria-label="Design">
+    <button type="button" data-t="gold" aria-pressed="true"><i style="background:#7a5c12"></i>Gold</button>
+    <button type="button" data-t="night" aria-pressed="false"><i style="background:#16213e"></i>Night</button>
+    <button type="button" data-t="parch" aria-pressed="false"><i style="background:#d9c7a0"></i>Parchment</button>
+    <button type="button" data-t="clean" aria-pressed="false"><i style="background:#2b6cb0"></i>Clean</button>
+  </div>
+  <div class="oa-tg">
+    <button type="button" id="oa-fs-" aria-label="Smaller letters">A-</button>
+    <button type="button" id="oa-fs" aria-label="Larger letters">A+</button>
+    <label><input type="checkbox" id="oa-pr" checked> Light commentary</label>
+  </div>
+</section>
+
+<section class="oa-rem" id="tizkorot">
+  <h2>Daily phone reminder</h2>
+  <p>Two reminders a day, straight into your phone's calendar: in the evening, to count the Omer (with the text of the count), and at a time you choose, to learn that day's mishnayot (the text is inside the reminder).</p>
+  <div class="oa-row">
+    <div class="field"><label for="oa-ts">Omer count in the evening</label><input id="oa-ts" type="time" value="20:15"></div>
+    <div class="field"><label for="oa-tl">Learning the mishnayot</label><input id="oa-tl" type="time" value="08:00"></div>
+  </div>
+  <div class="field"><label for="oa-what">What to remind me of</label>
+    <select id="oa-what"><option value="both">Both the count and the mishnayot</option><option value="sefira">Only the Omer count</option><option value="limud">Only the mishnayot</option></select></div>
+  <label class="oa-chk"><input type="checkbox" id="oa-shabat" checked> No reminders on Shabbat and Yom Tov (they move to Friday noon or the day before the holiday)</label>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="oa-ics">Add to phone calendar</button>
+    <a class="btn btn-line btn-sm" id="oa-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to friends</a>
+  </div>
+  <p class="oa-small" id="oa-rem-note">On a phone: after tapping, open the downloaded file and choose "Google Calendar" or "Calendar". All 49 days are added at once.</p>
+</section>
+
+<section class="oa-all" id="oa-all" aria-label="All 49 days"></section>
+
+<section class="oa-about">
+  <h2>About the division</h2>
+  <p>The custom is to read one chapter of Pirkei Avot on each Shabbat between Pesach and Shavuot. Here each chapter is divided into seven days by length, so the daily reading is short and fairly even, and never cut off in the middle of a mishnah. Whoever reads the chapter on Shabbat has already learned it slowly during the week. In a year with seven Shabbatot before Shavuot, some read the first chapter of tractate Derech Eretz Zuta on the seventh Shabbat, which is why it is the seventh week here.</p>
+  <p class="oa-small">Text of the mishnayot: with vowels, following the "Torat Emet" edition (Sefaria). Derech Eretz Zuta: following the Vilna print, without vowels. The light commentary, in Hebrew, is written in the spirit of the Bartenura and Rabbeinu Yonah and is not a quotation of any particular rabbi. The Omer is counted according to the custom of the Land of Israel.</p>
+</section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pirkei Avot during the Counting of the Omer, a short portion each day</h2>
+  <p>The custom is to read one chapter of Pirkei Avot on each Shabbat between Pesach and Shavuot. Here each chapter is divided into seven days, so on each of the 49 days you learn a mishnah or two, with Derech Eretz Zuta in the seventh week. Today's day opens by itself.</p>
+  <h3>Light commentary and a reminder</h3>
+  <p>Next to each portion there is a light commentary (in Hebrew) and a point for the day. You can add two reminders a day to your phone's calendar: one in the evening to count the Omer with the text of the count, and one at a time you choose to learn the mishnayot. All 49 days are added at once.</p>
+  <p>The mishnayot have vowels, following the "Torat Emet" edition on Sefaria. For any question about the laws of counting, ask your rabbi. More: <a class="gold" href="/kodesh/luach-shana/en/">Hebrew calendar</a>.</p>
+  <h3>How the 49 days are divided</h3>
+  <p>Six chapters of Pirkei Avot, plus a chapter of Derech Eretz Zuta in the seventh week, each divided into seven days. The division is by length, so each day is a short portion that takes a few minutes. The page knows which day of the Omer it is and opens that portion by itself. You can move to the previous or next day. The mishnayot have vowels, and each portion has a light commentary and a short point for the day.</p>
+  <h3>The Omer count in your phone calendar</h3>
+  <p>The "Add to phone calendar" button downloads one file with all 49 days. Each evening there is a calendar event for counting the Omer, with that day's text, and a learning event at the time you choose. If you don't want events on Shabbat and Yom Tov, tick the box and they move to the preceding day at noon. Use the A+ and A- buttons for text size.</p>
+  <h3>Why learn Pirkei Avot between Pesach and Shavuot</h3>
+  <p>The custom is to learn Pirkei Avot on the Shabbatot between Pesach and Shavuot, and some continue until Rosh Hashanah. Pirkei Avot deals with character and proper conduct, which suits the days of preparing to receive the Torah. On this page the learning is spread over all the days of the Omer, not only Shabbatot.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool was built as an act of kindness, with no ads and no collecting of details. Use it as much as you like, and send it to your gabbai, rabbi or friends.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How is Pirkei Avot divided over the days of the Omer?</summary><p>Each chapter is divided into seven days by length, and in the seventh week you learn Derech Eretz Zuta.</p></details>
+  <details><summary>Can I get a reminder to count the Omer?</summary><p>Yes. Add it to your phone calendar and choose the count, the mishnayot or both.</p></details>
+  <details><summary>Are there reminders on Shabbat and Yom Tov?</summary><p>You can tick that you don't want them, and they move to the preceding day at noon.</p></details>
+  <details><summary>Do the mishnayot have vowels?</summary><p>Yes, following the "Torat Emet" edition.</p></details>
+  <details><summary>How long does the daily learning take?</summary><p>A few minutes. Each day is a mishnah or two, with a short light commentary.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

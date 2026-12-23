@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "post_en",
+ "title": "Text to image post maker – Make One Now | Gilad Rachamim's tools",
+ "description": "Text to image post maker: type a quote or message and get a designed image for your status, Facebook or Instagram, with your signature.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#pt-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.pt-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#pt-body{min-height:8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you turn text into an image?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write the text, pick a design and size, and save or share the image.\"}}, {\"@type\": \"Question\", \"name\": \"What size is right for a WhatsApp status?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"Portrait (status, story)\\\", and the image comes out the right size.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a watermark?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use it for things other than Torah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Any text: a blessing, a community notice, an inspiring line or an ad. Pick a design and size and save the image.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phone and computer, with nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/post-en.js\" defer></script>",
+ "og_title": "Text to image post maker – for social media",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Text to image post maker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Text to image post maker for status and social</h1>
+  <p class="sub">A line, a quote, a community notice or a Shabbat thought. Write it, pick a design, and get an image for your status, Facebook or Instagram.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="pt-form" novalidate>
+    <div class="field"><label for="pt-head">Title <span class="opt">(optional)</span></label><input id="pt-head" name="head" type="text" maxlength="50" placeholder="A thought for Shabbat"></div>
+    <div class="field"><label for="pt-body">The text</label><textarea id="pt-body" name="body" required maxlength="1500" placeholder="Nothing stands in the way of the will."></textarea></div>
+    <div class="field"><label for="pt-sig">Signature <span class="opt">(optional)</span></label><input id="pt-sig" name="sig" type="text" maxlength="50" placeholder="Rabbi Moshe Cohen · Ohel Yitzchak community"></div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-style">Style</label><select id="pt-style" name="style"><option value="quote">Large quote</option><option value="text">Regular text</option></select></div>
+      <div class="field"><label for="pt-align">Alignment</label><select id="pt-align" name="align"><option value="center">Center</option><option value="right">Right</option></select></div>
+    </div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-theme">Design</label><select id="pt-theme" name="theme"><option value="night">Blue and gold</option><option value="parch">Parchment</option><option value="black">Black and gold</option><option value="white">Plain white</option><option value="sky">Light blue</option><option value="olive">Olive green</option></select></div>
+      <div class="field"><label for="pt-size">Size</label><select id="pt-size" name="size"><option value="square">Square (Instagram, group)</option><option value="story">Portrait (status, story)</option><option value="wide">Landscape (Facebook)</option></select></div>
+    </div>
+    <div class="field"><label for="pt-foot">Small line at the bottom <span class="opt">(optional)</span></label><input id="pt-foot" name="foot" type="text" maxlength="60" placeholder="To join the group: 050-0000000"></div>
+  </form>
+  <canvas id="pt-canvas" width="1080" height="1080" role="img" aria-label="Post preview"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="pt-share"><svg class="ic"><use href="#wa"/></svg> Share the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-dl">Save the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-text">Copy as text</button>
+  </div>
+  <p class="ios-tip" id="pt-tip" hidden>The image was saved to your phone. Now open the app and attach it from your gallery.</p>
+  <p class="disclaimer">The image is created on your phone and is not saved by us. Questions and answers have their own tool: <a class="gold" href="/kodesh/shut/en/">Q&amp;A for publishing</a>.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Klei Kodesh (Hebrew)</a>. Want another design? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Turn text into an image for status and Instagram</h2>
+  <p>A line you liked, a quote, a community notice or a Shabbat thought. Write it, pick a design, and get a designed image for your WhatsApp status, Facebook or Instagram, with your signature.</p>
+  <h3>Six designs and three sizes</h3>
+  <p>Blue and gold, parchment, black and gold, plain white, light blue and olive green. Large quote or regular text, centered or right-aligned. Square for Instagram, portrait for status and stories, or landscape for Facebook.</p>
+  <p>The image is created on the phone and not saved by us, with no watermark. For questions and answers: <a class="gold" href="/kodesh/shut/en/">Q&amp;A for publishing</a>, and for a dvar Torah: <a class="gold" href="/kodesh/dvar-torah/en/">Designed dvar Torah</a>.</p>
+  <h3>Which size to choose</h3>
+  <p>Square suits Instagram and WhatsApp groups. Portrait suits status and stories, which fill the whole phone screen. Landscape suits a Facebook post. You can make the same text in several sizes and save each one.</p>
+  <h3>Text that gets read</h3>
+  <p>One strong sentence beats a long paragraph. Large quote suits a short sentence, and regular text a few lines. A signature at the bottom reminds readers where it came from, and "Copy as text" also gives a plain version to paste.</p>
+  <h3>Design and signature</h3>
+  <p>Blue and gold, parchment, black and gold, plain white, light blue and olive green. Text aligns to the center or right. You can add a small line at the bottom, such as the community name or a link. The image is created on the phone and not saved by us.</p>
+  <h3>Free, for the public good</h3>
+  <p>There's no payment, subscription or ads here, and no need to sign up. The page was built so anyone can use it easily, from a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Short gets read more</h3>
+  <p>A short post gets read more than a long paragraph.</p>
+  <h3>Sign with a name</h3>
+  <p>The rabbi's or synagogue's name at the bottom of the post, so people know where it is from.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you turn text into an image?</summary><p>Write the text, pick a design and size, and save or share the image.</p></details>
+  <details><summary>What size is right for a WhatsApp status?</summary><p>Choose "Portrait (status, story)", and the image comes out the right size.</p></details>
+  <details><summary>Is there a watermark?</summary><p>No.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up.</p></details>
+  <details><summary>Can I use it for things other than Torah?</summary><p>Yes. Any text: a blessing, a community notice, an inspiring line or an ad. Pick a design and size and save the image.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phone and computer, with nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

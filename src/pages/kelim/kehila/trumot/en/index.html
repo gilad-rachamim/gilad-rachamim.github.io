@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kehila_trumot_en",
+ "title": "Synagogue pledge tracker – Free for Gabbais | Gilad Rachamim's tools",
+ "description": "Synagogue pledge tracker: record each pledge and donation, mark payments and see who hasn't finished paying. A free tool for the gabbai and treasurer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How does a gabbai keep track of pledges?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Record every pledge in the list, mark it when paid, and see who hasn't finished.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send a payment reminder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, a gentle WhatsApp reminder with the synagogue's payment details.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool issue receipts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Ask the treasurer for a receipt.\"}}, {\"@type\": \"Question\", \"name\": \"Is the list saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the gabbai's phone.\"}}, {\"@type\": \"Question\", \"name\": \"How do you remind people to pay a pledge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Next to every unpaid pledge there's a button that opens a polite WhatsApp reminder with the amount and how to pay.\"}}, {\"@type\": \"Question\", \"name\": \"How do you remind people about a pledge without embarrassing them?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send each person a personal, gentle WhatsApp message from the tool, with the amount and reason, without posting in a group.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool calculate tax credits on donations?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only tracks pledges and payments. For tax matters, ask the treasurer or the association's accountant.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-trumot-en.js\" defer></script>",
+ "og_title": "Pledges and donations – the gabbai doesn't have to remember it all",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Community tools for the synagogue",
+   "/kelim/kehila/en/"
+  ],
+  [
+   "Pledges and donations",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Synagogue pledge tracker</h1>
+  <p class="sub">Who pledged at an aliyah, who committed to the building fund, and what's already paid. Record it in two lines, mark it when paid, and send a gentle reminder to whoever hasn't got to it yet. No need to keep it all in your head, and no one is embarrassed.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="tr-demo" hidden><span>This is an example with made-up names. When you add your first pledge, the example is deleted.</span><button class="btn btn-line btn-sm" type="button" id="tr-demo-x">Delete the example</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Synagogue details (for reminders)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="tr-shul">Synagogue</label><input id="tr-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="tr-sig">Signature</label><input id="tr-sig" type="text" maxlength="60" placeholder="The gabbai, Yossi"></div>
+    </div>
+    <div class="field"><label for="tr-how">How to pay? <span class="opt">(goes into the reminder)</span></label><input id="tr-how" type="text" maxlength="120" placeholder="Cash to the gabbai, or Bit to 050-0000000"></div>
+  </details>
+  <form class="k-form" id="tr-form" novalidate>
+    <div class="kh-two">
+      <div class="field"><label for="tr-name">Who?</label><input id="tr-name" type="text" maxlength="60" list="tr-names" placeholder="Worshipper's name"><datalist id="tr-names"></datalist></div>
+      <div class="field"><label for="tr-phone">Phone <span class="opt">(for reminders, optional)</span></label><input id="tr-phone" type="tel" maxlength="20" inputmode="tel" placeholder="050-0000000"></div>
+    </div>
+    <div class="field"><label for="tr-what">For what?</label><input id="tr-what" type="text" maxlength="80" placeholder="Torah aliyah on Shabbat">
+      <div class="kh-chips" id="tr-chips"><button type="button">Torah aliyah</button><button type="button">Maftir</button><button type="button">Opening the Ark</button><button type="button">Kiddush</button><button type="button">Building fund</button><button type="button">Books for the synagogue</button><button type="button">Yahrzeit</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="tr-sum">How much? <span class="opt">(₪)</span></label><input id="tr-sum" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="tr-date">When?</label><input id="tr-date" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Add to the list</button>
+    <p class="res" id="tr-msg" aria-live="polite"></p>
+  </form>
+  <div class="kh-sum" id="tr-sum-row"></div>
+  <div class="kh-chips" id="tr-filter" style="justify-content:center"><button type="button" data-f="open" class="on">Who hasn't finished</button><button type="button" data-f="all">The full list</button></div>
+  <section class="kh-sec"><div id="tr-list"></div></section>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">Print the list</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-copy">Copy</button>
+  </div>
+</div>
+<div id="tr-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">The list helps the gabbai remember. It doesn't calculate tax, issue receipts or give advice. For a donation receipt (also for a tax credit), ask the treasurer or the synagogue's registered association. A reminder is sent only when you tap, and only from your WhatsApp. Everything is saved on this phone only.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Synagogue pledge tracker: who pledged, what's paid, and a gentle WhatsApp reminder. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to your gabbai</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pledge and donation list for the gabbai and treasurer</h2>
+  <p>Who pledged at an aliyah, who committed to the building fund, and what's already paid. Record each pledge or donation in two lines: who, for what (Torah aliyah, opening the Ark, building fund, books) and how much. Mark payments and see who hasn't finished.</p>
+  <h3>A gentle reminder</h3>
+  <p>Fill in the synagogue name and how to pay once, then send a polite WhatsApp reminder to anyone who hasn't paid. You can print the whole list.</p>
+  <p>The list helps the gabbai remember. It doesn't issue receipts or give advice. Ask the treasurer for a donation receipt, including for a tax credit. More for the gabbai: <a class="gold" href="/kelim/kehila/aliyot/">Aliyah roster (Hebrew)</a> and<a class="gold" href="/kelim/kehila/azkarot/">Community yahrzeits (Hebrew)</a>.</p>
+  <h3>How it works</h3>
+  <p>For each pledge, record who, what for, how much and when. What for: Torah aliyah, maftir, opening the Ark, Kiddush, building fund, books or yahrzeit. Mark it when paid. "Who hasn't finished" shows only those who still owe.</p>
+  <h3>Remind without embarrassing</h3>
+  <p>Fill in the synagogue name, signature and how to pay once, for example Bit or bank transfer. Next to everyone who hasn't paid there's a button that opens a polite WhatsApp reminder with the amount and payment method.</p>
+  <h3>Summary for the treasurer and committee</h3>
+  <p>"Print the list" and "Copy" give a neat summary for the treasurer or committee. The list is saved on the gabbai's phone, not on the site.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>No subscription, no premium version and no ads. The tool was built as an act of kindness for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time, or <a class="gold" href="/kelim/bakasha/en/">tell us what's still missing</a>.</p>
+  <h3>How to manage synagogue pledges</h3>
+  <p>After a Torah aliyah people pledge to the synagogue, and on holidays and special days a considerable sum builds up. The gabbai or treasurer needs to know who pledged how much, for what, and who has already paid. Instead of a notebook, record each pledge here in a second, mark payments and see at any moment what's open. Before a holiday, send everyone a personal, gentle WhatsApp reminder. For the Shabbat aliyah roster there's <a class="gold" href="/kelim/kehila/aliyot/">the aliyah and duty roster (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How does a gabbai keep track of pledges?</summary><p>Record every pledge in the list, mark it when paid, and see who hasn't finished.</p></details>
+  <details><summary>Can I send a payment reminder?</summary><p>Yes, a gentle WhatsApp reminder with the synagogue's payment details.</p></details>
+  <details><summary>Does the tool issue receipts?</summary><p>No. Ask the treasurer for a receipt.</p></details>
+  <details><summary>Is the list saved?</summary><p>Yes, on the gabbai's phone.</p></details>
+  <details><summary>How do you remind people to pay a pledge?</summary><p>Next to every unpaid pledge there's a button that opens a polite WhatsApp reminder with the amount and how to pay.</p></details>
+  <details><summary>How do you remind people about a pledge without embarrassing them?</summary><p>Send each person a personal, gentle WhatsApp message from the tool, with the amount and reason, without posting in a group.</p></details>
+  <details><summary>Does the tool calculate tax credits on donations?</summary><p>No. It only tracks pledges and payments. For tax matters, ask the treasurer or the association's accountant.</p></details>
+</section>
+<!--/seo-txt-->

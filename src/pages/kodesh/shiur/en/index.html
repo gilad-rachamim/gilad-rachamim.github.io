@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "shiur_en",
+ "title": "Free Torah Class Flyer Maker – Ready in 1 Minute | Gilad Rachamim's tools",
+ "description": "Free torah class flyer maker: enter topic, speaker, time and place, and get an image for your WhatsApp group, a text with directions and an A5 page.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#si-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.si-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a notice for a Torah class?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in the topic, speaker, time and place, choose a design and size, and share.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, an A5 page, or save as PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a notice for study in memory of a soul?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, it is one of the notice types.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, free and with no sign-up.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/shiur-en.js\" defer></script>",
+ "og_title": "Free torah class flyer maker – for classes and study evenings",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Class flyer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free Torah class flyer maker</h1>
+  <p class="sub">For a class, a weekly class, a study evening or a lecture. Fill in the topic, speaker, time and place, and get a group image and an A5 page to hang in the synagogue.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="si-form" novalidate>
+    <div class="si-row">
+      <div class="field"><label for="si-k">Type</label><select id="si-k" name="k"><option value="shiur">Torah class</option><option value="kavua">Weekly class</option><option value="erev">Study evening</option><option value="harzaa">Lecture</option><option value="siyum">Siyum and seudat mitzvah</option><option value="limud">Study in memory of</option><option value="other">Other</option></select></div>
+      <div class="field" id="si-kother-wrap" hidden><label for="si-kother">Heading at the top</label><input id="si-kother" name="kother" type="text" maxlength="30" placeholder="Including evening"></div>
+    </div>
+    <div class="field"><label for="si-topic">Topic</label><input id="si-topic" name="topic" type="text" maxlength="60" placeholder="Laws of Shabbat at home"></div>
+    <div class="field"><label for="si-sub">Description line <span class="opt">(optional)</span></label><input id="si-sub" name="sub" type="text" maxlength="80" placeholder="From the Gemara to practical halacha, in plain language"></div>
+    <div class="field"><label for="si-by">Speaker</label><input id="si-by" name="by" type="text" maxlength="40" placeholder="Rabbi Moshe Cohen"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-day">When</label><input id="si-day" name="day" type="text" maxlength="50" placeholder="Every Tuesday"></div>
+      <div class="field"><label for="si-time">Time</label><input id="si-time" name="time" type="text" maxlength="20" placeholder="20:30"></div>
+    </div>
+    <div class="field"><label for="si-place">Where</label><input id="si-place" name="place" type="text" maxlength="70" placeholder="Ohel Yitzchak Synagogue, 10 Herzl Street"></div>
+    <div class="field"><label for="si-note">Extra line <span class="opt">(optional)</span></label><input id="si-note" name="note" type="text" maxlength="70" placeholder="Light refreshments · for men and women"></div>
+    <div class="field"><label for="si-contact">Details <span class="opt">(optional)</span></label><input id="si-contact" name="contact" type="text" maxlength="50" placeholder="Details: 050-0000000"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-theme">Design</label><select id="si-theme" name="theme"><option value="night">Blue and gold</option><option value="parch">Parchment</option><option value="black">Black and gold</option><option value="white">Plain white (saves ink)</option><option value="sky">Light blue</option><option value="olive">Olive green</option></select></div>
+      <div class="field"><label for="si-size">Size</label><select id="si-size" name="size"><option value="square">Square (group)</option><option value="story">Vertical (status)</option><option value="a5">A5 sheet</option></select></div>
+    </div>
+  </form>
+  <canvas id="si-canvas" width="1080" height="1080" role="img" aria-label="Flyer preview"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="si-share"><svg class="ic"><use href="#wa"/></svg> Share the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-print">Print A5 page</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="si-wa" target="_blank" rel="noopener">Send as text on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="si-dl">Save the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-text">Copy as text</button>
+  </div>
+  <p class="ios-tip" id="si-tip" hidden>The image was saved on your phone. Now open WhatsApp and attach it from the gallery.</p>
+  <p class="disclaimer">When printing you can choose "Save as PDF" and send the file. The flyer is created on your phone and is not saved by us.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Klei Kodesh (Hebrew)</a>. Recording the class? <a class="gold" href="/kelim/tamlul/shiur/en/">Transcribe a class to text</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A notice for a class or study evening, in a minute</h2>
+  <p>For a class, a weekly class, a study evening, a lecture, a siyum and seudat mitzvah or study in memory of a soul. Fill in the topic, speaker, time and place, and get a designed flyer.</p>
+  <h3>An image and a page to print</h3>
+  <p>Square for the group, vertical for your status, or an A5 page to hang in the synagogue. Six designs. You can also send it as text on WhatsApp.</p>
+  <p>The flyer is created on your phone and is not saved by us. Recording the class? <a class="gold" href="/kelim/tamlul/shiur/en/">Transcribe a class to text</a>. And a page for participants: <a class="gold" href="/kodesh/mekorot/en/">Source sheet</a>.</p>
+  <h2>Flyer design: what to write</h2>
+  <p>A class flyer should quickly answer the questions of whoever sees it: what the topic is, who is speaking, when and where. The topic is the main thing, so it appears large. Under it you can add an explanatory line, such as "Practical laws of Shabbat". Then the speaker's name, day and time, place, and an extra line such as "for men and women" or "light refreshments". At the end, a phone number for details. Ask someone to read the flyer before sending, to make sure the day and time are right.</p>
+  <h3>A flyer for a weekly class and for a one-time event</h3>
+  <p>For a weekly class, make one flyer and use it every week: send it to the group on class day and hang it in the synagogue. For a study evening, lecture, siyum and seudat mitzvah or study in memory of a soul, choose the matching type. If the time changes, fix one line and send again.</p>
+  <h3>Six designs, three sizes</h3>
+  <p>Blue and gold, parchment, black and gold, ink-saving clean white, light blue and olive green. Square for the WhatsApp group, vertical for your status, and an A5 page to print. You can also send the details as text, for those who prefer a plain message. Choose a design by the mood: festive for a siyum, quiet for study in memory of a soul.</p>
+  <h3>Why it is free</h3>
+  <p>People who give a class or organize a study evening usually do it as volunteers, with no time or budget for a designer. The tool is part of Kodesh tools: no sign-up, no ads, and the flyer is not saved by us.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a notice for a Torah class?</summary><p>Fill in the topic, speaker, time and place, choose a design and size, and share.</p></details>
+  <details><summary>Can I print it?</summary><p>Yes, an A5 page, or save as PDF.</p></details>
+  <details><summary>Is there a notice for study in memory of a soul?</summary><p>Yes, it is one of the notice types.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, free and with no sign-up.</p></details>
+</section>
+<!--/seo-txt-->

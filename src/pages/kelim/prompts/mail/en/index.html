@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "prompts_mail_en",
+ "title": "AI Email Prompt Generator – Write Emails Fast | Gilad Rachamim's tools",
+ "description": "AI email prompt generator: fill in recipient, goal and tone, and get a precise prompt for ChatGPT or Claude to write a natural email. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can ChatGPT and Claude write emails in Hebrew and English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Both tools write well in both. The prompt here is built so the result sounds natural and not like a translation.\"}}, {\"@type\": \"Question\", \"name\": \"How do you make an email sound human?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ask for a specific tone, ban clichés, and give real details. The prompt on this page does all three.\"}}, {\"@type\": \"Question\", \"name\": \"What should you not share with AI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ID numbers, card details, passwords and business secrets. Write [name] or [amount] instead and fill them in afterwards.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the prompt ask for two versions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"So you have something to compare. Sometimes the short version is a good base and half a sentence from the warm one improves it.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, no ads, and the text you type stays in your browser.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the prompt for emails in other languages?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add the line \\\"Write the email in business Hebrew\\\" to the prompt, or ask for two versions, English and Hebrew.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-en.js\" defer></script>",
+ "og_title": "AI email prompt generator – write emails with AI",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Prompt generator",
+   "/kelim/prompts/en/"
+  ],
+  [
+   "Email prompt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>AI email prompt generator</h1><p class="sub">A good email starts with a good prompt. Fill in who it is for, what it is about and what you want to happen, and get a prompt that makes the AI produce a short, human email ready to send.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">This is a full example, so you can see what you get. Change the fields and the prompt updates at once.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-to">Who is the email for?</label><input id="pg-to" name="to" type="text" maxlength="200" value="מנהלת משאבי אנוש בחברת הייטק שראיינה אותי לפני שבוע"></div><div class="field"><label for="pg-topic">For what?</label><input id="pg-topic" name="topic" type="text" maxlength="200" value="מעקב אחרי תוצאות הראיון למשרת מנהל פרויקטים"></div><div class="field"><label for="pg-want">What do I want to happen?</label><input id="pg-want" name="want" type="text" maxlength="200" value="לקבל עדכון על מועד ההחלטה, בלי ללחוץ"></div><div class="field"><label for="pg-facts">Details that must appear</label><textarea id="pg-facts" name="facts" rows="3" maxlength="800">The interview was last Sunday, and we agreed she would get back to me within a week</textarea></div><div class="field"><label for="pg-tone">Tone</label><select id="pg-tone" name="tone"><option selected>Polite, warm and direct</option><option>Very formal</option><option>Light and friendly</option><option>Firm and gentle</option><option>Apologetic</option></select></div><div class="field"><label for="pg-len">Length</label><select id="pg-len" name="len"><option>Up to 50 words</option><option selected>Up to 80 words</option><option>Up to 150 words</option></select></div></form>
+<h2 class="pg-h">The ready prompt</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">You are an assistant who writes emails in natural English, like a real person and not a template.  Write an email to: an HR manager at a tech company who interviewed me a week ago.  Subject: following up on the interview results for a project manager position.  What I want to happen after the email: get an update on when a decision will be made, without pressure.  Details that must appear: the interview was last Sunday, and we agreed she would get back to me within a week.  Tone: polite, warm and direct. Length: up to 80 words.  Structure: a short subject line, a personal opening, the body, a closing sentence with the next step, and a signature.  No clichés like "I hope this email finds you well". Do not invent details I did not give. If a name is missing, leave [name].  Give me two versions: one shorter and one warmer.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copy the prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to myself on WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_mail", "tpl": "אתה עוזר שכותב מיילים בעברית טבעית, כמו אדם אמיתי ולא כמו תבנית.\nכתוב מייל אל: {{to}}.\nהנושא: {{topic}}.\nמה אני רוצה שיקרה בעקבות המייל: {{want}}.\nפרטים שחייבים להופיע: {{facts}}.\nטון: {{tone}}. אורך: {{len}}.\nמבנה: שורת נושא קצרה, פתיחה אישית, גוף המייל, משפט סיום עם הצעד הבא, וחתימה.\nבלי קלישאות כמו \"אני מקווה שמצאת אותי בטוב\". אל תמציא פרטים שלא נתתי. אם חסר שם, השאר [שם].\nתן לי שתי גרסאות: אחת קצרה יותר ואחת חמה יותר.", "fields": ["to", "topic", "want", "facts", "tone", "len"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="AI email prompt generator: write emails with AI in natural language. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">How to write an email with AI</h2>
+<p>Writing emails with AI saves time, but only when you ask well. If you type "write me an email to my manager" you get generic, slightly flowery text that feels like a template. The prompt the generator builds gives the AI what it needs: who you are writing to, the goal, which facts must appear, the tone and the length. The result sounds like a person, and usually needs one small fix rather than a full rewrite.</p>
+<h3>How to use it</h3>
+<p>The example on opening is a follow-up email after a job interview. Delete it and put in your own: the recipient, the subject, what you want to happen, and the facts that must appear, such as a date, an amount or an order number. Then choose tone and length and copy. The prompt asks for two versions, a short one and a warm one, so you can choose or merge.</p>
+<h3>What to check before sending</h3>
+<p>Always read the email aloud before sending. Check names, dates and amounts, because AI may change details. If it sounds translated or stiff, ask "rewrite it in more natural language". Do not paste sensitive information such as ID numbers, card details or business secrets into AI tools, and if you use a version connected to a company's servers, check your organization's policy.</p>
+<p>Looking for wording for a specific kind of email? In the<a class="gold" href="/kelim/prompts/muchanim/en/">ready-made prompts</a> you will find a short professional email, a gentle payment reminder, a resignation letter and more. And if you are job hunting, you can continue to the<a class="gold" href="/kelim/prompts/korot-chaim/">resume prompt (Hebrew)</a> and to<a class="gold" href="/kelim/avoda/reayon/en/">interview preparation</a>.</p>
+<h3>Kinds of emails the prompt suits</h3>
+<p>Interview follow-up, a quote request, a payment reminder, rescheduling a meeting, a polite complaint, thanking a customer and asking for a recommendation. For each one, change the fields and keep the prompt's structure. For sensitive emails, such as a complaint or a refusal, choose the "Firm and gentle" or "Apologetic" tone.</p>
+<h3>Email in English and Hebrew</h3>
+<p>You can add a line to the prompt: "Also write a Hebrew version". Check that both versions sound like a business email and not a literal translation, and that the company name and title are written correctly.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>Can ChatGPT and Claude write emails in Hebrew and English?</summary><p>Yes. Both tools write well in both. The prompt here is built so the result sounds natural and not like a translation.</p></details>
+<details><summary>How do you make an email sound human?</summary><p>Ask for a specific tone, ban clichés, and give real details. The prompt on this page does all three.</p></details>
+<details><summary>What should you not share with AI?</summary><p>ID numbers, card details, passwords and business secrets. Write [name] or [amount] instead and fill them in afterwards.</p></details>
+<details><summary>Why does the prompt ask for two versions?</summary><p>So you have something to compare. Sometimes the short version is a good base and half a sentence from the warm one improves it.</p></details>
+<details><summary>Is it free?</summary><p>Yes. Free, no sign-up, no ads, and the text you type stays in your browser.</p></details>
+<details><summary>Can I use the prompt for emails in other languages?</summary><p>Yes. Add the line "Write the email in business Hebrew" to the prompt, or ask for two versions, English and Hebrew.</p></details>
+</section>
+<!--/seo-txt-->

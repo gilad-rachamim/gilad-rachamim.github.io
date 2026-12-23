@@ -65,7 +65,7 @@
         else if (b.rows) B.push({ rows: b.rows });
         else if (b.p) B.push({ t: b.p, align: b.c ? 'center' : null });
       });
-      var blob = window.kelimDocx(B, { rtl: true }), a = document.createElement('a');
+      var blob = window.kelimDocx(B, { rtl: false }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = fname(); document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
       say('✅ Word file downloaded: ' + fname()); track('word');
