@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "brachon_fr",
+ "title": "Bircon à imprimer avec dédicace, créez le vôtre | Kodech",
+ "description": "Bircon à imprimer avec page de dédicace : composez un joli livret souvenir pour bar mitsva, bat mitsva, mariage, brit mila ou autre joie.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/brachon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment imprimer un bircon pour une bar mitsva ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Bircon pour événement », le rite et le style, écrivez la dédicace et cliquez sur « Imprimer ou enregistrer en PDF ». Envoyez ensuite le fichier PDF à l’imprimeur.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un bircon selon les Édot Hamizra’h ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sont proposés les rites achkénaze, séfarade (hassidique) et Édot Hamizra’h.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi les couleurs ne s’impriment-elles pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cochez « Graphiques d’arrière-plan » dans la fenêtre d’impression : les couleurs de la couverture seront alors imprimées.\"}}, {\"@type\": \"Question\", \"name\": \"Combien cela coûte-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. Le bircon est gratuit, vous ne payez que l’impression.\"}}, {\"@type\": \"Question\", \"name\": \"En quel format imprimer un bircon ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le plus courant est l’A5, une demi-page. L’A6 tient dans la poche, et l’A4 en gros caractères convient à qui lit difficilement les petites lettres.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/brachon-data-fr.js\" defer></script><script src=\"/assets/brachon-fr.js\" defer></script>",
+ "og_title": "Bircon à imprimer, avec une dédicace pour votre sim’ha",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Bircon à imprimer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bircon à imprimer avec dédicace</h1>
+  <p class="sub">Choisissez le livret, le rite et le style, écrivez la dédicace et imprimez. Un beau souvenir pour vos invités à la bar mitsva, au mariage, à la brit mila ou à tout autre événement.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="br-form" onsubmit="return false">
+    <div class="br-row">
+      <div class="field"><label for="br-kind">Quel bircon ?</label><select id="br-kind" name="kind">
+        <option value="mazon">Birkat Hamazon</option><option value="kol">Bircon pour événement (Birkat Hamazon et plus)</option><option value="shema">Chema avant de dormir</option><option value="meein">Bénédiction « Méein Chaloch »</option><option value="haderech">Prière du voyageur</option></select></div>
+      <div class="field"><label for="br-nus">Rite</label><select id="br-nus" name="nus"><option value="ash">Achkénaze</option><option value="sef">Séfarade (hassidique)</option><option value="em">Édot Hamizra’h</option></select></div>
+    </div>
+    <p class="disclaimer" id="br-miss" hidden></p>
+    <label class="check" id="br-brit-wrap" hidden><input type="checkbox" name="brit"> <span>Ajouter les « Hara’haman » du repas de brit mila</span></label>
+    <fieldset class="br-styles"><legend>Style</legend>
+      <label><input type="radio" name="st" value="blue" checked><span class="sw sw-blue"></span>Bleu et or</label>
+      <label><input type="radio" name="st" value="klaf"><span class="sw sw-klaf"></span>Parchemin</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Noir et or</label>
+    </fieldset>
+    <div class="br-row">
+      <div class="field"><label for="br-size">Format</label><select id="br-size" name="size"><option value="a5" selected>A5 – demi-page</option><option value="a6">A6 – quart de page, poche</option><option value="a4">A4 – page entière</option></select></div>
+      <div class="field"><label class="check" style="margin-top:1.9rem"><input type="checkbox" name="big"> <span>Gros caractères</span></label></div>
+    </div>
+    <h3 class="br-h">Dédicace <span class="opt">(facultative, sur la première page)</span></h3>
+    <div class="br-row">
+      <div class="field"><label for="br-event">Pour quelle occasion ?</label><select id="br-event" name="event">
+        <option value="none">Sans ligne d’événement</option><option value="barmitzva">Bar mitsva</option><option value="batmitzva">Bat mitsva</option><option value="chatuna">Mariage</option><option value="sheva">Chéva Berakhot</option><option value="brit">Brit mila</option><option value="bat">Naissance d’une fille</option><option value="bayit">Pendaison de crémaillère (hanoukat habayit)</option><option value="siyum">Siyoum (fin d’un traité)</option><option value="other">Autre (à écrire)</option></select></div>
+      <div class="field" id="br-eventtxt-wrap" hidden><label for="br-eventtxt">Ligne de l’événement</label><input id="br-eventtxt" name="eventtxt" type="text" maxlength="60" placeholder="À l’occasion de ..."></div>
+    </div>
+    <div class="field"><label for="br-names">Chemot</label><input id="br-names" name="names" type="text" maxlength="70" placeholder="Yossef et Rahel Cohen · ou : Netanel ben Yaakov et Sarah"></div>
+    <div class="field"><label for="br-date">Date</label><input id="br-date" name="date" type="text" maxlength="50" placeholder="15 Chevat 5787"></div>
+    <div class="field"><label for="br-ded">Phrase de dédicace <span class="opt">(facultative)</span></label><textarea id="br-ded" name="ded" rows="2" maxlength="200" placeholder="Puissions-nous partager encore de nombreuses joies"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="br-printbtn">🖨️ Imprimer ou enregistrer en PDF</button></div>
+    <p class="privacy"><span id="br-pages-note"></span>. Dans la fenêtre d’impression : « Enregistrer au format PDF » pour obtenir un fichier, ou choisissez une imprimante. Cochez « Graphiques d’arrière-plan » pour que les couleurs de la couverture s’impriment. Pour un imprimeur : enregistrez en PDF et envoyez-le.</p>
+  </form>
+</div>
+
+<div class="tool" id="br-prev-wrap">
+  <p class="br-prev-h">Voici le résultat</p>
+  <div class="br-book st-blue sz-a5" id="br-book">
+    <div class="br-cover" id="br-cover"></div>
+    <div class="br-text" id="br-text"></div>
+  </div>
+  <p class="disclaimer">Le texte et la vocalisation viennent de Sefaria, mot pour mot : pour le rite achkénaze, le siddour « Daat » (Méein Chaloch, Boré Nefachot et prière du voyageur) et le siddour « Metsouda » (Birkat Hamazon et Chema avant de dormir, licence CC-BY) ; pour le rite séfarade, le siddour « Torat Emet » (sauf la fin du Birkat Hamazon, de « Hara’haman hou yin’hilénou » jusqu’au bout, absente de Sefaria et reprise du siddour « Metsouda », rite séfarade) ; et pour les Édot Hamizra’h, l’édition Shaliehsabou. Seul changement : le Nom divin est abrégé, car il s’agit d’une page imprimée. Un contrôle informatique vérifie qu’aucun mot n’a été modifié. En cas de doute, suivez le siddour de la maison et l’usage local.</p>
+  <p class="disclaimer">Une rubrique de <a class="gold" href="/kodesh/fr/">Kodech</a>. Pour votre sim’ha aussi : <a class="gold" href="/kodesh/album/fr/">Album photo à imprimer</a> · <a class="gold" href="/kodesh/dapei-tefila/fr/">Feuillets de prière pour l’événement</a> · <a class="gold" href="/kodesh/simcha/fr/">Invitations pour toutes les joies</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un bircon souvenir, prêt à imprimer</h2>
+  <p>Un bircon avec dédicace est un souvenir que les invités emportent chez eux et utilisent pendant des années. Choisissez ici le livret, le rite et le style, écrivez la dédicace, puis imprimez chez vous ou envoyez le fichier à un imprimeur.</p>
+  <h3>Quel livret choisir</h3>
+  <p>Birkat Hamazon, bircon pour événement (Birkat Hamazon et plus), Chema avant de dormir, bénédiction Méein Chaloch et prière du voyageur. Pour un repas de brit mila, vous pouvez ajouter les « Hara’haman » propres à la circonstance.</p>
+  <h3>Un texte exact, mot pour mot</h3>
+  <p>Rites achkénaze, séfarade (hassidique) et Édot Hamizra’h, entièrement vocalisés. Le texte provient de siddourim reconnus sur Sefaria, et un contrôle informatique vérifie qu’aucun mot n’a changé. Seule différence : le Nom divin est abrégé, car il s’agit d’une page imprimée.</p>
+  <h3>Une dédicace pour chaque joie</h3>
+  <p>Bar mitsva, bat mitsva, mariage, Chéva Berakhot, brit mila, naissance d’une fille, hanoukat habayit ou siyoum. Trois styles (bleu et or, parchemin, noir et or), en format A5, A6 de poche ou A4. Pour votre sim’ha aussi : <a class="gold" href="/kodesh/album/fr/">Album photo à imprimer</a> et<a class="gold" href="/kodesh/dapei-tefila/fr/">Feuillets de prière pour l’événement</a>.</p>
+  <h3>Seulement lire, sans imprimer ?</h3>
+  <p>Le texte complet à lire sur le téléphone, en gros caractères et selon votre rite : <a class="gold" href="/kodesh/birkat-hamazon/fr/">Birkat Hamazon</a> et<a class="gold" href="/kodesh/tefilat-haderech/fr/">Prière du voyageur</a>.</p>
+  <h3>Bircon pour bar mitsva, mariage et brit mila</h3>
+  <p>Lors des fêtes, on distribue des bircons à la fin du repas, et beaucoup les conservent des années. Le livret créé ici porte sur une couverture soignée les noms des personnes fêtées, la date et une phrase de dédicace. Le format le plus courant est l’A5, une demi-page. L’A6 tient dans la poche ; il existe aussi l’A4 et l’option gros caractères, confortable pour les personnes âgées.</p>
+  <h3>Préparer un fichier pour l’imprimeur</h3>
+  <p>Cliquez sur « Imprimer ou enregistrer en PDF », puis choisissez « Enregistrer au format PDF » dans la fenêtre d’impression. Envoyez le fichier à l’imprimeur. Pour que les couleurs de la couverture ressortent, cochez « Graphiques d’arrière-plan ».</p>
+  <h3>Un rite pour chaque famille</h3>
+  <p>Choisissez le rite achkénaze, séfarade (hassidique) ou Édot Hamizra’h, et le bircon sort selon l’usage de la famille. Le bircon pour événement réunit dans un seul livret le Birkat Hamazon, Méein Chaloch et la prière du voyageur, avec Boré Nefachot en rite achkénaze. Pour un repas de brit, ajoutez les « Hara’haman » de la circonstance.</p>
+  <h3>Pourquoi est-ce gratuit ?</h3>
+  <p>Les outils Kodech sont conçus comme un acte de ’hessed pour les rabbanim, les gabbaïm, les synagogues et toute la famille : sans paiement, sans publicité et sans inscription. Pour aider, envoyez cette page à quelqu’un à qui elle peut servir.</p>
+  <p>Pour connaître l’heure limite du Chema : <a class="gold" href="/kodesh/zmanim/fr/">Zmanim du jour et heure du coucher du soleil selon votre position</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment imprimer un bircon pour une bar mitsva ?</summary><p>Choisissez « Bircon pour événement », le rite et le style, écrivez la dédicace et cliquez sur « Imprimer ou enregistrer en PDF ». Envoyez ensuite le fichier PDF à l’imprimeur.</p></details>
+  <details><summary>Existe-t-il un bircon selon les Édot Hamizra’h ?</summary><p>Oui. Sont proposés les rites achkénaze, séfarade (hassidique) et Édot Hamizra’h.</p></details>
+  <details><summary>Pourquoi les couleurs ne s’impriment-elles pas ?</summary><p>Cochez « Graphiques d’arrière-plan » dans la fenêtre d’impression : les couleurs de la couverture seront alors imprimées.</p></details>
+  <details><summary>Combien cela coûte-t-il ?</summary><p>Rien. Le bircon est gratuit, vous ne payez que l’impression.</p></details>
+  <details><summary>En quel format imprimer un bircon ?</summary><p>Le plus courant est l’A5, une demi-page. L’A6 tient dans la poche, et l’A4 en gros caractères convient à qui lit difficilement les petites lettres.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Peut-on créer des bircons personnalisés ?</summary><p>Oui. Choisissez le rite, le style de couleurs et le format, écrivez une dédicace avec le nom de l’événement, puis imprimez chez vous ou envoyez le fichier à un imprimeur.</p></details>
+  <details><summary>Existe-t-il un Birkat Hamazon mis en page à imprimer sur une feuille ?</summary><p>Oui. Choisissez « Birkat Hamazon » et le format A4 : le texte sort mis en page, prêt à imprimer.</p></details>
+</section>
+<!--/seo-txt-->
