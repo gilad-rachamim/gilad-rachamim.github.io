@@ -22,6 +22,7 @@
 </header>
 <nav class="gr-lang no-print" aria-label="Language / שפה / Язык"><a href="/kodesh/yahrzeit/" lang="he" hreflang="he" aria-current="page">עברית</a><a href="/kodesh/yahrzeit/en/" lang="en" hreflang="en">English</a><a href="/kodesh/yahrzeit/ru/" lang="ru" hreflang="ru">Русский</a></nav>
 <div class="tool" id="yahrzeit">
+  <p class="no-print" style="text-align:center;margin:0 0 .8rem"><a class="btn btn-gold" href="#reshima">📋 הרשימה שלי</a></p>
   <form class="k-form" id="yz-form" novalidate>
     <div class="field"><label for="yz-name">שם הנפטר <span class="opt">(לשמירה ברשימה)</span></label><input id="yz-name" type="text" maxlength="80" placeholder="יעקב בן שרה"></div>
     <div class="field"><label>התאריך העברי של הפטירה</label>
@@ -29,9 +30,11 @@
       <p class="kh-hint">יודעים רק את התאריך הלועזי? <input id="yz-greg" type="date" aria-label="תאריך לועזי של הפטירה" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="yz-night"> <span>אחרי השקיעה</span></label> <button class="btn btn-line btn-sm" type="button" id="yz-conv">להמיר לעברי</button></p>
       <p class="kh-hint">השנה לא חובה, אבל איתה החישוב מדויק יותר (אדר, ל׳ בחשוון ול׳ בכסלו).</p></div>
     <div class="field"><label for="yz-rel">קרבה <span class="opt">(לא חובה)</span></label><input id="yz-rel" type="text" maxlength="40" placeholder="אבא, סבתא"></div>
+    <div class="field"><label for="yz-mh">מנהג <span class="opt">(לא חובה)</span></label><select id="yz-mh"><option value="">כללי</option><option value="ma">מנהג מרוקו</option><option value="ash">מנהג אשכנז</option></select></div>
     <div class="kh-tools" style="margin-top:.4rem">
       <button class="btn btn-gold" type="button" id="yz-quick">לחשב מתי האזכרה</button>
       <button class="btn btn-line" type="submit">להוסיף לרשימה</button>
+      <button class="btn btn-line" type="button" id="yz-cancel" hidden>לבטל את העריכה</button>
     </div>
     <p class="res" id="yz-msg" aria-live="polite"></p>
     <div id="yz-quick-out" aria-live="polite"></div>
@@ -43,7 +46,7 @@
     <label><input type="checkbox" id="yz-rem-eve"> בערב שלפני</label>
     <label><input type="checkbox" id="yz-rem-day"> ביום עצמו</label>
   </div>
-  <section class="kh-sec"><h2>הרשימה שלי, לפי יום השנה הקרוב</h2>
+  <section class="kh-sec" id="reshima"><h2>הרשימה שלי, לפי יום השנה הקרוב</h2>
     <p class="kh-empty" id="yz-empty">עוד אין שמות ברשימה. מוסיפים שם ותאריך, והמחשבון זוכר בשבילכם.</p>
     <div id="yz-list"></div>
   </section>
@@ -72,6 +75,10 @@
   <p>יש שנוהגים לצום ביום האזכרה של אב ואם, ויש שלא. בכל שאלה כזאת שואלים את הרב של המשפחה.</p>
   <h3>שבוע לפני: מה כדאי לתאם</h3>
   <p>אזכרה טובה מתחילה כמה ימים קודם. מודיעים למשפחה על היום והשעה, מוודאים שיהיה מניין לקדיש בבית הקברות, ומתאמים עם הגבאי עלייה לתורה בשבת שלפני. מי שרוצה לפרסם מודעה יכול להכין אותה בדקה בדף <a class="gold" href="/kodesh/azkara/">מודעת אזכרה</a>. ליד כל שם ברשימה יש כפתור ששולח למשפחה תזכורת בווטסאפ עם התאריך.</p>
+  <h3>אזכרה לפי מנהג מרוקו</h3>
+  <p>קובעים את יום האזכרה לפי יום הפטירה. בשנה הראשונה עושים את אזכרת השנה בתום י״א חודש, ושוב ביום הפטירה. את הסעודה והלימוד עושים בערב שלפני ועולים לבית העלמין בבוקר; כשהתאריך בשבת או ביום ראשון מקדימים את הסעודה ליום חמישי בערב. מי שנפטר באדר של שנה רגילה – בשנה מעוברת מציינים באדר ב׳. ליקט: גילעד רחמים.</p>
+  <h3>אזכרה לפי מנהג אשכנז</h3>
+  <p>ביום היארצייט אומרים קדיש בערבית, בשחרית ובמנחה, מדליקים נר נשמה ליממה ונוהגים ללמוד משניות ולעלות לקבר. בשבת שלפני נוהגים לעלות לתורה. מי שנפטר באדר של שנה רגילה – לפי הרמ״א מציינים בשנה מעוברת באדר א׳, ויש מציינים בשני החודשים. בוחרים את המנהג בטופס, והרשימה מציגה את ההנחיות ליד כל שם.</p>
   <h3>אזכרה בחודש אדר ובשנה מעוברת</h3>
   <p>בשנה מעוברת יש שני חודשי אדר, ונשאלת השאלה מתי לציין אזכרה של מי שנפטר באדר של שנה רגילה. לפי השולחן ערוך מציינים באדר ב׳, לפי הרמ"א באדר א׳, ויש שמחמירים ומציינים בשניהם. מי שנפטר באדר א׳ או באדר ב׳ של שנה מעוברת, האזכרה שלו בשנה מעוברת היא באותו אדר. המחשבון מציג תאריך אחד לפי כללי הלוח ומוסיף הערה, ואת ההכרעה משאירים לרב.</p>
   <h3>כשנפטרו בל׳ בחודש</h3>
