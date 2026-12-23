@@ -26,6 +26,7 @@ GUIDE = {  # שם קצר -> נתיב היעד
 }
 SHARE = {  # שליחת המדריך להורים לחבר
     "top": "/kelim/?utm_source=go&utm_medium=short&utm_campaign=top10#top10",  # עשרת הכלים הנפוצים (13.12.2026)
+    "tt": "/kelim/?utm_source=tiktok&utm_medium=bio&utm_campaign=profile#top10",  # הכתובת בפרופיל הטיקטוק של הכלים, מוקלדת ביד (23.12.2026)
     "super-al": "/kelim/sfarim/super-al/?utm_source=go&utm_medium=share&utm_campaign=sefer_super_al",  # דף המכירה של הספר (12.12.2026)
     # ספר "הסופר-על שבך" (12.12.2026): הקישורים וקודי ה-QR שב-PDF
     "sefer-kelim": "/kelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
