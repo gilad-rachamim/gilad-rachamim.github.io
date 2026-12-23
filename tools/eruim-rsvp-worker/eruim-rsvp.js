@@ -91,6 +91,13 @@ const answerId = a => typeof a === 'string' && /^a[a-z0-9]{5,11}$/.test(a);
 const normName = s => String(s || '').replace(/["'״׳.,\-–()]/g, ' ').replace(/^\s*(משפחת|משפ|מש)\s+/, '').replace(/\s+/g, ' ').trim();
 const normPhone = s => String(s || '').replace(/\D/g, '').replace(/^972/, '0');
 
+// סימון ידני של בעל האירוע: תשובה שהגיעה בצ'אט ולא בקישור
+function cleanMark(m) {
+  if (!m || !(+m.t > 0)) return null;
+  const ok = +m.ok === 2 ? 2 : +m.ok === 1 ? 1 : 0;
+  return { ok, c: ok ? Math.min(LIM.count, Math.max(1, parseInt(m.c, 10) || 1)) : 0, t: Math.round(+m.t) };
+}
+
 function cleanGuest(x) {
   if (!x || !codeOk(x.c)) return null;
   const n = clean(x.n, LIM.name);
@@ -98,6 +105,7 @@ function cleanGuest(x) {
   const g = { c: x.c, n, p: clean(x.p, LIST.phone).replace(/[^\d+]/g, ''), sd: sideOf(x.sd) };
   if (+x.s > 0) g.s = Math.round(+x.s);
   if (answerId(x.a)) g.a = x.a;
+  if (cleanMark(x.m)) g.m = cleanMark(x.m);
   return g;
 }
 
@@ -113,6 +121,7 @@ function applyOp(st, op) {
       same.al = (same.al || []).concat(g.c).slice(-5);
       if (!same.sd) same.sd = g.sd;
       if (g.s && !(same.s > g.s)) same.s = g.s;
+      if (g.m && !same.m) same.m = g.m;
     } else if (st.g.length < LIST.guests) st.g.push(g);
   } else if (op.op === 'del') {
     const g = find(op.c);
@@ -122,6 +131,7 @@ function applyOp(st, op) {
     if (!g) return;
     if ('sd' in f) g.sd = sideOf(f.sd);
     if (+f.s > 0) g.s = Math.round(+f.s);
+    if ('m' in f) { const mk = cleanMark(f.m); if (mk) g.m = mk; else delete g.m; }
     if ('a' in f) {
       if (answerId(f.a)) { for (const x of st.g) if (x.a === f.a) delete x.a; g.a = f.a; } else delete g.a;
     }
