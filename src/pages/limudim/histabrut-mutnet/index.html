@@ -1,0 +1,62 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "מחשבון הסתברות מותנית",
+  "title": "הסתברות מותנית: חשבו עם מחשבון ובייס, בחינם",
+  "description": "הסתברות מותנית ומשפט בייס: מחשבון, נוסחה ודוגמאות פתורות. הכניסו את הנתונים וקבלו תשובה ברורה מיד.",
+  "og_title": "הסתברות מותנית: חשבו עם מחשבון ובייס, בחינם",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "לימודים",
+      "/limudim/"
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal52.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה הנוסחה להסתברות מותנית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"P(A|B) שווה להסתברות של A וגם B חלקי ההסתברות של B.\"}}, {\"@type\": \"Question\", \"name\": \"מה ההבדל בין הסתברות מותנית לבייס?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בייס הוא דרך לחשב את ההסתברות המותנית ההפוכה מתוך הנתונים שיש.\"}}, {\"@type\": \"Question\", \"name\": \"מה עושים כש-P(B) שווה לאפס?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ההסתברות המותנית לא מוגדרת, כי אי אפשר להניח שקרה משהו בלתי אפשרי.\"}}, {\"@type\": \"Question\", \"name\": \"איך יודעים אם מאורעות בלתי תלויים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בודקים אם P(A|B) שווה ל-P(A), או אם המכפלה שווה להסתברות החיתוך.\"}}, {\"@type\": \"Question\", \"name\": \"למה בדיקה מדויקת נותנת הרבה טעויות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כשהמחלה נדירה, רוב החיוביים מגיעים מהבריאים, שהם הרוב הגדול.\"}}, {\"@type\": \"Question\", \"name\": \"האם המחשבון שולח את המספרים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הכול מחושב בדפדפן שלכם.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal52.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>הסתברות מותנית – מחשבון והסבר</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">נוסחה, משפט בייס, טבלה דו-ממדית ודוגמאות פתורות.</p>
+</header>
+
+<section class="k-sec g52" data-g52="box">
+<div class="g52-card"><h3>הסתברות מותנית</h3><div class="g52-fields"><label class="g52-f">P(A∩B)<input class="g52-in" inputmode="decimal" data-g52-in="ab" value="0.12"></label><label class="g52-f">P(B)<input class="g52-in" inputmode="decimal" data-g52-in="b" value="0.3"></label></div><p class="g52-out" data-g52-res="cond">P(A|B) = 0.4</p><h3>משפט בייס</h3><div class="g52-fields"><label class="g52-f">P(A)<input class="g52-in" inputmode="decimal" data-g52-in="a" value="0.01"></label><label class="g52-f">P(B|A)<input class="g52-in" inputmode="decimal" data-g52-in="ba" value="0.99"></label><label class="g52-f">P(B|לא A)<input class="g52-in" inputmode="decimal" data-g52-in="bn" value="0.05"></label></div><p class="g52-out" data-g52-res="bayes">P(B) = 0.0594 · P(A|B) = 0.1667</p><p class="g52-note">הדוגמה: בדיקה למחלה נדירה. שנו את המספרים והתוצאה מתעדכנת.</p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>מהי הסתברות מותנית</h2>
+  <p>הסתברות מותנית היא הסיכוי שמאורע A יקרה, כשכבר ידוע שמאורע B קרה. הידיעה הזאת מצמצמת את מרחב המדגם: במקום לבדוק את כל התוצאות האפשריות, בודקים רק את התוצאות שבהן B מתקיים, ושואלים איזה חלק מהן מקיים גם את A. כותבים P(A|B) וקוראים "ההסתברות של A בהינתן B".</p>
+<h2>הנוסחה</h2>
+  <p><span class="g52-ltr">P(A|B) = P(A∩B) / P(B)</span>, בתנאי ש-<span class="g52-ltr">P(B) &gt; 0</span>. מכאן גם כלל המכפלה: <span class="g52-ltr">P(A∩B) = P(B) · P(A|B)</span>. אל תבלבלו בין <span class="g52-ltr">P(A|B)</span> לבין <span class="g52-ltr">P(B|A)</span>; אלה בדרך כלל מספרים שונים.</p>
+<h2>דוגמה פתורה: כדורים בכד</h2>
+  <p>בכד 5 כדורים אדומים ו-3 כחולים. מוציאים שניים בלי החזרה. ידוע שהראשון אדום. מה הסיכוי שגם השני אדום? אחרי ההוצאה הראשונה נשארו 7 כדורים, מהם 4 אדומים, ולכן התשובה 4/7. אם רוצים את הסיכוי ששניהם אדומים, כופלים: 5/8 · 4/7 = 5/14.</p>
+<h2>דוגמה עם טבלה דו-ממדית</h2>
+  <p>בכיתה 30 תלמידים: 18 בנות ו-12 בנים. 9 בנות ו-3 בנים לומדים פיזיקה. בוחרים תלמיד שלומד פיזיקה. מה הסיכוי שהוא בת? מסתכלים רק על 12 לומדי הפיזיקה: 9 מהם בנות, ולכן 9/12 = 0.75.</p><table class="g36-table"><tr><th scope="col"></th><th scope="col">לומדים פיזיקה</th><th scope="col">לא לומדים</th><th scope="col">סך הכול</th></tr><tr><td>בנות</td><td>9</td><td>9</td><td>18</td></tr><tr><td>בנים</td><td>3</td><td>9</td><td>12</td></tr><tr><td>סך הכול</td><td>12</td><td>18</td><td>30</td></tr></table>
+<h2>משפט בייס</h2>
+  <p>כשיודעים את <span class="g52-ltr">P(B|A)</span> ורוצים את ההפוך, משתמשים במשפט בייס: <span class="g52-ltr">P(A|B) = P(B|A)·P(A) / P(B)</span>. את <span class="g52-ltr">P(B)</span> מחשבים בנוסחת ההסתברות השלמה: <span class="g52-ltr">P(B) = P(A)·P(B|A) + P(לא A)·P(B|לא A)</span>.</p>
+<h2>דוגמת הבדיקה הרפואית</h2>
+  <p>למחלה נדירה שכיחות 1%. הבדיקה מזהה 99% מהחולים, אבל נותנת תוצאה חיובית שגויה ל-5% מהבריאים. אדם קיבל תוצאה חיובית. מה הסיכוי שהוא חולה? רק כ-16.7%. הסיבה: יש הרבה יותר בריאים מחולים, ולכן גם 5% מהם הם קבוצה גדולה. זו הטעות הנפוצה ביותר: להניח שהסיכוי הוא 99%.</p>
+<h2>מאורעות בלתי תלויים</h2>
+  <p>אם <span class="g52-ltr">P(A|B) = P(A)</span>, הידיעה על B לא משנה את הסיכוי של A, והמאורעות בלתי תלויים. במקרה כזה <span class="g52-ltr">P(A∩B) = P(A)·P(B)</span>. לדוגמה, שתי הטלות של מטבע: התוצאה הראשונה לא משפיעה על השנייה. שימו לב: מאורעות זרים (לא יכולים לקרות יחד) אינם בלתי תלויים.</p>
+<h2>עץ הסתברות</h2>
+  <p>בבגרות ובפסיכומטרי נוח לצייר עץ: בענף הראשון A ולא A עם ההסתברויות, ובכל אחד מהם ענף של B ולא B עם ההסתברות המותנית. לאורך מסלול כופלים, ובין מסלולים מחברים. זה כל מה שצריך לרוב השאלות.</p><p>טיפ לבדיקה עצמית: סכום ההסתברויות בכל הענפים היוצאים מנקודה אחת חייב להיות 1, וגם סכום כל המסלולים בעץ כולו. אם יצא מספר אחר, יש טעות באחת הכפלים או בהסתברות המותנית, וכדאי לחזור צעד אחד אחורה.</p>
+<h2>טעויות נפוצות</h2>
+  <ul><li>להפוך בין <span class="g52-ltr">P(A|B)</span> ל-<span class="g52-ltr">P(B|A)</span></li><li>לשכוח לצמצם את המרחב כשמוציאים בלי החזרה</li><li>להתייחס למאורעות זרים כבלתי תלויים</li><li>לשכוח לכפול בשכיחות במשפט בייס</li></ul>
+<h2>תרגלו בעצמכם</h2>
+  <p>הטילו שתי קוביות: מה הסיכוי שהסכום 8, בהינתן שבקובייה הראשונה יצא 5? (תשובה: 1/6, כי צריך 3 בשנייה.) בדקו תוצאות אקראיות בכלים שלמטה.</p>
+<h2>להמשך לימוד</h2>
+  <ul><li><a class="gold" href="/limudim/nuschat-bernoulli/">נוסחת ברנולי</a></li><li><a class="gold" href="/limudim/sdarot/">סדרות</a></li><li><a class="gold" href="/limudim/matematika/">מתמטיקה</a></li><li><a class="gold" href="/kelim/chashiva/matbea/">הטלת מטבע</a></li><li><a class="gold" href="/kelim/madrichim/kubiya/">קוביות</a></li></ul>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה הנוסחה להסתברות מותנית?</summary><p>P(A|B) שווה להסתברות של A וגם B חלקי ההסתברות של B.</p></details>
+  <details><summary>מה ההבדל בין הסתברות מותנית לבייס?</summary><p>בייס הוא דרך לחשב את ההסתברות המותנית ההפוכה מתוך הנתונים שיש.</p></details>
+  <details><summary>מה עושים כש-P(B) שווה לאפס?</summary><p>ההסתברות המותנית לא מוגדרת, כי אי אפשר להניח שקרה משהו בלתי אפשרי.</p></details>
+  <details><summary>איך יודעים אם מאורעות בלתי תלויים?</summary><p>בודקים אם P(A|B) שווה ל-P(A), או אם המכפלה שווה להסתברות החיתוך.</p></details>
+  <details><summary>למה בדיקה מדויקת נותנת הרבה טעויות?</summary><p>כשהמחלה נדירה, רוב החיוביים מגיעים מהבריאים, שהם הרוב הגדול.</p></details>
+  <details><summary>האם המחשבון שולח את המספרים?</summary><p>לא. הכול מחושב בדפדפן שלכם.</p></details>
+</section>
+<!--/seo-txt-->
