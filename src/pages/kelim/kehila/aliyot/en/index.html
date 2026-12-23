@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kehila_aliyot_en",
+ "title": "Synagogue Aliyah Schedule – Fair Turns in Seconds | Gilad Rachamim's tools",
+ "description": "Synagogue aliyah schedule, a free tool for the gabbai: list members and roles once and get fair turns for weeks ahead. Print it or send on WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you share out aliyot fairly in a synagogue?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"List the members and roles, and press \\\"Assign automatically\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Does the schedule know who is a kohen and who is a levi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add (K) or (L) after the name.\"}}, {\"@type\": \"Question\", \"name\": \"Can I change it manually?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, any line. Some chiyuvim are decided by the gabbai.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send it to a group?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, the coming Shabbat or all Shabbatot.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in phone and computer browsers, with nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"How many people are called to the Torah on Shabbat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Shabbat morning seven are called, plus maftir. On Monday, Thursday and Shabbat mincha three, on Rosh Chodesh and Chol HaMoed four, and on Yom Tov five plus maftir. Some communities add aliyot on Shabbat – ask the rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"What if there is no kohen in the synagogue?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A levi or Yisrael is called for the first aliyah. If there is a kohen and no levi, the custom is that the kohen also takes the levi's place. Change the line by hand in the schedule.\"}}, {\"@type\": \"Question\", \"name\": \"Who goes first: groom, bar mitzvah or yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The order of precedence among chiyuvim differs between communities. The gabbai decides by custom, and if in doubt asks the rabbi. In the schedule, write the chiyuvim holders by hand on that Shabbat.\"}}, {\"@type\": \"Question\", \"name\": \"Can two brothers be called one after the other?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The custom is not to call two brothers, or a father and son, to consecutive aliyot. If the schedule places them one after the other, swap a line by hand.\"}}, {\"@type\": \"Question\", \"name\": \"Who can be called for maftir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Maftir comes after the seven aliyot, so a kohen or levi may also be called to it. On special Shabbatot and for a bar mitzvah there are customs about who is called – the gabbai decides.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-aliyot-en.js\" defer></script>",
+ "og_title": "Synagogue aliyah schedule and duty roster",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Community tools for the synagogue",
+   "/kelim/kehila/en/"
+  ],
+  [
+   "Aliyah schedule and duty roster",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Synagogue aliyah schedule and duty roster</h1>
+  <p class="sub">Who is called to the Torah, who reads maftir, who leads the prayers and who tidies up afterwards, Shabbat after Shabbat. List the members once, and the schedule shares turns fairly so everyone gets one. Change anything by hand, print it for the wall and send it to the group.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="al-demo" hidden><span>This is an example with made-up names, so you can see how it looks. Type your own members in their place, or clear it and start.</span><button class="btn btn-line btn-sm" type="button" id="al-demo-x">Clear and start</button></div>
+  <form class="k-form" id="al-form" novalidate>
+    <div class="kh-two">
+      <div class="field"><label for="al-shul">Synagogue</label><input id="al-shul" type="text" maxlength="60" placeholder="Ohel Moshe Synagogue"></div>
+      <div class="field"><label for="al-n">How many Shabbatot ahead?</label><select id="al-n"><option value="4">4 Shabbatot</option><option value="6">6 Shabbatot</option><option value="8">8 Shabbatot</option></select></div>
+    </div>
+    <div class="field"><label for="al-people">Members <span class="opt">(one name per line)</span></label>
+      <p class="kh-hint">Kohen – add (K) after the name, Levi – (L). For example: <b>Shimon Azoulay (K)</b></p>
+      <textarea id="al-people" rows="7" maxlength="3000"></textarea></div>
+    <div class="field"><label for="al-roles">Roles <span class="opt">(one role per line)</span></label>
+      <p class="kh-hint">"Kohen" goes only to kohanim, "Levi" only to leviim, and Third through Seventh only to Yisraelim. All other roles are open to everyone.</p>
+      <textarea id="al-roles" rows="6" maxlength="1500"></textarea></div>
+    <div class="kh-tools" style="margin-top:.4rem"><button class="btn btn-gold" type="button" id="al-auto">Assign automatically</button></div>
+    <p class="res" id="al-msg" aria-live="polite"></p>
+  </form>
+  <section class="kh-sec"><h2>Upcoming Shabbatot</h2>
+    <p class="kh-hint">The schedule always starts from the coming Shabbat and moves forward on its own each week. You can change any line by hand.</p>
+    <div id="al-weeks"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Print style</label>
+    <div class="kh-chips" id="al-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="al-print">Print for the wall</button>
+    <a class="btn btn-line btn-sm" href="#" id="al-wa1" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Next Shabbat to the group</a>
+    <a class="btn btn-line btn-sm" href="#" id="al-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> All Shabbatot</a>
+  </div>
+</div>
+<div id="al-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">The schedule helps the gabbai remember and share turns fairly. Synagogue customs (chiyuvim, yahrzeit, groom, bar mitzvah) are up to the gabbai, who makes changes by hand. Everything is saved only on this phone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Synagogue aliyah schedule: shares out turns fairly Shabbat after Shabbat, ready to print and send on WhatsApp. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to the gabbai</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Aliyah schedule with fair turns</h2>
+  <p>List the members once and mark kohanim and leviim. List the roles: aliyot, maftir, chazan, tidying up after the prayers. The schedule assigns them automatically for 4, 6 or 8 Shabbatot ahead.</p>
+  <h3>Kohen, Levi and Yisrael</h3>
+  <p>"Kohen" goes only to kohanim, "Levi" only to leviim, and Third through Seventh only to Yisraelim. The schedule always starts from the coming Shabbat and moves on by itself, and you can change any line by hand.</p>
+  <p>Synagogue customs such as chiyuvim, yahrzeit, groom and bar mitzvah are decided and changed by the gabbai. Print it for the wall or send it to the group. Also: <a class="gold" href="/kelim/kehila/azkarot/">Yahrzeits (Hebrew)</a> and the<a class="gold" href="/kelim/kehila/trumot/en/">Vows and donations</a>.</p>
+  <h3>How to use it</h3>
+  <p>Write the members' names, one per line, and mark who is a kohen and who is a levi. Write the roles, one per line. Choose how many Shabbatot ahead and press "Assign automatically". The schedule shares them so that everyone gets a turn, without the same person being called every week.</p>
+  <h3>How many aliyot there are on each day</h3>
+  <p>On Shabbat morning seven people are called up, followed by maftir. On Monday, Thursday and Shabbat mincha, three are called. On Rosh Chodesh and Chol HaMoed four, on Yom Tov five plus maftir, and on Yom Kippur six plus maftir. Some communities add aliyot on Shabbat when there are many chiyuvim, and others avoid it. To find out your custom, ask the rabbi. In the schedule simply write the roles you have, and it shares only those.</p>
+  <h3>When there is no kohen or levi</h3>
+  <p>If there is no kohen in the synagogue, a levi or Yisrael is called for the first aliyah. If there is a kohen and no levi, the custom is that the kohen also takes the levi's place. In the schedule it's simple: change that Shabbat's line by hand. For any doubt about the order of aliyot – ask the rabbi.</p>
+  <h3>A schedule on the wall</h3>
+  <p>Print the schedule to hang in the synagogue, in three styles. Every member sees when they are called up and can prepare, with no last-minute arguments.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There is no subscription, no premium version and no ads. The tool is built as an act of kindness for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone who could save time with it, or <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+  <h3>When there is a bar mitzvah or a groom on Shabbat</h3>
+  <p>On some Shabbatot several people "must" be called up: a groom before or after the wedding, a bar mitzvah boy, the father of a newborn, someone with a yahrzeit. The order of precedence differs between communities, and the gabbai decides according to custom and the rabbi's guidance. In the schedule, do it like this: go to that Shabbat, write the chiyuvim holders into their roles, and leave the usual assignment in the other lines. The following week the schedule carries on in turn as usual.</p>
+  <h3>Mistakes gabbaim know well</h3>
+  <ul>
+    <li>The same three people are called up every Shabbat, and a new member waits for months.</li>
+    <li>Forgetting to update the schedule when a new family joins the synagogue.</li>
+    <li>Calling two brothers, or a father and son, one after the other, although the custom is to separate them.</li>
+    <li>Not telling people in advance, so the person called up isn't ready.</li>
+  </ul>
+  <p>A written, posted schedule solves most of these: everyone knows their turn in advance, and the gabbai doesn't have to remember everything. And the coming Shabbat can be sent to the synagogue's WhatsApp group in one tap.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you share out aliyot fairly in a synagogue?</summary><p>List the members and roles, and press "Assign automatically".</p></details>
+  <details><summary>Does the schedule know who is a kohen and who is a levi?</summary><p>Yes. Add (K) or (L) after the name.</p></details>
+  <details><summary>Can I change it manually?</summary><p>Yes, any line. Some chiyuvim are decided by the gabbai.</p></details>
+  <details><summary>Can I send it to a group?</summary><p>Yes, the coming Shabbat or all Shabbatot.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in phone and computer browsers, with nothing to install.</p></details>
+  <details><summary>How many people are called to the Torah on Shabbat?</summary><p>On Shabbat morning seven are called, plus maftir. On Monday, Thursday and Shabbat mincha three, on Rosh Chodesh and Chol HaMoed four, and on Yom Tov five plus maftir. Some communities add aliyot on Shabbat – ask the rabbi.</p></details>
+  <details><summary>What if there is no kohen in the synagogue?</summary><p>A levi or Yisrael is called for the first aliyah. If there is a kohen and no levi, the custom is that the kohen also takes the levi's place. Change the line by hand in the schedule.</p></details>
+  <details><summary>Who goes first: groom, bar mitzvah or yahrzeit?</summary><p>The order of precedence among chiyuvim differs between communities. The gabbai decides by custom, and if in doubt asks the rabbi. In the schedule, write the chiyuvim holders by hand on that Shabbat.</p></details>
+  <details><summary>Can two brothers be called one after the other?</summary><p>The custom is not to call two brothers, or a father and son, to consecutive aliyot. If the schedule places them one after the other, swap a line by hand.</p></details>
+  <details><summary>Who can be called for maftir?</summary><p>Maftir comes after the seven aliyot, so a kohen or levi may also be called to it. On special Shabbatot and for a bar mitzvah there are customs about who is called – the gabbai decides.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kehila_azkarot_en",
+ "title": "Yahrzeit Reminder for Synagogue – Free Gabbai Tool | Gilad Rachamim's tools",
+ "description": "Yahrzeit reminder for synagogue gabbaim: list the departed once by Hebrew or civil date, see who falls this week, and message the family. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do we know when the yahrzeit is?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the Hebrew date of passing, and the tool shows when it falls this year.\"}}, {\"@type\": \"Question\", \"name\": \"I only have a civil date. What should I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type it in and mark whether the passing was after sunset. The tool converts it.\"}}, {\"@type\": \"Question\", \"name\": \"What about a leap year?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool calculates by the calendar, but for questions of Adar I and Adar II ask the rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print it for the synagogue?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a sheet to hang up.\"}}, {\"@type\": \"Question\", \"name\": \"What is customary on the day of a yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saying Kaddish, lighting a memorial candle, learning Mishnayot for the soul, and many visit the grave. Details differ between communities, so for any question ask the rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"When is one called to the Torah for a yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is customary to be called up on the Shabbat before the anniversary, and some are also called on the day itself when there is a Torah reading. The gabbai coordinates with the family, and for questions of custom ask the rabbi.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-azkarot-en.js\" defer></script>",
+ "og_title": "Yahrzeit reminder for synagogue – so no one is forgotten",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Community tools for the synagogue",
+   "/kelim/kehila/en/"
+  ],
+  [
+   "Community yahrzeits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Yahrzeit reminder for synagogue: the congregation’s anniversary calendar</h1>
+  <p class="sub">Every gabbai knows the moment: someone comes up after prayers and says, “I had a yahrzeit yesterday.” Here you record the congregation’s departed once, see ahead who falls this week and when the Shabbat before is, and send the family a warm message.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="az-demo" hidden><span>This is an example with made-up names. When you add your first entry, the example will be deleted.</span><button class="btn btn-line btn-sm" type="button" id="az-demo-x">Delete the example</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Synagogue details (for the message and the sheet)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="az-shul">Synagogue</label><input id="az-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="az-sig">Signature</label><input id="az-sig" type="text" maxlength="60" placeholder="The gabbai, Yossi"></div>
+    </div>
+  </details>
+  <form class="k-form" id="az-form" novalidate>
+    <div class="field"><label for="az-name">Name of the departed</label><input id="az-name" type="text" maxlength="80" placeholder="Yaakov ben Sarah"></div>
+    <div class="field"><label>Hebrew date of passing</label>
+      <div class="kh-two"><select id="az-d" aria-label="Day of month"></select><select id="az-m" aria-label="A month"></select></div>
+      <p class="kh-hint">Only know the civil date? <input id="az-greg" type="date" aria-label="Civil date of passing" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="az-night"> <span>After sunset</span></label> <button class="btn btn-line btn-sm" type="button" id="az-conv">Convert</button></p></div>
+    <div class="kh-two">
+      <div class="field"><label for="az-fam">Which family member? <span class="opt">(optional)</span></label><input id="az-fam" type="text" maxlength="60" placeholder="Son, Moshe"></div>
+      <div class="field"><label for="az-phone">Phone <span class="opt">(optional)</span></label><input id="az-phone" type="tel" maxlength="20" inputmode="tel"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Add to list</button>
+    <p class="res" id="az-msg" aria-live="polite"></p>
+  </form>
+  <section class="kh-sec" id="az-week-s"><h2>Coming week</h2><div id="az-week"></div></section>
+  <section class="kh-sec"><h2>The coming month</h2><div id="az-month"></div></section>
+  <section class="kh-sec"><h2>The whole list, in order through the year</h2><div id="az-all"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Style of the wall sheet</label>
+    <div class="kh-chips" id="az-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="az-print">Print for the wall</button>
+    <a class="btn btn-line btn-sm" href="#" id="az-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> This month’s list for the group</a>
+  </div>
+</div>
+<div id="az-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Dates are calculated on your phone according to the Hebrew calendar. In a leap year (Adar I and Adar II), when the month has no 30th this year, and for any question of custom – ask the synagogue rabbi. Everything is saved on this phone only.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Community yahrzeits: who falls this week, when the Shabbat before is, and a message to the family. For gabbaim, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to the gabbai</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Synagogue yahrzeit calendar</h2>
+  <p>Record the congregation’s departed once with the Hebrew date of passing. Only know the civil date? The tool converts it, including when it was after sunset. See who falls this week and this month, and the whole list in order through the year.</p>
+  <h3>To post and for the family</h3>
+  <p>Print a sheet to hang in the synagogue, and send the group this month’s list. You can also save a family member and their phone number to remind them.</p>
+  <p>Dates are calculated by the Hebrew calendar. In a leap year, when the month has no 30th this year, and for any question of custom, ask the rabbi. More for the gabbai: <a class="gold" href="/kelim/kehila/aliyot/en/">Aliyah schedule and duty roster</a>. And for the family: <a class="gold" href="/kodesh/azkara/en/">Memorial service sheet</a>.</p>
+  <h3>The anniversary follows the Hebrew calendar</h3>
+  <p>A yahrzeit is set by the Hebrew date of passing. If you only know the civil date, type it in and mark whether the passing was after sunset, because then the Hebrew date is that of the following day. The tool converts it and shows the Hebrew date.</p>
+  <h3>What you see</h3>
+  <p>The list is sorted by the order of the Hebrew year, not by the order you added names, so it is easy to see what is coming. You can see who falls this week and this month, plus the whole list in yearly order. You can save a family member’s name and phone and message them before the day, for example to ask whether they will come to say Kaddish or would like an aliyah on the Shabbat before.</p>
+  <h3>Synagogue page</h3>
+  <p>Print a sheet to hang in the synagogue with the month’s yahrzeits, and send it to the community group. Three styles, including a white one that saves ink. A sheet like this by the bookcase helps everyone: the chazan knows there is a mourner who wishes to lead the prayers, worshippers know to complete a minyan, and whoever learns after prayers can dedicate the study to the soul of the person whose day it is. It is best to replace the sheet at the start of each Hebrew month.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The site is built as an act of kindness, with no ads and no collecting of details, and no sign-up is needed. If the tool helped you, send it to a friend. And if something is missing, <a class="gold" href="/kelim/bakasha/en/">tell us which tool to build</a>.</p>
+  <h3>A message to the family, on time</h3>
+  <p>A week before the yahrzeit you can send the family a short WhatsApp message with the date and the Shabbat on which they would be called to the Torah. For example: “Hello Moshe, next Tuesday, 15 Shevat, is the anniversary of your father Yaakov ben Sarah. We would be glad to give you an aliyah on the Shabbat before. Let us know if you are coming and we will make sure there is a minyan.” A message like this, sent in time, is a great kindness. It shows the family that the community remembers and gives them time to prepare.</p>
+  <h3>Customs on the anniversary</h3>
+  <p>Well-known customs: Kaddish is said at the day’s prayers, and some lead the prayers. A memorial candle is lit that burns for the full day and night. Mishnayot are learned for the soul of the departed, and some learn chapters beginning with the letters of the name. Many visit the grave, and some make a small meal or “tikkun” with words of Torah. It is customary to be called to the Torah on the Shabbat before the yahrzeit, and some are also called on the day itself when there is a Torah reading. Details differ between communities, so for any question ask the rabbi.</p>
+  <h3>The first year, and months without a 30th</h3>
+  <p>There are cases where the date is not simple. In the first year after the passing there are special customs, for example when the burial was several days after the death. When the passing was on 30 Cheshvan or 30 Kislev and this year the month has only 29 days, there are differing customs on when to mark it. In a leap year too, with Adar I and Adar II, customs differ. The tool shows the date by the calendar, and in these cases ask the synagogue rabbi.</p>
+  <h3>How a gabbai keeps an orderly list</h3>
+  <p>Record each person with their name and mother’s name, as mentioned in prayer: “Yaakov ben Sarah”. Add one family member who can be called. Once a year, after the High Holidays, go over the list and update changed phone numbers. It is also wise for a second gabbai to keep the list, since it is saved only on the phone where you entered it. That way, even when the gabbai changes, no one is forgotten.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do we know when the yahrzeit is?</summary><p>Enter the Hebrew date of passing, and the tool shows when it falls this year.</p></details>
+  <details><summary>I only have a civil date. What should I do?</summary><p>Type it in and mark whether the passing was after sunset. The tool converts it.</p></details>
+  <details><summary>What about a leap year?</summary><p>The tool calculates by the calendar, but for questions of Adar I and Adar II ask the rabbi.</p></details>
+  <details><summary>Can I print it for the synagogue?</summary><p>Yes, there is a sheet to hang up.</p></details>
+  <details><summary>What is customary on the day of a yahrzeit?</summary><p>Saying Kaddish, lighting a memorial candle, learning Mishnayot for the soul, and many visit the grave. Details differ between communities, so for any question ask the rabbi.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>When is one called to the Torah for a yahrzeit?</summary><p>It is customary to be called up on the Shabbat before the anniversary, and some are also called on the day itself when there is a Torah reading. The gabbai coordinates with the family, and for questions of custom ask the rabbi.</p></details>
+</section>
+<!--/seo-txt-->
