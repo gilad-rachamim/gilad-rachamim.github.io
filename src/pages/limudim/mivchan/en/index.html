@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mivchan_en",
+ "title": "Study Schedule Maker – Plan It in Seconds | Gilad Rachamim's tools",
+ "description": "Study schedule maker: enter your exam date and topics and get a free day-by-day study plan with review days at the end. Add it to your calendar.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I build a study schedule for an exam?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write the exam date and topics, choose how long you study each day, and the planner divides the material into days and leaves review days at the end.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add the plan to my calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Download one file, and your Google, iPhone or Outlook calendar adds all the study days with a reminder.\"}}, {\"@type\": \"Question\", \"name\": \"What if I missed a day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Change the dates and build the plan again. The ticks for what you already studied are kept.\"}}, {\"@type\": \"Question\", \"name\": \"Can I skip studying on Shabbat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Check \\\"No studying on Shabbat\\\", and you can leave out Friday too.\"}}, {\"@type\": \"Question\", \"name\": \"How long before an exam should I start studying?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the amount of material. For a final or a big exam, start two to three weeks ahead, with review days at the end.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-en.js\" defer></script>",
+ "og_title": "Study Schedule Maker – Free Exam Study Planner",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Exam planner",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Study schedule maker</h1>
+  <p class="sub">How many topics, how many days, and what to study today. The plan divides up the material and leaves review days before the exam.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">My exams</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ New exam</button><button class="linkish" type="button" id="mv-del">Delete the plan</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="Study" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">Add to calendar (ics file)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">Print / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>The file has downloaded. Open it, and your calendar (Google, iPhone or Outlook) offers to add all the study days, with a reminder 5 minutes before. In Google Calendar on a computer: Settings → Import.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">Tick ✓ each day you studied. Missed a day? It happens. You can change the dates and build again, and your ticks are kept.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">Which exam?</label><input id="mv-name" type="text" maxlength="50" placeholder="For example: English bagrut, rabbinate exam on the laws of Shabbat"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">Exam date</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">Start studying on</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">Topics, one per line <span class="opt">(you can paste from the syllabus)</span></label>
+      <textarea id="mv-topics" placeholder="Past tenses Vocabulary unit 1 Reading comprehension Essay writing"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">General review days before the exam</label><select id="mv-rev"><option value="0">None</option><option value="1">One day</option><option value="2" selected>Two days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></div>
+      <div class="field"><label for="mv-mins">How many minutes a day?</label><select id="mv-mins"><option value="30">Half an hour</option><option value="45">45 minutes</option><option value="60" selected>One hour</option><option value="90">An hour and a half</option><option value="120">Two hours</option><option value="180">3 hours</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">What time in the calendar?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> No studying on Shabbat</label><label><input type="checkbox" id="mv-fri"> Not on Friday either</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Build my plan</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>The plan is saved on this phone only.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Free study schedule maker: enter a date and topics and get a daily plan for your calendar" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <p class="disclaimer no-print">Want to remember the material? <a class="gold" href="/limudim/kartisiot/en/">Review flashcards</a> · Study with focus? <a class="gold" href="/limudim/timer/en/">Study timer</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to build a study schedule for an exam</h2>
+  <p>Many students know what they need to study but not where to begin. The planner suits high school students before final exams, university students during exam season, and parents who want to help a child split up the material instead of learning everything the night before.</p>
+  <h3>How to use it</h3>
+  <p>Write which exam it is, its date and when you start studying. Write the topics, one per line, and you can paste them straight from the syllabus. Choose how many general review days you want before the exam, how long you study each day, from half an hour to three hours, and at what time. You can mark that you don't study on Shabbat, or on Friday either. Click "Build my plan" and you get a schedule: what to study each day.</p>
+  <h3>For your calendar and printer</h3>
+  <p>You can print the plan or save it as a PDF. You can also download one file that puts all the study days into your Google, iPhone or Outlook calendar, with a reminder five minutes before. You can manage several exams at once.</p>
+  <h3>When you miss a day</h3>
+  <p>Tick every day you studied. Missed a day? It happens to everyone. Change the dates and build again, and your ticks are kept. The plan is saved on your phone only, free and with no sign-up. To remember the material there are review flashcards, and to study with focus there is a study timer.</p>
+  <h3>How to build a study schedule for an exam</h3>
+  <p>Start from the end: how many days are left until the exam, and which topics you need to know. Split the topics across the days, put the hard ones first when you have more energy, and leave at least a day or two for general review and past papers. A study day works better when it is split into blocks of 25–45 minutes with short breaks. For self-testing there are <a class="gold" href="/limudim/kartisiot/en/">Review flashcards</a>, and for study sessions <a class="gold" href="/limudim/timer/en/">a timer</a>.</p>
+  <h3>Review day at the end</h3>
+  <p>The last day before the exam – review only.</p>
+  <p>Before the exam you can play a <a class="gold" href="/limudim/kahoot/">ready-made Kahoot (Hebrew)</a> for the whole class.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I build a study schedule for an exam?</summary><p>Write the exam date and topics, choose how long you study each day, and the planner divides the material into days and leaves review days at the end.</p></details>
+  <details><summary>Can I add the plan to my calendar?</summary><p>Yes. Download one file, and your Google, iPhone or Outlook calendar adds all the study days with a reminder.</p></details>
+  <details><summary>What if I missed a day?</summary><p>Change the dates and build the plan again. The ticks for what you already studied are kept.</p></details>
+  <details><summary>Can I skip studying on Shabbat?</summary><p>Yes. Check "No studying on Shabbat", and you can leave out Friday too.</p></details>
+  <details><summary>How long before an exam should I start studying?</summary><p>It depends on the amount of material. For a final or a big exam, start two to three weeks ahead, with review days at the end.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_galgal_en",
+ "title": "Question Wheel Spinner: Spin for Icebreakers | Gilad Rachamim's tools",
+ "description": "Question wheel spinner with 12 ready icebreakers: spin for a question, or add your own for class review, family talk or team building. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I put my own questions on the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Delete the ready-made questions in the box and write one question per line. You can also paste a whole list, and the wheel updates right away.\"}}, {\"@type\": \"Question\", \"name\": \"Can I stop the same question coming up again?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Tick “Remove the picked option from the wheel,” and a question that has been asked is taken out. “Put everyone back” brings all the questions back.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the question wheel to students?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. “Share the wheel” creates a link with all the questions, and each student can spin it themselves.\"}}, {\"@type\": \"Question\", \"name\": \"How many questions can I put on the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 300. When there are many long questions, they are shortened on the wheel, but the one picked is shown in full.\"}}, {\"@type\": \"Question\", \"name\": \"Are the questions saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your own phone or computer only. Nothing is sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Can I project the wheel in class?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Open the page on a computer connected to a projector, tap “Full screen,” and the wheel fills the screen. Spin it by tapping “Spin.”\"}}, {\"@type\": \"Question\", \"name\": \"What if someone doesn't want to answer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Agree in advance that it is fine to say “pass.” Spin again, and the question can come back later or be removed from the wheel.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, with no sign-up and no ads, on phone and computer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Question Wheel – Spin for Icebreakers and Class Questions",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Brain games",
+   "/kelim/chashiva/en/"
+  ],
+  [
+   "Spin the wheel",
+   "/kelim/chashiva/galgal/en/"
+  ],
+  [
+   "Question wheel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Question Wheel Spinner: Icebreakers or Your Own Questions</h1>
+  <p class="sub">Spin, and the wheel picks a question. It comes ready with get-to-know-you questions, and you can write your own.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel" data-start="sheelot" data-key="wheel-sheelot">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas><button class="gr-hub" type="button" id="gr-spin">Spin</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Spin the wheel</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">What's on the wheel? <span class="opt">(one line per name or option)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Shuffle</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Clear</button></div>
+    <div class="field"><label for="gr-title">Wheel name <span class="opt">(optional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ready-made wheels</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">What's for dinner?</button><button type="button" data-preset="yesno">Yes or no</button><button type="button" data-preset="nums">Number 1–10</button><button type="button" data-preset="chores">Chores at home</button><button type="button" data-preset="prizes">Prize wheel</button><button type="button" data-preset="names">Names</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Remove the picked option from the wheel</label><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Who got picked</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share the results</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copy</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Clear</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share the wheel</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copy wheel link</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Full screen</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw lots"><a href="/kelim/chashiva/galgal/en/" aria-current="page">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal-shemot/en/">👥 Name wheel</a><a href="/kelim/chashiva/hagrala/en/">🎟 Random draw</a><a href="/kelim/chashiva/kubiya/en/">🎲 Dice roller</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free spin wheel: type names or options, spin, and the wheel picks:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<nav class="gr-links" aria-label="More wheels"><a href="/kelim/chashiva/galgal/en/">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal/ken-o-lo/en/">Yes or no wheel</a><a href="/kelim/chashiva/galgal/sheelot/en/" aria-current="page">Question wheel</a><a href="/kelim/chashiva/galgal-shemot/en/">Name wheel</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Question wheel spinner: a spin wheel for conversation, class and team building</h2>
+  <p>A question wheel turns any conversation into a game. Instead of someone choosing what to ask, the wheel spins and picks. The wheel on this page comes ready with 12 get-to-know-you questions, such as “What's your secret talent?” or “Where would you love to fly?”, and you can delete them and write your own, one question per line.</p>
+  <h3>Get-to-know-you questions for class and groups</h3>
+  <p>At the start of the year, at a youth group activity or a work team day, a question wheel breaks the ice. Each participant spins in turn and answers. To stop the same question coming up again, tick “Remove the picked option from the wheel,” and a question that has been asked leaves the wheel. When all the questions have been asked, “Put everyone back” starts over.</p>
+  <h3>A question wheel for test review</h3>
+  <p>Teachers type the review questions into the wheel before a test and spin it in front of the class. Students don't know which question will come up, so everyone gets ready. You can save several wheels: give each a name (“Chapter 3 review”) and send students a link so they can practice at home too.</p>
+  <h3>Questions for the family table</h3>
+  <p>At Friday night dinner or on a long drive, a question wheel brings out stories you have never heard: what is grandpa's funniest childhood memory, or what the child is proudest of this week. If there are young children, write simple questions for them, such as “Which animal would you like to be?”.</p>
+  <h3>More wheels</h3>
+  <p>To choose who answers, there is the <a href="/kelim/chashiva/galgal-shemot/en/">Name wheel</a> with all the class names. For quick decisions there is the <a href="/kelim/chashiva/galgal/ken-o-lo/en/">Yes or no wheel</a>, and for a ready-made quiz with scoring there is <a href="/kelim/chashiva/chidon/en/">Trivia</a>.</p>
+  <h3>How to write good questions for the wheel</h3>
+  <p>A good wheel question is open, short and not embarrassing: “What was the best thing that happened to you this week?” beats a “yes or no.” Mix light and deeper questions so that everyone can answer. In a new group, start with questions about taste and hobbies, and save personal ones for when everyone already feels comfortable.</p>
+  <h3>How to use an online question wheel, step by step</h3>
+  <p>1. Open the page. The wheel is already full of get-to-know-you questions, so you can spin right away. 2. Want different questions? Open the “What's on the wheel?” box, delete them and write one question per line. 3. Give the wheel a name, such as “Class evening questions.” 4. Tick “Remove the picked option from the wheel” if you don't want repeats. 5. Tap “Spin,” read the question aloud, and whoever's turn it is answers. 6. At the end you can share the list of questions that came up, or share the wheel itself as a link.</p>
+  <h3>Question ideas by group</h3>
+  <p>For kindergarten and early grades: “What is the tastiest food in the world?”, “If you could fly, where would you go?”, “What do you like to play most at recess?”. Short questions that can be answered in a word or two.</p>
+  <p>For teenagers: “Which talent would you like to get in one day?”, “What has changed most about you this year?”, “Which book or film left an impression on you?”. Questions that invite a short story without revealing too much.</p>
+  <p>For adults and work teams: “What was your first job?”, “What did you learn lately that surprised you?”, “Which good habit have you managed to keep?”. In a team that has worked together for a long time, these questions reveal new sides even of people you have known for years.</p>
+  <p>For the Shabbat table and holidays: “What is your loveliest memory of this holiday?”, “Who influenced you the most?”, “What are you thankful for this week?”. Questions like these connect the generations, and grandparents share things their grandchildren have never heard.</p>
+  <h3>Common mistakes, and how to avoid them</h3>
+  <p>A question everyone answers with “I don't know” stops the game. If that happens, swap it for a more concrete one. The second mistake: questions that are too long. On the wheel they get cut off, and the one answering has to wait for someone to read the whole thing. One sentence is better. The third mistake: forcing an answer. Agree in advance that it is fine to say “pass,” and then spin again. That way no one feels pressured, and the shy ones stay in the game.</p>
+  <h3>How long a round takes, and when it works best</h3>
+  <p>In a group of ten, a round in which everyone answers once takes about a quarter of an hour, depending on how much people tell. With a whole class, split into small groups, each spinning on its own phone, or spin on the big screen and choose who answers with the <a href="/kelim/chashiva/galgal-shemot/en/">name wheel</a>. The wheel works on phone and computer, free, with no sign-up and no ads, and the “Full screen” button is handy for projecting in class.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I put my own questions on the wheel?</summary><p>Delete the ready-made questions in the box and write one question per line. You can also paste a whole list, and the wheel updates right away.</p></details>
+  <details><summary>Can I stop the same question coming up again?</summary><p>Yes. Tick “Remove the picked option from the wheel,” and a question that has been asked is taken out. “Put everyone back” brings all the questions back.</p></details>
+  <details><summary>Can I send the question wheel to students?</summary><p>Yes. “Share the wheel” creates a link with all the questions, and each student can spin it themselves.</p></details>
+  <details><summary>How many questions can I put on the wheel?</summary><p>Up to 300. When there are many long questions, they are shortened on the wheel, but the one picked is shown in full.</p></details>
+  <details><summary>Are the questions saved?</summary><p>Yes, on your own phone or computer only. Nothing is sent anywhere.</p></details>
+  <details><summary>Can I project the wheel in class?</summary><p>Yes. Open the page on a computer connected to a projector, tap “Full screen,” and the wheel fills the screen. Spin it by tapping “Spin.”</p></details>
+  <details><summary>What if someone doesn't want to answer?</summary><p>Agree in advance that it is fine to say “pass.” Spin again, and the question can come back later or be removed from the wheel.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. It is free, with no sign-up and no ads, on phone and computer.</p></details>
+</section>
+<!--/seo-txt-->

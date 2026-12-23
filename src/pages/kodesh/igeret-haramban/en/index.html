@@ -1,0 +1,164 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "igeret_haramban_en",
+ "title": "Iggeret HaRamban – Read It Weekly, With Vowels | Gilad Rachamim's tools",
+ "description": "Iggeret HaRamban in Hebrew with vowels, split into seven days, with progress tracking, hard words explained and a weekly reminder. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-kria.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-s1b.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-s1c.css\"><style>.bk-seg a{display:block;text-align:center;font-size:1rem;padding:.55rem .4rem;border-radius:9px;color:var(--body);text-decoration:none}.bk-seg a.on{background:var(--cta,var(--gold));color:var(--ink);font-weight:700}.bk-paper h3{font-size:1.05em;margin:1.3em 0 .4em;color:#7a5a12}.bk-paper.dark h3{color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is Iggeret HaRamban?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A short letter of ethical guidance that Rabbi Moshe ben Nachman, the Ramban, wrote to his son. It opens with the verse \\\"Shema beni musar avicha\\\" (Hear, my son, your father's instruction) and teaches how to act with humility, awe and gentle speech. It is customary to read it every week.\"}}, {\"@type\": \"Question\", \"name\": \"Who wrote the letter and to whom?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Ramban, one of the great sages of thirteenth-century Spain, wrote it to his son, as the opening words \\\"Hear, my son\\\" indicate. The page gives no further historical details, because they are disputed and we bring only the text.\"}}, {\"@type\": \"Question\", \"name\": \"Why read it once a week?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"So it says at the end of the letter itself: \\\"Read this letter once a week and no less\\\". The page helps you keep to this: a division into seven days, an \\\"I read it\\\" mark that resets every week, and a calendar reminder.\"}}, {\"@type\": \"Question\", \"name\": \"How long does the reading take?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About five minutes for a normal reading of the whole letter, and less than a minute a day when split into seven. The division into days is ours, to make it easier, and is not part of the text.\"}}, {\"@type\": \"Question\", \"name\": \"Can I read it in one day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Some read the whole letter once a week, for example on Friday or on Shabbat, and some split it into days. Choose what suits you, and for a question of custom ask a rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"What is the reminder file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A calendar file (ics) created in your browser, with an event that repeats every week on the day and time you chose. Open it on your phone or computer and it goes into your calendar. It is not sent to us.\"}}, {\"@type\": \"Question\", \"name\": \"What are the hard words, and where is the explanation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tapping a word marked with a dashed line shows a short explanation in simple words. The glossary is ours and is not part of the text, and it appears only on the page.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the text with vowels come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Hebrew Wikisource, under the CC BY-SA license, shown as is. The page compares every section with the source in an automatic check. There is a link to the source at the bottom of the page.\"}}, {\"@type\": \"Question\", \"name\": \"Can the letter be printed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The print button prints the whole letter in large type, including the verses, without buttons. You can save it as a PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up or pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The page is open to everyone, with no sign-up and no ads. Your marks are saved only on your phone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kodesh-kria-en.js\" defer></script><script src=\"/assets/kodesh-s1c-en.js\" defer></script>",
+ "og_title": "Iggeret HaRamban – With Vowels and a Weekly Reading",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Iggeret HaRamban",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Iggeret HaRamban</h1>
+  <p class="sub">The full Hebrew text with vowels, split into seven days. Mark what you read, and get a weekly reminder in your calendar.</p>
+</header>
+<div class="tool s1-box" id="ig-box">
+  <p id="ig-status" aria-live="polite">Today's section</p>
+  <div class="tk-meter" aria-hidden="true"><i id="ig-fill"></i></div>
+  <div class="s1-row"><button type="button" class="btn btn-gold btn-sm" id="ig-go">Read today's section</button>
+  <button type="button" class="btn btn-sm s1-ghost" id="ig-reset">Reset the week</button></div>
+  <p class="s1-small" id="ig-weeks">Your marks are saved on this phone only.</p>
+  <h2 class="s1-h">Weekly calendar reminder</h2>
+  <div class="s1-grid">
+    <label>On which day<select id="ig-ics-day"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Shabbat</option></select></label>
+    <label>At what time<input id="ig-ics-time" type="time" value="20:00"></label>
+  </div>
+  <div class="s1-row"><button type="button" class="btn btn-gold btn-sm" id="ig-ics">Download a weekly calendar file</button></div>
+  <p id="ig-def" class="s1-small ig-def" aria-live="polite">Tap a word with a dashed underline for a short explanation.</p>
+</div>
+<div class="tool bk-bar" id="kr-bar">
+  <div class="bk-tools">
+    <button type="button" class="bk-ic" id="kr-minus" aria-label="Smaller text">A-</button>
+    <button type="button" class="bk-ic" id="kr-plus" aria-label="Larger text">A+</button>
+    <button type="button" class="bk-ic" id="kr-dark" aria-pressed="false" aria-label="Dark background">🌙</button>
+    <button type="button" class="bk-ic bk-wake" id="kr-wake" aria-pressed="false" hidden>Keep the screen on</button>
+  </div>
+  <nav class="bk-nav" aria-label="Jump to section"><a href="#d1">Sunday</a><a href="#d2">Monday</a><a href="#d3">Tuesday</a><a href="#d4">Wednesday</a><a href="#d5">Thursday</a><a href="#d6">Friday</a><a href="#d7">Shabbat</a></nav>
+</div>
+<div class="tool">
+<div class="bk-paper" id="kr-paper" data-tool="igeret_haramban" data-key="igeret-haramban">
+  <span class="bsd">B"H</span>
+<section class="bk-sec ig-day" id="d1" data-day="0">
+  <h2>Sunday</h2>
+  <div data-s="ig_ramban:0">
+    <p>"שְׁמַע בְּנִי מוּסַר אָבִיךָ, וְאַל תִּטֹּשׁ תּוֹרַת אִמֶּךָ" <span class="ii">(משלי א ח).</span></p>
+  </div>
+  <div data-s="ig_ramban:1">
+    <p>תִּתְנַהֵג תָּמִיד לְדַבֵּר כָּל דְּבָרֶיךָ בְּנַחַת, לְכָל אָדָם וּבְכָל עֵת, וּבַזֶּה תִּנָּצֵל מִן הַכַּעַס, שֶׁהִיא מִדָּה רָעָה לְהַחְטִיא בְּנֵי אָדָם. וְכֵן אָמְרוּ רַבּוֹתֵינוּ <span class="ii">ז"ל (נדרים כב ע"א):</span> כָּל הַכּוֹעֵס – כָּל מִינֵי גֵיהִנּוֹם שׁוֹלְטִים בּוֹ, שֶׁנֶּאֱמַר <span class="ii">(קהלת יא י):</span> "וְהָסֵר כַּעַס מִלִּבֶּךָ, וְהַעֲבֵר רָעָה מִבְּשָׂרֶךָ". וְאֵין "רָעָה" אֶלָּא גֵיהִנּוֹם, שֶׁנֶּאֱמַר <span class="ii">(משלי טז ד):</span> "וְגַם רָשָׁע לְיוֹם רָעָה".</p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Sunday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d2" data-day="1">
+  <h2>Monday</h2>
+  <div data-s="ig_ramban:2">
+    <p>וְכַאֲשֶׁר תִּנָּצֵל מִן הַכַּעַס, תַּעֲלֶה עַל לִבְּךָ מִדַּת הָעֲנָוָה, שֶׁהִיא מִדָּה טוֹבָה מִכָּל מִדּוֹת טוֹבוֹת, שֶׁנֶּאֱמַר <span class="ii">(משלי כב ד):</span> "עֵקֶב עֲנָוָה, יִרְאַת <span class="ii">ה'".</span></p>
+  </div>
+  <div data-s="ig_ramban:3">
+    <p>וּבַעֲבוּר הָעֲנָוָה, תַּעֲלֶה עַל לִבְּךָ מִדַּת הַיִּרְאָה, כִּי תִתֵּן אֶל לִבְּךָ תָּמִיד: מֵאַיִן בָּאתָ, וּלְאַן אַתָּה הוֹלֵךְ; וְשֶׁאַתָּה רִמָּה וְתוֹלֵעָה בְּחַיֶּיךָ, וְאַף כִּי בְּמוֹתָךְ; וְלִפְנֵי מִי אַתָּה עָתִיד לִתֵּן דִּין וְחֶשְׁבּוֹן, לִפְנֵי מֶלֶךְ הַכָּבוֹד, שֶׁנֶּאֱמַר <span class="ii">(דה"ב ו יח):</span> "הִנֵּה שָׁמַיִם וּשְׁמֵי הַשָׁמַיִם לֹא יְכַלְכְּלוּךָ", אַף כִּי לִבּוֹת בְּנֵי אָדָם <span class="ii">(ע"פ משלי טו יא).</span> וְנֶאֱמַר <span class="ii">(ירמיהו כג כד):</span> "הֲלֹא אֵת הַשָׁמַיִם וְאֵת הָאָרֶץ אֲנִי מָלֵא, נְאֻם <span class="ii">ה'".</span></p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Monday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d3" data-day="2">
+  <h2>Tuesday</h2>
+  <div data-s="ig_ramban:4">
+    <p>וְכַאֲשֶׁר תַּחֲשֹׁב אֶת כָּל אֵלֶּה, תִּירָא מִבּוֹרְאֶךָ וְתִשָּׁמֵר מִן הַחֵטְא, וּבַמִּדוֹת הָאֵלֶּה תִּהְיֶה שָֹמֵחַ בְּחֶלְקֶךָ. וְכַאֲשֶׁר תִּתְנַהֵג בְּמִדַּת הָעֲנָוָה לְהִתְבּוֹשֵׁשׁ מִכָּל אָדָם, וּלְהִתְפַּחֵד מִמֶּנּוּ וּמִן הַחֵטְא – אָז תִּשְׁרֶה עָלֶיךָ רוּחַ הַשְּׁכִינָה, וְזִיו כְּבוֹדָהּ, וְחַיֵּי עוֹלָם הַבָּא.</p>
+  </div>
+  <div data-s="ig_ramban:5">
+    <p>וְעַתָּה בְּנִי דַע וּרְאֵה, כִּי הַמִּתְגָּאֶה בְּלִבּוֹ עַל הַבְּרִיוֹת – מוֹרֵד הוּא בְּמַלְכוּת שָׁמַיִם, כִּי מִתְפָּאֵר הוּא בִּלְבוּשׁ מַלְכוּת שָׁמַיִם, שֶׁנֶּאֱמַר <span class="ii">(תהלים צג א): "יי</span> מָלָךְ גֵּאוּת לָבֵש", <span class="ii">וגו'.</span></p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Tuesday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d4" data-day="3">
+  <h2>Wednesday</h2>
+  <div data-s="ig_ramban:6">
+    <p>וּבַמֶה יִתְגָּאֵה לֵב הָאָדָם? אִם בְּעֹשֶׁר – <span class="ii">"יי</span> מוֹרִישׁ וּמַעֲשִׁיר" <span class="ii">(שמ"א ב ז).</span> וְאִם בְּכָבוֹד – הֲלֹא לֵאלֹקִים הוּא, שֶׁנֶּאֱמַר <span class="ii">(דה"א כט יב):</span> "וְהָעֹשֶׁר וְהַכָּבוֹד מִלְפָנֶיךָ", וְאֵיךְ מִתְפָּאֵר בִּכְבוֹד קוֹנוֹ? וְאִם מִתְפָּאֵר בְּחָכְמָה: "מֵסִיר שָֹפָה לְנֶאֱמָנִים, וְטַעַם זְקֵנִים יִקַח" <span class="ii">(איוב יב כ).</span> נִמְצָא: הַכָּל שָׁוֶה לִפְנֵי הַמָּקוֹם, כִּי בְאַפּוֹ מַשְׁפִּיל גֵּאִים, וּבִרְצוֹנוֹ מַגְבִּיהַ שְׁפָלִים. לָכֵן הַשְׁפִּיל עַצְמְךָ, וִינַשַֹּאֲךָ הַמָּקוֹם.</p>
+  </div>
+  <div data-s="ig_ramban:7">
+    <p>עַל כֵּן אַפָרֵשׁ לְךָ אֵיךְ תִּתְנַהֵג בְּמִדַּת הָעֲנָוָה, לָלֶכֶת בָּהּ תָּמִיד: כָּל דְבָרֶיךָ יִהְיוּ בְּנַחַת, וְרֹאשְׁךָ כָּפוּף; וְעֵינֶךָ יַבִּיטוּ לְמַטָּה לָאָרֶץ, וְלִבְּךָ לְמַעֲלָה; וְאַל תַּבִּיט בִּפְנֵי אָדָם בְּדַבֶּרְךָ עִמוֹ. וְכָל אָדָם יִהְיֶה גָדוֹל מִמְךָ בְּעֵינֶיךָ: אִם חָכָם אוֹ עָשִׁיר הוּא – עָלֶיךָ לְכַבְּדוֹ. וְאִם רָשׁ הוּא, וְאַתָּה עָשִׁיר אוֹ חָכָם מִמֶנוּ – חֲשֹׁב בְּלִבְּךָ כִּי אַתָּה חַיָּב מִמֶנוּ, וְהוּא זַכַּאי מִמְךָ, שֶׁאִם הוּא חוֹטֵא – הוּא שׁוֹגֵג, וְאַתָּה מֵזִיד.</p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Wednesday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d5" data-day="4">
+  <h2>Thursday</h2>
+  <div data-s="ig_ramban:8">
+    <p>בְּכָל דְּבָרֶיךָ וּמַעֲשֶֹיךָ וּמַחְשְׁבוֹתֶיךָ, וּבְכָל עֵת – חֲשׁוֹב בְּלִבָּךְ כְּאִלוּ אַתָּה עוֹמֵד לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא וּשְׁכִינָתוֹ עָלֶיךָ, כִּי כְּבוֹדוֹ מָלֵא הָעוֹלָם. וּדְבָרֶיךָ יִהְיוּ בְּאֵימָה וּבְיִרְאָה, כְּעֶבֶד לִפְנֵי רַבּוֹ.</p>
+  </div>
+  <div data-s="ig_ramban:9">
+    <p>וְתִתְבַּיֵּשׁ מִכָּל אָדָם. וְאִם יִקְרָאֲךָ אִישׁ – אַל תַּעֲנֵהוּ בְּקוֹל רָם, רַק בְּנַחַת כְּעוֹמֵד לִפְנֵי רַבּוֹ.</p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Thursday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d6" data-day="5">
+  <h2>Friday</h2>
+  <div data-s="ig_ramban:10">
+    <p>וֶהֱוֵי זָהִיר לִקְרוֹת בַּתּוֹרָה תָּמִיד, אֲשֶׁר תּוּכַל לְקַיְּמָהּ. וְכַאֲשֶׁר תָּקוּם מִן הַסֵּפֶר – תְּחַפֵּשֹ בַּאֲשֶׁר לָמַדְתָּ אִם יֵשׁ בּוֹ דָבָר אֲשֶׁר תּוּכַל לְקַיְּמוֹ. וּתְפַשְׁפֵּשׁ בְּמַעֲשֶֹיךָ בַּבֹּקֶר וּבָעֶרֶב, וּבָזֶה יִהְיוּ כָּל יָמֶיךָ בִּתְשׁוּבָה.</p>
+  </div>
+  <div data-s="ig_ramban:11">
+    <p>וְהַסֵר כָּל דִבְרֵי הָעוֹלָם מִלִבְּךָ בְּעֵת הַתְּפִלָּה, וְהָכֵן לִבְּךָ לִפְנֵי הַמָּקוֹם בָּרוּךְ הוּא. וְטַהֵר רַעֲיוֹנֶיךָ, וַחֲשֹׁב הַדִּבּוּר קֹדֶם שֶׁתּוֹצִיאֶנּוּ מִפִּיךָ.</p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Friday's section</button>
+</section>
+<section class="bk-sec ig-day" id="d7" data-day="6">
+  <h2>Shabbat</h2>
+  <div data-s="ig_ramban:12">
+    <p>וְכֵן תַּעֲשֶֹה כָּל יְמֵי חַיֵּי הֶבְלֶךָ בְּכָל דָּבָר וְדָבָר, וְלֹא תֶחֱטָא. וּבָזֶּה יִהְיוּ דְּבָרֶיךָ וּמַעֲשֶֹיךָ וּמַחְשְׁבוֹתֶיךָ יְשָׁרִים; וּתְפִלָּתְךָ תִּהְיֶה זַכָּה וּבָרָה וּנְקִיָּה, וּמְכֻוֶּנֶת וּמְקֻבֶּלֶת לִפְנֵי הַמָּקוֹם בָּרוּךְ הוּא, שֶׁנֶּאֱמַר <span class="ii">(תהלים י יז):</span> "תָּכִין לִבָּם – תַּקְשִׁיב אָזְנֶךָ".</p>
+  </div>
+  <div data-s="ig_ramban:13">
+    <p>תִּקְרָא הָאִגֶּרֶת הַזֹּאת פַּעַם אַחַת בְּשָׁבוּעַ וְלֹא תִפְחֹת, לְקַיְּמָהּ וְלָלֶכֶת בָּהּ תָּמִיד אַחַר הַשֵּׁם יִתְבָּרַךְ, לְמַעַן תַּצְלִיחַ בְּכָל דְּרָכֶיךָ, וְתִזְכֶּה לָעוֹלָם הַבָּא הַצָּפוּן לַצַּדִּיקִים. וּבְכָל יוֹם שֶׁתִּקְרָאֶנָּה – יַעֲנוּךָ מִן הַשָּׁמַיִם כַּאֲשֶׁר יַעֲלֶה עַל לִבְּךָ לִשְׁאֹל, עַד עוֹלָם. אָמֵן סֶלָה.</p>
+  </div>
+  <button type="button" class="tk-done ig-done" aria-pressed="false">I read Shabbat's section</button>
+</section>
+  <p class="bk-foot">The text is from <a href="https://www.sefaria.org.il/" target="_blank" rel="noopener">Sefaria</a>: Hebrew Wikisource (CC BY-SA license), <a href="https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9F" target="_blank" rel="noopener">Source on Wikisource</a>. Display only: without cantillation marks, and with God's names replaced by substitutes.</p>
+</div>
+</div>
+<div class="tool bk-install">
+  <p><button type="button" class="btn btn-gold btn-sm" id="s1-print">Print</button></p>
+  <p>In the browser menu choose "Add to Home Screen", and the page opens like an app.</p>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Iggeret HaRamban with vowels, a weekly reading and a reminder:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר בווטסאפ</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">אגרת הרמב"ן: הנוסח המלא והמנוקד</h2>
+  <p>Iggeret HaRamban is a short letter that Rabbi Moshe ben Nachman (Ramban) wrote to his son, and that many communities read once a week. It opens with a verse from Proverbs and moves, step by step, from speaking gently to humility, and from humility to awe of Heaven. The page shows it with vowels in large type and splits it into seven days, so each day's reading takes less than a minute.</p>
+  <h2>Iggeret HaRamban: what it says</h2>
+  <p>The path the letter offers is simple: first behave gently, as it says, <q data-q="ig_ramban:1">תִּתְנַהֵג תָּמִיד לְדַבֵּר כָּל דְּבָרֶיךָ בְּנַחַת, לְכָל אָדָם וּבְכָל עֵת</q>. From gentleness one comes to keeping away from anger, from there to humility, and from humility to awe. Then it explains what humility looks like in practice, how to behave toward people and before the Holy One, blessed be He, and what to do during prayer: <q data-q="ig_ramban:11">וְהַסֵר כָּל דִבְרֵי הָעוֹלָם מִלִבְּךָ בְּעֵת הַתְּפִלָּה</q>.</p>
+  <h2>Weekly reading: how to keep it up</h2>
+  <p>At the end of the letter the Ramban writes: <q data-q="ig_ramban:13">תִּקְרָא הָאִגֶּרֶת הַזֹּאת פַּעַם אַחַת בְּשָׁבוּעַ וְלֹא תִפְחֹת</q>. So that the reading is not forgotten, the page does three things. It divides the letter into seven parts, one for each day, and shows today's section at the top. It lets you mark "I read it" next to each part and shows a progress bar that resets at the start of each week. And it prepares a calendar file, so the reminder reaches your phone by itself.</p>
+  <h2>A weekly calendar reminder</h2>
+  <p>Choose a day and time and press the download button. You get a calendar file (ics) with an event that repeats every week, a quarter of an hour long, with a link back to this page. Open the file on your phone and confirm, and it goes into Google, Apple or any other calendar. The file is created in your browser, and nothing is sent to us.</p>
+  <h2>Hard words with one tap</h2>
+  <p>The language of the letter has words no longer used today, such as "tefashpesh", "rash" or "tifchat". On the page they are marked with a dashed line, and a tap shows a short explanation in simple Hebrew. The explanations are ours and are not part of the text, so they are shown separately and the original wording stays unchanged.</p>
+  <h2>Iggeret HaRamban to print</h2>
+  <p>The "Print" button prints the whole letter in large type, without the buttons and boxes. You can print it and hang it at home or in your study, or save it as a PDF to send. If you want to give it to a son or daughter ahead of a bar mitzvah, you will find a clean version to print here.</p>
+  <h2>Comfortable reading on your phone</h2>
+  <p>The A+ and A- buttons change the letter size, and the moon switches to a dark background for reading at night. In the shortcut row you can jump straight to the day you want. You can add the page to your home screen from the browser menu, and it will open with one tap like an app.</p>
+  <h3>Where the text comes from</h3>
+  <p>The text with vowels is taken from<a class="gold" href="https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9F" target="_blank" rel="noopener">Hebrew Wikisource</a> via Sefaria, under the CC BY-SA license, as is. An automatic check compares every section on the page with the source. The division into days and the glossary are ours.</p>
+  <h3>Related tools</h3>
+  <p><a class="gold" href="/kodesh/tikun-haklali/">Tikkun HaKlali (Hebrew)</a>, <a class="gold" href="/kodesh/tehillim/sefer/">Book of Psalms (Hebrew)</a>, <a class="gold" href="/kodesh/shacharit/">Shacharit prayer (Hebrew)</a>, <a class="gold" href="/kodesh/shema-al-hamita/en/">Bedtime Shema</a>, <a class="gold" href="/kodesh/omer-avot/">Pirkei Avot (Hebrew)</a>, <a class="gold" href="/kodesh/shabat/en/">Shabbat times: candle lighting and Havdalah</a> and <a class="gold" href="/mapa/">Site map (Hebrew)</a>.</p>
+  <h3>Why we built this</h3>
+  <p>This is a tool from Gilad Rachamim's tools project, a chesed (kindness) project: free, unlimited, no sign-up, no ads. If the page helped you, send the link to someone it could help.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is Iggeret HaRamban?</summary><p>A short letter of ethical guidance that Rabbi Moshe ben Nachman, the Ramban, wrote to his son. It opens with the verse "Shema beni musar avicha" (Hear, my son, your father's instruction) and teaches how to act with humility, awe and gentle speech. It is customary to read it every week.</p></details>
+  <details><summary>Who wrote the letter and to whom?</summary><p>The Ramban, one of the great sages of thirteenth-century Spain, wrote it to his son, as the opening words "Hear, my son" indicate. The page gives no further historical details, because they are disputed and we bring only the text.</p></details>
+  <details><summary>Why read it once a week?</summary><p>So it says at the end of the letter itself: "Read this letter once a week and no less". The page helps you keep to this: a division into seven days, an "I read it" mark that resets every week, and a calendar reminder.</p></details>
+  <details><summary>How long does the reading take?</summary><p>About five minutes for a normal reading of the whole letter, and less than a minute a day when split into seven. The division into days is ours, to make it easier, and is not part of the text.</p></details>
+  <details><summary>Can I read it in one day?</summary><p>Yes. Some read the whole letter once a week, for example on Friday or on Shabbat, and some split it into days. Choose what suits you, and for a question of custom ask a rabbi.</p></details>
+  <details><summary>What is the reminder file?</summary><p>A calendar file (ics) created in your browser, with an event that repeats every week on the day and time you chose. Open it on your phone or computer and it goes into your calendar. It is not sent to us.</p></details>
+  <details><summary>What are the hard words, and where is the explanation?</summary><p>Tapping a word marked with a dashed line shows a short explanation in simple words. The glossary is ours and is not part of the text, and it appears only on the page.</p></details>
+  <details><summary>Where does the text with vowels come from?</summary><p>From Hebrew Wikisource, under the CC BY-SA license, shown as is. The page compares every section with the source in an automatic check. There is a link to the source at the bottom of the page.</p></details>
+  <details><summary>Can the letter be printed?</summary><p>Yes. The print button prints the whole letter in large type, including the verses, without buttons. You can save it as a PDF.</p></details>
+  <details><summary>Do I need to sign up or pay?</summary><p>No. The page is open to everyone, with no sign-up and no ads. Your marks are saved only on your phone.</p></details>
+</section>
+<!--/seo-txt-->

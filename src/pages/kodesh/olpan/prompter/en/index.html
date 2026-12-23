@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "prompter_en",
+ "title": "Voice Activated Teleprompter – Try It Free | Gilad Rachamim's tools",
+ "description": "Voice activated teleprompter: paste your text, start talking and it scrolls with your voice. Mirror mode, text size and camera recording.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#tp-text{min-height:13rem;font-size:1.05rem;line-height:1.6}#tp-stage{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:none;overflow:hidden}#tp-stage.on{display:block}#tp-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transform:scaleX(-1)}#tp-scroll{position:absolute;inset:0;overflow:hidden;padding:0 7vw}#tp-words{direction:rtl;text-align:right;font-family:Assistant,Arial,sans-serif;font-weight:600;line-height:1.45;padding:38vh 0 80vh;will-change:transform}#tp-words.mirror{transform-origin:center}#tp-words span{transition:color .2s}#tp-words span.done{color:rgba(255,255,255,.38)}#tp-words span.now{color:#e6c57e}#tp-mark{position:absolute;left:0;right:0;top:34vh;height:0;border-top:2px dashed rgba(230,197,126,.45);pointer-events:none}#tp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85))}#tp-bar button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.75);color:#fff;cursor:pointer}#tp-bar button.rec{border-color:#e55;color:#f88}#tp-state{position:absolute;top:.6rem;right:.8rem;font:600 .95rem Assistant,Arial,sans-serif;color:#e6c57e;background:rgba(0,0,0,.55);padding:.25rem .6rem;border-radius:9px}#tp-result{margin-top:1rem;text-align:center}#tp-result video{max-width:100%;max-height:60vh;border-radius:14px;background:#000}@media(max-width:520px){.tp-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How does a voice activated teleprompter work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The browser recognizes the words you say, and the text scrolls to that word.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In a browser that doesn't support speech recognition, the text scrolls at a steady speed that you choose.\"}}, {\"@type\": \"Question\", \"name\": \"Can I record a video while reading?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"See myself and record a video\\\" and save at the end.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is free with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Can I record a video with the teleprompter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"See myself and record a video\\\", film with the front camera and save the video on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-prompter-en.js\" defer></script>",
+ "og_title": "Voice Activated Teleprompter – Free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Rabbi's studio",
+   "/kodesh/olpan/en/"
+  ],
+  [
+   "Teleprompter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>A free voice activated teleprompter</h1>
+  <p class="sub">Paste your class or dvar Torah and start talking. The text scrolls by itself according to what you say, and the current word is marked in gold. You stop? It stops too.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tp-form" novalidate>
+    <div class="field"><label for="tp-text">The text</label><textarea id="tp-text" name="text" maxlength="20000" placeholder="Paste the text you want to say here. Bullet points work too."></textarea></div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-mode">How to scroll</label><select id="tp-mode" name="mode"><option value="voice">Follow my voice (recommended)</option><option value="fixed">At a steady speed</option></select></div>
+      <div class="field"><label for="tp-speed">Speed for steady scrolling</label><select id="tp-speed" name="speed"><option value="25">Slow</option><option value="40" selected>Normal</option><option value="60">Fast</option></select></div>
+    </div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-size">Text size</label><select id="tp-size" name="size"><option value="32">Normal</option><option value="42" selected>Large</option><option value="56">Very large</option></select></div>
+      <div class="field"><label for="tp-cam-on">Camera</label><select id="tp-cam-on" name="cam"><option value="off">No camera</option><option value="show">See myself in the background</option><option value="rec">See myself and record a video</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="tp-mirror" name="mirror"> <span>Mirror mode (flipped text, for teleprompter glass)</span></label>
+  </form>
+  <div class="share-row"><button class="btn btn-gold" type="button" id="tp-start">▶ Start</button></div>
+  <p class="disclaimer" id="tp-note">Voice following works in Chrome, on Android and on computers. In a browser that doesn't support it, the text scrolls at a steady speed. We don't save your voice; in Chrome, speech recognition goes through Google's service.</p>
+  <p class="disclaimer">⌨️ <b>On a computer:</b> Space = pause and resume · Down / up arrow = jump in the text · Esc = finish</p>
+  <div id="tp-result" hidden>
+    <video id="tp-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="tp-share"><svg class="ic"><use href="#wa"/></svg> Share</button>
+      <button class="btn btn-line btn-sm" type="button" id="tp-dl">Save the video</button>
+    </div>
+  </div>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/olpan/en/">the Rabbi's Studio</a>. Before filming, it is worth checking yourself in the<a class="gold" href="/kodesh/olpan/mara/en/">Smart Mirror</a>.</p>
+</div>
+<div id="tp-stage" aria-live="off">
+  <video id="tp-cam" playsinline muted hidden></video>
+  <div id="tp-scroll"><div id="tp-words"></div></div>
+  <div id="tp-mark"></div>
+  <div id="tp-state"></div>
+  <div id="tp-bar">
+    <button type="button" id="tp-pause">⏸ Pause</button>
+    <button type="button" id="tp-back">↑ Back</button>
+    <button type="button" id="tp-fwd">↓ Forward</button>
+    <button type="button" id="tp-rec" hidden class="rec">● Record</button>
+    <button type="button" id="tp-exit">✕ Finish</button>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A free teleprompter on your phone that scrolls with your voice</h2>
+  <p>Paste your class or dvar Torah and start talking. The text scrolls by itself according to what you say, and the current word is marked in gold. You stop? It stops too. Steady-speed scrolling is also available.</p>
+  <h3>Record while you read</h3>
+  <p>Choose a text size, see yourself in the background or record a video with the front camera. There is a mirror mode for teleprompter glass. On a computer: space to pause, arrows to jump and Esc to finish.</p>
+  <p>Voice following works in Chrome, on Android and on computers. Before filming, check yourself in the<a class="gold" href="/kodesh/olpan/mara/en/">Smart Mirror</a>. Part of<a class="gold" href="/kodesh/olpan/en/">the Rabbi's Studio</a>.</p>
+  <h3>How to use it</h3>
+  <p>Paste the text, choose how to scroll, by voice or at a steady speed (slow, normal or fast), and pick a text size. Press "Start" and talk. The "Back" and "Forward" buttons move the text if you got lost, and "Pause" stops it. You can go back to the text and fix it at any moment.</p>
+  <h3>Recording with your phone camera</h3>
+  <p>In "See myself and record a video" mode the front camera is open behind the text, and you press "Record". At the end you save the video on your phone. Put the phone at eye level and read from the top of the screen, close to the camera, so your gaze looks straight. It is a good idea to do a short test recording before the real one.</p>
+  <h3>For a class, a dvar Torah or a lecture</h3>
+  <p>The teleprompter was built for rabbis who film a class or a dvar Torah, but it suits anyone who speaks to a camera: a teacher recording a lesson, a lecturer, or someone making a greeting video for an event.</p>
+  <h3>On a computer and with teleprompter glass</h3>
+  <p>On a computer you control it with the keyboard: space to pause, arrows to jump forward and back, and Esc to finish. Mirror mode flips the text, for those who use teleprompter glass in front of the camera. Voice following works in Chrome, on Android and on computers.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool is built as an act of kindness, with no ads and no data collection. Use it as much as you like, and send it to a gabbai, a rabbi or friends.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How does a voice activated teleprompter work?</summary><p>The browser recognizes the words you say, and the text scrolls to that word.</p></details>
+  <details><summary>Does it work on iPhone?</summary><p>In a browser that doesn't support speech recognition, the text scrolls at a steady speed that you choose.</p></details>
+  <details><summary>Can I record a video while reading?</summary><p>Yes. Choose "See myself and record a video" and save at the end.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. It is free with no sign-up.</p></details>
+  <details><summary>Can I record a video with the teleprompter?</summary><p>Yes. Choose "See myself and record a video", film with the front camera and save the video on your phone.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
