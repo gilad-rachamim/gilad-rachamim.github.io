@@ -50,7 +50,7 @@
           "auto_steps_he": [
             "Only if the record button exists: Phone → ⋮ → Settings → Call recording → Always record → unknown numbers / selected numbers."
           ],
-          "notes_he": "Xiaomi itself (a UK support page) says the Redmi Note 14 and 14 Pro 'support call recording', but 'availability depends on region and local laws'. Recording goes through Google's dialer, not Xiaomi's, so the other side always hears a notice. The Redmi Note 14S does not support call recording at all (official page). A rumour from July 2025 that HyperOS 3 would bring back Xiaomi's dialer in the global version was never confirmed; according to reports from October 2025, Google's dialer stays. Whether the record button appears in Israel has not been verified on a device; it needs a real test.",
+          "notes_he": "Xiaomi itself (a UK support page) says the Redmi Note 14 and 14 Pro 'support call recording', but 'availability depends on region and local laws'. Recording goes through Google's dialer, not Xiaomi's, so the other side always hears a notice. The Redmi Note 14S does not support call recording at all (official page). A rumor from July 2025 that HyperOS 3 would bring back Xiaomi's dialer in the global version was never confirmed; according to reports from October 2025, Google's dialer stays. Whether the record button appears in Israel has not been verified on a device; it needs a real test.",
           "source": "https://www.mi.com/uk/support/faq/details/KA-529936/ ; https://www.mi.com/uk/support/faq/details/KA-535402 ; https://www.mi.com/global/support/faq/details/KA-546557/ ; https://www.notebookcheck.net/Stable-HyperOS-3-rollout-expands-to-three-new-Redmi-and-POCO-phones.1164707.0.html ; https://www.notebookcheck.net/Stable-HyperOS-3-starts-rolling-out-to-Redmi-Note-14-and-Mi-Band-10.1174393.0.html ; https://www.xatakamovil.com/movil-y-sociedad/que-vuelva-marcador-hyperos-muchos-usuarios-xiaomi-no-quieren-app-llamadas-google-no-hay-vuelta-atras",
           "source_date": "2025-11",
           "verified": true,
@@ -181,7 +181,7 @@
           "auto_steps_he": [
             "Phone → ⋮ → Settings → Call recording → turn on automatic recording for all calls / selected numbers."
           ],
-          "notes_he": "Check on your own phone which dialer is installed: if the Phone app is Google's, that is the previous case.",
+          "notes_he": "Check on your own phone which dialer is installed: if the Phone app is Google's, the previous case applies.",
           "source": "https://www.thetechoutlook.com/news/apps/oneplus-stock-dialer-returns-on-the-recently-launched-oneplus-13s-smartphone/",
           "source_date": "2025-06",
           "verified": false,
@@ -299,7 +299,7 @@
       "id": "same-phone-voice-recorder",
       "title_he": "3. Speaker + a voice recorder app on the same phone",
       "how_he": "Try starting the phone's voice recorder and then call on speaker.",
-      "quality_he": "Usually does not work: since Android 10, the call takes the microphone during a call, and a regular app gets silence (only an accessibility service or a system app can record at the same time).",
+      "quality_he": "Usually does not work: since Android 10, the phone call takes over the microphone, and a regular app gets silence (only an accessibility service or a system app can record at the same time).",
       "pros_he": "No extra device needed – if it works on a particular phone.",
       "cons_he": "On most phones the recording is empty or stops.",
       "source": "https://developer.android.com/media/platform/sharing-audio-input",
@@ -329,7 +329,7 @@
       "id": "warning-root-roms-apk",
       "title_he": "Warning: root, unofficial ROM, the 'region trick', APKs from unknown sources",
       "how_he": "We do not recommend these: methods such as switching to an Indian/Xiaomi.eu ROM, a Magisk module or BCR (needs root), or a 'tool to bring back recording' from blogs.",
-      "quality_he": "BCR with root records straight from the call line in high quality – but it requires root.",
+      "quality_he": "BCR records straight from the call line in high quality – but it requires root.",
       "pros_he": "—",
       "cons_he": "Wiping the phone, voiding the warranty, breaking banking apps and Google Wallet, no more security updates, malware in unknown APKs. Android is restricting third-party installs (restricted settings, developer verification in 2026–2027).",
       "source": "https://appuals.com/install-mi-dialer-on-hyper-os ; https://github.com/chenxiaolong/BCR",

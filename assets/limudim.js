@@ -869,7 +869,7 @@
         inDays: function (k) { return k === 0 ? 'today' : k === 1 ? 'tomorrow' : 'in ' + k + ' days'; },
         today: function (h, d) { return 'Today: ' + h + ' · ' + d; },
         freshTitle: function (now, c) { return (now ? 'Today' : 'Tomorrow') + ' a ' + c.fresh.toLowerCase() + ' starts in ' + c.name; },
-        freshText: 'Whatever happened until now, this is the moment to join again, full strength.',
+        freshText: 'Whatever happened until now, this is the moment to join again at full strength.',
         cleanFrom: function (now) { return 'Start fresh from ' + (now ? 'today' : 'tomorrow'); },
         learned: 'I learned today ✓', textHere: '📜 Read the text here', sefaria: 'On Sefaria', read: 'Read',
         streak: function (n) { return '🔥 Streak: ' + n + (n === 1 ? ' day' : ' days') + ' · '; },
