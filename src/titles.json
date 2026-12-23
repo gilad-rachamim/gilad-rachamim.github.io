@@ -1341,8 +1341,8 @@
 "title": "Acomptes impôt sur le revenu Israël et TVA : le calcul"
 },
 "kelim/cheshbon/mishvaot": {
-"description": "מחשבון משוואות: כותבים משוואה ומקבלים פתרון עם שלבים. גם ריבועית.",
-"title": "מחשבון משוואות: פתרון מלא עם שלבים"
+"description": "נוסחת השורשים: כותבים משוואה ריבועית ומקבלים פתרון מלא עם כל השלבים והדלתא. גם משוואה ממעלה ראשונה.",
+"title": "נוסחת השורשים: מחשבון משוואות עם שלבים"
 },
 "kelim/cheshbon/moadim": {
 "description": "מועד דיווח מע״מ: כל תאריכי הדיווח והתשלום ל-2026 ו-2027. כולל מקדמות וניכויים."
@@ -6904,7 +6904,7 @@
 "description": "בורא נפשות בניקוד מלא: בוחרים נוסח ורואים מתי מברכים. עדות המזרח, ספרד או אשכנז."
 },
 "kodesh/birkat-hamazon/edot-hamizrach": {
-"description": "ברכת המזון עדות המזרח: קוראים נוסח מלא, מנוקד ובאות גדולה. זימון, תוספות לשבת ולחגים, מעין שלוש ובורא נפשות."
+"description": "ברכת המזון ספרדי: קוראים נוסח עדות המזרח מלא, מנוקד ובאות גדולה. זימון, תוספות לשבת ולחגים, מעין שלוש ובורא נפשות."
 },
 "kodesh/birkat-hamazon/en": {
 "description": "Birkat Hamazon in full: Hebrew with vowels, transliteration and English. Grace After Meals in three rites, with Shabbat additions.",
