@@ -55,8 +55,10 @@
       res.appendChild(c);
     });
     if (!list.length || (list.length === 1 && list[0] === 'bracha')) {
-      res.appendChild(el('p', 'g49-out ks-q', 'שאלו רב'));
-      res.appendChild(el('p', 'g49-note', 'לא זיהינו את השאלה. אל תנחשו: שלחו אותה לרב, עם כל הפרטים.'));
+      if (!list.length) {
+        res.appendChild(el('p', 'g49-out ks-q', 'שאלו רב'));
+        res.appendChild(el('p', 'g49-note', 'לא זיהינו את השאלה. אל תנחשו: שלחו אותה לרב, עם כל הפרטים.'));
+      } else res.appendChild(el('p', 'g49-note', 'המאכל לא מופיע בכלי? שאלו רב.'));
       var p = el('p', 'g49-note'), a = link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, ' + q), 'שאלו את הרב בוואטסאפ', 'g49-b g49-main');
       a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); res.appendChild(p);
     }
