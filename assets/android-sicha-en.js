@@ -1,4 +1,4 @@
-/* Android call pages (/kelim/android/...): maker+version picker (from /assets/android-sicha-data.json),
+/* Android call pages (/kelim/android/...): maker+version picker (from /assets/android-sicha-data-en.json),
    and after transcription: summary, tasks, reminders (Google Calendar + ICS) and "save to my call journal".
    Needs /assets/sicha-core.js (window.SichaCore). Uses window.YomanDB from /assets/yoman-sichot.js when present.
    Nothing here is sent to a server; the journal lives in this browser's IndexedDB. */
@@ -8,10 +8,10 @@
   function $(id) { return document.getElementById(id); }
   function used(what, extra) { try { if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || '', Object.assign({ step: what }, extra || {})); } catch (e) {} }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var CAL = { prodid: 'android-sicha', desc: 'מתוך שיחה מוקלטת. hakelim.com/kelim/android/yoman-sichot/' };
+  var CAL = { prodid: 'android-sicha', desc: 'From a recorded call. hakelim.com/kelim/android/yoman-sichot/en/' };
 
   /* ---------- 1. picker ---------- */
-  var V = { yes: 'כן', no: 'לא', depends: 'תלוי בטלפון ובאזור' };
+  var V = { yes: 'Yes', no: 'No', depends: 'Depends on the phone and region' };
   var pick = $('as-pick'), DATA = null;
   function linkList(src) {
     return String(src || '').split(/\s*;\s*/).filter(Boolean).map(function (u, i) {
@@ -26,18 +26,18 @@
   function showVariant(b, v) {
     var out = $('as-how'); if (!out) return;
     var h = '<h3>' + esc(v.label_he) + '</h3><ul class="as-badges">' +
-      badge('מקליט מובנה', v.builtin, 'yes') + badge('הצד השני שומע הודעה', v.announce, 'no') + badge('הקלטה אוטומטית', v.auto, 'yes') + '</ul>';
-    if (v.steps_he && v.steps_he.length) h += '<h4>איך מקליטים</h4><ol class="ip-steps">' + v.steps_he.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (v.auto_steps_he && v.auto_steps_he.length) h += '<h4>הקלטה אוטומטית</h4><ol class="ip-steps">' + v.auto_steps_he.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (v.folder_he) h += '<h4>איפה הקובץ נשמר</h4><p>' + esc(v.folder_he) + '</p>';
+      badge('Built-in recorder', v.builtin, 'yes') + badge('The other side hears an announcement', v.announce, 'no') + badge('Automatic recording', v.auto, 'yes') + '</ul>';
+    if (v.steps_he && v.steps_he.length) h += '<h4>How to record</h4><ol class="ip-steps">' + v.steps_he.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (v.auto_steps_he && v.auto_steps_he.length) h += '<h4>Automatic recording</h4><ol class="ip-steps">' + v.auto_steps_he.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (v.folder_he) h += '<h4>Where the file is saved</h4><p>' + esc(v.folder_he) + '</p>';
     if (v.notes_he) h += '<p class="ip-why">' + esc(v.notes_he) + '</p>';
     if (v.builtin !== 'yes' && DATA && DATA.alternatives) {
-      h += '<details class="ip-block"><summary><b>אין כפתור הקלטה? מה עוד אפשר</b></summary>' + DATA.alternatives.map(function (a) {
-        return '<div class="as-alt"><b>' + esc(a.title_he) + '</b><p>' + esc(a.how_he) + '</p>' + (a.cons_he ? '<p class="ip-why">חיסרון: ' + esc(a.cons_he) + '</p>' : '') + '</div>';
+      h += '<details class="ip-block"><summary><b>No record button? What else you can do</b></summary>' + DATA.alternatives.map(function (a) {
+        return '<div class="as-alt"><b>' + esc(a.title_he) + '</b><p>' + esc(a.how_he) + '</p>' + (a.cons_he ? '<p class="ip-why">Downside: ' + esc(a.cons_he) + '</p>' : '') + '</div>';
       }).join('') + '</details>';
     }
-    h += '<p class="as-src">מקור: ' + linkList(v.source) + (v.source_date ? ' · נבדק ' + esc(v.source_date) : '') +
-      (v.verified === false ? ' · <b>לא אומת בטלפון אמיתי בישראל</b>' : '') + '</p>';
+    h += '<p class="as-src">Source: ' + linkList(v.source) + (v.source_date ? ' · checked ' + esc(v.source_date) : '') +
+      (v.verified === false ? ' · <b>Not verified on a real phone in Israel</b>' : '') + '</p>';
     out.innerHTML = h; out.hidden = false;
     store('as-variant', v.id);
     used('pick', { variant: v.id });
@@ -52,7 +52,7 @@
     showVariant(b, v);
   }
   if (pick) {
-    fetch('/assets/android-sicha-data.json').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/assets/android-sicha-data-en.json').then(function (r) { return r.json(); }).then(function (d) {
       DATA = d;
       var fixed = pick.getAttribute('data-brand'), brands = d.brands.filter(function (b) { return !fixed || b.id === fixed; });
       var box = $('as-brands');
@@ -62,7 +62,7 @@
       var want = (location.hash.match(/v=([\w-]+)/) || [])[1] || store('as-variant');
       var hit = null; brands.forEach(function (b) { b.variants.forEach(function (v) { if (v.id === want) hit = b; }); });
       if (hit) selectBrand(hit, want); else if (fixed) selectBrand(brands[0]);
-    }).catch(function () { var o = $('as-how'); if (o) { o.hidden = false; o.innerHTML = '<p>לא הצלחתי לטעון את הטבלה. בדקו חיבור לאינטרנט ונסו שוב.</p>'; } });
+    }).catch(function () { var o = $('as-how'); if (o) { o.hidden = false; o.innerHTML = '<p>I could not load the table. Check your internet connection and try again.</p>'; } });
   }
 
   /* ---------- 2. after transcription: summary, tasks, reminders ---------- */
@@ -90,15 +90,15 @@
   };
 
   function taskRow(t, i) {
-    return '<li><input type="checkbox" data-i="' + i + '"' + (t.done ? ' checked' : '') + ' aria-label="בוצע"><textarea class="as-in" rows="2" data-ti="' + i + '" aria-label="המשימה">' + esc(t.t) + '</textarea><button class="as-x" type="button" data-tdel="' + i + '" aria-label="למחוק משימה">✕</button></li>';
+    return '<li><input type="checkbox" data-i="' + i + '"' + (t.done ? ' checked' : '') + ' aria-label="Done"><textarea class="as-in" rows="2" data-ti="' + i + '" aria-label="Task">' + esc(t.t) + '</textarea><button class="as-x" type="button" data-tdel="' + i + '" aria-label="Delete task">✕</button></li>';
   }
   function remRow(r, i) {
-    return '<li class="as-rem"><div class="as-rem-f"><textarea class="as-in" rows="2" data-ri="' + i + '" data-f="title" aria-label="מה להזכיר">' + esc(r.title) + '</textarea>' +
-      '<span class="as-dt"><input type="date" data-ri="' + i + '" data-f="date" value="' + esc(r.date) + '" aria-label="תאריך"><input type="time" data-ri="' + i + '" data-f="time" value="' + esc(r.time) + '" aria-label="שעה"></span>' +
-      '<span class="as-rem-a"><a class="btn btn-gold btn-sm" data-gc="' + i + '" href="' + esc(C.gcal(r, curDetails())) + '" target="_blank" rel="noopener">📅 ליומן גוגל</a>' +
-      '<button class="btn btn-line btn-sm" type="button" data-ics="' + i + '">קובץ יומן</button><button class="as-x" type="button" data-rdel="' + i + '" aria-label="למחוק תזכורת">✕</button></span></div></li>';
+    return '<li class="as-rem"><div class="as-rem-f"><textarea class="as-in" rows="2" data-ri="' + i + '" data-f="title" aria-label="What to remind">' + esc(r.title) + '</textarea>' +
+      '<span class="as-dt"><input type="date" data-ri="' + i + '" data-f="date" value="' + esc(r.date) + '" aria-label="Date"><input type="time" data-ri="' + i + '" data-f="time" value="' + esc(r.time) + '" aria-label="Time"></span>' +
+      '<span class="as-rem-a"><a class="btn btn-gold btn-sm" data-gc="' + i + '" href="' + esc(C.gcal(r, curDetails())) + '" target="_blank" rel="noopener">📅 Add to Google Calendar</a>' +
+      '<button class="btn btn-line btn-sm" type="button" data-ics="' + i + '">Calendar file</button><button class="as-x" type="button" data-rdel="' + i + '" aria-label="Delete reminder">✕</button></span></div></li>';
   }
-  function curDetails() { var w = $('as-who') && $('as-who').value.trim(); return (w ? 'שיחה עם ' + w + '. ' : '') + 'מתוך יומן השיחות: hakelim.com/kelim/android/yoman-sichot/'; }
+  function curDetails() { var w = $('as-who') && $('as-who').value.trim(); return (w ? 'Call with ' + w + '. ' : '') + 'From the call log: hakelim.com/kelim/android/yoman-sichot/en/'; }
   function drawTasks() {
     $('as-tasks').innerHTML = cur.tasks.map(taskRow).join('');
     $('as-task-none').hidden = cur.tasks.length > 0;
@@ -112,14 +112,14 @@
     cur.text = t; cur.summary = C.summarize(t);
     cur.tasks = C.findTasks(t).map(function (s) { return { t: s, done: false }; });
     cur.rems = C.findDates(t);
-    $('as-sum-list').innerHTML = cur.summary.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') || '<li>השיחה קצרה מדי לסיכום.</li>';
-    $('as-sum-wa').href = 'https://wa.me/?text=' + encodeURIComponent('סיכום השיחה:\n• ' + cur.summary.join('\n• '));
+    $('as-sum-list').innerHTML = cur.summary.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') || '<li>The call is too short to summarize.</li>';
+    $('as-sum-wa').href = 'https://wa.me/?text=' + encodeURIComponent('Call summary:\n• ' + cur.summary.join('\n• '));
     drawTasks(); drawRems();
     sum.hidden = false; $('as-saved').textContent = '';
     used('summary', { tasks: cur.tasks.length, dates: cur.rems.length });
   }
 
-  $('as-sum-copy').onclick = function () { var b = this; try { navigator.clipboard.writeText('• ' + cur.summary.join('\n• ')).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק את הסיכום'; }, 1800); }); } catch (e) {} };
+  $('as-sum-copy').onclick = function () { var b = this; try { navigator.clipboard.writeText('• ' + cur.summary.join('\n• ')).then(function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy the summary'; }, 1800); }); } catch (e) {} };
   $('as-tasks').addEventListener('change', function (e) { var i = e.target.getAttribute('data-i'); if (i != null) cur.tasks[+i].done = e.target.checked; });
   $('as-tasks').addEventListener('input', function (e) { var i = e.target.getAttribute('data-ti'); if (i != null) cur.tasks[+i].t = e.target.value; });
   $('as-tasks').addEventListener('click', function (e) { var i = e.target.getAttribute('data-tdel'); if (i != null) { cur.tasks.splice(+i, 1); drawTasks(); } });
@@ -154,7 +154,7 @@
   /* ---------- 3. save to the call journal ---------- */
   $('as-save').onclick = function () {
     var msg = $('as-saved'), btn = this;
-    if (!window.YomanDB) { msg.textContent = 'היומן לא נטען. רעננו את הדף ונסו שוב.'; return; }
+    if (!window.YomanDB) { msg.textContent = 'The log did not load. Refresh the page and try again.'; return; }
     var keep = $('as-keep-audio') && $('as-keep-audio').checked && cur.blob;
     var rec = {
       id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -166,11 +166,11 @@
     };
     btn.disabled = true;
     window.YomanDB.put(rec).then(function () {
-      msg.innerHTML = 'נשמר ביומן ✓ ' + (document.getElementById('ys-list') ? '' : '<a class="gold" href="/kelim/android/yoman-sichot/">לפתוח את היומן</a>');
+      msg.innerHTML = 'Saved to the log ✓ ' + (document.getElementById('ys-list') ? '' : '<a class="gold" href="/kelim/android/yoman-sichot/en/">Open the log</a>');
       used('save', { audio: keep ? 1 : 0 });
       document.dispatchEvent(new CustomEvent('yoman-change'));
     }).catch(function (e) {
-      msg.textContent = /quota/i.test(String(e && (e.name || e.message))) ? 'אין מספיק מקום בטלפון לשמור את ההקלטה. נסו בלי "לשמור גם את ההקלטה".' : 'לא הצלחתי לשמור. נסו שוב.';
+      msg.textContent = /quota/i.test(String(e && (e.name || e.message))) ? 'There is not enough space on the phone to save the recording. Try without "Also save the recording".' : 'I could not save. Please try again.';
     }).then(function () { btn.disabled = false; });
   };
 })();
