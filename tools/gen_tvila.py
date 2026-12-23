@@ -11,7 +11,7 @@ PAGE = ROOT + '/src/pages/kodesh/brachot/tvilat-kelim/index.html'
 # קוד פסק: כותרת התשובה, האם מציגים ברכה
 CODES = {
     'b': ('טובלים, בברכה', True),
-    'e': ('חייב בטבילה. אם המים עלולים לקלקל: מקנים לגוי', True),
+    'e': ('אפשר פשוט קניין אודיתא במקום טבילה, כשהמים עלולים לקלקל', False),
     'n': ('לא צריך טבילה', False),
     'l': ('אפשר להקל בלי טבילה', False),
     'o': ('לא חייב. יש מחמירים לטבול בלי ברכה', False),
@@ -21,6 +21,7 @@ CODES = {
 
 # (שם, מילים נוספות, קוד, תשובה קצרה, מזהה תשובה, זה חומר)
 ITEMS = [
+    ('מכשיר חשמלי', 'חשמל כלי חשמלי מכשירים חשמליים קניין אודיתא אודייתא', 'e', 'במכשירים חשמליים הרב ממליץ להקנות את הכלי לגוי ולהשתמש בו ככלי שאול.', 45781, 0),
     ('כלי מתכת', 'מתכת ווק נירוסטה אלומיניום ברזל כסף נחושת פח סיר סירים מחבת מצקת סכום מזלג כפית טפלון', 'b', 'כלי מתכת שבאים במגע עם אוכל טובלים בברכה.', 20721, 1),
     ('כלי זכוכית', 'זכוכית כוס כוסות צלחת צלחות קערה קנקן', 'b', 'כלי זכוכית חייבים בטבילה מדרבנן ומברכים עליהם.', 38929, 1),
     ('כלי פלסטיק', 'פלסטיק קופסה קופסאות אחסון', 'n', 'המנהג הרווח היום שלא טובלים כלי פלסטיק.', 46479, 1),
@@ -147,6 +148,12 @@ JS = r'''/* טבילת כלים: כותבים שם של כלי. נוצר ע"י t
     c.appendChild(el('p', 'tv-name', it[0]));
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]][0]));
     c.appendChild(el('p', 'g49-note', it[3]));
+    if (it[2] === 'e') {
+      c.appendChild(el('p', 'g49-note tv-how', 'איך עושים: אומרים בפני שני עדים כשרים, שעומדים מולכם ואינם קרובים זה לזה או אליכם: "המכשיר הזה שייך ל..." ושם של גוי מסוים. הוא לא צריך להיות שם ולא לדעת. מאז משתמשים בו ככלי שאול, בלי טבילה ובלי ברכה.'));
+      var h = el('p', 'g49-note');
+      h.appendChild(link(__HOW__, 'תשובת הרב: איך עושים קניין אודיתא', 'gold'));
+      c.appendChild(h);
+    }
     var p = el('p', 'g49-note');
     p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
     c.appendChild(p);
@@ -190,7 +197,7 @@ JS = r'''/* טבילת כלים: כותבים שם של כלי. נוצר ע"י t
 })(typeof window !== 'undefined' ? window : {});
 '''
 
-PICKS = ['קומקום', 'טוסטר', 'מיחם', 'רשת מנגל', 'כוס זכוכית', 'סיר', 'תבנית חד פעמית', 'צנצנת', 'בלנדר', 'פלסטיק', 'קרמיקה', 'פלטה']
+PICKS = ['מכשיר חשמלי', 'קומקום', 'טוסטר', 'מיחם', 'רשת מנגל', 'כוס זכוכית', 'סיר', 'תבנית חד פעמית', 'צנצנת', 'בלנדר', 'פלסטיק', 'קרמיקה', 'פלטה']
 
 
 def tool():
@@ -216,7 +223,7 @@ def table():
 
 def main():
     items = [[n, k, c, s, url(i), m] for n, k, c, s, i, m in ITEMS]
-    js = JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
+    js = JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__HOW__', json.dumps(url(33124))).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
     open(ROOT + '/assets/tvila.js', 'w', encoding='utf-8', newline='\n').write(js)
     s = open(PAGE, encoding='utf-8').read()
     s = re.sub(r'<section class="k-sec g49" (?:data-g49="tvila"|data-tvila)>.*?</section>', lambda m: tool(), s, flags=re.S)
