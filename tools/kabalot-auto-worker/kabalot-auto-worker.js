@@ -146,15 +146,18 @@ async function handlePaid(env, ev) {
 async function trySend(env, id, rec) {
   if (!rec.email) return;
   rec.sends = (rec.sends || 0) + 1;
-  const s = await aluf(env, 'POST', `/documents/${rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}:${rec.sends}`));
-  rec.sent = s.ok;
-  rec.sendNote = s.ok ? '' : `שליחה לא בוצעה: ${errText(s)}`;
-  if (!s.ok) {
-    // מה אלופים אומרים על המסמך עצמו (לאבחון שליחה שנדחתה)
+  // אלופים מחזירים למסמך המופק מזהה משלהם, שונה מזה ששלחנו ב-PUT. שליחה לפי המזהה שלנו נדחית (DOCUMENT_NOT_ISSUED, 22.12.2026).
+  if (!rec.sendId) {
     const g = await aluf(env, 'GET', `/documents/${rec.docId}`);
     const d = (g.data && g.data.data && (g.data.data.document || g.data.data)) || {};
-    rec.doc = `${g.status} id=${d.id === rec.docId ? 'same' : d.id} status=${d.status} number=${d.number} issuedAt=${d.issuedAt} keys=${Object.keys((g.data && g.data.data) || {}).join(',')}`;
+    if (g.ok && d.id && d.number) rec.sendId = d.id;
   }
+  const s = await aluf(env, 'POST', `/documents/${rec.sendId || rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}:${rec.sends}`));
+  rec.sent = s.ok;
+  rec.sendNote = s.ok ? '' : `שליחה לא בוצעה: ${errText(s)}`;
+  // הניסיון החוזר רץ ברקע: החזר שנרשם בינתיים לא נדרס
+  const cur = JSON.parse((await env.KABALOT.get(`tx:${id}`)) || 'null');
+  if (cur && cur.refund) rec.refund = cur.refund;
   await save(env, id, rec);
 }
 

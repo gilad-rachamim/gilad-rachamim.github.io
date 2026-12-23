@@ -34,6 +34,15 @@ class Mock(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def do_GET(self):
+        CALLS.append(('GET', self.path, {}, None, None))
+        b = json.dumps({'ok': True, 'data': {'document': {'id': 'real-id', 'number': '10001', 'status': 'issued'}}}).encode()
+        self.send_response(200)
+        self.send_header('content-type', 'application/json')
+        self.send_header('content-length', str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
     do_PUT = do_POST = _do
 
 
@@ -101,6 +110,8 @@ try:
     check('הפקה: סכום צפוי 1800, אמיתית, תאריך היום',
           iss[2]['expectedGross'] == 1800 and iss[2]['mode'] == 'real' and len(iss[2]['documentDate']) == 10)
     check('שליחה נוסתה, ודחייה שלה לא מפילה את הקבלה', count('/send-to-customer') == 1 and out.get('sent') is False)
+
+    check('שליחה לפי המזהה שאלופים מחזירים', count('/documents/real-id/send-to-customer') == 1)
 
     n = count('/issue')
     st, out = call('/payhip', sale)
