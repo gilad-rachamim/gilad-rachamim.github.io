@@ -167,7 +167,7 @@
       var age = r.age.y + (r.age.m ? ' and' + r.age.m + ' months' : '');
       po.textContent = 'Retirement age: ' + age + ' · Date: ' + dmy(r.date);
       var heb = '';
-      try { heb = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(utc(r.date))); } catch (e) { heb = ''; }
+      try { heb = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(utc(r.date))); } catch (e) { heb = ''; }
       pr.innerHTML = [['Date of birth', dmy(b)], ['Date you reach retirement age', dmy(r.date)], ['Hebrew date', heb || 'Not available in this browser'],
         [left ? 'Time left' : 'Status', left || 'You have already reached retirement age'], ['Mandatory retirement age (67)', dmy(r.mandatory)]]
         .map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('');
