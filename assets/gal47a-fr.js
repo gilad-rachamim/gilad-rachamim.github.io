@@ -203,7 +203,7 @@
       '🏠📚|école|on y va le matin avec un cartable', '🏠🤒|hôpital|des médecins et des infirmières y travaillent', '☀️👓|lunettes de soleil|protègent les yeux en été|lunette de soleil',
       '🌧️🧥|manteau de pluie|on le met quand il bruine|imperméable', '🐎🌊|cheval de mer|petit poisson dont la tête rappelle un animal de ferme|hippocampe', '⭐🌊|étoile de mer|vit au fond et possède des bras',
       '🦷🖌️|brosse à dents|matin et soir', '🍯🌙|lune de miel|le premier mois après le mariage', '✈️🏟️|aéroport|les avions en décollent|aérodrome',
-      '🚦🚶|passage piéton|bandes blanches sur la chaussée|passage clouté', '📮📦|boîte aux lettres|le courrier y attend|boite aux lettres', '🧊📦|armoire à glace|ancien meuble pour garder les aliments au frais|glacière',
+      '🚦🚶|passage piéton|bandes blanches sur la chaussée|passage clouté', '📮📦|boîte aux lettres|le courrier y attend|boite aux lettres', '🧊📦|glacière|ancien meuble pour garder les aliments au frais|glacière|armoire à glace',
       '🕰️🏖️|sablier|des grains y mesurent le temps', '🔑🎹|clé de sol|signe au début d’une portée|clef de sol'
     ],
     tanach: [
@@ -235,8 +235,7 @@
     });
   });
   function norm(s) {
-    return String(s).replace(/[\u0591-\u05C7]/g, '').replace(/[^\u05D0-\u05EA\s]/g, '').trim().split(/\s+/)
-      .map(function (w) { return w.length > 2 && w.charAt(0) === 'ה' ? w.slice(1) : w; }).join(' ').replace(/יי/g, 'י').replace(/וו/g, 'ו');
+    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0153/g, 'oe').replace(/[\u2019'-]/g, ' ').replace(/[^a-z0-9\s]/g, '').trim().replace(/^(le|la|les|l|un|une|des)\s+/, '');
   }
   function right(r, guess) {
     var g = norm(guess);

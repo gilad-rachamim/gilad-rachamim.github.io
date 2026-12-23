@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "asakim_shaon_fr",
+ "title": "Pointeuse en ligne gratuite : entrée, sortie, rapport",
+ "description": "Pointeuse en ligne gratuite : un clic à l’entrée et à la sortie, plusieurs employés, rapport mensuel et export Excel. Sans inscription ni installation.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal24.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"La pointeuse est-elle vraiment gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans paiement, sans inscription, sans publicité et sans limite de durée ni d’employés.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il installer quelque chose ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle fonctionne dans le navigateur, sur téléphone et sur ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Combien d’employés peut-on ajouter ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Autant que nécessaire. Chaque nom a son propre rapport mensuel.\"}}, {\"@type\": \"Question\", \"name\": \"Les données se synchronisent-elles entre deux appareils ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque appareil garde ses données. La sauvegarde et la restauration permettent de les transférer.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on corriger une heure mal enregistrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en cliquant sur le crayon à côté de la ligne.\"}}, {\"@type\": \"Question\", \"name\": \"Le rapport convient-il pour un comptable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il contient la date, l’entrée, la sortie, le total des heures et un fichier CSV. Vérifiez avec lui que cela lui suffit.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il une pointeuse pour ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, la même page fonctionne aussi sur ordinateur, sans installation.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal24-fr.js\" defer></script>",
+ "og_title": "Pointeuse en ligne gratuite : entrée, sortie, rapport",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour petites entreprises",
+   "/kelim/asakim/fr/"
+  ],
+  [
+   "Pointeuse en ligne",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Pointeuse en ligne gratuite</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de bienfaisance : gratuit, sans limite, sans inscription et sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Cliquez à l’arrivée et au départ. En fin de mois, un rapport d’heures est prêt pour Excel et l’impression. Sans inscription, sans installation et sans frais.</p>
+</header>
+
+<section class="k-sec g17" data-g24="shaon">
+  <div class="g17-f g24-noprint"><label>Qui pointe ? <select data-emp></select></label><input type="text" data-newemp maxlength="30" placeholder="Nom du nouvel employé" aria-label="Nom du nouvel employé"><button type="button" data-addemp>Ajouter</button><button type="button" data-delemp>Supprimer un nom</button></div>
+  <div class="g24-noprint"><div class="g24-clock" data-now></div>
+  <button type="button" data-punch class="g24-punch">▶ Pointer l’entrée</button>
+  <p class="g24-state" data-state aria-live="polite"></p></div>
+  <div class="g17-out g24-noprint" data-msg role="status" hidden></div>
+  <h2>Rapport de présence mensuel</h2>
+  <div class="g17-f g24-noprint"><label>Mois <input type="month" data-month></label></div>
+  <div class="g17-out" data-sum></div>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Date</th><th>Jour</th><th>Entrée</th><th>Sortie</th><th>Heures</th><th>Remarque</th><th class="g24-act">Correction</th></tr></thead><tbody data-list></tbody></table></div>
+  <div class="g17-f g24-noprint"><button type="button" data-csv>⬇ Exporter vers Excel</button><button type="button" data-print>🖨 Imprimer / PDF</button><button type="button" data-backup>Sauvegarder dans un fichier</button><label>Restaurer une sauvegarde <input type="file" accept=".json,application/json" data-restore></label></div>
+  <div class="g24-noprint"><h2>Oublié de pointer ? Ajout ou correction manuelle</h2>
+  <div class="g17-f"><label>Date <input type="date" data-fd></label><label>Entrée <input type="time" data-fi></label><label>Sortie <input type="time" data-fo></label><input type="text" data-fn maxlength="60" placeholder="Remarque" aria-label="Remarque"><button type="button" data-fsave>Ajouter un enregistrement</button></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>À qui convient cette pointeuse</h2>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Pour qui</th><th>Comment l’utiliser</th></tr></thead><tbody><tr><td>Un employé qui veut suivre ses heures</td><td>Il pointe sur son téléphone et compare avec sa fiche de paie en fin de mois</td></tr><tr><td>Une petite entreprise avec quelques employés</td><td>Un seul appareil près de l’entrée, chacun choisit son nom</td></tr><tr><td>Aide à domicile, femme de ménage ou professeur particulier</td><td>Note les heures à chaque visite et envoie un rapport</td></tr><tr><td>Indépendant facturant à l’heure</td><td>Note le nom du client en remarque et exporte</td></tr></tbody></table></div>
+<h2>Comment commencer</h2>
+  <p>Si vous travaillez seul, cliquez simplement sur Pointer l’entrée. S’il y a plusieurs personnes, ajoutez les noms, et chacun choisit le sien avant de cliquer. Le bouton vert enregistre l’entrée et devient rouge jusqu’au pointage de sortie. On peut sortir et rentrer plusieurs fois le même jour, par exemple à la pause, et chaque tranche est comptée à part.</p>
+<h2>Où les données sont-elles enregistrées ?</h2>
+  <p>Tout est enregistré uniquement dans le navigateur de votre appareil. Rien n’est envoyé à un serveur, et nous ne voyons ni noms ni heures. Conséquence : effacer les données de navigation, naviguer en privé ou changer de téléphone fait perdre les enregistrements. Cliquez donc sur la sauvegarde une fois par semaine et conservez le fichier.</p>
+<h2>Un service qui passe minuit</h2>
+  <p>Si vous êtes entré le soir et sorti après minuit, pointez normalement : les heures sont calculées correctement. La tranche est rattachée au jour d’entrée. En saisie manuelle aussi, une heure de sortie antérieure à l’entrée est considérée comme le lendemain.</p>
+<h2>J’ai oublié de pointer</h2>
+  <p>Ajoutez un enregistrement manuel avec date, entrée et sortie, ou cliquez sur le crayon d’une ligne existante pour la corriger. Un enregistrement de plus de seize heures est signalé par une remarque, pour éviter de compter par erreur une nuit entière.</p>
+<h2>Export Excel et impression</h2>
+  <p>Le bouton d’export télécharge un fichier CSV qui s’ouvre dans Excel et Google Sheets, avec une colonne d’heures en décimal pour la paie et une ligne de total. Le bouton d’impression n’imprime que le rapport du mois, que vous pouvez enregistrer en PDF et envoyer.</p>
+<h2>Calcul du salaire et des heures supplémentaires</h2>
+  <p>Le rapport compte les heures et ne calcule pas de salaire. Pour les majorations de 125 % et 150 %, le site propose un calculateur d’heures supplémentaires et un calculateur d’heures de travail pour toute une semaine. Comparez les montants de la fiche de paie au rapport.</p>
+<h2>Ce que dit la loi</h2>
+  <p>Selon la loi sur les heures de travail et de repos, l’employeur doit tenir un registre des heures travaillées. La façon de les consigner, et la valeur d’un registre donné, dépendent des circonstances ; l’employeur doit donc le vérifier avec un conseiller ou un comptable. Cet outil sert à un suivi simple, ne remplace pas un conseil et ne comporte ni identification biométrique ni verrou contre les corrections.</p>
+<h2>Différence avec un système de pointage payant</h2>
+  <p>Les systèmes commerciaux proposent une borne murale, la géolocalisation, la validation par un responsable et la liaison au logiciel de paie. Si vous en avez besoin, cela vaut la peine de les payer. Si vous voulez savoir combien d’heures vous avez travaillé ce mois-ci, ou suivre trois employés sans contrat ni abonnement, cette page suffit.</p>
+<h2>Conseils pour bien l’utiliser</h2>
+  <p>Ajoutez la page à l’écran d’accueil du téléphone pour l’ouvrir en un clic. En entreprise, laissez une tablette ou un vieux téléphone ouvert près de l’entrée. Fixez un jour par mois où chaque employé vérifie et valide son rapport, et envoyez-lui le fichier. Les désaccords se règlent tant que la mémoire est fraîche.</p>
+<h2>Et pour qui travaille à plusieurs endroits</h2>
+  <p>Vous pouvez définir chaque lieu de travail comme un nom distinct, par exemple bureau et cours particuliers, et obtenir un rapport pour chacun.</p>
+<h2>D’autres outils</h2>
+  <p><a class="gold" href="/kesef/shaot-avoda/fr/">Calculateur d’heures de travail</a> · <a class="gold" href="/kesef/shaot-nosafot/fr/">Calculateur d’heures supplémentaires</a> · <a class="gold" href="/kesef/tlush/fr/">Vérificateur de fiche de paie</a> · <a class="gold" href="/kelim/shikum/shaot/fr/">Rapport d’heures pour aide à domicile</a> · <a class="gold" href="/kelim/asakim/fr/">Tous les outils pour les entreprises</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>La pointeuse est-elle vraiment gratuite ?</summary><p>Oui. Sans paiement, sans inscription, sans publicité et sans limite de durée ni d’employés.</p></details>
+  <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Elle fonctionne dans le navigateur, sur téléphone et sur ordinateur.</p></details>
+  <details><summary>Combien d’employés peut-on ajouter ?</summary><p>Autant que nécessaire. Chaque nom a son propre rapport mensuel.</p></details>
+  <details><summary>Les données se synchronisent-elles entre deux appareils ?</summary><p>Non. Chaque appareil garde ses données. La sauvegarde et la restauration permettent de les transférer.</p></details>
+  <details><summary>Peut-on corriger une heure mal enregistrée ?</summary><p>Oui, en cliquant sur le crayon à côté de la ligne.</p></details>
+  <details><summary>Le rapport convient-il pour un comptable ?</summary><p>Il contient la date, l’entrée, la sortie, le total des heures et un fichier CSV. Vérifiez avec lui que cela lui suffit.</p></details>
+  <details><summary>Existe-t-il une pointeuse pour ordinateur ?</summary><p>Oui, la même page fonctionne aussi sur ordinateur, sans installation.</p></details>
+</section>
+<!--/seo-txt-->

@@ -44,10 +44,7 @@
     return { year: y, cycle: c, type: type };
   }
   function hebYear(y) {
-    var letters = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [16, 'טז'], [15, 'טו'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
-    var n = y % 1000, s = '';
-    letters.forEach(function (l) { while (n >= l[0]) { s += l[1]; n -= l[0]; } });
-    return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
+    return String(y);
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { selichot: selichot, tithe: tithe, hebYear: hebYear, heb: heb };

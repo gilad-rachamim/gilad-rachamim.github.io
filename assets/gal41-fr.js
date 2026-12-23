@@ -39,7 +39,6 @@
     else if (k) { var pk = parts(k, MAS); groups.push({ single: pk.length === 1, t: join(pk) + ' mille' }); }
     if (n) { var pn = parts(n, gender === 'm' ? MAS : FEM); groups.push({ single: pn.length === 1, t: join(pn) }); }
     var last = groups[groups.length - 1];
-    if (groups.length > 1 && last.single) last.t = 'et ' + last.t;
     return groups.map(function (g) { return g.t; }).join(' ');
   }
   function shekels(sh, ag) {
