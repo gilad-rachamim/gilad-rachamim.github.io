@@ -190,7 +190,7 @@
   function days(r) {
     var a = $(r, '#g5-from'), b2 = $(r, '#g5-to'), text = '';
     var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-    var heb = function (d) { try { return new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d); } catch (e) { return ''; } };
+    var heb = function (d) { try { return hkH(new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), d); } catch (e) { return ''; } };
     function calc() {
       if (!a.value || !b2.value) return;
       var x = new Date(a.value + 'T00:00:00Z'), y = new Date(b2.value + 'T00:00:00Z');
@@ -214,3 +214,13 @@
   var M = { compass: compass, level: level, memory: memory, eretz: eretz, letters: letterList, truth: truth, love: love, dinner: dinner, days: days };
   $$(document, '[data-g5]').forEach(function (r) { M[r.dataset.g5](r); });
 })();
+
+/* תאריך עברי באותיות: היום והשנה (בלי האלפים) */
+function hkH(f, d) {
+  var g = function (n) { var o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], h = ['', 'ק', 'ר', 'ש', 'ת'], s = '';
+    while (n >= 400) { s += 'ת'; n -= 400; }
+    s += h[Math.floor(n / 100)]; n %= 100;
+    if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else s += t[Math.floor(n / 10)] + o[n % 10];
+    return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1); };
+  return f.formatToParts(d).map(function (p) { return p.type === 'day' ? g(+p.value) : p.type === 'year' ? g(+p.value % 1000) : p.value; }).join('');
+}

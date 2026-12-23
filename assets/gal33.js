@@ -136,7 +136,7 @@
       var hh = st.h24 ? p2(h) : String(h % 12 || 12);
       dig.textContent = hh + ':' + p2(m) + (st.sec ? ':' + p2(s) : '') + (st.h24 ? '' : (h < 12 ? ' AM' : ' PM'));
       dt.textContent = st.date ? fmtG.format(n) : '';
-      hd.textContent = st.date && fmtH ? fmtH.format(n) : '';
+      hd.textContent = st.date && fmtH ? hkH(fmtH, n) : '';
       var set = function (e, deg) { e.setAttribute('transform', 'rotate(' + deg + ' 100 100)'); };
       set(hands.h, (h % 12) * 30 + m * 0.5); set(hands.m, m * 6 + s * 0.1); set(hands.s, s * 6);
       hands.s.style.display = st.sec ? '' : 'none';
@@ -204,3 +204,13 @@
     all('[data-idea]').forEach(function (li) { var tx = li.textContent; li.addEventListener('click', function () { copy(tx, li, 'הועתק ✓'); }); li.setAttribute('tabindex', '0'); li.addEventListener('keydown', function (e) { if (e.key === 'Enter') li.click(); }); });
   }
 })();
+
+/* תאריך עברי באותיות: היום והשנה (בלי האלפים) */
+function hkH(f, d) {
+  var g = function (n) { var o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], h = ['', 'ק', 'ר', 'ש', 'ת'], s = '';
+    while (n >= 400) { s += 'ת'; n -= 400; }
+    s += h[Math.floor(n / 100)]; n %= 100;
+    if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else s += t[Math.floor(n / 10)] + o[n % 10];
+    return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1); };
+  return f.formatToParts(d).map(function (p) { return p.type === 'day' ? g(+p.value) : p.type === 'year' ? g(+p.value % 1000) : p.value; }).join('');
+}
