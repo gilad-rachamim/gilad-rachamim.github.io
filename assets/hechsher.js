@@ -67,6 +67,7 @@
       c.appendChild(el('p', 'g49-note', it[3]));
       var p = el('p', 'g49-note');
       p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
+      p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, שאלה על הכשרת ' + it[0] + ': '), 'שאלה לרב', 'gold'));
       c.appendChild(p);
       res.appendChild(c);
     });
