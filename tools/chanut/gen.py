@@ -130,8 +130,9 @@ html:not([data-theme="dark"]) body[data-tool^=chanut] .cv-big{box-shadow:0 22px 
 @media(min-width:44rem){html:not([data-theme="dark"]) body[data-tool^=chanut] .card .row .btn{flex-basis:9rem}}
 .ch.ch-top{padding-bottom:0}
 .ch .feat{text-align:center;border-radius:26px;padding:1.8rem 1rem 1.6rem;margin:1rem auto;max-width:44rem;color:#fff;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35)}
-html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>.feat{background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35);padding:1.8rem 1rem 1.6rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>.feat{margin:1.6rem auto;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35);padding:1.8rem 1rem 1.6rem}
 .ch .feat p{margin:.6rem 0;color:#fff}
+.ch .feat-book img{display:block;width:min(19rem,100%);height:auto;margin:1rem auto;border-radius:14px;box-shadow:0 16px 34px #0007}
 html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat p.feat-all,.ch .feat p.feat-all{color:#1c1500}
 html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat h2{color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);margin:.2rem 0}
 .ch .feat h2{font-family:var(--serif);color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.15}
@@ -214,6 +215,17 @@ def feature(p):
             f'<p class="feat-q">קשה כלכלית? <a href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="feature">כתבו לי בווטסאפ</a></p></section>')
 
 
+def book_feature(p):
+    """הספר על הלם קרב בראש החנות (23.12.2026)."""
+    pid = p["slug"]
+    return (f'<section class="feat feat-book" id="feat-{pid}" aria-labelledby="h-book"><p class="feat-k">ספר חדש של גילעד רחמים</p>'
+            f'<h2 id="h-book">{esc(p["name"])}</h2>'
+            f'<img src="/assets/sfarim-halom-krav.webp" width="480" height="600" loading="lazy" alt="כריכת הספר כשזה רשום בגוף">'
+            f'<p class="feat-all">{esc(p["tag"])}</p><p class="feat-t">עדות אישית מבפנים, בשפה פשוטה. שלמו כמה שתרצו, גם 0 ₪.</p>'
+            f'<a class="btn btn-gold" href="{buy_url(p, "feature")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="feature">קבלו את הספר</a>'
+            f'<a class="btn" href="{p["existing"]}" data-ch="chanut_product" data-p="{pid}" data-pl="feature">קראו על הספר</a></section>')
+
+
 def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
@@ -225,6 +237,7 @@ def build_shop():
     secs = []
     for c in cats:
         ps = [p for p in listed() if p["cat"] == c["id"]]
+        ps = sorted(ps, key=lambda p: p["slug"] != "sefer-halom-krav")
         cards = "".join(card_html(p) for p in ps if p["slug"] != "kurs-claude")
         extra = ""
         if c["id"] == "mohel":
@@ -251,7 +264,7 @@ def build_shop():
   <h1>ספרים וקורסים דיגיטליים בעברית</h1>
   <p class="sub">הספרים, הקורסים והכלים האישיים של מיזם הכלים של גילעד רחמים, במקום אחד. קורס קלוד בעברית, ערכות לעסק קטן וספרים קצרים שנכתבו מניסיון.</p>
 </header>
-<div class="ch ch-top">{feature(next(p for p in D["products"] if p["slug"] == "kurs-claude"))}</div>
+<div class="ch ch-top">{feature(next(p for p in D["products"] if p["slug"] == "kurs-claude"))}{book_feature(next(p for p in D["products"] if p["slug"] == "sefer-halom-krav"))}</div>
 <div class="stage"><p class="hint">בחרו עולם: ספרים, קורסים, ערכות לעסק</p><div class="worlds">{worlds}</div></div>
 <div class="ch">
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות. הכסף לא חוסם אף אחד.</p>
