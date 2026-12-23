@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "chanuka_chufsha_fr",
+ "title": "Activités de Hanouka : une idée par jour des vacances",
+ "description": "Activités de Hanouka : trouvez une idée pour chacun des huit jours des vacances, selon l’âge, et imprimez-la gratuitement pour toute la famille.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>#cf-tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:.8rem}#cf-tabs button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);cursor:pointer;font-size:.98rem}#cf-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}#cf-tabs button.done{color:var(--cream)}.cf-title{font-family:var(--serif);color:var(--cream);text-align:center;margin:.2rem 0 .8rem}#cf-ideas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}#cf-ideas li{padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);line-height:1.65;font-size:1.05rem;color:var(--body)}#cf-ideas b{display:block;color:var(--gold);font-family:var(--serif);margin-bottom:.15rem}.cf-st{color:var(--muted);font-size:.92rem;text-align:center}#cf-all{display:none}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub,#cf-day{display:none!important}body{background:#fff!important;color:#000!important}#cf-all{display:block}.cf-p{break-inside:avoid;margin-bottom:5mm}.cf-p h3{margin:0 0 1mm;font-size:13pt}.cf-p ul{margin:0;padding-inline-start:5mm}.cf-p li{font-size:10.5pt;line-height:1.45}h1{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que faire avec des enfants à Hanouka à la maison ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La page propose une idée pour chacun des huit jours, selon l’âge, à la maison et gratuitement.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer le planning ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Imprimer toute la semaine » prépare une feuille pour le frigo.\"}}, {\"@type\": \"Question\", \"name\": \"Les idées coûtent-elles de l’argent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Toutes les idées se font à la maison et gratuitement.\"}}, {\"@type\": \"Question\", \"name\": \"Quand sont les vacances de Hanouka 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hanouka commence le 4 décembre 2026 au soir. Les dates exactes des vacances dépendent du ministère de l’Éducation et de l’école.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/chanuka-chufsha-fr.js\" defer></script>",
+ "og_title": "Activités de Hanouka : le planning des vacances",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hanoucca en famille",
+   "/kodesh/chanuka/fr/"
+  ],
+  [
+   "Planning d’activités des vacances",
+   null
+  ]
+ ]
+} -->
+<style>#cf-ideas:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <h1>Activités de Hanouka : planning des vacances</h1>
+  <p class="sub">Une idée par jour de vacances, à la maison et gratuitement : pour les petits, les écoliers et les plus grands.</p>
+</header>
+
+<section class="k-sec" id="cf-day" aria-labelledby="cf-title">
+  <div id="cf-tabs" role="tablist" aria-label="Les jours de la fête"></div>
+  <h2 class="cf-title" id="cf-title"></h2>
+  <p class="cf-st" id="cf-shabbat"></p>
+  <ul id="cf-ideas"></ul>
+  <div class="actions" style="justify-content:center">
+    <button class="btn btn-gold" type="button" id="cf-done">Fait aujourd’hui ✓</button>
+    <a class="btn btn-line" href="#" id="cf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’idée</a>
+    <button class="btn btn-line" type="button" id="cf-print">Imprimer toute la semaine</button>
+  </div>
+  <p class="cf-st" id="cf-count" aria-live="polite"></p>
+  <p class="cf-st" id="cf-when"></p>
+</section>
+
+<section class="k-sec" aria-label="Toute la semaine à imprimer"><div id="cf-all"></div></section>
+
+<section class="k-sec no-print" aria-labelledby="cf-more-h">
+  <h2 id="cf-more-h">Encore pour Hanouka</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/tashbetz/fr/">Mots croisés et mots mêlés</a><a class="btn btn-line" href="/kodesh/chanuka/sipurim/fr/">Une histoire chaque soir</a><a class="btn btn-line" href="/kodesh/chanuka/fr/">Le kit Hanouka pour la famille</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Encore pour Hanouka">
+  <h2>Encore pour Hanouka</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/fr/">Jeux de Hanouka</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/fr/">Bricolages de Hanouka</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/fr/">Chants de Hanouka pour les enfants</a><a class="btn btn-line" href="/kodesh/chanuka/megila/fr/">La Méguilat Antiochus</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/fr/">Le livre des Maccabées en bref</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Que faire avec les enfants pendant les vacances de Hanouka</h2>
+  <p>Huit jours de vacances, les enfants à la maison, et impossible de partir en sortie ou de payer une attraction chaque jour. Voici une idée pour chaque jour des vacances de Hanouka : à la maison, gratuite et sans préparation compliquée.</p>
+  <h3>Pour tous les âges</h3>
+  <p>Des idées pour les petits, les écoliers et les plus grands. Cochez « Fait aujourd’hui », envoyez l’idée à votre conjoint, ou imprimez toute la semaine et affichez-la sur le frigo.</p>
+  <p>Encore pour les vacances : <a class="gold" href="/kodesh/chanuka/tashbetz/fr/">Mots croisés et mots mêlés de Hanouka</a>, <a class="gold" href="/kodesh/chanuka/tzviya/fr/">Coloriages</a>, <a class="gold" href="/kodesh/chanuka/sipurim/fr/">Une histoire chaque soir</a> et<a class="gold" href="/kodesh/chanuka/matkonim/fr/">Recettes de Hanouka</a> à préparer ensemble.</p>
+  <h2>Activités de Hanouka à la maison : une idée par jour</h2>
+  <p>Pas besoin de remplir chaque heure. Une bonne idée par jour suffit pour que les enfants aient quelque chose à attendre et les parents un plan. Le planning propose une activité pour chaque jour des vacances, à la maison, sans achats particuliers ni longue préparation. Vous pouvez en sauter, échanger les jours et refaire une idée qui a plu.</p>
+  <h2>Activités de Hanouka selon l’âge</h2>
+  <p>Petits, écoliers et grands ont chacun une idée différente le même jour, car ce qui occupe un enfant de quatre ans n’intéresse pas un enfant de dix ans. Dans une famille de plusieurs âges, choisissez une idée à laquelle tous peuvent participer, ou laissez les grands animer les petits.</p>
+  <h3>Le planning sur le frigo</h3>
+  <p>Imprimez toute la semaine et affichez-la sur le frigo. Les enfants voient ce qui les attend demain et marquent comme « fait » ce qui est passé. Vous pouvez aussi envoyer l’idée du jour à votre conjoint, ou à la grand-mère qui garde les enfants.</p>
+  <h3>Et le soir</h3>
+  <p>Après l’allumage, continuez avec une histoire pour chaque soir, le quiz de Hanouka ou le jeu de toupie, qui sont dans le même kit de Hanouka.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les vacances de Hanouka peuvent coûter cher, et toutes les familles n’en ont pas les moyens. Le planning a été conçu pour qu’il y ait de quoi faire sans sortir et sans payer. Pas d’inscription ni de publicité.</p>
+  <p>Envie d’envoyer des vœux de fête ? <a class="gold" href="/kodesh/chanuka/bracha/fr/">Cartes de vœux de Hanouka illustrées</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Que faire avec des enfants à Hanouka à la maison ?</summary><p>La page propose une idée pour chacun des huit jours, selon l’âge, à la maison et gratuitement.</p></details>
+  <details><summary>Peut-on imprimer le planning ?</summary><p>Oui. Le bouton « Imprimer toute la semaine » prépare une feuille pour le frigo.</p></details>
+  <details><summary>Les idées coûtent-elles de l’argent ?</summary><p>Non. Toutes les idées se font à la maison et gratuitement.</p></details>
+  <details><summary>Quand sont les vacances de Hanouka 2026 ?</summary><p>Hanouka commence le 4 décembre 2026 au soir. Les dates exactes des vacances dépendent du ministère de l’Éducation et de l’école.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+  <details><summary>Quelle activité de Hanouka convient aux adultes ?</summary><p>Une soirée autour de la hanoukia : chacun raconte une petite lumière qu’il a eue cette année, un court quiz sur l’histoire des Hasmonéens, ou un atelier cuisine de latkes aux différentes saveurs. Mieux vaut choisir une activité d’une demi-heure et ne pas remplir toute la soirée.</p></details>
+  <details><summary>Quelles activités pour enfants faire en groupe ou en atelier à la maison ?</summary><p>Trois stands qui tournent tous les quarts d’heure : un stand bricolage (hanoukia avec du matériel de la maison), un stand jeu (toupie avec des points) et un stand cuisine (décoration de soufganiot). Ainsi des enfants d’âges différents trouvent tous quelque chose à faire.</p></details>
+</section>
+<!--/seo-txt-->
