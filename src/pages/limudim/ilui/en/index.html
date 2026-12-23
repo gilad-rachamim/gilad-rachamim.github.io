@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "ilui",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "ilui_en",
+ "title": "Neshama Learning – Mishnayot by Hebrew Name",
+ "description": "Neshama learning: type a Hebrew name and get mishnayot by its letters or a study plan for shiva, shloshim or a year, with a dedication page. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which mishnayot are learned in memory of someone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is customary to learn mishnayot that begin with the letters of the name, and for the departed also with the letters of \\\"neshama\\\". The tool finds them for you.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a study plan for shloshim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose 30 days, Mishnah or Tanach, and get a day-by-day division.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store the name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It stays on your phone and in the link you send.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a printable dedication page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with a few words on the page and a signature if you like.\"}}, {\"@type\": \"Question\", \"name\": \"Can we also learn for healing or success?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose what the learning is for: in memory, for healing, for success, for a good match or in someone's merit, and the dedication page adapts.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-en.js\"></script><script src=\"/assets/mishna-first-en.js\"></script><script src=\"/assets/limudim-ilui-en.js\"></script>",
+ "og_title": "Neshama Learning – Mishnayot by the Letters of the Name",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Neshama learning",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Neshama learning: Mishnayot and study in someone's merit</h1>
+  <p class="sub">Mishnayot by the letters of the name, or a short plan for shiva, shloshim or a year. With a printable dedication page and a link to share with the family.</p>
+</header>
+
+<div class="tool">
+  <div id="il-out" hidden>
+    <div id="il-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="il-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share on WhatsApp</a>
+        <button class="btn btn-line" type="button" id="il-print">Print the dedication page</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="il-copy">Copy the link</button><button class="linkish" type="button" id="il-again">New study plan</button></div>
+      <p class="status" id="il-copy-st" aria-live="polite"></p>
+      <p class="note">Everything you chose sits inside the link. Whoever opens it sees the same page and marks progress on their own phone.</p>
+    </div>
+    <div class="panel no-print"><h3>More for the same purpose</h3><div class="il-more" id="il-more"></div></div>
+  </div>
+
+  <form class="panel no-print" id="il-new" novalidate>
+    <div id="il-form" style="display:grid;gap:.9rem">
+      <h2>Who the learning is for</h2>
+      <div class="field"><label for="il-k">What it is for</label><select id="il-k"><option value="niftar">In memory (ilui neshama) of</option><option value="refua">For the healing of</option><option value="hatzlacha">For the success of</option><option value="zivug">For a good match for</option><option value="zchut">In the merit of</option></select></div>
+      <div class="field"><label for="il-n">Name (in Hebrew)</label><input id="il-n" type="text" maxlength="50" placeholder="יעקב" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label for="il-bb">Son / daughter</label><select id="il-bb"><option>son of</option><option>daughter of</option></select></div>
+        <div class="field"><label for="il-par">Parent's name (in Hebrew) <span class="opt">(optional)</span></label><input id="il-par" type="text" maxlength="40" placeholder="שרה" autocomplete="off"></div>
+      </div>
+
+      <div class="field"><span class="label">What to learn</span>
+        <div class="seg2" role="radiogroup">
+          <label><input type="radio" name="il-mode" value="otiyot" checked><span><b>Mishnayot by the letters of the name</b><small>One mishnah for each letter</small></span></label>
+          <label><input type="radio" name="il-mode" value="plan"><span><b>Study plan</b><small>Mishnah or Tanach, by days</small></span></label>
+        </div>
+      </div>
+      <div id="il-plan-f" hidden style="display:grid;gap:.9rem">
+        <div class="row2">
+          <div class="field"><label for="il-what">What</label><select id="il-what"><option value="mishnah">Mishnah</option><option value="tanakh">Tanach and Tehillim</option></select></div>
+          <div class="field" id="il-unit-w"><label for="il-unit">Each day</label><select id="il-unit"><option value="c">Chapters</option><option value="m">Mishnayot</option></select></div>
+        </div>
+        <div class="field"><label for="il-part">Which part</label><select id="il-part"></select></div>
+        <div class="row2">
+          <div class="field"><label for="il-len">Over how long</label><select id="il-len"><option value="7">A week (shiva)</option><option value="30" selected>30 days (shloshim)</option><option value="m11">11 months</option><option value="y1">A year</option><option value="date">Until a date</option></select></div>
+          <div class="field"><label for="il-start">Starting on</label><input id="il-start" type="date"></div>
+        </div>
+        <div class="field" id="il-until-w" hidden><label for="il-until">Finishing on</label><input id="il-until" type="date"></div>
+      </div>
+      <div class="field"><label for="il-x">A few words for the page <span class="opt">(optional)</span></label><input id="il-x" type="text" maxlength="140" placeholder="Dad loved learning mishnayot every morning"></div>
+      <div class="field"><label for="il-by">Signature <span class="opt">(optional)</span></label><input id="il-by" type="text" maxlength="40" placeholder="The family"></div>
+      <p class="status" id="il-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Prepare the study plan and dedication page</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 The name stays on your phone and in the link you send. Nothing is stored with us.</p>
+    <p class="note" style="text-align:center">The first letter of every mishnah was checked against the text on Sefaria (sefaria.org). Chapter numbers follow Sefaria.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Neshama learning: mishnayot by the letters of the name, with a printable dedication page" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/en/">All study tools</a> · Free · no sign-up</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mishnayot for a neshama by the letters of the name</h2>
+  <p>Type a name and get one mishnah for each letter. For someone who has passed away, the letters of the word neshama (soul) are added too. You can also choose a study plan in Mishnah, Tanach or Tehillim, for shiva, shloshim, 11 months or until a date.</p>
+  <h3>For any purpose</h3>
+  <p>For the elevation of a soul, for healing, a good match or success. You get a printable dedication page and a link to share with the family. Whoever opens the link sees the same page and marks what they have learned.</p>
+  <p>The first letter of every mishnah was checked against the text on Sefaria. The name stays on your phone and in the link you send, and nothing is stored with us. Want to divide it among several people? <a class="gold" href="/limudim/kvutza/en/">Shared group learning</a>.</p>
+  <h2>Mishnayot by name: how the custom works</h2>
+  <p>It is customary to learn mishnayot for the elevation of the soul of the departed, and many note that the word "mishnah" is made of the same Hebrew letters as "neshama". You choose mishnayot that begin with the letters of the name, one letter after another, and for the departed you also add mishnayot for the letters nun, shin, mem, heh. The tool does the searching for you: type the name and get the list of mishnayot in order, with the Hebrew text from Sefaria on the page.</p>
+  <h2>A study plan for shiva, shloshim and a year</h2>
+  <p>If you want to learn more than one mishnah per letter, choose a plan: Mishnah, Tanach or Tehillim, how many chapters or mishnayot a day, and for how long: a week, thirty days, 11 months, a year, or until a date you set, for example until the memorial. The tool divides the learning into days, and each person marks what they have learned.</p>
+  <h3>Learning together, each from home</h3>
+  <p>Everything you chose sits inside the link. Send it on WhatsApp to family and friends, and everyone who opens it sees the same learning and the dedication page. No sign-up, no ads, and it is all free. For any question of halacha or custom, ask your rabbi. This way the whole family shares in the learning, even those who live far away, and you can print the dedication page and place it next to the Mishnah books.</p>
+  <h3>How to divide the learning in the family</h3><p>During shiva, when the family sits together, it is convenient to choose a short plan and divide it among siblings, grandchildren and friends. Each takes a few mishnayot and marks when done. Anyone who lives far away and can't come takes part from home through the same link. For shloshim or a first yahrzeit you can choose a longer plan, and send the link again before the day so you finish together.</p><h3>The dedication page</h3><p>The dedication page shows the name of the departed, the purpose of the learning and the chosen mishnayot. You can print it and place it in the house of mourning, in the synagogue or next to the Mishnah books, so everyone who walks in knows what is being learned and in whose merit. Before printing, check that the name and parent's name are written exactly as the family wants.</p><h3>For those not used to learning Mishnah</h3><p>The text appears on the page, so you don't need a book to start. If you are not used to learning, you can read the mishnah aloud, slowly, even without understanding every word. If you want to go deeper, choose a small plan, a mishnah or two a day, and ask your rabbi or a friend who learns when something is unclear.</p><h3>Learning for healing and success</h3><p>The page is not only for mourners. You can choose learning for the healing of someone ill, success in an exam, finding a match or ahead of a birth, and send the link to friends who want to help. When many people learn together in someone's merit, they feel they have done something for them, even from far away.</p>
+  <h3>Before the memorial</h3><p>A few weeks before the memorial, open the link again, check how much has been learned, and send the family a reminder. That way everyone manages to finish, and at the memorial you can say the learning was completed. If you want to hold a siyum, choose a plan that ends exactly on the day of the memorial by setting a target date in the tool.</p>
+  <p>The tool is free with no sign-up, and you can return any time, for another name or purpose, and build a new plan in a few minutes.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <p><strong>Learning in a regular group every week?</strong> In<a href="/limudim/chaluka/">shared study division (Hebrew)</a> open a board with one link, each person takes a part and marks "I learned it", and the board renews every week.</p>
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which mishnayot are learned in memory of someone?</summary><p>It is customary to learn mishnayot that begin with the letters of the name, and for the departed also with the letters of "neshama". The tool finds them for you.</p></details>
+  <details><summary>Is there a study plan for shloshim?</summary><p>Yes. Choose 30 days, Mishnah or Tanach, and get a day-by-day division.</p></details>
+  <details><summary>Do you store the name?</summary><p>No. It stays on your phone and in the link you send.</p></details>
+  <details><summary>Is there a printable dedication page?</summary><p>Yes, with a few words on the page and a signature if you like.</p></details>
+  <details><summary>Can we also learn for healing or success?</summary><p>Yes. Choose what the learning is for: in memory, for healing, for success, for a good match or in someone's merit, and the dedication page adapts.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

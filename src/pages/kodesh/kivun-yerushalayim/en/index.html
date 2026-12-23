@@ -1,0 +1,198 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "kivun-yerushalayim_en",
+ "title": "Jerusalem Prayer Direction Compass – Find It Now | Gilad Rachamim's tools",
+ "description": "Jerusalem prayer direction compass: find which way to pray from where you stand and see it on a map. Free online, with no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#kv-wrap{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:1rem auto .4rem;touch-action:none}#kv-dial{width:100%;height:100%}#kv-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #E8C766}#kv-deg{font-size:2rem;font-weight:800;text-align:center;margin:.4rem 0 0}#kv-msg{text-align:center;font-size:1.15rem;font-weight:700;min-height:1.6rem;margin:.2rem 0 .8rem}#kv-msg.ok{color:#6EE7A0}#kv-where{text-align:center;opacity:.85}.kv-row{display:grid;grid-template-columns:1fr;gap:.7rem;max-width:420px;margin:0 auto}.kv-row select{width:100%}#kv-map{height:320px;max-width:420px;margin:.7rem auto 0;border-radius:12px;direction:ltr}#kv-map[hidden]{display:none}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which way is Jerusalem from Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Tel Aviv you pray toward the east-southeast, about 100 degrees from north. The compass above calculates the exact angle from your location.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know which way to pray abroad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick a city from the list or allow your location, and the gold arrow shows the shortest straight-line direction to Jerusalem. In the United States, for example, it is northeast, and in Europe southeast.\"}}, {\"@type\": \"Question\", \"name\": \"Does the compass work without internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Once the page has loaded, the calculation runs in your browser and doesn't depend on the network. The compass sensor and location work locally on the phone.\"}}, {\"@type\": \"Question\", \"name\": \"Why isn't the compass moving on my device?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Some devices require you to allow access to motion sensors. If there is no compass sensor, drag the dial with your finger and turn it to the direction you are facing.\"}}, {\"@type\": \"Question\", \"name\": \"Which point in Jerusalem do you face?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The point of the Temple Mount, the site of the Temple. In halakhah you pray toward Jerusalem, and in Jerusalem toward the Temple Mount.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool give halakhic rulings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is an aid that calculates the straight-line geographic direction. For a halakhic question, for example on a bus, a train or in a closed room, ask a rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a phone app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can join the free app test on Google Play, and it works with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Is the tool free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything is free, with no sign-up and no ads. It is a chesed project, not for profit.\"}}]}</script>",
+ "og_title": "Jerusalem Prayer Direction Compass – Find It Now | Gilad Rachamim's tools",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jerusalem Direction – Compass",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Jerusalem Prayer Direction Compass – Find It Now | Gilad Rachamim's tools</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed (kindness) project: free, unlimited, no sign-up, no ads · <a href="/kelim/" style="color:#fff;text-decoration:underline">and hundreds more free tools (Hebrew)</a></p>
+  <p class="sub">Pick a city or allow your location, and a gold arrow shows which way to pray. No sign-up, no ads, no payment.</p>
+</header>
+<div class="tool">
+  <div id="kv-where">Choose a location to start</div>
+  <div id="kv-wrap"><div id="kv-ptr"></div>
+  <svg id="kv-dial" viewBox="-100 -100 200 200" role="img" aria-label="Compass showing the direction of Jerusalem">
+   <g id="kv-rot">
+    <circle r="96" fill="#183560" stroke="#E8C766" stroke-width="2"/>
+    <g id="kv-ticks"></g>
+    <text x="0" y="-70" text-anchor="middle" fill="#FF9C8F" font-size="13" font-weight="800">N</text>
+    <text x="0" y="82" text-anchor="middle" fill="#F2F5FB" font-size="13">S</text>
+    <text x="76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">E</text>
+    <text x="-76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">W</text>
+    <g id="kv-tgt"><path d="M0 -92 L9 -58 L0 -66 L-9 -58 Z" fill="#E8C766"/><circle cy="-48" r="3" fill="#E8C766"/></g>
+   </g>
+   <circle r="4" fill="#E8C766"/>
+  </svg></div>
+  <div id="kv-deg">--</div>
+  <div id="kv-msg">Looking for sensor…</div>
+  <div class="kv-row">
+    <select id="kv-city" aria-label="Choose a city"></select>
+    <button type="button" class="btn" id="kv-gps">Find my location</button>
+    <div id="kv-gmsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-sensor">Turn on compass sensor</button>
+    <div id="kv-smsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-mapbtn" aria-controls="kv-map">Show on map</button>
+    <div id="kv-mmsg" class="sub" role="status"></div>
+  </div>
+  <div id="kv-map" hidden></div>
+  <p class="sub">The tool shows an approximate straight-line direction to Jerusalem (the Temple Mount). It is not a halakhic ruling. Accuracy is better away from metal and magnets. A chesed project, not for profit.</p>
+  <p class="sub">Want it on your phone? <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Join the free test of the Jerusalem Direction app</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Jerusalem Direction: an Android app, free to download</h2>
+  <div class="ap-card ap-one" style="--ap:#92400e">
+    <img src="/assets/apps/icon-kivun-96.webp" srcset="/assets/apps/icon-kivun-96.webp 1x, /assets/apps/icon-kivun-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Jerusalem Direction app icon">
+    <p>A compass that shows where Jerusalem is from your location</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kivun&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkivun_app" target="_blank" rel="noopener" data-app-dl="kivun" data-mv="app_kivun_tool" aria-label="Get it on Google Play: Jerusalem Direction"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-kivun">About the app</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="More apps"><a href="/kelim/apps/#app-shaot" data-mv="apps_prev">→ Shift and hours tracker</a><a href="/kelim/apps/" data-mv="apps_all">All apps (Hebrew)</a><a href="/kelim/apps/#app-kniyot" data-mv="apps_next">Supermarket shopping list ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Jerusalem prayer direction: which way to face</h2>
+  <p>Jews pray facing Jerusalem, and within it toward the Temple Mount, the site of the Temple. In the Land of Israel you face Jerusalem, in Jerusalem you face the Temple Mount, and abroad you face the Land of Israel. The practical problem is simple: in a new home, a hotel, abroad or on a military base you don't always know exactly where to turn. The compass at the top of the page answers that in a few seconds.</p>
+  <h3>How to use the compass</h3>
+  <p>Pick a city from the list or press "Find my location". The tool calculates the angle from your location to Jerusalem and shows it in degrees from north. On a phone with a compass sensor the dial turns with you, and the gold arrow points to Jerusalem. When you are within five degrees, the message "Facing Jerusalem" appears and the phone vibrates lightly.</p>
+  <h3>What to do without a sensor</h3>
+  <p>A desktop computer has no compass sensor. Drag the dial with your finger or mouse and turn it to match the north you know, for example from a window, a street or another compass. The arrow still shows the correct angle relative to north.</p>
+  <h2>Direction to Jerusalem by city</h2>
+  <p>The angle changes with your location. Here are a few examples for a general feel; the tool calculates each one precisely:</p>
+  <h3>Within Israel</h3>
+  <p>From Tel Aviv, Ashdod and Netanya the direction is east with a slight lean south. From Haifa, Tiberias and Safed it is southeast to south. From Beersheba it is northeast, and from Eilat north leaning northwest. From Beit Shemesh it is east-northeast, and from Ariel south-southeast.</p>
+  <h3>In North America</h3>
+  <p>From New York, Toronto and Los Angeles you pray toward the northeast, because the shortest route over the Earth's surface crosses the Atlantic and passes north of it. This surprises people who expect due east.</p>
+  <h3>In Europe</h3>
+  <p>From London, Paris, Amsterdam and Zurich the direction is southeast. From Moscow it is south, with a slight lean southwest.</p>
+  <h3>The Southern Hemisphere and Africa</h3>
+  <p>From Buenos Aires and Johannesburg the direction is northeast or east-northeast, and from Sydney and Melbourne west-northwest across Asia. From Casablanca it is east.</p>
+  <h2>Why the angle doesn't always look logical</h2>
+  <p>The Earth is round, so the shortest route between two points is an arc, not a straight line on a flat map. On a regular map New York looks "due west" of Jerusalem, but the correct direction is northeast. The tool uses a great-circle calculation, the same method pilots and sailors use to plot routes.</p>
+  <h3>Magnetic north vs. true north</h3>
+  <p>A phone compass reads the Earth's magnetic field and almost always corrects it to true north. Still, local magnetic fields from magnets, iron casings and vehicles can skew the reading. Stand away from them and calibrate the device by moving it in a figure eight (∞) in the air.</p>
+  <h2>When it matters</h2>
+  <p>In every prayer where you face Jerusalem: <a class="gold" href="/kodesh/boker/">the morning prayer (Shacharit) (Hebrew)</a>, <a class="gold" href="/kodesh/mincha/en/">Mincha</a> and<a class="gold" href="/kodesh/arvit/en/">Maariv</a>, and especially the Amidah. When travelling, hiking, in hospital or on reserve duty there isn't always a fixed synagogue with a Holy Ark to show the direction.</p>
+  <h3>In a hotel, a new home or on a base</h3>
+  <p>If you are a guest in someone's home, staying at a hotel or serving on a base, you can check the direction once and mark it in the room. The tool remembers the last city you chose, so next time it opens right away.</p>
+  <h3>More prayer tools on the site</h3>
+  <p>The site also has <a class="gold" href="/kodesh/dapei-tefila/en/">printable prayer pages</a>, <a class="gold" href="/kodesh/tehillim/en/">a shared Tehillim (Psalms) link</a>, <a class="gold" href="/kodesh/luach-ivri/en/">a Hebrew calendar</a>, <a class="gold" href="/kodesh/taarichim/en/">a date calculator</a> and<a class="gold" href="/kodesh/beit-knesset/en/">synagogue tools</a>.</p>
+  <h2>Prayer compass on a map</h2>
+  <p>Pressing "Show on map" opens a map with a line from your location to the Temple Mount. It helps when the phone has no sensor or the sensor wobbles: find your street on the map, see which way the line leaves it, and turn that way. A street corner, a main road or the seashore give a clearer reference point than a number of degrees. The map loads only after you press, so the page stays light and fast, and it comes from OpenStreetMap.</p>
+  <h3>Finding the direction without a compass or phone</h3>
+  <p>A few signs help even without a device. In a synagogue the Holy Ark is usually built on the side people pray toward. In Israel the sun rises in the east, sets in the west and is in the south at noon, so you can estimate the points of the compass. If you know where the Mediterranean is from you, you know that is west. These signs give only a general direction, so check once with the compass and remember it.</p>
+  <h3>How to read the degrees</h3>
+  <p>The number under the dial is measured clockwise from north. Zero is north, ninety is east, one hundred and eighty is south and two hundred and seventy is west. If it says one hundred, face east and lean slightly south. If it says forty-five, face exactly between north and east.</p>
+  <h2>What to check when the direction looks wrong</h2>
+  <p>First check that the right city is selected or your location was approved. Then move away from computers, fridges, speakers and iron frames, and hold the phone flat, parallel to the floor. A case with a magnet can throw the reading off by tens of degrees, so take it off for a moment. If the dial still jumps, use the map.</p>
+  <h2>No sign-up, no ads, free</h2>
+  <p>Most prayer compasses require sign-up, show ads or work only as an app. Here everything is open: come in, pick a city and get the direction. Your location is not sent to us, and the calculation happens in your browser. The tool is part of the holy tools, free tools for the community, a chesed project not for profit.</p>
+  <h3>Phone app</h3>
+  <p>If you want a compass that works right from your home screen, without opening a browser, you can join the free app test through <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Google Play</a>. The app also works without an internet connection.</p>
+  <h3>Halakhic note</h3>
+  <p>The tool calculates geographic direction only. Halakhic questions, such as praying in a vehicle, in a closed room or when you can't know the direction, belong to a rabbi.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which way is Jerusalem from Tel Aviv?</summary><p>From Tel Aviv you pray toward the east-southeast, about 100 degrees from north. The compass above calculates the exact angle from your location.</p></details>
+  <details><summary>How do I know which way to pray abroad?</summary><p>Pick a city from the list or allow your location, and the gold arrow shows the shortest straight-line direction to Jerusalem. In the United States, for example, it is northeast, and in Europe southeast.</p></details>
+  <details><summary>Does the compass work without internet?</summary><p>Yes. Once the page has loaded, the calculation runs in your browser and doesn't depend on the network. The compass sensor and location work locally on the phone.</p></details>
+  <details><summary>Why isn't the compass moving on my device?</summary><p>Some devices require you to allow access to motion sensors. If there is no compass sensor, drag the dial with your finger and turn it to the direction you are facing.</p></details>
+  <details><summary>Which point in Jerusalem do you face?</summary><p>The point of the Temple Mount, the site of the Temple. In halakhah you pray toward Jerusalem, and in Jerusalem toward the Temple Mount.</p></details>
+  <details><summary>Does the tool give halakhic rulings?</summary><p>No. It is an aid that calculates the straight-line geographic direction. For a halakhic question, for example on a bus, a train or in a closed room, ask a rabbi.</p></details>
+  <details><summary>Is there a phone app?</summary><p>Yes. You can join the free app test on Google Play, and it works with no sign-up and no ads.</p></details>
+  <details><summary>Is the tool free?</summary><p>Yes. Everything is free, with no sign-up and no ads. It is a chesed project, not for profit.</p></details>
+</section>
+<!--/seo-txt-->
+<script>
+(function(){
+var JER=[31.7780,35.2354];
+var CITIES=[
+["Jerusalem – center",31.7683,35.2137],["Beit Shemesh",31.7305,34.9886],["Tel Aviv",32.0853,34.7818],["Haifa",32.7940,34.9896],["Beersheba",31.2530,34.7915],["Eilat",29.5577,34.9519],["Tiberias",32.7959,35.5311],["Safed",32.9646,35.4960],["Ashdod",31.8044,34.6553],["Netanya",32.3215,34.8532],["Petah Tikva",32.0840,34.8878],["Bnei Brak",32.0840,34.8338],["Modiin Illit",31.9333,35.0436],["Ariel",32.1060,35.1690],["Kiryat Shmona",33.2075,35.5696],
+["New York",40.7128,-74.0060],["Los Angeles",34.0522,-118.2437],["Miami",25.7617,-80.1918],["Toronto",43.6532,-79.3832],["London",51.5072,-0.1276],["Paris",48.8566,2.3522],["Moscow",55.7558,37.6173],["Berlin",52.5200,13.4050],["Buenos Aires",-34.6037,-58.3816],["Sydney",-33.8688,151.2093],["Johannesburg",-26.2041,28.0473],["Melbourne",-37.8136,144.9631],["Casablanca",33.5731,-7.5898],["Amsterdam",52.3676,4.9041],["Zurich",47.3769,8.5417]];
+var S={city:0,lat:null,lon:null};
+try{var t=JSON.parse(localStorage.getItem("kivun-web-v1"));if(t)S=t}catch(e){}
+function save(){try{localStorage.setItem("kivun-web-v1",JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}
+var rad=Math.PI/180;
+function bearing(la,lo){var p1=la*rad,p2=JER[0]*rad,dl=(JER[1]-lo)*rad;var y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)/rad+360)%360}
+function dist(la,lo){var p1=la*rad,p2=JER[0]*rad,dp=p2-p1,dl=(JER[1]-lo)*rad;var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+var tk="";for(var i=0;i<72;i++){var a=i*5,l=a%90===0?12:a%30===0?8:4;tk+='<line x1="0" y1="-92" x2="0" y2="'+(-92+l)+'" stroke="#A9BBDA" stroke-width="'+(a%30===0?1.6:.8)+'" transform="rotate('+a+')"/>'}
+$("#kv-ticks").innerHTML=tk;
+var sel=$("#kv-city");
+sel.innerHTML='<option value="gps" hidden>Detected location</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
+function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"My location"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
+var brg=0,head=0,hasSensor=false,aligned=false,lastHead=null;
+function refresh(){var p=pos();brg=bearing(p[0],p[1]);var d=dist(p[0],p[1]);sel.value=String(S.city);
+$("#kv-where").textContent=p[2]+" · "+(d<1?"under 1 km":Math.round(d).toLocaleString("he-IL")+" km from Jerusalem");
+$("#kv-tgt").setAttribute("transform","rotate("+brg.toFixed(1)+")");draw();if(map)drawMap()}
+function draw(){$("#kv-rot").setAttribute("transform","rotate("+(-head).toFixed(1)+")");
+var diff=((brg-head+540)%360)-180,ad=Math.abs(diff);
+$("#kv-deg").textContent=Math.round(brg)+"° from north";
+var m=$("#kv-msg");
+if(!hasSensor&&lastHead===null){m.textContent="Turn the dial with your finger or enable the compass sensor";m.className="";return}
+if(ad<=5){m.textContent="✓ Facing Jerusalem";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
+else{aligned=false;m.className="";m.textContent=(diff>0?"Turn right ":"Turn left ")+Math.round(ad)+"°"}}
+function onOri(e){var az=null;
+if(typeof e.webkitCompassHeading==="number")az=e.webkitCompassHeading;
+else if(e.absolute&&typeof e.alpha==="number")az=(360-e.alpha)%360;
+if(az===null)return;hasSensor=true;lastHead=az;
+var d=((az-head+540)%360)-180;head=(head+d*0.35+360)%360;draw()}
+function startSensor(){
+var D=window.DeviceOrientationEvent;
+if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="No sensor permission – drag the dial with your finger."}).catch(function(){$("#kv-smsg").textContent="Sensor unavailable – drag the dial with your finger."})}
+else if(D){window.addEventListener("deviceorientationabsolute",onOri,true);window.addEventListener("deviceorientation",onOri,true);
+setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="No compass sensor detected – drag the dial with your finger."},2500)}
+else $("#kv-smsg").textContent="No compass sensor – drag the dial with your finger."}
+sel.onchange=function(){if(sel.value==="gps")return;S.city=+sel.value;save();refresh()};
+$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="Searching…";
+if(!navigator.geolocation){g.textContent="Not available here – choose a city from the list.";return}
+navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="Location found ✓";refresh()},function(er){g.textContent=er.code===1?"No location permission – choose a city from the list.":"Location not found – choose a city from the list."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
+$("#kv-sensor").onclick=startSensor;
+var drag=null,dw=$("#kv-wrap");
+function ang(e){var r=dw.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))/rad}
+dw.onpointerdown=function(e){if(hasSensor)return;drag={a:ang(e),h:head};dw.setPointerCapture(e.pointerId)};
+dw.onpointermove=function(e){if(!drag)return;head=(drag.h-(ang(e)-drag.a)+720)%360;lastHead=head;draw()};
+dw.onpointerup=function(){drag=null};
+var map=null,line=null,marks=null;
+function drawMap(){if(!map)return;var p=pos(),a=[p[0],p[1]],L=window.L;
+if(line){map.removeLayer(line);map.removeLayer(marks)}
+var pts=[],la1=a[0]*rad,lo1=a[1]*rad,la2=JER[0]*rad,lo2=JER[1]*rad,d=dist(a[0],a[1])/6371;
+for(var i=0;i<=64;i++){var f=i/64,A=d?Math.sin((1-f)*d)/Math.sin(d):1-f,B=d?Math.sin(f*d)/Math.sin(d):f;
+var x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2);
+var lon=Math.atan2(y,x)/rad;if(pts.length){var prev=pts[pts.length-1][1];while(lon-prev>180)lon-=360;while(lon-prev<-180)lon+=360}
+pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))/rad,lon])}
+var end=pts[pts.length-1];
+line=L.polyline(pts,{color:"#d97706",weight:4}).addTo(map);
+marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("You are here"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("Temple Mount")]).addTo(map);
+map.fitBounds(line.getBounds(),{padding:[30,30],maxZoom:15,animate:false})}
+function showMap(){var box=$("#kv-map"),m=$("#kv-mmsg");box.hidden=false;map=window.L.map(box,{scrollWheelZoom:false});
+window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);m.textContent="";drawMap()}
+$("#kv-mapbtn").onclick=function(){var b=this,m=$("#kv-mmsg");if(map){drawMap();return}
+b.disabled=true;m.textContent="Loading map…";
+var c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+var j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+function fail(){b.disabled=false;m.textContent="The map did not load. Check your connection and try again.";j.remove();c.remove()}
+c.onload=function(){document.body.appendChild(j)};c.onerror=fail;j.onload=function(){b.disabled=false;showMap()};j.onerror=fail;
+document.head.appendChild(c)};
+refresh();
+var D2=window.DeviceOrientationEvent;
+if(D2&&typeof D2.requestPermission!=="function"){startSensor()}
+})();
+</script>
