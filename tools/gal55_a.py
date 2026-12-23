@@ -194,6 +194,16 @@ AFTER = {'שניצל': (NEF, 25158), 'קינואה': (NEF, 41828), 'אורז מ�
          'בורגול': (MICH, 27118), 'בורקס': (MICH, 10449), 'פסטל': (MICH, 9069), 'סופגנייה': (MICH, 39175),
          "ספינג'": (MICH, 20814), 'תמר': (ETZ, 38784), 'טורטיה מקמח חיטה': (HAMAZ, 45539)}
 PAGE_OF = dict((n, H + k + '/') for k, n in NAMES)
+# מה שאין עליו תשובה נפרדת: לפי כלל הרב (38004) "הברכה האחרונה בהתאמה לברכה הראשונה"
+RICE = ('אטריות אורז', 'פריכיות אורז', 'עוגיות אורז', 'בורקס מדפי אורז', 'פצפוצי אורז')
+
+
+def by_rule(n, f):
+    if n in RICE:
+        return NEF
+    if n == 'שמן זית':
+        return '—'
+    return {'המוציא': HAMAZ, 'מזונות': MICH}.get(f, NEF)
 
 
 def link(i, text):
@@ -202,7 +212,7 @@ def link(i, text):
 
 
 def row(n, f, i):
-    after, j = AFTER.get(n, ('—', None))
+    after, j = AFTER.get(n, (by_rule(n, f), None))
     if j and j != i:
         after = link(j, after) or after
     return '<tr data-g54-name="%s"><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (
@@ -214,7 +224,7 @@ rows = ''.join(row(*x) for x in FOODS + MORE)
 w = ('<div class="g54-fields"><label class="g54-f"><span>איזה מאכל?</span><input class="g54-in g54-wide" type="search" placeholder="למשל: במבה" data-g54-q></label></div>'
      '<p class="g54-note" data-g54-none hidden>אין ברשימה פסק של הרב על המאכל הזה. שאלו רב.</p>'
      '<div class="g54-scroll g54-card"><table><thead><tr><th>מאכל</th><th>ראשונה</th><th>אחרונה</th><th>תשובת הרב</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-     '<p class="g54-note">"—" בעמודת הברכה האחרונה: אין כאן פסק של הרב. ' + a('/kodesh/brachot/bracha-acharona/', 'ברכה אחרונה לפי מאכל') + '</p>')
+     '<p class="g54-note">ברכה אחרונה בלי קישור היא לפי הכלל שכתב הרב: ' + (link(38004, 'בהתאמה לברכה הראשונה') or 'בהתאמה לברכה הראשונה') + ', כשאכלתם כשיעור. ' + a('/kodesh/brachot/bracha-acharona/', 'ברכה אחרונה לפי מאכל') + '</p>')
 GROUPS = [('העץ', 'etz', 'מה מברכים בורא פרי העץ'), ('האדמה', 'adama', 'מה מברכים בורא פרי האדמה'),
           ('מזונות', 'mez', 'על מה מברכים מזונות'), ('שהכל', 'sheh', 'על מה מברכים שהכל'), ('המוציא', 'motzi', 'על מה מברכים המוציא')]
 by = [(t, p(', '.join(n for n, f, _ in FOODS + MORE if f.split()[0] == k) + '. ' + N[c][0] + ': ' + N[c][1])) for k, c, t in GROUPS]
