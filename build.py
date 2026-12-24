@@ -1207,6 +1207,8 @@ def cta_quiet(q):
     """דפים שהפועל שלהם נקבע לפי הנתיב (בלי קידומת השפה); None = לפי הכותרת, כמו קודם."""
     if re.search(r"/(privacy|negishut|hatzharat-negishut)/$", q) or q in ("/mohel/sipur/", "/nefesh/mishpacha/", "/kodesh/azkara/"):
         return "more"
+    if q == "/kelim/chashiva/kita/beit-sefer/":  # דף "מה נשמר ומה לא", לא משחק
+        return "more"
     if q == "/kelim/dargu/":
         return "rate"
     if q.startswith(("/nefesh/hetkef-charada/", "/nefesh/rega/")):
