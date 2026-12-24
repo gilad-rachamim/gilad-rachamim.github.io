@@ -1,0 +1,135 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "shikum_shaot_ru",
+ "title": "Табель рабочего времени сиделки: подпись и PDF | инструменты Гилада Рахамима",
+ "description": "Табель рабочего времени сиделки: заполните часы в телефоне, подпишите пальцем и отправьте PDF по почте или в WhatsApp. Бесплатно, без принтера.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><link rel=\"stylesheet\" href=\"/assets/shikum-shaot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как отправить отчёт о часах сиделки без сканера?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Заполните часы в телефоне, оба подпишите пальцем и нажмите «Сделать PDF». Файл отправьте по почте или в WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Принимают ли подпись пальцем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В большинстве мест, где принимают сканированный отчёт, – да, потому что это та же подпись на листе. Стоит один раз спросить у чиновника, который принимает отчёт.\"}}, {\"@type\": \"Question\", \"name\": \"Данные куда-то отправляются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё остаётся в телефоне, пока вы сами не отправите PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли каждый месяц заполнять всё заново?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Данные и постоянный график сохраняются, а весь месяц заполняется одним нажатием. Нужно исправить только дни, что отличались.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-shaot-ru.js\" defer></script>",
+ "og_title": "Табель часов сиделки – без печати и сканера",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Права и реабилитация",
+   "/kelim/shikum/ru/"
+  ],
+  [
+   "Табель часов сиделки",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Табель рабочего времени сиделки за месяц</h1>
+  <p class="sub">Отчёт о часах сопровождения или отчёт работника по уходу. Каждый месяц печатать, заполнять от руки, подписывать, сканировать и отправлять? Здесь вы заполняете в телефоне, оба подписываете пальцем, и получается аккуратный PDF для почты.</p>
+</header>
+<div class="tool no-print">
+  <div class="ts-size" role="group" aria-labelledby="sh-size-l"><span class="t" id="sh-size-l">Размер текста:</span><button type="button" data-size="1" aria-pressed="false">Обычный</button><button type="button" data-size="2" aria-pressed="true">Крупный</button><button type="button" data-size="3" aria-pressed="false">Очень крупный</button></div>
+  <div class="sk-note" id="sh-demo" hidden><span>Это пример, чтобы было понятно, как это выглядит. Когда впишете свои имена, пример сотрётся.</span><button class="btn btn-line btn-sm" type="button" id="sh-demo-x">Начать пустой отчёт</button></div>
+
+  <section class="ts-step">
+    <h2><span class="n">1</span> Данные <small>Сохраняются на следующий месяц</small></h2>
+    <fieldset class="ts-kind"><legend>Какой отчёт?</legend>
+      <label><input type="radio" name="sh-kind" value="liva"> <span><b>Отчёт о часах сопровождения</b><small>Получатель помощи и сопровождающий. До 3 приходов и уходов в день и поездки. Как в бланке компании сопровождения.</small></span></label>
+      <label><input type="radio" name="sh-kind" value="siud"> <span><b>Работник по уходу</b><small>Работодатель и работник. Часы по дням.</small></span></label>
+    </fieldset>
+    <div class="k-form">
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp">Имя <span data-role="r1"></span> <span class="opt">(имя и фамилия)</span></label><input id="sh-emp" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-emp-tel">Телефон <span data-role="r1"></span></label><input id="sh-emp-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp-addr">Адрес <span data-role="r1"></span></label><input id="sh-emp-addr" type="text" maxlength="80" autocomplete="off" placeholder="Улица, номер, город"></div>
+        <div class="field"><label for="sh-emp-id">Теудат зеут <span data-role="r1"></span> <span class="opt">(если бланк требует)</span></label><input id="sh-emp-id" type="text" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+      </div>
+      <div class="sk-two ts-gap">
+        <div class="field"><label for="sh-wrk">Имя <span data-role="r2"></span> <span class="opt">(имя и фамилия)</span></label><input id="sh-wrk" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-wrk-tel">Телефон <span data-role="r2"></span></label><input id="sh-wrk-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-wrk-addr">Адрес <span data-role="r2"></span></label><input id="sh-wrk-addr" type="text" maxlength="80" autocomplete="off" placeholder="Улица, номер, город"></div>
+        <div class="field"><label for="sh-wrk-id" id="sh-wrk-id-l">Теудат зеут / паспорт работника <span class="opt" id="sh-wrk-id-o">(если бланк требует)</span></label><input id="sh-wrk-id" type="text" maxlength="14" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-to">Компания / организация / район <span class="opt">(необязательно)</span></label><input id="sh-to" type="text" maxlength="60" placeholder="Компания сопровождения / отдел реабилитации / Битуах леуми"></div>
+        <div class="field"><label for="sh-mail">Email для отправки <span class="opt">(необязательно)</span></label><input id="sh-mail" type="email" maxlength="80" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="sh-month">Какой месяц?</label><input id="sh-month" type="month"></div>
+    </div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">2</span> Постоянный график <small>Заполняет весь месяц одним нажатием</small></h2>
+    <div class="ts-week" id="sh-week"></div>
+    <div class="sk-tools"><button class="btn btn-gold btn-sm" type="button" id="sh-fill">Заполнить месяц по графику</button></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">3</span> Фактические часы <small>Исправляйте только те дни, что отличались</small></h2>
+    <div class="ts-sum" id="sh-sum" aria-live="polite" aria-atomic="true"></div>
+    <div class="ts-days" id="sh-days"></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">4</span> Подписи <small>Пальцем, на экране</small></h2>
+    <p class="ts-decl"><span data-role="r1"></span> подписывает, что<span data-role="r2"></span> отработал(а) согласно указанному, а<span data-role="r2"></span> подписывает, что выполнил(а) работу как указано.</p>
+    <p class="ts-hint" id="sh-sig-help">Подписывайте пальцем или мышью внутри белой рамки. Трудно рисовать? Напишите имя в поле ниже и нажмите «Подписать набором».</p>
+    <div class="ts-sigs">
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig1-l"><p class="lb" id="sh-sig1-l">Подпись: <span data-role="r1"></span> <span id="sh-emp-n"></span></p><canvas id="sh-sig1" width="600" height="220" role="img" aria-label="Поле первой подписи" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig1-t">Имя для первой подписи, набором</label><input id="sh-sig1-t" type="text" maxlength="40" placeholder="или напечатайте имя" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig1">Подписать набором</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig1" aria-label="Очистить первую подпись">Очистить</button><p class="ts-st" id="sh-sig1-st" aria-live="polite"></p></div>
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig2-l"><p class="lb" id="sh-sig2-l">Подпись: <span data-role="r2"></span> <span id="sh-wrk-n"></span></p><canvas id="sh-sig2" width="600" height="220" role="img" aria-label="Поле второй подписи" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig2-t">Имя для второй подписи, набором</label><input id="sh-sig2-t" type="text" maxlength="40" placeholder="или напечатайте имя" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig2">Подписать набором</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig2" aria-label="Очистить вторую подпись">Очистить</button><p class="ts-st" id="sh-sig2-st" aria-live="polite"></p></div>
+    </div>
+    <p class="ts-hint">Подписи не сохраняются. Каждый месяц подписывают заново, как на бумаге.</p>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">5</span> Отправка</h2>
+    <div class="ts-tips" id="sh-liva-tips" hidden>
+      <p>В бланке сопровождения написано: <b>отправлять до 25-го числа каждого месяца</b>, и убедиться по телефону, что отчёт получен. Отчёт без обеих подписей или без данных получателя и сопровождающего не принимается. И сохраните копию у себя.</p>
+      <div class="sk-tools"><a class="btn btn-line btn-sm" id="sh-cal" href="#" target="_blank" rel="noopener">📅 Напоминание в календаре каждый месяц (23-го)</a><a class="btn btn-line btn-sm" href="/kelim/machshev/fax/ru/">📠 Просят факс? Отправить факс с телефона</a></div>
+    </div>
+    <div class="sk-tools">
+      <button class="btn btn-gold" type="button" id="sh-pdf">📄 Сделать PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Распечатать</button>
+    </div>
+    <div class="ts-out" id="sh-out" hidden>
+      <p class="res" id="sh-msg" aria-live="polite"></p>
+      <div class="sk-tools">
+        <button class="btn btn-gold" type="button" id="sh-share" hidden>📤 Отправить (почта / WhatsApp)</button>
+        <a class="btn btn-line btn-sm" id="sh-dl" href="#" download hidden>⬇️ Скачать PDF</a>
+        <a class="btn btn-line btn-sm" id="sh-mailto" href="#" hidden>✉️ Открыть письмо с готовым текстом</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">Инструмент помогает заполнить и отправить. Он не определяет право на помощь, оплату или число одобренных часов. Один раз стоит спросить у получателя отчёта, принимают ли там PDF с подписью с экрана. Всё сохраняется только на этом телефоне.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 О самих правах – в Шикум-Ап</b><br>Сколько часов сопровождения положено? Это проверяют в<a class="gold" href="https://shikum.app/escort-hours" target="_blank" rel="noopener">калькуляторе часов сопровождения</a> сайта Шикум-Ап (на иврите), нашего партнёра по правам инвалидов ЦАХАЛа.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Табель рабочего времени сиделки: заполняете в телефоне, подписываете пальцем и отправляете PDF. Без печати и сканера, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a><a class="btn btn-line btn-sm" href="/kelim/bakasha/ru/">У вас другой бланк? Напишите мне</a></div>
+</div>
+
+<h2 class="ts-prevh no-print">Так будет выглядеть отчёт</h2>
+<div class="ts-paperwrap"><div class="ts-paper" id="sh-paper"></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt no-print" aria-labelledby="seo-h">
+  <h2 id="seo-h">Учёт часов работника по уходу без печати и сканера</h2>
+  <p>Тот, кто нанимает сиделку или работника по уходу, должен каждый месяц отчитываться о рабочих часах: заполнить бланк, подписать, отсканировать и отправить по почте. Для человека с инвалидностью или пожилого принтер и сканер – настоящее препятствие.</p>
+  <h3>Как это работает</h3>
+  <p>Один раз впишите имена и постоянный график (в какие дни и с какого по какой час). Каждый месяц нажимайте «Заполнить месяц», исправляйте дни, что отличались, работодатель и работник подписывают пальцем, и получается аккуратный PDF с таблицей по дням, общим числом часов и подписями. Отправьте его по почте или в WhatsApp прямо с телефона.</p>
+  <p>Инструмент не определяет право на помощь и число одобренных часов. Это спрашивают у ведущей вас организации. Ещё инструменты: <a class="gold" href="/kelim/shikum/yoman/en/">Журнал обращений (на английском)</a> и<a class="gold" href="/kelim/shikum/tik/en/">Папка документов (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq no-print" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как отправить отчёт о часах сиделки без сканера?</summary><p>Заполните часы в телефоне, оба подпишите пальцем и нажмите «Сделать PDF». Файл отправьте по почте или в WhatsApp.</p></details>
+  <details><summary>Принимают ли подпись пальцем?</summary><p>В большинстве мест, где принимают сканированный отчёт, – да, потому что это та же подпись на листе. Стоит один раз спросить у чиновника, который принимает отчёт.</p></details>
+  <details><summary>Данные куда-то отправляются?</summary><p>Нет. Всё остаётся в телефоне, пока вы сами не отправите PDF.</p></details>
+  <details><summary>Нужно ли каждый месяц заполнять всё заново?</summary><p>Нет. Данные и постоянный график сохраняются, а весь месяц заполняется одним нажатием. Нужно исправить только дни, что отличались.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Это работает и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->
