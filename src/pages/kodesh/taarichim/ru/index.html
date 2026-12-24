@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "taarichim_ru",
+ "title": "Конвертер еврейских дат: бар-мицва и брит | Кодеш",
+ "description": "Конвертер еврейских дат на одной странице: бар- и бат-мицва, брит-мила, пидьон а-бен, шива, шлошим и йорцайт. Введите дату и получите ответ бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как рассчитывают день брит-милы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Брит-милу делают на восьмой день от рождения, причём день рождения считается первым. Если ребёнок родился после захода, считают со следующего еврейского дня. Калькулятор делает это сам.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать, когда бар-мицва по еврейской дате?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Введите дату рождения и укажите, было это до захода или после. Калькулятор покажет еврейский день 13-летия для мальчика и 12-летия для девочки, а также григорианскую дату.\"}}, {\"@type\": \"Question\", \"name\": \"Как посчитать, когда йорцайт?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Введите дату кончины и укажите, было это до захода или после, и получите годовщину по еврейской дате на следующие годы.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сохранить даты в календарь?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Каждая дата сохраняется в календарь телефона одним нажатием.\"}}, {\"@type\": \"Question\", \"name\": \"Это заменяет вопрос раввину?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Калькулятор помогает считать и планировать, а по практическому вопросу спрашивают раввина.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/taarichim-ru.js\" defer></script>",
+ "og_title": "Конвертер еврейских дат для раввина – инструменты для раввинов",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Калькулятор дат",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Конвертер еврейских дат для раввина и семьи</h1>
+  <p class="sub">Брит-мила, пидьон а-бен, бар- и бат-мицва, шива, шлошим, йорцайт и заход солнца. Всё на одной странице, по еврейской и григорианской дате.</p>
+</header>
+<div class="tool" id="taarichim">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-for="lida">Рождение</button>
+    <button type="button" role="tab" aria-selected="false" data-for="avel">Траур и йорцайт</button>
+    <button type="button" role="tab" aria-selected="false" data-for="shkia">Заход солнца</button>
+  </div>
+  <form class="panel lead-form" data-pane="lida" novalidate>
+    <div class="field"><span class="label">Кто родился?</span><div class="radios"><label><input type="radio" name="sex" value="boy" checked> Мальчик</label><label><input type="radio" name="sex" value="girl"> Девочка</label></div></div>
+    <div class="field"><label for="l-date">Дата рождения (григорианская)</label><input id="l-date" name="date" type="date" required></div>
+    <div class="field"><label for="l-time">В котором часу? <span class="opt">(необязательно, если знаете)</span></label><input id="l-time" name="time" type="time"></div>
+    <div class="field"><span class="label">Роды были до захода солнца или после?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> До захода (днём)</label><label><input type="radio" name="when" value="after"> После захода (ночью)</label></div></div>
+    <div class="field"><label for="l-pl">Где? <span class="opt">(заход в разных местах немного отличается)</span></label><select id="l-pl" data-place><option value="31.778,35.235" data-city="Иерусалим">Иерусалим</option><option value="32.08,34.78" data-city="Тель-Авив">Тель-Авив</option><option value="32.084,34.834" data-city="Бней-Брак">Бней-Брак</option><option value="32.79,34.99" data-city="Хайфа">Хайфа</option><option value="31.25,34.79" data-city="Беэр-Шева">Беэр-Шева</option><option value="31.8,34.65" data-city="Ашдод">Ашдод</option><option value="32.33,34.86" data-city="Нетания">Нетания</option><option value="31.9,35.01" data-city="Модиин">Модиин</option><option value="32.965,35.496" data-city="Цфат">Цфат</option><option value="32.79,35.53" data-city="Тверия">Тверия</option><option value="32.105,35.18" data-city="Ариэль">Ариэль</option><option value="31.53,35.1" data-city="Хеврон и Кирьят-Арба">Хеврон и Кирьят-Арба</option><option value="29.557,34.952" data-city="Эйлат">Эйлат</option><option value="gps">Моё местоположение (с телефона)</option></select></div>
+    <label class="check"><input type="checkbox" name="cs"> <span>Родился путём кесарева сечения</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Посчитать</button>
+  </form>
+  <form class="panel lead-form" data-pane="avel" novalidate hidden>
+    <div class="field"><label for="a-date">Дата кончины (григорианская)</label><input id="a-date" name="date" type="date" required></div>
+    <div class="field"><label for="a-time">В котором часу? <span class="opt">(необязательно, если знаете)</span></label><input id="a-time" name="time" type="time"></div>
+    <div class="field"><span class="label">Кончина была до захода солнца или после?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> До захода (днём)</label><label><input type="radio" name="when" value="after"> После захода (ночью)</label></div></div>
+    <div class="field"><label for="a-pl">Где? <span class="opt">(заход в разных местах немного отличается)</span></label><select id="a-pl" data-place><option value="31.778,35.235" data-city="Иерусалим">Иерусалим</option><option value="32.08,34.78" data-city="Тель-Авив">Тель-Авив</option><option value="32.084,34.834" data-city="Бней-Брак">Бней-Брак</option><option value="32.79,34.99" data-city="Хайфа">Хайфа</option><option value="31.25,34.79" data-city="Беэр-Шева">Беэр-Шева</option><option value="31.8,34.65" data-city="Ашдод">Ашдод</option><option value="32.33,34.86" data-city="Нетания">Нетания</option><option value="31.9,35.01" data-city="Модиин">Модиин</option><option value="32.965,35.496" data-city="Цфат">Цфат</option><option value="32.79,35.53" data-city="Тверия">Тверия</option><option value="32.105,35.18" data-city="Ариэль">Ариэль</option><option value="31.53,35.1" data-city="Хеврон и Кирьят-Арба">Хеврон и Кирьят-Арба</option><option value="29.557,34.952" data-city="Эйлат">Эйлат</option><option value="gps">Моё местоположение (с телефона)</option></select></div>
+    <div class="field"><label for="a-kv">Дата погребения <span class="opt">(необязательно; без неё – как день кончины)</span></label><input id="a-kv" name="kvura" type="date"></div>
+    <button class="btn btn-gold btn-block" type="submit">Посчитать</button>
+  </form>
+  <form class="panel lead-form" data-pane="shkia" novalidate hidden>
+    <div class="field"><label for="s-date">Дата</label><input id="s-date" name="date" type="date" required></div>
+    <div class="field"><label for="s-pl">Где? <span class="opt">(заход в разных местах немного отличается)</span></label><select id="s-pl" data-place><option value="31.778,35.235" data-city="Иерусалим">Иерусалим</option><option value="32.08,34.78" data-city="Тель-Авив">Тель-Авив</option><option value="32.084,34.834" data-city="Бней-Брак">Бней-Брак</option><option value="32.79,34.99" data-city="Хайфа">Хайфа</option><option value="31.25,34.79" data-city="Беэр-Шева">Беэр-Шева</option><option value="31.8,34.65" data-city="Ашдод">Ашдод</option><option value="32.33,34.86" data-city="Нетания">Нетания</option><option value="31.9,35.01" data-city="Модиин">Модиин</option><option value="32.965,35.496" data-city="Цфат">Цфат</option><option value="32.79,35.53" data-city="Тверия">Тверия</option><option value="32.105,35.18" data-city="Ариэль">Ариэль</option><option value="31.53,35.1" data-city="Хеврон и Кирьят-Арба">Хеврон и Кирьят-Арба</option><option value="29.557,34.952" data-city="Эйлат">Эйлат</option><option value="gps">Моё местоположение (с телефона)</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Посчитать</button>
+  </form>
+  <div id="t-out" aria-live="polite" hidden></div>
+  <p class="disclaimer">Калькулятор помогает считать и планировать. По любому практическому вопросу алахи и в пограничных случаях (бейн а-шмашот – сумерки, адар в високосном году, праздник посреди траура) спрашивайте раввина.</p>
+  <p class="disclaimer">Не хватает расчёта? <a class="gold" href="/kelim/bakasha/ru/">Расскажите мне</a>, и я добавлю.</p>
+</div>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=new Date(),v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');var s=document.getElementById('s-date');if(s&&!s.value)s.value=v;});</script>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Все даты жизненного цикла в одном месте</h2>
+  <p>Когда брит-мила, когда пидьон а-бен, когда бар-мицва по еврейской дате, когда встают после шивы, когда заканчиваются шлошим и когда йорцайт в следующие годы. Вместо того чтобы считать дни по календарю, введите дату и получите все ответы – по еврейскому и григорианскому счёту.</p>
+  <h3>До захода или после</h3>
+  <p>В иудаизме день начинается с захода солнца. Младенец, родившийся после захода, или кончина после захода относятся к следующему еврейскому дню. Поэтому калькулятор спрашивает, было это до захода или после, и вычисляет время захода по вашему городу или по местоположению телефона.</p>
+  <h3>Брит-мила, пидьон а-бен и бар-мицва</h3>
+  <p>Калькулятор показывает дату брит-милы на восьмой день, пидьон а-бен, а также день бар-мицвы и бат-мицвы по еврейской дате. Есть и отметка для рождения путём кесарева сечения.</p>
+  <h3>Шива, шлошим и йорцайт</h3>
+  <p>Введите дату кончины и день погребения и получите окончание шивы, конец шлошим и йорцайт на следующие годы с сохранением в календарь. Калькулятор помогает планировать. По практическому вопросу алахи и в пограничных случаях, например в сумерки или в адар високосного года, спрашивайте раввина.</p>
+  <p>Хотите просто узнать, какая сегодня еврейская дата, или перевести дату из григорианской в еврейскую и обратно? Есть <a class="gold" href="/kodesh/taarich-ivri/ru/">еврейская дата и перевод дат</a>, а также помесячный календарь с праздниками и недельными главами: <a class="gold" href="/kodesh/luach-ivri/ru/">Еврейский и григорианский календарь</a>.</p>
+  <h3>Конвертер еврейских дат – не только для раввинов</h3>
+  <p>Калькулятор отвечает на вопросы, которые повторяются в течение жизни: когда будет день брит-милы, если ребёнок родился после захода, когда пидьон а-бен, когда бар-мицва или бат-мицва по еврейской дате и когда шлошим и йорцайт. Введите григорианскую дату и время – он переведёт её в еврейскую и отсчитает дни по принятым правилам, с григорианской датой для каждого события. В любом сложном случае – роды около захода, сумерки или особые обстоятельства – спрашивают раввина, и калькулятор пишет, когда стоит спросить. Для еврейской даты сегодня и обычного перевода: <a class="gold" href="/kodesh/taarich-ivri/ru/">еврейская дата сегодня</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как рассчитывают день брит-милы?</summary><p>Брит-милу делают на восьмой день от рождения, причём день рождения считается первым. Если ребёнок родился после захода, считают со следующего еврейского дня. Калькулятор делает это сам.</p></details>
+  <details><summary>Как узнать, когда бар-мицва по еврейской дате?</summary><p>Введите дату рождения и укажите, было это до захода или после. Калькулятор покажет еврейский день 13-летия для мальчика и 12-летия для девочки, а также григорианскую дату.</p></details>
+  <details><summary>Как посчитать, когда йорцайт?</summary><p>Введите дату кончины и укажите, было это до захода или после, и получите годовщину по еврейской дате на следующие годы.</p></details>
+  <details><summary>Можно сохранить даты в календарь?</summary><p>Да. Каждая дата сохраняется в календарь телефона одним нажатием.</p></details>
+  <details><summary>Это заменяет вопрос раввину?</summary><p>Нет. Калькулятор помогает считать и планировать, а по практическому вопросу спрашивают раввина.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.</p></details>
+</section>
+<!--/seo-txt-->
