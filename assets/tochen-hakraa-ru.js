@@ -120,7 +120,7 @@
   async function fromFiles(list) {
     var files = [].slice.call(list || []);
     if (!files.length) return;
-    if (running) { say('Сначала остановите идущее сейчас преобразование.', true); return; }
+    if (running) { say('Сначала остановите идущее преобразование.', true); return; }
     var imgs = files.filter(HKScan.isImage);
     if (imgs.length) { pickImages(HKScan.sortImages(imgs)); return; }
     var file = files[0], name = file.name || '', low = name.toLowerCase(), text = '';
@@ -129,9 +129,9 @@
     try {
       var buf = await file.arrayBuffer();
       if (HKScan.isPdf(file)) {
-        var pdf = await HKScan.openPdf(buf, function (i, n) { if (i === 1 || i % Math.max(1, Math.round(n / 10)) === 0) say('Открываю файл, страница' + i + ' из' + n); });
+        var pdf = await HKScan.openPdf(buf, function (i, n) { if (i === 1 || i % Math.max(1, Math.round(n / 10)) === 0) say('Открываю файл, страница ' + i + ' из ' + n); });
         if (pdf.scanned) {
-          fname.textContent = 'Файл:' + name;
+          fname.textContent = 'Файл: ' + name;
           await newScan('s' + hash(name + '|' + file.size), name.replace(/\.[a-z0-9]+$/i, ''), pdf.pages);
           track('scan_pdf');
           return;
@@ -144,12 +144,12 @@
       else { say('Можно загрузить файл PDF, Word (docx), TXT или фото страниц.', true); return; }
     } catch (e) { say('Не удалось прочитать файл. Попробуйте другой или вставьте текст в поле.', true); return; }
     text = text.trim();
-    if (text.length < 20) { say('В файле не найден текст. Можно сфотографировать страницы и загрузить как картинки.', true); return; }
+    if (text.length < 20) { say('В файле не найден текст. Можно сфотографировать страницы и загрузить их картинками.', true); return; }
     docName = name.replace(/\.[a-z0-9]+$/i, '');
     src.value = text.slice(0, MAX_CHARS);
-    fname.textContent = 'Файл:' + name;
+    fname.textContent = 'Файл: ' + name;
     counter();
-    say('Файл прочитан:' + words(text) + ' сл. Выберите голос и нажмите «Преобразовать в аудиофайл».');
+    say('Файл прочитан: ' + words(text) + ' слов. Выберите голос и нажмите «Преобразовать в аудиофайл».');
     track('file');
     go.focus();
   }
@@ -161,7 +161,7 @@
   function pickImages(imgs) {
     if (imgs.length === 1) { orderBox.hidden = true; startImages(imgs); return; }
     picked = imgs; drawOrder();
-    say('Выбрано' + imgs.length + ' фото. Проверьте порядок и нажмите «Озвучить».');
+    say('Вы выбрали картинок: ' + imgs.length + '. Проверьте порядок и нажмите «Читать».');
   }
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function drawOrder() {
@@ -171,9 +171,9 @@
     var ol = mk('ol', 'hk-thumbs');
     picked.forEach(function (f, i) {
       var li = mk('li'), im = mk('img'), u = URL.createObjectURL(f);
-      thumbs.push(u); im.src = u; im.alt = 'Страница' + (i + 1); li.appendChild(im);
-      li.appendChild(mk('span', '', 'Страница' + (i + 1)));
-      [['⬆', -1, 'Сдвинуть раньше страницу'], ['⬇', 1, 'Сдвинуть позже страницу'], ['✕', 0, 'Убрать страницу']].forEach(function (a) {
+      thumbs.push(u); im.src = u; im.alt = 'Страница ' + (i + 1); li.appendChild(im);
+      li.appendChild(mk('span', '', 'Страница ' + (i + 1)));
+      [['⬆', -1, 'Переместить раньше страницу '], ['⬇', 1, 'Переместить позже страницу '], ['✕', 0, 'Убрать страницу ']].forEach(function (a) {
         var b = mk('button', 'btn btn-line btn-sm', a[0]); b.type = 'button'; b.setAttribute('aria-label', a[2] + (i + 1));
         b.disabled = (a[1] < 0 && !i) || (a[1] > 0 && i === picked.length - 1);
         b.addEventListener('click', function () {
@@ -184,7 +184,7 @@
       });
       ol.appendChild(li);
     });
-    var ok = mk('button', 'btn btn-gold hk-go', 'Озвучить' + picked.length + ' фото'); ok.type = 'button';
+    var ok = mk('button', 'btn btn-gold hk-go', 'Озвучить ' + picked.length + ' картинки'); ok.type = 'button';
     ok.addEventListener('click', function () { wake(); var list = picked; picked = []; drawOrder(); startImages(list); });
     orderBox.appendChild(ol); orderBox.appendChild(ok);
   }
@@ -192,20 +192,20 @@
     if (!imgs.length) return;
     dropJob(); fname.textContent = '';
     var key = 'p' + hash(imgs.map(function (f) { return f.name + ':' + f.size + ':' + f.lastModified; }).join('|'));
-    newScan(key, 'Картинки' + new Date().toLocaleDateString('ru-RU'), imgs.map(HKScan.imagePage));
+    newScan(key, 'Картинки ' + new Date().toLocaleDateString('ru-RU'), imgs.map(HKScan.imagePage));
     track('scan_images');
   }
   // צילום נוסף מצטרף לאותה הקראה
   function addShot(f) {
     if (!f) return;
-    if (running) { say('Сначала остановите идущее сейчас преобразование.', true); return; }
+    if (running) { say('Сначала остановите идущее преобразование.', true); return; }
     if (job && job.camera && cur === job.doc) {
       job.pages.push(HKScan.imagePage(f)); cur.pages = job.pages.length;
       if (!device) job.from = cur.segs.length;
       runScan(job);
     } else {
       dropJob(); orderBox.hidden = true;
-      newScan('c' + Date.now().toString(36), 'Фото' + new Date().toLocaleDateString('ru-RU'), [HKScan.imagePage(f)]);
+      newScan('c' + Date.now().toString(36), 'Фото ' + new Date().toLocaleDateString('ru-RU'), [HKScan.imagePage(f)]);
       job.camera = true;
     }
     track('scan_camera');
@@ -224,7 +224,7 @@
         segs: [], chapters: [{ title: 'Весь текст', from: 0 }], have: [], sec: [], done: 0, pagesDone: 0, pos: { i: 0, t: 0 } };
       d.pages = pages.length; j.doc = d; docName = d.name;
       src.value = d.text; counter(); open(d, true); player.hidden = false;
-      if (d.segs.length) { j.from = -1; autoDevice(Math.min(idx, d.segs.length - 1), 'Продолжаем с того места, где вы остановились, голосом устройства.'); }
+      if (d.segs.length) { j.from = -1; autoDevice(Math.min(idx, d.segs.length - 1), 'Продолжаем с того места, где остановились, голосом устройства.'); }
       return runScan(j);
     });
   }
@@ -248,12 +248,12 @@
     var failed = false;
     while (!j.dead && !j.halt && d.pagesDone < j.pages.length) {
       var i = d.pagesDone, n = j.pages.length;
-      prog.hidden = false; prog.value = Math.round(100 * i / n); progT.textContent = 'Читаю страницу' + (i + 1) + ' из' + n;
-      if (!device) say('Читаю страницу' + (i + 1) + ' из' + n + '. Озвучка начнётся, как только будет готово.');
+      prog.hidden = false; prog.value = Math.round(100 * i / n); progT.textContent = 'Читаю страницу ' + (i + 1) + ' из ' + n;
+      if (!device) say('Читаю страницу ' + (i + 1) + ' из ' + n + '. Озвучка начнётся, как только будет готово.');
       var r;
       try { r = await HKScan.readPage(j.pages[i], j.state); }
       catch (e) {
-        if (e && e.message === 'load') { say('Нет подключения к интернету, поэтому нельзя начать читать страницы. Повторим, когда связь восстановится.', true); failed = true; break; }
+        if (e && e.message === 'load') { say('Нет подключения к интернету, поэтому нельзя начать читать страницы. Повторим, когда связь вернётся.', true); failed = true; break; }
         r = { text: '' };
       }
       if (j.dead) return;
@@ -261,7 +261,7 @@
       addText(d, r.text, d.pagesDone >= j.pages.length);
       if (cur === d) {
         src.value = d.text.slice(0, MAX_CHARS); counter(); textBox.textContent = d.body; showWhere();
-        if (j.from >= 0 && d.segs.length > j.from) { var from = j.from; j.from = -1; autoDevice(from, 'Страница готова, озвучиваем голосом устройства. Остальные страницы читаются в фоне.'); }
+        if (j.from >= 0 && d.segs.length > j.from) { var from = j.from; j.from = -1; autoDevice(from, 'Страница готова, читаем голосом устройства. Остальные страницы распознаются в фоне.'); }
         else if (waitSeg >= 0 && d.segs.length > waitSeg) { var w = waitSeg; waitSeg = -1; speakFrom(w); }
       }
       if (d.segs.length) await putDoc(d);
@@ -269,9 +269,9 @@
     j.running = false;
     if (j.dead) return;
     stop.hidden = true; go.disabled = false; stop.textContent = 'Остановить преобразование';
-    prog.value = Math.round(100 * d.pagesDone / j.pages.length); progT.textContent = d.pagesDone + ' из' + j.pages.length + ' стр. прочитано';
+    prog.value = Math.round(100 * d.pagesDone / j.pages.length); progT.textContent = d.pagesDone + ' из ' + j.pages.length + ' страниц прочитано';
     if (!failed) {
-      if (!d.segs.length) say('Не удалось прочитать страницу. Сфотографируйте снова: при хорошем свете и чтобы вся страница была в кадре.', true);
+      if (!d.segs.length) say('Не удалось прочитать страницу. Сфотографируйте снова: при хорошем свете, чтобы вся страница попала в кадр.', true);
       else if (j.halt) say('Чтение страниц остановлено. Прочитанное сохранено; загрузите тот же файл, чтобы продолжить.');
       else say('Все страницы прочитаны. Можно слушать, исправить текст в поле или нажать «Преобразовать в аудиофайл».');
     }
@@ -283,7 +283,7 @@
   function words(t) { return (t.trim().match(/\S+/g) || []).length.toLocaleString('ru-RU'); }
   function counter() {
     var t = src.value.trim();
-    count.textContent = t ? words(t) + ' сл., примерно' + dur(t.length / 11) + ' озвучки' : '';
+    count.textContent = t ? words(t) + ' слов, примерно ' + dur(t.length / 11) + ' озвучки' : '';
   }
   function dur(sec) {
     sec = Math.round(sec);
@@ -291,7 +291,7 @@
     var m = Math.round(sec / 60);
     if (m < 90) return m + ' мин.';
     var h = Math.floor(m / 60); m = m % 60;
-    return h + ' ч.' + (m ? '' + m + ' мин.' : '');
+    return h + ' ч.' + (m ? ' и' + m + ' мин.' : '');
   }
 
   // ---------- חלוקה לפרקים ולקטעים ----------
@@ -399,19 +399,19 @@
     if (!cur || cur.scan) return;
     var p = pct();
     prog.hidden = false; prog.value = p; prog.textContent = p + '%';
-    progT.textContent = p + '% · фрагмент' + cur.done + ' из' + cur.segs.length;
+    progT.textContent = p + '% · фрагмент ' + cur.done + ' из ' + cur.segs.length;
     var ten = Math.floor(p / 10);
-    if (running && ten !== lastTen && p < 100) { lastTen = ten; say('Преобразование идёт:' + p + '%.' + (cur.done ? ' Уже можно слушать.' : '')); }
+    if (running && ten !== lastTen && p < 100) { lastTen = ten; say('Преобразование идёт: ' + p + ' процентов.' + (cur.done ? ' Уже можно слушать.' : '')); }
   }
   var MSG = {
-    quota: 'Дневной лимит человекоподобного голоса на сегодня исчерпан. Преобразованное сохранено на устройстве, и завтра можно продолжить с того же места. Пока можно слушать текст голосом устройства.',
-    month: 'Бесплатный месячный лимит человекоподобного голоса закончился и обновится в начале месяца. Преобразованное сохранено. Можно слушать текст сейчас голосом устройства, без файла для скачивания.',
-    paused: 'Человекоподобный голос сейчас отключён. Нажмите «Озвучить голосом устройства» и слушайте сразу.',
-    no_key: 'Человекоподобный голос ещё не подключён. Пока можно слушать текст голосом устройства.',
-    busy: 'Голосовой сервер сейчас перегружен. Преобразованное сохранено. Попробуйте продолжить через несколько минут или послушайте голосом устройства.',
-    net: 'Нет подключения к интернету. Преобразованное сохранено, можно продолжить, когда связь восстановится.',
+    quota: 'Дневная квота «человеческого» голоса на сегодня закончилась. Уже преобразованное сохранено на устройстве, и завтра можно продолжить с того же места. Пока можно слушать текст голосом устройства.',
+    month: 'Бесплатная месячная квота «человеческого» голоса закончилась, она обновляется в начале месяца. Уже преобразованное сохранено. Сейчас можно слушать текст голосом устройства, без файла для скачивания.',
+    paused: '«Человеческий» голос сейчас отключён. Нажмите «Читать голосом устройства» и услышите сразу.',
+    no_key: '«Человеческий» голос ещё не подключён. Пока можно слушать текст голосом устройства.',
+    busy: 'Голосовой сервер сейчас перегружен. Преобразованное сохранено. Попробуйте продолжить через несколько минут или слушайте голосом устройства.',
+    net: 'Нет подключения к интернету. Преобразованное сохранено, и можно продолжить, когда связь вернётся.',
     origin: 'Этой странице не разрешено обращаться к голосовому серверу.',
-    too_long: 'Слишком длинный фрагмент. Попробуйте снова.', empty: 'Сервер не прислал звук. Попробуйте чуть позже.'
+    too_long: 'Слишком длинный фрагмент. Попробуйте снова.', empty: 'Голос с сервера не получен. Попробуйте чуть позже.'
   };
   async function convert() {
     if (running || !cur) return;
@@ -429,15 +429,15 @@
         await putDoc(doc);
         if (doc !== cur) break;
         showProg(); drawChapters();
-        if (doc.done === 1) { player.hidden = false; say('Первый фрагмент готов. Можно нажать «Играть» и слушать, пока идёт преобразование.'); track('first'); }
+        if (doc.done === 1) { player.hidden = false; say('Первый фрагмент готов. Можно нажать «Воспроизвести» и слушать, пока преобразование продолжается.'); track('first'); }
         if (wantNext === i) { wantNext = -1; load(i, 0, true); }
       }
       if (cur.done >= cur.segs.length) {
-        say('Преобразование завершено. Можно слушать, ускорять голос и скачать файлом MP3. Озвучка сохранена на устройстве.');
-        bDl.textContent = 'Скачать файлом MP3'; track('done');
-      } else if (halt) say('Преобразование остановлено.' + pct() + '% готово и сохранено. Можно продолжить в любой момент.');
+        say('Преобразование завершено. Можно слушать, ускорять голос и скачать файл MP3. Озвучка сохранена на устройстве.');
+        bDl.textContent = 'Скачать файл MP3'; track('done');
+      } else if (halt) say('Преобразование остановлено. ' + pct() + ' процентов готовы и сохранены. Можно продолжить в любой момент.');
     } catch (e) {
-      say(MSG[e.message] || 'Что-то пошло не так при преобразовании. Преобразованное сохранено; нажмите ещё раз, чтобы продолжить.', true);
+      say(MSG[e.message] || 'Что-то пошло не так при преобразовании. Преобразованное сохранено; нажмите ещё раз и продолжите.', true);
       bDevice.hidden = false;
       track('err_' + e.message);
       if (!cur.done) autoDevice(0);
@@ -455,14 +455,14 @@
     pause(); stopDevice();
     var m = mode(), body = text, name = docName || text.slice(0, 40).replace(/\s+/g, ' ');
     if (m === 'skira') {
-      if (text.length < 200) { say('Голосовой обзор подходит для документа хотя бы из нескольких абзацев. Для короткого текста выберите «Полная озвучка».', true); return; }
+      if (text.length < 200) { say('Аудиообзор подходит для документа хотя бы из нескольких абзацев. Для короткого текста выберите «Полное чтение».', true); return; }
       say('Готовлю краткий обзор документа…'); go.disabled = true;
       try {
         var r = await fetch(API + '/skira', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text.slice(0, 120000) }) });
         var j = await r.json();
         if (j.error || !j.t) throw new Error(j.error || 'empty');
-        body = j.t; name = 'Обзор:' + name;
-      } catch (e) { m = 'full'; body = text; say('Обзор сейчас недоступен, поэтому озвучиваем весь текст.'); }
+        body = j.t; name = 'Обзор: ' + name;
+      } catch (e) { m = 'full'; body = text; say('Обзор сейчас недоступен, поэтому читаем весь текст.'); }
       go.disabled = false;
     }
     var sp = split(body);
@@ -482,7 +482,7 @@
     title.textContent = d.name + ' · ' + (d.scan ? 'голосом устройства' : d.voice === 'f' ? 'женский голос' : 'мужской голос');
     bDl.hidden = !!d.scan;
     player.hidden = !d.done && !d.scan; textBox.textContent = d.body || '';
-    bDl.textContent = d.done >= d.segs.length ? 'Скачать файлом MP3' : 'Скачать готовое в MP3';
+    bDl.textContent = d.done >= d.segs.length ? 'Скачать файл MP3' : 'Скачать готовое в MP3';
     go.textContent = d.done && d.done < d.segs.length ? 'Продолжить преобразование' : 'Преобразовать в аудиофайл';
     showProg(); drawChapters();
     if (!fresh && d.done) load(idx, (d.pos && d.pos.t) || 0, false);
@@ -491,7 +491,7 @@
   function chOf(i) { return cur.chapters[cur.segs[i].ch] || cur.chapters[0]; }
   function showWhere() {
     if (!cur || !cur.segs[idx]) { where.textContent = ''; return; }
-    where.textContent = 'Фрагмент' + (idx + 1) + ' из' + cur.segs.length + (cur.chapters.length > 1 ? ' · ' + chOf(idx).title : '');
+    where.textContent = 'Фрагмент ' + (idx + 1) + ' из ' + cur.segs.length + (cur.chapters.length > 1 ? ' · ' + chOf(idx).title : '');
     [].forEach.call(chList.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', +b.dataset.ch === cur.segs[idx].ch ? 'true' : 'false'); });
   }
   async function load(i, t, play) {
@@ -514,14 +514,14 @@
     if (play) { try { await audio.play(); } catch (e) {} }
     return true;
   }
-  function setPlay(on) { bPlay.textContent = on ? '⏸ Пауза' : '▶ Играть'; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function setPlay(on) { bPlay.textContent = on ? '⏸ Пауза' : '▶ Воспроизвести'; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function pause() { try { audio.pause(); } catch (e) {} wantNext = -1; }
   function savePos() { if (!cur || device) return; cur.pos = { i: idx, t: audio.currentTime || 0 }; putDoc(cur); }
   audio.addEventListener('play', function () { setPlay(true); audio.playbackRate = +rate.value || 1; });
   audio.addEventListener('pause', function () { setPlay(false); savePos(); });
   audio.addEventListener('ended', function () {
     if (idx + 1 < cur.segs.length) load(idx + 1, 0, true);
-    else { setPlay(false); cur.pos = { i: 0, t: 0 }; putDoc(cur); say('Озвучка закончена.'); }
+    else { setPlay(false); cur.pos = { i: 0, t: 0 }; putDoc(cur); say('Озвучка окончена.'); }
   });
   var lastSave = 0;
   audio.addEventListener('timeupdate', function () { var n = Date.now(); if (n - lastSave > 5000) { lastSave = n; savePos(); } });
@@ -553,7 +553,7 @@
   rate.addEventListener('change', function () {
     audio.playbackRate = +rate.value || 1;
     try { localStorage.setItem('hk_hakraa_rate', rate.value); } catch (e) {}
-    say('Скорость ×' + rate.value + '.'); track('rate_' + rate.value);
+    say('Скорость × ' + rate.value + '.'); track('rate_' + rate.value);
   });
   try { var r0 = localStorage.getItem('hk_hakraa_rate'); if (r0 && rate.querySelector('option[value="' + r0 + '"]')) rate.value = r0; } catch (e) {}
 
@@ -583,12 +583,12 @@
     a.href = u; a.download = (cur.name || 'Озвучка').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 80) + '.mp3';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
-    say('Файл скачивается:' + a.download); track('download');
+    say('Файл скачивается: ' + a.download); track('download');
   });
 
   // ---------- קול של המכשיר (גיבוי) ----------
   var devToken = 0, waitSeg = -1;
-  function stopDevice() { if (!device) return; device = false; devToken++; waitSeg = -1; try { speechSynthesis.cancel(); } catch (e) {} setPlay(false); bDevice.textContent = 'Озвучить голосом устройства'; if (!job || !job.running) HKScan.awake(false); }
+  function stopDevice() { if (!device) return; device = false; devToken++; waitSeg = -1; try { speechSynthesis.cancel(); } catch (e) {} setPlay(false); bDevice.textContent = 'Читать голосом устройства'; if (!job || !job.running) HKScan.awake(false); }
   // דפדפנים בטלפון מתירים קול רק אחרי לחיצה
   function wake() { try { if (!speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {} }
   function speakFrom(i) {
@@ -596,9 +596,9 @@
     var mine = ++devToken;
     try { speechSynthesis.cancel(); } catch (e) {}
     if (i >= cur.segs.length) {
-      if (job && job.doc === cur && job.running) { waitSeg = i; say('Секунду, читаю следующую страницу.'); return; }
+      if (job && job.doc === cur && job.running) { waitSeg = i; say('Минутку, читаю следующую страницу.'); return; }
       stopDevice();
-      if (cur.scan) { cur.pos = { i: 0, t: 0 }; idx = 0; putDoc(cur); say('Озвучка закончена.'); }
+      if (cur.scan) { cur.pos = { i: 0, t: 0 }; idx = 0; putDoc(cur); say('Озвучка окончена.'); }
       return;
     }
     waitSeg = -1; idx = i; showWhere();
@@ -626,7 +626,7 @@
     pause(); try { speechSynthesis.cancel(); } catch (e) {}
     device = true; player.hidden = false; setPlay(true);
     bDevice.hidden = false; bDevice.textContent = 'Остановить голос устройства';
-    say(msg || 'Человекоподобный голос сейчас недоступен, поэтому озвучка идёт голосом устройства, бесплатно.');
+    say(msg || '«Человеческий» голос сейчас недоступен, поэтому читаем голосом устройства, бесплатно.');
     track('auto_device'); HKScan.awake(true);
     speakFrom(i || 0);
     return true;
@@ -655,18 +655,18 @@
     list.forEach(function (d) {
       var li = document.createElement('li'), b = document.createElement('button'), x = document.createElement('button'), p = Math.round(100 * d.done / d.segs.length);
       b.type = 'button'; b.className = 'hk-mine-open';
-      b.textContent = d.scan ? d.name + ' · прочитано' + d.pagesDone + ' из' + d.pages + ' стр.'
+      b.textContent = d.scan ? d.name + ' · прочитано ' + d.pagesDone + ' из ' + d.pages + ' страниц'
         : d.name + ' · ' + (d.voice === 'f' ? 'женский голос' : 'мужской голос') + ' · ' + (p >= 100 ? 'готово' : p + '% готово');
       b.addEventListener('click', function () {
-        if (running) { say('Сначала остановите идущее сейчас преобразование.', true); return; }
+        if (running) { say('Сначала остановите идущее преобразование.', true); return; }
         dropJob(); pause(); stopDevice(); src.value = d.text || ''; docName = d.name; counter();
         var rv = document.querySelector('input[name="hk-voice"][value="' + d.voice + '"]'); if (rv) rv.checked = true;
         var rm = document.querySelector('input[name="hk-mode"][value="' + d.mode + '"]'); if (rm) rm.checked = true;
         open(d, false);
-        say('Открыто:' + d.name + '. ' + (d.pos && (d.pos.i || d.pos.t) ? 'Продолжаем с того места, где вы остановились.' : ''));
+        say('Открыто: ' + d.name + '. ' + (d.pos && (d.pos.i || d.pos.t) ? 'Продолжаем с того места, где остановились.' : ''));
         bPlay.focus(); track('reopen');
       });
-      x.type = 'button'; x.className = 'hk-mine-del'; x.textContent = 'Удалить'; x.setAttribute('aria-label', 'Удалить озвучку' + d.name);
+      x.type = 'button'; x.className = 'hk-mine-del'; x.textContent = 'Удалить'; x.setAttribute('aria-label', 'Удалить озвучку ' + d.name);
       x.addEventListener('click', async function () {
         if (job && job.doc && job.doc.id === d.id) { dropJob(); stopDevice(); }
         if (cur && cur.id === d.id) { if (running) { say('Сначала остановите преобразование.', true); return; } pause(); cur = null; player.hidden = true; prog.hidden = true; progT.textContent = ''; }
@@ -688,18 +688,18 @@
   app.addEventListener('dragover', function (e) { e.preventDefault(); });
   app.addEventListener('drop', function (e) { e.preventDefault(); fromFiles(e.dataTransfer.files); });
   go.addEventListener('click', function () { try { if (!speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {} start(); });
-  stop.addEventListener('click', function () { if (job && job.running) { job.halt = true; say('Останавливаюсь после текущей страницы…'); return; } halt = true; say('Останавливаюсь после текущего фрагмента…'); });
+  stop.addEventListener('click', function () { if (job && job.running) { job.halt = true; say('Остановлюсь после текущей страницы…'); return; } halt = true; say('Остановлюсь после текущего фрагмента…'); });
   bText.addEventListener('click', function () {
     var on = textBox.hidden; textBox.hidden = !on; bText.setAttribute('aria-expanded', on ? 'true' : 'false');
-    bText.textContent = on ? 'Скрыть текст' : 'Показать озвучиваемый текст';
+    bText.textContent = on ? 'Скрыть текст' : 'Показать читаемый текст';
   });
   var emb = $('hk-embed-code');
   if (emb) {
-    emb.value = '<iframe src="https://hakelim.com/kelim/tochen/hakraa/ru/?embed=1" title="Озвучка текста на иврите голосом" style="width:100%;height:900px;border:0" allow="autoplay"></iframe>';
+    emb.value = '<iframe src="https://hakelim.com/kelim/tochen/hakraa/?embed=1" title="Озвучка текста на иврите человеческим голосом" style="width:100%;height:900px;border:0" allow="autoplay"></iframe>';
     $('hk-embed-copy').addEventListener('click', function () {
       emb.select();
       (navigator.clipboard ? navigator.clipboard.writeText(emb.value) : Promise.reject()).catch(function () { try { document.execCommand('copy'); } catch (e) {} });
-      say('Строка для встраивания скопирована.'); track('embed_copy');
+      say('Код для встраивания скопирован.'); track('embed_copy');
     });
   }
   window.addEventListener('beforeunload', function (e) { savePos(); if (running) { e.preventDefault(); e.returnValue = ''; } });

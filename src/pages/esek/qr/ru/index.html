@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "esek",
+ "nav": "qr",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "esek_qr_ru",
+ "title": "QR код генератор бесплатно: ссылка и Wi-Fi | Инструменты для малого бизнеса",
+ "description": "QR код генератор: создайте за пару секунд код для ссылки, сети Wi-Fi или WhatsApp и скачайте его для печати. Бесплатно и без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Генератор QR бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли создать QR для Wi-Fi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Напишите название сети и пароль, и тот, кто отсканирует, подключится без ввода. Пароль не сохраняется на сайте.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли создать QR, открывающий чат WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Напишите номер телефона и при желании добавьте сообщение, которое будет готово у того, кто сканирует.\"}}, {\"@type\": \"Question\", \"name\": \"Как напечатать код?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите размер «Для печати» и нажмите «Напечатать». Можно также сохранить как картинку или поделиться.\"}}, {\"@type\": \"Question\", \"name\": \"Это то же самое, что создать штрихкод?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"QR-код – это квадрат, который многие называют штрихкодом: его сканируют камерой телефона, и он открывает ссылку, звонок или сеть. Полосковый штрихкод, как на товарах в магазине, инструмент не создаёт.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли у QR-кода срок действия?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Здесь код постоянный: информация записана в самом коде, поэтому он не истекает и число сканирований не ограничено. Если ссылку, на которую он ведёт, удалить, код никуда не приведёт.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли поставить логотип в центр QR-кода?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите картинку в поле «Логотип в центре кода». Тогда код создаётся с высоким уровнем коррекции ошибок и сканируется даже с логотипом. Перед печатью стоит проверить сканирование.\"}}, {\"@type\": \"Question\", \"name\": \"Как сделать QR-код для PayBox или Bit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Скопируйте ссылку на оплату из приложения, выберите здесь «Ссылка» и вставьте. Код откроет страницу оплаты на телефоне того, кто отсканирует.\"}}, {\"@type\": \"Question\", \"name\": \"Перестанет ли код работать через какое-то время?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Это статический код: ссылка записана в самом коде, без сервера посередине, поэтому он работает всегда и без ограничения сканирований.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/esek-qr-ru.js\" defer></script>",
+ "og_title": "QR код генератор бесплатно: для ссылки и Wi-Fi",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "QR с дизайном",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>QR код генератор: код с дизайном для сканирования</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Благотворительный проект: бесплатно, без ограничений, без регистрации и без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">и ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Код для сканирования с заголовком и дизайном: для ссылки, телефона, WhatsApp или Wi-Fi вашего бизнеса. Картинка для отправки и лист для печати на стойку.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <input type="hidden" name="type" id="qr-type" value="link">
+    <div class="es-tabs" role="group" aria-label="Тип кода">
+      <button type="button" data-qt="link" aria-pressed="true">🔗 Ссылка</button>
+      <button type="button" data-qt="wa" aria-pressed="false">💬 WhatsApp</button>
+      <button type="button" data-qt="tel" aria-pressed="false">📞 Телефон</button>
+      <button type="button" data-qt="wifi" aria-pressed="false">📶 Wi-Fi</button>
+      <button type="button" data-qt="text" aria-pressed="false">📝 Текст</button>
+    </div>
+    <div data-qf="link" class="field"><label for="qr-url">Ссылка</label><input id="qr-url" name="url" type="url" inputmode="url" maxlength="1200" placeholder="https://..." dir="ltr" style="text-align:right"><p class="es-hint">Страница Facebook, Instagram, Google Business, отзывы или <a class="gold" href="/esek/tafrit/en/">меню, которое вы создали (на английском)</a>.</p></div>
+    <div data-qf="wa tel" class="field" hidden><label for="qr-phone">Номер телефона</label><input id="qr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wa" class="field" hidden><label for="qr-msg">Готовое сообщение <span class="opt">(необязательно)</span></label><input id="qr-msg" name="msg" type="text" maxlength="120" placeholder="Здравствуйте, хочу сделать заказ"></div>
+    <div data-qf="wifi" class="field" hidden><label for="qr-ssid">Название сети</label><input id="qr-ssid" name="ssid" type="text" maxlength="40" placeholder="Pizza-Moshe" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wifi" class="es-row" hidden>
+      <div class="field"><label for="qr-pass">Пароль</label><input id="qr-pass" name="pass" type="text" maxlength="63" autocomplete="off" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="qr-sec">Защита</label><select id="qr-sec" name="sec"><option value="WPA">WPA / WPA2 (большинство сетей)</option><option value="WEP">WEP (старая)</option><option value="nopass">Без пароля</option></select></div>
+    </div>
+    <div data-qf="wifi" hidden><label class="check"><input type="checkbox" id="qr-showpass"> <span>Написать пароль ещё и буквами под кодом</span></label></div>
+    <div data-qf="text" class="field" hidden><label for="qr-text">Текст</label><textarea id="qr-text" name="text" maxlength="600" placeholder="Любой текст, который увидит тот, кто отсканирует"></textarea></div>
+    <div class="field"><label for="qr-logo">Логотип в центре кода <span class="opt">(необязательно – фото или логотип бизнеса)</span></label><input id="qr-logo" type="file" accept="image/*"><button class="btn btn-line btn-sm" type="button" id="qr-logo-rm" hidden style="margin-top:.4rem">Убрать логотип</button></div>
+    <div class="field"><label for="qr-title">Заголовок над кодом</label><input id="qr-title" name="title" type="text" maxlength="40" placeholder="Наше меню"></div>
+    <div class="field"><label for="qr-sub">Строка под кодом <span class="opt">(необязательно)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Отсканируйте камерой телефона"></div>
+    <div class="es-row">
+      <div class="field"><label for="qr-theme">Дизайн</label><select id="qr-theme" name="theme"><option value="white">Чистый белый</option><option value="black">Чёрный с золотом</option><option value="tomato">Красный</option><option value="fresh">Зелёный</option><option value="coffee">Кофейный коричневый</option><option value="sunny">Жёлтый</option><option value="sky">Голубой</option></select></div>
+      <div class="field"><label for="qr-size">Размер</label><select id="qr-size" name="size"><option value="a5">Для печати (стоячий лист)</option><option value="square">Квадрат (для отправки)</option><option value="story">Вертикальный (для статуса)</option></select></div>
+    </div>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="qr-canvas" class="es-canvas" width="1240" height="1754" role="img" aria-label="Предпросмотр QR-кода"></canvas>
+  <p class="es-hint" id="qr-err" hidden style="color:var(--accent)"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">🖨️ Распечатать</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Сохранить картинку</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>Картинка сохранена в телефоне, в галерее.</p>
+  <p class="disclaimer">Прежде чем печатать большой тираж: один раз отсканируйте код с экрана другим телефоном и проверьте, что всё открывается правильно. Код создаётся в вашем телефоне, и у нас ничего не сохраняется (пароль от Wi-Fi тоже).</p>
+  <p class="disclaimer">Часть<a class="gold" href="/esek/ru/">Инструменты для малого бизнеса</a>. Нужен ещё один тип кода? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+</div>
+
+<p class="sub" style="text-align:center">Получили QR-код и хотите узнать, что в нём? <a href="/kelim/machshev/sorek-qr/en/">Сканирование штрихкодов и QR-кодов (на английском)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как создать QR-код бесплатно</h2>
+  <p>QR-код – это квадрат, который сканируют камерой телефона, и он открывает ссылку, звонок или сеть Wi-Fi. Генератор подойдёт владельцам малого бизнеса, которым нужна табличка на стойку, организаторам мероприятий, габаям и учителям, а также всем, кто хочет, чтобы люди попадали куда нужно без набора вручную.</p>
+  <h3>Пять типов кода</h3>
+  <p>Ссылка: на страницу Facebook, Instagram, отзывы в Google или меню. WhatsApp: тот, кто сканирует, сразу попадает в чат с вами, и можно заготовить для него сообщение. Телефон: сканирование набирает ваш номер. Wi-Fi: клиенты подключаются к сети без ввода пароля. Текст: любой текст на ваш выбор.</p>
+  <h3>Как оформить и напечатать</h3>
+  <p>Напишите заголовок над кодом и, если хотите, строку под ним. Выберите дизайн: чистый белый, чёрный с золотом, красный, зелёный, кофейный, жёлтый или голубой. Выберите размер: лист для печати, чтобы поставить на стойку, квадрат для отправки или вертикальный для статуса. Затем напечатайте, отправьте или сохраните картинку.</p>
+  <h3>Совет перед печатью</h3>
+  <p>Прежде чем печатать много копий, один раз отсканируйте код с экрана другим телефоном и проверьте, что он открывается правильно. Код создаётся в вашем телефоне, и на сайте ничего не сохраняется, даже пароль от Wi-Fi. У вас ресторан или ларёк? Инструмент «Цифровое меню» (на иврите) создаёт меню по ссылке с кодом на стол. Всё бесплатно и без регистрации.</p>
+  <h2>Генератор QR: постоянный код без срока действия</h2>
+  <p>Созданный здесь код – постоянный: ссылка, номер или текст записаны в самом коде, без сервера посередине. Поэтому у него нет срока действия и ограничения на число сканирований, и он будет работать, пока существует сама ссылка. С другой стороны, после печати изменить ссылку нельзя, и подсчёта сканирований нет. Нужна другая ссылка? Создайте новый код бесплатно.</p>
+  <h2>QR-код для бизнеса: где его разместить</h2>
+  <p>Владельцы бизнеса размещают код на стойке, в витрине, на визитке или флаере. На мероприятии ставят код, ведущий на локацию или в фотоальбом, а в синагоге – код с расписанием. Стоит написать над кодом, что получит тот, кто отсканирует, например «Отсканируйте для меню»: люди сканируют, когда понимают зачем.</p>
+<h2>QR-код с логотипом в центре</h2>
+  <p>В центр кода можно добавить логотип бизнеса или любую картинку: выберите файл в поле «Логотип в центре кода», и он появится внутри маленького белого квадрата. С логотипом код создаётся с самым высоким уровнем коррекции ошибок (H), который позволяет телефону прочитать код, даже если закрыто около 30% его площади. Логотип здесь закрывает лишь около 7%, так что запас прочности большой. Всё же после добавления логотипа один раз отсканируйте код телефоном, прежде чем печатать сотни копий.</p>
+  <h3>QR-код для PayBox и Bit</h3>
+  <p>Хотите, чтобы клиенты платили по сканированию? В PayBox и Bit можно создать ссылку на оплату или на группу. Скопируйте ссылку из приложения, выберите здесь «Ссылка» и вставьте. Созданный код сразу открывает страницу оплаты на телефоне клиента. Над кодом можно написать «Оплата через PayBox» и приклеить его у кассы.</p>
+  <h3>QR-код, который не истекает</h3>
+  <p>Многие сайты предлагают бесплатно «динамический» код, а через несколько недель он перестаёт работать, пока не оплатишь подписку. Здесь код «статический»: сама ссылка записана в коде, без сервера посередине, поэтому он работает всегда и без ограничения сканирований. Единственный минус: если ссылка меняется, нужно создать новый код.</p>
+  <p>Когда клиенты попадут на сайт, стоит запустить <a class="gold" href="/esek/seo/en/">SEO-проверку сайта (на английском)</a> бесплатно.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Генератор QR бесплатный?</summary><p>Да. Бесплатно и без регистрации.</p></details>
+  <details><summary>Можно ли создать QR для Wi-Fi?</summary><p>Да. Напишите название сети и пароль, и тот, кто отсканирует, подключится без ввода. Пароль не сохраняется на сайте.</p></details>
+  <details><summary>Можно ли создать QR, открывающий чат WhatsApp?</summary><p>Да. Напишите номер телефона и при желании добавьте сообщение, которое будет готово у того, кто сканирует.</p></details>
+  <details><summary>Как напечатать код?</summary><p>Выберите размер «Для печати» и нажмите «Напечатать». Можно также сохранить как картинку или поделиться.</p></details>
+  <details><summary>Это то же самое, что создать штрихкод?</summary><p>QR-код – это квадрат, который многие называют штрихкодом: его сканируют камерой телефона, и он открывает ссылку, звонок или сеть. Полосковый штрихкод, как на товарах в магазине, инструмент не создаёт.</p></details>
+  <details><summary>Есть ли у QR-кода срок действия?</summary><p>Нет. Здесь код постоянный: информация записана в самом коде, поэтому он не истекает и число сканирований не ограничено. Если ссылку, на которую он ведёт, удалить, код никуда не приведёт.</p></details>
+  <details><summary>Можно ли поставить логотип в центр QR-кода?</summary><p>Да. Выберите картинку в поле «Логотип в центре кода». Тогда код создаётся с высоким уровнем коррекции ошибок и сканируется даже с логотипом. Перед печатью стоит проверить сканирование.</p></details>
+  <details><summary>Как сделать QR-код для PayBox или Bit?</summary><p>Скопируйте ссылку на оплату из приложения, выберите здесь «Ссылка» и вставьте. Код откроет страницу оплаты на телефоне того, кто отсканирует.</p></details>
+  <details><summary>Перестанет ли код работать через какое-то время?</summary><p>Нет. Это статический код: ссылка записана в самом коде, без сервера посередине, поэтому он работает всегда и без ограничения сканирований.</p></details>
+</section>
+<!--/seo-txt-->
