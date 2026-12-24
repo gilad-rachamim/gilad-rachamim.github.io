@@ -66,7 +66,7 @@ def tofes():
             ('לא הייתה לי הכנסה מתחילת השנה', 'בסעיף ה "אין לי הכנסות אחרות", ובסעיף ט משבצת 1', 'אישורים תומכים'),
             ('יש לי עבודה או הכנסה נוספת', 'בסעיף ה כל המשבצות המתאימות, ולבקש תיאום מס', 'תלוש או אישור מהמקור הנוסף')]
     widget = ('<p class="g73-l">מה נכון לגביכם?</p>'
-              + boxes(box('data-sec="%s" data-file="%s"' % (s, f), t, i == 0) for i, (t, s, f) in enumerate(rows))
+              + boxes(box('data-sec="%s" data-file="%s"' % (g.esc(s), g.esc(f)), t, i == 0) for i, (t, s, f) in enumerate(rows))
               + '<h2 class="g73-h">מה לסמן ומה לצרף</h2>' + OUT + ST
               + '<div class="g73-btns">' + g.btn('data-g75-copy', 'העתיקו את הרשימה', True) + g.btn('data-g73-print', 'הדפסה') + '</div>')
     page(T101, 'tofes', 'kesef', 'טופס 101: מה לסמן ומה לצרף, לפי המצב שלכם',
