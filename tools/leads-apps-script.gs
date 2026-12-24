@@ -281,8 +281,7 @@ function toText(html) {
 
 // ---------- E0: מייל המדריך להורה (לכולם – מענה לבקשה) ----------
 function sendGuideEmail(name, email, token, consent) {
-  var first = firstName(name);
-  var inner = 'שלום ' + first + ', מזל טוב מראש!<br><br>אני גילעד רחמים. הנה המדריך המושלם להכנה לקראת הולדת הבן – 17 עמודים שעושים סדר:<br>' + link(CFG.PDF_URL, 'להורדת המדריך (PDF)') + '<br><br>' +
+  var inner = gHello(name) + ', מזל טוב מראש!<br><br>אני גילעד רחמים. הנה המדריך המושלם להכנה לקראת הולדת הבן – 17 עמודים שעושים סדר:<br>' + link(CFG.PDF_URL, 'להורדת המדריך (PDF)') + '<br><br>' +
     'מה יש בפנים: רשימת קניות לפי סדר זמנים, מתי תהיה הברית ומה חשוב בבדיקת הצהבת, תכנון האירוע והכיבודים, מה להביא לברית, איך מכינים את התינוק, הטיפול אחרי, פדיון הבן – ואיך בוחרים מוהל.<br><br>' +
     'כדאי לשמור את הקובץ בטלפון. יש בו גם כפתור "שליחת פרטי הלידה למוהל" – כשהבן ייוולד, זה חוסך לכם לזכור מה לכתוב.<br><br>' +
     'ויש עוד שלושה כלים חינם באתר: ' + link('/mohel/moed/', 'מחשבון מועד הברית', 'E0') + ' (מתי בדיוק הברית, בלועזי ובעברי), ' + link('/mohel/checklist/', 'רשימת ההכנה', 'E0') + ' שנשמרת בטלפון, ו' + link('/mohel/hazmana/', 'הזמנה מעוצבת לברית', 'E0') + ' – ממלאים מתי ואיפה, ושולחים לכל המשפחה בווטסאפ, עם כפתור ניווט ואישורי הגעה.<br><br>' +
@@ -300,8 +299,7 @@ function sendGuideEmail(name, email, token, consent) {
 }
 // מי שנרשם במחולל ההזמנות לברית: הבן כבר נולד, אז במקום מייל ההריון – מה שעוזר עד הברית ואחריה
 function sendHazmanaEmail(name, email) {
-  var first = firstName(name);
-  var inner = 'שלום ' + first + ', מזל טוב!<br><br>שמח שההזמנה לברית מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/', 'חזרה להודעה', 'H0') + '.<br><br>' +
+  var inner = gHello(name) + ', מזל טוב!<br><br>שמח שההזמנה לברית מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/', 'חזרה להודעה', 'H0') + '.<br><br>' +
     '<b>אישורי הגעה, במתנה.</b> שלחו לאורחים את הקישור הקצר שיצאה ממנו ההודעה, והם מסמנים "מגיעים? כמה?". בלוח המעקב (הכפתור "ללוח המעקב שלי" במחולל) תראו מי אישר, כמה מגיעים ומי עוד לא ענה, ותשלחו תזכורת בלחיצה.<br><br>' +
     'כמה דברים שיעזרו לכם בימים עד הברית:<br>' +
     '• <b>רשימת ההכנה</b> – מה לקנות ומה להביא לברית, נשמרת בטלפון: ' + link('/mohel/checklist/', 'רשימת ההכנה', 'H0') + '<br>' +
@@ -316,8 +314,7 @@ function sendHazmanaEmail(name, email) {
 }
 // מי שנרשם במחולל לזבד הבת: נולדה בת, אין ברית ואין מדריך – ברכה קצרה, חזרה להודעה, ואיפה מוצאים אותי
 function sendZevedEmail(name, email) {
-  var first = firstName(name);
-  var inner = 'שלום ' + first + ', מזל טוב על הבת!<br><br>שמח שההודעה לזבד הבת מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/?k=zeved', 'חזרה להודעה', 'Z0') + '.<br><br>' +
+  var inner = gHello(name) + ', מזל טוב על הבת!<br><br>שמח שההודעה לזבד הבת מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/?k=zeved', 'חזרה להודעה', 'Z0') + '.<br><br>' +
     '<b>אישורי הגעה, במתנה.</b> שלחו לאורחים את הקישור הקצר שיצא עם ההודעה, והם מסמנים "מגיעים? כמה?". בלוח המעקב (הכפתור "ללוח המעקב שלי" במחולל) תראו מי אישר, כמה מגיעים ומי עוד לא ענה, ותשלחו תזכורת בלחיצה.<br><br>' +
     'אני גילעד רחמים, מוהל בירושלים. אם מישהי מהמשפחה או מהחברות בהריון, או כשבעזרת ה׳ ייוולד בן, המדריך להורים לקראת הולדת הבן חינם באתר: ' + link('/mohel/madrich/', 'המדריך להורים', 'Z0') + '.<br><br>' +
     'שאלה? פשוט ענו למייל הזה, או ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד רחמים, הכנתי באתר הודעה לזבד הבת. '), 'ווטסאפ') + '.<br><br>' +
@@ -327,8 +324,7 @@ function sendZevedEmail(name, email) {
 }
 // מי שנרשם במחולל לפדיון הבן: הברית כבר מאחוריהם – ברכה, חזרה להודעה, הפרק על פדיון הבן
 function sendPidyonEmail(name, email) {
-  var first = firstName(name);
-  var inner = 'שלום ' + first + ', מזל טוב!<br><br>שמח שההודעה לפדיון הבן מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/?k=pidyon', 'חזרה להודעה', 'P0') + '.<br><br>' +
+  var inner = gHello(name) + ', מזל טוב!<br><br>שמח שההודעה לפדיון הבן מוכנה. היא שמורה בטלפון שלכם, ואם תרצו לשנות משהו: ' + link('/mohel/hazmana/?k=pidyon', 'חזרה להודעה', 'P0') + '.<br><br>' +
     '<b>אישורי הגעה, במתנה.</b> שלחו לאורחים את הקישור הקצר שיצא עם ההודעה, והם מסמנים "מגיעים? כמה?". בלוח המעקב (הכפתור "ללוח המעקב שלי" במחולל) תראו מי אישר, כמה מגיעים ומי עוד לא ענה, ותשלחו תזכורת בלחיצה.<br><br>' +
     'ולפני הפדיון, בקצרה: מי חייב, מה קורה כשהיום ה-31 חל בשבת, ומה צריך להביא (כהן, חמישה מטבעות כסף, מניין וסעודה): ' + link('/mohel/hachana/pidyon/', 'פדיון הבן – מה צריך לדעת', 'P0') + '.<br>' +
     'המדריך המלא להורים, עם הפרק על הפדיון: ' + link(CFG.PDF_URL, 'להורדה (PDF)') + '.<br><br>' +
@@ -565,9 +561,8 @@ function dailyNurtureRun_(dryRun) {
     // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים (פחות 3 שעות, כדי שמייל של בוקר יישאר בבוקר), ול-E1 לפחות 20 שעות
     if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5 - 3 * 3600e3)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
-    var first = firstName(r[C['שם']]);
     var bridge = bridgeFor_(ds.step[0], byEmail[em]);          // גשר: רק במייל E1, פעם אחת לכתובת, כשהמתג דלוק
-    var inner = mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first) + (bridge ? (ds.step[0] === 'E1' ? BRIDGE_LINE : BRIDGE_LINE_NEXT) : '');
+    var inner = fillName_(mailBody(ds.step[0], ds.step[2]), r[C['שם']]) + (bridge ? (ds.step[0] === 'E1' ? BRIDGE_LINE : BRIDGE_LINE_NEXT) : '');
     var html = wrapHtml(inner, unsubLink(r[C['טוקן']]));
     if (dryRun) { sent.push((i + 1) + ':' + ds.step[0] + (bridge ? ':bridge' : '')); continue; }
     if (!takeSeries_()) break;
@@ -589,22 +584,22 @@ function dailyNurtureRun_(dryRun) {
 // ---------- רשימת ווטסאפ יומית לגילעד (09:00) ----------
 // WA-1 ליד חדש · WA-2 עשרה ימים לפני (דיברנו/נקבע) · WA-3 שלושה ימים אחרי העוגן (דיברנו/נקבע) · WA-4 אחרי הברית (נערכה)
 function waMessage(code, r) {
-  var first = String(r[C['שם']]).split(' ')[0], due = String(r[C['מועד לידה']] || '');
+  var first = firstPlain_(r[C['שם']]), hi = first ? 'שלום ' + first : 'שלום', due = String(r[C['מועד לידה']] || '');
   if (code === 'WA-1') {
     var src = String(r[C['מקור']] || '');
     var ask = /זבד הבת/.test(src) ? 'מזל טוב! מתי זבד הבת?' : /פדיון הבן/.test(src) ? 'מזל טוב! מתי פדיון הבן?' :
       due === 'born' ? 'מזל טוב! 🎉 מתי מועד הברית?' : 'מזל טוב מראש! יש כבר מועד משוער לברית?';
     return 'שלום' + waFirst_(r[C['שם']]) + 'כאן גילעד רחמים, מוהל מוסמך 🙂 ' + ask + ' אני כאן לכל שאלה, ולכל מה שצריך.';
   }
-  if (code === 'WA-2') return 'שלום ' + first + ', מתקרבים 🙂 רק מזכיר: כשהבן ייוולד, כתבו לי "נולד!" עם תאריך ושעת הלידה (לפני/אחרי השקיעה), ואחר כך צילום של מכתב השחרור. מכאן אני איתכם. שתהיה לידה קלה!';
-  if (code === 'WA-3') return 'שלום ' + first + ', מה שלומכם? אם הבן נולד – מזל טוב ענק! 🎉 שלחו לי תאריך, שעה וצילום מכתב השחרור ואגיד לכם מתי הברית. ואם עוד לא – שיהיה בשעה טובה, ואני כאן.';
-  if (code === 'WA-4') return 'שלום ' + first + ', איך הנסיך? אם הכול רגוע – נהדר, ככה זה אמור להיות. אם משהו מטריד – צלמו ושלחו, אני בודק.' +
+  if (code === 'WA-2') return hi + ', מתקרבים 🙂 רק מזכיר: כשהבן ייוולד, כתבו לי "נולד!" עם תאריך ושעת הלידה (לפני/אחרי השקיעה), ואחר כך צילום של מכתב השחרור. מכאן אני איתכם. שתהיה לידה קלה!';
+  if (code === 'WA-3') return hi + ', מה שלומכם? אם הבן נולד – מזל טוב ענק! 🎉 שלחו לי תאריך, שעה וצילום מכתב השחרור ואגיד לכם מתי הברית. ואם עוד לא – שיהיה בשעה טובה, ואני כאן.';
+  if (code === 'WA-4') return hi + ', איך הנסיך? אם הכול רגוע – נהדר, ככה זה אמור להיות. אם משהו מטריד – צלמו ושלחו, אני בודק.' +
     (REVIEW_URL() ? ' ואם בא לכם לכתוב משפט ב-Google, זה עוזר להורים אחרים למצוא מוהל שמלווה: ' + REVIEW_URL() + '.' : '') + ' תודה שזכיתי 🙏';
 }
 // " דנה, " לפי השם הפרטי; בלי שם (דפי מתנה) – פסיק בלבד: "שלום, כאן..."
 function waFirst_(name) {
-  var n = String(name || '').trim();
-  return !n || n === 'ללא שם' ? ', ' : ' ' + n.split(/\s+/)[0] + ', ';
+  var f = firstPlain_(name);
+  return f ? ' ' + f + ', ' : ', ';
 }
 // פנייה ראשונה לליד ממתנה (30.11.2026): בלי קישור, רק שואלים אם המייל הגיע
 var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
@@ -623,7 +618,7 @@ function waGiftFirst_(name, slug, email) {
 var GIFT_WA_LINK = { 'sipur': ['את חוברת הסיפורים לילדים', '/assets/sipur/shemot-5787.pdf'], 'claude': ['את המדריך הקצר ל-Claude', '/go/d/claude/?v=2'], 'kelim': ['את 10 הכלים הכי שימושיים', '/matana/kelim/asara/'] };
 function waGiftReady_(name, slug, when) {
   var first = String(name || '').trim();
-  first = !first || first === 'ללא שם' ? '' : heName_(first.split(/\s+/)[0]);
+  first = heName_(firstPlain_(first));
   if (/[A-Za-z]/.test(first)) first = '';
   var motzash = Utilities.formatDate(when || new Date(), CFG.TZ, 'u') === '6';
   var g = GIFT_WA_LINK[slug];
@@ -845,8 +840,7 @@ function ytLink_(path, label) {
   return '<a href="' + url + '" style="color:#1a5fb4;font-weight:bold">' + label + '</a>';
 }
 function sendYoutubeEmail(name, email) {
-  var first = firstName(name);
-  var inner = 'שלום ' + first + ',<br><br>הנה ההוראות לשמוע שירים ביוטיוב בלי פרסומות, גם ברקע ועם מסך כבוי, בדפדפן Brave (חינמי וחוקי):<br><br>' +
+  var inner = gHello(name) + ',<br><br>הנה ההוראות לשמוע שירים ביוטיוב בלי פרסומות, גם ברקע ועם מסך כבוי, בדפדפן Brave (חינמי וחוקי):<br><br>' +
     '<b>באנדרואיד (נבדק אצלנו):</b><br>1. מורידים את Brave מגוגל פליי.<br>2. הגדרות ← מדיה ← מוודאים ש"ניגון ברקע" דלוק.<br>3. פותחים את ' + ytLink_('https://www.youtube.com/', 'יוטיוב') + ' ב-Brave, מנגנים שיר, ויוצאים למסך הבית או נועלים את המסך.<br>4. לחלון קטן צף: לוחצים על כפתור החלון הקטן שבסרגל הכתובת של Brave.<br>5. רוצים סמל כמו אפליקציה? שלוש הנקודות ← התקנה ויצירת קיצור דרך ← יצירת קיצור דרך.<br><br>' +
     '<b>באייפון:</b> מורידים את Brave מהאפ סטור ופותחים בו את youtube.com. את האייפון עוד לא בדקנו בעצמנו, אז ייתכן שחלק מהשלבים שונים.<br><br>' +
     '<b>במחשב:</b> מורידים את Brave מ-brave.com, והחוסם כבר מובנה.<br><br>' +
@@ -1088,7 +1082,7 @@ function waBlock_(slug, step, name) {
   if (mode === '0') return '';
   var ti = DAILY.teaser_days.indexOf(step), gifts = DAILY.wa_gifts[slug] || [];
   if (ti < 0 && mode === 'some') return '';
-  var first = name && name !== 'ללא שם' ? String(name).split(' ')[0] : '', me = first ? 'כאן ' + first + '. ' : '', g, line, text;
+  var first = firstPlain_(name), me = first ? 'כאן ' + first + '. ' : '', g, line, text;
   if (ti > -1 && gifts.length) {
     g = gifts[ti % gifts.length];
     line = '🎁 <b>מתנה אישית בשבילכם:</b> ' + g + '. כתבו לי בווטסאפ, ואכין לכם אותה.';
@@ -1144,7 +1138,7 @@ var KURS_ONCE_ON = true;
 var KURS_ONCE_UNTIL = '2026-12-14';
 function kursOnceMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_once';
-  var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
+  var first = firstPlain_(name), BR = '<br><br>';
   // דמי חנוכה (אושר 7.12): רק עד מוצ"ש 12.12, אחר כך נעלם לבד
   var chanuka = Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd') <= '2026-12-12';
   return [chanuka ? '🕎 חנוכה: קורס Claude ב-147 ₪, והשני במתנה' : 'לבנות כלי משלכם עם Claude, בלי קוד',
@@ -1190,9 +1184,7 @@ var KURS_LAST_DAY = '2026-12-12';
 var KURS_LAST_CAP = 470;
 function kursLastMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_last';
-  var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
-  // שם ריק/ממלא מקום בגיליון ("ללא שם"), מייל או מספר – פונים בלי שם
-  if (!/^[א-תA-Za-z][א-תA-Za-z'"׳״-]+$/.test(first) || /^(ללא|חסר|לא|אנונימי|מתעניין|ליד|test|בדיקה)$/i.test(first)) first = '';
+  var first = firstPlain_(name), BR = '<br><br>';
   // דמי החנוכה: רק עד 12.12
   var chanuka = Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd') <= KURS_LAST_DAY;
   return [chanuka ? '🕎 הערב האחרון של דמי חנוכה: קורס שני במתנה לחבר' : 'קורס Claude: מחיר מייסדים, 147 ₪',
@@ -1553,7 +1545,7 @@ function giftSeries_(dryRun) {
     if (!m) { log('dailyMail חסר: ' + c.slug + ' ' + step); continue; }
     if (dryRun) { sent.push((c.i + 1) + ':' + c.slug + ':' + step); continue; }
     if (!takeSeries_()) break;
-    var html = wrapGift(m[1].replace(/שלום \{שם\}/g, gHello(c.r[C['שם']])), unsubLink(c.r[C['טוקן']]), c.slug, m[2]);
+    var html = wrapGift(fillName_(m[1], c.r[C['שם']]), unsubLink(c.r[C['טוקן']]), c.slug, m[2]);
     try {
       giftSend(c.r[C['מייל']], m[0], html, c.slug, ask ? SENDER_FROM : '');
       sent.push((c.i + 1) + ':' + c.slug + ':' + step);
@@ -1646,7 +1638,7 @@ function buyerNurture(dryRun) {
     var nxt = steps[idx + 1]; if (!nxt) continue;
     if (!dryRun && !takeSeries_()) break;
     seen[em] = 1;
-    var m = buyerMail(slug, nxt[0]), html = wrapGift(m[1].replace(/שלום \{שם\}/g, gHello(r[C['שם']])), unsubLink(r[C['טוקן']]), slug);
+    var m = buyerMail(slug, nxt[0]), html = wrapGift(fillName_(m[1], r[C['שם']]), unsubLink(r[C['טוקן']]), slug);
     if (dryRun) { sent.push((i + 1) + ':' + slug + ':' + nxt[0]); continue; }
     try {
       giftSend(r[C['מייל']], m[0], html, slug);
@@ -2181,9 +2173,22 @@ function clean(v) { return v ? noHidden_(v).trim().slice(0, 200) : ''; }
 function sheetSafe(v) { return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v; }
 // שם שנכנס ל-HTML של מייל: בלי תגיות וקישורים שמישהו הקליד בטופס
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function firstName(name) { return esc(String(name).split(' ')[0]); }
+// השם הפרטי לפנייה, או '' כשבשדה השם יש רק מספר, מייל או ממלא מקום – אז פונים בלי שם (24.12.2026)
+function firstPlain_(name) {
+  var parts = String(name || '').split(/[\s,;|\/]+/);
+  for (var i = 0; i < parts.length; i++) {
+    if (/[0-9@]/.test(parts[i])) continue;
+    var t = parts[i].replace(/^[^A-Za-zא-ת]+|[^A-Za-zא-ת'׳]+$/g, '');
+    if (t.length < 2) continue;
+    return /^(ללא|חסר|אנונימי|מתעניין|ליד|test|בדיקה|טלפון|בקשה)$/i.test(t) ? '' : t;
+  }
+  return '';
+}
+function firstName(name) { return esc(firstPlain_(name)); }
+// ממלא את {שם} אחרי "שלום"; בלי שם נשאר "שלום" בלבד, בלי רווח מיותר
+function fillName_(body, name) { var f = firstName(name); return body.replace(/ ?\{שם\}/g, f ? ' ' + f : ''); }
 // ברכה: בלי שם (דפי מתנה) – "שלום" בלבד
-function gHello(name) { return !name || name === 'ללא שם' ? 'שלום' : 'שלום ' + firstName(name); }
+function gHello(name) { var f = firstName(name); return f ? 'שלום ' + f : 'שלום'; }
 // הגבלת קצב: עד 2 שליחות לאותו מייל/טלפון ב-6 שעות (המקסימום של CacheService)
 function tooMany(who, max) {
   var key = 'rl:' + String(who).toLowerCase().slice(0, 100), cache = CacheService.getScriptCache();
@@ -2968,8 +2973,8 @@ function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
 function bounceWa_(r, addr) {
   var d = String(r[C['טלפון']] || '').replace(/\D/g, '').replace(/^972/, '').replace(/^0/, '');
   if (d.length < 8 || d.length > 9) return '\n   אין טלפון בגיליון';
-  var name = String(r[C['שם']] || '').split(' ')[0];
-  var text = 'שלום' + (name && name !== 'ללא' ? ' ' + name : '') + ', זה גילעד רחמים. שלחתי לכם מייל לכתובת ' + addr + ' והוא חזר. מה הכתובת הנכונה? אשלח שוב.';
+  var name = firstPlain_(r[C['שם']]);
+  var text = 'שלום' + (name ? ' ' + name : '') + ', זה גילעד רחמים. שלחתי לכם מייל לכתובת ' + addr + ' והוא חזר. מה הכתובת הנכונה? אשלח שוב.';
   return '\n   לשלוח לו ווטסאפ: https://wa.me/972' + d + '?text=' + encodeURIComponent(text);
 }
 function bounceDry() { var r = bounceWatch(true); log('bounceDry: ' + (r.join(' | ') || 'אין')); return r; }
