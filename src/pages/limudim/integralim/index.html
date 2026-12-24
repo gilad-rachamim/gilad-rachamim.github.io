@@ -1,0 +1,56 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "integralim",
+  "title": "מחשבון אינטגרלים: חשבו מסוים ולא מסוים, בחינם",
+  "description": "מחשבון אינטגרלים בעברית: פונקציה קדומה עם כללי האינטגרציה לפולינומים, חזקות, טריגונומטריה ומעריכים, ואינטגרל מסוים בין גבולות. בחינם.",
+  "og_title": "מחשבון אינטגרלים: חשבו מסוים ולא מסוים, בחינם",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "לימודים",
+      "/limudim/"
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal72h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"המחשבון פותר אינטגרציה בחלקים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אפשר לקבל ערך מספרי לאינטגרל מסוים.\"}}, {\"@type\": \"Question\", \"name\": \"למה צריך להוסיף C?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כי לכל קבוע נגזרת אפס, ולכן יש אינסוף פונקציות קדומות.\"}}, {\"@type\": \"Question\", \"name\": \"מה זה ln|x|?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוגריתם טבעי של הערך המוחלט של x, והוא הקדומה של 1/x.\"}}, {\"@type\": \"Question\", \"name\": \"התוצאה שלי נראית אחרת מהספר\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ייתכן שזו אותה פונקציה בכתיבה אחרת, או שהן נבדלות בקבוע. גזרו את שתיהן והשוו.\"}}, {\"@type\": \"Question\", \"name\": \"הנתונים נשלחים לשרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. החישוב מתבצע בדפדפן.\"}}, {\"@type\": \"Question\", \"name\": \"זה באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal72h.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>מחשבון אינטגרלים</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים פונקציה של x, ומקבלים את הפונקציה הקדומה ואת הערך בין שני גבולות.</p>
+</header>
+
+<section class="k-sec g72" data-g72="integral">
+<div class="g72-card"><label class="g72-l" for="g72-f">הפונקציה f(x)</label><input id="g72-f" class="g72-in" data-g72-f dir="ltr" value="x^2+3x" autocomplete="off" spellcheck="false"><label class="g72-l" for="g72-a">גבול תחתון (לא חובה)</label><input id="g72-a" class="g72-in" data-g72-a dir="ltr" value="0" inputmode="text"><label class="g72-l" for="g72-b">גבול עליון (לא חובה)</label><input id="g72-b" class="g72-in" data-g72-b dir="ltr" value="2" inputmode="text"><div class="g72-btns"><button type="button" class="g72-b g72-main" data-g72-go>חשבו אינטגרל</button></div><div class="g72-btns" role="group" aria-label="דוגמאות"><button type="button" class="g72-b" data-g72-ex="x^2+3x"><bdi dir="ltr">x^2+3x</bdi></button><button type="button" class="g72-b" data-g72-ex="(2x+1)^4"><bdi dir="ltr">(2x+1)^4</bdi></button><button type="button" class="g72-b" data-g72-ex="sin(3x)"><bdi dir="ltr">sin(3x)</bdi></button><button type="button" class="g72-b" data-g72-ex="e^x+2"><bdi dir="ltr">e^x+2</bdi></button><button type="button" class="g72-b" data-g72-ex="1/x"><bdi dir="ltr">1/x</bdi></button><button type="button" class="g72-b" data-g72-ex="sqrt(x)"><bdi dir="ltr">sqrt(x)</bdi></button></div><p class="g72-math g72-big" data-out aria-live="polite"></p><p class="g72-status" data-def aria-live="polite"></p><p class="g72-status" data-status aria-live="polite"></p><ul class="g72-steps" data-rules></ul></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>איך כותבים את הפונקציה</h2>
+  <table class="g36-table"><tr><th scope="col">מה רוצים</th><th scope="col">איך כותבים</th></tr><tr><td>x בריבוע</td><td>x^2</td></tr><tr><td>שורש</td><td>sqrt(x)</td></tr><tr><td>סינוס, קוסינוס, טנגנס</td><td>sin(x), cos(x), tan(x)</td></tr><tr><td>לוגריתם טבעי</td><td>ln(x)</td></tr><tr><td>e בחזקה</td><td>e^x</td></tr><tr><td>חילוק</td><td>1/(2x+1)</td></tr><tr><td>פאי</td><td>pi</td></tr></table>
+<h2>טבלת אינטגרלים בסיסיים</h2>
+  <table class="g36-table"><tr><th scope="col">הפונקציה</th><th scope="col">הקדומה</th></tr><tr><td><bdi dir="ltr">k</bdi></td><td><bdi dir="ltr">kx + C</bdi></td></tr><tr><td><bdi dir="ltr">xⁿ (n≠−1)</bdi></td><td><bdi dir="ltr">xⁿ⁺¹/(n+1) + C</bdi></td></tr><tr><td><bdi dir="ltr">1/x</bdi></td><td><bdi dir="ltr">ln|x| + C</bdi></td></tr><tr><td><bdi dir="ltr">eˣ</bdi></td><td><bdi dir="ltr">eˣ + C</bdi></td></tr><tr><td><bdi dir="ltr">aˣ</bdi></td><td><bdi dir="ltr">aˣ/ln a + C</bdi></td></tr><tr><td><bdi dir="ltr">sin x</bdi></td><td><bdi dir="ltr">−cos x + C</bdi></td></tr><tr><td><bdi dir="ltr">cos x</bdi></td><td><bdi dir="ltr">sin x + C</bdi></td></tr></table>
+<h2>מה המחשבון פותר</h2>
+  <p>באינטגרל לא מסוים: סכומים והפרשים, כפל בקבוע, חזקות, 1/x, שורש, sin, cos, tan, ln ו-e בחזקה, גם כשבתוכם ביטוי לינארי כמו 2x+1. מכפלה של שתי פונקציות, אינטגרציה בחלקים והצבה כללית אינן נתמכות. במקרה כזה עדיין אפשר לקבל ערך מספרי לאינטגרל מסוים.</p>
+<h2>אינטגרל מסוים</h2>
+  <p>אינטגרל מסוים בין a ל-b הוא השטח המכוון בין הגרף לציר ה-x. שטח מעל הציר חיובי ומתחתיו שלילי. המחשבון מחשב אותו בקירוב מספרי (שיטת סימפסון), ואם הפונקציה לא מוגדרת בתחום הוא יאמר זאת.</p>
+<h2>איך בודקים את התשובה</h2>
+  <p>גוזרים את התוצאה ורואים אם חוזרים לפונקציה. <a class="gold" href="/limudim/nigzarot/">מחשבון הנגזרות</a> עושה את זה בשנייה. זכרו להוסיף את הקבוע C באינטגרל לא מסוים.</p>
+<h2>טעויות נפוצות</h2>
+  <ul><li>לשכוח את C.</li><li>לשכוח לחלק ב-a כשבתוך הפונקציה יש ax+b.</li><li>להשתמש בכלל החזקה על 1/x, במקום ln.</li><li>לבלבל את הסימנים של sin ו-cos.</li></ul>
+<h2>חשוב לזכור</h2>
+  <p>המחשבון עוזר לבדוק תשובות ולהבין את הכללים. בבגרות ובמבחן צריך להציג את הדרך, ולכן כדאי לפתור קודם לבד ורק אחר כך להשוות.</p>
+<h2>עוד כלי מתמטיקה</h2>
+  <p><a class="gold" href="/limudim/nigzarot/">מחשבון נגזרות</a> · <a class="gold" href="/limudim/mishvaa-ribuit/">משוואה ריבועית</a> · <a class="gold" href="/limudim/chazakot/">חזקות ושורשים</a> · <a class="gold" href="/limudim/nuschaot-trigo/">נוסחאות טריגונומטריה</a> · <a class="gold" href="/limudim/machshevon/">מחשבון מדעי</a> · <a class="gold" href="/limudim/">כל הלימודים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>המחשבון פותר אינטגרציה בחלקים?</summary><p>לא. אפשר לקבל ערך מספרי לאינטגרל מסוים.</p></details>
+  <details><summary>למה צריך להוסיף C?</summary><p>כי לכל קבוע נגזרת אפס, ולכן יש אינסוף פונקציות קדומות.</p></details>
+  <details><summary>מה זה ln|x|?</summary><p>לוגריתם טבעי של הערך המוחלט של x, והוא הקדומה של 1/x.</p></details>
+  <details><summary>התוצאה שלי נראית אחרת מהספר</summary><p>ייתכן שזו אותה פונקציה בכתיבה אחרת, או שהן נבדלות בקבוע. גזרו את שתיהן והשוו.</p></details>
+  <details><summary>הנתונים נשלחים לשרת?</summary><p>לא. החישוב מתבצע בדפדפן.</p></details>
+  <details><summary>זה באמת בחינם?</summary><p>כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->
