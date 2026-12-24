@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "herayon_ru",
+ "title": "Калькулятор беременности по неделям и дата родов",
+ "description": "Калькулятор беременности по неделям: узнайте свой срок, предполагаемую дату родов и когда делать проверки. С еврейской датой.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как рассчитывают предполагаемую дату родов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"К первому дню последней менструации прибавляют 280 дней (40 недель). Если цикл длиннее или короче 28 дней, дату сдвигают на разницу.\"}}, {\"@type\": \"Question\", \"name\": \"На какой я неделе беременности?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Считайте с первого дня последней менструации. Введите эту дату в калькулятор – и получите неделю, дни и триместр.\"}}, {\"@type\": \"Question\", \"name\": \"Насколько точна предполагаемая дата родов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это оценка. Большинство родов происходит между 37-й и 42-й неделей, а точную дату определяет врач, обычно по УЗИ.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли рассчитать дату родов после ЭКО?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «После переноса эмбриона», введите дату переноса и день эмбриона (3 или 5).\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли еврейская дата?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Рядом с предполагаемой датой родов показана и еврейская дата.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли добавить все проверки в календарь?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После расчёта нажмите «Добавить напоминания в календарь»: все проверки и приготовления попадут в календарь, а за три недели до каждой проверки придёт напоминание взять направление и записаться.\"}}, {\"@type\": \"Question\", \"name\": \"Что обязательно купить до родов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Прежде всего автокресло для младенца: больница не выписывает ребёнка без него, а до года его возят спиной вперёд по ходу движения. Установите кресло в машине заранее.\"}}, {\"@type\": \"Question\", \"name\": \"Мои даты сохраняются у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они хранятся только в вашем телефоне и никуда не отправляются.\"}}]}</script>",
+ "foot": "<script src=\"/assets/herayon-ru.js\" defer></script>",
+ "og_title": "Калькулятор беременности по неделям и даты родов",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Беременность и роды",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Калькулятор беременности по неделям и даты родов</h1>
+  <p class="sub">Введите первый день последней менструации – и получите предполагаемую дату родов, в том числе по еврейскому календарю, свою неделю и то, что вас ждёт на этой неделе. Без рекламы, а даты остаются только в вашем телефоне.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hr-form" novalidate>
+    <div class="tabs" id="hr-mode" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-m="lmp">По последней менструации</button>
+      <button type="button" role="tab" aria-selected="false" data-m="edd">У меня есть дата от врача</button>
+      <button type="button" role="tab" aria-selected="false" data-m="ivf">После переноса эмбриона</button>
+    </div>
+    <div class="field"><label for="hr-date" id="hr-date-l">Первый день последней менструации</label><input id="hr-date" type="date" required></div>
+    <div class="field" data-for="lmp"><label for="hr-cycle">Длина цикла (в днях)</label><input id="hr-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">Не уверены? Оставьте 28.</span></div>
+    <div class="field" data-for="ivf" hidden><label for="hr-emb">Возраст эмбриона при переносе</label><select id="hr-emb"><option value="5">Эмбрион 5-го дня (бластоциста)</option><option value="3">Эмбрион 3-го дня</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Рассчитать</button>
+    <p class="note" id="hr-err" aria-live="polite"></p>
+  </form>
+  <div id="hr-res" hidden aria-live="polite"></div>
+  <template id="hr-mohel-tpl"><aside class="hr-mohel"><b>В добрый час – если родится мальчик</b><p>Гилад Рахамим, сертифицированный моэль, с радостью проведёт для вас брит-милу от всего сердца и души. <a class="gold" href="/mohel/">Познакомиться с моэлем (на иврите)</a> · <a class="gold" href="/mohel/hachana/">Как подготовиться к брит-миле (на иврите)</a> · <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">058-404-9049 (WhatsApp)</a></p></aside></template>
+  <p class="hr-safe">🔒 Даты хранятся только в вашем телефоне и никуда не отправляются.</p>
+  <p class="disclaimer">Информация носит общий характер и не заменяет врача или раввина. Дата – это оценка; большинство родов происходит между 37-й и 42-й неделей, а точную дату определяет врач.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Калькулятор беременности на русском: предполагаемая дата родов, в том числе по еврейскому календарю, ваша неделя и страница для каждой недели. Без рекламы:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить подруге</a></div>
+</div>
+<section class="k-sec" aria-labelledby="prep-h">
+  <h2 id="prep-h">Список приготовлений – от начала беременности до родов</h2>
+  <p>Хорошая подготовка снижает напряжение и оставляет место для радости. После расчёта выше можно нажать «Добавить напоминания в календарь», и все эти пункты попадут в ваш календарь в нужное время.</p>
+  <div class="hr-prep">
+    <div class="hr-part"><h3>О чём попросить врача на первом визите</h3><span class="when">В первые недели</span><ul>
+      <li>Направления на проверки первого триместра, и спросите, когда просить следующие.</li>
+      <li>Спросите о пищевых добавках: Министерство здравоохранения рекомендует во время беременности фолиевую кислоту, железо, витамин D и йод – дозу и то, что подходит вам, определяет врач.</li>
+      <li>Вместе разберите все постоянные лекарства. Не прекращайте приём самостоятельно – врач скажет, что продолжать и что заменить.</li>
+      <li>Спросите, что можно принимать от головной боли или температуры, чтобы это было дома ещё до того, как понадобится.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Направления и очереди – в удобном вам месте и в удобное время</h3><span class="when">Примерно за три недели до каждой проверки</span><ul>
+      <li>Просите направление заранее, а не в последний момент: на востребованные проверки очереди заполняются.</li>
+      <li>Узнайте в больничной кассе, где можно пройти проверку, и выберите место рядом с домом или работой и удобный час.</li>
+      <li>Храните все результаты в одной папке – она понадобится вам на родах.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Роддом</h3><span class="when">Примерно на 26–30-й неделе</span><ul>
+      <li>Выберите роддом заранее: проверьте, сколько до него ехать, и прочитайте на его сайте, что стоит знать.</li>
+      <li>Запишитесь на экскурсию в родильное отделение. В некоторых больницах просят записываться за 6–8 недель до родов, а экскурсии обычно бесплатные.</li>
+      <li>Расходы на госпитализацию при родах Битуах леуми платит напрямую больнице, а пособие на роды обычно выплачивается автоматически.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Покупки, без которых нельзя до родов</h3><span class="when">Примерно до 32-й недели</span><ul>
+      <li><b>Автолюлька (детское удерживающее устройство)</b> – ребёнка до года возят только в кресле, повёрнутом спинкой по направлению движения, и больница не выписывает младенца без такого кресла. Купите кресло со знаком стандарта, заранее установите в машине по инструкции производителя и потренируйтесь один раз.</li>
+      <li>Одежда для ребёнка на выписку, маленькое одеяло и подгузники на первые дни.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Сумка в роддом</h3><span class="when">За несколько недель – пусть стоит у двери</span><ul>
+      <li>Удостоверения личности вас обоих и карточка больничной кассы.</li>
+      <li>Карта наблюдения беременности и папка с результатами проверок.</li>
+      <li>Личные вещи на несколько дней и то, что нужно ребёнку на выписку.</li>
+    </ul></div>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="all-h">
+  <h2 id="all-h">Беременность неделя за неделей</h2>
+  <p>У каждой недели своя страница: что происходит с малышом и какого он размера, что вы можете чувствовать, маленький совет, доброе слово, мысль из Торы и когда обращаться к врачу.</p>
+  <p class="hr-tri">Первый триместр</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-4/ru/">4</a><a href="/kelim/herayon/shavua-5/ru/">5</a><a href="/kelim/herayon/shavua-6/ru/">6</a><a href="/kelim/herayon/shavua-7/ru/">7</a><a href="/kelim/herayon/shavua-8/ru/">8</a><a href="/kelim/herayon/shavua-9/ru/">9</a><a href="/kelim/herayon/shavua-10/ru/">10</a><a href="/kelim/herayon/shavua-11/ru/">11</a><a href="/kelim/herayon/shavua-12/ru/">12</a></div><p class="hr-tri">Второй триместр</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-13/ru/">13</a><a href="/kelim/herayon/shavua-14/ru/">14</a><a href="/kelim/herayon/shavua-15/ru/">15</a><a href="/kelim/herayon/shavua-16/ru/">16</a><a href="/kelim/herayon/shavua-17/ru/">17</a><a href="/kelim/herayon/shavua-18/ru/">18</a><a href="/kelim/herayon/shavua-19/ru/">19</a><a href="/kelim/herayon/shavua-20/ru/">20</a><a href="/kelim/herayon/shavua-21/ru/">21</a><a href="/kelim/herayon/shavua-22/ru/">22</a><a href="/kelim/herayon/shavua-23/ru/">23</a><a href="/kelim/herayon/shavua-24/ru/">24</a><a href="/kelim/herayon/shavua-25/ru/">25</a><a href="/kelim/herayon/shavua-26/ru/">26</a><a href="/kelim/herayon/shavua-27/ru/">27</a></div><p class="hr-tri">Третий триместр</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-28/ru/">28</a><a href="/kelim/herayon/shavua-29/ru/">29</a><a href="/kelim/herayon/shavua-30/ru/">30</a><a href="/kelim/herayon/shavua-31/ru/">31</a><a href="/kelim/herayon/shavua-32/ru/">32</a><a href="/kelim/herayon/shavua-33/ru/">33</a><a href="/kelim/herayon/shavua-34/ru/">34</a><a href="/kelim/herayon/shavua-35/ru/">35</a><a href="/kelim/herayon/shavua-36/ru/">36</a><a href="/kelim/herayon/shavua-37/ru/">37</a><a href="/kelim/herayon/shavua-38/ru/">38</a><a href="/kelim/herayon/shavua-39/ru/">39</a><a href="/kelim/herayon/shavua-40/ru/">40</a><a href="/kelim/herayon/shavua-41/ru/">41</a><a href="/kelim/herayon/shavua-42/ru/">42</a></div>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">Ещё по теме</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/machzor/"><span class="badge">Новое</span><b>Календарь цикла</b><span>Когда следующая менструация, и таблица на полгода.</span></a>
+    <a href="/kelim/herayon/tziud-latinok/"><span class="badge">Новое</span><b>Список вещей для малыша 🍼</b><span>Отмечаете, что уже есть, и печатаете список покупок.</span></a>
+    <a href="/kelim/herayon/biyutz/"><span class="badge">Новое</span><b>Калькулятор овуляции</b><span>Фертильные дни, когда делать тест на овуляцию, и календарь на месяц с еврейскими датами. А также простое объяснение, как работают тесты на овуляцию.</span></a>
+    <a href="/mohel/hachana/"><span class="badge">Открыть</span><b>Подготовка к брит-миле</b><span>Что приготовить, почётные роли, шалом захар и пидьон а-бен – всё в одном месте.</span></a>
+    <a href="/kelim/briut/"><span class="badge">Открыть</span><b>Инструменты для здоровья</b><span>Подготовка к визиту к врачу, дневник показателей и напоминание о лекарствах.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Источники</h2><ul><li><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG – методы расчёта предполагаемой даты родов (на английском)</a></li><li><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS – калькулятор даты родов и объяснение (на английском)</a></li><li><a href="https://www.acog.org/clinical/guidance/committee-opinion/2013/11/definition-of-term-pregnancy" target="_blank" rel="noopener">ACOG – определение доношенных родов (на английском)</a></li><li><a href="https://www.acog.org/womens-health/faqs/when-pregnancy-goes-past-your-due-date" target="_blank" rel="noopener">ACOG – переношенная беременность (на английском)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/pregnancy-monitoring/tests-during/screening/" target="_blank" rel="noopener">Министерство здравоохранения – скрининги при беременности (на иврите)</a></li><li><a href="https://www.leumit.co.il/pregnancy/during-your-pregnancy/the-tests-are-recommended-during-pregnancy/" target="_blank" rel="noopener">Леумит – рекомендуемые проверки при беременности (на иврите)</a></li><li><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/" target="_blank" rel="noopener">NHS – беременность неделя за неделей (на английском)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/supplements/" target="_blank" rel="noopener">Министерство здравоохранения – пищевые добавки при беременности (на иврите)</a></li><li><a href="https://www.clalit.co.il/he/pregnancy_and_birth/pregnacy/Pages/pregnancy_meds.aspx" target="_blank" rel="noopener">Клалит – лекарства при беременности (на иврите)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/preparing-for-labor/labor-bag/" target="_blank" rel="noopener">Министерство здравоохранения – сумка в роддом (на иврите)</a></li><li><a href="https://hospitals.clalit.co.il/carmel/he/Departments-and-Outpatient-Clinics-main/Clinical-departments-and-clinics/Obstetrics-and-Gynecology/Pregnancy-and-Birth/Birth/Pages/delivery-room-tour.aspx" target="_blank" rel="noopener">Больница Кармель – экскурсия в родильное отделение (на иврите)</a></li><li><a href="https://www.oryarok.org.il/faq" target="_blank" rel="noopener">Ор Ярок – детское автокресло (на иврите)</a></li><li><a href="https://www.sii.org.il/he/safetychair" target="_blank" rel="noopener">Институт стандартов – детские кресла безопасности (на иврите)</a></li><li><a href="https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx" target="_blank" rel="noopener">Битуах леуми – пособие на роды (на иврите)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как рассчитывают предполагаемую дату родов</h2>
+  <p>Предполагаемую дату родов считают от первого дня последней менструации: прибавляют 280 дней, то есть 40 недель. Так принято у врачей во всём мире. Если ваш цикл длиннее или короче 28 дней, калькулятор сдвигает дату – например, при цикле 32 дня она переносится на четыре дня вперёд. На первом УЗИ врач измеряет эмбрион и иногда уточняет дату.</p>
+  <h3>Расчёт срока беременности – на какой я неделе?</h3>
+  <p>Недели беременности считают с первого дня последней менструации, а не со дня зачатия. Поэтому, когда говорят «6-я неделя», с зачатия прошло около четырёх недель. Калькулятор показывает неделю и дни (например, 12+3 – двенадцать недель и три дня), ваш триместр, сколько осталось и ссылку на страницу вашей недели.</p>
+  <h3>У меня уже есть дата от врача</h3>
+  <p>Если врач или УЗИ назвали вам предполагаемую дату родов, выберите «У меня есть дата от врача», и калькулятор отсчитает от неё назад. Так все даты, недели и проверки выстроятся по уточнённой дате.</p>
+  <h3>Беременность после переноса эмбриона</h3>
+  <p>После ЭКО дата точнее, потому что точно известно, когда перенесли эмбрион. По ACOG, после переноса эмбриона 5-го дня прибавляют 261 день, а 3-го дня – 263 дня.</p>
+  <h3>Калькулятор даты родов по еврейскому календарю</h3>
+  <p>Рядом с каждой датой по обычному календарю показана еврейская дата, чтобы заранее знать, на какой еврейский месяц примерно приходятся роды.</p>
+  <h3>Почему большинство детей рождаются не точно в срок</h3>
+  <p>Предполагаемая дата – это середина интервала, а не точный день. Роды между 37-й и 42-й неделей считаются своевременными, и лишь немногие дети рождаются именно в этот день. Сроки проверок и решения принимают вместе с врачом или медсестрой.</p>
+  <h3>Без рекламы, деликатно и с уважением</h3>
+  <p>Калькулятор и страницы недель созданы для религиозной публики и для каждой женщины: без рекламы, добрым и поддерживающим языком, с небольшой мыслью из Торы на каждую неделю. Даты хранятся только в вашем телефоне. Инструмент – часть проекта инструментов Гилада Рахамима.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как рассчитывают предполагаемую дату родов?</summary><p>К первому дню последней менструации прибавляют 280 дней (40 недель). Если цикл длиннее или короче 28 дней, дату сдвигают на разницу.</p></details>
+  <details><summary>На какой я неделе беременности?</summary><p>Считайте с первого дня последней менструации. Введите эту дату в калькулятор – и получите неделю, дни и триместр.</p></details>
+  <details><summary>Насколько точна предполагаемая дата родов?</summary><p>Это оценка. Большинство родов происходит между 37-й и 42-й неделей, а точную дату определяет врач, обычно по УЗИ.</p></details>
+  <details><summary>Можно ли рассчитать дату родов после ЭКО?</summary><p>Да. Выберите «После переноса эмбриона», введите дату переноса и день эмбриона (3 или 5).</p></details>
+  <details><summary>Есть ли еврейская дата?</summary><p>Да. Рядом с предполагаемой датой родов показана и еврейская дата.</p></details>
+  <details><summary>Можно ли добавить все проверки в календарь?</summary><p>Да. После расчёта нажмите «Добавить напоминания в календарь»: все проверки и приготовления попадут в календарь, а за три недели до каждой проверки придёт напоминание взять направление и записаться.</p></details>
+  <details><summary>Что обязательно купить до родов?</summary><p>Прежде всего автокресло для младенца: больница не выписывает ребёнка без него, а до года его возят спиной вперёд по ходу движения. Установите кресло в машине заранее.</p></details>
+  <details><summary>Мои даты сохраняются у вас?</summary><p>Нет. Они хранятся только в вашем телефоне и никуда не отправляются.</p></details>
+</section>
+<!--/seo-txt-->
