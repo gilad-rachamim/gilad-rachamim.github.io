@@ -21,12 +21,17 @@
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
+    var FORMS = [['כוס', 'כוסות'], ['כף', 'כפות'], ['כפית', 'כפיות']];
+    var unitFor = function (v, unit) {
+      var f = FORMS.filter(function (x) { return x.indexOf(unit) > -1; })[0];
+      return f ? f[Math.round(v * 4) / 4 > 1 ? 1 : 0] : unit;
+    };
     var draw = function () {
       var k = Math.min(200, Math.max(1, +n.value || R.base)) / R.base;
       list.textContent = '';
       lines = [];
       R.items.forEach(function (x) {
-        var text = [amount(x[0] * k, x[1]), x[1], x[2]].filter(Boolean).join(' ');
+        var text = [amount(x[0] * k, x[1]), unitFor(x[0] * k, x[1]), x[2]].filter(Boolean).join(' ');
         lines.push(text);
         var li = document.createElement('li'), lab = document.createElement('label'), c = document.createElement('input'), s = document.createElement('span');
         c.type = 'checkbox';
