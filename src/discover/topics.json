@@ -17,6 +17,9 @@
    "n": "תפילה וברכות",
    "e": "🙏",
    "prefix": [
+    "/kodesh/shir-hashirim/",
+    "/kodesh/megilat-esther/",
+    "/kodesh/aseret-hadibrot/",
     "/kodesh/tefilot/",
     "/kodesh/arvit/",
     "/kodesh/mincha/",
@@ -120,6 +123,7 @@
     "/kodesh/azkara/",
     "/kodesh/yahrzeit/",
     "/limudim/ilui/",
+    "/kodesh/yizkor/",
     "/kodesh/kaddish/"
    ]
   },
