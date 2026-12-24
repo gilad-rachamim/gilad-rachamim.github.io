@@ -59,7 +59,7 @@
       var lu = logoUrl || B.logo_url || "";
       if (lu && mode !== "gift") { var im = el("img"); im.src = lu; im.alt = ""; top.appendChild(im); }
       top.appendChild(el("b", "", B.name || ""));
-      if (B.phone) { var t = el("a", "hk-tel", B.phone); t.href = "tel:" + telDigits(B.phone); top.appendChild(t); }
+      String(B.phone || "").split("·").forEach(function (p) { p = p.trim(); if (!p) return; var t = el("a", "hk-tel", p); t.href = "tel:" + telDigits(p); top.appendChild(t); });
       body.insertBefore(top, body.firstChild);
     }
     if (B.demo) { var d = el("p", "hk-note", "זה עסק לדוגמה, בדוי. כך ייראה הכלי אצלכם, והכפתור למטה שולח את ההודעה אל גילעד רחמים."); main.parentNode.insertBefore(d, main); }
