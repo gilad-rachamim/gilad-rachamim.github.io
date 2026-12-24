@@ -46,6 +46,20 @@
     });
   }
 
+  if (kind === 'shtar') {
+    // בהדפסה יוצא רק השטר, בלי שאר הדף
+    var note = $('[data-doc]'), home = note.parentNode;
+    window.addEventListener('beforeprint', function () {
+      if (!note.textContent) return;
+      document.body.appendChild(note);
+      document.body.classList.add('g74-printing');
+    });
+    window.addEventListener('afterprint', function () {
+      home.appendChild(note);
+      document.body.classList.remove('g74-printing');
+    });
+  }
+
   if (kind === 'labels') {
     var sheet = $('[data-sheet]');
     var el = function (cls, text) { var e = document.createElement('div'); e.className = cls; e.textContent = text; return e; };

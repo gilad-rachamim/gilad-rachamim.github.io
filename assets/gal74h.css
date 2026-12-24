@@ -6,7 +6,8 @@
 .g74-s{font-size:11px}
 .g74-ic{font-size:22px}
 @media print{
-  body.g74-printing>*:not(.g74-sheet){display:none !important}
+  body.g74-printing>*:not(.g74-sheet):not(.g73-doc){display:none !important}
+  body.g74-printing>.g73-doc{border:0;color:#111;font-size:14pt;line-height:1.7}
   body.g74-printing{background:#fff}
   body.g74-printing .g74-sheet{display:grid;gap:2mm;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.g74-printing .g74-sheet[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
