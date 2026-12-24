@@ -483,8 +483,16 @@ KESEF_FOOT = """<div class="tool-foot">
   <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/">כל הכלים לכסף</a> · חינם · בלי הרשמה · הנתונים נשארים בטלפון שלך</p>
 </div>"""
 
+def ru_foot(home, label, text):
+    return ("""<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Установить на телефон как приложение</button>
+    <p class="ios-tip" id="ios-tip" hidden>На iPhone: нажмите кнопку «Поделиться» <b>⬆︎</b> внизу Safari, затем «На экран Домой».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="%s">%s</a> · Бесплатно · Без регистрации · Данные остаются на вашем телефоне</p>
+</div>""" % (text, home, label))
+
 def kesef_blocks(html, lang=None):
-    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else en_foot("/kesef/", "All money tools", m.group(1)) if lang == "en" else KESEF_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else en_foot("/kesef/", "All money tools", m.group(1)) if lang == "en" else ru_foot("/kesef/ru/", "Все инструменты о деньгах", m.group(1)) if lang == "ru" else KESEF_FOOT.format(text=m.group(1)), html)
 
 # מספר גרסה לכל קובץ ב-/assets/ (?v=<טביעה של התוכן>): כשהקובץ משתנה הכתובת משתנה,
 # ולכן ה-service worker והדפדפן לא מגישים את הגרסה הישנה מהשמור (נצפה ב-08.11 בכלי מי שברך).
@@ -2214,7 +2222,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if meta.get("site") == "nefesh":
         content = nefesh_blocks(content, next((l for l in ("fr", "en") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     if meta.get("site") == "kesef":
-        content = kesef_blocks(content, next((l for l in ("fr", "en") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
+        content = kesef_blocks(content, next((l for l in ("fr", "en", "ru") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     rel = path.relative_to(SRC).as_posix()            # e.g. mohel/moed/index.html
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
@@ -2310,7 +2318,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
         })
-        lg = re.search(r"/(fr|en)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
+        lg = re.search(r"/(fr|en|ru)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
         rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in (
             f"{j[:-3]}-{lg[1]}.js" if lg and os.path.exists(f"{j.lstrip('/')[:-3]}-{lg[1]}.js") else j for j in site.get("js", [])))
         if url_path in NEWSBAR_PAGES:

@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "minuyim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "minuyim_ru",
+ "title": "Учет подписок: сколько вы платите за них в год",
+ "description": "Учет подписок в одном списке: телевидение, музыка, приложения, спортзал, облако. Узнайте расходы в месяц и год и сколько сэкономите на отмене.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как узнать, на какие подписки я подписан?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В выписке по кредитной карте за последний месяц видны все постоянные списания, в том числе забытые.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько я трачу на подписки в год?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Впишите подписки и цены, а инструмент посчитает сам: в месяц, в год и за десять лет.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли экспортировать в Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нажмите «Сохранить в файл, который открывается в Excel».\"}}, {\"@type\": \"Question\", \"name\": \"Вы храните мои данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они хранятся только на вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "og_title": "Учет подписок – сколько они мне стоят на самом деле",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Сколько это мне стоит на самом деле",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Учет подписок: сколько это стоит мне на самом деле</h1>
+  <p class="sub">Каждая подписка по отдельности кажется маленькой. Вместе за год – это уже сумма. Давайте посмотрим.</p>
+</header>
+
+<div class="tool" id="minuyim">
+  <section class="box" aria-labelledby="m-h">
+    <h2 id="m-h">Мои подписки</h2>
+    <p class="note">Нажмите на название, чтобы быстро добавить, и впишите цену. Потом отметьте, насколько вы пользуетесь каждой.</p>
+    <div class="chips" id="m-chips" aria-label="Быстро добавить">
+      <button type="button">Netflix</button><button type="button">Spotify</button><button type="button">YouTube Premium</button><button type="button">Disney+</button><button type="button">yes / HOT / Cellcom tv</button><button type="button">Apple / iCloud</button><button type="button">Google One</button><button type="button">Спортзал</button><button type="button">Amazon Prime</button><button type="button">Приложение с книгами</button><button type="button">Газета</button><button type="button">Облачные сервисы</button><button type="button">Игры</button><button type="button">ChatGPT / Claude</button>
+    </div>
+    <div class="lrows" id="m-list"></div>
+    <button class="add" type="button" id="m-add">+ Другая подписка</button>
+    <button class="add" type="button" id="m-import" hidden>Перенести повторяющиеся списания из «Разбора выписки по кредитной карте»</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl">Все подписки вместе за год</div>
+    <div class="big" id="m-year">₪0</div>
+    <div class="sub2" id="m-month">₪0 в месяц</div>
+    <div class="stats">
+      <div><b id="m-count">0</b><span>подписок</span></div>
+      <div><b id="m-day">₪0</b><span>в день</span></div>
+      <div><b id="m-10">₪0</b><span>за десять лет</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="m-cancel" aria-live="polite" hidden></section>
+
+  <button class="big-btn" type="button" id="m-csv">Сохранить в файл, который открывается в Excel</button>
+  <p class="saved" id="m-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Сохраняется только на вашем телефоне. Совет: в выписке по кредитной карте за последний месяц видны все постоянные списания, в том числе забытые.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="minuyim">Удалить с телефона</button></div>
+</div>
+
+<p class="not-advice"><b>Это калькулятор, а не консультация.</b> Что отменять, решаете вы. Инструмент только показывает, сколько всё стоит.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сколько стоят все мои подписки за год</h2>
+  <p>Netflix, Spotify, Disney+, iCloud, спортзал, приложение, о подписке на которое вы забыли. Каждая подписка по отдельности выглядит маленькой. Вместе за год это уже серьёзная сумма.</p>
+  <h3>Запись одним нажатием</h3>
+  <p>Нажмите на название подписки, впишите цену – и всё. Видно, сколько это в месяц, в год, в день и за десять лет. Можно также перенести повторяющиеся списания из инструмента<a class="gold" href="/kesef/ashrai/ru/">разбор выписки по кредитной карте</a>.</p>
+  <h3>Чем вы почти не пользуетесь</h3>
+  <p>Отметьте, насколько вы пользуетесь каждой подпиской, и увидите, сколько сэкономите, отменив почти неиспользуемое. Список можно сохранить в файл, который открывается в Excel.</p>
+  <p>Это калькулятор, а не консультация: что отменять, решаете вы. Всё сохраняется только на вашем телефоне.</p>
+  <h2>Учет подписок: почему легко потерять контроль</h2>
+  <p>На подписку подписываются за минуту, а списание идёт каждый месяц без вопросов. Бесплатный пробный месяц превращается в постоянную подписку, цена незаметно растёт, а сервис, которым вы перестали пользоваться, продолжает списывать деньги. Это особенно верно для семьи, где у каждого свои подписки. Когда всё записано в одном месте, видна настоящая сумма: в месяц, в год и даже за десять лет.</p>
+  <h3>Как навести порядок</h3>
+  <p>Откройте выписку по кредитной карте за последний месяц и пройдитесь построчно. Каждое повторяющееся списание добавьте в список. Рядом с каждой подпиской отметьте, насколько вы ею действительно пользуетесь. В конце увидите, сколько можно сэкономить, отменив почти неиспользуемое. Саму отмену оформляют в компании, а список стоит перепроверять раз в несколько месяцев. Его можно сохранить в файл, который открывается в Excel, и перенести повторяющиеся списания из разбора выписки по кредитной карте.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструмент, который должен помогать экономить, не может быть ещё одной подпиской. Регистрации нет, рекламы нет, и не нужно подключать банковский счёт или карту: вы вводите всё сами, а данные хранятся только на вашем телефоне.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как узнать, на какие подписки я подписан?</summary><p>В выписке по кредитной карте за последний месяц видны все постоянные списания, в том числе забытые.</p></details>
+  <details><summary>Сколько я трачу на подписки в год?</summary><p>Впишите подписки и цены, а инструмент посчитает сам: в месяц, в год и за десять лет.</p></details>
+  <details><summary>Можно ли экспортировать в Excel?</summary><p>Да. Нажмите «Сохранить в файл, который открывается в Excel».</p></details>
+  <details><summary>Вы храните мои данные?</summary><p>Нет. Они хранятся только на вашем телефоне.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Это работает и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">«Всё разбросано и без фокуса, а эта книга соединяет все точки»</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Авишай Элинкри, дядя автора · руководитель команды разработки в «Битуах яшир»</p><a href="/kesef/sefer-kesef/en/" data-kurs="sefer_kesef_tzitut_minuyim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Книга: как жить как миллиардеры с молодых лет – 18 ₪ (на английском)</a></aside>
+{{K:foot:Сколько это стоит мне на самом деле: все подписки в одном списке, сколько в месяц и в год и что отменить. Бесплатный инструмент}}
