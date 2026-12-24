@@ -207,7 +207,7 @@
       btn2.disabled = true;
       try {
         status('טוען…');
-        libs = libs || Promise.all([load(V + 'pdfjs/pdf.min.js'), load(V + 'pdf-lib.min.js')]);
+        libs = libs || Promise.all([load(V + 'pdfjs/pdf.min.js'), load(V + 'pdf-lib/pdf-lib.min.js')]);
         await libs;
         pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
         var lv = { light: [2, 0.8], mid: [1.5, 0.65], strong: [1.1, 0.5] }[$('[data-g70-level]').value];
