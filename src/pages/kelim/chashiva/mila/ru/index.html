@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "chashiva_mila_ru",
+ "title": "Вордл на иврите: угадайте слово дня бесплатно | инструменты Гилада Рахамима",
+ "description": "Вордл на иврите: угадайте слово из 5 букв за 6 попыток. Одно слово дня для всех, без регистрации, с отправкой результата в WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/maarechet-yom.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "foot": "<script src=\"/assets/chashiva-ru.js\" defer></script><script src=\"/assets/chashiva-mila-ru.js\" defer></script>",
+ "og_title": "Вордл на иврите: слово дня и игра без ограничений",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Игры для ума (на иврите)",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Вордл на иврите",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Вордл на иврите</h1>
+  <p class="sub">Слово дня: одно слово из пяти букв и шесть попыток. После каждой попытки буквы окрашиваются и показывают, насколько вы близки. Завтра новое слово.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ml-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Слово дня</button><button type="button" role="tab" data-m="practice" aria-selected="false">♾️ Без ограничений</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="ml-label"></span><button class="btn btn-line btn-sm" type="button" id="ml-hint">💡 Подсказка: что значит слово?</button></div>
+  <p class="ml-clue" id="ml-clue" hidden></p>
+  <div class="ml-grid" id="ml-grid" dir="rtl" role="group" aria-label="Поле попыток" aria-live="polite"></div>
+  <p class="ch-msg" id="ml-msg" aria-live="polite"></p>
+  <div class="ml-legend"><span><i class="ok"></i>на месте</span><span><i class="in"></i>есть в слове, в другом месте</span><span><i class="no"></i>нет в слове</span></div>
+  <div class="ms-rem" id="ml-rem" hidden><label><input type="checkbox" id="ml-rem-on"> Ежедневное напоминание: слово дня ждёт</label><label>Время <input type="time" id="ml-rem-time" value="20:00"></label></div>
+  <div class="ts-kb ml-kb" id="ml-kb" dir="rtl">
+    <div><button type="button" data-l="ק">ק</button><button type="button" data-l="ר">ר</button><button type="button" data-l="א">א</button><button type="button" data-l="ט">ט</button><button type="button" data-l="ו">ו</button><button type="button" data-l="ן">ן</button><button type="button" data-l="ם">ם</button><button type="button" data-l="פ">פ</button></div>
+    <div><button type="button" data-l="ש">ש</button><button type="button" data-l="ד">ד</button><button type="button" data-l="ג">ג</button><button type="button" data-l="כ">כ</button><button type="button" data-l="ע">ע</button><button type="button" data-l="י">י</button><button type="button" data-l="ח">ח</button><button type="button" data-l="ל">ל</button><button type="button" data-l="ך">ך</button><button type="button" data-l="ף">ף</button></div>
+    <div><button type="button" class="wide" data-l="enter">Проверить</button><button type="button" data-l="ז">ז</button><button type="button" data-l="ס">ס</button><button type="button" data-l="ב">ב</button><button type="button" data-l="ה">ה</button><button type="button" data-l="נ">נ</button><button type="button" data-l="מ">מ</button><button type="button" data-l="צ">צ</button><button type="button" data-l="ת">ת</button><button type="button" data-l="ץ">ץ</button><button type="button" class="wide" data-l="del" aria-label="Удалить">⌫</button></div>
+  </div>
+  <div id="ml-win"></div>
+  <details class="ch-how"><summary>Как играть?</summary><ul>
+    <li>Напечатайте слово из пяти букв и нажмите «Проверить».</li>
+    <li><b>Золотой:</b> буква есть в слове и стоит именно здесь. <b>Бирюзовый:</b> буква есть в слове, но в другом месте. <b>Тёмный:</b> буквы нет в слове.</li>
+    <li>Конечные формы букв (ם, ן, ך, ף, ץ) считаются так же, как обычные.</li>
+    <li>Застряли? «Подсказка» показывает короткое определение слова. В результате будет отмечено, что была подсказка, и это совершенно нормально.</li>
+    <li>Слово дня одно для всех. В режиме «Без ограничений» можно играть сколько угодно слов подряд.</li>
+  </ul></details>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Вордл на иврите: приложение для Android, скачать бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#4d7c0f">
+    <img src="/assets/apps/icon-mila-96.webp" srcset="/assets/apps/icon-mila-96.webp 1x, /assets/apps/icon-mila-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения «Вордл на иврите»">
+    <p>Одно слово в день, общее для всех, с серией побед и возможностью поделиться</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.mila&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dmila_app" target="_blank" rel="noopener" data-app-dl="mila" data-mv="app_mila_tool" aria-label="Скачать из Google Play: «Вордл на иврите»"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-mila">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/#app-parasha" data-mv="apps_prev">→ Недельная глава</a><a href="/kelim/apps/" data-mv="apps_all">Все приложения (на иврите)</a><a href="/kelim/apps/#app-shabat" data-mv="apps_next">Времена шабата ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Слово дня: игра в слова на иврите для всей семьи</h2>
+  <p>«Слово дня» это короткая игра на угадывание слов для всех, кто любит иврит: для детей, расширяющих словарный запас, для взрослых, которым нужна небольшая загадка к кофе, и для семей, сравнивающих результаты в WhatsApp. Слово дня одно для всех, а завтра будет новое.</p>
+  <h3>Правила игры</h3>
+  <p>Нужно угадать слово на иврите из пяти букв, на это есть шесть попыток. Напечатайте слово и нажмите «Проверить». После каждой попытки буквы окрашиваются: золотой значит, что буква есть в слове и стоит именно здесь, бирюзовый, что буква есть в слове, но в другом месте, а тёмный, что этой буквы в слове нет совсем. Конечные формы букв считаются так же, как обычные. Каждая попытка приближает вас к ответу.</p>
+  <h3>Советы и тренировка</h3>
+  <p>Начинать стоит со слова из частых и разных букв, а дальше ориентироваться на цвета. Застряли? «Подсказка» показывает короткое определение слова. В результате будет отмечено, что была подсказка, и это совершенно нормально. Кому мало, может перейти в режим тренировки и играть сколько захочет. Результат можно отправить в WhatsApp, не раскрывая слово, а серия дней сохраняется в телефоне.</p>
+  <h3>Зачем играть каждый день</h3>
+  <p>Короткая игра в слова раз в день расширяет словарный запас и тренирует мышление, а занимает всего несколько минут. Когда семья или друзья разгадывают одно и то же слово, вокруг результатов завязывается небольшой разговор. Родители могут играть вместе с детьми и объяснять незнакомые слова, а учителя могут начать с этой игры урок иврита. Игра бесплатная, без рекламы и без регистрации, работает на телефоне и компьютере, приложение скачивать не нужно.</p>
+<h2>Вордл на иврите без ограничений</h2>
+  <p>В оригинальной игре всего одно слово в день, и закончившему приходится ждать до завтра. Здесь есть два режима: <b>слово дня</b>, которое одинаково для всех играющих и позволяет сравнивать результаты в WhatsApp, и<b>без ограничений</b>, где каждое нажатие даёт новое слово из более чем 200 слов. В этом режиме нет серии и нет давления, здесь удобно отрабатывать стратегию или играть с детьми.</p>
+  <h3>Как выигрывать в вордл на иврите: первое слово и метод</h3>
+  <p>Самые частые буквы в иврите: י, ו, ה, מ, ל, ר, א, ת, ש и נ. Хорошее первое слово состоит из пяти разных букв этого списка, например <b>מילון</b> или <b>שמורה</b>. Во второй попытке стоит выбрать слово из пяти совершенно новых букв, даже если оно не может быть ответом: так за две попытки проверяются десять букв. С третьей попытки используйте всё, что окрасилось: золотая буква остаётся на месте, бирюзовая переезжает в другое, а тёмная больше не повторяется.</p>
+  <h3>Частые ошибки</h3>
+  <p>Забывать, что буква может встречаться дважды (например, ש в слове שושנה или ת в תולעת), снова ставить бирюзовую букву туда, где она уже окрасилась, и называть слово без новых букв. Конечные формы (ם, ן, ך, ף, ץ) здесь считаются так же, как обычные, так что не нужно гадать, заканчивается ли слово на מ или на ם.</p>
+  <h3>Кому подходит игра</h3>
+  <p>Вордл на иврите подходит примерно с 9 лет всем, кто читает без огласовок. В классе это пятиминутная разминка: учитель выводит поле на экран, а ученики предлагают варианты и объясняют почему. Для взрослых это маленький ритуал за кофе, а изучающим иврит это весёлый способ узнавать новые слова, потому что в конце каждой игры появляется короткое определение. Любителям словесных игр понравятся также <a href="/kelim/chashiva/tashchetz/en/">кроссворд на иврите (на английском)</a> ו<a href="/kelim/chashiva/chidon/en/">ежедневная викторина (на английском)</a>.</p>
+  <h3>Стратегия для вордла на иврите</h3>
+  <p>Хорошее первое слово содержит пять разных и частых в иврите букв, например י, ו, ה, ר, מ, ל, ת и ש, чтобы узнать как можно больше уже с первой попытки. Во второй попытке берут новые буквы, даже если часть букв уже известна. И только с третьей начинают собирать само слово. А если застряли, подсказка-определение даёт направление, не раскрывая слово.</p>
+  <p>А для другого перерыва: <a class="gold" href="/kelim/chashiva/tzviya-misparim/en/">раскраска по номерам для печати (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что означают цвета?</summary><p>Золотой: буква есть в слове и на нужном месте. Бирюзовый: буква есть в слове, но в другом месте. Тёмный: буквы нет в слове.</p></details>
+  <details><summary>Сколько раз в день можно играть?</summary><p>Слово дня одно, общее для всех. В тренировке можно играть без ограничений.</p></details>
+  <details><summary>Можно получить подсказку?</summary><p>Да. «Подсказка» показывает короткое определение слова, а в результате будет отмечено, что подсказка была.</p></details>
+  <details><summary>Игра бесплатная?</summary><p>Да. Бесплатно, без рекламы и без регистрации.</p></details>
+  <details><summary>Это как Wordle?</summary><p>Да, это игра в стиле Wordle на иврите: слово из пяти букв, шесть попыток, и буквы окрашиваются после каждой попытки. Все получают одно и то же слово в день.</p></details>
+  <details><summary>Можно играть в вордл на иврите без ограничений?</summary><p>Да. Во вкладке «Без ограничений» каждое нажатие даёт новое слово из более чем 200 слов, не нужно ждать завтрашнего дня.</p></details>
+  <details><summary>Какое первое слово лучше всего в вордле на иврите?</summary><p>Слово из пяти разных и частых букв, таких как י, ו, ה, מ, ל, ר. Например: מילון или שמורה. Во второй попытке стоит попробовать пять совершенно новых букв.</p></details>
+  <details><summary>Конечные буквы считаются иначе?</summary><p>Нет. ם, ן, ך, ף и ץ считаются так же, как מ, נ, כ, פ и צ, так что не нужно угадывать, заканчивается ли слово конечной формой.</p></details>
+  <details><summary>Можно отправить результат, не раскрывая слово?</summary><p>Да. В конце игры есть кнопка отправки в WhatsApp: отправляются только цветные квадраты и число попыток.</p></details>
+  <details><summary>Слово дня одно для всех?</summary><p>Да. Все, кто играет в этот день, получают одно и то же слово, и можно сравнивать результаты в WhatsApp, не раскрывая его.</p></details>
+</section>
+<!--/seo-txt-->
