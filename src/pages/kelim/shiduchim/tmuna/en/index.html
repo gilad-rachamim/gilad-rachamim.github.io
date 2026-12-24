@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shiduchim_tmuna_en",
+ "title": "Shidduch Photo Maker – Crop & Brighten in Seconds | Gilad Rachamim's tools",
+ "description": "Shidduch photo from a picture on your phone: auto crop to the face, brighten, clean or blur the background and download. Free, with nothing uploaded.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is my photo uploaded to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. All the processing happens in your browser, and the photo is not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no limit on the number of photos and no watermark.\"}}, {\"@type\": \"Question\", \"name\": \"What photo size suits a shidduch resume?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A 4 by 5 portrait ratio works for the resume and for WhatsApp. You can also choose a square.\"}}, {\"@type\": \"Question\", \"name\": \"The background cutout is not accurate, what can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Shoot against a light, even background, choose \\\"Blurred\\\", which hides imperfections, or use the site's background remover.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool smooth skin or change the face?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Only crop, light, contrast, warmth and background. That way the other side sees the real you.\"}}, {\"@type\": \"Question\", \"name\": \"How many photos should a resume have?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One good photo is better than several average ones. If the shadchan (matchmaker) asks for more, send a full-length photo too.\"}}, {\"@type\": \"Question\", \"name\": \"Which profile picture suits a shidduch resume?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A recent, clear photo in daylight, with a natural smile and a simple background. One good photo beats several average ones, as long as you look in it the way you look in real life.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-en.js\" defer></script><script src=\"/assets/shiduchim-tmuna-en.js\" defer></script>",
+ "og_title": "A shidduch photo, free and with no upload to a server",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Shidduch – Kesher LaChaim (Hebrew)",
+   "/kelim/shiduchim/"
+  ],
+  [
+   "Resume photo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Shidduch photo: crop, light and background</h1>
+  <p class="sub">Choose a photo from your phone, and the tool crops around the face, brightens it and cleans the background. It all happens on your device – the photo is not sent to anyone.</p>
+</header>
+<a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/">Today is open for dedication<small>Dedicate a day or a week – a chesed (kindness) project, not for profit</small></a>
+<section class="k-sec" aria-label="Choose a photo">
+  <div class="k-form">
+    <label class="sh-f">Choose a photo (JPG or PNG)<input type="file" id="st-file" accept="image/*"></label>
+    <p class="sh-msg" id="st-msg" role="status"></p>
+  </div>
+</section>
+<section class="k-sec" id="st-demo" aria-labelledby="st-demo-h">
+  <h2 id="st-demo-h">Example: before and after (illustration)</h2>
+  <div class="sh-ba">
+    <figure><canvas id="st-before" width="400" height="500" role="img" aria-label="Before illustration: a small, dark figure on a busy background"></canvas><figcaption>Before: far away, dark, busy background</figcaption></figure>
+    <figure><canvas id="st-after" width="400" height="500" role="img" aria-label="After illustration: a close, well-lit face on a clean background"></canvas><figcaption>After: close, bright, clean background</figcaption></figure>
+  </div>
+</section>
+<section class="k-sec" id="st-work" hidden aria-label="Edit the photo">
+  <canvas class="sh-stage" id="st-canvas" role="img" aria-label="Your photo after editing"></canvas>
+  <div class="k-form" style="margin-top:1rem">
+    <div class="sh-row"><button type="button" class="btn btn-line" id="st-auto">Auto enhance</button></div>
+    <div class="sh-f"><span>Background</span><div class="sh-chips" id="st-bg" role="group" aria-label="Background"><button type="button" value="orig" aria-pressed="true">Original</button><button type="button" value="blur" aria-pressed="false">Blurred</button><button type="button" value="white" aria-pressed="false">White</button><button type="button" value="tchelet" aria-pressed="false">Light blue</button><button type="button" value="krem" aria-pressed="false">Cream</button><button type="button" value="menta" aria-pressed="false">Mint</button></div></div>
+    <div class="sh-f"><span>Shape</span><div class="sh-chips" id="st-ratio" role="group" aria-label="Photo shape"><button type="button" value="0.8" aria-pressed="true">Portrait 4:5</button><button type="button" value="1" aria-pressed="false">Square</button></div></div>
+    <label class="sh-range">Light<input type="range" id="st-light" min="-40" max="60" value="0"></label>
+    <label class="sh-range">Contrast<input type="range" id="st-contrast" min="-30" max="30" value="0"></label>
+    <label class="sh-range">Warmth<input type="range" id="st-warm" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Zoom<input type="range" id="st-zoom" min="1" max="3" step="0.02" value="1"></label>
+    <label class="sh-range">Left – right<input type="range" id="st-dx" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Up – down<input type="range" id="st-dy" min="-60" max="60" value="0"></label>
+    <div class="sh-row"><button type="button" class="sh-big" id="st-card">Add to my resume</button><button type="button" class="btn btn-line" id="st-dl">Download the photo</button></div>
+  </div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Which photo to put in a shidduch resume</h2>
+  <p>The photo in the resume should show you as you will look on a date: recent, clear and pleasant. It does not have to be taken by a photographer. A phone, good light and a patient friend are enough. Whoever receives the resume should see your face, your eyes and your smile – and not have to search for you in a landscape.</p>
+  <h3>Light</h3>
+  <p>The most flattering: near a window, or outdoors in the morning and in the hour before sunset, when the light is soft. Stand facing the light, not with your back to it. Harsh midday sun creates hard shadows, and a close-up flash flattens the face.</p>
+  <h3>Distance and angle</h3>
+  <p>Camera at eye level or slightly above it, from at least a meter and a half away. A close selfie enlarges the nose and distorts. It is better to ask someone to take the picture, or to set the phone down and use the timer.</p>
+  <h3>Background</h3>
+  <p>A light wall, greenery or a distant, calm background. If the background is busy, choose "Blurred" or a solid color here. For an especially precise cutout there is also <a class="gold" href="/kelim/machshev/hasarat-reka/en/">the image background remover</a>.</p>
+  <h3>Clothing and expression</h3>
+  <p>Wear something you feel good in, respectable and familiar. One clean color works well. A real smile comes when you laugh just before the shot – take lots and pick one.</p>
+  <h3>What not to use</h3>
+  <p>A group photo, a cropped photo with someone else's hand left in it, sunglasses, filters that change your face, or an old photo. This tool improves only light, crop and background – it does not change your features.</p>
+  <h3>How the tool works</h3>
+  <p>Face detection and background separation run inside the browser. The first time, a few megabytes are loaded, so it is best to be on a good connection. No upload, no account and nothing saved by us.</p>
+  <h3>Taking the photo with a friend, step by step</h3>
+  <p>Set aside ten minutes at a time of day with good light. Wipe the lens with a soft cloth. Your friend stands two steps away, holds the phone upright at eye level and shoots with the rear camera. Chat while shooting so your expression stays natural, and take twenty pictures in a row. Then pick three and ask someone close to you which one looks most like you on a good day.</p>
+  <h3>Photo ratio and size</h3>
+  <p>A portrait photo suits most resumes, because the face takes up more of it. In the tool, choose the ratio, then zoom and move until there is a little space above the head and your shoulders show. Do not crop too tight: in our resume the photo appears in a circle, so the corners are not visible.</p>
+  <h3>How much to retouch</h3>
+  <p>A little. Slight brightening and a warm tone help a photo taken indoors. If the skin looks too pale or orange, move the slider back. After changing the background, zoom in and check the hairline and shoulders. If the cutout is not clean, choose "Blurred" or keep the original background.</p>
+  <h3>Who to send the photo to</h3>
+  <p>Send a personal photo only to someone you trust, and you may ask them not to pass it on without asking. Some people prefer to send a resume without a photo first and add it once both sides are interested. That is perfectly fine too.</p>
+  <h3>A shidduch photo on an old phone</h3>
+  <p>You can get a good result on a basic phone too. Clean the lens, shoot near a window and use the rear camera. If the file is very heavy, no problem: the tool shrinks it to a sensible size for a resume, with no noticeable loss of sharpness. If automatic face detection did not work, move and zoom manually; it takes a few seconds.</p>
+  <h3>Questions to ask before choosing a photo</h3>
+  <p>Would someone who knows me recognize me at once? Was it taken in the past year? Do I look in it the way I look on a normal, happy day? Are there no other people, documents or identifying details in the background, such as a house gate or a street sign? If the answer to all of these is yes, the photo is ready for your resume.</p>
+  <h3>And after the photo</h3>
+  <p>Clicking "Add to my resume" moves the photo to<a class="gold" href="/kelim/shiduchim/kartis/en/">a shidduch resume</a>. From there you can download and send it, and join<a class="gold" href="/kelim/shiduchim/">Kesher LaChayim – the shidduch site (Hebrew)</a>. To change the dimensions and file size there are <a class="gold" href="/kelim/machshev/tmuna/en/">the image tools</a>.</p>
+  <h3>Shidduch profile picture</h3>
+  <p>A shidduch profile picture should be simple: a clear face, soft light and a natural smile. A good profile picture shows you as you look on an ordinary day, so a recent one from the past year is best. This applies to anyone looking for a serious relationship, at any age and marital status, and also to those starting over after a long time who want a photo that feels right to them.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is my photo uploaded to a server?</summary><p>No. All the processing happens in your browser, and the photo is not sent anywhere.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no limit on the number of photos and no watermark.</p></details>
+  <details><summary>What photo size suits a shidduch resume?</summary><p>A 4 by 5 portrait ratio works for the resume and for WhatsApp. You can also choose a square.</p></details>
+  <details><summary>The background cutout is not accurate, what can I do?</summary><p>Shoot against a light, even background, choose "Blurred", which hides imperfections, or use the site's background remover.</p></details>
+  <details><summary>Does the tool smooth skin or change the face?</summary><p>No. Only crop, light, contrast, warmth and background. That way the other side sees the real you.</p></details>
+  <details><summary>How many photos should a resume have?</summary><p>One good photo is better than several average ones. If the shadchan (matchmaker) asks for more, send a full-length photo too.</p></details>
+  <details><summary>Which profile picture suits a shidduch resume?</summary><p>A recent, clear photo in daylight, with a natural smile and a simple background. One good photo beats several average ones, as long as you look in it the way you look in real life.</p></details>
+</section>
+<!--/seo-txt-->
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">Kesher LaChayim terms (Hebrew)</a> · <a class="gold" href="/kelim/pratiut/#kesher">Privacy</a></p>
