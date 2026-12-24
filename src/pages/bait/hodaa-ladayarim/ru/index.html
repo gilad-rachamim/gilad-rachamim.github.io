@@ -1,0 +1,169 @@
+<!--meta {
+ "site": "bait",
+ "nav": "hodaa-ladayarim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "bait_vaad_ru",
+ "title": "Объявление для жильцов дома — бесплатный генератор | Инструменты для семьи и дома",
+ "description": "Объявление для жильцов дома бесплатно: отключение воды, собрание, взнос в ваад байт. Дата, время, важное красным, печать на листе и WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/vaad-bait.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как написать объявление для жильцов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите шаблон (например, отключение воды), поправьте дату и время и напишите отдельными строками, что важно. Оформленный лист обновляется на глазах, а затем его печатают или отправляют в WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Как выделить что-то красным?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Каждая строка из поля «Важно, красным» печатается красным в красной рамке со значком предупреждения. Внутри текста можно выделить слова звёздочками вокруг них или кнопкой «Отметить красным».\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли распечатать объявление, чтобы повесить у лифта?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Печать идёт на одной странице: A4 вертикально или горизонтально, A3 для большой таблички или две копии на одном листе (A5). При чёрно-белой печати важное остаётся заметным благодаря толстой рамке и значку предупреждения.\"}}, {\"@type\": \"Question\", \"name\": \"Как показать объявление на экране в холле?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Экран в холле», и лист откроется на весь экран с крупными буквами, часами и датой. Если вы сохранили несколько объявлений, они сменяются сами. Можно также скачать картинку 1920 на 1080 и перенести на флешке на экран.\"}}, {\"@type\": \"Question\", \"name\": \"Как сохранить данные дома?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Один раз заполните название, адрес, членов комитета, телефон и подпись — они появятся в каждом объявлении. Можно сохранить несколько домов и переключаться между ними. Всё хранится только на вашем устройстве, и можно сделать копию в файл.\"}}, {\"@type\": \"Question\", \"name\": \"За сколько дней сообщают о собрании жильцов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По типовому уставу приглашение принято рассылать минимум за неделю, с датой, временем, местом и повесткой. Если у вашего дома есть свой устав, действует он. Это общая информация, а не юридическая консультация.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, бесплатно, без ограничений, без регистрации и без рекламы. Инструмент — часть проекта инструментов Гилада Рахамима, благотворительного проекта без коммерческой цели.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/vaad-bait-ru.js\" defer></script>",
+ "og_title": "Объявление для жильцов дома — генератор объявлений для домового комитета",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Объявление для жильцов",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Объявление для жильцов дома: генератор для ваад байт</h1>
+  <p class="sub">Напишите объявление, поправьте дату и время — и получите оформленный лист, чтобы повесить у лифта. Важное выделится красным. Можно показать его на экране в холле и отправить в WhatsApp. Бесплатно, без регистрации.</p>
+</header>
+<div class="vb-wrap no-print">
+  <form class="k-form vb-form" id="vb-form" novalidate autocomplete="off">
+    <fieldset class="vb-fs">
+      <legend>1. Готовый шаблон <span class="opt">(нажмите, чтобы заполнить пример, который можно отредактировать)</span></legend>
+      <div class="vb-chips" id="vb-tpls"></div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>2. Ваш дом</legend>
+      <div class="vb-row">
+        <div class="field"><label for="vb-pick">Дом</label><select id="vb-pick" name="p-pick"></select></div>
+        <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-p-new">+ Новый дом</button><button type="button" class="btn btn-line btn-sm" id="vb-p-del">Удалить дом</button></div>
+      </div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pname">Название дома или улицы</label><input id="vb-pname" name="p-name" type="text" maxlength="60" placeholder="ул. а-Римон, 12"></div>
+        <div class="field"><label for="vb-paddr">Город или район <span class="opt">(необязательно)</span></label><input id="vb-paddr" name="p-address" type="text" maxlength="60"></div>
+        <div class="field"><label for="vb-pent">Подъезд <span class="opt">(необязательно)</span></label><input id="vb-pent" name="p-entrance" type="text" maxlength="20" placeholder="Б"></div>
+        <div class="field"><label for="vb-pcom">Члены домового комитета <span class="opt">(необязательно)</span></label><input id="vb-pcom" name="p-committee" type="text" maxlength="80" placeholder="Дина, Йоси и Ави"></div>
+        <div class="field"><label for="vb-pphone">Телефон для обращений</label><input id="vb-pphone" name="p-phone" type="text" inputmode="tel" maxlength="40" placeholder="050-0000000"></div>
+        <div class="field"><label for="vb-psign">Постоянная подпись</label><input id="vb-psign" name="p-sign" type="text" maxlength="60" placeholder="Домовой комитет"></div>
+      </div>
+      <div class="field"><label for="vb-pfix">Постоянные строки в каждом объявлении <span class="opt">(по строке на каждый пункт, в виде «название: значение»)</span></label><textarea id="vb-pfix" name="p-fixedText" maxlength="400" rows="3" placeholder="Взнос: Bit 050-0000000 Уборщик: понедельник и четверг"></textarea></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pstyle">Предпочитаемый стиль дома</label><select id="vb-pstyle" name="p-style"><option value="formal">Строгий официальный</option><option value="warm">Тёплый и дружелюбный</option><option value="urgent">Срочный (красная полоса)</option><option value="chag">Праздничный</option><option value="bw">Чёрно-белый, экономит тонер</option></select></div>
+        <div class="field"><label for="vb-logo">Логотип или картинка <span class="opt">(остаётся на устройстве)</span></label><input id="vb-logo" type="file" accept="image/*"><span class="vb-hint"><span id="vb-logo-st">Нет логотипа</span> <button type="button" class="vb-lnk" id="vb-logo-rm">Убрать</button></span></div>
+      </div>
+      <p class="vb-hint" id="vb-p-msg" role="status"></p>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>3. Объявление</legend>
+      <div class="field"><label for="vb-title">Заголовок</label><input id="vb-title" name="m-title" type="text" maxlength="80"></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-date">Дата</label><input id="vb-date" name="m-date" type="date"></div>
+        <div class="field"><label for="vb-date2">По дату <span class="opt">(для периода, необязательно)</span></label><input id="vb-date2" name="m-dateEnd" type="date"></div>
+        <div class="field"><label for="vb-from">С часа</label><input id="vb-from" name="m-from" type="time"></div>
+        <div class="field"><label for="vb-to">До часа</label><input id="vb-to" name="m-to" type="time"></div>
+      </div>
+      <div class="vb-checks">
+        <label class="vb-chk"><input type="checkbox" name="m-allDay"> <span>Весь день</span></label>
+        <label class="vb-chk"><input type="checkbox" name="m-heb"> <span>Показывать еврейскую дату</span></label>
+      </div>
+      <div class="field"><label for="vb-place">Место <span class="opt">(холл, парковка, квартира 12...)</span></label><input id="vb-place" name="m-place" type="text" maxlength="60"></div>
+      <div class="field"><label for="vb-body">Текст объявления <span class="opt">(новая строка = абзац; *слова* красным)</span></label><textarea id="vb-body" name="m-body" maxlength="900" rows="5"></textarea><button type="button" class="btn btn-line btn-sm vb-red-btn" id="vb-red">Выделить выбранный текст красным</button></div>
+      <div class="field vb-imp-f"><label for="vb-imp"><span class="vb-redt">Важно, красным</span> <span class="opt">(по строке на каждый пункт)</span></label><textarea id="vb-imp" name="m-important" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><label for="vb-req">Просьбы и уточнения <span class="opt">(по строке на каждый пункт)</span></label><textarea id="vb-req" name="m-requests" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><span class="label">Дополнительные строки «название: значение»</span><div id="vb-extras"></div><button type="button" class="btn btn-line btn-sm" id="vb-extra-add">+ Добавить строку</button></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-phone">Телефон для этого объявления <span class="opt">(вместо телефона дома)</span></label><input id="vb-phone" name="m-phone" type="text" inputmode="tel" maxlength="40"></div>
+        <div class="field"><label for="vb-qr">Ссылка для QR-кода <span class="opt">(оплата, группа WhatsApp)</span></label><input id="vb-qr" name="m-qr" type="url" maxlength="300" placeholder="https://"></div>
+        <div class="field"><label for="vb-qrl">Подпись возле кода</label><input id="vb-qrl" name="m-qrLabel" type="text" maxlength="40" placeholder="Отсканируйте для оплаты"></div>
+      </div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>4. Оформление и печать</legend>
+      <div class="field"><span class="label">Стиль</span>
+        <div class="vb-radios" role="radiogroup" aria-label="Стиль">
+          <label><input type="radio" name="m-style" value="formal"> Строгий официальный</label>
+          <label><input type="radio" name="m-style" value="warm"> Тёплый и дружелюбный</label>
+          <label><input type="radio" name="m-style" value="urgent"> Срочный</label>
+          <label><input type="radio" name="m-style" value="chag"> Праздничный</label>
+          <label><input type="radio" name="m-style" value="bw"> Чёрно-белый</label>
+        </div></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-fmt">Размер печати</label><select id="vb-fmt" name="m-fmt"><option value="a4p">A4, вертикально</option><option value="a4l">A4, горизонтально</option><option value="a5x2">Две копии на странице (A5)</option><option value="a3p">A3, вертикально (большая табличка)</option></select></div>
+        <div class="field"><label for="vb-size">Размер букв: меньше → больше</label><input id="vb-size" name="m-size" type="range" min="-4" max="3" step="1"></div>
+      </div>
+      <div class="vb-checks"><label class="vb-chk"><input type="checkbox" name="m-credit"> <span>Строка «Сделано бесплатно на hakelim.com» внизу</span></label></div>
+    </fieldset>
+  </form>
+  <h2 class="vb-h">Так будет выглядеть лист</h2>
+  <div class="vb-view" id="vb-view" role="region" aria-label="Предпросмотр оформленного листа" aria-live="polite"></div>
+  <div class="vb-outs">
+    <button class="btn btn-gold" type="button" id="vb-print">🖨️ Печать (или сохранить в PDF)</button>
+    <button class="btn btn-line" type="button" id="vb-lobby">📺 Экран в холле</button>
+    <button class="btn btn-line" type="button" id="vb-png">🖼️ Картинка для WhatsApp</button>
+    <button class="btn btn-line" type="button" id="vb-wa-text">💬 Текст для WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-copy">Копировать текст</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-png-hd">Картинка 1920×1080 для экрана</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-save">Сохранить объявление</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-link">Ссылка, чтобы поделиться с членом комитета</button>
+    <span class="vb-lbs"><label for="vb-secs">Менять на экране в холле каждые</label> <input id="vb-secs" name="vb-secs" form="vb-form" type="number" min="5" max="120" value="12"> секунд</span>
+    <button class="vb-wa-hidden" type="button" id="vb-wa-img" hidden></button>
+  </div>
+  <p class="vb-hint" id="vb-out-msg" role="status"></p><p class="vb-hint" id="vb-save-msg" role="status"></p><p class="vb-hint" id="vb-link-msg" role="status"></p>
+  <p class="vb-note">Для печати: в окне печати выберите «Сохранить как PDF» или принтер и отключите «Верхние и нижние колонтитулы». Лист получается на одной странице, а красное остаётся красным.</p>
+  <div id="vb-ctx" class="vb-ctx"></div>
+  <section class="vb-after" id="vb-after" hidden aria-labelledby="vb-after-h">
+    <h2 id="vb-after-h">Что ещё можно сделать здесь бесплатно</h2>
+    <p><a href="/kelim/chashiva/hagrala/en/" data-vb-rel="hagrala" data-vb-from="after">Честная жеребьёвка для парковок и дежурств (на английском)</a> · <a href="/kelim/machshev/tizkoret/en/" data-vb-rel="tizkoret" data-vb-from="after">Напоминание на телефоне (на английском)</a> · <a href="/kelim/tochen/wa/en/" data-vb-rel="wa" data-vb-from="after">Оформление текста в WhatsApp (на английском)</a> · <a href="/kelim/" data-vb-rel="home" data-vb-from="after">Все инструменты → (на иврите)</a></p>
+  </section>
+  <details class="vb-fs vb-more"><summary>Сохранённые объявления, резервная копия и восстановление</summary>
+    <div id="vb-saved"></div>
+    <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-export">Сохранить копию в файл</button><label class="btn btn-line btn-sm vb-filebtn">Восстановить из файла<input type="file" id="vb-import" accept=".json,application/json" hidden></label></div>
+    <p class="vb-hint">Всё хранится только в этом браузере. Чтобы передать члену комитета или на другой компьютер: «Ссылка, чтобы поделиться» или копия в файл.</p>
+  </details>
+</div>
+<style id="vb-pg"></style>
+<div id="vb-sheet" aria-hidden="true"></div>
+<section class="k-sec vb-rel" id="vb-rel" aria-labelledby="vb-rel-h">
+  <h2 id="vb-rel-h">Ещё инструменты для домового комитета и дома</h2>
+  <p class="lead2">Все инструменты бесплатны и без регистрации. То, что вы пишете, остаётся в вашем телефоне.</p>
+  <div class="bcards">
+    <a href="/kelim/chashiva/hagrala/" data-vb-rel="hagrala" data-vb-from="block"><span class="em" aria-hidden="true">🎲</span><b>Жеребьёвка</b><span class="d">Распределяете парковки, дежурства или очерёдность? Честная жеребьёвка, которую видят все.</span></a>
+    <a href="/bait/toranut/" data-vb-rel="toranut" data-vb-from="block"><span class="em" aria-hidden="true">🧹</span><b>график дежурств</b><span class="d">График уборки лестничной клетки, который сам меняется каждую неделю.</span></a>
+    <a href="/kelim/mismach/yipui-koach/" data-vb-rel="yipui" data-vb-from="block"><span class="em" aria-hidden="true">📝</span><b>Доверенность</b><span class="d">Жилец, который не может прийти на собрание, поручает соседу голосовать за него.</span></a>
+    <a href="/kesef/taktziv/" data-vb-rel="taktziv" data-vb-from="block"><span class="em" aria-hidden="true">💰</span><b>Бюджет</b><span class="d">Касса комитета: доходы, расходы и сколько осталось.</span></a>
+    <a href="/kelim/machshev/tizkoret/" data-vb-rel="tizkoret" data-vb-from="block"><span class="em" aria-hidden="true">⏰</span><b>Напоминания на телефоне</b><span class="d">Не забыть вовремя отправить или повесить объявление.</span></a>
+    <a href="/kelim/tochen/wa/" data-vb-rel="wa" data-vb-from="block"><span class="em" aria-hidden="true">💬</span><b>Оформление текста в WhatsApp</b><span class="d">Выделите главное и оформите сообщение для группы дома.</span></a>
+    <a href="/bait/mevi/" data-vb-rel="mevi" data-vb-from="block"><span class="em" aria-hidden="true">🎉</span><b>Кто что приносит</b><span class="d">Праздник соседей или трапеза в доме: каждый записывается, что принесёт.</span></a>
+    <a href="/kelim/machshev/mad-raash/" data-vb-rel="raash" data-vb-from="block"><span class="em" aria-hidden="true">🔊</span><b>Шумомер</b><span class="d">Проверьте, сколько это децибел, прежде чем обращаться к соседу.</span></a>
+    <a href="/kelim/mismach/schirut/" data-vb-rel="schirut" data-vb-from="block"><span class="em" aria-hidden="true">📄</span><b>Договор аренды</b><span class="d">В доме есть сдаваемая квартира? Договор незащищённой аренды.</span></a>
+    <a href="/kelim/tochen/moda/" data-vb-rel="moda" data-vb-from="block"><span class="em" aria-hidden="true">🖼️</span><b>Афиша мероприятия</b><span class="d">Мероприятие в доме? Оформленная афиша для печати и статуса.</span></a>
+  </div>
+  <p class="vb-all"><a href="/kelim/" data-vb-rel="home" data-vb-from="block">Все инструменты сайта → (на иврите)</a> · <a href="/kelim/bakasha/ru/" data-vb-rel="bakasha" data-vb-from="block">Не хватает инструмента для домового комитета? Расскажите нам</a></p>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Объявление для жильцов дома: что писать и как вешать</h2>
+  <p>Хорошее объявление отвечает на один вопрос: что происходит и что мне нужно сделать. Тот, кто утром выходит из лифта с сумкой в руке, читает три секунды. Поэтому заголовок короткий, дата и время крупные, а самое важное — красным, в рамке. Всё остальное мельче.</p>
+  <h3>Отключение воды и отключение электричества</h3>
+  <p>В объявлении об отключении воды или электричества нужно сказать, когда начнётся, когда закончится и что делать тем временем: набрать бутылки, выключить бойлер, отсоединить чувствительные приборы. Эти пункты уже есть в готовых шаблонах, и их можно заменить за секунды. Добавьте место (весь дом, только верхние этажи) и примерное время окончания: затянувшееся отключение — самая частая причина жалоб.</p>
+  <h3>Приглашение на собрание жильцов</h3>
+  <p>В приглашении на собрание указывают дату, время, место и короткую повестку. По типовому уставу (такнон мацуй) приглашение принято рассылать минимум за неделю; если у вашего дома есть свой устав, действует он. Это общая информация, а не юридическая консультация. Тот, кто не может прийти, может передать <a href="/kelim/mismach/yipui-koach/en/">Доверенность (на английском)</a> соседу. Повесьте приглашение в холле, отправьте в WhatsApp, а накануне собрания пришлите напоминание.</p>
+  <h3>Взнос в ваад байт без ссор</h3>
+  <p>Напоминание о взносе в ваад байт (домовой комитет) работает хорошо, когда оно деловое и вежливое: спасибо тем, кто заплатил, сумма, способ оплаты и QR-код для сканирования. Имена называть не нужно. Движение денег в кассе удобно вести в<a href="/kesef/taktziv/ru/">таблице доходов и расходов</a>, чтобы показывать жильцам, куда уходят деньги.</p>
+  <h3>Уборка, мусор, парковка и тишина</h3>
+  <p>Постоянные просьбы (не оставлять коляски в холле, складывать картон, не перекрывать парковку) стоит повесить один раз, в приятном оформлении, а не писать каждый раз заново. График уборки лестничной клетки можно вести в<a href="/bait/toranut/en/">график дежурств (на английском)</a>, а проблемы с парковкой решить честной жеребьёвкой. Когда нужно сказать «пожалуйста, соблюдайте тишину», лучше тёплая формулировка в стиле «Тёплый и дружелюбный», чем сердитое письмо.</p>
+  <h3>Где вешать и что лучше для экрана в холле</h3>
+  <p>У лифта, на входной двери и на доске объявлений люди останавливаются, поэтому там вешают один лист с крупным заголовком. Распечатайте его на A4 или на A3 для большой таблички. Если в доме есть экран в холле (плазма), нажмите «Экран в холле»: объявление показывается на весь экран огромными буквами, с часами и датой. Несколько сохранённых объявлений сменяются сами. Нет экрана? Скачайте картинку 1920 на 1080 и перенесите её на флешке.</p>
+  <h3>Профиль дома: данные сохраняются</h3>
+  <p>Название улицы, подъезд, члены комитета, телефон, подпись и постоянные строки вроде «Оплата через Bit: ...» пишутся один раз в профиле дома и появляются в каждом объявлении. Тот, кто ведёт несколько домов, сохраняет профиль для каждого и переключается между ними. Можно поделиться с членом комитета ссылкой или сохранить копию в файл.</p>
+  <h3>WhatsApp дома</h3>
+  <p>Большинство домов общаются в группе WhatsApp. Инструмент готовит и картинку оформленного листа, и готовый текст с выделениями, чтобы отправить одним нажатием. Для другого оформления текста есть <a href="/kelim/tochen/wa/en/">Оформление текста в WhatsApp (на английском)</a>, а для афиши мероприятия в доме, например праздника или новоселья, есть <a href="/kelim/tochen/moda/en/">оформление афиши мероприятия (на английском)</a>. Ещё страницы для печати есть в разделе<a href="/kelim/hadpasa/en/">Листы для печати (на английском)</a>.</p>
+  <h3>Конфиденциальность</h3>
+  <p>Инструмент работает полностью в вашем браузере. Нет сервера, нет регистрации, а имена жильцов и телефоны никуда не отправляются. Если не хотите сохранять данные, просто не заполняйте их. Инструмент бесплатный и без ограничений, часть проекта инструментов Гилада Рахамима: благотворительного проекта, без коммерческой цели.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как написать объявление для жильцов?</summary><p>Выберите шаблон (например, отключение воды), поправьте дату и время и напишите отдельными строками, что важно. Оформленный лист обновляется на глазах, а затем его печатают или отправляют в WhatsApp.</p></details>
+  <details><summary>Как выделить что-то красным?</summary><p>Каждая строка из поля «Важно, красным» печатается красным в красной рамке со значком предупреждения. Внутри текста можно выделить слова звёздочками вокруг них или кнопкой «Отметить красным».</p></details>
+  <details><summary>Можно ли распечатать объявление, чтобы повесить у лифта?</summary><p>Да. Печать идёт на одной странице: A4 вертикально или горизонтально, A3 для большой таблички или две копии на одном листе (A5). При чёрно-белой печати важное остаётся заметным благодаря толстой рамке и значку предупреждения.</p></details>
+  <details><summary>Как показать объявление на экране в холле?</summary><p>Нажмите «Экран в холле», и лист откроется на весь экран с крупными буквами, часами и датой. Если вы сохранили несколько объявлений, они сменяются сами. Можно также скачать картинку 1920 на 1080 и перенести на флешке на экран.</p></details>
+  <details><summary>Как сохранить данные дома?</summary><p>Один раз заполните название, адрес, членов комитета, телефон и подпись — они появятся в каждом объявлении. Можно сохранить несколько домов и переключаться между ними. Всё хранится только на вашем устройстве, и можно сделать копию в файл.</p></details>
+  <details><summary>За сколько дней сообщают о собрании жильцов?</summary><p>По типовому уставу приглашение принято рассылать минимум за неделю, с датой, временем, местом и повесткой. Если у вашего дома есть свой устав, действует он. Это общая информация, а не юридическая консультация.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да, бесплатно, без ограничений, без регистрации и без рекламы. Инструмент — часть проекта инструментов Гилада Рахамима, благотворительного проекта без коммерческой цели.</p></details>
+</section>
+<!--/seo-txt-->
