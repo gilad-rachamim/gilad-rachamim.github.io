@@ -2850,6 +2850,7 @@ function catchUp_() {
 var TYPO_DOMAINS = {};
 'ail.com gmial.com gmal.com gmai.com gamil.com gmaill.com gnail.com gmail.co gmail.con gmail.cm gmail.om gmail.comm gmail.co.il'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'gmail.com'; });
 'walla.vo.il walla.co.ill walla.co.li walla.cil walla.col wala.co.il walla.co.i'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'walla.co.il'; });
+TYPO_DOMAINS['walla.con'] = 'walla.com';
 function typoFix_(email) { var p = String(email).split('@'); return p.length === 2 && TYPO_DOMAINS.hasOwnProperty(p[1]) ? p[0] + '@' + TYPO_DOMAINS[p[1]] : ''; }
 function bounceKind_(text) {
   var t = String(text || '');
