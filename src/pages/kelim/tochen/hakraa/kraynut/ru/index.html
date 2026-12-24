@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_hakraa_kraynut_ru",
+ "title": "Озвучка ИИ бесплатно на иврите – скачайте MP3 | Инструменты Гилада Рахамима",
+ "description": "Озвучка ИИ бесплатно на иврите: напишите текст, выберите мужской или женский голос и скачайте MP3 для видео, презентации или подкаста. Без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Есть бесплатная озвучка ИИ на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Наберите сценарий, выберите мужской или женский голос и скачайте MP3 – без регистрации и без покупки минут.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли использовать озвучку в своём видео?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Созданный файл ваш: для видео, презентации или голосовой почты. Ответственность за содержание сценария лежит на вас, а на платформах, где искусственный контент нужно помечать, – пометьте.\"}}, {\"@type\": \"Question\", \"name\": \"В каком формате приходит озвучка?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Один MP3 на весь сценарий, он открывается в любом распространённом видеоредакторе.\"}}, {\"@type\": \"Question\", \"name\": \"Как добавить длинную паузу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Надёжный способ: создайте каждую часть отдельно и оставьте промежуток между ними при монтаже.\"}}, {\"@type\": \"Question\", \"name\": \"Можно добавить фоновую музыку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Инструмент создаёт только речь. Музыку добавьте при монтаже – только ту, которую вам разрешено использовать.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли клонировать мой голос?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Есть два готовых голоса: мужской и женский.\"}}, {\"@type\": \"Question\", \"name\": \"Подходит ли это для рекламы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Для короткого ролика в соцсетях – да. Для большого эфира советуем сравнить с профессиональным диктором.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-ru.js\" defer></script>",
+ "og_title": "Озвучка ИИ на иврите – бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента (на иврите)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Озвучка текста на иврите",
+   "/kelim/tochen/hakraa/ru/"
+  ],
+  [
+   "ИИ-озвучка на иврите",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Озвучка ИИ бесплатно на иврите – мужской и женский голос</h1>
+  <p class="sub">Напишите текст, выберите мужской или женский голос и скачайте озвучку на иврите в файле <bdi>MP3</bdi>: для видео, презентации, голосового меню или подкаста.</p>
+  <p class="hk-free">Бесплатно · без регистрации · без рекламы · доступно для программ чтения с экрана и клавиатуры</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Текст для озвучки</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Загрузить файл или картинки</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Сфотографировать страницу</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (в том числе отсканированный), Word, текст или фото страниц из галереи. Сканы и картинки распознаются на вашем устройстве.</p>
+    <label for="hk-src">Или вставьте текст сюда:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Кто читает</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Мужской голос</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Женский голос</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Что озвучить</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Полная озвучка, слово в слово</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Краткий голосовой обзор документа</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Преобразовать в аудиофайл</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Остановить преобразование</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Озвучить голосом устройства</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Ход преобразования"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Плеер</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Играть</button>
+      <button type="button" class="btn btn-line" id="hk-back">На 15 секунд назад</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">На 15 секунд вперёд</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Предыдущая глава</button>
+      <button type="button" class="btn btn-line" id="hk-next">Следующая глава</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Скорость озвучки</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Медленно, 0,75×</option>
+        <option value="1" selected>Обычная, 1×</option>
+        <option value="1.25">1,25×</option>
+        <option value="1.5">1,5×</option>
+        <option value="2">2×</option>
+        <option value="2.5">2,5×</option>
+        <option value="3">3×</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Скачать файлом MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Главы</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Показать озвучиваемый текст</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Озвучиваемый текст"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Мои озвучки</h2>
+    <p class="note">Хранятся только на этом устройстве. Откройте и продолжайте слушать с того места, где остановились.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Встроить инструмент на ваш сайт (для фондов, библиотек и учреждений)</summary>
+    <p class="note">Скопируйте эту строку на страницу вашего сайта, и инструмент появится на ней как есть: бесплатно, без регистрации и без рекламы.</p>
+    <label for="hk-embed-code" class="sr">Строка для встраивания</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Копировать строку</button>
+  </details>
+  <p class="hk-by">Инструмент из <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">проекта инструментов Гилада Рахамима</a> — бесплатно, для всех.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Озвучка искусственным интеллектом: иврит, который звучит естественно</h2>
+  <p>Озвучку ИИ создаёт модель искусственного интеллекта вместо записи в студии. На иврите это долгие годы получалось слабо, а в последнее время стало намного лучше: ударения верные, есть вдохи, и звучит так, будто человек читает с листа. Для короткого видео или инструкции это экономит студию, микрофон и повторные дубли.</p>
+  <h3>Озвучка для видео, презентаций и автоответчика</h3>
+  <p>Напишите сценарий, скачайте звуковую дорожку и поместите её на таймлайн в любом видеоредакторе. В презентации добавьте аудиофрагмент к каждому слайду. Небольшой бизнес может сделать приветствие для телефонной станции («Вы позвонили в...» и часы работы) и менять его перед каждым праздником.</p>
+  <h3>Советы, чтобы озвучка звучала профессионально</h3>
+  <p>Пишите так, как говорите. Запятая даёт вдох, точка – остановку, а пустая строка разделяет мысли. Название бренда или иностранный термин пишите ивритскими буквами по произношению. Каждая фраза в рекламе должна держаться сама по себе, чтобы её можно было вырезать при монтаже.</p>
+  <h3>Мужской или женский голос: как выбрать</h3>
+  <p>Сгенерируйте первую фразу обоими голосами и послушайте через динамик телефона – там большинство зрителей. Длинному обучающему материалу нужен спокойный голос, а двадцатисекундной рекламе на пользу чуть более быстрый темп. Скорость в плеере меняется только для прослушивания; если в видео нужен другой темп, настройте его в видеоредакторе.</p>
+  <h3>Сколько времени выходит из текста</h3>
+  <p>В обычном темпе речи около ста сорока слов на иврите занимают минуту. Ролик на полминуты – это около семидесяти слов, а трёхминутное объясняющее видео – около четырёхсот. Стоит измерить получившийся фрагмент, прежде чем подгонять под него картинку.</p>
+  <h3>Когда всё же нужен живой диктор</h3>
+  <p>Для крупной кампании, актёрской озвучки, пения или персонажа с точной эмоцией лучше человек в студии. И если договор или платформа требуют указать, что голос искусственный, – указывайте. Не выдавайте ИИ-голос за конкретного человека и не подражайте чужому голосу.</p>
+  <h3>Без кредитов и без пакетов</h3>
+  <p>Коммерческие сервисы озвучки продают минуты. Здесь нет кошелька и подписки: есть одна дневная квота на всех, а всё, что вы успели создать, остаётся вашим. Сценарий передаётся на голосовой сервер Google только для генерации и у нас не сохраняется, поэтому секретный запуск не стоит набирать раньше времени.</p>
+  <p>Для дальнейшей работы: <a class="gold" href="/kelim/tochen/en/">Инструменты для видео и контента (на английском)</a>, <a class="gold" href="/kelim/tochen/tirgum/koli/en/">Голосовой перевод (на английском)</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/en/">Преобразование текста в речь (на английском)</a>, <a class="gold" href="/kelim/tochen/hakraa/ru/">Чтение вслух на иврите</a>, <a class="gold" href="/kelim/tamlul/ru/">Расшифровка в субтитры</a>. <a class="gold" href="/kelim/pratiut/">Конфиденциальность (на иврите)</a> · <a class="gold" href="/kelim/">Весь проект (на иврите)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Есть бесплатная озвучка ИИ на иврите?</summary><p>Да. Наберите сценарий, выберите мужской или женский голос и скачайте MP3 – без регистрации и без покупки минут.</p></details>
+  <details><summary>Можно ли использовать озвучку в своём видео?</summary><p>Созданный файл ваш: для видео, презентации или голосовой почты. Ответственность за содержание сценария лежит на вас, а на платформах, где искусственный контент нужно помечать, – пометьте.</p></details>
+  <details><summary>В каком формате приходит озвучка?</summary><p>Один MP3 на весь сценарий, он открывается в любом распространённом видеоредакторе.</p></details>
+  <details><summary>Как добавить длинную паузу?</summary><p>Надёжный способ: создайте каждую часть отдельно и оставьте промежуток между ними при монтаже.</p></details>
+  <details><summary>Можно добавить фоновую музыку?</summary><p>Инструмент создаёт только речь. Музыку добавьте при монтаже – только ту, которую вам разрешено использовать.</p></details>
+  <details><summary>Можно ли клонировать мой голос?</summary><p>Нет. Есть два готовых голоса: мужской и женский.</p></details>
+  <details><summary>Подходит ли это для рекламы?</summary><p>Для короткого ролика в соцсетях – да. Для большого эфира советуем сравнить с профессиональным диктором.</p></details>
+</section>

@@ -1,0 +1,177 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_hakraa_ru",
+ "title": "Озвучка текста на иврите голосом — бесплатно в MP3 | Инструменты Гилада Рахамима",
+ "description": "Озвучка текста на иврите голосом мужчины или женщины: загрузите PDF или Word, слушайте до 3× и скачайте MP3. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как озвучить текст на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте текст в поле или загрузите файл, выберите мужской или женский голос и нажмите «Преобразовать в аудиофайл». Через несколько секунд можно слушать.\"}}, {\"@type\": \"Question\", \"name\": \"Это действительно бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы. Это благотворительный проект.\"}}, {\"@type\": \"Question\", \"name\": \"Какие файлы можно загружать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"PDF (в том числе отсканированный), Word (docx), текстовый файл (TXT) и фото страниц с телефона. Можно и вставить текст. Сканы и картинки распознаются на устройстве и озвучиваются голосом устройства, иногда с мелкими ошибками.\"}}, {\"@type\": \"Question\", \"name\": \"Можно выбрать мужской или женский голос?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Перед преобразованием выберите мужской или женский голос.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ускорить озвучку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите скорость в плеере: от 0,75× до 3×. Голос остаётся естественным даже на высокой скорости.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли инструмент с программой чтения с экрана?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Он создан для незрячих и слабовидящих: только клавиатура, кнопки с понятными названиями и сообщения, которые зачитывают NVDA, JAWS, VoiceOver и TalkBack.\"}}, {\"@type\": \"Question\", \"name\": \"Что будет, если дневной лимит закончился?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Уже преобразованное сохранено на устройстве. Можно продолжить на следующий день с того же места, а пока слушать текст встроенным голосом устройства.\"}}, {\"@type\": \"Question\", \"name\": \"Сохраняется ли озвучка?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, только на вашем устройстве, в разделе «Мои озвучки». Можно вернуться и послушать без повторного преобразования, а также удалить одним нажатием.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-ru.js\" defer></script><script src=\"/assets/hakraa-tzilum-ru.js\" defer></script>",
+ "og_title": "Озвучка текста на иврите голосом, похожим на человеческий, — бесплатно",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Создание контента (на иврите)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Озвучка текста на иврите",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Озвучка текста на иврите голосом, как у человека</h1>
+  <p class="sub">Загрузите файл <bdi>PDF</bdi> или <bdi>Word</bdi>или вставьте текст и получите озвучку на иврите, которая звучит так, будто вам читает человек. Слушайте здесь или скачайте файлом <bdi>MP3</bdi>.</p>
+  <p class="hk-free">Бесплатно · без регистрации · без рекламы · доступно для программ чтения с экрана и клавиатуры</p>
+</header>
+<section class="tz" id="tz" aria-labelledby="tz-h">
+  <h2 id="tz-h">Есть страница из книги? Сфотографируйте и послушайте</h2>
+  <button type="button" class="tz-big" id="tz-pick">📷<span>Сфотографировать страницу и послушать</span></button>
+  <input type="file" id="tz-file" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+  <button type="button" class="tz-btn tz-gal" id="tz-gal">🖼️ Выбрать картинки или файл из телефона</button>
+  <input type="file" id="tz-galfile" accept="image/*,.pdf,application/pdf" multiple hidden aria-hidden="true" tabindex="-1">
+  <p class="tz-status" id="tz-status" role="status">Нажмите кнопку, сфотографируйте страницу и подтвердите. Озвучка начнётся сама.</p>
+  <div class="tz-ctl" id="tz-ctl" hidden>
+    <button type="button" class="tz-btn tz-main" id="tz-play">▶ Озвучить</button>
+    <button type="button" class="tz-btn" id="tz-again">↺ С начала</button>
+    <button type="button" class="tz-btn" id="tz-slow">🐢 Медленнее</button>
+    <button type="button" class="tz-btn" id="tz-fast">🐇 Быстрее</button>
+  </div>
+  <p class="tz-text" id="tz-text" dir="rtl"></p>
+  <p class="tz-note">Бесплатно. Картинка остаётся в телефоне. Озвучка голосом устройства.</p>
+  <a class="tz-full" href="/kelim/tochen/hakraa/ru/">Перейти на полную страницу озвучки</a>
+</section>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Текст для озвучки</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Загрузить файл или картинки</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Сфотографировать страницу</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (в том числе отсканированный), Word, текст или фото страниц из галереи. Сканы и картинки распознаются на вашем устройстве.</p>
+    <label for="hk-src">Или вставьте текст сюда:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Кто читает</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Мужской голос</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Женский голос</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Что озвучить</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Полная озвучка, слово в слово</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Краткий голосовой обзор документа</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Преобразовать в аудиофайл</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Остановить преобразование</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Озвучить голосом устройства</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Ход преобразования"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Плеер</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Играть</button>
+      <button type="button" class="btn btn-line" id="hk-back">На 15 секунд назад</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">На 15 секунд вперёд</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Предыдущая глава</button>
+      <button type="button" class="btn btn-line" id="hk-next">Следующая глава</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Скорость озвучки</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Медленно, 0,75×</option>
+        <option value="1" selected>Обычная, 1×</option>
+        <option value="1.25">1,25×</option>
+        <option value="1.5">1,5×</option>
+        <option value="2">2×</option>
+        <option value="2.5">2,5×</option>
+        <option value="3">3×</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Скачать файлом MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Главы</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Показать озвучиваемый текст</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Озвучиваемый текст"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Мои озвучки</h2>
+    <p class="note">Хранятся только на этом устройстве. Откройте и продолжайте слушать с того места, где остановились.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Встроить инструмент на ваш сайт (для фондов, библиотек и учреждений)</summary>
+    <p class="note">Скопируйте эту строку на страницу вашего сайта, и инструмент появится на ней как есть: бесплатно, без регистрации и без рекламы.</p>
+    <label for="hk-embed-code" class="sr">Строка для встраивания</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Копировать строку</button>
+  </details>
+  <p class="hk-by">Инструмент из <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">проекта инструментов Гилада Рахамима</a> — бесплатно, для всех.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Озвучка текста на иврите, как будто вам читает человек</h2>
+  <p>Озвучка текста на иврите годами означала металлический голос, который трудно слушать дольше минуты. Сегодня можно получить озвучку, которая звучит как человек: с дыханием, правильными ударениями и паузами там, где нужно. Эта страница делает это с любым текстом: письмом, статьёй, конспектом, учебной брошюрой или целой книгой.</p>
+  <h3>Кому подходит озвучка текста</h3>
+  <p>Незрячим и слабовидящим, которые хотят услышать документ, не прося кого-то прочитать. Студентам, которым удобнее слушать материал по дороге в университет. Тем, кому трудно читать или у кого устают глаза от экрана. Репатриантам, которые понимают разговорный иврит лучше, чем письменный. И всем, кто хочет слушать длинную статью за рулём, на прогулке или моя посуду.</p>
+  <h3>Чем это отличается от обычной озвучки телефона</h3>
+  <p>В каждом телефоне и компьютере есть встроенный голос, читающий текст, и он хорош для строчки-двух. На длинном тексте он утомляет: одна и та же мелодика в каждой фразе и ошибки в произношении слов без огласовок. Человекоподобный голос здесь понимает всё предложение, поэтому чаще верно читает слова, которые пишутся одинаково, а звучат по-разному.</p>
+  <h3>Как это работает, шаг за шагом</h3>
+  <p>Загрузите файл PDF, Word или TXT либо вставьте текст в поле. Выберите, читать мужчине или женщине, и нажмите кнопку «Преобразовать в аудиофайл». Текст делится на короткие фрагменты, и каждый превращается в озвучку. Уже после первого фрагмента, через несколько секунд, можно нажать «Играть» и начать слушать, а преобразование продолжается в фоне. В конце всё скачивается одним файлом MP3.</p>
+  <h3>Голос как у человека, а не робота</h3>
+  <p>Озвучку делает новый голосовой движок, который понимает фразу, прежде чем произнести её: делает паузу на запятой, понижает голос в конце предложения и спрашивает, когда стоит вопросительный знак. Это звучит так, будто рядом сидит человек и читает вам, а не как механический набор слов. Можно выбрать мужской или женский голос и менять его для каждого документа.</p>
+  <h3>Скорость: от медленной до трёхкратной</h3>
+  <p>В плеере есть выбор скорости: медленно, обычная, 1,25×, 1,5×, 2×, 2,5× и 3×. Высота голоса не меняется даже при ускорении, так что он не звучит как мультфильм. Тот, кто привык слушать быстро, как давние пользователи программ чтения с экрана, может пройти целый документ за треть времени. Выбранная скорость сохраняется до следующего раза.</p>
+  <h3>Длинная книга, главы и продолжение с места остановки</h3>
+  <p>Когда инструмент распознаёт заголовки вроде «Первая глава», «Введение» или «Итоги», он составляет из них список глав, и можно перейти прямо к нужной. Ход преобразования показывается в процентах, а программа чтения с экрана слышит обновление только каждые десять процентов, чтобы не мешать. Преобразованное сохраняется на устройстве в разделе «Мои озвучки»: закройте страницу, вернитесь завтра и продолжайте слушать с той же секунды.</p>
+  <h3>Доступно незрячим и слабовидящим</h3>
+  <p>Инструмент с самого начала создавался для тех, кто не видит экран. Каждая кнопка — настоящая кнопка с понятным названием, всем можно управлять только с клавиатуры (Tab, пробел и Enter), а сообщения о состоянии сами зачитываются NVDA, JAWS, VoiceOver и TalkBack. Кнопки крупные, контраст высокий, ничего не движется и не мигает. Страница соответствует израильскому стандарту доступности 5568 и WCAG 2.2 уровня AA, как подробно описано в<a class="gold" href="/kelim/negishut/">заявлении о доступности (на иврите)</a>.</p>
+  <h3>Краткий голосовой обзор, прежде чем слушать всё</h3>
+  <p>Иногда хочется сначала узнать, что написано в документе. Выберите «Краткий голосовой обзор», и инструмент подготовит резюме на минуту-две простым ивритом и зачитает его: что это за документ, каковы основные пункты и каков итог. Потом решите, слушать ли весь документ.</p>
+  <h3>Приватность, цена и лимит</h3>
+  <p>Инструмент бесплатный, без регистрации и рекламы. Сам файл читается в вашем браузере и никуда не загружается. Только текст фрагмент за фрагментом отправляется на голосовой сервер Google, чтобы стать голосом, и у нас не сохраняется; поэтому не стоит загружать секретный документ. У человекоподобного голоса есть общий дневной лимит на всех пользователей. Когда он кончается, уже преобразованное сохраняется, можно продолжить на следующий день с того же места, а пока слушать встроенным голосом устройства. Все подробности на<a class="gold" href="/kelim/pratiut/">странице о приватности (на иврите)</a>.</p>
+  <h3>Озвучка отсканированных PDF и фото с телефона</h3>
+  <p>Получаете отсканированные страницы или есть печатная книга? Загрузите отсканированный PDF, выберите несколько фото из галереи или снимайте страницу за страницей. Инструмент поворачивает лежащую на боку страницу, разделяет скан разворота и читает по порядку. Озвучка начинается после первой страницы, остальные распознаются в фоне. Всё делается на вашем устройстве, голосом устройства. Снимайте при хорошем свете и близко; возможны мелкие ошибки распознавания.</p>
+  <h3>Встроить инструмент на ваш сайт</h3>
+  <p>Фонд, библиотека, учебное заведение или ведомство, которые хотят дать озвучку своей аудитории, могут встроить инструмент на свой сайт одной строкой кода, бесплатно. Нажмите внизу в инструменте «Встроить инструмент на ваш сайт» и скопируйте строку.</p>
+  <h3>Ещё полезные инструменты</h3>
+  <p><a class="gold" href="/kelim/tamlul/ru/">Расшифровка записей в текст</a> — обратное направление: из голоса в текст · <a class="gold" href="/kelim/tochen/tirgum/mismachim/en/">Перевод документов (на английском)</a> — а потом слушайте перевод на иврите · <a class="gold" href="/kelim/tochen/tirgum/koli/en/">Голосовой перевод (на английском)</a> · <a class="gold" href="/kelim/tochen/en/">Все инструменты для создания контента (на английском)</a> · <a class="gold" href="/kelim/">Все инструменты проекта (на иврите)</a></p>
+  <h3>Ещё страницы озвучки</h3>
+  <p><a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/en/">Текст в речь на иврите (на английском)</a> · <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/en/">Читалка текстов (на английском)</a> · <a class="gold" href="/kelim/tochen/hakraa/kraynut/ru/">ИИ-озвучка на иврите</a> · <a class="gold" href="/kelim/tochen/hakraa/pdf/en/">Озвучка PDF (на английском)</a> · <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/en/">Аудиокнига из любого файла (на английском)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как озвучить текст на иврите?</summary><p>Вставьте текст в поле или загрузите файл, выберите мужской или женский голос и нажмите «Преобразовать в аудиофайл». Через несколько секунд можно слушать.</p></details>
+  <details><summary>Это действительно бесплатно?</summary><p>Да. Бесплатно, без регистрации и без рекламы. Это благотворительный проект.</p></details>
+  <details><summary>Какие файлы можно загружать?</summary><p>PDF (в том числе отсканированный), Word (docx), текстовый файл (TXT) и фото страниц с телефона. Можно и вставить текст. Сканы и картинки распознаются на устройстве и озвучиваются голосом устройства, иногда с мелкими ошибками.</p></details>
+  <details><summary>Можно выбрать мужской или женский голос?</summary><p>Да. Перед преобразованием выберите мужской или женский голос.</p></details>
+  <details><summary>Можно ускорить озвучку?</summary><p>Да. Выберите скорость в плеере: от 0,75× до 3×. Голос остаётся естественным даже на высокой скорости.</p></details>
+  <details><summary>Работает ли инструмент с программой чтения с экрана?</summary><p>Да. Он создан для незрячих и слабовидящих: только клавиатура, кнопки с понятными названиями и сообщения, которые зачитывают NVDA, JAWS, VoiceOver и TalkBack.</p></details>
+  <details><summary>Что будет, если дневной лимит закончился?</summary><p>Уже преобразованное сохранено на устройстве. Можно продолжить на следующий день с того же места, а пока слушать текст встроенным голосом устройства.</p></details>
+  <details><summary>Сохраняется ли озвучка?</summary><p>Да, только на вашем устройстве, в разделе «Мои озвучки». Можно вернуться и послушать без повторного преобразования, а также удалить одним нажатием.</p></details>
+</section>
