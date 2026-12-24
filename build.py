@@ -1250,7 +1250,7 @@ def cta_kind(p, title):
         return "play"
     if re.search(r"/(zmanim|shabat|tefillin)/|בדיקת|מועד|תאריך|מתי |שעת |\bdates?\b|\btime\b|heure|когда", p + " " + t):
         return "check"
-    if re.search(r"/(tehillim|parasha|sipurim|chadashot|chanuka|shut|giur|herayon)/", p):
+    if re.search(r"/(tehillim|parasha|sipurim|chadashot|chanuka|shut|giur|herayon|blender)/", p):
         return "read"
     return "try"
 

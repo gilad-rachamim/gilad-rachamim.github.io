@@ -1,0 +1,213 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "tochen_blender",
+ "title": "מדריך בלנדר בעברית: תלת מימד עם Claude",
+ "og_image": "blender/og.jpg",
+ "description": "מדריך בלנדר בעברית: כותבים משפט ל-Claude ומקבלים סצנה תלת מימדית.",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "מדריך בלנדר",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bl-card{margin:0 0 1.6rem}.bl-card img,.bl-card video,.bl-pair img,.bl-hero img,.bl-hero video{display:block;width:100%;height:auto;border-radius:14px}.bl-prompt{border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:.7rem 0;line-height:1.8}.bl-acts{display:flex;flex-wrap:wrap;gap:.5rem}.bl-note{color:var(--body)}.bl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:.6rem 0 1.4rem}.bl-pair figure{margin:0}.bl-pair figcaption{padding:.35rem 0;font-weight:700}.bl-steps li{margin:0 0 .5rem;line-height:1.8}.bl-road{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.bl-road a{border:1px solid var(--gold);border-radius:999px;padding:.4rem .9rem;text-decoration:none}.seo-txt p.bl-code{color:#f4f1e8}.bl-code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0e1628;color:#f4f1e8;border-radius:10px;padding:10px 12px;overflow-x:auto}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"האם צריך לדעת לתכנת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. כותבים במילים מה רוצים, ו-Claude כותב את הקוד. כדאי לקרוא אותו, כך לומדים מהר איזו שורה משנה מה.\"}}, {\"@type\": \"Question\", \"name\": \"כמה זה עולה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בלנדר חינמי לגמרי. לפי ההדרכה הרשמית, גם החיבור ל-Claude זמין בכל תוכנית, כולל החינמית, שיש לה מכסת הודעות מוגבלת. תשלום נדרש רק אם רוצים מנוי גדול יותר, או מודל וידאו שהופך את התמונה לצילום חי.\"}}, {\"@type\": \"Question\", \"name\": \"איזה מחשב צריך?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בניית הסצנה קלה. הרינדור (חישוב התמונה) הוא החלק הכבד: בלי כרטיס מסך טוב תמונה יכולה לקחת הרבה דקות. אפשר להוריד את הדגימות ל-32 ואת הגודל ל-50 אחוז בזמן ניסיונות.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר בטלפון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"את בלנדר אי אפשר להתקין בטלפון. אפשר לקרוא כאן ולהעתיק בקשות, אבל הבנייה עצמה במחשב.\"}}, {\"@type\": \"Question\", \"name\": \"למה לבנות בקוד ולא לבקש ממחולל וידאו?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כשמבקשים ממחולל תיקון קטן, הוא עלול לצייר הכול מחדש. בעולם שבנוי מקוד משנים מספר אחד, וכל השאר נשאר בדיוק כפי שהיה.\"}}, {\"@type\": \"Question\", \"name\": \"העברית יוצאת הפוכה, מה עושים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מבקשים מ-Claude להפוך את סדר האותיות בקוד, כמו בדוגמה בדף. לשורות שמשלבות עברית ומספרים או אנגלית, עדיף להוסיף את הכיתוב אחרי הרינדור בתוכנת עריכה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להשתמש בתמונות לעסק שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"את הקבצים שהורדתם מכאן אפשר לשנות ולהשתמש בהם בחופשיות. על התוכנות עצמן חלים התנאים של בלנדר ושל Anthropic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/blender-guide.js\" defer></script>"
+}
+-->
+<header class="k-hero">
+  <h1>מדריך בלנדר בעברית: תלת מימד וסרטונים עם Claude</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. מתוך מיזם הכלים של גילעד רחמים.</p>
+  <p class="sub">כותבים במילים מה רוצים, Claude כותב את הקוד, ובלנדר הופך אותו לעולם. עודכן: 24.12.2026.</p>
+</header>
+
+<section class="k-sec bl-hero">
+  <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/island.webp" aria-label="אי עם דקלים בשקיעה, נבנה כולו מקוד"><source src="/assets/blender/island.mp4" type="video/mp4"></video>
+  <p class="bl-note">האי הזה לא צולם ולא צויר. הוא קובץ קוד אחד. <a href="#p-island">לבקשה ולקבצים</a></p>
+</section>
+
+<section class="k-sec"><nav class="bl-road" aria-label="מפת המדריך"><a href="#s-install">1. מתקינים</a><a href="#s-first">2. סצנה ראשונה</a><a href="#bl-p">3. 9 דוגמאות</a><a href="#s-change">4. משנים שורה</a><a href="#s-video">5. וידאו</a><a href="#s-bugs">תקלות</a></nav></section>
+
+<section class="k-sec seo-txt">
+  <h2>מה זה בלנדר, ולמה לחבר אותו ל-Claude</h2>
+  <p>בלנדר (Blender) הוא תוכנת תלת מימד חינמית בקוד פתוח: במה, חומרים, תאורה, מצלמה ואנימציה. כמעט כל כפתור בה הוא גם פקודה בשפת Python, ולכן Claude, שכותב קוד, יכול לבנות בה סצנה שלמה לפי תיאור בעברית. לא צריך ללמוד את מאות הכפתורים כדי להתחיל.</p>
+  <p>היתרון הגדול מול מחולל תמונות או וידאו הוא השליטה. רוצים שקיעה נמוכה יותר? משנים מספר אחד. האי, הדקלים והמצלמה לא זזים. לא משלמים על כל ניסיון, והתוצאה חוזרת על עצמה בדיוק.</p>
+  <p>ומה פחות טוב: אנשים, פנים ושיער קשה מאוד לבנות בקוד. לתמונה של אדם אמיתי עדיף צילום או מודל וידאו.</p>
+
+  <h2 id="s-install">התקנה: שתי דרכים</h2>
+  <h3>הדרך הקלה: להעתיק קוד (מומלץ להתחלה)</h3>
+  <ol class="bl-steps">
+    <li>מורידים את בלנדר מ-<a href="https://www.blender.org/download/" rel="noopener">blender.org/download</a> ומתקינים. אנחנו בדקנו בגרסה 5.2 LTS.</li>
+    <li>פותחים את Claude, באתר או באפליקציה, וכותבים מה לבנות. מוסיפים: ״כתוב סקריפט Python לבלנדר 5.2״.</li>
+    <li>בבלנדר פותחים את הלשונית Scripting, לוחצים New, מדביקים את הקוד ולוחצים Run Script (המשולש).</li>
+    <li>לוחצים F12 כדי לחשב את התמונה, ו-Image ואז Save As כדי לשמור.</li>
+  </ol>
+  <h3>הדרך המחוברת: Claude עובד ישר בתוך בלנדר</h3>
+  <p>יש חיבור (connector) רשמי שבנו מפתחי בלנדר. לפי <a href="https://claude.com/resources/tutorials/using-the-blender-connector-in-claude" rel="noopener">ההדרכה הרשמית</a> צריך Claude Desktop (בכל תוכנית, גם בחינם) ובלנדר 4.2 ומעלה.</p>
+  <ol class="bl-steps">
+    <li>ב-Claude Desktop נכנסים לרשימת המחברים (Connectors), מחפשים Blender ומוסיפים.</li>
+    <li>פותחים את <a href="https://www.blender.org/lab/mcp-server/" rel="noopener">דף התוסף של בלנדר</a>, וגוררים את קישור ההתקנה אל חלון בלנדר פעמיים: בפעם הראשונה הוא מוסיף את המאגר, בשנייה מתקין את התוסף.</li>
+    <li>בבלנדר: Edit, אחר כך Preferences, אחר כך Add-ons. מוצאים את התוסף ולוחצים על הפעלת השרת (start MCP server).</li>
+    <li>חוזרים ל-Claude ומבקשים, למשל: ״תסתכל על הסצנה הפתוחה ותוסיף אי עם דקלים״.</li>
+  </ol>
+  <p>בדקנו את החיבור בעצמנו עם התוסף הרשמי בגרסה 1.0.3: השרת עלה, הציג 26 כלים, והרצת קוד דרכו הוסיפה אובייקט לסצנה. את ההתקנה דרך המסכים של Claude Desktop ואת המגבלות של התוכנית החינמית לא בדקנו.</p>
+  <p><b>חשוב:</b> דרך החיבור Claude מריץ קוד על המחשב שלכם. שמרו את הקובץ לפני בקשה גדולה, ואל תחברו אותו לקובץ יחיד שאין לו עותק.</p>
+
+  <h2>איך כותבים בקשה טובה: 5 חלקים</h2>
+  <ol class="bl-steps">
+    <li><b>מה:</b> ״אי קטן עם דקלים״.</li>
+    <li><b>פרטים:</b> צבעים, חומרים וכמות.</li>
+    <li><b>אור:</b> ״שקיעה כתומה״, ״תאורת אולפן״.</li>
+    <li><b>מצלמה:</b> מאיפה מסתכלים, והאם היא זזה.</li>
+    <li><b>מה ניתן לשנות:</b> ״את גובה השמש תשים במשתנה בראש הקוד״.</li>
+  </ol>
+  <h3>דף עבודה להדפסה או למילוי במחשב</h3>
+  <p>מורידים את <a href="/assets/blender/blender-daf-avoda.pdf" download data-dl>דף העבודה (PDF)</a>, פותחים את <a href="/kelim/machshev/milui-tofes-pdf/">כלי מילוי טופס PDF</a>, בוחרים את הקובץ שהורדתם, לוחצים על כל שורה וכותבים. אפשר גם להדפיס ולמלא בעט.</p>
+
+  <h2 id="s-first">סצנה ראשונה ב-10 דקות</h2>
+  <p>הדביקו ל-Claude את הבקשה הזאת:</p>
+  <p class="bl-prompt" id="t-first">כתוב סקריפט Python לבלנדר 5.2: שולחן עץ, עליו ספל כתום וספר כחול, תאורה חמה מהצד ומצלמה שמסתכלת מלמעלה באלכסון. המנוע Cycles. נקה קודם את הסצנה.</p>
+  <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-first">📋 להעתיק את הבקשה</button></p>
+  <p>מריצים את הקוד, לוחצים F12, ורואים תמונה. לא אהבתם משהו? כותבים ל-Claude ״הספל גבוה מדי״ או ״אור קריר יותר״, ומריצים שוב. אם יש שגיאה אדומה, מעתיקים אותה ל-Claude כמו שהיא. זה כל הלופ: מבקשים, מריצים, מסתכלים, מתקנים.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="bl-p">
+  <h2 id="bl-p">9 בקשות שבדקנו, עם התוצאה</h2>
+  <p>לכל בקשה Claude כתב את הקוד, הרצנו אותו בבלנדר 5.2 LTS, וזו התוצאה שיצאה. אצלכם היא תצא קצת אחרת, וזה טבעי. מי שרוצה בדיוק אותה תוצאה, מוריד את הקוד או את הקובץ. <a href="/assets/blender/blender-guide.zip" download data-dl>להורדת הכול בקובץ אחד</a>.</p>
+  <article class="bl-card" id="p-island">
+    <h3>1. אי עם דקלים בשקיעה</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/island.webp" aria-label="אנימציה: אי עם דקלים בשקיעה"><source src="/assets/blender/island.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-island">בנה לי בבלנדר אי קטן עם חול ודשא, שלושה דקלים נטויים, ים עם גלים עדינים ושמש שוקעת כתומה. את גובה השמש תשים במשתנה אחד בראש הקוד. המצלמה מקיפה את האי לאט, 4 שניות.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-island">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/island.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/island.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">הקוד מחשב את גובה האי בפונקציה, ובונה דקל אחד שחוזר שלוש פעמים במידות אחרות.</p>
+  </article>
+  <article class="bl-card" id="p-hanukkah">
+    <h3>2. חנוכייה מזהב עם נרות</h3>
+    <img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="תוצאה: חנוכייה מזהב עם נרות">
+    <p class="bl-prompt" id="t-hanukkah">בנה חנוכייה מזהב עם שמונה קנים ושמש באמצע, נרות עם להבה שמאירה באמת, שולחן עץ ורקע כחול כהה של ערב. מספר הנרות הדולקים במשתנה אחד.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hanukkah">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">כל להבה היא גם מקור אור קטן, ולכן הזהב מחזיר אותה.</p>
+  </article>
+  <article class="bl-card" id="p-gift">
+    <h3>3. קופסת מתנה עם קונפטי</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/gift.webp" aria-label="אנימציה: קופסת מתנה עם קונפטי"><source src="/assets/blender/gift.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-gift">בנה קופסת מתנה אדומה עם סרט זהב וקשר, קונפטי צבעוני באוויר, שלוש תאורות צבעוניות ועומק שדה. המצלמה מסתובבת סביבה.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-gift">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/gift.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/gift.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">מתאים לפתיח של סרטון מבצע או ברכה.</p>
+  </article>
+  <article class="bl-card" id="p-chart">
+    <h3>4. גרף תלת ממד של הכנסות והוצאות</h3>
+    <img src="/assets/blender/chart.webp" width="1200" height="900" loading="lazy" alt="תוצאה: גרף תלת ממד של הכנסות והוצאות">
+    <p class="bl-prompt" id="t-chart">הפוך את המספרים האלה לגרף תלת ממדי: הכנסות בירוק, הוצאות באדום, שישה חודשים, ולפני כל חודש ערימת מטבעות לפי הרווח.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-chart">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/chart.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/chart.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">מחליפים את שתי שורות המספרים בנתונים שלכם ומריצים שוב.</p>
+  </article>
+  <article class="bl-card" id="p-hebrew">
+    <h3>5. כיתוב תלת ממד בעברית</h3>
+    <img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="תוצאה: כיתוב תלת ממד בעברית">
+    <p class="bl-prompt" id="t-hebrew">כתוב בבלנדר ״שלום עולם״ באותיות זהב עבות, ושורה קטנה בלבן מתחת, על רצפה מבריקה. שים לב שעברית צריכה לצאת בכיוון הנכון.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hebrew">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/hebrew.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/hebrew.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">זו התקלה הנפוצה ביותר, והתיקון שלה בשורה אחת (בהמשך הדף).</p>
+  </article>
+  <article class="bl-card" id="p-forest">
+    <h3>6. יער שלם מעץ אחד</h3>
+    <img src="/assets/blender/forest.webp" width="1200" height="900" loading="lazy" alt="תוצאה: יער שלם מעץ אחד">
+    <p class="bl-prompt" id="t-forest">בנה נוף עם גבעות ואגם, ופזר עליו 1,600 עצי מחט בארבעה גוונים. בנה עץ אחד ושכפל אותו, כדי שהקובץ יישאר קל.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-forest">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/forest.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/forest.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">השכפול חולק את אותו מבנה, ולכן 1,600 עצים לא מכבידים על המחשב.</p>
+  </article>
+  <article class="bl-card" id="p-room">
+    <h3>7. חדר קטן במבט איזומטרי</h3>
+    <img src="/assets/blender/room.webp" width="1200" height="900" loading="lazy" alt="תוצאה: חדר קטן במבט איזומטרי">
+    <p class="bl-prompt" id="t-room">בנה חדר מגורים קטן במבט מלמעלה באלכסון: ספה כחולה, שולחן עץ, מדף ספרים צבעוניים, עציץ, מנורה שמאירה ותמונה על הקיר.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-room">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/room.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/room.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">טוב כדי לתכנן סידור חדר או לאייר שיעור.</p>
+  </article>
+  <article class="bl-card" id="p-bottle">
+    <h3>8. צילום מוצר: בקבוק זכוכית</h3>
+    <img src="/assets/blender/bottle.webp" width="1200" height="1200" loading="lazy" alt="תוצאה: צילום מוצר: בקבוק זכוכית">
+    <p class="bl-prompt" id="t-bottle">צור צילום מוצר יוקרתי: בקבוק זכוכית בצבע ענבר עם תווית ופקק זהב, על רצפה כהה ומבריקה, עלים מסביב, תאורת סטודיו.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-bottle">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/bottle.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/bottle.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">הזכוכית מחושבת קרן אחרי קרן, ולכן ההשתקפויות אמיתיות.</p>
+  </article>
+  <article class="bl-card" id="p-balls">
+    <h3>9. אנימציה: כדורים קופצים</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/balls.webp" aria-label="אנימציה: אנימציה: כדורים קופצים"><source src="/assets/blender/balls.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-balls">צור אנימציה של חמישה כדורים צבעוניים שקופצים בזה אחר זה, עם מעיכה קלה כשהם פוגעים ברצפה. 3 שניות.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-balls">📋 להעתיק את הבקשה</button>
+      <a class="btn btn-line" href="/assets/blender/balls.py" download data-dl>⬇️ הקוד</a>
+      <a class="btn btn-line" href="/assets/blender/balls.blend" download data-dl>⬇️ קובץ בלנדר</a></p>
+    <p class="bl-note">שיעור ראשון באנימציה: תזמון ומעיכה.</p>
+  </article>
+</section>
+
+<section class="k-sec seo-txt">
+  <h2 id="s-change">שינוי בשורה אחת, לפני ואחרי</h2>
+  <h3>גובה השמש</h3>
+  <p class="bl-code">SUN_H = 14 &rarr; SUN_H = 3</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/island_still.webp" width="1200" height="900" loading="lazy" alt="אי בשקיעה: לפני"><figcaption>שמש בגובה 14 מעלות</figcaption></figure><figure><img src="/assets/blender/island_low.webp" width="1200" height="900" loading="lazy" alt="אי בשקיעה: אחרי"><figcaption>שמש בגובה 3 מעלות</figcaption></figure></div>
+  <h3>כמה נרות דולקים</h3>
+  <p class="bl-code">LIT = 8 &rarr; LIT = 2</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="חנוכייה: לפני"><figcaption>כל הנרות</figcaption></figure><figure><img src="/assets/blender/hanukkah_2.webp" width="1200" height="900" loading="lazy" alt="חנוכייה: אחרי"><figcaption>שני נרות והשמש</figcaption></figure></div>
+  <h3>עברית הפוכה</h3>
+  <p class="bl-code">FIX = False &rarr; FIX = True</p>
+  <p>בלנדר 5.2, כפי שהרצנו אותו, צייר את האותיות משמאל לימין. ההיפוך בקוד הוא <span dir="ltr">t[::-1]</span>.</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hebrew_bad.webp" width="1200" height="900" loading="lazy" alt="כיתוב בעברית: לפני"><figcaption>בלי התיקון: הפוך</figcaption></figure><figure><img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="כיתוב בעברית: אחרי"><figcaption>עם התיקון</figcaption></figure></div>
+
+  <h2 id="s-video">המסלול בתשלום: להפוך תמונה לצילום חי</h2>
+  <p>בלנדר נותן שליטה: מקום, מצלמה ותזמון. מודל וידאו יכול להלביש על זה תנועה ומראה של צילום. לקחנו את תמונת האי, שלחנו אותה למודל <span dir="ltr">p-video</span> (דרך RunPod) וביקשנו תנועה של גלים ודקלים.</p>
+  <video controls muted loop playsinline preload="none" width="1280" height="704" poster="/assets/blender/island_ai.webp" aria-label="תמונת האי אחרי מודל וידאו"><source src="/assets/blender/island_ai.mp4" type="video/mp4"></video>
+  <p><b>העלות בפועל:</b> 0.10 דולר ל-5 שניות, שהם בערך 0.33 ₪ (שער 3.31 ₪ לדולר, 24.12.2026). כל ניסיון נוסף עולה שוב. לכן כדאי לגמור את השליטה בבלנדר, ורק אז לשלוח.</p>
+  <p>שימו לב: מודל וידאו מצייר כל פיקסל מחדש, אז טקסט קטן ופרטים עדינים עלולים להשתנות. השוו לתמונה המקורית לפני שמפרסמים. מדריכים נוספים: <a href="/kelim/tochen/studio/">אולפן ליצירת תוכן</a>.</p>
+
+  <h2 id="s-bugs">תקלות נפוצות</h2>
+  <h3>״הקוד נפל עם שגיאה״</h3>
+  <p>לרוב זה קוד שנכתב לגרסת בלנדר ישנה. מעתיקים את השגיאה ל-Claude ומציינים את הגרסה שלכם.</p>
+  <h3>התמונה שחורה</h3>
+  <p>חסרה תאורה, או שהמצלמה מסתכלת לכיוון אחר. מבקשים: ״תוסיף שמש ותכוון את המצלמה לאובייקט״.</p>
+  <h3>הרינדור איטי והמחשב מתחמם</h3>
+  <p>ב-Render Properties מורידים את הדגימות (Samples), ומקטינים את Resolution ל-50 אחוז. ב-Preferences ואז System מפעילים את כרטיס המסך. את התמונות בדף חישבנו בשרת עם כרטיס מסך חזק, לא במחשב ביתי.</p>
+  <h3>אזהרה על HIP בחלון השחור</h3>
+  <p>אצלנו הופיעה אזהרה <span dir="ltr">HIPEW initialization failed</span> במחשב עם כרטיס NVIDIA. הרינדור עבד כרגיל.</p>
+  <h3>החיבור ל-Claude לא עובד</h3>
+  <p>בודקים שבלנדר פתוח, שהשרת בתוסף הופעל, ושאתם ב-Claude Desktop ולא באתר.</p>
+
+  <h2>קרדיט</h2>
+  <p>ההשראה למדריך: <a href="https://www.facebook.com/reel/1699314068499643/" rel="noopener">הריל של Yuval Avidani</a> על בניית עולם בקוד לפני שמג'נרטים. המדריך, הסצנות והקבצים שלנו נבנו בנפרד.</p>
+  <p>עוד מהמיזם: <a href="/kelim/tochen/">כלי תוכן</a>, <a href="/kelim/tochen/studio/">אולפן</a>, <a href="/kelim/tichnut/">כלים לתכנות</a>, <a href="/kelim/tichnut/gpu/">מחשבון GPU</a>, <a href="/kelim/tochen/collage/">קולאז' תמונות</a>, <a href="/kelim/bakasha/">לבקש כלי שחסר</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>האם צריך לדעת לתכנת?</summary><p>לא. כותבים במילים מה רוצים, ו-Claude כותב את הקוד. כדאי לקרוא אותו, כך לומדים מהר איזו שורה משנה מה.</p></details>
+  <details><summary>כמה זה עולה?</summary><p>בלנדר חינמי לגמרי. לפי ההדרכה הרשמית, גם החיבור ל-Claude זמין בכל תוכנית, כולל החינמית, שיש לה מכסת הודעות מוגבלת. תשלום נדרש רק אם רוצים מנוי גדול יותר, או מודל וידאו שהופך את התמונה לצילום חי.</p></details>
+  <details><summary>איזה מחשב צריך?</summary><p>בניית הסצנה קלה. הרינדור (חישוב התמונה) הוא החלק הכבד: בלי כרטיס מסך טוב תמונה יכולה לקחת הרבה דקות. אפשר להוריד את הדגימות ל-32 ואת הגודל ל-50 אחוז בזמן ניסיונות.</p></details>
+  <details><summary>אפשר בטלפון?</summary><p>את בלנדר אי אפשר להתקין בטלפון. אפשר לקרוא כאן ולהעתיק בקשות, אבל הבנייה עצמה במחשב.</p></details>
+  <details><summary>למה לבנות בקוד ולא לבקש ממחולל וידאו?</summary><p>כשמבקשים ממחולל תיקון קטן, הוא עלול לצייר הכול מחדש. בעולם שבנוי מקוד משנים מספר אחד, וכל השאר נשאר בדיוק כפי שהיה.</p></details>
+  <details><summary>העברית יוצאת הפוכה, מה עושים?</summary><p>מבקשים מ-Claude להפוך את סדר האותיות בקוד, כמו בדוגמה בדף. לשורות שמשלבות עברית ומספרים או אנגלית, עדיף להוסיף את הכיתוב אחרי הרינדור בתוכנת עריכה.</p></details>
+  <details><summary>אפשר להשתמש בתמונות לעסק שלי?</summary><p>את הקבצים שהורדתם מכאן אפשר לשנות ולהשתמש בהם בחופשיות. על התוכנות עצמן חלים התנאים של בלנדר ושל Anthropic.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" style="text-align:center">
+  <p><button type="button" class="btn btn-gold" data-share-tool="wa">📤 לשלוח את המדריך לחבר בווטסאפ</button></p>
+</section>
