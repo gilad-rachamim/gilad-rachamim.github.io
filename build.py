@@ -468,12 +468,27 @@ NEFESH_JOIN_EN = """<section class="join" id="join" aria-labelledby="join-h"><di
   </form>
 </div></section>"""
 
+NEFESH_HELP_RU = """<aside class="help-strip" aria-label="Срочная помощь"><div class="in"><span>Тяжело прямо сейчас?</span><a class="rega" href="/nefesh/rega/">Экран «тяжёлый момент» (на иврите) →</a><a href="tel:*8944" data-line="8944">Нефеш Ахат <span dir="ltr">*8944</span></a><a href="tel:1201" data-line="1201">ЭРАН <span dir="ltr">1201</span></a><a href="tel:*3362" data-line="3362">НАТАЛЬ <span dir="ltr">*3362</span></a></div></aside>"""
+
+NEFESH_JOIN_RU = """<section class="join" id="join" aria-labelledby="join-h"><div class="in">
+  <h2 id="join-h">Остаёмся на связи?</h2>
+  <p>Если вам это помогло, вы можете присоединиться к семье инструментов: не чаще одного письма в неделю – с новым инструментом, добрым словом и иногда с приятным бонусом. Инструменты всегда будут работать и без этого.</p>
+  <form class="lead-form" id="join-form" data-ready="{ready}" action="{endpoint}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="j-name">Имя</label><input id="j-name" name="fname" type="text" autocomplete="given-name" required maxlength="40"></div>
+    <div class="field"><label for="j-mail">Эл. почта</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
+    <label class="check"><input type="checkbox" required> <span>Я хочу получать письма от семьи инструментов (новые инструменты, новости и иногда бонусы). Отписаться можно в один клик в любой момент.</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Присоединиться</button>
+    <p class="privacy">Сохраняются только имя и эл. почта – у Гилада Рахамима, и никому не передаются. То, что вы пишете в инструментах, никуда не отправляется. Удаление – по просьбе в любой момент. <a href="/mohel/privacy/">Конфиденциальность (на иврите)</a></p>
+  </form>
+</div></section>"""
+
 def nefesh_blocks(html, lang=None):
-    html = html.replace("{{N:help}}", {"fr": NEFESH_HELP_FR, "en": NEFESH_HELP_EN}.get(lang, NEFESH_HELP))
-    join = {"fr": NEFESH_JOIN_FR, "en": NEFESH_JOIN_EN}.get(lang, NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
+    html = html.replace("{{N:help}}", {"fr": NEFESH_HELP_FR, "en": NEFESH_HELP_EN, "ru": NEFESH_HELP_RU}.get(lang, NEFESH_HELP))
+    join = {"fr": NEFESH_JOIN_FR, "en": NEFESH_JOIN_EN, "ru": NEFESH_JOIN_RU}.get(lang, NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
     html = html.replace("{{N:join:wait}}", join.replace('class="join"', 'class="join wait"', 1))
     html = html.replace("{{N:join}}", join)
-    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else en_foot("/nefesh/", "All wellbeing tools", m.group(1), " It then opens like an app, even offline.") if lang == "en" else NEFESH_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else en_foot("/nefesh/", "All wellbeing tools", m.group(1), " It then opens like an app, even offline.") if lang == "en" else ru_foot("/nefesh/", "Все инструменты (на иврите)", m.group(1)) if lang == "ru" else NEFESH_FOOT.format(text=m.group(1)), html)
 
 # ---------- כלים לכסף: פוטר קבוע בכל כלי ----------
 KESEF_FOOT = """<div class="tool-foot">
@@ -1404,6 +1419,19 @@ def kesher_band(p, meta):
                 'Ainsi le site reste gratuit pour tous ceux qui souhaitent se marier. Une œuvre de bienfaisance, sans but lucratif.</div><div class="actions">'
                 '<a class="btn btn-gold" href="/kelim/shutafim/fr/" data-sh="shutaf">Devenir partenaire du projet</a>'
                 f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
+    if "/ru/" in p:
+        g = SHUTAF_GIFT.get("ru", SHUTAF_GIFT["he"])
+        u = "/kelim/shutafim/ru/" if (pathlib.Path("src/pages") / "kelim/shutafim/ru/index.html").exists() else "/kelim/shutafim/"
+        return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">От анкеты до хупы</h2>'
+                '<p>Когда прозвучит «да», инструменты для торжества уже ждут (страницы на иврите):</p><div class="actions">'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">Приглашение на помолвку (на иврите)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">Приглашение на свадьбу (на иврите)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/ishurim/">Подтверждения участия (на иврите)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">Шева брахот (на иврите)</a></div></section>'
+                '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Партнёры проекта получают равный подарок</h2>'
+                f'<div class="sh-note">{g["t"]} Так сайт остаётся бесплатным для всех, кто хочет создать семью. Благотворительный проект без цели наживы.</div><div class="actions">'
+                f'<a class="btn btn-gold" href="{u}" data-sh="shutaf">Стать партнёром проекта</a>'
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">{g["btn"]}</a></div></section>')
     if "/en/" in p:
         return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">From the card to the wedding</h2>'
                 '<p>When the yes comes, the event tools are already waiting (the pages are in Hebrew):</p><div class="actions">'
@@ -2222,7 +2250,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "{{mapa}}" in content:
         content = content.replace("{{mapa}}", mapa_html())
     if meta.get("site") == "nefesh":
-        content = nefesh_blocks(content, next((l for l in ("fr", "en") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
+        content = nefesh_blocks(content, next((l for l in ("fr", "en", "ru") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     if meta.get("site") == "kesef":
         content = kesef_blocks(content, next((l for l in ("fr", "en", "ru") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     rel = path.relative_to(SRC).as_posix()            # e.g. mohel/moed/index.html
