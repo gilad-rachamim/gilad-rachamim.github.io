@@ -1,0 +1,90 @@
+(function () {
+  var root = document.querySelector('[data-g73]');
+  if (!root) return;
+  var kind = root.getAttribute('data-g73');
+  var $ = function (s) { return root.querySelector(s); };
+  var status = function (t) { var e = $('[data-status]'); if (e) e.textContent = t; };
+  var on = function (s, ev, f) { var e = $(s); if (e) e.addEventListener(ev, f); };
+
+  if (kind === 'shtar') {
+    var doc = $('[data-doc]');
+    var val = function (k) { return $('[data-g73-' + k + ']').value.trim() || '______________'; };
+    var day = function (d) { return d.toLocaleDateString('he-IL'); };
+    var make = function () {
+      var sum = +$('[data-g73-sum]').value, due = $('[data-g73-due]').value;
+      var n = Math.min(120, Math.max(1, Math.floor(+$('[data-g73-pay]').value || 1)));
+      doc.textContent = '';
+      if (!(sum > 0)) return status('כתבו סכום.');
+      var money = function (v) { return v.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪'; };
+      var when = due ? day(new Date(due + 'T12:00:00')) : 'עם דרישה';
+      var lines = ['שטר חוב', '', 'תאריך: ______________          מקום: ______________', '',
+        'אני הח"מ ' + val('dn') + ', ת"ז ' + val('dz') + ', מרחוב ' + val('da') + ', מתחייב/ת בזה, ללא תנאי, לשלם ל' + val('cn') + ', ת"ז ' + val('cz') + ', או לפקודתו/ה, סך של ' + money(sum) + ' (במילים: ______________________________).', ''];
+      if (n === 1) lines.push('מועד הפירעון: ' + when + '.');
+      else {
+        if (!due) return status('לתשלומים צריך לבחור תאריך לתשלום הראשון.');
+        lines.push('הסכום ישולם ב-' + n + ' תשלומים חודשיים:');
+        var cents = Math.round(sum * 100), each = Math.floor(cents / n), first = new Date(due + 'T12:00:00');
+        for (var i = 0; i < n; i++) {
+          var d = new Date(first.getFullYear(), first.getMonth() + i, 1, 12);
+          d.setDate(Math.min(first.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+          lines.push((i + 1) + '. ' + day(d) + ' - ' + money((i === n - 1 ? cents - each * (n - 1) : each) / 100));
+        }
+      }
+      lines.push('', 'ההלוואה ניתנת בלי ריבית.', '',
+        'חתימת הלווה: ______________', '', 'ערב (לא חובה): שם ______________  ת"ז ______________  חתימה ______________', '',
+        'עד 1: ______________          עד 2: ______________');
+      doc.textContent = lines.join('\n');
+      status('הטיוטה מוכנה. מדפיסים, משלימים את הסכום במילים וחותמים.');
+    };
+    on('[data-g74-make]', 'click', make);
+    on('[data-g74-copy]', 'click', function () {
+      if (!doc.textContent) make();
+      if (!doc.textContent) return;
+      var fail = function () { status('לא הצלחנו להעתיק. סמנו את הטקסט והעתיקו ידנית.'); };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(doc.textContent).then(function () { status('הועתק.'); }, fail);
+    });
+  }
+
+  if (kind === 'labels') {
+    var sheet = $('[data-sheet]');
+    var el = function (cls, text) { var e = document.createElement('div'); e.className = cls; e.textContent = text; return e; };
+    var draw = function () {
+      var names = $('[data-g73-names]').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      var copies = Math.min(100, Math.max(1, Math.floor(+$('[data-g73-copies]').value || 1)));
+      var sub = $('[data-g73-sub]').value.trim(), icon = $('[data-g74-icon]').value;
+      sheet.textContent = '';
+      sheet.setAttribute('data-cols', $('[data-g74-size]').value);
+      sheet.style.setProperty('--g74-c', $('[data-g74-color]').value);
+      var total = Math.min(1000, names.length * copies);
+      for (var i = 0; i < total; i++) {
+        var box = el('g74-lab', '');
+        if (icon) box.appendChild(el('g74-ic', icon));
+        var t = el('g74-t', '');
+        t.appendChild(el('g74-n', names[Math.floor(i / copies)]));
+        if (sub) t.appendChild(el('g74-s', sub));
+        box.appendChild(t);
+        sheet.appendChild(box);
+      }
+      status(total ? total + ' מדבקות מוכנות להדפסה.' : 'כתבו לפחות שם אחד.');
+    };
+    root.addEventListener('input', draw);
+    root.addEventListener('change', draw);
+    on('[data-g74-print]', 'click', function () {
+      draw();
+      if (!sheet.firstChild) return;
+      // הדף מועבר ישירות ל-body כדי שבהדפסה יופיעו רק המדבקות
+      var home = sheet.parentNode;
+      document.body.appendChild(sheet);
+      document.body.classList.add('g74-printing');
+      var back = function () {
+        home.appendChild(sheet);
+        document.body.classList.remove('g74-printing');
+        window.removeEventListener('afterprint', back);
+      };
+      window.addEventListener('afterprint', back);
+      window.print();
+    });
+    draw();
+  }
+})();
