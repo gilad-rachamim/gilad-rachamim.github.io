@@ -1,0 +1,53 @@
+(function () {
+  var root = document.querySelector('[data-g73="tvia"]');
+  if (!root) return;
+  var $ = function (s) { return root.querySelector(s); };
+  var status = function (t) { $('[data-status]').textContent = t; };
+  var doc = $('[data-doc]'), home = doc.parentNode;
+  var val = function (k) { return $('[data-g73-' + k + ']').value.trim() || '______________'; };
+  var nis = function (n) { return n.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪'; };
+  var fee = function () {
+    var n = parseFloat($('[data-g73-sum]').value);
+    var out = $('[data-fee]');
+    if (!(n > 0)) { out.textContent = ''; return 0; }
+    if (n > 39900) { out.textContent = 'הסכום גבוה מהתקרה (39,900 ₪). אפשר להקטין את הסכום, או לפנות לבית משפט השלום.'; return n; }
+    out.textContent = 'אגרה משוערת: ' + nis(Math.max(50, n * 0.01));
+    return n;
+  };
+  var make = function () {
+    var n = fee(), d = $('[data-g73-date]').value;
+    doc.textContent = [
+      'כתב תביעה - תביעה קטנה (טיוטה)', '',
+      'התובע/ת: ' + val('name') + ', ת"ז ' + val('tz'),
+      'כתובת וטלפון התובע/ת: ' + val('addr'),
+      'הנתבע/ת: ' + val('def'),
+      'כתובת הנתבע/ת: ' + val('defaddr'),
+      'סכום התביעה: ' + (n > 0 ? nis(n) : '______________'), '',
+      'מה קרה:',
+      'בתאריך ' + (d ? new Date(d + 'T12:00:00').toLocaleDateString('he-IL') : '______________') + ':',
+      val('story'), '',
+      'מה מבוקש: לחייב את הנתבע/ת לשלם לתובע/ת את סכום התביעה, בצירוף הוצאות המשפט.',
+      'ראיות מצורפות: ' + val('proof'), '',
+      'אני מצהיר/ה שהפרטים נכונים.', '',
+      'תאריך: ______________          חתימה: ______________'
+    ].join('\n');
+    status(n > 39900 ? 'שימו לב: הסכום מעל תקרת תביעה קטנה.' : 'הטיוטה מוכנה. קראו, תקנו והעתיקו לטופס ההגשה.');
+  };
+  $('[data-g73-sum]').addEventListener('input', fee);
+  $('[data-g77-make]').addEventListener('click', make);
+  $('[data-g77-copy]').addEventListener('click', function () {
+    if (!doc.textContent) make();
+    var fail = function () { status('לא הצלחנו להעתיק. סמנו את הטקסט והעתיקו ידנית.'); };
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(doc.textContent).then(function () { status('הועתק.'); }, fail);
+  });
+  window.addEventListener('beforeprint', function () {
+    if (!doc.textContent) return;
+    document.body.appendChild(doc);
+    document.body.classList.add('g74-printing');
+  });
+  window.addEventListener('afterprint', function () {
+    home.appendChild(doc);
+    document.body.classList.remove('g74-printing');
+  });
+})();
