@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "taktziv",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "taktziv_ru",
+ "title": "Семейный бюджет калькулятор: сколько на неделю",
+ "description": "Семейный бюджет калькулятор: впишите доходы и постоянные расходы и сразу увидите, сколько остаётся на месяц, неделю и день. Без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Нужен ли Excel, чтобы пользоваться инструментом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Числа вводят прямо на странице. При желании можно сохранить в файл, который открывается в Excel.\"}}, {\"@type\": \"Question\", \"name\": \"Мои числа сохраняются у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Бюджет хранится только на вашем телефоне, ни одно число никуда не отправляется.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать, сколько остаётся на неделю?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"После того как вы впишете доходы и постоянные расходы, инструмент посчитает, сколько остаётся на месяц, неделю и день.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"В чём разница между планом и фактом в бюджете?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В плане пишут, сколько собирались потратить, а в факте – сколько ушло на самом деле. Разница показывает, что стоит изменить.\"}}, {\"@type\": \"Question\", \"name\": \"Можно открыть бюджет в Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Сохраните в файл, который открывается в Excel или Google Таблицах.\"}}]}</script>",
+ "og_title": "Семейный бюджет калькулятор – сколько нам остаётся на неделю",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Семейный бюджет",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Семейный бюджет калькулятор</h1>
+  <p class="sub">Что приходит, что уходит постоянно и сколько нам остаётся на неделю. Без сложных таблиц.</p>
+</header>
+
+<div class="tool" id="taktziv">
+  <section class="box" aria-labelledby="in-h">
+    <h2 id="in-h">Что приходит в месяц <small id="t-in-sum">₪0</small></h2>
+    <p class="note">Зарплаты, пособия, аренда, которую вы получаете. После налога – то, что поступает на счёт.</p>
+    <div class="lrows" id="t-in"></div>
+    <button class="add" type="button" data-add="in">+ Ещё доход</button>
+  </section>
+
+  <section class="box" aria-labelledby="fix-h">
+    <h2 id="fix-h">Что уходит постоянно в месяц <small id="t-fix-sum">₪0</small></h2>
+    <p class="note">Аренда или ипотека, счета, страховки, детский сад, кредиты, подписки. То, что списывается каждый месяц.</p>
+    <div class="chips" id="t-fix-chips" aria-label="Быстро добавить">
+      <button type="button">Аренда / ипотека</button><button type="button">Электричество</button><button type="button">Вода</button><button type="button">Арнона</button><button type="button">Домовой комитет (ваад байт)</button><button type="button">Газ</button><button type="button">Телефон и интернет</button><button type="button">Страховки</button><button type="button">Детсад / продлёнка</button><button type="button">Кружки</button><button type="button">Топливо и транспорт</button><button type="button">Выплата ссуды</button><button type="button">Постоянные накопления</button>
+    </div>
+    <div class="lrows" id="t-fix"></div>
+    <button class="add" type="button" data-add="fix">+ Ещё постоянный расход</button>
+  </section>
+
+  <section class="box" aria-labelledby="spent-h">
+    <h2 id="spent-h">Что уже потратили в этом месяце</h2>
+    <p class="note">Еда, покупки, развлечения. Не обязательно: если заполните, расчёт на неделю будет по тому, что осталось до конца месяца.</p>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="t-spent">Потрачено на сегодня</label><input id="t-spent" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="t-save">Хотим отложить</label><input id="t-save" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="t-week-lbl">Осталось на неделю</div>
+    <div class="big" id="t-week">₪0</div>
+    <div class="sub2" id="t-week-sub"></div>
+    <div class="bar2" id="t-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="t-left">₪0</b><span>Остаётся на месяц</span></div>
+      <div><b id="t-day">₪0</b><span>в день</span></div>
+      <div><b id="t-fixpct">0%</b><span>дохода уходит на постоянные расходы</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="t-plan-box" hidden>
+    <h2>План и факт <small id="t-plan-m"></small></h2>
+    <p class="note">Что ушло по каждой категории из инструмента «Разбор выписки по кредитной карте». Напротив каждой категории напишите, сколько планируете, и увидите, где вышли за рамки.</p>
+    <p class="sub2" id="t-plan-sum" style="margin:.5rem 0"></p>
+    <div class="ykids" id="t-plan"></div>
+    <button class="add" type="button" id="t-plan-fill">Заполнить план по этому месяцу</button>
+    <button class="add" type="button" id="t-plan-spent">Перенести переменные расходы в «Потрачено на сегодня»</button>
+    <p class="saved" id="t-plan-msg" role="status"></p>
+  </section>
+
+  <button class="big-btn" type="button" id="t-csv">Сохранить в файл, который открывается в Excel</button>
+  <button class="big-btn soft" type="button" id="t-print">Распечатать</button>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Сохраняется автоматически только на вашем телефоне. Ни одно число никуда не отправляется.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="taktziv">Удалить с телефона</button></div>
+</div>
+
+<p class="not-advice"><b>Это калькулятор, а не консультация.</b> Расчёт сделан только по введённым вами числам.</p>
+
+<p class="k-next no-print">🏢 Управляете кассой домового комитета? <a href="/bait/hodaa-ladayarim/en/">Объявление жильцам о взносе в домовой комитет (ваад байт), оформленное для печати и WhatsApp (на английском)</a>.</p>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Учёт расходов и бюджет: приложение для Android, бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#9f1239">
+    <img src="/assets/apps/icon-hotzaot-96.webp" srcset="/assets/apps/icon-hotzaot-96.webp 1x, /assets/apps/icon-hotzaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения «Учёт расходов и бюджет»">
+    <p>Записываете расход за секунду и видите, сколько осталось в этом месяце</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.hotzaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dhotzaot_app" target="_blank" rel="noopener" data-app-dl="hotzaot" data-mv="app_hotzaot_tool" aria-label="Скачать из Google Play: учёт расходов и бюджет"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-hotzaot">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/#app-kniyot" data-mv="apps_prev">→ Список покупок в супермаркет</a><a href="/kelim/apps/" data-mv="apps_all">Все приложения (на иврите)</a><a href="/kelim/apps/#app-miluim" data-mv="apps_next">Милуим – инструменты для резервиста ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Семейный бюджет без сложных таблиц</h2>
+  <p>Большинству семей не нужна сложная программа. Им нужно знать одно: сколько у нас осталось на эту неделю. Инструмент подойдёт молодым парам, семьям, которые хотят навести порядок, и тем, кто пробовал таблицу Excel и бросил на середине.</p>
+  <h3>Как составить бюджет</h3>
+  <p>Сначала впишите, что приходит в месяц: зарплаты, пособия и аренду, которую получаете, после налога. Затем – что уходит постоянно: аренду или ипотеку, электричество, воду, арнону, телефон и интернет, страховки, детский сад, кружки, топливо, выплаты по кредитам и постоянные накопления. Список уже готов, остаётся вписать суммы и добавить недостающее. Сразу видно, сколько остаётся на месяц, неделю и день и какой процент дохода уходит на постоянные расходы.</p>
+  <h3>В середине месяца</h3>
+  <p>Можно указать, сколько вы уже потратили в этом месяце на еду, покупки и развлечения и сколько хотите отложить. Тогда расчёт на неделю обновится по остатку до конца месяца. Есть и раздел «План и факт»: напишите напротив каждой категории запланированную сумму и увидите, где вышли за неё.</p>
+  <h3>Сохранение и конфиденциальность</h3>
+  <p>Бюджет автоматически сохраняется только на вашем телефоне, ни одно число никуда не отправляется. Его можно сохранить в файл, который открывается в Excel, или распечатать. Это калькулятор, а не консультация, и расчёт делается только по введённым вами числам. Инструмент бесплатный, без регистрации и без рекламы. Хотите увидеть, куда уходят деньги? Инструмент «Разбор выписки по кредитной карте» разносит расходы по категориям.</p>
+  <h3>Как составить семейный бюджет за три шага</h3>
+  <p><b>1. Доходы:</b> зарплаты нетто, пособия и всё, что поступает регулярно. <b>2. Постоянные расходы:</b> аренда или ипотека, арнона, счета, страховки, детский сад, транспорт и подписки. <b>3. То, что остаётся:</b> инструмент делит это на месяц, неделю и день. Сумма на день – самое полезное число, потому что её легко помнить в супермаркете. В конце месяца сравните план с тем, что было на самом деле, и поправьте. Для неожиданных годовых расходов есть <a class="gold" href="/kesef/shana/ru/">Расходы за год</a>.</p>
+  <p>Прежде чем составлять бюджет, стоит пройтись по <a class="gold" href="/kesef/ashrai/ru/">выписке по кредитной карте</a> и посмотреть, куда уходят деньги.</p>
+  <p>Почитать: <a class="gold" href="/kelim/eich-lachsoch-kesef/en/">Как экономить деньги, не экономя на жизни (на английском)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Нужен ли Excel, чтобы пользоваться инструментом?</summary><p>Нет. Числа вводят прямо на странице. При желании можно сохранить в файл, который открывается в Excel.</p></details>
+  <details><summary>Мои числа сохраняются у вас?</summary><p>Нет. Бюджет хранится только на вашем телефоне, ни одно число никуда не отправляется.</p></details>
+  <details><summary>Как узнать, сколько остаётся на неделю?</summary><p>После того как вы впишете доходы и постоянные расходы, инструмент посчитает, сколько остаётся на месяц, неделю и день.</p></details>
+  <details><summary>Инструмент бесплатный?</summary><p>Да. Бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>В чём разница между планом и фактом в бюджете?</summary><p>В плане пишут, сколько собирались потратить, а в факте – сколько ушло на самом деле. Разница показывает, что стоит изменить.</p></details>
+  <details><summary>Можно открыть бюджет в Excel?</summary><p>Да. Сохраните в файл, который открывается в Excel или Google Таблицах.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">«Книга собирает то, что люди, возможно, знают, но в повседневной жизни применяют недостаточно»</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Авишай Элинкри, дядя автора · руководитель команды разработки в «Битуах яшир»</p><a href="/kesef/sefer-kesef/ru/" data-kurs="sefer_kesef_tzitut_taktziv" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Книга: как жить как миллиардеры с молодых лет – 18 ₪</a></aside>
+{{K:foot:Простой семейный бюджет: доходы, постоянные расходы и сколько нам остаётся на неделю. Бесплатный инструмент}}

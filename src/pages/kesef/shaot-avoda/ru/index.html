@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "shaot_avoda_ru",
+ "title": "Калькулятор рабочих часов и переработки | Инструменты Гилада Рахамима",
+ "description": "Калькулятор рабочих часов: введите приход, уход и перерыв и узнайте, сколько часов отработано за неделю, сколько сверхурочных и какая зарплата.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>#sa-rows{min-height:560px}.sa-row{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)}.sa-row label{display:block;font-size:.8rem}.sa-row input{width:100%;min-width:0;padding:8px 4px;font-size:1rem;box-sizing:border-box}.sa-row .sa-h{grid-column:1/-1;font-weight:700;font-size:.92rem}@media(min-width:620px){.sa-row{grid-template-columns:72px 1fr 1fr 1fr 110px}.sa-row .sa-h{grid-column:auto}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как посчитать рабочие часы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вычтите время прихода из времени ухода и уберите перерыв. Калькулятор делает это для каждого дня и складывает в недельный итог.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это – 8 часов 30 минут в десятичном виде?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"8,5 часа. Минуты делят на 60.\"}}, {\"@type\": \"Question\", \"name\": \"Как считают сверхурочные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Первые два часа сверх обычного рабочего дня – по 125 процентов, а следующие – по 150 процентов.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько часов в полной ставке?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"42 часа в неделю, то есть 182 часа в месяц.\"}}, {\"@type\": \"Question\", \"name\": \"Считает ли калькулятор ночную смену?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Если время ухода раньше времени прихода, он понимает, что смена закончилась на следующий день.\"}}, {\"@type\": \"Question\", \"name\": \"Считается ли перерыв рабочим временем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Обычно нет, если только вы не обязаны оставаться на рабочем месте во время перерыва.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без ограничений, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-shaot-avoda-ru.js\" defer></script>",
+ "og_title": "Калькулятор рабочих часов: сколько я отработал за неделю?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Финансовые калькуляторы для дома | инструменты Гилада Рахамима",
+   "/kesef/ru/"
+  ],
+  [
+   "Рабочие часы",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Калькулятор рабочих часов</h1>
+  <p class="sub">Укажите время прихода, ухода и перерыв за каждый день и увидите, сколько часов вы отработали, сколько из них сверхурочных и какая зарплата положена.</p>
+</header>
+
+<div class="tool" id="sa-t">
+<div id="sa">
+    <div id="sa-rows"></div>
+    <div class="ns-grid2" style="margin-top:14px">
+      <div class="field"><label for="sa-std">Обычных часов в день</label><input id="sa-std" type="number" inputmode="decimal" step="0.1" min="1" value="8.6" dir="ltr" aria-describedby="sa-std-h"><small id="sa-std-h">Всё сверх этого считается сверхурочными.</small></div>
+      <div class="field"><label for="sa-w">Ставка в час (₪, не обязательно)</label><input id="sa-w" type="number" inputmode="decimal" step="0.1" min="0" placeholder="35.40" dir="ltr"></div>
+    </div>
+    <div class="ns-res" aria-live="polite"><span>Всего за неделю:</span><br><b class="ns-big"><span id="sa-tot">0:00</span> часов</b><br><span>(<span id="sa-dec">0</span> в десятичной дроби, <span id="sa-days">0</span> рабочих дней)</span></div>
+    <table class="ns-tbl"><tbody>
+      <tr><td>Обычные часы</td><td id="sa-reg">0:00</td></tr>
+      <tr><td>Сверхурочные 125%</td><td id="sa-125">0:00</td></tr>
+      <tr><td>Сверхурочные 150%</td><td id="sa-150">0:00</td></tr>
+      <tr id="sa-payrow" hidden><td><b>Зарплата брутто за неделю</b></td><td id="sa-pay"></td></tr>
+    </tbody></table>
+    <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="sa-clear">Очистить всё</button></div>
+  </div>
+  <nav class="gr-links" aria-label="Похожие инструменты"><a href="/kesef/bruto-neto/ru/">💼 Брутто-нетто</a> · <a href="/kesef/shaot-avoda/ru/">⏱️ Рабочие часы</a> · <a href="/kesef/gil/ru/">🎂 Калькулятор возраста</a> · <a href="/kesef/tlush/ru/">🧾 Проверка тлуша</a> · <a href="/kesef/achuzim/ru/">％ Проценты</a> · <a href="/kesef/taktziv/en/">Бюджет (на английском)</a> · <a href="/mapa/">Карта сайта (на иврите)</a></nav>
+  <p class="disclaimer">Только оценка. Обязательный расчёт сверхурочных и зарплаты – по расчётному листу, контракту и действующему для вас соглашению.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Калькулятор рабочих часов: " target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Учёт смен и часов: приложение для Android, бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#075985">
+    <img src="/assets/apps/icon-shaot-96.webp" srcset="/assets/apps/icon-shaot-96.webp 1x, /assets/apps/icon-shaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения «Учёт смен и часов»">
+    <p>Приход и уход одним нажатием, сверхурочные и отчёт работодателю</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.shaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dshaot_app" target="_blank" rel="noopener" data-app-dl="shaot" data-mv="app_shaot_tool" aria-label="Скачать из Google Play: учёт смен и часов"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-shaot">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/#app-tahara" data-mv="apps_prev">→ Календарь семейной чистоты (таара)</a><a href="/kelim/apps/" data-mv="apps_all">Все приложения (на иврите)</a><a href="/kelim/apps/#app-kivun" data-mv="apps_next">Направление на Иерусалим ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Калькулятор рабочих часов: как считать</h2>
+  <p>Чтобы узнать, сколько часов вы отработали за день, вычтите время прихода из времени ухода и уберите время перерыва. Кто пришёл в 8:00, ушёл в 17:00 и взял полчаса перерыва, отработал 8 часов с половиной. Калькулятор выше делает этот расчёт для всех дней недели, складывает всё и разделяет обычные часы и сверхурочные. Он умеет считать и ночную смену, которая начинается в один день, а заканчивается на следующий.</p>
+  <h3>Часы с минутами и десятичная дробь</h3>
+  <p>Частая ошибка: 8 часов 30 минут – это 8,5 часа, а не 8,30. Чтобы перевести минуты в десятичную дробь, разделите их на 60: 45 минут – это 0,75 часа, а 20 минут – 0,33 часа. Умножая часы на ставку, нужно брать десятичную дробь. Калькулятор показывает оба вида.</p>
+  <h3>Сколько часов в рабочей неделе</h3>
+  <p>Полная рабочая неделя в Израиле – 42 часа, то есть 182 часа в месяц. При пятидневной неделе обычно работают четыре дня по 8,6 часа и один день 7,6 часа. При шестидневной – до 8 часов в день. Если у вас другой рабочий день, измените число в поле «Обычных часов в день».</p>
+  <h3>Сверхурочные: 125% и 150%</h3>
+  <p>По закону о часах работы и отдыха за каждый из первых двух сверхурочных часов в день положено 125 процентов ставки, а за каждый следующий – 150 процентов. Калькулятор делит часы по этому правилу для каждого дня отдельно. Он не считает надбавки за работу в шабат, праздник или ночью и сверхурочные, возникающие на уровне недели.</p>
+  <h3>Перерывы: что положено</h3>
+  <p>При рабочем дне от шести часов положен перерыв не меньше 45 минут, из них полчаса непрерывно. Обычно перерыв не входит в рабочее время и не оплачивается, если только работник не обязан оставаться на месте. Поэтому калькулятор вычитает перерыв из общего числа.</p>
+  <h3>Расчёт зарплаты по часам</h3>
+  <p>Укажите ставку в час, и калькулятор умножит: обычные часы по полной ставке, сверхурочные – по 125 или 150 процентов. Минимальная почасовая зарплата с 1 апреля 2026 года – 35,40 ₪. Результат – зарплата брутто. Чтобы узнать, сколько останется нетто, перейдите в<a href="/kesef/bruto-neto/ru/">Калькулятор зарплаты брутто-нетто</a>.</p>
+  <h3>Другие инструменты для зарплаты</h3>
+  <p>Получили расчётный лист? В<a href="/kesef/tlush/ru/">проверка расчётного листа</a> проверьте, всё ли в порядке. А ещё есть <a href="/kesef/achuzim/ru/">Калькулятор процентов</a>, <a href="/kesef/taktziv/en/">Семейный бюджет (на английском)</a>, <a href="/kesef/gil/ru/">Калькулятор возраста</a> и остальные инструменты раздела <a href="/kesef/ru/">Мои деньги</a>.</p>
+  <h3>Бесплатно, без регистрации и без рекламы</h3>
+  <p>Калькулятор бесплатный, без ограничений, без регистрации и без рекламы. Всё считается в вашем браузере, и ни одна цифра не отправляется ни на какой сервер. Это часть благотворительного проекта бесплатных инструментов на иврите.</p>
+</section>
+<section class="k-sec">
+  <p>Для постоянного учёта весь месяц, а не разового расчёта, есть <a class="gold" href="/kelim/asakim/shaon-nochechut/en/">онлайн-табель рабочего времени (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как посчитать рабочие часы?</summary><p>Вычтите время прихода из времени ухода и уберите перерыв. Калькулятор делает это для каждого дня и складывает в недельный итог.</p></details>
+  <details><summary>Сколько это – 8 часов 30 минут в десятичном виде?</summary><p>8,5 часа. Минуты делят на 60.</p></details>
+  <details><summary>Как считают сверхурочные?</summary><p>Первые два часа сверх обычного рабочего дня – по 125 процентов, а следующие – по 150 процентов.</p></details>
+  <details><summary>Сколько часов в полной ставке?</summary><p>42 часа в неделю, то есть 182 часа в месяц.</p></details>
+  <details><summary>Считает ли калькулятор ночную смену?</summary><p>Да. Если время ухода раньше времени прихода, он понимает, что смена закончилась на следующий день.</p></details>
+  <details><summary>Считается ли перерыв рабочим временем?</summary><p>Обычно нет, если только вы не обязаны оставаться на рабочем месте во время перерыва.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да. Бесплатно, без ограничений, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
