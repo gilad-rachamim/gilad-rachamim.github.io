@@ -181,7 +181,7 @@ CARD = ('<p>בְּזֶה הַשַּׁעַר לֹא יָבוֹא צַעַר,</p><
 NAME = ('<p><label>שם המשפחה (לא חובה): <input type="text" maxlength="30" style="font-size:1em;padding:4px 8px;max-width:100%" '
         'oninput="document.querySelectorAll(\'.bh-name\').forEach(function(e){e.textContent=this.value?\'משפחת \'+this.value:\'\'},this)"></label></p>')
 make(BH_, tool='ברכת הבית', title='ברכת הבית להדפסה: הוסיפו שם והדפיסו',
-     desc='ברכת הבית המנוקדת להדפסה, "בזה השער לא יבוא צער", עם שם המשפחה שלכם. הוסיפו שם משפחה, הגדילו את האות והדפיסו לתלייה ליד הדלת בחינם.',
+     desc='ברכת הבית המנוקדת להדפסה: בזה השער לא יבוא צער, עם שם המשפחה. הוסיפו שם והדפיסו לתלייה ליד הדלת.',
      h1='ברכת הבית – להדפסה ולתלייה', sub='בזה השער לא יבוא צער, עם שם המשפחה שלכם.', crumbs=CR,
      widget=NAME + nusach([('b', 'ברכת הבית', '<h3 class="bh-name" style="text-align:center"></h3><div style="text-align:center;font-size:1.3em;line-height:2">' + CARD + '</div>')]),
      secs=[
