@@ -69,6 +69,16 @@ data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן
 ded = (d.get("dedication") or "").strip()
 ded_html = f'<p class="pr-card pr-ded pr-by">{e(ded)}</p>' if ded else ""
 
+def kit_date():
+    """תאריך השבת של הערכה שבדף, לפי שם ה-PDF ב-PARASHA_KITS. נשלח בטופס, כדי שהנרשם יקבל את מה שראה."""
+    import re
+    gs = (ROOT / "tools" / "leads-apps-script.gs").read_text(encoding="utf-8")
+    m = re.search(r"date: '(\d{4}-\d\d-\d\d)'[^}]*?/" + re.escape(d["slug"]) + r"\.pdf'", gs)
+    if not m:
+        sys.exit(f"אין שורה ב-PARASHA_KITS ל-{d['slug']}.pdf – להוסיף לפני בניית הדף")
+    return m.group(1)
+
+
 landing = f"""
 {ded_html}
 <div class="mt-hero">
@@ -78,6 +88,7 @@ landing = f"""
 </div>
 <form class="mt-form" id="form" action="{SCRIPT}" method="POST" data-next="/matana/parasha/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: parasha">
+<input type="hidden" name="ערכה" value="{kit_date()}">
 <input type="hidden" name="_page" value="">
 <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
