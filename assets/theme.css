@@ -119,3 +119,11 @@ html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.k-per
 body[data-site] .ft-help a.urgent b{color:inherit}
 html[data-theme="dark"] body[data-site] .wn b{color:#f6f1e7}
 html[data-theme="dark"] body[data-site] .topbar :is(.brand b,.topnav a,.hk-abtn,.hk-sbtn,.hkd-top-t,.hkd-top),html[data-theme="dark"] body[data-site] .hk-bnav :is(a,button){color:#f6f1e7}
+
+/* מדף הספרים בחנות: כל השורות באותו גובה */
+@media(min-width:44rem){
+body[data-site] main .shelf-g{grid-template-columns:repeat(3,1fr)}
+body[data-site] main .shelf-g>.bk{display:grid;grid-row:span 6;grid-template-rows:subgrid;justify-items:center;row-gap:.3rem}
+body[data-site] main .bk>:is(h3,p){align-self:start}
+}
+body[data-site] main .bk .fx-3d>img{aspect-ratio:2/3;object-fit:cover}

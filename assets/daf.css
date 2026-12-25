@@ -88,3 +88,33 @@ html[data-theme="dark"] body[data-tool=kelim_home] main ul.h-nums{background:#0e
 html[data-theme="dark"] body[data-tool=kelim_home] .ft-btns a.btn-gold{background:#a8401a!important;color:#fff!important}
 html[data-theme="dark"] body[data-tool=kelim_home] main ul.h-nums li{background:transparent!important}
 html[data-theme="dark"] body[data-tool=kelim_home] main .a-clip p{color:#fff!important}
+/* כפתור ההתקנה בפתיח הבהיר (Lighthouse: ניגודיות 1.12) */
+body[data-tool=kelim_home] main .k-hero [data-install]{color:#0e3b43;border-color:#0e3b43;background:#fffdf8}
+body[data-tool=kelim_home] main .k-hero .h-shopbtn{text-decoration:none;background:#f0dcae;color:#1c1500;border:2px solid #c9a46a}
+/* מדף הספרים: תמונה, שם, תיאור ומחיר באותו גובה בכל הכרטיסים */
+body[data-tool=kelim_home] main #sfarim .h-car{display:grid;grid-template-columns:1fr;gap:1rem;max-width:none}
+@media(min-width:600px){body[data-tool=kelim_home] main #sfarim .h-car{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){body[data-tool=kelim_home] main #sfarim .h-car{grid-template-columns:repeat(4,1fr)}}
+body[data-tool=kelim_home] main #sfarim .h-car>a{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;justify-items:center;align-content:start;max-width:none;row-gap:.5rem}
+body[data-tool=kelim_home] main #sfarim .h-car>a>b{align-self:start}
+body[data-tool=kelim_home] main #sfarim .h-car>a>small{align-self:start}
+body[data-tool=kelim_home] main #sfarim .h-car>a>.btn{align-self:end;justify-self:center;min-width:9rem;justify-content:center;text-align:center}
+/* כרטיס הקורס: רחב וממורכז, ובמחשב האיור לצד הטקסט */
+body[data-tool=kelim_home] main section.h-kurs{text-align:center}
+body[data-tool=kelim_home] main section.h-kurs .o-row{display:block;max-width:56rem;margin:0 auto;overflow:visible}
+body[data-tool=kelim_home] main section.h-kurs .o-card{width:100%;max-width:100%;margin:0 auto}
+@media(min-width:800px){
+body[data-tool=kelim_home] main section.h-kurs .o-card{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+body[data-tool=kelim_home] main section.h-kurs .o-art{height:auto;min-height:22rem;display:flex;align-items:center;justify-content:center}
+body[data-tool=kelim_home] main section.h-kurs .o-art .a-win{transform:scale(1.25)}
+body[data-tool=kelim_home] main section.h-kurs .o-body{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:1.1rem}
+}
+
+body[data-tool=kelim_home] main #sfarim .h-car>a>.fx-book{width:auto!important;display:flex;justify-content:center}
+body[data-tool=kelim_home] main #sfarim .h-car>a>.fx-book,body[data-tool=kelim_home] main #sfarim .h-car>a .fx-3d{height:17rem;display:block}
+body[data-tool=kelim_home] main #sfarim .h-car>a img{height:17rem!important;width:11.34rem!important;max-width:100%!important;object-fit:cover}
+/* שורת ההצעות: ממורכזת תמיד, ובמחשב רחב ארבעה בשורה */
+body[data-tool=kelim_home] main section#hatzaot .o-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,19rem));justify-content:center;overflow:visible;gap:1rem}
+body[data-tool=kelim_home] main section#hatzaot .o-row>.o-card{width:auto;max-width:none;margin:0;display:flex;flex-direction:column}
+body[data-tool=kelim_home] main section#hatzaot .o-body{display:flex;flex-direction:column;flex:1}
+body[data-tool=kelim_home] main section#hatzaot .o-go{margin-top:auto}

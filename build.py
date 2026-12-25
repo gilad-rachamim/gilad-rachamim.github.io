@@ -62,6 +62,10 @@ def apply_titles(url_path, meta):
     ov = TITLES.get(url_path.strip("/"))
     if not ov:
         return
+    # מספר שירי הקריוקי משתנה בעדכון היומי – נלקח מכותרת הדף ולא מ-titles.json
+    n = re.search(r"(\d+) שירים", meta.get("og_title") or "")
+    if n:
+        ov = {k: re.sub(r"\d+(?= שירים)", n.group(1), v) for k, v in ov.items()}
     if ov.get("title"):
         _, sep, suffix = meta["title"].rpartition(" | ")
         meta["title"] = ov["title"] + (sep + suffix if sep else "")
@@ -103,6 +107,10 @@ def og_versioned(img):
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
+# שומר העיצוב (25.12.2026, גילעד): "דף אחרי דף" נשאר בכל דף וכלי. הסרה בטעות עוצרת את הבנייה.
+for _f in ("theme.css", "fx.js"):
+    if "/assets/" + _f not in LAYOUT_KELIM or not (ROOT / "assets" / _f).exists():
+        raise SystemExit(f"שומר העיצוב: assets/{_f} חסר ב-layout-kelim.html")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 # 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
 LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
@@ -1259,7 +1267,9 @@ def cta_kind(p, title):
         return "calc"
     if "/akrostichon/" in q:
         return "make"
-    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/chidon|/pitgamim", p):
+    if "/chidon" in p:  # חידון טריוויה: משחקים בו, לא קוראים
+        return "play"
+    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/pitgamim", p):
         return "read"
     if not re.search(r"פתרון|פותר|solver|solveur|решател", t) and re.search(r"משחק|אונליין מול|מול המחשב|\bgame\b|\bjeu\b|игра", t):
         return "play"
