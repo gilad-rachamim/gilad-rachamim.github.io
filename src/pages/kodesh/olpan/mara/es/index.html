@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "mara_es",
+ "title": "Probar micrófono, cámara y luz antes de grabar: hágalo",
+ "description": "Probar micrófono y cámara: revise luz, encuadre y ruido de fondo en medio minuto antes de grabar. Gratis y sin registro. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#mr-wrap{position:relative;margin:1rem auto 0;max-width:720px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#mr-video{display:block;width:100%;transform:scaleX(-1);aspect-ratio:3/4;object-fit:cover;max-height:70vh}#mr-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mr-tips{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#mr-tips li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;line-height:1.5}#mr-tips li b{font-size:1.15rem}#mr-tips .ok{border-color:rgba(110,190,130,.5)}#mr-tips .warn{border-color:rgba(230,197,126,.6)}#mr-meter{height:12px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.4rem}#mr-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c9,#e6c57e,#e66);transition:width .1s}.mr-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo saber si hay suficiente luz para grabar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra el espejo y le dirá si está demasiado oscuro, demasiado claro o si la luz está detrás de usted. Lo mejor es una ventana o una lámpara frente a usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde colocar el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A la altura de los ojos, de modo que los ojos queden más o menos en la línea de arriba y la cabeza al centro. Las líneas de la pantalla ayudan. Un celular demasiado bajo graba desde abajo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El espejo inteligente graba o envía algo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La revisión se hace en el celular en tiempo real, y nada se graba ni se envía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar la cámara trasera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, puede elegir cámara frontal o trasera. La trasera suele ser de mejor calidad, pero no le permite verse.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo reducir el ruido y el eco de la habitación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Apague el aire acondicionado y el ventilador, cierre la ventana y grabe en una habitación con alfombra, cortinas o libros. El botón «Medir ruido: 5 segundos de silencio» mide cuánto ruido queda.\"}}, {\"@type\": \"Question\", \"name\": \"La cámara no se abre, ¿qué hacer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hay que autorizar al navegador el acceso a la cámara y al micrófono, en el ícono del candado junto a la dirección. Luego actualice la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-mara-es.js\" defer></script>",
+ "og_title": "Probar micrófono, cámara y luz antes de grabar: hágalo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "אולפן לרב",
+   "/kodesh/olpan/"
+  ],
+  [
+   "Espejo inteligente",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Probar micrófono, cámara y luz</h1>
+  <p class="sub">Abra la cámara y siéntese como para grabar. El espejo revisa la luz, la posición en el encuadre y el ruido de fondo, y le dice qué corregir. Nada se graba ni se envía.</p>
+</header>
+<div class="tool">
+  <div class="share-row"><button class="btn btn-gold" type="button" id="mr-start">Abrir cámara y micrófono</button>
+    <select id="mr-face" aria-label="Qué cámara" class="btn btn-line btn-sm"><option value="user">Cámara frontal</option><option value="environment">Cámara trasera</option></select></div>
+  <div id="mr-wrap" hidden>
+    <video id="mr-video" playsinline muted></video>
+    <canvas id="mr-grid"></canvas>
+  </div>
+  <div id="mr-panel" hidden>
+    <p style="margin:.8rem 0 0">Volumen de la voz ahora <span id="mr-db"></span></p>
+    <div id="mr-meter"><i></i></div>
+    <ul id="mr-tips" aria-live="polite"></ul>
+    <div class="mr-row"><button class="btn btn-line btn-sm" type="button" id="mr-quiet">Medir ruido: 5 segundos de silencio</button><button class="btn btn-line btn-sm" type="button" id="mr-stop">Cerrar la cámara</button></div>
+  </div>
+  <p class="disclaimer">La revisión se hace solo en su celular. Las líneas de la pantalla: los ojos, más o menos en la línea de arriba, y la cabeza al centro. Lo mejor es tener una ventana o una lámpara frente a usted, no detrás.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/olpan/">estudio para el rabino</a>. ¿Todo listo? <a class="gold" href="/kodesh/olpan/prompter/">Ir al teleprompter</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Espejo inteligente: medio minuto de revisión antes de grabar</h2>
+  <p>Abra la cámara y siéntese como para grabar. El espejo inteligente revisa cinco cosas en tiempo real y le dice con palabras sencillas qué corregir. La herramienta es gratis, sin registro y sin anuncios, y nada se graba ni se envía: la revisión se hace solo en el celular.</p>
+  <h3>Qué revisa el espejo</h3>
+  <ul>
+    <li><b>Cantidad de luz:</b> demasiado oscuro, demasiado claro o justo bien.</li>
+    <li><b>Dirección de la luz:</b> si la luz está detrás de usted y la cara sale oscura, o si un lado de la cara queda en sombra.</li>
+    <li><b>Zonas «quemadas»:</b> una ventana o una lámpara que entran en la imagen y se vuelven una mancha blanca.</li>
+    <li><b>Orientación del celular:</b> vertical para estados y Shorts, horizontal para YouTube.</li>
+    <li><b>La voz y el ruido:</b> si el habla suena débil o distorsionada, y cuánto ruido hay en la habitación cuando se guarda silencio.</li>
+  </ul>
+  <h3>Cómo hacer la revisión, paso a paso</h3>
+  <p>Toque «Abrir cámara y micrófono» y la primera vez autorice el acceso al navegador. Elija cámara frontal o trasera. Siéntese exactamente como en la clase y diga algunas frases con voz normal. El espejo actualiza sus observaciones sobre la marcha. Después toque «Medir ruido: 5 segundos de silencio» y no hable. Al final toque «Cerrar la cámara». ¿No se abrió la cámara? Revise el permiso en el ícono del candado junto a la dirección.</p>
+  <h3>La luz: lo que más influye</h3>
+  <p>La cámara de un celular común graba bien cuando hay suficiente luz sobre la cara. El mejor lugar es frente a una ventana, de día, cuando la luz no es directa ni encandila. De noche, una lámpara frente a usted, un poco por encima de la altura de los ojos, es mejor que una luz de techo fuerte que crea sombras bajo los ojos. Si un lado de la cara queda oscuro, gírese un poco hacia la luz o agregue una lámpara pequeña del lado oscuro. Y no mezcle: la luz amarilla de un foco con la luz azulada de una ventana da un color de piel extraño.</p>
+  <h3>Encuadre: dónde va la cabeza y dónde el celular</h3>
+  <p>Las líneas de la pantalla dividen la imagen en tres. Los ojos, más o menos en la línea de arriba, y la cabeza al centro, con un poco de espacio por encima. El celular debe estar a la altura de los ojos. Un celular sobre la mesa graba desde abajo y muestra el techo y el mentón. Una pila de libros o un trípode económico lo resuelven. Detrás conviene un fondo tranquilo: una biblioteca ordenada se ve muy bien en una clase de Torá; una pila de ropa, no tanto. ¿Quiere difuminar lo que hay detrás? Para eso está <a class="gold" href="/kodesh/olpan/reka/">Fondo de bolsillo</a>.</p>
+  <h3>Voz: cerca, en silencio, sin eco</h3>
+  <p>Una mala voz se nota mucho más que una imagen imperfecta. Acérquese al celular, más o menos a la distancia de un brazo. Apague el aire acondicionado y el ventilador, cierre la ventana que da a la calle y ponga el celular en «No molestar» para que no suenen llamadas en medio. Una habitación vacía con paredes desnudas hace eco. Una habitación con alfombra, cortinas y libros suena mucho más limpia. Un micrófono pequeño conectado al celular mejora bastante, pero sin él también se puede lograr un buen resultado. Y si aun así queda ruido en la grabación, límpielo después en <a class="gold" href="/kodesh/olpan/kol/">Voz limpia para la clase</a>.</p>
+  <h3>Lista corta antes de cada grabación</h3>
+  <ul>
+    <li>El celular está cargado y tiene espacio libre para un video largo.</li>
+    <li>El modo «No molestar» está activado.</li>
+    <li>La lente está limpia. Una pasada con un paño suave cambia mucho.</li>
+    <li>La luz está frente a usted y el espejo dice «La cantidad de luz es buena».</li>
+    <li>El celular está firme a la altura de los ojos, vertical u horizontal según el destino.</li>
+    <li>La prueba de silencio de 5 segundos pasó sin ninguna observación sobre ruido.</li>
+    <li>Haga una grabación de prueba de medio minuto y escúchela con auriculares.</li>
+  </ul>
+  <h3>Grabar en la sinagoga o en el aula</h3>
+  <p>En un salón grande el celular queda lejos del rabino, y la voz se llena de eco y de susurros del público. Conviene poner el celular cerca del atril y no al fondo del salón, y revisar con el espejo desde el lugar donde el rabino realmente está de pie. Los focos fuertes sobre el atril crean sombra en los ojos, y a veces basta mover la posición un metro.</p>
+  <h3>Tres errores frecuentes</h3>
+  <p>Una ventana detrás, que deja la cara en sombra. Un celular demasiado bajo, que graba desde abajo. Y una habitación con eco o con aire acondicionado, que hace difícil escuchar. Los tres se descubren con una revisión de medio minuto, antes de grabar una clase entera y no después de una hora de grabación.</p>
+  <h3>Después de la revisión</h3>
+  <p>Cuando todo está en orden, no se mueva. La misma postura y la misma luz se mantienen durante toda la grabación. Si lee un texto, pase al <a class="gold" href="/kodesh/olpan/prompter/">teleprompter</a>, que avanza el texto según la voz. La revisión funciona en el celular y en una computadora con cámara. Todas las herramientas están en el <a class="gold" href="/kodesh/olpan/">estudio para el rabino</a>.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta se hizo como acto de jésed, sin recoger datos. Puede usarla todo lo que quiera y enviársela al gabai, al rabino o a sus amigos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo saber si hay suficiente luz para grabar?</summary><p>Abra el espejo y le dirá si está demasiado oscuro, demasiado claro o si la luz está detrás de usted. Lo mejor es una ventana o una lámpara frente a usted.</p></details>
+  <details><summary>¿Dónde colocar el celular?</summary><p>A la altura de los ojos, de modo que los ojos queden más o menos en la línea de arriba y la cabeza al centro. Las líneas de la pantalla ayudan. Un celular demasiado bajo graba desde abajo.</p></details>
+  <details><summary>¿El espejo inteligente graba o envía algo?</summary><p>No. La revisión se hace en el celular en tiempo real, y nada se graba ni se envía.</p></details>
+  <details><summary>¿Se puede usar la cámara trasera?</summary><p>Sí, puede elegir cámara frontal o trasera. La trasera suele ser de mejor calidad, pero no le permite verse.</p></details>
+  <details><summary>¿Cómo reducir el ruido y el eco de la habitación?</summary><p>Apague el aire acondicionado y el ventilador, cierre la ventana y grabe en una habitación con alfombra, cortinas o libros. El botón «Medir ruido: 5 segundos de silencio» mide cuánto ruido queda.</p></details>
+  <details><summary>La cámara no se abre, ¿qué hacer?</summary><p>Hay que autorizar al navegador el acceso a la cámara y al micrófono, en el ícono del candado junto a la dirección. Luego actualice la página.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "dvar_torah_es",
+ "title": "Dvar Torá de la parashá para imprimir: diséñelo aquí",
+ "description": "Dvar Torá con diseño: pegue su texto y obtenga una hoja A4 para imprimir y una imagen para WhatsApp. Gratis y sin registro. Créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#dt-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.dt-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#dt-body{min-height:11rem}#dt-print{display:none}@media print{@page{size:A4;margin:16mm}html,body{background:#fff!important;color:#111!important}body *{visibility:hidden}#dt-print,#dt-print *{visibility:visible}#dt-print{display:block;position:absolute;top:0;right:0;left:0}.topbar,.site-foot,.k-hero,.crumbs,#dt-form,#dt-canvas,.share-row,.disclaimer,.ios-tip{display:none!important}#dt-print .pg{direction:rtl;font-family:'Assistant',Arial,sans-serif;color:#111;border:2px solid var(--pf);outline:1px solid var(--pf);outline-offset:-8px;padding:12mm 14mm;min-height:250mm;box-sizing:border-box;position:relative}#dt-print .bsd{font-size:11pt;color:var(--pf)}#dt-print .par{text-align:center;font-size:13pt;color:var(--pf);font-weight:600;margin-top:4mm}#dt-print h1{text-align:center;font-family:'Frank Ruhl Libre',David,serif;font-size:26pt;color:var(--pc);margin:3mm 0 0}#dt-print .rule{width:40mm;height:1.5px;background:var(--pf);margin:5mm auto 7mm}#dt-print p{font-size:13.5pt;line-height:1.75;margin:0 0 4mm;text-align:justify}#dt-print .sig{text-align:center;font-family:'Frank Ruhl Libre',David,serif;font-size:16pt;font-weight:700;color:var(--pc);margin-top:9mm}#dt-print .ft{text-align:center;font-size:9pt;color:#777;margin-top:6mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo diseño un devar Torá para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue un título y un texto, agregue el nombre del rabino y de la sinagoga, elija un diseño e imprima en A4.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar como imagen por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, cuadrada para el grupo o vertical para el estado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede guardar como PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en la ventana de impresión elija «Guardar como PDF».\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta escribe un devar Torá sobre la parashá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Usted escribe o pega su devar Torá, y la herramienta lo convierte en una hoja y una imagen diseñadas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/dvar-es.js\" defer></script>",
+ "og_title": "Dvar Torá de la parashá para imprimir: diséñelo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Devar Torá diseñado",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dvar Torá de la parashá para imprimir y para WhatsApp</h1>
+  <p class="sub">Pegue un título y un texto, agregue el nombre del rabino y de la sinagoga, y elija un diseño. Recibirá una hoja A4 para imprimir y una imagen para el grupo y para su estado.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="dt-form" novalidate>
+    <div class="dt-row">
+      <div class="field"><label for="dt-par">Parashá o festividad <span class="opt">(opcional)</span></label><input id="dt-par" name="par" type="text" maxlength="40" placeholder="Parashat Lej Lejá"></div>
+      <div class="field"><label for="dt-title">Título</label><input id="dt-title" name="title" type="text" maxlength="60" placeholder="Lej Lejá: ir hacia uno mismo"></div>
+    </div>
+    <div class="field"><label for="dt-body">El devar Torá</label><textarea id="dt-body" name="body" required maxlength="6000" placeholder="Pegue aquí el texto. Una línea en blanco inicia un párrafo nuevo. En la imagen la letra se achica sola para que entre todo, y en la hoja para imprimir va el texto completo."></textarea></div>
+    <div class="dt-row">
+      <div class="field"><label for="dt-rav">Nombre del rabino</label><input id="dt-rav" name="rav" type="text" maxlength="40" placeholder="Rabino Moshé Cohen"></div>
+      <div class="field"><label for="dt-shul">Sinagoga o comunidad</label><input id="dt-shul" name="shul" type="text" maxlength="40" placeholder="Sinagoga Ohel Itzjak"></div>
+    </div>
+    <div class="dt-row">
+      <div class="field"><label for="dt-theme">Diseño</label><select id="dt-theme" name="theme"><option value="night">Azul y dorado</option><option value="parch">Pergamino</option><option value="black">Negro y dorado</option><option value="white">Blanco limpio (ahorra tinta)</option></select></div>
+      <div class="field"><label for="dt-size">Tamaño de la imagen</label><select id="dt-size" name="size"><option value="square">Cuadrada (grupo)</option><option value="story">Vertical (estado)</option></select></div>
+    </div>
+    <div class="field"><label for="dt-foot">Línea pequeña al pie <span class="opt">(opcional)</span></label><input id="dt-foot" name="foot" type="text" maxlength="60" placeholder="Por la elevación del alma de... / Para unirse al grupo: 050-0000000"></div>
+  </form>
+  <canvas id="dt-canvas" width="1080" height="1080" role="img" aria-label="Vista previa de la imagen del devar Torá"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dt-share"><svg class="ic"><use href="#wa"/></svg> Comparta la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-printbtn">Imprima la hoja A4</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-dl">Guarde la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-text">Copie como texto</button>
+  </div>
+  <p class="ios-tip" id="dt-tip" hidden>La imagen se guardó en el celular. Ahora abra WhatsApp y adjúntela desde la galería.</p>
+  <p class="disclaimer">Al imprimir puede elegir «Guardar como PDF» y enviar el archivo. El texto se queda en su celular y no se guarda con nosotros.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas judías (en hebreo)</a>. ¿Quiere otro diseño? <a class="gold" href="/kelim/bakasha/">Cuéntemelo (en hebreo)</a>.</p>
+  <div id="dt-print" aria-hidden="true"></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hoja de devar Torá para Shabat, diseñada y lista</h2>
+  <p>¿Escribió un devar Torá sobre la parashá de la semana o sobre una festividad y quiere repartirlo en la sinagoga y en los grupos? Pegue un título y un texto, agregue el nombre del rabino y de la sinagoga, y reciba una hoja A4 diseñada para imprimir y una imagen para WhatsApp y para su estado.</p>
+  <h3>Cuatro diseños</h3>
+  <p>Azul y dorado, pergamino, negro y dorado, y blanco limpio que ahorra tinta. La imagen sale cuadrada para el grupo o vertical para el estado. Puede guardarla como PDF y enviarla.</p>
+  <p>El texto se queda en el celular y no se guarda con nosotros. Más para el rabino: <a class="gold" href="/kodesh/alon/">De la clase a la hoja de Shabat</a>, <a class="gold" href="/kodesh/post/">publicación diseñada (en hebreo)</a> y <a class="gold" href="/kodesh/video/">de una clase escrita a un video (en hebreo)</a>.</p>
+  <h3>Qué recibe</h3>
+  <p>Después de pegar el texto recibe dos cosas con el mismo contenido: una hoja A4 para imprimir, para repartir en la sinagoga o colgar en la cartelera, y una imagen para enviar a los grupos. La imagen sale cuadrada, ideal para un grupo de WhatsApp, o vertical, ideal para el estado. El botón «Copie como texto» le da además una versión simple, para quien prefiera enviar palabras y no una imagen.</p>
+  <h3>Consejos para un devar Torá corto</h3>
+  <p>Un devar Torá que se lee hasta el final suele ser corto: una idea de la parashá, una fuente y una frase para llevarse al Shabat. Un título breve ayuda, y una línea al pie con el nombre del rabino y de la comunidad le recuerda a quien lo recibe de dónde viene. La herramienta no escribe el devar Torá. Le da diseño a lo que usted escribió.</p>
+  <h3>Qué diseño elegir</h3>
+  <p>Azul y dorado y pergamino son adecuados para Shabat y las festividades; negro y dorado, para un evento o un recuerdo; y el blanco limpio ahorra tinta cuando se imprimen decenas de copias. En el campo «Parashá o festividad» escriba el nombre de la parashá, y aparecerá en el encabezado de la hoja. En la línea pequeña al pie puede escribir una dedicatoria, por ejemplo por la elevación de un alma. El texto se queda en su celular y no se envía a ningún servidor.</p>
+  <h3>Gratis, para el mérito de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le sirvió, compártala con la comunidad o con la familia.</p>
+  <h3>Quién usa esta página</h3><p>Rabinos que reparten un devar Torá en la sinagoga cada Shabat, gabaim que preparan la hoja semanal, jóvenes de yeshivá que escriben una idea breve sobre la parashá, un chico de bar mitzvá que quiere repartir su derashá a los invitados, y padres que escriben un devar Torá corto para la mesa de Shabat. Todos escriben su propio contenido, y la página se encarga de que se vea ordenado y agradable de leer.</p><h3>Una rutina semanal sencilla</h3><p>El miércoles o el jueves escriba el devar Torá en Word, en las notas del celular o en un mensaje de WhatsApp para usted mismo. Copie aquí el título y el texto, elija un diseño y guarde la imagen. Envíe la imagen a los grupos ese mismo día, para que haya tiempo de leerla antes de Shabat, e imprima la hoja A4 el viernes según la cantidad de asistentes. Como el nombre del rabino y de la sinagoga ya están escritos, la semana siguiente solo cambie el texto y el nombre de la parashá.</p><h3>Devar Torá para una azkará y para una simjá</h3><p>La página sirve también para un devar Torá que se dice en una azkará, en las Sheva Brajot, en un brit milá o al terminar un tratado. Para una azkará elija el diseño negro y dorado, y en la línea pequeña al pie escriba «Leiluy Nishmat» (por la elevación del alma de) y el nombre. Para una simjá elija azul y dorado o pergamino, y escriba en la línea pequeña los nombres de los festejados. La imagen se envía al grupo de la familia, y la hoja impresa se pone sobre las mesas.</p><h3>Antes de enviar</h3><p>Lea el texto una vez en la pantalla, en el tamaño en que se va a imprimir. Revise el nombre de la parashá y el nombre del rabino, y que no haya errores de escritura en los versículos y las fuentes. Si el texto es largo, conviene acortarlo a una sola idea clara: una hoja que se lee hasta el final vale más que una hoja llena que nadie termina.</p>
+  <h3>Devar Torá para niños</h3><p>Los niños que escriben su primer devar Torá, para el jardín, para la clase o para la mesa de Shabat, disfrutan al verlo diseñado como el del rabino. Conviene ayudarlos a escribir tres oraciones: qué pasa en la parashá, qué aprendimos de eso y cómo ponerlo en práctica esta semana. Copie el texto aquí, elija un diseño colorido, escriba el nombre del niño en la línea pequeña e imprima. La hoja se puede pegar en el refrigerador, enviar a los abuelos por WhatsApp o guardar en una carpeta, y así al final del año el niño tiene su propio librito sobre todas las parashiot. Las maestras de jardín y los docentes también pueden usar la página para preparar a los niños una hoja semanal de la parashá corta y clara.</p>
+  <p>La herramienta es gratuita, sin registro y sin anuncios, y su texto se queda con usted, en el celular o en la computadora. Puede volver cada semana, para la siguiente parashá, y preparar un devar Torá nuevo en pocos minutos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo diseño un devar Torá para imprimir?</summary><p>Pegue un título y un texto, agregue el nombre del rabino y de la sinagoga, elija un diseño e imprima en A4.</p></details>
+  <details><summary>¿Se puede enviar como imagen por WhatsApp?</summary><p>Sí, cuadrada para el grupo o vertical para el estado.</p></details>
+  <details><summary>¿Se puede guardar como PDF?</summary><p>Sí, en la ventana de impresión elija «Guardar como PDF».</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro.</p></details>
+  <details><summary>¿La herramienta escribe un devar Torá sobre la parashá?</summary><p>No. Usted escribe o pega su devar Torá, y la herramienta lo convierte en una hoja y una imagen diseñadas.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,198 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "kivun-yerushalayim_es",
+ "title": "Brújula online hacia Jerusalén para rezar: úsela aquí",
+ "description": "Brújula online para rezar: encuentre la dirección a Jerusalén desde donde está y véala en el mapa. Gratis y sin registro. Úsela ya.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#kv-wrap{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:1rem auto .4rem;touch-action:none}#kv-dial{width:100%;height:100%}#kv-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #E8C766}#kv-deg{font-size:2rem;font-weight:800;text-align:center;margin:.4rem 0 0}#kv-msg{text-align:center;font-size:1.15rem;font-weight:700;min-height:1.6rem;margin:.2rem 0 .8rem}#kv-msg.ok{color:#6EE7A0}#kv-where{text-align:center;opacity:.85}.kv-row{display:grid;grid-template-columns:1fr;gap:.7rem;max-width:420px;margin:0 auto}.kv-row select{width:100%}#kv-map{height:320px;max-width:420px;margin:.7rem auto 0;border-radius:12px;direction:ltr}#kv-map[hidden]{display:none}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es la dirección a Jerusalén desde Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Desde Tel Aviv se reza en dirección este-sureste, aproximadamente 100 grados desde el norte. La brújula de arriba calcula el ángulo exacto según su ubicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se sabe hacia dónde rezar fuera de Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija en la herramienta una ciudad de la lista o autorice la ubicación, y la flecha dorada muestra la dirección más corta a Jerusalén en línea recta. En Estados Unidos, por ejemplo, la dirección es el noreste, y en Europa el sureste.\"}}, {\"@type\": \"Question\", \"name\": \"¿La brújula funciona sin internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Una vez cargada la página, el cálculo se hace en su navegador y no depende de la red. El sensor de brújula y la ubicación funcionan localmente en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no se mueve mi brújula?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En algunos aparatos hay que autorizar el acceso a los sensores de movimiento. Si no hay sensor de brújula, puede arrastrar el dial con el dedo y girarlo según la dirección hacia la que usted está mirando.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hacia qué punto de Jerusalén hay que orientarse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hacia el punto del Monte del Templo, el lugar del Templo. Según la halajá se reza en dirección a Jerusalén, y quien está en Jerusalén se orienta hacia el Monte del Templo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta dictamina halajá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una herramienta de ayuda que calcula una dirección geográfica en línea recta. Para una pregunta de halajá, por ejemplo en un autobús, en un tren o en una habitación cerrada, consulte a un rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una aplicación para el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede unirse gratis a la prueba de la aplicación en Google Play, y funciona sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo es gratis, sin registro y sin anuncios. Es un proyecto de jésed, sin fines de lucro.\"}}]}</script>",
+ "og_title": "Brújula online hacia Jerusalén para rezar: úsela aquí",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Dirección a Jerusalén: brújula",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Brújula online: dirección a Jerusalén</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límites, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Y cientos de herramientas más de regalo (en hebreo)</a></p>
+  <p class="sub">Elija una ciudad o permita el acceso a su ubicación, y verá una flecha dorada que indica hacia dónde rezar. Sin registro, sin anuncios y sin pago.</p>
+</header>
+<div class="tool">
+  <div id="kv-where">Elija una ubicación para empezar</div>
+  <div id="kv-wrap"><div id="kv-ptr"></div>
+  <svg id="kv-dial" viewBox="-100 -100 200 200" role="img" aria-label="Brújula que muestra la dirección a Jerusalén">
+   <g id="kv-rot">
+    <circle r="96" fill="#183560" stroke="#E8C766" stroke-width="2"/>
+    <g id="kv-ticks"></g>
+    <text x="0" y="-70" text-anchor="middle" fill="#FF9C8F" font-size="13" font-weight="800">N</text>
+    <text x="0" y="82" text-anchor="middle" fill="#F2F5FB" font-size="13">S</text>
+    <text x="76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">E</text>
+    <text x="-76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">O</text>
+    <g id="kv-tgt"><path d="M0 -92 L9 -58 L0 -66 L-9 -58 Z" fill="#E8C766"/><circle cy="-48" r="3" fill="#E8C766"/></g>
+   </g>
+   <circle r="4" fill="#E8C766"/>
+  </svg></div>
+  <div id="kv-deg">--</div>
+  <div id="kv-msg">Buscando sensor<span lang="he" dir="rtl">…</span></div>
+  <div class="kv-row">
+    <select id="kv-city" aria-label="Selección de ciudad"></select>
+    <button type="button" class="btn" id="kv-gps">Busque mi ubicación</button>
+    <div id="kv-gmsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-sensor">Active la brújula</button>
+    <div id="kv-smsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-mapbtn" aria-controls="kv-map">Vea en el mapa</button>
+    <div id="kv-mmsg" class="sub" role="status"></div>
+  </div>
+  <div id="kv-map" hidden></div>
+  <p class="sub">La herramienta muestra una dirección aproximada hacia Jerusalén (el Monte del Templo) en línea recta. No es un dictamen de halajá. Lejos de metales e imanes la precisión es mejor. Proyecto de jésed, sin fines de lucro.</p>
+  <p class="sub">¿La quiere en el celular? <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Únase gratis a la prueba de la aplicación Kivun Yerushalayim</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Kivun Yerushalayim: app para Android, descárguela gratis</h2>
+  <div class="ap-card ap-one" style="--ap:#92400e">
+    <img src="/assets/apps/icon-kivun-96.webp" srcset="/assets/apps/icon-kivun-96.webp 1x, /assets/apps/icon-kivun-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícono de la aplicación Kivun Yerushalayim">
+    <p>Una brújula que muestra hacia dónde está Jerusalén desde su lugar</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kivun&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkivun_app" target="_blank" rel="noopener" data-app-dl="kivun" data-mv="app_kivun_tool" aria-label="Descargue de Google Play: Kivun Yerushalayim"><span aria-hidden="true"><span lang="he" dir="rtl">▶</span></span> Descargue de Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-kivun">Sobre la aplicación (en hebreo)</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Más aplicaciones"><a href="/kelim/apps/#app-shaot" data-mv="apps_prev"><span lang="he" dir="rtl">←</span> Registro de turnos y horas (en hebreo)</a><a href="/kelim/apps/" data-mv="apps_all">Todas las aplicaciones (en hebreo)</a><a href="/kelim/apps/#app-kniyot" data-mv="apps_next">Lista de compras para el súper (en hebreo) <span lang="he" dir="rtl">→</span></a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dirección a Jerusalén: hacia dónde se mira al rezar</h2>
+  <p>Los judíos rezan en dirección a Jerusalén, y dentro de ella hacia el Monte del Templo, el lugar del Templo. Quien está en la Tierra de Israel se orienta hacia Jerusalén, quien está en Jerusalén se orienta hacia el Monte del Templo, y quien está fuera de Israel se orienta hacia la Tierra de Israel. El problema práctico es sencillo: en una casa nueva, en un hotel, en el extranjero o en una base militar no siempre se sabe hacia dónde mirar exactamente. La brújula que está al comienzo de la página responde esa pregunta en pocos segundos.</p>
+  <h3>Cómo usar la brújula</h3>
+  <p>Elija una ciudad de la lista o toque «Busque mi ubicación». La herramienta calcula el ángulo desde su lugar hasta Jerusalén y lo muestra en grados desde el norte. En un celular con sensor de brújula, el dial gira junto con usted y la flecha dorada apunta a Jerusalén. Cuando está orientado dentro de un margen de cinco grados, aparece el mensaje «Orientado hacia Jerusalén» y el celular vibra suavemente.</p>
+  <h3>Qué hacer si no hay sensor</h3>
+  <p>Una computadora de escritorio no tiene sensor de brújula. En ese caso, arrastre el dial con el dedo o con el mouse y gírelo según la dirección del norte que usted conozca, por ejemplo por una ventana, una calle u otra brújula. La flecha sigue mostrando el ángulo correcto respecto del norte.</p>
+  <h2>Dirección a Jerusalén según la ciudad</h2>
+  <p>El ángulo cambia según el lugar. Estos son algunos ejemplos para tener una idea general, y la herramienta calcula cada uno con precisión:</p>
+  <h3>Dentro de Israel</h3>
+  <p>Desde Tel Aviv, Ashdod y Netanya la dirección es el este con una leve inclinación al sur. Desde Haifa, Tiberíades y Safed está entre el sureste y el sur. Desde Beerseba es el noreste, y desde Eilat el norte con una inclinación al noroeste. Desde Bet Shemesh la dirección es este-noreste, y desde Ariel sur-sureste.</p>
+  <h3>En Norteamérica</h3>
+  <p>Desde Nueva York, Toronto y Los Ángeles se reza en dirección noreste, porque el recorrido más corto sobre la superficie de la Tierra pasa por encima del océano Atlántico y al norte de él. Esto sorprende a quien espera mirar directamente al este.</p>
+  <h3>En Europa</h3>
+  <p>Desde Londres, París, Ámsterdam y Zúrich la dirección es el sureste. Desde Moscú es el sur, con una leve inclinación al suroeste.</p>
+  <h3>En el hemisferio sur y en África</h3>
+  <p>Desde Buenos Aires y Johannesburgo la dirección es noreste o este-noreste, y desde Sídney y Melbourne es oeste-noroeste, a través de Asia. Desde Casablanca la dirección es el este.</p>
+  <h2>Por qué el ángulo no siempre parece lógico</h2>
+  <p>La Tierra es redonda, por eso el recorrido más corto entre dos puntos es un arco y no una línea recta sobre un mapa plano. En un mapa común Nueva York parece estar «justo al oeste» de Jerusalén, pero la dirección correcta es el noreste. La herramienta usa el cálculo de círculo máximo, el mismo método con el que pilotos y navegantes calculan sus rutas.</p>
+  <h3>Qué diferencia hay entre el norte magnético y el norte verdadero</h3>
+  <p>La brújula del celular lee el campo magnético de la Tierra y casi siempre lo corrige al norte verdadero. Aun así, los campos magnéticos locales de imanes, estructuras de hierro y vehículos pueden desviar la lectura. Conviene alejarse de ellos y calibrar el aparato haciendo un movimiento en forma de <span lang="he" dir="rtl">∞</span> en el aire.</p>
+  <h2>Cuándo es importante</h2>
+  <p>En toda oración en la que se mira hacia Jerusalén: <a class="gold" href="/kodesh/boker/">Shajarit</a>, <a class="gold" href="/kodesh/mincha/">Minjá (en hebreo)</a> y <a class="gold" href="/kodesh/arvit/">Arvit (en hebreo)</a>, y especialmente en la Amidá. En un viaje, en una excursión, durante una hospitalización o en el servicio de reserva no siempre hay una sinagoga fija con un Arón HaKódesh que indique la dirección.</p>
+  <h3>En un hotel, en una casa nueva y en la base militar</h3>
+  <p>Quien se hospeda en una casa ajena, se aloja en un hotel o sirve en una base puede comprobar la dirección una vez y marcarla en la habitación. La herramienta guarda la última ciudad que usted eligió, así que la próxima vez se abre lista.</p>
+  <h3>Más herramientas para rezar en el sitio</h3>
+  <p>En el sitio también hay <a class="gold" href="/kodesh/dapei-tefila/">hojas de rezos para imprimir</a>, <a class="gold" href="/kodesh/tehillim/">Tehilim por enlace (en hebreo)</a>, <a class="gold" href="/kodesh/luach-ivri/">calendario hebreo (en hebreo)</a>, <a class="gold" href="/kodesh/taarichim/">calculadora de fechas (en hebreo)</a> y <a class="gold" href="/kodesh/beit-knesset/">herramientas para la sinagoga (en hebreo)</a>.</p>
+  <h2>Brújula de oración en el mapa</h2>
+  <p>Al tocar «Vea en el mapa» se abre un mapa con una línea desde su lugar hasta el Monte del Templo. Ayuda cuando el celular no tiene sensor o cuando el sensor oscila: busque en el mapa la calle en la que está, vea hacia dónde sale la línea respecto de ella y mire hacia ese lado. Un edificio en una esquina, una avenida principal o la orilla del mar dan un punto de referencia más claro que una cifra en grados. El mapa se carga solo después de tocar el botón, así que la página sigue siendo liviana y rápida, y proviene de OpenStreetMap.</p>
+  <h3>Dirección para rezar sin brújula y sin celular</h3>
+  <p>Hay algunas señales que ayudan también sin ningún aparato. En una sinagoga, el Arón HaKódesh suele estar construido del lado hacia el que se reza. En Israel el sol sale por el este y se pone por el oeste, y al mediodía está al sur, de modo que se pueden estimar los puntos cardinales. Quien sabe dónde está el mar Mediterráneo respecto de su posición sabe que allí está el oeste. Estas señales dan solo una orientación general, por eso conviene comprobarlo una vez con la brújula y recordarlo.</p>
+  <h3>Cómo leer los grados</h3>
+  <p>El número que está debajo del dial se mide desde el norte en el sentido de las agujas del reloj. Cero es el norte, noventa es el este, ciento ochenta es el sur y doscientos setenta es el oeste. Si le indica cien, mire hacia el este y agregue una pequeña inclinación al sur. Si indica cuarenta y cinco, mire exactamente entre el norte y el este.</p>
+  <h2>Qué revisar si la dirección parece equivocada</h2>
+  <p>Primero compruebe que eligió la ciudad correcta o que autorizó la ubicación. Después aléjese de computadoras, refrigeradores, parlantes y marcos de hierro, y sostenga el celular plano, paralelo al piso. Una funda con imán puede desviar la lectura en decenas de grados, y conviene quitarla un momento. Si el dial sigue saltando, use el mapa.</p>
+  <h2>Sin registro, sin anuncios, gratis</h2>
+  <p>La mayoría de las brújulas de oración exigen registro, muestran anuncios o funcionan solo como aplicación. Aquí todo está abierto: entre, elija una ciudad y reciba la dirección. Su ubicación no se nos envía, y el cálculo se hace en el navegador. La herramienta es parte de Herramientas judías, herramientas gratuitas para la comunidad, un proyecto de jésed sin fines de lucro.</p>
+  <h3>Una aplicación en el celular</h3>
+  <p>Quien quiera una brújula que funcione siempre desde la pantalla de inicio, sin abrir el navegador, puede unirse gratis a la prueba de la aplicación a través de <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Google Play</a>. La aplicación funciona también sin conexión a internet.</p>
+  <h3>Nota de halajá</h3>
+  <p>La herramienta calcula solo una dirección geográfica. Las preguntas de halajá, como rezar dentro de un vehículo, en una habitación cerrada o cuando no es posible saber la dirección, corresponden a un rabino.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es la dirección a Jerusalén desde Tel Aviv?</summary><p>Desde Tel Aviv se reza en dirección este-sureste, aproximadamente 100 grados desde el norte. La brújula de arriba calcula el ángulo exacto según su ubicación.</p></details>
+  <details><summary>¿Cómo se sabe hacia dónde rezar fuera de Israel?</summary><p>Elija en la herramienta una ciudad de la lista o autorice la ubicación, y la flecha dorada muestra la dirección más corta a Jerusalén en línea recta. En Estados Unidos, por ejemplo, la dirección es el noreste, y en Europa el sureste.</p></details>
+  <details><summary>¿La brújula funciona sin internet?</summary><p>Sí. Una vez cargada la página, el cálculo se hace en su navegador y no depende de la red. El sensor de brújula y la ubicación funcionan localmente en el celular.</p></details>
+  <details><summary>¿Por qué no se mueve mi brújula?</summary><p>En algunos aparatos hay que autorizar el acceso a los sensores de movimiento. Si no hay sensor de brújula, puede arrastrar el dial con el dedo y girarlo según la dirección hacia la que usted está mirando.</p></details>
+  <details><summary>¿Hacia qué punto de Jerusalén hay que orientarse?</summary><p>Hacia el punto del Monte del Templo, el lugar del Templo. Según la halajá se reza en dirección a Jerusalén, y quien está en Jerusalén se orienta hacia el Monte del Templo.</p></details>
+  <details><summary>¿La herramienta dictamina halajá?</summary><p>No. Es una herramienta de ayuda que calcula una dirección geográfica en línea recta. Para una pregunta de halajá, por ejemplo en un autobús, en un tren o en una habitación cerrada, consulte a un rabino.</p></details>
+  <details><summary>¿Hay una aplicación para el celular?</summary><p>Sí. Puede unirse gratis a la prueba de la aplicación en Google Play, y funciona sin registro y sin anuncios.</p></details>
+  <details><summary>¿La herramienta es gratis?</summary><p>Sí. Todo es gratis, sin registro y sin anuncios. Es un proyecto de jésed, sin fines de lucro.</p></details>
+</section>
+<!--/seo-txt-->
+<script>
+(function(){
+var JER=[31.7780,35.2354];
+var CITIES=[
+["ירושלים – מרכז",31.7683,35.2137],["בית שמש",31.7305,34.9886],["תל אביב",32.0853,34.7818],["חיפה",32.7940,34.9896],["באר שבע",31.2530,34.7915],["אילת",29.5577,34.9519],["טבריה",32.7959,35.5311],["צפת",32.9646,35.4960],["אשדוד",31.8044,34.6553],["נתניה",32.3215,34.8532],["פתח תקווה",32.0840,34.8878],["בני ברק",32.0840,34.8338],["מודיעין עילית",31.9333,35.0436],["אריאל",32.1060,35.1690],["קרית שמונה",33.2075,35.5696],
+["ניו יורק",40.7128,-74.0060],["לוס אנג'לס",34.0522,-118.2437],["מיאמי",25.7617,-80.1918],["טורונטו",43.6532,-79.3832],["לונדון",51.5072,-0.1276],["פריז",48.8566,2.3522],["מוסקווה",55.7558,37.6173],["ברלין",52.5200,13.4050],["בואנוס איירס",-34.6037,-58.3816],["סידני",-33.8688,151.2093],["יוהנסבורג",-26.2041,28.0473],["מלבורן",-37.8136,144.9631],["קזבלנקה",33.5731,-7.5898],["אמסטרדם",52.3676,4.9041],["ציריך",47.3769,8.5417]];
+var S={city:0,lat:null,lon:null};
+try{var t=JSON.parse(localStorage.getItem("kivun-web-v1"));if(t)S=t}catch(e){}
+function save(){try{localStorage.setItem("kivun-web-v1",JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}
+var rad=Math.PI/180;
+function bearing(la,lo){var p1=la*rad,p2=JER[0]*rad,dl=(JER[1]-lo)*rad;var y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)/rad+360)%360}
+function dist(la,lo){var p1=la*rad,p2=JER[0]*rad,dp=p2-p1,dl=(JER[1]-lo)*rad;var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+var tk="";for(var i=0;i<72;i++){var a=i*5,l=a%90===0?12:a%30===0?8:4;tk+='<line x1="0" y1="-92" x2="0" y2="'+(-92+l)+'" stroke="#A9BBDA" stroke-width="'+(a%30===0?1.6:.8)+'" transform="rotate('+a+')"/>'}
+$("#kv-ticks").innerHTML=tk;
+var sel=$("#kv-city");
+sel.innerHTML='<option value="gps" hidden>המיקום שנמצא</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
+function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"המיקום שלי"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
+var brg=0,head=0,hasSensor=false,aligned=false,lastHead=null;
+function refresh(){var p=pos();brg=bearing(p[0],p[1]);var d=dist(p[0],p[1]);sel.value=String(S.city);
+$("#kv-where").textContent=p[2]+" · "+(d<1?"פחות מק״מ":Math.round(d).toLocaleString("he-IL")+" ק״מ מירושלים");
+$("#kv-tgt").setAttribute("transform","rotate("+brg.toFixed(1)+")");draw();if(map)drawMap()}
+function draw(){$("#kv-rot").setAttribute("transform","rotate("+(-head).toFixed(1)+")");
+var diff=((brg-head+540)%360)-180,ad=Math.abs(diff);
+$("#kv-deg").textContent=Math.round(brg)+"° מצפון";
+var m=$("#kv-msg");
+if(!hasSensor&&lastHead===null){m.textContent="סובבו את החוגה עם האצבע או הפעילו את חיישן המצפן";m.className="";return}
+if(ad<=5){m.textContent="✓ מכוונים לירושלים";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
+else{aligned=false;m.className="";m.textContent=(diff>0?"פנו ימינה ":"פנו שמאלה ")+Math.round(ad)+"°"}}
+function onOri(e){var az=null;
+if(typeof e.webkitCompassHeading==="number")az=e.webkitCompassHeading;
+else if(e.absolute&&typeof e.alpha==="number")az=(360-e.alpha)%360;
+if(az===null)return;hasSensor=true;lastHead=az;
+var d=((az-head+540)%360)-180;head=(head+d*0.35+360)%360;draw()}
+function startSensor(){
+var D=window.DeviceOrientationEvent;
+if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="אין הרשאת חיישן – גררו את החוגה באצבע."}).catch(function(){$("#kv-smsg").textContent="החיישן לא זמין – גררו את החוגה באצבע."})}
+else if(D){window.addEventListener("deviceorientationabsolute",onOri,true);window.addEventListener("deviceorientation",onOri,true);
+setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="לא זוהה חיישן מצפן – גררו את החוגה באצבע."},2500)}
+else $("#kv-smsg").textContent="אין חיישן מצפן – גררו את החוגה באצבע."}
+sel.onchange=function(){if(sel.value==="gps")return;S.city=+sel.value;save();refresh()};
+$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="מחפש…";
+if(!navigator.geolocation){g.textContent="לא זמין כאן – בחרו עיר מהרשימה.";return}
+navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="המיקום נמצא ✓";refresh()},function(er){g.textContent=er.code===1?"אין הרשאת מיקום – בחרו עיר מהרשימה.":"לא נמצא מיקום – בחרו עיר מהרשימה."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
+$("#kv-sensor").onclick=startSensor;
+var drag=null,dw=$("#kv-wrap");
+function ang(e){var r=dw.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))/rad}
+dw.onpointerdown=function(e){if(hasSensor)return;drag={a:ang(e),h:head};dw.setPointerCapture(e.pointerId)};
+dw.onpointermove=function(e){if(!drag)return;head=(drag.h-(ang(e)-drag.a)+720)%360;lastHead=head;draw()};
+dw.onpointerup=function(){drag=null};
+var map=null,line=null,marks=null;
+function drawMap(){if(!map)return;var p=pos(),a=[p[0],p[1]],L=window.L;
+if(line){map.removeLayer(line);map.removeLayer(marks)}
+var pts=[],la1=a[0]*rad,lo1=a[1]*rad,la2=JER[0]*rad,lo2=JER[1]*rad,d=dist(a[0],a[1])/6371;
+for(var i=0;i<=64;i++){var f=i/64,A=d?Math.sin((1-f)*d)/Math.sin(d):1-f,B=d?Math.sin(f*d)/Math.sin(d):f;
+var x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2);
+var lon=Math.atan2(y,x)/rad;if(pts.length){var prev=pts[pts.length-1][1];while(lon-prev>180)lon-=360;while(lon-prev<-180)lon+=360}
+pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))/rad,lon])}
+var end=pts[pts.length-1];
+line=L.polyline(pts,{color:"#d97706",weight:4}).addTo(map);
+marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("אתם כאן"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("הר הבית")]).addTo(map);
+map.fitBounds(line.getBounds(),{padding:[30,30],maxZoom:15,animate:false})}
+function showMap(){var box=$("#kv-map"),m=$("#kv-mmsg");box.hidden=false;map=window.L.map(box,{scrollWheelZoom:false});
+window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);m.textContent="";drawMap()}
+$("#kv-mapbtn").onclick=function(){var b=this,m=$("#kv-mmsg");if(map){drawMap();return}
+b.disabled=true;m.textContent="טוען מפה…";
+var c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+var j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+function fail(){b.disabled=false;m.textContent="המפה לא נטענה. בדקו את החיבור ונסו שוב.";j.remove();c.remove()}
+c.onload=function(){document.body.appendChild(j)};c.onerror=fail;j.onload=function(){b.disabled=false;showMap()};j.onerror=fail;
+document.head.appendChild(c)};
+refresh();
+var D2=window.DeviceOrientationEvent;
+if(D2&&typeof D2.requestPermission!=="function"){startSensor()}
+})();
+</script>
