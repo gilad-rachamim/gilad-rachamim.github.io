@@ -1311,8 +1311,14 @@ _HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("�
 _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
 
 
+# בספרדית הציווי מגיע עם כינוי ("súbala", "léalo"), לא רק הנוסחים שב-CTA_WORDS
+_HAS_CTA_ES = re.compile(r"(?i)\b(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
+
+
 def _has_cta(meta, text):
     # מאמר אישי: הפועל הוא "קראו"; אם כבר כתוב "קראו" בטקסט – לא מוסיפים שוב
+    if meta.get("lang") == "es" and _HAS_CTA_ES.search(text):
+        return True
     return bool(_HAS_CTA.search(text)) or bool(meta.get("maamar") and "קראו" in text)
 
 

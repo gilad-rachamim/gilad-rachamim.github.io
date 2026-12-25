@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var L = /^fr/i.test(document.documentElement.lang)
+  var L = /^es/i.test(document.documentElement.lang)
+    ? { key: 'havdala-es', tool: 'havdala_es', share: 'La Havdalá en hebreo y en fonética: https://hakelim.com/kodesh/havdala/es/' }
+    : /^fr/i.test(document.documentElement.lang)
     ? { key: 'havdala-fr', tool: 'havdala_fr', share: 'La Havdala en hébreu et en phonétique : https://hakelim.com/kodesh/havdala/fr/' }
     : { key: 'havdala-en', tool: 'havdala_en', share: 'Havdalah blessings in Hebrew, transliteration and English: https://hakelim.com/kodesh/havdala/en/' };
   var usedOnce = false;

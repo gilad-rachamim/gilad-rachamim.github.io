@@ -105,8 +105,59 @@
       timeout: 'Cela prend trop de temps. Réessayez.'
     }
   };
+  // Spanish (hakelim.com/kelim/tamlul/es/): same keys as T
+  var TES = {
+    preparing: 'Preparando el audio en su navegador...',
+    sending: 'Subiendo...',
+    queued: 'Iniciando el servidor. El primer archivo puede tardar hasta un minuto...',
+    working: 'Transcribiendo...',
+    part: 'Parte {i} de {n}. ',
+    waiting: 'Esperando un servidor libre...',
+    done: 'Listo. Revise el texto antes de usarlo.',
+    noSpeech: 'No se encontró voz en este archivo.',
+    partial: 'La parte {i} de {n} falló. {why} El texto de abajo incluye solo las partes terminadas.',
+    example: 'Transcripción de ejemplo (aquí aparecerá su propio texto)',
+    result: 'Transcripción',
+    recording: 'Grabación',
+    recStart: '🎙 Grabar ahora',
+    recStop: '⏹ Detener y transcribir ({t})',
+    noRec: 'Este navegador no puede grabar. Grabe con la aplicación de su celular y suba el archivo.',
+    noMic: 'Permita el acceso al micrófono para grabar.',
+    copy: 'Copiar texto',
+    copied: 'Copiado ✓',
+    copyFail: 'No se pudo copiar. Seleccione el texto y cópielo a mano.',
+    longShare: 'El texto es largo, por eso se copió. Péguelo en su chat.',
+    credit: 'Transcrito gratis en hakelim.com/kelim/tamlul/es/',
+    open: 'Abrir',
+    remove: 'Eliminar',
+    incomplete: ' (incompleto)',
+    errors: {
+      file_too_long: 'Archivos de hasta 20 minutos.',
+      too_large: 'Este fragmento es demasiado grande. Pruebe con un archivo más corto.',
+      ip_files: 'Llegó al límite de 15 archivos de hoy. Vuelva mañana.',
+      ip_minutes: 'Llegó al límite de 90 minutos de hoy. Vuelva mañana.',
+      day_full: 'El servicio gratuito está completo por hoy. Inténtelo de nuevo mañana.',
+      month_budget: 'El servicio gratuito está en pausa por ahora. Inténtelo más tarde.',
+      low_balance: 'El servicio gratuito está en pausa por ahora. Inténtelo más tarde.',
+      off: 'El servicio gratuito está en pausa por ahora. Inténtelo más tarde.',
+      unavailable: 'No disponible temporalmente. Inténtelo de nuevo en unos minutos.',
+      not_configured: 'No disponible temporalmente. Inténtelo de nuevo en unos minutos.',
+      ip_busy: 'El servidor está ocupado. Inténtelo de nuevo en unos minutos.',
+      server_busy: 'El servidor está ocupado. Inténtelo de nuevo en unos minutos.',
+      runpod: 'Algo salió mal. Inténtelo de nuevo.',
+      failed: 'Algo salió mal. Inténtelo de nuevo.',
+      bad_audio: 'No pudimos leer este archivo.',
+      bad_request: 'No pudimos leer este archivo.',
+      decode: 'No pudimos abrir este archivo en este navegador. Pruebe con mp3, m4a, wav u ogg, o actualice su navegador.',
+      empty: 'Esta grabación está vacía o es demasiado corta.',
+      network: 'Problema de conexión. Revise su internet e inténtelo de nuevo.',
+      timeout: 'Está tardando demasiado. Inténtelo de nuevo.'
+    }
+  };
   var FR = document.documentElement.lang === 'fr';
   if (FR) T = TFR;
+  var ES = document.documentElement.lang.slice(0, 2) === 'es';
+  if (ES) T = TES;
 
   var API = 'https://gilad-hub.gilad4049.workers.dev/tamlul-intl';
   var PIECE = 150, MAX_SEC = 1200, RATE = 16000, HKEY = 'kelim-tamlul-en', HMAX = 10, HBYTES = 400000;
@@ -403,7 +454,7 @@
     histList.textContent = '';
     list.forEach(function (h, i) {
       var li = document.createElement('li'), label = document.createElement('span'), o = document.createElement('button'), x = document.createElement('button');
-      label.textContent = h.n + ' · ' + new Date(h.d).toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' }) + (h.p ? T.incomplete : '');
+      label.textContent = h.n + ' · ' + new Date(h.d).toLocaleDateString(ES ? 'es-419' : FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' }) + (h.p ? T.incomplete : '');
       o.type = x.type = 'button';
       o.className = x.className = 'btn btn-line btn-sm';
       o.textContent = T.open; x.textContent = T.remove;

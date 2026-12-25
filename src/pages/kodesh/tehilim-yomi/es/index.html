@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "tehilim_yomi_es",
+ "title": "Tehilim de hoy según la fecha hebrea: léalos aquí",
+ "description": "Tehilim del día según la fecha hebrea, con la división del mes y de la semana. Gratis y sin registro. ¡Lea ahora los salmos de hoy!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-kria.css\"><style>.ty-box{display:grid;gap:.9rem}.ty-card{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:rgba(0,0,0,.12)}.ty-card h2{margin:0 0 .3rem;font-size:1.05rem}.ty-big{font-size:1.25rem;font-weight:700;margin:.2rem 0 .6rem}.ty-sel{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.ty-sel select{min-height:44px}.ty-card .kr-grid{margin-top:.4rem}.ty-card .more{padding:0 .6rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se lee el Tehilim diario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hay dos maneras aceptadas. Según los días del mes: el libro de Tehilim se divide en treinta partes y cada día del mes hebreo se lee la suya, de modo que se termina el libro una vez al mes. Según los días de la semana: siete partes, y se termina el libro cada semana. La herramienta de arriba muestra ambas según la fecha hebrea de hoy.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se lee hoy de Tehilim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de la fecha hebrea. Por ejemplo, el día 5 del mes se leen los capítulos 29 a 34, y el domingo, los capítulos 1 a 29. Arriba de la página aparece la porción de hoy, con enlace a cada capítulo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace en un mes de 29 días?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En los meses cortos, de 29 días, al último día se le suma también la porción del día treinta, para terminar todo el libro en el mes. La herramienta lo indica el día 29.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué el capítulo 119 se divide en dos días?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El capítulo 119 es el más largo de Tehilim, con 176 versículos, y por eso en la división del mes se lee en dos días: el día 25 los versículos 1–96 y el día 26 los versículos 97–176.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una aplicación de Tehilim diario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, está en camino una aplicación gratuita para Android llamada Tehilim Yomí (en hebreo): muestra la lectura del día, recuerda dónde se quedó e incluye un recordatorio diario, Tehilim según el nombre y para azkará, y Tikún HaKlalí. El texto tiene vocales y funciona también sin internet.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La herramienta y las páginas están abiertas a todos gratis, sin registro y sin anuncios. Es parte de un proyecto de jésed de Gilad Rachamim, sin fines de lucro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tehilim-yomi-es.js\" defer></script>",
+ "og_title": "Tehilim de hoy según la fecha hebrea: léalos aquí",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Tehilim de hoy",
+   null
+  ]
+ ],
+ "og_image": "og-tehillim.jpg"
+} -->
+<header class="k-hero">
+  <h1>Tehilim de hoy</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límites, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo (en hebreo)</a></p>
+  <p class="sub">Qué se lee hoy de Tehilim (Salmos) según la fecha hebrea: división del mes y división de la semana, con enlace a cada capítulo con vocales</p>
+</header>
+<div class="tool">
+<div class="ty-box" data-tool="tehilim_yomi">
+  <p class="ty-sel"><b id="ty-date">Cargando la fecha<span lang="he" dir="rtl">…</span></b>
+    <label for="ty-day">Otro día del mes:</label> <select id="ty-day" aria-label="Elija un día del mes hebreo"><option value="">Hoy</option></select></p>
+  <section class="ty-card" aria-labelledby="ty-h1">
+    <h2 id="ty-h1">División del mes: se completa el libro una vez al mes</h2>
+    <p class="ty-big" id="ty-month-t">Capítulos de hoy según el mes</p>
+    <nav class="kr-grid" id="ty-month-c" aria-label="Capítulos de hoy según el mes"></nav>
+  </section>
+  <section class="ty-card" aria-labelledby="ty-h2">
+    <h2 id="ty-h2">División de la semana: se completa el libro cada semana</h2>
+    <p class="ty-big" id="ty-week-t">Capítulos de hoy según la semana</p>
+    <nav class="kr-grid" id="ty-week-c" aria-label="Capítulos de hoy según la semana"></nav>
+    <p><a class="gold" id="ty-week-l" href="/kodesh/tehillim/sefer/">Todos los capítulos de hoy seguidos, en una sola página</a></p>
+  </section>
+  <p class="ty-sel"><button type="button" class="btn" id="ty-wa">Enviar por WhatsApp</button>
+    <a class="gold" href="/kodesh/tehillim/sefer/">El libro de Tehilim completo, 150 capítulos (en hebreo)</a></p>
+</div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tehilim de hoy: cómo funciona</h2>
+  <p>Leer Tehilim cada día es una costumbre antigua: quien lee cada día una porción fija llega al final del libro y vuelve a empezar. Arriba de la página aparece la porción de hoy según la fecha hebrea, así que no hace falta calcular ni buscar en el libro. Toque el número del capítulo y se abre con vocales y en letra grande.</p>
+  <h3>División según los días del mes</h3>
+  <p>El libro de Tehilim se divide en treinta partes, una para cada día del mes hebreo, así que puede terminarlo una vez al mes. El largo capítulo 119 (<span lang="he" dir="rtl">קי״ט</span>) se lee en dos días, el 25 y el 26 del mes. En un mes corto, de 29 días, al último día se le suma también la porción del día treinta.</p>
+  <h3>División según los días de la semana</h3>
+  <p>Quien prefiere terminarlo cada semana lee según la división en siete días: el domingo los capítulos 1<span lang="he" dir="rtl">–</span>29, el lunes 30<span lang="he" dir="rtl">–</span>50, el martes 51<span lang="he" dir="rtl">–</span>72, el miércoles 73<span lang="he" dir="rtl">–</span>89, el jueves 90<span lang="he" dir="rtl">–</span>106, el viernes 107<span lang="he" dir="rtl">–</span>119 y en Shabat 120<span lang="he" dir="rtl">–</span>150. Se puede leer según las dos divisiones, cada uno según su costumbre.</p>
+  <h3>También para una azkará, para pedir sanación y en los días de duelo</h3>
+  <p>Quien quiera decir Tehilim por la elevación de un alma o por la salud de un enfermo puede abrir <a class="gold" href="/kodesh/tehillim/shem/">Tehilim según el nombre (en hebreo)</a>, que ordena los versículos del capítulo 119 según las letras del nombre. Y si desea repartir todo el libro entre familiares y amigos, está <a class="gold" href="/kodesh/tehillim/">la finalización de Tehilim por enlace (en hebreo)</a>, donde cada uno toma capítulos y envía su confirmación.</p>
+  <h3>Aplicación para el celular</h3>
+  <p>Está en camino una aplicación gratuita para Android llamada <span lang="he" dir="rtl">תהילים יומי</span> (en hebreo): muestra la lectura del día, recuerda dónde se quedó, le avisa a la hora que elija y funciona también sin internet. Cuando esté en la tienda, aquí aparecerá el enlace. El texto de la aplicación es el de «Miqra según la Masorá», con vocales y sin cantilación, con licencia CC BY-SA 4.0, a través de Sefaria.</p>
+  <h3>Gratis, sin registro y sin anuncios</h3>
+  <p>La página y las herramientas están abiertas a todos. Si le ayuda, compártala con su familia y amigos tocando Enviar por WhatsApp.</p>
+  <p class="disclaimer">La página muestra las divisiones aceptadas y no dictamina halajá. Es parte de<a class="gold" href="/kodesh/">Kli Kodesh (en hebreo)</a>, un proyecto de jésed de Gilad Rachamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se lee el Tehilim diario?</summary><p>Hay dos maneras aceptadas. Según los días del mes: el libro de Tehilim se divide en treinta partes y cada día del mes hebreo se lee la suya, de modo que se termina el libro una vez al mes. Según los días de la semana: siete partes, y se termina el libro cada semana. La herramienta de arriba muestra ambas según la fecha hebrea de hoy.</p></details>
+  <details><summary>¿Qué se lee hoy de Tehilim?</summary><p>Depende de la fecha hebrea. Por ejemplo, el día 5 del mes se leen los capítulos 29 a 34, y el domingo, los capítulos 1 a 29. Arriba de la página aparece la porción de hoy, con enlace a cada capítulo.</p></details>
+  <details><summary>¿Qué se hace en un mes de 29 días?</summary><p>En los meses cortos, de 29 días, al último día se le suma también la porción del día treinta, para terminar todo el libro en el mes. La herramienta lo indica el día 29.</p></details>
+  <details><summary>¿Por qué el capítulo 119 se divide en dos días?</summary><p>El capítulo 119 es el más largo de Tehilim, con 176 versículos, y por eso en la división del mes se lee en dos días: el día 25 los versículos 1<span lang="he" dir="rtl">–</span>96 y el día 26 los versículos 97<span lang="he" dir="rtl">–</span>176.</p></details>
+  <details><summary>¿Hay una aplicación de Tehilim diario?</summary><p>Sí, está en camino una aplicación gratuita para Android llamada Tehilim Yomí (en hebreo): muestra la lectura del día, recuerda dónde se quedó e incluye un recordatorio diario, Tehilim según el nombre y para azkará, y Tikún HaKlalí. El texto tiene vocales y funciona también sin internet.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. La herramienta y las páginas están abiertas a todos gratis, sin registro y sin anuncios. Es parte de un proyecto de jésed de Gilad Rachamim, sin fines de lucro.</p></details>
+</section>
+<!--/seo-txt-->
