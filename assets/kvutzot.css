@@ -59,3 +59,10 @@ code.kv-code{direction:ltr;display:inline-block;background:var(--bg);padding:.2r
 .kv-bars i{display:block;height:.7rem;min-width:2px;background:var(--cta);border-radius:4px}
 .kv-bars b{color:var(--cream);text-align:start}
 .kv-support{text-align:center;color:var(--muted);font-size:.92rem;margin-top:1rem}
+
+/* בודק הזמנה */
+.hb-box{border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:14px;padding:.8rem 1rem;margin-top:1rem}
+.hb-box.hb-bad{border-inline-start-color:#e8603a}.hb-box.hb-warn{border-inline-start-color:#e8a93a}
+.hb-head{font-family:var(--serif);font-size:1.2rem;color:var(--cream);margin:0 0 .4rem}
+.hb-box ul{margin:.2rem 0;padding-inline-start:1.2rem}.hb-box li{margin:.3rem 0;overflow-wrap:anywhere}
+.hb textarea{width:100%}

@@ -14,7 +14,7 @@
   ]
  ],
  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tehillim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך עושים סיום תהילים בקבוצה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פותחים סיום, בוחרים איך לחלק, ושולחים את הקישור בווטסאפ. כל אחד לוקח פרקים, ורואים מתי כל הספר נגמר.\"}}, {\"@type\": \"Question\", \"name\": \"כמה פרקים יש בתהילים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"150 פרקים. לפי ימי החודש הם מחולקים ל-30 חלקים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לפתוח כמה סיומים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, עד עשרה סיומים, ואפשר להוסיף סבב גם אחר כך.\"}}, {\"@type\": \"Question\", \"name\": \"השמות נשמרים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פרטי הסיום נשמרים כדי שהקישור יעבוד, ונמחקים מעצמם אחרי ארבעה חודשים.\"}}, {\"@type\": \"Question\", \"name\": \"כמה פרקים יש בספר תהילים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"150 פרקים, המחולקים לחמישה ספרים, ל-30 ימי החודש ולשבעה ימי השבוע.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחלקים תהילים בקבוצת ווטסאפ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"יוצרים חלוקה בדף, שולחים את הקישור לקבוצה, וכל אחד מסמן את הפרקים שהוא לוקח. רואים בזמן אמת מה נשאר.\"}}, {\"@type\": \"Question\", \"name\": \"מה אומרים לפני ואחרי התהילים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"רבים אומרים \\\"יהי רצון\\\" לפני האמירה ואחריה, ומזכירים את השם שעבורו אומרים.\"}}, {\"@type\": \"Question\", \"name\": \"איפה אפשר לקרוא תהילים בניקוד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בספר התהילים המלא באתר, פרק אחרי פרק, בניקוד ובאות גדולה.\"}}]}</script>",
- "foot": "<script src=\"/assets/tehillim-text.js\" defer></script><script src=\"/assets/tehillim.js\" defer></script><script src=\"/assets/hitkadmut.js\" defer></script>"
+ "foot": "<script src=\"/assets/tehillim-text.js\" defer></script><script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/tehillim-teuda.js\" defer></script><script src=\"/assets/tehillim.js\" defer></script><script src=\"/assets/hitkadmut.js\" defer></script>"
 } -->
 <header class="k-hero" id="ts-hero">
   <h1>סיום תהילים בקישור</h1>
@@ -62,6 +62,11 @@
     <p>הקישור לניהול (להוסיף סבב, למחוק) נשמר בטלפון הזה. כדי לנהל גם מטלפון אחר: <button class="ts-link" type="button" id="ts-copy-admin">להעתיק את קישור הניהול</button> ולשמור אותו אצלכם, לא לשלוח לקבוצה.</p>
   </div>
   <div class="ts-prog" id="ts-prog"></div>
+  <details class="ts-box" id="ts-teuda" hidden>
+    <summary><b id="ts-teuda-h">בדרך לסיום</b></summary>
+    <div id="ts-teuda-body"></div>
+    <div id="ts-teuda-tools"></div>
+  </details>
 
   <section class="ts-box ts-now" id="ts-now" hidden>
     <h2>מעשה טוב של דקה, כבר עכשיו</h2>
@@ -136,6 +141,8 @@
   <p>כשמישהו חולה, או ביום השנה של אדם יקר, רוצים שכל המשפחה והקהילה יגמרו יחד את ספר התהילים. פותחים כאן סיום, שולחים קישור לקבוצה, וכל אחד לוקח פרקים עד שכל הספר נגמר. רואים מה נלקח, מה נקרא ומה עוד פנוי.</p>
   <h3>איך מחלקים</h3>
   <p>לפי פרקים: 150 פרקים, כל אחד לוקח כמה שרוצה. לפי ימי החודש: 30 חלקים, כמו בסידור. או לפי חמשת ספרי תהילים. אפשר לפתוח כמה סיומים, עד עשרה, והטקסט עצמו נמצא בדף.</p>
+  <h3>תעודת סיום תהילים להדפסה ולשיתוף</h3>
+  <p>בדף הסיום רואים "בדרך לסיום" עם מה שכבר נקרא, וכשכל הפרקים מסומנים מופיעה תעודת סיום תהילים עם שם מי שלמענו קראו, שמות המשתתפים שכתבו את שמם ומספר המעשים הטובים. אפשר לשתף אותה בווטסאפ או להדפיס ולתלות באזכרה, בסעודת מצווה או ליד מיטת החולה.</p>
   <h3>גם מעשים טובים</h3>
   <p>באותו קישור אפשר לקבל על עצמך מעשה טוב: צדקה, ביקור חולים או שמירת הלשון, וכולם רואים כמה כבר נלקחו.</p>
   <p>הכול נמחק מעצמו אחרי ארבעה חודשים, ומי שפתח יכול למחוק בכל רגע. רק לומר לפי השם? <a class="gold" href="/kodesh/tehillim/shem/">תהילים לפי שם</a>. לשלושים ולאזכרה: <a class="gold" href="/kodesh/azkara/">מודעת אזכרה</a>. ולקריאה בלבד, פרק אחרי פרק: <a class="gold" href="/kodesh/tehillim/sefer/">ספר תהילים המלא</a>.</p>

@@ -81,6 +81,7 @@
       ((e.sections && e.sections.main) || []).forEach(function (p, i) { html += '<p>' + (i + 1) + '. ' + esc(p.text) + '</p>'; });
     });
     box.innerHTML = html || '<p>עוד אין.</p>';
+    if (window.chadashotMissed) window.chadashotMissed(list, ed && ed.at);
   }
 
   function report(sec, i) {
