@@ -1,0 +1,167 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "hafrashat_challah_es",
+ "title": "Hafrashat Jalá: bendición y medidas, calcule su harina",
+ "description": "Hafrashat Jalá paso a paso: la bendición, el orden y una calculadora según la cantidad de harina. Gratis y sin registro. ¡Calcule!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-kria.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-s1b.css\"><style>.bk-seg a{display:block;text-align:center;font-size:1rem;padding:.55rem .4rem;border-radius:9px;color:var(--body);text-decoration:none}.bk-seg a.on{background:var(--cta,var(--gold));color:var(--ink);font-weight:700}.bk-paper h3{font-size:1.05em;margin:1.3em 0 .4em;color:#7a5a12}.bk-paper.dark h3{color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Desde qué cantidad de harina se separa jalá con bendición?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hay varias medidas. Según la tabla de Peniné Halajá, con harina blanca de trigo se separa con bendición desde 1.550 kg y sin bendición desde 1.250 kg. El sidur de Edot HaMizraj trae 1566.5 gramos, y según el Ben Ish Jai son 2497 gramos. El sidur Sefarad trae 1560 gramos, y según el Jazón Ish, 2250 gramos. Se sigue la costumbre de la casa o la indicación de un rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la bendición de Hafrashat Jalá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el rito de Edot HaMizraj que aparece en la página se termina con \\\"lehafrish jalá terumá\\\", y en el rito Sefarad, con \\\"lehafrish jalá min haisá\\\". Hay otras costumbres, y Peniné Halajá escribe que todas son válidas.\"}}, {\"@type\": \"Question\", \"name\": \"Olvidé separar jalá y ya horneé, ¿qué hago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se separa después de hornear, de lo horneado mismo, y así queda permitido. Así está escrito tanto en Peniné Halajá como en el sidur Sefarad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace con la jalá separada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Está prohibido comerla. Se acostumbra quemarla, y hay quienes la envuelven y la colocan en la basura para que no se menosprecie. No se quema sobre una bandeja en la que se hornea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se separa jalá de una masa para cocer en líquido o freír?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según los sidurim de la página, de una masa destinada a cocerse en líquido o freírse se separa sin bendición. Si se quiere hornear un poco de ella, se separa con bendición.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden unir dos masas pequeñas para alcanzar la medida?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, de ciertas maneras: cuando las masas se pegan entre sí, o cuando ellas o lo horneado se colocan juntos en un mismo recipiente o se cubren juntos. Unirlas dentro de un refrigerador, un congelador o un horno es dudoso, y Peniné Halajá escribe que se separe sin bendición, y detalla cuándo se pueden volver a unir en una canasta y decir la bendición.\"}}, {\"@type\": \"Question\", \"name\": \"¿De qué harina no se separa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lo horneado solo con harina de maíz o de arroz está exento. Solo está obligada la masa de las cinco especies de cereal: trigo, cebada, espelta, avena y centeno.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda la lista de nombres para la plegaria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, solo en su teléfono. Puede imprimirla o enviarla por WhatsApp, y no se nos envía.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kodesh-kria-es.js\" defer></script><script src=\"/assets/kodesh-challah-es.js\" defer></script>",
+ "og_title": "Hafrashat Jalá: bendición y medidas, calcule su harina",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Hafrashat Jalá",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hafrashat Jalá: separación de la masa</h1>
+  <p class="sub">Indique cuánta harina usa y reciba la respuesta: si se separa o no, y con bendición o sin ella. Después, la bendición, el orden y una lista de nombres para la plegaria.</p>
+</header>
+<div class="tool s1-box" id="ch-calc">
+  <h2 class="s1-h">Calculadora de la medida de jalá</h2>
+  <div class="s1-grid">
+    <label>Según qué dictamen<select id="ch-posek"><option value="ph">Peniné Halajá</option><option value="ma">Costumbre de Marruecos – rabino Azriel</option></select></label>
+    <label>Tipo de harina<select id="ch-flour"><option value="white" data-br="1550" data-no="1250">Harina blanca de trigo o de espelta</option><option value="whole" data-br="1650" data-no="1450">Harina integral de trigo</option><option value="rye" data-br="1350" data-no="1150">Harina de centeno</option><option value="oat" data-br="1200" data-no="1050">Avena o cebada</option></select></label>
+    <label>Peso de la harina en kg<input id="ch-kg" type="number" inputmode="decimal" step="0.1" min="0" value="2"></label>
+  </div>
+  <label class="s1-check"><input type="checkbox" id="ch-cook"> La masa es para cocer en líquido o freír</label>
+  <label class="s1-check"><input type="checkbox" id="ch-juice"> Se amasa con jugo de fruta o con huevos, sin agua (y sin mayoría de vino, leche, aceite de oliva o miel)</label>
+  <label class="s1-check"><input type="checkbox" id="ch-minor"> La harina de cereal no es la mayor parte de la mezcla (y tiene sabor a cereal)</label>
+  <p id="ch-res" class="ch-res" aria-live="polite">Para 2 kg de harina blanca de trigo: se separa jalá con bendición.</p>
+  <p class="s1-small">El peso es solo el de la harina, antes del agua y los agregados. Otras medidas y dictámenes:</p>
+  <p class="s1-small" id="ch-other" aria-live="polite">Sidur de Edot HaMizraj: con bendición desde 1566.5 gramos; según el Ben Ish Jai, 2497 gramos.</p>
+</div>
+<div class="tool bk-bar" id="kr-bar">
+  <div class="bk-seg" role="group" aria-label="Rito"><button type="button" data-set-n="em" aria-pressed="false">Sefardí (Edot HaMizraj)</button><button type="button" data-set-n="sef" aria-pressed="false">Sefarad</button></div>
+  <div class="bk-tools">
+    <button type="button" class="bk-ic" id="kr-minus" aria-label="Letra más pequeña">A-</button>
+    <button type="button" class="bk-ic" id="kr-plus" aria-label="Letra más grande">A+</button>
+    <button type="button" class="bk-ic" id="kr-dark" aria-pressed="false" aria-label="Fondo oscuro">🌙</button>
+    <button type="button" class="bk-ic bk-wake" id="kr-wake" aria-pressed="false" hidden>Mantener la pantalla encendida</button>
+  </div>
+  <nav class="bk-nav" aria-label="Saltar a una sección"><a href="#seder">La bendición</a><a href="#names">Nombres</a></nav>
+</div>
+<div class="tool">
+<div class="bk-paper" id="kr-paper" data-tool="hafrashat_challah" data-key="hafrashat-challah" data-nusach="em">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <p class="kr-nus-now">Rito: <b id="kr-nlabel">Sefardí (Edot HaMizraj)</b></p>
+<section class="bk-sec" id="seder">
+  <h2>Orden de la separación de jalá y la bendición</h2>
+  <div data-n="em">
+  <div data-s="em_challah:1">
+    <p class="ins">Hoy en día no se entrega la jalá a los cohanim, sino que se quema. Y se separa solo una porción cualquiera, sin ninguna medida</p>
+  </div>
+  <div data-s="em_challah:2">
+    <p class="ins">La jalá que se separa se debe quemar, y está prohibido tirarla a la basura y menospreciar su santidad. Solo después de haberla quemado está permitido tirarla a la basura</p>
+  </div>
+  <div data-s="em_challah:3">
+    <p class="ins">La obligación de separar jalá rige solo para la masa destinada al horno. Pero quien prepara una masa para cocerla en líquido o para freírla separa de ella jalá sin bendición, y solo si quiere hornear un poco de ella separa entonces jalá con bendición</p>
+  </div>
+  <div data-s="em_challah:6">
+    <p class="ins">Antes de separar, la mujer recita la bendición</p>
+  </div>
+  <div data-s="em_challah:7">
+    <p><span lang="he" dir="rtl">בָּרוּךְ אַתָּה יי, אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו, וְצִוָּנוּ לְהַפְרִישׁ חַלָּה תְּרוּמָה:</span></p>
+  </div>
+  <div data-s="em_challah:8">
+    <p class="ins">Después toma un trozo cualquiera y dice</p>
+  </div>
+  <div data-s="em_challah:9">
+    <p><span lang="he" dir="rtl">הֲרֵי זוֹ חַלָּה:</span></p>
+  </div>
+  </div>
+  <div data-n="sef">
+  <div data-s="em_challah:1">
+    <p class="ins">Hoy en día no se entrega la jalá a los cohanim, sino que se quema. Y se separa solo una porción cualquiera, sin ninguna medida</p>
+  </div>
+  <div data-s="em_challah:2">
+    <p class="ins">La jalá que se separa se debe quemar, y está prohibido tirarla a la basura y menospreciar su santidad. Solo después de haberla quemado está permitido tirarla a la basura</p>
+  </div>
+  <div data-s="em_challah:3">
+    <p class="ins">La obligación de separar jalá rige solo para la masa destinada al horno. Pero quien prepara una masa para cocerla en líquido o para freírla separa de ella jalá sin bendición, y solo si quiere hornear un poco de ella separa entonces jalá con bendición</p>
+  </div>
+  <div data-s="em_challah:6">
+    <p class="ins">Antes de separar, la mujer recita la bendición</p>
+  </div>
+  <div data-s="sef_challah:7">
+    <p><span lang="he" dir="rtl">בָּרוּךְ אַתָּה יי אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו, וְצִוָּנוּ לְהַפְרִישׁ חַלָּה מִן הָעִיסָה:</span></p>
+  </div>
+  <div data-s="em_challah:8">
+    <p class="ins">Después toma un trozo cualquiera y dice</p>
+  </div>
+  <div data-s="em_challah:9">
+    <p><span lang="he" dir="rtl">הֲרֵי זוֹ חַלָּה:</span></p>
+  </div>
+  </div>
+</section>
+<section class="bk-sec" id="names">
+  <h2>Nombres para la plegaria</h2>
+  <p class="kr-meta">Hay quienes acostumbran rezar en el momento de la separación. Aquí puede preparar de antemano una lista de nombres.</p>
+  <form id="ch-form" class="ch-form">
+    <input id="ch-name" type="text" maxlength="60" placeholder="Nombre y nombre de la madre" aria-label="Nombre para la plegaria">
+    <input id="ch-for" type="text" maxlength="40" placeholder="Por su curación, por una buena pareja..." aria-label="Pedido">
+    <button type="submit" class="tk-done">Agregar a la lista</button>
+  </form>
+  <ul id="ch-list" class="ch-list"></ul>
+  <p class="s1-row"><button type="button" class="tk-done" id="ch-wa" hidden>Enviar la lista por WhatsApp</button></p>
+</section>
+  <p class="bk-foot">El texto proviene de <a href="https://www.sefaria.org.il/" target="_blank" rel="noopener">Sefaria</a>: Sidur de Edot HaMizraj, edición Shaliehsaboo (CC0), Sidur Sefarad, "Torat Emet" (licencia CC-BY-NC, uso no comercial). Las halajot: Peniné Halajá, Yeshivat Har Berajá. Los únicos cambios son de presentación: se omiten los signos de cantilación y los nombres sagrados se escriben con su forma sustituta.</p>
+</div>
+</div>
+<div class="tool bk-install">
+  <p><button type="button" class="btn btn-gold btn-sm" id="s1-print">Imprimir el orden y los nombres</button></p>
+  <p>En el menú del navegador elija "Agregar a la pantalla de inicio", y la página se abrirá como una aplicación.</p>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="הפרשת חלה: מחשבון, ברכה וסדר:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hafrashat Jalá: cómo se hace, paso a paso</h2>
+  <ol>
+    <li>Pese la harina antes de amasar y verifique en la calculadora si se separa jalá, y si es con bendición.</li>
+    <li>Amase la masa. El momento ideal para separar es al terminar de amasar.</li>
+    <li>Recite la bendición según su rito, antes de separar.</li>
+    <li>Separe un trozo pequeño; hay quienes dicen "<span lang="he" dir="rtl">הרי זו חלה".</span></li>
+    <li>Queme la jalá, o envuélvala y colóquela en la basura, y no la coma.</li>
+  </ol>
+  <p>Sobre el momento, Peniné Halajá escribe: <q data-q="ph_11_5:3">Quien separa jalá de la harina no cumplió la mitzvá</q>, porque la obligación comienza solo después de que la harina y el agua se mezclaron. Y sobre quién separa: <q data-q="ph_11_5:2">La mitzvá corresponde por igual a hombres y mujeres</q>.</p>
+  <h2>Medida para Hafrashat Jalá según el tipo de harina</h2>
+  <p>La medida original es de volumen, y el peso es una estimación, porque la harina compacta pesa más que la harina aireada. Por eso la tabla de Peniné Halajá (Kashrut 11:6) trae dos números para cada harina: desde un peso se separa sin bendición por duda, y desde un peso mayor, con bendición. Los números están en kilogramos:</p>
+  <table class="ch-table"><thead><tr><th scope="col">Harina</th><th scope="col">Con bendición desde</th><th scope="col">Sin bendición desde</th></tr></thead><tbody><tr><th scope="row">Harina blanca de trigo o de espelta</th><td>1.550</td><td>1.250</td></tr><tr><th scope="row">Harina integral de trigo</th><td>1.650</td><td>1.450</td></tr><tr><th scope="row">Harina de centeno</th><td>1.350</td><td>1.150</td></tr><tr><th scope="row">Avena o cebada</th><td>1.200</td><td>1.050</td></tr></tbody></table>
+  <p>Los sidurim traen sus propias medidas: en Edot HaMizraj 1566.5 gramos, y según el Ben Ish Jai 2497 gramos. En Sefarad 1560 gramos, y como práctica piadosa, sin bendición desde aproximadamente un kilo y medio; según el Jazón Ish, 2250 gramos. No unificamos las opiniones en un solo número, porque cada casa sigue su costumbre.</p>
+  <h2>Bendición de Hafrashat Jalá</h2>
+  <p>Al comienzo de la página se elige Edot HaMizraj o Sefarad, y la bendición aparece con vocales y con las indicaciones del sidur. Hay otras costumbres para el final de la bendición, por ejemplo decir solo "<span lang="he" dir="rtl">להפריש חלה".</span> Quien no sabe cuál es la costumbre de su casa, que consulte a un rabino.</p>
+  <h2>Si olvidó separar antes de hornear</h2>
+  <p>No se tira lo horneado. Así dice Peniné Halajá: <q data-q="ph_11_5:6">Si olvidaron separar jalá de la masa, se separa después de hornear, y con ello se permite lo horneado</q>.</p>
+  <h2>Hafrashat Jalá según la costumbre de Marruecos: dictámenes del rabino Shaul Azriel</h2>
+  <ul><li>Desde un kilo y medio de harina de trigo se separa con bendición, y con menos no se separa en absoluto.</li><li>El cálculo se hace solo según el peso de la harina, sin el agua ni los huevos.</li><li>La fórmula más común: "<span lang="he" dir="rtl">להפריש חלה מן העיסה".</span></li><li>Las masas que tienen el mismo destino y el mismo tipo de harina se pueden unir, en una bandeja con borde y cubiertas con una toalla.</li></ul>
+  <p><a href="https://ravazriel.co.il/madrich-challah.html">Todas las respuestas sobre Hafrashat Jalá en el sitio del rabino Azriel (en hebreo)</a></p>
+  <p><b>Y según Peniné Halajá:</b> El orden práctico de la separación según el rabino Melamed (<a href="https://ph.yhb.org.il/17-11-05/" target="_blank" rel="noopener">ver el párrafo, en hebreo</a>).</p>
+  <h2>Unir masas para alcanzar la medida</h2>
+  <p>Dos masas pequeñas pueden sumarse para alcanzar la medida cuando se pegan entre sí, o cuando se colocan juntas en un recipiente, en una bolsa o bajo una cubierta. Quien hornea varias tandas pequeñas hará bien en verificarlo antes de decidir que no hay obligación. Está prohibido dividir una masa a propósito para eximirse de la mitzvá.</p>
+  <h2>Torta, jugo y huevos</h2>
+  <p>Cuando se mezcla harina de cereal con azúcar, cacao u otros ingredientes, se verifica que haya sabor a cereal y la medida de harina, y si el cereal no es la mayor parte se separa sin bendición. De una masa amasada solo con jugo de fruta o con huevos se separa sin bendición, y si se agrega un poco de agua se recita la bendición. Agua, rocío, aceite de oliva, vino, leche y miel de abeja son los líquidos que cuentan para este tema.</p>
+  <h2>Noche de Hafrashat Jalá</h2>
+  <p>Hay quienes hacen la separación en una reunión compartida, con motivo de una alegría o para pedir una salvación. Para una reunión así, el sitio tiene <a class="gold" href="/kelim/eruim/hazmana/hafrashat-challah/">una invitación a Hafrashat Jalá (en hebreo)</a> que se puede diseñar y enviar. La lista de nombres para la plegaria se prepara aquí en la página y se envía al grupo.</p>
+  <h3>De dónde viene la información</h3>
+  <p>El texto y las indicaciones están tomados de Sefaria: Sidur de Edot HaMizraj (edición Shaliehsaboo, CC0) y Sidur Sefarad (texto de la bendición de "Torat Emet", licencia CC-BY-NC, uso no comercial), palabra por palabra. Las citas y la tabla provienen del libro Peniné Halajá, Kashrut, capítulo 11, del rabino Eliezer Melamed, editado por Yeshivat Har Berajá. La calculadora es una ayuda para el cálculo y no es un dictamen: en caso de duda, consulte a un rabino.</p>
+  <h3>Herramientas relacionadas</h3>
+  <p><a class="gold" href="/kodesh/shabat/">Entrada y salida de Shabat</a>, <a class="gold" href="/kodesh/birkat-hamazon/">Birkat Hamazón</a>, <a class="gold" href="/kodesh/brachot/">Qué bendición decir (en hebreo)</a>, <a class="gold" href="/kodesh/havdala/">Havdalá</a>, <a class="gold" href="/kodesh/asher-yatzar/">Asher Yatzar</a> y<a class="gold" href="/mapa/">Mapa del sitio</a>.</p>
+  <h3>Por qué creamos esto</h3>
+  <p>Esta es una herramienta del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed: gratis, sin límite, sin registro y sin anuncios. Si la página le sirvió, envíe el enlace a quien le pueda servir.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Desde qué cantidad de harina se separa jalá con bendición?</summary><p>Hay varias medidas. Según la tabla de Peniné Halajá, con harina blanca de trigo se separa con bendición desde 1.550 kg y sin bendición desde 1.250 kg. El sidur de Edot HaMizraj trae 1566.5 gramos, y según el Ben Ish Jai son 2497 gramos. El sidur Sefarad trae 1560 gramos, y según el Jazón Ish, 2250 gramos. Se sigue la costumbre de la casa o la indicación de un rabino.</p></details>
+  <details><summary>¿Cuál es la bendición de Hafrashat Jalá?</summary><p>En el rito de Edot HaMizraj que aparece en la página se termina con "lehafrish jalá terumá", y en el rito Sefarad, con "lehafrish jalá min haisá". Hay otras costumbres, y Peniné Halajá escribe que todas son válidas.</p></details>
+  <details><summary>Olvidé separar jalá y ya horneé, ¿qué hago?</summary><p>Se separa después de hornear, de lo horneado mismo, y así queda permitido. Así está escrito tanto en Peniné Halajá como en el sidur Sefarad.</p></details>
+  <details><summary>¿Qué se hace con la jalá separada?</summary><p>Está prohibido comerla. Se acostumbra quemarla, y hay quienes la envuelven y la colocan en la basura para que no se menosprecie. No se quema sobre una bandeja en la que se hornea.</p></details>
+  <details><summary>¿Se separa jalá de una masa para cocer en líquido o freír?</summary><p>Según los sidurim de la página, de una masa destinada a cocerse en líquido o freírse se separa sin bendición. Si se quiere hornear un poco de ella, se separa con bendición.</p></details>
+  <details><summary>¿Se pueden unir dos masas pequeñas para alcanzar la medida?</summary><p>Sí, de ciertas maneras: cuando las masas se pegan entre sí, o cuando ellas o lo horneado se colocan juntos en un mismo recipiente o se cubren juntos. Unirlas dentro de un refrigerador, un congelador o un horno es dudoso, y Peniné Halajá escribe que se separe sin bendición, y detalla cuándo se pueden volver a unir en una canasta y decir la bendición.</p></details>
+  <details><summary>¿De qué harina no se separa?</summary><p>Lo horneado solo con harina de maíz o de arroz está exento. Solo está obligada la masa de las cinco especies de cereal: trigo, cebada, espelta, avena y centeno.</p></details>
+  <details><summary>¿Se guarda la lista de nombres para la plegaria?</summary><p>Sí, solo en su teléfono. Puede imprimirla o enviarla por WhatsApp, y no se nos envía.</p></details>
+</section>
+<!--/seo-txt-->
