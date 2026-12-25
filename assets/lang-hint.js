@@ -1,4 +1,4 @@
-/* הצעת שפה עדינה (13.12.2026): בלי הפניה אוטומטית. אם שפת הדפדפן אנגלית/צרפתית/רוסית ויש לדף גרסה כזו,
+/* הצעת שפה עדינה (13.12.2026): בלי הפניה אוטומטית. אם שפת הדפדפן אנגלית/צרפתית/רוסית/ספרדית ויש לדף גרסה כזו,
    פס קטן שאפשר לסגור. הבחירה נשמרת ב-localStorage במפתח hk-lang. */
 (function () {
   var nav = document.querySelector('nav.hk-lang');
@@ -18,7 +18,8 @@
   var T = {
     en: ['This page is also available in English', 'Open', 'Close'],
     fr: ['Cette page existe aussi en français', 'Ouvrir', 'Fermer'],
-    ru: ['Эта страница есть на русском языке', 'Открыть', 'Закрыть']
+    ru: ['Эта страница есть на русском языке', 'Открыть', 'Закрыть'],
+    es: ['Esta página también está en español', 'Abrir', 'Cerrar']
   };
   if (!T[want] || want === cur) return;
   var link = nav.querySelector('a[data-real][lang="' + want + '"]');
