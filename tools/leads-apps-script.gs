@@ -88,10 +88,12 @@ function doPost(e) {
     var src = clean(p['מקור']);
     if (email && needsMail_(src)) {
       // הרשמה חוזרת לאותו דף: המייל לא יוצא שוב
+      var asked = clean(p['ערכה']);
       var late = mailedRecently_(sh.getDataRange().getValues(), email, String(row[C['מקור']]), token) ? DUP_MAIL
-        : underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
+        : underDailyCap() ? sendNow_(name, email, token, consent, src, asked) : PENDING;
+      if (late === PENDING && isParasha_(src) && /^\d{4}-\d\d-\d\d$/.test(asked)) late += ' · ערכה בדף: ' + asked;
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
-      else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow());
+      else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow(), asked);
     }
     // כל נרשם → מיד לאנשי הקשר של גילעד, שם מלא + תיאור (30.11.2026), ולפני ההתראה – כדי שהשם כבר שמור כשהוא לוחץ על הקישור
     // לווטסאפ (19.12.2026). לא מפיל את הטופס; מה שנכשל מושלם בריצה היומית
@@ -892,8 +894,8 @@ var GIFT_HEAD = {
   'claude': ['12 הפרומפטים ל-Claude, כמו שביקשתם', 'הנה 12 הפרומפטים. מעתיקים, מחליפים את מה שבסוגריים מרובעים, ומדביקים:'],
   'kelim': ['10 הכלים החינמיים, כמו שביקשתם', 'הנה עשרת הכלים הכי שימושיים באתר, מסודרים לפי תחום. הכל בחינם ובלי הרשמה:']
 };
-function sendGiftEmail(name, email, token, consent, slug) {
-  if (slug === PARASHA_SLUG) { sendParashaGift_(name, email, token, consent); return; }
+function sendGiftEmail(name, email, token, consent, slug, asked) {
+  if (slug === PARASHA_SLUG) { sendParashaGift_(name, email, token, consent, asked); return; }
   if (slug === SIPUR_SLUG) { sendSipurGift_(name, email, token, consent); return; }
   if (slug === SHEELOT_SLUG) { sendSheelotGift_(name, email, token, consent); return; }
   var m = MATANA[slug], h = GIFT_HEAD[slug];
@@ -1707,22 +1709,27 @@ function parashaKit_(d) {
   return PARASHA_KITS.filter(function (k) { return k.date === week; })[0] || null;
 }
 // למייל שנשלח מיד עם ההרשמה: ערכת השבוע, ואם אין – הערכה של השבת שאחריה (1.12.2026: נרשמים לפני השבוע הראשון)
-function parashaNextKit_(d) {
-  // 25.12.2026: דף הערכה והמודעות עברו לשמות כבר ביום שישי – נרשמים עד מוצ"ש מקבלים את שמות. פג מעצמו ב-26.12 ב-18:00
+// asked = תאריך השבת של הערכה שהדף הציג (שדה "ערכה" בטופס). הדף עובר לשבת הבאה כבר ביום שישי, ולכן הוא הקובע;
+// מתקבל רק מהשבוע הנוכחי ועד שבועיים קדימה, כך שדף ישן במטמון או ערך מזויף חוזרים לחישוב לפי התאריך
+function parashaNextKit_(d, asked) {
   var week = parashaWeek_(d);
-  if (week === '2026-12-26' && Utilities.formatDate(d, CFG.TZ, 'yyyy-MM-dd') >= '2026-12-25') week = '2027-01-02';
+  var limit = Utilities.formatDate(addDays(new Date(week + 'T12:00:00Z'), 14), CFG.TZ, 'yyyy-MM-dd');
+  var shown = PARASHA_KITS.filter(function (k) { return k.date === asked && k.date >= week && k.date <= limit; })[0];
+  if (shown) return shown;
   var kit = PARASHA_KITS.filter(function (k) { return k.date === week; })[0] || null;
   if (kit) return kit;
   var next = Utilities.formatDate(addDays(new Date(week + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
   return PARASHA_KITS.filter(function (k) { return k.date === next; })[0] || null;
 }
+// הערכה שהדף הציג לשורה שהמייל שלה ממתין
+function parashaAsked_(note) { var m = String(note || '').match(/ערכה בדף: (\d{4}-\d\d-\d\d)/); return m ? m[1] : ''; }
 // 'שלב בסדרה' של נרשם לפרשה: K<תאריך השבת של הערכה שקיבל>, ו-+F אחרי מייל "איך היה?"
 function parashaMarkDate_(v) { var m = String(v || '').match(/^K(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ''; }
-function parashaMark_(sh, row) {
-  var kit = parashaNextKit_(new Date());
+function parashaMark_(sh, row, asked) {
+  var kit = parashaNextKit_(new Date(), asked);
   if (!kit) return;
-  var cell = sh.getRange(row, C['שלב בסדרה'] + 1), asked = /\+F/.test(String(cell.getValue()));
-  cell.setValue('K' + kit.date + (asked ? '+F' : ''));
+  var cell = sh.getRange(row, C['שלב בסדרה'] + 1), fed = /\+F/.test(String(cell.getValue()));
+  cell.setValue('K' + kit.date + (fed ? '+F' : ''));
 }
 // התראה אחת לגילעד לכל שבת שאין לה ערכה
 function parashaAlert_(week) {
@@ -1784,8 +1791,8 @@ function sipurShavua_(kit) {
     gBtn(CFG.SITE + '/kodesh/sipurim/shavua/?utm_source=email&utm_medium=nurture&utm_campaign=shavua', 'לסיפור של השבוע') + '<br><br>';
 }
 // המייל המיידי לנרשם
-function sendParashaGift_(name, email, token, consent) {
-  var BR = '<br><br>', kit = parashaNextKit_(new Date()), yes = consent === 'כן';
+function sendParashaGift_(name, email, token, consent, asked) {
+  var BR = '<br><br>', kit = parashaNextKit_(new Date(), asked), yes = consent === 'כן';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'תודה שנרשמתם, איזה כיף שאתם כאן.' + BR;
   if (kit) {
     inner += 'ערכת שולחן השבת לפרשת ' + kit.name + ' (שבת ' + parashaDay_(kit) + ') מוכנה: 10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה.<br>' + parashaButton_(kit) +
@@ -2768,8 +2775,8 @@ function testWarmRead() {
 }
 function addNote_(old, note) { return old ? old + ' · ' + note : note; }
 function needsMail_(src) { return !/^כלים:/.test(src) || /^כלים: יוטיוב בלי פרסומות/.test(src); }
-function sendLeadMail_(name, email, token, consent, src) {
-  if (isGift_(src)) sendGiftEmail(name, email, token, consent, giftSlug_(src));
+function sendLeadMail_(name, email, token, consent, src, asked) {
+  if (isGift_(src)) sendGiftEmail(name, email, token, consent, giftSlug_(src), asked);
   else if (/^כלים: יוטיוב בלי פרסומות/.test(src)) sendYoutubeEmail(name, email);
   else if (src === 'מחולל הודעה לברית') sendHazmanaEmail(name, email);
   else if (src === 'מחולל הודעה לזבד הבת') sendZevedEmail(name, email);
@@ -2777,18 +2784,18 @@ function sendLeadMail_(name, email, token, consent, src) {
   else sendGuideEmail(name, email, token, consent);
 }
 // המייל המיידי לנרשם. מחזיר '' כשיצא, אחרת ההערה לשורה
-function sendNow_(name, email, token, consent, src) {
+function sendNow_(name, email, token, consent, src, asked) {
   var api = typeof Gmail !== 'undefined' && PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
   var err = null;
   var keep = api ? MAIL_RESERVE : 2;
   if (Date.now() < OPEN_RESERVE_UNTIL) keep = Math.max(keep, OPEN_RESERVE);
   if (MailApp.getRemainingDailyQuota() > keep) {
-    try { sendLeadMail_(name, email, token, consent, src); return ''; }
+    try { sendLeadMail_(name, email, token, consent, src, asked); return ''; }
     catch (eM) { err = eM; log('מייל לנרשם נכשל: ' + eM + ' | ' + email); }
     if (MailApp.getRemainingDailyQuota() >= 1) return 'מייל נכשל';   // לא עניין של מכסה
   }
   if (!api) return PENDING;
-  try { NOW_API = true; sendLeadMail_(name, email, token, consent, src); return ''; }
+  try { NOW_API = true; sendLeadMail_(name, email, token, consent, src, asked); return ''; }
   catch (eA) {
     log('מייל לנרשם דרך Gmail API נכשל: ' + eA + ' | ' + email);
     return /invalid (to|recipient)/i.test(String(eA)) ? 'מייל נכשל' : PENDING;
@@ -2833,9 +2840,10 @@ function catchUp_() {
     if (!takeSeries_()) break;
     var done = 'מייל נשלח באיחור ' + Utilities.formatDate(today, CFG.TZ, 'd.M');
     try {
-      sendLeadMail_(r[C['שם']], r[C['מייל']], r[C['טוקן']], r[C['הסכמה לדיוור']], String(r[C['מקור']]));
+      var asked = parashaAsked_(note);
+      sendLeadMail_(r[C['שם']], r[C['מייל']], r[C['טוקן']], r[C['הסכמה לדיוור']], String(r[C['מקור']]), asked);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
-      if (isParasha_(r[C['מקור']])) parashaMark_(sh, i + 1);
+      if (isParasha_(r[C['מקור']])) parashaMark_(sh, i + 1, asked);
       sent.push((i + 1) + ':late');
       got[key] = 1;
     } catch (err) {
@@ -2955,7 +2963,7 @@ function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
       SpreadsheetApp.flush();                              // הכתובת מתוקנת לפני השליחה: ריצה חוזרת לא תשלח פעמיים
       if (blocked[addr] || blocked[fix] || r[C['הסכמה לדיוור']] === 'הוסר' || !needsMail_(src) || sentSrc[src]) return;
       sentSrc[src] = 1;
-      var res = sendNow_(r[C['שם']], fix, r[C['טוקן']], r[C['הסכמה לדיוור']], src);
+      var res = sendNow_(r[C['שם']], fix, r[C['טוקן']], r[C['הסכמה לדיוור']], src, parashaAsked_(r[C['הערות']]));
       if (res) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(note, res));
       else sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(new Date());
       result.push(res || 'נשלח שוב');
