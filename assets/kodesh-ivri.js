@@ -491,6 +491,7 @@
         : C.G.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join('');
       s.value = String(m);
     }
+    function tell(n, v) { document.dispatchEvent(new CustomEvent(n, { detail: v })); }   // להוספות לדף (assets/luach-mishpacha.js)
     function render() {
       var mo = C.month(mode, y, m), map = C.evMap(mo.days[0], mo.days[mo.days.length - 1]);
       m = mo.m;
@@ -505,6 +506,7 @@
       [].forEach.call(document.querySelectorAll('input[name="li-mode"]'), function (r) { r.checked = r.value === mode; });
       [].forEach.call(document.querySelectorAll('[data-iv-yr]'), function (el) { el.textContent = mode === 'h' ? C.num(y) : y; });
       if (shownDay) { var b = $('li-grid').querySelector('[data-d="' + shownDay + '"]'); if (b) b.parentNode.classList.add('sel'); else { shownDay = ''; $('li-day').hidden = true; } }
+      tell('iv-grid', $('li-grid'));
     }
     function head() {
       t = C.today(new Date(), pl());
@@ -553,7 +555,7 @@
       var d = C.fromKey(b.getAttribute('data-d')); if (!d) return;
       [].forEach.call($('li-grid').querySelectorAll('td.sel'), function (x) { x.classList.remove('sel'); });
       b.parentNode.classList.add('sel'); shownDay = b.getAttribute('data-d');
-      $('li-day').innerHTML = C.dayHtml(d); $('li-day').hidden = false; used('luach_ivri', 'day');
+      $('li-day').innerHTML = C.dayHtml(d); $('li-day').hidden = false; tell('iv-day', shownDay); used('luach_ivri', 'day');
     });
     function printYear() {
       var list = mode === 'h' ? C.hmonths(y).map(function (k) { return C.month('h', y, k); }) : C.G.map(function (n, i) { return C.month('g', y, i); });
@@ -562,6 +564,7 @@
         list.map(function (mo) { return '<section class="iv-pm"><h3>' + mo.title + ' <small>' + mo.sub + '</small></h3>' + C.gridHtml(mo, '') + '</section>'; }).join('') +
         '<p class="iv-pf">' + (C.L ? C.L.printFoot : 'hakelim.com/kodesh/luach-ivri · לפי מנהג ארץ ישראל') + '</p>';
       document.documentElement.classList.add('iv-py');
+      tell('iv-grid', $('li-printbox'));
       window.print();
     }
     window.addEventListener('afterprint', function () { document.documentElement.classList.remove('iv-py'); $('li-printbox').innerHTML = ''; });

@@ -30,3 +30,29 @@
 .sb-tbl abbr{text-decoration:none}
 .sb-diff{margin:.6rem 0 0;padding:.55rem .85rem;border-right:3px solid var(--gold);background:rgba(212,176,98,.06);border-radius:8px;color:var(--body);font-size:1rem}
 .sb-diff b{color:var(--gold-hi)}
+/* לוח זמנים לערב שבת */
+.sl-left{margin:.6rem 0 0;font-family:var(--serif);font-size:clamp(1.6rem,7vw,2.2rem);color:var(--gold-hi);line-height:1.3}
+.sl-sub{margin:.1rem 0 .8rem;color:var(--body)}
+.sl-list,.sl-rows{list-style:none;margin:0;padding:0}
+.sl-list li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem .5rem;border-bottom:1px solid var(--line)}
+.sl-list b{flex:0 0 auto;min-width:3.6em;font-family:var(--serif);font-size:1.35rem;color:var(--parchment);font-variant-numeric:tabular-nums}
+.sl-list span{min-width:0;overflow-wrap:anywhere}
+.sl-list strong{display:block;color:var(--parchment);font-weight:700}
+.sl-list small{display:block;color:var(--muted);font-size:.9rem}
+.sl-list li.on{border-inline-start:4px solid var(--gold);background:var(--bg-2)}
+.sl-list li.candle b,.sl-list li.candle strong{color:var(--gold-hi)}
+.sl-ed{margin-top:.8rem;border:1px solid var(--line);border-radius:12px;padding:0 .8rem}
+.sl-ed summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--parchment)}
+.sl-ed label{display:block;color:var(--body);font-size:.95rem}
+.sl-ed input[type=text],.sl-ed input[type=number]{width:100%;box-sizing:border-box;min-height:44px;padding:.4rem .6rem;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--parchment);font:inherit}
+.sl-rows li{display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.sl-n{flex:1 1 9rem;min-width:0}
+.sl-m{flex:0 0 5.5rem}
+.sl-tools{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sl-ed label.sl-j{display:flex;align-items:center;gap:.4rem;min-height:44px;margin-inline-end:auto}
+.sl-j input{width:1.3rem;height:1.3rem}
+.sl-ed .btn{min-height:44px;min-width:44px}
+.sl-margin{max-width:12rem;margin:.4rem 0}
+.sl-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.sl-share{margin-top:.8rem}
+.sl-share .btn{min-height:44px}
