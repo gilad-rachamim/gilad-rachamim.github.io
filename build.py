@@ -103,6 +103,10 @@ def og_versioned(img):
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
+# שומר העיצוב (25.12.2026, גילעד): "דף אחרי דף" נשאר בכל דף וכלי. הסרה בטעות עוצרת את הבנייה.
+for _f in ("theme.css", "fx.js"):
+    if "/assets/" + _f not in LAYOUT_KELIM or not (ROOT / "assets" / _f).exists():
+        raise SystemExit(f"שומר העיצוב: assets/{_f} חסר ב-layout-kelim.html")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 # 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
 LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
