@@ -102,11 +102,11 @@
     }
     return out;
   }
-  var NOTES = { 'אב': 'בחודש אב: הרמ"א כותב שאין מקדשים את הלבנה לפני תשעה באב, ולא במוצאי תשעה באב.',
+  var NOTES = { 'אב': 'בחודש אב: הרמ"א כותב שאין מקדשים את הלבנה לפני תשעה באב, ולא במוצאי תשעה באב. הרב שאול עזריאל כתב שמנהג ישראל לומר אותה בצאת תשעה באב.',
     'תשרי': 'בחודש תשרי: הרמ"א כותב שאין מקדשים לפני יום הכיפורים, ושמקדשים במוצאי יום הכיפורים.' };
   function levana(o) {
     var date = o.date ? Date.parse(o.date + 'T10:00:00Z') : o.now || Date.now();
-    var start = Number(o.start) === 3 ? 3 : 7, end = o.end === 'rama' ? 'endRama' : 'endSa';
+    var start = Number(o.start) === 7 ? 7 : 3, end = o.end === 'rama' ? 'endRama' : 'endSa';
     var k = Math.floor((date + JMT - ANCHOR) / MONTH), w = windowOf(k, start);
     if (date > w[end]) w = windowOf(++k, start);
     var state = date < w.from ? 'עדיין לא הגיע הזמן' : 'החלון פתוח';
