@@ -113,3 +113,8 @@ body[data-tool=kelim_home] main section.h-kurs .o-body{display:flex;flex-directi
 body[data-tool=kelim_home] main #sfarim .h-car>a>.fx-book{width:auto!important;display:flex;justify-content:center}
 body[data-tool=kelim_home] main #sfarim .h-car>a>.fx-book,body[data-tool=kelim_home] main #sfarim .h-car>a .fx-3d{height:17rem;display:block}
 body[data-tool=kelim_home] main #sfarim .h-car>a img{height:17rem!important;width:11.34rem!important;max-width:100%!important;object-fit:cover}
+/* שורת ההצעות: ממורכזת תמיד, ובמחשב רחב ארבעה בשורה */
+body[data-tool=kelim_home] main section#hatzaot .o-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,19rem));justify-content:center;overflow:visible;gap:1rem}
+body[data-tool=kelim_home] main section#hatzaot .o-row>.o-card{width:auto;max-width:none;margin:0;display:flex;flex-direction:column}
+body[data-tool=kelim_home] main section#hatzaot .o-body{display:flex;flex-direction:column;flex:1}
+body[data-tool=kelim_home] main section#hatzaot .o-go{margin-top:auto}

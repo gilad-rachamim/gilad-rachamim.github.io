@@ -25,3 +25,9 @@ The site is built in CI, not in git history. Built pages (`kelim/**/index.html`,
   at `https://hakelim.com`. If the mirror fails, an issue is opened and the site stays on the previous version.
 - Real merge conflict in a source file: stop and report to the user; never resolve by taking one side blindly.
 - Details: `docs/ci-build-transition.md`.
+
+## Design standard (25.12.2026, Gilad: keep it on every page and tool)
+The "daf acharei daf" look is the site standard: `assets/theme.css` + `assets/fx.js` load from
+`src/layout-kelim.html` (build.py stops if they are removed). New pages and tools use only the theme
+variables (`--bg-2`, `--line`, `--parchment`, `--serif`) and `btn btn-gold` / `btn btn-line`, no hard-coded
+colours; check light and dark, 375px and 1280px. Do not replace or revert this design without his yes.
