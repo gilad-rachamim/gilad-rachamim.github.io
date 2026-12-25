@@ -16,6 +16,7 @@
   var once = {}, touched = false;
   function ev(name, how) {
     var p = { tool: tool };
+    if (body.classList.contains('hk-focus')) p.layout = 'focus'; // להשוואה בין הפריסה החדשה לישנה
     if (how) p.how = how;
     try {
       if (window.kelimEv) window.kelimEv(name, p);
