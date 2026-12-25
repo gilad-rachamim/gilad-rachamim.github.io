@@ -48,7 +48,33 @@
     out.sort(function (a, b) { return score(q, ws, b) - score(q, ws, a); });
     return out.slice(0, 3);
   }
-  if (typeof module !== 'undefined') module.exports = { find: find, ITEMS: ITEMS, CODES: CODES };
+  // "did you mean": one-letter typos only, offered as a button, never applied by itself
+  function near(a, b) {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    var i = 0; while (i < a.length && a.charAt(i) === b.charAt(i)) i++;
+    var x = a.slice(i), y = b.slice(i);
+    return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) ||
+      (x.charAt(0) === y.charAt(1) && x.charAt(1) === y.charAt(0) && x.slice(2) === y.slice(2));
+  }
+  function suggest(q) {
+    var words = {}, changed = false;
+    ITEMS.forEach(function (it) { keysOf(it).forEach(function (w) { words[w] = 1; }); });
+    var out = norm(q).split(' ').map(function (w) {
+      if (w.length < 4 || inList(w, FILLER) || forms(w).some(function (f) { return words[f]; })) return w;
+      var hit = Object.keys(words).filter(function (k) { return near(w, k); });
+      if (hit.length !== 1) return w;
+      changed = true; return hit[0];
+    }).join(' ');
+    return changed && find(out).length ? out : '';
+  }
+  function tone(it) {
+    var t = CODES[it[2]] || '';
+    if (/^(מותר|אפשר|כן)(?![א-ת])/.test(t)) return 'ok';
+    if (/^אסור(?![א-ת])/.test(t)) return 'no';
+    if (/^תלוי(?![א-ת])/.test(t)) return 'if';
+    return 'info';
+  }
+  if (typeof module !== 'undefined') module.exports = { find: find, suggest: suggest, tone: tone, ITEMS: ITEMS, CODES: CODES };
   if (!root.document) return;
   var doc = root.document, box = doc.querySelector('[data-psak]');
   if (!box) return;
@@ -59,7 +85,7 @@
   function card(it) {
     var c = el('div', 'tv-item');
     c.appendChild(el('p', 'tv-name', it[0]));
-    c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]]));
+    c.appendChild(el('p', 'g49-out tv-' + it[2] + ' tv-t-' + tone(it), CODES[it[2]]));
     c.appendChild(el('p', 'g49-note', it[3]));
     var p = el('p', 'g49-note');
     p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
@@ -75,14 +101,31 @@
     c.appendChild(p);
     return c;
   }
+  var timer;
+  function track(found) {
+    root.clearTimeout(timer);
+    // the typed words are never sent, only whether a case was found and which one
+    timer = root.setTimeout(function () { if (root.gtag) root.gtag('event', 'psak_search', { found: found ? found : 'none' }); }, 1500);
+  }
+  function fix(word) {
+    var p = el('p', 'g49-note'), b = el('button', 'g49-b', 'התכוונתם ל"' + word + '"?');
+    b.type = 'button';
+    b.addEventListener('click', function () { input.value = word; draw(); });
+    p.appendChild(b);
+    return p;
+  }
   function draw() {
     var q = norm(input.value), list = q ? find(q) : [];
     res.textContent = ''; msg.textContent = ''; text = '';
+    if (q) track(list[0] ? list[0][0] : '');
+    var alt = q && !list.length ? suggest(q) : '';
+    if (alt) res.appendChild(fix(alt));
     if (q && !list.length) res.appendChild(ask(q));
     list.forEach(function (it) { res.appendChild(card(it)); });
-    if (list[0]) text = list[0][0] + ': ' + CODES[list[0][2]] + '. ' + list[0][3] + '\n(לפי הרב שאול עזריאל) ' + C.url;
+    if (list[0]) text = list[0][0] + ': ' + CODES[list[0][2]] + '. ' + list[0][3] + '\n(לפי הרב שאול עזריאל, חל על מקרה זה בלבד) ' + C.url + '?m=' + encodeURIComponent(list[0][0]);
     $('btns').hidden = !list[0];
   }
+  res.setAttribute('aria-live', 'polite');
   input.addEventListener('input', draw);
   box.querySelectorAll('[data-pk-pick]').forEach(function (b) {
     b.addEventListener('click', function () { input.value = b.getAttribute('data-pk-pick'); draw(); });
@@ -94,5 +137,8 @@
     if (root.navigator.share) root.navigator.share({ text: text }).catch(function () {});
     else root.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
+  var m = /[?&]m=([^&#]*)/.exec(root.location.search);
+  if (m) { try { input.value = decodeURIComponent(m[1]); } catch (e) {} }
   draw();
+  if (m && input.value) box.scrollIntoView();
 })(typeof window !== 'undefined' ? window : {});
