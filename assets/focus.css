@@ -1,0 +1,45 @@
+/* פיילוט "ראש קצר, כלי למעלה": רק דפים עם body.hk-focus (tools/focus.py). נטען אחרי theme.css, ורק משתני theme. */
+
+/* ראש הדף קומפקטי */
+body.hk-focus .hk-langs,body.hk-focus .gr-lang{margin-block:.15rem 0;padding-block:0}
+body.hk-focus #hk-search{margin-block:.35rem 0}
+body.hk-focus .crumbs{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;margin-block:.15rem 0;padding-block:.1rem;font-size:.82rem}
+body.hk-focus .crumbs *{flex:0 0 auto;white-space:nowrap;margin-block:0}
+
+/* פתיח: כותרת, תגית אחת, משפט אחד; מועדפים כאייקון בפינה */
+body.hk-focus[data-site] main>header.k-hero{position:relative;margin:.4rem .6rem 0;padding:.8rem 1rem .85rem;max-width:44rem;border-radius:var(--ds-r)}
+@media(min-width:46rem){body.hk-focus[data-site] main>header.k-hero{margin-inline:auto}}
+body.hk-focus main>header.k-hero h1{font-size:clamp(1.45rem,6vw,2.2rem);padding-inline:2.4rem}
+body.hk-focus main>header.k-hero .sub{font-size:.98rem;line-height:1.45;margin-top:.35rem}
+body.hk-focus .k-hero .k-perks{margin-top:.35rem}
+body.hk-focus .k-hero .k-tag{display:none}
+body.hk-focus .k-hero .k-pk{font-size:.85rem;padding:.05rem .7rem}
+body.hk-focus .k-hero .k-favtop{position:absolute;top:.5rem;inset-inline-end:.5rem;width:44px;height:44px;min-height:44px;padding:0;font-size:0}
+body.hk-focus .k-hero .k-favtop::before{content:"☆";font-size:1.35rem}
+body.hk-focus .k-hero .k-favtop[aria-pressed="true"]::before{content:"★"}
+body.hk-focus .k-hero .sh-go{margin-top:.5rem}
+
+/* הכלי בכרטיס, בשפה של דף הבית */
+body.hk-focus[data-site] main>:is(.tool,.tz),body.hk-focus[data-site] main>section.k-sec{box-sizing:border-box;max-width:44rem;margin:.7rem auto 0;padding:.9rem;background:var(--bg-2);border:1px solid var(--line);border-top:5px solid var(--gold-soft);border-radius:var(--ds-r);box-shadow:var(--ds-shadow)}
+@media(max-width:46rem){body.hk-focus[data-site] main>:is(.tool,.tz),body.hk-focus[data-site] main>section.k-sec{margin-inline:.6rem}}
+body.hk-focus[data-site] main>.tool>.k-form:first-child{margin-top:0;padding:0;border:0;background:transparent;box-shadow:none}
+body.hk-focus main>.tool>.res{margin-top:.6rem}
+
+/* ארבעה כרטיסי המשך: סרטון, הסבר ושאלות, כלים קשורים, קורס ומייסד */
+body.hk-focus .hk-card{box-sizing:border-box;max-width:44rem;margin:1rem auto 0;padding:.4rem .9rem .9rem;background:var(--bg-2);border:1px solid var(--line);border-top:5px solid var(--gold-soft);border-radius:var(--ds-r);box-shadow:var(--ds-shadow)}
+@media(max-width:46rem){body.hk-focus .hk-card{margin-inline:.6rem}}
+body.hk-focus .hk-card>*{margin-inline:0;max-width:100%}
+body.hk-focus .hk-card>.k-sec{padding-inline:0;margin-block:.6rem 0}
+body.hk-focus .hk-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:44px;cursor:pointer;list-style:none;border-bottom:1px solid var(--line)}
+body.hk-focus .hk-fold>summary::-webkit-details-marker{display:none}
+body.hk-focus .hk-fold>summary::after{content:"+";flex:0 0 auto;font-size:1.5rem;color:var(--gold)}
+body.hk-focus .hk-fold[open]>summary::after{content:"−"}
+body.hk-focus .hk-fold>summary>h2{margin:.4rem 0;font-size:1.15rem;text-align:start;color:var(--cream)}
+body.hk-focus .hk-fold>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.hk-focus .hk-more{margin:.6rem 0 0;color:var(--body)}
+
+/* פס אחד קומפקטי לקורס ולמייסד */
+body.hk-focus .hk-c-promo{padding-block:.6rem;font-size:.92rem}
+body.hk-focus .hk-c-promo>*{margin-block:.5rem 0}
+
+@media print{body.hk-focus .hk-c-promo{display:none}}
