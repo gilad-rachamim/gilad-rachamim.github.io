@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens per Second Calculator: LLM Speed on NVIDIA – Free, Calculate now</title>
+<meta name="description" content="Tokens per second calculator: pick a model, precision and NVIDIA GPU. Calculate now. Free community project: no sign-up, no ads. Compare all cards free.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/mehirut/en/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Free Tools · hakelim.com">
+<meta property="og:title" content="How fast will the model answer on your GPU?">
+<meta property="og:description" content="Tokens per second calculator: pick a model, precision and NVIDIA GPU, and see speed, time to first word and concurrent users. Compare all cards free.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How fast will the model answer on your GPU?">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/mehirut/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Free Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=dab04aaf">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=1d3000b8">
+<script src="/assets/hk/b20a4663fe.js"></script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
+<script src="/assets/hk/ad4676aef4.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=821664ee"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.tn-ltr{direction:ltr;text-align:left}.mh-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.mh-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.mh-big span{color:var(--body);font-size:.95rem}.mh-big small{display:block;margin-top:.35rem;color:var(--muted);font-size:.88rem}.mh-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.mh-two div{padding:.7rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mh-two b{display:block;color:var(--cream);font-size:1.25rem}.mh-two span{color:var(--muted);font-size:.85rem}.mh-note{margin-top:.7rem;color:var(--parchment)}.mh-cmp{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.mh-cmp li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.93rem}.mh-cmp li.me span,.mh-cmp li.me b{color:var(--gold);font-weight:700}.mh-cmp b{font-weight:400}.mh-cmp i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--gold-soft)}.mh-cmp li.me i{background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.15rem}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tokens per second is enough?", "acceptedAnswer": {"@type": "Answer", "text": "A person reads about 5 words per second. The calculator tells you whether the pace is faster than reading or feels slow."}}, {"@type": "Question", "name": "Why do more users slow each one down?", "acceptedAnswer": {"@type": "Answer", "text": "Each user adds a KV cache that must be read at every step. In total the card outputs more tokens, but each user gets fewer."}}, {"@type": "Question", "name": "Does it work for MoE models too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Only the parameters active for each token are counted."}}, {"@type": "Question", "name": "Why is 4-bit precision faster?", "acceptedAnswer": {"@type": "Answer", "text": "Because the model takes less memory and the card reads less data for every token. Writing speed depends mainly on the amount of data read."}}, {"@type": "Question", "name": "Is this page free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything here is free, with no sign-up and no ads."}}, {"@type": "Question", "name": "Does it work on a phone too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The page opens in the browser on phones and computers, and nothing needs installing."}}, {"@type": "Question", "name": "Why is the time to first word long when the question is long?", "acceptedAnswer": {"@type": "Answer", "text": "Before the model writes, it has to read the whole question and context. That stage depends on the card's compute power, so a long document or a long conversation delays the first word."}}, {"@type": "Question", "name": "Will two cards write twice as fast?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite. Bandwidth adds up, but the cards have to communicate. With NVLink you get close to double, and over PCIe alone, the gain is smaller."}}, {"@type": "Question", "name": "Why is my speed much lower than the calculator says?", "acceptedAnswer": {"@type": "Answer", "text": "The common reason is that part of the model doesn't fit in the card's memory and runs from system memory. Check with nvidia-smi how much memory is in use, and choose lower precision or a smaller model."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free tools", "item": "https://hakelim.com/kelim/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools for programmers", "item": "https://hakelim.com/kelim/tichnut/en/"}, {"@type": "ListItem", "position": 3, "name": "Tokens per second", "item": "https://hakelim.com/kelim/tichnut/mehirut/en/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tokens per second calculator: how fast is your LLM?", "description": "Tokens per second calculator: pick a model, precision and NVIDIA GPU, and see speed, time to first word and concurrent users. Compare all cards free.", "url": "https://hakelim.com/kelim/tichnut/mehirut/en/", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Any phone or computer browser, no install.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/mehirut/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/mehirut/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/mehirut/fr/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/mehirut/en/">
+<!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim " data-site="kelim" data-tool="tichnut_mehirut_en" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/en/" aria-label="Home page of the free tools project"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Free Tools</b></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="/en/">All tools</a><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20" rel="noopener">Write to Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choose a language"><a href="/kelim/tichnut/mehirut/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/mehirut/en/" lang="en" hreflang="en" data-real aria-current="page">English</a><a href="/kelim/tichnut/mehirut/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/ru/" lang="ru">Русский</a></nav>
+<script src="/assets/lang-hint.js?v=3ae8cf0d" defer></script>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/kelim/en/">Free tools</a><span><a href="/kelim/tichnut/en/">Tools for programmers</a></span><span>Tokens per second</span></nav>
+<main id="main">
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Free</b><b>✓ No limits</b><b>✓ No ads</b></p><p class="chesed-s">Many tools like this online are limited and full of ads. Not here: no sign-up and no ads, out of a wish to do kindness (chesed).</p></div>
+<header class="k-hero">
+  <h1>Tokens per second calculator: how fast is your LLM?</h1>
+  <p class="sub">How fast a language model will write an answer on your card, how long until the first word, and what happens when many people ask at once.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="mh-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="mh-model">Model</label><select id="mh-model"></select></div>
+      <div class="field"><label for="mh-p">Precision</label><select id="mh-p"><option value="2">FP16 / BF16</option><option value="1">8-bit (INT8 / FP8)</option><option value="0.56">4-bit (Q4, AWQ, GPTQ)</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="mh-gpu">GPU</label><select id="mh-gpu"></select></div>
+      <div class="field"><label for="mh-n">Number of cards</label><input id="mh-n" type="number" min="1" max="16" class="tn-ltr"></div>
+    </div>
+    <div class="tn-r3">
+      <div class="field"><label for="mh-ctx">Question and context length</label><input id="mh-ctx" type="number" min="1" step="512" class="tn-ltr"></div>
+      <div class="field"><label for="mh-b">Concurrent users</label><input id="mh-b" type="number" min="1" class="tn-ltr"></div>
+      <div class="field"><label for="mh-ans">Answer length</label><input id="mh-ans" type="number" min="1" step="50" class="tn-ltr"></div>
+    </div>
+    <p class="note">All fields are in tokens. A token is about ¾ of an English word, and about half a word in Hebrew.</p>
+  </form>
+  <div class="mh-big"><b id="mh-tps">—</b><span id="mh-tps-l">Tokens per second</span><small id="mh-all"></small></div>
+  <div class="mh-two">
+    <div><b id="mh-ttft">—</b><span>Time to first word</span></div>
+    <div><b id="mh-total">—</b><span>For the whole answer</span></div>
+  </div>
+  <p class="mh-note" id="mh-note"></p>
+  <h2 class="tn-h">The same model on other cards</h2>
+  <ul class="mh-cmp" id="mh-cmp"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="mh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the result</a>
+    <button class="btn btn-line btn-sm" type="button" id="mh-reset">Back to the example</button>
+  </div>
+  <p class="disclaimer">The calculation: for every token the card reads all the weights and the KV cache from memory, so speed ≈ memory bandwidth ÷ how much has to be read (assuming 70% of bandwidth is used). This is an estimate: in practice it depends on the software (llama.cpp, vLLM, TensorRT-LLM, Ollama), and software with speculative decoding can be faster.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="How many tokens per second will an AI model write on an NVIDIA GPU? Calculator and card comparison. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How fast will a language model answer on your card?</h2>
+  <p>Pick a model, precision, NVIDIA GPU and number of cards. Add a question length, an answer length and the number of concurrent users. The calculator shows how many tokens per second the model will write, how long until the first word, and how long the whole answer takes.</p>
+  <h3>Why bandwidth decides</h3>
+  <p>For every token the card reads all the weights and the KV cache from memory. So writing speed depends mainly on memory bandwidth, while reading the question depends on compute power. At the bottom there is a comparison of the same model across all the cards.</p>
+  <p>This is an estimate: in practice it depends on the software (llama.cpp, vLLM, Ollama and others). A token is about ¾ of an English word, and about half a word in Hebrew. Also: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> and<a class="gold" href="/kelim/tichnut/gpu/">GPU comparison (Hebrew)</a>.</p>
+  <h3>The two stages of every answer</h3>
+  <p>First the model reads the whole question and context. This depends mainly on compute power and decides how long until the first word. Then it writes token after token, which depends mainly on memory bandwidth.</p>
+  <h3>How many people ask at once</h3>
+  <p>When several people ask at once, the card reads the weights once and serves them all, so the total goes up. But each user gets a somewhat slower answer, and each needs memory for their own context.</p>
+  <h3>What you get</h3>
+  <p>The number of tokens per second, the time to first word and the time for the whole answer. At the bottom there is a comparison of the same model on all cards, so you can see right away how fast it would be on a different card, before buying or renting.</p>
+  <h3>Why it's free</h3>
+  <p>Gilad Rachamim's tools are a chesed (kindness) project: no payment, no ads and no sign-up, so that anyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>Rule of thumb</h3>
+  <p>Above 20 tokens per second feels like normal reading.</p>
+<h3>An example with simple arithmetic</h3>
+  <p>An 8 billion parameter model at 4-bit takes about 4.5 GB. An RTX 4090 has a bandwidth of about 1,000 GB per second. If the card must read 4.5 GB for every token, the ceiling is about 220 tokens per second. In practice you reach about 70% of that, around 150 tokens per second for a single user. The same model at FP16 takes about 16 GB, so it writes roughly three and a half times slower.</p>
+  <h3>What slows a model down without you noticing</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>The model doesn't fit entirely on the card.</strong> When some layers sit in the computer's memory (offload), speed drops sharply, because ordinary RAM is several times slower than the card's memory.</li>
+    <li><strong>A very long context.</strong> As the conversation gets longer, the KV cache grows and the card reads more data for every token.</li>
+    <li><strong>Several cards without a fast link.</strong> Splitting a model across two cards adds communication between them. Without NVLink, over PCIe only, the gain is smaller than the math promises.</li>
+    <li><strong>The first measurement.</strong> The first time, the model is loaded from disk into memory. Measure speed only from the second question on.</li>
+  </ul>
+  <h3>How to measure it yourself</h3>
+  <p>In Ollama run <code>ollama run llama3.1 --verbose</code>, and at the end of each answer you'll see the line <code>eval rate</code> with the number of tokens per second. llama.cpp has the tool <code>llama-bench</code>, which measures question reading (pp) and writing (tg) separately. Compare your number to the result here. If it is much lower, usually part of the model doesn't fit on the card.</p>
+  <h3>Hebrew takes more tokens</h3>
+  <p>Most models cut Hebrew into smaller pieces than English. So the same answer in Hebrew needs more tokens and looks slower even when the token speed is identical. When comparing speed between languages, compare tokens, not words.</p>
+  <p>The calculator is free, with no sign-up and no ads, and the calculation runs in your browser. To check first whether the model fits on the card at all, there is the <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>, and for commands that install and run the model there is the <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many tokens per second is enough?</summary><p>A person reads about 5 words per second. The calculator tells you whether the pace is faster than reading or feels slow.</p></details>
+  <details><summary>Why do more users slow each one down?</summary><p>Each user adds a KV cache that must be read at every step. In total the card outputs more tokens, but each user gets fewer.</p></details>
+  <details><summary>Does it work for MoE models too?</summary><p>Yes. Only the parameters active for each token are counted.</p></details>
+  <details><summary>Why is 4-bit precision faster?</summary><p>Because the model takes less memory and the card reads less data for every token. Writing speed depends mainly on the amount of data read.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and nothing needs installing.</p></details>
+  <details><summary>Why is the time to first word long when the question is long?</summary><p>Before the model writes, it has to read the whole question and context. That stage depends on the card's compute power, so a long document or a long conversation delays the first word.</p></details>
+  <details><summary>Will two cards write twice as fast?</summary><p>Not quite. Bandwidth adds up, but the cards have to communicate. With NVLink you get close to double, and over PCIe alone, the gain is smaller.</p></details>
+  <details><summary>Why is my speed much lower than the calculator says?</summary><p>The common reason is that part of the model doesn't fit in the card's memory and runs from system memory. Check with nvidia-smi how much memory is in use, and choose lower precision or a smaller model.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">More free tools that may help</h2>
+  <div class="dom"><a href="/kelim/hadpasa/dapei-tzvia/tu-bishvat/snai/en/"><b>Squirrel coloring page</b><span>Squirrel coloring page: a cute squirrel holding a big acorn, with a curly tail and whiskers…</span></a><a href="/kelim/hadpasa/dapei-tzvia/tu-bishvat/tabaot/en/"><b>Tree Trunk Coloring Page to Print</b><span>Tree trunk coloring page to print: a wide stump with growth rings, a mushroom, a young leafy…</span></a><a href="/kelim/hadpasa/dapei-tzvia/tu-bishvat/tamar/en/"><b>Date Palm Coloring Page</b><span>Date palm coloring page to print: a tall tree with fronds, date clusters and a full basket…</span></a><a href="/kelim/hadpasa/dapei-tzvia/tu-bishvat/teena/en/"><b>Fig Coloring Page to Print</b><span>Fig coloring page to print: figs on the branch and a cut fig showing the inside, one of the…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/en/">All tools in “Everyday tools” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">More on this topic</h2><ul><li><a href="/kelim/tichnut/miunim/en/">Bubble sort visualizer and more sorting algorithms</a></li><li><a href="/kelim/tichnut/occupancy/en/">CUDA occupancy calculator</a></li><li><a href="/kelim/tichnut/pkudot/en/">GPU commands generator: nvidia-smi, Docker, PyTorch and nvcc</a></li><li><a href="/kelim/tichnut/reayon-tech/en/">Technical interview questions: what juniors get asked</a></li><li><a href="/kelim/tichnut/regex/en/">Regex Tester: Check Regular Expressions Live</a></li><li><a href="/kelim/tichnut/shgiot/en/">Python and CUDA error explainer</a></li><li><a href="/kelim/tichnut/sibuchiyut/en/">Big O time complexity calculator by n</a></li><li><a href="/kelim/tichnut/simulator/en/">Code simulator for technical interviews</a></li><li><a href="/kelim/tichnut/sql/en/">SQL Practice Online for Free: From SELECT to JOIN</a></li><li><a href="/kelim/tichnut/tzaad/en/">Python Code Visualizer</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Why everything here is free</h2><p>I'm Gilad Rachamim, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).</p><p>I wrote three books (in Hebrew): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">a memoir on combat trauma</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> and <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a>.</p><p>As part of the project I built more than 30 apps as an act of kindness, free and with no ads: 20 are already on Google Play and the rest are on the way.</p><p>See it all: <a class="gold" href="/kelim/">all the tools</a> · <a class="gold" href="/kelim/apps/">the apps</a> · <a class="gold" href="/kelim/chanut/en/">books and shop</a></p><p>I do this on my own. If you would like to support it and be part of it, you are welcome: <a class="gold" href="/kelim/shutafim/en/">partners in the project</a>.</p><p>I don't always have the strength to reply, but I read every kind word, and it strengthens me more than you'd think.</p><p class="follow-h">Following is also partnering in the project, without paying a thing</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20I%20used%20%22Tokens%20per%20second%22%20on%20the%20tools%20site%20and%20wanted%20to%20say%20thank%20you.%20What%20you%20do%20for%20everyone%2C%20out%20of%20what%20you%20went%20through%2C%20is%20moving%20and%20strengthening%20%F0%9F%92%9A%20%28%23atar-tichnut_mehirut_en%29" target="_blank" rel="noopener" data-founder="praise">💚 Send Gilad Rachamim a kind word</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Missing a tool? I'll build it</a></div><p class="founder-note">No need to wait for a reply. Your words have already done their part 💚</p><p class="founder-gift">Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word <span lang="he" dir="rtl">שותף</span> (partner) on WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_mehirut_en%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_mehirut_en">🎁 Send me: partner</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Know someone this could help? Send them this page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=A%20free%20tool%2C%20no%20sign-up%20and%20no%20ads%3A%20https%3A//hakelim.com/kelim/tichnut/mehirut/en/" target="_blank" rel="noopener">💬 Share on WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20a%20suggestion%20about%20the%20tools%20site%3A%20" target="_blank" rel="noopener">Something missing or unclear? Tell me on WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Links</b><a href="/en/">All tools</a><a href="/kelim/" hreflang="he">All free tools in Hebrew</a><a href="/kelim/en/pratiut/">Privacy</a><a href="/kelim/en/takanon/">Terms</a><a href="/kelim/en/negishut/">Accessibility</a></div></div><ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li><li>✓ Works on phone and computer</li></ul><div class="end"><span>Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Install as an app" hidden><span data-install-text>📲 Install on your home screen like an app.</span><button class="btn btn-gold btn-sm" type="button" data-install>Install</button><button class="x" type="button" data-install-close aria-label="Close">×</button></div>
+<script src="/assets/kelim-en.js?v=e1a8cd17" defer></script>
+<script src="/assets/tichnut-data-en.js?v=f34a833a" defer></script><script src="/assets/tichnut-mehirut-en.js?v=fc407603" defer></script>
+</body>
+</html>
