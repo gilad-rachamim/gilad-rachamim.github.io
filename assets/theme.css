@@ -1,0 +1,121 @@
+/* "דף אחרי דף" (25.12.2026): שנהב, פטרול, פליז ואלמוג. נטען אחרי kelim.css ודורס אסימונים ורכיבים משותפים.
+   ניגודיות: טקסט על שנהב/לבן 7:1 ומעלה; כפתור אלמוג #a8401a עם לבן 6:1. */
+
+/* מעבר בין דפים: עמעום קצר והרמה קלה. דפדפן שלא תומך פשוט עובר כרגיל. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:dd-out .12s ease-in both}
+  ::view-transition-new(root){animation:dd-in .32s cubic-bezier(.4,0,.2,1) both}
+}
+@keyframes dd-out{to{opacity:0}}
+@keyframes dd-in{from{opacity:0;transform:translateX(-36px) scale(.985)}}
+
+body[data-site]{--bg:#f6f1e7;--bg-2:#fffdf8;--ink:#122a2f;--ink-2:#1d3a40;--cream:#122a2f;--parchment:#1d3a40;--body:#2c464c;--muted:#465d62;--gold:#8a3d14;--gold-hi:#6f300e;--gold-soft:#8d6b33;--line:#e0d5bd;--accent:#0e5f6b;--cta:#f08a5d;--cta-hi:#f59e76;--on-cta:#1d0c03;--brand:#0e3b43;--ds-pop:#0e5f6b;--ds-shadow:0 2px 0 #d9c9a4,0 12px 28px rgba(14,59,67,.10);--ds-r:18px}
+html:has(body[data-site]),html:has(body.is-hub),body.is-hub{background:#f6f1e7}
+body.is-hub{--bg:#f6f1e7}
+body[data-site] :is(h1,h2){font-family:var(--serif);text-wrap:balance;letter-spacing:-.005em}
+body[data-site] h3{text-wrap:balance}
+body[data-site] main p{text-wrap:pretty}
+
+/* סרגל עליון ותחתון */
+body[data-site] .topbar{background:rgba(255,253,248,.96);border-bottom:3px solid #c9a46a}
+body[data-site] .topnav a:hover{background:#efe6d3}
+body[data-site] .hk-bnav{background:#fffdf8;border-top:3px solid #c9a46a}
+
+/* כפתורים */
+body[data-site] .btn{border-radius:14px}
+body[data-site] .btn-gold,body[data-site] .topnav .wa,body[data-site] .skip{background:#a8401a;color:#fff;box-shadow:0 3px 0 #6f2a0f}
+body[data-site] .btn-gold:hover,body[data-site] .btn-gold:focus-visible{background:#8f3513;color:#fff}
+body[data-site] .btn-line{border-color:#0e3b43;color:#0e3b43;background:#fffdf8}
+body[data-site] .btn-line:hover{background:#efe6d3;color:#0e3b43;border-color:#0e3b43}
+body[data-site] #hk-search button{background:#a8401a;color:#fff}
+body[data-site] #hk-search :is(input[type=search],input[type=email],textarea){border:2px solid #0e3b43;background:#fff;color:#122a2f}
+
+/* כרטיסים, טפסים ותוצאות */
+body[data-site] :is(.story,.k-form,.card,.tip,.panel,.quote,.flag,.k-next,.kasher-msg,.newsbar,.fb .in,.give .num,.ios-tip){background:#fffdf8;border-color:var(--line)}
+body[data-site] .dom>*{background:#fffdf8;border:1px solid var(--line);border-top:5px solid #c9a46a}
+body[data-site] a.card:hover,body[data-site] .dom>a:hover{border-color:#0e3b43;background:#fff}
+body[data-site] :is(.field input,.field select,.field textarea,.k-form textarea,.radios label){border-color:#bda97c;background-color:#fff}
+body[data-site] :is(.field input,.field select):focus,body[data-site] .radios label:has(input:checked){border-color:#0e3b43}
+body[data-site] .radios label:has(input:checked){background:#e7f0ee}
+body[data-site] .res{background:#eaf2f0;border-color:#9cbfb9;color:#0e3b43}
+body[data-site] .res :is(h2,h3,.big,.g,ul,li){color:#0e3b43}
+body[data-site] .res li{border-inline-start-color:#4f8a83}
+body[data-site] .tabs button{background:#fffdf8;border-color:#bda97c}
+body[data-site] .tabs button[aria-selected=true]{background:#0e3b43;color:#fff;border-color:#0e3b43}
+body[data-site] .badge{background:#f0dcae;color:#3b2a00}
+body[data-site] .mv-stats li{background:#fffdf8;border-top-color:#c9a46a}
+body[data-site] .mn-row a{background:#fffdf8;color:#0e3b43;border-color:#c9a46a}
+body[data-site] .tnav a{background:#fffdf8;border-color:var(--line)}
+body[data-site] .tnav a:hover{border-color:#0e3b43}
+
+/* פתיח ותחתית: "שער" בצבע פטרול עם פס פליז */
+body.is-hub .k-hero,body[data-site] .k-hero.is-vivid{background:linear-gradient(160deg,#0e3b43,#14525c);border-bottom:6px solid #c9a46a}
+body[data-site] .site-foot{background:#fffdf8;border-top:6px solid #c9a46a}
+
+/* מצב כהה: עץ כהה ופטרול */
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]),html[data-theme="dark"] body.site-kelim,html[data-theme="dark"] body.site-kodesh{--ink:#0b1f23;--ink-2:#143138;--bg:#0b1f23;--bg-2:#143138;--cream:#fff;--parchment:#f6f1e7;--body:#e8e0cf;--muted:#c3bda9;--gold:#e0bd7d;--gold-hi:#edd09a;--gold-soft:#c9a46a;--line:rgba(201,164,106,.28);--accent:#7fd0c4;--brand:#9fdcd2;--ds-cta:#f08a5d;--ds-cta-hi:#f7a37d;--cta:#f08a5d;--cta-hi:#f7a37d;--on-cta:#1d0c03;background:#0b1f23}
+html[data-theme="dark"]:has(body[data-site]:not([data-tool="kelim_home"])){background:#0b1f23}
+html[data-theme="dark"] body[data-site] .topbar,html[data-theme="dark"] body[data-site] .hk-bnav{background:#0e272c;border-color:#8d6b33}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.story,.k-form,.card,.tip,.panel,.quote,.flag,.k-next,.kasher-msg,.newsbar,.fb .in,.give .num,.ios-tip,.dom>*,.mn-row a,.tnav a,.site-foot,.mv-stats li,.tabs button){background:#143138;color:#f6f1e7}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.field input,.field select,.field textarea,.k-form textarea,.radios label){background-color:#0b1f23;color:#f6f1e7;border-color:#6d8a86}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .radios label:has(input:checked){background:#1d464e}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .res{background:#143138;border-color:#4f8a83;color:#f6f1e7}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .res :is(h2,h3,.big,.g,ul,li){color:#f6f1e7}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .btn-line{background:transparent;color:#f6f1e7;border-color:#c9a46a}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.btn-gold,.topnav .wa,.skip){background:#f08a5d;color:#1d0c03}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .tabs button[aria-selected=true]{background:#9fdcd2;color:#0b1f23}
+
+/* ניגודיות גבוהה: מה שהמבקר בחר גובר */
+html.a-hc body[data-site]{--body:#000;--muted:#000;--parchment:#000;--cream:#000;--line:#000;--gold:#6f300e;--brand:#06262c;--bg:#fff;background:#fff}
+
+@media print{body[data-site]{background:#fff}}
+
+/* ----- עומק ותנועה (25.12.2026). רק transform ו-opacity, והכול כבוי ב"פחות תנועה". ----- */
+/* ספר תלת-ממדי: כריכה, שדרה בצד ימין וצל */
+body[data-site] :is(.bk-c,.fx-book){display:block;position:relative;perspective:900px}
+body[data-site] :is(.bk-c,.fx-book)>.fx-3d{display:block;position:relative;transform-style:preserve-3d;transform:rotateY(-22deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+body[data-site] .fx-3d>img{border-radius:3px 6px 6px 3px!important;backface-visibility:hidden}
+body[data-site] .fx-3d::after{content:"";position:absolute;top:0;bottom:0;right:0;width:22px;transform-origin:100% 50%;transform:translateZ(-22px) rotateY(-90deg);transform-origin:100% 50%;background:linear-gradient(90deg,#c9a46a,#f0dcae 45%,#8d6b33)}
+body[data-site] :is(.bk-c,.fx-book):is(:hover,:focus-visible) .fx-3d,body[data-site] a:is(:hover,:focus-visible)>.fx-book>.fx-3d{transform:rotateY(-6deg) scale(1.03)}
+@media (prefers-reduced-motion:no-preference){
+  /* עלייה עדינה כשמגיעים בגלילה (המחלקה מתווספת רק לרכיבים שעוד מתחת למסך) */
+  .fx-wait{opacity:0;transform:translateY(16px)}
+  .fx-show{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  body[data-site] :is(.btn,.dom>*,.tnav a,.bk .btn,.biz li a):active{transform:perspective(500px) rotateX(4deg) scale(.98)}
+}
+html.a-rm .fx-wait{opacity:1;transform:none}
+html.a-rm .fx-3d{transition:none}
+@media print{.fx-wait{opacity:1;transform:none}}
+
+/* מקטעי ה"מובלט" (חנות) בצבעי העיצוב */
+body[data-site] main section.feat{background:radial-gradient(circle at 85% 0,#1d5f6a,#0e3b43 65%);box-shadow:0 0 0 3px #c9a46a,0 22px 48px rgba(14,59,67,.3)}
+body[data-site] main section.feat .feat-k{color:#f0dcae}
+
+/* פתיח דפי כלים ומרכזים: פטרול במקום כחול */
+html:not([data-theme="dark"]) body[data-site]:not([data-tool="kelim_home"]) main>header.k-hero{background:radial-gradient(circle at 85% 0,#1d5f6a,#0e3b43 65%);border-bottom:6px solid #c9a46a}
+/* מצב כהה: --ink הוא צבע הרקע, ולכן כותרות ותפריט תחתון מקבלים צבע מפורש */
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.k-hero h1,.k-sec>h2,main h1,main h2,main h3){color:#f6f1e7}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) .hk-bnav :is(a,button){color:#f6f1e7}
+
+/* כרטיסים שנוטים לפי האצבע או העכבר, וספר שנפתח קצת כשמגיעים אליו */
+@media (prefers-reduced-motion:no-preference){
+  .fx-tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
+  body[data-site] .fx-open>.fx-3d{transform:rotateY(-32deg) translateY(-4px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  /* הארגז מסתובב בעדינות עם הגלילה, בדפדפנים שתומכים; בלי JS */
+  @supports (animation-timeline:scroll()){
+    .daf-box{animation:fx-turn linear both;animation-timeline:scroll();animation-range:0 70vh}
+  }
+}
+@keyframes fx-turn{from{transform:perspective(900px) rotateY(-14deg) scale(.96)}to{transform:perspective(900px) rotateY(10deg) scale(1.06)}}
+html.a-rm .daf-box{animation:none}html.a-rm .fx-tilt{transform:none}
+
+/* נמדד: מקטע העסקים בחנות, תגיות בשותפים, תפריט הפתיח במצב כהה */
+body[data-site] main section.biz{background:#0e3b43!important}
+body[data-site] main section.biz>:is(h2,p){color:#fff!important}
+body[data-site] .wn b{color:#122a2f}
+body[data-site] .sh-tag{color:#6f300e}
+html[data-theme="dark"] body[data-site]:not([data-tool="kelim_home"]) :is(.k-perks .k-tag,.k-perks .k-favtop){background:#143138;color:#f6f1e7;border:1px solid #c9a46a}
+body[data-site] .ft-help a.urgent b{color:inherit}
+html[data-theme="dark"] body[data-site] .wn b{color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .topbar :is(.brand b,.topnav a,.hk-abtn,.hk-sbtn,.hkd-top-t,.hkd-top),html[data-theme="dark"] body[data-site] .hk-bnav :is(a,button){color:#f6f1e7}

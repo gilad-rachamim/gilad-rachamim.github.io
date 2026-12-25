@@ -1,0 +1,90 @@
+/* "דף אחרי דף": כל דף נדבק והבא מחליק מעליו. שנהב, פטרול, פליז. */
+.stop{height:0}
+.sheet{position:sticky;top:0;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;border-radius:30px 30px 0 0;box-shadow:0 -5px 0 #c9a46a,0 -24px 60px rgba(4,22,26,.35);background:#f6f1e7;overflow:clip;padding-top:3.2rem}
+.sheet.alt{background:#fffdf8}
+.sheet.dark{background:#0e3b43}
+.sheet-in{flex:1;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 0;width:100%;padding:.4rem 0 1rem}
+.sheet::after{content:"";position:absolute;inset:0;background:#04161a;opacity:var(--cover,0);pointer-events:none;z-index:5}
+.sheet-tab{position:absolute;top:.8rem;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:#0e3b43;color:#fff;border-radius:99px;padding:.2rem 1.1rem;font-weight:800;font-size:1rem}
+.sheet.dark .sheet-tab{background:#c9a46a;color:#14252a}
+.sheet-next{align-self:center;margin:0 1rem 1.2rem;min-height:52px;padding:.4rem 1.4rem;border-radius:99px;border:2px solid #0e3b43;background:#fffdf8;color:#0e3b43;font:800 1.05rem var(--sans,sans-serif);cursor:pointer}
+.sheet-next:hover{background:#efe6d3}.sheet-next:focus-visible{outline:3px solid #a8401a;outline-offset:2px}
+.sheet .h-nav{position:static;background:transparent;border:0;flex-wrap:wrap;justify-content:center;overflow:visible}
+.daf-box{width:min(52vw,360px,calc(26svh * 0.886));aspect-ratio:456/515;margin:-.6rem auto 0;background:url(/assets/daf-box.webp) 0 0/1600% 100% no-repeat}
+@media(prefers-reduced-motion:reduce){.sheet{position:static;min-height:0}}
+html.a-rm .sheet{position:static;min-height:0}
+@media print{.sheet{position:static;box-shadow:none;min-height:0;overflow:visible}.sheet-tab,.sheet-next,.sheet::after{display:none}}
+
+/* צבעי דף הבית */
+body[data-tool=kelim_home]{--hn:#0e3b43;--hb:#0e5f6b;--hm:#f0dcae;--hi:#122a2f;--hl:#d9cdb0;background:#f6f1e7}
+body[data-tool=kelim_home] .k-hero{background:transparent;color:#122a2f;padding:.2rem 1rem .6rem;margin:0 auto}
+body[data-tool=kelim_home] .k-hero :is(.bsd,.sub,p){color:#2c464c}
+body[data-tool=kelim_home] .k-hero h1{color:#0e3b43}
+body[data-tool=kelim_home] .h-name{color:#0e3b43;font-family:var(--serif)}
+body[data-tool=kelim_home] .k-hero .h-chesed{background:#f0dcae;color:#1c1500}
+body[data-tool=kelim_home] .k-hero .h-big{color:#122a2f;font-family:var(--serif)}
+body[data-tool=kelim_home] .h-go{background:#a8401a;color:#fff;box-shadow:0 6px 0 #6f2a0f}
+body[data-tool=kelim_home] .h-alt{border-color:#0e3b43;color:#0e3b43;background:#fffdf8}
+body[data-tool=kelim_home] .k-top10 li a{box-shadow:0 4px 0 #06262c}
+body[data-tool=kelim_home] .ap-strip{background:radial-gradient(circle at 15% 0,#1d5f6a,#0e3b43 65%)}
+body[data-tool=kelim_home] .h-ext{background:linear-gradient(135deg,#0e3b43,#1d5f6a)}
+body[data-tool=kelim_home] #sfarim{background:#fffdf8;border-color:#c9a46a}
+body[data-tool=kelim_home] .k-sec a.gold,body[data-tool=kelim_home] .k-sec b.gold{color:#8a3d14}
+body[data-tool=kelim_home] #sfarim .h-car{flex-wrap:wrap;justify-content:center;overflow:visible;padding:.4rem 0;scroll-snap-type:none}
+body[data-tool=kelim_home] #sfarim .h-car>a{flex:1 1 14rem;max-width:19rem}
+@media(max-width:600px){body[data-tool=kelim_home] #sfarim .h-car>a{flex-basis:100%}}
+body[data-tool=kelim_home] .k-hero .bsd{color:#2c464c!important;background:transparent;opacity:1;text-shadow:none}
+/* מסך ראשון: כפתור אחד, שאר הקישורים שקטים; מספרים גדולים */
+body[data-tool=kelim_home] .h-alt{border:0;background:none;text-decoration:underline;text-underline-offset:.25em;min-height:48px;padding:.3rem .6rem;font-size:1.05rem}
+body[data-tool=kelim_home] .h-go{font-size:1.3rem;min-height:60px}
+body[data-tool=kelim_home] .h-nums{background:#0e3b43;color:#fff;border-radius:20px;border-bottom:5px solid #c9a46a;max-width:34rem;margin:.6rem auto}
+body[data-tool=kelim_home] .h-nums b{font-family:var(--serif);color:#f0dcae}
+.h-q{display:grid;gap:.9rem}@media(min-width:760px){.h-q{grid-template-columns:repeat(3,1fr)}}
+.h-q figure{margin:0;padding:1.1rem 1.1rem 1rem;border-radius:18px;background:#fffdf8;border:1px solid #e0d5bd;border-top:5px solid #c9a46a;box-shadow:0 10px 24px rgba(14,59,67,.1)}
+.h-q blockquote{margin:0;font-family:var(--serif);font-size:1.3rem;line-height:1.45;color:#122a2f}
+.h-q figcaption{margin-top:.6rem;font-weight:800;color:#8a3d14}
+.h-q-all{text-align:center;margin:.8rem 0 0}.h-q-all a{display:inline-flex;align-items:center;min-height:48px;font-weight:800}
+/* בחירת צורך וסוף הדף */
+.h-pick{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1rem}
+.h-pick button{min-height:48px;padding:.3rem 1.1rem;border-radius:99px;border:2px solid #0e3b43;background:#fffdf8;color:#0e3b43;font:800 1.05rem var(--sans,sans-serif);cursor:pointer;transition:transform .15s}
+.h-pick button[aria-pressed=true]{background:#0e3b43;color:#fff}.h-pick button:active{transform:scale(.96)}
+.h-pick button:focus-visible{outline:3px solid #a8401a;outline-offset:2px}
+.h-cats .h-cat[hidden]{display:none}
+.sheet-next{background:#a8401a;border-color:#a8401a;color:#fff;box-shadow:0 5px 0 #6f2a0f;font-size:1.2rem}.sheet-next:hover{background:#8f3513}
+body[data-tool=kelim_home] .h-end{background:#0e3b43;border-color:#c9a46a;text-align:center}
+body[data-tool=kelim_home] .h-end :is(h2,p){color:#fff}
+.h-ways{display:grid;gap:.8rem;margin:1rem 0}@media(min-width:760px){.h-ways{grid-template-columns:repeat(3,1fr)}}
+.h-ways a{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem;min-height:5.5rem;justify-content:center;border-radius:18px;background:#fffdf8;color:#122a2f;text-decoration:none;border-bottom:5px solid #c9a46a}
+.h-ways b{font-family:var(--serif);font-size:1.5rem}
+body[data-tool=kelim_home] .h-up a{color:#f0dcae;display:inline-flex;min-height:48px;align-items:center;font-weight:800}
+body[data-tool=kelim_home] main :is(.h-cats,.k-sec.h-quotes){background:#fffdf8;border-color:#d9cdb0}
+
+body[data-tool=kelim_home] main section.h-end{background:#0e3b43}
+body[data-tool=kelim_home] main section.h-end :is(h2,p){color:#fff}
+body[data-tool=kelim_home] main .h-ways a :is(b,span){color:#122a2f}
+body[data-tool=kelim_home] main .k-new .tag{background:#0e3b43;color:#fff}
+body[data-tool=kelim_home] main section.h-end>:is(h2,p){color:#fff!important}
+
+
+/* מצב כהה בדף הבית: המסגרת כהה, ודפי התוכן נשארים "נייר" בהיר וקריא (נמדד; קודם 49 מקומות לא נקראו) */
+html[data-theme="dark"] body[data-tool=kelim_home]{background:#f6f1e7!important;--ink:#122a2f;--ink-2:#1d3a40;--cream:#122a2f;--parchment:#1d3a40;--body:#2c464c;--muted:#465d62;--gold:#8a3d14;--gold-hi:#6f300e;--line:#e0d5bd;--accent:#0e5f6b;--brand:#0e3b43;--bg:#f6f1e7;--bg-2:#fffdf8;color:#122a2f;color-scheme:light}
+html[data-theme="dark"] body[data-tool=kelim_home] main .btn-line{color:#0e3b43;border-color:#0e3b43;background:#fffdf8}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.dom>a,.mv-stats li){background:#fffdf8;color:#122a2f}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.badge,.badge.soon){background:#f0dcae;color:#1c1500}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(h1,h2,h3){color:#0e3b43}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(section.h-end,.h-ext,.ap-strip,.ap-free,.h-kurs) :is(h2,p),html[data-theme="dark"] body[data-tool=kelim_home] main section.h-end h2{color:#fff}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.o-card,.o-body,.o-why){background:#fffdf8!important;color:#122a2f!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.o-card,.o-why) :is(p,b,h3,span:not(.o-tag)){color:#122a2f!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .rel-sec{background:#fffdf8!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .rel-sec :is(h2,a,li,p,b,span){color:#0e3b43!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .a-win i.ok{color:#06301f!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .rel-sec :is(li,a){background:#fffdf8!important}
+html[data-theme="dark"] body[data-tool=kelim_home] :is(.fb .in,.ft-help,.site-foot,.flw){background:#fffdf8!important;color:#122a2f!important}
+html[data-theme="dark"] body[data-tool=kelim_home] :is(.fb .in,.ft-help,.site-foot,.flw) :is(p,b,a:not(.btn),span,summary,li){color:#122a2f!important}
+html[data-theme="dark"] body[data-tool=kelim_home] :is(.fb,.site-foot,.flw) .btn-line{color:#0e3b43;border-color:#0e3b43;background:#fffdf8}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.h-nums li b,.h-nums li span){color:#fff!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .h-nums b{color:#f0dcae!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main ul.h-nums{background:#0e3b43!important}
+html[data-theme="dark"] body[data-tool=kelim_home] .ft-btns a.btn-gold{background:#a8401a!important;color:#fff!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main ul.h-nums li{background:transparent!important}
+html[data-theme="dark"] body[data-tool=kelim_home] main .a-clip p{color:#fff!important}
