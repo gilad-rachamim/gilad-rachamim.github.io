@@ -17,7 +17,7 @@
     var R = JSON.parse($('script[data-json]').textContent), n = $('[data-g73-n]'), list = $('[data-items]'), lines = [];
     var FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
     var amount = function (v, unit) {
-      if (unit === 'גרם') return String(Math.round(v / 5) * 5);
+      if (unit === 'גרם') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
