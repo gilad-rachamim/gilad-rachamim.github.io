@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "chashiva_galgal_ru",
+ "title": "Колесо фортуны онлайн: имена и случайный выбор",
+ "description": "Колесо фортуны онлайн бесплатно: впишите имена, крутите, и колесо выберет. Для класса, розыгрыша или чтобы решить, что поесть вечером.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как добавить имена на колесо фортуны?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Впишите в поле по имени или варианту в каждой строке либо вставьте готовый список. Колесо обновится сразу.\"}}, {\"@type\": \"Question\", \"name\": \"Колесо действительно случайное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. У каждого варианта равные шансы при каждом вращении, а выбор происходит на вашем устройстве с помощью генератора случайных чисел браузера.\"}}, {\"@type\": \"Question\", \"name\": \"Можно убрать того, кто уже выпал?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отметьте «Убирать выпавшее из колеса» или нажмите «Убрать из колеса» после вращения. «Вернуть всех» восстанавливает полный список.\"}}, {\"@type\": \"Question\", \"name\": \"Можно поделиться своим колесом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. «Отправить колесо» создаёт ссылку для WhatsApp. Кто её откроет, получит то же колесо с теми же вариантами.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько вариантов можно поместить на колесо?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 300. Когда вариантов больше 120, имена не пишутся на самом колесе, но выпавший вариант показывается крупно.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-ru.js\" defer></script>",
+ "og_title": "Колесо фортуны онлайн: впишите, крутите, и колесо выберет",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Логические игры",
+   "/kelim/chashiva/ru/"
+  ],
+  [
+   "колесом удачи,",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Колесо фортуны онлайн: крутите и выбирайте</h1>
+  <p class="sub">Впишите имена или варианты, крутите, и колесо выберет. Для класса, семьи, вечеринки и любого маленького решения.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Колесо"></canvas><button class="gr-hub" type="button" id="gr-spin">Раскрутить</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Раскрутить колесо</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">Что на колесе? <span class="opt">(по одной строке на имя или вариант)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Перемешать</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Очистить</button></div>
+    <div class="field"><label for="gr-title">Название колеса <span class="opt">(необязательно)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Готовые колёса</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">Что поесть?</button><button type="button" data-preset="yesno">Да или нет</button><button type="button" data-preset="nums">Числа 1–10</button><button type="button" data-preset="chores">Дела по дому</button><button type="button" data-preset="prizes">Колесо призов</button><button type="button" data-preset="names">Имена</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Убирать выпавшее из колеса</label><label><input type="checkbox" id="gr-sound"> Звуки</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Кто выпал</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результаты</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Скопировать</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Удалить</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить колесо</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Скопировать ссылку на колесо</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Полный экран</button></div>
+  <p class="gr-fair gr-hide">Выбор полностью случаен и происходит на вашем устройстве. Ничего никуда не отправляется, и мы не можем повлиять на результат.</p>
+  <nav class="gr-links gr-hide" aria-label="Другие способы жеребьёвки"><a href="/kelim/chashiva/galgal/ru/" aria-current="page">🎡 Колесо фортуны</a><a href="/kelim/chashiva/galgal-shemot/en/">👥 Колесо имён (на иврите) (на английском)</a><a href="/kelim/chashiva/hagrala/ru/">🎟 Розыгрыш</a><a href="/kelim/chashiva/kubiya/ru/">🎲 Бросок кубика</a><a href="/kelim/chashiva/matbea/ru/">🌳 Бросок монеты</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Колесо фортуны бесплатно: впишите имена или варианты, крутите, и колесо выберет:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу</a></div>
+</div>
+
+<nav class="gr-links" aria-label="Другие колёса"><a href="/kelim/chashiva/galgal/ru/" aria-current="page">🎡 Колесо фортуны</a><a href="/kelim/chashiva/galgal/ken-o-lo/ru/">Колесо «да или нет»</a><a href="/kelim/chashiva/galgal/sheelot/ru/">Колесо вопросов</a><a href="/kelim/chashiva/galgal-shemot/en/">Колесо имён (на английском)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Колесо фортуны онлайн: вы пишете, крутите, а колесо решает</h2>
+  <p>Колесо фортуны — это самый весёлый способ выбрать наугад. Впишите в каждую строку имя или вариант, нажмите «Раскрутить», и колесо покрутится и остановится на одном из них. Оно подходит для класса и детского сада, семейного вечера, дня рождения, раздачи призов, розыгрыша среди друзей и для мелких решений: что поесть вечером, какой фильм смотреть и кто моет посуду.</p>
+  <h3>Как пользоваться</h3>
+  <p>Удалите пример и впишите свои варианты, по одному в строке. Можно вставить и целый список. Дайте колесу название и нажмите на колесо или на кнопку. После вращения видно, кто выпал, и можно крутить снова или убрать его из колеса. Есть и готовые колёса: да или нет, числа, дела по дому и колесо призов.</p>
+  <h3>Отправка колеса по ссылке</h3>
+  <p>Кнопка «Отправить колесо» создаёт ссылку со всеми вашими вариантами. Кто её откроет, получит то же колесо и сможет крутить сам. Так можно сделать одно колесо для всего класса или всей семьи. «Полный экран» показывает только колесо, крупно, для проектора или телевизора.</p>
+  <h3>Честная жеребьёвка</h3>
+  <p>При каждом вращении у всех вариантов абсолютно равные шансы. Выбор происходит на вашем устройстве с помощью генератора случайных чисел браузера, и ничего никуда не отправляется. Хотите, чтобы какой-то вариант выпадал чаще? Впишите его в несколько строк. Нужно сразу разыграть несколько победителей? Есть <a href="/kelim/chashiva/hagrala/ru/">розыгрыш имён и чисел</a>, а также <a href="/kelim/chashiva/kubiya/ru/">бросок кубика</a> и <a href="/kelim/chashiva/matbea/ru/">Подбросить монетку</a>.</p>
+  <h3>Идеи для колеса фортуны</h3>
+  <p>В классе: кто отвечает на следующий вопрос, кто вытирает доску или какую тему повторяем сегодня. Дома: что поесть вечером, кто выбирает фильм, какое дело достанется каждому ребёнку. На работе: кто первым выступает на собрании и кто выигрывает в розыгрыше среди сотрудников. На мероприятиях: колесо вопросов для вечера знакомств или колесо заданий для вечеринки. Из любой такой идеи за минуту получается своё колесо, его можно сохранить в ссылке и использовать снова.</p>
+  <h3>Колесо фортуны для класса и детского сада</h3>
+  <p>Учителя и воспитатели используют колесо, чтобы выбрать ученика для ответа, распределить дежурства, определить порядок выступлений или разыграть маленький приз в конце урока. Впишите имена детей один раз, выведите на экран, и при каждом вращении колесо выберет ребёнка. Поскольку выбор случаен и виден на экране, никто не чувствует, что выбрали против него, а класс с интересом ждёт, на ком остановится колесо.</p>
+  <h3>Колесо фортуны для праздника, семьи и работы</h3>
+  <p>На дне рождения колесо выбирает, кому достанется задание или кто открывает подарок. Дома оно решает, что поесть вечером, какой фильм смотреть и кто моет посуду. В рабочей команде выбирает, кто первым выступает на встрече или кто приносит пирог в четверг. Когда хороших вариантов несколько и никто не хочет решать, одно вращение закрывает вопрос без споров. Колесо работает на телефоне и компьютере бесплатно, без регистрации и без рекламы, а число вращений не ограничено.</p>
+  <h3>Советы для честного колеса</h3>
+  <p>Впишите все варианты до первого вращения и заранее договоритесь, что выпавшее обязательно. Если хотите дать какому-то варианту больше шансов, впишите его дважды. Когда участников много, крутите при всех или выведите на экран, чтобы каждый видел, что результат случаен. А если результат никому не нравится, значит, вы уже знали, чего хотите, и это тоже ответ.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как добавить имена на колесо фортуны?</summary><p>Впишите в поле по имени или варианту в каждой строке либо вставьте готовый список. Колесо обновится сразу.</p></details>
+  <details><summary>Колесо действительно случайное?</summary><p>Да. У каждого варианта равные шансы при каждом вращении, а выбор происходит на вашем устройстве с помощью генератора случайных чисел браузера.</p></details>
+  <details><summary>Можно убрать того, кто уже выпал?</summary><p>Да. Отметьте «Убирать выпавшее из колеса» или нажмите «Убрать из колеса» после вращения. «Вернуть всех» восстанавливает полный список.</p></details>
+  <details><summary>Можно поделиться своим колесом?</summary><p>Да. «Отправить колесо» создаёт ссылку для WhatsApp. Кто её откроет, получит то же колесо с теми же вариантами.</p></details>
+  <details><summary>Сколько вариантов можно поместить на колесо?</summary><p>До 300. Когда вариантов больше 120, имена не пишутся на самом колесе, но выпавший вариант показывается крупно.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да. Бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "chashiva_sudoku_pitaron_ru",
+ "title": "Решатель судоку онлайн: ответ с объяснением",
+ "description": "Решатель судоку онлайн: введите поле из газеты или приложения и получите полное решение или следующий ход с объяснением. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>\n#sp-app .sd-board button{cursor:pointer}\n#sp-app .sd-board button.g{color:#14211f;font-weight:800}\n#sp-app .sd-board button:not(.g){color:#1d7a4f}\n#sp-app .sd-board button.hinted{background:#bfe6c9;color:#0d5a33;font-weight:800}\n#sp-app .sd-pad{grid-template-columns:repeat(10,1fr)}\n#sp-app .sd-pad button.er{font-size:1.05rem}\n.sp-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;max-width:460px;margin:0 auto;font-size:.95rem;color:var(--muted)}\n.sp-top button{border:1px solid var(--line);background:transparent;color:var(--parchment);border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}\n.sp-main{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}\n.sp-main button{min-height:48px;font-size:1.05rem}\n#sp-msg{max-width:520px;margin:.5rem auto;line-height:1.55}\n#sp-msg.warn{color:#f0a49a}\n#sp-msg.ok{color:#9fdcb3}\n.sp-paste{max-width:520px;margin:.8rem auto 0}\n.sp-paste textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:.95rem;direction:ltr;text-align:left;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);padding:.5rem}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как решить судоку из газеты?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Введите цифры с газетного поля в клетки, точно в те же места, и нажмите «Решить всё». Решатель сначала проверяет, нет ли ошибки ввода, а затем показывает полное решение или только следующий ход.\"}}, {\"@type\": \"Question\", \"name\": \"Можно получить только подсказку, а не всё решение?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. «Следующий ход» открывает только одну клетку и объясняет, почему именно эта цифра: потому что все остальные уже есть в строке, столбце или квадрате, либо потому что это единственное оставшееся для неё место.\"}}, {\"@type\": \"Question\", \"name\": \"Почему написано, что у поля нет решения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Почти всегда из-за одной неверно введённой цифры. Ещё раз сравните поле с оригиналом. Цифра, повторяющаяся в одной строке, столбце или квадрате, окрашивается красным.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько цифр нужно ввести?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Все цифры, которые есть на исходном поле. У настоящего судоку не меньше 17 заданных цифр; если их меньше, решений больше одного.\"}}, {\"@type\": \"Question\", \"name\": \"Решатель может сказать, насколько поле сложное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После решения написано, решается ли поле простыми ходами (лёгкое или среднее) или нужны продвинутые методы вроде «голых пар» и X-Wing (сложное).\"}}, {\"@type\": \"Question\", \"name\": \"Это платно или требует регистрации?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Решатель бесплатный, без регистрации и рекламы, работает на телефоне и компьютере. Поле сохраняется у вас, и его можно отправить по ссылке.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-sudoku-pitaron-ru.js\" defer></script>",
+ "og_title": "Решатель судоку онлайн: всё решение или один ход",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Логические игры",
+   "/kelim/chashiva/ru/"
+  ],
+  [
+   "судоку",
+   "/kelim/chashiva/sudoku/ru/"
+  ],
+  [
+   "Решатель судоку",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Решатель судоку онлайн: полное решение и подсказки</h1>
+  <p class="sub">Введите поле из газеты, сборника или приложения и получите полное решение — или только следующий ход с объяснением. Бесплатно и без регистрации.</p>
+</header>
+<div class="tool" id="sp-app">
+  <div class="sp-top"><span id="sp-count"></span><span><button type="button" id="sp-example">Пример поля</button> <button type="button" id="sp-clear">🧹 Очистить</button></span></div>
+  <div class="sd-board" id="sp-board" dir="ltr" aria-label="Поле судоку для ввода"></div>
+  <div class="sd-pad" id="sp-pad" dir="ltr"><button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button><button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button><button type="button" data-d="0" class="er" aria-label="Удаление">⌫</button></div>
+  <div class="sp-main ch-tools">
+    <button type="button" id="sp-step">💡 Следующий ход</button>
+    <button type="button" id="sp-solve">✅ Решить всё</button>
+    <button type="button" id="sp-check">🔍 Проверить поле</button>
+  </div>
+  <div class="ch-tools"><button type="button" id="sp-take" hidden>✏️ Записать ход</button><button type="button" id="sp-mine">↶ Вернуться к моему полю</button><button type="button" id="sp-share">🔗 Отправить поле</button></div>
+  <p class="ch-msg" id="sp-msg" aria-live="polite"></p>
+  <details class="sp-paste"><summary>Поле есть в виде текста? Вставьте его</summary>
+    <p class="note">81 знак, строка за строкой: цифра для заполненной клетки, 0 или точка для пустой.</p>
+    <textarea id="sp-paste" aria-label="Вставка поля судоку текстом" placeholder="530070000600195000..."></textarea>
+    <div class="ch-tools"><button type="button" id="sp-paste-go">Загрузить поле</button></div>
+  </details>
+  <details class="ch-how"><summary>Как пользоваться?</summary><ul>
+    <li>Коснитесь клетки, а затем цифры внизу. На компьютере можно просто печатать, а стрелки переходят между клетками.</li>
+    <li>После каждой цифры курсор сам переходит в следующую клетку, так что можно вводить строку за строкой, как в газете.</li>
+    <li>«Следующий ход» открывает одну клетку и объясняет её. «Записать ход» добавляет её в поле, и можно продолжать.</li>
+    <li>«Решить всё» показывает решение зелёным. «Вернуться к моему полю» возвращает поле, которое вы ввели.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Другие виды судоку"><a href="/kelim/chashiva/sudoku/ru/">🔢 Ежедневное судоку</a><a href="/kelim/chashiva/sudoku/kal/ru/">Лёгкий</a><a href="/kelim/chashiva/sudoku/beinoni/ru/">Средний</a><a href="/kelim/chashiva/sudoku/kashe/ru/">Сложный и очень сложный</a><a href="/kelim/chashiva/sudoku/lehadpasa/ru/">🖨 Для печати</a><a href="/kelim/chashiva/sudoku/yeladim/ru/">🧒 Для детей</a><a href="/kelim/chashiva/sudoku/pitaron/ru/" aria-current="page">🧩 Решение судоку</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Автоматический решатель судоку, который не только даёт ответ, но и учит</h2>
+  <p>Застряли в газетном судоку («Едиот ахронот», «Исраэль а-йом», «Гаарец», «Маарив»), в сборнике или приложении? Не нужно ждать завтрашнего номера, чтобы увидеть решение. Перенесите поле сюда и выберите, сколько помощи вам нужно. <b>Следующий ход</b> Открывает только одну клетку и объясняет, почему туда встаёт именно эта цифра, чтобы дальше вы могли продолжать сами. <b>Решить всё</b> Показывает заполненное поле сразу, цветом, отличным от цвета ваших цифр, чтобы было легко переписать обратно в газету.</p>
+  <h3>Находит ошибки ввода до решения</h3>
+  <p>Самая частая ошибка — цифра, введённая не в то место. Решатель окрашивает красным любую цифру, повторяющуюся в одной строке, столбце или квадрате, и проверяет, есть ли у поля решение вообще. Если решения нет или их больше одного, он прямо об этом говорит: значит, какой-то цифры не хватает или одна из них неверна. Настоящему судоку нужно не меньше 17 заданных цифр.</p>
+  <h3>Два вида ходов, которые объясняет решатель</h3>
+  <p><b>Единственный кандидат:</b> в определённой клетке все числа от 1 до 9 уже есть в её строке, столбце или квадрате, кроме одного — оно и есть ответ. <b>Единственное место:</b> в строке, столбце или квадрате есть цифра, которая может встать только в одну клетку, потому что во всех остальных она заблокирована. Когда такого простого хода нет, решатель сообщает, что полю нужны продвинутые методы, показывает варианты в клетке и даёт верный ответ.</p>
+  <h3>Насколько сложное поле?</h3>
+  <p>После решения появляется оценка уровня: поле, решаемое только двумя простыми ходами, — от лёгкого до среднего. Поле, где нужны «голые пары», «указывающие пары» или X-Wing, — сложное. Эти методы объяснены на странице <a href="/kelim/chashiva/sudoku/kashe/ru/">сложное судоку</a>, и там же можно потренировать их на новых полях.</p>
+  <h3>Хотите новое поле?</h3>
+  <p>Решив, можно сыграть в <a href="/kelim/chashiva/sudoku/ru/">судоку онлайн</a> с ежедневным вызовом, начать с самого простого: <a href="/kelim/chashiva/sudoku/kal/ru/">Лёгкое судоку</a>или распечатать <a href="/kelim/chashiva/sudoku/lehadpasa/ru/">судоку для печати</a> с листом ответов. Всё бесплатно, без регистрации и без рекламы.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как решить судоку из газеты?</summary><p>Введите цифры с газетного поля в клетки, точно в те же места, и нажмите «Решить всё». Решатель сначала проверяет, нет ли ошибки ввода, а затем показывает полное решение или только следующий ход.</p></details>
+  <details><summary>Можно получить только подсказку, а не всё решение?</summary><p>Да. «Следующий ход» открывает только одну клетку и объясняет, почему именно эта цифра: потому что все остальные уже есть в строке, столбце или квадрате, либо потому что это единственное оставшееся для неё место.</p></details>
+  <details><summary>Почему написано, что у поля нет решения?</summary><p>Почти всегда из-за одной неверно введённой цифры. Ещё раз сравните поле с оригиналом. Цифра, повторяющаяся в одной строке, столбце или квадрате, окрашивается красным.</p></details>
+  <details><summary>Сколько цифр нужно ввести?</summary><p>Все цифры, которые есть на исходном поле. У настоящего судоку не меньше 17 заданных цифр; если их меньше, решений больше одного.</p></details>
+  <details><summary>Решатель может сказать, насколько поле сложное?</summary><p>Да. После решения написано, решается ли поле простыми ходами (лёгкое или среднее) или нужны продвинутые методы вроде «голых пар» и X-Wing (сложное).</p></details>
+  <details><summary>Это платно или требует регистрации?</summary><p>Нет. Решатель бесплатный, без регистрации и рекламы, работает на телефоне и компьютере. Поле сохраняется у вас, и его можно отправить по ссылке.</p></details>
+</section>
+<!--/seo-txt-->
