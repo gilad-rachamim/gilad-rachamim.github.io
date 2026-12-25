@@ -159,7 +159,8 @@
     });
     if (cur.length) paras.push(cur);
     return paras.map(function (p) {
-      return (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'דובר ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
+      var t = (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'דובר ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
+      return window.tlMask ? window.tlMask(t) : t;   // "להסתיר טלפונים ותעודות זהות" (tamlul-sikum.js)
     });
   }
   function render() {
