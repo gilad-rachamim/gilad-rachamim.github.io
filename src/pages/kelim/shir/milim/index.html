@@ -8,7 +8,7 @@
   "priority": "0.7",
   "crumbs": [["השיר שלי", "/kelim/shir/"], ["כותבים את המילים", null]],
   "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מתחילים לכתוב שיר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כותבים משפט אחד על מה השיר, ועונים על כמה שאלות. משם הכלי עוזר לבנות בתים ופזמון.\"}}, {\"@type\": \"Question\", \"name\": \"חייבים חרוזים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אפשר עם חרוזים, רק בפזמון, או בלי.\"}}, {\"@type\": \"Question\", \"name\": \"הכלי כותב את השיר במקומי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הוא מציע כשמבקשים, ואתם בוחרים. השיר שלכם.\"}}, {\"@type\": \"Question\", \"name\": \"השורות נשמרות אצל מישהו?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"השיר נשמר רק בטלפון. כשלוחצים \\\"הצע לי\\\", השורות נשלחות לעוזר רק לקבלת הצעה ולא נשמרות שם.\"}}, {\"@type\": \"Question\", \"name\": \"זו יצירת שיר ב-AI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בחלק. את השיר כותבים אתם, ועוזר AI מציע שורות וחרוזים כשלוחצים \\\"הצע לי\\\". אתם בוחרים מה נכנס. אחרי המילים אפשר להמשיך ללחן ולהקלטה, בשלבים הבאים של \\\"השיר שלי\\\".\"}}]}</script>",
-  "foot": "<script src=\"/assets/shir-core.js\" defer></script><script src=\"/assets/shir-milim.js\" defer></script>"
+  "foot": "<script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/shir-core.js\" defer></script><script src=\"/assets/shir-milim.js\" defer></script><script src=\"/assets/shir-map.js\" defer></script>"
 } -->
 <header class="k-hero no-print">
   <h1>כתיבת שיר: כותבים את המילים</h1>
@@ -58,6 +58,7 @@
     <div id="sm-parts"></div>
     <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ עוד בית</button><button class="shr-mini" type="button" data-add="bridge">+ גשר</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">הצע לי פזמון</button></div>
     <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+    <details class="shr-raw" id="sm-map" open hidden><summary>מפת השיר</summary><div id="sm-map-body"></div><div id="sm-map-bar"></div></details>
   </section>
 
   <section class="shr-screen" data-s="5" hidden>
@@ -98,6 +99,8 @@
   <p>לא מתחילים מחרוז, מתחילים ממה שרוצים להגיד. כותבים משפט אחד על הנושא, בוחרים למי השיר ואיזו אווירה, ועונים על כמה שאלות במילים שלכם. התשובות הן חומר הגלם. משם בונים שורה אחרי שורה: בית שמספר, פזמון שחוזר ונזכר, ועוד בית. ליד כל שורה רואים בערך כמה הברות יש בה, כדי שהשורות יהיו באורך דומה ויהיה קל להלחין אותן. לא חייבים לסיים בישיבה אחת, וגם מי שלא כתב שיר אף פעם יכול להתחיל כאן.</p>
   <h2>יצירת שיר בעזרת AI, בלי לוותר על המילים שלכם</h2>
   <p>יש כלים שכותבים שיר שלם בלחיצה, אבל אז הוא לא ממש שלכם. כאן ה-AI הוא עוזר: כשנתקעים לוחצים "הצע לי", ומקבלים הצעה לשורה, לפזמון או לשם השיר. הצעה נכנסת לשיר רק אם לחצתם עליה, ואפשר לשנות אותה. כך יוצא שיר ליום הולדת, לחתונה, לחבר או לעצמכם, שנשמע כמו מי שכתב אותו.</p>
+  <h3>מפת השיר: חרוזים ואורך השורות</h3>
+  <p>מתחת לעורך מופיעה מפת השיר. שורות שהמילה האחרונה שלהן נגמרת באותן שתי אותיות נצבעות באותו צבע, כך שרואים מיד היכן יש חרוז והיכן הוא חסר. שורה שמספר ההברות שלה רחוק בשתיים או יותר מהאורך האמצעי של השורות בשיר מסומנת "כאן יהיה קשה לשיר", וכדאי לקצר או להאריך אותה לפני הלחן. הספירה והחרוזים בערך, כי הטקסט בלי ניקוד.</p>
   <h3>מהמילים ועד שיר מוקלט</h3>
   <p>המילים הן השלב הראשון מתוך ארבעה: מילים, לחן, הקלטה וקליפ. אפשר לעצור אחרי המילים, להדפיס את השיר בעיצוב יפה או לשלוח בווטסאפ, ואפשר להמשיך הלאה. הכול בחינם, בלי הרשמה ובלי פרסומות. השיר נשמר רק בטלפון שלכם, ואפשר לחזור אליו ולהמשיך מתי שרוצים.</p>
 </section>
