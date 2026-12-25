@@ -36,7 +36,7 @@
     var h = el.getAttribute('href') || '';
     if (/wa\.me\/\?|whatsapp\.com\/send\?/.test(h)) return 'share';
     var t = (el.textContent || '').slice(0, 60);
-    if (/העתק/.test(t)) return 'copy';
+    if (/העתי?ק/.test(t)) return 'copy';
     if (/הדפ|להדפיס/.test(t)) return 'print';
     if (/הורד|להוריד/.test(t)) return 'download';
     if (/שתף|לשתף|ווטסאפ/.test(t)) return 'share';
@@ -101,8 +101,8 @@
       example: { '#f-ttl': 'החתונה של נועה ואיתי', '#f-dt': soon(60), '#f-tm': '19:30', '#f-pl': 'אולמי הגן, ירושלים' }
     },
     '/kelim/cheshbon/shaar/dolar-leshekel/': { remember: ['#sh-amt', '#sd-amt'] },
-    '/kelim/tochen/ktav-yad/': { example: { '#ky-name': 'ישראל ישראלי' } },
-    '/kelim/tochen/ktav-yad/digitalit/': { example: { '#ky-name': 'ישראל ישראלי' } },
+    '/kelim/tochen/ktav-yad/': { box: '#ky-type', example: { '#ky-name': 'ישראל ישראלי' } },
+    '/kelim/tochen/ktav-yad/digitalit/': { box: '#ky-type', example: { '#ky-name': 'ישראל ישראלי' } },
     '/kelim/briut/bmi/': { live: { go: '#bmi-go', fields: { '#bmi-h': [81, 249], '#bmi-w': [21, 349] } }, scroll: ['#bmi-go', '#bmi-res'], forget: { key: 'briut-bmi', fields: ['#bmi-h', '#bmi-w'] } },
     '/kodesh/tehillim/shem/': { scroll: ['#th-go', '#th-out'], forget: { key: 'kodesh-tehillim-shem', fields: ['#th-n', '#th-par'] } },
     '/kelim/rechev/bdika-lefi-mispar/': { scroll: ['[data-g43-go]', '[data-g43-result]'] }
@@ -124,7 +124,7 @@
     css.textContent = '.hk-ux-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.6rem 0}.hk-ux-row .btn{min-height:44px}.hk-ux-row [hidden]{display:none}.hk-ux-note{font-size:.88rem;color:var(--muted)}';
     d.head.appendChild(css);
     r = d.createElement('div'); r.className = 'hk-ux-row no-print';
-    var box = anchor.closest('form,.k-form,.tool');
+    var box = (cfg.box && anchor.closest(cfg.box)) || anchor.closest('form,.k-form,.tool');
     if (box) box.appendChild(r); else anchor.parentNode.insertBefore(r, anchor.nextSibling);
     return r;
   }
