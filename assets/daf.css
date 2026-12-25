@@ -118,3 +118,7 @@ body[data-tool=kelim_home] main section#hatzaot .o-row{display:grid;grid-templat
 body[data-tool=kelim_home] main section#hatzaot .o-row>.o-card{width:auto;max-width:none;margin:0;display:flex;flex-direction:column}
 body[data-tool=kelim_home] main section#hatzaot .o-body{display:flex;flex-direction:column;flex:1}
 body[data-tool=kelim_home] main section#hatzaot .o-go{margin-top:auto}
+/* ארבעה בשורה במחשב, שניים בטאבלט, אחד בטלפון */
+body[data-tool=kelim_home] main section#hatzaot .o-row{grid-template-columns:minmax(0,22rem)}
+@media(min-width:620px){body[data-tool=kelim_home] main section#hatzaot .o-row{grid-template-columns:repeat(2,minmax(0,19rem))}}
+@media(min-width:1000px){body[data-tool=kelim_home] main section#hatzaot .o-row{grid-template-columns:repeat(4,minmax(0,17rem))}}
