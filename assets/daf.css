@@ -90,3 +90,4 @@ html[data-theme="dark"] body[data-tool=kelim_home] main ul.h-nums li{background:
 html[data-theme="dark"] body[data-tool=kelim_home] main .a-clip p{color:#fff!important}
 /* כפתור ההתקנה בפתיח הבהיר (Lighthouse: ניגודיות 1.12) */
 body[data-tool=kelim_home] main .k-hero [data-install]{color:#0e3b43;border-color:#0e3b43;background:#fffdf8}
+body[data-tool=kelim_home] main .k-hero .h-shopbtn{text-decoration:none;background:#f0dcae;color:#1c1500;border:2px solid #c9a46a}
