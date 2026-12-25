@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "luach_ru",
+ "title": "Недельное расписание для синагоги в армии | Еврейские инструменты",
+ "description": "Недельное расписание для раввина части и любой синагоги: зманим по местоположению, недельная глава, свечи и свои колонки. Бесплатно: печать или картинка.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/luach.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать недельное расписание для синагоги?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Укажите место и данные, выберите колонки и распечатайте или отправьте картинкой.\"}}, {\"@type\": \"Question\", \"name\": \"Время обновляется само?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, по местоположению и выбранной неделе.\"}}, {\"@type\": \"Question\", \"name\": \"Как определяется время зажигания свечей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По месту (Иерусалим 40, Хайфа 30, остальные 20) или по выбранному вами числу минут.\"}}, {\"@type\": \"Question\", \"name\": \"Расписание сохраняется?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, в телефоне, и на следующей неделе оно вас ждёт.\"}}, {\"@type\": \"Question\", \"name\": \"Как перевести расписание на следующую неделю?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «на следующую неделю». Время и недельная глава обновятся, а недельное содержание можно очистить, оставив время молитв.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/luach-ru.js\" defer></script>",
+ "og_title": "Недельное расписание для синагоги подразделения",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "недельное расписание",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>недельное расписание</h1>
+  <p class="sub">Оформленный лист для стены синагоги подразделения, который обновляется каждую неделю: зманим (галахические времена), недельная глава, шабат и всё, что вы захотите написать солдатам. Заполняете один раз, а на следующей неделе только обновляете.</p>
+</header>
+<div class="tool lv-tool no-print">
+  <form class="k-form lead-form" id="lv-form" novalidate>
+    <details open><summary>Данные и неделя</summary>
+      <div class="field"><label for="lv-title">Заголовок</label><input id="lv-title" name="title" type="text" maxlength="40"></div>
+      <div class="field"><label for="lv-unit">Подразделение или синагога</label><input id="lv-unit" name="unit" type="text" maxlength="60" placeholder="Синагога батальона 51"></div>
+      <div class="field"><label for="lv-week">Какая неделя?</label><input id="lv-week" name="week" type="date">
+        <div class="lv-row"><button class="btn btn-line btn-sm" type="button" id="lv-this">Эта неделя</button><button class="btn btn-gold btn-sm" type="button" id="lv-next">На следующую неделю →</button></div>
+        <label class="check"><input type="checkbox" id="lv-clear" checked> <span>При переходе на следующую неделю: очистить слово Торы, укрепление, мусар, мишну и алаху (время молитв и объявления остаются)</span></label></div>
+      <div class="field"><label for="lv-sig">Подпись</label><input id="lv-sig" name="sig" type="text" maxlength="60" placeholder="Раввин подразделения"></div>
+    </details>
+    <details open><summary>Место и времена</summary>
+      <div class="field"><label for="lv-place">Где находится подразделение?</label><select id="lv-place"></select></div>
+      <div class="field" id="lv-coords-row" hidden><label for="lv-coords">Координаты (широта, долгота)</label><input id="lv-coords" type="text" dir="ltr" placeholder="31.5,34.6"></div>
+      <div class="field"><span class="label">Какие времена в таблице?</span><div class="lv-checks" id="lv-zm"></div></div>
+      <div class="field"><label for="lv-candle">Зажигание свечей</label><select id="lv-candle" name="candle"><option value="auto">По месту (Иерусалим 40, Хайфа 30, остальные 20)</option><option value="20">За 20 минут до захода</option><option value="30">30 минут</option><option value="40">40 минут</option></select></div>
+    </details>
+    <details open><summary>Колонки расписания</summary>
+      <p class="note">Отметьте, что появится, и напишите. Заголовок каждой колонки можно изменить.</p>
+      <div id="lv-cols"></div>
+      <div class="field"><label for="lv-pasuk">Стих для укрепления внизу <span class="opt">(пусто = каждую неделю другой стих, из 12)</span></label><input id="lv-pasuk" name="pasuk" type="text" maxlength="140"></div>
+    </details>
+    <details open><summary>Оформление</summary>
+      <div class="field"><div class="radios lv-themes">
+        <label><input type="radio" name="theme" value="zayit"> Оливковый</label>
+        <label><input type="radio" name="theme" value="kachol"> Синий и золотой</label>
+        <label><input type="radio" name="theme" value="klaf"> Пергамент</label>
+        <label><input type="radio" name="theme" value="lavan"> Белое (экономит чернила)</label>
+        <label><input type="radio" name="theme" value="layla"> Ночь (для картинки)</label>
+      </div></div>
+    </details>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="lv-print">Распечатать / сохранить PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="lv-img"><svg class="ic"><use href="#wa"/></svg> Отправить картинкой</button>
+  </div>
+  <h2 class="lv-h">Так будет выглядеть расписание</h2>
+</div>
+<div id="lv-wrap"><div id="lv-board" class="lv-board"></div></div>
+<div class="tool no-print">
+  <p class="disclaimer">Времена рассчитываются по местоположению (заход на ровном горизонте, выход звёзд 8,5°). Точные времена для алахи в конкретном месте – по местному календарю. Галахическое содержание расписания – на ответственности раввина, который его подписывает.</p>
+  <p class="disclaimer">Всё сохраняется в вашем телефоне, и на следующей неделе расписание вас ждёт. Хотите ещё колонку или стиль? <a class="gold" href="/kelim/bakasha/ru/">Расскажите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Недельное расписание для синагоги подразделения</h2>
+  <p>Оформленный лист на стену, который обновляется каждую неделю: зманим по местоположению, недельная глава, зажигание свечей и исход шабата. Добавляйте колонки на выбор: слово Торы, укрепление, мусар, мишна, алаха, время молитв и объявления.</p>
+  <h3>Один раз – и дальше каждую неделю</h3>
+  <p>Заполняете один раз. При переходе на следующую неделю можно очистить недельное содержание и оставить время молитв и объявления. Пять оформлений, для печати или в виде картинки.</p>
+  <p>Времена рассчитываются по местоположению. Точные времена для алахи в конкретном месте проверяйте по местному календарю, а по любому вопросу обращайтесь к раввину. Ещё: <a class="gold" href="/kodesh/zmanim/ru/">Зманим на сегодня по городу или по местоположению</a>.</p>
+  <p><p>Для листа на целый год, с недельными главами, праздниками и временами шабата по городу: <a class="gold" href="/kodesh/luach-shana/ru/">Еврейский календарь для печати</a>.</p></p>
+  <h3>Каждую неделю заново</h3>
+  <p>В первый раз заполняете заголовок, название подразделения или синагоги, местоположение и подпись. Затем каждую неделю выбираете «на следующую неделю», и времена с недельной главой обновляются сами. Можно очистить слово Торы, укрепление, мусар, мишну и алаху и оставить время молитв и объявления.</p>
+  <h3>Времена по местоположению</h3>
+  <p>Зманим, зажигание свечей и исход шабата рассчитываются по месту подразделения. На базе без названия населённого пункта введите координаты. Зажигание – по обычаю места или по вашему выбору: за 20, 30 или 40 минут.</p>
+  <h3>Оформление и печать</h3>
+  <p>Выберите, какие колонки будут в листе, и одно из пяти оформлений. Распечатайте и повесьте в синагоге или в столовой, либо сохраните картинкой для группы.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Инструмент сделан как доброе дело: без рекламы и без сбора данных. Пользуйтесь им сколько угодно и отправляйте габаю, раввину или друзьям.</p>
+  <h3>Повесить и отправить</h3>
+  <p>Один и тот же лист – в PDF на стену и картинкой в группу.</p>
+  <h3>По вашему городу</h3>
+  <p>Времена рассчитываются по местоположению синагоги.</p>
+</section>
+<section class="k-sec"><h2>Что входит в лист на неделю</h2><p>В расписании есть таблица по дням недели с выбранными вами зманим (например, восход, конец времени Шма, заход и выход звёзд), а в отдельном столбце – зажигание свечей и исход шабата или праздника. Сверху указаны недельная глава и еврейские и гражданские даты недели, снизу – стих для укрепления и ваша подпись.</p><p>Колонки заполняете вы сами: сайт не пишет за вас слово Торы или алаху. Поэтому перед тем как вешать лист, перечитайте текст и даты, особенно если перенесли расписание с прошлой недели.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать недельное расписание для синагоги?</summary><p>Укажите место и данные, выберите колонки и распечатайте или отправьте картинкой.</p></details>
+  <details><summary>Время обновляется само?</summary><p>Да, по местоположению и выбранной неделе.</p></details>
+  <details><summary>Как определяется время зажигания свечей?</summary><p>По месту (Иерусалим 40, Хайфа 30, остальные 20) или по выбранному вами числу минут.</p></details>
+  <details><summary>Расписание сохраняется?</summary><p>Да, в телефоне, и на следующей неделе оно вас ждёт.</p></details>
+  <details><summary>Как перевести расписание на следующую неделю?</summary><p>Выберите «на следующую неделю». Время и недельная глава обновятся, а недельное содержание можно очистить, оставив время молитв.</p></details>
+</section>
+<!--/seo-txt-->

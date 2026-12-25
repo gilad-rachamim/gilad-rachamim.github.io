@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "kartis_rav_ru",
+ "title": "Цифровая визитка раввина и синагоги бесплатно | Кодеш-инструменты",
+ "description": "Цифровая визитка раввина за минуту: телефон, WhatsApp, навигация Waze, сохранение контакта и время молитв в одной ссылке. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kr{margin-top:1rem;padding:1.5rem 1.2rem;border:1px solid var(--gold-soft);border-radius:20px;background:linear-gradient(170deg,rgba(212,176,98,.15),rgba(212,176,98,.03) 60%);text-align:center}.kr h2{font-family:var(--serif);color:var(--cream);font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.2;margin-top:.3rem}.kr-role{color:var(--gold);font-size:1.15rem;margin-top:.2rem}.kr-org{color:var(--body);font-size:1.05rem}.kr-btns{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem}.kr-btns .btn{justify-content:center;font-size:1rem}.kr-addr{margin-top:1rem;color:var(--body)}.kr-times{margin-top:1.1rem;text-align:right;padding:1rem;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line)}.kr-times h3{font-family:var(--serif);color:var(--cream);font-size:1.15rem;margin-bottom:.4rem}.kr-times ul{list-style:none;display:grid;gap:.3rem;color:var(--parchment)}.kr-note{margin-top:1rem;color:var(--body)}.kr-credit{margin-top:1.2rem;color:var(--muted);font-size:.85rem}.kr-credit a{color:var(--gold)}.k-form textarea{min-height:5rem}#kr-link{direction:ltr;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что такое цифровая визитка?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Одна ссылка со всеми данными: телефон, WhatsApp, навигация, сохранение контакта и расписание. Её отправляют вместо бумажной визитки.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нисколько. Бесплатно и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли изменить данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Заполните форму ещё раз и получите новую ссылку. Старая продолжит работать с прежними данными.\"}}, {\"@type\": \"Question\", \"name\": \"Подходит ли это для бизнеса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Визитка подходит всем, кому нужна одна ссылка со всеми данными.\"}}, {\"@type\": \"Question\", \"name\": \"Что видит получатель визитки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Имя и данные, а также кнопки: позвонить, написать в WhatsApp, проложить маршрут в Waze и сохранить контакт. А также время молитв и уроков, если вы его указали.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kartis-rav-ru.js\" defer></script>",
+ "og_title": "Цифровая визитка раввина и синагоги",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Визитка для раввина и синагоги",
+   null
+  ]
+ ]
+} -->
+<div id="kr-build">
+<header class="k-hero">
+  <h1>Цифровая визитка раввина и синагоги</h1>
+  <p class="sub">Заполняете один раз и получаете ссылку: позвонить, написать в WhatsApp, проложить маршрут, сохранить контакт и посмотреть время молитв. Отправьте общине и поставьте в статус.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kr-form" novalidate>
+    <div class="field"><label for="kr-name">Имя</label><input id="kr-name" name="name" type="text" required maxlength="60" placeholder="Например: рав Моше Коэн"></div>
+    <div class="field"><label for="kr-role">Должность <span class="opt">(необязательно)</span></label><input id="kr-role" name="role" type="text" maxlength="60" placeholder="Раввин общины · габай · моэль · военный раввин"></div>
+    <div class="field"><label for="kr-org">Синагога или община <span class="opt">(необязательно)</span></label><input id="kr-org" name="org" type="text" maxlength="70" placeholder="Синагога «Оэль Ицхак», Рамот"></div>
+    <div class="field"><label for="kr-phone">Телефон (и для WhatsApp)</label><input id="kr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-addr">Адрес для навигации <span class="opt">(необязательно)</span></label><input id="kr-addr" name="addr" type="text" maxlength="90" placeholder="улица а-Рав Пардес, 5, Иерусалим"></div>
+    <div class="field"><label for="kr-times">Время молитв и уроков <span class="opt">(по строке на каждое время)</span></label><textarea id="kr-times" name="times" maxlength="500" placeholder="Шахарит: 6:30, 8:00 Минха и арвит: за 10 минут до захода солнца Урок «даф йоми»: 20:30"></textarea></div>
+    <div class="field"><label for="kr-email">Эл. почта <span class="opt">(необязательно)</span></label><input id="kr-email" name="email" type="email" maxlength="80" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-site">Сайт <span class="opt">(необязательно)</span></label><input id="kr-site" name="site" type="url" maxlength="120" dir="ltr" style="text-align:right" placeholder="https://"></div>
+    <div class="field"><label for="kr-note">Личная фраза <span class="opt">(необязательно)</span></label><input id="kr-note" name="note" type="text" maxlength="140" placeholder="Наша дверь открыта для любого вопроса, в любое время"></div>
+    <button class="btn btn-gold btn-block" type="submit">Создать ссылку на визитку</button>
+    <p class="privacy">Вы получите короткую ссылку, удобную для отправки. Данные сохраняются только для того, чтобы ссылка открывала визитку, и ни для чего другого не используются.</p>
+  </form>
+  <div class="res" id="kr-ready" hidden>
+    <h3>Визитка готова!</h3>
+    <div class="field"><input id="kr-link" type="text" readonly></div>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="kr-copy">Скопировать ссылку</button><a class="btn btn-line btn-sm" id="kr-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a><a class="btn btn-line btn-sm" id="kr-open" href="#">Открыть визитку</a></div>
+    <p class="note">Совет: откройте визитку в телефоне и добавьте на главный экран – она останется у вас, как приложение. Изменили данные – будет новая ссылка (старая продолжит работать с прежними данными).</p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.6rem">Так это будет выглядеть</h2>
+</div>
+</div>
+<div class="tool"><div id="kr-card" hidden></div>
+  <p id="kr-mine" class="disclaimer" hidden><a class="gold" href="/kodesh/kartis/ru/">Хотите такую визитку себе? Создайте бесплатно ←</a></p>
+  <p class="disclaimer">Часть проекта<a class="gold" href="/kodesh/ru/">Кодеш-инструменты</a>. Чего-то не хватает в визитке? <a class="gold" href="/kelim/bakasha/ru/">Расскажите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Цифровая визитка бесплатно</h2>
+  <p>Бумажная визитка теряется в кошельке. Цифровая визитка – это одна ссылка, которую отправляют в WhatsApp: по нажатию можно позвонить, написать, проложить маршрут в Waze, сохранить контакт и посмотреть время молитв и уроков.</p>
+  <h3>Заполняете один раз</h3>
+  <p>Имя, должность, синагога или община, телефон, адрес для навигации, время молитв и уроков, эл. почта, сайт и личная фраза. Вы получаете короткую ссылку и ставите её в статус и в подпись.</p>
+  <p>Инструмент создан для раввинов и синагог, но подходит и для малого бизнеса. При изменении данных создаётся новая ссылка. Ещё: <a class="gold" href="/kodesh/beit-knesset/ru/">страница для синагоги</a> и<a class="gold" href="/kodesh/atar/ru/">личный сайт раввина</a>.</p>
+  <h3>Что есть в визитке</h3>
+  <p>Тот, кто открывает ссылку на телефоне или компьютере, видит имя, должность и синагогу, а ниже – кнопки: позвонить, написать в WhatsApp, проложить маршрут в Waze по адресу и сохранить контакт в телефоне одним нажатием. Если вы указали время молитв и уроков, оно появится в визитке, по строке на каждое время. Почта, сайт и личная фраза показываются, только если вы их заполнили.</p>
+  <h3>Где её использовать</h3>
+  <p>Отправляйте ссылку тем, кто просит телефон, ставьте в статус и в подпись электронной почты, вставляйте в сообщения общине. В синагоге ссылку можно поместить в еженедельный листок. Цифровая визитка не заканчивается и не теряется, и не нужно печатать заново, когда что-то меняется: заполните форму ещё раз и разошлите всем новую ссылку.</p>
+  <h3>Не только для раввинов</h3>
+  <p>Визитка создана для раввинов и синагог, но подходит всем, кому нужна одна ссылка со всеми данными: малому бизнесу, воспитательнице, репетитору или мастеру. Она открывается в телефоне без приложения и без регистрации, и получателю ничего не нужно устанавливать. Это совершенно бесплатно.</p>
+  <h3>Бесплатно, на благо многих</h3>
+  <p>Здесь нет оплаты, подписки и рекламы, и не нужно регистрироваться. Страница сделана так, чтобы каждый мог легко пользоваться ею с телефона или компьютера. Если она вам помогла, поделитесь с общиной или семьёй.</p>
+  <h3>Как написать хорошую личную фразу</h3><p>Личная фраза отличает вашу визитку от любой другой. Пусть она будет короткой, в одну строку, и говорит, чем вы занимаетесь или с чем к вам обращаются. Например: «Раввин общины, рад помочь с любым вопросом по галахе и по жизни», «Семейная синагога, всех приглашаем на молитву и урок», а для бизнеса: «Сертифицированный электрик, доступен и вечером».</p><h3>Время молитв и уроков в визитке</h3><p>Пишите каждое время отдельной строкой, с названием молитвы или урока и часом, например «Шахарит 6:30» или «Урок даф йоми 20:00». Когда расписание меняется – при переходе на зимнее или летнее время или перед праздниками – заполните форму заново и отправьте в группу общины новую ссылку, чтобы все видели актуальное время.</p><h3>Пример: визитка синагоги</h3><p>Имя: синагога нашего квартала. Должность: габай. Телефон и WhatsApp габая, точный адрес для навигации в Waze, время молитв в будни и в шабат и строка с личным приглашением для гостей. Тот, кто переехал в квартал, или гость, приехавший на шабат, получает ссылку и сразу знает, где синагога, когда молятся и кому звонить.</p><h3>Зачем сохранять контакт одним нажатием</h3><p>Часто номер получают в сообщении, забывают сохранить и через месяц уже не могут найти. С цифровой визиткой получатель нажимает один раз, и все данные сохраняются у него в телефоне под правильным именем. Так, когда он ищет раввина или габая, они сразу находятся в контактах.</p>
+  <h3>Визитка для малого бизнеса и тех, кто работает из дома</h3><p>Визитка подходит не только раввинам и синагогам. Переписчик священных текстов (софер СТаМ), репетитор, повар, готовящий на Шабат, мастер из вашего квартала или организатор гмаха (фонда взаимопомощи) – все могут бесплатно сделать такую визитку. Укажите имя, телефон и одну строку о том, чем вы занимаетесь, и отправляйте ссылку всем, кто спрашивает. Вместо того чтобы снова и снова писать те же данные в сообщениях, вы отправляете одну ссылку, а получатель сохраняет её одним нажатием.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что такое цифровая визитка?</summary><p>Одна ссылка со всеми данными: телефон, WhatsApp, навигация, сохранение контакта и расписание. Её отправляют вместо бумажной визитки.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Нисколько. Бесплатно и без регистрации.</p></details>
+  <details><summary>Можно ли изменить данные?</summary><p>Да. Заполните форму ещё раз и получите новую ссылку. Старая продолжит работать с прежними данными.</p></details>
+  <details><summary>Подходит ли это для бизнеса?</summary><p>Да. Визитка подходит всем, кому нужна одна ссылка со всеми данными.</p></details>
+  <details><summary>Что видит получатель визитки?</summary><p>Имя и данные, а также кнопки: позвонить, написать в WhatsApp, проложить маршрут в Waze и сохранить контакт. А также время молитв и уроков, если вы его указали.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
