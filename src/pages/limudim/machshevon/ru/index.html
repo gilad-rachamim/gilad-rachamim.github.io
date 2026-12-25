@@ -1,0 +1,348 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshevon_ru",
+ "title": "Научный калькулятор онлайн: клавиши с пояснением | Инструменты для учёбы",
+ "description": "Научный калькулятор онлайн для багрута по математике: крупные клавиши, градусы и радианы, пояснение к кнопкам и решение по шагам. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Можно ли пользоваться этим калькулятором на багруте?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. На экзамене разрешён только неграфический научный калькулятор, а телефон запрещён. Этот калькулятор предназначен для учёбы дома и показывает, как выполнить каждое действие на вашем калькуляторе.\"}}, {\"@type\": \"Question\", \"name\": \"Калькулятор решает уравнения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Напишите уравнение, например x² − 5x + 6 = 0, или два уравнения с x и y – и получите решение по шагам.\"}}, {\"@type\": \"Question\", \"name\": \"Чем градусы отличаются от радианов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это два способа измерять угол. На багруте почти всегда работают в градусах. Здесь режим крупно показан на экране, чтобы вы не ошиблись.\"}}, {\"@type\": \"Question\", \"name\": \"Калькулятор бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Это как научный калькулятор Casio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Клавиши и действия похожи на научные калькуляторы, с которыми готовятся к багруту, например Casio fx-82 и fx-991. Рядом с каждым действием есть объяснение, как выполнить его на вашем калькуляторе.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли пользоваться им как обычным калькулятором?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Сложение, вычитание, умножение, деление и проценты работают как на обычном калькуляторе, с крупными понятными клавишами, в том числе на телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли в калькуляторе дроби?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Когда результат – простая дробь, калькулятор показывает его и дробью (например, 3/8), а дроби можно вводить через знак деления.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-dibur-ru.js\"></script><script src=\"/assets/limudim-calc-ru.js\"></script>",
+ "og_title": "Калькулятор для багрута – крупный, доступный, с пояснениями",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Калькулятор для багрута",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Научный калькулятор онлайн</h1>
+  <p class="sub">Крупный и понятный научный калькулятор, который объясняет каждую клавишу и показывает, как сделать то же самое на вашем калькуляторе. Ответ можно услышать голосом.</p>
+</header>
+
+<div class="tool" id="cx-app">
+  <div class="cx-exam" role="note">
+    <b>Важно знать перед экзаменом:</b> на багруте (экзамене на аттестат зрелости) по математике разрешён только научный калькулятор, <b>не графический</b>, и нельзя пользоваться функциями программирования. Телефон запрещён. Поэтому этот калькулятор – для учёбы и тренировки дома, а на самом экзамене вы пользуетесь своим научным калькулятором. Во вкладке <b>«На вашем калькуляторе»</b> для каждого действия показаны клавиши обычного калькулятора. <a class="gold" href="https://meyda.education.gov.il/files/Exams/AllowedMaterialEXTWin2023.pdf" target="_blank" rel="noopener">Список разрешённых материалов Министерства просвещения (на иврите)</a>.
+  </div>
+  <p class="note pt-link">📓 Хотите решать сами, с проверкой каждого шага? <a class="gold" href="/limudim/machberet/">Тетрадь (на иврите)</a> проверяет каждую строку по предыдущей, даёт подсказку и напоминает формулы.</p>
+  <p class="note pt-link">🧠 Застряли на целой текстовой задаче? <a class="gold" href="/limudim/poter/en/">Решатель (на английском)</a> даёт полный ход решения задачи багрута, пункт за пунктом, и проверяет себя.</p>
+
+  <div class="cx-bar">
+    <div class="cx-lv" role="group" aria-label="Сколько единиц я изучаю">
+      <span>Я учу:</span><button type="button" data-lv="3">3 ед.</button><button type="button" data-lv="4">4 ед.</button><button type="button" data-lv="5">5 ед.</button>
+    </div>
+    <div class="cx-modes">
+      <button type="button" class="cx-tog" id="cx-exam-on" aria-pressed="false">🎓 Как на экзамене</button>
+      <button type="button" class="cx-tog" id="cx-big" aria-pressed="false">👁 Крупно и доступно</button>
+    </div>
+  </div>
+  <p class="note cx-lvnote" id="cx-lvnote" hidden></p>
+  <div class="cx-exambar" id="cx-exambar" hidden>
+    <b>🎓 Режим экзамена</b> <span>Только научный калькулятор, как на экзамене: без пояснений, без графика и без голоса.</span>
+    <span class="cx-clock"><label for="cx-dur">Время:</label> <select id="cx-dur"><option value="0">Без таймера</option><option value="105">1 час 45 минут</option><option value="135">2 часа 15 минут</option><option value="180">3 часа</option><option value="210">3,5 часа</option></select> <output id="cx-time" aria-live="off">0:00</output></span>
+    <button type="button" class="linkish" id="cx-exam-off">Выйти из режима экзамена</button>
+  </div>
+
+  <div class="mx-tabs cx-tabs" role="tablist" aria-label="Разделы калькулятора">
+    <button type="button" role="tab" data-tab="calc" id="cx-t-calc">🧮 Калькулятор</button>
+    <button type="button" role="tab" data-tab="solve" id="cx-t-solve">⚖️ Уравнения</button>
+    <button type="button" role="tab" data-tab="stat" id="cx-t-stat">📊 Статистика</button>
+    <button type="button" role="tab" data-tab="tri" id="cx-t-tri">📐 Треугольники</button>
+    <button type="button" role="tab" data-tab="cv" id="cx-t-cv" hidden>🌀 Комплексные числа и векторы</button>
+    <button type="button" role="tab" data-tab="graph" id="cx-t-graph">📈 График</button>
+    <button type="button" role="tab" data-tab="bank" id="cx-t-bank">👥 Общая база</button>
+    <button type="button" role="tab" data-tab="guide" id="cx-t-guide">🔑 На вашем калькуляторе</button>
+    <button type="button" role="tab" data-tab="err" id="cx-t-err">⚠️ Частые ошибки</button>
+  </div>
+
+  <!-- ===== מחשבון ===== -->
+  <section class="cx-pane" id="cx-p-calc" role="tabpanel" aria-labelledby="cx-t-calc">
+    <div class="cx-body">
+      <div class="cx-top">
+        <button type="button" class="cx-ang" id="cx-ang" aria-describedby="cx-ang-d"><span class="on" data-a="deg">Градусы DEG</span><span data-a="rad">Радианы RAD</span></button>
+        <span class="cx-ang-d" id="cx-ang-d">На багруте почти всегда градусы</span>
+        <button type="button" class="cx-mic" id="cx-mic" style="display:none" aria-pressed="false" aria-label="Продиктовать пример голосом">🎤 Сказать голосом</button>
+      </div>
+      <div class="cx-screen">
+        <label for="cx-in" class="cx-sr">Пример</label>
+        <input id="cx-in" class="cx-in" type="text" dir="ltr" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0" aria-describedby="cx-res">
+        <output class="cx-res" id="cx-res" dir="ltr" aria-live="polite"></output>
+        <div class="cx-extra" id="cx-extra" aria-live="polite"></div>
+      </div>
+      <section class="cx-sheet" id="cx-steps-p" aria-label="Ход решения" hidden>
+        <h3>📝 Решение шаг за шагом</h3>
+        <ol class="cx-steps" id="cx-steps"></ol>
+        <div class="cx-final" id="cx-final" hidden></div>
+        <div class="cx-keyseq" id="cx-keyseq"></div>
+        <div id="cx-lesson"></div>
+      </section>
+      <div class="cx-why" id="cx-why" aria-live="polite"><b>Нажмите на клавишу</b> – и здесь появится, что она делает и где находится на вашем калькуляторе. Можно также написать уравнение: "2x + 3 = 7", "x² − 5x + 6 = 0" или два уравнения с x и y через запятую.</div>
+
+      <div class="cx-keys" id="cx-keys">
+        <button type="button" class="f" data-k="sin(" aria-label="Синус">sin</button>
+        <button type="button" class="f" data-k="cos(" aria-label="Косинус">cos</button>
+        <button type="button" class="f" data-k="tan(" aria-label="Тангенс">tan</button>
+        <button type="button" class="f" data-k="ln(" aria-label="Натуральный логарифм">ln</button>
+        <button type="button" class="f" data-k="log(" aria-label="Логарифм по основанию 10">log</button>
+
+        <button type="button" class="f" data-k="sin⁻¹(" aria-label="Арксинус, угол по синусу">sin⁻¹</button>
+        <button type="button" class="f" data-k="cos⁻¹(" aria-label="Арккосинус">cos⁻¹</button>
+        <button type="button" class="f" data-k="tan⁻¹(" aria-label="Арктангенс">tan⁻¹</button>
+        <button type="button" class="f" data-k="e^(" aria-label="e в степени">eˣ</button>
+        <button type="button" class="f" data-k="logb(" aria-label="Логарифм по любому основанию">log<sub>a</sub>b</button>
+
+        <button type="button" class="f" data-k="√(" aria-label="Квадратный корень">√</button>
+        <button type="button" class="f" data-k="²" aria-label="В квадрате">x²</button>
+        <button type="button" class="f" data-k="^" aria-label="В степени">xʸ</button>
+        <button type="button" class="f" data-k="root(" aria-label="Корень степени n">ⁿ√</button>
+        <button type="button" class="f" data-k="⁻¹" aria-label="Единица делить на">x⁻¹</button>
+
+        <button type="button" class="f" data-k="(" aria-label="Открывающая скобка">(</button>
+        <button type="button" class="f" data-k=")" aria-label="Закрывающая скобка">)</button>
+        <button type="button" class="f" data-k="π" aria-label="Пи">π</button>
+        <button type="button" class="f" data-k="e" aria-label="Число e">e</button>
+        <button type="button" class="f" data-k="C(" aria-label="Число сочетаний из n по k">nCr</button>
+
+        <button type="button" class="n" data-k="7">7</button>
+        <button type="button" class="n" data-k="8">8</button>
+        <button type="button" class="n" data-k="9">9</button>
+        <button type="button" class="d" data-k="del" aria-label="Стереть символ">⌫</button>
+        <button type="button" class="d" data-k="ac" aria-label="Очистить всё">AC</button>
+
+        <button type="button" class="n" data-k="4">4</button>
+        <button type="button" class="n" data-k="5">5</button>
+        <button type="button" class="n" data-k="6">6</button>
+        <button type="button" class="o" data-k="×" aria-label="Умножить">×</button>
+        <button type="button" class="o" data-k="÷" aria-label="Разделить">÷</button>
+
+        <button type="button" class="n" data-k="1">1</button>
+        <button type="button" class="n" data-k="2">2</button>
+        <button type="button" class="n" data-k="3">3</button>
+        <button type="button" class="o" data-k="+" aria-label="Плюс">+</button>
+        <button type="button" class="o" data-k="−" aria-label="Минус">−</button>
+
+        <button type="button" class="n" data-k="0">0</button>
+        <button type="button" class="n" data-k="." aria-label="Десятичная точка">.</button>
+        <button type="button" class="f" data-k="Ans" aria-label="Предыдущий результат">Ans</button>
+        <button type="button" class="f" data-k="!" aria-label="Факториал">x!</button>
+        <button type="button" class="eq" data-k="=" aria-label="Равно, вычислить">=</button>
+      </div>
+
+      <div class="cx-tools">
+        <label for="cx-fix">Округление:</label>
+        <select id="cx-fix"><option value="-1">Без округления</option><option value="1">1 знак</option><option value="2" selected>2 знака после запятой</option><option value="3">3 знака</option><option value="4">4 знака</option></select>
+        <button type="button" class="linkish" id="cx-say">🔊 Прочитать вслух</button>
+        <button type="button" class="linkish" id="cx-kb" aria-pressed="false">⌨ Клавиатура телефона</button>
+        <button type="button" class="linkish" id="cx-share">🔗 Поделиться примером</button>
+        <button type="button" class="linkish" id="cx-tobank">📤 В общую базу</button>
+      </div>
+      <div class="cx-mem" role="group" aria-label="Память">
+        <span>Память:</span>
+        <button type="button" data-sto="a" aria-label="Сохранить результат в A">→A</button><button type="button" data-k="A" aria-label="Вставить A">A</button>
+        <button type="button" data-sto="b" aria-label="Сохранить результат в B">→B</button><button type="button" data-k="B" aria-label="Вставить B">B</button>
+        <small id="cx-memv" dir="ltr"></small>
+      </div>
+    </div>
+
+
+    <div class="panel cx-hist-p">
+      <div class="cx-hhead"><h3>История</h3><button type="button" class="linkish" id="cx-hclear">Очистить</button></div>
+      <ol class="cx-hist" id="cx-hist"></ol>
+      <p class="note" id="cx-hempty">Здесь появятся ваши вычисления. Нажмите на вычисление, чтобы вернуть его.</p>
+    </div>
+  </section>
+
+  <!-- ===== משוואות ===== -->
+  <section class="cx-pane" id="cx-p-solve" role="tabpanel" aria-labelledby="cx-t-solve" hidden>
+    <div class="panel">
+      <h3>Квадратное уравнение <span dir="ltr">ax² + bx + c = 0</span></h3>
+      <div class="cx-abc">
+        <div class="field"><label for="sq-a">a</label><input id="sq-a" type="text" inputmode="decimal" dir="ltr" value="1"></div>
+        <div class="field"><label for="sq-b">b</label><input id="sq-b" type="text" inputmode="decimal" dir="ltr" value="-5"></div>
+        <div class="field"><label for="sq-c">c</label><input id="sq-c" type="text" inputmode="decimal" dir="ltr" value="6"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="sq-go">Решить по шагам</button>
+      <ol class="cx-steps" id="sq-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Система двух уравнений</h3>
+      <div class="cx-sys">
+        <div dir="ltr" class="cx-sysrow"><input id="s-a1" aria-label="Коэффициент при x в первом уравнении" value="2" inputmode="decimal">x + <input id="s-b1" aria-label="Коэффициент при y в первом уравнении" value="3" inputmode="decimal">y = <input id="s-c1" aria-label="Правая часть первого уравнения" value="12" inputmode="decimal"></div>
+        <div dir="ltr" class="cx-sysrow"><input id="s-a2" aria-label="Коэффициент при x во втором уравнении" value="1" inputmode="decimal">x + <input id="s-b2" aria-label="Коэффициент при y во втором уравнении" value="-1" inputmode="decimal">y = <input id="s-c2" aria-label="Правая часть второго уравнения" value="1" inputmode="decimal"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="sys-go">Решить по шагам</button>
+      <ol class="cx-steps" id="sys-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Любое другое уравнение</h3>
+      <p class="note">Введите уравнение с x, например <span dir="ltr">2^x = 10</span> или <span dir="ltr">sin(x) = 0.5</span>, и калькулятор найдёт решения в выбранном диапазоне. Удобно проверять решение, которое вы нашли по ходу работы.</p>
+      <div class="field"><label for="g-eq">Уравнение</label><input id="g-eq" type="text" dir="ltr" value="2^x = 10" autocomplete="off" spellcheck="false"></div>
+      <div class="row2">
+        <div class="field"><label for="g-from">От x =</label><input id="g-from" type="text" inputmode="decimal" dir="ltr" value="-10"></div>
+        <div class="field"><label for="g-to">До x =</label><input id="g-to" type="text" inputmode="decimal" dir="ltr" value="10"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="g-go">Найти решения</button>
+      <div id="g-out" class="cx-gout" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== גרף ===== -->
+  <section class="cx-pane" id="cx-p-graph" role="tabpanel" aria-labelledby="cx-t-graph" hidden>
+    <div class="panel">
+      <p class="cx-warn">📈 График только для учёбы. На экзамене графического калькулятора нет, поэтому сначала начертите от руки, а потом проверьте здесь.</p>
+      <div class="field"><label for="gr-f">y =</label><input id="gr-f" type="text" dir="ltr" value="x^2 - 4x + 3" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="gr-g">И ещё одна функция для сравнения <span class="opt">(необязательно)</span></label><input id="gr-g" type="text" dir="ltr" value="" placeholder="например 2x - 3" autocomplete="off" spellcheck="false"></div>
+      <div class="btns"><button type="button" class="btn btn-gold btn-sm" id="gr-go">Построить</button><button type="button" class="btn btn-line btn-sm" id="gr-in" aria-label="Приблизить">＋</button><button type="button" class="btn btn-line btn-sm" id="gr-out" aria-label="Отдалить">－</button><button type="button" class="btn btn-line btn-sm" id="gr-home">Центр</button></div>
+      <div class="cx-cv"><canvas id="gr-cv" width="800" height="600" role="img" aria-label="График функции"></canvas><div class="cx-tip" id="gr-tip" hidden></div></div>
+      <p class="note">Коснитесь графика, чтобы увидеть точку. Перетащите, чтобы передвинуть.</p>
+      <div id="gr-pts" class="cx-gout" aria-live="polite"></div>
+      <details class="cx-tbl"><summary>Таблица значений</summary><div id="gr-tbl"></div></details>
+    </div>
+  </section>
+
+  <!-- ===== סטטיסטיקה ===== -->
+  <section class="cx-pane" id="cx-p-stat" role="tabpanel" aria-labelledby="cx-t-stat" hidden>
+    <div class="panel">
+      <h3>Среднее, медиана и стандартное отклонение</h3>
+      <div class="field"><label for="st-x">Данные <span class="opt">(числа через запятую или пробел)</span></label><input id="st-x" type="text" dir="ltr" inputmode="decimal" value="4, 7, 7, 8, 10, 12" autocomplete="off"></div>
+      <div class="field"><label for="st-f">Сколько раз встречается каждое <span class="opt">(необязательно, для таблицы частот)</span></label><input id="st-f" type="text" dir="ltr" inputmode="decimal" placeholder="например 2, 5, 3" autocomplete="off"></div>
+      <button type="button" class="btn btn-gold" id="st-go">Вычислить по шагам</button>
+      <ol class="cx-steps" id="st-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Нормальное распределение</h3>
+      <div class="row2">
+        <div class="field"><label for="nm-mu">Среднее μ</label><input id="nm-mu" type="text" dir="ltr" inputmode="decimal" value="70"></div>
+        <div class="field"><label for="nm-s">Стандартное отклонение σ</label><input id="nm-s" type="text" dir="ltr" inputmode="decimal" value="10"></div>
+      </div>
+      <div class="field"><label for="nm-t">Что ищем?</label><select id="nm-t"><option value="lt">Вероятность меньше a</option><option value="gt">Вероятность больше a</option><option value="bt">Вероятность между a и b</option><option value="inv">Какое значение соответствует заданному проценту</option></select></div>
+      <div class="row2">
+        <div class="field"><label for="nm-a" id="nm-al">a</label><input id="nm-a" type="text" dir="ltr" inputmode="decimal" value="85"></div>
+        <div class="field" id="nm-bw" hidden><label for="nm-b">b</label><input id="nm-b" type="text" dir="ltr" inputmode="decimal" value="90"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="nm-go">Вычислить по шагам</button>
+      <ol class="cx-steps" id="nm-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Биномиальное распределение</h3>
+      <div class="cx-abc">
+        <div class="field"><label for="bn-n">n испытаний</label><input id="bn-n" type="text" dir="ltr" inputmode="numeric" value="10"></div>
+        <div class="field"><label for="bn-p">p успех</label><input id="bn-p" type="text" dir="ltr" inputmode="decimal" value="0.3"></div>
+        <div class="field"><label for="bn-k">k успехов</label><input id="bn-k" type="text" dir="ltr" inputmode="numeric" value="3"></div>
+      </div>
+      <div class="field"><label for="bn-t">Что ищем?</label><select id="bn-t"><option value="eq">Ровно k успехов</option><option value="le">Не более k</option><option value="ge">Не менее k</option></select></div>
+      <button type="button" class="btn btn-gold" id="bn-go">Вычислить по шагам</button>
+      <ol class="cx-steps" id="bn-out" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- ===== משולשים ===== -->
+  <section class="cx-pane" id="cx-p-tri" role="tabpanel" aria-labelledby="cx-t-tri" hidden>
+    <div class="panel">
+      <p>Введите 3 известных значения, из них хотя бы одно – сторона. Калькулятор выбирает между теоремой синусов, теоремой косинусов и теоремой Пифагора и показывает каждый шаг. Угол α лежит против стороны a, β – против b, а γ – против c.</p>
+      <div class="cx-tri-in">
+        <div class="field"><label for="tr-a">Сторона a</label><input id="tr-a" type="text" dir="ltr" inputmode="decimal" value="7"></div>
+        <div class="field"><label for="tr-b">Сторона b</label><input id="tr-b" type="text" dir="ltr" inputmode="decimal" value="5"></div>
+        <div class="field"><label for="tr-c">Сторона c</label><input id="tr-c" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-A">Угол α°</label><input id="tr-A" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-B">Угол β°</label><input id="tr-B" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-C">Угол γ°</label><input id="tr-C" type="text" dir="ltr" inputmode="decimal" value="60"></div>
+      </div>
+      <div class="btns"><button type="button" class="btn btn-gold" id="tr-go">Решить треугольник</button><button type="button" class="btn btn-line btn-sm" id="tr-clr">Очистить</button></div>
+      <div id="tr-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== מרוכבים ווקטורים (5 יח"ל) ===== -->
+  <section class="cx-pane" id="cx-p-cv" role="tabpanel" aria-labelledby="cx-t-cv" hidden>
+    <div class="panel">
+      <h3>Комплексные числа</h3>
+      <div class="row2">
+        <div class="field"><label for="z-1">z₁</label><input id="z-1" type="text" dir="ltr" value="3+4i" autocomplete="off"></div>
+        <div class="field"><label for="z-2">z₂</label><input id="z-2" type="text" dir="ltr" value="1-2i" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="z-n">Степень n <span class="opt">(для z₁ⁿ по формуле Муавра)</span></label><input id="z-n" type="text" dir="ltr" inputmode="numeric" value="3"></div>
+      <button type="button" class="btn btn-gold" id="z-go">Вычислить по шагам</button>
+      <ol class="cx-steps" id="z-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Векторы</h3>
+      <div class="row2">
+        <div class="field"><label for="v-1">u</label><input id="v-1" type="text" dir="ltr" value="(1, 2, 2)" autocomplete="off"></div>
+        <div class="field"><label for="v-2">v</label><input id="v-2" type="text" dir="ltr" value="(2, -1, 2)" autocomplete="off"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="v-go">Вычислить по шагам</button>
+      <ol class="cx-steps" id="v-out" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- ===== מאגר של כולם ===== -->
+  <section class="cx-pane" id="cx-p-bank" role="tabpanel" aria-labelledby="cx-t-bank" hidden>
+    <div class="panel">
+      <p>Задачи, которыми поделились ученики, для тренировки и проверки. Добавить может каждый: вычислите пример и нажмите <b>«📤 В общую базу»</b>. Публикуется только сам пример, без имени, а ответ вычисляется заново у вас, поэтому он всегда верный. Что-то не так? Нажмите 🚩, и после нескольких жалоб пример исчезнет.</p>
+      <div class="row2">
+        <div class="field"><label for="bk-topic-f">Тема</label><select id="bk-topic-f"></select></div>
+        <div class="field"><label for="bk-sort">Порядок</label><select id="bk-sort"><option value="new">Новые</option><option value="top">Популярные</option></select></div>
+      </div>
+      <label class="cx-chk"><input type="checkbox" id="bk-mine"> Только для моего уровня</label>
+      <p class="note" id="bk-count"></p>
+      <div class="cx-bklist" id="bk-list"></div>
+    </div>
+    <div class="panel" id="bk-admin" hidden></div>
+  </section>
+
+  <!-- ===== במחשבון שלכם ===== -->
+  <section class="cx-pane" id="cx-p-guide" role="tabpanel" aria-labelledby="cx-t-guide" hidden>
+    <div class="panel">
+      <p>Так выполняют на научном калькуляторе действия, которые часто встречаются на багруте. Большинство учеников пользуются Casio (fx-82 / fx-991), есть и Texas Instruments. Клавиши у разных моделей могут немного отличаться, поэтому попробуйте один раз дома до экзамена.</p>
+      <div class="cx-model" role="group" aria-label="Тип калькулятора">
+        <button type="button" data-m="es" class="on">Casio ES / fx-82MS</button><button type="button" data-m="ex">Casio ClassWiz</button><button type="button" data-m="ti">Texas TI-30</button>
+      </div>
+      <div class="cx-guide" id="cx-guide"></div>
+    </div>
+  </section>
+
+  <!-- ===== טעויות נפוצות ===== -->
+  <section class="cx-pane" id="cx-p-err" role="tabpanel" aria-labelledby="cx-t-err" hidden>
+    <div class="panel">
+      <p>Из-за этих ошибок теряют баллы даже ученики, знающие материал. У каждой есть кнопка «Попробовать»: она вставляет пример в калькулятор, чтобы вы увидели разницу своими глазами.</p>
+      <div class="cx-errs" id="cx-errs"></div>
+    </div>
+  </section>
+
+  <p class="local-note">🔒 Без регистрации. История хранится только на этом телефоне.</p>
+  <div class="mx-support"><p>💛 Калькулятор и учебные инструменты бесплатны, и на их создание уходит много часов работы. Если они вам помогают, вы можете поддержать проект, даже небольшой суммой.</p><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-support="1" onclick="window.toolUsed&&window.toolUsed('machshevon',{action:'support_click'})">Поддержать проект</a></div>
+  <div class="btns c cx-more"><a class="btn btn-line btn-sm" href="/limudim/matematika/">➗ Тренировка по математике шаг за шагом (на иврите)</a><a class="btn btn-line btn-sm" href="/limudim/machshevon-ragil/ru/">🧮 Обычный простой калькулятор</a></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Калькулятор для багрута: крупный, доступный и объясняет каждую клавишу. Бесплатно" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в вотсап</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/ru/">Все инструменты для учёбы</a> · Бесплатно · Без регистрации</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Научный калькулятор, который учит, а не только считает</h2>
+  <p>Калькулятор подходит тем, кто готовится к багруту по математике, и всем, кому нужен крупный и понятный научный калькулятор на телефоне. Каждая нажатая клавиша получает объяснение словами: что она делает и где находится на обычном научном калькуляторе. Вычисление разбирается по шагам, а ответ можно услышать голосом.</p>
+  <h3>Что в нём есть</h3>
+  <p>Калькулятор с крупным индикатором режима градусов или радианов, округлением до нужного числа знаков, памятью и историей. Во вкладке уравнений введите уравнение или два уравнения с x и y и получите решение по шагам. Есть также вкладки для статистики, треугольников, комплексных чисел и векторов и учебный график. Вкладка «Частые ошибки» объясняет, что легче всего упустить на калькуляторе, а режим экзамена оставляет только научный калькулятор и таймер, как в день экзамена.</p>
+  <p>Важно помнить: на экзамене багрут вы пользуетесь своим научным калькулятором, а телефон запрещён. Поэтому этот калькулятор предназначен для учёбы и тренировки дома. Во вкладке «На вашем калькуляторе» для каждого действия показаны клавиши обычного калькулятора, чтобы в день экзамена руки уже знали, что делать.</p>
+  <p>Нужны только сложение, вычитание, умножение, деление и проценты? <a class="gold" href="/limudim/machshevon-ragil/ru/">Обычный калькулятор</a> проще и чище.</p>
+  <h3>Родителям и учителям</h3>
+  <p>Родитель, который не помнит, как считать синус или среднее, может пройти с ребёнком объяснение каждой клавиши. Учителя могут вывести калькулятор на экран в классе, поделиться примером по ссылке и разобрать с учениками частые ошибки перед контрольной. А во вкладке «Общая база» можно посмотреть примеры, которыми поделились другие ученики, и попробовать решить их самим.</p>
+  <p>Хотите решать сами с проверкой каждого шага? Есть тетрадь, которая проверяет каждую строку. Застряли на целой текстовой задаче? Решатель даёт полный ход решения. Всё бесплатно и без регистрации.</p>
+<h3>Научный калькулятор с дробями</h3>
+  <p>Когда результат – простая дробь, калькулятор показывает его и дробью: 0.375 появится также как 3/8, а 1÷3 – как 1/3, а не только как 0.3333. Так принято на багруте, где часто требуют точный ответ. Дробь можно ввести и напрямую через знак деления, например (3/4 + 2/5) × 10, и калькулятор соблюдает правильный порядок действий.</p>
+  <h3>Научный калькулятор онлайн как Casio</h3>
+  <p>Клавиши и их порядок устроены как на научном калькуляторе Casio (fx-82 и fx-991), с которым большинство учеников в Израиле сдают багрут. Во вкладке «На вашем калькуляторе» есть инструкция, как выполнить каждое действие на Casio ES, Casio ClassWiz и Texas TI-30, так что то, что вы отработали здесь, сразу переносится на настоящий калькулятор на экзамене.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Можно ли пользоваться этим калькулятором на багруте?</summary><p>Нет. На экзамене разрешён только неграфический научный калькулятор, а телефон запрещён. Этот калькулятор предназначен для учёбы дома и показывает, как выполнить каждое действие на вашем калькуляторе.</p></details>
+  <details><summary>Калькулятор решает уравнения?</summary><p>Да. Напишите уравнение, например x² − 5x + 6 = 0, или два уравнения с x и y – и получите решение по шагам.</p></details>
+  <details><summary>Чем градусы отличаются от радианов?</summary><p>Это два способа измерять угол. На багруте почти всегда работают в градусах. Здесь режим крупно показан на экране, чтобы вы не ошиблись.</p></details>
+  <details><summary>Калькулятор бесплатный?</summary><p>Да. Бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Это как научный калькулятор Casio?</summary><p>Клавиши и действия похожи на научные калькуляторы, с которыми готовятся к багруту, например Casio fx-82 и fx-991. Рядом с каждым действием есть объяснение, как выполнить его на вашем калькуляторе.</p></details>
+  <details><summary>Можно ли пользоваться им как обычным калькулятором?</summary><p>Да. Сложение, вычитание, умножение, деление и проценты работают как на обычном калькуляторе, с крупными понятными клавишами, в том числе на телефоне.</p></details>
+  <details><summary>Есть ли в калькуляторе дроби?</summary><p>Да. Когда результат – простая дробь, калькулятор показывает его и дробью (например, 3/8), а дроби можно вводить через знак деления.</p></details>
+</section>
+<!--/seo-txt-->

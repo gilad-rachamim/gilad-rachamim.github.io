@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "brachon_ru",
+ "title": "Брахоны на заказ с посвящением – печать дома | Кли кодеш",
+ "description": "Брахоны на заказ с посвящением: выберите нусах и стиль, впишите имена и распечатайте памятный бенчер к бар-мицве, свадьбе или брит-миле.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/brachon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как напечатать брахон к бар-мицве?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «Брахон для торжества», нусах и стиль, напишите посвящение и нажмите «Распечатать или сохранить в PDF». В типографию отправляют PDF-файл.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли брахон в нусахе эдот а-мизрах?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Есть ашкеназ, сфарад (хасидский) и эдот а-мизрах.\"}}, {\"@type\": \"Question\", \"name\": \"Почему цвета не печатаются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В окне печати отметьте «Фоновая графика», тогда напечатаются и цвета обложки.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ничего. Брахон бесплатный, платите только за саму печать.\"}}, {\"@type\": \"Question\", \"name\": \"В каком размере печатать брахон?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Чаще всего A5, половина листа. A6 помещается в карман, а A4 с крупным шрифтом удобен тем, кому трудно читать мелкие буквы.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/brachon-data-ru.js\" defer></script><script src=\"/assets/brachon-ru.js\" defer></script>",
+ "og_title": "Брахоны на заказ с посвящением к празднику",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Брахоны на заказ",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Брахоны на заказ: брошюры для печати с посвящением</h1>
+  <p class="sub">Выберите брахон (бенчер, буклет с благословениями), нусах и стиль, напишите посвящение и распечатайте. Красивая память для гостей на бар-мицве, свадьбе, брит-миле и любом торжестве.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="br-form" onsubmit="return false">
+    <div class="br-row">
+      <div class="field"><label for="br-kind">Какой брахон?</label><select id="br-kind" name="kind">
+        <option value="mazon">Биркат а-мазон</option><option value="kol">Брахон для торжества (биркат а-мазон и другое)</option><option value="shema">Шма перед сном</option><option value="meein">Благословение «меэйн шалош»</option><option value="haderech">Дорожная молитва</option></select></div>
+      <div class="field"><label for="br-nus">Нусах</label><select id="br-nus" name="nus"><option value="ash">Ашкеназ</option><option value="sef">Сфарад (хасидский)</option><option value="em">Эдот а-мизрах</option></select></div>
+    </div>
+    <p class="disclaimer" id="br-miss" hidden></p>
+    <label class="check" id="br-brit-wrap" hidden><input type="checkbox" name="brit"> <span>Добавить «а-Рахаман» для трапезы брит-милы</span></label>
+    <fieldset class="br-styles"><legend>Стиль</legend>
+      <label><input type="radio" name="st" value="blue" checked><span class="sw sw-blue"></span>Синий с золотом</label>
+      <label><input type="radio" name="st" value="klaf"><span class="sw sw-klaf"></span>Пергамент</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Чёрный с золотом</label>
+    </fieldset>
+    <div class="br-row">
+      <div class="field"><label for="br-size">Размер</label><select id="br-size" name="size"><option value="a5" selected>A5 – половина листа</option><option value="a6">A6 – четверть листа, карманный</option><option value="a4">A4 – целый лист</option></select></div>
+      <div class="field"><label class="check" style="margin-top:1.9rem"><input type="checkbox" name="big"> <span>Крупный шрифт</span></label></div>
+    </div>
+    <h3 class="br-h">Посвящение <span class="opt">(необязательно, попадает на первую страницу)</span></h3>
+    <div class="br-row">
+      <div class="field"><label for="br-event">Какое торжество?</label><select id="br-event" name="event">
+        <option value="none">Без строки о торжестве</option><option value="barmitzva">Бар-мицва</option><option value="batmitzva">Бат-мицва</option><option value="chatuna">Свадьба</option><option value="sheva">Шева брахот</option><option value="brit">Брит-мила</option><option value="bat">Рождение дочери</option><option value="bayit">Новоселье</option><option value="siyum">Сиюм (завершение трактата)</option><option value="other">Другое (напишу сам)</option></select></div>
+      <div class="field" id="br-eventtxt-wrap" hidden><label for="br-eventtxt">Строка о торжестве</label><input id="br-eventtxt" name="eventtxt" type="text" maxlength="60" placeholder="По случаю ..."></div>
+    </div>
+    <div class="field"><label for="br-names">Шмот</label><input id="br-names" name="names" type="text" maxlength="70" placeholder="Йосеф и Рахель Коэн · или: Нетанэль бен Яаков и Сара"></div>
+    <div class="field"><label for="br-date">Дата</label><input id="br-date" name="date" type="text" maxlength="50" placeholder="ט&quot;ו בשבט תשפ&quot;ז"></div>
+    <div class="field"><label for="br-ded">Фраза посвящения <span class="opt">(необязательно)</span></label><textarea id="br-ded" name="ded" rows="2" maxlength="200" placeholder="Чтобы нам радоваться вместе ещё на многих торжествах"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="br-printbtn">🖨️ Распечатать или сохранить в PDF</button></div>
+    <p class="privacy"><span id="br-pages-note"></span>. В окне печати: «Сохранить как PDF», чтобы получить файл, или выберите принтер. Отметьте «Фоновая графика», чтобы цвета обложки напечатались. Для типографии: сохраните в PDF и отправьте.</p>
+  </form>
+</div>
+
+<div class="tool" id="br-prev-wrap">
+  <p class="br-prev-h">Так это будет выглядеть</p>
+  <div class="br-book st-blue sz-a5" id="br-book">
+    <div class="br-cover" id="br-cover"></div>
+    <div class="br-text" id="br-text"></div>
+  </div>
+  <p class="disclaimer">Слова и огласовки взяты из Сефарии слово в слово: ашкеназ из сидура «Даат» (меэйн шалош, борэ нефашот и тфилат а-дерех) и из сидура «Мецуда» (биркат а-мазон и Шма перед сном, лицензия CC-BY), сфарад из сидура «Торат эмет» (кроме конца биркат а-мазона, от «а-Рахаман у янхилейну» до конца, который там в Сефарии отсутствует и потому взят из сидура «Мецуда», нусах сфарад), а эдот а-мизрах из издания Шлезингера. Единственное изменение: Имя Всевышнего записано как ה', потому что это печатный лист. Программная проверка подтверждает, что ни одно слово не изменено. При любых сомнениях следуйте сидуру вашего дома и обычаю вашей общины.</p>
+  <p class="disclaimer">Раздел: <a class="gold" href="/kodesh/ru/">Кодеш-инструменты</a>. Ещё к торжеству: <a class="gold" href="/kodesh/album/en/">Фотоальбом для печати (на английском)</a> · <a class="gold" href="/kodesh/dapei-tefila/en/">Молитвенные листы для мероприятия (на английском)</a> · <a class="gold" href="/kodesh/simcha/en/">Приглашения на любое торжество (на английском)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Памятный брахон к празднику, готовый к печати</h2>
+  <p>Брахон с посвящением – это память, которую гости уносят домой и пользуются ею годами. Здесь вы выбираете брахон, нусах и стиль, пишете посвящение и печатаете дома или отправляете в типографию.</p>
+  <h3>Какой брахон выбрать</h3>
+  <p>Биркат а-мазон (благословение после еды), брахон для торжества (биркат а-мазон и другое), Шма перед сном, благословение «меэйн шалош» и молитва в дорогу. Для трапезы брит-милы можно добавить особые «а-Рахаман».</p>
+  <h3>Точный текст, слово в слово</h3>
+  <p>Ашкеназ, сфарад (хасидский) и эдот а-мизрах, с полными огласовками. Текст взят из Сефарии, из известных сидуров, и программная проверка подтверждает, что ни одно слово не изменено. Единственное изменение: Имя Всевышнего записано как ה', потому что это печатный лист.</p>
+  <h3>Посвящение к любому торжеству</h3>
+  <p>Бар-мицва, бат-мицва, свадьба, шева брахот, брит-мила, рождение дочери, новоселье или сиюм. Три стиля (синий с золотом, пергамент, чёрный с золотом), в размере A5, карманном A6 или A4. Ещё к торжеству: <a class="gold" href="/kodesh/album/en/">Фотоальбом для печати (на английском)</a> и<a class="gold" href="/kodesh/dapei-tefila/en/">Молитвенные листы для мероприятия (на английском)</a>.</p>
+  <h3>Только читать, без печати?</h3>
+  <p>Полный текст для чтения с телефона, крупным шрифтом и в вашем нусахе: <a class="gold" href="/kodesh/birkat-hamazon/ru/">Биркат а-мазон</a> и<a class="gold" href="/kodesh/tefilat-haderech/ru/">Дорожная молитва</a>.</p>
+  <h3>Брахон к бар-мицве, свадьбе и брит-миле</h3>
+  <p>На торжествах брахоны раздают в конце трапезы, и многие хранят их дома годами. На брахоне с этой страницы есть имена виновников торжества, дата и фраза посвящения на оформленной обложке. Самый распространённый размер – A5, половина листа. A6 помещается в карман, есть также A4 и крупный шрифт, удобный для пожилых.</p>
+  <h3>Как подготовить файл для типографии</h3>
+  <p>Нажмите «Распечатать или сохранить в PDF» и в окне печати выберите «Сохранить как PDF». Файл отправьте в типографию. Чтобы цвета обложки получились, отметьте в окне печати «Фоновая графика».</p>
+  <h3>Нусах для каждой семьи</h3>
+  <p>Выберите нусах ашкеназ, сфарад (хасидский) или эдот а-мизрах, и брахон будет в нусахе вашей семьи. В брахоне для торжества в одном буклете есть биркат а-мазон, благословение «меэйн шалош» и молитва в дорогу, а в нусахе ашкеназ также «борэ нефашот». Тот, кто устраивает трапезу брит-милы, добавляет особые «а-Рахаман» для брита.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Кодеш-инструменты делаются как доброе дело – для раввинов, габаев, синагог и всей семьи: без оплаты, без рекламы и без регистрации. Кто хочет помочь, пусть отправит страницу тому, кому она пригодится.</p>
+  <p>Узнать, когда заканчивается время чтения Шма: <a class="gold" href="/kodesh/zmanim/ru/">Зманим и заход солнца сегодня по вашему местоположению</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как напечатать брахон к бар-мицве?</summary><p>Выберите «Брахон для торжества», нусах и стиль, напишите посвящение и нажмите «Распечатать или сохранить в PDF». В типографию отправляют PDF-файл.</p></details>
+  <details><summary>Есть ли брахон в нусахе эдот а-мизрах?</summary><p>Да. Есть ашкеназ, сфарад (хасидский) и эдот а-мизрах.</p></details>
+  <details><summary>Почему цвета не печатаются?</summary><p>В окне печати отметьте «Фоновая графика», тогда напечатаются и цвета обложки.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Ничего. Брахон бесплатный, платите только за саму печать.</p></details>
+  <details><summary>В каком размере печатать брахон?</summary><p>Чаще всего A5, половина листа. A6 помещается в карман, а A4 с крупным шрифтом удобен тем, кому трудно читать мелкие буквы.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Можно ли сделать брахоны с личным дизайном?</summary><p>Да. Выберите нусах, цветовой стиль и размер, напишите посвящение с названием торжества и распечатайте дома или отправьте файл в типографию.</p></details>
+  <details><summary>Есть ли оформленный биркат а-мазон для печати на одном листе?</summary><p>Да. Выберите «Биркат а-мазон» и размер A4, и текст получится оформленным и готовым к печати.</p></details>
+</section>
+<!--/seo-txt-->
