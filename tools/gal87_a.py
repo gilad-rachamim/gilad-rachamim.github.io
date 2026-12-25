@@ -9,6 +9,8 @@ g = t.g
 from gal73h_a import p, ul, table, links, btn, FREE, PAGES
 from gal87_r import SCAN, HUN, HON, GV, MAL, JAH, SHA, cheese, malabi, jachnun, marble
 
+from gal87_text import EXTRA as E87
+g.EXTRA.update(E87)
 g.NEW = g.NEW + (SCAN, HUN, HON, GV, MAL, JAH, SHA)
 
 
