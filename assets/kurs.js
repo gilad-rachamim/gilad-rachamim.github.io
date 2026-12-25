@@ -47,54 +47,76 @@
   }, true);
 })();
 
-/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה לדף.
-   מוצג רק בדפים שיש בהם פס הקורס (kurs-band) – כך כל ההחרגות (מצוקה, תפילה, אבל, שפות, אפליקציה) חלות גם כאן.
-   פעם ב-30 יום. אירועים: kurs_pop (show / yes / no / store). */
+/* חלון תחתון: קורס Claude, ובביקור אחר הספר "איך לחיות כמו מיליארדרים" (25.12.2026, גילעד).
+   רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה. לכל היותר חלון אחד בביקור,
+   כל אחד פעם ב-30 יום, יום לפחות ביניהם, וסגירה משתיקה את שניהם לשבוע.
+   רק בדפים שיש בהם פס הקורס (kurs-band) ובדף הבית, כך שהחרגות המצוקה, התפילה, האבל, השפות והאפליקציה חלות גם כאן.
+   אירועים: kurs_pop (show / yes / no / gift / wa), sefer_pop (show / yes / no). */
 (function () {
-  var K = "hk-kurs-pop", EVERY = 30 * 864e5, orig = window.toolUsed, touched = false, queued = false;
-  if (!orig) return;
+  var DAY = 864e5, EVERY = 30 * DAY, orig = window.toolUsed, touched = false, queued = false;
+  var path = location.pathname, home = document.body.getAttribute("data-tool") === "kelim_home";
+  var K = { kurs: "hk-kurs-pop", sefer: "hk-sefer-pop" };
   document.addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
   document.addEventListener("keydown", function () { touched = true; }, { once: true, capture: true });
-  function ev(a) { if (window.gtag) gtag("event", "kurs_pop", { action: a, tool: document.body.getAttribute("data-tool") || location.pathname }); }
-  function recent() { try { return Date.now() - (+localStorage.getItem(K) || 0) < EVERY; } catch (e) { return true; } }
-  function show() {
-    var band = document.querySelector(".kurs-band");
-    if (!band || !band.offsetParent || recent()) return;
-    try { localStorage.setItem(K, String(Date.now())); } catch (e) { return; }
-    var box = document.createElement("aside");
-    box.className = "kurs-pop no-print";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-labelledby", "kurs-pop-h");
-    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
-      '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+  function ev(n, a) { if (window.gtag) gtag("event", n + "_pop", { action: a, tool: document.body.getAttribute("data-tool") || path }); }
+  function at(k) { return +localStorage.getItem(k) || 0; }
+  function pick() {
+    try {
+      var now = Date.now();
+      if (sessionStorage.getItem("hk-pop") || now - at("hk-pop-off") < 7 * DAY || now - Math.max(at(K.kurs), at(K.sefer)) < DAY) return "";
+      /* הספר על כסף לא מוצע למי שנמצא בדף על חוב, הלוואה או אבטלה */
+      var ok = { kurs: now - at(K.kurs) >= EVERY, sefer: now - at(K.sefer) >= EVERY && !/halva|chov|avtala|minus|pitur|hotzaa-lapoal/.test(path) };
+      if (ok.kurs && ok.sefer) return at(K.kurs) <= at(K.sefer) ? "kurs" : "sefer";
+      return ok.kurs ? "kurs" : ok.sefer ? "sefer" : "";
+    } catch (e) { return ""; }
+  }
+  var HTML = {
+    kurs: '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
       '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
       '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +
       '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
       '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
-      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
+      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>',
+    sefer: '<img src="/assets/sfarim-kesef-2.webp" alt="" width="90" height="128" style="display:block;margin:0 auto .5rem;border-radius:6px">' +
+      '<b id="kurs-pop-h">איך לחיות כמו מיליארדרים</b>' +
+      '<p>ספר על כסף לזוגות צעירים, מאת גילעד רחמים. 15 פרקים קצרים, ב-18 ₪.</p>' +
+      '<a class="kurs-pop-yes" data-p="yes" href="/kelim/chanut/sefer-kesef-lezugot/?utm_source=pop">להציץ בספר</a>'
+  };
+  function show() {
+    var band = document.querySelector(".kurs-band");
+    if (!home && (!band || !band.offsetParent)) return;
+    if (document.documentElement.classList.contains("is-app") || matchMedia("(display-mode: standalone)").matches) return;
+    var n = pick(); if (!n) return;
+    try { localStorage.setItem(K[n], String(Date.now())); sessionStorage.setItem("hk-pop", "1"); } catch (e) { return; }
+    var box = document.createElement("aside");
+    box.className = "kurs-pop no-print no-app";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "kurs-pop-h");
+    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' + HTML[n];
     var nav = document.querySelector(".hk-bnav");
     if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
+    function close() { try { localStorage.setItem("hk-pop-off", String(Date.now())); } catch (e) {} box.remove(); }
     box.addEventListener("click", function (e) {
       var t = e.target.closest("[data-p]");
       if (!t) return;
-      ev(t.getAttribute("data-p"));
-      if (t.tagName === "BUTTON") box.remove();
+      ev(n, t.getAttribute("data-p"));
+      if (t.tagName === "BUTTON") close();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.remove(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.isConnected) close(); });
     document.body.appendChild(box);
-    ev("show");
+    ev(n, "show");
   }
   /* גם בגלילה: מי שהגיע ל-40% מהדף (לא בדפי השינה) */
   var t0 = Date.now();
   addEventListener("scroll", function () {
     var h = document.documentElement;
-    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(location.pathname)) return;
+    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(path)) return;
     if ((scrollY + innerHeight) / h.scrollHeight < .4) return;
     var a = document.activeElement;
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
     queued = true; show();
   }, { passive: true });
-  window.toolUsed = function () {
+  if (orig) window.toolUsed = function () {
     var r = orig.apply(this, arguments);
     if (touched && !queued) { queued = true; setTimeout(show, 6000); }
     return r;
