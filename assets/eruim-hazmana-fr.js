@@ -27,11 +27,11 @@
   D['<option value="0">בלי פסוק</option>'] = "<option value=\"0\">Sans verset</option>";
   D['<fieldset class="eh-step"><legend>תוספות</legend>'] = "<fieldset class=\"eh-step\"><legend>Options</legend>";
   D['<div class="field"><label for="eh-vs">פסוק בראש ההזמנה</label><select id="eh-vs" name="vs">'] = "<div class=\"field\"><label for=\"eh-vs\">Verset en tête de l’invitation</label><select id=\"eh-vs\" name=\"vs\">";
-  D['<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" placeholder="למשל: הכניסה מהחניון התחתון"></div>'] = "<div class=\"field\"><label for=\"eh-fr\">Votre propre ligne <span class=\"opt\">(facultatif)</span></label><input id=\"eh-fr\" name=\"fr\" type=\"text\" maxlength=\"120\" placeholder=\"Ex. : entrée par le parking du sous-sol\"></div>";
-  D['<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" placeholder="'] = "<div class=\"field\"><label for=\"eh-end\">Dernière ligne</label><input id=\"eh-end\" name=\"end\" type=\"text\" maxlength=\"80\" placeholder=\"";
+  D['<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" list="eh-extra" placeholder="למשל: הכניסה מהחניון התחתון"></div>'] = "<div class=\"field\"><label for=\"eh-fr\">Votre propre ligne <span class=\"opt\">(facultatif)</span></label><input id=\"eh-fr\" name=\"fr\" type=\"text\" maxlength=\"120\" list=\"eh-extra\" placeholder=\"Ex. : entrée par le parking du sous-sol\"></div>";
+  D['<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" list="eh-ends" placeholder="'] = "<div class=\"field\"><label for=\"eh-end\">Dernière ligne</label><input id=\"eh-end\" name=\"end\" type=\"text\" maxlength=\"80\" list=\"eh-ends\" placeholder=\"";
   D['<label class="check"><input type="checkbox" name="nobsd"> <span>בלי בס״ד בפינה</span></label>'] = "<label class=\"check\"><input type=\"checkbox\" name=\"nobsd\"> <span>Sans « <span lang=\"he\" dir=\"rtl\">בס״ד</span> » dans le coin</span></label>";
-  D['<div class="field"><label for="eh-tel">הטלפון שלכם, לאישורי הגעה בווטסאפ <span class="opt">(לא חובה)</span></label><input id="eh-tel" name="tel" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" maxlength="20">'] = "<div class=\"field\"><label for=\"eh-tel\">Votre téléphone <span class=\"opt\">(facultatif)</span></label><input id=\"eh-tel\" name=\"tel\" type=\"tel\" inputmode=\"tel\" dir=\"ltr\" style=\"text-align:left\" placeholder=\"050-0000000\" maxlength=\"20\">";
-  D['<p class="eh-hint">אם תמלאו, בקישור לאורחים יופיעו כפתורי "מגיעים" ו"לא נוכל", שנפתחים אצלכם בווטסאפ. המספר נשמר רק בקישור, לא אצלנו.</p></div>'] = "<p class=\"eh-hint\">Le numéro n’est pas utilisé dans la version française.</p></div>";
+  D['<div class="field"><label for="eh-tel">הטלפון שלכם, לאישורי הגעה בווטסאפ <span class="opt">(לא חובה)</span></label><input id="eh-tel" name="tel" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" maxlength="20">'] = "<div class=\"field\"><label for=\"eh-tel\">Votre téléphone, pour recevoir les réponses sur WhatsApp <span class=\"opt\">(facultatif)</span></label><input id=\"eh-tel\" name=\"tel\" type=\"tel\" inputmode=\"tel\" dir=\"ltr\" style=\"text-align:left\" placeholder=\"06 12 34 56 78\" maxlength=\"20\">";
+  D['<p class="eh-hint">אם תמלאו, בקישור לאורחים יופיעו כפתורי "מגיעים" ו"לא נוכל", שנפתחים אצלכם בווטסאפ. המספר נשמר רק בקישור, לא אצלנו.</p></div>'] = "<p class=\"eh-hint\">Si vous l’indiquez, la page des invités affichera les boutons « Nous venons » et « Nous ne pourrons pas », qui vous écrivent sur WhatsApp. Le numéro est conservé uniquement dans le lien, pas chez nous. Hors de France et d’Israël, commencez par + et l’indicatif.</p></div>";
   D['<fieldset class="eh-step"><legend>העיצוב</legend><div class="eh-styles" role="radiogroup" aria-label="סגנון העיצוב">'] = "<fieldset class=\"eh-step\"><legend>Le style</legend><div class=\"eh-styles\" role=\"radiogroup\" aria-label=\"Style de l’invitation\">";
   D['<div class="er-note" id="eh-demo" hidden><span>זו דוגמה עם שמות בדויים, כדי שיהיה ברור איך זה נראה. משנים לשמחה שלכם, או מנקים ומתחילים.</span><button class="btn btn-line btn-sm" type="button" id="eh-clear">לנקות ולהתחיל</button></div>'] = "<div class=\"er-note\" id=\"eh-demo\" hidden><span>Ceci est un exemple avec des noms inventés, pour vous montrer le résultat. Remplacez-les par les vôtres, ou videz tout et commencez.</span><button class=\"btn btn-line btn-sm\" type=\"button\" id=\"eh-clear\">Vider et commencer</button></div>";
   D['<div class="eh-preview"><canvas id="eh-canvas" width="1080" height="1350" role="img" aria-label="תצוגה של ההזמנה"></canvas></div>'] = "<div class=\"eh-preview\"><canvas id=\"eh-canvas\" width=\"1080\" height=\"1350\" role=\"img\" aria-label=\"Aperçu de l’invitation\"></canvas></div>";
@@ -45,21 +45,77 @@
   D['<a class="btn btn-line" id="a-view" href="#" target="_blank" rel="noopener">איך האורחים יראו?</a>'] = "<a class=\"btn btn-line\" id=\"a-view\" href=\"#\" target=\"_blank\" rel=\"noopener\">Ce que verront les invités</a>";
   D['<a class="btn btn-line" id="a-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>'] = "<a class=\"btn btn-line\" id=\"a-gcal\" href=\"#\" target=\"_blank\" rel=\"noopener\"><svg class=\"ic\"><use href=\"#cal\"/></svg> Google Agenda</a>";
   D['<a class="btn btn-line" id="a-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>'] = "<a class=\"btn btn-line\" id=\"a-ics\" href=\"#\" download=\"hazmana.ics\"><svg class=\"ic\"><use href=\"#cal\"/></svg> Agenda du téléphone</a>";
-  D['<p class="eh-hint">בקישור לאורחים: ההזמנה, ניווט ב-Waze והוספה ליומן.</p>'] = "<p class=\"eh-hint\">Les fichiers d’agenda contiennent le lieu de la fête.</p>";
-  D['<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>אישורי הגעה ולוח מעקב, בחינם</h3>'] = "<div class=\"eh-rsvp-panel\" id=\"eh-rsvp-panel\"><h3>Réponses des invités</h3>";
-  D['<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. פרטי האירוע, תמונת ההזמנה והתשובות נשמרים בשרת שלנו ונמחקים מעצמם 30 יום אחרי האירוע.</p>'] = "<p class=\"eh-hint\" id=\"r-off-txt\">Disponible dans la version en hébreu.</p>";
-  D['<button class="btn btn-gold btn-block" type="button" id="r-on">להפעיל אישורי הגעה</button>'] = "<button class=\"btn btn-gold btn-block\" type=\"button\" id=\"r-on\">Activer</button>";
-  D['<div id="r-live" hidden><p class="eh-short">הקישור לאורחים: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">העתקה</button></p>'] = "<div id=\"r-live\" hidden><p class=\"eh-short\">Lien : <bdi dir=\"ltr\" id=\"r-short\"></bdi> <button class=\"btn btn-line\" type=\"button\" id=\"r-copy\">Copier</button></p>";
-  D['<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">ללוח המעקב שלי</a>'] = "<a class=\"btn btn-gold btn-block\" id=\"r-dash\" href=\"#\" target=\"_blank\" rel=\"noopener\">Tableau de suivi</a>";
+  D['<p class="eh-hint">בקישור לאורחים: ההזמנה, ניווט ב-Waze והוספה ליומן.</p>'] = "<p class=\"eh-hint\">Le lien des invités contient l’invitation, l’itinéraire Waze et l’ajout à l’agenda.</p>";
+  D['<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>אישורי הגעה ולוח מעקב, בחינם</h3>'] = "<div class=\"eh-rsvp-panel\" id=\"eh-rsvp-panel\"><h3>Réponses des invités et tableau de suivi, gratuitement</h3>";
+  D['<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. פרטי האירוע, תמונת ההזמנה והתשובות נשמרים בשרת שלנו ונמחקים מעצמם 30 יום אחרי האירוע.</p>'] = "<p class=\"eh-hint\" id=\"r-off-txt\">Vos invités répondent depuis le lien (« Vous venez ? À combien ? »), et votre tableau indique qui a confirmé, combien de personnes viennent au total et qui ne viendra pas. Les informations de la fête, l’image de l’invitation et les réponses sont enregistrées sur notre serveur et effacées automatiquement 30 jours après la fête.</p>";
+  D['<button class="btn btn-gold btn-block" type="button" id="r-on">להפעיל אישורי הגעה</button>'] = "<button class=\"btn btn-gold btn-block\" type=\"button\" id=\"r-on\">Activer les réponses des invités</button>";
+  D['<div id="r-live" hidden><p class="eh-short">הקישור לאורחים: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">העתקה</button></p>'] = "<div id=\"r-live\" hidden><p class=\"eh-short\">Lien des invités : <bdi dir=\"ltr\" id=\"r-short\"></bdi> <button class=\"btn btn-line\" type=\"button\" id=\"r-copy\">Copier</button></p>";
+  D['<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">ללוח המעקב שלי</a>'] = "<a class=\"btn btn-gold btn-block\" id=\"r-dash\" href=\"#\" target=\"_blank\" rel=\"noopener\">Mon tableau de suivi</a>";
   D['<a class="btn btn-line btn-block" id="r-ishurim" href="#" target="_blank" rel="noopener">ניהול אישורי הגעה ורשימת מוזמנים</a>'] = "<a class=\"btn btn-line btn-block\" id=\"r-ishurim\" href=\"#\" target=\"_blank\" rel=\"noopener\">Liste des invités</a>";
-  D['<p class="eh-hint">הלוח פרטי: רק מי שיש לו את הקישור הזה רואה את התשובות. הוא שמור בטלפון הזה, ושווה לשמור אותו גם בצד (למשל לשלוח לעצמכם בווטסאפ). <a class="gold" href="#" id="r-self" target="_blank" rel="noopener">לשלוח לעצמי</a></p></div>'] = "<p class=\"eh-hint\">Tableau privé. <a class=\"gold\" href=\"#\" id=\"r-self\" target=\"_blank\" rel=\"noopener\">Me l’envoyer</a></p></div>";
-  D['<div class="eh-poster-box"><h3>מודעה A4 עם קוד QR</h3><p class="eh-hint">לתלות בבית הכנסת, בעבודה או בבניין. מי שסורק מקבל את ההזמנה, ניווט והוספה ליומן.</p>'] = "<div class=\"eh-poster-box\"><h3>Affiche A4</h3><p class=\"eh-hint\">Affiche.</p>";
+  D['<p class="eh-hint">הלוח פרטי: רק מי שיש לו את הקישור הזה רואה את התשובות. הוא שמור בטלפון הזה, ושווה לשמור אותו גם בצד (למשל לשלוח לעצמכם בווטסאפ). <a class="gold" href="#" id="r-self" target="_blank" rel="noopener">לשלוח לעצמי</a></p></div>'] = "<p class=\"eh-hint\">Le tableau est privé : seule la personne qui a ce lien voit les réponses. Il est enregistré sur ce téléphone ; gardez-en aussi une copie (par exemple en vous l’envoyant sur WhatsApp). <a class=\"gold\" href=\"#\" id=\"r-self\" target=\"_blank\" rel=\"noopener\">Me l’envoyer</a></p></div>";
+  D['<div class="eh-poster-box"><h3>מודעה A4 עם קוד QR</h3><p class="eh-hint">לתלות בבית הכנסת, בעבודה או בבניין. מי שסורק מקבל את ההזמנה, ניווט והוספה ליומן.</p>'] = "<div class=\"eh-poster-box\"><h3>Affiche A4 avec code QR</h3><p class=\"eh-hint\">À afficher à la synagogue, au travail ou dans l’immeuble. En scannant le code, on obtient l’invitation, l’itinéraire et l’ajout à l’agenda.</p>";
   D['<div class="eh-poster"><canvas id="eh-poster" width="540" height="764" role="img" aria-label="תצוגה של המודעה"></canvas></div>'] = "<div class=\"eh-poster\"><canvas id=\"eh-poster\" width=\"540\" height=\"764\" role=\"img\" aria-label=\"Aperçu de l’affiche\"></canvas></div>";
   D['<button class="btn btn-gold btn-block" type="button" id="a-poster"><svg class="ic"><use href="#down"/></svg> הורדת המודעה (PDF)</button></div>'] = "<button class=\"btn btn-gold btn-block\" type=\"button\" id=\"a-poster\"><svg class=\"ic\"><use href=\"#down\"/></svg> Télécharger l’affiche (PDF)</button></div>";
   D['<div class="eh-soft" id="eh-soft" hidden><p><strong>מזל טוב!</strong> הכלי הזה בחינם, ונבנה כדי לעזור. מכירים עוד מישהו שמתכנן שמחה? שלחו לו את הקישור.</p>'] = "<div class=\"eh-soft\" id=\"eh-soft\" hidden><p><strong>Mazal tov !</strong> Cet outil est gratuit et a été créé pour rendre service. Vous connaissez quelqu’un qui prépare une fête ? Envoyez-lui le lien.</p>";
   D['<a class="btn btn-line" id="a-tell" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>'] = "<a class=\"btn btn-line\" id=\"a-tell\" href=\"#\" target=\"_blank\" rel=\"noopener\"><svg class=\"ic\"><use href=\"#wa\"/></svg> Envoyer l’outil à un ami</a></div>";
   D['מחולל הזמנות בחינם, בלי הרשמה ובלי פרסומות. הזמנה מעוצבת לווטסאפ תוך דקה: '] = "Créateur d’invitations gratuit, sans inscription et sans publicité. Une belle invitation pour WhatsApp en une minute : ";
   D['ה-PDF לא נטען. רעננו את הדף ונסו שוב.'] = "Le PDF ne s’est pas chargé. Actualisez la page et réessayez.";
+  // דף האורחים, לוח המעקב ואישורי ההגעה
+  D[' – ההזמנה, ניווט והוספה ליומן'] = ' – invitation, itinéraire et agenda';
+  D['ההזמנה '] = 'Invitation ';
+  D[': '] = ' : ';
+  D['שלום! קיבלנו את ההזמנה '] = 'Bonjour ! Nous avons reçu l’invitation ';
+  D[' של '] = ' de ';
+  D['מגיעים בשמחה 🎉 נהיה ___ אנשים.'] = 'Nous venons avec joie 🎉 Nous serons ___ personnes.';
+  D['לצערנו לא נוכל להגיע. מזל טוב ושמחות!'] = 'Malheureusement, nous ne pourrons pas venir. Mazal tov et beaucoup de joie !';
+  D['הזמנה '] = 'Invitation ';
+  D[' בחינם ←'] = ' : créez la vôtre gratuitement →';
+  D['תודה! נרשם: '] = 'Merci ! C’est noté : ';
+  D[' מגיעים'] = ' personnes viennent';
+  D['מגיעים'] = 'Présent';
+  D['. נתראה בשמחה 🎉'] = '. À très bientôt 🎉';
+  D['תודה שעדכנתם. נתראה בשמחות!'] = 'Merci de nous avoir prévenus. À une prochaine joie !';
+  D['סמנו אם אתם מגיעים'] = 'Indiquez si vous venez';
+  D['שולח…'] = 'Envoi…';
+  D['לא הצלחנו להתחבר לשרת האישורים. נסו שוב, או אשרו לבעלי השמחה בהודעה.'] = 'Impossible de joindre le serveur des réponses. Réessayez, ou répondez directement à vos hôtes par message.';
+  D['לא הצלחנו לשלוח. נסו שוב.'] = 'L’envoi a échoué. Réessayez.';
+  D['שליחת התשובה'] = 'Envoyer ma réponse';
+  D['לוח המעקב – '] = 'Tableau de suivi – ';
+  D['אולי'] = 'Peut-être';
+  D['לא מגיעים'] = 'Absent';
+  D['אין תשובות בסינון הזה.'] = 'Aucune réponse dans ce filtre.';
+  D['עוד אין תשובות. שלחו את הקישור לאורחים, והתשובות יופיעו כאן.'] = 'Pas encore de réponses. Envoyez le lien à vos invités : leurs réponses apparaîtront ici.';
+  D['תזכורת '] = 'Petit rappel pour l’invitation ';
+  D[' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: '] = ' 🎉\nVous n’avez pas encore répondu ? Confirmez votre présence en un clic : ';
+  D['שם,מגיעים,כמה,הערה,מתי'] = 'Nom;Présence;Nombre;Remarque;Date de réponse';
+  D['כן'] = 'Oui';
+  D['לא'] = 'Non';
+  D['למחוק את האירוע ואת כל התשובות עכשיו? אי אפשר לשחזר.'] = 'Supprimer maintenant la fête et toutes les réponses ? C’est irréversible.';
+  D['לוח אישורי ההגעה '] = 'Tableau des réponses pour l’invitation ';
+  D[' (לשמור, לא להעביר): '] = ' (à garder, ne pas transférer) : ';
+  D['קודם משנים את הפרטים לשמחה שלכם (או "לנקות ולהתחיל"), ואז מפעילים.'] = 'Remplacez d’abord l’exemple par les informations de votre fête (ou « Vider et commencer »), puis activez.';
+  D['חסר תאריך. ממלאים תאריך ואז מפעילים.'] = 'Il manque la date. Indiquez-la, puis activez.';
+  D['רגע…'] = 'Un instant…';
+  D['לא הצלחנו להתחבר. בדקו את האינטרנט ונסו שוב.'] = 'Connexion impossible. Vérifiez votre connexion et réessayez.';
+  D['להפעיל אישורי הגעה'] = 'Activer les réponses des invités';
+  D['לא הצלחנו להתחבר'] = 'Connexion impossible';
+  D['סורקים: ניווט, יומן ואישור הגעה'] = 'Scannez : itinéraire, agenda et réponse';
+  D['סורקים: ההזמנה, ניווט והוספה ליומן'] = 'Scannez : invitation, itinéraire et agenda';
+  var ERR = {
+    'גוף הבקשה לא תקין': 'Requête non valide.',
+    'האירוע לא נמצא': 'Fête introuvable.',
+    'האירוע לא נמצא, או שהנתונים כבר נמחקו': 'Fête introuvable, ou données déjà effacées.',
+    'הקובץ אינו תמונת JPEG תקינה': 'Le fichier n’est pas une image JPEG valide.',
+    'הרשימה מלאה': 'La liste est complète.',
+    'התמונה גדולה מדי': 'L’image est trop lourde.',
+    'חסר תאריך האירוע': 'Il manque la date de la fête.',
+    'יותר מדי פעולות ברצף. נסו שוב בעוד כמה דקות.': 'Trop d’actions à la suite. Réessayez dans quelques minutes.',
+    'כתבו שם (לפחות 2 אותיות)': 'Indiquez votre nom (au moins 2 lettres).',
+    'קודם מעלים את תמונת ההזמנה': 'Envoyez d’abord l’image de l’invitation.',
+    'קישור הניהול לא תקין': 'Lien de gestion non valide.'
+  };
+  // הודעת שגיאה מהשרת (בעברית) בצרפתית
+  function err(he, status) { return ERR[he] || 'Erreur ' + status + '. Réessayez.'; }
   // ---------- תוכן צרפתי: מוחל רק כשהדף lang="fr" ----------
   var MON = { tishri: 'Tichri', tishrei: 'Tichri', heshvan: 'Hechvan', cheshvan: 'Hechvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Chevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nissan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' };
   var hf = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -191,6 +247,7 @@
 
   window.EH_FR = {
     D: D,
+    err: err,
     CREDIT: 'Une invitation comme celle-ci, gratuite : hakelim.com/kelim/eruim/hazmana/fr',
     when: when,
     patch: function (kinds, fields, psukim, themes) {

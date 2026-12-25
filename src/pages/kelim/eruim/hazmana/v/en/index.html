@@ -1,0 +1,70 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "en",
+  "crumb_root": "Free tools",
+  "tool": "eruim_hazmana_guest",
+  "title": "Your invitation: directions, calendar and RSVP",
+  "description": "The invitation to the celebration: when, where, Waze directions, add to calendar and RSVP.",
+  "og_title": "You're invited – the full invitation",
+  "noindex": true,
+  "guest": true,
+  "body_class": "eh-guest-page",
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-en.js\" defer></script>"
+} -->
+<div class="eh-guest">
+  <div id="eh-guest" hidden>
+    <div id="eh-after" class="panel eh-after" hidden>
+      <h2>The celebration has already taken place. Mazal tov!</h2>
+      <p class="note">May we only share good news.</p>
+    </div>
+    <canvas id="eh-guest-canvas" width="1080" height="1350" role="img" aria-label="The invitation"></canvas>
+    <div id="g-rsvp" class="panel eh-rsvp" hidden>
+      <h2>Are you coming?</h2>
+      <div class="eh-btns">
+        <a class="btn btn-gold" id="g-yes" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> We're coming 🎉</a>
+        <a class="btn btn-line" id="g-no" href="#" target="_blank" rel="noopener">We can't make it</a>
+      </div>
+      <p class="eh-hint">The button opens a ready-made WhatsApp message to the hosts.</p>
+    </div>
+    <div id="g-form-box" class="panel eh-rsvp" hidden>
+      <h2>Are you coming?</h2>
+      <p class="note" id="g-hi"></p>
+      <form id="g-form" novalidate>
+        <div class="eh-yesno" role="radiogroup" aria-label="Are you coming?">
+          <label class="eh-choice"><input type="radio" name="ok" value="1"> We're coming 🎉</label>
+          <label class="eh-choice"><input type="radio" name="ok" value="0"> We can't</label>
+        </div>
+        <div class="field"><label for="g-n">Your name</label><input id="g-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="The Levy family"></div>
+        <div class="field" id="g-cwrap"><label for="g-c">How many are coming? (including children)</label><input id="g-c" name="c" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="g-note">Note <span class="opt">(optional)</span></label><input id="g-note" name="note" type="text" maxlength="200" placeholder="For example: vegetarian meal, arriving after the chuppah"></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="eh-err" id="g-err" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">Send reply</button>
+        <p class="eh-hint">Your name and reply are seen only by the hosts. They, the event details and the invitation image are deleted automatically 30 days after the event.</p>
+      </form>
+      <div id="g-done" hidden><p class="eh-done" id="g-done-txt"></p><button class="btn btn-line" type="button" id="g-edit">Change my reply</button></div>
+    </div>
+    <div class="eh-btns">
+      <div class="eh-btns wide" id="g-nav" style="margin:0">
+        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">Navigate with Waze</a>
+        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> Google Calendar</a>
+      <a class="btn btn-line" id="g-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> Phone calendar</a>
+    </div>
+    <p class="eh-credit">This invitation was made for free with Gilad Rachamim's tools project, a non-profit chesed initiative. Make yours for free: <a id="g-credit" href="/kelim/eruim/hazmana/en/">Invitation maker →</a></p>
+  </div>
+  <div id="eh-missing" class="panel" hidden>
+    <h2>The link is incomplete</h2>
+    <p class="note">It looks like the link was cut off on the way. Ask the hosts to send it again, or copy all of it from the message.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/en/">Free invitation maker</a></p>
+  </div>
+  <div id="eh-down" class="panel" hidden>
+    <h2>We couldn't connect to the RSVP server</h2>
+    <p class="note">Your internet may be weak, or an internet filter may be blocking the RSVP server.</p>
+    <p class="note"><b>You can simply confirm to the hosts by message</b> (WhatsApp or SMS), or try again in a moment, or over mobile data.</p>
+    <button class="btn btn-line" type="button" onclick="location.reload()">Try again</button>
+  </div>
+</div>

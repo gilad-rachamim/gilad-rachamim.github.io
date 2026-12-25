@@ -1,0 +1,59 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "ru",
+  "crumb_root": "Бесплатные инструменты",
+  "tool": "eruim_hazmana_dash_ru",
+  "title": "Панель ответов: кто придёт на праздник",
+  "description": "Личная панель для хозяев праздника: кто подтвердил участие, сколько гостей придёт всего и кто не придёт.",
+  "og_title": "Панель ответов гостей",
+  "noindex": true,
+  "no_rel": true,
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-ru.js\" defer></script>"
+} -->
+<div class="eh-guest eh-dash">
+  <div id="eh-admin" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">Панель ответов гостей</p>
+      <h1 id="ad-title">Праздник</h1>
+      <p id="ad-when" class="note"></p>
+    </header>
+    <div class="eh-stats">
+      <div class="stat on"><b id="st-people">0</b><span>человек придёт</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>подтвердили</span></div>
+      <div class="stat"><b id="st-no">0</b><span>не придут</span></div>
+      <div class="stat"><b id="st-all">0</b><span>ответили</span></div>
+    </div>
+    <div class="eh-tabs" id="ad-tabs" role="group" aria-label="Фильтр">
+      <button type="button" data-f="all" aria-pressed="true">Все</button>
+      <button type="button" data-f="yes" aria-pressed="false">Придут</button>
+      <button type="button" data-f="no" aria-pressed="false">Не придут</button>
+      <button type="button" id="ad-refresh">Обновить ↻</button>
+    </div>
+    <ul class="eh-list" id="ad-list"></ul>
+    <div class="panel eh-dash-acts">
+      <h2>Ссылка для гостей</h2>
+      <p class="eh-short"><bdi dir="ltr" id="ad-short"></bdi> <button class="btn btn-line" type="button" id="ad-copy-link">Копировать</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ad-ishurim" style="display:none" href="#" target="_blank" rel="noopener">Управление подтверждениями и списком гостей: кто ещё не ответил</a>
+        <a class="btn btn-line wide" id="ad-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Общее напоминание всем</a>
+        <button class="btn btn-line" type="button" id="ad-copy">Копировать список</button>
+        <button class="btn btn-line" type="button" id="ad-csv">Скачать для Excel</button>
+        <a class="btn btn-line wide" id="ad-guest" href="#" target="_blank" rel="noopener">Как гости видят приглашение?</a>
+      </div>
+      <p class="eh-hint">Панель личная: ответы видит только тот, у кого есть эта ссылка. Не пересылайте её гостям. Всё удаляется само через 30 дней после события.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ad-del">Удалить сейчас событие и все ответы</button>
+    </div>
+  </div>
+  <p class="eh-err" id="ad-err" hidden></p>
+  <div id="ad-missing" class="panel" hidden>
+    <h2>Панель не найдена</h2>
+    <p class="note">Ссылка неполная, или событие уже удалено (через 30 дней после праздника). Ссылку на панель можно найти в конструкторе на том телефоне, где вы включали подтверждения участия.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/ru/">К конструктору приглашений</a></p>
+  </div>
+  <div id="ad-deleted" class="panel" hidden>
+    <h2>Удалено</h2>
+    <p class="note">Событие и все ответы удалены. Мазаль тов и только добрых вестей!</p>
+  </div>
+</div>

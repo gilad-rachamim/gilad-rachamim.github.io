@@ -21,6 +21,21 @@
   var APIS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:8788'] : ['https://rsvp.hakelim.com', 'https://eruim-rsvp.gilad4049.workers.dev'];
   var API = APIS[0], apiOk = '';
   var NET_ERR = 'We couldn\'t connect';
+  // השרת מחזיר שגיאות בעברית: מתרגמים לתצוגה, והמקור נשמר ב-e.raw לבדיקות
+  var ERRS = {
+    'יותר מדי פעולות ברצף. נסו שוב בעוד כמה דקות.': 'Too many actions in a row. Please try again in a few minutes.',
+    'גוף הבקשה לא תקין': 'The request was not valid. Refresh the page and try again.',
+    'חסר תאריך האירוע': 'The event date is missing.',
+    'האירוע לא נמצא, או שהנתונים כבר נמחקו': 'The event was not found, or its data has already been deleted.',
+    'האירוע לא נמצא': 'The event was not found.',
+    'כתבו שם (לפחות 2 אותיות)': 'Please write a name (at least 2 letters).',
+    'הרשימה מלאה': 'The list is full.',
+    'קישור הניהול לא תקין': 'The management link is not valid.',
+    'התמונה גדולה מדי': 'The image is too large.',
+    'הקובץ אינו תמונת JPEG תקינה': 'The file is not a valid JPEG image.',
+    'קודם מעלים את תמונת ההזמנה': 'Upload the invitation image first.'
+  };
+  function errEn(m) { return !m ? '' : ERRS[m] || (/[\u0590-\u05FF]/.test(m) ? 'Something went wrong. Please try again.' : m); }
   function api(path, body, method) {
     var o = { method: method || (body ? 'POST' : 'GET'), headers: {} };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
@@ -33,7 +48,7 @@
         if (!/json/.test(r.headers.get('Content-Type') || '')) throw new Error('net');
         return r.json().then(function (j) {
           clearTimeout(tm); apiOk = API = base;
-          if (!r.ok) { var e = new Error(j.error || ('Error ' + r.status)); e.api = 1; throw e; }
+          if (!r.ok) { var e = new Error(errEn(j.error) || ('Error ' + r.status)); e.api = 1; e.raw = j.error || ''; throw e; }
           return j;
         }, function () { throw new Error('net'); });
       }).catch(function (x) {
@@ -53,7 +68,7 @@
 
   // ---------- תאריך עברי ----------
   var enFmt = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
-  var MONTHS = { tishri: 'tishrei', tishrei: 'tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'kislev', tevet: 'Tevet', shevat: 'shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'adar', nisan: 'nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamuz', av: 'אב', elul: 'Elul' };
+  var MONTHS = { tishri: 'Tishrei', tishrei: 'Tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamuz', av: 'Av', elul: 'Elul' };
   function gem(n) {
     var ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hunds = ['', 'ק', 'ר', 'ש', 'ת'];
     var s = '';
@@ -641,9 +656,9 @@
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
   // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
   var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://rsvp.hakelim.com';
-  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h'; }
-  function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
-  function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
+  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h&l=en'; }
+  function adminUrl(e) { return location.origin + BASE_PATH + 'm/en/?e=' + e.id + '&t=' + e.tok; }
+  function hashUrl(d) { return location.origin + BASE_PATH + 'v/en/#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
   function placeQuery(d) { d = view(d); return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
   function navQuery(d) { return clean(d.ad) || placeQuery(d); }
@@ -690,7 +705,7 @@
     var end = endText(d); if (end) L.push(end);
     L.push('');
     if (d.pl || d.ad) L.push(T('Directions: ') + navUrl(d));
-    if (false) L.push('The full invitation' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(d)) ? ', RSVP' : '') + ' and add to calendar: ' + guestUrl(d));
+    L.push('The full invitation' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(d)) ? ', RSVP' : '') + ' and add to calendar: ' + guestUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
     L.push(''); L.push('Made for free with Gilad Rachamim’s tools project, a chesed initiative. Make yours: ' + 'https://hakelim.com/kelim/eruim/hazmana/en/');
     return L.join('\n');
@@ -780,7 +795,6 @@
     doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', mx, my, iw, ih);
     doc.link(mx, my + (th.creditY || H - 92) * s - 7, iw, 9, { url: CREDIT_URL });
     var items = [{ label: T('Add to Google Calendar'), url: gcalUrl(d) }, { label: T('Guest link'), url: guestUrl(d) }];
-    items.pop(); // דף האורחים קיים רק בעברית
     if (d.pl || d.ad) items.unshift({ label: T('Navigate with Waze'), url: wazeUrl(d) });
     var strip = linkStrip(th, pixelAt(canvas, Math.round(canvas.width / 2), canvas.height - 10 * px), items);
     var sy = my + ih + 4, sh = 130 * s;
@@ -904,7 +918,7 @@
     if (!id || !tok) { $('#ad-missing').hidden = false; return; }
     function load() {
       $('#ad-err').hidden = true;
-      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.message); });
+      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.raw || x.message); });
     }
     function rows() { return Object.keys(ev.answers).map(function (k) { return Object.assign({ id: k }, ev.answers[k]); }).sort(function (a, b) { return a.ts < b.ts ? 1 : -1; }); }
     function show() {
@@ -917,10 +931,11 @@
       var list = filter === 'yes' ? yes : filter === 'no' ? no : all2, ul = $('#ad-list');
       ul.innerHTML = list.length ? list.map(function (a) {
         var t = new Date(a.ts);
-        return '<li class="eh-row"><span class="who">' + esc(a.n) + '</span><span class="chip ' + (a.ok === 2 ? 'maybe' : a.ok ? 'yes' : 'no') + '">' + (a.ok === 2 ? 'Maybe' : a.ok ? 'Coming' + (a.c > 1 ? ' · ' + a.c : '') : 'someone not attending') + '</span>' +
+        return '<li class="eh-row"><span class="who">' + esc(a.n) + '</span><span class="chip ' + (a.ok === 2 ? 'maybe' : a.ok ? 'yes' : 'no') + '">' + (a.ok === 2 ? 'Maybe' : a.ok ? 'Coming' + (a.c > 1 ? ' · ' + a.c : '') : 'Not coming') + '</span>' +
           (a.note ? '<span class="meta">💬 ' + esc(a.note) + '</span>' : '') + '<span class="meta">' + t.getDate() + '.' + (t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span></li>';
       }).join('') : '<li class="eh-empty">' + (all2.length ? 'No replies match this filter.' : 'No replies yet. Send the guest link and the replies will appear here.') + '</li>';
       $('#ad-ishurim').href = '/kelim/eruim/ishurim/?e=' + id + '&t=' + encodeURIComponent(tok) + '&src=h&ttl=' + encodeURIComponent(titleOf(d));
+      $('#ad-ishurim').style.display = 'none';
       $('#ad-guest').href = shortUrl(id); $('#ad-short').textContent = shortUrl(id).replace(/^https?:\/\//, '');
       $('#ad-remind').href = 'https://wa.me/?text=' + encodeURIComponent('Reminder ' + K.of + ' ' + K.big(d) + ', ' + whenText(d) + ' 🎉\nHaven\'t replied yet? Confirm here with one tap: ' + shortUrl(id));
       adm.hidden = false;
@@ -932,7 +947,7 @@
     $('#ad-copy-link').addEventListener('click', function (e) { copy(shortUrl(id), e.currentTarget); });
     $('#ad-copy').addEventListener('click', function (e) {
       if (!ev) return;
-      var L = rows().map(function (a) { return a.n + ' – ' + (a.ok === 2 ? 'Maybe' : a.ok ? 'Coming' + (a.c > 1 ? ' (' + a.c + ')' : '') : 'someone not attending') + (a.note ? ' – ' + a.note : ''); });
+      var L = rows().map(function (a) { return a.n + ' – ' + (a.ok === 2 ? 'Maybe' : a.ok ? 'Coming' + (a.c > 1 ? ' (' + a.c + ')' : '') : 'Not coming') + (a.note ? ' – ' + a.note : ''); });
       copy(titleOf(ev.d) + '\n' + L.join('\n'), e.currentTarget);
     });
     $('#ad-csv').addEventListener('click', function () {
@@ -1064,15 +1079,14 @@
     T('<a class="btn btn-line" id="a-tell" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>') +
     '</div>';
 
-  // בצרפתית אין דף אורחים, אז מסתירים קישור לאורחים, אישורי הגעה, מודעת QR ושדה הטלפון
-  if (true) ['#a-link', '#a-view', '#eh-rsvp-panel', '.eh-poster-box'].forEach(function (q) { $(q).style.display = 'none'; });
+  // ניהול רשימת המוזמנים (ishurim) קיים רק בעברית
+  $('#r-ishurim').style.display = 'none';
 
   var form = $('#eh-form'), big = $('#eh-canvas'), poster = $('#eh-poster'), data = {}, cached = null, timer = null, softShown = false;
 
   function build() {
     data = Object.assign({}, dataOf(cur), { k: cur });
     form.innerHTML = formHtml(cur, data);
-    if (true) $('#eh-tel').closest('.field').style.display = 'none';
     if (data.vs !== undefined) form.elements.vs.value = String(data.vs);
     ['fr', 'end', 'tel'].forEach(function (k) { if (data[k] != null && form.elements[k]) form.elements[k].value = data[k]; });
     form.elements.nobsd.checked = !!data.nobsd;
@@ -1219,7 +1233,7 @@
     var k = cur;
     evBusy = api('/ev/' + e.id + '/update?t=' + encodeURIComponent(e.tok), { d: Object.assign(pubOf(data), { tel: undefined }) }).then(function () {
       evts[k].sig = sig; saveEvts(); if (k === cur) { render(true); syncPic(); }
-    }, function (x) { if (/לא נמצא|לא תקין/.test(x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
+    }, function (x) { if (/לא נמצא|לא תקין/.test(x.raw || '')) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
   }
   $('#r-on').addEventListener('click', function () {
     var err = $('#r-err'); err.hidden = true;

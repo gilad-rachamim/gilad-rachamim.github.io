@@ -11,8 +11,10 @@
   var W = 1080, H = 1350;
   var SERIF = '"Frank Ruhl Libre", "David Libre", serif', SANS = '"Assistant", system-ui, sans-serif';
   var DAYS = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'];
-  var STORE = 'eruim-hazmana' + (FR ? '-fr' : '');
+  var STORE = 'eruim-hazmana-ru';
   var BASE_PATH = '/kelim/eruim/hazmana/';
+  // סוגי אירוע שיש להם דף ברוסית; לשאר מפנים לדף הראשי ברוסית
+  function ruPage(k) { return BASE_PATH + (/^(chatuna|bar-mitzva|bat-mitzva|chanukat-bayit)$/.test(k || '') ? k + '/ru/' : 'ru/'); }
   var CREDIT = 'Сделано бесплатно в проекте инструментов Гилада Рахамима · hakelim.com';
 
   // אישורי הגעה ולוח מעקב: Worker נפרד (tools/eruim-rsvp-worker). מקומית – wrangler dev על 8788.
@@ -21,6 +23,22 @@
   var APIS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:8788'] : ['https://rsvp.hakelim.com', 'https://eruim-rsvp.gilad4049.workers.dev'];
   var API = APIS[0], apiOk = '';
   var NET_ERR = 'Не удалось подключиться';
+  // הודעות השגיאה של השרת בעברית; בדיקות regex נעשות על x.he (המקור)
+  var SRV_ERR = {
+    'יותר מדי פעולות ברצף. נסו שוב בעוד כמה דקות.': 'Слишком много действий подряд. Попробуйте снова через несколько минут.',
+    'גוף הבקשה לא תקין': 'Неверный запрос.',
+    'חסר תאריך האירוע': 'Не указана дата события.',
+    'האירוע לא נמצא, או שהנתונים כבר נמחקו': 'Событие не найдено, или данные уже удалены.',
+    'האירוע לא נמצא': 'Событие не найдено.',
+    'כתבו שם (לפחות 2 אותיות)': 'Напишите имя (не менее 2 букв).',
+    'הרשימה מלאה': 'Список заполнен.',
+    'קישור הניהול לא תקין': 'Неверная ссылка на панель управления.',
+    'התמונה גדולה מדי': 'Изображение слишком большое.',
+    'הקובץ אינו תמונת JPEG תקינה': 'Файл не является корректным изображением JPEG.',
+    'קודם מעלים את תמונת ההזמנה': 'Сначала загрузите изображение приглашения.',
+    'not found': 'Не найдено.'
+  };
+  function ruErr(m) { if (!m) return ''; m = String(m); return SRV_ERR[m] || (/^שגיאה פנימית/.test(m) ? 'Внутренняя ошибка сервера. Попробуйте ещё раз.' : /[\u0590-\u05ff]/.test(m) ? 'Ошибка сервера. Попробуйте ещё раз.' : m); }
   function api(path, body, method) {
     var o = { method: method || (body ? 'POST' : 'GET'), headers: {} };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
@@ -33,7 +51,7 @@
         if (!/json/.test(r.headers.get('Content-Type') || '')) throw new Error('net');
         return r.json().then(function (j) {
           clearTimeout(tm); apiOk = API = base;
-          if (!r.ok) { var e = new Error(j.error || ('Ошибка ' + r.status)); e.api = 1; throw e; }
+          if (!r.ok) { var e = new Error(ruErr(j.error) || ('Ошибка ' + r.status)); e.he = String(j.error || ''); e.api = 1; throw e; }
           return j;
         }, function () { throw new Error('net'); });
       }).catch(function (x) {
@@ -45,9 +63,10 @@
     }
     return at(0);
   }
-  var EV_STORE = 'eruim-hazmana-ev' + (FR ? '-fr' : ''); // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
+  var EV_STORE = 'eruim-hazmana-ev-ru'; // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
   var evts = {};
-  try { evts = JSON.parse(localStorage.getItem(EV_STORE) || '{}') || {}; } catch (e) { evts = {}; }
+  // מפתח ישן משותף עם העברית – נקרא רק כשעוד אין מפתח רוסי, כדי לא לאבד אירועים קיימים
+  try { evts = JSON.parse(localStorage.getItem(EV_STORE) || localStorage.getItem('eruim-hazmana-ev') || '{}') || {}; } catch (e) { evts = {}; }
   function saveEvts() { try { localStorage.setItem(EV_STORE, JSON.stringify(evts)); } catch (e) {} }
   function used(how, k) { try { if (window.toolUsed) window.toolUsed('eruim_hazmana', { how: how, kind: k }); } catch (e) {} }
 
@@ -625,7 +644,8 @@
     CREDIT = X.CREDIT;
     whenOf = function (s, fm) { var dt = parseDate(s); return dt ? X.when(dt, fm) : ''; };
   }
-  function dirOf(t) { return !FR || /[\u0590-\u05ff]/.test(t) ? 'rtl' : 'ltr'; }
+  // שורה עברית (בלי קירילית) מימין לשמאל; כל השאר משמאל לימין
+  function dirOf(t) { return /[\u0590-\u05ff]/.test(t) && !/[\u0400-\u04ff]/.test(t) ? 'rtl' : 'ltr'; }
   // ---------- ציור ----------
   function wrap(ctx, text, maxW) {
     var words = text.split(' '), lines = [], cur = '';
@@ -661,7 +681,7 @@
       if (l.sep) { th.sep(ctx, y0 + l.y); return; }
       ctx.font = l.b.w + ' ' + l.size + 'px ' + l.b.f;
       ctx.fillStyle = l.b.c;
-      l.lines.forEach(function (line, j) { if (FR) ctx.direction = dirOf(line); ctx.fillText(line, W / 2, y0 + l.y + l.lh * j + l.size * 0.95); });
+      l.lines.forEach(function (line, j) { ctx.direction = dirOf(line); ctx.fillText(line, W / 2, y0 + l.y + l.lh * j + l.size * 0.95); });
     });
   }
   function bsd(ctx, th) {
@@ -672,7 +692,7 @@
   function draw(canvas, d) {
     var th = THEMES[d.st] || THEMES.zahav, px = canvas.width / W, ctx = canvas.getContext('2d');
     ctx.setTransform(px, 0, 0, px, 0, 0);
-    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     th.bg(ctx);
     if (!d.nobsd) bsd(ctx, th);
     var box = th.box, maxW = W - box[1] - box[3], availH = H - box[0] - box[2];
@@ -704,9 +724,9 @@
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
   // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
   var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://rsvp.hakelim.com';
-  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h'; }
-  function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
-  function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
+  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h&l=ru'; }
+  function adminUrl(e) { return location.origin + BASE_PATH + 'm/ru/?e=' + e.id + '&t=' + e.tok; }
+  function hashUrl(d) { return location.origin + BASE_PATH + 'v/ru/#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
   function placeQuery(d) { d = view(d); return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
   function navQuery(d) { return clean(d.ad) || placeQuery(d); }
@@ -723,7 +743,7 @@
   }
   function utcStamp(x) { return x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z'; }
   function calTimes(d) { var a = israelToUtc(d.dt, d.tm || d.t2); return [a, new Date(a.getTime() + kindOf(d).hours * 3600e3)]; }
-  function calDetails(d) { return kindOf(d).time(view(d)) + (FR ? '' : '\n' + guestUrl(d)) + T('\n\nТакое приглашение на ваш праздник – бесплатно: ') + location.origin + BASE_PATH + (FR ? 'fr/' : ''); }
+  function calDetails(d) { return kindOf(d).time(view(d)) + (FR ? '' : '\n' + guestUrl(d)) + T('\n\nТакое приглашение на ваш праздник – бесплатно: ') + location.origin + BASE_PATH + 'ru/'; }
   function gcalUrl(d) {
     var t = calTimes(d);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) +
@@ -755,7 +775,7 @@
     if (!FR) L.push('Полное приглашение' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(raw)) ? ', подтверждение участия' : '') + ' и добавление в календарь: ' + guestUrl(raw));
     if (d.pl || d.ad) L.push(T('Маршрут: ') + navUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
-    L.push(''); L.push(T('Приглашение бесплатно создано в проекте инструментов Гилада Рахамима, это дело милосердия. Сделайте своё приглашение: ') + 'https://hakelim.com' + BASE_PATH + (FR ? 'fr/' : ''));
+    L.push(''); L.push(T('Приглашение бесплатно создано в проекте инструментов Гилада Рахамима, это дело милосердия. Сделайте своё приглашение: ') + 'https://hakelim.com' + BASE_PATH + 'ru/');
     return L.join('\n');
   }
   function telIntl(t) {
@@ -782,7 +802,7 @@
   function drawPoster(canvas, d, url) {
     var th = THEMES[d.st] || THEMES.zahav, px = canvas.width / W, ctx = canvas.getContext('2d');
     ctx.setTransform(px, 0, 0, px, 0, 0);
-    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textBaseline = 'alphabetic';
+    ctx.direction = 'ltr'; ctx.textBaseline = 'alphabetic';
     var H0 = H; H = PH; try { th.bg(ctx); } finally { H = H0; }
     ctx.textAlign = 'center';
     if (!d.nobsd) bsd(ctx, th);
@@ -802,7 +822,7 @@
   }
 
   // ---------- PDF (jsPDF מקומי; העברית היא תמונה, הקישורים מעליה) ----------
-  var CREDIT_URL = 'https://hakelim.com/kelim/eruim/hazmana/?utm_source=pdf&utm_medium=eruim_hazmana';
+  var CREDIT_URL = 'https://hakelim.com/kelim/eruim/hazmana/ru/?utm_source=pdf&utm_medium=eruim_hazmana';
   if (FR) CREDIT_URL = CREDIT_URL.replace('/hazmana/?', '/hazmana/fr/?');
   // jsPDF (360KB) נטען רק כשמתקרבים להפקה: נגיעה/מיקוד ראשון בדף, או לחיצה על כפתור PDF (13.12.2026)
   var pdfLib = null;
@@ -823,15 +843,15 @@
   function linkStrip(th, bgColor, items) {
     var c = document.createElement('canvas'); c.width = W; c.height = 130;
     var ctx = c.getContext('2d'); ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, 130);
-    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 30px ' + SANS;
+    ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 30px ' + SANS;
     var gap = 24, pd = 44, widths = items.map(function (it) { return ctx.measureText(it.label).width + pd * 2; });
-    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1), x = FR ? W / 2 - total / 2 : W / 2 + total / 2, rects = [];
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1), x = W / 2 - total / 2, rects = [];
     items.forEach(function (it, i) {
-      var w = widths[i]; if (!FR) x -= w;
+      var w = widths[i];
       ctx.strokeStyle = th.accent; ctx.lineWidth = 3; rr(ctx, x, 25, w, 80, 40); ctx.stroke();
       ctx.fillStyle = th.strong; ctx.fillText(it.label, x + w / 2, 66);
       rects.push({ x: x, y: 25, w: w, h: 80, url: it.url });
-      if (FR) x += w + gap; else x -= gap;
+      x += w + gap;
     });
     return { canvas: c, rects: rects };
   }
@@ -922,7 +942,7 @@
       $('#g-rsvp').hidden = false;
     }
     if (after) { $('#eh-after').hidden = false; ['#g-nav', '#g-gcal', '#g-ics'].forEach(function (s) { $(s).hidden = true; }); }
-    $('#g-credit').href = BASE_PATH + slug + '/?utm_source=guest&utm_medium=eruim_hazmana';
+    $('#g-credit').href = ruPage(slug) + '?utm_source=guest&utm_medium=eruim_hazmana';
     $('#g-credit').textContent = 'Приглашение ' + K.of + ' бесплатно →';
     guest.hidden = false;
   }
@@ -965,10 +985,11 @@
   if (adm) { adminPage(); return; }
   function adminPage() {
     var q = new URLSearchParams(location.search), id = (q.get('e') || '').replace(/[^a-z0-9]/g, ''), tok = q.get('t') || '', ev = null, filter = 'all';
+    if ($('#ad-ishurim')) $('#ad-ishurim').style.display = 'none';
     if (!id || !tok) { $('#ad-missing').hidden = false; return; }
     function load() {
       $('#ad-err').hidden = true;
-      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.message); });
+      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.he || x.message); });
     }
     function rows() { return Object.keys(ev.answers).map(function (k) { return Object.assign({ id: k }, ev.answers[k]); }).sort(function (a, b) { return a.ts < b.ts ? 1 : -1; }); }
     function show() {
@@ -1019,7 +1040,7 @@
   if (!app) return;
   var fixed = app.getAttribute('data-kind'); // בדף אירוע: הסוג קבוע. בדף המרכזי: בוחרים.
   var all = {}, cur = fixed || 'chatuna';
-  try { all = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { all = {}; }
+  try { all = JSON.parse(localStorage.getItem(STORE) || localStorage.getItem('eruim-hazmana') || '{}') || {}; } catch (e) { all = {}; }
   if (!all.by) all = { by: {} };
   if (!fixed) {
     var qk = null; try { qk = new URLSearchParams(location.search).get('k'); } catch (e) {}
@@ -1123,7 +1144,7 @@
     T('<button class="btn btn-gold btn-block" type="button" id="r-on">Включить подтверждения участия</button>') +
     T('<div id="r-live" hidden><p class="eh-short">Ссылка для гостей: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">Копировать</button></p>') +
     T('<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">К моей панели ответов</a>') +
-    T('<a class="btn btn-line btn-block" id="r-ishurim" href="#" target="_blank" rel="noopener">Управление подтверждениями и списком гостей</a>') +
+    T('<a class="btn btn-line btn-block" id="r-ishurim" style="display:none" href="#" target="_blank" rel="noopener">Управление подтверждениями и списком гостей</a>') +
     T('<p class="eh-hint">Панель личная: ответы видит только тот, у кого есть эта ссылка. Она сохранена в этом телефоне, и стоит сохранить её отдельно (например, отправить себе в WhatsApp). <a class="gold" href="#" id="r-self" target="_blank" rel="noopener">Отправить себе</a></p></div>') +
     '<p class="eh-err" id="r-err" hidden></p></div>' +
     T('<div class="eh-poster-box"><h3>Объявление A4 с QR-кодом</h3><p class="eh-hint">Повесьте в синагоге, на работе или в подъезде. Кто отсканирует, получит приглашение, маршрут и добавление в календарь.</p>') +
@@ -1194,7 +1215,7 @@
   function soft() { // הצעה רכה אחרי הפעולה הראשונה, לא חוסמת כלום
     if (softShown) return; softShown = true;
     var s = $('#eh-soft'); s.hidden = false;
-    var page = location.origin + (fixed ? BASE_PATH + fixed + '/' : BASE_PATH) + (FR ? 'fr/' : '');
+    var page = location.origin + ruPage(fixed);
     $('#a-tell').href = 'https://wa.me/?text=' + encodeURIComponent(T('Конструктор приглашений бесплатно, без регистрации и без рекламы. Красивое приглашение для WhatsApp за минуту: ') + page);
   }
   function on(id, how, fn) { $(id).addEventListener('click', function (e) { fn(e); if (how) { used(how, cur); soft(); } }); }
@@ -1288,7 +1309,7 @@
     var k = cur;
     evBusy = api('/ev/' + e.id + '/update?t=' + encodeURIComponent(e.tok), { d: Object.assign(pubOf(data), { tel: undefined }) }).then(function () {
       evts[k].sig = sig; saveEvts(); if (k === cur) { render(true); syncPic(); }
-    }, function (x) { if (/לא נמצא|לא תקין/.test(x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
+    }, function (x) { if (/לא נמצא|לא תקין/.test(x.he || '')) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
   }
   $('#r-on').addEventListener('click', function () {
     var err = $('#r-err'); err.hidden = true;

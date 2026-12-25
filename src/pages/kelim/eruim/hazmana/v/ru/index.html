@@ -1,0 +1,70 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "ru",
+  "crumb_root": "Бесплатные инструменты",
+  "tool": "eruim_hazmana_guest_ru",
+  "title": "Приглашение: маршрут, календарь и подтверждение участия",
+  "description": "Приглашение на праздник: когда, где, маршрут в Waze, добавление в календарь и подтверждение участия в WhatsApp.",
+  "og_title": "Вас приглашают на праздник: полное приглашение",
+  "noindex": true,
+  "guest": true,
+  "body_class": "eh-guest-page",
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-ru.js\" defer></script>"
+} -->
+<div class="eh-guest">
+  <div id="eh-guest" hidden>
+    <div id="eh-after" class="panel eh-after" hidden>
+      <h2>Праздник уже состоялся. Мазаль тов!</h2>
+      <p class="note">Пусть у всех нас будут только добрые вести.</p>
+    </div>
+    <canvas id="eh-guest-canvas" width="1080" height="1350" role="img" aria-label="Приглашение"></canvas>
+    <div id="g-rsvp" class="panel eh-rsvp" hidden>
+      <h2>Вы придёте?</h2>
+      <div class="eh-btns">
+        <a class="btn btn-gold" id="g-yes" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Придём 🎉</a>
+        <a class="btn btn-line" id="g-no" href="#" target="_blank" rel="noopener">Не сможем прийти</a>
+      </div>
+      <p class="eh-hint">Кнопка откроет готовое сообщение в WhatsApp для хозяев праздника.</p>
+    </div>
+    <div id="g-form-box" class="panel eh-rsvp" hidden>
+      <h2>Вы придёте?</h2>
+      <p class="note" id="g-hi"></p>
+      <form id="g-form" novalidate>
+        <div class="eh-yesno" role="radiogroup" aria-label="Вы придёте?">
+          <label class="eh-choice"><input type="radio" name="ok" value="1"> Придём 🎉</label>
+          <label class="eh-choice"><input type="radio" name="ok" value="0"> Не сможем</label>
+        </div>
+        <div class="field"><label for="g-n">Ваше имя</label><input id="g-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Семья Леви"></div>
+        <div class="field" id="g-cwrap"><label for="g-c">Сколько вас придёт? (включая детей)</label><input id="g-c" name="c" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="g-note">Комментарий <span class="opt">(необязательно)</span></label><input id="g-note" name="note" type="text" maxlength="200" placeholder="Например: вегетарианское блюдо, придём после хупы"></div>
+        <div class="hp" aria-hidden="true"><label>Не заполняйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="eh-err" id="g-err" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">Отправить ответ</button>
+        <p class="eh-hint">Ваше имя и ответ видят только хозяева праздника. Они, данные события и картинка приглашения сами удаляются через 30 дней после события.</p>
+      </form>
+      <div id="g-done" hidden><p class="eh-done" id="g-done-txt"></p><button class="btn btn-line" type="button" id="g-edit">Изменить ответ</button></div>
+    </div>
+    <div class="eh-btns">
+      <div class="eh-btns wide" id="g-nav" style="margin:0">
+        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">Маршрут в Waze</a>
+        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">Google Карты</a>
+      </div>
+      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> В Google Календарь</a>
+      <a class="btn btn-line" id="g-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> В календарь телефона</a>
+    </div>
+    <p class="eh-credit">Это приглашение бесплатно создано в проекте инструментов Гилада Рахамима, это благотворительное дело без цели заработка. Сделайте своё бесплатно: <a id="g-credit" href="/kelim/eruim/hazmana/ru/">Конструктор приглашений →</a></p>
+  </div>
+  <div id="eh-missing" class="panel" hidden>
+    <h2>Ссылка неполная</h2>
+    <p class="note">Похоже, ссылка обрезалась по дороге. Попросите хозяев праздника отправить её ещё раз или скопируйте её из сообщения целиком.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/ru/">Конструктор приглашений, бесплатно</a></p>
+  </div>
+  <div id="eh-down" class="panel" hidden>
+    <h2>Не удалось подключиться к подтверждениям участия</h2>
+    <p class="note">Возможно, слабый интернет или интернет-фильтр блокирует сервер подтверждений.</p>
+    <p class="note"><b>Можно просто сообщить хозяевам праздника сообщением</b> (WhatsApp или SMS), попробовать ещё раз чуть позже или через мобильный интернет.</p>
+    <button class="btn btn-line" type="button" onclick="location.reload()">Попробовать ещё раз</button>
+  </div>
+</div>

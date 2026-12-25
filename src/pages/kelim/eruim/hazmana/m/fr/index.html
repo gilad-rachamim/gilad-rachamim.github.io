@@ -1,0 +1,59 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "fr",
+  "crumb_root": "Outils gratuits",
+  "tool": "eruim_hazmana_dash_fr",
+  "title": "Tableau des réponses – qui vient à la fête",
+  "description": "Tableau de suivi privé des hôtes : qui a confirmé, combien de personnes viennent et qui ne viendra pas.",
+  "og_title": "Tableau des réponses",
+  "noindex": true,
+  "no_rel": true,
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-fr.js\" defer></script><script src=\"/assets/eruim-hazmana.js\" defer></script>"
+} -->
+<div class="eh-guest eh-dash">
+  <div id="eh-admin" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">Tableau des réponses</p>
+      <h1 id="ad-title">La fête</h1>
+      <p id="ad-when" class="note"></p>
+    </header>
+    <div class="eh-stats">
+      <div class="stat on"><b id="st-people">0</b><span>personne(s) attendue(s)</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>ont confirmé</span></div>
+      <div class="stat"><b id="st-no">0</b><span>absents</span></div>
+      <div class="stat"><b id="st-all">0</b><span>réponses</span></div>
+    </div>
+    <div class="eh-tabs" id="ad-tabs" role="group" aria-label="Filtrer">
+      <button type="button" data-f="all" aria-pressed="true">Tous</button>
+      <button type="button" data-f="yes" aria-pressed="false">Présents</button>
+      <button type="button" data-f="no" aria-pressed="false">Absents</button>
+      <button type="button" id="ad-refresh">Actualiser ↻</button>
+    </div>
+    <ul class="eh-list" id="ad-list"></ul>
+    <div class="panel eh-dash-acts">
+      <h2>Lien des invités</h2>
+      <p class="eh-short"><bdi dir="ltr" id="ad-short"></bdi> <button class="btn btn-line" type="button" id="ad-copy-link">Copier</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ad-ishurim" style="display:none" href="#" target="_blank" rel="noopener">Liste des invités</a>
+        <a class="btn btn-line wide" id="ad-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Rappel à tous</a>
+        <button class="btn btn-line" type="button" id="ad-copy">Copier la liste</button>
+        <button class="btn btn-line" type="button" id="ad-csv">Télécharger pour Excel</button>
+        <a class="btn btn-line wide" id="ad-guest" href="#" target="_blank" rel="noopener">Ce que voient les invités</a>
+      </div>
+      <p class="eh-hint">Le tableau est privé : seule la personne qui a ce lien voit les réponses. Ne le transmettez pas aux invités. Tout est effacé automatiquement 30 jours après la fête.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ad-del">Supprimer maintenant la fête et toutes les réponses</button>
+    </div>
+  </div>
+  <p class="eh-err" id="ad-err" hidden></p>
+  <div id="ad-missing" class="panel" hidden>
+    <h2>Tableau introuvable</h2>
+    <p class="note">Le lien est incomplet, ou la fête a déjà été effacée (30 jours après). Vous retrouvez le lien du tableau dans le créateur, sur le téléphone avec lequel vous avez activé les réponses.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/fr/">Créateur d’invitations</a></p>
+  </div>
+  <div id="ad-deleted" class="panel" hidden>
+    <h2>Supprimé</h2>
+    <p class="note">La fête et toutes les réponses ont été supprimées. Mazal tov, et que de bonnes nouvelles.</p>
+  </div>
+</div>
