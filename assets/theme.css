@@ -5,10 +5,10 @@
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:dd-out .12s ease-in both}
-  ::view-transition-new(root){animation:dd-in .2s ease-out both}
+  ::view-transition-new(root){animation:dd-in .32s cubic-bezier(.4,0,.2,1) both}
 }
 @keyframes dd-out{to{opacity:0}}
-@keyframes dd-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes dd-in{from{opacity:0;transform:translateX(-36px) scale(.985)}}
 
 body[data-site]{--bg:#f6f1e7;--bg-2:#fffdf8;--ink:#122a2f;--ink-2:#1d3a40;--cream:#122a2f;--parchment:#1d3a40;--body:#2c464c;--muted:#465d62;--gold:#8a3d14;--gold-hi:#6f300e;--gold-soft:#8d6b33;--line:#e0d5bd;--accent:#0e5f6b;--cta:#a8401a;--cta-hi:#8f3513;--on-cta:#fff;--brand:#0e3b43;--ds-pop:#0e5f6b;--ds-shadow:0 2px 0 #d9c9a4,0 12px 28px rgba(14,59,67,.10);--ds-r:18px}
 html:has(body[data-site]),html:has(body.is-hub),body.is-hub{background:#f6f1e7}
@@ -97,3 +97,15 @@ html:not([data-theme="dark"]) body[data-site]:not([data-tool="kelim_home"]) main
 /* מצב כהה: --ink הוא צבע הרקע, ולכן כותרות ותפריט תחתון מקבלים צבע מפורש */
 html[data-theme="dark"] body[data-site] :is(.k-hero h1,.k-sec>h2,main h1,main h2,main h3){color:#f6f1e7}
 html[data-theme="dark"] body[data-site] .hk-bnav :is(a,button){color:#f6f1e7}
+
+/* כרטיסים שנוטים לפי האצבע או העכבר, וספר שנפתח קצת כשמגיעים אליו */
+@media (prefers-reduced-motion:no-preference){
+  .fx-tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
+  body[data-site] .fx-open>.fx-3d{transform:rotateY(-32deg) translateY(-4px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  /* הארגז מסתובב בעדינות עם הגלילה, בדפדפנים שתומכים; בלי JS */
+  @supports (animation-timeline:scroll()){
+    .daf-box{animation:fx-turn linear both;animation-timeline:scroll();animation-range:0 70vh}
+  }
+}
+@keyframes fx-turn{from{transform:perspective(900px) rotateY(-14deg) scale(.96)}to{transform:perspective(900px) rotateY(10deg) scale(1.06)}}
+html.a-rm .daf-box{animation:none}html.a-rm .fx-tilt{transform:none}

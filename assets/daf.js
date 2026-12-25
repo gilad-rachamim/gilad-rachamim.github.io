@@ -37,7 +37,7 @@
     sheets.forEach((s, i) => {
       const nx = sheets[i + 1], c = nx ? Math.max(0, Math.min(1, 1 - nx.getBoundingClientRect().top / innerHeight)) : 0;
       s.style.setProperty('--cover', calm ? 0 : (c * .5).toFixed(3));
-      s.querySelector(':scope>.sheet-in').style.transform = c && !calm ? 'scale(' + (1 - c * .05).toFixed(4) + ')' : '';
+      s.querySelector(':scope>.sheet-in').style.transform = c && !calm ? 'perspective(1200px) rotateX(' + (c * 5).toFixed(2) + 'deg) scale(' + (1 - c * .06).toFixed(4) + ')' : '';
     });
   }
   // דף גבוה מהמסך נגלל עד סופו ורק אז נדבק
