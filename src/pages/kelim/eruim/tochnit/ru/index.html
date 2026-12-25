@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "eruim_tochnit_ru",
+ "title": "Программа свадьбы и праздника по часам",
+ "description": "Программа свадьбы и праздника: приём гостей, хупа, танцы, речи и десерт – каждый этап с временем и ответственным, плюс телефоны команды. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Какой порядок проведения свадьбы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Обычно приём гостей, хупа, вход в зал, танцы, трапеза, речи и десерт. Шаблон на странице начинается с этого, а вы меняете под свой праздник.\"}}, {\"@type\": \"Question\", \"name\": \"Как поделиться программой с фотографом и диджеем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Отправить команде» и отправьте в WhatsApp или распечатайте.\"}}, {\"@type\": \"Question\", \"name\": \"Есть шаблон для бар-мицвы и брита?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, а также для помолвки и семейного вечера.\"}}, {\"@type\": \"Question\", \"name\": \"Программа сохраняется у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Она сохраняется только на вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Что пишут в программе свадьбы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Приём гостей, хупа, трапеза, танцы, речи и окончание, с временем и ответственным за каждый этап. Шаблон на странице даёт отправную точку.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-tochnit-ru.js\" defer></script>",
+ "og_title": "Программа свадьбы – что происходит в каждый час",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Планирование праздника",
+   "/kelim/eruim/ru/"
+  ],
+  [
+   "Программа праздника",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Программа свадьбы: распорядок свадьбы и праздника</h1>
+  <p class="sub">Что происходит в каждый час и кто за что отвечает. Когда у всех один и тот же лист, фотограф знает, когда хупа, диджей – когда речь, а родители могут просто радоваться.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="tc-demo" hidden><span>Это пример с вымышленными именами, чтобы было понятно, как это выглядит. Измените под свой праздник или очистите и начните.</span><button class="btn btn-line btn-sm" type="button" id="tc-demo-x">Очистить и начать</button></div>
+  <form class="k-form" id="tc-form" novalidate>
+    <div class="field"><label for="tc-title">Какой праздник?</label><input id="tc-title" type="text" maxlength="70" placeholder="Свадьба Ноа и Авитара"></div>
+    <div class="er-two">
+      <div class="field"><label for="tc-date">Дата</label><input id="tc-date" type="date"></div>
+      <div class="field"><label for="tc-place">Где</label><input id="tc-place" type="text" maxlength="60" placeholder="Банкетный зал «Ган», Нетивот"></div>
+    </div>
+    <div class="field"><label>Начать с шаблона <span class="opt">(заменяет этапы в списке)</span></label>
+      <div class="er-chips" id="tc-tpl"><button type="button" data-k="chatuna">Свадьба</button><button type="button" data-k="bar">Бар-мицва</button><button type="button" data-k="brit">Брит</button><button type="button" data-k="erusin">Помолвка (эрусин)</button><button type="button" data-k="erev">Семейный вечер</button></div></div>
+    <p class="res" id="tc-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Этапы</h2>
+    <p class="er-hint">Каждый этап: время, что происходит и кто отвечает. Список сам упорядочивается по времени.</p>
+    <div id="tc-list"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-add">+ Добавить этап</button></div></section>
+  <section class="er-sec"><h2>Команда</h2>
+    <p class="er-hint">Кому звонить в сам день. Роль, имя и телефон.</p>
+    <div id="tc-team"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-tadd">+ Добавить участника команды</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Стиль листа для печати</label>
+    <div class="er-chips" id="tc-theme"><button type="button" data-t="lavan">Белый (экономит чернила)</button><button type="button" data-t="zayit">Оливковый</button><button type="button" data-t="klaf">Пергамент</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tc-print">Распечатать</button>
+    <a class="btn btn-line btn-sm" href="#" id="tc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить команде</a>
+    <button class="btn btn-line btn-sm" type="button" id="tc-copy">Скопировать</button>
+  </div>
+</div>
+<div id="tc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Лист помогает всем знать, что и когда происходит. Всё сохраняется только на этом телефоне и никуда не отправляется, пока вы не нажмёте на WhatsApp.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Программа праздника: что происходит в каждый час и кто отвечает, один лист для команды и семьи. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Распорядок свадьбы на одном листе</h2>
+  <p>Когда у всех один и тот же лист, фотограф знает, когда хупа, диджей – когда речь, а родители могут просто радоваться. Здесь составляют программу праздника: что происходит в каждый час и кто отвечает.</p>
+  <h3>Начните с шаблона</h3>
+  <p>Свадьба, бар-мицва, брит, помолвка или семейный вечер. Каждый этап получает время, описание и ответственного, а список сам упорядочивается по времени: приём гостей, хупа, танцы, речи и десерт.</p>
+  <h3>Команда в одном месте</h3>
+  <p>Роль, имя и телефон каждого, кому звонят в сам день: зал, фотограф, диджей, кейтеринг.</p>
+  <h3>Распечатайте и отправьте</h3>
+  <p>Один лист для печати в трёх стилях: белый, экономящий чернила, оливковый или пергамент. Или отправьте команде в WhatsApp. Ещё для события: <a class="gold" href="/kelim/eruim/hachana/en/">бюджет и задачи (на английском)</a> и<a class="gold" href="/kelim/eruim/hoshava/en/">рассадка гостей (на английском)</a>.</p>
+  <h3>Пять готовых шаблонов</h3>
+  <p>Выберите шаблон: свадьба, бар-мицва, брит, помолвка или семейный вечер – и получите пример списка этапов. Меняйте время, удаляйте ненужное и добавляйте этапы. Этапы сами упорядочиваются по времени.</p>
+  <h3>Команда праздника</h3>
+  <p>Добавьте людей команды: фотограф, диджей, зал, кейтеринг, раввин и родственники. Рядом с каждым этапом напишите, кто отвечает. В сам день каждый знает свою роль, и никому не нужно спрашивать жениха и невесту.</p>
+  <h3>Распечатать и отправить</h3>
+  <p>Печатайте в трёх стилях – белый, экономящий чернила, оливковый или пергамент – и раздайте команде. «Скопировать» даёт программу текстом для отправки в WhatsApp всей команде.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты Гилада Рахамима делаются как хесед: без оплаты, без рекламы и без регистрации, чтобы ими мог пользоваться каждый. Кто хочет помочь, отправляет страницу другу, которому она пригодится. Не хватает инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">попросить новый инструмент</a>.</p>
+  <p>А для части после еды: <a class="gold" href="/kelim/shir/karaoke/erev/">вечер караоке (на иврите)</a> – список песен и экран для телевизора, бесплатно.</p>
+  <h3>Кому нужно получить программу</h3>
+  <p>Фотограф, диджей, администратор зала и тот, кто отвечает за хупу.</p>
+</section>
+<section class="k-sec"><h2>Как составить распорядок без путаницы</h2><p>Начните с шаблона, который ближе всего к вашему празднику, и пройдите по этапам сверху вниз. Поставьте настоящее время, удалите лишнее и добавьте то, чего не хватает. У каждого этапа укажите одного ответственного, чтобы было понятно, к кому обращаться. В список команды внесите роль, имя и телефон тех, кому будут звонить в сам день. Перед праздником отправьте программу команде в WhatsApp, а если что-то изменилось, поправьте этап и отправьте заново.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Какой порядок проведения свадьбы?</summary><p>Обычно приём гостей, хупа, вход в зал, танцы, трапеза, речи и десерт. Шаблон на странице начинается с этого, а вы меняете под свой праздник.</p></details>
+  <details><summary>Как поделиться программой с фотографом и диджеем?</summary><p>Нажмите «Отправить команде» и отправьте в WhatsApp или распечатайте.</p></details>
+  <details><summary>Есть шаблон для бар-мицвы и брита?</summary><p>Да, а также для помолвки и семейного вечера.</p></details>
+  <details><summary>Программа сохраняется у вас?</summary><p>Нет. Она сохраняется только на вашем телефоне.</p></details>
+  <details><summary>Что пишут в программе свадьбы?</summary><p>Приём гостей, хупа, трапеза, танцы, речи и окончание, с временем и ответственным за каждый этап. Шаблон на странице даёт отправную точку.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
