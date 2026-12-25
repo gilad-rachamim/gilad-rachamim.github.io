@@ -1792,6 +1792,7 @@ function sendParashaGift_(name, email, token, consent) {
   }
   inner += (kit && kit.dedication ? 'רוצים להקדיש את אחד השבועות הבאים' : 'רוצים להקדיש את דברי התורה של השבוע') + ', לעילוי נשמת, לרפואה או להצלחה? בכל סכום, ורק אם מתאים לכם:<br>' + parashaDedicate_('G0') + BR +
     parashaWa_(kit) +
+    'מכירים משפחה שתשמח? ' + parashaShare_() + BR +
     'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד רחמים';
   parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '', bridgeOn_());
   if (!kit) parashaAlert_(parashaWeek_(new Date()));
