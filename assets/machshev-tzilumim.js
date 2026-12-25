@@ -121,7 +121,7 @@
     }).then(function () { if (my === run) { busy = false; drawUI(); } });
   }
   function canShare(fl) { try { return !!(navigator.canShare && navigator.canShare({ files: fl })); } catch (e) { return false; } }
-  function stale() { if (result || busy) { run++; busy = false; result = null; $('tz-out').hidden = true; $('tz-size').textContent = ''; msg(L10N({ he: 'שיניתם משהו – ללחוץ שוב על L10N({ he: "ליצור PDF אחד", fr: "Créer un seul PDF" }).', fr: 'Vous avez modifié quelque chose : cliquez de nouveau sur « Créer un seul PDF ».' })); } }
+  function stale() { if (result || busy) { run++; busy = false; result = null; $('tz-out').hidden = true; $('tz-size').textContent = ''; msg(L10N({ he: 'שיניתם משהו – ללחוץ שוב על "ליצור PDF אחד".', fr: 'Vous avez modifié quelque chose : cliquez de nouveau sur « Créer un seul PDF ».' })); } }
 
   function drawUI() {
     [].forEach.call($('tz-lim').children, function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-l') === st.l)); });

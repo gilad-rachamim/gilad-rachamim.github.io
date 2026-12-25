@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "matematika",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "luach_hakefel_ru",
+ "title": "Таблица умножения игра – тренажёр бесплатно",
+ "description": "Таблица умножения игра: касайтесь клеток, решайте 10 вопросов на очки и рекорд, ошибки повторяются чаще. Распечатайте таблицу. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-kefel.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как быстро выучить таблицу умножения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Строка за строкой, от лёгких к трудным: сначала 1, 2, 5 и 10, потом 3, 4 и 9, в конце 6, 7 и 8. Несколько минут короткой тренировки каждый день лучше одного часа в неделю. Здесь примеры с ошибками возвращаются чаще, пока не запомнятся.\"}}, {\"@type\": \"Question\", \"name\": \"В чём приём строки 9?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В любом произведении 9 на число до 10 сумма цифр равна 9, а первая цифра на единицу меньше числа, на которое умножали. Например, 9 × 7: первая цифра 6, вторая 3 (ведь 6 + 3 = 9), то есть 63.\"}}, {\"@type\": \"Question\", \"name\": \"Почему 7 × 8 – то же, что 8 × 7?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что в умножении порядок не важен (переместительный закон). Поэтому достаточно запомнить половину таблицы: кто знает 3 × 8, знает и 8 × 3. В таблице это видно, если коснуться двух клеток.\"}}, {\"@type\": \"Question\", \"name\": \"До какого числа нужно знать таблицу умножения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В начальной школе учат таблицу до 10, обычно во 2–3 классах. Некоторые добавляют 11 и 12. На странице можно выбрать таблицу до 10 или до 12.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать таблицу умножения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка печати печатает только таблицу, чисто и в чёрно-белом, чтобы повесить у стола или на холодильник.\"}}, {\"@type\": \"Question\", \"name\": \"Тренажёр таблицы умножения бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы. Ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kefel-ru.js\" defer></script>",
+ "og_title": "Таблица умножения игра – таблица, тренировка и печать",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Таблица умножения",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Таблица умножения игра: учим с рекордами</h1>
+  <p class="sub">Полная таблица умножения до 10 или до 12. Коснитесь клетки и увидите, откуда берётся число, а затем тренируйтесь на очки.</p>
+</header>
+
+<div class="tool" id="kefel">
+  <div class="kf-seg" id="kf-size" role="group" aria-label="Размер таблицы">
+    <button type="button" data-n="10" aria-pressed="true">До 10</button>
+    <button type="button" data-n="12" aria-pressed="false">До 12</button>
+    <button type="button" id="kf-print">🖨️ Для печати</button>
+  </div>
+  <div id="kf-print-area">
+    <div class="kf-wrap"><table id="kf-tbl" aria-label="Таблица умножения"></table></div>
+  </div>
+  <p class="kf-say" id="kf-say" aria-live="polite"></p>
+</div>
+
+<div class="tool">
+  <p>Нужно на бумаге? <a class="gold" href="/limudim/luach-hakefel/hadpasa/en/">Таблица умножения для печати (на английском)</a>, включая пустую таблицу и листы заданий.</p>
+    <h2>Тренировка таблицы умножения</h2>
+  <p>Выберите, какие строки тренировать, и ответьте на 10 вопросов. В чём ошиблись, вернётся в следующих раундах, пока не запомнится.</p>
+  <div class="kf-rows" id="kf-rows" role="group" aria-label="Какие строки тренировать"></div>
+  <button type="button" class="btn btn-gold" id="kf-start">Начать тренировку</button>
+  <div id="kf-quiz" hidden>
+    <p class="kf-prog" id="kf-prog"></p>
+    <p class="kf-q" id="kf-q" aria-live="polite"></p>
+    <form id="kf-form" autocomplete="off">
+      <label for="kf-a" class="vh">Ответ</label>
+      <input id="kf-a" class="num-in" type="text" inputmode="numeric" pattern="[0-9]*">
+      <button type="submit" class="btn btn-gold">Проверить</button>
+    </form>
+    <p class="kf-fb" id="kf-fb" aria-live="polite"></p>
+  </div>
+  <div id="kf-end" hidden><p id="kf-sum" aria-live="polite"></p></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Таблица умножения до 10: таблица, объяснение и тренировка</h2>
+  <p>Таблица умножения – это таблица всех произведений чисел от 1 до 10: в строке первое число, в столбце второе, а в клетке на их пересечении – результат. Дети учат её во 2–3 классах, и это основа деления, дробей и всей дальнейшей арифметики. Здесь таблица показана крупно, а при касании клетки выделяются её строка и столбец, так что видно, откуда берётся результат, а не только заучивается.</p>
+  <h3>Как легко выучить таблицу умножения</h3>
+  <p>Не нужно заучивать все сто клеток. Строки 1 и 10 лёгкие, строка 2 – это удвоение, а произведения на 5 всегда заканчиваются на 0 или 5. От перемены мест сомножителей произведение не меняется, поэтому кто знает 3 × 8, уже знает 8 × 3, и это сокращает таблицу вдвое. В строке 9 есть приём: сумма цифр каждого результата равна 9. По-настоящему трудными остаются в основном 6, 7 и 8, и там тренировка помогает больше всего.</p>
+  <h3>Тренировка с очками, без давления</h3>
+  <p>В тренировке выберите строки и ответьте на десять вопросов. Каждый верный ответ подбадривает, а каждая ошибка сразу показывает правильный ответ. Примеры с ошибками сохраняются в телефоне и чаще возвращаются в следующих раундах, а рекорд запоминается, чтобы завтра было что побить. Пять минут в день делают своё дело.</p>
+  <h3>Таблица умножения для печати</h3>
+  <p>Кнопка «Для печати» печатает только таблицу, чисто и в чёрно-белом, в удобном размере, чтобы повесить у письменного стола. Хотите ещё тренировки на бумаге? В<a class="gold" href="/limudim/dapim/">листы заданий по арифметике для печати (на иврите)</a> есть листы умножения по классам с листом ответов. А для тренировки на телефоне по темам: <a class="gold" href="/limudim/matematika/">упражнения по математике (на иврите)</a>. А чтобы превратить это в игру: <a class="gold" href="/kelim/chashiva/bingo/en/">бинго по умножению для печати (на английском)</a>.</p>
+  <h3>Приёмы для лёгких строк</h3>
+  <p>Начните со строк, которые почти не нужно запоминать. Умножение на 1 оставляет число как есть. Умножение на 2 – это число плюс оно само. Умножение на 10 добавляет ноль в конце. Умножение на 5 всегда заканчивается на 0 или 5 и равно половине умножения на 10. А умножение на 4 – это дважды умножение на 2. После этих строк наизусть остаётся выучить гораздо меньше, чем кажется вначале.</p>
+  <h3>Сколько тренироваться каждый день</h3>
+  <p>Лучше пять минут каждый день, чем час раз в неделю. Короткая ежедневная тренировка запоминается гораздо лучше долгой и редкой. Останавливайтесь, пока ребёнку ещё нравится, чтобы ему захотелось вернуться завтра, и хвалите прогресс, а не только результат. Когда какой-то пример всё время не даётся, произнесите его вслух несколько раз и вернитесь к нему на следующий день.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2>Таблица умножения до 100</h2>
+  <div style="overflow-x:auto"><table class="g36-table"><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr><tr><td><b>1</b></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><b>2</b></td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>3</b></td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td><b>4</b></td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td><b>5</b></td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>6</b></td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td><b>7</b></td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td><b>8</b></td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td><b>9</b></td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td><b>10</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table></div>
+  <p>Таблица умножения до 100 – это таблица от 1 до 10 на 1 до 10: самый большой результат в ней 100. Найдите строку и столбец, и там, где они пересекаются, стоит результат. Начните с умножения на 1, 2, 5 и 10, а потом переходите к остальным.</p>
+<h2>Таблица умножения до 100</h2>
+  <div style="overflow-x:auto"><table class="g36-table"><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr><tr><td><b>1</b></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><b>2</b></td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>3</b></td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td><b>4</b></td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td><b>5</b></td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>6</b></td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td><b>7</b></td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td><b>8</b></td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td><b>9</b></td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td><b>10</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table></div>
+  <p>Таблица умножения до 100 – это таблица от 1 до 10 на 1 до 10: самый большой результат в ней 100. Найдите строку и столбец, и там, где они пересекаются, стоит результат. Начните с умножения на 1, 2, 5 и 10, а потом переходите к остальным.</p>
+<h2>Таблица умножения до 100</h2>
+  <div style="overflow-x:auto"><table class="g36-table"><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr><tr><td><b>1</b></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><b>2</b></td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>3</b></td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td><b>4</b></td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td><b>5</b></td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>6</b></td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td><b>7</b></td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td><b>8</b></td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td><b>9</b></td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td><b>10</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table></div>
+  <p>Таблица умножения до 100 – это таблица от 1 до 10 на 1 до 10: самый большой результат в ней 100. Найдите строку и столбец, и там, где они пересекаются, стоит результат. Начните с умножения на 1, 2, 5 и 10, а потом переходите к остальным.</p>
+<h2>Таблица умножения до 100</h2>
+  <div style="overflow-x:auto"><table class="g36-table"><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr><tr><td><b>1</b></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><b>2</b></td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>3</b></td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td><b>4</b></td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td><b>5</b></td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>6</b></td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td><b>7</b></td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td><b>8</b></td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td><b>9</b></td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td><b>10</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table></div>
+  <p>Таблица умножения до 100 – это таблица от 1 до 10 на 1 до 10: самый большой результат в ней 100. Найдите строку и столбец, и там, где они пересекаются, стоит результат. Начните с умножения на 1, 2, 5 и 10, а потом переходите к остальным.</p>
+<h2>Таблица умножения до 100</h2>
+  <div style="overflow-x:auto"><table class="g36-table"><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr><tr><td><b>1</b></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td><b>2</b></td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>3</b></td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td><b>4</b></td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td><b>5</b></td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>6</b></td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td><b>7</b></td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td><b>8</b></td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td><b>9</b></td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td><b>10</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table></div>
+  <p>Таблица умножения до 100 – это таблица от 1 до 10 на 1 до 10: самый большой результат в ней 100. Найдите строку и столбец, и там, где они пересекаются, стоит результат. Начните с умножения на 1, 2, 5 и 10, а потом переходите к остальным.</p>
+<h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как быстро выучить таблицу умножения?</summary><p>Строка за строкой, от лёгких к трудным: сначала 1, 2, 5 и 10, потом 3, 4 и 9, в конце 6, 7 и 8. Несколько минут короткой тренировки каждый день лучше одного часа в неделю. Здесь примеры с ошибками возвращаются чаще, пока не запомнятся.</p></details>
+  <details><summary>В чём приём строки 9?</summary><p>В любом произведении 9 на число до 10 сумма цифр равна 9, а первая цифра на единицу меньше числа, на которое умножали. Например, 9 × 7: первая цифра 6, вторая 3 (ведь 6 + 3 = 9), то есть 63.</p></details>
+  <details><summary>Почему 7 × 8 – то же, что 8 × 7?</summary><p>Потому что в умножении порядок не важен (переместительный закон). Поэтому достаточно запомнить половину таблицы: кто знает 3 × 8, знает и 8 × 3. В таблице это видно, если коснуться двух клеток.</p></details>
+  <details><summary>До какого числа нужно знать таблицу умножения?</summary><p>В начальной школе учат таблицу до 10, обычно во 2–3 классах. Некоторые добавляют 11 и 12. На странице можно выбрать таблицу до 10 или до 12.</p></details>
+  <details><summary>Можно распечатать таблицу умножения?</summary><p>Да. Кнопка печати печатает только таблицу, чисто и в чёрно-белом, чтобы повесить у стола или на холодильник.</p></details>
+  <details><summary>Тренажёр таблицы умножения бесплатный?</summary><p>Да. Бесплатно, без регистрации и без рекламы. Ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->

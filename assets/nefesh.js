@@ -85,22 +85,23 @@
   var wordsBox = $('mywords');
   if (wordsBox) {
     var words = load('words', []), people = load('people', []);
-    var DEF_WORDS = ['זה רגע. הוא יעבור.', 'אני כבר עברתי רגעים כאלה.', 'מותר לי לבקש עזרה.'];
+    var RU = document.documentElement.lang === 'ru';
+    var DEF_WORDS = RU ? ['Это только момент. Он пройдёт.', 'Я уже переживал такие минуты.', 'Мне можно просить о помощи.'] : ['זה רגע. הוא יעבור.', 'אני כבר עברתי רגעים כאלה.', 'מותר לי לבקש עזרה.'];
     function renderWords() {
       var list = words.filter(Boolean);
       wordsBox.innerHTML = (list.length ? list : DEF_WORDS).map(function (w) { return '<blockquote>' + esc(w) + '</blockquote>'; }).join('') +
-        (list.length ? '' : '<p class="note" style="text-align:center">אלה משפטים לדוגמה. כשיהיה רגע טוב, אפשר לכתוב כאן את המשפטים שלך, במילים שלך.</p>');
+        (list.length ? '' : '<p class="note" style="text-align:center">' + (RU ? 'Это фразы для примера. В спокойную минуту можно написать здесь свои, своими словами.' : 'אלה משפטים לדוגמה. כשיהיה רגע טוב, אפשר לכתוב כאן את המשפטים שלך, במילים שלך.') + '</p>');
       var pb = $('mypeople');
       var pl = people.filter(function (p) { return p && p.n && p.p; });
       pb.innerHTML = pl.length ? pl.map(function (p) { return '<a href="#call" data-tel="' + esc(telHref(p.p)) + '" data-call><span>📞 ' + esc(p.n) + '</span><span class="ph">' + esc(p.p) + '</span></a>'; }).join('')
-        : '<p class="note" style="text-align:center">עוד לא הוספת אנשים. כשיהיה רגע טוב, אפשר להוסיף כאן שלושה אנשים שאפשר להתקשר אליהם.</p>';
+        : '<p class="note" style="text-align:center">' + (RU ? 'Пока нет ни одного человека. В спокойную минуту можно добавить сюда трёх людей, которым можно позвонить.' : 'עוד לא הוספת אנשים. כשיהיה רגע טוב, אפשר להוסיף כאן שלושה אנשים שאפשר להתקשר אליהם.') + '</p>';
       // מכתב לעצמי (N5), אם יש
       var letters = load('letters', []), lb = $('rega-letter');
       if (lb) {
         if (letters.length) {
           var L = letters[letters.length - 1];
           lb.hidden = false;
-          lb.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">כתבת לעצמך ב-' + esc(new Date(L.t).toLocaleDateString('he-IL')) + '</span>';
+          lb.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">' + (RU ? 'Вы написали себе ' : 'כתבת לעצמך ב-') + esc(new Date(L.t).toLocaleDateString(RU ? 'ru-RU' : 'he-IL')) + '</span>';
         } else lb.hidden = true;
       }
     }

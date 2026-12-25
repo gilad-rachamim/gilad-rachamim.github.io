@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "rav_atar_ru",
+ "title": "Сайт для раввина бесплатно, по одной форме | инструменты Гилада Рахамима",
+ "description": "Сайт для раввина: заполните одну форму и получите страницу со своей ссылкой — уроки с YouTube, расписание на неделю и вопросы в WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/rav.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как бесплатно открыть сайт для раввина?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Заполните форму на странице и нажмите «Создать ссылку на страницу». Страница готова сразу.\"}}, {\"@type\": \"Question\", \"name\": \"Уроки с YouTube обновляются сами?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Вставьте ссылку на канал, и последние уроки появятся на странице сами.\"}}, {\"@type\": \"Question\", \"name\": \"Как потом изменить данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сохраните ссылку редактирования. Она открывает форму со всеми данными, а изменение создаёт новую ссылку.\"}}, {\"@type\": \"Question\", \"name\": \"Нужна регистрация или пароль?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Без регистрации и пароля. Для обновления сохраните ссылку редактирования.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли уметь делать сайты?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Заполняете одну форму и получаете ссылку на сайт. Уроки с YouTube появляются сами.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/rav-ru.js\" defer></script>",
+ "og_title": "Сайт для раввина: личная страница с уроками, расписанием и вопросами в WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Сайт для раввина",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сайт для раввина и синагоги, бесплатно</h1>
+  <p class="sub">Достойная личная страница с вашей собственной ссылкой. Уроки с YouTube появляются сами, недельное расписание показывает «ближайший урок», а вопросы приходят прямо в WhatsApp. Для раввина, рабанит, синагоги, ешивы или организации.</p>
+  <div class="actions"><a class="btn btn-line btn-sm" href="/kodesh/r/#k=voM7HG" target="_blank" rel="noopener">Посмотреть пример страницы →</a></div>
+</header>
+<div class="tool">
+  <form class="k-form" id="ra-form" novalidate>
+    <div class="field"><span class="label">Чья это страница</span>
+      <div class="ra-kinds" role="radiogroup" aria-label="Чья это страница">
+        <label><input type="radio" name="k" value="rav" checked><span>Раввин</span></label>
+        <label><input type="radio" name="k" value="rabanit"><span>Рабанит</span></label>
+        <label><input type="radio" name="k" value="bk"><span>Синагога</span></label>
+        <label><input type="radio" name="k" value="yeshiva"><span>Ешива</span></label>
+        <label><input type="radio" name="k" value="org"><span>Организация</span></label>
+      </div>
+    </div>
+    <div class="field"><label for="ra-name">Имя</label><input id="ra-name" name="name" type="text" required maxlength="60" placeholder="Рав Моше Коэн · синагога «Оэль Ицхак»"></div>
+    <div class="field"><label for="ra-sub">Строка под именем <span class="opt">(необязательно)</span></label><input id="ra-sub" name="sub" type="text" maxlength="80" placeholder="Раввин общины, Рамот · глава ешивы"></div>
+    <div class="field"><label for="ra-intro">Приветственная фраза <span class="opt">(необязательно)</span></label><textarea id="ra-intro" name="intro" maxlength="300" placeholder="Добро пожаловать. Здесь вы найдёте уроки и простой способ задать любой вопрос."></textarea></div>
+    <div class="field"><span class="label">Фото <span class="opt">(необязательно)</span></span>
+      <div class="ra-pic"><img id="ra-picprev" alt="" hidden><label class="btn btn-line btn-sm" for="ra-pic" style="cursor:pointer">📷 Фото из телефона</label><input id="ra-pic" type="file" accept="image/*" hidden><button class="btn btn-line btn-sm" type="button" id="ra-picdel" hidden>Убрать</button></div>
+      <input name="imgurl" type="url" maxlength="300" dir="ltr" style="text-align:right" placeholder="или ссылка на фото: https://" aria-label="Ссылка на фото">
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-yi" checked> Нет фото? Использовать картинку YouTube-канала</label>
+    </div>
+    <div class="field"><span class="label">краски</span><div class="ra-ths" id="ra-ths" role="radiogroup" aria-label="краски"></div></div>
+
+    <div class="field"><label for="ra-yt">YouTube-канал <span class="opt">(необязательно)</span></label><input id="ra-yt" name="yt" type="text" maxlength="200" dir="ltr" style="text-align:right" placeholder="https://www.youtube.com/@..."><span class="opt" style="font-size:.9rem">Вставьте ссылку на канал. Последние уроки появятся на странице сами, а во время прямой трансляции она будет наверху.</span>
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-shorts" checked> Показывать и короткие видео (Shorts)</label></div>
+
+    <div class="field"><span class="label">Расписание на неделю <span class="opt">(постоянные уроки, необязательно)</span></span>
+      <div class="ra-rows" id="ra-rows"></div>
+      <button class="btn btn-line btn-sm" type="button" id="ra-add" style="justify-self:start">+ Ещё урок</button>
+    </div>
+
+    <div class="field"><label for="ra-ph">WhatsApp для вопросов <span class="opt">(необязательно)</span></label><input id="ra-ph" name="ph" type="tel" inputmode="tel" maxlength="20" dir="ltr" style="text-align:right" placeholder="050-0000000">
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-call"> Показывать и кнопку «Позвонить»</label></div>
+    <div class="field"><label for="ra-city">Недельная глава и время шабата для</label><select id="ra-city" name="city"></select></div>
+    <div class="field"><label for="ra-addr">Адрес для навигации <span class="opt">(необязательно)</span></label><input id="ra-addr" name="addr" type="text" maxlength="90" placeholder="ул. Рав Кук, 5, Иерусалим"></div>
+    <div class="field"><label for="ra-site">Другой сайт <span class="opt">(необязательно)</span></label><input id="ra-site" name="site" type="url" maxlength="150" dir="ltr" style="text-align:right" placeholder="https://"></div>
+    <div class="field"><label for="ra-mail">Почта <span class="opt">(необязательно)</span></label><input id="ra-mail" name="mail" type="email" maxlength="80" dir="ltr" style="text-align:right"></div>
+    <button class="btn btn-gold btn-block" type="submit">Создать ссылку на страницу</button>
+    <p class="privacy">Без регистрации и пароля. Все данные находятся в самой ссылке (для короткой ссылки они хранятся у нас только для того, чтобы она открывала страницу). То, что вы вводите, сохраняется и в этом телефоне, чтобы было легко обновлять. <button type="button" id="ra-demo" style="background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit">Заполнить пример</button></p>
+  </form>
+
+  <div class="res" id="ra-ready" hidden>
+    <h3>Страница готова!</h3>
+    <div class="field"><input id="ra-link" type="text" readonly aria-label="Ссылка на страницу"></div>
+    <p class="ra-ok" id="ra-ok"></p>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="ra-copy">Скопировать ссылку</button><a class="btn btn-line btn-sm" id="ra-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a><a class="btn btn-line btn-sm" id="ra-open" href="#" target="_blank" rel="noopener">Открыть страницу</a></div>
+    <div class="ra-qrbox" id="ra-qrwrap" hidden><div class="rv-qr" id="ra-qr"></div><div class="share-row"><button class="btn btn-line btn-sm" type="button" id="ra-qrdl">Скачать QR-код картинкой</button><a class="btn btn-line btn-sm" href="/kodesh/qr/en/">QR-табличка для печати (на английском)</a></div></div>
+    <p class="note">Чтобы обновить позже, сохраните ссылку редактирования. Она открывает форму со всеми данными. Изменение создаёт новую ссылку, а старая продолжает работать с прежними данными. Уроки с YouTube, ближайший урок и время шабата обновляются сами и по старой ссылке.</p>
+    <div class="field"><label for="ra-edit">Ссылка редактирования (только для вас)</label><input id="ra-edit" type="text" readonly dir="ltr" style="font-size:.8rem"></div>
+  </div>
+
+  <section class="ra-prev" aria-label="Предварительный просмотр"><h2>Так это будет выглядеть</h2><div id="ra-prev"></div></section>
+  <p class="disclaimer">Часть<a class="gold" href="/kodesh/ru/">Кодеш-инструменты</a>. Нужна лишь маленькая визитка? <a class="gold" href="/kodesh/kartis/en/">Визитка раввина (на английском)</a> · страница для синагоги с табличкой: <a class="gold" href="/kodesh/beit-knesset/en/">страница для синагоги (на английском)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сайт для раввина или синагоги без создания сайта</h2>
+  <p>Заполняете одну форму и получаете личную достойную страницу со своей ссылкой. Для раввина, рабанит, синагоги, ешивы или организации. Добавляете имя, фото, приветствие и цвета.</p>
+  <h3>Уроки появляются сами</h3>
+  <p>Вставьте ссылку на YouTube-канал, и последние уроки появятся на странице сами. Во время прямой трансляции она будет наверху. Добавьте недельное расписание с «ближайшим уроком», кнопку для вопросов в WhatsApp, недельную главу и время шабата, навигацию и почту.</p>
+  <p>Без регистрации и пароля. Вы получаете также QR-код для скачивания, табличку для печати и ссылку редактирования на будущее. Нужно что-то поменьше? <a class="gold" href="/kodesh/kartis/en/">Визитка раввина (на английском)</a>или <a class="gold" href="/kodesh/beit-knesset/en/">страница для синагоги (на английском)</a> с табличкой.</p>
+  <h3>Что есть на сайте</h3>
+  <p>Имя, фото и приветствие; последние уроки с YouTube-канала, а при желании и Shorts; кнопка вопросов в WhatsApp и кнопка звонка; недельная глава и время шабата по городу; навигация по адресу, другой сайт и почта. Незаполненное поле просто не показывается.</p>
+  <h3>Посмотрите заранее</h3>
+  <p>Кнопка «Посмотреть пример страницы» показывает, как выглядит сайт, ещё до заполнения. Можно выбрать раввина, рабанит, синагогу, ешиву или организацию, и тексты на странице подстроятся.</p>
+  <h3>Бесплатно и со своей ссылкой</h3>
+  <p>Сайт получает постоянную ссылку, которую можно поставить в статус, в подпись и в листок. Новые уроки с YouTube появляются сами, поэтому обновлять сайт каждую неделю не нужно. Подходит и синагоге, которой нужна страница с временем молитв и уроками, и организации, которой нужен один адрес для всех данных.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Ничего. Инструмент сделан как благое дело, без рекламы и сбора данных. Пользуйтесь сколько хотите и отправляйте габаю, раввину или друзьям.</p>
+  <h3>Запоминающийся адрес</h3>
+  <p>Короткая ссылка, которую отправляют в группы и печатают на визитке.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как бесплатно открыть сайт для раввина?</summary><p>Заполните форму на странице и нажмите «Создать ссылку на страницу». Страница готова сразу.</p></details>
+  <details><summary>Уроки с YouTube обновляются сами?</summary><p>Да. Вставьте ссылку на канал, и последние уроки появятся на странице сами.</p></details>
+  <details><summary>Как потом изменить данные?</summary><p>Сохраните ссылку редактирования. Она открывает форму со всеми данными, а изменение создаёт новую ссылку.</p></details>
+  <details><summary>Нужна регистрация или пароль?</summary><p>Нет. Без регистрации и пароля. Для обновления сохраните ссылку редактирования.</p></details>
+  <details><summary>Нужно ли уметь делать сайты?</summary><p>Нет. Заполняете одну форму и получаете ссылку на сайт. Уроки с YouTube появляются сами.</p></details>
+  <details><summary>Это работает и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->
