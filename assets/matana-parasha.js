@@ -1,6 +1,7 @@
 /* דף התודה /matana/parasha/toda/: העתקת המספר ומדידת לחיצות (הורדה, הקדשה, PayPal) */
 (function () {
   function ga(n) { try { if (window.gtag) gtag('event', n, { page: 'parasha' }); } catch (e) {} }
+  try { localStorage.setItem('hk-erka-in', String(Date.now())); } catch (e) {}
   // הקדשת העלון ישר מדף התודה (25.12.2026): אותו מבנה שדות כמו בדף /kodesh/parasha/hakdasha/
   var f = document.getElementById('hk-form');
   if (f) {

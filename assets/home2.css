@@ -132,3 +132,21 @@ body[data-tool=kelim_home] .k-sec.h-cats{background:#c9d8ff}
 body[data-tool=kelim_home] .h-video h2{margin:0 0 .8rem;color:#8ff5c8;font-size:1.4rem}
 .h-video .k-promo{max-width:270px;margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#001a5c}
 .h-video .k-promo video{display:block;width:100%;height:100%;object-fit:cover}
+/* ערכת שולחן שבת (25.12.2026): מקטע ההרשמה בדף הבית */
+body[data-tool=kelim_home] .h-erka{max-width:62rem;width:calc(100% - 1.2rem);box-sizing:border-box;margin:.4rem auto;padding:1.4rem 1rem 1.2rem;border-radius:26px;text-align:center;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 62%);color:#fff;border-bottom:7px solid #ffc400;box-shadow:0 14px 34px rgba(0,26,92,.3);scroll-margin-top:4.6rem}
+body[data-tool=kelim_home] .h-erka :is(h2,p,span,label,b){color:#fff}
+body[data-tool=kelim_home] .h-erka .he-pill{display:inline-block;background:#ffc400;color:#001a5c;font-weight:900;border-radius:99px;padding:.2rem 1rem}
+body[data-tool=kelim_home] .h-erka h2{font-family:var(--serif);font-size:clamp(2rem,8.5vw,3.4rem);font-weight:900;line-height:1.15;margin:.5rem 0 .3rem}
+.he-sub{font-size:1.15rem;font-weight:700;margin:0 auto .9rem;max-width:34rem}
+.he-grid{display:grid;gap:1rem;align-items:center}
+.he-grid img{width:100%;max-width:21rem;height:auto;margin:0 auto;border-radius:14px;transform:rotate(-2deg);box-shadow:8px 8px 0 rgba(0,0,0,.3)}
+@media(max-width:759px){.he-grid img{max-width:13rem}}
+@media(min-width:760px){.he-grid{grid-template-columns:1fr 1.15fr}}
+.h-erka .erka-form{max-width:27rem;margin:0 auto}
+.h-erka .erka-form button{background:#ffc400;color:#001a5c;border:0;box-shadow:0 5px 0 #a87f00}
+body[data-tool=kelim_home] .h-erka .he-links a{display:inline-flex;align-items:center;min-height:48px;color:#ffd84d;font-weight:800}
+.he-links{margin:.2rem 0 0}
+.he-kids{margin-top:.8rem;border-top:1px solid rgba(255,255,255,.35);padding-top:.7rem}
+.he-kids p{margin:0 0 .5rem}
+body[data-tool=kelim_home] .h-erka .he-kids a{display:inline-flex;align-items:center;min-height:48px;padding:.2rem 1.4rem;border:2px solid #fff;border-radius:14px;color:#fff;font-weight:900;text-decoration:none}
+
