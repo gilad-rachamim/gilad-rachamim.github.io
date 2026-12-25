@@ -11,7 +11,7 @@
     const t = document.createElement('p'); t.className = 'sheet-tab'; t.textContent = 'דף ' + (i + 1) + ' מתוך ' + n + ' · ' + s.dataset.name; s.prepend(t);
     if (i < n - 1) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sheet-next';
-      b.textContent = 'לדף הבא: ' + sheets[i + 1].dataset.name + ' ↓'; b.onclick = () => go(y(i + 1)); s.append(b);
+      b.textContent = (s.dataset.next || 'לדף הבא') + ' ↓'; b.onclick = () => go(y(i + 1)); s.append(b);
     }
     return a;
   });
@@ -51,5 +51,32 @@
     else if (nx && nx.getBoundingClientRect().top < innerHeight * .5 && e.target.matches(':focus-visible')) go(y(i));
   });
   fit();
+  /* כמה מגיעים לכל דף */
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; seen.unobserve(e.target);
+      if (window.gtag) gtag('event', 'daf_view', { daf: e.target.dataset.name });
+    }), { rootMargin: '0px 0px -60% 0px' });
+    sheets.forEach(s => seen.observe(s));
+  }
   if (location.hash.length > 1) setTimeout(() => jump(location.hash.slice(1)), 300);
+})();
+
+/* "מה צריך לעשות היום?": לחיצה על צורך מציגה רק את הכלים שלו. בלי JS הכול גלוי. */
+(() => {
+  const grid = document.querySelector('.h-cats .h-grid');
+  if (!grid) return;
+  const cats = [...grid.children], bar = document.createElement('div');
+  bar.className = 'h-pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'בחירת צורך');
+  const names = cats.map(c => c.querySelector('h3').textContent.trim());
+  const show = i => {
+    cats.forEach((c, k) => { c.hidden = i >= 0 && k !== i; });
+    [...bar.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === (i < 0 ? names.length : i))));
+  };
+  names.concat('הכול').forEach((n, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.onclick = () => { show(i === names.length ? -1 : i); if (window.gtag) gtag('event', 'need_pick', { need: n }); };
+    bar.append(b);
+  });
+  grid.before(bar); show(0);
 })();
