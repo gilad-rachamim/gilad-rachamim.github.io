@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_hagdarot_ru",
+ "title": "Локальный запуск нейросети: настройки под вашу карту",
+ "description": "Локальный запуск нейросети: выберите модель и видеокарту NVIDIA и получите настройки для Ollama, vLLM и llama.cpp с объяснением. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.hg-eng{display:flex;gap:.35rem;margin:1rem 0 .6rem}.hg-eng button{flex:1;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.hg-eng button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.hg-why{list-style:none;display:grid;gap:.4rem;margin-top:.4rem}.hg-why li{padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:6px;color:var(--parchment);line-height:1.6}.hg-why b{color:var(--cream)}.hg-blk{margin-top:.8rem}.hg-bh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.hg-bh b{color:var(--cream)}.hg-blk pre{margin-top:.4rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.55;padding:.8rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all}.tn-h{margin-top:1.2rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как запустить языковую модель на домашнем компьютере?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Самый простой способ – Ollama. Выберите модель и видеокарту в инструменте и получите Modelfile и готовые команды.\"}}, {\"@type\": \"Question\", \"name\": \"Чем отличаются Ollama и vLLM?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ollama прост и удобен для одного пользователя. vLLM создан, чтобы обслуживать много запросов одновременно, и быстрее под нагрузкой, но требует Linux.\"}}, {\"@type\": \"Question\", \"name\": \"Модель не помещается на видеокарту. Что делать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Инструмент сам снижает точность или длину контекста. Если всё равно не помещается, llama.cpp может перенести часть модели на процессор, но будет медленнее.\"}}, {\"@type\": \"Question\", \"name\": \"Это платно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Инструмент бесплатный, и Ollama, vLLM и llama.cpp тоже бесплатные программы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Как подключиться к модели из другой программы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Все три программы поднимают локальный сервер с интерфейсом, совместимым с OpenAI. В Ollama адрес localhost:11434, в vLLM обычно localhost:8000, а в llama-server обычно localhost:8080.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое GGUF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Формат файлов llama.cpp, в котором модель хранится уже сжатой, например до 4 или 8 бит. Ollama тоже использует его «под капотом».\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-hagdarot-ru.js\" defer></script>",
+ "og_title": "Локальный запуск нейросети: настройки под вашу карту",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Настройки запуска модели",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Локальный запуск нейросети: настройки для Ollama, vLLM и llama.cpp</h1>
+  <p class="sub">Выберите модель и видеокарту, а инструмент решит, что помещается в память, и даст готовые настройки для Ollama, vLLM или llama.cpp – останется только скопировать.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hg-form" novalidate>
+    <div class="field"><label for="hg-model">Модель</label><select id="hg-model"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="hg-gpu">Видеокарта</label><select id="hg-gpu"></select></div>
+      <div class="field"><label for="hg-n">Сколько видеокарт</label><input id="hg-n" type="number" min="1" max="8" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="hg-u">Кто будет пользоваться</label><select id="hg-u"><option value="1">Только я</option><option value="4">Несколько человек (до 4 одновременно)</option><option value="16">Сервер для команды (16 одновременно)</option></select></div>
+  </form>
+  <h2 class="tn-h">Что выбрано и почему</h2>
+  <ul class="hg-why" id="hg-why"></ul>
+  <div class="hg-eng" id="hg-eng" role="group" aria-label="Программа">
+    <button type="button" data-e="ollama">Ollama</button>
+    <button type="button" data-e="vllm">vLLM</button>
+    <button type="button" data-e="llamacpp">llama.cpp</button>
+  </div>
+  <p class="note">Ollama – самый простой старт. vLLM – самый быстрый для сервера с большим числом пользователей (Linux). llama.cpp – лёгкий, работает и тогда, когда часть модели находится на процессоре.</p>
+  <div id="hg-out"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить настройки себе</a>
+  </div>
+  <p class="disclaimer">Расчёт: веса + KV cache в FP16 на каждого пользователя + 1 GB накладных расходов, с запасом 10%. Названия тегов и моделей иногда меняются: если команда не работает, проверьте название на странице модели или вставьте ошибку в <a class="gold" href="/kelim/tichnut/shgiot/ru/">инструмент объяснения ошибок</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Хотите запустить ИИ-модель на своей видеокарте? Инструмент подбирает, что поместится в память, и даёт готовые настройки для Ollama и vLLM. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Запустить ИИ-модель на своём компьютере: готовые настройки</h2>
+  <p>Выберите модель, видеокарту NVIDIA, количество карт и кто будет пользоваться: только вы, несколько человек или это сервер для команды. Инструмент решает, какая точность и какая длина контекста помещаются в память, и объясняет каждое решение.</p>
+  <h3>Ollama, vLLM или llama.cpp</h3>
+  <p>Вы получаете готовые настройки для всех трёх, их можно сразу копировать. Ollama – самый простой для начала. vLLM – самый быстрый для сервера с большим числом пользователей, на Linux. llama.cpp лёгкий и работает даже тогда, когда часть модели находится на процессоре.</p>
+  <p>Расчёт: веса, KV cache в FP16 на каждого пользователя и 1 GB накладных расходов с запасом 10%. Названия моделей иногда меняются. Ещё: <a class="gold" href="/kelim/tichnut/vram/ru/">калькулятор VRAM</a> и <a class="gold" href="/kelim/tichnut/pkudot/ru/">генератор команд GPU</a>.</p>
+  <h3>Точность и длина контекста</h3>
+  <p>Более низкая точность, 8 или 4 бита, уменьшает модель в памяти ценой небольшой потери качества. Длина контекста определяет, сколько текста модель помнит в разговоре, и каждому дополнительному пользователю нужен свой KV cache. Поэтому серверу для команды нужно намного больше памяти, чем при запуске для одного.</p>
+  <h3>Что выбрать</h3>
+  <p>Только начинаете? Ollama: одна установка и одна команда. Нужен быстрый сервер для нескольких пользователей на Linux? vLLM. Небольшая видеокарта, на которую не помещается вся модель? llama.cpp, который умеет переносить часть модели на процессор.</p>
+  <h3>Что вы получите</h3>
+  <p>Готовые команды и настройки для каждой из трёх программ и короткое объяснение, почему выбраны именно такая точность и такая длина контекста. Инструмент сам подбирает точность и длину контекста, которые помещаются в память выбранной вами карты, и объясняет каждое решение простыми словами, чтобы вы понимали, что можно менять самим.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Сайт сделан как благотворительный проект, без рекламы и без сбора данных, регистрация не нужна. Если инструмент вам помог, отправьте его другу. А если вам чего-то не хватает, <a class="gold" href="/kelim/bakasha/ru/">напишите нам, какой инструмент сделать</a>.</p>
+  <h3>Перед установкой</h3>
+  <p>Проверьте, сколько памяти на видеокарте: <a class="gold" href="/kelim/tichnut/vram/ru/">калькулятор VRAM</a>.</p>
+  <h3>Ollama в три команды</h3>
+  <p>После установки: <code>ollama pull llama3.1:8b</code> скачивает модель, <code>ollama run llama3.1:8b</code> открывает диалог в терминале, а <code>ollama ps</code> показывает, какая модель сейчас загружена и какая её часть находится на видеокарте. Если там написано, что часть модели на процессоре, значит, она слишком велика для памяти и ответы будут медленными. Это момент выбрать меньшую точность или более короткий контекст – именно это инструмент и рассчитывает за вас. Чтобы изменить длину контекста постоянно, напишите <code>PARAMETER num_ctx 8192</code> в файле Modelfile и соберите из него свою модель командой <code>ollama create</code>. А все уже скачанные модели с размером каждой можно увидеть через <code>ollama list</code>.</p>
+  <h3>vLLM: сервер для нескольких пользователей</h3>
+  <p>vLLM запускают как сервер: <code>vllm serve Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90</code>. Три важных флага:</p>
+  <ul>
+  <li><code>--max-model-len</code>: максимальная длина контекста. Чем она больше, тем меньше места остаётся для одновременных пользователей.</li>
+  <li><code>--gpu-memory-utilization</code>: какую часть памяти vLLM занимает заранее. 0.90 оставляет небольшой запас системе.</li>
+  <li><code>--tensor-parallel-size 2</code>: делит модель между двумя видеокартами, когда она не помещается на одну.</li>
+  </ul>
+  <h3>llama.cpp: когда видеокарта небольшая</h3>
+  <p>В llama.cpp запускают <code>llama-server -m model.gguf -c 8192 -ngl 99</code>. Флаг <code>-c</code> задаёт длину контекста, а <code>-ngl</code> определяет, сколько слоёв модели загружается на видеокарту. 99 означает «все». Если памяти не хватает, уменьшите число, и остальные слои будут работать на процессоре. Это медленнее, зато даже на карте с 8 GB можно запустить модель, которая иначе не поместилась бы.</p>
+  <h3>Частые ошибки при первом запуске</h3>
+  <ul>
+  <li>Задавать очень длинный контекст «на всякий случай». KV cache растёт вместе с длиной и иногда занимает больше, чем сама модель.</li>
+  <li>Скачивать модель в полной точности, когда домашняя видеокарта её не вмещает. 4-битная версия большой модели обычно даёт больше, чем маленькая модель в полной точности.</li>
+  <li>Запускать две программы одновременно на одной карте и получить ошибку памяти, похожую на неисправность.</li>
+  <li>Открывать сервер всей сети без пароля. Локальный сервер предназначен для вашего компьютера; если открываете его другим, поставьте перед ним защиту.</li>
+  </ul>
+  <p>Если вы ещё выбираете, какую видеокарту купить, начните со <a class="gold" href="/kelim/tichnut/gpu/ru/">сравнения видеокарт NVIDIA</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как запустить языковую модель на домашнем компьютере?</summary><p>Самый простой способ – Ollama. Выберите модель и видеокарту в инструменте и получите Modelfile и готовые команды.</p></details>
+  <details><summary>Чем отличаются Ollama и vLLM?</summary><p>Ollama прост и удобен для одного пользователя. vLLM создан, чтобы обслуживать много запросов одновременно, и быстрее под нагрузкой, но требует Linux.</p></details>
+  <details><summary>Модель не помещается на видеокарту. Что делать?</summary><p>Инструмент сам снижает точность или длину контекста. Если всё равно не помещается, llama.cpp может перенести часть модели на процессор, но будет медленнее.</p></details>
+  <details><summary>Это платно?</summary><p>Нет. Инструмент бесплатный, и Ollama, vLLM и llama.cpp тоже бесплатные программы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.</p></details>
+  <details><summary>Как подключиться к модели из другой программы?</summary><p>Все три программы поднимают локальный сервер с интерфейсом, совместимым с OpenAI. В Ollama адрес localhost:11434, в vLLM обычно localhost:8000, а в llama-server обычно localhost:8080.</p></details>
+  <details><summary>Что такое GGUF?</summary><p>Формат файлов llama.cpp, в котором модель хранится уже сжатой, например до 4 или 8 бит. Ollama тоже использует его «под капотом».</p></details>
+</section>
+<!--/seo-txt-->

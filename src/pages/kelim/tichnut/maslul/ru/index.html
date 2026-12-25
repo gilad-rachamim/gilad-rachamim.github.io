@@ -1,0 +1,173 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_maslul_ru",
+ "title": "Обучение CUDA с нуля: два маршрута с упражнениями",
+ "description": "Обучение CUDA с нуля: выберите маршрут – запуск ИИ на видеокарте NVIDIA или параллельное программирование. На каждом шаге упражнение и инструмент.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-tabs{display:flex;gap:.4rem;margin-bottom:1rem}.ms-tabs button{flex:1;padding:.7rem .5rem;border:1px solid var(--line);border-radius:14px;background:none;color:var(--body);font:inherit;cursor:pointer;line-height:1.35}.ms-tabs button b{display:block;font-size:1.05rem;color:var(--parchment)}.ms-tabs button small{color:var(--muted);font-size:.82rem}.ms-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.1)}.ms-tabs button[aria-pressed=true] b{color:var(--cream)}.ms-prog{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem}.ms-prog div{flex:1;height:.5rem;border-radius:99px;background:var(--line);overflow:hidden}.ms-prog i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.ms-intro{color:var(--parchment);line-height:1.7;margin-bottom:.8rem}.ms-step{position:relative;padding:1rem 1rem 1rem 1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;counter-increment:st}.ms-step.done{border-color:var(--gold-soft);background:rgba(216,179,95,.05)}.ms-step h3{color:var(--cream);font-size:1.15rem;margin-bottom:.35rem;padding-left:5.5rem}.ms-step h3::before{content:counter(st) '. ';color:var(--gold)}.ms-step p,.ms-step li{color:var(--parchment);line-height:1.7}.ms-step ul{padding-right:1.2rem;margin:.3rem 0}.ms-con{margin:.6rem 0;padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:6px}.ms-con b{color:var(--gold)}.ms-ex{margin-top:.6rem}.ms-ex>b{color:var(--cream)}.ms-ex pre{margin-top:.35rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.5;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre;overflow-x:auto}.ms-ex button{margin-top:.35rem}.ms-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}.ms-done{position:absolute;top:.9rem;left:.9rem;display:flex;align-items:center;gap:.3rem;color:var(--muted);font-size:.88rem;cursor:pointer}.ms-done input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.ms-track{counter-reset:st}.ms-ans{margin-top:.4rem;color:var(--body)}.ms-ans summary{cursor:pointer;color:var(--gold)}@media print{.topbar,.site-foot,.crumbs,.no-print,.ms-tabs,.ms-done{display:none!important}.ms-track{display:block!important}body{background:#fff}.ms-step,.ms-step p,.ms-step li,.ms-step h3{color:#000;border-color:#999}.ms-ex pre{background:#f3f3f3;color:#000}}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"С чего начать изучать CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"С понимания модели программирования: grid, block и thread, а затем иерархии памяти. В маршруте для студентов всё идёт именно в этом порядке.\"}}, {\"@type\": \"Question\", \"name\": \"Нужна ли видеокарта NVIDIA, чтобы начать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Для практического маршрута – да. Можно начать с шагов с объяснениями, а запускать код позже.\"}}, {\"@type\": \"Question\", \"name\": \"Подходит ли маршрут тем, кто не программирует?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Первый маршрут подходит начинающим, которые хотят запустить модель. Второй требует опыта программирования.\"}}, {\"@type\": \"Question\", \"name\": \"Всё объясняется по-русски?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, все объяснения на русском. Технические термины остаются на английском, как в работе.\"}}, {\"@type\": \"Question\", \"name\": \"Нужна ли видеокарта NVIDIA, чтобы изучать CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Чтобы запускать код CUDA – да. Понятия можно изучать и без карты, а код запускать в облаке, например в Google Colab.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-maslul-ru.js\" defer></script>",
+ "og_title": "Обучение CUDA с нуля: два маршрута с упражнениями",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "С чего начать",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Обучение CUDA с нуля: с чего начать</h1>
+  <p class="sub">Два коротких маршрута на русском: один для тех, кто хочет запускать ИИ на видеокарте NVIDIA, другой – для студентов компьютерной инженерии, изучающих параллельное программирование и архитектуру. На каждом шаге – одно понятие, маленькое упражнение и инструмент в помощь.</p>
+</header>
+<div class="tool">
+  <div class="ms-tabs" role="group" aria-label="Выбор маршрута">
+    <button type="button" data-t="ai" aria-pressed="true"><b>🤖 Начинаем с ИИ</b><small>Запускать и обучать модели</small></button>
+    <button type="button" data-t="eng" aria-pressed="false"><b>🎓 Компьютерная инженерия</b><small>CUDA, память и производительность</small></button>
+  </div>
+
+  <section class="ms-track" id="ms-ai">
+    <div class="ms-prog"><div><i id="ms-bar-ai"></i></div><span id="ms-cnt-ai"></span></div>
+    <p class="ms-intro">Предварительные знания о GPU не нужны. Нужен компьютер с видеокартой NVIDIA (или аккаунт в облаке) и базовый Python.</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai1"> Готово</label>
+      <h3>Познакомьтесь со своей видеокартой</h3>
+      <p>Прежде всего: какая у вас карта, сколько памяти и какой драйвер.</p>
+      <p class="ms-con"><b>VRAM</b> – память на самой видеокарте. Она определяет, какая модель вообще поместится. <b>Compute Capability</b> – поколение карты (например, 8.9 = RTX 40).</p>
+      <div class="ms-ex"><b>Упражнение:</b> Запустите и запишите название карты, сколько в ней GB и значение "CUDA Version".<pre>nvidia-smi</pre><button type="button" class="btn btn-line btn-sm" data-copy>Скопировать</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/ru/">Генератор команд →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/ru/">Сравнение видеокарт →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai2"> Готово</label>
+      <h3>Установите PyTorch, который видит видеокарту</h3>
+      <p>Самая частая ошибка: устанавливают PyTorch без CUDA, и всё медленно работает на процессоре, а этого не замечают.</p>
+      <p class="ms-con"><b>CUDA</b> – язык и библиотеки NVIDIA, которые позволяют программам выполнять вычисления на видеокарте.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Должно быть видно <code>True</code> и название видеокарты.<pre>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre><button type="button" class="btn btn-line btn-sm" data-copy>Скопировать</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/ru/">Правильная команда установки →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/ru/">Появилась ошибка? →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai3"> Готово</label>
+      <h3>Запустите первую языковую модель</h3>
+      <p>Самый простой путь – Ollama: одна команда, и модель работает у вас, без интернета и без оплаты.</p>
+      <p class="ms-con"><b>Квантование</b> – хранить каждое число модели в меньшем количестве бит (8 или 4 вместо 16). Модель становится в 2–4 раза меньше и помещается на карту поменьше.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Проверьте в калькуляторе, сколько нужно VRAM, а затем получите точные настройки для своей карты.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/vram/ru/">Калькулятор VRAM →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/hagdarot/ru/">Настройки запуска →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai4"> Готово</label>
+      <h3>Поймите, почему это быстро (или медленно)</h3>
+      <p>Чтобы написать каждое слово, видеокарта читает всю модель из памяти. Поэтому скорость памяти важнее вычислительной мощности.</p>
+      <p class="ms-con"><b>Токен</b> – кусочек слова (примерно ¾ английского слова). <b>Пропускная способность</b> – сколько GB видеокарта читает в секунду.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Сравните в калькуляторе одну и ту же модель в FP16 и в 4 битах. Во сколько раз быстрее и почему?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/ru/">Сколько токенов в секунду →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai5"> Готово</label>
+      <h3>Обучите что-нибудь небольшое своё (LoRA)</h3>
+      <p>Модель не обучают с нуля. Берут готовую и учат её чему-то небольшому – стилю, теме, формату – с помощью LoRA.</p>
+      <p class="ms-con"><b>LoRA</b> – вместо изменения всей модели к ней добавляют маленькие «адаптеры» и обучают только их. Это сильно экономит память и время.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Посчитайте, сколько времени займёт обучение модели 3B на 2000 примеров на вашей видеокарте.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/ru/">Время и стоимость обучения →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/ru/">Привести в порядок файл данных (JSON) →</a></div>
+    </div>
+  </section>
+
+  <section class="ms-track" id="ms-eng" hidden>
+    <div class="ms-prog"><div><i id="ms-bar-eng"></i></div><span id="ms-cnt-eng"></span></div>
+    <p class="ms-intro">Подходит к курсам вроде параллельного программирования, архитектуры компьютеров и вычислительных систем. Нужны базовый C, видеокарта NVIDIA и CUDA Toolkit (или Google Colab с GPU).</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en1"> Готово</label>
+      <h3>Модель программирования: grid, block, thread</h3>
+      <p>Ядро (kernel) – это функция, которая выполняется тысячи раз параллельно. Каждое выполнение – это thread, threads объединяются в блоки, а блоки – в grid.</p>
+      <p class="ms-con"><b>warp</b> – группа из 32 threads, выполняющих одну и ту же инструкцию в один и тот же момент (SIMT). Если if разделяет их, они ждут друг друга (divergence).</p>
+      <div class="ms-ex"><b>Упражнение:</b> Сложение векторов. Обратите внимание на проверку <code>i &lt; n</code> – без неё происходит выход за границы массива.<pre>__global__ void add(const float* a, const float* b, float* c, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i &lt; n) c[i] = a[i] + b[i];
+}
+// launch: add&lt;&lt;&lt;(n + 255) / 256, 256&gt;&gt;&gt;(a, b, c, n);</pre><button type="button" class="btn btn-line btn-sm" data-copy>Скопировать</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/ru/">Как компилировать с nvcc →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en2"> Готово</label>
+      <h3>Иерархия памяти</h3>
+      <p>Регистры (самые быстрые, свои у каждого thread) → shared memory (общая для блока, на кристалле) → global memory (это VRAM, большая и относительно медленная).</p>
+      <p class="ms-con"><b>coalescing</b> – когда 32 threads одного warp читают соседние адреса, видеокарта объединяет их в одно чтение. «Разбросанное» чтение может быть в разы медленнее.</p>
+      <div class="ms-ex"><b>Вопрос для размышления:</b> Почему при умножении матриц перед вычислением в shared memory загружают «плитку» (tile)?
+        <details class="ms-ans"><summary>Ответ</summary>Потому что каждое значение многократно читают разные threads. Его один раз загружают из медленной global memory в быструю общую память, и все читают оттуда. Так число обращений к global memory сокращается пропорционально размеру плитки.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/ru/">Пропускная способность по видеокартам →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> Готово</label>
+      <h3>Occupancy и сокрытие задержки</h3>
+      <p>Обращение к памяти занимает сотни тактов. Пока один warp ждёт, SM переключается на другой warp. Чем больше активных warps, тем легче скрыть ожидание.</p>
+      <p class="ms-con"><b>occupancy</b> – сколько warps из возможного максимума активно на SM. Ограничивают occupancy регистры, shared memory и размер блока.</p>
+      <div class="ms-ex"><b>Упражнение:</b> В калькуляторе задайте CC 8.9, блок 256, 64 регистра и 0 shared memory. Что ограничивает? Что происходит при 32 регистрах?
+        <details class="ms-ans"><summary>Ответ</summary>При 64 регистрах помещается только 4 блока из-за регистров: это 32 из 48 warps (67%). При 32 регистрах помещается 6 блоков, то есть 48 warps (100%).</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/occupancy/ru/">Калькулятор Occupancy →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en4"> Готово</label>
+      <h3>Отладка на видеокарте</h3>
+      <p>Ошибка в ядре не всегда всплывает там, где она произошла, – вызовы видеокарты асинхронны. Поэтому проверяют ошибку после каждого вызова и запускают инструмент, который проверяет каждое обращение к памяти.</p>
+      <p class="ms-con"><b>Асинхронность</b> – процессор отправляет работу видеокарте и идёт дальше, не дожидаясь. Ошибка обнаруживается только при следующей синхронизации.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Уберите <code>if (i &lt; n)</code> из первого упражнения, запустите с n, не кратным 256, а затем:<pre>compute-sanitizer ./add</pre><button type="button" class="btn btn-line btn-sm" data-copy>Скопировать</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/ru/">Объяснение ошибок CUDA →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en5"> Готово</label>
+      <h3>Roofline: ограничено памятью или вычислениями?</h3>
+      <p>У каждого ядра есть <b>арифметическая интенсивность</b> – сколько вычислительных операций приходится на каждый прочитанный байт. Если она низкая, ядро ограничено пропускной способностью, и улучшать вычисления бессмысленно.</p>
+      <p class="ms-con"><b>Roofline</b> – график, показывающий потолок видеокарты: максимальная скорость = min(вычислительная мощность, пропускная способность × арифметическая интенсивность).</p>
+      <div class="ms-ex"><b>Упражнение:</b> Какова арифметическая интенсивность сложения векторов (float)?
+        <details class="ms-ans"><summary>Ответ</summary>Одна операция (сложение) на каждые 12 байт (читаем 2 × 4 и записываем 4) ≈ 0,08 FLOP/byte. Это очень далеко от точки, где видеокарта ограничена вычислениями, поэтому это ядро ограничено памятью. Тот же принцип объясняет, почему языковые модели пишут со скоростью, заданной пропускной способностью.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/ru/">Демонстрация: скорость языковой модели →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/ru/">ncu и nsys для измерений →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en6"> Готово</label>
+      <h3>Поколения: от Volta до Blackwell</h3>
+      <p>Каждое поколение что-то добавило: Volta – первые Tensor Cores; Ampere – BF16 и TF32; Ada и Hopper – FP8; Hopper – Thread Block Clusters и TMA; Blackwell – FP4.</p>
+      <p class="ms-con"><b>Tensor Core</b> – блок, выполняющий умножение небольших матриц одной инструкцией. Отсюда основная сила видеокарт для ИИ.</p>
+      <div class="ms-ex"><b>Упражнение:</b> Сравните в инструменте V100, A100 и H100: во сколько раз выросла пропускная способность и во сколько – объём памяти?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/ru/">Сравнение видеокарт →</a></div>
+    </div>
+  </section>
+
+  <p class="tn-shut">💛 Этот инструмент бесплатный и без рекламы. Я делаю его сам и оплачиваю из своего кармана, с любовью. Если он вам помогает, <a class="gold" href="/kelim/tichnut/ru/#shutafim">можно стать партнёрами проекта</a>: спонсорство, упражнение, которое вы напишете, или небольшая поддержка.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="ms-print">Распечатать оба маршрута</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Обучение CUDA с нуля на русском – для начинающих и студентов компьютерной инженерии, с упражнениями и инструментами. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить однокурснику</a>
+  </div>
+  <p class="disclaimer">Отметки «Готово» сохраняются только на вашем телефоне. Маршрут – это введение, он не заменяет курс или CUDA Programming Guide от NVIDIA.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Изучать GPU и CUDA на русском, шаг за шагом</h2>
+  <p>Два маршрута. Первый – для начинающих, которые хотят запускать ИИ на видеокарте NVIDIA: познакомиться с картой, установить PyTorch, который её видит, запустить первую языковую модель, понять, почему это быстро или медленно, и обучить что-нибудь небольшое с LoRA.</p>
+  <h3>Для студентов компьютерной инженерии</h3>
+  <p>Второй маршрут – параллельное программирование на CUDA: модель grid, block и thread, иерархия памяти, occupancy и сокрытие задержки и многое другое. Возле многих шагов есть ссылка на инструмент сайта, который помогает потренироваться.</p>
+  <p>Бесплатно и без регистрации. Инструменты по пути: <a class="gold" href="/kelim/tichnut/pkudot/ru/">генератор команд GPU</a>, <a class="gold" href="/kelim/tichnut/occupancy/ru/">калькулятор Occupancy</a> и <a class="gold" href="/kelim/tichnut/vram/ru/">калькулятор VRAM</a>.</p>
+  <p>Для курса архитектуры компьютеров: <a class="gold" href="/kelim/tichnut/bits/ru/">конвертер систем счисления и битов</a>.</p>
+  <h3>Как пользоваться маршрутом</h3>
+  <p>Выберите маршрут: «Начинаем с ИИ» или «Компьютерная инженерия». Каждый шаг – небольшое задание с кнопкой «Готово». Пройденные шаги сохраняются на телефоне, так что завтра можно продолжить. В части шагов есть команда для копирования или вопрос с ответом, в других – ссылка на инструмент, который отрабатывает именно то, что вы изучаете.</p>
+  <h3>Кому это подходит</h3>
+  <p>Студентам курсов архитектуры компьютеров и параллельного программирования, разработчикам, которые хотят начать с ИИ на домашней видеокарте, и тем, кто купил карту NVIDIA и не знает, с чего начать. Предварительные знания CUDA не нужны, а для маршрута ИИ не нужно и продвинутое программирование.</p>
+  <h3>Что изучают в каждом маршруте</h3>
+  <p>В маршруте ИИ: знакомство с картой, установка PyTorch, запуск языковой модели, понимание скорости и памяти, обучение с LoRA. В маршруте компьютерной инженерии: grid, block и thread, иерархия памяти, occupancy и измерения с ncu и nsys.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Сайт сделан как благотворительный проект, без рекламы и без сбора данных, регистрация не нужна. Если инструмент вам помог, отправьте его другу. А если вам чего-то не хватает, <a class="gold" href="/kelim/bakasha/ru/">напишите нам, какой инструмент сделать</a>.</p>
+  <h3>Сколько времени это занимает</h3>
+  <p>Примерно два-три часа в неделю на протяжении нескольких месяцев.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>С чего начать изучать CUDA?</summary><p>С понимания модели программирования: grid, block и thread, а затем иерархии памяти. В маршруте для студентов всё идёт именно в этом порядке.</p></details>
+  <details><summary>Нужна ли видеокарта NVIDIA, чтобы начать?</summary><p>Для практического маршрута – да. Можно начать с шагов с объяснениями, а запускать код позже.</p></details>
+  <details><summary>Подходит ли маршрут тем, кто не программирует?</summary><p>Первый маршрут подходит начинающим, которые хотят запустить модель. Второй требует опыта программирования.</p></details>
+  <details><summary>Всё объясняется по-русски?</summary><p>Да, все объяснения на русском. Технические термины остаются на английском, как в работе.</p></details>
+  <details><summary>Нужна ли видеокарта NVIDIA, чтобы изучать CUDA?</summary><p>Чтобы запускать код CUDA – да. Понятия можно изучать и без карты, а код запускать в облаке, например в Google Colab.</p></details>
+</section>
+<!--/seo-txt-->

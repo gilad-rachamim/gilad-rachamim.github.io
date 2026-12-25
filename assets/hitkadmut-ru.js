@@ -17,7 +17,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sunday() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return d; }
   HK.today = function () { return key(); };
-  HK.days = function (n) { return n === 1 ? 'один день' : n === 2 ? 'два дня' : n + ' дн.'; };
+  HK.days = function (n) { var a = n % 10, b = n % 100; return n === 1 ? 'один день' : n === 2 ? 'два дня' : n + (a === 1 && b !== 11 ? ' день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ' дня' : ' дней'); };
 
   HK.load = function (k) { try { return JSON.parse(localStorage.getItem('hitkadmut-' + k) || '{}') || {}; } catch (e) { return {}; } };
   HK.save = function (k, o) { try { localStorage.setItem('hitkadmut-' + k, JSON.stringify(o)); } catch (e) {} };
@@ -93,12 +93,12 @@
   // כלי חדש עם data-hk = שורה חדשה כאן. g = גרסה עדינה (בלי רצף ובלי יעד).
   HK.TOOLS = [
     { k: 'kartisiot', n: 'Карточки для повторения', u: '/limudim/kartisiot/', i: '📇', w: 'повторения' },
-    { k: 'yomi', n: 'Ежедневная учёба для сиюма', u: '/limudim/yomi/', i: '📖', w: 'учёбы' },
+    { k: 'yomi', n: 'Ежедневная учёба к сиюму (завершению книги)', u: '/limudim/yomi/', i: '📖', w: 'учёбы' },
     { k: 'matematika', n: 'Тренировка по математике', u: '/limudim/matematika/', i: '➗', w: 'тренировки' },
     { k: 'timer', n: 'Таймер учёбы', u: '/limudim/timer/', i: '⏱️', w: 'учёбы' },
     { k: 'mivchan', n: 'Планировщик к экзамену', u: '/limudim/mivchan/', i: '🎯', w: 'учёбы' },
     { k: 'tehillim', n: 'Сиюм Теилим', u: '/kodesh/tehillim/', i: '📜', w: 'Теилим', goal: 3 },
-    { k: 'omer', n: 'Пиркей авот к счёту омера', u: '/kodesh/omer-avot/', i: '🌾', w: 'учёбы' },
+    { k: 'omer', n: 'Пиркей Авот к счёту омера', u: '/kodesh/omer-avot/', i: '🌾', w: 'учёбы' },
     { k: 'hayom', n: 'Главное за сегодня', u: '/nefesh/hayom/', i: '🌱', g: 1, verb: 'Вы возвращались:' },
     { k: 'yoman', n: 'Голосовой дневник', u: '/nefesh/yoman/', i: '🎙️', g: 1, verb: 'Вы записывали:' }
   ];
@@ -113,7 +113,7 @@
     used0.sort(function (a, b) { return (b.st.today - a.st.today) || (b.st.total - a.st.total); });
     var days = Object.keys(all), week = days.filter(function (d) { return d >= wk; }).length, today = !!all[key()];
     var head = !days.length ? '<b>🌱 Вы ещё не начинали</b><span>Выберите один из инструментов ниже. Каждый день, когда вы к нему возвращаетесь, засчитывается здесь, только на вашем телефоне.</span>'
-      : '<b>' + (today ? '✓ Сегодня вы уже заходили' : '🌱 Сегодняшний день ещё ждёт вас') + '</b><span>На этой неделе: ' + HK.days(week) + ' учёбы и дел · всего ' + HK.days(days.length) + '</span>';
+      : '<b>' + (today ? '✓ Сегодня вы уже заходили' : '🌱 Сегодняшний день ещё ждёт вас') + '</b><span>На этой неделе: ' + HK.days(week) + ' учёбы и практики · всего ' + HK.days(days.length) + '</span>';
     function card(x) {
       var t = x.t, st = x.st, line;
       if (!st.total) line = '<span class="hk-c-l">Вы ещё не начинали · начать ›</span>';
@@ -161,9 +161,9 @@
         (o.line ? '<p>' + esc(o.line) + '</p>' : '') +
         '<div class="hk-pills">' + pills + '</div>' +
         (r.earned ? '<div class="hk-badge-new"><b>🏅 Вы выполнили недельную цель!</b><span>' + HK.days(st.goal) + ' на этой неделе. Значок сохранён у вас, а новая цель начнётся в воскресенье.</span></div>' : '') +
-        '<div class="hk-help"><b>Одну минуту, от всего сердца 🙏</b>' +
-          '<p>' + esc(o.help || 'Инструменты здесь бесплатные и без рекламы') + '. Меня зовут Гилад Рахамим, я получил ранение в Хан-Юнисе и делаю этот сайт один, с любовью. Он тоже стоит мне денег каждый месяц. Если он вам помогает, помочь можно двумя способами:</p>' +
-          '<ol><li><b>Отправьте одному другу</b>, которому это может пригодиться. Это помогает больше всего.</li><li>Кто хочет и может: <b>поддержите проект</b> любой суммой.</li></ol>' +
+        '<div class="hk-help"><b>Минутку внимания: это от всего сердца 🙏</b>' +
+          '<p>' + esc(o.help || 'Инструменты здесь бесплатные и без рекламы') + '. Меня зовут Гилад Рахамим, я получил ранение в Хан-Юнисе и делаю этот сайт один, с любовью. К тому же он каждый месяц стоит мне денег. Если он вам помогает, помочь можно двумя способами:</p>' +
+          '<ol><li><b>Отправьте одному другу</b>, которому это может пригодиться. Это помогает больше всего.</li><li>Если хотите и можете, <b>поддержите проект</b> любой суммой.</li></ol>' +
           '<div class="hk-acts"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a>' +
           '<button class="btn btn-line btn-sm" type="button" data-hk-give>💛 Поддержать проект</button></div>' +
           '<div class="hk-give" hidden><p>Через Bit или PayBox на номер <b dir="ltr">058-404-9049</b>. В комментарии можно написать «инструменты», чтобы я знал и поблагодарил вас.</p>' +
@@ -189,7 +189,7 @@
     '.hk-x{position:absolute;top:.35rem;left:.45rem;background:none;border:0;color:var(--muted,#aaa);font-size:1.1rem;cursor:pointer;padding:.2rem .4rem}' +
     '.hk-pills{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.3rem 0 .6rem}.hk-pills span{border:1px solid var(--line,#555);border-radius:999px;padding:.15rem .7rem;color:var(--cream,#fff6e0)}' +
     '.hk-badge-new{border:1px dashed var(--gold,#d8b35f);border-radius:12px;padding:.5rem;margin:.4rem 0 .6rem}.hk-badge-new b{display:block;color:var(--gold-hi,#f0cf7f)}.hk-badge-new span{color:var(--parchment,#e9dfc7)}' +
-    '.hk-help{text-align:right;border-top:1px dashed var(--line,#555);padding-top:.8rem;color:var(--parchment,#e9dfc7)}.hk-help>b{color:var(--gold-hi,#f0cf7f)}.hk-help p{margin:.3rem 0}.hk-help ol{margin:.3rem 1.2rem .5rem 0;padding:0}' +
+    '.hk-help{text-align:left;border-top:1px dashed var(--line,#555);padding-top:.8rem;color:var(--parchment,#e9dfc7)}.hk-help>b{color:var(--gold-hi,#f0cf7f)}.hk-help p{margin:.3rem 0}.hk-help ol{margin:.3rem 0 .5rem 1.2rem;padding:0}' +
     '.hk-acts{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem}.hk-give{margin-top:.6rem;text-align:center}' +
     '.hk-all{color:var(--gold,#d8b35f);font-size:.85rem;white-space:nowrap;margin-inline-start:.3rem}' +
     '.hk-sum{border:1px solid var(--gold,#d8b35f);border-radius:16px;padding:.9rem 1rem;text-align:center;background:rgba(216,179,95,.08)}.hk-sum b{display:block;color:var(--cream,#fff6e0);font-size:1.2rem}.hk-sum span{color:var(--parchment,#e9dfc7)}' +

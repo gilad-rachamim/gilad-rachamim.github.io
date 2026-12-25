@@ -73,8 +73,8 @@
     function words(ms) {
       var s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, a = [];
       if (h) a.push(h === 1 ? L10N({ he: '1 час', fr: '1 heure' }) : h === 2 ? L10N({ he: '2 часа', fr: '2 heures' }) : h + L10N({ he: ' ч', fr: ' heures' }));
-      if (m) a.push(m === 1 ? L10N({ he: '1 минута', fr: '1 minute' }) : m + L10N({ he: ' мин', fr: ' minutes' }));
-      if (x) a.push(x === 1 ? L10N({ he: '1 секунда', fr: '1 seconde' }) : x + L10N({ he: ' сек', fr: ' secondes' }));
+      if (m) a.push(m === 1 ? L10N({ he: '1 мин', fr: '1 minute' }) : m + L10N({ he: ' мин', fr: ' minutes' }));
+      if (x) a.push(x === 1 ? L10N({ he: '1 сек', fr: '1 seconde' }) : x + L10N({ he: ' сек', fr: ' secondes' }));
       return a.join(L10N({ he: ' и ', fr: ' et ' })) .replace(/ ו(\d)/g, L10N({ he: ' и $1', fr: ' et $1' })) || L10N({ he: '0 сек', fr: '0 seconde' });
     }
     function fields() {
@@ -87,7 +87,7 @@
       $('ft-t').textContent = txt;
       $('ft-t').classList.toggle('long', txt.length > 5);
       clock.classList.toggle('brk', !!st.done);
-      $('ft-lbl').textContent = st.done ? L10N({ he: '⏰ Время вышло!', fr: '⏰ Temps écoulé !' }) : (st.label || L10N({ he: 'Таймер на ', fr: 'Minuteur de ' }) + words(st.len));
+      $('ft-lbl').textContent = st.done ? L10N({ he: '⏰ Время вышло!', fr: '⏰ Temps écoulé !' }) : (st.label || L10N({ he: 'Таймер: ', fr: 'Minuteur de ' }) + words(st.len));
       $('ft-ring').style.width = (st.len ? 100 - ms * 100 / st.len : 0) + '%';
       go.textContent = st.running ? L10N({ he: 'Пауза ⏸', fr: 'Pause ⏸' }) : st.done ? L10N({ he: 'Ещё раз ▶', fr: 'Encore une fois ▶' }) : (ms < st.len ? L10N({ he: 'Продолжить ▶', fr: 'Reprendre ▶' }) : L10N({ he: 'Старт ▶', fr: 'Démarrer ▶' }));
       running.ft = st.running;
@@ -96,7 +96,7 @@
     function finish() {
       st.running = false; st.left = 0; st.done = true; persist(); wake(false);
       if (st.sound) beep(4);
-      notify(L10N({ he: 'Таймер закончился', fr: 'Le minuteur est terminé' }), st.label || L10N({ he: 'Прошло ', fr: 'Temps écoulé : ' }) + words(st.len) + '.');
+      notify(L10N({ he: 'Таймер закончился', fr: 'Le minuteur est terminé' }), st.label || L10N({ he: 'Прошло времени: ', fr: 'Temps écoulé : ' }) + words(st.len) + '.');
       $('ft-live').textContent = L10N({ he: 'Время вышло', fr: 'Temps écoulé' }) + (st.label ? ': ' + st.label : '');
       used({ action: 'ft_done', mins: Math.round(st.len / 60000) });
     }
@@ -205,7 +205,7 @@
     function text() {
       var prev = 0, t = L10N({ he: 'Секундомер: ', fr: 'Chronomètre : ' }) + fmt(elapsed());
       if (st.laps.length) t += '\n' + st.laps.map(function (x, i) { var r = L10N({ he: 'Круг ', fr: 'Tour ' }) + (i + 1) + ': ' + fmt(x - prev) + L10N({ he: ' (всего ', fr: ' (total ' }) + fmt(x) + ')'; prev = x; return r; }).join('\n');
-      return t + L10N({ he: '\n\nСекундомер бесплатно: ', fr: '\n\nChronomètre gratuit : ' }) + location.origin + '/limudim/shaon-etzer/';
+      return t + L10N({ he: '\n\nБесплатный секундомер: ', fr: '\n\nChronomètre gratuit : ' }) + location.origin + '/limudim/timer/ru/#shaon-etzer';
     }
     $('sw-wa').addEventListener('click', function () { this.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text()); used({ action: 'sw_wa' }); });
     $('sw-copy').addEventListener('click', function () {

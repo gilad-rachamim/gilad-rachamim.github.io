@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_base64_ru",
+ "title": "Base64 декодер онлайн: иврит, эмодзи, URL и JWT",
+ "description": "Base64 декодер онлайн и кодер с поддержкой иврита и эмодзи: вставьте текст, закодируйте URL или разберите JWT. Всё в браузере, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-all}textarea.tn-code{min-height:7rem;resize:vertical}.tn-code.bad{color:#f0a39b;direction:rtl;text-align:right}.b6-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}.b6-tabs button{flex:1;min-width:6.5rem;padding:.55rem .5rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.b6-tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.b6-info{margin-top:.6rem;padding:.6rem .8rem;border:1px solid var(--gold-soft);border-radius:12px;color:var(--parchment);white-space:pre-line}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что такое Base64?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Способ записать двоичные данные только буквами и цифрами, чтобы они безопасно прошли по электронной почте или в адресе. Это не шифрование.\"}}, {\"@type\": \"Question\", \"name\": \"Почему в других конвертерах иврит получается искажённым?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что они не преобразуют текст сначала в UTF-8. Здесь преобразование выполняется правильно, в том числе для эмодзи.\"}}, {\"@type\": \"Question\", \"name\": \"Как декодировать JWT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «Разобрать JWT» и вставьте токен. Вы увидите содержимое и дату окончания действия.\"}}, {\"@type\": \"Question\", \"name\": \"Отправляется ли токен на сервер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё работает в вашем браузере.\"}}, {\"@type\": \"Question\", \"name\": \"Base64 – это шифрование?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Это кодирование, и декодировать его может любой без ключа. Пароли и секретные данные в нём не хранят.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Почему в конце кода стоят знаки =?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это выравнивание. Base64 работает группами по три байта. Если в конце остаётся один байт, добавляют два знака =, а если два – один.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-base64-ru.js\" defer></script>",
+ "og_title": "Base64 декодер онлайн: иврит, эмодзи, URL и JWT",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Base64 и JWT",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Base64 декодер онлайн: кодер, URL и JWT</h1>
+  <p class="sub">Кодируйте и декодируйте в один клик, даже с ивритом и эмодзи. А JWT? Смотрите, что внутри и до какого срока он действует.</p>
+</header>
+<div class="tool">
+  <style>.b6-tabs{flex-wrap:wrap}.b6-tabs button{flex:1 1 45%}</style>
+<div class="b6-tabs" id="b6-tabs" role="group" aria-label="Что сделать">
+    <button type="button" data-m="b64e" aria-pressed="true">Закодировать в Base64</button>
+    <button type="button" data-m="b64d" aria-pressed="false">Декодировать Base64</button>
+    <button type="button" data-m="urle" aria-pressed="false">Закодировать URL</button>
+    <button type="button" data-m="urld" aria-pressed="false">Декодировать URL</button>
+    <button type="button" data-m="jwt" aria-pressed="false">Разобрать JWT</button>
+  </div>
+  <label class="tn-lab" for="b6-in">Текст</label>
+  <textarea id="b6-in" class="tn-code" spellcheck="false" autocomplete="off"></textarea>
+  <label class="tn-lab">Результат <small class="note" id="b6-len"></small></label>
+  <div class="tn-code" id="b6-out" aria-live="polite"></div>
+  <div class="b6-info" id="b6-info" hidden></div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="b6-copy">Скопировать</button>
+    <button class="btn btn-line btn-sm" type="button" id="b6-swap">⇅ Поменять направление</button>
+    <button class="btn btn-line btn-sm" type="button" id="b6-clear">Очистить</button>
+  </div>
+  <p class="disclaimer">Всё работает в вашем браузере, ничего не отправляется и не сохраняется. Разбор JWT только показывает содержимое и не проверяет, подлинна ли подпись. Base64 – это кодирование, а не шифрование: декодировать его может любой.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Конвертер Base64, URL и JWT, который понимает иврит. Работает только в браузере, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Кодирование и декодирование Base64 с ивритом</h2>
+  <p>Многие конвертеры Base64 ломают иврит и возвращают странные символы. Здесь кодирование и декодирование правильно работают и с ивритом, и с эмодзи – и в Base64, и в кодировании URL.</p>
+  <h3>Разбор JWT-токена</h3>
+  <p>Вставьте JWT-токен и увидите, что в нём: заголовок, данные и срок действия с датой. Учтите: разбор только показывает содержимое и не проверяет, подлинна ли подпись.</p>
+  <h3>Работает в браузере</h3>
+  <p>Ничего не отправляется и не сохраняется, даже токен. И важно помнить: Base64 – это кодирование, а не шифрование. Декодировать его может любой. Ещё инструменты: <a class="gold" href="/kelim/tichnut/json/ru/">Форматирование JSON</a> и <a class="gold" href="/kelim/tichnut/regex/ru/">Проверка Regex</a>.</p>
+  <h3>Как пользоваться</h3>
+  <p>Выберите действие: закодировать или декодировать Base64, закодировать или декодировать URL либо разобрать JWT. Вставьте текст, и результат сразу появится в поле результата. Кнопка «Скопировать» копирует его, а кнопка «Поменять направление» переносит результат в поле ввода и меняет кодирование на декодирование, чтобы проверить, что текст возвращается в точности как был.</p>
+  <h3>Base64 и иврит: что происходит за кулисами</h3>
+  <p>Base64 работает с байтами, а не с буквами. Каждая буква иврита занимает в UTF-8 два байта, а эмодзи – четыре. Конвертер, который кодирует напрямую, не преобразовав его сначала в UTF-8, ломает иврит. Здесь текст прежде всего преобразуется в UTF-8, поэтому вы получаете тот же вывод, что и в языках программирования, а декодирование возвращает правильный иврит.</p>
+  <h3>Когда нужно кодирование URL</h3>
+  <p>В веб-адресе нельзя писать пробелы, иврит и символы вроде &amp; и ?, не закодировав их. Кодирование URL превращает их в последовательности вроде %D7%90, а декодирование возвращает читаемый текст. Это пригодится, когда вы собираете ссылку с параметрами или получили длинную ссылку и не понимаете, что в ней написано.</p>
+  <h3>Что видно при разборе JWT</h3>
+  <p>JWT-токен состоит из трёх частей, разделённых точками: заголовка, данных и подписи. Инструмент декодирует заголовок и данные, показывает их в упорядоченном виде и указывает дату, до которой токен действует.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Проект инструментов Гилада Рахамима создаётся как благотворительность: без оплаты, без рекламы и без регистрации, чтобы пользоваться мог каждый. Хотите помочь – отправьте страницу другу, которому она пригодится. Не хватает какого-то инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">заказать новый инструмент</a>.</p>
+  <h3>Как работает Base64 на одном примере</h3>
+  <p>Base64 берёт каждые три байта (24 бита) и делит их на четыре группы по 6 бит. Каждая группа превращается в один из 64 символов: заглавные буквы, строчные буквы, цифры, + и /. Поэтому слово <code>Man</code> превращается в <code>TWFu</code>, а результат всегда примерно на треть длиннее исходника. Когда в конце остаётся только один или два байта, добавляют знаки <code>=</code> для выравнивания. Пример на иврите: слово <code><span lang="he" dir="rtl">שלום</span></code> занимает в UTF-8 восемь байт, и получается <code>16nXnNeV150=</code>.</p>
+  <h3>Обычный Base64 и Base64URL</h3>
+  <p>Символы + и / ломают веб-адреса. Поэтому есть вариант под названием Base64URL: вместо + пишут -, вместо / пишут _, а знак = в конце обычно опускают. JWT использует именно этот вариант. Если обычный конвертер не может декодировать токен, причина почти всегда в этом.</p>
+  <h3>То же преобразование в командной строке и в коде</h3>
+  <p>В Linux и Mac: <code>printf '<span lang="he" dir="rtl">שלום'</span> | base64</code> для кодирования и <code>echo 16nXnNeV150= | base64 -d</code> для декодирования. Лучше использовать printf или <code>echo -n</code>, потому что обычный echo добавляет перевод строки, который попадает в кодирование и меняет результат. В Python: <code>base64.b64encode('<span lang="he" dir="rtl">שלום'</span>.encode())</code>. В браузере функция <code>btoa</code> сама по себе не справляется с ивритом: сначала нужно преобразовать текст в байты с помощью <code>TextEncoder</code>, и именно это делает наш инструмент.</p>
+  <h3>Частые ошибки</h3>
+  <ul>
+  <li>Хранить пароль или ключ в Base64 и думать, что они защищены. Это не так.</li>
+  <li>Скопировать текст с пробелом или переводом строки в конце и получить не тот результат, которого ждали.</li>
+  <li>Дважды закодировать URL и получить %2520 вместо пробела.</li>
+  <li>Доверять JWT только потому, что его удалось декодировать. Разбор не проверяет подпись – это делает только сервер с помощью ключа.</li>
+  </ul>
+  <h3>Где ещё встречается Base64</h3>
+  <p>В Base64 записывают маленькие картинки, встроенные прямо в код (их адрес начинается с <code>data:image/png;base64,</code>), и вложения в письмах. Так же кодируются имя пользователя и пароль в заголовке базовой авторизации HTTP, поэтому передавать их можно только по HTTPS. А ещё в Base64 хранятся ключи и сертификаты в PEM-файлах. Тем, кто работает со структурированными данными, поможет и <a class="gold" href="/kelim/tichnut/bits/ru/">конвертер систем счисления и битов</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что такое Base64?</summary><p>Способ записать двоичные данные только буквами и цифрами, чтобы они безопасно прошли по электронной почте или в адресе. Это не шифрование.</p></details>
+  <details><summary>Почему в других конвертерах иврит получается искажённым?</summary><p>Потому что они не преобразуют текст сначала в UTF-8. Здесь преобразование выполняется правильно, в том числе для эмодзи.</p></details>
+  <details><summary>Как декодировать JWT?</summary><p>Выберите «Разобрать JWT» и вставьте токен. Вы увидите содержимое и дату окончания действия.</p></details>
+  <details><summary>Отправляется ли токен на сервер?</summary><p>Нет. Всё работает в вашем браузере.</p></details>
+  <details><summary>Base64 – это шифрование?</summary><p>Нет. Это кодирование, и декодировать его может любой без ключа. Пароли и секретные данные в нём не хранят.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Почему в конце кода стоят знаки =?</summary><p>Это выравнивание. Base64 работает группами по три байта. Если в конце остаётся один байт, добавляют два знака =, а если два – один.</p></details>
+</section>
+<!--/seo-txt-->
