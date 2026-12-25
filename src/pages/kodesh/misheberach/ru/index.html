@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "misheberach_ru",
+ "title": "Ми шеберах за больного: текст с вашими именами | Кодеш-инструменты",
+ "description": "Ми шеберах за больного: введите имена и получите полный текст, готовый для чтения, а также тексты для алии к Торе, бар-мицвы, роженицы и солдат ЦАХАЛа.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.mb-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}#mb-box{margin-top:1rem;border:1px solid var(--gold-soft);border-radius:16px;padding:1.2rem 1.3rem;background:rgba(216,179,95,.05);font-size:1.4rem;line-height:1.9}#mb-box:fullscreen{background:#0e1628;color:#fbfaf4;padding:4vh 5vw;overflow:auto;font-size:4.2vmin!important}#mb-title{font:700 1.05em var(--serif);color:var(--gold);margin:0 0 .5rem}#mb-text{font-family:var(--serif);color:var(--cream)}#mb-text mark{background:rgba(216,179,95,.28);color:inherit;border-radius:4px;padding:0 .15em;font-weight:700}#mb-after{font-size:.8em;opacity:.85;margin-top:.8rem}@media print{body *{visibility:hidden}#mb-box,#mb-box *{visibility:visible}#mb-box{position:absolute;inset:0;border:0;background:#fff;color:#000;font-size:20pt!important}#mb-text{color:#000}#mb-text mark{background:none;text-decoration:underline}#mb-title{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как составить «ми шеберах» за больного?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «За больного», мужчину или женщину и впишите имя больного и имя матери. Полный текст появится с именем на своём месте.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли «ми шеберах» на бар-мицву?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, во всех трёх нусахах. В марокканском есть и на бат-мицву.\"}}, {\"@type\": \"Question\", \"name\": \"Почему написано «ה'», а не полное имя?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что текст пересылают и печатают, поэтому имя Всевышнего записано сокращённо.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли увеличить буквы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Есть три размера и режим на весь экран, удобный для чтения у бимы.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Без оплаты, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Чьё имя называют в «ми шеберах» за больного?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Имя больного и имя его матери. Впишите имена на странице, и текст получится полным и готовым для чтения.\"}}]}</script>",
+ "foot": "<script src=\"/assets/misheberach-maroko-ru.js\" defer></script><script src=\"/assets/misheberach-ru.js\" defer></script>",
+ "og_title": "Ми шеберах для габая: имена уже в тексте",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ми шеберах для габая",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ми шеберах за больного, за солдат и для габая</h1>
+  <p class="sub">Выберите нусах, впишите имена и получите полный текст «ми шеберах» с уже вставленными именами. Читайте с телефона у бимы, распечатайте или отправьте.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mb-form" novalidate onsubmit="return false">
+    <div class="mb-row">
+      <div class="field" id="mb-nusach-wrap"><label for="mb-nusach">Нусах (вариант текста)</label><select id="mb-nusach" name="nusach"><option value="ashkenaz">Ашкеназ</option><option value="sefard">Сфарад</option><option value="maroko">Марокканский</option></select></div>
+      <div class="field"><label for="mb-k">Какой «ми шеберах»?</label><select id="mb-k" name="k"><option value="oleh">Вызванному к Торе</option><option value="barmitzva">На бар-мицву</option><option value="choleh">За больного</option><option value="ben">Роженице, родившей сына</option><option value="bat">Роженице, родившей дочь, с наречением имени</option><option value="tzahal">За солдат ЦАХАЛа</option><option value="kahal">За общину (восточные общины)</option></select></div>
+      <div class="field" id="mb-gender-wrap" hidden><label for="mb-gender" id="mb-gender-l">Больной</label><select id="mb-gender" name="gender"><option value="m">Мужчина</option><option value="f">Женщина</option></select></div>
+    </div>
+    <div class="field" id="mb-name-wrap"><label for="mb-name" id="mb-name-l">Имя вызванного к Торе</label><input id="mb-name" name="name" type="text" maxlength="50" placeholder="Яаков бен Авраам"></div>
+    <div class="field" id="mb-baby-wrap" hidden><label for="mb-baby">Имя девочки и имя её отца</label><input id="mb-baby" name="baby" type="text" maxlength="50" placeholder="Мирьям бат Яаков"></div>
+    <div class="field" id="mb-donor-wrap" hidden><label for="mb-donor">Кто даёт обет о цдаке</label><input id="mb-donor" name="donor" type="text" maxlength="50" placeholder="Отец / муж / имя молящегося"></div>
+    <div class="field" id="mb-occ-wrap"><label>Когда <span class="opt">(добавляет нужные слова)</span></label>
+      <div class="mb-checks"><label class="check" id="mb-sh-wrap"><input type="checkbox" name="sh"> <span>Шабат</span></label><label class="check" id="mb-yt-wrap"><input type="checkbox" name="yt"> <span>Праздник (йом тов)</span></label><label class="check" id="mb-rh-wrap"><input type="checkbox" name="rh"> <span id="mb-rh-l">Рош ха-Шана и Йом Кипур</span></label><label class="check" id="mb-short-wrap" hidden><input type="checkbox" name="short"> <span>Краткий текст</span></label><label class="check" id="mb-yol-wrap" hidden><input type="checkbox" name="yol"> <span>Роженица</span></label><label class="check" id="mb-gadol-wrap" hidden><input type="checkbox" name="gadol"> <span>Для человека великой мудрости и богобоязненности</span></label></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <label class="opt" for="mb-size" style="align-self:center">Размер букв</label>
+    <select id="mb-size" class="btn btn-line btn-sm"><option value="1.2">Обычный</option><option value="1.4" selected>Крупный</option><option value="1.8">Очень крупный</option></select>
+  </div>
+  <div id="mb-box" aria-live="polite"><p id="mb-title"></p><div id="mb-text"></div><p id="mb-after" hidden></p></div>
+  <p class="disclaimer" id="mb-note"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mb-full">Чтение на весь экран</button>
+    <button class="btn btn-line btn-sm" type="button" id="mb-copy">Скопировать</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="mb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> В WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mb-print">Распечатать</button>
+  </div>
+  <p class="disclaimer">Имена подставляются вместо «плони бен плони» (имярек, сын имярека), остальные слова не меняются. Имя Всевышнего записано как «ה'», потому что текст пересылают и печатают. Нусах ашкеназ: сидур «Даат». Нусах сфарад: сидур «Торат Эмет». Марокканский нусах: сидур по обычаю Марокко «Шаар ха-габай», слово в слово (включая бар- и бат-мицву, ашкаву (поминовение), «изкор» по павшим солдатам ЦАХАЛа и «ми шеберах» за пропавших без вести и пленных). Для восточных общин здесь есть также «ми шеберах» за общину. При любом сомнении следуйте обычаю вашей синагоги и указаниям раввина.</p>
+  <p class="disclaimer">Часть проекта<a class="gold" href="/kodesh/ru/">Кодеш-инструменты</a>. Короткие поздравления для отправки (бар-мицва, свадьба, рождение): <a class="gold" href="/kodesh/brachot/en/">Поздравления на любой случай (на английском)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Готовый «ми шеберах» с именами внутри</h2>
+  <p>Габай стоит у бимы, вызванный называет своё имя, и нет времени искать в сидуре, куда вставить «плони бен плони». Здесь вы вписываете имена заранее и получаете полный текст «ми шеберах», чистый и готовый для чтения с телефона.</p>
+  <h3>На каждый случай</h3>
+  <p>«Ми шеберах» для вызванного к Торе в шабат, в праздник, в Рош ха-Шана и Йом Кипур, на бар-мицву, за больного и за больную, для роженицы с сыном, для роженицы с дочерью и наречением имени, а также за солдат ЦАХАЛа. В восточном нусахе есть и «ми шеберах» за общину.</p>
+  <h3>Ашкеназ, сфарад и марокканский</h3>
+  <p>Нусах ашкеназ по сидуру «Даат», нусах сфарад по сидуру «Торат Эмет», а марокканский нусах слово в слово по «Шаар ха-габай», включая бар- и бат-мицву, ашкаву и «ми шеберах» за пропавших без вести и пленных. При любом сомнении следуйте обычаю вашей синагоги и указаниям раввина.</p>
+  <h3>Читать, печатать и отправлять</h3>
+  <p>Три размера букв и режим на весь экран для чтения у бимы. Текст можно также распечатать, скопировать или отправить в WhatsApp семье больного.</p>
+  <h3>Ми шеберах за больного: что нужно знать</h3>
+  <p>В «ми шеберах» за больного называют имя больного и имя его матери. Выберите, мужчина это или женщина, и текст подстроится сам. В шабат и праздники в тексте есть особое добавление, и страница вставляет его, когда вы отмечаете пункт «Когда». Если кто-то даёт обет о цдаке ради больного, впишите его имя в соответствующее поле.</p>
+  <h3>Для габая, стоящего у бимы</h3>
+  <p>Имена лучше подготовить до чтения. Откройте страницу в начале молитвы, впишите имена вызываемых и больных и оставьте телефон открытым на весь экран. Буквы крупные и чёткие, так что читать легко и без очков. Кто предпочитает бумагу, распечатывает текст заранее.</p>
+  <p>Есть также «ми шеберах» для вызванного к Торе, на бар-мицву, для роженицы и за солдат ЦАХАЛа во всех трёх нусахах.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Инструмент сделан как доброе дело: без рекламы и без сбора данных. Пользуйтесь им сколько угодно и отправляйте габаю, раввину или друзьям.</p>
+  <h3>Подготовить имена до шабата</h3><p>В шабат и праздники телефоном не пользуются, поэтому для чтения в синагоге в шабат распечатайте текст заранее, в пятницу. Многие габаи в течение недели собирают имена больных, которых просят упомянуть молящиеся, вписывают их здесь в пятницу и печатают один аккуратный лист, который кладут на биму. Так не нужно искать записочки в момент чтения, и ни одно имя не забудется.</p>
+  <p>Ссылку на страницу можно также сохранить в WhatsApp-группе синагоги, чтобы каждый молящийся мог вовремя добавить имя больного, а габай получил полный список до шабата.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как составить «ми шеберах» за больного?</summary><p>Выберите «За больного», мужчину или женщину и впишите имя больного и имя матери. Полный текст появится с именем на своём месте.</p></details>
+  <details><summary>Есть ли «ми шеберах» на бар-мицву?</summary><p>Да, во всех трёх нусахах. В марокканском есть и на бат-мицву.</p></details>
+  <details><summary>Почему написано «ה'», а не полное имя?</summary><p>Потому что текст пересылают и печатают, поэтому имя Всевышнего записано сокращённо.</p></details>
+  <details><summary>Можно ли увеличить буквы?</summary><p>Да. Есть три размера и режим на весь экран, удобный для чтения у бимы.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да. Без оплаты, без регистрации и без рекламы.</p></details>
+  <details><summary>Чьё имя называют в «ми шеберах» за больного?</summary><p>Имя больного и имя его матери. Впишите имена на странице, и текст получится полным и готовым для чтения.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kelim_shiduchim_maagar_ru",
+ "title": "База шидухов бесплатно: без платы свату | Кешер ле-хаим",
+ "description": "База шидухов бесплатно для тех, кто хочет создать семью: анкеты проверяются, контакт открывается по согласию обоих, без подписки и рекламы.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"База шидухов бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Регистрация, загрузка анкеты, просмотр и запрос на общение бесплатны. Нет подписки, нет платы за сватовство и нет рекламы. Желающие могут стать партнёрами проекта, но это не даёт никаких преимуществ в базе.\"}}, {\"@type\": \"Question\", \"name\": \"Кто видит мою анкету?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Только люди противоположного пола с одобренной анкетой, вошедшие по ссылке из email. Ни одна анкета не появляется на открытой странице, в карте сайта или в Google. Email и способ связи не показываются.\"}}, {\"@type\": \"Question\", \"name\": \"Можно загрузить анкету без фото?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Можно выбрать фото, которое видят все, кому видна анкета, фото, которое открывается только после вашего взаимного «да», или анкету без фото.\"}}, {\"@type\": \"Question\", \"name\": \"Как получить телефон другой стороны?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Буду рад(а) пообщаться». Если другая сторона говорит «да», вам обоим открывается способ связи, который каждый указал в своей анкете: телефон, email, родитель или шадхан (сват). До этого он не раскрывается.\"}}, {\"@type\": \"Question\", \"name\": \"Что будет, если мне не ответят?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Через десять дней без ответа запрос закрывается, и появляется только надпись «В этот раз не сложилось». Нет ни сообщения об отказе, ни объяснения причины, чтобы никого не обидеть.\"}}, {\"@type\": \"Question\", \"name\": \"Как удалить свои данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На личной странице можно удалить анкету и фото, а в личном кабинете – полностью удалиться из списка. Удаление происходит сразу. Из автоматических резервных копий провайдера сервера данные исчезают ещё через некоторое время.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-ru.js\" defer></script><script src=\"/assets/shiduchim-maagar-ru.js\" defer></script><script src=\"/assets/shiduchim-daf-ru.js\" defer></script>",
+ "og_title": "База шидухов бесплатно: без платы свату | Кешер ле-хаим",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Шидухим – «Связь на всю жизнь»",
+   "/kelim/shiduchim/ru/"
+  ],
+  [
+   "База шидухов",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>База шидухов бесплатно для тех, кто хочет создать семью</h1>
+  <p class="sub">Анкеты проходят проверку, а контакт открывается, только когда вы оба говорите «да». Без подписки, без платы за сватовство и без рекламы.</p>
+  <nav class="sh-go no-print" aria-label="Вход и регистрация"><a class="sh-go-a" href="/kelim/shiduchim/kartis/?utm_source=maagar_top#sk-q">💍 Загрузить анкету и присоединиться бесплатно</a><a class="sh-go-b" href="#ma-login">Уже зарегистрированы? Войти в базу</a></nav><ol class="sh-steps"><li><b>1</b>Заполните анкету</li><li><b>2</b>Отправьте на проверку</li><li><b>3</b>После одобрения вы в базе</li></ol>
+</header>
+
+<div class="mg">
+<section class="k-sec" id="mg-app" aria-label="Моя база" hidden>
+  <p class="sh-msg" id="mg-msg" role="status" aria-live="polite"></p>
+  <div class="sh-note" id="mg-state" aria-live="polite" hidden></div>
+  <div id="mg-main" hidden>
+    <div class="mg-tabs" id="mg-tabs" role="tablist" aria-label="Разделы базы">
+      <button type="button" role="tab" value="grid" aria-selected="true">База</button>
+      <button type="button" role="tab" value="offers" aria-selected="false">Мои предложения и беседы</button>
+      <button type="button" role="tab" value="card" aria-selected="false">Моя анкета</button>
+    </div>
+    <div id="mg-p-grid" role="tabpanel">
+      <details id="mg-filterbox"><summary>Фильтр: возраст, район и семейное положение</summary>
+        <form class="k-form" id="mg-filter" novalidate>
+          <div class="sh-two">
+            <label class="sh-f">Возраст от<input name="ageMin" type="number" min="18" max="99" inputmode="numeric"></label>
+            <label class="sh-f">Возраст до<input name="ageMax" type="number" min="18" max="99" inputmode="numeric"></label>
+          </div>
+          <div class="sh-f" role="group" aria-label="Район"><span>Район (можно несколько)</span><div class="sh-chips" data-f="areas"><button type="button" value="Север" aria-pressed="false">Север</button><button type="button" value="Хайфа и Крайот" aria-pressed="false">Хайфа и Крайот</button><button type="button" value="Шарон" aria-pressed="false">Шарон</button><button type="button" value="Центр" aria-pressed="false">Центр</button><button type="button" value="Иерусалим и окрестности" aria-pressed="false">Иерусалим и окрестности</button><button type="button" value="Иудея и Самария" aria-pressed="false">Иудея и Самария</button><button type="button" value="Шфела" aria-pressed="false">Шфела</button><button type="button" value="Юг" aria-pressed="false">Юг</button><button type="button" value="За границей" aria-pressed="false">За границей</button></div></div>
+          <div class="sh-f" role="group" aria-label="Семейное положение"><span>Семейное положение</span><div class="sh-chips" data-f="marital"><button type="button" value="רווק,רווקה" aria-pressed="false">Не был(а) в браке</button><button type="button" value="גרוש,גרושה" aria-pressed="false">Разведён(а)</button><button type="button" value="אלמן,אלמנה" aria-pressed="false">Вдовец/вдова</button></div></div>
+          <div class="sh-row"><button type="submit" class="sh-big">Показать</button><button type="button" class="sh-link" id="mg-clear">Сбросить фильтр</button></div>
+        </form>
+      </details>
+      <p class="sh-demo" id="mg-small" hidden></p>
+      <p class="sh-demo">Мы только в начале пути. Каждая анкета проверяется лично, и люди продолжают присоединяться. Стоит заглянуть снова.</p>
+      <div class="mg-grid" id="mg-grid"></div>
+      <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">Сбросить фильтр</button></div></div>
+      <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>Ещё анкеты</button></div>
+      <div class="sh-note" style="margin-top:1rem"><b>Пока не нашли?</b> Тот, кого здесь не хватает, есть среди ваших друзей.<div data-sh-invite="maagar" style="margin-top:.6rem"></div></div>
+      <p class="sh-demo">☕ Познакомились через базу? 50 ₪ на кофе на первой встрече – за мой счёт, и личный подарок каждому. Напишите мне.</p>
+    </div>
+    <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
+    <div id="mg-p-card" role="tabpanel" hidden>
+      <div class="k-form">
+        <p>Анкету можно отредактировать, скрыть фото или удалить на личной странице.</p>
+        <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/sheli/#mycard">На мою личную страницу</a><button type="button" class="btn btn-line" id="mg-taken">Я сейчас занят(а), скрыть меня</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="mg-sheet" id="mg-sheet" aria-labelledby="mg-sheet-h"><div id="mg-sheet-body"></div></dialog>
+
+<section class="k-sec" id="mg-out" aria-labelledby="mg-in-h">
+  <h2 id="mg-in-h">Вход в базу шидухов</h2>
+  <form class="k-form" id="ma-login" novalidate>
+    <label class="sh-f">Уже зарегистрированы? Пришлём ссылку для входа, без пароля<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com"></label>
+    <div class="sh-row"><button type="submit" class="sh-big">Пришлите мне ссылку для входа</button></div>
+    <p class="sh-msg" id="ma-login-msg" role="status"></p>
+  </form>
+  <div class="sh-row" style="margin-top:.7rem"><a class="btn btn-line" id="mg-join" href="/kelim/shiduchim/#join">Ещё не в списке? Присоединяйтесь бесплатно</a></div>
+</section>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/review/" lang="en" dir="ltr" rel="nofollow">For reviewers (на иврите)</a></p>
+
+<section class="k-sec" aria-labelledby="mg-how-h">
+  <h2 id="mg-how-h">Как это работает: четыре шага</h2>
+  <ol class="sh-steps">
+    <li><b>Запишитесь в список</b> Email, возраст и район. С 18 лет и только для тех, кто хочет создать семью.</li>
+    <li><b>Составьте анкету и загрузите её</b> В<a class="gold" href="/kelim/shiduchim/kartis/ru/">конструкторе анкеты для шидуха</a> вы отвечаете по одному вопросу на экран. Анкета проходит проверку, прежде чем кто-то её увидит.</li>
+    <li><b>Смотрите анкеты и фильтруйте</b> По возрасту, району и семейному положению. Вы видите только одобренные анкеты противоположного пола.</li>
+    <li><b>Нажмите «Буду рад(а) пообщаться»</b> Если и другая сторона говорит «да», контакт открывается вам обоим. До этого он остаётся скрытым.</li>
+  </ol>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-ex-h">
+  <h2 id="mg-ex-h">Так выглядит анкета в базе шидухов</h2>
+  <div class="mg-sample"><div class="mg-tile">
+    <div class="mg-ph">Фото после взаимного согласия</div>
+    <span class="mg-tx"><b>Ноа</b><span>26 · Модиин</span><span>Религиозный сионизм · не замужем</span><span class="mg-tag">Только пример</span></span>
+  </div></div>
+  <p class="sh-demo">Это пример, а не реальный человек. На настоящей анкете при нажатии видны также занятие, семья, немного о себе и кого человек ищет.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-safe-h">
+  <h2 id="mg-safe-h">Здесь безопасно: что вас защищает</h2>
+  <ul class="sh-q" style="columns:1">
+    <li>Только с 18 лет и только ради брака.</li>
+    <li>Каждая анкета и каждое фото проходят проверку перед показом.</li>
+    <li>На любую анкету можно пожаловаться или заблокировать её. Две жалобы от разных людей скрывают анкету до проверки.</li>
+    <li>Фото показывается с кодом того, кто его смотрит, чтобы его не пересылали. Запретить скриншот невозможно, поэтому загружайте только то, что вам не страшно показать.</li>
+    <li>На сайте нет чата и оплаты, и мы не проверяем удостоверения личности. Проверяйте, прежде чем встречаться.</li>
+    <li>Удаление одним нажатием в любой момент.</li>
+    <li>Первая встреча – в общественном месте, и сообщите близкому человеку, куда вы идёте.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-diff-h">
+  <h2 id="mg-diff-h">Чем это отличается от других баз шидухов</h2>
+  <p>Есть базы шидухов с платной подпиской и есть шадханы (сваты), берущие плату за сватовство. Здесь это благотворительный проект, не ради прибыли: ни на одном этапе нет оплаты и нет рекламы. База открыта для всех, кто ищет отношения, ведущие к свадьбе: религиозных, традиционных и светских, не бывших в браке, разведённых и вдовых, в том числе для второго брака.</p>
+  <p>База только начинает работу, и мы говорим об этом открыто. Она открыта с 13.12.2026. Каждый, кто присоединяется и приглашает друга, повышает шансы всех.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-faq-h">
+  <h2 id="mg-faq-h">Вопросы и ответы о базе шидухов</h2>
+  <details><summary>База шидухов бесплатная?</summary><p>Да. Регистрация, загрузка анкеты, просмотр и запрос на общение бесплатны. Нет подписки, нет платы за сватовство и нет рекламы. Желающие могут стать партнёрами проекта, но это не даёт никаких преимуществ в базе.</p></details>
+  <details><summary>Кто видит мою анкету?</summary><p>Только люди противоположного пола с одобренной анкетой, вошедшие по ссылке из email. Ни одна анкета не появляется на открытой странице, в карте сайта или в Google. Email и способ связи не показываются.</p></details>
+  <details><summary>Можно загрузить анкету без фото?</summary><p>Да. Можно выбрать фото, которое видят все, кому видна анкета, фото, которое открывается только после вашего взаимного «да», или анкету без фото.</p></details>
+  <details><summary>Как получить телефон другой стороны?</summary><p>Нажмите «Буду рад(а) пообщаться». Если другая сторона говорит «да», вам обоим открывается способ связи, который каждый указал в своей анкете: телефон, email, родитель или шадхан (сват). До этого он не раскрывается.</p></details>
+  <details><summary>Что будет, если мне не ответят?</summary><p>Через десять дней без ответа запрос закрывается, и появляется только надпись «В этот раз не сложилось». Нет ни сообщения об отказе, ни объяснения причины, чтобы никого не обидеть.</p></details>
+  <details><summary>Как удалить свои данные?</summary><p>На личной странице можно удалить анкету и фото, а в личном кабинете – полностью удалиться из списка. Удаление происходит сразу. Из автоматических резервных копий провайдера сервера данные исчезают ещё через некоторое время.</p></details>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-more-h">
+  <h2 id="mg-more-h">Другие инструменты для шидуха</h2>
+  <div class="sh-row">
+    <a class="btn btn-line" href="/kelim/shiduchim/ru/">Сайт шидухов «Кешер ле-хаим»</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/kartis/ru/">Анкета для шидуха: заполнить</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/tmuna/ru/">Фото для анкеты шидуха</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/hodaa-rishona/ru/">Первое сообщение</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/livui/ru/">Сопровождение отношений: вопросы для встречи</a>
+  </div>
+</section>
+</div>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">Устав «Кешер ле-хаим» (на иврите)</a> · <a class="gold" href="/kelim/pratiut/#kesher">Конфиденциальность</a></p>

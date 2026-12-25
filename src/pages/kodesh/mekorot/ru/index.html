@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "mekorot_ru",
+ "title": "Лист источников для урока: печать из Сефарии | Кодеш",
+ "description": "Лист источников для урока: впишите источники на иврите, текст подгрузится из Сефарии, и вы получите пронумерованную страницу A4 для печати.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mk-sheet{background:#fdfaf2;color:#1b1b1b;border-radius:14px;padding:1.6rem 1.5rem;margin:1.2rem auto 0;max-width:46rem;font-family:'Frank Ruhl Libre','David',serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mk-head{text-align:center;border-bottom:2px solid #8a6d2b;padding-bottom:.6rem;margin-bottom:1rem;position:relative}.mk-head .bsd{position:absolute;top:0;right:0;font-size:.8rem;color:#555}.mk-head h2{margin:.2rem 0;font-size:1.7rem;color:#1b1b1b}.mk-sub{margin:0;color:#444}.mk-src{margin:0 0 1.1rem;break-inside:avoid}.mk-src h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem;font-size:1.12rem;color:#5a4410}.mk-n{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:#8a6d2b;color:#fff;font-size:.9rem;font-family:system-ui,sans-serif}.mk-x{margin-inline-start:auto;background:none;border:0;color:#999;font-size:1rem;cursor:pointer}.mk-text{font-size:1.08rem;line-height:1.75;text-align:justify;outline:none;white-space:pre-wrap}.mk-text:focus{background:#fff7e0}.mk-paste{min-height:4rem;border:1px dashed #b9a46a;border-radius:8px;padding:.5rem}.mk-miss,.mk-wait,.mk-empty{color:#8a4b00;font-size:.92rem;margin:.2rem 0;font-family:system-ui,sans-serif}.mk-lines{height:3.2rem;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55rem,#c9bfa5 1.55rem,#c9bfa5 1.6rem);margin-top:.3rem}.mk-foot{text-align:center;font-size:.75rem;color:#5c5c5c;margin:1.2rem 0 0;font-family:system-ui,sans-serif}#mk-status{min-height:1.3rem;color:var(--gold);margin:.6rem 0 0}.mk-ex{font-size:.88rem;opacity:.8;margin:.3rem 0 0}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#mk-sheet,#mk-sheet *{visibility:visible}#mk-sheet{position:absolute;top:0;right:0;left:0;margin:0;max-width:none;box-shadow:none;border-radius:0;padding:0;background:#fff}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как записывать источники?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По одному в строке, на иврите, например: ברכות ב. или רמב\\\"ם שבת א א. Примеры есть на странице.\"}}, {\"@type\": \"Question\", \"name\": \"Можно без огласовок?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, отметьте «Без огласовок и знаков кантилляции».\"}}, {\"@type\": \"Question\", \"name\": \"Что делать, если источник не найден?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте текст сами.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить лист ученикам?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, есть ссылка на лист, а ещё его можно распечатать или сохранить в PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Откуда берётся текст источников?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Из Сефарии, открытой библиотеки еврейских источников. Если там чего-то нет, этот источник можно вставить самостоятельно.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/mekorot-ru.js\" defer></script>",
+ "og_title": "Лист источников для урока – впишите источники и получите страницу для печати",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Лист источников для урока",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Лист источников для урока</h1>
+  <p class="sub">Впишите список источников, по одному в строке, и текст сам подгрузится из Сефарии. Вы получите пронумерованную и оформленную страницу для печати с местом для заметок.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="mk-form" novalidate>
+    <div class="field"><label for="mk-title">Заголовок листа</label><input id="mk-title" name="title" type="text" maxlength="70" placeholder="Урок по законам чтения «Шма»"></div>
+    <div class="field"><label for="mk-sub">Строка под заголовком <span class="opt">(необязательно)</span></label><input id="mk-sub" name="sub" type="text" maxlength="90" placeholder="Рав Моше Коэн · синагога «Оэль Ицхак» · недельная глава «Ноах»"></div>
+    <div class="field"><label for="mk-list">Источники, по одному в строке</label><textarea id="mk-list" name="list" dir="rtl" rows="7"></textarea>
+      <p class="mk-ex">Примеры (на иврите): ברכות ב. · משנה ברכות א א · רמב"ם שבת א א · שו"ע או"ח רעא א · משנה ברורה רעא א · בראשית א א-ה</p></div>
+    <label class="check"><input type="checkbox" id="mk-notes"> <span>Пустые строки для заметок после каждого источника</span></label>
+    <label class="check"><input type="checkbox" id="mk-plain"> <span>Без огласовок и знаков кантилляции</span></label>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-go">Загрузить источники</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-print">Распечатать / сохранить PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-copy">Скопировать как текст</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-link">Ссылка на лист для учеников</button>
+  </div>
+  <p id="mk-status" role="status" aria-live="polite"></p>
+</div>
+<div id="mk-sheet" class="mk-sheet" dir="rtl"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Каждый источник можно исправить и сократить прямо на странице перед печатью. Тексты берутся из Сефарии – открытой библиотеки еврейских источников. Если источник не найден, вставьте текст сами.</p>
+  <p class="disclaimer">Список сохраняется у вас в телефоне. Часть из<a class="gold" href="/kodesh/ru/">Кодеш-инструменты</a>. Не хватает книги, которая вам нужна? <a class="gold" href="/kelim/bakasha/ru/">Расскажите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Лист источников для урока прямо из Сефарии</h2>
+  <p>Впишите список источников, по одному в строке: Гемара, Мишна, Рамбам, «Шулхан арух», «Мишна брура» или Танах. Текст подгрузится из Сефарии, и вы получите пронумерованную и оформленную страницу для печати с пустыми строками для заметок.</p>
+  <h3>Правки перед печатью</h3>
+  <p>Любой источник можно сократить прямо на странице, убрать огласовки и знаки кантилляции и отправить ученикам ссылку на лист. Если источник не найден, вставьте текст сами.</p>
+  <p>Сефария – это открытая библиотека еврейских источников. Список сохраняется в телефоне. Затем подведите итог: <a class="gold" href="/kodesh/psak/en/">От источника к галахическому выводу (на английском)</a>, и объявите о занятии: <a class="gold" href="/kodesh/shiur/en/">флаер для урока (на английском)</a>.</p>
+  <h3>Как записать источник</h3>
+  <p>По одному источнику в строке, на иврите, с названием и местом: например, «ברכות ב א», «משנה ברכות א א», «רמב"ם הלכות תפילה א א», «שולחן ערוך אורח חיים א א» или «בראשית א א». Страница загружает текст из Сефарии и нумерует источники по порядку.</p>
+  <h3>Редактирование листа</h3>
+  <p>Любой источник можно сократить прямо на странице и оставить только то, что вы изучаете, убрать огласовки и знаки кантилляции и добавить пустые строки для заметок после каждого источника. Если источник не найден, вставьте текст сами.</p>
+  <h3>Как отправить лист ученикам</h3>
+  <p>Кнопка «Ссылка на лист для учеников» отправляет лист в виде ссылки: каждый открывает его в телефоне и учится даже без распечатки. Подходит для урока в Zoom, для учёбы в паре (хеврута) и для тех, кто присоединился в середине.</p>
+  <h3>Бесплатно, на благо многих</h3>
+  <p>Здесь нет оплаты, подписки и рекламы, и не нужно регистрироваться. Страница сделана так, чтобы каждый мог легко пользоваться ею с телефона или компьютера. Если она вам помогла, поделитесь с общиной или семьёй.</p>
+  <h3>Автоматическая нумерация</h3>
+  <p>Источники нумеруются сами, и на уроке на них легко ссылаться.</p>
+  <h3>И для хевруты</h3>
+  <p>Аккуратный лист источников помогает и при учёбе вдвоём.</p>
+</section>
+<section class="k-sec"><h2>Подготовка урока по шагам</h2><p>Сначала впишите название листа и строку под заголовком, например имя рава, синагогу или недельную главу. Затем внесите источники в том порядке, в котором собираетесь их изучать: по одному в строке и на иврите. После нажатия «Загрузить источники» тексты подгружаются из Сефарии, а рядом с каждым появляется его порядковый номер.</p><p>Пробегите лист глазами до печати. Длинный отрывок можно сократить прямо на странице, оставив только нужные строки, а лишний источник убрать крестиком. Если какой-то источник не найден, для него остаётся место, куда можно вставить текст из своей книги или другого файла.</p><p>Когда всё готово, выберите подходящий вариант: распечатать или сохранить PDF, скопировать текст в Word или WhatsApp или отправить ученикам ссылку на тот же список источников. Интерфейс страницы на русском, а сами источники и их тексты – на иврите.</p><p>Распечатанный лист удобен тем, что все участники видят один и тот же порядок источников: достаточно назвать номер, и каждый находит нужное место. Пустые строки под источниками пригодятся тем, кто записывает вопросы и ответы прямо во время урока, а после занятия лист можно сохранить и вернуться к нему при повторении.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как записывать источники?</summary><p>По одному в строке, на иврите, например: ברכות ב. или רמב"ם שבת א א. Примеры есть на странице.</p></details>
+  <details><summary>Можно без огласовок?</summary><p>Да, отметьте «Без огласовок и знаков кантилляции».</p></details>
+  <details><summary>Что делать, если источник не найден?</summary><p>Вставьте текст сами.</p></details>
+  <details><summary>Можно отправить лист ученикам?</summary><p>Да, есть ссылка на лист, а ещё его можно распечатать или сохранить в PDF.</p></details>
+  <details><summary>Откуда берётся текст источников?</summary><p>Из Сефарии, открытой библиотеки еврейских источников. Если там чего-то нет, этот источник можно вставить самостоятельно.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
