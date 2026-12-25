@@ -384,6 +384,20 @@ const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 const HEB = 'אבגדהוזחטיךכלםמןנסעףפץצקרשת', LAT = 'abcdefghijklmnopqrstuvwxyzA';
 const unpackName = h => String(h).slice(0, LIM.name).split('').map(c => (c === '_' ? ' ' : c === '-' ? '-' : LAT.indexOf(c) >= 0 ? HEB[LAT.indexOf(c)] : '')).join('');
 
+// ?l=en|fr|ru (רק עם v=h): התצוגה המקדימה ודף האורח בשפת המזמינים
+const L10N = {
+  en: { loc: 'en-GB', og: 'en_US', site: "Gilad Rachamim's tools", and: ' & ', invite: 'Invitation to a celebration', rsvp: 'RSVP to a celebration', at: ' at ', tap: 'Tap to RSVP.', alt: 'Invitation image: ', opening: 'Opening the invitation…', link: 'RSVP' },
+  fr: { loc: 'fr-FR', og: 'fr_FR', site: 'Les outils de Gilad Rachamim', and: ' et ', invite: 'Invitation à une fête', rsvp: 'Confirmation de présence', at: ' à ', tap: 'Touchez pour confirmer votre présence.', alt: "Image de l'invitation : ", opening: "Ouverture de l'invitation…", link: 'Confirmer ma présence' },
+  ru: { loc: 'ru-RU', og: 'ru_RU', site: 'Инструменты Гилада Рахамима', and: ' и ', invite: 'Приглашение на торжество', rsvp: 'Подтверждение участия', at: ' в ', tap: 'Нажмите, чтобы ответить на приглашение.', alt: 'Приглашение: ', opening: 'Открываем приглашение…', link: 'Ответить на приглашение' }
+};
+function dateIn(d, L, weekday) {
+  const t = new Date(d.dt + 'T12:00:00Z');
+  if (isNaN(t)) return '';
+  const o = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
+  if (weekday) o.weekday = 'long';
+  return new Intl.DateTimeFormat(L.loc, o).format(t);
+}
+
 async function invitePage(id, url, env) {
   const ev = await load(env, id);
   const q = url.searchParams, p = new URLSearchParams({ e: id });
@@ -392,24 +406,27 @@ async function invitePage(id, url, env) {
   if (codeOk(g)) p.set('g', g);
   if (n) p.set('n', n);
   const site = env.SITE || SITE;
-  const target = site + (q.get('v') === 'h' ? '/kelim/eruim/hazmana/v/' : '/kelim/eruim/ishurim/a/') + '?' + p.toString();
+  const l = q.get('v') === 'h' && Object.prototype.hasOwnProperty.call(L10N, q.get('l') || '') ? q.get('l') : '';
+  const L = l ? L10N[l] : null;
+  const target = site + (q.get('v') === 'h' ? '/kelim/eruim/hazmana/v/' + (l ? l + '/' : '') : '/kelim/eruim/ishurim/a/') + '?' + p.toString();
   const d = ev ? ev.d : null;
-  const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(' ו') || 'הזמנה לשמחה' : 'אישור הגעה לשמחה';
+  const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(L ? L.and : ' ו') || (L ? L.invite : 'הזמנה לשמחה') : L ? L.rsvp : 'אישור הגעה לשמחה';
   const dt = d ? d.dt.split('-') : null;
-  const title = dt ? name + ' · ' + +dt[2] + '.' + +dt[1] + '.' + dt[0] : name;
-  const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + (ev && ev.img && ev.img.auto === 'en' ? 'Tap to RSVP.' : 'לחצו לאישור הגעה.');
+  const title = dt ? name + ' · ' + (L ? dateIn(d, L) : +dt[2] + '.' + +dt[1] + '.' + dt[0]) : name;
+  const when = !d ? '' : L ? dateIn(d, L, true) + (d.tm ? L.at + d.tm.replace(/^0(\d)/, '$1') : '') : whenText(d);
+  const desc = (d ? [when, noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + (L ? L.tap : ev && ev.img && ev.img.auto === 'en' ? 'Tap to RSVP.' : 'לחצו לאישור הגעה.');
   const sq = ev && ev.img && ev.img.og;
   const img = ev && ev.img ? { url: url.origin + '/img/' + id + (sq ? '-og' : '') + '.jpg?v=' + ev.img.v, w: (sq || ev.img).w, h: (sq || ev.img).h } : OG_FALLBACK;
   const meta = (k, v) => '<meta property="' + k + '" content="' + escHtml(v) + '">';
   const js = JSON.stringify(target).replace(/</g, '\\u003c');
-  const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+  const html = '<!doctype html><html lang="' + (l || 'he') + '" dir="' + (l ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
     '<title>' + escHtml(title) + '</title><meta name="description" content="' + escHtml(desc) + '">' +
-    meta('og:type', 'website') + meta('og:locale', 'he_IL') + meta('og:site_name', 'הכלים של גילעד רחמים') +
+    meta('og:type', 'website') + meta('og:locale', L ? L.og : 'he_IL') + meta('og:site_name', L ? L.site : 'הכלים של גילעד רחמים') +
     meta('og:title', title) + meta('og:description', desc) + meta('og:url', url.href) +
     meta('og:image', img.url) + meta('og:image:secure_url', img.url) + meta('og:image:type', 'image/jpeg') +
-    meta('og:image:width', img.w) + meta('og:image:height', img.h) + meta('og:image:alt', 'תמונת ההזמנה: ' + name) +
+    meta('og:image:width', img.w) + meta('og:image:height', img.h) + meta('og:image:alt', (L ? L.alt : 'תמונת ההזמנה: ') + name) +
     '<meta name="twitter:card" content="summary_large_image">' +
     '<script>location.replace(' + js + ')</script><noscript><meta http-equiv="refresh" content="0;url=' + escHtml(target) + '"></noscript></head>' +
-    '<body style="margin:0;font-family:Arial,sans-serif;text-align:center;padding:3rem 1rem"><p>פותחים את ההזמנה…</p><p><a href="' + escHtml(target) + '">לאישור ההגעה</a></p></body></html>';
+    '<body style="margin:0;font-family:Arial,sans-serif;text-align:center;padding:3rem 1rem"><p>' + escHtml(L ? L.opening : 'פותחים את ההזמנה…') + '</p><p><a href="' + escHtml(target) + '">' + escHtml(L ? L.link : 'לאישור ההגעה') + '</a></p></body></html>';
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
 }
