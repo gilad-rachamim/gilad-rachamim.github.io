@@ -1,0 +1,215 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kesharim_bracha_ru",
+ "title": "Поздравление с праздником: каждому по имени",
+ "description": "Поздравление с праздником каждому близкому по имени: выберите праздник и отправьте в WhatsApp, SMS или по почте. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kesharim-bracha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как отправить поздравление с праздником всем контактам, каждому с его именем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Один раз добавьте людей (вставкой, файлом контактов или выбором из телефона), выберите праздник и стиль, и инструмент напишет каждому поздравление с его именем. В WhatsApp каждый чат открывается с готовым поздравлением, вы нажимаете «Отправить»; по почте можно отправить всем в одно нажатие.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли отправить поздравление всем контактам в WhatsApp в одно нажатие?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Не автоматически: WhatsApp не разрешает автоматическую отправку с обычного телефона, и номер, который так рассылает, могут заблокировать. Здесь каждый чат открывается с уже написанным личным поздравлением, вы нажимаете «Отправить» и возвращаетесь за следующим. Несколько секунд на человека, и поздравление дойдёт даже до тех, кто вас не сохранил.\"}}, {\"@type\": \"Question\", \"name\": \"Сохранится ли список до следующего праздника?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Список, тексты и подпись хранятся в вашем браузере, и на следующий праздник вы просто открываете и отправляете. Можно также сохранить резервную копию CSV и добавить в календарь напоминание за два дня до каждого праздника.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое «обращение»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"То, что будет написано в поздравлении вместо имени. Например, для Рахели Коэн пишут «мама», а для семьи Леви «дорогая семья Леви». Если не заполнить, инструмент возьмёт имя.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить разные поздравления клиентам и семье?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Для каждой группы (семья, друзья, клиенты, работа) выбирается стиль: тёплый и личный, уважительный или короткий. Каждый получает текст своей группы со своим именем.\"}}, {\"@type\": \"Question\", \"name\": \"Это платно? Кто-нибудь видит список?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Бесплатно, без регистрации и без рекламы. Список хранится только в вашем браузере и не отправляется ни на какой сервер. И письма в одно нажатие уходят из вашего аккаунта, через код, установленный у вас.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesharim-bracha-data-ru.js\" defer></script><script src=\"/assets/kesharim-bracha-ru.js\" defer></script>",
+ "og_title": "Поздравление с праздником всем близким, каждому по имени",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Общество и связи (на иврите)",
+   "/kelim/kesharim/"
+  ],
+  [
+   "Поздравление с праздником",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Поздравление с праздником: личное, с именем каждого</h1>
+  <p class="sub">Один раз добавьте близких: семью, друзей, клиентов. На каждый праздник выбираете поздравление, и каждый получает его со своим именем: в WhatsApp, по SMS или по почте. Бесплатно, а список остаётся только у вас.</p>
+</header>
+
+<div class="tool bl">
+  <ol class="bl-steps no-print" aria-label="Пять шагов">
+    <li><a href="#bl-occ-h">1. Праздник</a></li>
+    <li><a href="#bl-ppl-h">2. Люди</a></li>
+    <li><a href="#bl-msg-h">3. Поздравление</a></li>
+    <li><a href="#bl-send-h">4. Отправка</a></li>
+    <li><a href="#bl-rem-h">5. Напоминание</a></li>
+  </ol>
+
+  <section class="bl-box" aria-labelledby="bl-occ-h">
+    <h2 id="bl-occ-h">1. С каким праздником?</h2>
+    <div class="bl-occs" id="bl-occs" role="group" aria-label="Выбор праздника"></div>
+    <p class="bl-info" id="bl-occ-info" aria-live="polite"></p>
+    <label class="bl-check" id="bl-sh-wrap"><input type="checkbox" id="bl-sh"> <span>Добавлять «и шабат шалом» к каждому поздравлению <small id="bl-sh-why"></small></span></label>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-ppl-h">
+    <h2 id="bl-ppl-h">2. Мои близкие</h2>
+    <p class="bl-demo" id="bl-demo" hidden>👀 Это список-пример, чтобы увидеть, как всё работает. Добавьте своих людей, и пример удалится. Список хранится в телефоне и к следующему празднику уже будет здесь.</p>
+    <div class="bl-add">
+      <div class="field"><label for="bl-addgrp">Группа для тех, кого добавляете сейчас</label><select id="bl-addgrp"><option value="mishpacha">Семья</option><option value="chaverim">Друзья</option><option value="lekochot">Клиенты</option><option value="avoda">Работа</option></select></div>
+      <label class="bl-lbl" for="bl-paste">Вставить имена и номера (из Excel, Google Таблиц или телефона)</label>
+      <textarea id="bl-paste" rows="4" dir="auto" placeholder="Бабушка Рахель	050-1234567 Моше Коэн	052-7654321	moshe@gmail.com Семья Леви	054-1112233"></textarea>
+      <p class="bl-hint">Одна строка на человека: <b>имя, телефон, email</b>. Не обязательно всё, порядок не важен: почта и телефон распознаются сами. Четвёртая колонка: как к человеку обращаться (например, «мама»).</p>
+      <div class="bl-row">
+        <button class="btn btn-gold btn-sm" type="button" id="bl-add-paste">Добавить в список</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-pick" hidden>📱 Выбрать из контактов</button>
+        <label class="btn btn-line btn-sm bl-file">📄 Файл контактов (CSV / VCF)<input type="file" id="bl-file" accept=".csv,.vcf,.txt,text/csv,text/vcard,text/x-vcard,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="bl-one-open" aria-expanded="false">+ Один человек</button>
+      </div>
+      <form class="bl-one" id="bl-one" hidden novalidate>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-name">Название</label><input id="bl-o-name" type="text" maxlength="60" autocomplete="off" placeholder="Рахель Коэн"></div>
+          <div class="field"><label for="bl-o-call">Обращение (что будет написано в поздравлении)</label><input id="bl-o-call" type="text" maxlength="40" autocomplete="off" placeholder="Мама / бабушка Рахель / Моше"></div>
+        </div>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-phone">Телефон</label><input id="bl-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="bl-o-email">Email</label><input id="bl-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="bl-o-grp">Группа</label><select id="bl-o-grp"><option value="mishpacha">Семья</option><option value="chaverim">Друзья</option><option value="lekochot">Клиенты</option><option value="avoda">Работа</option></select></div>
+        <label class="bl-check"><input type="checkbox" id="bl-o-pl"> <span>Семья или пара: обращаться во множественном числе («вам», «вас»)</span></label>
+        <div class="bl-row" style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="submit" id="bl-o-save">Добавить</button><button class="btn btn-line btn-sm" type="button" id="bl-o-cancel">Отмена</button></div>
+        <p class="bl-msg" id="bl-one-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="bl-msg" id="bl-add-msg" role="status" aria-live="polite"></p>
+      <details class="bl-how"><summary>Как получить файл контактов из телефона или из Google?</summary>
+        <p><b>Google (Android):</b> Зайдите в<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, можно отметить ярлык (например, «семья») и в меню выбрать <b>Экспорт</b> ← <b>Google CSV</b>. <b>iPhone:</b> На сайте iCloud, раздел «Контакты» ← выберите ← <b>Экспорт vCard</b>. Скачанный файл загрузите здесь кнопкой «Файл контактов». В Chrome на Android есть и кнопка «Выбрать из контактов», которая берёт людей прямо из телефона.</p>
+      </details>
+    </div>
+    <div class="bl-listhead">
+      <p id="bl-count">0 человек</p>
+      <div class="bl-row">
+        <input type="search" id="bl-find" placeholder="Поиск по списку" aria-label="Поиск по списку">
+        <button class="btn btn-line btn-sm" type="button" id="bl-export">⬇ Резервная копия CSV</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-clear">🗑 Очистить</button>
+      </div>
+    </div>
+    <ul class="bl-list" id="bl-list" aria-label="Мой список"></ul>
+    <p class="bl-lbl" style="margin-top:.9rem">Кому отправляем в этот раз?</p>
+    <div class="bl-sel" id="bl-sel" role="group" aria-label="Группы для отправки"></div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-msg-h">
+    <h2 id="bl-msg-h">3. Поздравление:<span data-occ-name></span></h2>
+    <p class="bl-lbl">Какой стиль для каждой группы?</p>
+    <div class="bl-gstyle" id="bl-gstyle"></div>
+    <p class="bl-lbl">Текст (можно изменить любое слово)</p>
+    <div class="bl-tabs" id="bl-stabs" role="group" aria-label="Стиль для редактирования"></div>
+    <div class="field"><label for="bl-text" class="vh">Текст поздравления</label><textarea id="bl-text" rows="6" dir="auto"></textarea></div>
+    <div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-other">↻ Другой вариант</button><button class="btn btn-line btn-sm" type="button" id="bl-reset" hidden>Вернуть готовый текст</button><span class="bl-varn" id="bl-var-n"></span></div>
+    <div class="bl-chips" id="bl-chips" role="group" aria-label="Вставить в текст"><button type="button" data-v="{שם}">{שם}</button><button type="button" data-v="{שם מלא}">{שם מלא}</button><button type="button" data-v="{לך}">{לך}</button><button type="button" data-v="{חתימה}">{חתימה}</button></div>
+    <p class="bl-hint"><b>{שם}</b> заменяется именем каждого (или тем, что вы написали в поле «Обращение»). <b>{לך}</b> служебная метка обращения для текстов на иврите; в русских текстах просто пишите «вам».</p>
+    <div class="field" style="margin-top:.8rem"><label for="bl-sign">Подпись в конце каждого поздравления</label><input id="bl-sign" type="text" maxlength="80" placeholder="Например: Моше и Рахель Коэн с детьми"></div>
+    <div class="bl-prev">
+      <div class="bl-prev-top"><h3>Так это будет выглядеть</h3><div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-pv-prev" aria-label="Назад">→</button><span id="bl-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="bl-pv-next" aria-label="Далее">←</button></div></div>
+      <div class="bl-bubble" id="bl-pv" dir="auto" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-send-h">
+    <h2 id="bl-send-h">4. Отправка, одному за другим</h2>
+    <div class="bl-tabs" id="bl-modes" role="group" aria-label="Способ отправки">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="sms" aria-pressed="false">SMS</button>
+      <button type="button" data-m="em" aria-pressed="false">Email</button>
+      <button type="button" data-m="acc" aria-pressed="false">Email всем в одно нажатие</button>
+      <button type="button" data-m="copy" aria-pressed="false">Скопировать всё</button>
+    </div>
+    <div class="bl-mode" data-mode="wa">
+      <div id="bl-next-wa"></div>
+      <p class="bl-note">📌 <b>Зачем нажимать «Отправить» в каждом чате?</b> WhatsApp не разрешает автоматическую отправку с обычного телефона, и номер, который так рассылает много сообщений, могут заблокировать. Здесь каждый чат открывается с уже написанным личным поздравлением: вы только нажимаете «Отправить» и возвращаетесь сюда за следующим. Несколько секунд на человека. Поздравление дойдёт и до тех, кто не сохранил ваш номер.</p>
+      <details class="bl-all"><summary>Весь список (открывать в любом порядке)</summary><ul class="bl-qlist" id="bl-all-wa"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Начать новый круг (очистить отметки)</button>
+    </div>
+    <div class="bl-mode" data-mode="sms" hidden>
+      <div id="bl-next-sms"></div>
+      <p class="bl-note">📌 Для тех, у кого нет WhatsApp (бабушка с дедушкой, кошерный телефон): открывается SMS с поздравлением, и вы нажимаете «Отправить». Стоит как любое SMS по вашему тарифу.</p>
+      <details class="bl-all"><summary>Весь список (открывать в любом порядке)</summary><ul class="bl-qlist" id="bl-all-sms"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Начать новый круг (очистить отметки)</button>
+    </div>
+    <div class="bl-mode" data-mode="em" hidden>
+      <div id="bl-next-em"></div>
+      <p class="bl-note">📌 Каждое письмо открывается с именем конкретного человека, и отправляете вы со своей почты. Хотите отправить всем в одно нажатие? «Email всем в одно нажатие».</p>
+      <details class="bl-all"><summary>Весь список (открывать в любом порядке)</summary><ul class="bl-qlist" id="bl-all-em"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Начать новый круг (очистить отметки)</button>
+    </div>
+    <div class="bl-mode" data-mode="acc" hidden>
+      <p class="bl-note">✉️ <b>Каждый получает личное письмо со своим именем, в одно нажатие.</b> Письма уходят с вашего Gmail и появляются у вас в папке «Отправленные». Это работает через небольшой код, который один раз устанавливается в вашем аккаунте Google, и список не проходит через сайт. Google разрешает до примерно 100 писем в день с обычного Gmail. Бесплатно.</p>
+      <div id="bl-acc-setup">
+        <h3>Установка, один раз (около 5 минут)</h3>
+        <ol class="bl-install">
+          <li>Откройте <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> в своём аккаунте Google. Откроется новый проект.</li>
+          <li>Удалите то, что там написано, и вставьте код: <button class="btn btn-line btn-sm" type="button" id="bl-copy-code">Скопировать код</button> <span class="bl-msg" id="bl-code-msg" role="status"></span></li>
+          <li>Сохраните (💾), выберите вверху действие <b>setup</b> и нажмите <b>Выполнить</b>. Google попросит разрешить отправку почты от вашего имени: разрешите.</li>
+          <li><b>Развернуть</b> ← <b>Новое развёртывание</b> ← Тип: <b>Веб-приложение</b>. «Запускать от имени»: я. «У кого есть доступ»: <b>Все</b>. Нажмите «Развернуть» и скопируйте адрес веб-приложения.</li>
+          <li>Вставьте его сюда:</li>
+        </ol>
+        <textarea id="bl-code" rows="6" dir="ltr" readonly hidden aria-label="Код отправки"></textarea>
+        <form class="bl-form" id="bl-conn" novalidate>
+          <div class="field"><label for="bl-url">Адрес веб-приложения</label><input id="bl-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Подключить</button>
+          <p class="bl-msg" id="bl-conn-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="bl-hint">Уже подключали код в инструменте<a class="gold" href="/esek/tfutsa/en/">Список рассылки для бизнеса (на английском)</a> в этом же браузере? Это тот же код, и подключение здесь уже готово.</p>
+      </div>
+      <div id="bl-acc-ready" hidden>
+        <p class="bl-okline">✓ Подключено к вашему аккаунту Google. <span id="bl-quota"></span></p>
+        <p class="bl-prog" id="bl-acc-prog"></p>
+        <button class="btn btn-gold" type="button" id="bl-acc-send">Отправить все поздравления по почте</button>
+        <p class="bl-msg" id="bl-acc-msg" role="status" aria-live="polite"></p>
+        <p class="bl-hint">Отправляется только тем, у кого есть email, в отмеченных группах и кто ещё не получил поздравление с этим праздником. Имя отправителя: первая строка подписи.</p>
+        <button class="btn btn-line btn-sm" type="button" id="bl-acc-off">Отключить этот браузер</button>
+      </div>
+    </div>
+    <div class="bl-mode" data-mode="copy" hidden>
+      <p class="bl-note">Все поздравления, каждое со своим именем, одним текстом. Удобно для печати, открыток от руки или вставки в другое место.</p>
+      <button class="btn btn-gold btn-sm" type="button" id="bl-copy">Скопировать все поздравления</button> <span class="bl-msg" id="bl-copy-msg" role="status"></span>
+      <textarea id="bl-copy-ta" rows="10" dir="auto" readonly aria-label="Все поздравления"></textarea>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-rem-h">
+    <h2 id="bl-rem-h">5. Напоминание о следующем празднике</h2>
+    <div id="bl-rem-next">
+      <p class="bl-hint" id="bl-rem-txt" style="color:var(--parchment)"></p>
+      <div class="bl-row" style="margin-top:.7rem"><a class="btn btn-gold btn-sm" id="bl-rem-g" href="#" target="_blank" rel="noopener">📅 В Google Календарь</a><button class="btn btn-line btn-sm" type="button" id="bl-rem-ics">Напоминания обо всех праздниках года (файл календаря)</button></div>
+      <p class="bl-msg" id="bl-rem-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="disclaimer">Инструмент сам ничего не отправляет: каждое поздравление уходит только по вашему нажатию. Список хранится только в вашем браузере, и никто другой его не видит. Перед сменой телефона нажмите «Резервная копия CSV».</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный инструмент, который отправляет поздравление с праздником всем близким, каждому с его именем:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Поздравление с праздником всем близким, и каждый получает его по имени</h2>
+  <p>Перед каждым праздником одна и та же история: хочется поздравить семью, друзей и клиентов, и всем отправляется одно скопированное сообщение, или вы отказываетесь от затеи, потому что нет сил писать каждому. Этот инструмент решает задачу. Один раз добавьте близких, и они сохранятся. На каждый праздник выбираете поздравление, и каждый получает его со своим именем: «Шана това у-метука, мама», «Весёлой Хануки, Моше», «Шалом, Дана, накануне праздника Песах...». Это выглядит как сообщение, написанное только ему, потому что оно и правда написано ему.</p>
+  <h3>Готовые поздравления на каждый праздник, в трёх стилях</h3>
+  <p>Для каждого праздника есть девять поздравлений: три тёплых и личных для семьи и друзей, три уважительных для клиентов и работы и три коротких в одну строку. Есть поздравления (эти страницы на иврите) на<a class="gold" href="/kelim/kesharim/bracha-lechag/rosh-hashana/en/">Рош ха-Шана (на английском)</a>, Йом-Кипур (гмар хатима това), <a class="gold" href="/kelim/kesharim/bracha-lechag/sukot/en/">Суккот (на английском)</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/chanuka/en/">Хануку (на английском)</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/purim/en/">Пурим (на английском)</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/pesach/en/">Песах (на английском)</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/shavuot/en/">Шавуот (на английском)</a>, гражданский Новый год, день рождения и общее «с праздником». Для каждой группы выбираете стиль, и можно изменить любое слово. Для семьи или пары можно отметить обращение во множественном числе, а когда праздник начинается в пятницу или в субботу, инструмент предлагает добавить «шабат шалом».</p>
+  <h3>Ближайшие праздники</h3>
+  <ul>
+    <li>🕎 <b>Хануку</b>: первая свеча в пятницу, 4 декабря 2026 года (5787)</li>
+    <li>🎭 <b>Пурим</b>: канун праздника в понедельник, 22 марта 2027 года (5787)</li>
+    <li>🍷 <b>Песах</b>: канун праздника в среду, 21 апреля 2027 года (5787)</li>
+    <li>🌾 <b>Шавуот</b>: канун праздника в четверг, 10 июня 2027 года (5787)</li>
+    <li>🍎 <b>Рош ха-Шана</b>: канун праздника в пятницу, 1 октября 2027 года (5788)</li>
+    <li>🤍 <b>Йом-Кипур</b>: канун праздника в воскресенье, 10 октября 2027 года (5788)</li>
+    <li>🌿 <b>Суккот</b>: канун праздника в пятницу, 15 октября 2027 года (5788)</li>
+  </ul>
+  <h3>Как отправить всем</h3>
+  <p><b>WhatsApp:</b> нажмите «Открыть в WhatsApp», чат откроется с уже написанными поздравлением и именем, нажмите «Отправить» и вернитесь за следующим. Инструмент отмечает, кто уже получил, так что можно остановиться на середине и продолжить позже. <b>SMS:</b> то же самое, для тех, у кого нет WhatsApp. <b>Email:</b> по одному из Gmail или почтового приложения, либо всем в одно нажатие из вашего аккаунта, через небольшой код, который устанавливается один раз (как в инструменте<a class="gold" href="/esek/tfutsa/en/">Список рассылки для бизнеса (на английском)</a>). Инструмент ничего не отправляет без вашего нажатия.</p>
+  <h3>Напоминание, чтобы не пропустить следующий праздник</h3>
+  <p>Внизу страницы добавьте в календарь напоминание за два дня до ближайшего праздника или один файл с напоминаниями перед всеми праздниками года. К следующему празднику откройте страницу: список и подпись уже ждут. Для дней рождения есть <a class="gold" href="/kelim/kesharim/yomulda/en/">список дней рождения и дат (на английском)</a>, а для поздравлений с радостными событиями (свадьба, бар-мицва, рождение ребёнка) есть <a class="gold" href="/kodesh/brachot/en/">тёплые поздравления на любой случай (на английском)</a>. А ещё <a class="gold" href="/kelim/tochen/chatimat-mail/en/">подпись электронной почты (на английском)</a> может включать строку с поздравлением к празднику.</p>
+  <h3>Бесплатно, и список остаётся у вас</h3>
+  <p>Инструменты проекта Гилада Рахамима создаются как доброе дело: бесплатно, без рекламы и без регистрации. Список хранится только в вашем браузере и не передаётся ни на какой сервер. Если инструмент вам помог, отправьте его тому, кто тоже поздравляет много людей с праздниками. Чего-то не хватает? <a class="gold" href="/kelim/bakasha/ru/">Напишите нам, какой инструмент сделать</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как отправить поздравление с праздником всем контактам, каждому с его именем?</summary><p>Один раз добавьте людей (вставкой, файлом контактов или выбором из телефона), выберите праздник и стиль, и инструмент напишет каждому поздравление с его именем. В WhatsApp каждый чат открывается с готовым поздравлением, вы нажимаете «Отправить»; по почте можно отправить всем в одно нажатие.</p></details>
+  <details><summary>Можно ли отправить поздравление всем контактам в WhatsApp в одно нажатие?</summary><p>Не автоматически: WhatsApp не разрешает автоматическую отправку с обычного телефона, и номер, который так рассылает, могут заблокировать. Здесь каждый чат открывается с уже написанным личным поздравлением, вы нажимаете «Отправить» и возвращаетесь за следующим. Несколько секунд на человека, и поздравление дойдёт даже до тех, кто вас не сохранил.</p></details>
+  <details><summary>Сохранится ли список до следующего праздника?</summary><p>Да. Список, тексты и подпись хранятся в вашем браузере, и на следующий праздник вы просто открываете и отправляете. Можно также сохранить резервную копию CSV и добавить в календарь напоминание за два дня до каждого праздника.</p></details>
+  <details><summary>Что такое «обращение»?</summary><p>То, что будет написано в поздравлении вместо имени. Например, для Рахели Коэн пишут «мама», а для семьи Леви «дорогая семья Леви». Если не заполнить, инструмент возьмёт имя.</p></details>
+  <details><summary>Можно отправить разные поздравления клиентам и семье?</summary><p>Да. Для каждой группы (семья, друзья, клиенты, работа) выбирается стиль: тёплый и личный, уважительный или короткий. Каждый получает текст своей группы со своим именем.</p></details>
+  <details><summary>Это платно? Кто-нибудь видит список?</summary><p>Бесплатно, без регистрации и без рекламы. Список хранится только в вашем браузере и не отправляется ни на какой сервер. И письма в одно нажатие уходят из вашего аккаунта, через код, установленный у вас.</p></details>
+</section>
+<!--/seo-txt-->

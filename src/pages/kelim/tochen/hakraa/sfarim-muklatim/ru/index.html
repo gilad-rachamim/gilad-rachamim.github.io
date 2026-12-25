@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_hakraa_sefer_ru",
+ "title": "Аудиокнига из файла бесплатно, с голосом",
+ "description": "Аудиокнига из файла: загрузите книгу в PDF или Word и слушайте на иврите, с главами, скоростью до 3x и скачиванием MP3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать из книги аудиокнигу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Загрузите её файлом Word, TXT или PDF с текстом, выберите чтеца или чтицу и нажмите «Преобразовать в аудиофайл».\"}}, {\"@type\": \"Question\", \"name\": \"Можно преобразовать целую книгу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, постепенно. Толстая книга может занять несколько дней из-за дневного лимита речи.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сделать аудиокнигу из бумажной книги?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Точнее всего цифровая версия, но подходят и фотографии страниц: инструмент распознаёт буквы на вашем устройстве. Фотографируйте ровно и при хорошем свете и проверьте текст перед озвучиванием.\"}}, {\"@type\": \"Question\", \"name\": \"Это замена библиотеке для слепых?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Там тысячи книг в чтении людей. Здесь восполняют то, чего не хватает.\"}}, {\"@type\": \"Question\", \"name\": \"Можно поделиться аудиокнигой?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Тем, что написали вы или что разрешено распространять, да. Охраняемое произведение только для вашего пользования.\"}}, {\"@type\": \"Question\", \"name\": \"Книга останется и завтра?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, в том же браузере и на том же устройстве. Для резервной копии скачайте MP3.\"}}, {\"@type\": \"Question\", \"name\": \"Есть оплата за страницу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Без подписки, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-ru.js\" defer></script>",
+ "og_title": "Аудиокнига из файла: бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Озвучка текста на иврите",
+   "/kelim/tochen/hakraa/ru/"
+  ],
+  [
+   "Аудиокнига из файла",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Аудиокнига из файла: из любого, что у вас есть</h1>
+  <p class="sub">Есть книга, учебное пособие или конспект в виде файла <bdi>PDF</bdi> или <bdi>Word</bdi>? Загрузите его и получите аудиокнигу на иврите, с человеческим голосом и главами.</p>
+  <p class="hk-free">Бесплатно · без регистрации · без рекламы · доступно для программ чтения с экрана и клавиатуры</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Текст для озвучивания</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Загрузить файл или картинки</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Сфотографировать страницу</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (в том числе сканы), Word, текст или фото страниц из галереи. Сканы и картинки распознаются на вашем устройстве.</p>
+    <label for="hk-src">Или вставьте текст сюда:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Кто читает</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Мужской голос</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Женский голос</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Что читать</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Полное чтение, слово в слово</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Краткий аудиообзор документа</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Преобразовать в аудиофайл</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Остановить преобразование</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Прочитать голосом устройства</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Ход преобразования"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Плеер</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Слушать</button>
+      <button type="button" class="btn btn-line" id="hk-back">Назад на 15 секунд</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Вперёд на 15 секунд</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Предыдущая глава</button>
+      <button type="button" class="btn btn-line" id="hk-next">Следующая глава</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Скорость чтения</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Медленно, 0,75x</option>
+        <option value="1" selected>Обычно, 1x</option>
+        <option value="1.25">1,25x</option>
+        <option value="1.5">1,5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2,5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Скачать в MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Главы</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Показывать озвучиваемый текст</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Озвучиваемый текст"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Мои озвучки</h2>
+    <p class="note">Хранятся только на этом устройстве. Откройте и продолжайте слушать с места, где остановились.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Встроить инструмент на ваш сайт (фонды, библиотеки и учреждения)</summary>
+    <p class="note">Скопируйте эту строку на страницу своего сайта, и инструмент появится на ней как есть: бесплатно, без регистрации и без рекламы.</p>
+    <label for="hk-embed-code" class="sr">Строка для встраивания</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Скопировать строку</button>
+  </details>
+  <p class="hk-by">Инструмент из <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">проекта инструментов Гилада Рахамима</a> : бесплатно, для всех.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Аудиокнига, которую вы делаете сами, из нужного вам материала</h2>
+  <p>Аудиокниги это прекрасный способ читать без глаз, но в каталоге есть только то, что кто-то уже записал. Пособия курса, конспекта друга или профессиональной книги, полученной файлом, там обычно нет. Здесь вы сами делаете из них аудиокнигу.</p>
+  <h3>Для студентов и учащихся с нарушениями зрения</h3>
+  <p>Незрячий или слабовидящий студент получает стопки статей и презентаций. Вместо того чтобы неделями ждать записи, можно преобразовать вечером и слушать утром. Художественную литературу в чтении дикторов берут в Центральной библиотеке для слепых и людей с нарушениями чтения; эта страница дополняет её тем, что ещё не записано.</p>
+  <h3>Бесплатные аудиокниги: что законно</h3>
+  <p>Для преобразования для личного пользования подходят материалы, которые написали вы, книги с истёкшими авторскими правами или файлы, которые вы купили и имеете право использовать. Не распространяйте аудиокнигу, сделанную из охраняемого произведения, без разрешения автора или издательства. Источники вроде проекта «Бен-Йехуда» предлагают много литературы на иврите, которую можно скачать и вставить сюда.</p>
+  <h3>Длинная книга: сколько это занимает</h3>
+  <p>Роман на двести страниц это много часов речи. Преобразование идёт порция за порцией, и слушать можно начать, когда готова первая порция. Из-за дневного лимита целая книга обычно растягивается на несколько дней: нажимаете «Продолжить преобразование», и оно идёт с места, где остановилось.</p>
+  <h3>Чтение книг по главам</h3>
+  <p>Чтобы получить кликабельное оглавление, поставьте каждый заголовок главы на отдельную строку: «<span lang="he" dir="rtl">פרק ראשון</span>», «<span lang="he" dir="rtl">פרק שני</span>», «<span lang="he" dir="rtl">אחרית דבר</span>». Так легко вернуться к нужной главе, а тот, кто уснул на середине, найдёт своё место.</p>
+  <h3>Слушать в машине, на прогулке и в постели</h3>
+  <p>Преобразованная книга продолжает играть при заблокированном экране телефона. Можно также скачать MP3 и поставить его в плеер, на флешку для автомагнитолы или в телефон пожилого родителя. Опытные слушатели ускоряют вдвое, а тот, кто учит новый материал, замедляет.</p>
+  <h3>Где хранится книга</h3>
+  <p>Ваша полка находится в памяти браузера: «Мои озвучки». Очистка данных браузера удаляет её, и другое устройство её не видит, поэтому важную для вас книгу скачайте файлом. Сам текст отправляется на голосовой сервер Google для превращения в речь и у нас не накапливается.</p>
+  <h3>Перед преобразованием: почистите файл</h3>
+  <p>Стоит удалить из копии страницу об авторских правах, указатель и списки источников, чтобы не тратить на них речь и не слушать десятки номеров страниц.</p>
+  <p>Тем, кто читает на слух: <a class="gold" href="/kelim/tochen/hakraa/pdf/en/">PDF-документ вслух (на английском)</a>, <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/en/">Читалка для экрана (на английском)</a>, <a class="gold" href="/kelim/tochen/hakraa/ru/">Инструменты озвучивания</a>, <a class="gold" href="/kelim/negishut/">Настройки доступности (на иврите)</a>, <a class="gold" href="/kelim/pratiut/">Конфиденциальность (на иврите)</a>. <a class="gold" href="/kelim/tochen/ru/">Контент и творчество</a> · <a class="gold" href="/kelim/">Карта инструментов (на иврите)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать из книги аудиокнигу?</summary><p>Загрузите её файлом Word, TXT или PDF с текстом, выберите чтеца или чтицу и нажмите «Преобразовать в аудиофайл».</p></details>
+  <details><summary>Можно преобразовать целую книгу?</summary><p>Да, постепенно. Толстая книга может занять несколько дней из-за дневного лимита речи.</p></details>
+  <details><summary>Можно сделать аудиокнигу из бумажной книги?</summary><p>Да. Точнее всего цифровая версия, но подходят и фотографии страниц: инструмент распознаёт буквы на вашем устройстве. Фотографируйте ровно и при хорошем свете и проверьте текст перед озвучиванием.</p></details>
+  <details><summary>Это замена библиотеке для слепых?</summary><p>Нет. Там тысячи книг в чтении людей. Здесь восполняют то, чего не хватает.</p></details>
+  <details><summary>Можно поделиться аудиокнигой?</summary><p>Тем, что написали вы или что разрешено распространять, да. Охраняемое произведение только для вашего пользования.</p></details>
+  <details><summary>Книга останется и завтра?</summary><p>Да, в том же браузере и на том же устройстве. Для резервной копии скачайте MP3.</p></details>
+  <details><summary>Есть оплата за страницу?</summary><p>Нет. Без подписки, без регистрации и без рекламы.</p></details>
+</section>

@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "miluim_bait_ru",
+ "title": "Лист для дома перед милуимом: всё на листе",
+ "description": "Лист для дома перед милуимом: контакты, кто забирает детей, платежи и экстренные номера. Заполните и распечатайте.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bt-c{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem;margin-bottom:.45rem}.bt-c input{min-width:0}.bt-c .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.bt-card{max-width:30rem;margin:1rem auto 0;background:#fffdf7;color:#1d1d1d;border-radius:14px;padding:1.3rem 1.2rem;font-size:1rem;line-height:1.55;border:1px solid #d9cfb4}.bt-card h3{font-family:var(--serif);font-size:1.45rem;text-align:center;color:#24331f;margin-bottom:.2rem}.bt-card .sub2{text-align:center;color:#555;font-size:.95rem;margin-bottom:.8rem}.bt-card h4{font-family:var(--serif);font-size:1.08rem;color:#24331f;border-bottom:1px solid #c9b97d;margin:.9rem 0 .35rem;padding-bottom:.15rem}.bt-card table{width:100%;border-collapse:collapse}.bt-card td{padding:.22rem 0;border-bottom:1px dotted #ccc;vertical-align:top}.bt-card td.p{text-align:left;direction:ltr;white-space:nowrap;font-weight:700}.bt-card .nt{white-space:pre-wrap}.bt-card .em{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.95rem}.bt-card .em b{direction:ltr;display:inline-block}.bt-card .ft{text-align:center;color:#666;font-size:.85rem;margin-top:1rem}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#bt-card,#bt-card *{visibility:visible}#bt-card{position:absolute;top:0;right:0;left:0;max-width:none;border:0;font-size:13pt}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что написать семье перед милуимом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Контакты, кто забирает детей, платежи и напоминания. Лист всё упорядочит.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, есть кнопка «Распечатать на холодильник».\"}}, {\"@type\": \"Question\", \"name\": \"Писать на листе пароли?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Лист висит и пересылается, поэтому без паролей и кодов.\"}}, {\"@type\": \"Question\", \"name\": \"Данные отправляются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет, пока вы сами не отправите.\"}}, {\"@type\": \"Question\", \"name\": \"Что пишут в листе для дома перед милуимом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Кто уходит и до какого числа, контакты, кто забирает детей, платежи и что не забыть. Без паролей и кодов.\"}}, {\"@type\": \"Question\", \"name\": \"Что делать с листом после возвращения с милуима?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сохраните его для следующего призыва. Данные остаются в телефоне, и в следующий раз нужно лишь обновить даты и изменения.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/miluim-bait-ru.js\" defer></script>",
+ "og_title": "Лист для дома перед милуимом",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Калькулятор милуим",
+   "/kelim/miluim/ru/"
+  ],
+  [
+   "Лист для дома",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Лист для дома перед милуимом</h1>
+  <p class="sub">Перед уходом: всё, что должна знать семья, на одном листе. Заполните один раз, распечатайте на холодильник или отправьте в WhatsApp.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="bt-form" novalidate>
+    <div class="field"><label for="bt-name">Кто уходит?</label><input id="bt-name" name="name" type="text" maxlength="40" placeholder="Папа / Йоси"></div>
+    <div class="field"><label for="bt-dates">Примерно до какого числа? <span class="opt">(необязательно)</span></label><input id="bt-dates" name="dates" type="text" maxlength="40" placeholder="До конца месяца, уточним"></div>
+    <div class="field"><span class="label">Контакты</span>
+      <div id="bt-contacts"></div>
+      <button class="btn btn-line btn-sm" type="button" id="bt-addc">+ Ещё контакт</button>
+    </div>
+    <div class="field"><label for="bt-kids">Кто забирает и кто отвозит <span class="opt">(дети, кружки, развозки)</span></label><textarea id="bt-kids" name="kids" maxlength="600" placeholder="Воскресенье и среда: бабушка забирает из садика Вторник: футбольный кружок, отвозит папа Дани"></textarea></div>
+    <div class="field"><label for="bt-pay">Платежи и что не забыть</label><textarea id="bt-pay" name="pay" maxlength="600" placeholder="Арнона списывается 10-го числа Техосмотр машины на следующей неделе Приём у стоматолога во вторник"></textarea></div>
+    <p class="note">Без паролей и кодов на этом листе: он висит на холодильнике и пересылается в WhatsApp.</p>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="bt-print">Распечатать на холодильник</button>
+    <a class="btn btn-line btn-sm" href="#" id="bt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить текстом</a>
+    <button class="btn btn-line btn-sm" type="button" id="bt-img">Сохранить как картинку</button>
+  </div>
+</div>
+<div id="bt-card" class="bt-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">То, что вы заполняете, хранится только в этом телефоне и никуда не отправляется, пока вы сами не отправите.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Лист для дома перед милуимом: контакты, кто забирает детей, платежи и экстренные номера на одной странице. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Лист для семьи перед уходом на милуим</h2>
+  <p>Всё, что нужно знать дома, на одном листе: кто уходит и примерно до какого числа, контакты, кто забирает и отвозит детей на кружки и развозки, платежи и что не забыть.</p>
+  <h3>На холодильник и в WhatsApp</h3>
+  <p>Заполните один раз, распечатайте на холодильник, отправьте текстом или сохраните как картинку. Пароли и коды на листе не пишите: он висит на виду и пересылается.</p>
+  <p>То, что вы заполняете, хранится только в телефоне и не отправляется, пока вы не отправите. Ещё: <a class="gold" href="/kelim/miluim/gibush/en/">подготовка к гибушу, день за днём (на английском)</a>, <a class="gold" href="/kelim/miluim/tziyud/ru/">Список снаряжения для милуима</a> и<a class="gold" href="/kelim/miluim/yamim/ru/">Счётчик дней</a>.</p>
+  <h3>Что написать</h3>
+  <p>Кто уходит и примерно до какого числа. Контакты: командир, соседи, родители, воспитательница. Кто забирает и отвозит детей на кружки и развозки, по дням. И платежи и что не забыть: счета, приёмы, страховка машины.</p>
+  <h3>Почему это помогает</h3>
+  <p>Когда один из родителей на службе, второй справляется со всем в одиночку. Один лист на холодильнике экономит звонки, забытые дела и нервы. Бабушки и дедушки, приходящие помочь, тоже сразу знают, что делать.</p>
+  <h3>Безопасно вешать</h3>
+  <p>Не пишите на листе пароли, коды или номера счетов: он висит и пересылается. «Сохранить как картинку» даёт файл, чтобы отправить тому, кто помогает.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, премиум-версии и рекламы. Инструмент создан как доброе дело для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь: отправить ссылку тому, кому это может сэкономить время, или <a class="gold" href="/kelim/bakasha/ru/">рассказать нам, чего ещё не хватает</a>.</p>
+  <h3>Что ещё стоит уладить перед</h3>
+  <p>Постоянные поручения в банке, которые нужно проверить, кто и когда выносит мусор, кто забирает детей каждый день, номера соседей и больничной кассы и где лежат важные документы. Один лист на холодильнике избавляет от десятков звонков на сборы. А для уходящего: <a class="gold" href="/kelim/miluim/tziyud/ru/">Список снаряжения для милуима</a> и<a class="gold" href="/kelim/miluim/yamim/ru/">Калькулятор милуима</a>.</p>
+</section>
+<section class="k-sec"><h2>Семейная памятка перед призывом: как заполнить</h2><p>Начните с того, кто уходит и примерно до какого числа. Затем впишите людей, которым можно позвонить: командира, соседей, родителей, воспитательницу. Отдельно отметьте по дням, кто забирает детей и кто отвозит их на кружки, а в конце перечислите платежи и дела, которые легко забыть. Готовый лист распечатайте на холодильник, отправьте текстом или сохраните как картинку.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что написать семье перед милуимом?</summary><p>Контакты, кто забирает детей, платежи и напоминания. Лист всё упорядочит.</p></details>
+  <details><summary>Можно распечатать?</summary><p>Да, есть кнопка «Распечатать на холодильник».</p></details>
+  <details><summary>Писать на листе пароли?</summary><p>Нет. Лист висит и пересылается, поэтому без паролей и кодов.</p></details>
+  <details><summary>Данные отправляются?</summary><p>Нет, пока вы сами не отправите.</p></details>
+  <details><summary>Что пишут в листе для дома перед милуимом?</summary><p>Кто уходит и до какого числа, контакты, кто забирает детей, платежи и что не забыть. Без паролей и кодов.</p></details>
+  <details><summary>Что делать с листом после возвращения с милуима?</summary><p>Сохраните его для следующего призыва. Данные остаются в телефоне, и в следующий раз нужно лишь обновить даты и изменения.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">Частный неофициальный сайт: официальные источники</h2>
+  <p><b>Сайт и приложение не принадлежат ЦАХАЛу, Министерству обороны, Битуах леуми или какой-либо государственной организации и не представляют их.</b> Это частное пособие, созданное волонтёром. За обязывающей информацией о правах, выплатах и льготах обращайтесь к официальным источникам:</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Битуах леуми: милуим</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il: резервисты</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">Сайт милуима ЦАХАЛа: мир льгот</a></li>
+  </ul>
+</section>
