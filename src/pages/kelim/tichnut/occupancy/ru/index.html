@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_occupancy_ru",
+ "title": "CUDA occupancy calculator: лучший размер блока",
+ "description": "CUDA occupancy calculator: введите Compute Capability, потоки, регистры и shared memory и увидите occupancy, что его ограничивает и лучший размер блока.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.tn-big span{color:var(--body);font-size:.95rem}.oc-lims{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.9rem}.oc-lims li{padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--body);font-size:.92rem}.oc-lims li b{display:block;color:var(--parchment)}.oc-lims li.on{border-color:var(--gold);background:rgba(216,179,95,.1)}.oc-lims li.on b{color:var(--gold)}.oc-tip{margin-top:.8rem;color:var(--parchment)}.oc-chart{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:1rem;padding:.4rem;border:1px solid var(--line);border-radius:12px;direction:ltr}.oc-chart i{flex:1;background:var(--gold-soft);border-radius:2px 2px 0 0}.oc-chart i.me{background:var(--cta,var(--gold))}.oc-ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.8rem;margin-top:.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что такое occupancy в CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отношение числа активных warps на SM к максимальному числу, которое SM способен удерживать. Чем больше warps, тем лучше скрывается ожидание памяти.\"}}, {\"@type\": \"Question\", \"name\": \"Что ограничивает occupancy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Одно из трёх: число потоков в блоке, регистры на поток или shared memory на блок. Калькулятор показывает, что именно мешает.\"}}, {\"@type\": \"Question\", \"name\": \"Какой размер блока выбрать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Калькулятор строит график всех размеров и отмечает лучший для введённых данных. Его всё же стоит проверить замером: он не всегда самый быстрый.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё в браузере, бесплатно и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Какой размер блока в CUDA считается хорошим?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Обычно кратный 32, например 128 или 256. Калькулятор показывает, какой размер даёт самый высокий occupancy именно для вашей карты.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-occ-ru.js\" defer></script>",
+ "og_title": "CUDA occupancy calculator: лучший размер блока",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "CUDA Occupancy",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>CUDA occupancy calculator</h1>
+  <p class="sub">Насколько ваше ядро действительно заполняет SM, что ему мешает и какой размер блока выбрать. Без Excel, прямо с телефона.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-cc">Compute Capability (поколение видеокарты)</label><select id="oc-cc"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="oc-t">Потоков (threads) в блоке</label><input id="oc-t" type="number" min="1" max="1024" step="32" class="tn-ltr"></div>
+      <div class="field"><label for="oc-r">Регистров на поток</label><input id="oc-r" type="number" min="0" max="255" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="oc-s">Shared memory на блок (байты)</label><input id="oc-s" type="number" min="0" step="1024" class="tn-ltr"></div>
+    <p class="note">Количество регистров и shared memory смотрите в выводе <code>nvcc --resource-usage</code> или в Nsight Compute.</p>
+  </form>
+  <div class="tn-big"><b id="oc-pct">0%</b><span id="oc-sub"></span></div>
+  <ul class="oc-lims" id="oc-lims"></ul>
+  <p class="oc-tip" id="oc-tip"></p>
+  <div class="oc-chart" id="oc-chart" aria-hidden="true"></div>
+  <div class="oc-ax" aria-hidden="true"><span>32</span><span>Потоков (threads) в блоке</span><span>1024</span></div>
+  <p class="note" id="oc-best"></p>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результат</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">Вернуться к примеру</button>
+  </div>
+  <p class="disclaimer">Высокий occupancy не всегда означает более быстрое ядро. Иногда 50% с большим числом регистров выигрывает. Калькулятор считает по таблицам CUDA Programming Guide; для настоящего замера используйте Nsight Compute.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="CUDA occupancy calculator в браузере, без Excel-таблицы NVIDIA. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Калькулятор occupancy для CUDA без Excel</h2>
+  <p>Выберите Compute Capability карты, число потоков в блоке, регистров на поток и объём shared memory на блок. Калькулятор покажет, насколько ядро заполняет SM, что его ограничивает и какой размер блока даёт максимум.</p>
+  <h3>Откуда брать числа</h3>
+  <p>Число регистров и shared memory найдёте в выводе nvcc --resource-usage или в Nsight Compute. Расчёт выполняется по таблицам CUDA Programming Guide и заменяет старую Excel-таблицу NVIDIA.</p>
+  <p>Высокий occupancy не всегда означает более быстрое ядро, и иногда 50% с большим числом регистров выигрывает. Для настоящего замера: Nsight Compute. Изучить с нуля: <a class="gold" href="/kelim/tichnut/maslul/ru/">программа обучения GPU и CUDA</a>.</p>
+  <h3>Что такое occupancy</h3>
+  <p>Каждый SM видеокарты может одновременно держать ограниченное число warps. Occupancy – это отношение активных warps к максимуму. Когда warps много, карта скрывает задержки обращения к памяти: пока один warp ждёт, работает другой.</p>
+  <h3>Что ограничивает ядро</h3>
+  <p>Три вещи: число потоков в блоке, число регистров на поток и объём shared memory на блок. Калькулятор показывает, что из этого является узким местом, чтобы вы знали, что менять.</p>
+  <h3>Как пользоваться</h3>
+  <p>Выберите поколение карты и введите число потоков в блоке, регистров на поток и shared memory на блок. Вы получите процент occupancy, ограничивающий фактор и размер блока с самым высоким occupancy. Кнопка «Вернуться к примеру» восстанавливает начальные значения. Расчёт идёт в браузере, без Excel и без установки.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, премиум-версии и рекламы. Инструмент сделан как доброе дело (хесед) для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому она сэкономит время, или <a class="gold" href="/kelim/bakasha/ru/">написать нам, чего ещё не хватает</a>.</p>
+</section>
+<section class="k-sec"><h2>Как читать результат и что менять</h2><p>Сначала посмотрите на процент occupancy и на то, что названо ограничивающим фактором. Если мешают регистры, попробуйте уменьшить их число на поток, например через __launch_bounds__ или -maxrregcount. Если мешает shared memory, попробуйте блок с меньшим объёмом этой памяти или разделите работу на меньшие части. Если упираетесь в число блоков на SM, более крупные блоки задействуют больше warps.</p><p>Калькулятор принимает от 1 до 1024 потоков в блоке и не более 255 регистров на поток. Изменив значения, сравните новый результат с прежним, а затем проверьте выбранный вариант замером в Nsight Compute: более высокий процент не гарантирует более быстрое ядро.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что такое occupancy в CUDA?</summary><p>Отношение числа активных warps на SM к максимальному числу, которое SM способен удерживать. Чем больше warps, тем лучше скрывается ожидание памяти.</p></details>
+  <details><summary>Что ограничивает occupancy?</summary><p>Одно из трёх: число потоков в блоке, регистры на поток или shared memory на блок. Калькулятор показывает, что именно мешает.</p></details>
+  <details><summary>Какой размер блока выбрать?</summary><p>Калькулятор строит график всех размеров и отмечает лучший для введённых данных. Его всё же стоит проверить замером: он не всегда самый быстрый.</p></details>
+  <details><summary>Это работает на телефоне?</summary><p>Да. Всё в браузере, бесплатно и без регистрации.</p></details>
+  <details><summary>Какой размер блока в CUDA считается хорошим?</summary><p>Обычно кратный 32, например 128 или 256. Калькулятор показывает, какой размер даёт самый высокий occupancy именно для вашей карты.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,151 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "timer_ru",
+ "title": "Таймер на 2 минуты: для чистки зубов и упражнений",
+ "description": "Таймер на 2 минуты онлайн бесплатно: запустите отсчёт одним нажатием, в конце сигнал. Для чистки зубов у детей, упражнений и правила двух минут.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько нужно чистить зубы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Общепринятая рекомендация стоматологов – две минуты дважды в день. Таймер на этой странице выставлен именно на это.\"}}, {\"@type\": \"Question\", \"name\": \"Как приучить ребёнка чистить зубы две минуты?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Поставьте перед ребёнком телефон с таймером на весь экран и разделите рот на четыре части: по полминуты на каждую.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое правило двух минут?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Способ наводить порядок: дело, занимающее меньше двух минут, делайте сразу, а не откладывайте в список.\"}}, {\"@type\": \"Question\", \"name\": \"Таймер идёт при выключенном экране?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Время измеряется по часам устройства, поэтому, даже если экран погас или вы перешли в другое приложение, отсчёт верный. Чтобы услышать сигнал при выключенном экране, включите «Уведомления» в настройках.\"}}, {\"@type\": \"Question\", \"name\": \"Таймер бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы. Откройте страницу на телефоне или компьютере и начинайте.\"}}, {\"@type\": \"Question\", \"name\": \"Можно изменить время?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопками времени сверху, кнопкой «+ минута» или в полях часов, минут и секунд в настройках.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-ru.js\" defer></script><script src=\"/assets/limudim-shaon-ru.js\" defer></script>",
+ "og_title": "Таймер на 2 минуты: для чистки зубов и упражнений",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Таймер",
+   "/limudim/timer/ru/"
+  ],
+  [
+   "Таймер на 2 минуты",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Таймер на 2 минуты</h1>
+  <p class="sub">Две минуты уже выставлены. Нажмите «Старт» и услышите сигнал в конце.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Какие часы">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Таймер</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Секундомер</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Помодоро для учёбы</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Таймер">
+    <div class="modes hide-focus" role="group" aria-label="Сколько времени">
+      <button type="button" data-mins="1">1 мин</button><button type="button" data-mins="3">3 мин</button><button type="button" data-mins="5">5 мин</button><button type="button" data-mins="10">10 мин</button><button type="button" data-mins="15">15 мин</button><button type="button" data-mins="20">20 мин</button><button type="button" data-mins="30">30 мин</button><button type="button" data-mins="45">45 мин</button><button type="button" data-mins="60">1 час</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="120" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Таймер</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Старт ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ минута</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Сброс</button><button class="btn btn-line btn-sm" type="button" data-full>Во весь экран</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Часы</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Минуты</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Секунды</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Для чего таймер? <span class="opt">(необязательно)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Например: пирог в духовке"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Сигнал по окончании времени</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Включить уведомления (даже при выключенном экране)</button>
+      <p class="note">Таймер считает по часам устройства, поэтому время остаётся верным, даже если закрыть страницу и вернуться. Чтобы вовремя услышать сигнал, надёжнее всего оставить экран включённым. Пока таймер работает, страница просит экран не гаснуть.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Секундомер" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Секундомер</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Старт ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Круг</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Сброс</button><button class="btn btn-line btn-sm" type="button" data-full>Во весь экран</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результаты</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Скопировать</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">Кнопка «Круг» сохраняет промежуточное время, не останавливая часы. Секундомер продолжает идти, даже если закрыть страницу и вернуться.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Помодоро для учёбы" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Ради чего я учусь? <span class="opt">(одна ваша фраза, она будет перед глазами)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Например: чтобы сдать экзамен и помогать людям"></div>
+      <div class="modes" role="group" aria-label="Длина цикла">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (трудный день)</button><button type="button" data-mode="custom">Другое</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Минуты учёбы</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Минуты перерыва</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Время учёбы</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Циклы"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Начать учиться ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Пропустить ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Начать заново</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Режим концентрации (без всего лишнего)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Настройки</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Сигнал в конце каждого этапа</label>
+        <label><input type="checkbox" id="tm-wake"> Не выключать экран во время учёбы</label>
+        <label><input type="checkbox" id="tm-noise"> Тихий фоновый шум для концентрации</label>
+        <label><input type="checkbox" id="tm-auto"> После перерыва начинать учёбу автоматически</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Включить уведомления (даже при выключенном экране)</button>
+      <p class="note">Когда экран выключен, телефон иногда «усыпляет» страницу. Таймер считает по часам, поэтому по возвращении время всегда верное. Чтобы услышать сигнал и при выключенном экране, включите уведомления, а на Android фоновый шум тоже помогает странице не засыпать. Надёжнее всего оставить экран включённым.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Сколько вы проучились</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="учёбы" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>Минут сегодня</span></div><div><b id="tm-s-n">0</b><span>Циклов сегодня</span></div><div><b id="tm-s-week">0</b><span>Минут за неделю</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Всё сохраняется только на этом устройстве.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Таймер онлайн бесплатно: таймер на любое время, секундомер и помодоро для учёбы" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/ru/">Все инструменты для учёбы</a> · бесплатно · без регистрации</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Другие таймеры"><a href="/limudim/timer/ru/">⏲ Таймер на любое время</a><a href="/limudim/timer/daka/ru/">Таймер на 1 минуту</a><a href="/limudim/timer/2-dakot/ru/" aria-current="page">Таймер на 2 минуты</a><a href="/limudim/timer/3-dakot/ru/">Таймер на 3 минуты</a><a href="/limudim/timer/5-dakot/ru/">Таймер на 5 минут</a><a href="/limudim/timer/10-dakot/ru/">Таймер на 10 минут</a><a href="/limudim/timer/15-dakot/ru/">Таймер на 15 минут</a><a href="/limudim/timer/20-dakot/ru/">Таймер на 20 минут</a><a href="/limudim/timer/30-dakot/ru/">Таймер на 30 минут</a><a href="/limudim/shaon-etzer/en/">⏱ Секундомер (на английском)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Две минуты: время чистить зубы и не только</h2>
+  <p>Таймер здесь выставлен ровно на две минуты. Нажмите «Старт», и крупные цифры пойдут от 02:00 до нуля с сигналом в конце. Настраивать ничего не нужно, а время остаётся точным и при выключенном экране.</p>
+  <h3>Двухминутная чистка зубов</h3>
+  <p>Стоматологи советуют чистить зубы две минуты дважды в день. Большинство детей, да и многие взрослые, заканчивают меньше чем через минуту. Вот приём, который работает: разделите рот на четыре части, по полминуты на каждую, и переходите к следующей каждый раз, когда круг вокруг часов проходит очередную четверть. Положите телефон на столешницу, нажмите «Во весь экран» и дайте ребёнку смотреть, как убывает время.</p>
+  <h3>Правило двух минут</h3>
+  <p>Известный способ поддерживать порядок дома и на работе: любое дело, которое занимает меньше двух минут, делайте сразу, а не записывайте. Отнести чашку на кухню, ответить на короткое сообщение, повесить куртку. Таймер помогает проверить, сколько реально помещается в две минуты, и обычно оказывается, что гораздо больше, чем мы думали.</p>
+  <h3>Короткие упражнения и паузы</h3>
+  <p>Две минуты растяжки после долгого сидения, две минуты дыхания перед экзаменом или короткая серия прыжков. В классе это удобное время, чтобы перестроиться между заданиями: учитель выводит таймер, и все знают, когда начинать.</p>
+  <h3>На кухне</h3>
+  <p>Двух минут примерно хватает, чтобы обжарить овощи на горячей сковороде, разогреть небольшую порцию в микроволновке или замочить птитим (мелкую израильскую пасту). Нужно больше времени – кнопка «+ минута» добавит его без остановки. А ещё есть <a href="/limudim/timer/3-dakot/ru/">таймер на 3 минуты</a> и <a href="/limudim/timer/5-dakot/ru/">таймер на 5 минут</a>.</p>
+  <h3>По две минуты за раз</h3>
+  <p>Если есть дело, которое вы откладываете уже неделю, назначьте ему «встречу» всего на две минуты. Продолжать вы не обязаны. Чаще всего через две минуты вы уже в работе и хотите её закончить. Так маленькими, нестрашными шагами формируется привычка учиться, писать или наводить порядок.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сколько нужно чистить зубы?</summary><p>Общепринятая рекомендация стоматологов – две минуты дважды в день. Таймер на этой странице выставлен именно на это.</p></details>
+  <details><summary>Как приучить ребёнка чистить зубы две минуты?</summary><p>Поставьте перед ребёнком телефон с таймером на весь экран и разделите рот на четыре части: по полминуты на каждую.</p></details>
+  <details><summary>Что такое правило двух минут?</summary><p>Способ наводить порядок: дело, занимающее меньше двух минут, делайте сразу, а не откладывайте в список.</p></details>
+  <details><summary>Таймер идёт при выключенном экране?</summary><p>Да. Время измеряется по часам устройства, поэтому, даже если экран погас или вы перешли в другое приложение, отсчёт верный. Чтобы услышать сигнал при выключенном экране, включите «Уведомления» в настройках.</p></details>
+  <details><summary>Таймер бесплатный?</summary><p>Да. Бесплатно, без регистрации и без рекламы. Откройте страницу на телефоне или компьютере и начинайте.</p></details>
+  <details><summary>Можно изменить время?</summary><p>Да. Кнопками времени сверху, кнопкой «+ минута» или в полях часов, минут и секунд в настройках.</p></details>
+</section>
+<!--/seo-txt-->

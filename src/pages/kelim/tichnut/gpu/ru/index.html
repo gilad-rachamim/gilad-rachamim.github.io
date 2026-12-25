@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_gpu_ru",
+ "title": "Сравнение видеокарт NVIDIA: 30 моделей, VRAM и скорость",
+ "description": "Сравнение видеокарт NVIDIA: выберите из 30 моделей – GeForce, рабочие станции и серверы, от RTX 3060 и RTX 5090 до A100, H100, H200 и B200.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.2rem}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gp-cmp{margin-top:1rem;overflow-x:auto}.gp-cmp table{width:100%;border-collapse:collapse;font-size:.92rem}.gp-cmp th,.gp-cmp td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.gp-cmp thead th{color:var(--cream);font-family:var(--serif)}.gp-cmp tbody th{text-align:right;color:var(--muted);font-weight:400}.gp-cmp td{direction:ltr}.gp-cmp td.best{color:var(--gold);font-weight:700}.gp-top{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;color:var(--muted)}.gp-list{list-style:none;display:grid;gap:.5rem;margin-top:.5rem}.gp-list li{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px}.gp-list li.on{border-color:var(--gold)}.gp-list li.empty{display:block;color:var(--muted)}.gp-list button{grid-row:span 2;background:none;border:0;color:var(--gold);font-size:1.5rem;cursor:pointer;align-self:start}.gp-list b{color:var(--cream)}.gp-list small{display:block;color:var(--muted);font-size:.85rem}.gp-list i{display:block;height:.3rem;border-radius:99px;background:var(--gold-soft);margin-top:.35rem}.gp-list dl{grid-column:2;display:grid;grid-template-columns:repeat(4,auto);gap:0 .7rem;font-size:.88rem}.gp-list dt{color:var(--muted);grid-row:1}.gp-list dd{color:var(--parchment);grid-row:2;direction:ltr;text-align:right}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-form,.gp-list,.gp-top{display:none!important}body{background:#fff}.gp-cmp th,.gp-cmp td{color:#000;border-color:#999}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Какая видеокарта NVIDIA подходит для запуска ИИ дома?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Зависит от размера модели. Сначала проверьте в калькуляторе, сколько нужно VRAM, а затем отфильтруйте здесь по этому объёму памяти.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое Compute Capability?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Поколение карты с точки зрения поддерживаемых ею возможностей. Например, 8.0 и выше поддерживает BF16.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сравнить несколько карт?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, до трёх. Отметьте ★ у каждой, и сравнение появится внизу.\"}}, {\"@type\": \"Question\", \"name\": \"Данные актуальны?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Они взяты из официальных спецификаций. Есть модели с другим объёмом памяти, поэтому перед покупкой проверьте модель.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько VRAM нужно, чтобы запустить языковую модель?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Примерно 2 GB на каждый миллиард параметров в FP16 и полгигабайта при 4-битном квантовании, плюс место под контекст. Калькулятор «Сколько нужно VRAM» на сайте считает это точно.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Что важнее для ИИ: VRAM или пропускная способность?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сначала VRAM, потому что без достаточной памяти модель вообще не поместится. Среди карт, в которые модель помещается, скорость ответа определяет пропускная способность.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-gpu-ru.js\" defer></script>",
+ "og_title": "Сравнение видеокарт NVIDIA: 30 моделей, VRAM и скорость",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Сравнение карт",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сравнение видеокарт NVIDIA: от дома до сервера</h1>
+  <p class="sub">От домашней карты до сервера в облаке. Отфильтруйте по своим требованиям, отметьте ★ и сравните бок о бок.</p>
+</header>
+<div class="tool">
+  <form class="k-form no-print" id="gp-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="gp-fam">Тип</label><select id="gp-fam"><option value="all">Все</option><option value="geforce">GeForce (дом/игры)</option><option value="pro">Рабочая станция</option><option value="dc">Сервер / облако</option><option value="edge">Jetson (edge)</option></select></div>
+      <div class="field"><label for="gp-min">VRAM не меньше</label><select id="gp-min"><option value="0">Неважно</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="gp-cc">Compute Capability не ниже</label><select id="gp-cc"><option value="0">Неважно</option><option value="7.5">7.5 (Turing)</option><option value="8">8.0 (Ampere, BF16)</option><option value="8.9">8.9 (Ada, FP8)</option><option value="9">9.0 (Hopper)</option><option value="10">10.0+ (Blackwell)</option></select></div>
+      <div class="field"><label for="gp-sort">Сортировка</label><select id="gp-sort"><option value="vram">Больше всего VRAM</option><option value="bw">Самая быстрая память</option><option value="gbw">Больше всего VRAM на ватт</option><option value="year">Самые новые</option></select></div>
+    </div>
+    <div class="field"><label for="gp-q">Поиск</label><input id="gp-q" type="search" placeholder="Например 4090, H100, Ada"></div>
+  </form>
+  <h2 class="tn-h">Сравнение</h2>
+  <div class="gp-cmp" id="gp-cmp"></div>
+  <div class="share-row no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="gp-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить сравнение</a>
+    <button class="btn btn-line btn-sm" type="button" id="gp-print">Распечатать</button>
+    <button class="btn btn-line btn-sm" type="button" id="gp-reset">Вернуться к примеру</button>
+  </div>
+  <div class="gp-top"><span>Все карты</span><span id="gp-count"></span></div>
+  <ul class="gp-list" id="gp-list"></ul>
+  <p class="disclaimer">Данные из официальных спецификаций NVIDIA, для самой распространённой версии каждой карты (есть модели с другим объёмом памяти). Перед покупкой проверьте точную модель. Compute Capability 8.0 и выше поддерживает BF16, а 8.9 и выше – FP8.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Сравнение видеокарт NVIDIA бок о бок: VRAM, пропускная способность и Compute Capability. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сравнить видеокарты NVIDIA: от дома до сервера</h2>
+  <p>30 карт в одном месте: домашние GeForce, карты для рабочих станций, серверы вроде A100, H100, H200 и B200, а также Jetson. Отфильтруйте по минимальному объёму VRAM и Compute Capability, отсортируйте и отметьте ★ до трёх карт, чтобы сравнить бок о бок.</p>
+  <h3>Что сравнивать</h3>
+  <p>Стоит сравнить объём памяти, пропускную способность, энергопотребление, архитектуру и Compute Capability. 8.0 и выше поддерживает BF16, а 8.9 и выше – FP8. Можно также отсортировать по наибольшему объёму VRAM на ватт.</p>
+  <p>Данные из официальных спецификаций NVIDIA, для самой распространённой версии каждой карты. Перед покупкой проверьте точную модель. Ещё: <a class="gold" href="/kelim/tichnut/vram/ru/">Сколько нужно VRAM</a> и <a class="gold" href="/kelim/tichnut/imun/ru/">Время и стоимость обучения</a>.</p>
+  <h3>Как выбрать видеокарту для ИИ</h3>
+  <p>При работе с моделями объём памяти (VRAM) определяет, что вообще в неё поместится, а пропускная способность – как быстро модель отвечает. Карта с большим объёмом VRAM запускает более крупные модели, а карта нового поколения поддерживает форматы вроде BF16 и FP8, которые экономят память и ускоряют работу.</p>
+  <h3>GeForce, рабочая станция или сервер</h3>
+  <p>Карты GeForce дешевле и подходят для дома и игр. Карты для рабочих станций обычно идут с большим объёмом памяти и рассчитаны на непрерывную работу. Серверные карты вроде H100 предназначены для дата-центров и облака, и обычно их арендуют по часам.</p>
+  <h3>Сравнить три карты</h3>
+  <p>Отметьте ★ до трёх карт и увидите их рядом: память, пропускную способность, энергопотребление и поколение. Можно также найти модель по названию и распечатать таблицу перед походом в магазин или запросом коммерческого предложения.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, премиум-версии и рекламы. Инструмент сделан как доброе дело (хесед) для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому она сэкономит время, или <a class="gold" href="/kelim/bakasha/ru/">написать нам, чего ещё не хватает</a>.</p>
+  <h3>Пропускная способность: почему от неё зависит скорость</h3>
+  <p>Когда языковая модель пишет ответ, для каждого слова (токена) нужно прочитать из памяти все веса. Поэтому для одного пользователя можно оценить грубый потолок: пропускная способность, делённая на размер модели в памяти. Пример: RTX 4090 с примерно 1000 GB/s и модель на 8 миллиардов параметров в 4 бита, занимающая около 5 GB, дают потолок примерно 200 токенов в секунду. На практике получается меньше, но соотношение между картами сохраняется. Поэтому H100, у которой пропускная способность более чем втрое выше, намного быстрее, даже когда памяти хватает на обеих картах.</p>
+  <h3>Что на деле означает номер Compute Capability</h3>
+  <ul>
+  <li><b>8.0 и 8.6 (Ampere)</b>: A100 и серия RTX 30. Поддержка BF16, важная для стабильного обучения.</li>
+  <li><b>8.9 (Ada)</b>: серия RTX 40 и L40S. Добавлена поддержка FP8.</li>
+  <li><b>9.0 (Hopper)</b>: H100 и H200, созданные для серверов и крупного обучения.</li>
+  <li><b>10.0 и выше (Blackwell)</b>: B200 и новое поколение.</li>
+  </ul>
+  <p>Библиотеки вроде PyTorch и vLLM требуют минимальной Compute Capability, а новые версии иногда перестают поддерживать старые карты. Поэтому перед покупкой подержанной карты старого поколения проверьте, что ваш софт её ещё поддерживает.</p>
+  <h3>Частые ошибки при сравнении</h3>
+  <ul>
+  <li>Сравнивать число ядер CUDA между разными поколениями. Ядро нового поколения делает больше, поэтому само по себе это число вводит в заблуждение.</li>
+  <li>Забывать, что мобильная версия карты для ноутбука – это другая карта, обычно с меньшим объёмом памяти и меньшим энергопотреблением, даже если название почти совпадает.</li>
+  <li>Думать, что две карты по 24 GB – это одна карта на 48 GB. Некоторые программы умеют делить модель между картами, а некоторые нет, и обмен данными между ними замедляет работу.</li>
+  <li>Не проверить блок питания. Карте на 450 ватт нужен подходящий блок и правильные разъёмы питания.</li>
+  </ul>
+  <h3>Проверить карту, которая у вас уже есть</h3>
+  <p>На компьютере с драйвером NVIDIA выполните в терминале <code>nvidia-smi</code> и увидите название карты, объём памяти и сколько сейчас занято. В новых версиях драйвера можно получить и Compute Capability: <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. С этими цифрами вернитесь к таблице и сравните с картой, которую рассматриваете. А выбрав карту, можно получить <a class="gold" href="/kelim/tichnut/hagdarot/ru/">готовые настройки для Ollama и vLLM</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Какая видеокарта NVIDIA подходит для запуска ИИ дома?</summary><p>Зависит от размера модели. Сначала проверьте в калькуляторе, сколько нужно VRAM, а затем отфильтруйте здесь по этому объёму памяти.</p></details>
+  <details><summary>Что такое Compute Capability?</summary><p>Поколение карты с точки зрения поддерживаемых ею возможностей. Например, 8.0 и выше поддерживает BF16.</p></details>
+  <details><summary>Можно ли сравнить несколько карт?</summary><p>Да, до трёх. Отметьте ★ у каждой, и сравнение появится внизу.</p></details>
+  <details><summary>Данные актуальны?</summary><p>Они взяты из официальных спецификаций. Есть модели с другим объёмом памяти, поэтому перед покупкой проверьте модель.</p></details>
+  <details><summary>Сколько VRAM нужно, чтобы запустить языковую модель?</summary><p>Примерно 2 GB на каждый миллиард параметров в FP16 и полгигабайта при 4-битном квантовании, плюс место под контекст. Калькулятор «Сколько нужно VRAM» на сайте считает это точно.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Что важнее для ИИ: VRAM или пропускная способность?</summary><p>Сначала VRAM, потому что без достаточной памяти модель вообще не поместится. Среди карт, в которые модель помещается, скорость ответа определяет пропускная способность.</p></details>
+</section>
+<!--/seo-txt-->
