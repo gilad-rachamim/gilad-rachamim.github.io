@@ -1,4 +1,6 @@
-"""ארבע שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית.
+"""חמש שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית; ספרדית מ-25.12.2026.
+
+ספרדית מופיעה במחליף השפה ובקישורי hreflang רק בדפים שיש להם גרסה ספרדית.
 
 - גרסאות של דף מתגלות לבד: דף שפה יושב ב-<תחום>/<lang>/<slug>/ והמקור העברי ב-<תחום>/<slug>/.
   "alt" ידני ב-meta של דף ממשיך לעבוד וגובר.
@@ -13,11 +15,12 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
-FOREIGN = ("en", "fr", "ru")
+FOREIGN = ("en", "fr", "ru", "es")
+ONLY_REAL = ("es",)  # שפה בהתחלה: בלי כפתור בדפים שאין להם גרסה, ובלי בית שפה ריק
 LANGS = ("he",) + FOREIGN
-NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский"}
+NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский", "es": "Español"}
 T = {l: json.loads((ROOT / "src" / "i18n" / f"{l}.json").read_text(encoding="utf-8")) for l in FOREIGN}
-SEG = re.compile(r"/(en|fr|ru)(?=/)")
+SEG = re.compile(r"/(en|fr|ru|es)(?=/)")
 HOME = "@home"
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 
@@ -103,7 +106,7 @@ class Site:
                         "description": g["hub_desc"].format(domain=label), "crumbs": [[label, hu]], "no_rel": True}
                 out[hu] = (meta, body, [r[0] for r in rows])
             home = f"/{lang}/"
-            if home not in self.pages:
+            if home not in self.pages and (real or lang not in ONLY_REAL):
                 parts = []
                 for dom, rows in sorted(domains.items(), key=lambda kv: -len(kv[1])):
                     label = g["domains"].get(dom, dom)
@@ -162,6 +165,8 @@ class Site:
         out = []
         for lang in LANGS:
             real = url if lang == cur else vers.get(lang)
+            if lang in ONLY_REAL and not real:
+                continue
             href = real or self.nearest(url, lang)
             attrs = f' href="{href}" lang="{lang}"'
             if real:
