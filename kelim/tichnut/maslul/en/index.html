@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming Roadmap for GPU and CUDA – Start Free, Try it now</title>
+<meta name="description" content="Programming roadmap for GPU and CUDA: follow one of two tracks. Try it now. Free community project: no sign-up, no ads.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/maslul/en/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Free Tools · hakelim.com">
+<meta property="og:title" content="Programming roadmap: where do you start with GPU and CUDA?">
+<meta property="og:description" content="Programming roadmap for GPU and CUDA: follow one of two tracks, run small exercises and use free tools to go from your first model to parallel code.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Programming roadmap: where do you start with GPU and CUDA?">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/maslul/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Free Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=dab04aaf">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=1d3000b8">
+<script src="/assets/hk/b20a4663fe.js"></script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
+<script src="/assets/hk/ad4676aef4.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=821664ee"><style>.ms-tabs{display:flex;gap:.4rem;margin-bottom:1rem}.ms-tabs button{flex:1;padding:.7rem .5rem;border:1px solid var(--line);border-radius:14px;background:none;color:var(--body);font:inherit;cursor:pointer;line-height:1.35}.ms-tabs button b{display:block;font-size:1.05rem;color:var(--parchment)}.ms-tabs button small{color:var(--muted);font-size:.82rem}.ms-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.1)}.ms-tabs button[aria-pressed=true] b{color:var(--cream)}.ms-prog{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem}.ms-prog div{flex:1;height:.5rem;border-radius:99px;background:var(--line);overflow:hidden}.ms-prog i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.ms-intro{color:var(--parchment);line-height:1.7;margin-bottom:.8rem}.ms-step{position:relative;padding:1rem 1rem 1rem 1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;counter-increment:st}.ms-step.done{border-color:var(--gold-soft);background:rgba(216,179,95,.05)}.ms-step h3{color:var(--cream);font-size:1.15rem;margin-bottom:.35rem;padding-left:5.5rem}.ms-step h3::before{content:counter(st) '. ';color:var(--gold)}.ms-step p,.ms-step li{color:var(--parchment);line-height:1.7}.ms-step ul{padding-right:1.2rem;margin:.3rem 0}.ms-con{margin:.6rem 0;padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:6px}.ms-con b{color:var(--gold)}.ms-ex{margin-top:.6rem}.ms-ex>b{color:var(--cream)}.ms-ex pre{margin-top:.35rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.5;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre;overflow-x:auto}.ms-ex button{margin-top:.35rem}.ms-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}.ms-done{position:absolute;top:.9rem;left:.9rem;display:flex;align-items:center;gap:.3rem;color:var(--muted);font-size:.88rem;cursor:pointer}.ms-done input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.ms-track{counter-reset:st}.ms-ans{margin-top:.4rem;color:var(--body)}.ms-ans summary{cursor:pointer;color:var(--gold)}@media print{.topbar,.site-foot,.crumbs,.no-print,.ms-tabs,.ms-done{display:none!important}.ms-track{display:block!important}body{background:#fff}.ms-step,.ms-step p,.ms-step li,.ms-step h3{color:#000;border-color:#999}.ms-ex pre{background:#f3f3f3;color:#000}}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do you start learning CUDA?", "acceptedAnswer": {"@type": "Answer", "text": "By understanding the programming model: grid, block and thread, and then the memory hierarchy. The student track is arranged in that order."}}, {"@type": "Question", "name": "Do you need an NVIDIA card to start?", "acceptedAnswer": {"@type": "Answer", "text": "For the hands-on track, yes. You can start with the explanation steps and run the code later."}}, {"@type": "Question", "name": "Is the roadmap suitable for non-programmers?", "acceptedAnswer": {"@type": "Answer", "text": "The first track suits beginners who want to run a model. The second track requires a programming background."}}, {"@type": "Question", "name": "Is it in English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, all the explanations are in English, with the same technical terms you will meet at work."}}, {"@type": "Question", "name": "Do you need an NVIDIA card to learn CUDA?", "acceptedAnswer": {"@type": "Answer", "text": "To run CUDA code, yes. You can learn the concepts without a card, and run code in the cloud, for example on Google Colab."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free tools", "item": "https://hakelim.com/kelim/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools for programmers", "item": "https://hakelim.com/kelim/tichnut/en/"}, {"@type": "ListItem", "position": 3, "name": "Where to start", "item": "https://hakelim.com/kelim/tichnut/maslul/en/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Programming roadmap for GPU and CUDA: where to start?", "description": "Programming roadmap for GPU and CUDA: follow one of two tracks, run small exercises and use free tools to go from your first model to parallel code.", "url": "https://hakelim.com/kelim/tichnut/maslul/en/", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Any phone or computer browser, no install.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/maslul/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/maslul/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/maslul/fr/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/maslul/en/">
+<!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim " data-site="kelim" data-tool="tichnut_maslul_en" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/en/" aria-label="Home page of the free tools project"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Free Tools</b></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="/en/">All tools</a><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20" rel="noopener">Write to Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choose a language"><a href="/kelim/tichnut/maslul/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/maslul/en/" lang="en" hreflang="en" data-real aria-current="page">English</a><a href="/kelim/tichnut/maslul/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/ru/" lang="ru">Русский</a></nav>
+<script src="/assets/lang-hint.js?v=3ae8cf0d" defer></script>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/kelim/en/">Free tools</a><span><a href="/kelim/tichnut/en/">Tools for programmers</a></span><span>Where to start</span></nav>
+<main id="main">
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Free</b><b>✓ No limits</b><b>✓ No ads</b></p><p class="chesed-s">Many tools like this online are limited and full of ads. Not here: no sign-up and no ads, out of a wish to do kindness (chesed).</p></div>
+<header class="k-hero">
+  <h1>Programming roadmap for GPU and CUDA: where to start?</h1>
+  <p class="sub">Two short tracks: one for those who want to run AI on an NVIDIA card, and one for computer engineering students learning parallel programming and architecture. Each step has one concept, a small exercise and a tool that helps.</p>
+</header>
+<div class="tool">
+  <div class="ms-tabs" role="group" aria-label="Choose a track">
+    <button type="button" data-t="ai" aria-pressed="true"><b>🤖 Getting started with AI</b><small>Run and train models</small></button>
+    <button type="button" data-t="eng" aria-pressed="false"><b>🎓 Computer engineering</b><small>CUDA, memory and performance</small></button>
+  </div>
+
+  <section class="ms-track" id="ms-ai">
+    <div class="ms-prog"><div><i id="ms-bar-ai"></i></div><span id="ms-cnt-ai"></span></div>
+    <p class="ms-intro">No prior GPU knowledge needed. You need a computer with an NVIDIA card (or a cloud account) and basic Python.</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai1"> Done</label>
+      <h3>Get to know your card</h3>
+      <p>Before anything else: which card you have, how much memory and which driver.</p>
+      <p class="ms-con"><b>VRAM</b> – the memory on the card itself. It determines which model fits at all. <b>Compute Capability</b> – the card’s generation (for example, 8.9 = RTX 40).</p>
+      <div class="ms-ex"><b>Exercise:</b> Run it and write down the card name, how many GB it has, and the “CUDA Version”.<pre>nvidia-smi</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">Command generator →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Compare graphics cards → (Hebrew)</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai2"> Done</label>
+      <h3>Install PyTorch that sees your card</h3>
+      <p>The most common mistake: installing PyTorch without CUDA, so everything runs slowly on the CPU without you noticing.</p>
+      <p class="ms-con"><b>CUDA</b> – NVIDIA’s language and libraries that let software run computations on the card.</p>
+      <div class="ms-ex"><b>Exercise:</b> You should see <code>True</code> and the name of the card.<pre>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">The right install command →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Got an error? → (Hebrew)</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai3"> Done</label>
+      <h3>Run your first language model</h3>
+      <p>The easiest way is Ollama: one command, and the model runs on your machine, without internet and without paying.</p>
+      <p class="ms-con"><b>Quantization</b> – storing each number in the model with fewer bits (8 or 4 instead of 16). The model is 2–4 times smaller and fits on a smaller card.</p>
+      <div class="ms-ex"><b>Exercise:</b> Check in the calculator how much VRAM you need, then get the exact settings for your card.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/vram/en/">VRAM calculator →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/hagdarot/en/">Run settings →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai4"> Done</label>
+      <h3>Understand why it is fast (or slow)</h3>
+      <p>To write each word, the card reads the whole model from memory. That is why memory speed matters more than compute power.</p>
+      <p class="ms-con"><b>Token</b> – a piece of a word (about ¾ of an English word). <b>Bandwidth</b> – how many GB the card reads per second.</p>
+      <div class="ms-ex"><b>Exercise:</b> Compare the same model in FP16 and 4-bit in the calculator. How many times faster is it, and why?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/">How many tokens per second → (Hebrew)</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai5"> Done</label>
+      <h3>Train something small of your own (LoRA)</h3>
+      <p>You don’t train a model from scratch. You take an existing model and teach it something small – a style, a topic, a format – with LoRA.</p>
+      <p class="ms-con"><b>LoRA</b> – instead of changing the whole model, you add small “adapters” to it and train only those. It saves a lot of memory and time.</p>
+      <div class="ms-ex"><b>Exercise:</b> Work out how long it would take to train a 3B model on 2,000 examples on your card.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/">Training time and cost → (Hebrew)</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/en/">Tidy up your data file (JSON) →</a></div>
+    </div>
+  </section>
+
+  <section class="ms-track" id="ms-eng" hidden>
+    <div class="ms-prog"><div><i id="ms-bar-eng"></i></div><span id="ms-cnt-eng"></span></div>
+    <p class="ms-intro">Suits courses such as parallel programming, computer architecture and computing systems. You need basic C, an NVIDIA card and the CUDA Toolkit (or Google Colab with a GPU).</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en1"> Done</label>
+      <h3>The programming model: grid, block, thread</h3>
+      <p>A kernel is a function that runs thousands of times in parallel. Each run is a thread, threads are grouped into blocks, and blocks into a grid.</p>
+      <p class="ms-con"><b>warp</b> – a group of 32 threads that execute the same instruction at the same moment (SIMT). If an if statement splits them, they wait for each other (divergence).</p>
+      <div class="ms-ex"><b>Exercise:</b> Vector addition. Note the check <code>i &lt; n</code> – without it, you access memory outside the array.<pre>__global__ void add(const float* a, const float* b, float* c, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i &lt; n) c[i] = a[i] + b[i];
+}
+// launch: add&lt;&lt;&lt;(n + 255) / 256, 256&gt;&gt;&gt;(a, b, c, n);</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">How to compile with nvcc →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en2"> Done</label>
+      <h3>The memory hierarchy</h3>
+      <p>Registers (fastest, private to each thread) → shared memory (shared by the block, on the chip) → global memory (the VRAM, large and relatively slow).</p>
+      <p class="ms-con"><b>coalescing</b> – when the 32 threads of a warp read consecutive addresses, the card merges them into one read. A “scattered” read can be several times slower.</p>
+      <div class="ms-ex"><b>Food for thought:</b> In matrix multiplication, why do we load a “tile” into shared memory before computing?
+        <details class="ms-ans"><summary>Answer</summary>Because each value is read again and again by different threads. We load it once from the slow global memory into the fast shared memory, and everyone reads from there. This cuts the number of global memory accesses by a factor of the tile size.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Bandwidth of each card → (Hebrew)</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> Done</label>
+      <h3>Occupancy and hiding latency</h3>
+      <p>A memory access takes hundreds of clock cycles. While one warp waits, the SM switches to another warp. The more active warps there are, the easier it is to hide the waiting.</p>
+      <p class="ms-con"><b>occupancy</b> – how many warps are active on an SM out of the maximum. It is limited by registers, shared memory and block size.</p>
+      <div class="ms-ex"><b>Exercise:</b> In the calculator, set CC 8.9, a block of 256, 64 registers and 0 shared memory. What is the limit? What happens with 32 registers?
+        <details class="ms-ans"><summary>Answer</summary>With 64 registers: registers limit you to 4 blocks = 32 of 48 warps (67%). With 32 registers: 6 blocks = 48 warps (100%).</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/occupancy/en/">Occupancy calculator →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en4"> Done</label>
+      <h3>Debugging on the card</h3>
+      <p>An error in a kernel does not always show up where it happened – calls to the card are asynchronous. So check for errors after every call, and run a tool that checks every memory access.</p>
+      <p class="ms-con"><b>Asynchronous</b> – the CPU sends work to the card and carries on without waiting. The error is only discovered at the next synchronization.</p>
+      <div class="ms-ex"><b>Exercise:</b> Remove the <code>if (i &lt; n)</code> from the first exercise, run it with an n that is not divisible by 256, and then:<pre>compute-sanitizer ./add</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">CUDA error explainer → (Hebrew)</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en5"> Done</label>
+      <h3>Roofline: memory-bound or compute-bound?</h3>
+      <p>Every kernel has an <b>arithmetic intensity</b> – how many compute operations per byte read. If it is low, the kernel is limited by bandwidth, and there is no point improving the computation.</p>
+      <p class="ms-con"><b>Roofline</b> – a chart that shows the card’s ceiling: maximum speed = min(compute power, bandwidth × arithmetic intensity).</p>
+      <div class="ms-ex"><b>Exercise:</b> What is the arithmetic intensity of the vector addition (float)?
+        <details class="ms-ans"><summary>Answer</summary>One operation (an addition) per 12 bytes (read 2 × 4 and write 4) ≈ 0.08 FLOP/byte. That is very far from the point where the card is compute-bound, so this is a memory-bound kernel. The same principle explains why language models write at the pace of the bandwidth.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/">Demo: language model speed → (Hebrew)</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">ncu and nsys for measuring →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en6"> Done</label>
+      <h3>The generations: from Volta to Blackwell</h3>
+      <p>Each generation added something: Volta – the first Tensor Cores; Ampere – BF16 and TF32; Ada and Hopper – FP8; Hopper – Thread Block Clusters and TMA; Blackwell – FP4.</p>
+      <p class="ms-con"><b>Tensor Core</b> – a unit that performs small matrix multiplications in a single instruction. This is where most of the AI power of these cards comes from.</p>
+      <div class="ms-ex"><b>Exercise:</b> Compare V100, A100 and H100 in the tool: how many times did the bandwidth grow, and how many times the memory?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Compare graphics cards → (Hebrew)</a></div>
+    </div>
+  </section>
+
+  <p class="tn-shut">💛 This tool is free and has no ads. I build it on my own and pay for it out of pocket, with love. If it helps you, <a class="gold" href="/kelim/tichnut/#shutafim">you can become project partners</a>: with a sponsorship, an exercise you write, or a small donation.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="ms-print">Print both tracks</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A GPU and CUDA programming roadmap – for beginners and computer engineering students, with exercises and tools. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a classmate</a>
+  </div>
+  <p class="disclaimer">Your “Done” marks are saved only on your phone. This track is an introduction – it does not replace a course or NVIDIA’s CUDA Programming Guide.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Learn GPU and CUDA programming step by step</h2>
+  <p>Two tracks. The first is for beginners who want to run AI on an NVIDIA card: get to know the card, install PyTorch that sees it, run a first language model, understand why it is fast or slow, and train something small with LoRA.</p>
+  <h3>For computer engineering students</h3>
+  <p>The second track is parallel programming in CUDA: the grid, block and thread model, the memory hierarchy, occupancy and latency hiding, and more. Many steps link to a tool on the site that helps you practice.</p>
+  <p>Free and no sign-up. Tools along the way: <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>, <a class="gold" href="/kelim/tichnut/occupancy/en/">Occupancy calculator</a> and<a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
+  <p><p>For computer organization: <a class="gold" href="/kelim/tichnut/bits/en/">Base and bit converter</a>.</p></p>
+  <h3>How to use the roadmap</h3>
+  <p>Choose a track: “Getting started with AI” or “Computer engineering”. Each step is a small task with a “Done” button next to it. The steps you finish are saved on your phone, so you can continue tomorrow. Some steps have a command to copy or a question with an answer, and others link to a tool that practices exactly what you are learning.</p>
+  <h3>Who it is for</h3>
+  <p>Students in computer organization and parallel programming courses, developers who want to start with AI on a card at home, and anyone who bought an NVIDIA card and doesn’t know where to begin. No prior CUDA knowledge is needed, and the AI track does not require advanced programming either.</p>
+  <h3>What you learn in each track</h3>
+  <p>In the AI track: get to know the card, install PyTorch, run a language model, understand speed and memory, and train with LoRA. In the computer engineering track: grid, block and thread, the memory hierarchy, occupancy, and measuring with ncu and nsys.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The site was built as an act of chesed, with no ads and no data collection, and there is no need to sign up. If a tool helped you, send it to a friend. And if something is missing, <a class="gold" href="/kelim/bakasha/en/">tell us which tool to build</a>.</p>
+  <h3>How long does it take?</h3>
+  <p>About two to three hours a week, over a few months.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Where do you start learning CUDA?</summary><p>By understanding the programming model: grid, block and thread, and then the memory hierarchy. The student track is arranged in that order.</p></details>
+  <details><summary>Do you need an NVIDIA card to start?</summary><p>For the hands-on track, yes. You can start with the explanation steps and run the code later.</p></details>
+  <details><summary>Is the roadmap suitable for non-programmers?</summary><p>The first track suits beginners who want to run a model. The second track requires a programming background.</p></details>
+  <details><summary>Is it in English?</summary><p>Yes, all the explanations are in English, with the same technical terms you will meet at work.</p></details>
+  <details><summary>Do you need an NVIDIA card to learn CUDA?</summary><p>To run CUDA code, yes. You can learn the concepts without a card, and run code in the cloud, for example on Google Colab.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">More free tools that may help</h2>
+  <div class="dom"><a href="/kelim/eruim/tochnit/en/"><b>Event program maker: a timeline for weddings and celebrations</b><span>Event program maker, free: reception, chuppah, dancing, speeches and dessert, each step with a…</span></a><a href="/kelim/hadpasa/dapei-shurot/en/"><b>Printable lined paper</b><span>Printable lined paper, grid paper or graph paper on A4. Choose the line spacing and color…</span></a><a href="/kelim/hadpasa/dapei-tzvia/aviv/en/"><b>Spring coloring pages</b><span>Spring coloring pages to print and color: kite, bird's nest, lamb, ladybug and a tree in…</span></a><a href="/kelim/hadpasa/dapei-tzvia/banim/en/"><b>Coloring pages for boys</b><span>Coloring pages for boys to print: robot, rocket, shark, dragon, castle, pirate ship and more…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/en/">All tools in “Everyday tools” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">More on this topic</h2><ul><li><a href="/kelim/tichnut/mehirut/en/">Tokens per second calculator: how fast is your LLM?</a></li><li><a href="/kelim/tichnut/miunim/en/">Bubble sort visualizer and more sorting algorithms</a></li><li><a href="/kelim/tichnut/occupancy/en/">CUDA occupancy calculator</a></li><li><a href="/kelim/tichnut/pkudot/en/">GPU commands generator: nvidia-smi, Docker, PyTorch and nvcc</a></li><li><a href="/kelim/tichnut/reayon-tech/en/">Technical interview questions: what juniors get asked</a></li><li><a href="/kelim/tichnut/regex/en/">Regex Tester: Check Regular Expressions Live</a></li><li><a href="/kelim/tichnut/shgiot/en/">Python and CUDA error explainer</a></li><li><a href="/kelim/tichnut/sibuchiyut/en/">Big O time complexity calculator by n</a></li><li><a href="/kelim/tichnut/simulator/en/">Code simulator for technical interviews</a></li><li><a href="/kelim/tichnut/sql/en/">SQL Practice Online for Free: From SELECT to JOIN</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Why everything here is free</h2><p>I'm Gilad Rachamim, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).</p><p>I wrote three books (in Hebrew): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">a memoir on combat trauma</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> and <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a>.</p><p>As part of the project I built more than 30 apps as an act of kindness, free and with no ads: 20 are already on Google Play and the rest are on the way.</p><p>See it all: <a class="gold" href="/kelim/">all the tools</a> · <a class="gold" href="/kelim/apps/">the apps</a> · <a class="gold" href="/kelim/chanut/en/">books and shop</a></p><p>I do this on my own. If you would like to support it and be part of it, you are welcome: <a class="gold" href="/kelim/shutafim/en/">partners in the project</a>.</p><p>I don't always have the strength to reply, but I read every kind word, and it strengthens me more than you'd think.</p><p class="follow-h">Following is also partnering in the project, without paying a thing</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20I%20used%20%22Where%20to%20start%22%20on%20the%20tools%20site%20and%20wanted%20to%20say%20thank%20you.%20What%20you%20do%20for%20everyone%2C%20out%20of%20what%20you%20went%20through%2C%20is%20moving%20and%20strengthening%20%F0%9F%92%9A%20%28%23atar-tichnut_maslul_en%29" target="_blank" rel="noopener" data-founder="praise">💚 Send Gilad Rachamim a kind word</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Missing a tool? I'll build it</a></div><p class="founder-note">No need to wait for a reply. Your words have already done their part 💚</p><p class="founder-gift">Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word <span lang="he" dir="rtl">שותף</span> (partner) on WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_maslul_en%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_maslul_en">🎁 Send me: partner</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Know someone this could help? Send them this page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=A%20free%20tool%2C%20no%20sign-up%20and%20no%20ads%3A%20https%3A//hakelim.com/kelim/tichnut/maslul/en/" target="_blank" rel="noopener">💬 Share on WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20a%20suggestion%20about%20the%20tools%20site%3A%20" target="_blank" rel="noopener">Something missing or unclear? Tell me on WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Links</b><a href="/en/">All tools</a><a href="/kelim/" hreflang="he">All free tools in Hebrew</a><a href="/kelim/en/pratiut/">Privacy</a><a href="/kelim/en/takanon/">Terms</a><a href="/kelim/en/negishut/">Accessibility</a></div></div><ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li><li>✓ Works on phone and computer</li></ul><div class="end"><span>Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Install as an app" hidden><span data-install-text>📲 Install on your home screen like an app.</span><button class="btn btn-gold btn-sm" type="button" data-install>Install</button><button class="x" type="button" data-install-close aria-label="Close">×</button></div>
+<script src="/assets/kelim-en.js?v=e1a8cd17" defer></script>
+<script src="/assets/tichnut-data-en.js?v=f34a833a" defer></script><script src="/assets/tichnut-maslul-en.js?v=d7e5e893" defer></script>
+</body>
+</html>

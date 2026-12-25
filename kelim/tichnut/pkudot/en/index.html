@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Commands: nvidia-smi, Docker and PyTorch – Free, Try it now</title>
+<meta name="description" content="GPU commands for NVIDIA cards: see who is using memory. Try it now. Free community project: no sign-up, no ads.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/pkudot/en/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Free Tools · hakelim.com">
+<meta property="og:title" content="The exact command for your NVIDIA card, explained">
+<meta property="og:description" content="GPU commands for NVIDIA cards: see who is using memory, run Docker with a GPU, install PyTorch with CUDA, or compile and profile a kernel.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The exact command for your NVIDIA card, explained">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/pkudot/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Free Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=dab04aaf">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=1d3000b8">
+<script src="/assets/hk/b20a4663fe.js"></script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
+<script src="/assets/hk/ad4676aef4.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=821664ee"><style>li code{overflow-wrap:anywhere}.tn-lab{color:var(--cream);margin-top:1.1rem;font-size:1.05rem}.pk-os{display:flex;gap:.4rem;margin-bottom:.9rem}.pk-os label{flex:1;position:relative;text-align:center;padding:.55rem;border:1px solid var(--line);border-radius:12px;color:var(--body);cursor:pointer}.pk-os input{position:absolute;opacity:0;width:1px;height:1px;inset:0}.pk-os label:has(input:checked){border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.pk-grid{display:grid;gap:1rem}@media(min-width:760px){.pk-grid{grid-template-columns:15rem 1fr}}.pk-list{list-style:none;display:grid;gap:.25rem;max-height:30rem;overflow:auto}.pk-list .cat{color:var(--gold);font-weight:700;margin-top:.5rem;font-size:.9rem;direction:ltr;text-align:right}.pk-list button{width:100%;text-align:right;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:none;color:var(--parchment);font:inherit;font-size:.95rem;cursor:pointer}.pk-list button[aria-current]{border-color:var(--gold);background:rgba(216,179,95,.1);color:var(--cream)}.pk-t{color:var(--cream);font-size:1.3rem;margin-bottom:.6rem;scroll-margin-top:5rem}.pk-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem}.pk-cmd{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.55;padding:.85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all;margin-top:.5rem}.pk-warn{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;background:rgba(240,163,155,.1);color:#f0c2bb}.pk-e{list-style:none;display:grid;gap:.45rem;margin-top:.9rem}.pk-e li{display:grid;gap:.15rem;padding:.55rem .75rem;border-right:3px solid var(--gold-soft);background:rgba(255,255,255,.02);border-radius:6px}.pk-e code{color:var(--gold);font-size:.9rem;text-align:right;unicode-bidi:isolate}.pk-e span{color:var(--parchment);line-height:1.6}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I see what is running on my graphics card?", "acceptedAnswer": {"@type": "Answer", "text": "With the nvidia-smi command, which comes with the NVIDIA driver. It shows temperature, power, memory in use and the running processes. The tool can also give you a version that refreshes every few seconds."}}, {"@type": "Question", "name": "How do I run Docker with a GPU?", "acceptedAnswer": {"@type": "Answer", "text": "You need the NVIDIA Container Toolkit and the --gpus flag. In the tool, choose \"Docker with GPU\" and get the full command with an explanation."}}, {"@type": "Question", "name": "Are there Windows commands too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Linux or Windows (PowerShell) at the top, and the commands adjust. Some actions are available only on Linux, and that is noted next to them."}}, {"@type": "Question", "name": "Does the tool run anything on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only builds the command. You copy and run it yourself."}}, {"@type": "Question", "name": "How do I check that PyTorch sees the card?", "acceptedAnswer": {"@type": "Answer", "text": "Run in Python: import torch; print(torch.cuda.is_available()). If it prints True, the card is available. If False, check the driver and the PyTorch version you installed."}}, {"@type": "Question", "name": "Is this page free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything here is free, with no sign-up and no ads."}}, {"@type": "Question", "name": "Why does nvidia-smi show a different CUDA version from nvcc?", "acceptedAnswer": {"@type": "Answer", "text": "The number in nvidia-smi is the highest version the driver supports. nvcc --version shows the version of the installed compiler toolkit. It is normal for them to differ."}}, {"@type": "Question", "name": "How do I choose which card to run on?", "acceptedAnswer": {"@type": "Answer", "text": "With the CUDA_VISIBLE_DEVICES environment variable. For example, CUDA_VISIBLE_DEVICES=1 python train.py runs only on the second card, because counting starts at 0."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free tools", "item": "https://hakelim.com/kelim/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools for programmers", "item": "https://hakelim.com/kelim/tichnut/en/"}, {"@type": "ListItem", "position": 3, "name": "Command generator", "item": "https://hakelim.com/kelim/tichnut/pkudot/en/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPU commands generator: nvidia-smi, Docker, PyTorch and nvcc", "description": "GPU commands for NVIDIA cards: see who is using memory, run Docker with a GPU, install PyTorch with CUDA, or compile and profile a kernel.", "url": "https://hakelim.com/kelim/tichnut/pkudot/en/", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Any phone or computer browser, no install.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/pkudot/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/pkudot/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/pkudot/fr/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/pkudot/en/">
+<!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim " data-site="kelim" data-tool="tichnut_pkudot_en" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/en/" aria-label="Home page of the free tools project"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Free Tools</b></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="/en/">All tools</a><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20" rel="noopener">Write to Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choose a language"><a href="/kelim/tichnut/pkudot/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/pkudot/en/" lang="en" hreflang="en" data-real aria-current="page">English</a><a href="/kelim/tichnut/pkudot/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/ru/" lang="ru">Русский</a></nav>
+<script src="/assets/lang-hint.js?v=3ae8cf0d" defer></script>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/kelim/en/">Free tools</a><span><a href="/kelim/tichnut/en/">Tools for programmers</a></span><span>Command generator</span></nav>
+<main id="main">
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Free</b><b>✓ No limits</b><b>✓ No ads</b></p><p class="chesed-s">Many tools like this online are limited and full of ads. Not here: no sign-up and no ads, out of a wish to do kindness (chesed).</p></div>
+<header class="k-hero">
+  <h1>GPU commands generator: nvidia-smi, Docker, PyTorch and nvcc</h1>
+  <p class="sub">Choose what you want to do with your NVIDIA card and get the exact command – with every part explained, so you understand it and don’t just copy it.</p>
+</header>
+<div class="tool">
+  <div class="pk-os" id="pk-os" role="radiogroup" aria-label="Operating system">
+    <label><input type="radio" name="pk-os" id="pk-lin" value="lin">Linux / WSL / Mac</label>
+    <label><input type="radio" name="pk-os" id="pk-win" value="win">Windows (PowerShell)</label>
+  </div>
+  <div class="pk-grid">
+    <div>
+      <div class="field"><label for="pk-q">Search</label><input id="pk-q" type="search" placeholder="e.g. memory, docker, compile"></div>
+      <ul class="pk-list" id="pk-list"></ul>
+    </div>
+    <div>
+      <h2 class="pk-t" id="pk-t"></h2>
+      <div class="pk-f" id="pk-f"></div>
+      <pre class="pk-cmd" id="pk-cmd" aria-live="polite"></pre>
+      <p class="pk-warn" id="pk-warn" hidden></p>
+      <div class="tn-btns">
+        <button class="btn btn-gold btn-sm" type="button" id="pk-copy">Copy</button>
+        <a class="btn btn-line btn-sm" href="#" id="pk-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to myself</a>
+      </div>
+      <h3 class="tn-lab">What each part does</h3>
+      <ul class="pk-e" id="pk-e"></ul>
+    </div>
+  </div>
+  <p class="disclaimer">The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change – if something doesn’t work, paste the error into the<a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. Commands marked ⚠️ change something on your computer: read them before running.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="GPU command generator: nvidia-smi, Docker, PyTorch and nvcc, with every part explained in plain English. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Commands for NVIDIA cards, with every part explained</h2>
+  <p>Want to see who is using the card’s memory, run Docker with a GPU, install a PyTorch build that sees CUDA, or compile and profile a kernel? Choose what you want to do, fill in a few details and get a ready command for Linux or Windows.</p>
+  <h3>Understand, don’t just copy</h3>
+  <p>Every part of the command is explained: what the flag does and why it is there. Commands that change something on your computer, such as limiting power or killing a process, carry a warning so you read them before running.</p>
+  <p>The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change. If something fails, paste the error into the<a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. And to check how much memory you need: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
+  <h3>Which system</h3>
+  <p>Choose Linux, WSL, Mac or Windows (PowerShell), and the command comes out in the right syntax for your system. You can search by what you want to do, for example "memory" or "docker", and "Copy" copies the command exactly as it is.</p>
+  <h3>Commands worth knowing</h3>
+  <p>nvidia-smi shows the card, the memory in use and the processes running on it. In PyTorch, torch.cuda.is_available() checks whether the library sees the card. And nvcc --version shows which CUDA version is installed for compiling.</p>
+  <h3>When something fails</h3>
+  <p>Most problems are a mismatch between the driver, the CUDA version and the PyTorch version. If a command failed, paste the error into the error explainer on this site and get an explanation of what to check. The commands suit both a home computer and a cloud server, and are marked with a warning when they change something.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There is no subscription, no premium version and no ads. The tool is built as an act of kindness, for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time, or <a class="gold" href="/kelim/bakasha/en/">tell us what is still missing</a>.</p>
+<h3>Five useful commands, explained</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><code>nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv</code> – outputs only what you need, one line per card, in a format that is easy to put into a file or script.</li>
+    <li><code>nvidia-smi -l 2</code> – refreshes the display every 2 seconds. On Linux you can also <code>watch -n 1 nvidia-smi</code>.</li>
+    <li><code>CUDA_VISIBLE_DEVICES=1 python train.py</code> – runs the script on the second card only (counting starts at 0). In PowerShell, first set <code>$env:CUDA_VISIBLE_DEVICES="1"</code>.</li>
+    <li><code>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code> – a quick check that Docker sees the card. If a table appears, everything is connected.</li>
+    <li><code>python -c "import torch; print(torch.cuda.get_device_name(0))"</code> – prints the name of the card PyTorch sees.</li>
+  </ul>
+  <h3>The most common confusion: two CUDA versions</h3>
+  <p>The corner of the nvidia-smi output says "CUDA Version". That is the highest version the driver supports, not a version installed on your machine. You see the compiler toolkit version with<code>nvcc --version</code>, and the version PyTorch was built with using<code>torch.version.cuda</code>. The three numbers can differ, and that is fine as long as the driver is new enough for the version PyTorch needs.</p>
+  <h3>Mistakes that happen again and again</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>PyTorch without CUDA on Windows.</strong> <code>pip install torch</code> on its own gets the CPU-only build on Windows. You need to add the PyTorch index URL with the CUDA version, for example <code>--index-url https://download.pytorch.org/whl/cu121</code>.</li>
+    <li><strong>A driver inside WSL.</strong> With WSL, install the NVIDIA driver on Windows only. Installing a Linux driver inside WSL breaks access to the card.</li>
+    <li><strong>Docker without the Toolkit.</strong> The flag <code>--gpus all</code> does not work until you install the NVIDIA Container Toolkit and restart Docker.</li>
+    <li><strong>Memory that stays occupied.</strong> A stuck Python process keeps holding memory. nvidia-smi shows its number (PID), and you close it with<code>kill</code> on Linux or<code>Stop-Process</code> in PowerShell.</li>
+  </ul>
+  <p>The generator is free, with no sign-up and no ads. Before running a model, it is worth checking how fast it will write with the<a class="gold" href="/kelim/tichnut/mehirut/">tokens per second calculator (Hebrew)</a>.</p>
+<h3>What to check when the card is "not visible"</h3>
+  <p>Work from the bottom up. First <code>nvidia-smi</code>: if it doesn’t work, the problem is in the driver and there is no point checking anything else. Next, test Docker with <code>--gpus all</code>, if you work in a container. Only at the end check PyTorch with <code>torch.cuda.is_available()</code>. That way you know exactly which layer has the problem instead of reinstalling everything.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I see what is running on my graphics card?</summary><p>With the nvidia-smi command, which comes with the NVIDIA driver. It shows temperature, power, memory in use and the running processes. The tool can also give you a version that refreshes every few seconds.</p></details>
+  <details><summary>How do I run Docker with a GPU?</summary><p>You need the NVIDIA Container Toolkit and the --gpus flag. In the tool, choose "Docker with GPU" and get the full command with an explanation.</p></details>
+  <details><summary>Are there Windows commands too?</summary><p>Yes. Choose Linux or Windows (PowerShell) at the top, and the commands adjust. Some actions are available only on Linux, and that is noted next to them.</p></details>
+  <details><summary>Does the tool run anything on my computer?</summary><p>No. It only builds the command. You copy and run it yourself.</p></details>
+  <details><summary>How do I check that PyTorch sees the card?</summary><p>Run in Python: import torch; print(torch.cuda.is_available()). If it prints True, the card is available. If False, check the driver and the PyTorch version you installed.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Why does nvidia-smi show a different CUDA version from nvcc?</summary><p>The number in nvidia-smi is the highest version the driver supports. nvcc --version shows the version of the installed compiler toolkit. It is normal for them to differ.</p></details>
+  <details><summary>How do I choose which card to run on?</summary><p>With the CUDA_VISIBLE_DEVICES environment variable. For example, CUDA_VISIBLE_DEVICES=1 python train.py runs only on the second card, because counting starts at 0.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">More free tools that may help</h2>
+  <div class="dom"><a href="/kelim/hadpasa/dapei-tzvia/chayot/en/"><b>Animal Coloring Pages to Print</b><span>Animal coloring pages to print: a cat, dog, lion, elephant, giraffe and more cute animals for…</span></a><a href="/kelim/hadpasa/dapei-tzvia/chayot/gamal/en/"><b>Camel coloring page to print</b><span>Camel coloring page: a one-humped camel with a saddle blanket among the dunes. Click to print…</span></a><a href="/kelim/hadpasa/dapei-tzvia/chayot/giraffa/en/"><b>Giraffe coloring page to print</b><span>Giraffe coloring page to print: a long neck, patches of different shapes, little horns and a…</span></a><a href="/kelim/hadpasa/dapei-tzvia/chayot/kelev/en/"><b>Dog Coloring Page to Print</b><span>Dog coloring page: print a puppy with floppy ears, tongue out, a collar and a food bowl in one…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/en/">All tools in “Everyday tools” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">More on this topic</h2><ul><li><a href="/kelim/tichnut/reayon-tech/en/">Technical interview questions: what juniors get asked</a></li><li><a href="/kelim/tichnut/regex/en/">Regex Tester: Check Regular Expressions Live</a></li><li><a href="/kelim/tichnut/shgiot/en/">Python and CUDA error explainer</a></li><li><a href="/kelim/tichnut/sibuchiyut/en/">Big O time complexity calculator by n</a></li><li><a href="/kelim/tichnut/simulator/en/">Code simulator for technical interviews</a></li><li><a href="/kelim/tichnut/sql/en/">SQL Practice Online for Free: From SELECT to JOIN</a></li><li><a href="/kelim/tichnut/tzaad/en/">Python Code Visualizer</a></li><li><a href="/kelim/tichnut/vram/en/">VRAM calculator for AI models: how much memory a model needs</a></li><li><a href="/kelim/tipul-post-trauma/en/">PTSD Therapy for Veterans</a></li><li><a href="/kelim/tiyulim/en/">Trip planning tools Israel</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Why everything here is free</h2><p>I'm Gilad Rachamim, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).</p><p>I wrote three books (in Hebrew): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">a memoir on combat trauma</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> and <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a>.</p><p>As part of the project I built more than 30 apps as an act of kindness, free and with no ads: 20 are already on Google Play and the rest are on the way.</p><p>See it all: <a class="gold" href="/kelim/">all the tools</a> · <a class="gold" href="/kelim/apps/">the apps</a> · <a class="gold" href="/kelim/chanut/en/">books and shop</a></p><p>I do this on my own. If you would like to support it and be part of it, you are welcome: <a class="gold" href="/kelim/shutafim/en/">partners in the project</a>.</p><p>I don't always have the strength to reply, but I read every kind word, and it strengthens me more than you'd think.</p><p class="follow-h">Following is also partnering in the project, without paying a thing</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20I%20used%20%22Command%20generator%22%20on%20the%20tools%20site%20and%20wanted%20to%20say%20thank%20you.%20What%20you%20do%20for%20everyone%2C%20out%20of%20what%20you%20went%20through%2C%20is%20moving%20and%20strengthening%20%F0%9F%92%9A%20%28%23atar-tichnut_pkudot_en%29" target="_blank" rel="noopener" data-founder="praise">💚 Send Gilad Rachamim a kind word</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Missing a tool? I'll build it</a></div><p class="founder-note">No need to wait for a reply. Your words have already done their part 💚</p><p class="founder-gift">Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word <span lang="he" dir="rtl">שותף</span> (partner) on WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_pkudot_en%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_pkudot_en">🎁 Send me: partner</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Know someone this could help? Send them this page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=A%20free%20tool%2C%20no%20sign-up%20and%20no%20ads%3A%20https%3A//hakelim.com/kelim/tichnut/pkudot/en/" target="_blank" rel="noopener">💬 Share on WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20a%20suggestion%20about%20the%20tools%20site%3A%20" target="_blank" rel="noopener">Something missing or unclear? Tell me on WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%20am%20using%20the%20tools%20site%20and%20wanted%20to%20write%20to%20you%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Links</b><a href="/en/">All tools</a><a href="/kelim/" hreflang="he">All free tools in Hebrew</a><a href="/kelim/en/pratiut/">Privacy</a><a href="/kelim/en/takanon/">Terms</a><a href="/kelim/en/negishut/">Accessibility</a></div></div><ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li><li>✓ Works on phone and computer</li></ul><div class="end"><span>Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Install as an app" hidden><span data-install-text>📲 Install on your home screen like an app.</span><button class="btn btn-gold btn-sm" type="button" data-install>Install</button><button class="x" type="button" data-install-close aria-label="Close">×</button></div>
+<script src="/assets/kelim-en.js?v=e1a8cd17" defer></script>
+<script src="/assets/tichnut-data-en.js?v=f34a833a" defer></script><script src="/assets/tichnut-pkudot-en.js?v=ef6d4975" defer></script>
+</body>
+</html>
