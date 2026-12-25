@@ -1708,7 +1708,10 @@ function parashaKit_(d) {
 }
 // למייל שנשלח מיד עם ההרשמה: ערכת השבוע, ואם אין – הערכה של השבת שאחריה (1.12.2026: נרשמים לפני השבוע הראשון)
 function parashaNextKit_(d) {
-  var week = parashaWeek_(d), kit = parashaKit_(d);
+  // 25.12.2026: דף הערכה והמודעות עברו לשמות כבר ביום שישי – נרשמים עד מוצ"ש מקבלים את שמות. פג מעצמו ב-26.12 ב-18:00
+  var week = parashaWeek_(d);
+  if (week === '2026-12-26' && Utilities.formatDate(d, CFG.TZ, 'yyyy-MM-dd') >= '2026-12-25') week = '2027-01-02';
+  var kit = PARASHA_KITS.filter(function (k) { return k.date === week; })[0] || null;
   if (kit) return kit;
   var next = Utilities.formatDate(addDays(new Date(week + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
   return PARASHA_KITS.filter(function (k) { return k.date === next; })[0] || null;
