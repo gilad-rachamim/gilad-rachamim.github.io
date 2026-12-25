@@ -268,6 +268,10 @@ with tempfile.TemporaryDirectory() as tmp:
                     sys.argv[1], tmp, "--og-only"], check=True)
 
 common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-parasha.jpg?v=1"}
+# תמונת התצוגה של מקטע ההרשמה בדף הבית מתעדכנת יחד עם דף הנחיתה
+import shutil
+shutil.copyfile(ROOT / "assets" / "erka" / f"{d['slug']}-preview.webp", ROOT / "assets" / "erka" / "latest-preview.webp")
+
 page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
      "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
      **common, "head": CSS, "foot": JS}, landing)

@@ -810,3 +810,16 @@ body[data-site] main .ch-felt .rv-hand .rv-cat small{color:#e8d6ae}
 
 /* שורות שאלה נוחות ללחיצה בטלפון (17.12.2026) */
 :where(body[data-site] main) summary{min-height:44px;padding-block:.45rem}
+/* טופס ההרשמה לערכת שבת: במקטע דף הבית ובחלון התחתון */
+.erka-form{display:flex;flex-direction:column;gap:.5rem;text-align:start}
+.erka-form[hidden]{display:none}
+.erka-form input[type=email]{font:inherit;font-size:1.1rem;min-height:52px;box-sizing:border-box;width:100%;padding:.4rem .8rem;border-radius:12px;border:2px solid #8a98a8;background:#fff;color:#14202b;text-align:right}
+.erka-form .erka-chk{display:flex;gap:.55rem;align-items:flex-start;font-size:.95rem;line-height:1.4;cursor:pointer}
+.erka-form .erka-chk input{width:24px;height:24px;flex:none;margin:0}
+.erka-form button{font:inherit;font-weight:900;font-size:1.2rem;min-height:54px;border-radius:14px;cursor:pointer;background:#ffc21a;color:#14202b;border:2px solid #ffc21a}
+.erka-form button:disabled{opacity:.6}
+.erka-hp{position:absolute;inset-inline-start:-9999px}
+.erka-msg{margin:0;font-weight:800;text-align:center}.erka-msg:empty{display:none}
+.kurs-pop button.kurs-pop-yes{width:100%}
+.kurs-pop .erka-form{margin-top:.2rem}
+
