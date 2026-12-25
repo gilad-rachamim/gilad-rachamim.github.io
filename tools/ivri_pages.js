@@ -53,6 +53,7 @@ const strip = s => s.replace(/<[^>]+>/g, '');
     ['הלוח לפי ארץ ישראל או חוץ לארץ?', 'לפי ארץ ישראל: יום טוב אחד בכל חג, ופרשות השבוע כמו שקוראים בארץ. זמני כניסת שבת וצאת שבת לפי עיר יש בדף <a href="/kodesh/shabat/">כניסת שבת וצאת שבת</a>.'],
     ['לוח השנה העברי לועזי כאן בחינם?', 'כן. הלוח, ההדפסה וטבלת החגים בחינם, בלי הרשמה ובלי פרסומות.'],
     ['הלוח עובד גם בטלפון?', 'כן. הלוח נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר.'],
+    ['איך מוסיפים ימי הולדת ואזכרות ללוח?', 'בחלק "הלוח המשפחתי" כותבים שם, בוחרים יום הולדת או אזכרה, וכותבים תאריך עברי או לועזי. מהרגע הזה השם מופיע בלוח בכל שנה לפי התאריך העברי, וגם בהדפסה. הרשימה נשמרת רק בטלפון שלכם ואפשר למחוק אותה. בתאריך של אדר משנה רגילה המנהגים בשנה מעוברת חלוקים, ולכן כדאי לשאול רב.'],
   ];
   const meta = {
     site: 'kodesh', alt: ALT, tool: 'luach_ivri', no_hub: true,
@@ -61,7 +62,7 @@ const strip = s => s.replace(/<[^>]+>/g, '');
     og_title: 'לוח שנה עברי לועזי – חגים, ראשי חודשים ופרשות',
     priority: '0.8',
     crumbs: [['לוח שנה עברי לועזי', null]],
-    head: HEAD + '<link rel="stylesheet" href="/assets/lang-switch.css">' + faqLd(qa), foot: FOOT
+    head: HEAD + '<link rel="stylesheet" href="/assets/lang-switch.css">' + faqLd(qa), foot: FOOT + '<script src="/assets/hk-result.js" defer></script><script src="/assets/luach-mishpacha.js" defer></script>'
   };
   const body = `<header class="k-hero no-print">
   <h1>לוח שנה עברי לועזי</h1>
@@ -89,12 +90,43 @@ ${LANGNAV('he')}
   <p class="disclaimer no-print">לוחצים על יום ורואים את התאריך העברי המלא, החג והפרשה.</p>
   <div class="res iv-day no-print" id="li-day" aria-live="polite" hidden></div>
   <div class="share-row no-print">
+    <a class="btn btn-line btn-sm" href="#li-fam">להוסיף ימי הולדת ואזכרות</a>
     <button class="btn btn-gold btn-sm" type="button" data-iv-print="m">להדפיס את החודש</button>
     <button class="btn btn-line btn-sm" type="button" data-iv-print="y">להדפיס את כל שנת <bdi data-iv-yr>${CIV.getFullYear()}</bdi></button>
     <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="לוח שנה עברי לועזי, עם חגים, ראשי חודשים ופרשות. בחינם ובלי פרסומות:" target="_blank" rel="noopener">${WA} לשלוח לחבר</a>
   </div>
 </div>
 <div id="li-printbox" aria-hidden="true"></div>
+
+<section class="k-sec no-print" id="li-fam" aria-labelledby="fam-h">
+  <h2 id="fam-h">הלוח המשפחתי: ימי הולדת ואזכרות לפי התאריך העברי</h2>
+  <p class="lead2">כתבו פעם אחת את התאריך, והשם יופיע בלוח בכל שנה, וגם בהדפסה. הרשימה נשמרת רק בטלפון שלכם.</p>
+  <form class="k-form" id="fam-form" novalidate>
+    <div class="field"><label for="fam-name">שם</label><input id="fam-name" type="text" maxlength="40" autocomplete="off" placeholder="למשל: סבתא רחל"></div>
+    <fieldset class="radios"><legend>סוג</legend><label><input type="radio" name="fam-t" value="b" checked> יום הולדת</label> <label><input type="radio" name="fam-t" value="y"> אזכרה</label></fieldset>
+    <fieldset class="radios"><legend>איזה תאריך אתם יודעים?</legend><label><input type="radio" name="fam-src" value="h" checked> תאריך עברי</label> <label><input type="radio" name="fam-src" value="g"> תאריך לועזי</label></fieldset>
+    <div class="iv-row" id="fam-heb">
+      <div class="field"><label for="fam-d">יום בחודש</label><select id="fam-d"></select></div>
+      <div class="field"><label for="fam-m">חודש עברי</label><select id="fam-m"></select></div>
+      <div class="field"><label for="fam-y">שנה (לא חובה)</label><input id="fam-y" type="text" autocomplete="off" placeholder="תש״נ או 5750"></div>
+    </div>
+    <div id="fam-greg" hidden>
+      <div class="field"><label for="fam-g">תאריך לועזי</label><input id="fam-g" type="date"></div>
+      <label class="fam-chk"><input type="checkbox" id="fam-after"> זה היה אחרי השקיעה</label>
+    </div>
+    <fieldset class="radios" id="fam-adar" hidden><legend>בשנה מעוברת לציין ב</legend><label><input type="radio" name="fam-a" value="2"> אדר ב׳</label> <label><input type="radio" name="fam-a" value="1"> אדר א׳</label> <label><input type="radio" name="fam-a" value="b" checked> שניהם</label><p class="iv-sub">המנהגים חלוקים. כדאי לשאול רב.</p></fieldset>
+    <p class="iv-sub" id="fam-prev" aria-live="polite"></p>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="submit">להוסיף ללוח</button><button class="btn btn-line btn-sm" type="button" id="fam-example">לראות דוגמה</button></div>
+    <p class="iv-sub" id="fam-msg" role="status"></p>
+  </form>
+  <p class="fam-leg"><span aria-hidden="true"></span>בלוח: מסגרת רצופה = יום הולדת <span class="y" aria-hidden="true"></span>מסגרת מקווקוות = אזכרה</p>
+  <ul class="fam-list" id="fam-list"></ul>
+  <div id="fam-foot" hidden>
+    <div id="fam-share"></div>
+    <button class="btn btn-line btn-sm" type="button" id="fam-clear">למחוק את כל הרשימה</button>
+  </div>
+  <p class="iv-sub">היום העברי מתחיל בערב שלפני. לסדר האזכרה ולמנהגים: <a href="/kodesh/yahrzeit/">מחשבון אזכרה</a>.</p>
+</section>
 
 <section class="k-sec iv-list-wrap" aria-labelledby="li-list-h">
   <h2 id="li-list-h">חגים ומועדים: ${mo.title}</h2>

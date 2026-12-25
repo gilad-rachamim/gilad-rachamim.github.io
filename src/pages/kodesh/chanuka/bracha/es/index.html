@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "chanuka_bracha_es",
+ "title": "Bendiciones de Janucá para imprimir: compártalas hoy",
+ "description": "Bendiciones de Janucá para imprimir y tarjeta de felicitación para enviar por WhatsApp. Gratis y sin registro. ¡Prepare la suya!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.br-wrap{display:grid;gap:1rem}.br-prev{display:flex;justify-content:center}#br-canvas{width:100%;max-width:22rem;height:auto;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.br-g{border:0;margin:0;padding:0;display:grid;gap:.45rem}.br-g legend{font-weight:700;color:var(--cream);margin-bottom:.35rem;padding:0}.br-ch{display:flex;flex-wrap:wrap;gap:.45rem}.br-ch label{position:relative}.br-ch input{position:absolute;opacity:0;inset:0}.br-ch span{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.br-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.br-ch input:focus-visible+span{outline:2px solid var(--gold)}.br-f{display:grid;gap:.3rem;color:var(--body)}.br-f input{width:100%}.br-sug{display:flex;flex-wrap:wrap;gap:.35rem}.br-sug button{font-size:.88rem;padding:.3rem .7rem;border:1px dashed var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}.br-msg{color:var(--gold);min-height:1.4rem}@media(min-width:760px){.br-wrap{grid-template-columns:1fr 1fr;align-items:start}.br-prev{position:sticky;top:1rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué saludo se dice en Janucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"¡Feliz Janucá!\\\" o \\\"¡Janucá bendecida!\\\", y hay quienes dicen \\\"¡Feliz Fiesta de las Luces!\\\". En la tarjeta usted elige el saludo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo agregar el nombre de la familia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba la firma y aparece en la tarjeta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se envía por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque \\\"Enviar la imagen\\\" y, en el celular, elija WhatsApp en la pantalla para compartir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro y sin marca de agua.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué escribir en un saludo de Janucá para empleados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Algo corto y respetuoso: gracias por el año y el deseo de una feliz Fiesta de las Luces con salud y éxito. Con el nombre de la empresa y sin chistes internos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuáles son las bendiciones del encendido de las velas de Janucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Lehadlik ner Janucá\\\" y \\\"sheasá nisim laavoteinu\\\" y, la primera noche, también \\\"shehejeyanu\\\". El texto completo está en la página del encendido de las velas de Janucá (en hebreo).\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-bracha-es.js\" defer></script>",
+ "og_title": "Bendiciones de Janucá para imprimir: compártalas hoy",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Janucá en familia",
+   "/kodesh/chanuka/es/"
+  ],
+  [
+   "Tarjeta de felicitación",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <h1>Bendiciones de Janucá</h1>
+  <p class="sub">Elija una bendición y un diseño, escriba el nombre de su familia y envíela como imagen por WhatsApp. Gratis.</p>
+</header>
+
+<section class="k-sec" aria-label="La tarjeta">
+  <div class="br-wrap">
+    <div class="br-prev"><canvas id="br-canvas" width="1080" height="1350" role="img" aria-label="Vista previa de la tarjeta de felicitación"></canvas></div>
+    <div style="display:grid;gap:1rem">
+      <fieldset class="br-g"><legend>La bendición</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-greet" value="חנוכה שמח!"><span>¡Feliz Janucá!</span></label>
+          <label><input type="radio" name="br-greet" value="חנוכה מבורכת!"><span>¡Janucá bendecida!</span></label>
+          <label><input type="radio" name="br-greet" value="חג אורים שמח!"><span>¡Feliz Fiesta de las Luces!</span></label>
+        </div>
+      </fieldset>
+      <label class="br-f">Línea debajo de la bendición<input type="text" id="br-line" maxlength="90"></label>
+      <div class="br-sug" aria-label="Sugerencias para la línea">
+        <button type="button" data-line="שיהיה לכם חג של אור, שמחה וניסים">Luz, alegría y milagros</button>
+        <button type="button" data-line="שנזכה לראות ניסים ונפלאות גם בימים האלה">Milagros en estos días</button>
+        <button type="button" data-line="מוסיפים והולכים – באור, בבריאות ובשמחה">Cada día más luz</button>
+      </div>
+      <label class="br-f">Firma<input type="text" id="br-sign" maxlength="40" placeholder="Por ejemplo: Familia Cohen"></label>
+      <fieldset class="br-g"><legend>El dibujo</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-art" value="chanukiya"><span>Janukiá</span></label>
+          <label><input type="radio" name="br-art" value="candles"><span>Velas de colores</span></label>
+          <label><input type="radio" name="br-art" value="sevivon"><span>Sevivón</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="br-g"><legend>Los colores</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-theme" value="zahav"><span>Dorado en la noche</span></label>
+          <label><input type="radio" name="br-theme" value="shelleg"><span>Blanco y dorado</span></label>
+          <label><input type="radio" name="br-theme" value="tchelet"><span>Celeste</span></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="br-share">📤 Enviar la imagen</button>
+        <a class="btn btn-line" href="#" id="br-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Saludo en texto</a>
+      </div>
+      <p class="br-msg" id="br-msg" aria-live="polite"></p>
+      <p class="note">En el celular se abre la pantalla para compartir, donde puede elegir WhatsApp. En la computadora, la imagen se descarga.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="br-more-h">
+  <h2 id="br-more-h">Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/">Ver el paquete de Janucá para la familia</a><a class="btn btn-line" href="/kodesh/chanuka/nerot/">Tablero de las ocho velas (en hebreo)</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Más para Janucá">
+  <h2>Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Juegos de Janucá (en hebreo)</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Manualidades de Janucá (en hebreo)</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Canciones de Janucá para niños (en hebreo)</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">Meguilat Antíoco (en hebreo)</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">El libro de los Macabeos en resumen (en hebreo)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bendiciones de Janucá para enviar por WhatsApp</h2>
+  <p>En lugar de otro mensaje de texto que dice "felices fiestas", envíe a su familia y amigos una tarjeta de Janucá con diseño y con el nombre de su familia. Toma menos de un minuto.</p>
+  <h3>Elija y diseñe</h3>
+  <p>La bendición: "¡Feliz Janucá!", "¡Janucá bendecida!" o "¡Feliz Fiesta de las Luces!". La línea de abajo: "Luz, alegría y milagros", "Milagros en estos días" o "Cada día más luz". El dibujo puede ser una janukiá, velas de colores o un sevivón, y hay tres combinaciones de colores: dorado en la noche, blanco y dorado, o celeste.</p>
+  <p>En el celular se abre la pantalla para compartir, donde puede elegir WhatsApp. También puede enviar un saludo en texto. Más saludos para toda ocasión: <a class="gold" href="/kodesh/brachot/">Bendiciones de todo corazón (en hebreo)</a>.</p>
+  <h2>Bendiciones de Janucá: qué escribir</h2>
+  <p>El saludo más común es "¡Feliz Janucá!". Hay quienes desean "¡Janucá bendecida!" o "¡Feliz Fiesta de las Luces!", por la luz de las velas. Debajo puede agregar una línea corta: "Luz, alegría y milagros", "Milagros en estos días" o "Cada día más luz", como las velas que se suman cada noche. Firme con el nombre de la familia, y con eso basta. Un saludo corto se lee hasta el final.</p>
+  <h2>Una tarjeta de Janucá en lugar de un mensaje copiado</h2>
+  <p>En Janucá todos reciben muchos mensajes iguales. Una tarjeta con su nombre se siente personal, aunque la envíe a todos sus contactos. Elija un dibujo de janukiá, velas de colores o sevivón, y una de tres combinaciones de colores. No hace falta un programa de diseño: unos pocos toques y la tarjeta está lista. Sirve para la familia, los amigos, los vecinos del edificio, los clientes y el grupo de padres del jardín de infantes.</p>
+  <h3>Cuándo enviarla</h3>
+  <p>Puede enviarla antes de la primera vela o en cualquiera de los ocho días. Si la envía un viernes, hágalo antes de que comience Shabat. La tarjeta se envía como una imagen común, así que también puede ponerla en su estado.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Un saludo festivo no tiene por qué costar dinero ni llevar la marca de agua de otro sitio. La tarjeta es parte del paquete de Janucá para la familia de Kli Kodesh: sin registro y sin anuncios. Puede preparar todas las tarjetas que quiera, una distinta para cada grupo.</p>
+<h2>Bendiciones de Janucá según quién las recibe</h2>
+  <p>El mismo saludo no sirve para todos. Aquí van algunas ideas cortas que puede copiar en la tarjeta de arriba y cambiar con sus propias palabras.</p>
+  <h3>Bendiciones de Janucá para la familia</h3>
+  <p>"Que tengamos una fiesta de luz, de sufganiot calientes y de noches juntos alrededor de la janukiá. ¡Feliz Janucá! Los queremos." O: "Así como cada noche sumamos una vela, que sumemos luz y alegría en nuestro hogar cada día. ¡Feliz Fiesta de las Luces!"</p>
+  <h3>Bendiciones de Janucá para empleados y clientes</h3>
+  <p>"Gracias por un año de trabajo compartido. Les deseamos a ustedes y a sus familias una feliz Fiesta de las Luces, llena de luz, salud y éxito." Conviene que el saludo a los empleados sea corto, con el nombre de la empresa en la tarjeta y sin chistes internos que no todos entiendan.</p>
+  <h3>Bendiciones de Janucá para niños y para el jardín</h3>
+  <p>"¡Feliz Janucá! Que giren como un sevivón, brillen como una vela y sean dulces como una sufganiá." Para los niños conviene una tarjeta colorida con dibujo, y también puede enviarles <a href="/kodesh/chanuka/tzviya/">una hoja para colorear de Janucá (en hebreo)</a> para que la coloreen y la devuelvan.</p>
+  <h3>¿Y qué bendición se dice sobre las velas?</h3>
+  <p>Algunos de los que buscan "bendiciones de Janucá" buscan en realidad <b>las bendiciones del encendido de las velas</b>: "<span lang="he" dir="rtl">להדליק נר חנוכה", "שעשה ניסים לאבותינו"</span> y, la primera noche, también "<span lang="he" dir="rtl">שהחיינו".</span> El texto completo, con "<span lang="he" dir="rtl">הנרות הללו"</span> y "<span lang="he" dir="rtl">מעוז צור"</span> y los horarios de encendido por ciudad, está en la página <a href="/kodesh/chanuka/nerot/">Encendido de las velas de Janucá (en hebreo)</a>.</p>
+  <p><b>Lo que dictamina el rabino Azriel:</b> Quien no tiene una costumbre propia dice "<span lang="he" dir="rtl">להדליק נר של חנוכה"</span> (<a href="https://ravazriel.co.il/t-05.06.01.10.html#q8435" target="_blank" rel="noopener">ver la respuesta (en hebreo)</a>). <b>Y en Peniné Halajá:</b> El rabino Melamed escribe la palabra "<span lang="he" dir="rtl">של"</span> entre paréntesis (<a href="https://ph.yhb.org.il/05-12-05/" target="_blank" rel="noopener">ver el párrafo (en hebreo)</a>).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué saludo se dice en Janucá?</summary><p>"¡Feliz Janucá!" o "¡Janucá bendecida!", y hay quienes dicen "¡Feliz Fiesta de las Luces!". En la tarjeta usted elige el saludo.</p></details>
+  <details><summary>¿Puedo agregar el nombre de la familia?</summary><p>Sí. Escriba la firma y aparece en la tarjeta.</p></details>
+  <details><summary>¿Cómo se envía por WhatsApp?</summary><p>Toque "Enviar la imagen" y, en el celular, elija WhatsApp en la pantalla para compartir.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro y sin marca de agua.</p></details>
+  <details><summary>¿Qué escribir en un saludo de Janucá para empleados?</summary><p>Algo corto y respetuoso: gracias por el año y el deseo de una feliz Fiesta de las Luces con salud y éxito. Con el nombre de la empresa y sin chistes internos.</p></details>
+  <details><summary>¿Cuáles son las bendiciones del encendido de las velas de Janucá?</summary><p>"Lehadlik ner Janucá" y "sheasá nisim laavoteinu" y, la primera noche, también "shehejeyanu". El texto completo está en la página del encendido de las velas de Janucá (en hebreo).</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

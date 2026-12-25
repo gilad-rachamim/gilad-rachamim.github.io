@@ -4,7 +4,8 @@
 .ts-seg{display:grid;gap:.5rem}
 .ts-seg label{display:block;cursor:pointer;position:relative}
 .ts-seg input{position:absolute;top:0;inset-inline-start:0;width:1px!important;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
-.ts-seg span{display:block;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.15)}
+.ts-seg span{display:block;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--bg-2,transparent)}
+.ts-h{font-size:1.2rem}
 .ts-seg b{display:block;color:var(--cream)}
 .ts-seg small{color:var(--muted);font-size:.92rem}
 .ts-seg input:checked+span{border-color:var(--gold);background:rgba(212,176,98,.12)}

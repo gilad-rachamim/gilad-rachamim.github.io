@@ -5,7 +5,7 @@
   var S = window.Shir, M = S.M, TOOL = 'shir_ulpan', LS = 'ulpan:v1';
   var $ = function (id) { return document.getElementById(id); };
   var esc = S.esc;
-  var st = { set: { phones: 1, noise: 2, tight: 0.5, tune: 0.7, style: 'ulpan', voice2: 'off', v2cho: 0, bal: 0, off: 0, mic: '' }, cal: {}, words: '', src: null, takes: [] };
+  var st = { set: { phones: 1, noise: 2, tight: 0.5, tune: 0.7, style: 'ulpan', voice2: 'off', v2cho: 0, bal: 0, off: 0, mic: '' }, cal: {}, words: '', src: null, takes: [], trans: {} }; // trans: שיר מהאתר -> חצאי טונים ("הטון שלי")
   var music = null;      // {buf, name, dur, kind, songId, rms, peaks, key}
   var takes = [];        // {id, startS, n, pcm:Int16Array, mode, lag, lagMs, on, y:Float32Array, ph:[{a,b,ms}], notes, cents, moved, a, b}
   var actx = null, sr = 48000, W = null, wcb = {}, wid = 0, busy = false, rec = null, player = null, head = 0, comp = {}, lastUsed = {};
@@ -143,8 +143,12 @@
     var tl = M.timeline(song);
     if (!tl.total || tl.total < 2) { msg('בשיר הזה עוד אין מנגינה. מלחינים אותו קודם, או בוחרים קובץ מהטלפון.'); return Promise.resolve(); }
     msg('מכין את המוזיקה של השיר…'); busy = true;
+    // "הטון שלי": אותם תווים ואקורדים, מוזזים. המוזיקה נבנית מחדש, אז הקצב והצליל נשארים
+    var tr = (st.trans || {})[song.id] || 0, lo = 999, hi = 0;
+    tl.notes.forEach(function (nt) { if (nt.midi < lo) lo = nt.midi; if (nt.midi > hi) hi = nt.midi; nt.midi += tr; });
+    if (tr) tl.chords.forEach(function (c) { c.midis = c.midis.map(function (x) { return x + tr; }); c.bass += tr; });
     // מרנדרים בחצי קצב דגימה (מהיר פי 2.5) ושומרים בטלפון, כדי שבפעם הבאה השיר ייפתח מיד
-    var key = song.id + ':' + hash(JSON.stringify([song.parts, song.order, song.music])), LOW = 24000;
+    var key = song.id + ':' + hash(JSON.stringify([song.parts, song.order, song.music])) + (tr ? ':' + tr : ''), LOW = 24000;
     return dbGet('songbuf').then(function (c) {
       if (c && c.key === key && c.ch && c.ch.length) return c;
       return M.renderOffline(tl, { lead: true, leadGain: 0.2, chords: true, drums: true, volume: 0.85 }, LOW).then(function (b) {
@@ -157,13 +161,15 @@
     }).then(function (buf) {
       if (!keep) { st.bot = ''; dropTakes(); }
       if (!st.words || st.wordsOf !== song.id) { st.words = S.sung(song).map(function (p) { return p.lines.join('\n'); }).join('\n\n'); st.wordsOf = song.id; $('ul-words').value = st.words; showWords(); }
-      var mm = M.music(song), tn = M.tonic(mm), pcs = M.scale(mm).map(function (x) { return ((tn + x) % 12 + 12) % 12; });
+      var mm = M.music(song), tn = M.tonic(mm), pcs = M.scale(mm).map(function (x) { return ((tn + x + tr) % 12 + 12) % 12; });
       // המנגינה הידועה: [התחלה, אורך, תו, שורה] לכל הברה. לפיה האולפן מיישר ומתקן, לא רק לפי הסולם
       var mel = new Float32Array(tl.notes.length * 4); tl.notes.forEach(function (nt, i) { mel[i * 4] = nt.t; mel[i * 4 + 1] = nt.dur; mel[i * 4 + 2] = nt.midi; mel[i * 4 + 3] = nt.line; });
       // איפה הפזמון: לפי החלקים של השיר. לשם אפשר לכוון את קולות הליווי ("רק בפזמון")
       var types = {}, cho = []; (song.parts || []).forEach(function (p) { types[p.id] = p.type; });
       tl.lines.forEach(function (ln) { if (types[ln.part] !== 'chorus') return; var a = ln.tb != null ? ln.tb : ln.t0; if (cho.length && a - cho[cho.length - 1] < 0.05) cho[cho.length - 1] = ln.t1; else cho.push(a, ln.t1); });
-      vidSet(null); return setMusic(buf, song.title || song.topic || 'שיר בלי שם', 'song', song.id, pcs, mel, cho);
+      vidSet(null); var done = setMusic(buf, song.title || song.topic || 'שיר בלי שם', 'song', song.id, pcs, mel, cho); music.range = [lo, hi]; music.trans = tr;
+      if (tr) $('ul-mname').textContent += ' · הטון שלי: ' + (tr > 0 ? '+' : '−') + Math.abs(tr);
+      return done;
     }).then(function () { busy = false; msg(''); }, function (e) { busy = false; msg('לא הצלחתי להכין את המוזיקה. (' + (e && e.message || '') + ')'); });
   }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length; }
@@ -609,7 +615,7 @@
   }
   function chipGroup(id, key, num, after) { $(id).onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b || busy) return; var v = b.getAttribute('data-v'); st.set[key] = num ? +v : v; chips(); save(); used(key); if (after) after(); }; }
   function init() {
-    try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.set) { for (var k in o.set) st.set[k] = o.set[k]; st.cal = o.cal || {}; st.words = o.words || ''; st.wordsOf = o.wordsOf; st.src = o.src || null; st.takes = o.takes || []; st.bot = o.bot || ''; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.set) { for (var k in o.set) st.set[k] = o.set[k]; st.cal = o.cal || {}; st.words = o.words || ''; st.wordsOf = o.wordsOf; st.src = o.src || null; st.takes = o.takes || []; st.bot = o.bot || ''; st.trans = o.trans || {}; } } catch (e) {}
     ctx(); drawSongs(); $('ul-words').value = st.words; $('ul-off').value = st.set.off; $('ul-bal').value = st.set.bal; chips(); showWords();
     chipGroup('ul-phones', 'phones', 1);
     chipGroup('ul-noise', 'noise', 1, reclean);
@@ -689,6 +695,12 @@
       }, Promise.resolve()).then(function () { msg(''); });
     });
   }
-  window.__ulpan = { ctx: ctx, st: st, takes: function () { return takes; }, music: function () { return music; }, addTake: addTake, render: render, graph: graph, composite: composite, prepBack: prepBack, back: function () { return comp.back || null; }, sr: function () { return sr; }, busy: function () { return busy; }, bt: function () { return bt; }, mic: function () { return micNow; }, scanMics: scanMics, micKind: micKind };
+  // הזזת הגובה של שיר מהאתר (ulpan-ton.js). null = לא עכשיו
+  function transpose(n) {
+    if (!music || music.kind !== 'song' || busy || rec || !okToReplace()) return null;
+    st.trans[music.songId] = Math.max(-6, Math.min(6, n)); save();
+    return loadSong(music.songId);
+  }
+  window.__ulpan = { stop: stopAll, transpose: transpose, ctx: ctx, st: st, takes: function () { return takes; }, music: function () { return music; }, addTake: addTake, render: render, graph: graph, composite: composite, prepBack: prepBack, back: function () { return comp.back || null; }, sr: function () { return sr; }, busy: function () { return busy; }, bt: function () { return bt; }, mic: function () { return micNow; }, scanMics: scanMics, micKind: micKind };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
