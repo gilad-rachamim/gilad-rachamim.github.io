@@ -12,29 +12,6 @@
   }
   addEventListener("scroll", mark, { passive: true });
 
-  /* לולאה בטלפון: עותק של כל הספרים מכל צד; כשהגלילה נעצרת על עותק, קופצים בשקט לספר המקורי */
-  var car = d.querySelector(".h-car");
-  if (car && car.children.length > 1 && matchMedia("(max-width:759px)").matches) (function () {
-    var real = [].slice.call(car.children), n = real.length, wait;
-    function copy(a) { var c = a.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; return c; }
-    real.forEach(function (a) { car.appendChild(copy(a)); });
-    real.forEach(function (a) { car.insertBefore(copy(a), real[0]); });
-    function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
-    function jump(from, to) {
-      car.style.scrollSnapType = "none";
-      car.scrollLeft += mid(to) - mid(from);
-      car.style.scrollSnapType = "";
-    }
-    function settle() {
-      var m = mid(car), best = 0;
-      [].forEach.call(car.children, function (el, i) { if (Math.abs(mid(el) - m) < Math.abs(mid(car.children[best]) - m)) best = i; });
-      if (best < n) jump(car.children[best], car.children[best + n]);
-      else if (best >= 2 * n) jump(car.children[best], car.children[best - n]);
-    }
-    car.scrollLeft += mid(real[0]) - mid(car);
-    car.addEventListener("scroll", function () { clearTimeout(wait); wait = setTimeout(settle, 140); }, { passive: true });
-  })();
-
   all("[data-car]").forEach(function (b) {
     b.addEventListener("click", function () {
       var c = d.querySelector(".h-car");
