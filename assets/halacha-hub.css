@@ -37,3 +37,15 @@ a.hh-card:hover,a.hh-gate:hover{transform:translateY(-2px)}
 .hh-back li a{border:2px solid var(--c);color:var(--c)}
 @media (max-width:760px){.hh-back{margin-inline:12px}}
 @media print{.hh-back{display:none}}
+
+/* 25.12: deeper colour, softer shadows, press feedback */
+.hh-wrap h2{font-size:clamp(1.5rem,6vw,2.1rem)}
+.hh-gate{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 68%,#06b6d4));border-radius:22px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 38%,transparent);min-height:140px}
+.hh-gate span{font-size:2.6rem}
+.hh-gate b{font-size:clamp(1.45rem,6vw,1.75rem)}
+.hh-card{border-width:1px;border-inline-start-width:8px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 60%);box-shadow:0 4px 16px rgba(15,23,42,.1);transition:transform .15s,box-shadow .15s}
+a.hh-card:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--c) 28%,transparent)}
+a.hh-card:active,a.hh-gate:active{transform:scale(.97)}
+.hh-search input{border-radius:30px;min-height:60px;box-shadow:0 6px 20px rgba(29,78,216,.18)}
+.hh-chips{background:rgba(244,248,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.hh-card,.hh-gate{transition:none}}
