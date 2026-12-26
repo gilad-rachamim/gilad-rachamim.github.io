@@ -1,0 +1,8 @@
+/* גל 98: דף הכנה לרופא ומחשבון ריטריט */
+.g98-note{border:2px solid #d97706;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.g98-checks{border:0;padding:0;margin:10px 0}
+.g98-checks legend{font-weight:700}
+.g98-checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+.g98-checks input{width:20px;height:20px;flex:none}
+.g98-out{white-space:pre-wrap;border:1px dashed currentColor;border-radius:12px;padding:12px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+@media print{body.g98-print *{visibility:hidden}body.g98-print .g98-out,body.g98-print .g98-out *{visibility:visible}body.g98-print .g98-out{position:absolute;inset-inline:0;top:0;border:0}}
