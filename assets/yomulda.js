@@ -22,13 +22,20 @@
     var what = e.k === 'יום הולדת' ? (yrs ? 'בן/בת ' + yrs : 'יום הולדת') : e.k === 'יום נישואין' ? (yrs ? yrs + ' שנות נישואין' : 'יום נישואין') : e.k === 'יום זיכרון' ? (yrs ? yrs + ' שנים' : 'יום זיכרון') : e.k;
     return { nx: nx, left: left, what: what };
   }
+  // ברכה מוכנה עם השם; ווטסאפ נפתח והמשתמש בוחר למי ולוחץ "שלח". ליום זיכרון ול"אחר" אין ברכה.
+  function greet(e) {
+    var t = e.k === 'יום הולדת' ? 'מזל טוב ' + e.n + '! 🎂\nיום הולדת שמח, ושתהיה לך שנה של בריאות, שמחה והצלחה.'
+      : e.k === 'יום נישואין' ? 'מזל טוב ' + e.n + '! 💍\nיום נישואין שמח, ועוד הרבה שנים טובות יחד.' : '';
+    return t ? 'https://api.whatsapp.com/send?text=' + encodeURIComponent(t) : '';
+  }
   var text = '';
   function draw() {
     var rows = st.map(function (e) { return { e: e, i: info(e) }; }).sort(function (a, b) { return a.i.left - b.i.left; });
     $('yd-list').innerHTML = rows.length ? rows.map(function (r) {
       var e = r.e, i = r.i, when = i.left === 0 ? 'היום!' : i.left === 1 ? 'מחר' : i.left;
       return '<li' + (i.left <= 7 ? ' class="now"' : '') + '><span class="d">' + when + (i.left > 1 ? '<small>ימים</small>' : '') + '</span><span>' + (ICON[e.k] || '') + ' ' + esc(e.n) +
-        '<small>' + e.d + '.' + e.m + (e.y ? '.' + e.y : '') + ' · ' + esc(i.what) + (i.left === 0 && e.k !== 'יום זיכרון' ? ' · <a class="gold" href="/kodesh/brachot/">לשלוח ברכה</a>' : '') + '</small></span>' +
+        '<small>' + e.d + '.' + e.m + (e.y ? '.' + e.y : '') + ' · ' + esc(i.what) + '</small>' +
+        (i.left === 0 && greet(e) ? '<a class="btn btn-gold btn-sm yd-bless" href="' + greet(e) + '" target="_blank" rel="noopener">לשלוח ברכה בווטסאפ</a>' : '') + '</span>' +
         '<button class="x" type="button" data-del="' + e.id + '" aria-label="למחוק">×</button></li>';
     }).join('') : '<li><span></span><span>הרשימה ריקה. מוסיפים את הראשון למעלה.</span><i></i></li>';
     text = '📅 ימי הולדת ותאריכים\n\n' + rows.map(function (r) { return '▫️ ' + r.e.d + '.' + r.e.m + ' ' + r.e.n + ' – ' + r.i.what; }).join('\n');
@@ -57,10 +64,12 @@
     var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//gilad-rachamim//yomulda//HE', 'CALSCALE:GREGORIAN'];
     st.forEach(function (e) {
-      var y = e.y || 2000, s = y + pad(e.m) + pad(e.d), nd = new Date(y, e.m - 1, e.d + 1);
+      var g = greet(e), y = e.y || 2000, s = y + pad(e.m) + pad(e.d), nd = new Date(y, e.m - 1, e.d + 1);
       lines.push('BEGIN:VEVENT', 'UID:' + e.id + '@hakelim.com', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + s,
         'DTEND;VALUE=DATE:' + nd.getFullYear() + pad(nd.getMonth() + 1) + pad(nd.getDate()), 'RRULE:FREQ=YEARLY',
-        'SUMMARY:' + icsEsc((ICON[e.k] || '') + ' ' + e.k + ' – ' + e.n),
+        'SUMMARY:' + icsEsc((ICON[e.k] || '') + ' ' + e.k + ' – ' + e.n));
+      if (g) lines.push('DESCRIPTION:' + icsEsc('לשלוח ברכה בווטסאפ: ' + g));
+      lines.push(
         'BEGIN:VALARM', 'TRIGGER:-PT15H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('מחר: ' + e.k + ' – ' + e.n), 'END:VALARM', 'END:VEVENT');
     });
     lines.push('END:VCALENDAR');
