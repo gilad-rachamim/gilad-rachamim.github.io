@@ -75,6 +75,11 @@
       try { var u = new URL(as[i].href); var t = u.searchParams.get('text'); if (t && t.indexOf('(קוד:') < 0) { u.searchParams.set('text', t.replace(/\s+$/, '') + '\n(קוד: ' + code + ')'); as[i].href = u.toString(); } } catch (e) {}
     }
   })();
+  // טעויות כתיב בדומיין (26.12.2026): מציעים תיקון פעם אחת; שליחה שנייה של אותה כתובת עוברת. רשימה תואמת ל-TYPO_DOMAINS בסקריפט
+  var TYPO = {};
+  [['gmail.com', 'ail.com gmial.com gmal.com gmai.com gamil.com gmaill.com gnail.com gimal.com jmail.com gmail.co gmail.con gmail.cm gmail.om gmail.comm gmail.co.il'],
+    ['walla.co.il', 'walla.vo.il walla.co.ill walla.co.li walla.cil walla.col wala.co.il walla.co.i'], ['walla.com', 'walla.con']
+  ].forEach(function (g) { g[1].split(' ').forEach(function (d) { TYPO[d] = g[0]; }); });
   var f = $('form.mt-form');
   if (f) {
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var i = f.elements[k]; if (i) i.value = q.get(k) || ''; });
@@ -84,6 +89,12 @@
       if (f.elements._honey && f.elements._honey.value) return;
       var em = f.elements.email.value.trim(), nm = f.elements['שם'].value.trim(), er = $('.mt-err', f);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { er.textContent = 'נא למלא מייל תקין'; return; }
+      var p = em.split('@'), fix = TYPO[p[1].toLowerCase()];
+      if (fix && f.getAttribute('data-typo') !== em) {
+        f.setAttribute('data-typo', em);
+        er.textContent = 'התכוונתם ל-\u2066' + p[0] + '@' + fix + '\u2069? תקנו את הכתובת, או לחצו שוב לשליחה כמו שהיא';
+        f.elements.email.focus(); return;
+      }
       var must = f.querySelector('input[data-must]');
       if (must && !must.checked) { er.textContent = must.getAttribute('data-must'); must.focus(); return; }
       er.textContent = '';

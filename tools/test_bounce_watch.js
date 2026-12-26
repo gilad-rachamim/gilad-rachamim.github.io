@@ -7,6 +7,8 @@ const C = vm.runInContext('C', ctx), N = vm.runInContext('COLS.length', ctx);
 
 assert.strictEqual(ctx.typoFix_('a@ail.com'), 'a@gmail.com');
 assert.strictEqual(ctx.typoFix_('a@walla.vo.il'), 'a@walla.co.il');
+assert.strictEqual(ctx.typoFix_('a@gimal.com'), 'a@gmail.com');
+assert.strictEqual(ctx.typoFix_('a@jmail.com'), 'a@gmail.com');
 assert.strictEqual(ctx.typoFix_('a@gmail.com'), '');
 assert.strictEqual(ctx.bounceKind_("Address not found Your message wasn't delivered because the address couldn't be found. 550 5.1.1"), 'dead');
 assert.strictEqual(ctx.bounceKind_("wasn't delivered because the domain x.co couldn't be found"), 'domain');

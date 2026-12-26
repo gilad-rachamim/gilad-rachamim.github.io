@@ -1787,9 +1787,9 @@ function parashaShare_() {
   return 'אהבתם? העבירו את הערכה לחבר: <a href="' + CFG.SITE + '/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha">לדף הערכה</a>';
 }
 // ask: קופסת "ענו עם השם" (7.12.2026) והתשובה חוזרת ל-gilad@hakelim.com
-function parashaSend_(email, subject, inner, unsub, ask) {
+function parashaSend_(email, subject, inner, unsub, ask, ses) {
   var html = wrapGift(inner + (ask ? REPLY_ASK : ''), unsub, PARASHA_SLUG);
-  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM });
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM, ses: ses });
 }
 // סיפור פרשה בהמשכים לילדים (14.12.2026): רק בערכה של שבת 19.12 (ויגש) – הסיפור על פרשת ויחי נפתח במוצ"ש שאחריה
 function sipurShavua_(kit) {
@@ -1811,7 +1811,7 @@ function sendParashaGift_(name, email, token, consent, asked) {
     parashaWa_(kit) +
     'מכירים משפחה שתשמח? ' + parashaShare_() + BR +
     'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד רחמים';
-  parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '', bridgeOn_());
+  parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '', bridgeOn_(), true);
   if (!kit) parashaAlert_(parashaWeek_(new Date()));
 }
 function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '.' + Number(p[1]); }
@@ -2504,6 +2504,14 @@ function deliver_(m) {
 }
 function sendOut_(m) {
   m.to = noHidden_(m.to).trim();                           // גם לשורות ישנות בגיליון
+  // 26.12.2026: מייל הפרשה המיידי יוצא מאותו שולח כמו השבועי (SES), כדי שהמסירות תהיה אחידה. נפילה ל-Gmail רק כשבוודאות לא יצא
+  if (m.ses && sesOn_()) {
+    try { sesSend_(m); sesCount_(); return; }
+    catch (eN) {
+      if (!eN.sesCode || eN.sesCode === 400) throw eN;
+      log('SES נכשל במייל מיידי, ממשיכים דרך Gmail: ' + eN);
+    }
+  }
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useSes_() && !m.threadId) {                          // תשובה בתוך שרשור נשארת ב-Gmail
     try { sesSend_(m); SES_LEFT--; sesCount_(); return; }
@@ -2867,7 +2875,7 @@ function catchUp_() {
 // טעות דומיין ברורה -> תיקון בגיליון ושליחה מחדש · כתובת לא קיימת (או מתוקנת שחזרה שוב) -> 'חסומים' והוסר
 // תיבה מלאה / סירוב אחר -> לא חוסמים, רק מדווחים. בשבת ובחג לא רץ (החיפוש מכסה 4 ימים אחורה). כיבוי: BOUNCE_ON = 0
 var TYPO_DOMAINS = {};
-'ail.com gmial.com gmal.com gmai.com gamil.com gmaill.com gnail.com gmail.co gmail.con gmail.cm gmail.om gmail.comm gmail.co.il'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'gmail.com'; });
+'ail.com gmial.com gmal.com gmai.com gamil.com gmaill.com gnail.com gimal.com jmail.com gmail.co gmail.con gmail.cm gmail.om gmail.comm gmail.co.il'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'gmail.com'; });
 'walla.vo.il walla.co.ill walla.co.li walla.cil walla.col wala.co.il walla.co.i'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'walla.co.il'; });
 TYPO_DOMAINS['walla.con'] = 'walla.com';
 function typoFix_(email) { var p = String(email).split('@'); return p.length === 2 && TYPO_DOMAINS.hasOwnProperty(p[1]) ? p[0] + '@' + TYPO_DOMAINS[p[1]] : ''; }
