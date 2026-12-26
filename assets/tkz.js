@@ -71,7 +71,8 @@
     if (!o) return null;
     var filled = function (l) { return (l || []).filter(function (r) { return num(r.a); }); };
     var inc = filled(o.in), fix = filled(o.fix);
-    if (!inc.length && !fix.length && !num(o.spent) && !num(o.save)) return null;
+    var planned = Object.keys(o.plan || {}).some(function (n) { return num(o.plan[n]); });
+    if (!inc.length && !fix.length && !num(o.spent) && !num(o.save) && !planned) return null;
     var s = empty();
     s.inc = inc.map(function (r) { return { id: uid(), n: r.n || 'הכנסה', a: String(r.a) }; });
     s.fix = fix.map(function (r) { return { id: uid(), n: r.n || 'הוצאה קבועה', a: String(r.a) }; });
@@ -682,7 +683,7 @@
     data.forEach(function (r) {
       r = r || [];
       var cells = Array.prototype.map.call(r, function (c) { return String(c == null ? '' : c).replace(/\s+/g, ' ').trim(); });
-      var find = function (re) { for (var i = 0; i < cells.length; i++) if (re.test(cells[i])) return i; return -1; };
+      var find = function (re) { for (var i = 0; i < cells.length; i++) if (re.test(cells[i].replace(/₪/g, '').trim())) return i; return -1; };
       if (cells.indexOf('תקציב חודשי') > -1) { h = null; return; } // חלק התקציב בייצוא של הכלי: אלה לא הוצאות
       var first = function (l) { for (var j = 0; j < l.length; j++) { var k = find(l[j]); if (k > -1) return k; } return -1; };
       var name = first([/בית.?ה?עסק|שם ה?עסק/, /^ה?פעולה$|^תיא?ו?ר|^תאור|^סוג ה?תנועה/, /^פרטים|^פירוט$|^שם$|^הערה$|description|merchant/i]);
@@ -960,11 +961,20 @@
     var cm = location.search.match(/[?&]add=([\w-]+)/); if (cm && dlg.open) $$('input[name=c]', dlg).forEach(function (r) { r.checked = r.value === cm[1]; });
     offline();
   }
-  // הדף והקבצים שלו נשמרים כבר בביקור הראשון (ה-service worker של האתר עוד לא שולט בטעינה הראשונה)
+  // בלי אינטרנט: ה-service worker של /kesef/ (נרשם כאן), ועותק של הדף והקבצים כבר בביקור הראשון.
+  // הדף מתרענן בכל ביקור, וקבצים ישנים נמחקים, כדי שקוד ישן לא ירוץ על נתונים חדשים.
   function offline() {
-    if (!window.caches || !window.isSecureContext) return;
-    var urls = [location.pathname].concat(Array.prototype.map.call(document.querySelectorAll('script[src^="/assets/"],link[rel=stylesheet][href^="/assets/"]'), function (e) { return e.getAttribute('src') || e.getAttribute('href'); }));
-    caches.open('tkz-offline').then(function (c) { urls.forEach(function (u) { c.match(u).then(function (hit) { if (!hit) c.add(u).catch(function () {}); }); }); }).catch(function () {});
+    if (!window.isSecureContext) return;
+    if (navigator.serviceWorker) navigator.serviceWorker.register('/kesef/sw.js', { scope: '/kesef/' }).catch(function () {});
+    if (!window.caches) return;
+    var urls = Array.prototype.map.call(document.querySelectorAll('script[src^="/assets/"],link[rel=stylesheet][href^="/assets/"]'), function (e) { return e.getAttribute('src') || e.getAttribute('href'); });
+    var page = location.pathname;
+    caches.open('tkz-offline').then(function (c) {
+      return Promise.all(urls.map(function (u) { return c.match(u).then(function (hit) { return hit || c.add(u); }); }))
+        .then(function () { return c.add(page); })
+        .then(function () { return c.keys(); })
+        .then(function (keys) { keys.forEach(function (k) { var u = new URL(k.url); if (u.pathname !== page && urls.indexOf(u.pathname + u.search) < 0 && u.pathname.indexOf('/assets/') === 0) c.delete(k); }); });
+    }).catch(function () {});
   }
   window.TKZ = {
     H: H, on: on, sec: sec, field: field, bar: bar, ils: ils, ilsT: ilsT, esc: esc, num: num, r2: r2, uid: uid, pad: pad, iso: iso, sum: sum, nameKey: nameKey, store: store, used: used,
