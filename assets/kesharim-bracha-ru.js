@@ -21,7 +21,7 @@
   var seq = Date.now();
   function mk(p) {
     return { id: 'b' + (seq++).toString(36) + Math.random().toString(36).slice(2, 5), name: String(p.name || '').trim().slice(0, 60), call: String(p.call || '').trim().slice(0, 40),
-      phone: normPhone(p.phone), email: String(p.email || '').trim().toLowerCase().slice(0, 90), grp: GRP[p.grp] ? p.grp : 'mishpacha', pl: !!p.pl || /^משפחת\s/.test(String(p.name || '').trim()), sent: {} };
+      phone: normPhone(p.phone), email: String(p.email || '').trim().toLowerCase().slice(0, 90), grp: GRP[p.grp] ? p.grp : 'mishpacha', pl: !!p.pl || /^семья\s/i.test(String(p.name || '').trim()), sent: {} };
   }
   var EXAMPLE = [
     { name: 'Рахель Коэн', call: 'мама', phone: '0500000001', grp: 'mishpacha' },
@@ -109,21 +109,21 @@
   var editStyle = 'cham';
 
   // ---------- הברכה ----------
-  var PL = { 'לך': 'вам', 'אותך': 'вас', 'שלך': 'ваш', 'איתך': 'с вами' };
+  var PL = { 'тебе': 'вам', 'тебя': 'вас', 'твой': 'ваш', 'с тобой': 'с вами' };
   function tplKey(style) { return cur + '_' + style; }
   function baseTpl(style) { var L = OCC[cur].t[style]; return L[(st.vr[tplKey(style)] || 0) % L.length]; }
   function tplOf(style) { var c = st.custom[tplKey(style)]; return c != null ? c : baseTpl(style); }
   function shabbatOn() { var o = OCC[cur]; return cur in st.sh ? !!st.sh[cur] : nearShabbat(o); }
   function fill(tpl, p) {
-    var t = String(tpl).replace(/\{שם מלא\}/g, p.name || callName(p)).replace(/\{שם\}/g, callName(p));
-    t = t.replace(/\{(לך|אותך|שלך|איתך)\}/g, function (m, w) { return p.pl ? PL[w] : w; });
-    var sign = String(st.sign || '').trim(), hasSign = /\{חתימה\}/.test(t);
-    t = t.replace(/\{חתימה\}/g, sign);
+    var t = String(tpl).replace(/\{полное имя\}/g, p.name || callName(p)).replace(/\{имя\}/g, callName(p));
+    t = t.replace(/\{(тебе|тебя|твой|с тобой)\}/g, function (m, w) { return p.pl ? PL[w] : w; });
+    var sign = String(st.sign || '').trim(), hasSign = /\{подпись\}/.test(t);
+    t = t.replace(/\{подпись\}/g, sign);
     var lines = t.split('\n');
     if (shabbatOn() && OCC[cur].len) {
       var last = lines[lines.length - 1];
-      if (/,\s*$/.test(last)) lines[lines.length - 1] = last.replace(/,\s*$/, ' и шабат шалом,');
-      else lines.push('Шабат шалом 🕯️');
+      if (/,\s*$/.test(last)) lines[lines.length - 1] = last.replace(/,\s*$/, ' и шаббат шалом,');
+      else lines.push('Шаббат шалом 🕯️');
     }
     if (!hasSign) {
       if (sign) lines.push(sign);
@@ -301,7 +301,7 @@
   }
   $('bl-one-open').addEventListener('click', function () { if ($('bl-one').hidden) openOne(null); else { $('bl-one').hidden = true; this.setAttribute('aria-expanded', 'false'); } });
   $('bl-o-cancel').addEventListener('click', function () { $('bl-one').hidden = true; editing = null; $('bl-one-open').setAttribute('aria-expanded', 'false'); });
-  $('bl-o-name').addEventListener('input', function () { if (/^משפחת\s/.test(this.value)) $('bl-o-pl').checked = true; });
+  $('bl-o-name').addEventListener('input', function () { if (/^семья\s/i.test(this.value)) $('bl-o-pl').checked = true; });
   $('bl-one').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = { name: $('bl-o-name').value, call: $('bl-o-call').value, phone: $('bl-o-phone').value, email: $('bl-o-email').value, grp: $('bl-o-grp').value, pl: $('bl-o-pl').checked };

@@ -17,12 +17,11 @@
     return s;
   }
   function hebDate(d) {
+    var HM = { Tishri: 'тишрея', Heshvan: 'хешвана', Kislev: 'кислева', Tevet: 'тевета', Shevat: 'швата', Adar: 'адара', 'Adar I': 'адара I', 'Adar II': 'адара II', Nisan: 'нисана', Iyar: 'ияра', Sivan: 'сивана', Tamuz: 'тамуза', Av: 'ава', Elul: 'элула' };
     try {
-      var parts = new Intl.DateTimeFormat('ru-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d), o = {};
+      var parts = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d), o = {};
       parts.forEach(function (p) { o[p.type] = p.value; });
-      var day = /^\d+$/.test(o.day) ? gem(+o.day) : o.day;
-      var yr = o.year; if (/^\d+$/.test(yr)) yr = gem(+yr % 1000);
-      return day + ' ב' + String(o.month).replace(/^ב/, '') + ' ' + yr;
+      return o.day + ' ' + (HM[o.month] || o.month) + ' ' + o.year;
     } catch (e) { return ''; }
   }
   function weekday(d) { try { return new Intl.DateTimeFormat('ru-RU', { weekday: 'long' }).format(d); } catch (e) { return ''; } }

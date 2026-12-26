@@ -4,7 +4,7 @@
   var out = document.getElementById('hg-out'), LS = 'horut_gil_age', data = null, busy = null;
   var AGES = [].map.call(root.querySelectorAll('[data-a]'), function (b) { return b.textContent; });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function get() { if (data) return Promise.resolve(data); if (!busy) busy = fetch('/assets/horut-gil.json').then(function (r) { return r.json(); }).then(function (d) { data = d; return d; }); return busy; }
+  function get() { if (data) return Promise.resolve(data); if (!busy) busy = fetch('/assets/horut-gil-ru.json').then(function (r) { return r.json(); }).then(function (d) { data = d; return d; }); return busy; }
   function card(it, cur) {
     var h = '<article class="hg-card" id="ex-' + it.id + '"><h3>' + esc(it.h) + '</h3>' +
       '<p class="hg-b"><b>Что раздражает:</b> ' + esc(it.b) + '</p><p><b>Что естественно в этом возрасте:</b> ' + esc(it.n) + '</p>' +
