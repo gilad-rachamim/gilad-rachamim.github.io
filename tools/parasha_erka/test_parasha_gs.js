@@ -259,6 +259,17 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
 });
 
+test('מייל מיידי דרך SES כשהוא דולק; 500 נופל ל-Gmail, 400 ותקלת רשת לא', () => {
+  for (const [code, viaSes, viaMail] of [[0, 1, 0], [500, 0, 1], [400, 0, 0], [null, 0, 0]]) {
+    const t = load(); t.at('2026-12-07T12:00:00+02:00');
+    const ses = [];
+    t.ctx.sesOn_ = () => true;
+    t.ctx.sesSend_ = (m) => { if (code === 0) { ses.push(m); return; } const e = new Error('x'); if (code) e.sesCode = code; throw e; };
+    try { t.post('ses@x.test'); } catch (e) {}
+    eq(ses.length, viaSes); eq(t.sent().length, viaMail);
+  }
+});
+
 test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם שנייה', () => {
   const t = load(); t.at('2026-12-10T08:00:00+02:00'); t.post('thu@x.test');
   t.at(THU); t.ctx.dailyNurture(); t.at(THU16); t.ctx.dailyNurture();
