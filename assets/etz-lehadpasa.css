@@ -1,0 +1,37 @@
+.et-tool.tool{max-width:56rem}
+.et-main{display:flex;justify-content:center;margin:0 0 .8rem}
+#et-print{font-size:1.45rem;min-height:60px;padding:.7rem 3rem}
+.et-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin-bottom:.8rem}
+.et-tool label{display:flex;flex-direction:column;gap:.2rem;font-weight:600;color:#0f172a;text-align:start;min-width:0}
+.et-tool select,.et-tool input[type=text],#et-edit input{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:.4rem .6rem;font:inherit;border:1px solid #64748b;border-radius:8px;background:#fff;color:#0f172a}
+#et-sheet{background:#fff;margin:0 auto;box-shadow:0 8px 24px rgba(15,23,42,.14);border-radius:8px}
+#et-sheet svg{display:block;width:100%;height:auto;max-height:80vh}
+.et-box{cursor:pointer}
+.et-box:focus{outline:none}
+.et-box:focus-visible rect,.et-box:hover rect{stroke:#1d4ed8;stroke-width:1.4}
+.et-tool .tools{margin-top:.8rem}
+#et-names{margin-top:1rem;border:1px solid #cbd5e1;border-radius:14px;background:#fff;padding:.6rem .9rem}
+#et-names summary{cursor:pointer;font-weight:700;color:#0f172a;min-height:44px;display:flex;align-items:center}
+#et-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.6rem;margin-top:.6rem}
+#et-fields span{font-size:.92rem;font-weight:400}
+#et-edit{width:min(22rem,92vw);border:0;border-radius:16px;padding:1rem 1.2rem;background:#fff;color:#0f172a}
+#et-edit::backdrop{background:rgba(2,6,23,.6)}
+#et-edit .btn-line{color:#0f172a}
+#et-status{text-align:center}
+#et-root-row{margin-top:.6rem}
+@media screen and (max-width:600px){
+  body[data-tool="bait_etz_lehadpasa"] .k-hero>.hk-art,body[data-tool="bait_etz_lehadpasa"] .k-hero>.sub{display:none}
+}
+@media print{
+  html,html body,body[data-site]{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+  body>:not(main){display:none!important}
+  main>:not(.et-tool){display:none!important}
+  .et-tool>:not(#et-sheet){display:none!important}
+  main,.et-tool.tool{display:block!important;margin:0!important;padding:0!important;max-width:none!important;min-height:0!important;border:0!important}
+  body::before,body::after,main::before,main::after{display:none!important}
+  #et-sheet{box-shadow:none;border-radius:0;margin:0;overflow:hidden;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #et-sheet svg{max-height:none;margin:0 auto}
+  /* bait.css מסתיר הכול בהדפסה (body *), לכן מחזירים את העץ במפורש */
+  #et-sheet,#et-sheet *{visibility:visible!important}
+  .et-box:focus-visible rect,.et-box:hover rect{stroke-width:.55}
+}
