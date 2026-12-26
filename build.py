@@ -1323,7 +1323,7 @@ _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_
 
 
 # בספרדית הציווי מגיע עם כינוי ("súbala", "léalo"), לא רק הנוסחים שב-CTA_WORDS
-_HAS_CTA_ES = re.compile(r"(?i)\b(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
+_HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
 
 
 def _has_cta(meta, text):
