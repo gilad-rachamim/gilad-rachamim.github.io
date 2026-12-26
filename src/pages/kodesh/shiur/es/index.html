@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "shiur_es",
+ "title": "Crear flyer para su shiur: diséñelo aquí",
+ "description": "Crear flyer para un shiur o clase: escriba tema, expositor, lugar y hora y descargue imagen para grupos y hoja A5. Gratis y sin registro. Créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#si-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.si-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace un anuncio para un shiur de Torá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Complete el tema, quién lo da, cuándo y dónde, elija diseño y tamaño, y compártalo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en hoja A5, o guardarlo como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un anuncio para un estudio en memoria de un difunto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, es uno de los tipos de anuncio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, gratis y sin registro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/shiur-es.js\" defer></script>",
+ "og_title": "Crear flyer para su shiur: diséñelo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Volante para un shiur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Crear flyer para un shiur</h1>
+  <p class="sub">Para un shiur, un shiur fijo, una noche de estudio o una conferencia. Complete el tema, quién lo da, cuándo y dónde. Recibirá una imagen para el grupo y una hoja A5 para colgar en la sinagoga.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="si-form" novalidate>
+    <div class="si-row">
+      <div class="field"><label for="si-k">Tipo</label><select id="si-k" name="k"><option value="shiur">Shiur</option><option value="kavua">Shiur fijo</option><option value="erev">Noche de estudio</option><option value="harzaa">Conferencia</option><option value="siyum">Siyum y seudat mitsvá</option><option value="limud">Estudio en memoria de un difunto</option><option value="other">Otro</option></select></div>
+      <div class="field" id="si-kother-wrap" hidden><label for="si-kother">Qué dice arriba</label><input id="si-kother" name="kother" type="text" maxlength="30" placeholder="Kolel vespertino"></div>
+    </div>
+    <div class="field"><label for="si-topic">Tema</label><input id="si-topic" name="topic" type="text" maxlength="60" placeholder="Las leyes de Shabat en casa"></div>
+    <div class="field"><label for="si-sub">Línea explicativa <span class="opt">(opcional)</span></label><input id="si-sub" name="sub" type="text" maxlength="80" placeholder="Desde la Guemará hasta la halajá práctica, en lenguaje sencillo"></div>
+    <div class="field"><label for="si-by">Quién da el shiur</label><input id="si-by" name="by" type="text" maxlength="40" placeholder="Rabino Moshé Cohen"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-day">Cuándo</label><input id="si-day" name="day" type="text" maxlength="50" placeholder="Todos los martes"></div>
+      <div class="field"><label for="si-time">Hora</label><input id="si-time" name="time" type="text" maxlength="20" placeholder="20:30"></div>
+    </div>
+    <div class="field"><label for="si-place">Dónde</label><input id="si-place" name="place" type="text" maxlength="70" placeholder="Sinagoga Ohel Itzjak, calle Herzl 10"></div>
+    <div class="field"><label for="si-note">Línea adicional <span class="opt">(opcional)</span></label><input id="si-note" name="note" type="text" maxlength="70" placeholder="Refrigerio · para hombres y mujeres"></div>
+    <div class="field"><label for="si-contact">Para más información <span class="opt">(opcional)</span></label><input id="si-contact" name="contact" type="text" maxlength="50" placeholder="Informes: 050-0000000"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-theme">Diseño</label><select id="si-theme" name="theme"><option value="night">Azul y oro</option><option value="parch">Pergamino</option><option value="black">Negro y oro</option><option value="white">Blanco limpio (ahorra tinta)</option><option value="sky">Celeste</option><option value="olive">Verde oliva</option></select></div>
+      <div class="field"><label for="si-size">Tamaño</label><select id="si-size" name="size"><option value="square">Cuadrado (grupo)</option><option value="story">Vertical (estado)</option><option value="a5">Hoja A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="si-canvas" width="1080" height="1080" role="img" aria-label="Vista previa del volante"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="si-share"><svg class="ic"><use href="#wa"/></svg> Compartir la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-print">Imprimir hoja A5</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="si-wa" target="_blank" rel="noopener">Enviar como texto por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="si-dl">Guardar la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-text">Copiar como texto</button>
+  </div>
+  <p class="ios-tip" id="si-tip" hidden>La imagen se guardó en el celular. Ahora abra WhatsApp y adjúntela desde la galería.</p>
+  <p class="disclaimer">Al imprimir puede elegir «Guardar como PDF» y enviar el archivo. El volante se crea en su celular y no se guarda con nosotros.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. ¿Graba el shiur? <a class="gold" href="/kelim/tamlul/shiur/">Transcripción de un shiur a texto</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Anuncio para un shiur y noche de estudio, en un minuto</h2>
+  <p>Para un shiur, un shiur fijo, una noche de estudio, una conferencia, un siyum con seudat mitsvá o un estudio en memoria de un difunto. Complete el tema, quién da el shiur, cuándo y dónde, y reciba un volante diseñado.</p>
+  <h3>Imagen y hoja para imprimir</h3>
+  <p>Cuadrado para el grupo, vertical para el estado, u hoja A5 para colgar en la sinagoga. Seis diseños. También puede enviarlo como texto por WhatsApp.</p>
+  <p>El volante se crea en el celular y no se guarda con nosotros. ¿Graba el shiur? <a class="gold" href="/kelim/tamlul/shiur/">Transcripción de un shiur a texto</a>. Y una hoja para los participantes: <a class="gold" href="/kodesh/mekorot/">hoja de fuentes</a>.</p>
+  <h2>Diseño de volantes: qué escribir</h2>
+  <p>Un volante para un shiur debe responder rápido las preguntas de quien lo ve: cuál es el tema, quién lo da, cuándo y dónde. El tema es lo principal, por eso aparece en grande. Debajo puede agregar una línea explicativa, por ejemplo «Leyes prácticas de Shabat». Después, el nombre de quien da el shiur, el día y la hora, el lugar y una línea adicional como «para hombres y mujeres» o «refrigerio». Al final, un teléfono para informes. Conviene pedir a alguien que lea el volante antes de enviarlo, para asegurarse de que el día y la hora sean correctos.</p>
+  <h3>Volante para un shiur fijo y para un evento único</h3>
+  <p>Para un shiur fijo, prepare un solo volante y úselo cada semana: envíelo al grupo el día del shiur y cuélguelo en la sinagoga. Para una noche de estudio, una conferencia, un siyum con seudat mitsvá o un estudio en memoria de un difunto, elija el tipo adecuado. Si cambia la hora, corrija una línea y vuelva a enviarlo.</p>
+  <h3>Seis diseños, tres tamaños</h3>
+  <p>Azul y oro, pergamino, negro y oro, blanco limpio que ahorra tinta, celeste y verde oliva. Cuadrado para el grupo de WhatsApp, vertical para el estado y hoja A5 para imprimir. También puede enviar los datos como texto a quien prefiera un mensaje común. Elija el diseño según el ambiente: festivo para un siyum masejet, sobrio para un estudio en memoria de un difunto.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Quien da un shiur u organiza una noche de estudio suele hacerlo como voluntario, y no tiene tiempo ni presupuesto para un diseñador. La herramienta es parte de las herramientas de Klei Kodesh: sin registro, sin anuncios, y el volante no se guarda con nosotros.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace un anuncio para un shiur de Torá?</summary><p>Complete el tema, quién lo da, cuándo y dónde, elija diseño y tamaño, y compártalo.</p></details>
+  <details><summary>¿Se puede imprimir?</summary><p>Sí, en hoja A5, o guardarlo como PDF.</p></details>
+  <details><summary>¿Hay un anuncio para un estudio en memoria de un difunto?</summary><p>Sí, es uno de los tipos de anuncio.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, gratis y sin registro.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "luach_es",
+ "title": "Calendario semanal para sinagoga: créelo aquí",
+ "description": "Calendario semanal para su sinagoga o unidad, con zmanim, parashá, Shabat y sus avisos, listo para colgar. Gratis y sin registro. Llénelo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/luach.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace una cartelera semanal para una sinagoga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Complete el lugar y los datos, elija las columnas, e imprima o envíe como imagen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los horarios se actualizan solos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, según la ubicación y la semana que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se determina el encendido de velas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según el lugar (Jerusalén 40, Haifa 30, otros 20) o según la cantidad de minutos que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿La cartelera se guarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en el celular, y la semana siguiente la estará esperando.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se pasa la cartelera a la semana siguiente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija \\\"A la semana siguiente\\\". Los horarios y la parashá se actualizan, y puede borrar el contenido semanal y conservar los horarios de rezo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/luach-es.js\" defer></script>",
+ "og_title": "Calendario semanal para sinagoga: créelo aquí",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "La cartelera semanal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>La cartelera semanal</h1>
+  <p class="sub">Una cartelera diseñada para colgar en la sinagoga de la unidad, que se renueva cada semana: horarios del día, parashá, Shabat y lo que usted quiera escribir a los soldados. Se completa una vez, y la semana siguiente solo se actualiza.</p>
+</header>
+<div class="tool lv-tool no-print">
+  <form class="k-form lead-form" id="lv-form" novalidate>
+    <details open><summary>Datos y semana</summary>
+      <div class="field"><label for="lv-title">Título</label><input id="lv-title" name="title" type="text" maxlength="40"></div>
+      <div class="field"><label for="lv-unit">La unidad o sinagoga</label><input id="lv-unit" name="unit" type="text" maxlength="60" placeholder="Sinagoga del batallón 51"></div>
+      <div class="field"><label for="lv-week">¿Qué semana?</label><input id="lv-week" name="week" type="date">
+        <div class="lv-row"><button class="btn btn-line btn-sm" type="button" id="lv-this">Esta semana</button><button class="btn btn-gold btn-sm" type="button" id="lv-next">A la semana siguiente <span lang="he" dir="rtl">→</span></button></div>
+        <label class="check"><input type="checkbox" id="lv-clear" checked> <span>Al pasar a la semana siguiente: borrar el dvar Torá, el mensaje de aliento, el musar, la Mishná y la halajá (los horarios de rezo y los avisos se conservan)</span></label></div>
+      <div class="field"><label for="lv-sig">Firma</label><input id="lv-sig" name="sig" type="text" maxlength="60" placeholder="Rabino de la unidad"></div>
+    </details>
+    <details open><summary>Lugar y horarios</summary>
+      <div class="field"><label for="lv-place">¿Dónde está la unidad?</label><select id="lv-place"></select></div>
+      <div class="field" id="lv-coords-row" hidden><label for="lv-coords">Coordenadas (latitud,longitud)</label><input id="lv-coords" type="text" dir="ltr" placeholder="31.5,34.6"></div>
+      <div class="field"><span class="label">¿Qué horarios van en la tabla?</span><div class="lv-checks" id="lv-zm"></div></div>
+      <div class="field"><label for="lv-candle">Encendido de velas</label><select id="lv-candle" name="candle"><option value="auto">Según el lugar (Jerusalén 40, Haifa 30, otros 20)</option><option value="20">20 minutos antes de la puesta del sol</option><option value="30">30 minutos</option><option value="40">40 minutos</option></select></div>
+    </details>
+    <details open><summary>Las columnas de la cartelera</summary>
+      <p class="note">Marque lo que va a aparecer y escríbalo. Puede cambiar el título de cada columna.</p>
+      <div id="lv-cols"></div>
+      <div class="field"><label for="lv-pasuk">Versículo de aliento al pie <span class="opt">(vacío = un versículo distinto cada semana, de entre 12)</span></label><input id="lv-pasuk" name="pasuk" type="text" maxlength="140"></div>
+    </details>
+    <details open><summary>Diseño</summary>
+      <div class="field"><div class="radios lv-themes">
+        <label><input type="radio" name="theme" value="zayit"> Verde oliva</label>
+        <label><input type="radio" name="theme" value="kachol"> Azul y dorado</label>
+        <label><input type="radio" name="theme" value="klaf"> Pergamino</label>
+        <label><input type="radio" name="theme" value="lavan"> Blanco (ahorra tinta)</label>
+        <label><input type="radio" name="theme" value="layla"> Noche (para imagen)</label>
+      </div></div>
+    </details>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="lv-print">Imprimir / guardar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="lv-img"><svg class="ic"><use href="#wa"/></svg> Enviar como imagen</button>
+  </div>
+  <h2 class="lv-h">Así se verá la cartelera</h2>
+</div>
+<div id="lv-wrap"><div id="lv-board" class="lv-board"></div></div>
+<div class="tool no-print">
+  <p class="disclaimer">Los horarios se calculan según la ubicación (puesta del sol al nivel del mar, salida de las estrellas a 8.5°). Para horarios exactos según la halajá en un lugar determinado, consulte un calendario local. El contenido halájico de la cartelera es responsabilidad del rabino que la firma.</p>
+  <p class="disclaimer">Todo se guarda en su celular, y la semana siguiente la cartelera lo estará esperando. ¿Quiere otra columna u otro estilo? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cartelera semanal para la sinagoga de la unidad</h2>
+  <p>Una cartelera diseñada para colgar, que se renueva cada semana: horarios del día según la ubicación, la parashá, el encendido de velas y la salida de Shabat. Se agregan columnas a elegir: dvar Torá, mensaje de aliento, musar, Mishná, halajá, horarios de rezo y avisos.</p>
+  <h3>Una vez, y luego cada semana</h3>
+  <p>Se completa una sola vez. Al pasar a la semana siguiente se puede borrar el contenido semanal y conservar los horarios de rezo y los avisos. Cinco diseños, para imprimir o como imagen.</p>
+  <p>Los horarios se calculan según la ubicación. Para horarios exactos según la halajá en un lugar determinado, consulte un calendario local, y ante cualquier pregunta consulte al rabino. Más: <a class="gold" href="/kodesh/zmanim/">Horarios del día por ciudad o según su ubicación</a>.</p>
+  <p><p>Para el calendario de un año entero, con parashiot, fiestas y horarios de Shabat por ciudad: <a class="gold" href="/kodesh/luach-shana/">Calendario hebreo para imprimir</a>.</p></p>
+  <h3>De nuevo cada semana</h3>
+  <p>La primera vez se completan el título, el nombre de la unidad o sinagoga, la ubicación y la firma. Cada semana siguiente se elige "A la semana siguiente", y los horarios y la parashá se actualizan solos. Se puede borrar el dvar Torá, el mensaje de aliento, el musar, la Mishná y la halajá, y conservar los horarios de rezo y los avisos.</p>
+  <h3>Horarios según la ubicación</h3>
+  <p>Los horarios del día, el encendido de velas y la salida de Shabat se calculan según el lugar donde está la unidad. En una base sin nombre de localidad se escriben las coordenadas. El encendido es según la costumbre del lugar, o según lo que se elija: 20, 30 o 40 minutos.</p>
+  <h3>Diseño e impresión</h3>
+  <p>Se eligen las columnas que aparecerán y uno de cinco diseños. Se imprime para colgar en la sinagoga o en el comedor, o se guarda como imagen para el grupo.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta se hizo como jésed, sin anuncios y sin recopilar datos. Puede usarla todo lo que quiera y enviarla al gabai, al rabino o a los amigos.</p>
+  <h3>Para colgar y enviar</h3>
+  <p>La misma cartelera en PDF para la pared y como imagen para el grupo.</p>
+  <h3>Según su ciudad</h3>
+  <p>Los horarios se calculan según la ubicación de la sinagoga.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace una cartelera semanal para una sinagoga?</summary><p>Complete el lugar y los datos, elija las columnas, e imprima o envíe como imagen.</p></details>
+  <details><summary>¿Los horarios se actualizan solos?</summary><p>Sí, según la ubicación y la semana que elija.</p></details>
+  <details><summary>¿Cómo se determina el encendido de velas?</summary><p>Según el lugar (Jerusalén 40, Haifa 30, otros 20) o según la cantidad de minutos que elija.</p></details>
+  <details><summary>¿La cartelera se guarda?</summary><p>Sí, en el celular, y la semana siguiente la estará esperando.</p></details>
+  <details><summary>¿Cómo se pasa la cartelera a la semana siguiente?</summary><p>Elija "A la semana siguiente". Los horarios y la parashá se actualizan, y puede borrar el contenido semanal y conservar los horarios de rezo.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "rav_atar_es",
+ "title": "Página web para sinagoga o rabino: créela aquí",
+ "description": "Página web para sinagoga, rabino o yeshivá, con enlace propio, clases de YouTube y preguntas por WhatsApp. Gratis y sin registro. Créela.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/rav.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se crea gratis una página web para un rabino?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Llene el formulario de la página y presione \\\"Crear el enlace de la página\\\". La página queda lista de inmediato.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las clases de YouTube se actualizan solas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Pegue el enlace del canal y las últimas clases entran solas en la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se cambian los datos después?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Guarde el enlace de edición. Abre el formulario con todos los datos, y un cambio crea un enlace nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hace falta registro o contraseña?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. No hay registro ni contraseña. Para actualizar, guarde el enlace de edición.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que saber programar sitios web?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Llene un solo formulario y reciba el enlace a su sitio. Las clases de YouTube entran solas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/rav-es.js\" defer></script>",
+ "og_title": "Página web para sinagoga o rabino: créela aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "El sitio del rabino",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Página web para sinagoga y rabino</h1>
+  <p class="sub">Una página personal y digna con su propio enlace. Las clases de YouTube entran solas, el horario semanal muestra la "próxima clase" y las preguntas llegan directo por WhatsApp. Para rabino, rabanit, sinagoga, yeshivá u organización.</p>
+  <div class="actions"><a class="btn btn-line btn-sm" href="/kodesh/r/#k=voM7HG" target="_blank" rel="noopener">Ver una página de ejemplo <span lang="he" dir="rtl">→</span></a></div>
+</header>
+<div class="tool">
+  <form class="k-form" id="ra-form" novalidate>
+    <div class="field"><span class="label">La página es de</span>
+      <div class="ra-kinds" role="radiogroup" aria-label="La página es de">
+        <label><input type="radio" name="k" value="rav" checked><span>Rabino</span></label>
+        <label><input type="radio" name="k" value="rabanit"><span>Rabanit</span></label>
+        <label><input type="radio" name="k" value="bk"><span>Sinagoga</span></label>
+        <label><input type="radio" name="k" value="yeshiva"><span>Yeshivá</span></label>
+        <label><input type="radio" name="k" value="org"><span>Organización</span></label>
+      </div>
+    </div>
+    <div class="field"><label for="ra-name">Nombre</label><input id="ra-name" name="name" type="text" required maxlength="60" placeholder="Rabino Moshé Cohen · Sinagoga Ohel Itzjak"></div>
+    <div class="field"><label for="ra-sub">Línea debajo del nombre <span class="opt">(opcional)</span></label><input id="ra-sub" name="sub" type="text" maxlength="80" placeholder="Rabino de la comunidad, Ramot · Director de la yeshivá"></div>
+    <div class="field"><label for="ra-intro">Frase de bienvenida <span class="opt">(opcional)</span></label><textarea id="ra-intro" name="intro" maxlength="300" placeholder="Bienvenidos. Aquí encontrarán las clases y una forma sencilla de hacer cualquier pregunta."></textarea></div>
+    <div class="field"><span class="label">Foto <span class="opt">(opcional)</span></span>
+      <div class="ra-pic"><img id="ra-picprev" alt="" hidden><label class="btn btn-line btn-sm" for="ra-pic" style="cursor:pointer">📷 Foto desde el celular</label><input id="ra-pic" type="file" accept="image/*" hidden><button class="btn btn-line btn-sm" type="button" id="ra-picdel" hidden>Quitar</button></div>
+      <input name="imgurl" type="url" maxlength="300" dir="ltr" style="text-align:right" placeholder="o el enlace a una foto: https://" aria-label="Enlace a la foto">
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-yi" checked> ¿No tiene foto? Use la foto del canal de YouTube</label>
+    </div>
+    <div class="field"><span class="label">Colores</span><div class="ra-ths" id="ra-ths" role="radiogroup" aria-label="Colores"></div></div>
+
+    <div class="field"><label for="ra-yt">Canal de YouTube <span class="opt">(opcional)</span></label><input id="ra-yt" name="yt" type="text" maxlength="200" dir="ltr" style="text-align:right" placeholder="https://www.youtube.com/@..."><span class="opt" style="font-size:.9rem">Pegue el enlace del canal. Las últimas clases entran solas en la página y, cuando hay una transmisión en vivo, aparece arriba.</span>
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-shorts" checked> Mostrar también videos cortos (Shorts)</label></div>
+
+    <div class="field"><span class="label">Horario semanal <span class="opt">(clases fijas, opcional)</span></span>
+      <div class="ra-rows" id="ra-rows"></div>
+      <button class="btn btn-line btn-sm" type="button" id="ra-add" style="justify-self:start">+ Otra clase</button>
+    </div>
+
+    <div class="field"><label for="ra-ph">WhatsApp para preguntas <span class="opt">(opcional)</span></label><input id="ra-ph" name="ph" type="tel" inputmode="tel" maxlength="20" dir="ltr" style="text-align:right" placeholder="050-0000000">
+      <label style="font-weight:400;color:var(--body)"><input type="checkbox" id="ra-call"> Mostrar también un botón de "Llamar"</label></div>
+    <div class="field"><label for="ra-city">Parashá de la semana y horarios de Shabat según</label><select id="ra-city" name="city"></select></div>
+    <div class="field"><label for="ra-addr">Dirección para llegar <span class="opt">(opcional)</span></label><input id="ra-addr" name="addr" type="text" maxlength="90" placeholder="Calle Harav Kook 5, Jerusalén"></div>
+    <div class="field"><label for="ra-site">Otro sitio web <span class="opt">(opcional)</span></label><input id="ra-site" name="site" type="url" maxlength="150" dir="ltr" style="text-align:right" placeholder="https://"></div>
+    <div class="field"><label for="ra-mail">Correo electrónico <span class="opt">(opcional)</span></label><input id="ra-mail" name="mail" type="email" maxlength="80" dir="ltr" style="text-align:right"></div>
+    <button class="btn btn-gold btn-block" type="submit">Crear el enlace de la página</button>
+    <p class="privacy">No hay registro ni contraseña. Todos los datos van dentro del propio enlace (en el enlace corto los guardamos solo para que el enlace abra la página). Lo que usted escribe también se guarda en este celular, para que sea fácil actualizarlo. <button type="button" id="ra-demo" style="background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit">Llenar con un ejemplo</button></p>
+  </form>
+
+  <div class="res" id="ra-ready" hidden>
+    <h3>¡La página está lista!</h3>
+    <div class="field"><input id="ra-link" type="text" readonly aria-label="Enlace de la página"></div>
+    <p class="ra-ok" id="ra-ok"></p>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="ra-copy">Copiar el enlace</button><a class="btn btn-line btn-sm" id="ra-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a><a class="btn btn-line btn-sm" id="ra-open" href="#" target="_blank" rel="noopener">Abrir la página</a></div>
+    <div class="ra-qrbox" id="ra-qrwrap" hidden><div class="rv-qr" id="ra-qr"></div><div class="share-row"><button class="btn btn-line btn-sm" type="button" id="ra-qrdl">Descargar el QR como imagen</button><a class="btn btn-line btn-sm" href="/kodesh/qr/">Cartel con QR para imprimir</a></div></div>
+    <p class="note">Para actualizar más adelante: guarde el enlace de edición. Abre el formulario con todos los datos. Un cambio = un enlace nuevo, y el anterior sigue funcionando con los datos anteriores. Las clases de YouTube, la próxima clase y los horarios de Shabat se actualizan solos, también en el enlace anterior.</p>
+    <div class="field"><label for="ra-edit">Enlace de edición (solo para usted)</label><input id="ra-edit" type="text" readonly dir="ltr" style="font-size:.8rem"></div>
+  </div>
+
+  <section class="ra-prev" aria-label="Vista previa"><h2>Así se verá</h2><div id="ra-prev"></div></section>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. ¿Solo quiere una pequeña tarjeta de presentación? <a class="gold" href="/kodesh/kartis/">Tarjeta de presentación para rabino</a> · Página de sinagoga con cartel: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Página para rabino o sinagoga, sin programar un sitio web</h2>
+  <p>Llene un solo formulario y reciba una página personal y digna con su propio enlace. Para rabino, rabanit, sinagoga, yeshivá u organización. Agregue nombre, foto, frase de bienvenida y colores.</p>
+  <h3>Las clases entran solas</h3>
+  <p>Pegue el enlace del canal de YouTube y las últimas clases aparecen solas en la página. Cuando hay una transmisión en vivo, aparece arriba. Agregue un horario semanal con la "próxima clase", un botón para preguntas por WhatsApp, la parashá de la semana y los horarios de Shabat, cómo llegar y correo electrónico.</p>
+  <p>No hay registro ni contraseña. También recibe un QR para descargar, un cartel para imprimir y un enlace de edición para cambios futuros. ¿Quiere algo más pequeño? <a class="gold" href="/kodesh/kartis/">Tarjeta de presentación para rabino</a>, o <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga</a> con cartel.</p>
+  <h3>Qué incluye el sitio</h3>
+  <p>Nombre, foto y frase de bienvenida; las últimas clases del canal de YouTube, y también Shorts si lo desea; un botón para preguntas por WhatsApp y un botón para llamar; la parashá de la semana y los horarios de Shabat según la ciudad; cómo llegar a la dirección, otro sitio web y correo electrónico. El campo que no se llena simplemente no aparece.</p>
+  <h3>Véalo antes</h3>
+  <p>"Ver una página de ejemplo" muestra cómo se ve el sitio, incluso antes de llenar el formulario. Puede elegir rabino, rabanit, sinagoga, yeshivá u organización, y los textos de la página se adaptan.</p>
+  <h3>Gratis y con su propio enlace</h3>
+  <p>El sitio recibe un enlace fijo que puede poner en el estado, en la firma y en el boletín. Las clases nuevas de YouTube entran solas, así que no hace falta actualizar el sitio cada semana. También sirve para una sinagoga que quiere una página con horarios de rezos y clases, y para una organización que quiere una sola dirección con todos los datos.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta se hizo como obra de jésed, sin anuncios y sin recopilar datos. Puede usarla todo lo que quiera y enviarla al gabai, al rabino o a sus amigos.</p>
+  <h3>Una dirección fácil de recordar</h3>
+  <p>Un enlace corto para enviar en los grupos y poner en la tarjeta de presentación.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se crea gratis una página web para un rabino?</summary><p>Llene el formulario de la página y presione "Crear el enlace de la página". La página queda lista de inmediato.</p></details>
+  <details><summary>¿Las clases de YouTube se actualizan solas?</summary><p>Sí. Pegue el enlace del canal y las últimas clases entran solas en la página.</p></details>
+  <details><summary>¿Cómo se cambian los datos después?</summary><p>Guarde el enlace de edición. Abre el formulario con todos los datos, y un cambio crea un enlace nuevo.</p></details>
+  <details><summary>¿Hace falta registro o contraseña?</summary><p>No. No hay registro ni contraseña. Para actualizar, guarde el enlace de edición.</p></details>
+  <details><summary>¿Hay que saber programar sitios web?</summary><p>No. Llene un solo formulario y reciba el enlace a su sitio. Las clases de YouTube entran solas.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

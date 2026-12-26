@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "chag_basis_es",
+ "title": "Hoja informativa para la fiesta en la base: hágala",
+ "description": "Hoja informativa para la fiesta en la base: escriba rezos, comidas y actividades y reciba un cartel y texto de grupo. Gratis y sin registro. Hágala.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se prepara una hoja de la fiesta para soldados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Llene el horario y lo que les espera, e imprímala o envíela al grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve para cualquier fiesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija la fiesta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hay un botón para enviar y para copiar como texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo enviar la hoja por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. \\\"Copiar como texto\\\" copia toda la información como texto ordenado, y también puede guardar un PDF y enviarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-es.js\" defer></script>",
+ "og_title": "Hoja informativa para la fiesta en la base: hágala",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hoja para la fiesta en la base",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Hoja informativa para la fiesta en la base</h1>
+  <p class="sub">Escriba los horarios de los rezos, las comidas y las actividades y reciba una hoja diseñada para colgar en la base, además de un texto listo para el grupo.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-chag-basis" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="cb-chag">La fiesta</label><input id="cb-chag" name="chag" data-out="chag" type="text" maxlength="30" list="cb-chagim" placeholder="Sucot"></div>
+      <div class="field"><label for="cb-unit">La unidad o la base</label><input id="cb-unit" name="unit" data-out="unit" type="text" maxlength="50" placeholder="Base Najshonim"></div>
+    </div>
+    <datalist id="cb-chagim"><option value="ראש השנה"><option value="יום כיפור"><option value="סוכות"><option value="שמחת תורה"><option value="חנוכה"><option value="פורים"><option value="פסח"><option value="שבועות"><option value="ט׳ באב"><option value="יום העצמאות"></datalist>
+    <div class="field"><label for="cb-place">¿Dónde? <span class="opt">(sinagoga, sucá, comedor)</span></label><input id="cb-place" name="place" data-out="place" type="text" maxlength="80" placeholder="La sinagoga de la base y la sucá junto al comedor"></div>
+    <div class="field"><label for="cb-times">El horario, una línea para cada cosa <span class="opt">(hora <span lang="he" dir="rtl">–</span> qué)</span></label><textarea id="cb-times" name="times" data-out="times" data-lines="times" rows="6" placeholder="17:15 – Encendido de velas
+17:30 – Minjá y Arvit en la sinagoga
+18:30 – Comida festiva en la sucá
+08:30 – Shajarit
+12:00 – Segunda comida
+18:20 – Arvit y Havdalá"></textarea></div>
+    <div class="field"><label for="cb-what">Lo que les espera <span class="opt">(opcional, una línea para cada cosa)</span></label><textarea id="cb-what" name="what" data-out="what" data-lines="list" rows="3" placeholder="Las cuatro especies: se puede decir la brajá con el rabino toda la mañana
+Clase corta y cantos después de la comida"></textarea></div>
+    <div class="field"><label for="cb-msg">Palabras del rabino <span class="opt">(opcional)</span></label><textarea id="cb-msg" name="msg" data-out="msg" rows="2" placeholder="Aunque estemos lejos de casa, aquí haremos una fiesta de verdad. «Y te alegrarás en tu fiesta»: todos están invitados."></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="cb-sig">Firma</label><input id="cb-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rabino de la base · Teléfono 050-0000000"></div>
+      <div class="field"><label for="cb-theme">Diseño</label><select id="cb-theme" name="theme"><option value="klaf">Pergamino y oro</option><option value="kachol">Azul</option><option value="zayit">Verde oliva</option><option value="lavan">Blanco (ahorra tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / guardar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS"D</span><p class="dp-kicker">¡Jag sameaj!</p><h2 data-in="chag"></h2><p class="dp-sub" data-in="unit"></p></div>
+  <div class="dp-sec" data-opt><h3>Dónde</h3><p data-in="place"></p></div>
+  <div class="dp-sec"><h3>Horario</h3><div data-in="times"></div></div>
+  <div class="dp-sec" data-opt><h3>Lo que les espera</h3><div data-in="what"></div></div>
+  <div class="dp-sec dp-box" data-opt><p data-in="msg"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">Lo que usted escribe se guarda en su celular, y en la próxima fiesta solo actualiza las horas. Horarios de encendido de velas según la ubicación: en <a class="gold" href="/kodesh/zmanim/">Horarios para la base</a>.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. ¿Quiere algo más en la hoja? <a class="gold" href="/kelim/bakasha/">Cuéntenmelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hoja informativa de la fiesta para la unidad, para colgar y para el grupo</h2>
+  <p>El rabino de la unidad anota la fiesta, el lugar y un horario de rezos, comidas y actividades, y agrega unas palabras. Recibe una hoja diseñada para colgar en la base y un texto listo para el grupo de WhatsApp.</p>
+  <h3>En la próxima fiesta solo actualice</h3>
+  <p>Lo que escribe se guarda en el celular, y en la próxima fiesta solo actualiza las horas. Cuatro diseños, para imprimir o en PDF.</p>
+  <p>Horarios de encendido de velas según la ubicación: <a class="gold" href="/kodesh/zmanim/">Horarios para la base</a>. Para el calendario semanal: <a class="gold" href="/kodesh/luach/">Calendario semanal</a>.</p>
+  <h3>Qué se escribe</h3>
+  <p>Elija la fiesta y escriba el nombre de la unidad, dónde se reza o se come, y un horario en líneas de "hora <span lang="he" dir="rtl">–</span> qué": rezos, comida, encendido de velas, actividad. Puede agregar lo que les espera a los soldados y unas palabras breves del rabino.</p>
+  <h3>Una hoja para el comedor y un texto para el grupo</h3>
+  <p>La hoja sale diseñada para imprimir y colgar en el comedor o en la sinagoga, o para guardar como PDF. "Copiar como texto" da una versión para el grupo de WhatsApp de la unidad. Cuatro diseños: pergamino y oro, azul, verde oliva y blanco, que ahorra tinta.</p>
+  <h3>Para la próxima fiesta</h3>
+  <p>Todo lo que escribió queda guardado en el celular. En la próxima fiesta elija la nueva y actualice solo las horas, sin volver a escribir todo.</p>
+  <h3>Para quién es</h3>
+  <p>Para rabinos militares, suboficiales de asuntos religiosos y comandantes, y también para coordinadores de mejinot y yeshivot que organizan una fiesta para un grupo fuera de casa.</p>
+  <h3>Ejemplo de horario</h3>
+  <p>En la víspera de la fiesta: 16:00 <span lang="he" dir="rtl">–</span> Encendido de velas, 16:15 <span lang="he" dir="rtl">–</span> Rezo de Arvit en la sinagoga, 17:00 <span lang="he" dir="rtl">–</span> Comida festiva en el comedor, 19:00 <span lang="he" dir="rtl">–</span> Charla con el rabino. Cada línea incluye la hora y lo que ocurre, y la hoja las ordena en una tabla clara.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Klei Kodesh se crean como obra de jésed, para rabinos, gabaim, sinagogas y toda la familia: sin pago, sin anuncios y sin registro. Quien quiera ayudar, envíe la página a quien pueda servirle.</p>
+  <h3>Envíela antes de la fiesta</h3>
+  <p>Es preferible dos días antes.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se prepara una hoja de la fiesta para soldados?</summary><p>Llene el horario y lo que les espera, e imprímala o envíela al grupo.</p></details>
+  <details><summary>¿Sirve para cualquier fiesta?</summary><p>Sí. Elija la fiesta.</p></details>
+  <details><summary>¿Se puede enviar por WhatsApp?</summary><p>Sí, hay un botón para enviar y para copiar como texto.</p></details>
+  <details><summary>¿Hay que registrarse?</summary><p>No. Es gratis.</p></details>
+  <details><summary>¿Puedo enviar la hoja por WhatsApp?</summary><p>Sí. "Copiar como texto" copia toda la información como texto ordenado, y también puede guardar un PDF y enviarlo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Cumpleaños y aniversarios de fallecimiento según la fecha hebrea: <a href="/kodesh/luach-ivri/">Calendario familiar para imprimir</a>.</p>

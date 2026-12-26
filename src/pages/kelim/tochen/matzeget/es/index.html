@@ -1,0 +1,171 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "matzeget_es",
+ "title": "Presentación para bar mitzvá y boda: créela aquí",
+ "description": "Presentación para bar mitzvá, boda o brit: suba fotos y obtenga un video con música y un álbum; las fotos no salen del celular. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/matzeget.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace un video de fotos con música?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba las fotos, elija el formato, el tiempo por foto y la música, y pulse \\\"Crear el video\\\". Guárdelo y envíelo por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas fotos se pueden incluir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 60 fotos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay música tranquila para una azkará?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija \\\"Tranquila y suave\\\", o sin música.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las fotos se suben a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se quedan en su navegador y se borran al cerrar la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se prepara un video para bar mitzvá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Reúna fotos desde el nacimiento hasta hoy, hasta 60, súbalas en orden y elija música alegre y un pie corto para cada foto. El video horizontal es el adecuado para la pantalla del evento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden imprimir las fotos como álbum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija A4 vertical o cuadrado de 21 por 21, de una a cuatro fotos por página, e imprima o guarde en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/sortablejs/Sortable-1.15.2.min.js\" defer></script><script src=\"/assets/matzeget-es.js\" defer></script>",
+ "og_title": "Presentación para bar mitzvá y boda: créela aquí",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Video y álbum para eventos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Presentación para bar mitzvá, boda y todo evento</h1>
+  <p class="sub">Boda, bar o bat mitzvá, brit milá, cumpleaños o azkará (conmemoración). Suba fotos desde el celular y reciba un video de presentación con música y un álbum diseñado para imprimir. Las fotos no salen de su celular.</p>
+</header>
+<div class="tool no-print" id="mz-tool">
+  <form class="k-form" id="mz-form" novalidate>
+    <div class="mz-row">
+      <div class="field"><label for="mz-ev">El evento</label><select id="mz-ev" name="ev">
+        <option value="chatuna">Boda</option>
+        <option value="bar">Bar mitzvá</option>
+        <option value="bat">Bat mitzvá</option>
+        <option value="brit">Brit milá</option>
+        <option value="huledet">Cumpleaños</option>
+        <option value="azkara">Azkará, en memoria de un ser querido</option>
+        <option value="other">Otro evento</option>
+      </select></div>
+      <div class="field" id="mz-gen-f" hidden><label for="mz-gen">En memoria de</label><select id="mz-gen" name="gen"><option value="m">un hombre</option><option value="f">una mujer</option></select></div>
+    </div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-names">Nombres</label><input id="mz-names" name="names" type="text" maxlength="50" placeholder="Noa e Itai"></div>
+      <div class="field"><label for="mz-date">Fecha <span class="opt">(opcional)</span></label><input id="mz-date" name="date" type="text" maxlength="50" placeholder="י״ח בכסלו תשפ״ז · 1.12.2026"></div>
+    </div>
+    <div class="field"><label for="mz-top">Línea arriba de los nombres</label><input id="mz-top" name="top" type="text" maxlength="40" data-auto="1"></div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-end">Frase de cierre</label><input id="mz-end" name="end" type="text" maxlength="90" data-auto="1"></div>
+      <div class="field"><label for="mz-endsub">Línea pequeña al final <span class="opt">(opcional)</span></label><input id="mz-endsub" name="endsub" type="text" maxlength="60" data-auto="1"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mz-bsd" checked> <span><span lang="he" dir="rtl">בס״ד</span> en la esquina</span></label>
+  </form>
+
+  <section class="mz-photos" aria-labelledby="mz-ph-h">
+    <h2 id="mz-ph-h">Las fotos</h2>
+    <div class="mz-add">
+      <label class="btn btn-gold" for="mz-files">+ Agregar fotos</label>
+      <input id="mz-files" type="file" accept="image/*" multiple hidden>
+      <button class="btn btn-line btn-sm" type="button" id="mz-demo">Probar con fotos de ejemplo</button>
+      <button class="btn btn-line btn-sm" type="button" id="mz-clear" hidden>Borrar todo</button>
+    </div>
+    <p class="mz-hint" id="mz-count">Hasta 60 fotos. Puede elegir varias a la vez desde la galería.</p>
+    <ol id="mz-list" class="mz-list" aria-label="Orden de las fotos"></ol>
+    <p class="mz-hint" id="mz-drag" hidden>Arrastre una foto para cambiar el orden (en el celular: mantenga presionado un momento y arrastre), o use las flechas. La primera foto es también la de portada. Puede escribir un pie corto debajo de cada foto.</p>
+  </section>
+
+  <div class="mz-tabs" role="tablist" aria-label="Qué preparar">
+    <button type="button" role="tab" id="tab-video" aria-controls="pane-video" aria-selected="true">🎬 Video de presentación</button>
+    <button type="button" role="tab" id="tab-album" aria-controls="pane-album" aria-selected="false">📖 Álbum para imprimir</button>
+  </div>
+
+  <section id="pane-video" role="tabpanel" aria-labelledby="tab-video">
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="mz-size">Formato</label><select id="mz-size" name="size"><option value="wide">Horizontal (pantalla en el evento, YouTube)</option><option value="story">Vertical (estado)</option><option value="square">Cuadrado (grupo)</option></select></div>
+        <div class="field"><label for="mz-pace">Tiempo por foto</label><select id="mz-pace" name="pace"><option value="4">4 segundos</option><option value="5.5" selected>5.5 segundos</option><option value="7">7 segundos, tranquilo</option><option value="3">3 segundos, rápido</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="mz-music">Música</label><select id="mz-music" name="music"><option value="auto">Según el evento</option><option value="joy">Alegre</option><option value="calm">Tranquila y suave</option><option value="none">Sin música</option></select></div>
+        <div class="field"><label for="mz-move">Movimiento</label><select id="mz-move" name="move"><option value="zoom">Zoom lento y transición suave</option><option value="still">Foto fija y transición suave</option></select></div>
+      </div>
+    </div>
+    <div id="mz-stage"><canvas id="mz-canvas" width="1280" height="720" role="img" aria-label="Vista previa del video"></canvas></div>
+    <p id="mz-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="mz-play"><span lang="he" dir="rtl">▶</span> Ver antes</button>
+      <button class="btn btn-gold btn-sm" type="button" id="mz-make">Crear el video</button>
+    </div>
+    <progress id="mz-prog" max="1" value="0" hidden></progress>
+    <div id="mz-result" hidden>
+      <video id="mz-video" controls playsinline></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="mz-share"><svg class="ic"><use href="#wa"/></svg> Compartir por WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="mz-dl">Guardar el video</button>
+      </div>
+      <p class="ios-tip" id="mz-tip" hidden>El video quedó guardado. Ahora abra WhatsApp y adjúntelo desde la galería o desde los archivos.</p>
+      <p class="disclaimer" id="mz-fmt"></p>
+    </div>
+    <p class="disclaimer">El video se crea en su celular o computadora en tiempo real, así que una presentación de dos minutos tarda dos minutos. Conviene quedarse en la página hasta el final, con la pantalla encendida.</p>
+  </section>
+
+  <section id="pane-album" role="tabpanel" aria-labelledby="tab-album" hidden>
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="al-size">Tamaño</label><select id="al-size" name="asize"><option value="a4">A4 vertical</option><option value="sq">Cuadrado 21×21</option></select></div>
+        <div class="field"><label for="al-per">Fotos por página</label><select id="al-per" name="per"><option value="auto">Variable (1 a 4)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="al-fit">Las fotos</label><select id="al-fit" name="fit"><option value="cover">Llenan el marco</option><option value="contain">Completas, sin recortar</option></select></div>
+        <div class="field"><label for="al-look">Fondo</label><select id="al-look" name="look"><option value="paper">Papel claro</option><option value="dark">Oscuro y elegante</option></select></div>
+      </div>
+    </div>
+    <p id="al-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="al-print">Imprimir o guardar PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="al-phone">Álbum para ver en el celular</button>
+    </div>
+    <p class="ios-tip" id="al-tip" hidden></p>
+    <p class="disclaimer">¿Quiere solo un álbum, con más estilos y una página de dedicatoria? También hay <a class="gold" href="/kodesh/album/">un álbum de fotos para imprimir</a>.</p>
+    <p class="disclaimer">En la ventana de impresión elija "Guardar como PDF" para obtener un archivo, o una impresora. Conviene marcar "Gráficos de fondo" y desactivar encabezados y pies de página. "Álbum para ver en el celular" es un solo archivo con todas las fotos, que se envía por WhatsApp o por correo y se abre en el navegador de cualquiera.</p>
+  </section>
+</div>
+
+<div id="al-book" class="al-book" aria-label="Vista del álbum"></div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Privacidad, y de dónde salen la música y las fotos de ejemplo</summary>
+    <p>Sus fotos se abren solo en su navegador. No se envían a ningún servidor ni se guardan con nosotros, y al cerrar la página se borran de ella. Solo los nombres y las frases se guardan en el celular, para que no tenga que escribirlos de nuevo.</p>
+    <p>La música se genera en el propio navegador: notas sencillas escritas para esta herramienta, sin grabaciones de nadie. Las fotos de ejemplo son paisajes de Wikimedia Commons con licencia CC0.</p>
+  </details>
+  <p class="disclaimer">Parte de <a class="gold" href="/kelim/tochen/">las herramientas para crear contenido</a>. También: <a class="gold" href="/kodesh/simcha/">invitación a una celebración</a> · <a class="gold" href="/kodesh/brachot/">felicitaciones para cada evento</a> · <a class="gold" href="/kelim/kesharim/ishurim/">confirmaciones de asistencia</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Presentación de fotos con música para eventos, gratis</h2>
+  <p>Para una boda, un bar o bat mitzvá, un brit, un cumpleaños o una azkará. Suba hasta 60 fotos desde el celular y reciba un video de presentación con zoom, transiciones suaves y música, y un álbum diseñado para imprimir.</p>
+  <h3>El video</h3>
+  <p>Horizontal para la pantalla del evento y para YouTube, vertical para el estado o cuadrado para un grupo. Elija cuánto tiempo dura cada foto, música alegre o tranquila y un pie corto debajo de cada foto. El video se crea en tiempo real, así que una presentación de dos minutos tarda dos minutos.</p>
+  <h3>El álbum</h3>
+  <p>A4 vertical o cuadrado de 21 por 21, de una a cuatro fotos por página, y fondo claro u oscuro. Imprima, guarde en PDF o envíe un álbum para ver en el celular.</p>
+  <h3>Las fotos se quedan con usted</h3>
+  <p>Las fotos no se envían a ningún servidor, y la música se genera en el navegador, sin grabaciones de nadie. ¿Quiere solo un álbum con una página de dedicatoria? <a class="gold" href="/kodesh/album/">un álbum de fotos para imprimir</a>.</p>
+  <h2>Video para bar mitzvá: cómo armarlo</h2>
+  <p>Elija fotos de cada año, desde el nacimiento hasta hoy, y ordénelas en el tiempo. La primera foto es también la de portada. Escriba el nombre del bar mitzvá y la fecha, una línea arriba del nombre y una frase de cierre. A cada foto se le puede agregar un pie corto, como "El primer día en el jardín". De 40 a 60 fotos, unos segundos cada una, dan un video de varios minutos, una duración agradable para ver en el evento. Lo mismo para bat mitzvá, boda y cumpleaños: elija el tipo de evento y la música se adapta sola.</p>
+  <h3>Video para boda, brit y azkará</h3>
+  <p>En una boda se acostumbra un video de dos partes: la infancia del novio, la infancia de la novia y, al final, las fotos que tienen juntos. Para un brit bastan unas pocas fotos del bebé y de la familia, y un video corto. En una azkará se elige música tranquila y suave, o ninguna música, y un pie sencillo: nombre, años y una frase que cuente quién fue la persona.</p>
+  <h3>Cómo elegir buenas fotos</h3>
+  <ul>
+    <li>Prefiera fotos nítidas y bien iluminadas. Diez buenas fotos valen más que veinte borrosas.</li>
+    <li>Variedad: fotos de una sola persona, de la familia, de amigos y de momentos divertidos.</li>
+    <li>No repita el mismo momento en cinco fotos parecidas. Elija la mejor de ellas.</li>
+    <li>Las fotos antiguas de un álbum, fotografíelas derechas y con luz de día, sin el reflejo de la lámpara.</li>
+  </ul>
+  <h3>Antes del evento</h3>
+  <p>Mire la presentación una vez de principio a fin. Guarde el video en el celular y averigüe de antemano en el salón cómo se conecta a la pantalla o al proyector, y si hay parlantes. Conviene llevar el archivo también en una memoria USB, por las dudas.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Un video para un evento familiar no tiene por qué costar dinero. Aquí usted lo prepara solo, sin registro y sin anuncios, y las fotos de la familia no se suben a ningún servidor.</p>
+  <p>¿Quiere que una foto se mueva? <a class="gold" href="/kelim/tochen/chaye/">Animar una foto</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace un video de fotos con música?</summary><p>Suba las fotos, elija el formato, el tiempo por foto y la música, y pulse "Crear el video". Guárdelo y envíelo por WhatsApp.</p></details>
+  <details><summary>¿Cuántas fotos se pueden incluir?</summary><p>Hasta 60 fotos.</p></details>
+  <details><summary>¿Hay música tranquila para una azkará?</summary><p>Sí. Elija "Tranquila y suave", o sin música.</p></details>
+  <details><summary>¿Las fotos se suben a internet?</summary><p>No. Se quedan en su navegador y se borran al cerrar la página.</p></details>
+  <details><summary>¿Cómo se prepara un video para bar mitzvá?</summary><p>Reúna fotos desde el nacimiento hasta hoy, hasta 60, súbalas en orden y elija música alegre y un pie corto para cada foto. El video horizontal es el adecuado para la pantalla del evento.</p></details>
+  <details><summary>¿Se pueden imprimir las fotos como álbum?</summary><p>Sí. Elija A4 vertical o cuadrado de 21 por 21, de una a cuatro fotos por página, e imprima o guarde en PDF.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
