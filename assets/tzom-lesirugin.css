@@ -1,0 +1,43 @@
+/* טיימר צום לסירוגין – כרטיס בהיר עם צבעים קבועים כדי לשמור על ניגודיות בכל ערכת נושא */
+#tz-app{box-sizing:border-box;max-width:40rem;margin:0 auto;padding:1rem;background:#fff;color:#14213d;border-radius:20px;overflow-wrap:anywhere}
+#tz-app *{box-sizing:border-box}
+#tz-app [hidden]{display:none!important}
+#tz-app h2{font-size:1.2rem;color:#14213d;margin:0 0 .5rem}
+#tz-app section,#tz-app fieldset{border:1px solid #cbd5e1;border-radius:14px;padding:.8rem;margin:.9rem 0;min-width:0}
+#tz-app legend{font-weight:800;padding:0 .3rem}
+#tz-app p{color:#14213d;margin:.4rem 0}
+#tz-app label{display:block;color:#14213d;font-weight:600;margin:.3rem 0}
+#tz-app .tz-check{display:flex;gap:.6rem;align-items:center;min-height:44px}
+#tz-app input[type=checkbox],#tz-app input[type=radio]{width:1.35rem;height:1.35rem;min-height:0;flex:none;margin:0;accent-color:#1d4ed8}
+#tz-app input[type=number],#tz-app input[type=time],#tz-app input[type=datetime-local],#tz-app input[type=file]{width:100%;min-width:0;min-height:44px;padding:.4rem .6rem;border:1.5px solid #64748b;border-radius:10px;background:#fff;color:#14213d;font:inherit}
+#tz-app button{min-height:44px;min-width:44px;padding:.55rem 1rem;border:2px solid #1d4ed8;border-radius:12px;background:#fff;color:#1d4ed8;font:inherit;font-weight:700;cursor:pointer}
+#tz-app button.tz-main{background:#1d4ed8;color:#fff;font-size:1.15rem}
+#tz-app button.tz-warn{border-color:#b91c1c;color:#b91c1c}
+#tz-app button:disabled{border-color:#94a3b8;background:#e2e8f0;color:#475569;cursor:not-allowed}
+#tz-app :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#tz-app .tz-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+#tz-app .tz-plans{display:flex;flex-wrap:wrap;gap:.4rem}
+#tz-app .tz-plans label{display:flex;align-items:center;gap:.35rem;min-height:44px;padding:.2rem .7rem;border:1.5px solid #64748b;border-radius:999px;margin:0}
+#tz-app .tz-clock{text-align:center}
+#tz-app .tz-time{font-size:clamp(2.8rem,15vw,4.5rem);font-weight:900;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums;color:#1d4ed8;margin:0}
+#tz-app .tz-label{font-weight:800;font-size:1.15rem}
+#tz-app .tz-bar{height:16px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:.6rem 0}
+#tz-app .tz-bar i{display:block;height:100%;width:0;background:#15803d}
+#tz-app .tz-alert{border:2px solid #b91c1c;border-radius:12px;padding:.6rem .8rem;background:#fef2f2;color:#7f1d1d}
+#tz-app .tz-alert p{color:#7f1d1d}
+#tz-app .tz-list{list-style:none;padding:0;margin:.4rem 0}
+#tz-app .tz-list li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid #e2e8f0;padding:.3rem 0;color:#14213d}
+#tz-app .tz-list li span{min-width:0}
+#tz-app .tz-small{font-size:.92rem;color:#475569}
+#tz-app .tz-msg{font-weight:700;min-height:1.4em}
+.seo-txt .tz-t{width:100%;border-collapse:collapse;margin:.5rem 0}
+.seo-txt .tz-t th,.seo-txt .tz-t td{border:1px solid var(--line);padding:.35rem .5rem;text-align:right}
+#tz-print{display:none}
+@media print{
+  body.tz-printing>*{display:none!important}
+  body.tz-printing>#tz-print{display:block!important;direction:rtl;color:#000;background:#fff;font-size:12pt}
+  #tz-print table{width:100%;border-collapse:collapse;margin:0 0 12pt}
+  #tz-print th,#tz-print td{border:1px solid #444;padding:3pt 5pt;text-align:right;color:#000}
+}
+
+main ul li a.gold, ul li a.gold{display:inline-block;min-height:24px;line-height:24px;padding:2px 0}

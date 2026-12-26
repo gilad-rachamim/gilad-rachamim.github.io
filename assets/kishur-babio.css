@@ -1,0 +1,29 @@
+/* בונה "קישור בביו" – /kelim/tochen/kishur-babio/ */
+#kb{display:grid;gap:1rem}
+#kb .k-form{margin:0}
+#kb h2,#kb h3{color:var(--cream);margin:0}
+#kb h2{font-size:1.2rem}
+#kb h3{font-size:1.05rem}
+#kb input[type=text],#kb input[type=url],#kb input[type=tel],#kb input[type=email],#kb input[type=datetime-local],#kb input[type=time],#kb select,#kb textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:.65rem .75rem;min-height:2.75rem}
+#kb select option{color:#111;background:#fff}
+#kb textarea{min-height:4.5rem}
+#kb :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#kb .field label{font-weight:600}
+.kb-items{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.kb-item{border:1px solid var(--line);border-radius:14px;padding:.8rem;display:grid;gap:.6rem}
+.kb-head{display:flex;gap:.4rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kb-head b{color:var(--gold-hi)}
+.kb-head .kb-acts{display:flex;gap:.35rem}
+.kb-ib{min-width:2.75rem;min-height:2.75rem;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--cream);font:inherit;cursor:pointer}
+.kb-ib:disabled{opacity:.35;cursor:default}
+.kb-err{color:var(--cream);background:rgba(179,38,30,.35);border-radius:8px;padding:.35rem .6rem;margin:0}
+.kb-err:empty{display:none}
+.kb-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.kb-hours{display:grid;gap:.4rem}
+.kb-day{display:grid;grid-template-columns:4.5rem 1fr 1fr;gap:.4rem;align-items:center}
+.kb-frame{display:block;width:100%;max-width:390px;height:640px;margin:0 auto;border:1px solid var(--gold-soft);border-radius:22px;background:#fff}
+#kb-qr{display:flex;justify-content:center}
+#kb-qr:not(:empty){background:#fff;padding:14px;border-radius:12px;width:max-content;max-width:100%;margin:.6rem auto}
+#kb-qr img,#kb-qr canvas{max-width:100%;height:auto}
+#kb details>summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:2.75rem;display:flex;align-items:center}
+.kb-note{color:var(--muted);font-size:.92rem;margin:0}
