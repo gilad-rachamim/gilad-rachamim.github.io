@@ -47,7 +47,7 @@ def num(name, label, value, extra='step="any" min="0"'):
 
 
 def sel(name, label, opts):
-    o = ''.join('<option value="%s">%s</option>' % x for x in opts)
+    o = ''.join('<option value="%s">%s</option>' % (esc(x[0]), x[1]) for x in opts)
     return ('<div class="g96-f"><label class="g73-l" for="g96-%s">%s</label><select id="g96-%s" class="g73-in" data-gal96-%s>%s</select></div>'
             % (name, label, name, name, o))
 
