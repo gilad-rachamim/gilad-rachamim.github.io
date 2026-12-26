@@ -1,0 +1,55 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "matritzot",
+  "title": "מחשבון מטריצות: חשבו עם הסבר שלב אחר שלב",
+  "description": "מחשבון מטריצות עם הסברים: כפל, חיבור, חיסור, שחלוף, דטרמיננטה והופכית, שלב אחר שלב. חשבו עכשיו.",
+  "og_title": "מחשבון מטריצות: חשבו עם הסבר שלב אחר שלב",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "לימודים",
+      "/limudim/"
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מתי אפשר לכפול שתי מטריצות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כשמספר העמודות של הראשונה שווה למספר השורות של השנייה.\"}}, {\"@type\": \"Question\", \"name\": \"למה יוצא לי שאין הופכית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הדטרמיננטה שווה לאפס, כלומר שורה אחת היא צירוף של האחרות. בדקו שהקלדתם נכון את כל התאים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להקליד שברים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בצורה 3/4, וגם עשרוניים ושליליים. התוצאה מוצגת כשבר מצומצם.\"}}, {\"@type\": \"Question\", \"name\": \"מה הגודל הגדול ביותר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5 שורות ו-5 עמודות בכל מטריצה.\"}}, {\"@type\": \"Question\", \"name\": \"האם A כפול B שווה ל-B כפול A?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדרך כלל לא. החליפו בין הערכים ותראו את ההבדל.\"}}, {\"@type\": \"Question\", \"name\": \"מהי מטריצת היחידה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מטריצה ריבועית עם 1 באלכסון הראשי ו-0 בכל שאר התאים. כפל בה לא משנה את המטריצה.\"}}, {\"@type\": \"Question\", \"name\": \"זה באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal73h.js\" defer></script><script src=\"/assets/gal92b.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal92b.css\">"
+} -->
+<header class="k-hero">
+  <h1>מחשבון מטריצות</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">בוחרים פעולה, ממלאים את התאים ורואים תוצאה ודרך.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal92b">
+<div class="g73-card"><div class="g73-card" data-gal92b="matrix"><label class="g73-l" for="g92-op">איזו פעולה?</label><select id="g92-op" class="g73-in" data-gal92b-op><option value="mul">כפל A × B</option><option value="add">חיבור A + B</option><option value="sub">חיסור A − B</option><option value="t">שחלוף (transpose) של A</option><option value="det">דטרמיננטה של A</option><option value="inv">מטריצה הופכית ל-A</option></select><div class="g92-mats"><div class="g92-mat"><b>מטריצה A</b><div class="g92-size"><select aria-label="מספר שורות ב-A" data-gal92b-ar><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> שורות × <select aria-label="מספר עמודות ב-A" data-gal92b-ac><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> עמודות</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-a></table></div></div><div class="g92-mat" data-gal92b-bbox><b>מטריצה B</b><div class="g92-size"><select aria-label="מספר שורות ב-B" data-gal92b-br><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> שורות × <select aria-label="מספר עמודות ב-B" data-gal92b-bc><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> עמודות</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-b></table></div></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal92b-go>חשבו</button><button type="button" class="g73-b" data-gal92b-clear>אפסו את התאים</button></div><p class="g73-status" data-gal92b-msg aria-live="polite"></p><div data-gal92b-result aria-live="polite"></div><h2 class="g73-h">הדרך, שלב אחר שלב</h2><ol class="g92-steps" data-gal92b-steps></ol></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>כפל מטריצות: שורה כפול עמודה</h2>
+  <p>כפל מטריצות אינו כפל תא בתא. כדי למצוא את האיבר בשורה i ובעמודה j של התוצאה, לוקחים את שורה i של המטריצה הראשונה ואת עמודה j של השנייה, מכפילים זוגות לפי הסדר ומחברים את המכפלות. לכן הכפל מוגדר רק כשמספר העמודות של A שווה למספר השורות של B. אם A בגודל 2 על 3 ו-B בגודל 3 על 4, התוצאה בגודל 2 על 4.</p><p>זו הדוגמה שמופיעה במחשבון כשפותחים אותו:</p><div class="g92-scroll"><table class="g92-table"><tr><th>תא בתוצאה</th><th>החישוב</th><th>ערך</th></tr><tr><td>שורה 1, עמודה 1</td><td><bdi dir="ltr">2·1 + 1·4</bdi></td><td>6</td></tr><tr><td>שורה 1, עמודה 2</td><td><bdi dir="ltr">2·0 + 1·2</bdi></td><td>2</td></tr><tr><td>שורה 2, עמודה 1</td><td><bdi dir="ltr">5·1 + 3·4</bdi></td><td>17</td></tr><tr><td>שורה 2, עמודה 2</td><td><bdi dir="ltr">5·0 + 3·2</bdi></td><td>6</td></tr></table></div><p>שימו לב שהסדר חשוב: בדרך כלל A כפול B שונה מ-B כפול A, ולפעמים רק אחת משתי המכפלות מוגדרת בכלל.</p>
+<h2>חיבור, חיסור ושחלוף</h2>
+  <p>מחברים ומחסרים רק שתי מטריצות באותו גודל, ועושים זאת תא מול תא. שחלוף הופך שורות לעמודות: האיבר שהיה בשורה 2 ובעמודה 3 עובר לשורה 3 ועמודה 2, ומטריצה בגודל 2 על 3 נעשית 3 על 2. מטריצה ששווה לשחלוף של עצמה נקראת סימטרית. שחלוף של מכפלה שווה למכפלת השחלופים בסדר הפוך, וזו בדיקה שאפשר לעשות כאן בקלות.</p>
+<h2>איך מחשבים דטרמיננטה</h2>
+  <p>דטרמיננטה היא מספר אחד שמתאים למטריצה ריבועית. במטריצה 2 על 2 הנוסחה היא ad פחות bc. בגדלים גדולים יותר המחשבון מדרג את המטריצה: מאפסים את כל מה שמתחת לאלכסון הראשי, ואז מכפילים את איברי האלכסון. חיסור כפולה של שורה משורה אחרת לא משנה את הדטרמיננטה, והחלפה בין שתי שורות הופכת את הסימן שלה.</p><p>דטרמיננטה אפס אומרת שהשורות תלויות זו בזו, ולמטריצה כזו אין הופכית.</p>
+<h2>מטריצה הופכית בדירוג גאוס-ז'ורדן</h2>
+  <p>ההופכית של A היא המטריצה שכפולה ב-A נותנת את מטריצת היחידה. כדי למצוא אותה כותבים את A ולידה את מטריצת היחידה, ומבצעים פעולות שורה על שתיהן יחד עד שבצד של A מתקבלת היחידה. מה שנוצר בצד השני הוא ההופכית. כל פעולה מוצגת כאן עם המטריצה שאחריה, כך שאפשר להשוות לפתרון שכתבתם במחברת ולמצוא בדיוק איפה טעיתם.</p><p>אחרי שקיבלתם הופכית, אפשר לבדוק אותה: מעתיקים את התוצאה ל-B, בוחרים כפל, ומוודאים שמתקבלת היחידה.</p>
+<h2>שברים, עשרוניים ומספרים שליליים</h2>
+  <p>אפשר להקליד בתא מספר שלם, מספר שלילי, מספר עשרוני כמו 0.5 או שבר כמו 2/3. החישוב נעשה בשברים מדויקים, בלי עיגולים, ולכן שליש נשאר 1/3 ולא הופך ל-0.333. זה נוח במיוחד בבדיקת תרגילי בית באלגברה לינארית. הגודל המרבי הוא 5 על 5, וזה מכסה את רוב התרגילים שפותרים ביד. הכול רץ בדפדפן, ושום מספר לא נשלח לשרת.</p>
+<h2>איך להשתמש במחשבון לתרגול</h2>
+  <p>כדי ללמוד ולא רק להעתיק תשובה, פתרו קודם את התרגיל בעצמכם על דף. אחר כך הקלידו את אותן מטריצות, לחצו "חשבו" והשוו שורה אחר שורה. אם התוצאות שונות, חפשו את הצעד הראשון שבו נפרדתם. טעויות שכיחות הן סימן מינוס שנשמט, בלבול בין שורה לעמודה, ושכחה להפוך את הסימן אחרי החלפת שורות. בטלפון אפשר לגלול את המטריצות הרחבות הצידה.</p>
+<h2>עוד כלים למתמטיקה</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/">משוואה ריבועית</a> · <a class="gold" href="/limudim/poter/">פותר תרגילים</a> · <a class="gold" href="/limudim/stiyat-teken/">סטיית תקן</a> · <a class="gold" href="/limudim/memutza/">ממוצע</a> · <a class="gold" href="/limudim/matematika/">מתמטיקה</a> · <a class="gold" href="/limudim/">כל כלי הלימודים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מתי אפשר לכפול שתי מטריצות?</summary><p>כשמספר העמודות של הראשונה שווה למספר השורות של השנייה.</p></details>
+  <details><summary>למה יוצא לי שאין הופכית?</summary><p>הדטרמיננטה שווה לאפס, כלומר שורה אחת היא צירוף של האחרות. בדקו שהקלדתם נכון את כל התאים.</p></details>
+  <details><summary>אפשר להקליד שברים?</summary><p>כן, בצורה 3/4, וגם עשרוניים ושליליים. התוצאה מוצגת כשבר מצומצם.</p></details>
+  <details><summary>מה הגודל הגדול ביותר?</summary><p>5 שורות ו-5 עמודות בכל מטריצה.</p></details>
+  <details><summary>האם A כפול B שווה ל-B כפול A?</summary><p>בדרך כלל לא. החליפו בין הערכים ותראו את ההבדל.</p></details>
+  <details><summary>מהי מטריצת היחידה?</summary><p>מטריצה ריבועית עם 1 באלכסון הראשי ו-0 בכל שאר התאים. כפל בה לא משנה את המטריצה.</p></details>
+  <details><summary>זה באמת בחינם?</summary><p>כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->
