@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_tochnit_es",
+ "title": "Cronograma del evento: qué pasa y quién se encarga",
+ "description": "Cronograma gratis para boda, bar mitzvá o brit: cada etapa con hora y responsable, y los teléfonos del equipo en un solo lugar. ¡Arme el suyo ahora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es el orden de una boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general: recepción, jupá, entrada al salón, bailes, comida, discursos y postre. La plantilla de la página parte de ahí, y usted la cambia según su celebración.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo comparto el cronograma con el fotógrafo y el DJ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione \\\"Enviar al equipo\\\" y envíelo por WhatsApp, o imprímalo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay plantilla para bar mitzvá y brit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y también para compromiso y noche familiar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan el cronograma?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se escribe en la agenda de una boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recepción, jupá, comida, bailes, discursos y cierre, con la hora y el responsable de cada etapa. La plantilla de la página le da un punto de partida.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-tochnit-es.js\" defer></script>",
+ "og_title": "Cronograma del evento: qué pasa a cada hora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Cronograma del evento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Cronograma del evento: agenda para bodas y celebraciones</h1>
+  <p class="sub">Qué pasa a cada hora y quién se encarga de qué. Cuando todos tienen la misma hoja, el fotógrafo sabe cuándo es la jupá, el DJ sabe cuándo es el discurso y los padres pueden simplemente alegrarse.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="tc-demo" hidden><span>Este es un ejemplo con nombres inventados, para que se vea cómo queda. Cámbielo por su celebración, o borre y empiece.</span><button class="btn btn-line btn-sm" type="button" id="tc-demo-x">Borrar y empezar</button></div>
+  <form class="k-form" id="tc-form" novalidate>
+    <div class="field"><label for="tc-title">¿Qué celebración es?</label><input id="tc-title" type="text" maxlength="70" placeholder="La boda de Noa y Eviatar"></div>
+    <div class="er-two">
+      <div class="field"><label for="tc-date">Fecha</label><input id="tc-date" type="date"></div>
+      <div class="field"><label for="tc-place">Dónde</label><input id="tc-place" type="text" maxlength="60" placeholder="Salón El Jardín, Netivot"></div>
+    </div>
+    <div class="field"><label>Empezar con una plantilla <span class="opt">(reemplaza las etapas de la lista)</span></label>
+      <div class="er-chips" id="tc-tpl"><button type="button" data-k="chatuna">Boda</button><button type="button" data-k="bar">Bar mitzvá</button><button type="button" data-k="brit">Brit</button><button type="button" data-k="erusin">Compromiso</button><button type="button" data-k="erev">Noche familiar</button></div></div>
+    <p class="res" id="tc-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Las etapas</h2>
+    <p class="er-hint">Cada etapa: hora, qué pasa y quién se encarga. La lista se ordena sola según la hora.</p>
+    <div id="tc-list"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-add">+ Agregar etapa</button></div></section>
+  <section class="er-sec"><h2>El equipo</h2>
+    <p class="er-hint">A quién llamar el mismo día. Función, nombre y teléfono.</p>
+    <div id="tc-team"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-tadd">+ Agregar integrante</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Estilo de la hoja para imprimir</label>
+    <div class="er-chips" id="tc-theme"><button type="button" data-t="lavan">Blanco (ahorra tinta)</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergamino</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tc-print">Imprimir</button>
+    <a class="btn btn-line btn-sm" href="#" id="tc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar al equipo</a>
+    <button class="btn btn-line btn-sm" type="button" id="tc-copy">Copiar</button>
+  </div>
+</div>
+<div id="tc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La hoja ayuda a que todos sepan qué pasa y cuándo. Todo se guarda solo en este celular y no se envía a ningún lado hasta que presione WhatsApp.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תוכנית האירוע: מה קורה בכל שעה ומי אחראי, דף אחד לצוות ולמשפחה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">La agenda de la boda, en una sola hoja</h2>
+  <p>Cuando todos tienen la misma hoja, el fotógrafo sabe cuándo es la jupá, el DJ sabe cuándo es el discurso y los padres pueden simplemente alegrarse. Aquí se arma el cronograma del evento: qué pasa a cada hora y quién se encarga.</p>
+  <h3>Empiece con una plantilla</h3>
+  <p>Boda, bar mitzvá, brit, compromiso o noche familiar. Cada etapa recibe una hora, qué pasa y quién se encarga, y la lista se ordena sola según la hora: recepción, jupá, bailes, discursos y postre.</p>
+  <h3>El equipo en un solo lugar</h3>
+  <p>Función, nombre y teléfono de todos a quienes se llama el mismo día: salón, fotógrafo, DJ y catering.</p>
+  <h3>Imprima y envíe</h3>
+  <p>Una hoja para imprimir en tres estilos: blanco que ahorra tinta, verde oliva o pergamino. O envíela al equipo por WhatsApp. Más para el evento: <a class="gold" href="/kelim/eruim/hachana/">presupuesto y tareas</a> y <a class="gold" href="/kelim/eruim/hoshava/">distribución de mesas</a>.</p>
+  <h3>Cinco plantillas listas</h3>
+  <p>Elija una plantilla (boda, bar mitzvá, brit, compromiso o noche familiar) y obtenga una lista de etapas de ejemplo. Cambie horarios, borre lo que no necesita y agregue etapas. Las etapas se ordenan solas según la hora.</p>
+  <h3>El equipo del evento</h3>
+  <p>Agregue a las personas del equipo: fotógrafo, DJ, salón, catering, rabino y familiares. Junto a cada etapa escriba quién se encarga. El mismo día cada uno sabe cuál es su tarea, y nadie tiene que preguntarles a los novios.</p>
+  <h3>Imprimir y enviar</h3>
+  <p>Imprima en tres estilos, blanco que ahorra tinta, verde oliva o pergamino, y repártalo al equipo. "Copiar" le da el cronograma como texto para enviarlo por WhatsApp a todo el equipo.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed: sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar, envíe la página a un amigo al que le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <p>Y para después de la comida: <a class="gold" href="/kelim/shir/karaoke/erev/">noche de karaoke</a> , con lista de canciones y pantalla para el televisor, gratis.</p>
+  <h3>Quién debe recibir el cronograma</h3>
+  <p>El fotógrafo, el DJ, el encargado del salón y quien se ocupa de la jupá.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es el orden de una boda?</summary><p>Por lo general: recepción, jupá, entrada al salón, bailes, comida, discursos y postre. La plantilla de la página parte de ahí, y usted la cambia según su celebración.</p></details>
+  <details><summary>¿Cómo comparto el cronograma con el fotógrafo y el DJ?</summary><p>Presione "Enviar al equipo" y envíelo por WhatsApp, o imprímalo.</p></details>
+  <details><summary>¿Hay plantilla para bar mitzvá y brit?</summary><p>Sí, y también para compromiso y noche familiar.</p></details>
+  <details><summary>¿Ustedes guardan el cronograma?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Qué se escribe en la agenda de una boda?</summary><p>Recepción, jupá, comida, bailes, discursos y cierre, con la hora y el responsable de cada etapa. La plantilla de la página le da un punto de partida.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

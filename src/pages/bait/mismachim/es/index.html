@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "bait",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bait_mismachim_es",
+ "title": "Vencimiento de pasaporte, licencia y seguro, con aviso",
+ "description": "Pasaporte, licencia, revisión del auto y seguros en una sola lista: vea cuándo vence cada documento y agregue un aviso al calendario. ¡Pruebe gratis!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo recordar cuándo vence el pasaporte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote la fecha en la lista y agregue un aviso al calendario. Llega un mes antes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que escribir el número de identidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo el nombre del documento y la fecha de vencimiento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden anotar garantías de productos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y también seguros, revisión del auto, permiso de estacionamiento y suscripciones o contratos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se ve el vencimiento del pasaporte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La fecha de vencimiento está impresa en la página de datos del pasaporte, junto a la foto. Anótela aquí una vez y el aviso llega un mes antes. Algunos países exigen un pasaporte con al menos seis meses de vigencia, así que verifique de antemano con el destino.\"}}]}</script>",
+ "og_title": "¿Cuándo vence el pasaporte? Todo en un solo lugar",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documentos del hogar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Documentos del hogar: vencimiento de pasaporte, licencia y seguro</h1>
+  <p class="sub">Pasaportes, licencias, seguros y garantías. Vea qué está por vencer y reciba un aviso en el calendario un mes antes.</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <h2>Agregar un documento <small>toque uno, o escriba un nombre propio</small></h2>
+    <div class="chips" id="ms-presets">
+      <button type="button" class="chip" data-pre="דרכון">🛂 Pasaporte</button>
+      <button type="button" class="chip" data-pre="רישיון נהיגה">🚗 Licencia de conducir</button>
+      <button type="button" class="chip" data-pre="רישיון רכב (טסט)">🔧 Revisión técnica (test)</button>
+      <button type="button" class="chip" data-pre="ביטוח רכב">🛡️ Seguro del auto</button>
+      <button type="button" class="chip" data-pre="ביטוח דירה">🏠 Seguro de la casa</button>
+      <button type="button" class="chip" data-pre="ביטוח בריאות / חיים"><span lang="he" dir="rtl">❤</span>️ Seguro de salud</button>
+      <button type="button" class="chip" data-pre="תעודת זהות">🪪 Documento de identidad</button>
+      <button type="button" class="chip" data-pre="אחריות למוצר">🧾 Garantía de producto</button>
+      <button type="button" class="chip" data-pre="תו חניה">🅿️ Permiso de estacionamiento</button>
+      <button type="button" class="chip" data-pre="מנוי / חוזה">📄 Suscripción o contrato</button>
+    </div>
+    <form class="ms-form box" id="ms-form">
+      <label>¿Qué documento es? <input id="ms-n" type="text" maxlength="50" placeholder="Por ejemplo: pasaporte, garantía de la refrigerador"></label>
+      <label>¿De quién? <span>(opcional)</span> <input id="ms-who" type="text" maxlength="30" placeholder="Papá, Noa, el auto blanco"></label>
+      <label>Vence el <input id="ms-exp" type="date"></label>
+      <label>¿Dónde está? <span>(opcional)</span> <input id="ms-where" type="text" maxlength="60" placeholder="El cajón de la sala, una carpeta en Drive"></label>
+      <div class="tools" style="margin-top:.3rem;justify-content:flex-start">
+        <button class="btn btn-gold btn-sm" type="submit" id="ms-save">Agregar a la lista</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-cancel">Borrar campos</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-del" hidden>Eliminar</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:.4rem">Aquí no se escriben números de documentos ni de pólizas. Solo nombre y fecha, y con eso alcanza para el aviso.</p>
+
+    <h2>La lista <small id="ms-sum"></small></h2>
+    <ul class="ms-list" id="ms-list"></ul>
+    <p class="muted" style="margin-top:.4rem">Al tocar un documento se abre para editarlo. El aviso se fija un mes antes de que venza.</p>
+    <div class="tools">
+      <a class="btn btn-gold btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar lo que hay que renovar</a>
+      <button class="btn btn-line btn-sm" type="button" id="ms-print">🖨️ Imprimir la lista</button>
+    </div>
+  </div>
+  <div class="paper print-me print-only">
+    <h3>📁 Documentos del hogar</h3>
+    <table><tr><th>Documento</th><th>De quién</th><th>Vence el</th><th>Dónde</th></tr><tbody id="ms-print-list"></tbody></table>
+    <p class="ft">hakelim.com/bait</p>
+  </div>
+  <p class="disclaimer no-print">La lista se guarda solo en este celular y no se envía a ningún lado.</p>
+  <p class="k-next no-print">💾 Todo se guarda solo en este celular. ¿Cambia de celular o lo quiere también en la computadora? <a class="gold" href="/bait/#gibui">Copia de seguridad de todas las herramientas del hogar con un clic <span lang="he" dir="rtl">→</span></a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="כל המסמכים של הבית במקום אחד: מה עומד לפוג, ותזכורת ליומן חודש לפני. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Aviso para renovar pasaporte, licencia y seguro</h2>
+  <p>Se descubre que el pasaporte venció una semana antes del vuelo, o que pasó la fecha de la revisión del auto y no se renovó el seguro. Aquí están todos los documentos del hogar en una sola lista: pasaportes, licencias de conducir, revisión técnica, seguros, documentos de identidad, garantías de productos y permiso de estacionamiento.</p>
+  <h3>Un aviso un mes antes</h3>
+  <p>Anote qué documento es, de quién y hasta cuándo vale, y agregue un aviso al calendario de Google o del iPhone un mes antes del vencimiento. También puede anotar en qué lugar de la casa está.</p>
+  <h3>Sin números sensibles</h3>
+  <p>Aquí no se escriben números de documentos ni de pólizas, solo nombre y fecha, y con eso alcanza para el aviso. Envíe a su pareja lo que hay que renovar, o imprímalo. La lista se guarda solo en el celular. Más para el dinero: <a class="gold" href="/kesef/mismachim/">organizador de documentos de dinero</a>.</p>
+  <h2>Vencimiento del pasaporte: revise antes de comprar un vuelo</h2>
+  <p>La fecha de vencimiento está impresa en la página de datos del pasaporte. Antes de reservar un vuelo revise la vigencia de todos en la familia, porque a los niños el pasaporte suele darse por un período más corto y es fácil que se pase. Algunos países exigen un pasaporte con al menos seis meses de vigencia, así que verifique también con el destino. Cuando todo está anotado aquí, el aviso llega un mes antes y hay tiempo de renovar sin apuro.</p>
+  <h2>Licencia, revisión y seguro: qué más vence</h2>
+  <p>No solo el pasaporte. La licencia de conducir, la revisión técnica del auto, el seguro del auto y de la casa, el permiso de estacionamiento, una suscripción o contrato y la garantía de un producto comprado: cada uno tiene su fecha. Toque el tipo de documento, escriba de quién es y hasta cuándo, y también dónde está en casa. En la lista ve qué está por vencer.</p>
+  <h3>Por qué es gratis y sin registro</h3>
+  <p>Una lista así es un asunto privado de la familia. Por eso no hay registro ni anuncios, y la lista no se envía a ningún lado. Puede imprimirla, o enviar a su pareja solo lo que hay que renovar. ¿Cambia de celular? Hay una copia de seguridad de todas las herramientas del hogar con un clic.</p>
+  <p>Más para el hogar: <a class="gold" href="/bait/mazgan/">control remoto del aire acondicionado desde el celular</a>.</p>
+  <p>Documentos para completar: <a class="gold" href="/bait/mismachim/hatzharat-hon/">declaración de patrimonio</a>, <a class="gold" href="/bait/mismachim/tzavaa/">testamento</a>, <a class="gold" href="/bait/mismachim/tvia-ktana/">demanda de menor cuantía</a>, <a class="gold" href="/bait/mismachim/hatzharat-briut/">declaración de salud</a>, <a class="gold" href="/bait/mismachim/shtar-chov/">pagaré para imprimir</a>, <a class="gold" href="/bait/mismachim/tofes-yarok/">cómo completar el formulario verde de la licencia de conducir</a> y <a class="gold" href="/bait/mismachim/tatzhir/">modelo de declaración jurada con advertencia y firma de abogado</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo recordar cuándo vence el pasaporte?</summary><p>Anote la fecha en la lista y agregue un aviso al calendario. Llega un mes antes.</p></details>
+  <details><summary>¿Hay que escribir el número de identidad?</summary><p>No. Solo el nombre del documento y la fecha de vencimiento.</p></details>
+  <details><summary>¿Se pueden anotar garantías de productos?</summary><p>Sí, y también seguros, revisión del auto, permiso de estacionamiento y suscripciones o contratos.</p></details>
+  <details><summary>¿Ustedes guardan la lista?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Dónde se ve el vencimiento del pasaporte?</summary><p>La fecha de vencimiento está impresa en la página de datos del pasaporte, junto a la foto. Anótela aquí una vez y el aviso llega un mes antes. Algunos países exigen un pasaporte con al menos seis meses de vigencia, así que verifique de antemano con el destino.</p></details>
+  <details><summary>¿Necesita una foto para renovar el pasaporte o para una visa?</summary><p>En Israel la foto se toma en la oficina de la Autoridad de Población, pero para el pasaporte de otro país, una visa o certificados puede preparar la foto en el celular: <a class="gold" href="/kelim/machshev/pasport/">foto carnet online</a>.</p></details>
+  <details><summary>¿Cómo se consulta la vigencia del pasaporte?</summary><p>Lo más simple: la fecha de vencimiento está impresa en la página de la foto del pasaporte. Anótela aquí una vez y recibirá un aviso.</p></details>
+  <details><summary>¿Cuánta vigencia debe tener el pasaporte para volar?</summary><p>Depende del destino. Muchos países exigen al menos seis meses más allá de la fecha de entrada o salida, y otros se conforman con menos. Antes de comprar el pasaje revise lo que exigen el país y la aerolínea.</p></details>
+</section>
+<!--/seo-txt-->

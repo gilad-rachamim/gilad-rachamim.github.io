@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "bait",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bait_shigra_es",
+ "title": "Tabla de tareas para niños: rutina de mañana y noche",
+ "description": "Tabla de tareas para niños con dibujos: el niño marca lo que hizo, junta estrellas y gana un premio. Imprímala para el refrigerador. Úsela gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo lograr que los niños cumplan la rutina de la mañana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una lista con dibujos, marcar cada tarea y una estrella al final funcionan mejor que los recordatorios. El niño ve su avance y se siente orgulloso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir una tabla para el refrigerador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón \\\"Hoja para el refrigerador\\\" prepara una tabla para imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar con varios niños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Agregue niños, y cada uno tiene sus propias estrellas, premio y frascos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guardan los datos en el sitio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se guarda solo en el celular y pasa a otro celular solo con el enlace que usted envía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Desde qué edad sirve una tabla de rutina con dibujos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aproximadamente desde los tres años. Los dibujos permiten que un niño que aún no lee entienda solo cuál es la tarea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué son los tres frascos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una división del dinero que el niño va juntando: un frasco para gastar, uno para ahorrar (que los padres multiplican) y uno para tzedaká.\"}}, {\"@type\": \"Question\", \"name\": \"¿Desde qué edad sirve una tabla de rutina?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ya desde los tres años, con dibujos sin palabras. A los niños más grandes les gusta marcar solos y juntar estrellas para un pequeño premio acordado de antemano.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "og_title": "Rutina de mañana y noche para niños, con estrellas",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Rutina para niños",
+   null
+  ]
+ ]
+} -->
+<style>#sg-grid:empty{min-height:100vh}</style>
+<header class="k-hero no-print">
+  <h1>Tabla de tareas para niños: rutina de mañana y noche</h1>
+  <p class="sub">El niño toca cada dibujo cuando termina, y al final recibe una estrella. Menos "¿cuántas veces te lo dije?" y más "miren lo que hice".</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <div class="chips" id="sg-kids" style="justify-content:center"></div>
+    <div class="seg" role="group" aria-label="Mañana o noche">
+      <button type="button" data-sg-mode="boker" aria-pressed="true"><span lang="he" dir="rtl">☀</span>️ Mañana</button>
+      <button type="button" data-sg-mode="erev" aria-pressed="false">🌙 Noche</button>
+    </div>
+    <div class="kn-meter" style="position:static"><div class="track"><div class="fill" id="sg-bar"></div></div><p id="sg-txt" aria-live="polite"></p></div>
+    <div class="sg-win" id="sg-win" hidden><span lang="he" dir="rtl">⭐</span></div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="sg-print">🖨️ Hoja para el refrigerador</button>
+      <button class="btn btn-line btn-sm" type="button" id="sg-again">Empezar de nuevo</button>
+    </div>
+    <section class="pz box" id="pz-root" aria-labelledby="pz-h">
+      <div class="pz-top"><h2 id="pz-h">🏆 El desafío de <span id="pz-name"></span></h2><span class="pz-stars" id="pz-stars"></span></div>
+      <div class="kn-meter" style="position:static;background:none;border:0;padding:.3rem 0 0;margin:0"><div class="track"><div class="fill" id="pz-goal-bar"></div></div><p id="pz-goal-txt" style="font-size:1rem"></p></div>
+      <div class="tools" style="margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pz-got" hidden>🎁 Recibió el premio</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-plus">+<span lang="he" dir="rtl">⭐</span> Estrella por una buena acción</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-minus" aria-label="Quitar una estrella"><span lang="he" dir="rtl">−⭐</span></button>
+      </div>
+
+      <h3 class="pz-h3">Los tres frascos</h3>
+      <div class="pz-jars">
+        <div class="pz-jar"><span class="e">🛍️</span><b>Para gastar</b><span class="v" id="pz-j-sp"></span><button type="button" class="btn btn-line btn-sm" data-jar="spend">Compré algo</button></div>
+        <div class="pz-jar sv"><span class="e">🐷</span><b>Ahorro</b><span class="v" id="pz-j-sv"></span><button type="button" class="btn btn-line btn-sm" data-jar="save">Lo abrimos</button></div>
+        <div class="pz-jar tz"><span class="e">💝</span><b>Tzedaká (caridad)</b><span class="v" id="pz-j-tz"></span><button type="button" class="btn btn-line btn-sm" data-jar="tz">Ya di <span lang="he" dir="rtl">✓</span></button></div>
+      </div>
+      <p class="pz-given" id="pz-given"></p>
+      <p class="pz-quote">La tzedaká es parte de nuestro dinero. Y cuando el dinero sale de nosotros con generosidad, Hakadosh Baruj Hu (el Santo, bendito sea) se encarga de hacernos llegar con abundancia.</p>
+
+      <h3 class="pz-h3">Convertir estrellas en dinero</h3>
+      <div class="pz-form">
+        <label>¿Cuántas estrellas? <input id="pz-n" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>💝 Para tzedaká <b id="pz-tz-v"></b><input id="pz-tz" type="range" min="10" max="50" step="5" value="10"></label>
+        <label>🐷 Para ahorro <b id="pz-sv-v"></b><input id="pz-sv" type="range" min="0" max="90" step="10" value="50"></label>
+        <p class="muted" id="pz-mult-t"></p>
+        <p class="pz-prev" id="pz-prev"></p>
+        <button class="btn btn-gold btn-sm" type="button" id="pz-go">Pasar a los frascos</button>
+      </div>
+
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;color:var(--cream);font-weight:600"><span lang="he" dir="rtl">⚙</span>️ Configurar el desafío</summary>
+        <div class="ms-form" style="margin-top:.6rem">
+          <label>¿Cuántas estrellas para el premio? <input id="pz-g-n" type="number" inputmode="numeric" min="1"></label>
+          <label>¿Cuál es el premio? <input id="pz-g-p" type="text" maxlength="40" placeholder="🍦 Salida a tomar helado, 🚲 bicicleta, un libro nuevo"></label>
+          <label>¿Cuánto vale una estrella? <span>(<span lang="he" dir="rtl">₪</span>)</span> <input id="pz-val" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Papá y mamá suman al ahorro <select id="pz-mult"><option value="1">Sin extra</option><option value="1.5">Medio shékel por cada shékel</option><option value="2">Un shékel por cada shékel (x2)</option><option value="3">x3</option></select></label>
+          <label>Tzedaká, al menos <span>(%)</span> <input id="pz-mintz" type="number" inputmode="numeric" min="0" max="100"></label>
+        </div>
+        <p class="muted" style="margin-top:.4rem">El premio y los frascos son separados para cada niño. ¿Quieren ahorrar juntos para una meta familiar? <a class="gold" href="/kesef/mivtza/">El desafío familiar</a>.</p>
+      </details>
+    </section>
+    <details class="box" id="sg-edit">
+      <summary style="cursor:pointer;color:var(--cream);font-weight:600"><span lang="he" dir="rtl">✏</span>️ Cambiar la lista y los nombres</summary>
+      <h2>Qué hacemos <small>La lista que se muestra ahora</small></h2>
+      <div id="sg-items"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-iadd">+ Otra tarea</button><button class="btn btn-line btn-sm" type="button" id="sg-reset">Volver a la lista original</button></div>
+      <h2>Los niños</h2>
+      <div id="sg-kidlist"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-kadd">+ Otro niño o niña</button></div>
+    </details>
+    <section class="box bt-sync" aria-labelledby="sg-sync-h">
+      <h2 id="sg-sync-h">La misma rutina también para su pareja</h2>
+      <p class="muted">Envíe un enlace que contiene las listas, las estrellas, el desafío y los frascos. La otra persona lo abre, toca "Importar" y los dos ven el mismo estado. ¿Un niño ganó una estrella con uno de ustedes? Envíe de nuevo desde el celular donde se actualizó.</p>
+      <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="sg-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a mi pareja</a><button class="btn btn-line btn-sm" type="button" id="sg-sync-copy">Copiar el enlace</button></div>
+    </section>
+    <p class="disclaimer">Las marcas se borran solas cada día. Las estrellas se guardan y se acumulan en este celular, y pasan a otro celular solo con el enlace que usted envía.</p>
+  </div>
+  <div class="paper print-me print-only" id="sg-paper"></div>
+  <p class="k-next no-print">💾 Todo se guarda solo en este celular. ¿Cambia de celular o quiere tenerlo también en la computadora? <a class="gold" href="/bait/#gibui">Copia de todas las herramientas del hogar con un clic <span lang="he" dir="rtl">→</span></a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="לוח שגרת בוקר וערב לילדים, עם ציורים וכוכבים. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Una tabla de tareas para niños que de verdad funciona</h2>
+  <p>Cepillarse los dientes, vestirse, preparar la mochila. En vez de recordarlo diez veces, el niño ve la lista con dibujos y toca cada tarea que terminó. Al final de la rutina recibe una estrella. Menos "¿cuántas veces te lo dije?" y más "miren lo que hice".</p>
+  <h3>Rutina de mañana y rutina de noche</h3>
+  <p>Puede cambiar las tareas y los nombres, y agregar más niños. Las marcas se borran solas cada día y las estrellas se guardan y se acumulan. También hay una hoja para imprimir para el refrigerador.</p>
+  <h3>Estrellas, premio y tres frascos</h3>
+  <p>Fije cuántas estrellas se necesitan para el premio, o convierta las estrellas en dinero en tres frascos: para gastar, ahorrar y tzedaká. Los padres pueden sumar al ahorro y, de paso, enseñan el valor del dinero y de dar. Para un ahorro familiar compartido: <a class="gold" href="/kesef/mivtza/">El desafío familiar</a>.</p>
+  <h3>También para su pareja</h3>
+  <p>Envíe un enlace y la otra persona ve el mismo estado en su celular. Todo se guarda solo en sus celulares.</p>
+  <h3>Por qué una tabla de rutina funciona con los niños</h3>
+  <p>Los niños se sienten seguros cuando saben qué viene ahora. Una tabla con dibujos sencillos (cepillarse los dientes, vestirse, preparar la mochila) convierte la mañana y la noche de discusiones en una lista que el niño marca solo. Cada marca suma una estrella, y una cantidad acordada de antemano trae un premio pequeño o dinero para los frascos. Para niños más grandes que quieren aprender a ahorrar están <a class="gold" href="/kesef/yeladim/">el ahorro para niños</a> y <a class="gold" href="/kesef/mivtza/">El desafío familiar</a>.</p>
+  <h3>¿Cuántas tareas poner en la tabla?</h3>
+  <p>Para niños pequeños es mejor poco: de cuatro a seis tareas por la mañana y por la noche, con un dibujo claro para cada una: cepillarse los dientes, vestirse, preparar la mochila, bañarse, ordenar los juguetes. Cuando el niño marca solo, siente que es suyo y hace falta recordarle menos. Después de una o dos semanas, cuando la rutina ya está asentada, puede agregar una tarea nueva, y no más.</p>
+  <h3>Una rutina de noche tranquila</h3>
+  <p>Por la noche ayuda un orden fijo y tranquilo: baño, pijama, cepillado, cuento y a dormir, en el mismo orden cada día. Cuando el niño ve en la tabla qué viene después de qué, hay menos discusiones y menos "cinco minutos más".</p>
+  <p>¿Una receta de un sitio del extranjero? <a class="gold" href="/kelim/cheshbon/hamara/fahrenheit-letzelzius/">Conversión de grados Fahrenheit a Celsius</a> para el horno.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo lograr que los niños cumplan la rutina de la mañana?</summary><p>Una lista con dibujos, marcar cada tarea y una estrella al final funcionan mejor que los recordatorios. El niño ve su avance y se siente orgulloso.</p></details>
+  <details><summary>¿Se puede imprimir una tabla para el refrigerador?</summary><p>Sí. El botón "Hoja para el refrigerador" prepara una tabla para imprimir.</p></details>
+  <details><summary>¿Se puede usar con varios niños?</summary><p>Sí. Agregue niños, y cada uno tiene sus propias estrellas, premio y frascos.</p></details>
+  <details><summary>¿Se guardan los datos en el sitio?</summary><p>No. Todo se guarda solo en el celular y pasa a otro celular solo con el enlace que usted envía.</p></details>
+  <details><summary>¿Desde qué edad sirve una tabla de rutina con dibujos?</summary><p>Aproximadamente desde los tres años. Los dibujos permiten que un niño que aún no lee entienda solo cuál es la tarea.</p></details>
+  <details><summary>¿Qué son los tres frascos?</summary><p>Una división del dinero que el niño va juntando: un frasco para gastar, uno para ahorrar (que los padres multiplican) y uno para tzedaká.</p></details>
+  <details><summary>¿Desde qué edad sirve una tabla de rutina?</summary><p>Ya desde los tres años, con dibujos sin palabras. A los niños más grandes les gusta marcar solos y juntar estrellas para un pequeño premio acordado de antemano.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

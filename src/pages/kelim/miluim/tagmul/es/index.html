@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "miluim_tagmul_es",
+ "title": "Calculadora de miluim 2026: pago por día de reserva",
+ "description": "Calculadora gratis del pago de miluim 2026 para empleados, independientes y estudiantes, con el 40% adicional, mínimo y máximo. ¡Calcule el suyo!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-tagmul.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto se paga por un día de miluim en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El salario bruto de los 3 meses anteriores al servicio dividido entre 90, mínimo 328.76 ₪ y máximo 1,730.33 ₪ por día. Un salario de 15,000 ₪ al mes da 500 ₪ por día.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el 40% adicional en los pagos de miluim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un adicional de días según el resto de dividir los días de servicio entre 7: 0.4 día por cada día del resto hasta 5, y un día si el resto es 6. Por eso 20 días de servicio se pagan como 21.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el pago mínimo y máximo de miluim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mínimo 328.76 ₪ por día (9,863 ₪ al mes) y máximo 1,730.33 ₪ por día (51,910 ₪ al mes), desde el 1 de enero de 2026.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto recibe un estudiante por miluim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un estudiante o quien no trabajó antes del servicio recibe el monto mínimo, 328.76 ₪ por día, más los días adicionales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el pago de miluim para un independiente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según los anticipos al Bituaj Leumí de los 3 meses anteriores al servicio divididos entre 90, más una compensación del 25%. El pago y la compensación juntos no superan el pago máximo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los pagos de miluim pagan impuestos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Del pago se descuentan el impuesto sobre la renta y las cuotas de seguro, por lo que el neto es menor que la suma de la calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-tagmul-es.js\" defer></script>",
+ "og_title": "¿Cuánto le corresponde de pago por miluim?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ejército y reserva",
+   "/kelim/miluim/es/"
+  ],
+  [
+   "Pago por miluim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de miluim (reserva militar): pagos de 2026</h1>
+  <p class="sub">Escriba el salario y los días de servicio y vea cuánto paga el Bituaj Leumí (Seguro Nacional) por la reserva, incluidos los días adicionales. Bruto, antes de impuestos.</p>
+</header>
+
+<div class="tool" id="tg-tool">
+  <div class="tg-type" role="group" aria-label="Tipo de trabajo antes del servicio"><button type="button" class="btn btn-line btn-sm" data-type="s" aria-pressed="true">Empleado</button><button type="button" class="btn btn-line btn-sm" data-type="a" aria-pressed="false">Independiente</button><button type="button" class="btn btn-line btn-sm" data-type="m" aria-pressed="false">Estudiante o sin trabajo</button></div>
+  <div class="field" id="tg-inc-f"><label for="tg-inc" id="tg-inc-l">Salario bruto mensual promedio de los 3 meses anteriores al servicio (<span lang="he" dir="rtl">₪</span>)</label><input id="tg-inc" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr"></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="tg-days">Días completos de miluim</label><input id="tg-days" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+    <div class="field"><label for="tg-half">Medios días (hasta 6 horas)</label><input id="tg-half" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <div id="tg-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Pago estimado por miluim, bruto:</span><br><b class="ns-big" id="tg-total"></b><br><span id="tg-note"></span></div>
+    <table class="ns-tbl tg-tbl"><tbody>
+      <tr><th scope="row">Pago por día</th><td id="tg-daily"></td></tr>
+      <tr><th scope="row">Días adicionales (40%)</th><td id="tg-extra"></td></tr>
+      <tr><th scope="row">Días a pagar</th><td id="tg-paid"></td></tr>
+      <tr><th scope="row">Pago</th><td id="tg-tag"></td></tr>
+      <tr id="tg-comp-r" hidden><th scope="row">Compensación para independiente (25%)</th><td id="tg-comp"></td></tr>
+    </tbody></table>
+    <p class="tg-actions"><button type="button" class="btn btn-line btn-sm" id="tg-copy">Copiar el resultado</button> <span id="tg-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación, bruta antes de impuestos, según el sitio del Instituto de Seguro Nacional (Bituaj Leumí). La suma real la determina el Bituaj Leumí. Esto no es asesoría legal.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון תגמולי מילואים 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kelim/miluim/yamim/">📅 Contador de días de miluim (en hebreo)</a> · <a href="/kelim/miluim/maanak-shichrur/">Bono de liberación (en hebreo)</a> · <a href="/kelim/miluim/tziyud/">Lista de equipo (en hebreo)</a> · <a href="/kesef/bruto-neto/">💼 Bruto a neto (en hebreo)</a> · <a href="/kelim/miluim/">Todas las herramientas del ejército y la reserva (en hebreo)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de pagos de miluim 2026: cuánto paga el Bituaj Leumí por los días de servicio</h2>
+  <p>Por cada día de miluim el Bituaj Leumí paga un monto que reemplaza el ingreso del trabajo. El empleado lo recibe a través del empleador, junto con el salario, y el independiente, el estudiante o quien no trabaja lo reciben directamente en su cuenta bancaria. La calculadora de arriba calcula el pago por día, los días adicionales y la suma total, según las reglas y los montos vigentes desde el 1 de enero de 2026. Es gratis, sin registro y sin anuncios. Para contar los días está la <a href="/kelim/miluim/yamim/">calculadora de miluim: contador de días de reserva (en hebreo)</a>.</p>
+  <h2>Cómo se calcula el pago de miluim para un empleado</h2>
+  <p>Para un empleado se toma el salario bruto de los tres meses anteriores al servicio y se divide entre 90. Ese es el pago por día. Por ejemplo, un salario de 15,000 <span lang="he" dir="rtl">₪</span> al mes da 45,000 <span lang="he" dir="rtl">₪</span> en tres meses y 500 <span lang="he" dir="rtl">₪</span> por día. Luego se multiplica por la cantidad de días, después de sumar los días adicionales.</p>
+  <h2>Mínimo y máximo del pago de miluim 2026</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col"></th><th scope="col">Por día</th><th scope="col">Por mes</th></tr></thead><tbody><tr><td>Pago mínimo</td><td>328.76 <span lang="he" dir="rtl">₪</span></td><td>9,863 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Pago máximo</td><td>1,730.33 <span lang="he" dir="rtl">₪</span></td><td>51,910 <span lang="he" dir="rtl">₪</span></td></tr></tbody></table>
+  <p>Quien tiene un salario diario menor que el mínimo recibe el mínimo, y quien tiene un salario mayor que el tope recibe el tope. Los estudiantes y quienes no trabajaron antes del servicio reciben el monto mínimo, 328.76 <span lang="he" dir="rtl">₪</span> por día.</p>
+  <h2>El 40% adicional: por qué 20 días de miluim se pagan como 21</h2>
+  <p>El pago de miluim incluye el salario diario y un adicional del 40%, pero el adicional no se paga por todos los días de servicio. Se divide la cantidad de días de miluim entre 7, y según el resto se determina el adicional:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Resto de la división entre 7</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>Días adicionales</td><td>0</td><td>0.4</td><td>0.8</td><td>1.2</td><td>1.6</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>Según el ejemplo del Bituaj Leumí, 20 días de servicio son 14 días y un resto de 6, por lo que se pagan 21 días: 20 días reales y un día adicional. Una semana completa de 7 días se paga como 7 días.</p>
+  <h2>Medio día de miluim</h2>
+  <p>Por un servicio de medio día, hasta 6 horas incluidos los traslados, se paga la mitad del pago diario. El pago se hace solo con un certificado especial del ejército. En la calculadora los medios días se escriben en un campo aparte.</p>
+  <h2>Pagos de miluim para un independiente</h2>
+  <p>Para un independiente el pago se calcula según los anticipos que declaró al Bituaj Leumí en los tres meses anteriores al servicio, divididos entre 90. El anticipo mensual es el ingreso anual bruto dividido entre 12: un ingreso de 27,000 <span lang="he" dir="rtl">₪</span> al año, por ejemplo, es un anticipo de 2,250 <span lang="he" dir="rtl">₪</span> al mes. Cuando llega la liquidación fiscal del año, el pago se calcula de nuevo. Además del pago, el independiente recibe una compensación del 25%, y el pago y la compensación juntos no superan el pago máximo. La calculadora calcula tanto la compensación como el tope.</p>
+  <h2>Ejemplos de pagos de miluim según el salario</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Situación</th><th scope="col">Pago por día</th><th scope="col">20 días (se pagan 21)</th></tr></thead><tbody><tr><td>Estudiante</td><td>328.76 <span lang="he" dir="rtl">₪</span></td><td>6,903.96 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Salario 10,000 <span lang="he" dir="rtl">₪</span></td><td>333.33 <span lang="he" dir="rtl">₪</span></td><td>7,000 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Salario 15,000 <span lang="he" dir="rtl">₪</span></td><td>500 <span lang="he" dir="rtl">₪</span></td><td>10,500 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Salario 25,000 <span lang="he" dir="rtl">₪</span></td><td>833.33 <span lang="he" dir="rtl">₪</span></td><td>17,500 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Salario 60,000 <span lang="he" dir="rtl">₪</span></td><td>1,730.33 <span lang="he" dir="rtl">₪</span> (tope)</td><td>36,336.93 <span lang="he" dir="rtl">₪</span></td></tr></tbody></table>
+  <h2>Quién paga y cuándo</h2>
+  <p>Al empleado le paga el empleador junto con el salario, y este lo recupera del Bituaj Leumí. El independiente, el estudiante y quien no trabaja presentan la declaración y reciben el pago directamente. El pago está sujeto a impuesto sobre la renta y a cuotas de seguro, por lo que la suma neta es menor que la de la calculadora. El neto se puede estimar en la <a href="/kesef/bruto-neto/">calculadora de bruto a neto (en hebreo)</a>.</p>
+  <h2>Otros bonos para reservistas</h2>
+  <p>Además del pago del Bituaj Leumí, los reservistas con un servicio prolongado tienen derecho a bonos y beneficios adicionales del Estado y del ejército (Tzahal), según la cantidad de días y el período. Sus montos y condiciones cambian por decisiones del gobierno, por lo que no se incluyen en esta calculadora. Consúltelos en el sitio de la reserva de Tzahal y en el sitio del Bituaj Leumí.</p>
+  <h2>Más herramientas para reservistas</h2>
+  <p>Antes de salir a un turno de reserva conviene repasar la <a href="/kelim/miluim/tziyud/">lista de equipo para miluim (en hebreo)</a> y dejarle a la familia una <a href="/kelim/miluim/bait/">hoja para la casa (en hebreo)</a>. Quien termina el servicio regular puede calcular el <a href="/kelim/miluim/maanak-shichrur/">bono de liberación y el depósito (en hebreo)</a>, y la revisión del recibo de sueldo al volver al trabajo se hace en el <a href="/kesef/tlush/">revisor de recibos de sueldo (en hebreo)</a>. Todas las herramientas están en la <a href="/kelim/miluim/">página de ejército y reserva (en hebreo)</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos son según el sitio del Instituto de Seguro Nacional: la página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx" rel="noopener" target="_blank">Monto del pago</a> (montos desde el 1.1.2026), la página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/hefreshimLeatzmayi.aspx" rel="noopener" target="_blank">Compensación para trabajador independiente</a> y la página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Pago por miluim</a>. Se verificaron el 3 de diciembre de 2026. También existe <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/Calculator.aspx" rel="noopener" target="_blank">una calculadora del Bituaj Leumí</a>.</p>
+  <p>La calculadora es gratis, sin límite, sin registro y sin anuncios, y el cálculo se hace en su navegador. Forma parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro.</p>
+  <p>¿Hay en la unidad o en la familia alguien que se sienta más cómodo en ruso? <a href="/kelim/miluim/ru/" hreflang="ru">Calculadora y explicación sobre miluim en ruso</a> (<span lang="ru" dir="ltr">милуим на русском</span>).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto se paga por un día de miluim en 2026?</summary><p>El salario bruto de los 3 meses anteriores al servicio dividido entre 90, mínimo 328.76 <span lang="he" dir="rtl">₪</span> y máximo 1,730.33 <span lang="he" dir="rtl">₪</span> por día. Un salario de 15,000 <span lang="he" dir="rtl">₪</span> al mes da 500 <span lang="he" dir="rtl">₪</span> por día.</p></details>
+  <details><summary>¿Qué es el 40% adicional en los pagos de miluim?</summary><p>Un adicional de días según el resto de dividir los días de servicio entre 7: 0.4 día por cada día del resto hasta 5, y un día si el resto es 6. Por eso 20 días de servicio se pagan como 21.</p></details>
+  <details><summary>¿Cuál es el pago mínimo y máximo de miluim?</summary><p>Mínimo 328.76 <span lang="he" dir="rtl">₪</span> por día (9,863 <span lang="he" dir="rtl">₪</span> al mes) y máximo 1,730.33 <span lang="he" dir="rtl">₪</span> por día (51,910 <span lang="he" dir="rtl">₪</span> al mes), desde el 1 de enero de 2026.</p></details>
+  <details><summary>¿Cuánto recibe un estudiante por miluim?</summary><p>Un estudiante o quien no trabajó antes del servicio recibe el monto mínimo, 328.76 <span lang="he" dir="rtl">₪</span> por día, más los días adicionales.</p></details>
+  <details><summary>¿Cómo se calcula el pago de miluim para un independiente?</summary><p>Según los anticipos al Bituaj Leumí de los 3 meses anteriores al servicio divididos entre 90, más una compensación del 25%. El pago y la compensación juntos no superan el pago máximo.</p></details>
+  <details><summary>¿Los pagos de miluim pagan impuestos?</summary><p>Sí. Del pago se descuentan el impuesto sobre la renta y las cuotas de seguro, por lo que el neto es menor que la suma de la calculadora.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

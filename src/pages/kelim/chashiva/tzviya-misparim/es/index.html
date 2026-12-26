@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machol_tzviya_es",
+ "title": "Colorear por números con su foto, gratis para imprimir",
+ "description": "Convierta su foto en una hoja para colorear por números. Coloree en pantalla o imprímala: gratis, sin registro y sin anuncios. ¡Pruébelo ahora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo convierto una foto en un colorear por números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija \\\"Mi foto\\\", seleccione una foto de la galería o tómela, y elija el nivel de detalle y la cantidad de colores. En segundos obtiene una hoja numerada con leyenda de colores, que puede colorear en pantalla, imprimir o guardar como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mi foto se sube a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo el procesamiento se hace dentro del navegador de su celular o computadora, y la foto no se envía a ningún servidor. Tampoco se guarda al cerrar la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos colores elijo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para niños pequeños, de 5 a 8 colores y nivel \\\"Fácil\\\". Para escolares, de 10 a 14. Para adultos que quieren un resultado parecido a la foto, de 18 a 24 colores y nivel \\\"Detallado\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede colorear en el celular sin imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija un color en la fila de colores y toque las zonas que tengan ese número. En los dibujos listos el progreso se guarda, y al final puede descargar el dibujo coloreado como imagen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se imprime una hoja de colorear por números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione \\\"Imprimir\\\" y elija una impresora, o \\\"Archivo PDF\\\" para guardar y enviar. Obtiene una hoja A4 con el dibujo numerado y la leyenda con el nombre de cada color, y otra hoja que muestra cómo quedará coloreado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre \\\"Zonas\\\" y \\\"Cuadrícula\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En \\\"Zonas\\\" el dibujo se divide en formas libres, como en los kits de pintar por números. En \\\"Cuadrícula\\\" se divide en una red de cuadrados con un número en cada uno, como un mosaico; es más fácil para niños pequeños.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-core-es.js\" defer></script><script src=\"/assets/machol-tzviya-es.js\" defer></script>",
+ "og_title": "Colorear por números con su foto, gratis para imprimir",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Colorear por números",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Colorear por números: cualquier foto, para imprimir u online</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Elija un dibujo listo o una foto del celular (de los niños, de un animal, de un paisaje) y obtenga una hoja numerada con leyenda de colores. Coloree tocando la pantalla o imprima. La foto no sale de su dispositivo. Gratis, sin registro.</p>
+</header>
+<div class="tool" id="cz-app" data-src="tpl" data-style="r">
+  <h2 class="mc-step"><b>1</b> ¿Qué vamos a colorear?</h2>
+  <div class="mc-seg" id="cz-srcs" role="radiogroup" aria-label="Origen del dibujo">
+    <button type="button" role="radio" data-s="tpl" aria-checked="true">🎨 Dibujo listo</button>
+    <button type="button" role="radio" data-s="img" aria-checked="false">🖼️ Mi foto</button>
+  </div>
+  <div class="mc-box-ui" style="margin-top:.8rem">
+    <div class="cz-tplonly"><div class="cz-tpls" id="cz-tpls" role="radiogroup" aria-label="Dibujos listos"></div></div>
+    <div class="cz-imgonly cz-drop">
+      <span>📷 Elija una foto de la galería o tómela</span>
+      <button class="btn btn-gold btn-sm" type="button" id="cz-pick">Elegir foto</button>
+      <input type="file" id="cz-file" accept="image/*" hidden>
+      <span class="note">🔒 La foto se procesa dentro del celular y no se sube a ningún lado. Sale mejor con un solo motivo claro, buena luz y fondo sencillo.</span>
+    </div>
+  </div>
+
+  <h2 class="mc-step"><b>2</b> Estilo y nivel</h2>
+  <div class="mc-box-ui">
+    <div class="field"><span class="label" id="cz-styles-l">Estilo</span>
+      <div class="mc-seg" id="cz-styles" role="radiogroup" aria-labelledby="cz-styles-l">
+        <button type="button" role="radio" data-s="r">🖌️ Zonas: como pintar por números</button>
+        <button type="button" role="radio" data-s="g">🟦 Cuadrícula: como un mosaico</button>
+      </div>
+    </div>
+    <div class="mc-opts" style="margin-top:.8rem">
+      <div class="field"><label for="cz-det">Nivel de detalle</label><select id="cz-det"><option value="1">Fácil: zonas grandes (para los pequeños)</option><option value="2">Medio</option><option value="3">Detallado: para adultos</option></select></div>
+      <div class="field" id="cz-kf"><label for="cz-k">Cuántos colores</label><select id="cz-k"><option value="5">5: muy sencillo</option><option value="8">8</option><option value="10">10</option><option value="14">14</option><option value="18">18</option><option value="24">24: el más preciso</option></select></div>
+      <div class="field"><label for="cz-title">Título <span class="opt">(opcional)</span></label><input id="cz-title" type="text" maxlength="50" placeholder="Nuestro perro, Rex"></div>
+    </div>
+    <div class="mc-checks">
+      <label><input type="checkbox" id="cz-light"> Líneas y números claros (se notan menos al colorear)</label>
+      <label><input type="checkbox" id="cz-ans"> Hoja "así quedará" en la impresión</label>
+    </div>
+  </div>
+
+  <div class="cz-busy" id="cz-busy" role="status" hidden><span lang="he" dir="rtl">⏳</span> Preparando la hoja para colorear...</div>
+  <div id="cz-out" hidden>
+    <h2 class="mc-step"><b>3</b> A colorear</h2>
+    <p class="mc-sum" id="cz-sum"></p>
+    <p class="mc-msg" id="cz-msg" aria-live="polite"></p>
+    <div class="cz-box" id="cz-box"><canvas id="cz-cv" role="img" aria-label="La hoja para colorear. Elija un color y toque una zona con el mismo número."></canvas></div>
+    <p class="mc-sum" id="cz-prog" aria-live="polite"></p>
+    <div class="cz-pal" id="cz-pal" role="radiogroup" aria-label="Los colores"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="cz-hint">💡 ¿Dónde va este color?</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-zoom" aria-pressed="false">🔍 Ampliar</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-reset">Borrar</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-fillall">Colorear todo</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="cz-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-pdf">📄 Archivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-png"><span lang="he" dir="rtl">⬇</span>️ El dibujo coloreado como imagen</button>
+    </div>
+    <h2 class="mc-step"><b>4</b> Así quedará en la hoja</h2>
+    <div class="mc-prev" id="cz-prev"></div>
+  </div>
+
+  <p class="k-next">🧩 Más hojas para imprimir: <a class="gold" href="/kodesh/chanuka/tzviya/">dibujos para colorear de Janucá</a> · <a class="gold" href="/kelim/chashiva/tifzoret/">generador de sopa de letras</a> · <a class="gold" href="/kelim/chashiva/tashbetz/">generador de crucigramas</a> · <a class="gold" href="/kelim/chashiva/bingo/">generador de bingo</a>. Y para quien ama el mosaico: <a class="gold" href="/kelim/chashiva/shachor/">nonograma</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="צביעה לפי מספרים בחינם: הופכים כל תמונה לדף צביעה ממוספר, להדפסה או לצביעה בטלפון:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hoja para colorear por números a partir de una foto personal</h2>
+  <p>Colorear por números es una hoja en la que el dibujo está dividido en zonas y en cada una hay un número. Al pie hay una leyenda: a cada número, un color. Se colorea cada zona con el color de su número, y poco a poco aparece una imagen completa. Es una actividad relajante para los más pequeños, niños, adolescentes y adultos, y los kits de "pintar por números personalizado" cuestan bastante. Aquí puede convertir cualquier foto en una hoja así, gratis: de los niños, de la mascota, de los abuelos o de un paisaje de un paseo.</p>
+  <h3>Cómo funciona</h3>
+  <p>El generador reduce la foto, elige los colores que mejor la representan (con un método llamado k-means) y suaviza los bordes para que no queden puntos diminutos. Luego une las zonas demasiado pequeñas con sus vecinas, para que en cada zona haya lugar para colorear y escribir un número. El número se escribe en el punto más ancho de cada zona. Todo el trabajo se hace en el navegador, dentro de su celular o computadora; la foto no se envía a ningún servidor.</p>
+  <h3>Colorear por números para niños y adultos</h3>
+  <p>En el nivel <b>Fácil</b> las zonas son grandes y conviene elegir de 5 a 8 colores, ideal para los más pequeños y los primeros grados. En el nivel <b>Medio</b> hay más detalles, y en el nivel <b>Detallado</b> con 18 a 24 colores se obtiene una hoja desafiante para adultos, parecida a los kits de lienzo. En los dibujos listos (casa y sol, pez en el mar, mariposa, flor en maceta, globo aerostático, janukiá, auto y arcoíris) los colores ya están elegidos y las líneas son especialmente limpias.</p>
+  <h3>Zonas o cuadrícula</h3>
+  <p><b>Zonas</b> es el estilo clásico: formas libres como en los cuadros para pintar por números en lienzo. <b>Cuadrícula</b> divide la imagen en una red de cuadrados, con un número en cada uno, como un mosaico o un dibujo en píxeles. Con cuadrícula a los niños les resulta más fácil no salirse, y además es una excelente práctica para reconocer números.</p>
+  <h3>Consejos para que la foto salga linda</h3>
+  <p>Elija una foto con un solo motivo claro y fondo sencillo, con buena luz. Las caras salen mejor en primer plano. Si la hoja queda muy recargada, baje la cantidad de colores o el nivel de detalle. Si faltan detalles importantes (los ojos, por ejemplo), suba el nivel de detalle. Puede elegir "líneas claras", para que las líneas y los números casi no se vean después de colorear.</p>
+  <h3>Colorear online, imprimir y PDF</h3>
+  <p>En la pantalla elija un color de la fila de abajo y toque las zonas con el mismo número. "¿Dónde va este color?" marca todas sus zonas, y "Ampliar" ayuda con las zonas pequeñas. Al imprimir obtiene una hoja A4 con el dibujo y la leyenda, y una hoja "así quedará" para comparar al final. Para las fiestas también hay <a class="gold" href="/kodesh/chanuka/tzviya/">dibujos para colorear de Janucá</a>, y para quien ama los acertijos con dibujos está el <a class="gold" href="/kelim/chashiva/shachor/">nonograma</a>.</p>
+  <p>Puede volver a la página cuando quiera con una foto nueva e imprimir todas las copias que desee.</p>
+<p>Más dibujos para colorear para imprimir: <a href="/kelim/hadpasa/dapei-tzvia/tu-bishvat/">Tu Bishvat</a>, <a href="/kelim/hadpasa/dapei-tzvia/chayot/">animales</a>, <a href="/kelim/hadpasa/dapei-tzvia/mandalot/">mandalas</a>, <a href="/kelim/hadpasa/dapei-tzvia/purim/">Purim</a>, <a href="/kelim/hadpasa/dapei-tzvia/shabbat/">Shabat</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo convierto una foto en un colorear por números?</summary><p>Elija "Mi foto", seleccione una foto de la galería o tómela, y elija el nivel de detalle y la cantidad de colores. En segundos obtiene una hoja numerada con leyenda de colores, que puede colorear en pantalla, imprimir o guardar como PDF.</p></details>
+  <details><summary>¿Mi foto se sube a internet?</summary><p>No. Todo el procesamiento se hace dentro del navegador de su celular o computadora, y la foto no se envía a ningún servidor. Tampoco se guarda al cerrar la página.</p></details>
+  <details><summary>¿Cuántos colores elijo?</summary><p>Para niños pequeños, de 5 a 8 colores y nivel "Fácil". Para escolares, de 10 a 14. Para adultos que quieren un resultado parecido a la foto, de 18 a 24 colores y nivel "Detallado".</p></details>
+  <details><summary>¿Se puede colorear en el celular sin imprimir?</summary><p>Sí. Elija un color en la fila de colores y toque las zonas que tengan ese número. En los dibujos listos el progreso se guarda, y al final puede descargar el dibujo coloreado como imagen.</p></details>
+  <details><summary>¿Cómo se imprime una hoja de colorear por números?</summary><p>Presione "Imprimir" y elija una impresora, o "Archivo PDF" para guardar y enviar. Obtiene una hoja A4 con el dibujo numerado y la leyenda con el nombre de cada color, y otra hoja que muestra cómo quedará coloreado.</p></details>
+  <details><summary>¿Cuál es la diferencia entre "Zonas" y "Cuadrícula"?</summary><p>En "Zonas" el dibujo se divide en formas libres, como en los kits de pintar por números. En "Cuadrícula" se divide en una red de cuadrados con un número en cada uno, como un mosaico; es más fácil para niños pequeños.</p></details>
+</section>
+<!--/seo-txt-->

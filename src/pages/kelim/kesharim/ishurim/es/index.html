@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "ishurim_es",
+ "title": "Confirmar asistencia: quién viene y cuántos, gratis",
+ "description": "Marque quién viene y vea cuántas personas son, para un evento pequeño. Proyecto de jésed: gratis, sin límite y sin anuncios. ¡Arme su lista ahora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.is-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}.is-sum div{padding:.7rem .4rem;border:1px solid var(--gold-soft);border-radius:12px;text-align:center}.is-sum b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--cream)}.is-sum span{color:var(--body);font-size:.9rem}.is-list{list-style:none;display:grid;gap:.4rem;margin-top:1rem}.is-list li{display:grid;grid-template-columns:1fr auto;gap:.4rem .6rem;align-items:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.is-list .nm{font-size:1.05rem}.is-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.is-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.is-b button{font:inherit;font-size:.92rem;padding:.3rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}.is-b button[aria-pressed=true]{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold);font-weight:700}.is-b input{width:4.2rem;padding:.3rem .4rem}.is-b label{color:var(--muted);font-size:.9rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hacen confirmaciones de asistencia gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue la lista de invitados, marque quién viene y cuántas personas, y envíe un recordatorio por WhatsApp a quien no respondió. La herramienta cuenta sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta envía mensajes sola a los invitados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El mensaje se abre en su WhatsApp, y usted elige a quién enviarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para cuántos invitados sirve?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para eventos pequeños y medianos, en los que usted conoce a los invitados y puede marcar las respuestas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede pegar una lista de invitados desde WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Pegue la lista, un nombre por línea, y cada nombre entra en la lista.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sé cuántas personas vienen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Marque junto a cada invitado si viene o no, y puede escribir la cantidad de personas. El total se actualiza solo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago con quien no respondió?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione el recordatorio listo y envíeselo por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ishurim-es.js\" defer></script>",
+ "og_title": "Confirmar asistencia: quién viene y cuántos, gratis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Vida social y relaciones",
+   "/kelim/kesharim/"
+  ],
+  [
+   "Confirmación de asistencia",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Confirmación de asistencia</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Para un evento pequeño: un brit, un bar mitzvá, una reunión de amigos o un Shabat jatán. Una sola lista: quién viene, cuántas personas y quién todavía no respondió.</p>
+</header>
+<p class="note" style="text-align:center;margin:0 0 1rem">¿Quiere que los invitados respondan solos desde un enlace de WhatsApp? <a class="gold" href="/kelim/eruim/ishurim/">A la confirmación de asistencia y lista de invitados <span lang="he" dir="rtl">←</span></a></p>
+<div class="tool">
+  <form class="k-form" id="is-form" novalidate>
+    <div class="field"><label for="is-event">¿Qué evento es?</label><input id="is-event" name="event" type="text" maxlength="60" placeholder="Shabat jatán de Yosi, 21.11"></div>
+    <div class="field"><label for="is-names">Agregar invitados <span class="opt">(un nombre por línea, puede pegar una lista)</span></label><textarea id="is-names" maxlength="3000" placeholder="Familia Cohen
+Dani y Ruti
+Abuelo y abuela"></textarea></div>
+    <button class="btn btn-gold btn-block" type="submit">Agregar a la lista</button>
+  </form>
+  <div class="is-sum"><div><b id="is-yes">0</b><span>personas vienen</span></div><div><b id="is-no">0</b><span>no vienen</span></div><div><b id="is-wait">0</b><span>sin responder</span></div></div>
+  <ul class="is-list" id="is-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="is-remind" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Mensaje de recordatorio para quien no respondió</a>
+    <a class="btn btn-line btn-sm" href="#" id="is-wa" target="_blank" rel="noopener">Enviar resumen</a>
+    <button class="btn btn-line btn-sm" type="button" id="is-clear">Evento nuevo (borrar)</button>
+  </div>
+  <p class="disclaimer">El mensaje se abre en WhatsApp, y allí elige a quién enviarlo. La lista se guarda solo en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="אישורי הגעה לאירוע קטן בטלפון: מי מגיע, כמה נפשות ומי לא ענה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Confirmaciones de asistencia gratis, sin sistema ni centro de llamadas</h2>
+  <p>Para un evento grande se contrata un servicio de confirmaciones pagado. Para uno pequeño, como un brit, un bar mitzvá en casa, una reunión de amigos o un Shabat jatán, alcanza una sola lista ordenada: quién viene, cuántas personas y quién todavía no respondió.</p>
+  <h3>Pegue la lista de invitados</h3>
+  <p>Un nombre por línea, o pegue una lista entera desde WhatsApp. Junto a cada invitado marque si viene, no viene o todavía no respondió, y cuántas personas. El conteo de arriba se actualiza solo.</p>
+  <h3>Recordatorio para quien no respondió</h3>
+  <p>Con un toque se abre en WhatsApp un mensaje de recordatorio listo, y usted elige a quién enviarlo. Al final envíe un resumen a su pareja, al catering o al salón.</p>
+  <h3>¿Y después?</h3>
+  <p>Cuando ya sepa quién viene, pase a la <a class="gold" href="/kelim/eruim/hoshava/">distribución de mesas</a>. La invitación se diseña en el <a class="gold" href="/kelim/eruim/hazmana/">generador de invitaciones</a>. La lista se guarda solo en su celular.</p>
+  <h3>Cómo funciona</h3>
+  <p>Escriba el nombre del evento y pegue la lista de invitados, un nombre por línea. Puede pegar una lista entera desde WhatsApp o Excel. Junto a cada nombre marque si viene, no viene o no respondió, y cuántas personas. El resumen de arriba se actualiza solo.</p>
+  <h3>Para el catering y el salón</h3>
+  <p>"Enviar resumen" envía por WhatsApp cuántos vienen y cuántos no respondieron, a su pareja, al catering o al salón. Cuando se acerca el evento, solo llama a quien no respondió.</p>
+  <h3>Y para un evento grande</h3>
+  <p>Para una boda o un evento con cientos de invitados, el sitio tiene un sistema de confirmaciones en el que los invitados responden solos desde un enlace. La lista manual de aquí es cómoda para un evento pequeño, donde se conocen todos.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed: sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar, envíe la página a un amigo al que le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <h3>Confirmación de asistencia para un evento pequeño</h3>
+  <p>Para un cumpleaños, un Shabat con invitados, un brit en casa o un reencuentro de egresados no hace falta un sistema pagado. Pegue la lista de invitados y marque para cada uno si viene, no viene o todavía no respondió. Vea al instante cuántas personas vienen y envíe un recordatorio listo por WhatsApp a quien no respondió. Para un evento grande con invitación diseñada y enlace para los invitados está la <a class="gold" href="/kelim/eruim/ishurim/">confirmación de asistencia para eventos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hacen confirmaciones de asistencia gratis?</summary><p>Pegue la lista de invitados, marque quién viene y cuántas personas, y envíe un recordatorio por WhatsApp a quien no respondió. La herramienta cuenta sola.</p></details>
+  <details><summary>¿La herramienta envía mensajes sola a los invitados?</summary><p>No. El mensaje se abre en su WhatsApp, y usted elige a quién enviarlo.</p></details>
+  <details><summary>¿Para cuántos invitados sirve?</summary><p>Para eventos pequeños y medianos, en los que usted conoce a los invitados y puede marcar las respuestas.</p></details>
+  <details><summary>¿Ustedes guardan la lista?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Se puede pegar una lista de invitados desde WhatsApp?</summary><p>Sí. Pegue la lista, un nombre por línea, y cada nombre entra en la lista.</p></details>
+  <details><summary>¿Cómo sé cuántas personas vienen?</summary><p>Marque junto a cada invitado si viene o no, y puede escribir la cantidad de personas. El total se actualiza solo.</p></details>
+  <details><summary>¿Qué hago con quien no respondió?</summary><p>Presione el recordatorio listo y envíeselo por WhatsApp.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,347 @@
+{
+ "updated": "2026-11-18",
+ "method_note": "Investigación con fuentes web, 2026-11-18. 'verified': true = una página oficial del fabricante (Google/Samsung/Xiaomi/Android) o una nota de prensa tecnológica con fecha lo indica directamente. 'verified': false = conocimiento de comunidades o foros, o inferencia; verifíquelo en un equipo real antes de publicarlo como un hecho. Los nombres de los menús en hebreo son las traducciones más conocidas de la interfaz en hebreo; el nombre de la interfaz en inglés aparece entre paréntesis.",
+ "brands": [
+  {
+   "id": "xiaomi",
+   "name_he": "Xiaomi",
+   "models_he": "Xiaomi / Redmi / POCO",
+   "variants": [
+    {
+     "id": "xiaomi-global-google-dialer",
+     "label_he": "HyperOS 1–3 (y MIUI 12–14), versión global / europea – aplicación Google Phone",
+     "dialer": "Google Phone (com.google.android.dialer) es el marcador predeterminado y único en las ROM Global y EEA desde 2019; el marcador propio de Xiaomi (Mi Dialer) viene de serie solo en las ROM de China, India e Indonesia. Los equipos vendidos en Israel usan la ROM Global (sufijo de compilación MIXM), no verificado por importador.",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "No es una carpeta visible para el usuario. Google Phone guarda las grabaciones en un almacenamiento privado de la aplicación (según se informa, /data/data/com.google.android.dialer/files/callrecording; no es accesible sin root). Solo se exportan con Play > Compartir (prueba de XDA: se comparten como .wav).",
+     "filename": "n/a (no hay archivo accesible; el nombre del archivo compartido lo genera la aplicación)",
+     "steps_he": [
+      "Durante una llamada en curso (después de que su interlocutor conteste), toque el botón « Grabar » (Record) en la pantalla de llamada de la aplicación « Teléfono » de Google.",
+      "Ambas partes escucharán un aviso de voz que indica que la llamada se está grabando y, al final, que la grabación se ha detenido.",
+      "Para escucharla: aplicación « Teléfono » → « Inicio » (Home) → toque la llamada → « Reproducir » (Play). Para una llamada antigua: « Historial » (History).",
+      "Para guardar el archivo: en el reproductor de la grabación → « Compartir » (Share) → guárdelo en Drive o envíeselo a usted mismo."
+     ],
+     "auto_steps_he": [
+      "Aplicación « Teléfono » → ⋮ (Más opciones) → « Ajustes » → « Grabación de llamadas » (Call recording).",
+      "En « Grabar siempre » (Always record): active « Números que no están en sus contactos » y/o « Números seleccionados », y luego añada contactos.",
+      "No existe la opción « Grabar todas las llamadas »: solo números desconocidos y contactos seleccionados."
+     ],
+     "notes_he": "Si no hay ningún botón de grabación, Google no ha activado la función para esta región, operadora o equipo. Según Google, está « ampliamente disponible, pero no en todos los países ». No encontramos ninguna fuente que confirme explícitamente que Israel sea compatible con la aplicación Google Phone en equipos Xiaomi. Las grabaciones se eliminan al borrar el historial de llamadas.",
+     "source": "https://www.mi.com/global/support/faq/details/KA-541461/ ; https://support.google.com/phoneapp/answer/9803950 ; https://appuals.com/install-mi-dialer-on-hyper-os",
+     "source_date": "2026-11",
+     "verified": true,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    },
+    {
+     "id": "redmi-note-14-family",
+     "label_he": "Redmi Note 14 (4G / 5G / Pro / Pro+) – tal como se venden en Israel en 2025–2026",
+     "dialer": "ROM Global → Google Phone (la FAQ oficial de Xiaomi para HyperOS describe la grabación solo a través de la aplicación Google Phone). Lanzado en enero de 2025 con HyperOS 1/Android 14; HyperOS 3 estable (Android 16) se distribuyó en noviembre de 2025: primero Note 14 Pro+ 5G, luego Note 14 Pro 5G (OS3.0.4.0.WOOMIXM) y Note 14 4G (OS3.0.4.0.WOGMIXM); Note 14 Pro 4G, más tarde o sin confirmar. HyperOS 3.1 se distribuye en 2026.",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "No hay carpeta accesible: las grabaciones están dentro de la aplicación Google Phone (almacenamiento privado). Solo se exportan mediante Compartir.",
+     "filename": "n/a",
+     "steps_he": [
+      "Actualice la aplicación « Teléfono » de Google desde Play Store.",
+      "Durante una llamada contestada, busque un botón « Grabar » (Record) en la pantalla de llamada. Si aparece, púlselo: ambas partes escucharán un aviso de que la llamada se está grabando.",
+      "Si no hay botón de grabación, la función no está disponible en este equipo o en esta región: use una de las alternativas (altavoz + segundo dispositivo, grabadora externa)."
+     ],
+     "auto_steps_he": [
+      "Solo si existe el botón de grabación: « Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre » → números desconocidos / números seleccionados."
+     ],
+     "notes_he": "La propia Xiaomi (página de asistencia del Reino Unido) indica que los Redmi Note 14 y 14 Pro « admiten la grabación de llamadas », pero que « la disponibilidad depende de la región y de la legislación ». La grabación se hace con la aplicación de Google, no con la de Xiaomi, así que su interlocutor siempre oye un aviso. El Redmi Note 14S no admite en absoluto la grabación de llamadas (página oficial). Un rumor de julio de 2025 que decía que HyperOS 3 recuperaría el marcador de Xiaomi en la versión global no se confirmó; según informes de octubre de 2025, se mantiene el marcador de Google. Si aparece el botón de grabación en Israel no se ha verificado en un equipo: hace falta una prueba real.",
+     "source": "https://www.mi.com/uk/support/faq/details/KA-529936/ ; https://www.mi.com/uk/support/faq/details/KA-535402 ; https://www.mi.com/global/support/faq/details/KA-546557/ ; https://www.notebookcheck.net/Stable-HyperOS-3-rollout-expands-to-three-new-Redmi-and-POCO-phones.1164707.0.html ; https://www.notebookcheck.net/Stable-HyperOS-3-starts-rolling-out-to-Redmi-Note-14-and-Mi-Band-10.1174393.0.html ; https://www.xatakamovil.com/movil-y-sociedad/que-vuelva-marcador-hyperos-muchos-usuarios-xiaomi-no-quieren-app-llamadas-google-no-hay-vuelta-atras",
+     "source_date": "2025-11",
+     "verified": true,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    },
+    {
+     "id": "xiaomi-mi-dialer-cn-in-id",
+     "label_he": "MIUI 12–14 / HyperOS en versión china, india o indonesia – marcador de Xiaomi",
+     "dialer": "Xiaomi Phone / Mi Dialer (com.android.contacts / com.android.incallui) – predeterminado en las ROM de China, India e Indonesia.",
+     "builtin": "yes",
+     "announce": "no",
+     "auto": "yes",
+     "folder": "MIUI: almacenamiento interno/MIUI/sound_recorder/call_rec (mp3 en MIUI; según la FAQ de Xiaomi). HyperOS: los informes indican que los archivos ya no son visibles ahí; se accede desde el registro de llamadas (icono de micrófono) > Compartir > Descargar, que guarda en Download/.",
+     "filename": "Habitualmente 'Nombre(número)_aaaaMMddHHmmss.mp3' en MIUI – no documentado oficialmente",
+     "steps_he": [
+      "Durante una llamada, toque « Grabar » en la pantalla de llamada.",
+      "Grabaciones: aplicación « Teléfono » → « Recientes » → una llamada marcada con un icono de micrófono; o « Administrador de archivos » → MIUI → sound_recorder → call_rec (en MIUI)."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ / « Ajustes » → « Grabación de llamadas » → active « Grabar llamadas automáticamente » → elija « Todos los números » o « Números seleccionados »."
+     ],
+     "notes_he": "Es el marcador que graba sin aviso. Los equipos vendidos en Israel vienen con la versión global, así que normalmente no lo tienen. El « truco de región » (cambiar a la ROM india, Xiaomi.eu, un módulo Magisk) se menciona solo a modo informativo: exige reflashear el firmware o desbloquear el gestor de arranque, puede borrar el equipo, anular la garantía y romper las actualizaciones y las aplicaciones bancarias. No lo recomendamos.",
+     "source": "https://appuals.com/install-mi-dialer-on-hyper-os ; https://androidphoria.com/tutoriales/como-grabar-llamadas-en-xiaomi-con-hyperos ; https://www.gizbot.com/mobile/features/call-recording-on-xiaomi-how-to-enable-automatic-call-recording-on-xiaomi-smartphones-072190.html",
+     "source_date": "2025-04",
+     "verified": false,
+     "folder_he": "En MIUI: almacenamiento interno → MIUI → sound_recorder → call_rec (archivos mp3). En HyperOS: desde el registro de llamadas → la grabación → Compartir/Descargar; el archivo se guarda en Download."
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "name_he": "Samsung",
+   "models_he": "Galaxy S / A / Z / M",
+   "variants": [
+    {
+     "id": "samsung-oneui",
+     "label_he": "One UI 4–8 (Android 12–16) – marcador de Samsung",
+     "dialer": "Samsung Phone (com.samsung.android.dialer) en todos los Galaxy vendidos en Israel.",
+     "builtin": "yes",
+     "announce": "depends",
+     "auto": "yes",
+     "folder": "Almacenamiento interno/Recordings/Call (One UI 4+; versiones antiguas: Call/ o Sounds/). Formato .m4a (AAC, marca 3gp4); algunos usuarios informan de un archivo .3ga adicional.",
+     "filename": "'Call recording <nombre del contacto o número>_<aaMMdd>_<HHmmss>.m4a' (patrón de informes de usuarios; primero el nombre del contacto, luego fecha y hora) – no documentado oficialmente",
+     "steps_he": [
+      "Durante una llamada, toque « Grabar llamada » (Record call) en la pantalla de llamada (a veces dentro de ⋮ « Más »).",
+      "Grabaciones: « Teléfono » → ⋮ → « Ajustes » → « Grabar llamadas » → « Llamadas grabadas »; o « Mis archivos » → « Almacenamiento interno » → Recordings → Call."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabar llamadas » → active « Grabar llamadas automáticamente » → « Todas las llamadas » / « Números no guardados » / « Números seleccionados »."
+     ],
+     "notes_he": "Israel figura en la lista de países donde la grabación viene integrada en el marcador de Samsung (SamMobile, 2022). La página de asistencia de Samsung en EE. UU. (One UI 7+) indica que los participantes oyen un tono al inicio y al final de la grabación: esto aplica a EE. UU.; en Israel, según la experiencia de usuarios, su interlocutor no recibe aviso (no confirmado por una fuente oficial). Filtración (noviembre de 2026): One UI 9.5 podría añadir la « grabación de llamadas en otras aplicaciones » (WhatsApp/Telegram); información no oficial.",
+     "source": "https://www.samsung.com/us/support/answer/ANS10004613 ; https://www.sammobile.com/news/call-recording-samsung-galaxy-smartphones-supported-countries/ ; https://r2.community.samsung.com/t5/Galaxy-J/Auto-call-recording-file-name-format/td-p/4660357",
+     "source_date": "2026-11",
+     "verified": false,
+     "folder_he": "Almacenamiento interno → Recordings → Call (archivos m4a), en la aplicación « Mis archivos ». En versiones antiguas: Call o Sounds."
+    }
+   ]
+  },
+  {
+   "id": "pixel",
+   "name_he": "Google Pixel",
+   "models_he": "Pixel 6 y posteriores",
+   "variants": [
+    {
+     "id": "pixel-google-phone",
+     "label_he": "Pixel 6 y posteriores con Android 14+ – marcador Google Phone",
+     "dialer": "Google Phone. Grabación de llamadas (sin IA) para Pixel 6+ con Android 14+, distribuida desde noviembre de 2025 (EE. UU.) e internacionalmente en febrero de 2026 (« todos los mercados » según Google a 9to5Google). Los Pixel 9+ tienen además Call Notes (Gemini Nano, transcripción y resumen).",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "Almacenamiento privado de la aplicación Google Phone; no visible en Archivos. Exportación mediante Compartir (se informa de .wav).",
+     "filename": "n/a",
+     "steps_he": [
+      "Durante una llamada, toque « Asistencia de llamadas » (Call Assist) → « Grabación de llamadas » (Call Recording).",
+      "Ambas partes oyen un aviso de que la llamada se está grabando.",
+      "Para escucharla: « Teléfono » → « Inicio » → la llamada → « Reproducir »."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre » → números que no están en sus contactos / números seleccionados."
+     ],
+     "notes_he": "El Pixel no se vende oficialmente en Israel. Google no publica una lista de países; según 9to5Google (febrero de 2026), Google dijo que todos los mercados recibirían la función a finales de febrero de 2026 y que no se activaría en países donde la grabación está prohibida. En Israel basta el consentimiento de una parte: probablemente esté disponible, pero no encontramos ninguna fuente que lo confirme explícitamente para Israel. El aviso al interlocutor siempre suena; no hay forma oficial de desactivarlo.",
+     "source": "https://support.google.com/phoneapp/answer/9803950 ; https://9to5google.com/2026/02/19/pixel-call-recording-international/ ; https://mobilesyrup.com/2025/11/18/googles-call-recording-is-launching-on-more-pixel-devices/",
+     "source_date": "2026-02",
+     "verified": true,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    }
+   ]
+  },
+  {
+   "id": "oneplus",
+   "name_he": "OnePlus / OPPO / realme",
+   "models_he": "OnePlus / OPPO / realme (OxygenOS / ColorOS / realme UI)",
+   "variants": [
+    {
+     "id": "oneplus-global-google-dialer",
+     "label_he": "OxygenOS 13–15 / ColorOS / realme UI, versión global – marcador Google Phone",
+     "dialer": "Google Phone viene preinstalado como marcador en la mayoría de los equipos OnePlus/OPPO/realme globales (desde ~2021–2022).",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "Almacenamiento privado de Google Phone (ver Google Phone).",
+     "filename": "n/a",
+     "steps_he": [
+      "Igual que con Google Phone: durante una llamada → « Grabar », con aviso a su interlocutor; si no aparece el botón, no está disponible en su región."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre »."
+     ],
+     "notes_he": "El marcador propio de OnePlus (que graba sin aviso) volvió en el OnePlus 13s en India (junio de 2025), y se dijo que llegaría con OxygenOS 16; no confirmado oficialmente para la versión global ni para Israel. OPPO: en ColorOS con el marcador de OPPO, la grabación se activa desde los ajustes.",
+     "source": "https://www.thetechoutlook.com/news/apps/oneplus-stock-dialer-returns-on-the-recently-launched-oneplus-13s-smartphone/ ; https://www.smartprix.com/bytes/how-to-record-calls-on-oppo-realme-and-oneplus-phones-with-odialer/",
+     "source_date": "2025-06",
+     "verified": false,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    },
+    {
+     "id": "oneplus-oem-dialer",
+     "label_he": "OxygenOS 16 / ColorOS con el marcador del fabricante",
+     "dialer": "Marcador de OnePlus/OPPO (com.android.contacts / com.oplus.*) donde viene de serie (India/China, OnePlus 13s, posiblemente OxygenOS 16).",
+     "builtin": "yes",
+     "announce": "no",
+     "auto": "yes",
+     "folder": "Normalmente Almacenamiento interno/Music/Recordings/Call Recordings o Recordings/Call Recordings (varía según la versión); no verificado",
+     "filename": "desconocido / no verificado",
+     "steps_he": [
+      "Durante una llamada, « Grabar » en la pantalla de llamada.",
+      "Automático: « Teléfono » → « Ajustes » → « Grabación de llamadas » → « Grabación automática »."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → active la grabación automática para todas las llamadas o para números seleccionados."
+     ],
+     "notes_he": "Compruebe en su equipo qué marcador está instalado: si la aplicación « Teléfono » es la de Google, se aplica el caso anterior.",
+     "source": "https://www.thetechoutlook.com/news/apps/oneplus-stock-dialer-returns-on-the-recently-launched-oneplus-13s-smartphone/",
+     "source_date": "2025-06",
+     "verified": false,
+     "folder_he": "Normalmente: almacenamiento interno → Recordings → Call Recordings, o Music → Recordings (varía según la versión; no verificado)."
+    }
+   ]
+  },
+  {
+   "id": "motorola",
+   "name_he": "Motorola",
+   "models_he": "Moto G / Edge / Razr",
+   "variants": [
+    {
+     "id": "motorola-google-phone",
+     "label_he": "Motorola con el marcador Google Phone",
+     "dialer": "Google Phone es el marcador predeterminado en la mayoría de los equipos Motorola.",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "Almacenamiento privado de Google Phone.",
+     "filename": "n/a",
+     "steps_he": [
+      "Igual que con Google Phone: « Grabar » en la pantalla de llamada (si aparece), con aviso a su interlocutor."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre »."
+     ],
+     "notes_he": "La grabación en el marcador de Google llegó a los Motorola en 2020 (India). En equipos que no son Pixel se requiere Android 9+. La disponibilidad en Israel no se ha verificado.",
+     "source": "https://9to5google.com/2020/05/14/google-phone-call-recording-nokia-motorola-india/ ; https://support.google.com/phoneapp/answer/9803950",
+     "source_date": "2020-05",
+     "verified": false,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    }
+   ]
+  },
+  {
+   "id": "nokia",
+   "name_he": "Nokia (HMD)",
+   "models_he": "Nokia / HMD",
+   "variants": [
+    {
+     "id": "nokia-google-phone",
+     "label_he": "Nokia/HMD con Android y el marcador Google Phone",
+     "dialer": "Google Phone (Android One / casi stock).",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "Almacenamiento privado de Google Phone.",
+     "filename": "n/a",
+     "steps_he": [
+      "Igual que con Google Phone: « Grabar » en la pantalla de llamada (si aparece)."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre »."
+     ],
+     "notes_he": "Los Nokia en India fueron los primeros en recibir la grabación en el marcador de Google (abril de 2020). En Israel: no verificado.",
+     "source": "https://9to5google.com/2020/04/16/google-phone-call-recording-nokia-india/",
+     "source_date": "2020-04",
+     "verified": false,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "name_he": "Otro",
+   "models_he": "Cualquier equipo con el marcador Google Phone (TCL, ZTE, Sony, etc.)",
+   "variants": [
+    {
+     "id": "other-google-phone",
+     "label_he": "Cualquier equipo cuyo marcador sea la aplicación Google Phone",
+     "dialer": "Google Phone (no Pixel: Android 9+, última versión de la aplicación, equipo/operadora/país compatibles).",
+     "builtin": "depends",
+     "announce": "yes",
+     "auto": "depends",
+     "folder": "Privado de la aplicación (no accesible); Compartir para exportar.",
+     "filename": "n/a",
+     "steps_he": [
+      "Actualice Google Phone; durante una llamada en curso, toque « Grabar ». No se puede grabar antes de contestar, en espera ni en una conferencia telefónica."
+     ],
+     "auto_steps_he": [
+      "« Teléfono » → ⋮ → « Ajustes » → « Grabación de llamadas » → « Grabar siempre »."
+     ],
+     "notes_he": "La primera vez aparece un aviso para respetar la ley local. Borrar una entrada del historial de llamadas también borra su grabación. Puede programar el borrado automático después de X días.",
+     "source": "https://support.google.com/phoneapp/answer/9803950",
+     "source_date": "2026-11",
+     "verified": true,
+     "folder_he": "No hay carpeta visible: las grabaciones se guardan dentro de la aplicación « Teléfono » de Google. Para recuperarlas, use el botón « Compartir » de la grabación (recibirá un archivo wav)."
+    }
+   ]
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "check-dialer-settings",
+   "title_he": "1. Revise los ajustes de su marcador actual",
+   "how_he": "Aplicación « Teléfono » → ⋮ → « Ajustes » → busque « Grabación de llamadas ». En Samsung casi siempre está. Con Google Phone depende del país, del equipo y de la operadora.",
+   "quality_he": "Excelente: grabación directa de la línea de llamada (ambas partes se oyen claras).",
+   "pros_he": "Oficial, gratuito, sin aplicación adicional, seguro.",
+   "cons_he": "Con Google Phone, su interlocutor oye un aviso. No existe en todos los equipos ni en todas las regiones.",
+   "source": "https://support.google.com/phoneapp/answer/9803950",
+   "source_date": "2026-11"
+  },
+  {
+   "id": "speaker-second-device",
+   "title_he": "2. Altavoz + grabación en un segundo dispositivo",
+   "how_he": "Ponga la llamada en altavoz y grabe con otro dispositivo colocado cerca (otro teléfono, tableta, computadora o grabadora de voz). Es también la recomendación oficial de Xiaomi para modelos sin grabación (Redmi Note 14S).",
+   "quality_he": "Buena en una habitación tranquila; la voz de su interlocutor suena algo débil o con eco. No funciona con audífonos ni con Bluetooth.",
+   "pros_he": "Funciona en cualquier teléfono y con cualquier aplicación (incluido WhatsApp), sin aviso automático y sin permisos.",
+   "cons_he": "Necesita un dispositivo adicional; ruido de fondo; menos privado.",
+   "source": "https://www.mi.com/global/support/faq/details/KA-546557/",
+   "source_date": "2026-11"
+  },
+  {
+   "id": "same-phone-voice-recorder",
+   "title_he": "3. Altavoz + aplicación de grabación de voz en el mismo teléfono",
+   "how_he": "Pruebe iniciar la grabadora de voz del teléfono y luego pasar la llamada a altavoz.",
+   "quality_he": "En general no funciona: desde Android 10, durante una llamada es la llamada la que tiene el micrófono y una aplicación normal solo recibe silencio (solo un servicio de accesibilidad o una aplicación del sistema puede grabar a la vez).",
+   "pros_he": "No requiere dispositivo adicional, si funciona en su modelo.",
+   "cons_he": "En la mayoría de los equipos la grabación sale vacía o se interrumpe.",
+   "source": "https://developer.android.com/media/platform/sharing-audio-input",
+   "source_date": "2026-11"
+  },
+  {
+   "id": "accessibility-recorder-apps",
+   "title_he": "4. Aplicaciones de grabación basadas en accesibilidad (Cube ACR, etc.)",
+   "how_he": "Instálelas desde Play y active manualmente el componente App Connector en « Ajustes → Accesibilidad ». Una aplicación instalada fuera de la tienda requiere « Permitir ajustes restringidos » (Android 13+).",
+   "quality_he": "Su voz se oye clara; la de su interlocutor depende del fabricante y del modelo: a veces buena, a veces débil o inaudible. No funciona con audífonos ni con Bluetooth, y a veces tampoco con llamadas Wi-Fi.",
+   "pros_he": "Grabación automática, sin aviso a su interlocutor y sin dispositivo adicional.",
+   "cons_he": "Desde el 11/05/2022, la política de Google Play prohíbe usar la API de accesibilidad para grabar llamadas; la fiabilidad cambia entre actualizaciones; las versiones premium son de pago; el acceso amplio de accesibilidad es un riesgo para la privacidad.",
+   "source": "https://cubeacr.app/faq.html ; https://www.engadget.com/google-is-banning-third-party-call-recording-apps-from-the-play-store-093201443.html",
+   "source_date": "2025-03"
+  },
+  {
+   "id": "conference-service",
+   "title_he": "5. Servicio de grabación en la nube / llamada en conferencia / centralita virtual",
+   "how_he": "Añada a la llamada el número de un servicio de grabación (conferencia) o llame a través de una centralita virtual o un servicio VoIP con grabación integrada.",
+   "quality_he": "Muy buena (grabación en la red).",
+   "pros_he": "Funciona en cualquier teléfono, incluso con audífonos.",
+   "cons_he": "Normalmente es de pago; la grabación queda almacenada en un tercero; algunos servicios reproducen un aviso; hay que unir las llamadas.",
+   "source": "https://www.engadget.com/google-is-banning-third-party-call-recording-apps-from-the-play-store-093201443.html",
+   "source_date": "2022-04"
+  },
+  {
+   "id": "warning-root-roms-apk",
+   "title_he": "Atención: root, ROM no oficial, « truco de región », APK de origen desconocido",
+   "how_he": "No los recomendamos: métodos como cambiar a una ROM india o Xiaomi.eu, un módulo Magisk o BCR (requiere root), o una « herramienta para recuperar la grabación » encontrada en blogs.",
+   "quality_he": "BCR con root graba directamente de la línea de llamada con alta calidad, pero exige root.",
+   "pros_he": "—",
+   "cons_he": "Borrado del equipo, anulación de la garantía, fallos en aplicaciones bancarias y Google Wallet, fin de las actualizaciones de seguridad, malware en APK desconocidos. Android restringe las instalaciones fuera de la tienda (ajustes restringidos, verificación de desarrolladores 2026–2027).",
+   "source": "https://appuals.com/install-mi-dialer-on-hyper-os ; https://github.com/chenxiaolong/BCR",
+   "source_date": "2025-04"
+  }
+ ],
+ "whatsapp": {
+  "he": "Ni WhatsApp ni Telegram incluyen grabación de llamadas en Android (a noviembre de 2026). Los marcadores de Google y Samsung solo graban llamadas móviles normales. La grabación de pantalla de Android normalmente no capta el audio de la llamada, porque la captura de audio de otras aplicaciones solo se permite para tipos de audio multimedia, juego o desconocido, no para llamadas (VOICE_COMMUNICATION). Opciones: altavoz + segundo dispositivo; aplicaciones de accesibilidad como Cube ACR (resultados variables según el equipo). Filtración de noviembre de 2026: One UI 9.5 de Samsung podría añadir la « grabación de llamadas en otras aplicaciones »; no oficial.",
+  "source": "https://developer.android.com/media/platform/av-capture ; https://gadgets.beebom.com/news/one-ui-9-5-samsung-phones-record-whatsapp-telegram-google-meet-calls-report ; https://www.jotme.io/blog/how-to-record-whatsapp-call"
+ },
+ "law_il": {
+  "he": "Ley israelí de escuchas clandestinas, 5739-1979, sección 1: « escucha clandestina » es escuchar sin el consentimiento de ninguna de las partes de la conversación; « parte de la conversación » es quien habla o a quien va dirigida la conversación. Por lo tanto, quien participa en una conversación tiene, en principio, derecho a grabarla, incluso sin que lo sepa la otra parte (es una « grabación oculta », no una « escucha clandestina »). Grabar una conversación entre otras personas en la que usted no participa está prohibido y constituye delito. Así lo resume el Dictamen 1/19 del Defensor del Público contra los jueces (Ministerio de Justicia, 10/04/2019). Salvedades: existen casos especiales (por ejemplo, una audiencia judicial), y el uso o la difusión de una grabación puede infringir la ley de protección de la privacidad. Es información general, no asesoramiento legal.",
+  "source": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/1-19/he/Opinion_119.pdf"
+ }
+}

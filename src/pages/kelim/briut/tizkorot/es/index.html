@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tizkorot_es",
+ "title": "Recordatorio de medicamentos gratis, sin aplicación",
+ "description": "Recordatorio de medicamentos que suena a tiempo, aun con la página cerrada. Elija horas y días y agréguelos al calendario de su celular. Úselo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Hay una aplicación gratis para recordar medicamentos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y funciona sin descargar nada. Abra la página en el celular, escriba el nombre del medicamento, elija las horas y toque agregar al calendario. El calendario del celular suena a tiempo todos los días. Gratis, sin registro ni anuncios, y todo se guarda solo en el celular. También puede agregar la página a la pantalla de inicio y se abre como una aplicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿El recordatorio suena aun con la página cerrada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, después de agregarlo al calendario. El aviso lo envía el calendario del celular, aun con la página y el navegador cerrados. Los avisos y la lectura en voz alta de la propia página solo funcionan mientras esté abierta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en iPhone y Samsung?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En iPhone y Samsung el botón abre la opción de agregar al calendario del celular, y quien usa Google Calendar toca el botón de Google Calendar. En Google Calendar el aviso se fija según la configuración del calendario (a veces 30 minutos antes), y puede cambiarlo a 'a la hora del evento' al editar el evento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo llevar recordatorios de medicamentos de un padre mayor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba para quién (mamá, papá, abuelo), imprima un horario semanal para el refrigerador y envíe por WhatsApp a sus hermanos la lista o una actualización de lo que ya se tomó hoy. Lo mejor es agregar los recordatorios al calendario del celular de su padre o madre, para que el aviso le aparezca a él o a ella.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay recordatorio por voz y letra grande?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón 'Leer en voz alta' dice el nombre del medicamento a su hora, mientras la página esté abierta, y el botón 'Letra grande' agranda toda la herramienta. En el calendario puede elegir el sonido del aviso, y también está la opción de que el recordatorio se repita 10 minutos después.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sé cuándo se acaban las pastillas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba cuántas pastillas hay en la caja y con cada marca de 'tomado' el número baja. La herramienta calcula para cuántos días alcanza y avisa cuando queda una semana. También puede fijar una fecha para renovar la receta, y se agrega al calendario junto con el recordatorio.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-es.js\" defer></script>",
+ "og_title": "Recordatorio de medicamentos en el celular: gratis y sin aplicación",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/"
+  ],
+  [
+   "Recordatorio de medicamentos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Recordatorio de medicamentos, sin descargar una aplicación</h1>
+  <p class="sub">Elija horas y días y agréguelos con un toque al calendario del celular. El recordatorio suena a tiempo, aun con la página cerrada. También para sus padres, con letra grande y en voz alta. Gratis, sin registro, y todo queda solo en su dispositivo.</p>
+</header>
+<div class="tool">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Activar avisos con la página abierta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Leer en voz alta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Letra grande</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Avisar a la familia qué se tomó</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+  <p class="tz-banner tz-hide" id="tz-import">¿Tiene una lista en "Mis medicamentos" (<b id="tz-import-n"></b>). <button type="button" id="tz-import-b">traerlos aquí</button><span class="tz-msg" id="tz-import-msg" aria-live="polite" style="display:block"></span></p>
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Nuevo recordatorio</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">¿Qué tipo de recordatorio es?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">¿Qué hay que recordar?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Omepradex 20 mg / medir la presión"></div>
+    <div class="field"><label for="tz-who">¿Para quién? <span class="opt">(opcional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mamá / abuelo / yo"></div>
+    <div class="field"><span class="label" id="tz-presets-l">¿A qué horas? <span class="opt">(pueden ser varias)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Otra hora"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Otra hora</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">¿Cada cuánto?</label>
+      <select id="tz-rep"><option value="d">Todos los días</option><option value="w">Solo ciertos días de la semana</option><option value="n">Cada cierto número de días</option><option value="o">Una sola vez</option><option value="m">Cada mes</option><option value="y">Cada año</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">¿Qué días?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">¿Cada cuántos días?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">Empezar desde la fecha</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Hasta la fecha <span class="opt">(opcional; por ejemplo, fin del tratamiento)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Nota <span class="opt">(opcional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Después de comer / con un vaso de agua"></div>
+    <details class="tz-more" id="tz-more"><summary>Más opciones: cuántas pastillas hay, renovar la receta, segundo aviso</summary>
+      <div class="field"><label for="tz-stock">¿Cuántas pastillas hay en la caja? <span class="opt">(opcional; baja con cada marca)</span></label><input id="tz-stock" type="number" min="0" max="9999" inputmode="numeric" placeholder="30"></div>
+      <div class="field"><label for="tz-refill">¿Cuándo renovar la receta? <span class="opt">(opcional; se agrega al calendario)</span></label><input id="tz-refill" type="date"></div>
+      <div class="field"><label for="tz-pre">¿Avisar también con anticipación? <span class="opt">(en el calendario)</span></label><select id="tz-pre"><option value="">No, solo a la hora</option><option value="PT15M">15 minutos antes</option><option value="PT1H">Una hora antes</option><option value="P1D">Un día antes</option><option value="P7D">Una semana antes</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Avisar de nuevo 10 minutos después (en el calendario)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Guardar el recordatorio</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancelar la edición</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Mis recordatorios</h3>
+    <p class="note">Para que el recordatorio suene aun con la página cerrada: toque "Agregar al calendario del celular" (iPhone y Samsung) o "A Google Calendar".</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Todos los recordatorios al calendario, de una vez</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimir un horario semanal para el refrigerador</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la lista a la familia</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>El archivo se descargó. ¿Y ahora?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> se abre una ventana: toque "Agregar todo" y elija un calendario.</li>
+        <li><b>Samsung:</b> abra el archivo descargado (en la notificación de arriba o en "Mis archivos") <span lang="he" dir="rtl">→ "</span>Calendario Samsung" <span lang="he" dir="rtl">→</span> guardar.</li>
+        <li><b>Google Calendar en Android:</b> la aplicación no abre archivos; use el botón "A Google Calendar".</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">Lo que se marcó en los últimos días</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">La herramienta ayuda a recordar y no da consejo médico. Cuándo y cómo tomar un medicamento, solo según su médico o farmacéutico. ¿Olvidó una dosis? Pregunte al farmacéutico qué hacer y no la duplique por su cuenta. Todo se guarda solo en este celular.</p>
+  <p class="k-next"><span lang="he" dir="rtl">⏰</span> ¿Un recordatorio para otra cosa: un pago, un cumpleaños, una llamada? <a class="gold" href="/kelim/machshev/tizkoret/">Recordatorio en el celular para todo</a> (la misma lista).</p>
+  <p class="k-next">💊 Lista de medicamentos para imprimir y para el médico, con alergias: <a class="gold" href="/kelim/briut/trufot/">Mis medicamentos</a>. 🩺 ¿Tiene una cita? <a class="gold" href="/kelim/briut/rofe/">Preparación para la consulta médica</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תזכורת לתרופות שבאמת מצלצלת בזמן – נכנסת ליומן בטלפון, עם הקראה בקול וכתב גדול, גם להורים. בחינם ובלי להוריד אפליקציה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Recordatorio de medicamentos que suena a tiempo, sin descargar una aplicación</h2>
+  <p>"¿Ya tomé la pastilla?" es una de las preguntas más comunes en casa, sobre todo cuando hay varios medicamentos a varias horas, o cuando uno se preocupa por un padre mayor. La mayoría de quienes buscan una aplicación de recordatorio de medicamentos descubren que hay que descargarla, registrarse, ver anuncios y a veces pagar. Aquí es distinto: usted arma el recordatorio en una sola página y lo pone en el calendario que ya tiene en el celular. El calendario suena a la hora correcta todos los días, aun con la página y el navegador cerrados, sin cuenta y sin que nada salga del celular.</p>
+  <h3>Cómo poner un recordatorio de medicamentos en el celular, en tres pasos</h3>
+  <p>Escriba qué recordar: el nombre del medicamento y la dosis, o cualquier otra cosa: tomar agua, medir la presión o el azúcar, cambiar un parche, una píldora anticonceptiva, un turno para un análisis. Elija una o varias horas (mañana, mediodía, noche, antes de dormir o cualquier otra) y la frecuencia: todos los días, solo ciertos días de la semana, cada cierto número de días o una sola vez. También puede fijar una fecha final, por ejemplo para una semana de antibiótico. Al final toque "Agregar al calendario del celular" en iPhone y Samsung, o "A Google Calendar", y listo.</p>
+  <h3>Como un reloj despertador para medicamentos, pero en el celular</h3>
+  <p>Quien busca un despertador que hable y recuerde tomar las pastillas puede activar aquí la lectura en voz alta: a la hora fijada la página dice en hebreo qué tomar, mientras esté abierta. El botón "Letra grande" agranda toda la herramienta, y el recordatorio del calendario puede repetirse diez minutos después para quien no lo oyó la primera vez.</p>
+  <h3>Qué se tomó hoy y cuándo se acaba la caja</h3>
+  <p>En la parte superior de la página aparece la lista de hoy ordenada por hora, donde se marca "tomado" o "hecho". Lo que ya tocaba y aún no está marcado se resalta en dorado, y las marcas se reinician solas cada mañana. Abajo se ve lo que se marcó en cada uno de los últimos 14 días. Si escribe cuántas pastillas hay en la caja, el número baja con cada marca, y la herramienta avisa cuando queda una semana: es momento de comprar o renovar la receta. La fecha de renovación de la receta se puede agregar al calendario junto con el recordatorio.</p>
+  <h3>Recordatorio de medicamentos para padres mayores y cuidadores</h3>
+  <p>Hay un campo "¿Para quién?", así puede llevar recordatorios para mamá, papá o el abuelo. Imprima un horario semanal para el refrigerador con casillas para marcar, envíe la lista a sus hermanos por WhatsApp y, al final del día, mande una actualización breve de lo que ya se tomó y lo que no. Lo mejor es abrir la página en el celular de su padre o madre y agregar allí al calendario; así el aviso le aparece a él o a ella.</p>
+  <h3>Privacidad, y lo que la herramienta no hace</h3>
+  <p>No hay registro ni servidor. Los recordatorios se guardan solo en su celular y entran solo en su calendario. La herramienta ayuda a recordar y no da consejo médico: las horas y la dosis se fijan con el médico o el farmacéutico, y quien olvide una dosis pregunte al farmacéutico qué hacer. Más herramientas de salud: <a class="gold" href="/kelim/briut/trufot/">Mis medicamentos</a> : una lista para imprimir con alergias, <a class="gold" href="/kelim/briut/madadim/">Diario de mediciones</a> para la presión y el azúcar, <a class="gold" href="/kelim/briut/rofe/">Preparación para la consulta médica</a>, y <a class="gold" href="/kelim/briut/">Todas las herramientas de salud</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Hay una aplicación gratis para recordar medicamentos?</summary><p>Sí, y funciona sin descargar nada. Abra la página en el celular, escriba el nombre del medicamento, elija las horas y toque agregar al calendario. El calendario del celular suena a tiempo todos los días. Gratis, sin registro ni anuncios, y todo se guarda solo en el celular. También puede agregar la página a la pantalla de inicio y se abre como una aplicación.</p></details>
+  <details><summary>¿El recordatorio suena aun con la página cerrada?</summary><p>Sí, después de agregarlo al calendario. El aviso lo envía el calendario del celular, aun con la página y el navegador cerrados. Los avisos y la lectura en voz alta de la propia página solo funcionan mientras esté abierta.</p></details>
+  <details><summary>¿Funciona en iPhone y Samsung?</summary><p>Sí. En iPhone y Samsung el botón abre la opción de agregar al calendario del celular, y quien usa Google Calendar toca el botón de Google Calendar. En Google Calendar el aviso se fija según la configuración del calendario (a veces 30 minutos antes), y puede cambiarlo a 'a la hora del evento' al editar el evento.</p></details>
+  <details><summary>¿Puedo llevar recordatorios de medicamentos de un padre mayor?</summary><p>Sí. Escriba para quién (mamá, papá, abuelo), imprima un horario semanal para el refrigerador y envíe por WhatsApp a sus hermanos la lista o una actualización de lo que ya se tomó hoy. Lo mejor es agregar los recordatorios al calendario del celular de su padre o madre, para que el aviso le aparezca a él o a ella.</p></details>
+  <details><summary>¿Hay recordatorio por voz y letra grande?</summary><p>Sí. El botón 'Leer en voz alta' dice el nombre del medicamento a su hora, mientras la página esté abierta, y el botón 'Letra grande' agranda toda la herramienta. En el calendario puede elegir el sonido del aviso, y también está la opción de que el recordatorio se repita 10 minutos después.</p></details>
+  <details><summary>¿Cómo sé cuándo se acaban las pastillas?</summary><p>Escriba cuántas pastillas hay en la caja y con cada marca de 'tomado' el número baja. La herramienta calcula para cuántos días alcanza y avisa cuando queda una semana. También puede fijar una fecha para renovar la receta, y se agrega al calendario junto con el recordatorio.</p></details>
+</section>
+<!--/seo-txt-->

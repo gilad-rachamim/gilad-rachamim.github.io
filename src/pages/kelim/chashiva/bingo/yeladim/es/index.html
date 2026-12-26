@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machol_bingo_kids_es",
+ "title": "Bingo para niños para imprimir gratis, con dibujos",
+ "description": "Bingo para niños gratis: cartones de 3×3 con dibujos para el jardín y bingo de palabras y números para la clase. ¡Imprima los suyos hoy!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se juega bingo con niños pequeños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para los más pequeños elija un tablero de 3×3 con casilla libre en el centro y palabras con un dibujo pequeño cada una; así también el niño que aún no lee reconoce la casilla. El adulto sortea y lee, y los niños marcan. Quien completa una fila grita \\\"¡bingo!\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Desde qué edad se puede jugar bingo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Desde los 3 o 4 años aproximadamente, con un tablero de 3×3 y dibujos. Desde los 6 se puede un tablero de 4×4 y bingo de palabras para practicar lectura, y desde 2.º o 3.º grado también bingo de números y de tablas de multiplicar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay bingo de Janucá y de las festividades para niños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Haga clic en un tema listo (Janucá, Purim, Pésaj, Sucot, Tu BiShvat, Shavuot y Día de la Independencia) y recibe palabras y dibujos de la festividad. Puede cambiar y agregar palabras antes de imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos cartones se necesitan para una clase o un jardín?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un cartón por niño. Por defecto son 30 cartones distintos y puede elegir hasta 200. Imprima 2, 4 o 6 cartones por página para ahorrar papel.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede jugar bingo para niños sin imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Envíe un enlace al grupo de padres y cada niño recibe su propio cartón en el celular o la tableta y marca con un toque. Sirve también para un cumpleaños y para una familia repartida en varias casas.\"}}, {\"@type\": \"Question\", \"name\": \"¿El bingo para niños es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, gratis, sin registro y sin anuncios. Se puede imprimir y repartir en el jardín, en la clase, en un movimiento juvenil y en casa todo lo que quiera.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-es.js\" defer></script><script src=\"/assets/machol-core-es.js\" defer></script><script src=\"/assets/machol-bingo-es.js\" defer></script>",
+ "og_title": "Bingo para niños: cartones con dibujos, gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Generador de bingo",
+   "/kelim/chashiva/bingo/"
+  ],
+  [
+   "Bingo para niños",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bingo para niños: cartones con dibujos para imprimir</h1>
+  <p class="sub">Juego de bingo para el jardín, la clase y el cumpleaños: tablero de 3×3 con un dibujo junto a cada palabra, temas listos para cada festividad y un cartón distinto para cada niño. Imprima, o que cada niño juegue en el celular. Gratis.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w" data-example="chayot" data-z="3" data-wkey="-kids">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 Lo invitaron a un bingo</span><b id="bg-from-t">Bingo</b>
+    <p class="note">Este es su cartón. Toque la palabra cuando el animador la lea. ¡Una fila completa, vertical, horizontal o diagonal, es bingo!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Borrar las marcas</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Otro cartón</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Crear mi propio bingo</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> ¿Qué habrá en los cartones?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Tipo de bingo">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Bingo de palabras</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Bingo de números</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">Desde el número</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">Hasta el número</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Bingo clásico: columnas B-I-N-G-O, cada una con su propio rango de números</label></div>
+      <p class="note">El clásico: del 1 al 75 en un tablero de 5×5. Para los más pequeños: del 1 al 20 en un tablero de 3×3. Para practicar las tablas de multiplicar: en modo palabras escriba "6×7" y similares.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> Los cartones</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Tamaño del tablero</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · para pequeños</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · clásico</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Cuántos cartones</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Cartones por página</label><select id="bg-per"><option value="1">1 – grande</option><option value="2">2</option><option value="4">4</option><option value="6">6 – pequeños</option></select></div>
+        <div class="field"><label for="bg-title">Título <span class="opt">(opcional)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Bingo de Janucá de la clase de 3.º"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Casilla libre en el centro</label><input id="bg-ft" type="text" maxlength="14" placeholder="Libre ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Casilla libre en el centro (en tableros de 3×3 y 5×5)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Dibujo pequeño junto a la palabra (para los más pequeños)</label>
+        <label><input type="checkbox" id="bg-name"> Línea para el nombre</label>
+        <label><input type="checkbox" id="bg-callp"> Hoja del animador con todos los elementos</label>
+        <label><input type="checkbox" id="bg-slips"> Papelitos para recortar y sortear</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Crear los cartones de bingo</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> Los cartones están listos</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="El cartón anterior"><span lang="he" dir="rtl">›</span></button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="El cartón siguiente"><span lang="he" dir="rtl">‹</span></button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 Archivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Cada uno en su celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Copiar enlace</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Otros cartones</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Modo animador: sortear y leer</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Sortear</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 Repetir</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo"><span lang="he" dir="rtl">↩</span> Deshacer</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">Juego nuevo</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Leer en voz alta</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="Lo que ya salió"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">¿Alguien gritó "bingo"? Número de cartón:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk"><span lang="he" dir="rtl">✓</span> Revisar el cartón</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> Así se verá en la página</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Más generadores: <a class="gold" href="/kelim/chashiva/tashbetz/">Generador de crucigramas (en hebreo)</a> · <a class="gold" href="/kelim/chashiva/tifzoret/">Generador de sopas de letras (en hebreo)</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorear por números (en hebreo)</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחולל בינגו בחינם: כרטיסים שונים לכל ילד, במילים, במספרים או לפי נושא. להדפסה או בטלפון:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bingo para niños: sencillo, tranquilo y educativo</h2>
+  <p>El bingo es un juego que los niños entienden en un minuto: cada uno tiene un cartón, alguien lee y todos buscan. De paso practican la escucha, el reconocimiento de palabras y números y los turnos, sin que se sienta como una clase. El generador crea un cartón distinto para cada niño, así que no hay dos niños que lleguen al bingo exactamente al mismo tiempo, y nadie copia del compañero.</p>
+  <h3>Bingo con dibujos para el jardín y los más pequeños</h3>
+  <p>Para niños que todavía no leen elija un tablero de <b>3×3</b> con una casilla libre en el centro. Junto a cada palabra se imprime un dibujo pequeño (un león, una manzana, un sevivón, o perinola de Janucá) y el niño reconoce la casilla por la imagen. Así hay 8 casillas que llenar, un juego corto de pocos minutos que se ajusta a la atención de los 3 a 5 años. En la página ya hay preparado el tema "Animales"; haga clic en otro tema y las palabras cambian al instante.</p>
+  <p>Después del juego pueden seguir coloreando: <a class="gold" href="/kelim/hadpasa/dapei-tzvia/">Páginas para colorear para imprimir (en hebreo)</a>.</p>
+  <h3>Bingo de 1.º a 6.º grado</h3>
+  <p>Desde 1.º grado se pasa al tablero <b>4×4</b> y al bingo de palabras para practicar lectura: escriba las palabras de la lección o elija un tema listo. En los grados más altos se puede usar bingo de números, bingo de tablas de multiplicar (escriba "6×7" en el cartón y lea "42") y bingo en inglés para vocabulario. Los maestros reciben también una hoja del animador con todos los elementos y papelitos para recortar y sortear de un sombrero.</p>
+  <h3>Bingo de Janucá y de todas las festividades</h3>
+  <p>Hay temas listos para Janucá, Purim, Pésaj, Rosh Hashaná, Sucot, Tu BiShvat, Shavuot y el Día de la Independencia, cada uno con palabras y dibujos apropiados. El bingo de Janucá con sevivonim y sufganiot es una excelente actividad para la fiesta de Janucá en el jardín o para una reunión familiar alrededor de las velas.</p>
+  <h3>En un cumpleaños y sin impresora</h3>
+  <p>Para un cumpleaños elija el tema "Cumpleaños y fiesta", y puede agregar los nombres de los niños invitados. ¿No tiene impresora? Envíe un enlace al grupo de padres y cada niño recibe un cartón en el celular. ¿Quiere más opciones, como bingo de números del 1 al 75 para adultos? Todo está en el <a class="gold" href="/kelim/chashiva/bingo/">generador de bingo (en hebreo)</a> completo. Para más actividades infantiles hay <a class="gold" href="/kelim/chashiva/sudoku/yeladim/">sudoku para niños (en hebreo)</a> con dibujos, <a class="gold" href="/kelim/chashiva/tifzoret/">sopa de letras para imprimir (en hebreo)</a> y <a class="gold" href="/kelim/chashiva/galgal/">la rueda de la suerte (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se juega bingo con niños pequeños?</summary><p>Para los más pequeños elija un tablero de 3×3 con casilla libre en el centro y palabras con un dibujo pequeño cada una; así también el niño que aún no lee reconoce la casilla. El adulto sortea y lee, y los niños marcan. Quien completa una fila grita "¡bingo!".</p></details>
+  <details><summary>¿Desde qué edad se puede jugar bingo?</summary><p>Desde los 3 o 4 años aproximadamente, con un tablero de 3×3 y dibujos. Desde los 6 se puede un tablero de 4×4 y bingo de palabras para practicar lectura, y desde 2.º o 3.º grado también bingo de números y de tablas de multiplicar.</p></details>
+  <details><summary>¿Hay bingo de Janucá y de las festividades para niños?</summary><p>Sí. Haga clic en un tema listo (Janucá, Purim, Pésaj, Sucot, Tu BiShvat, Shavuot y Día de la Independencia) y recibe palabras y dibujos de la festividad. Puede cambiar y agregar palabras antes de imprimir.</p></details>
+  <details><summary>¿Cuántos cartones se necesitan para una clase o un jardín?</summary><p>Un cartón por niño. Por defecto son 30 cartones distintos y puede elegir hasta 200. Imprima 2, 4 o 6 cartones por página para ahorrar papel.</p></details>
+  <details><summary>¿Se puede jugar bingo para niños sin imprimir?</summary><p>Sí. Envíe un enlace al grupo de padres y cada niño recibe su propio cartón en el celular o la tableta y marca con un toque. Sirve también para un cumpleaños y para una familia repartida en varias casas.</p></details>
+  <details><summary>¿El bingo para niños es gratis?</summary><p>Sí, gratis, sin registro y sin anuncios. Se puede imprimir y repartir en el jardín, en la clase, en un movimiento juvenil y en casa todo lo que quiera.</p></details>
+</section>
+<!--/seo-txt-->
