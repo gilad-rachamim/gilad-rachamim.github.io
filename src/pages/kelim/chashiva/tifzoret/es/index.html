@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machol_tifzoret_es",
+ "title": "Sopa de letras para imprimir: créela gratis",
+ "description": "Sopa de letras para imprimir: escriba sus palabras o elija un tema y obtenga la cuadrícula con su solución. Cuatro niveles, gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se prepara una sopa de letras para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba las palabras (una por línea o separadas por comas) o elija un tema listo, elija el nivel y toque “Crear la sopa de letras”. Después toque “Imprimir” o “Archivo PDF”. Obtendrá una hoja A4 con el tablero y la lista de palabras, y una hoja de soluciones aparte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué nivel conviene para 1.º y 2.º grado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El nivel “Fácil”: palabras solo en horizontal y hacia abajo, sin palabras al revés ni letras compartidas, y un tablero pequeño de 8 a 10 filas. Conviene de 6 a 10 palabras cortas. A partir de 3.er grado se puede usar “Medio”, con diagonales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede hacer una sopa de letras en inglés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba las palabras en inglés y el tablero se arma en mayúsculas de izquierda a derecha. En el tema “Inglés” hay listas listas para niños: colores, miembros de la familia, escuela y animales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas palabras conviene poner en una sopa de letras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para niños pequeños de 6 a 10 palabras, para los grados superiores de 12 a 20, y para adultos hasta 30. Cuantas más palabras, más grande es el tablero. Si una palabra no entra, aparece un aviso, y puede elegir un tablero más grande o un nivel con más direcciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay hoja de soluciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Al imprimir y en el PDF hay una hoja de soluciones con cada palabra marcada en un color distinto. En pantalla hay un botón “Revelar las palabras”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se resuelve una sopa de letras en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Arrastre el dedo desde la primera letra de la palabra hasta la última, o toque la primera letra y después la última. La palabra encontrada se colorea y se tacha de la lista, y el cronómetro muestra cuánto tiempo tardó.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-es.js\" defer></script><script src=\"/assets/machol-core-es.js\" defer></script><script src=\"/assets/machol-tifzoret-es.js\" defer></script>",
+ "og_title": "Sopa de letras para imprimir: créela gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Generador de sopa de letras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sopa de letras para imprimir</h1>
+  <p class="sub">Escriba palabras, elija un tema, o ambas cosas, y obtenga una sopa de letras lista con hoja de soluciones. Cuatro niveles, en hebreo y en inglés. Resuelva en el celular, imprima o envíe a la clase. Gratis y sin registro.</p>
+</header>
+<div class="tool" id="tz-app">
+  <div class="mc-from mc-sonly" id="tz-from" hidden>
+    <span>🔎 Ha recibido una sopa de letras</span><b id="tz-from-t">Sopa de letras</b>
+    <p class="note">Arrastre el dedo desde la primera letra de la palabra hasta la última, o toque la primera letra y luego la última.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tz-own">🔎 Crear mi propia sopa de letras</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Las palabras</h2>
+    <div class="mc-box-ui"><div id="tz-words"></div></div>
+    <h2 class="mc-step"><b>2</b> El nivel y el tablero</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tz-lvl">Nivel</label><select id="tz-lvl"><option value="1">Fácil: horizontal y hacia abajo (1.º y 2.º grado)</option><option value="2">Medio: también en diagonal</option><option value="3">Difícil: también al revés</option><option value="4">Experto: las 8 direcciones</option></select></div>
+        <div class="field"><label for="tz-size">Tamaño del tablero</label><select id="tz-size"><option value="0">Automático, según las palabras</option><option value="10">10×10</option><option value="12">12×12</option><option value="15">15×15</option><option value="18">18×18</option></select></div>
+        <div class="field"><label for="tz-listm">Lista de palabras en la hoja</label><select id="tz-listm"><option value="w">Las palabras</option><option value="c">Definiciones: encuentre según la pista</option></select></div>
+        <div class="field"><label for="tz-title">Título <span class="opt">(opcional)</span></label><input id="tz-title" type="text" maxlength="50" placeholder="Sopa de letras de animales"></div>
+      </div>
+      <div class="mc-checks"><label><input type="checkbox" id="tz-ans"> Hoja de soluciones al imprimir</label></div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tz-make">🔎 Crear la sopa de letras</button>
+  </div>
+
+  <div id="tz-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> La sopa de letras está lista</h2>
+    <p class="mc-sum" id="tz-sum"></p>
+    <div class="mc-warn" id="tz-miss" hidden></div>
+    <div class="tz-bar"><span>Arrastre desde la primera letra hasta la última</span><span id="tz-time" aria-live="off"></span></div>
+    <div class="tz-grid" id="tz-grid" role="group" aria-label="Tablero de la sopa de letras"></div>
+    <p class="mc-msg" id="tz-msg" aria-live="polite"></p>
+    <div class="tz-list" id="tz-list"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tz-new">🔀 Tablero nuevo</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-reveal">Revelar las palabras</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-restart">Empezar de nuevo</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tz-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-pdf">📄 Archivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-send"><svg class="ic"><use href="#wa"/></svg> Enviar para resolver en el celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-copy">🔗 Copiar enlace</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Así se verá en la hoja</h2>
+      <div class="mc-prev" id="tz-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Más generadores: <a class="gold" href="/kelim/chashiva/tashbetz/">Generador de crucigramas</a> · <a class="gold" href="/kelim/chashiva/bingo/">Generador de bingo</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorear por números</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחולל תפזורת בחינם: כותבים מילים או בוחרים נושא, ומקבלים תפזורת להדפסה עם פתרון, או לפתרון בטלפון:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sopa de letras para imprimir, en unos segundos</h2>
+  <p>Una sopa de letras es un tablero de letras donde se esconden palabras (en horizontal, en vertical, en diagonal y a veces al revés) y hay que encontrarlas y marcarlas todas. Es una actividad tranquila y divertida para niños y adultos, y ejercita la lectura, la ortografía, el rastreo visual y la concentración. En el generador puede crear su propia sopa de letras: con las palabras de la clase, con el tema de la fiesta, con vocabulario en inglés o con los nombres de los niños del aula. El tablero se arma solo, las letras restantes se rellenan al azar, y al final obtiene una hoja lista para imprimir y una hoja de soluciones con cada palabra marcada en color.</p>
+  <h3>Cuatro niveles: de la sopa de letras para niños a la difícil</h3>
+  <p><b>Fácil</b> : las palabras van solo en horizontal (de derecha a izquierda) y hacia abajo, sin compartir letras. Apto para 1.º y 2.º grado y para quien recién empieza a leer. <b>Medio</b> : agrega palabras en diagonal. <b>Difícil</b> : agrega palabras al revés, y las letras de relleno se toman de las propias palabras, así que es más difícil distinguirlas. <b>Experto</b> : las ocho direcciones y palabras que comparten letras entre sí. El tamaño del tablero se define solo según la cantidad y el largo de las palabras, y también puede elegir un tamaño fijo.</p>
+  <h3>Sopa de letras por tema</h3>
+  <p>Toque un tema listo (Janucá, Purim, Pésaj, Rosh Hashaná, Sucot, Tu BiShvat, Shavuot, Shabat, animales, frutas y verduras, el cuerpo humano, el espacio, ciencias, la Tierra de Israel, personajes del Tanaj, profesiones, deportes, transporte, invierno, verano, la escuela y música) y obtendrá una lista de palabras ya preparada. Puede borrar y agregar, o elegir <span lang="he" dir="rtl">“</span>las dos cosas<span lang="he" dir="rtl">”:</span> escribir algunas palabras suyas y dejar que el generador complete.</p>
+  <h3>Sopa de letras en inglés</h3>
+  <p>Las palabras en inglés se escriben en mayúsculas y el tablero se arma de izquierda a derecha. Es una excelente práctica de ortografía en inglés: el niño debe reconocer la secuencia correcta de letras. En el modo <span lang="he" dir="rtl">“</span>definiciones<span lang="he" dir="rtl">”</span> la lista bajo el tablero muestra la traducción en hebreo, y el niño debe saber qué palabra en inglés buscar: doble práctica de vocabulario.</p>
+  <h3>Encontrar según la definición</h3>
+  <p>Para los mayores: en lugar de la lista de palabras, bajo el tablero aparecen definiciones (por ejemplo <span lang="he" dir="rtl">“</span>rey de los animales (4)<span lang="he" dir="rtl">”</span>), y primero hay que resolver y después encontrar. Las definiciones vienen de los temas listos, y en las palabras que usted escribió puede agregar una definición después de un guion.</p>
+  <h3>Resolver en el celular y enviar a la clase</h3>
+  <p>La sopa de letras también funciona en pantalla: arrastre el dedo sobre la palabra y se colorea. Hay un cronómetro, el conteo de lo encontrado y, al terminar, un mensaje de fin. <span lang="he" dir="rtl">“</span>Enviar para resolver en el celular<span lang="he" dir="rtl">”</span> crea un enlace con exactamente la misma sopa de letras, así toda la clase resuelve el mismo tablero. Con las mismas palabras también puede preparar un <a class="gold" href="/kelim/chashiva/tashbetz/">crucigrama personalizado</a> y <a class="gold" href="/kelim/chashiva/bingo/">cartones de bingo</a>, y para Janucá hay un <a class="gold" href="/kodesh/chanuka/tashbetz/">crucigrama y una sopa de letras listos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se prepara una sopa de letras para imprimir?</summary><p>Escriba las palabras (una por línea o separadas por comas) o elija un tema listo, elija el nivel y toque <span lang="he" dir="rtl">“</span>Crear la sopa de letras<span lang="he" dir="rtl">”.</span> Después toque <span lang="he" dir="rtl">“</span>Imprimir<span lang="he" dir="rtl">”</span> o <span lang="he" dir="rtl">“</span>Archivo PDF<span lang="he" dir="rtl">”.</span> Obtendrá una hoja A4 con el tablero y la lista de palabras, y una hoja de soluciones aparte.</p></details>
+  <details><summary>¿Qué nivel conviene para 1.º y 2.º grado?</summary><p>El nivel <span lang="he" dir="rtl">“</span>Fácil<span lang="he" dir="rtl">”:</span> palabras solo en horizontal y hacia abajo, sin palabras al revés ni letras compartidas, y un tablero pequeño de 8 a 10 filas. Conviene de 6 a 10 palabras cortas. A partir de 3.er grado se puede usar <span lang="he" dir="rtl">“</span>Medio<span lang="he" dir="rtl">”</span>, con diagonales.</p></details>
+  <details><summary>¿Se puede hacer una sopa de letras en inglés?</summary><p>Sí. Escriba las palabras en inglés y el tablero se arma en mayúsculas de izquierda a derecha. En el tema <span lang="he" dir="rtl">“</span>Inglés<span lang="he" dir="rtl">”</span> hay listas listas para niños: colores, miembros de la familia, escuela y animales.</p></details>
+  <details><summary>¿Cuántas palabras conviene poner en una sopa de letras?</summary><p>Para niños pequeños de 6 a 10 palabras, para los grados superiores de 12 a 20, y para adultos hasta 30. Cuantas más palabras, más grande es el tablero. Si una palabra no entra, aparece un aviso, y puede elegir un tablero más grande o un nivel con más direcciones.</p></details>
+  <details><summary>¿Hay hoja de soluciones?</summary><p>Sí. Al imprimir y en el PDF hay una hoja de soluciones con cada palabra marcada en un color distinto. En pantalla hay un botón <span lang="he" dir="rtl">“</span>Revelar las palabras<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Cómo se resuelve una sopa de letras en el celular?</summary><p>Arrastre el dedo desde la primera letra de la palabra hasta la última, o toque la primera letra y después la última. La palabra encontrada se colorea y se tacha de la lista, y el cronómetro muestra cuánto tiempo tardó.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,13 +1,13 @@
 // התרופות שלי: רשימה לפי שעות היום + סימון יומי (מתאפס כשהתאריך מתחלף). נשמר בטלפון (localStorage).
 (function () {
-  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
-  function t(o) { return FR ? o.fr : o.he; }
+  var LG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), FR = LG === 'fr';
+  function t(o) { return o[LG] || o.he; }
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var form = $('tf-form');
   if (!form) return;
   var KEY = 'kelim-trufot';
-  var T = [['b', t({ he: 'בוקר', fr: 'Matin' }), '🌅'], ['c', t({ he: 'צהריים', fr: 'Midi' }), '☀️'], ['e', t({ he: 'ערב', fr: 'Soir' }), '🌇'], ['l', t({ he: 'לפני השינה', fr: 'Au coucher' }), '🌙']];
+  var T = [['b', t({ he: 'בוקר', es: 'Mañana', fr: 'Matin' }), '🌅'], ['c', t({ he: 'צהריים', es: 'Mediodía', fr: 'Midi' }), '☀️'], ['e', t({ he: 'ערב', es: 'Noche', fr: 'Soir' }), '🌇'], ['l', t({ he: 'לפני השינה', es: 'Al acostarse', fr: 'Au coucher' }), '🌙']];
   var st = { meds: [], allerg: '', day: '', took: {} };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) Object.keys(sv).forEach(function (k) { st[k] = sv[k]; }); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -31,26 +31,26 @@
     }).join('');
     var total = 0, done = 0;
     st.meds.forEach(function (m) { m.t.split('').forEach(function (t) { total++; if (st.took[m.id + t]) done++; }); });
-    $('tf-today').innerHTML = '<h3>' + t({ he: 'היום', fr: 'Aujourd’hui' }) + (total ? ' · ' + done + t({ he: ' מתוך ', fr: ' sur ' }) + total + (done === total ? ' ✓' : '') : '') + '</h3>' + (slots || '<p class="note">' + t({ he: 'עוד אין תרופות ברשימה. מוסיפים למטה.', fr: 'Aucun médicament dans la liste pour l’instant. Ajoutez-en ci-dessous.' }) + '</p>');
+    $('tf-today').innerHTML = '<h3>' + t({ he: 'היום', es: 'Hoy', fr: 'Aujourd’hui' }) + (total ? ' · ' + done + t({ he: ' מתוך ', es: ' de ', fr: ' sur ' }) + total + (done === total ? ' ✓' : '') : '') + '</h3>' + (slots || '<p class="note">' + t({ he: 'עוד אין תרופות ברשימה. מוסיפים למטה.', es: 'Todavía no hay medicamentos en la lista. Agréguelos abajo.', fr: 'Aucun médicament dans la liste pour l’instant. Ajoutez-en ci-dessous.' }) + '</p>');
     // הרשימה
     $('tf-meds').innerHTML = st.meds.map(function (m) {
-      return '<li><span>' + esc(m.n) + (m.d ? ' · ' + esc(m.d) : '') + '<small>' + esc(when(m) || t({ he: 'לפי הצורך', fr: 'Si besoin' })) + (m.o ? ' · ' + esc(m.o) : '') + '</small></span><button class="x" type="button" data-del="' + m.id + '" aria-label="' + t({ he: 'למחוק', fr: 'Supprimer' }) + '">×</button></li>';
+      return '<li><span>' + esc(m.n) + (m.d ? ' · ' + esc(m.d) : '') + '<small>' + esc(when(m) || t({ he: 'לפי הצורך', es: 'Según se necesite', fr: 'Si besoin' })) + (m.o ? ' · ' + esc(m.o) : '') + '</small></span><button class="x" type="button" data-del="' + m.id + '" aria-label="' + t({ he: 'למחוק', es: 'Eliminar', fr: 'Supprimer' }) + '">×</button></li>';
     }).join('');
     // הדף להדפסה
-    $('tf-card').innerHTML = '<h3>' + t({ he: 'התרופות שלי', fr: 'Mes médicaments' }) + '</h3><p class="s2">' + t({ he: 'עודכן ', fr: 'Mis à jour le ' }) + new Date().toLocaleDateString(FR ? 'fr-FR' : 'he-IL') + '</p>' +
-      (st.meds.length ? '<table><tr><td><b>' + t({ he: 'תרופה ומינון', fr: 'Médicament et dose' }) + '</b></td><td class="who">' + t({ he: 'מתי', fr: 'Quand' }) + '</td></tr>' + st.meds.map(function (m) { return '<tr><td>' + esc(m.n) + (m.d ? ' · ' + esc(m.d) : '') + (m.o ? '<br><small>' + esc(m.o) + '</small>' : '') + '</td><td class="who">' + esc(when(m) || t({ he: 'לפי הצורך', fr: 'Si besoin' })) + '</td></tr>'; }).join('') + '</table>' : '<p class="s2">' + t({ he: 'הרשימה ריקה.', fr: 'La liste est vide.' }) + '</p>') +
-      '<h4>' + t({ he: 'אלרגיות', fr: 'Allergies' }) + '</h4><p>' + esc((st.allerg || '').trim() || t({ he: 'לא צוין', fr: 'Non précisé' })) + '</p>';
-    text = '💊 ' + t({ he: 'התרופות שלי', fr: 'Mes médicaments' }) + '\n\n' + st.meds.map(function (m) { return '▫️ ' + m.n + (m.d ? ' · ' + m.d : '') + ' – ' + (when(m) || t({ he: 'לפי הצורך', fr: 'Si besoin' })) + (m.o ? ' (' + m.o + ')' : ''); }).join('\n') + '\n\n' + t({ he: 'אלרגיות', fr: 'Allergies' }) + ' : ' + ((st.allerg || '').trim() || t({ he: 'לא צוין', fr: 'Non précisé' }));
+    $('tf-card').innerHTML = '<h3>' + t({ he: 'התרופות שלי', es: 'Mis medicamentos', fr: 'Mes médicaments' }) + '</h3><p class="s2">' + t({ he: 'עודכן ', es: 'Actualizado el ', fr: 'Mis à jour le ' }) + new Date().toLocaleDateString(FR ? 'fr-FR' : LG === 'es' ? 'es-419' : 'he-IL') + '</p>' +
+      (st.meds.length ? '<table><tr><td><b>' + t({ he: 'תרופה ומינון', es: 'Medicamento y dosis', fr: 'Médicament et dose' }) + '</b></td><td class="who">' + t({ he: 'מתי', es: 'Cuándo', fr: 'Quand' }) + '</td></tr>' + st.meds.map(function (m) { return '<tr><td>' + esc(m.n) + (m.d ? ' · ' + esc(m.d) : '') + (m.o ? '<br><small>' + esc(m.o) + '</small>' : '') + '</td><td class="who">' + esc(when(m) || t({ he: 'לפי הצורך', es: 'Según se necesite', fr: 'Si besoin' })) + '</td></tr>'; }).join('') + '</table>' : '<p class="s2">' + t({ he: 'הרשימה ריקה.', es: 'La lista está vacía.', fr: 'La liste est vide.' }) + '</p>') +
+      '<h4>' + t({ he: 'אלרגיות', es: 'Alergias', fr: 'Allergies' }) + '</h4><p>' + esc((st.allerg || '').trim() || t({ he: 'לא צוין', es: 'No indicado', fr: 'Non précisé' })) + '</p>';
+    text = '💊 ' + t({ he: 'התרופות שלי', es: 'Mis medicamentos', fr: 'Mes médicaments' }) + '\n\n' + st.meds.map(function (m) { return '▫️ ' + m.n + (m.d ? ' · ' + m.d : '') + ' – ' + (when(m) || t({ he: 'לפי הצורך', es: 'Según se necesite', fr: 'Si besoin' })) + (m.o ? ' (' + m.o + ')' : ''); }).join('\n') + '\n\n' + t({ he: 'אלרגיות', es: 'Alergias', fr: 'Allergies' }) + ' : ' + ((st.allerg || '').trim() || t({ he: 'לא צוין', es: 'No indicado', fr: 'Non précisé' }));
     $('tf-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var n = $('tf-name').value.trim(), msg = $('tf-msg');
-    if (!n) { msg.textContent = t({ he: 'חסר שם התרופה.', fr: 'Le nom du médicament manque.' }); return; }
+    if (!n) { msg.textContent = t({ he: 'חסר שם התרופה.', es: 'Falta el nombre del medicamento.', fr: 'Le nom du médicament manque.' }); return; }
     var tms = ''; form.querySelectorAll('[data-time]').forEach(function (c) { if (c.checked) tms += c.getAttribute('data-time'); });
     st.meds.push({ id: 'm' + Date.now(), n: n, d: $('tf-dose').value.trim(), t: tms, o: $('tf-note').value.trim() });
     save(); draw();
-    msg.textContent = t({ he: 'נוסף ✓ ', fr: 'Ajouté ✓ ' }) + n;
+    msg.textContent = t({ he: 'נוסף ✓ ', es: 'Agregado ✓ ', fr: 'Ajouté ✓ ' }) + n;
     ['tf-name', 'tf-dose', 'tf-note'].forEach(function (id) { $(id).value = ''; });
     form.querySelectorAll('[data-time]').forEach(function (c) { c.checked = false; });
     if (window.toolUsed) window.toolUsed('trufot', { how: 'add' });
@@ -61,7 +61,7 @@
   });
   $('tf-meds').addEventListener('click', function (e) {
     var d = e.target.closest('[data-del]'); if (!d) return;
-    if (confirm(t({ he: 'למחוק את התרופה מהרשימה?', fr: 'Supprimer ce médicament de la liste ?' }))) { var id = d.getAttribute('data-del'); st.meds = st.meds.filter(function (m) { return m.id !== id; }); save(); draw(); }
+    if (confirm(t({ he: 'למחוק את התרופה מהרשימה?', es: '¿Eliminar este medicamento de la lista?', fr: 'Supprimer ce médicament de la liste ?' }))) { var id = d.getAttribute('data-del'); st.meds = st.meds.filter(function (m) { return m.id !== id; }); save(); draw(); }
   });
   $('tf-allerg').addEventListener('input', function () { st.allerg = this.value; save(); draw(); });
   function used(how) { if (window.toolUsed) window.toolUsed('trufot', { how: how }); }

@@ -2393,7 +2393,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
         })
-        lg = re.search(r"/(fr|en|ru)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
+        lg = re.search(r"/(fr|en|ru|es)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
         rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in (
             f"{j[:-3]}-{lg[1]}.js" if lg and os.path.exists(f"{j.lstrip('/')[:-3]}-{lg[1]}.js") else j for j in site.get("js", [])))
         if url_path in NEWSBAR_PAGES:

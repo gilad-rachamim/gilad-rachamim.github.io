@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_hagrala_es",
+ "title": "Sorteo online gratis: sortee ahora",
+ "description": "Sorteo online gratis: pegue los nombres o elija un rango de números, fije cuántos ganadores habrá y sortee en un clic. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace un sorteo de nombres?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue la lista de nombres, uno por línea, defina cuántos ganadores y toque «Sortear».\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden sortear varios ganadores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba cuántos ganadores quiere y aparecerán en orden. Un mismo nombre no gana dos veces en el mismo sorteo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se sortea un número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la pestaña «Números» escriba el número inicial y el final, y toque «Sortear».\"}}, {\"@type\": \"Question\", \"name\": \"¿El sorteo es justo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada participante tiene la misma probabilidad. El sorteo se hace en su dispositivo y no tenemos forma de influir en él ni de verlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede mostrar el resultado a todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Junto al resultado aparecen la fecha, la hora y el número de participantes, y puede enviarlo por WhatsApp o copiarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-es.js\" defer></script>",
+ "og_title": "Sorteo online gratis: sortee ahora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Sorteo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sorteo online de nombres y números</h1>
+  <p class="sub">Pegue nombres o elija un rango de números, defina cuántos ganadores y sortee. Justo, rápido y gratis.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="raffle">
+  <form class="k-form" id="gr-form" novalidate>
+    <div class="gr-chips" role="group" aria-label="Qué se sortea"><button type="button" data-src="names" aria-pressed="true">Nombres</button><button type="button" data-src="nums" aria-pressed="false">Números</button></div>
+    <div id="gr-names">
+      <div class="field"><label for="gr-text">Los participantes <span class="opt">(un nombre por línea)</span></label><textarea id="gr-text" rows="8" dir="auto"></textarea></div>
+      <div class="gr-btns s" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mezclar</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Borrar todo</button></div>
+    </div>
+    <div id="gr-nums" hidden>
+      <div class="gr-two"><div class="field"><label for="gr-from">Desde el número</label><input id="gr-from" type="number" inputmode="numeric"></div><div class="field"><label for="gr-to">Hasta el número</label><input id="gr-to" type="number" inputmode="numeric"></div></div>
+    </div>
+    <div class="field"><label for="gr-n">¿Cuántos ganadores?</label><input id="gr-n" type="number" min="1" value="1" inputmode="numeric"></div>
+    <p class="gr-count" id="gr-count"></p>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sonidos</label></div>
+  </form>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">🎟 Sortear</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="share-row" id="gr-share" hidden><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar los resultados</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">Copiar</button></div>
+  <p class="gr-fair gr-hide">La elección es totalmente al azar y se hace en su dispositivo. No se envía nada a ningún lado y no tenemos forma de influir en el resultado.</p>
+  <nav class="gr-links gr-hide" aria-label="Más formas de sortear"><a href="/kelim/chashiva/galgal/">🎡 Ruleta de la suerte</a><a href="/kelim/chashiva/galgal-shemot/">👥 Ruleta de nombres</a><a href="/kelim/chashiva/hagrala/" aria-current="page">🎟 Sorteo</a><a href="/kelim/chashiva/kubiya/">🎲 Lanzar un dado</a><a href="/kelim/chashiva/matbea/">🌳 Lanzar una moneda</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="הגרלה אונליין בחינם: הגרלת שמות ומספרים, זוכה אחד או כמה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<p class="k-next no-print">🏢 ¿Forma parte del consejo de un edificio y reparte estacionamientos o turnos? Después del sorteo escriba a los vecinos: <a href="/bait/hodaa-ladayarim/">Aviso a los vecinos con diseño para imprimir y para la pantalla del vestíbulo</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sorteo de nombres y números, justo y con un solo toque</h2>
+  <p>¿Necesita sortear un ganador? Aquí se hace un sorteo en segundos: sorteo de nombres a partir de una lista, o sorteo de números dentro de un rango. Sirve para la clase, el consejo del edificio, un grupo de WhatsApp, una actividad de integración, una promoción de un negocio pequeño, un sorteo en la sinagoga y cualquier lugar donde haya que elegir al azar y con justicia.</p>
+  <h3>Sorteo de nombres</h3>
+  <p>Pegue la lista de participantes, un nombre por línea, y defina cuántos ganadores quiere. Toque «Sortear» y los ganadores aparecen en orden: primero, segundo, tercero. Un mismo nombre no puede ganar dos veces en el mismo sorteo. Si un nombre aparece dos veces en la lista, tiene dos boletos. «Quitar a los ganadores y sortear de nuevo» continúa con el siguiente sorteo sin quienes ya ganaron.</p>
+  <h3>Sorteo de números</h3>
+  <p>En la pestaña «Números» escriba el número inicial y el final, por ejemplo del 1 al 100, y defina cuántos números sortear. Sirve para sorteos por número de boleto, número de casa o número en una lista.</p>
+  <h3>Un sorteo justo y transparente</h3>
+  <p>El sorteo se hace en su dispositivo, con el generador de números aleatorios del navegador, y cada participante tiene la misma probabilidad. Junto al resultado aparecen la fecha, la hora y el número de participantes, y puede enviarlo por WhatsApp a todo el grupo. ¿Quiere que todos vean girar el sorteo? Pruebe <a href="/kelim/chashiva/galgal/">la ruleta de la suerte</a> o <a href="/kelim/chashiva/galgal-shemot/">la ruleta de nombres</a>.</p>
+  <h3>Sorteo en un grupo de WhatsApp o en un negocio</h3>
+  <p>En un sorteo entre participantes de un grupo, en un concurso de la página del negocio o entre empleados, pegue la lista de nombres o defina un rango de números, y elija cuántos ganadores. El resultado aparece con la hora, y puede hacer una captura de pantalla y compartirla para que todos vean que el sorteo fue justo. Cada nombre sale una sola vez, a menos que elija otra cosa.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace un sorteo de nombres?</summary><p>Pegue la lista de nombres, uno por línea, defina cuántos ganadores y toque «Sortear».</p></details>
+  <details><summary>¿Se pueden sortear varios ganadores?</summary><p>Sí. Escriba cuántos ganadores quiere y aparecerán en orden. Un mismo nombre no gana dos veces en el mismo sorteo.</p></details>
+  <details><summary>¿Cómo se sortea un número?</summary><p>En la pestaña «Números» escriba el número inicial y el final, y toque «Sortear».</p></details>
+  <details><summary>¿El sorteo es justo?</summary><p>Sí. Cada participante tiene la misma probabilidad. El sorteo se hace en su dispositivo y no tenemos forma de influir en él ni de verlo.</p></details>
+  <details><summary>¿Se puede mostrar el resultado a todos?</summary><p>Sí. Junto al resultado aparecen la fecha, la hora y el número de participantes, y puede enviarlo por WhatsApp o copiarlo.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

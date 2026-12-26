@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_moadim_es",
+ "title": "Fechas de declaración de IVA en Israel: revíselas",
+ "description": "Fechas de declaración de IVA en Israel 2026 y 2027: IVA, anticipos de impuesto, retenciones (102) e informe detallado (874), mensual o bimestral.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se declara el IVA de octubre de 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta el 16.11.2026: la declaración periódica, los anticipos y también las retenciones. La declaración detallada (874), hasta el 23.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se declara noviembre de 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La declaración de IVA y los anticipos, hasta el 15.12.2026; las retenciones, hasta el 16.12.2026; y la declaración detallada, hasta el 23.12.2026.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la fecha de la declaración bimestral de septiembre–octubre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La fecha del segundo mes del período, es decir, la de octubre: 16.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué la fecha no siempre es el 15 del mes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando el 15 cae en viernes, Shabat, domingo o una festividad, la Autoridad Tributaria pasa el vencimiento al siguiente día hábil. Publica la tabla completa una vez al año.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuáles son las fechas de 2027?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La Autoridad Tributaria las publicó el 13.10.2026. Por ejemplo: enero de 2027, hasta el 15.2.2027; marzo, hasta el 15.4.2027; y septiembre, hasta el 28.10.2027. Todas están en la tabla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo recibo un recordatorio antes de la fecha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pulse \\\"Agregar todas las fechas al calendario\\\". Se crea un archivo de calendario con todas las fechas según lo que eligió, con un recordatorio dos días antes de cada una.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-moadim-es.js\" defer></script>",
+ "og_title": "Fechas de declaración de IVA en Israel: revíselas",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Calendario de declaraciones",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Fechas de declaración de IVA en Israel 2026-2027</h1>
+  <p class="sub">Las fechas que fijó la Autoridad Tributaria de Israel para 2026 y 2027, según lo que usted declara. Cuenta regresiva, recordatorio en el calendario del celular y una sola tabla para todos los clientes del estudio.</p>
+</header>
+
+<div class="tool ch" id="moadim">
+  <div class="res" id="md-next" aria-live="polite"></div>
+
+  <form class="k-form" id="md-form" novalidate>
+    <h2>¿Qué declara usted?</h2>
+    <div class="row2">
+      <div class="field"><label for="md-vat">Declaración de IVA y anticipos</label><select id="md-vat"><option value="1">Mensual</option><option value="2">Bimestral</option><option value="0">No declaro</option></select></div>
+      <div class="field"><label for="md-nik">Retenciones del impuesto sobre la renta (102)</label><select id="md-nik"><option value="1">Mensual</option><option value="2">Bimestral</option><option value="0">Sin empleados / no declaro</option></select></div>
+    </div>
+    <div class="chips"><label><input type="checkbox" id="md-mef"> También la declaración detallada de IVA (874)</label></div>
+  </form>
+
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="md-ics">📅 Agregar todas las fechas al calendario</button>
+    <a class="btn btn-line btn-sm" id="md-gcal" href="#" target="_blank" rel="noopener">Agregar la próxima fecha a Google Calendar</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Imprimir</button>
+  </div>
+  <p class="hint">El calendario del celular le avisará dos días antes de cada fecha. En iPhone y Android el archivo se abre directamente en el calendario.</p>
+  <ul class="up" id="md-list"></ul>
+
+  <form class="k-form" id="md-clients" novalidate style="margin-top:1.6rem">
+    <h2>Tabla para el estudio: todos los clientes</h2>
+    <p class="hint">Agregue clientes con su frecuencia de declaración y, en cada fecha, verá la lista de clientes por los que hay que declarar. Se guarda solo en este navegador.</p>
+    <div class="row2">
+      <div class="field"><label for="mc-name">Nombre del cliente</label><input id="mc-name" type="text" maxlength="50" autocomplete="off"></div>
+      <div class="field"><label for="mc-vat">IVA y anticipos</label><select id="mc-vat"><option value="1">Mensual</option><option value="2">Bimestral</option><option value="0">No</option></select></div>
+      <div class="field"><label for="mc-nik">Retenciones</label><select id="mc-nik"><option value="0">No</option><option value="1">Mensual</option><option value="2">Bimestral</option></select></div>
+      <div class="field" style="align-self:end"><button class="btn btn-gold" type="submit">+ Agregar cliente</button></div>
+    </div>
+    <div class="field"><label for="mc-paste">O pegue desde Excel: nombre · frecuencia de IVA (mensual/bimestral) · retenciones (mensual/bimestral/no)</label><textarea id="mc-paste" spellcheck="false" style="min-height:4rem"></textarea></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mc-add-paste">Agregar desde la lista</button><button class="btn btn-line btn-sm" type="button" id="mc-csv">Descargar para Excel</button></div>
+    <ul class="clients" id="mc-list"></ul>
+  </form>
+  <div id="mc-out"></div>
+
+  <p class="src">Fuente: avisos de la Autoridad Tributaria sobre las fechas de declaración y pago <a href="https://www.gov.il/he/pages/pa151025-2" target="_blank" rel="noopener">para 2026</a> y <a href="https://www.gov.il/he/pages/pa131026-1" target="_blank" rel="noopener">para 2027</a> (publicado el 13.10.2026). Bimestral: la fecha es la del segundo mes del período. En caso de prórroga o aplazamiento especial, rige el aviso de la Autoridad Tributaria.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="לוח מועדי דיווח מע״מ, מקדמות וניכויים ל-2026–2027, עם תזכורת ביומן – בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Fechas de declaración ante la Autoridad Tributaria, 2026–2027</h2>
+  <p>Según la ley, la declaración periódica de IVA (maam) y los anticipos del impuesto sobre la renta se presentan y pagan hasta el día 15 del mes siguiente al período; las retenciones de sueldos (formulario 102), hasta el 16; y la declaración detallada de IVA (874), hasta el 23. En la práctica, la Autoridad Tributaria publica cada año una tabla de fechas actualizadas, porque cuando el vencimiento cae en viernes, Shabat, domingo o una festividad, se posterga. Por eso, en 2026, por ejemplo, la declaración de marzo pasó al 27 de abril, y la de agosto al 24 de septiembre, después de las festividades.</p>
+  <h3>Mensual o bimestral</h3>
+  <p>Un contribuyente con poca facturación normalmente declara el IVA cada dos meses: enero–febrero, marzo–abril, y así sucesivamente. Su fecha es la del segundo mes del período. Un contribuyente grande declara todos los meses. Las retenciones también pueden ser mensuales o bimestrales, según la cantidad de empleados y el monto retenido. Elija en la herramienta la frecuencia de cada tipo de declaración y verá solo las fechas que le corresponden, con cuenta regresiva.</p>
+  <h3>Recordatorio en el calendario y una tabla para todo el estudio</h3>
+  <p>Con un clic, todas las fechas entran en el calendario del celular o de la computadora, con un recordatorio dos días antes. Un estudio contable agrega sus clientes con la frecuencia de cada uno y, en cada fecha, obtiene la lista de clientes por los que hay que declarar, para imprimir o pasar a Excel. La lista se guarda solo en su navegador.</p>
+  <p>Las fechas de la herramienta se copiaron de los avisos oficiales de la Autoridad Tributaria para 2026 y 2027. Si la Autoridad Tributaria publica una prórroga especial (por ejemplo, en tiempos de guerra), rige su aviso. Más herramientas: <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de anticipos y declaración de IVA</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">Verificador del número de asignación</a>, <a class="gold" href="/kelim/cheshbon/osek/">Verificación de número de empresa (H.P.)</a>, <a class="gold" href="/kelim/briut/tizkorot/">Recordatorios en el calendario</a>.</p>
+  <h3>Qué pasa si se declara tarde</h3>
+  <p>Sobre una declaración o un pago atrasado se acumulan ajuste por inflación e intereses, y a veces también una multa. Por eso conviene cargar todas las fechas en el calendario a principios de año. Para calcular cuánto pagar: <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de anticipos y declaración de IVA</a>, o directamente desde las facturas: <a class="gold" href="/kelim/cheshbon/doch-maam/">Declaración de IVA a partir de las facturas</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Hasta cuándo se declara el IVA de octubre de 2026?</summary><p>Hasta el 16.11.2026: la declaración periódica, los anticipos y también las retenciones. La declaración detallada (874), hasta el 23.11.2026.</p></details>
+  <details><summary>¿Hasta cuándo se declara noviembre de 2026?</summary><p>La declaración de IVA y los anticipos, hasta el 15.12.2026; las retenciones, hasta el 16.12.2026; y la declaración detallada, hasta el 23.12.2026.</p></details>
+  <details><summary>¿Cuál es la fecha de la declaración bimestral de septiembre–octubre?</summary><p>La fecha del segundo mes del período, es decir, la de octubre: 16.11.2026.</p></details>
+  <details><summary>¿Por qué la fecha no siempre es el 15 del mes?</summary><p>Cuando el 15 cae en viernes, Shabat, domingo o una festividad, la Autoridad Tributaria pasa el vencimiento al siguiente día hábil. Publica la tabla completa una vez al año.</p></details>
+  <details><summary>¿Cuáles son las fechas de 2027?</summary><p>La Autoridad Tributaria las publicó el 13.10.2026. Por ejemplo: enero de 2027, hasta el 15.2.2027; marzo, hasta el 15.4.2027; y septiembre, hasta el 28.10.2027. Todas están en la tabla.</p></details>
+  <details><summary>¿Cómo recibo un recordatorio antes de la fecha?</summary><p>Pulse "Agregar todas las fechas al calendario". Se crea un archivo de calendario con todas las fechas según lo que eligió, con un recordatorio dos días antes de cada una.</p></details>
+</section>
+<!--/seo-txt-->

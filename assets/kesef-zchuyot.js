@@ -14,7 +14,7 @@
   function r2(x) { return Math.round(x * 100) / 100; }
   function r1(x) { return Math.round(x * 10) / 10; }
   function fl1(x) { return Math.floor(x * 10 + 1e-9) / 10; }
-  function nis(x) { if (L === 'fr') return Number(r2(x)).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '\u00a0₪'; return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function nis(x) { if (L === 'es') return '₪' + Number(r2(x)).toLocaleString('es-419', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); if (L === 'fr') return Number(r2(x)).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '\u00a0₪'; return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
   function pd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
   function dim(y) { return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 366 : 365; }
 
@@ -127,12 +127,12 @@
     var hoursSpecial = out.h125 + out.h150 + s150 + s175 + s200;
     out.gross = r2(pay);
     out.premium = r2(pay - hoursSpecial * rate);
-    steps.push(T({ he: 'סף יומי: ' + (week === 5 ? '8.6 שעות (8:36)' : '8 שעות, ובשישי 7') + '; סף שבועי: ' + CONST.WEEK_HOURS + ' שעות.', fr: 'Seuil journalier : ' + (week === 5 ? '8,6 heures (8 h 36)' : '8 heures, et 7 le vendredi') + ' ; seuil hebdomadaire : ' + CONST.WEEK_HOURS + ' heures.' }));
-    steps.push(T({ he: 'שעות נוספות ביום חול: ' + r2(t125) + ' ב-125% ו-' + r2(t150) + ' ב-150%.', fr: 'Heures supplémentaires en semaine : ' + N(r2(t125)) + ' à 125 % et ' + N(r2(t150)) + ' à 150 %.' }));
-    if (wExtra > 0) steps.push(T({ he: 'שעות נוספות שבועיות (מעל ' + CONST.WEEK_HOURS + ' שעות ושלא נספרו כבר ביום): ' + r2(wExtra) + '.', fr: 'Heures supplémentaires hebdomadaires (au-delà de ' + CONST.WEEK_HOURS + ' heures et non déjà comptées à la journée) : ' + N(r2(wExtra)) + '.' }));
-    if (s150 + s175 + s200 > 0) steps.push(T({ he: 'עבודה בשבת: ' + r2(s150) + ' שעות ב-150%, ' + r2(s175) + ' ב-175%, ' + r2(s200) + ' ב-200%.', fr: 'Travail de Chabbat : ' + N(r2(s150)) + ' heures à 150 %, ' + N(r2(s175)) + ' à 175 %, ' + N(r2(s200)) + ' à 200 %.' }));
+    steps.push(T({ he: 'סף יומי: ' + (week === 5 ? '8.6 שעות (8:36)' : '8 שעות, ובשישי 7') + '; סף שבועי: ' + CONST.WEEK_HOURS + ' שעות.', es: 'Límite diario: ' + (week === 5 ? '8.6 horas (8:36)' : '8 horas, y 7 el viernes') + '; límite semanal: ' + CONST.WEEK_HOURS + ' horas.', fr: 'Seuil journalier : ' + (week === 5 ? '8,6 heures (8 h 36)' : '8 heures, et 7 le vendredi') + ' ; seuil hebdomadaire : ' + CONST.WEEK_HOURS + ' heures.' }));
+    steps.push(T({ he: 'שעות נוספות ביום חול: ' + r2(t125) + ' ב-125% ו-' + r2(t150) + ' ב-150%.', es: 'Horas extra entre semana: ' + r2(t125) + ' al 125% y ' + r2(t150) + ' al 150%.', fr: 'Heures supplémentaires en semaine : ' + N(r2(t125)) + ' à 125 % et ' + N(r2(t150)) + ' à 150 %.' }));
+    if (wExtra > 0) steps.push(T({ he: 'שעות נוספות שבועיות (מעל ' + CONST.WEEK_HOURS + ' שעות ושלא נספרו כבר ביום): ' + r2(wExtra) + '.', es: 'Horas extra semanales (por encima de ' + CONST.WEEK_HOURS + ' horas y que no se contaron ya por día): ' + r2(wExtra) + '.', fr: 'Heures supplémentaires hebdomadaires (au-delà de ' + CONST.WEEK_HOURS + ' heures et non déjà comptées à la journée) : ' + N(r2(wExtra)) + '.' }));
+    if (s150 + s175 + s200 > 0) steps.push(T({ he: 'עבודה בשבת: ' + r2(s150) + ' שעות ב-150%, ' + r2(s175) + ' ב-175%, ' + r2(s200) + ' ב-200%.', es: 'Trabajo en Shabat: ' + r2(s150) + ' horas al 150%, ' + r2(s175) + ' al 175%, ' + r2(s200) + ' al 200%.', fr: 'Travail de Chabbat : ' + N(r2(s150)) + ' heures à 150 %, ' + N(r2(s175)) + ' à 175 %, ' + N(r2(s200)) + ' à 200 %.' }));
     out.ok = rate > 0;
-    if (!(rate > 0)) out.error = T({ he: 'חסר שכר לשעה', fr: 'Salaire horaire manquant' });
+    if (!(rate > 0)) out.error = T({ he: 'חסר שכר לשעה', es: 'Falta el salario por hora', fr: 'Salaire horaire manquant' });
     return out;
   }
 
@@ -146,8 +146,8 @@
   function val(id) { var e = $(id); return e ? e.value : ''; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function steps(list) { return T({ he: '<div class="pz-steps"><b>איך חישבנו:</b><ol>', fr: '<div class="pz-steps"><b>Comment nous avons calculé :</b><ol>' }) + list.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>'; }
-  var HINT = T({ he: '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. חוזה אישי או הסכם קיבוצי עשויים לשנות את התוצאה.</p>', fr: '<p class="pz-hint">Estimation générale, ce n’est pas un conseil juridique. Un contrat individuel ou une convention collective peuvent changer le résultat.</p>' });
+  function steps(list) { return T({ he: '<div class="pz-steps"><b>איך חישבנו:</b><ol>', es: '<div class="pz-steps"><b>Cómo lo calculamos:</b><ol>', fr: '<div class="pz-steps"><b>Comment nous avons calculé :</b><ol>' }) + list.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>'; }
+  var HINT = T({ he: '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. חוזה אישי או הסכם קיבוצי עשויים לשנות את התוצאה.</p>', es: '<p class="pz-hint">Es una estimación general y no es asesoría legal. Un contrato personal o un convenio colectivo pueden cambiar el resultado.</p>', fr: '<p class="pz-hint">Estimation générale, ce n’est pas un conseil juridique. Un contrat individuel ou une convention collective peuvent changer le résultat.</p>' });
   function ga(tool) { if (window.gtag) try { gtag('event', 'calc_result', { tool: L === 'fr' ? tool + '_fr' : tool }); } catch (e) {} }
   function wire(rootId, runFn, clearIds, todayId, todayTarget) {
     var r = $(rootId); if (!r) return false;
@@ -191,16 +191,16 @@
     for (var i = 0; i < 7; i++) hrs.push(val('ot-d' + i));
     var rate = +val('ot-rate') || (+val('ot-sal') > 0 ? +val('ot-sal') / CONST.MONTH_HOURS : 0);
     var r = overtime({ week: val('ot-week'), hours: hrs, rate: rate });
-    if (r.error) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים שעות לכל יום ושכר לשעה (או שכר חודשי).</p>', fr: '<p class="pz-hint">Saisissez les heures de chaque jour et le salaire horaire (ou le salaire mensuel).</p>' }); return; }
-    var h = T({ he: '<p>תשלום על שעות הגמול השבוע:</p><div class="pz-big">' + nis(r.gross) + '</div>', fr: '<p>Paiement des heures majorées cette semaine :</p><div class="pz-big">' + nis(r.gross) + '</div>' });
+    if (r.error) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים שעות לכל יום ושכר לשעה (או שכר חודשי).</p>', es: '<p class="pz-hint">Complete las horas de cada día y el salario por hora (o el salario mensual).</p>', fr: '<p class="pz-hint">Saisissez les heures de chaque jour et le salaire horaire (ou le salaire mensuel).</p>' }); return; }
+    var h = T({ he: '<p>תשלום על שעות הגמול השבוע:</p><div class="pz-big">' + nis(r.gross) + '</div>', es: '<p>Pago por las horas con recargo de esta semana:</p><div class="pz-big">' + nis(r.gross) + '</div>', fr: '<p>Paiement des heures majorées cette semaine :</p><div class="pz-big">' + nis(r.gross) + '</div>' });
     h += '<table class="ns-tbl"><tbody>';
-    if (r.h125) h += T({ he: '<tr><td>שעות ב-125%</td><td>' + r.h125 + '</td></tr>', fr: '<tr><td>Heures à 125 %</td><td>' + N(r.h125) + '</td></tr>' });
-    if (r.h150) h += T({ he: '<tr><td>שעות ב-150%</td><td>' + r.h150 + '</td></tr>', fr: '<tr><td>Heures à 150 %</td><td>' + N(r.h150) + '</td></tr>' });
-    if (r.s150) h += T({ he: '<tr><td>שבת עד סף יומי (150%)</td><td>' + r.s150 + '</td></tr>', fr: '<tr><td>Chabbat jusqu’au seuil journalier (150 %)</td><td>' + N(r.s150) + '</td></tr>' });
-    if (r.s175) h += T({ he: '<tr><td>שבת ב-175%</td><td>' + r.s175 + '</td></tr>', fr: '<tr><td>Chabbat à 175 %</td><td>' + N(r.s175) + '</td></tr>' });
-    if (r.s200) h += T({ he: '<tr><td>שבת ב-200%</td><td>' + r.s200 + '</td></tr>', fr: '<tr><td>Chabbat à 200 %</td><td>' + N(r.s200) + '</td></tr>' });
-    h += T({ he: '<tr class="pz-strong"><td>התוספת מעל שכר רגיל</td><td>' + nis(r.premium) + '</td></tr>', fr: '<tr class="pz-strong"><td>Majoration au-delà du salaire normal</td><td>' + nis(r.premium) + '</td></tr>' });
-    h += T({ he: '<tr><td>הערכה לחודש (× 4.33 שבועות)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>', fr: '<tr><td>Estimation mensuelle (× 4,33 semaines)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>' });
+    if (r.h125) h += T({ he: '<tr><td>שעות ב-125%</td><td>' + r.h125 + '</td></tr>', es: '<tr><td>Horas al 125%</td><td>' + r.h125 + '</td></tr>', fr: '<tr><td>Heures à 125 %</td><td>' + N(r.h125) + '</td></tr>' });
+    if (r.h150) h += T({ he: '<tr><td>שעות ב-150%</td><td>' + r.h150 + '</td></tr>', es: '<tr><td>Horas al 150%</td><td>' + r.h150 + '</td></tr>', fr: '<tr><td>Heures à 150 %</td><td>' + N(r.h150) + '</td></tr>' });
+    if (r.s150) h += T({ he: '<tr><td>שבת עד סף יומי (150%)</td><td>' + r.s150 + '</td></tr>', es: '<tr><td>Shabat hasta el límite diario (150%)</td><td>' + r.s150 + '</td></tr>', fr: '<tr><td>Chabbat jusqu’au seuil journalier (150 %)</td><td>' + N(r.s150) + '</td></tr>' });
+    if (r.s175) h += T({ he: '<tr><td>שבת ב-175%</td><td>' + r.s175 + '</td></tr>', es: '<tr><td>Shabat al 175%</td><td>' + r.s175 + '</td></tr>', fr: '<tr><td>Chabbat à 175 %</td><td>' + N(r.s175) + '</td></tr>' });
+    if (r.s200) h += T({ he: '<tr><td>שבת ב-200%</td><td>' + r.s200 + '</td></tr>', es: '<tr><td>Shabat al 200%</td><td>' + r.s200 + '</td></tr>', fr: '<tr><td>Chabbat à 200 %</td><td>' + N(r.s200) + '</td></tr>' });
+    h += T({ he: '<tr class="pz-strong"><td>התוספת מעל שכר רגיל</td><td>' + nis(r.premium) + '</td></tr>', es: '<tr class="pz-strong"><td>Recargo por encima del salario normal</td><td>' + nis(r.premium) + '</td></tr>', fr: '<tr class="pz-strong"><td>Majoration au-delà du salaire normal</td><td>' + nis(r.premium) + '</td></tr>' });
+    h += T({ he: '<tr><td>הערכה לחודש (× 4.33 שבועות)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>', es: '<tr><td>Estimación mensual (× 4.33 semanas)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>', fr: '<tr><td>Estimation mensuelle (× 4,33 semaines)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>' });
     h += steps(r.steps) + HINT;
     o.innerHTML = h; ga('shaot_nosafot');
   }, ['ot-d0', 'ot-d1', 'ot-d2', 'ot-d3', 'ot-d4', 'ot-d5', 'ot-d6', 'ot-rate', 'ot-sal']);

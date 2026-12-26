@@ -16,9 +16,9 @@
   function put(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   var S = st(); var off = typeof S.off === 'number' ? S.off : 0;
   function desc(d) {
-    return d < 30 ? L10N({ he: 'שקט מאוד – כמו לחישה', fr: 'Très calme : comme un murmure' }) : d < 40 ? L10N({ he: 'שקט – חדר שינה בלילה', fr: 'Calme : chambre la nuit' }) : d < 50 ? L10N({ he: 'ספרייה, מקרר מזמזם', fr: 'Bibliothèque, réfrigérateur qui ronronne' }) :
-      d < 60 ? L10N({ he: 'משרד שקט, גשם קל', fr: 'Bureau calme, pluie légère' }) : d < 70 ? L10N({ he: 'שיחה רגילה, טלוויזיה', fr: 'Conversation normale, télévision' }) : d < 80 ? L10N({ he: 'שואב אבק, רחוב סואן', fr: 'Aspirateur, rue animée' }) :
-      d < 85 ? L10N({ he: 'תנועה כבדה, מסעדה רועשת', fr: 'Circulation dense, restaurant bruyant' }) : d < 100 ? L10N({ he: '⚠️ חזק: מקדחה, אופנוע – חשיפה ארוכה מזיקה לשמיעה', fr: '⚠️ Fort : perceuse, moto – une exposition prolongée abîme l’audition' }) : L10N({ he: '⛔ חזק מאוד: הופעה, מסור – מזיק כבר אחרי דקות', fr: '⛔ Très fort : concert, scie – nocif dès quelques minutes' });
+    return d < 30 ? L10N({ he: 'שקט מאוד – כמו לחישה', es: 'Muy silencioso: como un susurro', fr: 'Très calme : comme un murmure' }) : d < 40 ? L10N({ he: 'שקט – חדר שינה בלילה', es: 'Silencioso: un dormitorio de noche', fr: 'Calme : chambre la nuit' }) : d < 50 ? L10N({ he: 'ספרייה, מקרר מזמזם', es: 'Biblioteca, zumbido de un refrigerador', fr: 'Bibliothèque, réfrigérateur qui ronronne' }) :
+      d < 60 ? L10N({ he: 'משרד שקט, גשם קל', es: 'Oficina tranquila, lluvia ligera', fr: 'Bureau calme, pluie légère' }) : d < 70 ? L10N({ he: 'שיחה רגילה, טלוויזיה', es: 'Conversación normal, televisión', fr: 'Conversation normale, télévision' }) : d < 80 ? L10N({ he: 'שואב אבק, רחוב סואן', es: 'Aspiradora, calle concurrida', fr: 'Aspirateur, rue animée' }) :
+      d < 85 ? L10N({ he: 'תנועה כבדה, מסעדה רועשת', es: 'Tráfico pesado, restaurante ruidoso', fr: 'Circulation dense, restaurant bruyant' }) : d < 100 ? L10N({ he: '⚠️ חזק: מקדחה, אופנוע – חשיפה ארוכה מזיקה לשמיעה', es: '⚠️ Fuerte: taladro, motocicleta. Una exposición prolongada daña la audición', fr: '⚠️ Fort : perceuse, moto – une exposition prolongée abîme l’audition' }) : L10N({ he: '⛔ חזק מאוד: הופעה, מסור – מזיק כבר אחרי דקות', es: '⛔ Muy fuerte: concierto, sierra. Hace daño en pocos minutos', fr: '⛔ Très fort : concert, scie – nocif dès quelques minutes' });
   }
   function cls(d) { return d < 60 ? 'q' : d < 85 ? 'm' : 'h'; }
   function show(now) {
@@ -75,29 +75,29 @@
     raf = requestAnimationFrame(loop);
   }
   function start() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg(L10N({ he: 'הדפדפן הזה לא מאפשר גישה למיקרופון. נסו בכרום, בספארי או בפיירפוקס מעודכנים.', fr: 'Ce navigateur n’autorise pas l’accès au microphone. Essayez avec Chrome, Safari ou Firefox à jour.' }), true); return; }
-    msg(L10N({ he: 'מבקשים אישור למיקרופון…', fr: 'Demande d’autorisation du microphone…' }));
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg(L10N({ he: 'הדפדפן הזה לא מאפשר גישה למיקרופון. נסו בכרום, בספארי או בפיירפוקס מעודכנים.', es: 'Este navegador no permite acceder al micrófono. Pruebe con Chrome, Safari o Firefox actualizados.', fr: 'Ce navigateur n’autorise pas l’accès au microphone. Essayez avec Chrome, Safari ou Firefox à jour.' }), true); return; }
+    msg(L10N({ he: 'מבקשים אישור למיקרופון…', es: 'Solicitando permiso para el micrófono…', fr: 'Demande d’autorisation du microphone…' }));
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
       stream = s; var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
       var src = ctx.createMediaStreamSource(s); an = ctx.createAnalyser(); an.fftSize = 2048; src.connect(an);
       buf = new Float32Array(an.fftSize);
       demo = false; pts = []; sumE = 0; nE = 0; mx = -1; mn = 999; fast = null; tick = 0; t0 = performance.now();
       $('nr-go').hidden = true; $('nr-stop').hidden = false; $('nr-save').hidden = false;
-      msg(L10N({ he: '🎤 מודדים. מחזיקים את הטלפון בגובה האוזן, בלי לכסות את המיקרופון. הקול לא מוקלט.', fr: '🎤 Mesure en cours. Tenez le téléphone à hauteur d’oreille, sans couvrir le microphone. Le son n’est pas enregistré.' }));
+      msg(L10N({ he: '🎤 מודדים. מחזיקים את הטלפון בגובה האוזן, בלי לכסות את המיקרופון. הקול לא מוקלט.', es: '🎤 Midiendo. Sostenga el teléfono a la altura del oído, sin tapar el micrófono. El sonido no se graba.', fr: '🎤 Mesure en cours. Tenez le téléphone à hauteur d’oreille, sans couvrir le microphone. Le son n’est pas enregistré.' }));
       $('nr-tool').setAttribute('data-live', '1');
       used('start'); loop();
     }).catch(function (e) {
-      msg(e && e.name === 'NotAllowedError' ? L10N({ he: 'לא ניתן אישור למיקרופון. לוחצים על סמל המנעול ליד הכתובת, מאשרים מיקרופון ומנסים שוב.', fr: 'Microphone non autorisé. Cliquez sur le cadenas à côté de l’adresse, autorisez le microphone et réessayez.' }) :
-        L10N({ he: 'לא נמצא מיקרופון שאפשר להשתמש בו (', fr: 'Aucun microphone utilisable n’a été trouvé (' }) + (e && e.name || L10N({ he: 'שגיאה', fr: 'erreur' })) + ').', true);
+      msg(e && e.name === 'NotAllowedError' ? L10N({ he: 'לא ניתן אישור למיקרופון. לוחצים על סמל המנעול ליד הכתובת, מאשרים מיקרופון ומנסים שוב.', es: 'No se permitió usar el micrófono. Toque el candado junto a la dirección, permita el micrófono e inténtelo de nuevo.', fr: 'Microphone non autorisé. Cliquez sur le cadenas à côté de l’adresse, autorisez le microphone et réessayez.' }) :
+        L10N({ he: 'לא נמצא מיקרופון שאפשר להשתמש בו (', es: 'No se encontró un micrófono que se pueda usar (', fr: 'Aucun microphone utilisable n’a été trouvé (' }) + (e && e.name || L10N({ he: 'שגיאה', es: 'error', fr: 'erreur' })) + ').', true);
     });
   }
   function stop() {
     cancelAnimationFrame(raf); raf = 0;
     if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
     if (ctx) ctx.close(); stream = null; ctx = null;
-    $('nr-go').hidden = false; $('nr-go').textContent = L10N({ he: '🎤 למדוד שוב', fr: '🎤 Mesurer à nouveau' }); $('nr-stop').hidden = true;
+    $('nr-go').hidden = false; $('nr-go').textContent = L10N({ he: '🎤 למדוד שוב', es: '🎤 Medir otra vez', fr: '🎤 Mesurer à nouveau' }); $('nr-stop').hidden = true;
     $('nr-tool').removeAttribute('data-live');
-    msg(L10N({ he: 'המדידה נעצרה. אפשר לשמור אותה לרשימה עם התאריך והשעה.', fr: 'Mesure arrêtée. Vous pouvez l’enregistrer dans la liste avec la date et l’heure.' }));
+    msg(L10N({ he: 'המדידה נעצרה. אפשר לשמור אותה לרשימה עם התאריך והשעה.', es: 'La medición se detuvo. Puede guardarla en la lista con la fecha y la hora.', fr: 'Mesure arrêtée. Vous pouvez l’enregistrer dans la liste avec la date et l’heure.' }));
     graph();
   }
   function msg(t, warn) { var m = $('nr-msg'); m.textContent = t; m.className = 'kd-plan' + (warn ? ' warn' : ''); }
@@ -107,7 +107,7 @@
     L.slice(0, 20).forEach(function (r) {
       var li = document.createElement('li');
       li.textContent = new Date(r.t).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', year: '2-digit', hour: '2-digit', minute: '2-digit' }) +
-        L10N({ he: ' · ממוצע ', fr: ' · moyenne ' }) + r.a + L10N({ he: ' · שיא ', fr: ' · pic ' }) + r.m + L10N({ he: ' דציבל · ', fr: ' dB · ' }) + r.s + L10N({ he: ' שניות', fr: ' secondes' }) + (r.n ? ' · ' + r.n : '');
+        L10N({ he: ' · ממוצע ', es: ' · promedio ', fr: ' · moyenne ' }) + r.a + L10N({ he: ' · שיא ', es: ' · máximo ', fr: ' · pic ' }) + r.m + L10N({ he: ' דציבל · ', es: ' decibeles · ', fr: ' dB · ' }) + r.s + L10N({ he: ' שניות', es: ' segundos', fr: ' secondes' }) + (r.n ? ' · ' + r.n : '');
       ul.appendChild(li);
     });
   }
@@ -118,11 +118,11 @@
     var o = st(); o.log = o.log || [];
     o.log.unshift({ t: Date.now(), a: Math.round(10 * Math.log10(sumE / nE)), m: Math.round(mx), s: Math.round((performance.now() - t0) / 1000), n: ($('nr-note').value || '').slice(0, 40) });
     o.log = o.log.slice(0, 50); put(o); logRender(); used('save');
-    msg(L10N({ he: '✅ נשמר לרשימה למטה, עם התאריך והשעה.', fr: '✅ Enregistré dans la liste ci-dessous, avec la date et l’heure.' }));
+    msg(L10N({ he: '✅ נשמר לרשימה למטה, עם התאריך והשעה.', es: '✅ Se guardó en la lista de abajo, con la fecha y la hora.', fr: '✅ Enregistré dans la liste ci-dessous, avec la date et l’heure.' }));
   });
   $('nr-copy').addEventListener('click', function () {
-    var t = Array.prototype.map.call($('nr-log').children, function (li) { return li.textContent; }).join('\n') + L10N({ he: '\n(מדידה בטלפון – הערכה בלבד, hakelim.com)', fr: '\\n(mesure au téléphone : estimation uniquement, hakelim.com)' });
-    var b = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = L10N({ he: '✅ הועתק', fr: '✅ Copié' }); }).catch(function () { window.prompt(L10N({ he: 'להעתקה:', fr: 'À copier :' }), t); });
+    var t = Array.prototype.map.call($('nr-log').children, function (li) { return li.textContent; }).join('\n') + L10N({ he: '\n(מדידה בטלפון – הערכה בלבד, hakelim.com)', es: '\n(Medición con el teléfono: solo una estimación, hakelim.com)', fr: '\\n(mesure au téléphone : estimation uniquement, hakelim.com)' });
+    var b = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = L10N({ he: '✅ הועתק', es: '✅ Copiado', fr: '✅ Copié' }); }).catch(function () { window.prompt(L10N({ he: 'להעתקה:', es: 'Para copiar:', fr: 'À copier :' }), t); });
   });
   $('nr-clear').addEventListener('click', function () { var o = st(); delete o.log; put(o); logRender(); });
   var R = $('nr-off');

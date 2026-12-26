@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "minuyim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "minuyim_es",
+ "title": "Gestor de suscripciones: controle su gasto",
+ "description": "Gestor de suscripciones gratis: anote todo en una lista, vea el costo por mes y por año, lo que casi no usa y cuánto podría ahorrar cancelándolo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo sé qué suscripciones tengo activas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el estado de la tarjeta del último mes se ven todos los cobros fijos, también los que olvidó.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto gasto en suscripciones al año?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote las suscripciones y los precios, y la herramienta calcula sola: al mes, al año y en diez años.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede exportar a Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Con el botón “Guardar en un archivo que se abre en Excel”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "og_title": "Gestor de suscripciones: controle su gasto",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Cuánto me cuesta de verdad",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Gestor de suscripciones: cuánto le cuestan</h1>
+  <p class="sub">Cada suscripción parece pequeña por separado. Juntas, a lo largo de un año, ya son una buena suma. Veamos.</p>
+</header>
+
+<div class="tool" id="minuyim">
+  <section class="box" aria-labelledby="m-h">
+    <h2 id="m-h">Mis suscripciones</h2>
+    <p class="note">Toque un nombre para agregar la suscripción rápidamente y complete el precio. Después marque cuánto usa cada una.</p>
+    <div class="chips" id="m-chips" aria-label="Agregar rápido">
+      <button type="button">Netflix</button><button type="button">Spotify</button><button type="button">YouTube Premium</button><button type="button">Disney+</button><button type="button">yes / HOT / Cellcom tv</button><button type="button">Apple / iCloud</button><button type="button">Google One</button><button type="button">Gimnasio</button><button type="button">Amazon Prime</button><button type="button">App de libros</button><button type="button">Periódico</button><button type="button">Servicios en la nube</button><button type="button">Juegos</button><button type="button">ChatGPT / Claude</button>
+    </div>
+    <div class="lrows" id="m-list"></div>
+    <button class="add" type="button" id="m-add">+ Otra suscripción</button>
+    <button class="add" type="button" id="m-import" hidden>Traer los cobros recurrentes del <span lang="he" dir="rtl">“</span>análisis del estado de la tarjeta<span lang="he" dir="rtl">”</span></button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl">Todas las suscripciones juntas, al año</div>
+    <div class="big" id="m-year"><span lang="he" dir="rtl">₪</span>0</div>
+    <div class="sub2" id="m-month"><span lang="he" dir="rtl">₪</span>0 al mes</div>
+    <div class="stats">
+      <div><b id="m-count">0</b><span>Suscripciones</span></div>
+      <div><b id="m-day"><span lang="he" dir="rtl">₪</span>0</b><span>Por día</span></div>
+      <div><b id="m-10"><span lang="he" dir="rtl">₪</span>0</b><span>En diez años</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="m-cancel" aria-live="polite" hidden></section>
+
+  <button class="big-btn" type="button" id="m-csv">Guardar en un archivo que se abre en Excel</button>
+  <p class="saved" id="m-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular. Consejo: en el estado de la tarjeta del último mes se ven todos los cobros fijos, también los que olvidó.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="minuyim">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no asesoramiento.</b> Usted decide qué cancelar. La herramienta solo muestra cuánto cuesta cada cosa.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cuánto cuestan todas mis suscripciones al año</h2>
+  <p>Netflix, Spotify, Disney+, iCloud, gimnasio, una app a la que olvidó que se suscribió. Cada suscripción por separado parece pequeña. Juntas, a lo largo de un año, ya son una suma seria.</p>
+  <h3>Anótelas con un toque</h3>
+  <p>Toque el nombre de la suscripción, complete el precio y listo. Verá cuánto es al mes, al año, por día y en diez años. También puede traer los cobros recurrentes del <a class="gold" href="/kesef/ashrai/">análisis del estado de la tarjeta</a>.</p>
+  <h3>Lo que casi no usa</h3>
+  <p>Marque cuánto usa cada suscripción y vea cuánto ahorra si cancela lo que casi no usa. Puede guardar la lista en un archivo que se abre en Excel.</p>
+  <p>Esto es una calculadora, no asesoramiento: usted decide qué cancelar. Todo se guarda solo en su celular.</p>
+  <h2>Gestión de suscripciones: por qué es fácil perder el control</h2>
+  <p>Uno se suscribe en un minuto y el cobro baja cada mes sin preguntar. El mes de prueba gratis se convierte en una suscripción fija, el precio sube sin que uno lo note y un servicio que dejó de usar sigue cobrando. Esto pasa sobre todo en las familias, donde cada uno tiene sus propias suscripciones. Cuando todas están anotadas en un solo lugar, se ve la suma real: al mes, al año e incluso en diez años.</p>
+  <h3>Cómo ponerlo en orden</h3>
+  <p>Abra el estado de la tarjeta del último mes y revíselo línea por línea. Todo cobro que se repite va a la lista. Junto a cada suscripción marque cuánto la usa de verdad. Al final verá cuánto puede ahorrar si cancela lo que casi no usa. La cancelación en sí se hace ante la empresa, y conviene revisar la lista otra vez cada pocos meses. También puede guardar la lista en un archivo que se abre en Excel y traer los cobros recurrentes del análisis del estado de la tarjeta.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Una herramienta pensada para ayudar a ahorrar no puede ser otra suscripción más. No hay registro, no hay anuncios y no hace falta conectar una cuenta bancaria ni una tarjeta de crédito: usted escribe los datos y todo se guarda solo en su celular.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo sé qué suscripciones tengo activas?</summary><p>En el estado de la tarjeta del último mes se ven todos los cobros fijos, también los que olvidó.</p></details>
+  <details><summary>¿Cuánto gasto en suscripciones al año?</summary><p>Anote las suscripciones y los precios, y la herramienta calcula sola: al mes, al año y en diez años.</p></details>
+  <details><summary>¿Se puede exportar a Excel?</summary><p>Sí. Con el botón <span lang="he" dir="rtl">“</span>Guardar en un archivo que se abre en Excel<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Ustedes guardan los datos?</summary><p>No. Se guardan solo en su celular.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000"><span lang="he" dir="rtl">“</span>Todo está disperso y sin foco, y este libro conecta todos los puntos<span lang="he" dir="rtl">”</span></p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Avishai Alenkri, tío del autor · jefe de un equipo de desarrollo en Bituaj Yashir</p><a href="/kesef/sefer-kesef/" data-kurs="sefer_kesef_tzitut_minuyim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Al libro (en hebreo): cómo vivir como multimillonario desde joven, 18 <span lang="he" dir="rtl">₪</span></a></aside>
+{{K:foot:Cuánto me cuesta de verdad: todas las suscripciones en una lista, cuánto es al mes y al año, y qué cancelar. Herramienta gratis}}

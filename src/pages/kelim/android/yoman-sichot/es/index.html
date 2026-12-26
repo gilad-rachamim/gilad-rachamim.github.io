@@ -1,0 +1,149 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "android_yoman_sichot_es",
+ "title": "Registro de llamadas Android: ordénelo ahora",
+ "description": "Registro de llamadas Android con resumen en hebreo: transcripción, tareas y recordatorios de Google Calendar guardados en su teléfono. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><link rel=\"stylesheet\" href=\"/assets/android-sicha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se obtiene el resumen de una llamada grabada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba la grabación o compártala desde el celular. Después de la transcripción la página muestra las frases importantes: qué se acordó, qué hay que hacer, montos y fechas.\"}}, {\"@type\": \"Question\", \"name\": \"¿El resumen se hace con inteligencia artificial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El resumen elige frases de la llamada según palabras importantes y no escribe frases nuevas. Así no inventa cosas que no se dijeron, y se ejecuta en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guarda el registro de llamadas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en el navegador de su celular. Nada del registro se envía a un servidor. Para pasarlo a otro celular, guarde una copia de seguridad y restáurela.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar a Google Calendar un recordatorio de la llamada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada fecha u hora que se haya mencionado se convierte en una propuesta de recordatorio. Corrija si hace falta y toque “A Google Calendar”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda la grabación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo si marca “Guardar también la grabación”. En ese caso se guarda en el navegador del celular y puede escucharla desde el registro. Si no, se guarda solo el texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo comparto una grabación directo desde el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Instale el sitio en la pantalla de inicio o la aplicación de herramientas, y en la grabación toque “Compartir” y elija “HaKelim shel Gilad Rachamim” (el nombre aparece en hebreo). La grabación de la llamada llega directo al registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mi grabación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Pasa al servidor de transcripción solo para convertirse en texto y no se guarda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-es.js\" defer></script><script src=\"/assets/sicha-core-es.js\" defer></script><script src=\"/assets/yoman-sichot-es.js\" defer></script><script src=\"/assets/android-sicha-es.js\" defer></script>",
+ "og_title": "Registro de llamadas Android: ordénelo ahora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para Android",
+   "/kelim/android/"
+  ],
+  [
+   "Registro y resumen de llamadas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Registro de llamadas para Android</h1>
+  <p class="sub">Comparta una grabación de llamada desde el celular (o súbala aquí) y obtenga la transcripción en hebreo, el resumen de la llamada, tareas para marcar y recordatorios para Google Calendar. Cada llamada se guarda en el registro de llamadas de su celular: con quién habló, cuándo, qué se acordó y qué queda por hacer.</p>
+</header>
+<section class="k-sec" aria-labelledby="as-s2">
+  <h2 id="as-s2">Nueva llamada: suba una grabación y reciba un resumen</h2>
+  <div class="tool" id="tamlul">
+    <div class="panel tl-pick">
+      <label class="up" for="tl-file">📂 Elegir una grabación de llamada del celular<small>De la carpeta de grabaciones, de <span lang="he" dir="rtl">“</span>Mis archivos<span lang="he" dir="rtl">”</span> o de las descargas</small></label>
+      <input id="tl-file" type="file" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr,.3ga,.webm,.mp4">
+      <button class="btn btn-line btn-block" id="tl-rec" type="button">🎙 Grabar ahora (en otro dispositivo, con altavoz)</button>
+      <div class="field"><label for="tl-lang">Idioma de la llamada</label>
+        <select id="tl-lang"><option value="he">Hebreo</option><option value="en">Inglés</option><option value="ar">Árabe</option><option value="ru">Ruso</option><option value="fr">Francés</option><option value="">Detectar automáticamente</option></select></div>
+    </div>
+    <p class="ip-why">💡 En Android también puede hacerlo sin abrir la página: en la grabación toque <b>Compartir</b> y elija <b><span lang="he" dir="rtl">הכלים של גילעד רחמים</span></b> (después de instalar el sitio o la aplicación). La grabación de la llamada llega directo al <a class="gold" href="/kelim/android/yoman-sichot/">registro de llamadas</a>.</p>
+    <p id="tl-quota"></p>
+    <div id="tl-status" role="status" aria-live="polite" hidden></div>
+    <div class="res" id="tl-limit" hidden>
+      <h3>Superó los 60 minutos de transcripción este mes 💛</h3>
+      <p class="note">La transcripción es gratis. Toque para continuar. En esta página se permiten hasta 5 horas de grabación al día.</p>
+      <div class="tl-acts"><a class="btn btn-gold btn-sm" href="#" data-unlimited>Seguir transcribiendo</a><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-donate="android_yoman">Ser colaborador</a></div>
+    </div>
+    <div id="tl-print">
+      <div class="res" id="tl-out" hidden>
+        <h3 id="tl-name">La transcripción</h3>
+        <label class="check tl-stamps-row"><input type="checkbox" id="tl-stamps"> <span>Mostrar los tiempos al inicio de cada párrafo</span></label>
+        <div id="tl-text" dir="auto"></div>
+        <div class="tl-acts">
+          <button class="btn btn-gold btn-sm" id="tl-copy" type="button">Copiar</button>
+          <button class="btn btn-line btn-sm" id="tl-word" type="button">Guardar como Word</button>
+          <button class="btn btn-line btn-sm" id="tl-pdf" type="button">Guardar como PDF</button>
+          <a class="btn btn-line btn-sm" id="tl-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details class="ip-block"><summary><b>¿Ya tiene una transcripción?</b> (por ejemplo, del bot de transcripción en Telegram): péguela y obtenga resumen, tareas y recordatorios</summary>
+    <div class="ip-field"><label for="as-paste">El texto de la llamada</label><textarea id="as-paste" rows="6" dir="auto"></textarea></div>
+    <button class="btn btn-line btn-sm" id="as-paste-go" type="button">Resumir y buscar tareas</button>
+  </details>
+</section>
+
+<section class="k-sec" id="as-sum" hidden aria-labelledby="as-s3">
+  <h2 id="as-s3">El resumen, las tareas y los recordatorios</h2>
+  <div class="ip-out">
+    <h3>📝 El resumen</h3>
+    <ul class="k-list" id="as-sum-list"></ul>
+    <div class="actions"><button class="btn btn-gold btn-sm" id="as-sum-copy" type="button">Copiar el resumen</button><a class="btn btn-line btn-sm" id="as-sum-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme por WhatsApp</a></div>
+    <p class="ip-why">El resumen elige las frases importantes de la llamada: qué se acordó, qué hay que hacer, montos y fechas. No inventa ni cambia palabras.</p>
+  </div>
+  <div class="ip-out">
+    <h3><span lang="he" dir="rtl">✅</span> Tareas de la llamada</h3>
+    <p id="as-task-none" class="ip-why" hidden>No encontré en la llamada ninguna frase de <span lang="he" dir="rtl">“</span>hay que<span lang="he" dir="rtl">”, “</span>enviar<span lang="he" dir="rtl">”</span> o <span lang="he" dir="rtl">“</span>revisar<span lang="he" dir="rtl">”.</span> Puede agregar una tarea usted mismo.</p>
+    <ul class="ip-list" id="as-tasks"></ul>
+    <div class="actions"><button class="btn btn-line btn-sm" id="as-task-add" type="button"><span lang="he" dir="rtl">➕</span> Agregar tarea</button></div>
+  </div>
+  <div class="ip-out">
+    <h3><span lang="he" dir="rtl">⏰</span> Recordatorios para Google Calendar</h3>
+    <p id="as-rem-none" class="ip-why" hidden>No encontré en la llamada ninguna fecha ni hora. Puede agregar un recordatorio usted mismo.</p>
+    <ul class="ip-list" id="as-rem"></ul>
+    <div class="actions"><button class="btn btn-line btn-sm" id="as-rem-add" type="button"><span lang="he" dir="rtl">➕</span> Agregar recordatorio</button><button class="btn btn-gold btn-sm" id="as-rem-all" type="button" hidden>📅 Todos al calendario (archivo)</button></div>
+    <p class="ip-why"><span lang="he" dir="rtl">“</span>A Google Calendar<span lang="he" dir="rtl">”</span> abre el calendario con los datos listos y solo queda tocar <span lang="he" dir="rtl">“</span>Guardar<span lang="he" dir="rtl">”. “</span>Archivo de calendario<span lang="he" dir="rtl">”</span> sirve para cualquier otro calendario del celular.</p>
+  </div>
+  <div class="ip-out as-save">
+    <h3>📒 Guardar en mi registro de llamadas</h3>
+    <div class="ip-field"><label for="as-who">¿Con quién habló?</label><input id="as-who" type="text" autocomplete="off" placeholder="Por ejemplo: Yossi, del taller"></div>
+    <div class="ip-field"><label for="as-tags">Etiquetas (separadas por comas)</label><input id="as-tags" type="text" autocomplete="off" placeholder="auto, pago"></div>
+    <label class="check"><input type="checkbox" id="as-keep-audio"> <span>Guardar también la grabación en el celular (ocupa espacio)</span></label>
+    <div class="actions"><button class="btn btn-gold btn-sm" id="as-save" type="button">Guardar en el registro</button><a class="btn btn-line btn-sm" href="/kelim/android/yoman-sichot/">Abrir el registro</a></div>
+    <p class="ip-why" id="as-saved" role="status" aria-live="polite"></p>
+  </div>
+  <p class="ip-warn">🔒 El resumen, las tareas y el registro se guardan solo en su celular. La grabación pasa al servidor de transcripción solo para convertirse en texto, y no se guarda allí.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="ys-h">
+  <h2 id="ys-h">📒 El registro: todas mis llamadas</h2>
+  <div class="ys-bar">
+    <div class="ip-field"><label for="ys-q">Buscar (nombre, palabra de la llamada, etiqueta)</label><input id="ys-q" type="search" autocomplete="off"></div>
+    <div class="ip-field"><label for="ys-filter">Mostrar</label><select id="ys-filter"><option value="">Todas las llamadas</option><option value="open">Solo con tareas pendientes</option></select></div>
+  </div>
+  <p class="ip-why" id="ys-count" role="status" aria-live="polite"></p>
+  <div id="ys-list"></div>
+  <p class="ip-why" id="ys-empty" hidden>Todavía no hay llamadas en el registro. Suba una grabación arriba y, al final del resumen, toque <span lang="he" dir="rtl">“</span>Guardar en el registro<span lang="he" dir="rtl">”.</span></p>
+  <details class="ip-block"><summary><b>Copia de seguridad y traspaso a otro celular</b></summary>
+    <p class="ip-why">El registro se guarda solo en el navegador de este celular. Conviene guardar una copia de seguridad de vez en cuando (archivo JSON) y restaurarla en el celular nuevo. Las grabaciones no entran en la copia, solo el texto.</p>
+    <div class="actions"><button class="btn btn-line btn-sm" id="ys-export" type="button">💾 Guardar copia de seguridad</button><label class="btn btn-line btn-sm" for="ys-import">📥 Restaurar desde una copia</label><input id="ys-import" type="file" accept="application/json,.json" class="ys-hide"></div>
+  </details>
+</section>
+<p class="ip-test">Se probó en una simulación de celular Android en el navegador y en un emulador, todavía no en cada modelo real. ¿Encontró algo que no coincide con lo que pasa en su celular? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>, y actualizaremos la tabla.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Resumen de una llamada grabada y un registro de llamadas que queda con usted</h2>
+  <p>¿Grabó una llamada con un profesional, un médico, un abogado o un cliente, y una semana después ya no recuerda qué se acordó exactamente? El registro de llamadas convierte cada grabación en texto, saca de ella un resumen breve, tareas y fechas, y guarda todo en un solo lugar en el celular. La herramienta funciona con cualquier grabación: del marcador de Samsung, de Google o de Xiaomi, de otro dispositivo con altavoz, o de una reunión grabada.</p>
+  <h3>Cómo obtener el resumen de una llamada</h3>
+  <p>Suba la grabación o compártala desde el celular con <span lang="he" dir="rtl">“הכלים של גילעד רחמים”.</span> Después de la transcripción la página elige las frases importantes: qué se acordó, qué hay que hacer, montos, fechas y horas. No inventa frases ni cambia palabras, así que el resumen es fiel a lo que se dijo. Si ya tiene un texto, por ejemplo del <a class="gold" href="/kelim/tamlul/telegram/">bot de transcripción en Telegram</a>, péguelo y obtenga el resumen al instante.</p>
+  <h3>Tareas de la llamada, con casilla para marcar</h3>
+  <p>Cada frase que tenga <span lang="he" dir="rtl">“צריך”</span> (hay que), <span lang="he" dir="rtl">“לשלוח”</span> (enviar), <span lang="he" dir="rtl">“לבדוק”</span> (revisar), <span lang="he" dir="rtl">“לשלם”</span> (pagar), <span lang="he" dir="rtl">“להגיש”</span> (presentar) o <span lang="he" dir="rtl">“אתקשר”</span> (llamaré) se convierte en tarea. Marque la casilla cuando termine, y el registro lo recuerda. Con el filtro <span lang="he" dir="rtl">“</span>Solo con tareas pendientes<span lang="he" dir="rtl">”</span> ve lo que aún le espera de todas las llamadas juntas.</p>
+  <h3>Recordatorios para Google Calendar</h3>
+  <p><span lang="he" dir="rtl">“</span>Mañana a las diez<span lang="he" dir="rtl">”, “</span>el jueves<span lang="he" dir="rtl">”, “</span>12/03<span lang="he" dir="rtl">”</span> o <span lang="he" dir="rtl">“</span>dentro de una semana<span lang="he" dir="rtl">”</span> se convierten en una propuesta de recordatorio con fecha y hora. Corrija si hace falta y toque <span lang="he" dir="rtl">“</span>A Google Calendar<span lang="he" dir="rtl">”:</span> el calendario se abre con todo listo y solo queda guardar. También puede descargar un archivo de calendario para cualquier otra aplicación. El mismo método se usa en <a class="gold" href="/kelim/machshev/tizkoret/">un recordatorio que suena aunque la página esté cerrada</a>.</p>
+  <h3>Registro de llamadas: búsqueda, etiquetas y nombre del contacto</h3>
+  <p>En cada llamada escriba con quién habló y etiquetas como <span lang="he" dir="rtl">“</span>auto<span lang="he" dir="rtl">”</span> o <span lang="he" dir="rtl">“</span>salud<span lang="he" dir="rtl">”.</span> Cuando la grabación viene de Samsung o del marcador de Xiaomi, la página intenta leer el nombre del contacto y la fecha del nombre del archivo, y usted solo confirma. La búsqueda recorre el nombre, las etiquetas y todo el texto de la llamada.</p>
+  <h3>¿Guardar también la grabación?</h3>
+  <p>Usted decide. Si marca <span lang="he" dir="rtl">“</span>Guardar también la grabación<span lang="he" dir="rtl">”</span>, el archivo se guarda en el navegador del celular y puede escucharlo desde el registro. Una grabación de media hora ocupa unos 15<span lang="he" dir="rtl">–</span>30 MB, por eso de forma predeterminada se guarda solo el texto.</p>
+  <h3>Compartir una grabación directo desde el celular</h3>
+  <p>Después de instalar el sitio en la pantalla de inicio (o la aplicación de herramientas), <span lang="he" dir="rtl">“הכלים של גילעד רחמים”</span> aparece en el menú para compartir de Android. Comparta una grabación de llamada y llega directo al registro y empieza a transcribirse. Los mensajes de voz de WhatsApp siguen yendo a la <a class="gold" href="/kelim/tamlul/">transcripción de mensajes de voz</a> habitual.</p>
+  <h3>Copia de seguridad y traspaso a un celular nuevo</h3>
+  <p>El registro se guarda solo en su celular, no en un servidor. Por eso conviene tocar de vez en cuando <span lang="he" dir="rtl">“</span>Guardar copia de seguridad<span lang="he" dir="rtl">”</span> y guardar el archivo en Google Drive o enviárselo a usted mismo. En el celular nuevo toque <span lang="he" dir="rtl">“</span>Restaurar desde una copia<span lang="he" dir="rtl">”</span> y elija el archivo.</p>
+  <h3>Privacidad</h3>
+  <p>La grabación pasa al servidor de transcripción solo para convertirse en texto, y no se guarda allí. El resumen, las tareas, las etiquetas y el registro se guardan solo en el navegador de su celular. Borrar una llamada del registro la elimina por completo.</p>
+  <h3>De dónde sacar una grabación</h3>
+  <p>Cómo grabar en cada celular: <a class="gold" href="/kelim/android/hakltat-sichot/">grabación de llamadas en Android según el fabricante</a>, <a class="gold" href="/kelim/android/xiaomi/">grabación de llamadas en Xiaomi (en hebreo)</a>, <a class="gold" href="/kelim/iphone/hakltat-sichot/">grabación de llamadas en iPhone</a>. ¿Solo quiere texto con tiempos, sin resumen? <a class="gold" href="/kelim/tamlul/sicha/">Transcripción de una llamada grabada</a>.</p>
+  <h3>¿Está permitido grabar una llamada?</h3>
+  <p>Según la ley israelí de escuchas secretas, quien participa en la llamada por lo general tiene permitido grabarla, pero difundir una grabación puede vulnerar la privacidad. Esto es información general y no asesoramiento legal.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se obtiene el resumen de una llamada grabada?</summary><p>Suba la grabación o compártala desde el celular. Después de la transcripción la página muestra las frases importantes: qué se acordó, qué hay que hacer, montos y fechas.</p></details>
+  <details><summary>¿El resumen se hace con inteligencia artificial?</summary><p>El resumen elige frases de la llamada según palabras importantes y no escribe frases nuevas. Así no inventa cosas que no se dijeron, y se ejecuta en su celular.</p></details>
+  <details><summary>¿Dónde se guarda el registro de llamadas?</summary><p>Solo en el navegador de su celular. Nada del registro se envía a un servidor. Para pasarlo a otro celular, guarde una copia de seguridad y restáurela.</p></details>
+  <details><summary>¿Se puede agregar a Google Calendar un recordatorio de la llamada?</summary><p>Sí. Cada fecha u hora que se haya mencionado se convierte en una propuesta de recordatorio. Corrija si hace falta y toque <span lang="he" dir="rtl">“</span>A Google Calendar<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Se guarda la grabación?</summary><p>Solo si marca <span lang="he" dir="rtl">“</span>Guardar también la grabación<span lang="he" dir="rtl">”.</span> En ese caso se guarda en el navegador del celular y puede escucharla desde el registro. Si no, se guarda solo el texto.</p></details>
+  <details><summary>¿Cómo comparto una grabación directo desde el celular?</summary><p>Instale el sitio en la pantalla de inicio o la aplicación de herramientas, y en la grabación toque <span lang="he" dir="rtl">“</span>Compartir<span lang="he" dir="rtl">”</span> y elija <span lang="he" dir="rtl">“</span>HaKelim shel Gilad Rachamim<span lang="he" dir="rtl">”</span> (el nombre aparece en hebreo). La grabación de la llamada llega directo al registro.</p></details>
+  <details><summary>¿Ustedes guardan mi grabación?</summary><p>No. Pasa al servidor de transcripción solo para convertirse en texto y no se guarda.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

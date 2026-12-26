@@ -25,8 +25,8 @@
   function draw() {
     var t = ta.value;
     var d = new Date();
-    $('we-prev').innerHTML = (t.trim() ? render(t) : '<span style="opacity:.85">' + L({ he: 'ההודעה תופיע כאן', fr: 'Votre message apparaîtra ici' }) + '</span>') + '<span class="tm">' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ✓✓</span>';
-    $('we-cnt').textContent = t.length + L({ he: ' תווים', fr: ' caractères' });
+    $('we-prev').innerHTML = (t.trim() ? render(t) : '<span style="opacity:.85">' + L({ he: 'ההודעה תופיע כאן', es: 'Su mensaje aparecerá aquí', fr: 'Votre message apparaîtra ici' }) + '</span>') + '<span class="tm">' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ✓✓</span>';
+    $('we-cnt').textContent = t.length + L({ he: ' תווים', es: ' caracteres', fr: ' caractères' });
     $('we-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(t);
   }
   function setSel(text, s, e) { ta.setRangeText(text, s, e, 'end'); ta.focus(); save(); draw(); }
@@ -58,9 +58,9 @@
   $('we-wa').addEventListener('click', function () { if (window.toolUsed) window.toolUsed('wa_editor', { how: 'wa', len: ta.value.length }); });
   $('we-copy').addEventListener('click', function () {
     var b = this;
-    (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { b.textContent = L({ he: 'הועתק ✓', fr: 'Copié ✓' }); setTimeout(function () { b.textContent = L({ he: 'להעתיק', fr: 'Copier' }); }, 1800); }).catch(function () { ta.select(); });
+    (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { b.textContent = L({ he: 'הועתק ✓', es: 'Copiado ✓', fr: 'Copié ✓' }); setTimeout(function () { b.textContent = L({ he: 'להעתיק', es: 'Copiar', fr: 'Copier' }); }, 1800); }).catch(function () { ta.select(); });
     if (window.toolUsed) window.toolUsed('wa_editor', { how: 'copy' });
   });
-  $('we-clear').addEventListener('click', function () { if (!ta.value || confirm(L({ he: 'למחוק את ההודעה?', fr: 'Effacer le message ?' }))) { ta.value = ''; save(); draw(); } });
+  $('we-clear').addEventListener('click', function () { if (!ta.value || confirm(L({ he: 'למחוק את ההודעה?', es: '¿Borrar el mensaje?', fr: 'Effacer le message ?' }))) { ta.value = ''; save(); draw(); } });
   draw();
 })();

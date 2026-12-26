@@ -8,6 +8,7 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
   var body = document.body;
   var TOOL = body.getAttribute('data-tool') || '';
+  var ES = document.documentElement.lang === 'es';
 
   // ---------- אחסון בטלפון ----------
   function load(k, def) { try { var v = localStorage.getItem('nefesh-' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
@@ -43,17 +44,17 @@
   document.addEventListener('click', function (e) {
     var ex = e.target.closest('[data-export]');
     if (ex) {
-      var keys = ex.getAttribute('data-export').split(','), out = { 'נשמר מ': location.href, 'תאריך': new Date().toISOString() };
+      var keys = ex.getAttribute('data-export').split(','), out = ES ? { 'Guardado desde': location.href, 'Fecha': new Date().toISOString() } : { 'נשמר מ': location.href, 'תאריך': new Date().toISOString() };
       keys.forEach(function (k) { out[k] = load(k, null); });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
-      a.download = 'נפש ויום-יום – ' + (ex.getAttribute('data-name') || TOOL) + ' – ' + today() + '.json';
+      a.download = (ES ? 'Mente y día a día – ' : 'נפש ויום-יום – ') + (ex.getAttribute('data-name') || TOOL) + ' – ' + today() + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       return;
     }
     var wipe = e.target.closest('[data-wipe]');
     if (wipe) {
-      if (!confirm('למחוק מהטלפון את כל מה ששמרת בכלי הזה? אי אפשר להחזיר.')) return;
+      if (!confirm((ES ? '¿Borrar del celular todo lo que guardó en esta herramienta? No se puede deshacer.' : 'למחוק מהטלפון את כל מה ששמרת בכלי הזה? אי אפשר להחזיר.'))) return;
       wipe.getAttribute('data-wipe').split(',').forEach(drop);
       location.reload();
     }
@@ -68,40 +69,40 @@
     var go = $('breath-go');
     var breath = window.Rega.breath(br, {
       pattern: '478', cycles: 4, count: true, caption: $('breath-cap'),
-      doneText: 'יפה. ארבעה סבבים. אפשר להמשיך לשבת רגע, או לנשום עוד סבב.',
-      onStop: function (r) { go.textContent = r.cycle ? 'עוד סבב נשימות' : 'להתחיל לנשום ביחד'; }
+      doneText: (ES ? 'Muy bien. Cuatro ciclos. Puede quedarse sentado un momento más, o respirar otro ciclo.' : 'יפה. ארבעה סבבים. אפשר להמשיך לשבת רגע, או לנשום עוד סבב.'),
+      onStop: function (r) { go.textContent = r.cycle ? (ES ? 'Otro ciclo de respiración' : 'עוד סבב נשימות') : (ES ? 'Empezar a respirar juntos' : 'להתחיל לנשום ביחד'); }
     });
     go.addEventListener('click', function () {
-      if (breath.running()) return breath.stop('עצרנו. אפשר לחזור לזה בכל רגע.');
-      go.textContent = 'לעצור';
+      if (breath.running()) return breath.stop((ES ? 'Nos detuvimos. Puede volver a esto cuando quiera.' : 'עצרנו. אפשר לחזור לזה בכל רגע.'));
+      go.textContent = (ES ? 'Detener' : 'לעצור');
       breath.start();
       used('breath');
     });
   } else if (br) {
     // הליבה לא נטענה: לא משאירים כפתור שלא עושה כלום בדף של רגע קשה
-    $('breath-go').addEventListener('click', function () { $('breath-cap').textContent = 'הנשימה לא נטענה. לרענן את הדף.'; });
+    $('breath-go').addEventListener('click', function () { $('breath-cap').textContent = (ES ? 'La respiración no se cargó. Actualice la página.' : 'הנשימה לא נטענה. לרענן את הדף.'); });
   }
 
   var wordsBox = $('mywords');
   if (wordsBox) {
     var words = load('words', []), people = load('people', []);
     var RU = document.documentElement.lang === 'ru';
-    var DEF_WORDS = RU ? ['Это только момент. Он пройдёт.', 'Я уже переживал такие минуты.', 'Мне можно просить о помощи.'] : ['זה רגע. הוא יעבור.', 'אני כבר עברתי רגעים כאלה.', 'מותר לי לבקש עזרה.'];
+    var DEF_WORDS = ES ? ['Es un momento. Va a pasar.', 'He pasado momentos así, y los superé.', 'Puedo pedir ayuda.'] : RU ? ['Это только момент. Он пройдёт.', 'Я уже переживал такие минуты.', 'Мне можно просить о помощи.'] : ['זה רגע. הוא יעבור.', 'אני כבר עברתי רגעים כאלה.', 'מותר לי לבקש עזרה.'];
     function renderWords() {
       var list = words.filter(Boolean);
       wordsBox.innerHTML = (list.length ? list : DEF_WORDS).map(function (w) { return '<blockquote>' + esc(w) + '</blockquote>'; }).join('') +
-        (list.length ? '' : '<p class="note" style="text-align:center">' + (RU ? 'Это фразы для примера. В спокойную минуту можно написать здесь свои, своими словами.' : 'אלה משפטים לדוגמה. כשיהיה רגע טוב, אפשר לכתוב כאן את המשפטים שלך, במילים שלך.') + '</p>');
+        (list.length ? '' : '<p class="note" style="text-align:center">' + (ES ? 'Estas son frases de ejemplo. En un buen momento, puede escribir aquí las suyas, con sus palabras.' : RU ? 'Это фразы для примера. В спокойную минуту можно написать здесь свои, своими словами.' : 'אלה משפטים לדוגמה. כשיהיה רגע טוב, אפשר לכתוב כאן את המשפטים שלך, במילים שלך.') + '</p>');
       var pb = $('mypeople');
       var pl = people.filter(function (p) { return p && p.n && p.p; });
       pb.innerHTML = pl.length ? pl.map(function (p) { return '<a href="#call" data-tel="' + esc(telHref(p.p)) + '" data-call><span>📞 ' + esc(p.n) + '</span><span class="ph">' + esc(p.p) + '</span></a>'; }).join('')
-        : '<p class="note" style="text-align:center">' + (RU ? 'Пока нет ни одного человека. В спокойную минуту можно добавить сюда трёх людей, которым можно позвонить.' : 'עוד לא הוספת אנשים. כשיהיה רגע טוב, אפשר להוסיף כאן שלושה אנשים שאפשר להתקשר אליהם.') + '</p>';
+        : '<p class="note" style="text-align:center">' + (ES ? 'Todavía no ha agregado personas. En un buen momento, puede agregar aquí tres personas a quienes llamar.' : RU ? 'Пока нет ни одного человека. В спокойную минуту можно добавить сюда трёх людей, которым можно позвонить.' : 'עוד לא הוספת אנשים. כשיהיה רגע טוב, אפשר להוסיף כאן שלושה אנשים שאפשר להתקשר אליהם.') + '</p>';
       // מכתב לעצמי (N5), אם יש
       var letters = load('letters', []), lb = $('rega-letter');
       if (lb) {
         if (letters.length) {
           var L = letters[letters.length - 1];
           lb.hidden = false;
-          lb.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">' + (RU ? 'Вы написали себе ' : 'כתבת לעצמך ב-') + esc(new Date(L.t).toLocaleDateString(RU ? 'ru-RU' : 'he-IL')) + '</span>';
+          lb.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">' + (ES ? 'Usted se escribió el ' : RU ? 'Вы написали себе ' : 'כתבת לעצמך ב-') + esc(new Date(L.t).toLocaleDateString(ES ? 'es-419' : RU ? 'ru-RU' : 'he-IL')) + '</span>';
         } else lb.hidden = true;
       }
     }
@@ -118,18 +119,18 @@
         return n && p ? { n: n, p: p } : null;
       }).filter(Boolean);
       save('words', words); save('people', people);
-      renderWords(); flash($('rega-saved'), 'נשמר בטלפון שלך ✓');
+      renderWords(); flash($('rega-saved'), (ES ? 'Guardado en su celular ✓' : 'נשמר בטלפון שלך ✓'));
       used('edit');
     });
     var imp = $('rega-import');
     if (imp) imp.addEventListener('click', function () {
       var map = load('map', []).filter(function (p) { return p.p; }).slice(0, 3);
-      if (!map.length) return flash($('rega-saved'), 'מפת התמיכה עוד ריקה.');
+      if (!map.length) return flash($('rega-saved'), (ES ? 'El mapa de apoyo todavía está vacío.' : 'מפת התמיכה עוד ריקה.'));
       map.forEach(function (p, i) {
         ef.querySelector('[data-person="' + i + '"][data-k=n]').value = p.n;
         ef.querySelector('[data-person="' + i + '"][data-k=p]').value = p.p;
       });
-      flash($('rega-saved'), 'הועתקו מהמפה. לשמור למטה.');
+      flash($('rega-saved'), (ES ? 'Copiados del mapa. Guarde abajo.' : 'הועתקו מהמפה. לשמור למטה.'));
     });
     document.addEventListener('click', function (e) {
       var call = e.target.closest('[data-call]');
