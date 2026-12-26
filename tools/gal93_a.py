@@ -15,6 +15,7 @@ import csv, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gal73h_a as g
 from gal73h_a import p, ul, ol, table, links, btn, esc, FREE, PAGES, recipe
+from gal93_text import EXTRA
 
 CAKE = '/bait/matkonim/ugat-yom-huledet/'
 OF = '/bait/matkonim/of-besir/'
@@ -64,6 +65,7 @@ def page(path, tool, title, desc, h1, sub, crumbs, widget, secs, faq, kind, js=T
     assert 130 <= len(desc) <= 155, (path, len(desc))
     if js:
         widget = '<div class="g73-card" data-gal93="%s">%s</div>' % (kind, widget)
+    secs = secs[:-1] + [S(h, t) for h, t in EXTRA[path]] + secs[-1:]
     g.page(path, tool, 'kelim', title, desc, h1, sub, crumbs, widget, secs, faq + [FREE], 'gal93' if js else kind)
     f = os.path.join(PAGES, path.strip('/'), 'index.html')
     s = open(f, encoding='utf-8').read()
