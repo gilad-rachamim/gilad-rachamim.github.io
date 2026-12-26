@@ -60,7 +60,7 @@
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]]));
     c.appendChild(el('p', 'g49-note', it[3]));
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[4], 'The rabbi\'s full answer (in Hebrew)', 'gold'));
+    p.appendChild(el('strong', '', 'According to Rav Shaul Azriel')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'His answer on this (in Hebrew)', 'gold'));
     c.appendChild(p);
     return c;
   }

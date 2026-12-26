@@ -59,16 +59,16 @@
     c.appendChild(el('p', 'tv-name', it[0]));
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]][0]));
     c.appendChild(el('p', 'g49-note', it[3]));
-    pnBlock(c, it[6]);
+    var p = el('p', 'g49-note');
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
+    c.appendChild(p);
     if (it[2] === 'e') {
       c.appendChild(el('p', 'g49-note tv-how', 'איך עושים: אומרים בפני שני עדים כשרים, שעומדים מולכם ואינם קרובים זה לזה או אליכם: "המכשיר הזה שייך ל..." ושם של גוי מסוים. הוא לא צריך להיות שם ולא לדעת. מאז משתמשים בו ככלי שאול, בלי טבילה ובלי ברכה.'));
       var h = el('p', 'g49-note');
       h.appendChild(link("https://ravazriel.co.il/shela-33124.html", 'תשובת הרב: איך עושים קניין אודיתא', 'gold'));
       c.appendChild(h);
     }
-    var p = el('p', 'g49-note');
-    p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
-    c.appendChild(p);
+    pnBlock(c, it[6]);
     return c;
   }
 

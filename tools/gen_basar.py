@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """מה קרה במטבח (בשר וחלב): כותבים מצב ומקבלים מה מותר, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/basar.js ואת הדף. הרצה מקומית: python -I -X utf8 tools/gen_basar.py"""
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -155,6 +155,10 @@ A = anchors()
 MISSING = []
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rav_exact
+
+
 def url(i):
     if os.path.exists('%s/shela-%d.html' % (SITE, i)):
         return RAV_URL + 'shela-%d.html' % i
@@ -231,10 +235,10 @@ JS = r'''/* מה קרה במטבח. נוצר ע"י tools/gen_basar.py - לא ל�
     c.appendChild(el('p', 'bs-name', it[0]));
     c.appendChild(el('p', 'g49-out bs-' + it[3], CODES[it[3]]));
     c.appendChild(el('p', 'g49-note', it[4]));
-    pnBlock(c, it[7]);
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[5], 'לתשובת הרב המלאה', 'gold'));
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[5], 'לתשובת הרב על זה', 'gold'));
     c.appendChild(p);
+    pnBlock(c, it[7]);
     return c;
   }
 __PNJS__  function ask(q, found) {
@@ -293,7 +297,7 @@ def tool():
 
 def table():
     PN = pn_card.load('basar')
-    rows = ''.join('<tr data-pn="%s"><td>%s</td><td>%s</td><td>%s</td></tr>' % (PN[i[0]][0], a(url(i[5]), html.escape(i[0])), CODES[i[3]], pn_card.cell(PN[i[0]])) for i in ITEMS)
+    rows = ''.join('<tr data-pn="%s"><td>%s</td><td>%s</td><td>%s</td></tr>' % (PN[i[0]][0], a(rav_exact.best(i[4], [i[5]], url), html.escape(i[0])), CODES[i[3]], pn_card.cell(PN[i[0]])) for i in ITEMS)
     return pn_card.CSS + pn_card.button(PN.values()) + '<table class="g36-table"><tr><th scope="col">מה קרה</th><th scope="col">הרב עזריאל</th><th scope="col">פניני הלכה</th></tr>' + rows + '</table>'
 
 
@@ -357,7 +361,7 @@ def page():
 
 def main():
     PN = pn_card.load('basar')
-    items = [[t, req, no, c, s, url(i), p, PN[t]] for t, req, no, c, s, i, p in ITEMS]
+    items = [[t, req, no, c, s, rav_exact.best(s, [i], url), p, PN[t]] for t, req, no, c, s, i, p in ITEMS]
     js = (JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__C__', json.dumps(C, ensure_ascii=False))
           .replace('__PNJS__', pn_card.JS).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':'))))
     open(ROOT + '/assets/basar.js', 'w', encoding='utf-8', newline='\n').write(js)

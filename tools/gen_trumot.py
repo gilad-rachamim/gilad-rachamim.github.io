@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """תרומות ומעשרות: כותבים פרי, ירק או מצב ומקבלים אם להפריש ואם לברך, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/trumot-azriel.js ומעדכן את הכלי והטבלה בדף. הרצה מקומית: python -I -X utf8 tools/gen_trumot.py"""
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,6 +78,10 @@ def anchors():
 
 
 A = anchors()
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rav_exact
 
 
 def url(i):
@@ -164,6 +168,9 @@ __PNJS__  function toNusach() {
     c.appendChild(el('p', 'tm-name', r.name));
     if (r.code) c.appendChild(el('p', 'g49-out tm-' + r.code, CODES[r.code]));
     c.appendChild(el('p', 'g49-note', r.note));
+    if (r.urls[0]) {
+      var by = el('p', 'g49-note'); by.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); by.appendChild(doc.createTextNode(' · ')); by.appendChild(link(r.urls[0], 'לתשובת הרב על זה', 'gold')); c.appendChild(by);
+    }
     if (r.code === 'b' || r.code === 'd') {
       c.appendChild(el('p', 'g49-note', r.code === 'd' ? 'הברכה, רק כשוודאי שלא הופרש:' : 'הברכה, לפני ההפרשה:'));
       c.appendChild(el('p', 'g49-out', BLESS));
@@ -174,9 +181,6 @@ __PNJS__  function toNusach() {
       var w = el('div', 'g49-btns'); w.appendChild(b); c.appendChild(w);
     }
     (r.pns || []).forEach(function (p) { pnBlock(c, p); });
-    r.urls.forEach(function (u, i) {
-      var p = el('p', 'g49-note'); p.appendChild(link(u, i ? 'תשובה נוספת של הרב' : 'לתשובת הרב המלאה', 'gold')); c.appendChild(p);
-    });
     if (r.code === 'q') {
       var p = el('p', 'g49-note');
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, מה דין תרומות ומעשרות: ' + (q || r.name) + '?'), 'שאלה לרב בוואטסאפ', 'g49-b g49-main'));
@@ -225,7 +229,7 @@ def tool():
 def table():
     PN = pn_card.load('trumot')
     def cell(s):
-        return '<a class="gold" href="%s" target="_blank" rel="noopener">%s</a>' % (url(s[5][0]), s[1]) if s[5] else s[1]
+        return '<a class="gold" href="%s" target="_blank" rel="noopener">%s</a>' % (rav_exact.best(s[4], s[5], url), s[1]) if s[5] else s[1]
     rows = ''.join('<tr data-pn="%s"><td>%s</td><td>%s</td><td>%s</td></tr>' % (PN[s[1]][0], cell(s), CODES[s[3]], pn_card.cell(PN[s[1]])) for s in SOURCES)
     return (pn_card.CSS + pn_card.button([PN[s[1]] for s in SOURCES]) + '<table class="g36-table"><tr><th scope="col">מאיפה הגיעה התוצרת</th>'
             '<th scope="col">הרב עזריאל</th><th scope="col">פניני הלכה</th></tr>' + rows + '</table>')
@@ -233,9 +237,9 @@ def table():
 
 def main():
     PN = pn_card.load('trumot')
-    src = [{'id': i, 'name': n, 'words': w.split(), 'code': c, 'note': t, 'urls': [url(x) for x in ids], 'pn': PN[n]}
+    src = [{'id': i, 'name': n, 'words': w.split(), 'code': c, 'note': t, 'urls': [rav_exact.best(t, ids, url)] if ids else [], 'pn': PN[n]}
            for i, n, w, c, t, ids in SOURCES]
-    items = [{'name': n, 'words': w.split(), 'kind': k, 'code': c, 'note': t, 'urls': [url(x) for x in ids], 'pn': PN.get(n) if t else None}
+    items = [{'name': n, 'words': w.split(), 'kind': k, 'code': c, 'note': t, 'urls': [rav_exact.best(t or n, ids, url)] if ids else [], 'pn': PN.get(n) if t else None}
              for n, w, k, c, t, ids in ITEMS]
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     js = JS.replace('__CODES__', dump(CODES)).replace('__SOURCES__', dump(src)).replace('__ITEMS__', dump(items)).replace('__FILLER__', dump(FILLER)).replace('__PNJS__', pn_card.JS)
