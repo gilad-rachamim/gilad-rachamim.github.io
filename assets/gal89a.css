@@ -1,0 +1,11 @@
+/* גל 89 א: טיימר רצפת אגן. צבעים מהעיצוב המשותף. */
+.gal89-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gal89-nums label { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; text-align: center; font-size: 14px; }
+.gal89-ring { width: min(220px, 70vw); aspect-ratio: 1; margin: 12px auto; border-radius: 50%; border: 8px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box; color: var(--parchment); background: var(--bg-2); transition: transform .6s ease, border-color .3s; }
+.gal89-ring[data-state="squeeze"] { border-color: #a8401a; transform: scale(.88); }
+.gal89-ring[data-state="relax"] { border-color: #2e8b60; transform: scale(1); }
+.gal89-ring[data-state="ready"] { border-color: #c9a46a; }
+.gal89-ring b { font-size: 24px; line-height: 1.3; }
+.gal89-ring span { font-size: 52px; font-weight: 800; line-height: 1.1; min-height: 58px; }
+.gal89-count { text-align: center; min-height: 1.6em; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .gal89-ring { transition: none; transform: none !important; } }
