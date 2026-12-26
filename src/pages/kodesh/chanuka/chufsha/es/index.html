@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "chanuka_chufsha_es",
+ "title": "Actividades de Janucá: elija la de hoy aquí",
+ "description": "Actividades de Janucá: una idea para cada día de las vacaciones, para hacer en casa. Gratis y sin registro. Abra el calendario y elija.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>#cf-tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:.8rem}#cf-tabs button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);cursor:pointer;font-size:.98rem}#cf-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}#cf-tabs button.done{color:var(--cream)}.cf-title{font-family:var(--serif);color:var(--cream);text-align:center;margin:.2rem 0 .8rem}#cf-ideas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}#cf-ideas li{padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);line-height:1.65;font-size:1.05rem;color:var(--body)}#cf-ideas b{display:block;color:var(--gold);font-family:var(--serif);margin-bottom:.15rem}.cf-st{color:var(--muted);font-size:.92rem;text-align:center}#cf-all{display:none}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub,#cf-day{display:none!important}body{background:#fff!important;color:#000!important}#cf-all{display:block}.cf-p{break-inside:avoid;margin-bottom:5mm}.cf-p h3{margin:0 0 1mm;font-size:13pt}.cf-p ul{margin:0;padding-inline-start:5mm}.cf-p li{font-size:10.5pt;line-height:1.45}h1{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué hacer con los niños en casa en Janucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la página hay una idea para cada uno de los ocho días, según la edad, en casa y gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir el tablero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón \\\"Imprimir toda la semana\\\" prepara una hoja para el refrigerador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las ideas cuestan dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todas las ideas son para hacer en casa y gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo son las vacaciones de Janucá 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Janucá comienza el 4 de diciembre de 2026 al anochecer. Las fechas exactas de las vacaciones las fijan el Ministerio de Educación y la escuela.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/chanuka-chufsha-es.js\" defer></script>",
+ "og_title": "Actividades de Janucá: elija la de hoy aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Janucá en familia",
+   "/kodesh/chanuka/es/"
+  ],
+  [
+   "Plan para las vacaciones",
+   null
+  ]
+ ]
+} -->
+<style>#cf-ideas:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <h1>Actividades de Janucá: plan para las vacaciones</h1>
+  <p class="sub">Una idea para cada día de vacaciones, en casa y gratis: para los pequeños, los escolares y los mayores.</p>
+</header>
+
+<section class="k-sec" id="cf-day" aria-labelledby="cf-title">
+  <div id="cf-tabs" role="tablist" aria-label="Días de la fiesta"></div>
+  <h2 class="cf-title" id="cf-title"></h2>
+  <p class="cf-st" id="cf-shabbat"></p>
+  <ul id="cf-ideas"></ul>
+  <div class="actions" style="justify-content:center">
+    <button class="btn btn-gold" type="button" id="cf-done">Lo hicimos hoy <span lang="he" dir="rtl">✓</span></button>
+    <a class="btn btn-line" href="#" id="cf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la idea</a>
+    <button class="btn btn-line" type="button" id="cf-print">Imprimir toda la semana</button>
+  </div>
+  <p class="cf-st" id="cf-count" aria-live="polite"></p>
+  <p class="cf-st" id="cf-when"></p>
+</section>
+
+<section class="k-sec" aria-label="Toda la semana para imprimir"><div id="cf-all"></div></section>
+
+<section class="k-sec no-print" aria-labelledby="cf-more-h">
+  <h2 id="cf-more-h">Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/tashbetz/">Crucigrama y sopa de letras</a><a class="btn btn-line" href="/kodesh/chanuka/sipurim/">Un cuento para cada noche</a><a class="btn btn-line" href="/kodesh/chanuka/">Ir al paquete de Janucá para la familia</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Más para Janucá">
+  <h2>Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Juegos para Janucá</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Manualidades para Janucá</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Canciones de Janucá para niños</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">El Rollo de Antíoco</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">El libro de los Macabeos en breve</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué hacer con los niños en las vacaciones de Janucá</h2>
+  <p>Ocho días de vacaciones, los niños en casa, y no todos los días se puede salir de paseo ni pagar una atracción. Aquí hay una idea para cada día de las vacaciones de Janucá: en casa, gratis y sin preparativos complicados.</p>
+  <h3>Para todas las edades</h3>
+  <p>Ideas para los pequeños, para los escolares y para los mayores. Marque "Lo hicimos hoy", envíe la idea a su pareja, o imprima toda la semana y cuélguela en el refrigerador.</p>
+  <p>Más para las vacaciones: <a class="gold" href="/kodesh/chanuka/tashbetz/">crucigrama y sopa de letras de Janucá</a>, <a class="gold" href="/kodesh/chanuka/tzviya/">dibujos para colorear</a>, <a class="gold" href="/kodesh/chanuka/sipurim/">un cuento para cada noche</a> y <a class="gold" href="/kodesh/chanuka/matkonim/">recetas de Janucá</a> para preparar juntos.</p>
+  <h2>Actividades de Janucá en casa: una idea por día</h2>
+  <p>No hace falta llenar cada hora. Una buena idea al día basta para que los niños tengan algo que esperar y los padres tengan un plan. El tablero propone una actividad para cada día de las vacaciones, en casa, sin compras especiales ni preparación larga. Puede saltarse, cambiar el orden de los días y volver a la idea que funcionó.</p>
+  <h2>Actividades de Janucá según la edad</h2>
+  <p>Para los pequeños, los escolares y los mayores hay una idea distinta para el mismo día, porque lo que entretiene a un niño de cuatro años no le interesa a uno de diez. En una familia con varias edades, elija una idea en la que todos puedan participar, o deje que los mayores dirijan a los pequeños.</p>
+  <h3>El tablero en el refrigerador</h3>
+  <p>Imprima toda la semana y cuélguela en el refrigerador. Los niños ven qué les espera mañana y marcan "Lo hicimos" en lo que ya pasó. También puede enviar la idea del día a su pareja, o a la abuela que cuida a los niños.</p>
+  <h3>Y por la noche</h3>
+  <p>Después del encendido pueden seguir con un cuento para cada noche, con la trivia de Janucá o con un juego de sevivón, que están en el mismo paquete de Janucá.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las vacaciones de Janucá pueden costar mucho dinero, y no a todas las familias les conviene. El tablero se creó para que haya qué hacer incluso sin salir de casa y sin pagar. No hay registro ni anuncios.</p>
+  <p>¿Quiere enviar un saludo para la fiesta? <a class="gold" href="/kodesh/chanuka/bracha/">Saludos de Janucá en una tarjeta diseñada</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué hacer con los niños en casa en Janucá?</summary><p>En la página hay una idea para cada uno de los ocho días, según la edad, en casa y gratis.</p></details>
+  <details><summary>¿Se puede imprimir el tablero?</summary><p>Sí. El botón "Imprimir toda la semana" prepara una hoja para el refrigerador.</p></details>
+  <details><summary>¿Las ideas cuestan dinero?</summary><p>No. Todas las ideas son para hacer en casa y gratis.</p></details>
+  <details><summary>¿Cuándo son las vacaciones de Janucá 2026?</summary><p>Janucá comienza el 4 de diciembre de 2026 al anochecer. Las fechas exactas de las vacaciones las fijan el Ministerio de Educación y la escuela.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+  <details><summary>¿Qué actividad de Janucá es adecuada para adultos?</summary><p>Una velada alrededor de la janukiá: cada uno cuenta una pequeña luz que tuvo este año, una trivia breve sobre la historia de los jashmonaím, o un taller de cocina de latkes de distintos sabores. Conviene elegir una sola actividad de media hora y no llenar toda la noche.</p></details>
+  <details><summary>¿Qué actividades para niños se pueden hacer en grupo o en un taller en casa?</summary><p>Tres estaciones que se rotan cada cuarto de hora: una de manualidades (una janukiá con materiales de casa), una de juegos (sevivón por puntos) y una de cocina (decorar sufganiot). Así niños de distintas edades encuentran qué hacer.</p></details>
+</section>
+<!--/seo-txt-->

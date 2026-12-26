@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "tefillin-iphone_es",
+ "title": "Cómo bloquear aplicaciones en iPhone: hágalo",
+ "description": "Cómo bloquear aplicaciones en iPhone: bloquéelas hasta ponerse tefilín, sin descargar ninguna app. Gratis y sin registro. Siga los pasos aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede bloquear todo el iPhone hasta ponerse tefilín?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Apple no permite que ningún sitio web ni app bloquee todo el iPhone. Lo que sí se puede hacer: elegir apps, y cada vez que abra una, el iPhone le preguntará a nuestro servidor si hoy ya se puso tefilín. Si no, se abre la página con la cámara en lugar de la app. Las llamadas y las llamadas de emergencia siguen disponibles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que descargar una app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se usan la app Atajos, que viene con todos los iPhone, y esta página. Se arma una sola vez una automatización de 3 acciones, y la página entrega las direcciones listas para copiar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sabe el servidor que de verdad me puse tefilín?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada vez el servidor elige una seña distinta con la mano, y usted se saca una foto con los tefilín y con la seña dentro de 3 minutos. La inteligencia artificial verifica que se vean el tefilín de la cabeza y el del brazo, además de la seña, y que no sea la foto de una pantalla. La foto no se guarda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa en Shabat, festividades y de noche?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El servidor responde que está abierto en Shabat, en Yom Tov, en Jol Hamoed, en Tishá BeAv hasta el jatzot, antes del horario de misheyakir y después de la puesta del sol, según la hora de Jerusalén. Las apps no se bloquean cuando no hay mitzvá de ponerse tefilín.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede desactivar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Quien insista puede desactivar la automatización. Quien quiera que sea difícil, pida a un amigo que ponga un código de Tiempo en pantalla sobre la app Atajos, y el código queda con el amigo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona sin internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Sin internet o en modo avión el atajo no recibe respuesta y la app se abre normalmente. La mayoría de las apps que se eligen tampoco funcionan sin internet.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kodesh-tefillin-iphone-es.js\" defer></script>",
+ "og_title": "Cómo bloquear aplicaciones en iPhone: hágalo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Cómo ponerse los tefilín",
+   "/kodesh/tefillin/es/"
+  ],
+  [
+   "Bloqueo en iPhone",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo bloquear aplicaciones en iPhone hasta ponerse tefilín</h1>
+  <p class="sub">Elija apps (WhatsApp, YouTube, Instagram...) y, hasta que se saque una foto con tefilín, en su lugar se abrirá esta página. Nuestro servidor revisa la foto. Sin descargar ninguna app y gratis.</p>
+</header>
+
+<div class="tool tf-card" id="ti">
+  <div class="tf-status" id="ti-status" aria-live="polite"><b>Comprobando<span lang="he" dir="rtl">…</span></b></div>
+
+  <div class="ti-box">
+    <h2>📸 Aprobación de hoy</h2>
+    <p>Póngase los tefilín, toque el botón y el servidor le dará una seña con la mano. Sáquese una foto con los tefilín, haciendo la seña, dentro de 3 minutos.</p>
+    <button type="button" class="tf-done" id="ti-start">Sacar foto con tefilín</button>
+    <div class="ti-sign" id="ti-sign" hidden>
+      <p id="ti-sign-txt"></p>
+      <small>Que se vean la cara, el tefilín de la cabeza, el tefilín del brazo y la seña. Quedan: <b id="ti-left">3:00</b></small>
+    </div>
+    <div id="ti-cam-wrap" hidden>
+      <label class="btn btn-gold ti-cam" for="ti-cam">📸 Abrir la cámara y sacar la foto</label>
+      <input type="file" id="ti-cam" accept="image/*" capture="user" hidden>
+    </div>
+    <p class="ti-msg" id="ti-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="ti-box">
+    <h2>🔑 El código personal de este celular</h2>
+    <p>Un código aleatorio creado ahora en el celular. Sin nombre, sin número de teléfono y sin registro. Solo se envía a nuestro servidor de tefilín.</p>
+    <div class="ti-code"><code id="ti-code"></code><button type="button" class="btn btn-sm btn-line" data-copy="ti-code">Copiar</button></div>
+    <button type="button" class="ti-link" id="ti-new">Crear un código nuevo</button>
+  </div>
+</div>
+
+<section class="tool tf-card tf-set" id="ti-setup" aria-labelledby="ti-setup-h">
+  <h2 id="ti-setup-h">Configuración en el iPhone: una sola vez, 3 acciones</h2>
+  <p>En la app <b>Atajos</b> (Shortcuts), que viene con todos los iPhone. Así el iPhone consulta al servidor cada vez que usted abre una app elegida.</p>
+  <ol class="ti-steps">
+    <li>Abra <b>Atajos</b> <span lang="he" dir="rtl">→</span> en la pestaña <b>Automatización</b> <span lang="he" dir="rtl">←</span> <b>+</b> (o <b>Crear automatización personal</b>).</li>
+    <li>Elija <b>App</b> <span lang="he" dir="rtl">←</span> <b>Elegir</b> <span lang="he" dir="rtl">→</span> marque las apps que quiere bloquear <span lang="he" dir="rtl">→</span> marque <b>Se abre</b> <span lang="he" dir="rtl">←</span> <b>Ejecutar inmediatamente</b> <span lang="he" dir="rtl">←</span> <b>Siguiente</b> <span lang="he" dir="rtl">←</span> <b>Automatización en blanco</b>.</li>
+    <li><b>Acción 1:</b> busque <b>Obtener contenido de URL</b> y pegue en ella esta dirección:
+      <div class="ti-url"><code id="ti-url1"></code><button type="button" class="btn btn-sm btn-gold" data-copy="ti-url1">Copiar</button></div>
+      <label class="ti-from">Desde qué hora bloquear por la mañana:
+        <select id="ti-from">
+          <option value="">Desde misheyakir (cuando ya se pueden poner)</option>
+          <option value="06:00">Desde las 06:00</option><option value="06:30">Desde las 06:30</option>
+          <option value="07:00">Desde las 07:00</option><option value="07:30">Desde las 07:30</option>
+          <option value="08:00">Desde las 08:00</option><option value="09:00">Desde las 09:00</option>
+          <option value="10:00">Desde las 10:00</option>
+        </select>
+      </label>
+    </li>
+    <li><b>Acción 2:</b> busque <b>Si</b>. En la condición elija <b>Contenido de URL</b> <span lang="he" dir="rtl">←</span> <b>no es</b> <span lang="he" dir="rtl">→</span> escriba <code>ok</code> (en minúsculas).</li>
+    <li><b>Acción 3</b> (dentro del «Si»): <b>Abrir URL</b> con esta dirección:
+      <div class="ti-url"><code id="ti-url3"></code><button type="button" class="btn btn-sm btn-gold" data-copy="ti-url3">Copiar</button></div>
+    </li>
+    <li>Toque <b>Listo</b>. Para probar: abra una de las apps elegidas. Si todavía no obtuvo la aprobación hoy, se abre esta página.</li>
+  </ol>
+  <div class="tf-note"><b>Importante:</b> No elija en la lista <b>Safari</b> ni <b>Atajos</b>, porque la propia página quedaría bloqueada en un círculo. Los nombres de los botones pueden variar un poco entre versiones de iOS. Además, una actualización de iOS puede volver la automatización a «Preguntar antes de ejecutar»: después de cada actualización, verifique que esté marcado <b>Ejecutar inmediatamente</b>.</div>
+  <details class="tf-how"><summary>Para que sea difícil desactivarlo (un amigo guarda el código)</summary>
+    <ol>
+      <li>Ajustes <span lang="he" dir="rtl">→</span> <b>Tiempo en pantalla</b> <span lang="he" dir="rtl">→</span> actívelo y elija <b>Usar código para Tiempo en pantalla</b>. Pida a un amigo que escriba un código que solo él conozca.</li>
+      <li>Tiempo en pantalla <span lang="he" dir="rtl">→</span> <b>Límites de apps</b> <span lang="he" dir="rtl">→</span> agregue <b>Atajos</b> con un minuto por día y marque <b>Bloquear al terminar el límite</b>.</li>
+      <li>Desde ahora, para cambiar o desactivar la automatización se necesita el código del amigo.</li>
+    </ol>
+    <p>El servidor identifica solo, sin esperar a nadie. El amigo solo guarda la llave para desactivarlo.</p>
+  </details>
+</section>
+
+<section class="tool tf-card tf-set" id="ios-tip" aria-labelledby="ti-inst-h">
+  <h2 id="ti-inst-h">📲 Instalar la página como app en el iPhone</h2>
+  <p>Así la página se abre en pantalla completa, sin barra de direcciones y más rápido por la mañana.</p>
+  <ol class="ti-steps">
+    <li>Abra la página en<b>Safari</b>.</li>
+    <li>Toque el botón <b>Compartir</b> (un cuadrado con una flecha hacia arriba <span lang="he" dir="rtl">⬆</span>︎) en la parte inferior de la pantalla.</li>
+    <li>Deslice y elija <b>Agregar a Inicio</b> <span lang="he" dir="rtl">←</span> <b>Agregar</b>.</li>
+  </ol>
+  <p class="tf-small">En el iPhone, las notificaciones de un sitio web solo funcionan después de agregarlo a la pantalla de inicio (iOS 16.4 o posterior). Un recordatorio que funciona siempre: <a href="/kodesh/tefillin/#tf-set">el archivo de calendario en la página de tefilín</a>.</p>
+</section>
+
+<section class="tool tf-card tf-set" aria-labelledby="ti-honest-h">
+  <h2 id="ti-honest-h">Con sinceridad: qué hace y qué no</h2>
+  <ul class="tf-app-list">
+    <li><b><span lang="he" dir="rtl">✓</span> Bloquea las apps que elija</b>, no todo el celular. Apple no permite que ningún sitio web bloquee todo el iPhone.</li>
+    <li><b><span lang="he" dir="rtl">✓</span> El servidor identifica solo:</b> una seña con la mano que cambia cada vez, e inteligencia artificial que revisa el tefilín de la cabeza y el del brazo. 6 intentos por día.</li>
+    <li><b><span lang="he" dir="rtl">✓</span> Shabat, festividad, noche:</b> no bloquea.</li>
+    <li><b><span lang="he" dir="rtl">✓</span> Privacidad:</b> la foto se revisa y se borra, no se guarda. El servidor solo guarda «este código obtuvo la aprobación hoy».</li>
+    <li><b><span lang="he" dir="rtl">✗</span> Se puede desactivar</b> la automatización, salvo que un amigo tenga el código de Tiempo en pantalla (ver arriba).</li>
+    <li><b><span lang="he" dir="rtl">✗</span> Sin internet</b> o en modo avión, el atajo no recibe respuesta y la app se abre.</li>
+    <li><b><span lang="he" dir="rtl">✓</span> Llamadas y emergencias</b> siempre disponibles. No elija «Teléfono» en la lista.</li>
+  </ul>
+  <p>¿Tiene Android? Allí hay <a href="/kodesh/tefillin/#tf-app">una app que bloquea todo el celular</a>, con recordatorio antes de la puesta del sol.</p>
+  <p>📄 <a href="/assets/demo/tefillin-iphone.pdf" download data-mv="tefillin_iphone_pdf">Guía ordenada para imprimir (PDF, en hebreo)</a> · 📱 <a href="/kelim/iphone/">Más herramientas para iPhone</a></p>
+</section>
+
+<section class="seo-txt" aria-labelledby="ti-seo-h">
+  <h2 id="ti-seo-h">Bloquear apps en iPhone: por qué precisamente con los tefilín</h2>
+  <p>Muchos empiezan la mañana con WhatsApp, YouTube o las noticias, y de pronto pasó una hora. Quien quiere que lo primero del día sean los tefilín necesita que el celular lo ayude y no lo estorbe. En Android se puede crear una app que bloquee toda la pantalla. En el iPhone Apple lo impide, y por eso la mayoría de quienes buscan «bloquear apps en iPhone» encuentra apps en inglés de pago, o una guía que explica cómo poner contraseña a una app.</p>
+  <p>Aquí funciona de otra manera: la app <b>Atajos</b>, que viene con todos los iPhone, puede ejecutar una acción cada vez que se abre una app. La acción le hace a nuestro servidor una sola pregunta: «¿Este código ya obtuvo la aprobación hoy?». Si la respuesta es <code>ok</code>, la app se abre normalmente. Si no, se abre esta página, con un solo botón: sacar foto con tefilín.</p>
+  <h3>Por qué no es fácil hacer trampa</h3>
+  <p>El servidor elige cada vez una de seis señas con la mano, y la seña vale solo 3 minutos. Una foto vieja de la galería no sirve, porque la seña no coincidirá, y la cámara se abre directamente para sacar la foto. La inteligencia artificial verifica que se vea una persona viva con tefilín de la cabeza y del brazo, que la mano haga la seña y que no sea la foto de una pantalla. El mismo mecanismo ya funciona en la app para Android.</p>
+  <h3>Qué se bloquea</h3>
+  <p>Lo que se roba la mañana: WhatsApp, YouTube, Instagram, TikTok, Facebook, apps de noticias y juegos. No bloquee Safari ni Atajos (la página los necesita), ni el teléfono. Puede elegir varias apps en la misma automatización o crear una automatización para cada una.</p>
+  <h3>¿Y una app de verdad para iPhone?</h3>
+  <p>Estamos trabajando en ello. Una app de iPhone que bloquea apps necesita un permiso especial de Apple (Family Controls), y eso lleva tiempo. Mientras tanto, esta página ofrece la mayor parte del beneficio, sin descargar nada. Quien la pruebe en su iPhone y nos envíe capturas de pantalla nos ayuda a mejorar las instrucciones para todos.</p>
+</section>
+
+<section class="tool tf-card tf-daily" aria-labelledby="ti-faq-h">
+  <h2 id="ti-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Se puede bloquear todo el iPhone hasta ponerse tefilín?</summary><p>No. Apple no permite que ningún sitio web ni app bloquee todo el iPhone. Lo que sí se puede hacer: elegir apps, y cada vez que abra una, el iPhone le preguntará a nuestro servidor si hoy ya se puso tefilín. Si no, se abre la página con la cámara en lugar de la app. Las llamadas y las llamadas de emergencia siguen disponibles.</p></details>
+  <details><summary>¿Hay que descargar una app?</summary><p>No. Se usan la app Atajos, que viene con todos los iPhone, y esta página. Se arma una sola vez una automatización de 3 acciones, y la página entrega las direcciones listas para copiar.</p></details>
+  <details><summary>¿Cómo sabe el servidor que de verdad me puse tefilín?</summary><p>Cada vez el servidor elige una seña distinta con la mano, y usted se saca una foto con los tefilín y con la seña dentro de 3 minutos. La inteligencia artificial verifica que se vean el tefilín de la cabeza y el del brazo, además de la seña, y que no sea la foto de una pantalla. La foto no se guarda.</p></details>
+  <details><summary>¿Qué pasa en Shabat, festividades y de noche?</summary><p>El servidor responde que está abierto en Shabat, en Yom Tov, en Jol Hamoed, en Tishá BeAv hasta el jatzot, antes del horario de misheyakir y después de la puesta del sol, según la hora de Jerusalén. Las apps no se bloquean cuando no hay mitzvá de ponerse tefilín.</p></details>
+  <details><summary>¿Se puede desactivar?</summary><p>Sí. Quien insista puede desactivar la automatización. Quien quiera que sea difícil, pida a un amigo que ponga un código de Tiempo en pantalla sobre la app Atajos, y el código queda con el amigo.</p></details>
+  <details><summary>¿Funciona sin internet?</summary><p>No. Sin internet o en modo avión el atajo no recibe respuesta y la app se abre normalmente. La mayoría de las apps que se eligen tampoco funcionan sin internet.</p></details>
+  <details><summary>¿Cómo se pone contraseña o Face ID a una app en el iPhone?</summary><p>Desde iOS 18: mantenga presionada la app en la pantalla de inicio y en el menú elija requerir Face ID (el nombre exacto varía un poco entre versiones). Eso bloquea la app frente a otras personas, pero no lo ayuda a usted a ponerse primero los tefilín. Para eso está esta página.</p></details>
+</section>
