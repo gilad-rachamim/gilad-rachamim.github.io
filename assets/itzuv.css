@@ -42,3 +42,10 @@ body.hk-iz main .hk-car li::before{display:none}
 @media print{.hk-up,.hk-dots{display:none}}
 @media(prefers-reduced-motion:reduce){.hk-art{animation:none}.hk-c3,.hk-rise-go{transition:none}}
 #bk-bar{z-index:60}
+.hk-top{margin:.8rem 0;padding:.9rem;border:2px solid #14236e;border-radius:16px;background:#fff;color:#14236e}
+.hk-top label{display:block;font-weight:800;font-size:1.15rem;margin-bottom:.5rem}
+.hk-top div{display:flex;gap:.5rem;flex-wrap:wrap}
+.hk-top input{flex:1 1 12rem;min-width:0;font:inherit;padding:.65rem .8rem;border:1px solid #9aa4d4;border-radius:10px;background:#fff;color:#111}
+.hk-top button{font:inherit;font-weight:800;padding:.65rem 1.1rem;border:0;border-radius:10px;background:#14236e;color:#fff;cursor:pointer}
+.hk-top a{display:inline-block;margin-top:.6rem;color:#0b6b3a;font-weight:700}
+.hk-ask{font-weight:800;text-decoration:underline}
