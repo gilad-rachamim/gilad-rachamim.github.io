@@ -227,6 +227,15 @@ def oss_notice(html, lang):
     before, after = html.rsplit("</body>", 1)
     return before + tag + "</body>" + after
 
+# 26.12.2026: הצעת הרשמה לערכת הפרשה בכל דפי התודה בעברית (חוץ מדף התודה של הפרשה עצמה)
+def erka_invite(html, url_path):
+    if not re.search(r"/(toda[a-z-]*|thanks)/$|^/mohel/todah", url_path) or "</body>" not in html:
+        return html
+    if url_path.startswith("/matana/parasha/") or not re.search(r'<html[^>]*lang="he', html):
+        return html
+    before, after = html.rsplit("</body>", 1)
+    return before + '<script src="' + vurl("/assets/erka-invite.js") + '" defer></script></body>' + after
+
 def guest_clean(h):
     """מסיר מדף אורח את כל מעטפת האתר; נשאר רק תוכן הדף וסקריפטי הדף עצמו."""
     h = re.sub(r'<a class="skip" href="#main">.*?</a>\s*', "", h, flags=re.S)
@@ -2433,6 +2442,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
     html = oss_notice(html, meta.get("lang"))
+    html = erka_invite(html, url_path)
     html = focus.apply(url_path, html)  # פיילוט "ראש קצר, כלי למעלה", 10 דפים: tools/focus.py
     html = chadash.apply(url_path, html)  # שורת "חדש" עם דוגמה בדפים ששודרגו: tools/chadash.py
     html = itzuv.apply(url_path, html, meta)  # העיצוב המאושר על כל דפי הכלים: tools/itzuv.py
