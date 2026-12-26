@@ -6018,8 +6018,8 @@
 "description": "Livres audio en hébreu à préparer à partir d’un PDF ou d’un Word. Écoutez à voix humaine, avec chapitres et MP3."
 },
 "kelim/tochen/hakraa/tekst-ledibur": {
-"description": "הקראת טקסט בעברית: מדביקים או מעלים קובץ ומקבלים דיבור טבעי. קול גבר או אישה, עד פי 3 והורדה כ-MP3.",
-"title": "הקראת טקסט בעברית: טקסט לדיבור וקובץ MP3"
+"description": "טקסט לדיבור בעברית: מדביקים ומקבלים קובץ MP3 בקול טבעי.",
+"title": "טקסט לדיבור בעברית: קובץ MP3 בקול טבעי"
 },
 "kelim/tochen/hakraa/tekst-ledibur/en": {
 "description": "Hebrew text to speech: paste text or upload a PDF or Word file. Pick a male or female voice and download natural speech as MP3.",
