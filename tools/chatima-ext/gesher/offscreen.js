@@ -64,6 +64,19 @@ function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), functio
 function blob(m, reply) {
   var x = blobs[m.fid];
   try {
+    if (m.t === 'gesher-blob-pull') {                             // נתיב ישיר: מושכים מהטלפון ברשת המקומית
+      var y = blobs[m.fid] = { parts: [], ac: new AbortController() }, told = 0;
+      self.GesherDirect.pull(m.offer, m.size, y.ac, function (n) {
+        if (Date.now() - told < 400 && n < m.size) return;
+        told = Date.now();
+        chrome.runtime.sendMessage({ t: 'gesher-direct-prog', fid: m.fid, n: n }).catch(function () {});
+      }).then(function (parts) { y.parts = parts; reply({ ok: true }); }, function (e) {
+        if (blobs[m.fid] === y) delete blobs[m.fid];
+        closeSoon();
+        reply({ ok: false, why: String(e && e.message || 'net') });
+      });
+      return;
+    }
     if (m.t === 'gesher-blob-part') {
       if (m.part === 0) { if (x && x.url) URL.revokeObjectURL(x.url); x = blobs[m.fid] = { parts: [] }; }
       if (!x || x.parts.length !== m.part) return reply({ ok: false, why: 'order' });
@@ -74,7 +87,8 @@ function blob(m, reply) {
       if (!x) return reply({ ok: false, why: 'gone' });
       var b = new Blob(x.parts, { type: m.mime || 'application/octet-stream' });
       x.parts = [];
-      b.arrayBuffer().then(function (ab) { return crypto.subtle.digest('SHA-256', ab); }).then(function (d) {
+      // בלי sha (קובץ גדול בנתיב הישיר): כל רשומה כבר אומתה ב-GCM והאורך נבדק – לא טוענים את כולו לזיכרון
+      (m.sha ? b.arrayBuffer().then(function (ab) { return crypto.subtle.digest('SHA-256', ab); }) : Promise.resolve(null)).then(function (d) {
         if (m.sha && hex(d) !== String(m.sha).toLowerCase()) { delete blobs[m.fid]; closeSoon(); return reply({ ok: false, why: 'hash' }); }
         x.url = URL.createObjectURL(b);
         var c = m.clip ? clipImage(b) : Promise.resolve(false);
@@ -83,6 +97,7 @@ function blob(m, reply) {
       return;
     }
     if (m.t === 'gesher-blob-free' || m.t === 'gesher-blob-drop') {
+      if (x && x.ac) x.ac.abort();
       if (x && x.url) URL.revokeObjectURL(x.url);
       delete blobs[m.fid];
       closeSoon();
