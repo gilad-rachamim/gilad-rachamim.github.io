@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_nekudot_zikui_es",
+ "title": "Impuestos en Israel: calcule sus puntos",
+ "description": "Impuestos en Israel y puntos de crédito 2026: calcule por hijos, mujer, olé, soldado liberado, título y milium, con su valor en shékels.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-nekudot-zikui.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto vale un punto de crédito en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"242 ₪ al mes, 2,904 ₪ al año. El crédito reduce el impuesto, como máximo hasta que el impuesto llegue a cero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos puntos de crédito le corresponden a cada residente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2.25 puntos al residente de Israel, y 2.75 a la mujer. Por hijos, aliá, servicio militar, estudios o miluim hay un adicional.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos puntos recibe una madre por un hijo pequeño?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el año de nacimiento 2.5, en el segundo y tercer año 4.5 por año, a los 3 años 3.5, y de 4 a 5 años 2.5. De 6 a 17 recibe 2 puntos por hijo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre los puntos del padre y de la madre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La madre, o el progenitor que recibe la asignación por hijos, recibe 2 puntos por hijo de 6 a 17 años, y el padre u otro progenitor recibe un punto. En las edades menores los puntos son iguales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace con los puntos de crédito en el formulario 101?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El empleado marca sus derechos en el formulario 101 al comienzo del año y lo entrega al empleador, que descuenta los puntos del impuesto en cada recibo. Quien no lo completó puede pedir la devolución en la declaración anual.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos puntos recibe un combatiente de miluim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según los días de servicio del año anterior: de 30 a 39 días medio punto, de 40 a 49 días 0.75, de 50 a 54 días un punto, y un cuarto más por cada 5 días, hasta 4 puntos con 110 días o más. Se requiere constancia de Tzáhal.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos que escribió no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-nekudot-zikui-es.js\" defer></script>",
+ "og_title": "Impuestos en Israel: calcule sus puntos",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de puntos de crédito fiscal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Impuestos en Israel: puntos de crédito 2026</h1>
+  <p class="sub">Elija el sexo, escriba los años de nacimiento de los hijos y vea cuántos puntos le corresponden y cuánto valen por año y por mes.</p>
+</header>
+
+<div class="tool" id="nz-tool">
+  <div class="ns-chips" id="nz-sex" role="group" aria-label="Yo soy"><button type="button" data-w="0" aria-pressed="true">Hombre</button><button type="button" data-w="1" aria-pressed="false">Mujer</button></div>
+  <div class="field"><label for="nz-kids">Años de nacimiento de los hijos (hasta 18 años)</label><input id="nz-kids" type="text" inputmode="numeric" autocomplete="off" value="2018, 2024" dir="ltr" aria-describedby="nz-kids-h"><small id="nz-kids-h">Sepárelos con coma, por ejemplo 2016, 2021. Puede dejarlo vacío.</small></div>
+  <div class="ns-chips" id="nz-role" role="group" aria-label="Quién recibe la asignación por hijos"><button type="button" data-c="1" aria-pressed="true">Los hijos están a mi cargo y yo recibo la asignación por hijos</button><button type="button" data-c="0" aria-pressed="false">El otro progenitor recibe la asignación</button></div>
+  <label class="nz-check"><input id="nz-single" type="checkbox"> Progenitor único: sin pareja y con los hijos a mi cargo</label>
+  <details class="ma-details" id="nz-more"><summary>¿Olé nuevo? ¿Soldado licenciado? ¿Título? ¿Miluim?</summary>
+    <div class="ns-grid2">
+      <div class="field"><label for="nz-ay">Año de aliá</label><input id="nz-ay" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo 2024" dir="ltr"></div>
+      <div class="field"><label for="nz-am">Mes de aliá (1 a 12)</label><input id="nz-am" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label for="nz-sy">Año de baja del servicio regular</label><input id="nz-sy" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo 2025" dir="ltr"></div>
+      <div class="field"><label for="nz-sm">Mes de baja (1 a 12)</label><input id="nz-sm" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="nz-smo">Meses de servicio regular</label><input id="nz-smo" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo 24" dir="ltr"></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="nz-dtype">Título que terminó</label><select id="nz-dtype"><option value="">Sin título</option><option value="ba">Licenciatura (primer título)</option><option value="ma">Maestría (segundo título)</option></select></div>
+      <div class="field"><label for="nz-dy">Año en que terminó el título (2023 en adelante)</label><input id="nz-dy" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo 2024" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="nz-miluim">Días de miluim como combatiente en 2025</label><input id="nz-miluim" type="text" inputmode="numeric" autocomplete="off" placeholder="0" dir="ltr"></div>
+  </details>
+  <div id="nz-out">
+    <div class="ns-res" aria-live="polite"><span>Total de puntos de crédito en 2026:</span><br><b class="ns-big" id="nz-total"></b></div>
+    <div class="nz-kpi"><div><span>Valor por año</span><b id="nz-year"></b></div><div><span>Valor por mes</span><b id="nz-month"></b></div></div>
+    <table class="ns-tbl"><caption>Cómo llegamos al número</caption><thead><tr><th scope="col">Concepto</th><th scope="col">Puntos</th><th scope="col">Valor por año</th></tr></thead><tbody id="nz-rows"></tbody></table>
+    <p class="nz-actions"><button type="button" class="btn btn-line btn-sm" id="nz-copy">Copiar el resultado</button> <span id="nz-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación, según la Autoridad de Impuestos y Kol Zjut. La cantidad de puntos en la guía 2026 de la Autoridad de Impuestos aún no se publicó, por eso los datos son del año fiscal 2025. Esto no es asesoría fiscal.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de puntos de crédito fiscal 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/bruto-neto/">💼 Bruto a neto</a> · <a href="/kesef/mas-atzmai/">🧮 Impuesto independiente</a> · <a href="/kesef/hechzer/">💸 Devolución de impuestos</a> · <a href="/kesef/dmey-avtala/">Seguro de desempleo</a> · <a href="/kesef/mas-rechisha/">Impuesto de compra</a> · <a href="/kesef/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de puntos de crédito del impuesto a la renta 2026: cuánto le corresponde</h2>
+  <p>Los puntos de crédito (nekudot zikui) son un descuento en el impuesto a la renta. Cada punto reduce el impuesto que usted paga en 2,904 <span lang="he" dir="rtl">₪</span> al año, es decir 242 <span lang="he" dir="rtl">₪</span> al mes, en 2026. Si pagó menos impuesto que el valor de los puntos, el beneficio se detiene en el monto del impuesto, así que no genera una devolución. La calculadora de arriba cuenta los puntos que le corresponden según su situación familiar, hijos, aliá, servicio militar, estudios y miluim, y muestra cuánto valen en shekels.</p>
+  <p>Quien trabaja en relación de dependencia entrega los datos al empleador en el formulario 101 al comienzo de cada año, y el empleador descuenta los puntos del impuesto en cada recibo de sueldo. El independiente los recibe en la declaración anual. Para ver cómo afecta todo el recibo puede usar la calculadora de <a href="/kesef/bruto-neto/">bruto a neto</a>.</p>
+  <h2>Puntos de crédito básicos para residentes de Israel</h2>
+  <p>Todo residente de Israel recibe 2.25 puntos: dos puntos como residente y un cuarto más por el traslado al trabajo. Las mujeres reciben medio punto adicional, en total 2.75 puntos, que valen 7,986 <span lang="he" dir="rtl">₪</span> al año. Un hombre sin adicionales recibe 6,534 <span lang="he" dir="rtl">₪</span> al año.</p>
+  <h2>Puntos de crédito por hijos según la edad</h2>
+  <p>Los padres reciben puntos por cada hijo, según la edad que el hijo cumpla en el año fiscal. La madre, y también el progenitor que tiene al hijo a su cargo y recibe la asignación por hijos, reciben más que el otro progenitor:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Edad del hijo en el año fiscal</th><th scope="col">Madre o progenitor que recibe la asignación</th><th scope="col">Padre u otro progenitor</th></tr></thead><tbody><tr><td>Año de nacimiento</td><td>2.5</td><td>2.5</td></tr><tr><td>1 a 2</td><td>4.5</td><td>4.5</td></tr><tr><td>3</td><td>3.5</td><td>3.5</td></tr><tr><td>4 a 5</td><td>2.5</td><td>2.5</td></tr><tr><td>6 a 17</td><td>2</td><td>1</td></tr><tr><td>18</td><td>0.5</td><td>0</td></tr></tbody></table>
+  <p>Así se ve en una familia: una madre con un hijo nacido en 2025 y otro de 8 años recibe 2.75 + 4.5 + 2 = 9.25 puntos, que valen 26,862 <span lang="he" dir="rtl">₪</span> al año. El padre de esa familia recibe 2.25 + 4.5 + 1 = 7.75 puntos. La tabla es del año fiscal 2025 y de Kol Zjut, y la guía 2026 de la Autoridad de Impuestos aún no se publicó. La mujer también puede pasar un punto del año de nacimiento al año siguiente, y la calculadora no hace ese cálculo.</p>
+  <h3>Progenitor único</h3>
+  <p>El progenitor de una familia monoparental, sin pareja y con los hijos a su cargo, tiene derecho a un punto adicional, siempre que reciba la asignación por hijos por ellos. Marque la casilla "progenitor único" para ver cuánto suma.</p>
+  <h2>Puntos de crédito para el olé nuevo</h2>
+  <p>El olé recibe puntos de crédito en sus primeros años en el país. Quien hizo aliá en 2022 o después tiene derecho a 54 meses: en cada uno de los primeros 12 meses 1/12 de punto, en los 18 siguientes 1/4 de punto, en los 12 siguientes 1/6 y en los últimos 12, 1/12; en total 8.5 puntos. Quien llegó antes de 2022 tiene derecho a 42 meses (18 meses de un cuarto de punto, 12 de un sexto y 12 de 1/12). La calculadora cuenta cuánto de esto cae en 2026 según el mes de la aliá. Se necesita el certificado de olé, y los períodos de servicio regular y de estudios superiores no se cuentan entre los meses.</p>
+  <h2>Puntos de crédito para soldados licenciados y quienes terminaron el servicio</h2>
+  <p>Durante 36 meses desde el mes siguiente a la baja del servicio regular hay derecho a puntos sobre los ingresos por esfuerzo personal: 1/6 de punto por mes para quien sirvió al menos 23 meses (22 para una soldada) y 1/12 de punto por mes con un servicio más corto. Esto es según la guía de la Autoridad de Impuestos, y el derecho depende de condiciones adicionales, como tener ingresos del trabajo.</p>
+  <h2>Puntos de crédito por título académico</h2>
+  <p>Quien terminó sus estudios a partir del 1.1.2023 recibe un punto por año por la licenciatura, hasta 3 años, y medio punto por año por la maestría, hasta 2 años, desde el año siguiente a terminar. Quien terminó un título en 2024 recibe un punto en 2026. Los estudios profesionales, medicina y doctorado, y los terminados antes de 2023, no se calculan aquí.</p>
+  <h2>Puntos de crédito para combatientes de miluim</h2>
+  <p>Por el servicio de miluim como combatiente desde el 1.1.2026 hasta el 31.12.2027 hay una disposición temporal, según el comunicado de la Autoridad de Impuestos del 18.12.2025. La cantidad de puntos se fija según los días de servicio del año anterior: de 30 a 39 días dan medio punto, de 40 a 49 días 0.75, de 50 a 54 días un punto, y por cada 5 días adicionales otro cuarto de punto, hasta 4 puntos con 110 días o más. Se requiere una constancia de Tzáhal, y en el formulario 101 se completa en la parte Jet (<span lang="he" dir="rtl">ח').</span></p>
+  <h2>Lo que la calculadora no incluye</h2>
+  <p>La calculadora no incluye discapacidad, residentes de localidades con beneficio, trabajo por turnos, hijo con discapacidad, pensión alimenticia, cónyuge sin ingresos ni los ingresos de un menor que trabaja. En esos casos el monto depende de datos personales, o se trata de créditos en porcentaje y no en puntos. Revise el simulador de la Autoridad de Impuestos o el formulario 101. Para calcular el impuesto completo de un independiente puede usar la <a href="/kesef/mas-atzmai/">calculadora de impuesto para independientes</a>, y para revisar una devolución la <a href="/kesef/hechzer/">calculadora de devolución de impuestos</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>El valor del punto según la <a href="https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf" rel="noopener" target="_blank">tabla auxiliar para calcular el impuesto sobre el sueldo 2026 (en hebreo)</a>. La cantidad de puntos según "Conozca sus derechos y obligaciones" del año fiscal 2025 y según <a href="https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94" rel="noopener" target="_blank">Kol Zjut (en hebreo)</a>, y miluim según el <a href="https://www.gov.il/he/pages/pa181225-1" rel="noopener" target="_blank">comunicado de la Autoridad de Impuestos (en hebreo)</a>. Revisado el 3 de diciembre de 2026.</p>
+  <p>La calculadora es gratis, sin límite, sin registro y sin anuncios, y el cálculo se hace en su navegador. Es parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto vale un punto de crédito en 2026?</summary><p>242 <span lang="he" dir="rtl">₪</span> al mes, 2,904 <span lang="he" dir="rtl">₪</span> al año. El crédito reduce el impuesto, como máximo hasta que el impuesto llegue a cero.</p></details>
+  <details><summary>¿Cuántos puntos de crédito le corresponden a cada residente?</summary><p>2.25 puntos al residente de Israel, y 2.75 a la mujer. Por hijos, aliá, servicio militar, estudios o miluim hay un adicional.</p></details>
+  <details><summary>¿Cuántos puntos recibe una madre por un hijo pequeño?</summary><p>En el año de nacimiento 2.5, en el segundo y tercer año 4.5 por año, a los 3 años 3.5, y de 4 a 5 años 2.5. De 6 a 17 recibe 2 puntos por hijo.</p></details>
+  <details><summary>¿Qué diferencia hay entre los puntos del padre y de la madre?</summary><p>La madre, o el progenitor que recibe la asignación por hijos, recibe 2 puntos por hijo de 6 a 17 años, y el padre u otro progenitor recibe un punto. En las edades menores los puntos son iguales.</p></details>
+  <details><summary>¿Qué se hace con los puntos de crédito en el formulario 101?</summary><p>El empleado marca sus derechos en el formulario 101 al comienzo del año y lo entrega al empleador, que descuenta los puntos del impuesto en cada recibo. Quien no lo completó puede pedir la devolución en la declaración anual.</p></details>
+  <details><summary>¿Cuántos puntos recibe un combatiente de miluim?</summary><p>Según los días de servicio del año anterior: de 30 a 39 días medio punto, de 40 a 49 días 0.75, de 50 a 54 días un punto, y un cuarto más por cada 5 días, hasta 4 puntos con 110 días o más. Se requiere constancia de Tzáhal.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos que escribió no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

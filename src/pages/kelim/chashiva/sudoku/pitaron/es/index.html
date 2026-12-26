@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_sudoku_pitaron_es",
+ "title": "Resolver sudoku en línea gratis: pruébelo",
+ "description": "Resolver sudoku en línea gratis: escriba la cuadrícula del periódico o de una app y reciba la solución o la siguiente jugada explicada.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>\n#sp-app .sd-board button{cursor:pointer}\n#sp-app .sd-board button.g{color:#14211f;font-weight:800}\n#sp-app .sd-board button:not(.g){color:#1d7a4f}\n#sp-app .sd-board button.hinted{background:#bfe6c9;color:#0d5a33;font-weight:800}\n#sp-app .sd-pad{grid-template-columns:repeat(10,1fr)}\n#sp-app .sd-pad button.er{font-size:1.05rem}\n.sp-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;max-width:460px;margin:0 auto;font-size:.95rem;color:var(--muted)}\n.sp-top button{border:1px solid var(--line);background:transparent;color:var(--parchment);border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}\n.sp-main{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}\n.sp-main button{min-height:48px;font-size:1.05rem}\n#sp-msg{max-width:520px;margin:.5rem auto;line-height:1.55}\n#sp-msg.warn{color:#f0a49a}\n#sp-msg.ok{color:#9fdcb3}\n.sp-paste{max-width:520px;margin:.8rem auto 0}\n.sp-paste textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:.95rem;direction:ltr;text-align:left;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);padding:.5rem}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se resuelve un sudoku del diario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba en las casillas los números del tablero del diario, exactamente en el mismo lugar, y pulse \\\"Resolver\\\". El solucionador primero comprueba que no haya errores de escritura y luego muestra la solución completa o solo el siguiente paso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo recibir solo una pista y no toda la solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. \\\"Siguiente paso\\\" revela una sola casilla y explica por qué justamente ese número: porque todos los demás ya están en la fila, columna o cuadro, o porque es el único lugar que le queda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué dice que el tablero no tiene solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Casi siempre es por un dígito mal escrito. Compare de nuevo el tablero con el original. Un dígito que se repite en la misma fila, columna o cuadro se marca en rojo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos números hay que escribir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Todos los números que aparecen en el tablero original. Un sudoku de verdad tiene al menos 17 números dados; con menos hay más de una solución.\"}}, {\"@type\": \"Question\", \"name\": \"¿El solucionador dice qué tan difícil es el tablero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Después de resolverlo indica si se resolvió con pasos simples (fácil a medio) o si se necesitan métodos avanzados como pares cerrados y X-Wing (difícil).\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero o requiere registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El solucionador es gratis, sin registro y sin anuncios, y funciona en el celular y en la computadora. El tablero se guarda en su dispositivo y puede enviarlo con un enlace.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-sudoku-pitaron-es.js\" defer></script>",
+ "og_title": "Resolver sudoku en línea gratis: pruébelo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/es/"
+  ],
+  [
+   "Solución de sudoku",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Resolver sudoku en línea: solucionador paso a paso</h1>
+  <p class="sub">Copie el tablero del diario, del cuaderno o de la aplicación y reciba la solución completa, o solo el siguiente paso con la explicación. Gratis y sin registro.</p>
+</header>
+<div class="tool" id="sp-app">
+  <div class="sp-top"><span id="sp-count"></span><span><button type="button" id="sp-example">Tablero de ejemplo</button> <button type="button" id="sp-clear">🧹 Borrar</button></span></div>
+  <div class="sd-board" id="sp-board" dir="ltr" aria-label="Tablero de sudoku para escribir"></div>
+  <div class="sd-pad" id="sp-pad" dir="ltr"><button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button><button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button><button type="button" data-d="0" class="er" aria-label="Borrar"><span lang="he" dir="rtl">⌫</span></button></div>
+  <div class="sp-main ch-tools">
+    <button type="button" id="sp-step">💡 Siguiente paso</button>
+    <button type="button" id="sp-solve"><span lang="he" dir="rtl">✅</span> Resolver todo</button>
+    <button type="button" id="sp-check">🔍 Revisar el tablero</button>
+  </div>
+  <div class="ch-tools"><button type="button" id="sp-take" hidden><span lang="he" dir="rtl">✏</span>️ Anotar el paso</button><button type="button" id="sp-mine"><span lang="he" dir="rtl">↶</span> Volver a mi tablero</button><button type="button" id="sp-share">🔗 Enviar el tablero</button></div>
+  <p class="ch-msg" id="sp-msg" aria-live="polite"></p>
+  <details class="sp-paste"><summary>¿Tiene el tablero como texto? Péguelo</summary>
+    <p class="note">81 caracteres, fila por fila: un dígito para cada casilla llena y 0 o un punto para cada casilla vacía.</p>
+    <textarea id="sp-paste" aria-label="Pegar el tablero de sudoku como texto" placeholder="530070000600195000..."></textarea>
+    <div class="ch-tools"><button type="button" id="sp-paste-go">Cargar el tablero</button></div>
+  </details>
+  <details class="ch-how"><summary>¿Cómo se usa?</summary><ul>
+    <li>Toque una casilla y luego un dígito abajo. En la computadora puede simplemente escribir, y las flechas se mueven entre las casillas.</li>
+    <li>Después de cada dígito el cursor pasa solo a la casilla siguiente, así que se escribe fila por fila, como en el diario.</li>
+    <li>"Siguiente paso" revela una casilla y la explica. "Anotar el paso" la agrega al tablero y se continúa.</li>
+    <li>"Resolver todo" muestra la solución en verde. "Volver a mi tablero" regresa al tablero que usted escribió.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Más tipos de sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diario</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Medio</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil y muy difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para niños</a><a href="/kelim/chashiva/sudoku/pitaron/" aria-current="page">🧩 Resolver sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Un solucionador automático de sudoku que no solo da la respuesta: también enseña</h2>
+  <p>¿Se trabó con el sudoku del diario (en Israel: Yediot Ajaronot, Israel Hayom, Haaretz o Maariv), de un cuaderno o de una aplicación? No hace falta esperar la edición de mañana para ver la solución. Copie el tablero aquí y elija cuánta ayuda quiere. <b>Siguiente paso</b> revela una sola casilla y explica por qué justamente ese número va allí, para que pueda seguir por su cuenta desde ese punto. <b>Resolver todo</b> muestra el tablero completo de una vez, en un color distinto al de los números que usted escribió, para que sea fácil copiarlo de vuelta al diario.</p>
+  <h3>Detecta errores de escritura antes de resolver</h3>
+  <p>El error más común es un dígito escrito en el lugar equivocado. El solucionador marca en rojo cada dígito que se repite en la misma fila, columna o cuadro, y comprueba si el tablero tiene solución. Si no la tiene, o si hay más de una, lo dice claramente: es señal de que falta un número o de que alguno está mal. Un sudoku de verdad necesita al menos 17 números dados.</p>
+  <h3>Los dos tipos de pasos que el solucionador explica</h3>
+  <p><b>Número único:</b> en cierta casilla, todos los números del 1 al 9 ya aparecen en su fila, columna o cuadro, excepto uno: esa es la respuesta. <b>Lugar único:</b> en una fila, columna o cuadro hay un número que solo puede ir en una casilla, porque en todas las demás está bloqueado. Cuando no hay un paso así de simple, el solucionador dice que el tablero requiere métodos avanzados, muestra las opciones de la casilla y da la respuesta correcta.</p>
+  <h3>¿Qué tan difícil es el tablero?</h3>
+  <p>Después de resolverlo aparece una estimación del nivel: un tablero que se resuelve solo con los dos pasos simples es de fácil a medio. Uno que necesita pares cerrados, candidatos apuntadores o X-Wing es difícil. Esos métodos se explican en la página de <a href="/kelim/chashiva/sudoku/kashe/">sudoku difícil (en hebreo)</a>, donde también puede practicarlos con tableros nuevos.</p>
+  <h3>¿Quiere un tablero nuevo?</h3>
+  <p>Después de resolver, puede jugar <a href="/kelim/chashiva/sudoku/">sudoku online</a> con desafío diario, empezar con <a href="/kelim/chashiva/sudoku/kal/">sudoku fácil (en hebreo)</a>, o imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/">sudoku para imprimir (en hebreo)</a> con hoja de soluciones. Todo gratis, sin registro y sin anuncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se resuelve un sudoku del diario?</summary><p>Escriba en las casillas los números del tablero del diario, exactamente en el mismo lugar, y pulse "Resolver". El solucionador primero comprueba que no haya errores de escritura y luego muestra la solución completa o solo el siguiente paso.</p></details>
+  <details><summary>¿Puedo recibir solo una pista y no toda la solución?</summary><p>Sí. "Siguiente paso" revela una sola casilla y explica por qué justamente ese número: porque todos los demás ya están en la fila, columna o cuadro, o porque es el único lugar que le queda.</p></details>
+  <details><summary>¿Por qué dice que el tablero no tiene solución?</summary><p>Casi siempre es por un dígito mal escrito. Compare de nuevo el tablero con el original. Un dígito que se repite en la misma fila, columna o cuadro se marca en rojo.</p></details>
+  <details><summary>¿Cuántos números hay que escribir?</summary><p>Todos los números que aparecen en el tablero original. Un sudoku de verdad tiene al menos 17 números dados; con menos hay más de una solución.</p></details>
+  <details><summary>¿El solucionador dice qué tan difícil es el tablero?</summary><p>Sí. Después de resolverlo indica si se resolvió con pasos simples (fácil a medio) o si se necesitan métodos avanzados como pares cerrados y X-Wing (difícil).</p></details>
+  <details><summary>¿Cuesta dinero o requiere registro?</summary><p>No. El solucionador es gratis, sin registro y sin anuncios, y funciona en el celular y en la computadora. El tablero se guarda en su dispositivo y puede enviarlo con un enlace.</p></details>
+</section>
+<!--/seo-txt-->

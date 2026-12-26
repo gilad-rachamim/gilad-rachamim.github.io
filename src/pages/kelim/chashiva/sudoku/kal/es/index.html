@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_sudoku_es",
+ "title": "Sudoku fácil en línea: juegue gratis",
+ "description": "Sudoku fácil en línea con unas 40 pistas, para resolver con lógica y sin adivinar. Pida una cuadrícula nueva con un clic, sin registro ni anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es un sudoku fácil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un tablero con unos 40 números dados, que se resuelve por completo con dos métodos sencillos sin adivinar. Ideal para principiantes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto se tarda en resolver un sudoku fácil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los principiantes, unos 10 a 20 minutos. Quien juega mucho resuelve un tablero fácil en 3 a 6 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un tablero nuevo cada vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada clic en \\\"Tablero nuevo\\\" crea un tablero fácil nuevo, sin límite.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede pedir una pista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón \\\"Pista\\\" rellena una casilla. En el resultado aparecerá cuántas pistas usó.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago cuando el sudoku fácil ya me resulta demasiado fácil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pase al sudoku medio: tampoco hay que adivinar, pero hay menos números al principio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede jugar sudoku fácil en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El tablero se adapta al celular, la computadora y la tableta, y se juega directo en el navegador sin instalar ninguna aplicación.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-sudoku-es.js\" defer></script>",
+ "og_title": "Sudoku fácil en línea: juegue gratis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/es/"
+  ],
+  [
+   "Fácil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku fácil en línea</h1>
+  <p class="sub">Un tablero fácil con unos 40 números dados. Se resuelve con pasos sencillos, sin adivinar. Un tablero nuevo con cada clic.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true"><span lang="he" dir="rtl">⭐</span> Reto diario</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Cuatro niveles</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span><span lang="he" dir="rtl">⏱</span> <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kal" dir="ltr" aria-label="Tablero de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false"><span lang="he" dir="rtl">✏</span>️ Lápiz</button><button type="button" id="sd-erase"><span lang="he" dir="rtl">⌫</span> Borrar</button><button type="button" id="sd-undo"><span lang="he" dir="rtl">↶</span> Deshacer</button><button type="button" id="sd-hint">💡 Pista</button><button type="button" id="sd-check"><span lang="he" dir="rtl">✓</span> Revisar</button><button type="button" id="sd-new" hidden>🎲 Tablero nuevo</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>¿Cómo se juega?</summary><ul>
+    <li>Toque una casilla vacía y luego un dígito abajo. El número pequeño bajo cada dígito indica cuántos faltan todavía.</li>
+    <li>"Lápiz": anote en pequeño varias opciones para una casilla. Al escribir un dígito, este se borra solo de las notas de las casillas vecinas.</li>
+    <li>Un dígito repetido en la misma fila, columna o cuadro se pinta de rojo.</li>
+    <li>Los niveles fácil y medio se resuelven sin adivinar. En difícil y experto hay menos dígitos y hay que pensar varios pasos adelante.</li>
+    <li>El tablero se guarda en el celular. Puede cerrarlo y volver cuando quiera.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Más tipos de sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diario</a><a href="/kelim/chashiva/sudoku/kal/" aria-current="page">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Medio</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil y muy difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para niños</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Resolver sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku fácil: el mejor lugar para empezar</h2>
+  <p>En el sudoku fácil hay unos 40 números escritos de 81 casillas, es decir, casi la mitad del tablero ya está llena. Cada tablero se comprueba antes de mostrarse: tiene una sola solución y se resuelve por completo con dos métodos sencillos, sin adivinar nunca. Por eso el nivel fácil es el mejor para aprender el juego o relajarse con un tablero de 5 a 10 minutos.</p>
+  <h3>Los dos métodos que resuelven cualquier tablero fácil</h3>
+  <p><b>Único número en la casilla:</b> elija una casilla vacía y vea qué números ya aparecen en su fila, columna y cuadro. Si solo queda un número posible, esa es la respuesta. <b>Único lugar para un número:</b> elija un número, por ejemplo el 5, y vea en qué lugar de un cuadro todavía puede ir. Si solo hay un lugar, escríbalo. Alterne los dos métodos y el tablero se irá abriendo.</p>
+  <h3>Cómo empezar un tablero</h3>
+  <p>Empiece por la fila, la columna o el cuadro donde falten menos números. El número pequeño bajo cada botón de abajo indica cuántas veces falta ese dígito en el tablero: uno que falta solo una o dos veces es fácil de encontrar primero. Si se equivoca, el dígito se pinta de rojo y puede deshacerlo.</p>
+  <h3>Para quién es el sudoku fácil</h3>
+  <p>Para principiantes que nunca jugaron, para niños a partir de unos 8 años y para adultos mayores como ejercicio diario de concentración. Para los más pequeños hay <a href="/kelim/chashiva/sudoku/yeladim/">sudoku para niños</a> en tableros de 4×4 y 6×6. Quien prefiera el papel puede imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/">tableros fáciles para imprimir</a>.</p>
+  <h3>Cuándo pasar al siguiente nivel</h3>
+  <p>Cuando un tablero fácil le tome menos de 10 minutos sin pistas, es momento de pasar al <a href="/kelim/chashiva/sudoku/beinoni/">sudoku medio</a>. Allí tampoco hay que adivinar, pero hay menos números al principio y se usa más el segundo método.</p>
+  <h3>Sudoku fácil para adultos mayores</h3>
+  <p>Muchos abuelos y abuelas resuelven un sudoku cada mañana. En el celular a veces cuesta ver los dígitos pequeños, así que aquí las casillas son grandes y el dígito elegido se resalta con color en todo el tablero. Quien prefiera el papel puede imprimir un tablero grande por hoja, de nivel fácil, y resolverlo con bolígrafo.</p>
+  <h3>Errores comunes en el sudoku fácil</h3>
+  <p>El error más común es adivinar cuando uno se traba. En el sudoku fácil nunca hace falta adivinar: si se trabó, hay otra casilla que se puede resolver con lógica, y vale la pena volver a revisar las filas y columnas. El segundo error es revisar solo la fila y olvidar el cuadro pequeño. Cada número debe aparecer una vez en la fila, una vez en la columna y una vez en el cuadro.</p>
+  <h3>Cuándo usar el lápiz</h3>
+  <p>En un tablero fácil casi nunca se necesita el lápiz. Pero cuando en una casilla solo puede ir uno de dos números, conviene anotar ambos en pequeño. Apenas uno de ellos aparezca en la misma fila o columna, queda claro cuál es el otro. También es buena práctica antes de pasar al sudoku medio, donde el lápiz ya es indispensable.</p>
+  <h3>Un tablero al día, un pequeño hábito</h3>
+  <p>Mucha gente resuelve un tablero fácil por la mañana con el café. El reto diario es igual para todos y cambia cada día, y el avance se guarda en el celular, sin registro.</p>
+  <h3>Resolver juntos</h3><p>El sudoku fácil también sirve para resolver en compañía: padre e hijo, o abuelo y nieto, frente a una misma pantalla, y cada uno en su turno encuentra un número y explica por qué tiene que ir ahí. Explicar en voz alta es la mitad del aprendizaje, y el tablero fácil deja espacio para conversar sin frustración.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es un sudoku fácil?</summary><p>Un tablero con unos 40 números dados, que se resuelve por completo con dos métodos sencillos sin adivinar. Ideal para principiantes.</p></details>
+  <details><summary>¿Cuánto se tarda en resolver un sudoku fácil?</summary><p>Los principiantes, unos 10 a 20 minutos. Quien juega mucho resuelve un tablero fácil en 3 a 6 minutos.</p></details>
+  <details><summary>¿Hay un tablero nuevo cada vez?</summary><p>Sí. Cada clic en "Tablero nuevo" crea un tablero fácil nuevo, sin límite.</p></details>
+  <details><summary>¿Se puede pedir una pista?</summary><p>Sí. El botón "Pista" rellena una casilla. En el resultado aparecerá cuántas pistas usó.</p></details>
+  <details><summary>¿Qué hago cuando el sudoku fácil ya me resulta demasiado fácil?</summary><p>Pase al sudoku medio: tampoco hay que adivinar, pero hay menos números al principio.</p></details>
+  <details><summary>¿Se puede jugar sudoku fácil en el celular?</summary><p>Sí. El tablero se adapta al celular, la computadora y la tableta, y se juega directo en el navegador sin instalar ninguna aplicación.</p></details>
+</section>
+<!--/seo-txt-->
