@@ -6750,8 +6750,8 @@
 "description": "Heures supplémentaires en Israël : calculez la somme due jour par jour. Heures à 125 %, à 150 % et le Chabbat."
 },
 "kesef/taktziv": {
-"description": "ניהול תקציב משפחתי פשוט: רושמים הכנסות והוצאות קבועות. רואים מיד כמה נשאר לחודש, לשבוע וליום.",
-"title": "ניהול תקציב משפחתי בחינם: כמה נשאר לשבוע"
+"description": "ניהול תקציב משפחתי עם טבלת הוצאות והכנסות שמחשבת לבד: כמה נשאר לחודש, לשבוע וליום. בנו תקציב עכשיו!",
+"title": "ניהול תקציב משפחתי: בנו תקציב בדקה"
 },
 "kesef/taktziv/en": {
 "description": "Family budget planner: enter income and fixed expenses, see what is left. Shows the amount for the month, the week and each day."
