@@ -1,5 +1,5 @@
 // החלון הקטן של התוסף: חיפוש בכל הכלים באתר (מהרשימה שמתעדכנת לבד), מועדפים, "חדש באתר",
-// PDF פתוח ← כלי, קוד QR לדף הנוכחי וסיסמה חזקה. הכול במחשב, בלי שרת.
+// PDF פתוח ← כלי, קוד QR לדף הנוכחי וסיסמה חזקה. הכול במחשב (חוץ מכפתור "תמלל", שמופעל רק בהסכמה).
 (function () {
   var SITE = 'https://hakelim.com';
   var NEW_DAYS = 14;
@@ -218,14 +218,14 @@
   chrome.storage.local.get(['uses', 'installedAt', 'rateDone', 'rateLater']).then(function (o) {
     var uses = (+o.uses || 0) + 1, inst = o.installedAt || Date.now();
     chrome.storage.local.set({ uses: uses, installedAt: inst });
-    if (!o.rateDone && uses >= 8 && Date.now() - inst > 3 * 864e5 && !(o.rateLater > Date.now())) $('rate').hidden = false;
+    if (!o.rateDone && uses >= 3 && Date.now() - inst > 3 * 864e5 && !(o.rateLater > Date.now())) $('rate').hidden = false;
   });
   $('rate-go').addEventListener('click', function () { chrome.storage.local.set({ rateDone: true }); chrome.tabs.create({ url: STORE + '/reviews?utm_source=tosaf_rate' }); window.close(); });
   $('rate-note').addEventListener('click', function () { chrome.storage.local.set({ rateLater: Date.now() + 30 * 864e5 }); chrome.tabs.create({ url: 'https://hakelim.com/kelim/bakasha/?utm_source=tosaf_rate' }); window.close(); });
   $('rate-later').addEventListener('click', function () { chrome.storage.local.set({ rateLater: Date.now() + 14 * 864e5 }); $('rate').hidden = true; });
   $('share-btn').addEventListener('click', function (e) {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://wa.me/?text=' + encodeURIComponent('מצאתי תוסף חינמי לכרום בעברית (מיזם חסד, בלי פרסומות): מתרגם אתרים בלי לשבור אותם, מסדר כרטיסיות, מפנה מקום בגוגל, פתקים ועוד, ובלי לאסוף מידע 👇\n' + STORE + '?utm_source=share_popup') });
+    chrome.tabs.create({ url: 'https://wa.me/?text=' + encodeURIComponent('מצאתי תוסף חינמי לכרום בעברית (מיזם חסד, בלי פרסומות): חתימה על PDF ישר מג׳ימייל, תיקון טקסט שהוקלד באנגלית, לוח עברי ביומן, כרטיסיות ותרגום 👇\n' + STORE + '?utm_source=share_popup') });
     window.close();
   });
 
@@ -444,6 +444,27 @@
         .then(function () { return chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['wa.css'] }); })
         .then(function () { return chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['dibur.js', 'wa.js'] }); })
         .then(function () { window.close(); }, function () { $('wa-msg').textContent = 'לא הצלחתי לפתוח את הסידור. מרעננים את ווטסאפ ווב ומנסים שוב.'; });
+    });
+    // כפתור "תמלל": הסכמה מפורשת ואז שתי הרשאות (ווטסאפ ווב ושרת התמלול). ההסכמה נשמרת לפני הבקשה, כי חלון ההרשאה עלול לסגור את החלון הזה.
+    var WAT = ['https://web.whatsapp.com/*', 'https://gilad-hub.gilad4049.workers.dev/*'];
+    Promise.all([chrome.storage.local.get('watOk'), chrome.permissions.contains({ origins: WAT })])
+      .then(function (r) { $('wat-toggle').checked = !!r[0].watOk && r[1]; }).catch(function () {});
+    $('wat-toggle').addEventListener('change', function () {
+      var on = $('wat-toggle').checked;
+      // השרת מקבל תמלול רק מהתוסף שמהחנות (בהתקנה מקובץ המזהה אחר)
+      if (on && chrome.runtime.id !== 'ckjmijllmaoooihonpedfajaofhbegfg') { $('wat-toggle').checked = false; $('wa-msg').textContent = 'התמלול עובד רק בתוסף שמותקן מחנות כרום.'; return; }
+      $('wat-consent').hidden = !on;
+      if (!on) { chrome.storage.local.remove(['watOk', 'watText']); $('wa-msg').textContent = 'כפתור התמלול כבוי, והתמלולים השמורים נמחקו. מרעננים את ווטסאפ ווב.'; }
+    });
+    $('wat-no').addEventListener('click', function () { $('wat-consent').hidden = true; $('wat-toggle').checked = false; });
+    $('wat-ok').addEventListener('click', function () {
+      chrome.storage.local.set({ watOk: Date.now() });
+      chrome.permissions.request({ origins: WAT }, function (ok) {
+        $('wat-consent').hidden = true;
+        if (!ok) { $('wat-toggle').checked = false; chrome.storage.local.remove('watOk'); $('wa-msg').textContent = 'בלי האישור אין כפתור תמלול.'; return; }
+        chrome.storage.local.set({ watOk: Date.now() });
+        $('wa-msg').textContent = '✓ מרעננים את ווטסאפ ווב, ומתחת לכל הודעה קולית יופיע "תמלל".';
+      });
     });
     chrome.storage.local.get('waAlways').then(function (o) { $('wa-always').checked = !!o.waAlways; }).catch(function () {});
     $('wa-always').addEventListener('change', function () {

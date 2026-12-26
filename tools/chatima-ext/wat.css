@@ -1,0 +1,6 @@
+.wat-box { max-width: 336px; margin: 4px 0 2px; padding: 0 6px; text-align: right; }
+.wat-btn { border: 1px solid #00a884; color: #00a884; background: transparent; border-radius: 16px; padding: 3px 14px; font: 600 13px/1.6 inherit; cursor: pointer; }
+.wat-btn:hover { background: #00a884; color: #fff; }
+.wat-status { font-size: 13px; opacity: .75; padding: 2px 0; }
+.wat-text { font-size: 14.2px; line-height: 1.5; white-space: pre-wrap; user-select: text; padding: 6px 10px; border-radius: 8px; background: rgba(0, 168, 132, .12); color: inherit; }
+.wat-small { border: 0; background: transparent; color: #00a884; font-size: 13px; cursor: pointer; padding: 2px 4px; }
