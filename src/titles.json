@@ -6463,8 +6463,8 @@
 "title": "Relevé de carte de crédit : voyez où part votre argent"
 },
 "kesef/bruto-neto": {
-"description": "מחשבון ברוטו נטו 2026: כותבים ברוטו ורואים נטו אחרי מס. כך יודעים כמה באמת נכנס לחשבון.",
-"title": "מחשבון ברוטו נטו 2026: שכר נטו מהמשכורת מיד"
+"description": "מחשבון ברוטו נטו 2026: כתבו ברוטו וראו מיד את הנטו.",
+"title": "מחשבון ברוטו נטו 2026: שכר נטו בחינם"
 },
 "kesef/bruto-neto/en": {
 "description": "Israel tax calculator for 2026: enter gross salary and see your net pay. With income tax, Bituach Leumi, health tax and pension."
@@ -6689,8 +6689,8 @@
 "title": "Rachat des congés payés en Israël : solde et somme due"
 },
 "kesef/pitzuyim-pitorin": {
-"description": "חישוב פיצויים ופיטורין לפי שכר חודשי, שעתי או משתנה. כולל התפטרות בדין מפוטר, סעיף 14 והודעה מוקדמת.",
-"title": "חישוב פיצויים: מחשבון פיצויי פיטורין צעד אחר צעד"
+"description": "מחשבון פיצויי פיטורין: כתבו שכר וותק וקבלו חישוב צעד אחר צעד.",
+"title": "חישוב פיצויים בחינם: מחשבון פיצויי פיטורין"
 },
 "kesef/pitzuyim-pitorin/en": {
 "description": "Israel severance pay calculator with step-by-step math shown. Monthly, hourly or variable pay, Section 14 and advance notice."
@@ -11283,7 +11283,8 @@
 "description": "Phrases pour se donner du courage et jauge d’énergie de 1 à 5. Voyez ce qui peut attendre et partagez la semaine à deux."
 },
 "nefesh/meditatzia-leshena": {
-"description": "מדיטציה לשינה בשלוש תמונות של דמיון מודרך, בקול שקט. עם הטקסט המלא וטיימר כיבוי."
+"description": "דמיון מודרך בעברית בקול שקט, עם טקסט מלא וטיימר כיבוי.",
+"title": "מדיטציה לשינה בחינם: דמיון מודרך בעברית"
 },
 "nefesh/meditatzia-leshena/fr": {
 "description": "Méditation pour dormir : trois visualisations guidées en français. Texte à l’écran, sons doux et minuterie d’arrêt."
@@ -11302,13 +11303,15 @@
 "description": "Aider un proche en détresse après le combat, avec tact. Signes, ce qui aide, les mots aux enfants et le soutien."
 },
 "nefesh/neshima": {
-"description": "נשימות להרגעה בלחיצה אחת: 4-7-8, נשימת קופסה ונשימה איטית. עם עיגול מנחה, קול ורטט."
+"description": "תרגילי נשימה להרגעה: עקבו אחרי העיגול ותנו לגוף להירגע.",
+"title": "נשימות להרגעה בחינם: תרגיל עם עיגול מנחה"
 },
 "nefesh/neshima/fr": {
 "description": "Exercice de respiration anti stress lancé en un clic, avec guide. 4-7-8, respiration carrée ou rythme lent, voix et vibreur."
 },
 "nefesh/raash-lavan": {
-"description": "רעש לבן לשינה בלחיצה אחת, עם עוצמה וטיימר שנחלש לאט. נפתח גם בלי אינטרנט."
+"description": "רעש לבן, ורוד וחום עם טיימר שנחלש לאט. בחרו צליל ועצמו עיניים.",
+"title": "רעש לבן לשינה בחינם, עם טיימר כיבוי"
 },
 "nefesh/raash-lavan/fr": {
 "description": "Bruit blanc pour dormir en un clic, ainsi que bruit rose et brun. Volume réglable, arrêt progressif et usage sans Internet."
