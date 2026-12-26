@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_osek_es",
+ "title": "Verificar número de empresa en Israel: hágalo ya",
+ "description": "Verificar número de empresa en Israel (H.P.), de osek o teudat zehut: dígito de control, tipo, nombre y estado en el registro. También por Excel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se comprueba si un H.P. es válido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el número en la herramienta. Calcula el dígito de control (el último) y muestra si el número es válido. Para empresas y asociaciones trae también el nombre y el estado de la base de datos abierta del Registro de Sociedades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre el número de osek y la teudat zehut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para una persona física, sea osek murshé u osek patur, el número de osek es el de su teudat zehut. Para una empresa es el número de empresa (H.P.), que suele empezar con 51.\"}}, {\"@type\": \"Question\", \"name\": \"Un número que empieza con 58 o 51, ¿qué significa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"58 suele ser una amutá, 51 una sociedad limitada, 57 una cooperativa y 55 una sociedad registrada de socios. Es una pista según el prefijo; el nombre y el estado exactos aparecen en el resultado cuando la entidad está en la base de datos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Un dígito de control correcto significa que está registrado en el IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo indica que el número está bien formado. El registro en el IVA se consulta en el sitio de la Autoridad Tributaria, en la consulta de osek murshé.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden verificar muchos números de una vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En el modo \\\"Lista desde Excel\\\" pegue una columna de números, con el nombre del cliente al lado si quiere, y obtendrá una tabla que puede descargar de vuelta a Excel.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los números se guardan o se envían a algún lado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El dígito de control se calcula en su navegador y no guardamos ninguna lista. Solo cuando se pide el nombre y el estado, el número de la empresa o asociación se envía a la búsqueda en la base de datos abierta del Estado, data.gov.il.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-osek-es.js\" defer></script>",
+ "og_title": "Verificar número de empresa en Israel: hágalo ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Verificar H.P. y número de osek",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Verificar número de empresa u osek en Israel</h1>
+  <p class="sub">Escriba un número de empresa, de contribuyente o de teudat zehut (documento de identidad) y vea al instante si es válido, qué tipo de entidad es y qué figura en el Registro de Sociedades. También cientos de números de una vez, desde Excel.</p>
+</header>
+
+<div class="tool ch" id="osek">
+  <div class="seg no-print" id="os-mode" role="group" aria-label="Un número o una lista">
+    <button type="button" data-v="one" aria-pressed="true">Un número</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista desde Excel (para estudios)</button>
+  </div>
+
+  <form class="k-form" id="os-one" novalidate>
+    <div class="field"><label for="os-in">H.P., número de osek o teudat zehut</label>
+      <input id="os-in" class="num-in" type="text" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="510529068"></div>
+    <p class="hint">Si es una persona física registrada como osek murshé (contribuyente de IVA) u osek patur (exento), su número es el de su teudat zehut.</p>
+  </form>
+  <div class="res" id="os-res" aria-live="polite"></div>
+
+  <form class="k-form" id="os-many" novalidate hidden>
+    <h2>Muchos números de una vez</h2>
+    <div class="field"><label for="os-list">Pegue una columna de Excel, un número por línea (puede incluir el nombre del cliente en la segunda columna)</label>
+      <textarea id="os-list" spellcheck="false" placeholder="510529068	Cliente A
+580094068	Cliente B"></textarea></div>
+    <div class="chips"><label><input type="checkbox" id="os-reg" checked> Consultar también nombre y estado en el Registro (empresas y asociaciones)</label></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="os-go">Verificar toda la lista</button></div>
+    <p class="msg" id="os-msg" aria-live="polite"></p>
+  </form>
+  <div id="os-out"></div>
+
+  <p class="src">Fuentes: el dígito de control se calcula en su navegador. El nombre y el estado provienen de las bases de datos abiertas de <a href="https://data.gov.il/" target="_blank" rel="noopener">data.gov.il</a> (Registro de Sociedades y Registro de Asociaciones), que se actualizan periódicamente. Para una consulta oficial: <a href="https://ica.justice.gov.il/GenericCorporarionInfo/SearchCorporation?unit=8" target="_blank" rel="noopener">Registro de Sociedades</a> · <a href="https://www.misim.gov.il/emosek/wHzanatTik.aspx" target="_blank" rel="noopener">Consulta de osek murshé en la Autoridad Tributaria (en hebreo)</a>.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="בדיקת ח.פ ומספר עוסק בחינם – ספרת ביקורת, שם החברה והסטטוס, גם רשימה שלמה מאקסל:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo verificar un H.P. o un número de osek</h2>
+  <p>Todo número de identidad, número de empresa (H.P.) y número de asociación en Israel tiene nueve dígitos, y el último es un dígito de control: se calcula a partir de los anteriores. Cuando un número se escribe con un dígito equivocado o con dos dígitos invertidos, el dígito de control casi siempre no coincide, y la herramienta lo marca en rojo. Es la primera verificación antes de cargar un cliente o proveedor nuevo en la contabilidad, antes de emitir una factura y antes de transferir dinero.</p>
+  <h3>Qué más muestra la herramienta</h3>
+  <p>Por los dos primeros dígitos se puede saber de qué tipo de entidad suele tratarse: un número que empieza con 51 es casi siempre una sociedad limitada; 58, una amutá (asociación sin fines de lucro); 57, una cooperativa; 55, una sociedad registrada de socios. Un número que empieza entre 0 y 4 suele ser la teudat zehut de una persona, que es también su número de osek. Para empresas y asociaciones, la herramienta trae de la base de datos abierta del Registro de Sociedades y del Registro de Asociaciones el nombre registrado, el estado (activa, eliminada, en liquidación), el tipo de entidad, la ciudad y el año del último informe anual.</p>
+  <h3>Verificación de una lista completa, para estudios</h3>
+  <p>Un estudio contable con muchos clientes, o un departamento de contabilidad con una larga lista de proveedores, puede pegar una columna entera de Excel y obtener una tabla: válido o no, tipo de entidad, nombre y estado. La tabla se descarga de vuelta a Excel con un clic. Así se detecta rápido un proveedor con el número mal escrito o una empresa eliminada que todavía figura en la ficha de proveedores.</p>
+  <h3>Qué no verifica la herramienta</h3>
+  <p>Un dígito de control correcto significa que el número está bien formado, no que el negocio esté registrado en el IVA (maam). Para saber si un contribuyente figura como osek murshé y está activo, use la consulta del sitio de la Autoridad Tributaria. Las bases de datos abiertas se actualizan periódicamente; por eso, antes de una decisión importante (un contrato, un pago grande), consulte también el sitio oficial del Registro de Sociedades. Todos los números se verifican en su navegador; solo el número de una empresa o asociación se envía a la búsqueda en la base de datos abierta del Estado.</p>
+  <p>Más herramientas para el estudio: <a class="gold" href="/kelim/cheshbon/shaar/">Calculadora del tipo de cambio representativo</a>, <a class="gold" href="/kelim/cheshbon/tik/">Lista de documentos para la declaración anual</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">Verificador del número de asignación</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de declaración de IVA y anticipos</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Calendario de fechas de declaración</a>, y todas las <a class="gold" href="/kelim/cheshbon/">herramientas para contadores y asesores fiscales</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se comprueba si un H.P. es válido?</summary><p>Escriba el número en la herramienta. Calcula el dígito de control (el último) y muestra si el número es válido. Para empresas y asociaciones trae también el nombre y el estado de la base de datos abierta del Registro de Sociedades.</p></details>
+  <details><summary>¿Qué diferencia hay entre el número de osek y la teudat zehut?</summary><p>Para una persona física, sea osek murshé u osek patur, el número de osek es el de su teudat zehut. Para una empresa es el número de empresa (H.P.), que suele empezar con 51.</p></details>
+  <details><summary>Un número que empieza con 58 o 51, ¿qué significa?</summary><p>58 suele ser una amutá, 51 una sociedad limitada, 57 una cooperativa y 55 una sociedad registrada de socios. Es una pista según el prefijo; el nombre y el estado exactos aparecen en el resultado cuando la entidad está en la base de datos.</p></details>
+  <details><summary>¿Un dígito de control correcto significa que está registrado en el IVA?</summary><p>No. Solo indica que el número está bien formado. El registro en el IVA se consulta en el sitio de la Autoridad Tributaria, en la consulta de osek murshé.</p></details>
+  <details><summary>¿Se pueden verificar muchos números de una vez?</summary><p>Sí. En el modo "Lista desde Excel" pegue una columna de números, con el nombre del cliente al lado si quiere, y obtendrá una tabla que puede descargar de vuelta a Excel.</p></details>
+  <details><summary>¿Los números se guardan o se envían a algún lado?</summary><p>El dígito de control se calcula en su navegador y no guardamos ninguna lista. Solo cuando se pide el nombre y el estado, el número de la empresa o asociación se envía a la búsqueda en la base de datos abierta del Estado, data.gov.il.</p></details>
+</section>
+<!--/seo-txt-->

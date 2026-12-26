@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "bait",
+ "nav": "toranut",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bait_toranut_es",
+ "title": "Tabla de tareas del hogar: ármela gratis",
+ "description": "Tabla de tareas del hogar gratis: platos, basura, mesa. La rotación cambia sola cada semana. Imprímala o envíela por WhatsApp a toda la familia.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo funciona el turno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las tareas rotativas cambian solas cada semana entre las personas de la casa, para que el reparto sea justo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir la tabla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Imprímala para el refrigerador o guárdela como imagen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace si alguien no estuvo en casa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Corra el turno un lugar y siga desde ahí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo ven dos personas la misma tabla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envíe un enlace con toda la tabla adentro. La otra persona pulsa \\\"Importar\\\" y la tabla queda guardada también en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿La tabla rota sola?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El turno rota cada semana y no hace falta actualizarlo a mano.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve para un departamento compartido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba a sus compañeros en lugar de la familia y la tabla reparte entre todos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script>",
+ "og_title": "Tabla de tareas del hogar: ármela gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Tabla de tareas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Tabla de tareas del hogar</h1>
+  <p class="sub">Quién lava los platos, quién saca la basura, quién busca a los niños en el jardín. Anótelo una vez y el turno rota solo cada semana, para que sea justo.</p>
+</header>
+<div class="tool bt">
+  <h2 class="no-print">Hoy</h2>
+  <div class="tr-today no-print" id="tr-today"></div>
+  <div class="tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="tr-wa-today" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar quién hace qué hoy</a>
+  </div>
+
+  <div class="row no-print" style="margin-top:1.6rem">
+    <button class="btn btn-line btn-sm" type="button" id="tr-prev" aria-label="Semana anterior"><span lang="he" dir="rtl">→</span></button>
+    <b id="tr-week" style="text-align:center;color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <button class="btn btn-line btn-sm" type="button" id="tr-next" aria-label="Semana siguiente"><span lang="he" dir="rtl">←</span></button>
+  </div>
+  <div class="paper print-me" id="tr-card"></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">🖨️ Imprimir para el refrigerador</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-img">Guardar como imagen</button>
+    <a class="btn btn-line btn-sm" href="#" id="tr-wa-week" target="_blank" rel="noopener">Enviar toda la semana</a>
+  </div>
+
+  <div id="tr-edit" class="no-print">
+    <h2>Quién vive en casa</h2>
+    <div class="row"><input id="tr-fam" type="text" maxlength="30" placeholder="Apellido de la familia (para el título)" aria-label="Apellido de la familia"></div>
+    <div class="tr-ed" id="tr-people" style="margin-top:.5rem"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-padd">+ Otra persona</button></div>
+
+    <h2>Las tareas <small>Todos los días o una vez por semana, rotativas o fijas para alguien</small></h2>
+    <div id="tr-chores"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-cadd">+ Otra tarea</button></div>
+
+    <h2>Qué días</h2>
+    <div class="chips" id="tr-days"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:1rem"><button class="btn btn-line btn-sm" type="button" id="tr-shift">Correr el turno un lugar</button></div>
+    <p class="muted" style="margin-top:.3rem">¿Alguien no estuvo en casa esta semana? Corra el turno un lugar y siga desde ahí.</p>
+  </div>
+  <section class="box no-print bt-sync" aria-labelledby="tr-sync-h">
+    <h2 id="tr-sync-h">La misma tabla también en el celular de su pareja</h2>
+    <p class="muted">La tabla se guarda solo en este celular. Para que su pareja también la tenga, envíele un enlace con toda la tabla adentro. La otra persona lo abre, pulsa "Importar" y los dos tienen la misma tabla. ¿Cambiaron algo? Vuelvan a enviarlo.</p>
+    <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="tr-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a mi pareja</a><button class="btn btn-line btn-sm" type="button" id="tr-sync-copy">Copiar el enlace</button></div>
+  </section>
+  <p class="disclaimer no-print">La tabla viaja solo por el enlace que usted envía. No hay servidor y nadie más la ve.</p>
+  <p class="k-next no-print">💾 La tabla se guarda solo en este celular. ¿Va a cambiar de celular o la quiere también en la computadora? <a class="gold" href="/bait/#gibui">Respaldo de todas las herramientas del hogar con un clic <span lang="he" dir="rtl">→</span></a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="לוח תורנויות משפחתי: הסבב מתחלף לבד כל שבוע, ויוצא דף למקרר. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<p class="k-next no-print">🏢 ¿Turnos de limpieza para la escalera del edificio? El aviso para los vecinos se escribe aquí: <a href="/bait/hodaa-ladayarim/">Aviso a los vecinos para colgar junto al ascensor</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Repartir las tareas de la casa sin discusiones</h2>
+  <p>Quién lava los platos, quién saca la basura, quién pone la mesa y quién busca a los niños en el jardín. Cuando está escrito en el refrigerador, no hay discusión. La tabla sirve para familias con niños, parejas que quieren un reparto justo y compañeros de departamento.</p>
+  <h3>Cómo armar la tabla</h3>
+  <p>Anote quién vive en casa y después las tareas. En cada tarea elija si es diaria o semanal, y qué días. Elija también si rota entre todos o queda fija para una persona. Esto se escribe una sola vez.</p>
+  <h3>El turno rota solo</h3>
+  <p>Cada semana el turno avanza, así nadie se queda siempre con la misma tarea, y es justo. ¿Alguien no estuvo en casa esta semana? Corra el turno un lugar y siga desde ahí. Arriba en la página se ve quién hace qué hoy.</p>
+  <h3>Para el refrigerador y para WhatsApp</h3>
+  <p>Imprima la tabla para el refrigerador o guárdela como imagen. Puede enviar por WhatsApp quién hace qué hoy, o toda la semana. Para que su pareja también tenga la tabla, envíele un enlace con toda la tabla adentro. La otra persona pulsa "Importar" y los dos tienen la misma tabla.</p>
+  <h3>Privacidad</h3>
+  <p>La tabla se guarda solo en este celular. No hay servidor y viaja únicamente por el enlace que usted envía. La herramienta es gratis, sin registro y sin anuncios. Para los niños pequeños hay además una tabla de rutina de mañana y noche con dibujos y estrellas.</p>
+  <h3>Cómo repartir las tareas de casa con justicia</h3>
+  <p>Anote todas las tareas, también las pequeñas (sacar la basura, poner la mesa, vaciar el lavavajillas), y a todos los que viven en casa y pueden ayudar. La tabla rota las tareas cada semana, así nadie se queda con la menos agradable. Los niños pequeños reciben tareas fáciles y los mayores, las más difíciles. Cuélguela en el refrigerador y envíe por la mañana al grupo familiar quién hace qué hoy.</p>
+  <h3>Ideas de tareas según la edad</h3>
+  <p>De 3 a 5 años: ordenar juguetes, llevar la ropa sucia al canasto. De 6 a 9: poner y levantar la mesa, dar de comer a la mascota. De 10 en adelante: lavar platos, sacar la basura, pasar la aspiradora.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo funciona el turno?</summary><p>Las tareas rotativas cambian solas cada semana entre las personas de la casa, para que el reparto sea justo.</p></details>
+  <details><summary>¿Se puede imprimir la tabla?</summary><p>Sí. Imprímala para el refrigerador o guárdela como imagen.</p></details>
+  <details><summary>¿Qué se hace si alguien no estuvo en casa?</summary><p>Corra el turno un lugar y siga desde ahí.</p></details>
+  <details><summary>¿Cómo ven dos personas la misma tabla?</summary><p>Envíe un enlace con toda la tabla adentro. La otra persona pulsa "Importar" y la tabla queda guardada también en su celular.</p></details>
+  <details><summary>¿La tabla rota sola?</summary><p>Sí. El turno rota cada semana y no hace falta actualizarlo a mano.</p></details>
+  <details><summary>¿Sirve para un departamento compartido?</summary><p>Sí. Escriba a sus compañeros en lugar de la familia y la tabla reparte entre todos.</p></details>
+</section>
+<!--/seo-txt-->

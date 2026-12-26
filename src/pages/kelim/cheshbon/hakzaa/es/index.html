@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_hakzaa_es",
+ "title": "Número de asignación factura Israel: revíselo",
+ "description": "Número de asignación factura Israel: escriba importe y fecha y sepa si es obligatorio. Más de 5.000 ₪ sin IVA desde el 1.6.2026. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿A partir de qué monto se necesita número de asignación en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Desde el 1.6.2026: para operaciones que superen 5,000 ₪ antes de IVA. Del 1.1.2026 al 31.5.2026 el umbral era de 10,000 ₪ antes de IVA.\"}}, {\"@type\": \"Question\", \"name\": \"¿Una factura de exactamente 5,000 ₪ necesita número de asignación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La obligación se aplica a operaciones que superen 5,000 ₪ antes de IVA, es decir, desde 5,000.01 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"¿El umbral es antes de IVA o con IVA incluido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Antes de IVA. Con la tasa del 18%, una factura de hasta 5,900 ₪ con IVA incluido sigue por debajo del umbral.\"}}, {\"@type\": \"Question\", \"name\": \"¿Un cliente particular necesita número de asignación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El número se exige para que un contribuyente o una empresa puedan acreditar el IVA de sus compras. A un cliente particular o a un osek patur no se le exige.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si recibí una factura sin número de asignación que supera el umbral?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según el aviso de la Autoridad Tributaria, sin número de asignación no se puede acreditar el impuesto de la compra que figura en la factura. Pida al proveedor que emita una factura con número de asignación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se obtiene un número de asignación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lo pide quien emite la factura, normalmente directo desde el programa de facturación conectado con la Autoridad Tributaria, o en el servicio en línea de la Autoridad Tributaria.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-hakzaa-es.js\" defer></script>",
+ "og_title": "Número de asignación factura Israel: revíselo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Verificador de número de asignación",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Número de asignación de factura en Israel</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Escriba el monto y la fecha de la factura y vea al instante si necesita el número de asignación de «Jeshboniot Israel» (Facturas Israel). También sirve para una lista completa de facturas desde Excel.</p>
+</header>
+
+<div class="tool ch" id="hakzaa">
+  <div class="seg no-print" id="hk-mode" role="group" aria-label="Una factura o una lista">
+    <button type="button" data-v="one" aria-pressed="true">Una factura</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista de facturas (para la oficina)</button>
+  </div>
+
+  <form class="k-form" id="hk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="hk-amt">Monto de la factura</label><input id="hk-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="7,500"></div>
+      <div class="field"><label for="hk-date">Fecha de la factura</label><input id="hk-date" type="date"></div>
+    </div>
+    <div class="field"><span class="label" id="hk-vat-l">El monto es</span>
+      <div class="seg" id="hk-vat" role="group" aria-labelledby="hk-vat-l"><button type="button" data-v="ex" aria-pressed="true">Antes de IVA</button><button type="button" data-v="in" aria-pressed="false">Con IVA incluido</button></div></div>
+    <div class="field"><span class="label" id="hk-buy-l">¿Quién es el cliente?</span>
+      <div class="seg" id="hk-buy" role="group" aria-labelledby="hk-buy-l"><button type="button" data-v="m" aria-pressed="true">Osek murshé (registrado en IVA) o empresa</button><button type="button" data-v="p" aria-pressed="false">Cliente particular / osek patur (exento)</button></div></div>
+  </form>
+  <div class="res" id="hk-res" aria-live="polite"></div>
+
+  <form class="k-form" id="hk-many" novalidate hidden>
+    <h2>Lista de facturas</h2>
+    <div class="field"><label for="hk-list">Pegue desde Excel: fecha y monto en cada línea (también puede incluir número de factura y nombre del cliente)</label>
+      <textarea id="hk-list" spellcheck="false" placeholder="15/06/2026	1043	Cliente A	6,200"></textarea></div>
+    <div class="field"><span class="label" id="hk-mvat-l">Los montos de la lista son</span>
+      <div class="seg" id="hk-mvat" role="group" aria-labelledby="hk-mvat-l"><button type="button" data-v="ex" aria-pressed="true">Antes de IVA</button><button type="button" data-v="in" aria-pressed="false">Con IVA incluido</button></div></div>
+    <p class="hint">La revisión supone que todos los clientes de la lista son contribuyentes registrados en IVA (osek murshé) o empresas. Un cliente particular no necesita número de asignación.</p>
+    <div class="btns"><button class="btn btn-gold" type="button" id="hk-go">Revisar la lista</button></div>
+    <p class="msg" id="hk-msg" aria-live="polite"></p>
+  </form>
+  <div id="hk-out"></div>
+
+  <div class="res" style="margin-top:1.2rem">
+    <h3>El umbral según la fecha de la factura</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Desde la fecha</th><th>Número de asignación obligatorio para operaciones que superen</th></tr></thead><tbody>
+      <tr><td>1.6.2026 en adelante</td><td class="n">₪5,000 antes de IVA</td></tr>
+      <tr><td>1.1.2026 a 31.5.2026</td><td class="n">₪10,000 antes de IVA</td></tr>
+      <tr><td>1.1.2025 a 31.12.2025</td><td class="n">₪20,000 antes de IVA</td></tr>
+      <tr><td>5.5.2024 a 31.12.2024</td><td class="n">₪25,000 antes de IVA</td></tr>
+    </tbody></table></div>
+    <p class="src">Fuente: aviso de la Autoridad Tributaria del 24.5.2026, <a href="https://www.gov.il/he/pages/pa240525-1" target="_blank" rel="noopener">«A partir del 1 de junio de 2026: el número de asignación será obligatorio desde 5,000 ₪» (en hebreo)</a>. Para pedir el número de asignación: <a href="https://www.gov.il/he/service/request-assignment-number-for-tax-invoice" target="_blank" rel="noopener">el servicio de la Autoridad Tributaria (en hebreo)</a>, o directamente desde el programa de facturación.</p>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="בודק מספר הקצאה לחשבונית, בחינם – מקלידים סכום ותאריך ורואים אם צריך:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué es el número de asignación y cuándo lo necesita una factura</h2>
+  <p>El número de asignación (mispar haktzaá) es un número que la Autoridad Tributaria otorga a una factura fiscal en el marco de la reforma «Jeshboniot Israel» (Facturas Israel). El objetivo es frenar las facturas ficticias: un contribuyente que reciba una factura sin número de asignación, cuando la operación supera el umbral, no podrá acreditar el IVA de esa compra. Por eso quien emite la factura pide el número, normalmente directo desde el programa de facturación, y lo imprime en la factura.</p>
+  <h3>El umbral en 2026: 5,000 ₪ antes de IVA</h3>
+  <p>Desde el 1 de junio de 2026 la obligación se aplica a operaciones que superen 5,000 ₪ antes de IVA. Hasta el 31 de mayo de 2026 el umbral era de 10,000 ₪, en 2025 era de 20,000 ₪ y en 2024 (desde el 5 de mayo) de 25,000 <span lang="he" dir="rtl">₪.</span> La herramienta elige el umbral según la fecha de la factura, así que también puede revisar facturas antiguas. «Que superen» significa más que el umbral: una factura de exactamente 5,000 ₪ antes de IVA todavía no está obligada.</p>
+  <h3>¿Antes de IVA o con IVA incluido?</h3>
+  <p>El umbral se mide antes de IVA. Si solo tiene el monto total, elija «Con IVA incluido» y la herramienta le resta el IVA según la tasa vigente el día de la factura: 18% desde el 1.1.2025 y 17% antes. Así, 5,900 ₪ con IVA en 2026 son exactamente 5,000 ₪ antes de IVA y no hace falta número de asignación; 5,901 ₪ ya lo necesita.</p>
+  <h3>Quién necesita número de asignación y quién no</h3>
+  <p>El número de asignación se exige cuando el cliente es un contribuyente que acredita el IVA: osek murshé (registrado en IVA) o una empresa. Un cliente particular, un osek patur (exento de IVA) o una entidad que no acredita IVA no lo necesitan. Un despacho contable puede pegar desde Excel toda la lista de facturas de un cliente, ver al instante cuáles necesitan número de asignación y volver a bajar la tabla a Excel para compararla con las facturas recibidas.</p>
+  <p>Más herramientas para la oficina: <a class="gold" href="/kelim/cheshbon/shaar/">Calculadora de tipo de cambio representativo</a>, <a class="gold" href="/kelim/cheshbon/tik/">Lista de documentos para la declaración anual</a>, <a class="gold" href="/kelim/cheshbon/osek/">Consulta de número de empresa y de contribuyente</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de declaración de IVA y anticipos</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Calendario de fechas de presentación</a>, <a class="gold" href="/kesef/maam/">Calculadora de IVA</a>.</p>
+  <h3>Cómo revisar una sola factura</h3>
+  <p>Escriba el monto de la factura antes de IVA y su fecha. El verificador compara el monto con el umbral vigente en esa fecha y da una respuesta clara: se necesita número de asignación o no se necesita. Como el umbral baja gradualmente, una factura del mismo monto puede estar exenta en una fecha y obligada en una posterior; por eso es importante escribir la fecha que figura en la factura y no la fecha de pago.</p>
+  <h3>Revisión de varias facturas, para la oficina</h3>
+  <p>Los contadores y tenedores de libros que reciben de un cliente decenas de facturas al mes pueden revisar aquí cada factura que genere duda, según su monto y su fecha, y ver al instante si supera el umbral de su fecha y por lo tanto hay que confirmar que tenga número de asignación. La revisión se hace en su navegador, y la herramienta es gratis, sin registro y sin anuncios. El verificador da información general; en caso de duda consulte a un contador o asesor fiscal.</p>
+  <h3>Qué hacer cuando la factura supera el umbral</h3>
+  <p>Quien emite la factura pide el número de asignación a la Autoridad Tributaria desde su programa de contabilidad o en el área personal del sitio de la Autoridad, y lo imprime en la factura. Quien recibe una factura que supera el umbral verifica que el número aparezca en ella antes de registrarla. El verificador de aquí solo indica si el monto y la fecha superan el umbral; el número en sí se obtiene únicamente de la Autoridad Tributaria, y ante cualquier duda consulte a un contador.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿A partir de qué monto se necesita número de asignación en 2026?</summary><p>Desde el 1.6.2026: para operaciones que superen 5,000 ₪ antes de IVA. Del 1.1.2026 al 31.5.2026 el umbral era de 10,000 ₪ antes de IVA.</p></details>
+  <details><summary>¿Una factura de exactamente 5,000 ₪ necesita número de asignación?</summary><p>No. La obligación se aplica a operaciones que superen 5,000 ₪ antes de IVA, es decir, desde 5,000.01 <span lang="he" dir="rtl">₪.</span></p></details>
+  <details><summary>¿El umbral es antes de IVA o con IVA incluido?</summary><p>Antes de IVA. Con la tasa del 18%, una factura de hasta 5,900 ₪ con IVA incluido sigue por debajo del umbral.</p></details>
+  <details><summary>¿Un cliente particular necesita número de asignación?</summary><p>No. El número se exige para que un contribuyente o una empresa puedan acreditar el IVA de sus compras. A un cliente particular o a un osek patur no se le exige.</p></details>
+  <details><summary>¿Qué pasa si recibí una factura sin número de asignación que supera el umbral?</summary><p>Según el aviso de la Autoridad Tributaria, sin número de asignación no se puede acreditar el impuesto de la compra que figura en la factura. Pida al proveedor que emita una factura con número de asignación.</p></details>
+  <details><summary>¿Cómo se obtiene un número de asignación?</summary><p>Lo pide quien emite la factura, normalmente directo desde el programa de facturación conectado con la Autoridad Tributaria, o en el servicio en línea de la Autoridad Tributaria.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "rofe_es",
+ "title": "Preguntas para el médico: anótelas antes de ir",
+ "description": "Preguntas para el médico, síntomas, medicamentos y alergias: complételos en casa y muéstrelos en la consulta. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo prepararse para una consulta médica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba de antemano qué siente y desde cuándo, qué lo alivia y qué lo empeora, y sus preguntas. Lleve la lista de medicamentos. En la hoja todo queda ordenado en campos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué preguntar al médico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por ejemplo: cuál es la causa, qué estudios hacen falta, cuál es el tratamiento y sus efectos secundarios, y cuándo volver. Escriba sus preguntas, una por línea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede preparar para los padres?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija para quién es la consulta y llénela en su nombre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué preguntas conviene hacer en una consulta médica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuál es el diagnóstico, qué estudios hacen falta, qué opciones de tratamiento y efectos secundarios hay, y cuándo volver. Escriba las preguntas de antemano, la más importante primero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta hoja es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/rofe.js\" defer></script>",
+ "og_title": "Preguntas para el médico: anótelas antes de ir",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/"
+  ],
+  [
+   "Preparar la consulta médica",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Preguntas para el médico: prepare su consulta</h1>
+  <p class="sub">En el consultorio todo se olvida. Llene esto en casa y, en la consulta, simplemente muestre la hoja o envíela antes.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="rf-form" novalidate>
+    <div class="field"><label for="rf-who">¿Para quién es la consulta?</label><input id="rf-who" name="who" type="text" maxlength="40" placeholder="Yo / mamá / José, 6 años"></div>
+    <div class="field"><label for="rf-doc">¿Con quién y cuándo? <span class="opt">(opcional)</span></label><input id="rf-doc" name="doc" type="text" maxlength="60" placeholder="Dra. López, médica de familia, martes 10:30"></div>
+    <div class="field"><label for="rf-what">¿Qué siente?</label><textarea id="rf-what" name="what" maxlength="600" placeholder="Dolor de cabeza del lado derecho, sobre todo por la mañana"></textarea></div>
+    <div class="field"><label for="rf-since">¿Desde cuándo y con qué frecuencia?</label><input id="rf-since" name="since" type="text" maxlength="80" placeholder="Dos semanas, casi todos los días"></div>
+    <div class="field"><label for="rf-better">¿Qué lo alivia y qué lo empeora? <span class="opt">(opcional)</span></label><input id="rf-better" name="better" type="text" maxlength="120" placeholder="El paracetamol alivia un poco; la pantalla lo empeora"></div>
+    <div class="field"><label for="rf-q">Preguntas para el médico <span class="opt">(una pregunta por línea)</span></label><textarea id="rf-q" name="q" maxlength="600" placeholder="¿Necesito un análisis de sangre?
+¿Puede ser por el medicamento nuevo?
+¿Cuándo debo volver si no se pasa?"></textarea></div>
+    <div class="field"><label for="rf-meds">Medicamentos habituales</label><textarea id="rf-meds" name="meds" maxlength="400" placeholder="Eutirox 50 por la mañana"></textarea></div>
+    <div class="field"><label for="rf-allerg">Alergias</label><input id="rf-allerg" name="allerg" type="text" maxlength="100" placeholder="Penicilina / ninguna"></div>
+    <div class="field"><label for="rf-docs">Qué llevar <span class="opt">(opcional)</span></label><input id="rf-docs" name="docs" type="text" maxlength="120" placeholder="Resultados de análisis, informe de alta, orden de derivación"></div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="rf-print">Imprimir / guardar PDF</button>
+    <a class="btn btn-line btn-sm" href="#" id="rf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="rf-new">Nueva consulta (borrar)</button>
+  </div>
+  <h2 class="lv-h" style="text-align:center;font-family:var(--serif);color:var(--cream);margin-top:1rem">Así se verá la hoja</h2>
+</div>
+<div id="rf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La herramienta ayuda a ordenar qué contar y qué preguntar. No da consejos médicos. En una emergencia: Magen David Adom <span dir="ltr">101</span>. Lo que escribió se guarda solo en este celular.</p>
+  <p class="k-next no-print">💊 Conviene llevar al médico también <a class="gold" href="/kelim/briut/trufot/">la lista de medicamentos</a> y <a class="gold" href="/kelim/briut/madadim/">el registro de mediciones</a> (presión, azúcar, peso). Ambos son gratis y se guardan solo en su equipo.</p>
+  <p class="k-next no-print">🗂 ¿Varios médicos y documentos? <a class="gold" href="/kelim/briut/tik-refui/">Carpeta médica personal</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Cómo obtener un resumen de su información médica</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="דף הכנה לביקור אצל רופא, כדי לא לשכוח כלום בחדר. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué preguntar al médico y cómo no olvidarlo</h2>
+  <p>Se espera semanas por el turno y, dentro del consultorio, todo se olvida. La hoja de preparación ordena de antemano lo importante que hay que contar y lo que quiere preguntar, para que salga de la consulta con respuestas.</p>
+  <h3>Qué se llena</h3>
+  <p>Qué siente, desde cuándo y con qué frecuencia, qué lo alivia y qué lo empeora, preguntas para el médico (una por línea), medicamentos habituales, alergias y qué llevar. También puede llenarla para un padre o un hijo.</p>
+  <h3>En el consultorio, muestre la hoja</h3>
+  <p>Imprímala, guárdela como PDF o envíela por WhatsApp antes de la consulta. La herramienta ayuda a ordenar qué contar y qué preguntar, y no da consejos médicos. En una emergencia, llame a Magen David Adom al 101.</p>
+  <p>Conviene llevar también <a class="gold" href="/kelim/briut/trufot/">la lista de medicamentos</a> y <a class="gold" href="/kelim/briut/madadim/">el registro de mediciones</a>. Lo que escribió se guarda solo en el celular.</p>
+  <h3>Cómo llenarla</h3>
+  <p>Escriba para quién es la consulta y con qué médico. Después, qué siente, desde cuándo y con qué frecuencia, y qué lo alivia o empeora. En las preguntas para el médico, escriba una por línea, la más importante primero. Agregue los medicamentos habituales, las alergias y qué llevar, como estudios anteriores o un informe de alta.</p>
+  <h3>Preguntas que conviene hacer</h3>
+  <p>¿Cuál es el diagnóstico, en palabras sencillas? ¿Qué estudios necesito y por qué? ¿Qué opciones de tratamiento hay y qué efectos secundarios tienen? ¿Cuándo debo volver y cuándo consultar de inmediato? Conviene anotar las respuestas en la hoja durante la consulta, o pedirle a quien lo acompaña que las anote.</p>
+  <h3>Cuando acompaña a un padre mayor</h3>
+  <p>Puede llenar la hoja para papá, mamá o un hijo, e imprimirla antes del turno. Quien acompaña a un padre mayor llega con una lista ordenada y no olvida lo que él contó en casa.</p>
+  <h3>Gratis y sin registro</h3>
+  <p>Aquí no hay suscripción, versión premium ni anuncios. La herramienta se hizo como un acto de jésed (bondad), para todo el que la necesite, y funciona en su navegador. La mejor forma de ayudar es enviar el enlace a quien pueda ahorrarle tiempo, o <a class="gold" href="/kelim/bakasha/">contarnos qué más falta</a>.</p>
+  <h3>Un momento antes de entrar</h3>
+  <p>Lleve la lista de medicamentos actualizada, los resultados de los últimos estudios y los resúmenes de consultas anteriores. La lista de medicamentos puede llevarla en <a class="gold" href="/kelim/briut/trufot/">Mis medicamentos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo prepararse para una consulta médica?</summary><p>Escriba de antemano qué siente y desde cuándo, qué lo alivia y qué lo empeora, y sus preguntas. Lleve la lista de medicamentos. En la hoja todo queda ordenado en campos.</p></details>
+  <details><summary>¿Qué preguntar al médico?</summary><p>Por ejemplo: cuál es la causa, qué estudios hacen falta, cuál es el tratamiento y sus efectos secundarios, y cuándo volver. Escriba sus preguntas, una por línea.</p></details>
+  <details><summary>¿Se puede preparar para los padres?</summary><p>Sí. Elija para quién es la consulta y llénela en su nombre.</p></details>
+  <details><summary>¿Ustedes guardan los datos?</summary><p>No. Se guardan solo en su celular.</p></details>
+  <details><summary>¿Qué preguntas conviene hacer en una consulta médica?</summary><p>Cuál es el diagnóstico, qué estudios hacen falta, qué opciones de tratamiento y efectos secundarios hay, y cuándo volver. Escriba las preguntas de antemano, la más importante primero.</p></details>
+  <details><summary>¿Esta hoja es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

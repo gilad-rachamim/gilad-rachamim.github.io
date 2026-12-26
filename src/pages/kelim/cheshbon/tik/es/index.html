@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_tik_es",
+ "title": "Organizar facturas de autónomo: hágalo ya",
+ "description": "Organizar facturas de autónomo en Israel y los papeles del informe anual: formulario 106, donaciones, 867, pensión, Bituaj Leumí y puntos fiscales.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-tik.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué documentos se necesitan para la declaración anual de impuestos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general: formulario 106 de cada empleador, recibos de donaciones según el artículo 46, certificados anuales del fondo de pensión, de la kupat guemel y del seguro de vida, formulario 867 del banco, certificados de Bituaj Leumí y documentos para puntos de crédito fiscal. Los autónomos agregan facturas de gastos e ingresos, estados de cuenta y pagos de anticipos. El contador decide qué es relevante para usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre la declaración anual y la devolución de impuestos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La declaración anual es obligatoria para los autónomos y para parte de los empleados. Un empleado que no está obligado a declarar puede presentar una solicitud de devolución de impuestos por los últimos seis años. Los documentos son casi los mismos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se envían los documentos al contador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si el contador le abrió una carpeta en la herramienta, le envía un enlace personal. Ábralo en el celular, fotografíe cada documento y entra directamente a su carpeta en el Google Drive del despacho.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los archivos pasan por el sitio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Los archivos pasan directamente del celular al Google Drive del contador. El sitio de herramientas no guarda ningún archivo, nombre ni número de identidad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se encuentran los formularios 106 y 867?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El formulario 106 lo entrega el empleador, normalmente antes de fines de marzo, y a veces está en el portal personal del empleador o en el sistema de nómina. El formulario 867 está en el sitio del banco o de la casa de inversiones, en certificados anuales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-tik-es.js\" defer></script><script src=\"/assets/cheshbon-maam-es.js\" defer></script><script src=\"/assets/cheshbon-tik-maam-es.js\" defer></script>",
+ "og_title": "Organizar facturas de autónomo: hágalo ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Documentos para la declaración anual",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Organizar facturas y el informe anual en Israel</h1>
+  <p class="sub">La lista completa para la declaración anual y la devolución de impuestos, con un cajón para cada tipo de documento. Marque lo que ya tiene. Y si su contador le envió un enlace, fotografíe cada documento y llega directamente a él.</p>
+</header>
+
+<div class="tool ch" id="tik">
+  <div class="tk-who" id="tik-who" hidden></div>
+  <div id="tik-solo">
+    <div class="seg" id="tik-type" role="group" aria-label="Quién es usted">
+      <button type="button" data-v="sachir" aria-pressed="true">Empleado / particular</button>
+      <button type="button" data-v="osek" aria-pressed="false">Autónomo (osek patur o murshé)</button>
+    </div>
+  </div>
+  <div class="seg" id="tik-year" role="group" aria-label="Año fiscal"></div>
+  <div class="tk-prog" id="tik-prog" aria-live="polite"></div>
+  <p class="msg" id="tik-msg" aria-live="polite"></p>
+  <div class="tk-who" id="tik-sign" hidden></div>
+  <section class="tk-vat no-print" id="tik-vat" aria-label="Facturas para la declaración de IVA (maam)" hidden></section>
+  <ul class="tk-list" id="tik-list"></ul>
+  <div class="tk-done no-print" id="tik-done-box" hidden>
+    <p id="tik-done-msg"></p>
+    <button class="btn btn-gold" type="button" id="tik-done"><span lang="he" dir="rtl">✓</span> Terminé de subir</button>
+  </div>
+
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="tik-wa"><svg class="ic"><use href="#wa"/></svg> Enviarme lo que falta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tik-print">Imprimir la lista</button>
+    <button class="btn btn-line btn-sm" type="button" id="tik-reset">Borrar las marcas</button>
+  </div>
+  <p class="tk-lock">🔒 Las marcas se guardan solo en su celular. Cuando sube documentos a un contador, los archivos pasan directamente a su Google Drive, no a través del sitio. La lista ayuda a reunirlos; el contador decide qué se necesita.</p>
+
+  <section class="k-sec" aria-labelledby="tik-cpa-h" style="margin-top:1.4rem">
+    <h2 id="tik-cpa-h">¿Es contador? Abra una sala para sus clientes</h2>
+    <p class="lead2">Un enlace personal para cada cliente; los archivos entran a su Google Drive ordenados por año, cliente y cajón, con una tabla anual que muestra lo que falta. Una alternativa gratuita a los portales de clientes de pago: se construyó con decenas de horas de desarrollo, gratuita y completa para cada despacho gracias a los socios del proyecto. <a class="gold" href="/kelim/cheshbon/tik/cheder/#cd-partner-h">Niveles de asociación al proyecto</a>.</p>
+    <div class="actions"><a class="btn btn-gold" href="/kelim/cheshbon/tik/cheder/">Abrir una sala para el despacho</a><a class="btn btn-line" href="/kelim/machshev/tzilumim/">Fotos a PDF</a></div>
+  </section>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="רשימת המסמכים לדוח השנתי ולהחזר מס, עם וי על מה שכבר יש – בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lista de documentos para la declaración anual y la devolución de impuestos</h2>
+  <p>Cada año, entre enero y junio, los contadores piden a los clientes los mismos documentos, y los clientes los buscan entre correos, cajones y portales personales. Esta lista lo ordena de antemano: un cajón para cada tipo de documento, con una breve explicación de dónde conseguirlo. Marque lo que ya tiene y envíese por WhatsApp lo que aún falta.</p>
+  <h3>Documentos para un empleado</h3>
+  <p><b>Formulario 106</b> De cada empleador con quien trabajó durante el año, aunque haya sido por poco tiempo. <b>Recibos de donaciones</b> A una asociación con autorización según el artículo 46, a su nombre. <b>Certificados anuales</b> Del fondo de pensión, de la caja de previsión (kupat guemel) y del seguro de vida o de pérdida de capacidad laboral, sobre todo si usted hizo los aportes por cuenta propia. <b>Formulario 867</b> Del banco y de la casa de inversiones sobre intereses y ganancias. <b>Certificados de Bituaj Leumí (seguro nacional)</b> Por subsidio de maternidad, servicio de reserva (miluim), desempleo o discapacidad. Y documentos que pueden dar puntos de crédito fiscal: título académico, certificado de baja militar, un hijo con necesidades especiales o residencia en una localidad con beneficio.</p>
+  <h3>Documentos para un autónomo (osek patur o murshé)</h3>
+  <p>Para el autónomo hay además cajones por mes: facturas de gastos del negocio, recibos y facturas de ingresos, estados de cuenta del banco y de tarjetas de crédito, gastos de vehículo y comprobantes de pago de anticipos, IVA (maam) y Bituaj Leumí. Si fotografía cada recibo el día que lo recibe, al final del año no hay montaña de papeles.</p>
+  <p>El osek murshé recibe en su enlace personal también un cajón de <b>Facturas para la declaración de IVA (maam)</b>: elige el período (mensual o bimestral), fotografía cada factura y la marca como ingreso, gasto o equipo. El contador ve el resumen del período (cuánto hay que pagar o cuánto queda a favor) y lo que falta. ¿Quiere calcularlo usted? <a class="gold" href="/kelim/cheshbon/doch-maam/">Calculadora de declaración de IVA a partir de las facturas</a>.</p>
+  <h3>Carpeta personal con su contador</h3>
+  <p>Un contador que abrió una <a class="gold" href="/kelim/cheshbon/tik/cheder/">sala para el despacho</a> envía a cada cliente un enlace personal. El cliente lo abre en el celular, elige un cajón, toma la foto y el archivo entra directamente a su carpeta en el Google Drive del despacho, con una línea en la tabla anual. No hay aplicación que descargar ni registro. Puede agregar la página a la pantalla de inicio y se abre como una aplicación.</p>
+  <p>La lista es general y no sustituye el asesoramiento: el contador decide qué se necesita para su declaración. Más herramientas: <a class="gold" href="/kesef/hechzer/">Verificación de devolución de impuestos</a>, <a class="gold" href="/kelim/machshev/tzilumim/">Fotos a PDF</a>, <a class="gold" href="/kelim/machshev/pdf/">Comprimir PDF</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Fechas de presentación</a>.</p>
+  <h3>Cómo ordenar la carpeta en tres pasos</h3>
+  <p><b>Primer paso:</b> Elija arriba si es empleado o autónomo, y el año fiscal. La lista cambia según la elección. <b>Segundo paso:</b> Revise los cajones uno por uno y marque cada documento que ya tiene, en el correo, en la computadora o en papel. <b>Tercer paso:</b> Pulse «Enviarme lo que falta» y recibirá por WhatsApp una lista corta de lo que aún debe traer. Así sabrá a quién llamar: al empleador, al banco, al fondo de pensión o a la asociación.</p>
+  <h3>Errores comunes al reunir los documentos</h3>
+  <p>Olvidar un empleador con quien se trabajó solo dos meses, y entonces falta un formulario 106. Traer un recibo de donación a nombre del cónyuge en lugar del de quien donó, o de una asociación sin autorización según el artículo 46. Fotografiar con poca luz o en ángulo, y que los números no se lean. Enviar parte de los documentos por correo, parte por WhatsApp y parte en papel, y que el contador tenga que buscar. Es mejor un solo lugar, una foto derecha y clara, y un archivo por cada documento.</p>
+  <h3>Qué hacer cuando falta un documento</h3>
+  <p>Si no llegó el formulario 106, pídalo al departamento de nómina del empleador, aunque ya se haya ido. El certificado anual del fondo de pensión o del seguro normalmente está en el portal personal del sitio de la empresa, o se pide por teléfono al centro de atención. Si perdió un recibo de donación, pida una copia a la asociación. Si no es posible conseguir un documento, avise pronto al contador, y él le dirá qué se puede hacer en su lugar.</p>
+  <h3>Cuánto tiempo guardar los documentos</h3>
+  <p>Se acostumbra guardar al menos siete años los documentos usados para la declaración anual, y el contador le dirá si en su caso se necesita más.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué documentos se necesitan para la declaración anual de impuestos?</summary><p>Por lo general: formulario 106 de cada empleador, recibos de donaciones según el artículo 46, certificados anuales del fondo de pensión, de la kupat guemel y del seguro de vida, formulario 867 del banco, certificados de Bituaj Leumí y documentos para puntos de crédito fiscal. Los autónomos agregan facturas de gastos e ingresos, estados de cuenta y pagos de anticipos. El contador decide qué es relevante para usted.</p></details>
+  <details><summary>¿Cuál es la diferencia entre la declaración anual y la devolución de impuestos?</summary><p>La declaración anual es obligatoria para los autónomos y para parte de los empleados. Un empleado que no está obligado a declarar puede presentar una solicitud de devolución de impuestos por los últimos seis años. Los documentos son casi los mismos.</p></details>
+  <details><summary>¿Cómo se envían los documentos al contador?</summary><p>Si el contador le abrió una carpeta en la herramienta, le envía un enlace personal. Ábralo en el celular, fotografíe cada documento y entra directamente a su carpeta en el Google Drive del despacho.</p></details>
+  <details><summary>¿Los archivos pasan por el sitio?</summary><p>No. Los archivos pasan directamente del celular al Google Drive del contador. El sitio de herramientas no guarda ningún archivo, nombre ni número de identidad.</p></details>
+  <details><summary>¿Dónde se encuentran los formularios 106 y 867?</summary><p>El formulario 106 lo entrega el empleador, normalmente antes de fines de marzo, y a veces está en el portal personal del empleador o en el sistema de nómina. El formulario 867 está en el sitio del banco o de la casa de inversiones, en certificados anuales.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

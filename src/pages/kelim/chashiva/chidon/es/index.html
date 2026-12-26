@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_chidon_es",
+ "title": "Preguntas de cultura general con respuestas: juegue",
+ "description": "Preguntas de cultura general con respuestas: diez al día, las mismas para todos, para retar a sus amigos. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se suman puntos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada pregunta tiene cuatro respuestas y una sola correcta. Hay un solo intento. Respuesta correcta: 3 puntos , y un punto más si responde bien en menos de 12 segundos. El quiz de hoy cuenta para su racha de días y para el reto semanal de los juegos de ingenio. «Retar a un amigo» envía exactamente el mismo quiz. Cada jugador se suma a la tabla del enlace, así que también puede enviarlo a un grupo. Los puntos se acumulan en «Mis puntos», junto con los de los duelos de matemáticas e inglés para el bagrut. Las preguntas se escribieron y revisaron especialmente para el sitio. Cada una usa solo un hecho aceptado. ¿Encontró un error? Cuénteme .\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas preguntas tiene el quiz diario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Diez preguntas al día, iguales para todos. Mañana hay un quiz nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se suman puntos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La respuesta correcta vale 3 puntos, y hay un punto más si responde bien en menos de 12 segundos. Cada pregunta tiene un solo intento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo competir contra un amigo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque «Retar a un amigo» y envíe el enlace. Su amigo recibe el mismo quiz, y todos los que juegan entran en la tabla del enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿El quiz es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y solo con un apodo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay respuestas a las preguntas de trivia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Después de cada pregunta ve enseguida la respuesta correcta, y al final del quiz, todas las preguntas con sus respuestas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sobre qué se pregunta en la trivia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cultura general, ciencia, el cuerpo humano, países, fiestas y Tanaj, y cálculo mental. También puede elegir un quiz libre por tema.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo jugar trivia en grupo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra el quiz en una pantalla y respondan juntos, o envíe a todos el reto a un amigo y comparen los puntos al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay trivia para niños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las preguntas sirven para casi todas las edades y los niños pueden jugar con sus padres. Para un quiz sobre el material de clase está el creador de quizzes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede proyectar el quiz en clase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Abra la página en una computadora conectada al proyector y la clase responde en equipos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una lista de preguntas de trivia con respuestas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en la página «Preguntas de trivia con respuestas» (en hebreo): todas las preguntas de cultura general por temas, con respuestas y opción de imprimir.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-es.js\"></script><script src=\"/assets/chashiva-chidon-data-es.js\"></script><script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/limudim-nekudot-es.js\" defer></script><script src=\"/assets/limudim-krav-es.js\" defer></script>",
+ "og_title": "Preguntas de cultura general con respuestas: juegue",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Trivia y quiz",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Preguntas de cultura general con respuestas</h1>
+  <p class="sub">Diez preguntas al día, las mismas para todos (en hebreo). Responda, sume puntos y envíe el quiz a un amigo para ver quién sabe más. Mañana, un quiz nuevo.</p>
+</header>
+<div class="tool" id="kv-app" data-subject="trivia">
+  <div class="ch-tabs" id="kv-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true"><span lang="he" dir="rtl">⭐</span> El quiz de hoy</button><button type="button" role="tab" data-m="practice" aria-selected="false">🎲 Quiz libre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <p style="text-align:center"><label class="kv-small" for="kv-cat">Tema del quiz libre: </label><select class="kv-cat" id="kv-cat"></select></p>
+  <div id="kv-home" hidden>
+    <div class="kv-banner" id="kv-banner" hidden></div>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span><span lang="he" dir="rtl">❓</span> Pregunta<b id="kv-clock">1/10</b></span><span><span lang="he" dir="rtl">⭐</span> Puntos<b id="kv-pts">0</b></span><span><span lang="he" dir="rtl">✓</span> Aciertos<b id="kv-solved">0</b></span></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Siguiente pregunta <span lang="he" dir="rtl">→</span></button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Saltar la pregunta</button> <button class="btn btn-line btn-sm" type="button" id="kv-stop" hidden>Terminar</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+  <div data-pts></div>
+  <details class="kv-card">
+    <summary><b>¿Cómo se suman puntos?</b></summary>
+    <ul class="kv-how">
+      <li>Cada pregunta tiene cuatro respuestas y una sola correcta. Hay un solo intento.</li>
+      <li><b>Respuesta correcta: 3 puntos</b>, y un punto más si responde bien en menos de 12 segundos.</li>
+      <li>El quiz de hoy cuenta para su racha de días y para el reto semanal de los juegos de ingenio.</li>
+      <li>«Retar a un amigo» envía exactamente el mismo quiz. Cada jugador se suma a la tabla del enlace, así que también puede enviarlo a un grupo.</li>
+      <li>Los puntos se acumulan en «Mis puntos», junto con los de los duelos de matemáticas e inglés para el bagrut.</li>
+    </ul>
+    <p class="kv-small">Las preguntas se escribieron y revisaron especialmente para el sitio. Cada una usa solo un hecho aceptado. ¿Encontró un error? <a class="gold" href="/kelim/bakasha/">Cuénteme</a>.</p>
+  </details>
+</div>
+
+<section class="k-sec">
+  <h2>Más juegos y competencias</h2>
+  <div class="lcards dom">
+    <a href="/limudim/krav/"><span class="badge">Nuevo</span><b><span lang="he" dir="rtl">⚔</span>️ Duelo de matemáticas para el bagrut (en hebreo)</b><span>¿Quién resuelve más ejercicios en la próxima hora? 3, 4 y 5 unidades.</span></a>
+    <a href="/limudim/krav-anglit/"><span class="badge">Nuevo</span><b><span lang="he" dir="rtl">⚔</span>️ Duelo de inglés para el bagrut (en hebreo)</b><span>Palabras, oraciones y comprensión de lectura, contra un amigo o la clase.</span></a>
+    <a href="/kelim/chashiva/"><span class="badge">Abrir</span><b>🧩 Todos los juegos de ingenio</b><span>La palabra del día, sudoku, crucigramas y nonogramas.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="חידון טריוויה יומי בחינם: עשר שאלות, ותראו אם תצברו יותר נקודות ממני" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer">Parte del <a class="gold" href="/kelim/">proyecto de herramientas de Gilad Rachamim</a> · Gratis · Sin registro · Solo un apodo, sin nombre completo · Los puntos se guardan en su celular</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Trivia diaria para toda la familia</h2>
+  <p>El quiz es para niños, jóvenes y adultos que disfrutan la cultura general. Diez preguntas toman unos minutos y bastan para aprender algo nuevo cada día. También sirve para la mesa de Shabat, el grupo familiar de WhatsApp o para abrir una clase.</p>
+  <h3>Cómo se juega</h3>
+  <p>Cada día hay un quiz nuevo de diez preguntas, igual para todos. Cada pregunta tiene cuatro respuestas y una sola correcta, con un intento. La respuesta correcta vale 3 puntos, y quien responde bien en menos de 12 segundos recibe un punto más. Las preguntas tratan de ciencia, el cuerpo humano, países, fiestas y Tanaj, cultura general y cálculo mental. Si quiere más, pase al quiz libre y elija un tema.</p>
+  <h3>Rete a un amigo</h3>
+  <p>«Retar a un amigo» envía exactamente el mismo quiz. Cada jugador entra en la tabla del enlace, así que puede enviarlo a un grupo y ver quién sabe más. El quiz de hoy cuenta para su racha de días y para el reto semanal de los juegos de ingenio, y los puntos se acumulan en «Mis puntos». Las preguntas se escribieron y revisaron especialmente para el sitio, y cada una usa solo un hecho aceptado. ¿Encontró un error? Puede escribirme desde la página.</p>
+  <h3>En clase y en casa</h3>
+  <p>Los maestros pueden enviar el quiz diario al grupo de la clase y ver en la tabla quién participó; los puntos también cuentan en la tabla de «La clase juega». Los padres pueden jugar con sus hijos en la cena y conversar sobre la respuesta correcta después de cada pregunta. Gratis, sin anuncios ni registro, solo con un apodo, sin nombre completo ni teléfono.</p>
+  <h2>Trivia para toda la familia</h2>
+  <p>Un quiz de trivia es una buena forma de pasar tiempo juntos frente a una sola pantalla: en la mesa de Shabat, en un viaje largo, una noche con amigos o en un descanso del trabajo. Cada uno responde en su turno, o todos responden juntos y comparan al final. Las preguntas son cortas y sirven para distintas edades: los niños pueden adivinar y los adultos también aprenden algo nuevo.</p>
+  <h3>Trivia para clases y eventos</h3>
+  <p>Los maestros usan la trivia para abrir una clase o cerrar un día largo. Proyecte el quiz en la pizarra, divida la clase en equipos y que cada equipo responda por turno. En eventos, noches de integración y fiestas de clase puede enviar a todos el reto a un amigo y ver quién termina con más puntos. Quien quiera un quiz sobre su propio material puede crearlo en <a href="/limudim/kahoot/">Quiz para la clase</a>.</p>
+  <h3>Cómo acertar más: consejos breves</h3>
+  <p>Si no sabe, descarte primero las respuestas que seguro son falsas. Una respuesta con un número demasiado redondo o demasiado extremo casi nunca es la correcta. Lea la pregunta hasta el final, porque una palabra como «no» o «el primero» lo cambia todo. Y después de cada error, recuerde la respuesta correcta: así, lo que falló hoy lo acertará mañana.</p>
+  <h3>Reto diario: por qué conviene volver cada día</h3>
+  <p>El quiz diario es igual para todos los que entran ese día. Así puede comparar resultados en el grupo familiar o con compañeros de trabajo y abrir una conversación sobre una pregunta interesante. Diez preguntas toman tres minutos y son un buen hábito para la mañana.</p>
+  <h3>De qué tratan las preguntas</h3>
+  <p>Las preguntas abarcan cultura general, geografía, historia, ciencia, deportes, naturaleza, idioma hebreo, fiestas judías, Tanaj y la Tierra de Israel, además de cálculo mental. Todas se escribieron especialmente para el quiz y se revisaron para que solo incluyan hechos aceptados, sin preguntas sobre opiniones ni noticias que cambian. Así el quiz sirve para un hogar religioso y para una clase.</p>
+  <h3>Trivia gratis, sin aplicación</h3>
+  <p>Muchas aplicaciones de trivia piden registro, muestran anuncios entre preguntas o venden «vidas» extra. Aquí el quiz se abre en el navegador, en hebreo, sin registro y sin anuncios. Puede guardarlo en la pantalla de inicio y abrirlo como una aplicación.</p>
+<h2>Preguntas de trivia con respuestas, para imprimir</h2>
+  <p>¿Necesita preguntas listas para una noche de trivia, una clase o un paseo? En la página <a href="/kelim/chashiva/chidon/sheelot/">Preguntas de trivia con respuestas (en hebreo)</a> están todas las preguntas de cultura general del banco, divididas por temas, con la respuesta junto a cada una y un botón para imprimir. Las preguntas se actualizan junto con el quiz.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuántas preguntas tiene el quiz diario?</summary><p>Diez preguntas al día, iguales para todos. Mañana hay un quiz nuevo.</p></details>
+  <details><summary>¿Cómo se suman puntos?</summary><p>La respuesta correcta vale 3 puntos, y hay un punto más si responde bien en menos de 12 segundos. Cada pregunta tiene un solo intento.</p></details>
+  <details><summary>¿Cómo competir contra un amigo?</summary><p>Toque «Retar a un amigo» y envíe el enlace. Su amigo recibe el mismo quiz, y todos los que juegan entran en la tabla del enlace.</p></details>
+  <details><summary>¿El quiz es gratis?</summary><p>Sí. Gratis, sin registro y solo con un apodo.</p></details>
+  <details><summary>¿Hay respuestas a las preguntas de trivia?</summary><p>Sí. Después de cada pregunta ve enseguida la respuesta correcta, y al final del quiz, todas las preguntas con sus respuestas.</p></details>
+  <details><summary>¿Sobre qué se pregunta en la trivia?</summary><p>Cultura general, ciencia, el cuerpo humano, países, fiestas y Tanaj, y cálculo mental. También puede elegir un quiz libre por tema.</p></details>
+  <details><summary>¿Cómo jugar trivia en grupo?</summary><p>Abra el quiz en una pantalla y respondan juntos, o envíe a todos el reto a un amigo y comparen los puntos al final.</p></details>
+  <details><summary>¿Hay trivia para niños?</summary><p>Las preguntas sirven para casi todas las edades y los niños pueden jugar con sus padres. Para un quiz sobre el material de clase está el creador de quizzes.</p></details>
+  <details><summary>¿Se puede proyectar el quiz en clase?</summary><p>Sí. Abra la página en una computadora conectada al proyector y la clase responde en equipos.</p></details>
+  <details><summary>¿Hay una lista de preguntas de trivia con respuestas?</summary><p>Sí, en la página «Preguntas de trivia con respuestas» (en hebreo): todas las preguntas de cultura general por temas, con respuestas y opción de imprimir.</p></details>
+</section>
+<!--/seo-txt-->

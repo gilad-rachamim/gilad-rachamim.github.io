@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_doch_maam_es",
+ "title": "Declaración de IVA Israel: calcúlela ahora",
+ "description": "Declaración de IVA Israel: calcule gratis a partir de sus facturas cuánto pagar o recuperar, la fecha límite y exporte a Excel. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula cuánto IVA pagar en el informe periódico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sume el IVA que cobró en las facturas de ingresos (IVA de las operaciones) y reste el IVA que pagó en facturas fiscales por gastos del negocio (IVA de insumos, de equipo y otros). Si da positivo, se paga. Si da negativo, corresponde una devolución.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre el IVA de operaciones y el IVA de insumos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El IVA de las operaciones es el IVA sobre sus ventas, que cobró a los clientes y pertenece al Estado. El IVA de insumos es el IVA que pagó a los proveedores por compras para el negocio, y que se puede deducir. Los insumos de equipo son IVA sobre activos fijos, como una computadora o una máquina, y se declaran en una línea aparte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Informe de IVA mensual o bimestral?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La mayoría de los contribuyentes pequeños (osek murshé) declaran cada dos meses, por los meses de enero-febrero, marzo-abril y así sucesivamente. Un contribuyente con volumen de negocios grande declara cada mes. La frecuencia se define al registrarse en el IVA y aparece en el área personal de la Autoridad Tributaria.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se presenta y paga el informe de IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según la ley, hasta el 15 del mes siguiente al período, pero la Autoridad Tributaria fija cada año fechas actualizadas por las fiestas y los fines de semana. Por ejemplo, para noviembre-diciembre de 2026 la fecha es el 18.1.2027. La herramienta muestra la fecha de cada período, y todas las fechas están en el calendario de fechas de declaración (en hebreo) .\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se necesita un número de asignación para deducir el IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Desde el 1.6.2026, en una factura fiscal cuyo importe antes de IVA supere los 5.000 ₪, debe figurar un número de asignación de la Autoridad Tributaria para deducir su IVA. La herramienta marca esas facturas y pide el número.\"}}, {\"@type\": \"Question\", \"name\": \"¿El osek patur (exento de IVA) debe presentar informe de IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un informe periódico, no. El osek patur no cobra IVA ni lo deduce, y presenta una vez al año una declaración del volumen de negocios. Esta calculadora es para el osek murshé y para sociedades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se paga el IVA por internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se presenta el informe y se paga en el sitio de la Autoridad Tributaria, en el servicio de declaración y pago de informes de IVA, con tarjeta de crédito o transferencia. También se puede en el banco con la boleta de pago. Esta herramienta solo prepara los números.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se presenta el informe de IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Primero se preparan los números: IVA de las operaciones, IVA de insumos y el importe a pagar o recibir (la herramienta los calcula). Después se presenta el informe y se paga en el servicio de declaración en línea de la Autoridad Tributaria, antes de la fecha de ese período. La presentación en sí se hace allí, no aquí.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-tik-es.js\" defer></script><script src=\"/assets/cheshbon-maam-es.js\" defer></script>",
+ "og_title": "Declaración de IVA Israel: calcúlela ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Informe de IVA desde facturas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Declaración de IVA en Israel</h1>
+  <p class="sub">Agregue las facturas del período, de ingresos o gastos, y obtenga los campos del informe como en el formulario en línea: cuánto IVA pagar o recibir de devolución, y hasta cuándo. Con revisión de cada factura antes de declarar.</p>
+</header>
+
+<div class="tool ch" id="maam">
+  <div class="row2 no-print">
+    <div class="field"><span class="lbl" id="mm-freq-l">Declaración</span>
+      <div class="seg" id="mm-freq" role="group" aria-labelledby="mm-freq-l">
+        <button type="button" data-v="2" aria-pressed="true">Bimestral</button>
+        <button type="button" data-v="1" aria-pressed="false">Mensual</button>
+      </div></div>
+    <div class="field"><label for="mm-per">Período de declaración</label><select id="mm-per"></select></div>
+  </div>
+
+  <form class="k-form mm-form no-print" id="mm-form" novalidate>
+    <h2>Factura</h2>
+    <div class="seg" id="mm-kind" role="group" aria-label="Tipo de factura">
+      <button type="button" data-v="sale" aria-pressed="true">Ingreso</button>
+      <button type="button" data-v="exp" aria-pressed="false">Gasto</button>
+      <button type="button" data-v="eq" aria-pressed="false">Equipo</button>
+      <button type="button" data-v="zero" aria-pressed="false">Exenta / cero</button>
+    </div>
+    <p class="hint" id="mm-kh"></p>
+    <div class="mm-photo" id="mm-photo-box" hidden><label class="btn btn-line btn-sm tk-file">📷 Fotografiar la factura y leerla automáticamente<input type="file" accept="image/*,application/pdf" id="mm-photo"></label></div>
+    <div class="row2">
+      <div class="field"><label for="mm-tot">Importe con IVA</label><input id="mm-tot" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-d">Fecha de la factura</label><input id="mm-d" type="date"></div>
+      <div class="field" id="mm-vat-box"><label for="mm-vat">IVA de la factura <span class="opt">(vacío = automático)</span></label><input id="mm-vat" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-who">Proveedor o cliente</label><input id="mm-who" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="mm-osek">N.º de empresa / contribuyente (H.P. / O.M.) <span class="opt">(obligatorio en gastos)</span></label><input id="mm-osek" type="text" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label for="mm-no">Número de factura <span class="opt">(opcional)</span></label><input id="mm-no" type="text" maxlength="20" autocomplete="off" dir="ltr"></div>
+    </div>
+    <div class="field" id="mm-hk-box" hidden><label for="mm-hk">Número de asignación (9 dígitos): necesario para deducir el IVA</label><input id="mm-hk" type="text" inputmode="numeric" maxlength="9" autocomplete="off" dir="ltr"></div>
+    <div class="btns"><button class="btn btn-gold" type="submit" id="mm-add-btn">+ Agregar factura</button><button class="btn btn-line btn-sm" type="button" id="mm-cancel" hidden>Cancelar</button></div>
+    <p class="msg" id="mm-msg" aria-live="polite"></p>
+    <p class="hint" id="mm-photo-note">📷 Fotografiar la factura con lectura automática del importe, la fecha y el proveedor: para los colaboradores del proyecto, a través del <a class="gold" href="/kelim/cheshbon/tik/cheder/#cd-partner-h">portal de clientes (en hebreo)</a>.</p>
+  </form>
+
+  <details class="mm-paste no-print">
+    <summary>¿Muchas facturas? Pegue una lista desde Excel</summary>
+    <div class="field"><label for="mm-paste">Una línea por factura, en este orden: tipo (ingreso / gasto / equipo / exenta) · fecha · proveedor o cliente · H.P. · número de factura · importe con IVA · IVA (opcional)</label>
+      <textarea id="mm-paste" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="mm-paste-go">Agregar todas</button></div>
+    <p class="msg" id="mm-pmsg" aria-live="polite"></p>
+  </details>
+
+  <div id="mm-list"></div>
+  <div class="field no-print"><label for="mm-name">Nombre del negocio <span class="opt">(opcional, para el resumen y la impresión)</span></label><input id="mm-name" type="text" maxlength="60" autocomplete="off"></div>
+  <div class="res" id="mm-res" aria-live="polite"></div>
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="mm-csv"><span lang="he" dir="rtl">⬇</span> A Excel, para el contador</button>
+    <a class="btn btn-line btn-sm" id="mm-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar el resumen por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mm-copy">Copiar el resumen</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-clear">Borrar el período</button>
+  </div>
+  <p class="msg" id="mm-msg2" aria-live="polite"></p>
+  <p class="tk-lock">🔒 Las facturas se guardan solo en este navegador. No se envía ningún número al sitio. Esta es una herramienta de ayuda para preparar el informe; la declaración y el pago en sí se hacen en el sitio de la Autoridad Tributaria (en hebreo).</p>
+
+  <section class="k-sec no-print" aria-labelledby="mm-cpa-h" style="margin-top:1.4rem">
+    <h2 id="mm-cpa-h">¿Es contador? Los clientes fotografían y usted recibe un informe listo</h2>
+    <p class="lead2">En el portal de clientes gratuito hay un cajón para el informe de IVA: cada cliente elige un período, fotografía las facturas y marca ingreso o gasto. Los archivos entran en su Google Drive, y usted ve de cada cliente el resumen del período (a pagar o a recibir), qué falta, qué hay que revisar, un archivo para Excel y un paquete ZIP para cargar en su programa.</p>
+    <div class="actions"><a class="btn btn-gold" href="/kelim/cheshbon/tik/cheder/">Abrir un portal de clientes para el estudio (en hebreo)</a><a class="btn btn-line" href="/kelim/cheshbon/moadim/">Fechas de declaración del IVA (en hebreo)</a></div>
+  </section>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון דוח מע&quot;מ מהחשבוניות – כמה לשלם או להחזר ועד מתי, בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo preparar el informe periódico de IVA antes de declararlo en línea</h2>
+  <p>El osek murshé (contribuyente registrado en el IVA) y la sociedad presentan el informe de IVA cada mes o cada dos meses. El informe tiene pocos campos, pero para completarlos hay que revisar todas las facturas del período: sumar los ingresos, separar el IVA y saber qué gastos se pueden deducir. Esta calculadora lo hace a partir de las propias facturas. Agregue cada factura con su importe total, el IVA se calcula solo (18% desde el 1.1.2025, y 17% en facturas antiguas), y los campos del informe se van completando.</p>
+  <h3>Los campos de la declaración en línea</h3>
+  <p><b>Operaciones gravadas</b> : el total de ingresos antes de IVA, y<b>IVA de las operaciones</b> : el IVA que usted cobró sobre ellas. <b>Operaciones exentas o con tasa cero</b> : por ejemplo, exportación de servicios al extranjero u operaciones en Eilat: entran en el volumen de negocios, sin IVA. <b>Insumos de equipo</b> : el IVA sobre activos fijos, como una computadora, una máquina o muebles. <b>Otros insumos</b> : el IVA sobre los demás gastos: materiales, teléfono, alquiler, combustible. Al final: IVA de las operaciones menos todos los insumos. Si da positivo, se paga. Si da negativo, corresponde una devolución.</p>
+  <h3>Revisión de cada factura antes de declarar</h3>
+  <p>La herramienta marca en rojo las facturas que conviene revisar: fecha fuera del período, factura de gasto sin el H.P. del proveedor, número de contribuyente con dígito de control no válido, IVA que no coincide con la tasa (quizá IVA parcial, como en el auto o el teléfono), la misma factura dos veces, y una factura que supera el umbral del <a class="gold" href="/kelim/cheshbon/hakzaa/">número de asignación (en hebreo)</a> (desde el 1.6.2026, toda factura fiscal de más de 5.000 <span lang="he" dir="rtl">₪</span> antes de IVA) sin número. Son exactamente las cosas que el contador busca antes de cargarlas.</p>
+  <h3>Simulador del informe: antes de presentarlo</h3>
+  <p>Muchos buscan un <span lang="he" dir="rtl">“</span>simulador de IVA<span lang="he" dir="rtl">”</span> para ver el resultado antes de declarar en el sitio de la Autoridad Tributaria. Aquí se ven los mismos campos, con la fecha límite del período según los avisos oficiales para 2026 y 2027, y puede enviar el resumen al contador por WhatsApp o como archivo de Excel con todas las facturas. Quien declara por su cuenta copia los números al formulario en línea.</p>
+  <h3>Para estudios contables: las facturas de los clientes, directo a Drive</h3>
+  <p>Al final de cada período el contador persigue facturas por WhatsApp y correo. En el <a class="gold" href="/kelim/cheshbon/tik/cheder/">portal de clientes (en hebreo)</a> cada cliente recibe un enlace personal, elige el período, fotografía cada factura y marca si es ingreso, gasto o equipo. Los archivos entran en el Google Drive del estudio, no en el sitio, y el estudio ve de cada cliente el resumen del período, quién aún no subió nada y qué hay que revisar.</p>
+  <p>Más herramientas: <a class="gold" href="/kelim/cheshbon/mikdamot/">calculadora de anticipos e informe de IVA</a> (cuando los importes ya están sumados), <a class="gold" href="/kesef/maam/">calculadora de IVA (en hebreo)</a> para agregar o quitar el IVA de un precio, <a class="gold" href="/kelim/cheshbon/osek/">verificación de H.P. y número de contribuyente (en hebreo)</a>, <a class="gold" href="/kelim/cheshbon/moadim/">calendario de fechas de declaración (en hebreo)</a>, y todas las <a class="gold" href="/kelim/cheshbon/">herramientas para contadores y asesores fiscales (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas sobre el informe de IVA</h2>
+  <details><summary>¿Cómo se calcula cuánto IVA pagar en el informe periódico?</summary><p>Sume el IVA que cobró en las facturas de ingresos (IVA de las operaciones) y reste el IVA que pagó en facturas fiscales por gastos del negocio (IVA de insumos, de equipo y otros). Si da positivo, se paga. Si da negativo, corresponde una devolución.</p></details>
+  <details><summary>¿Qué diferencia hay entre el IVA de operaciones y el IVA de insumos?</summary><p>El IVA de las operaciones es el IVA sobre sus ventas, que cobró a los clientes y pertenece al Estado. El IVA de insumos es el IVA que pagó a los proveedores por compras para el negocio, y que se puede deducir. Los insumos de equipo son IVA sobre activos fijos, como una computadora o una máquina, y se declaran en una línea aparte.</p></details>
+  <details><summary>¿Informe de IVA mensual o bimestral?</summary><p>La mayoría de los contribuyentes pequeños (osek murshé) declaran cada dos meses, por los meses de enero-febrero, marzo-abril y así sucesivamente. Un contribuyente con volumen de negocios grande declara cada mes. La frecuencia se define al registrarse en el IVA y aparece en el área personal de la Autoridad Tributaria.</p></details>
+  <details><summary>¿Hasta cuándo se presenta y paga el informe de IVA?</summary><p>Según la ley, hasta el 15 del mes siguiente al período, pero la Autoridad Tributaria fija cada año fechas actualizadas por las fiestas y los fines de semana. Por ejemplo, para noviembre-diciembre de 2026 la fecha es el 18.1.2027. La herramienta muestra la fecha de cada período, y todas las fechas están en el <a class="gold" href="/kelim/cheshbon/moadim/">calendario de fechas de declaración (en hebreo)</a>.</p></details>
+  <details><summary>¿Cuándo se necesita un número de asignación para deducir el IVA?</summary><p>Desde el 1.6.2026, en una factura fiscal cuyo importe antes de IVA supere los 5.000 <span lang="he" dir="rtl">₪</span>, debe figurar un número de asignación de la Autoridad Tributaria para deducir su IVA. La herramienta marca esas facturas y pide el número.</p></details>
+  <details><summary>¿El osek patur (exento de IVA) debe presentar informe de IVA?</summary><p>Un informe periódico, no. El osek patur no cobra IVA ni lo deduce, y presenta una vez al año una declaración del volumen de negocios. Esta calculadora es para el osek murshé y para sociedades.</p></details>
+  <details><summary>¿Cómo se paga el IVA por internet?</summary><p>Se presenta el informe y se paga en el sitio de la Autoridad Tributaria, en el servicio de declaración y pago de informes de IVA, con tarjeta de crédito o transferencia. También se puede en el banco con la boleta de pago. Esta herramienta solo prepara los números.</p></details>
+  <details><summary>¿Cómo se presenta el informe de IVA?</summary><p>Primero se preparan los números: IVA de las operaciones, IVA de insumos y el importe a pagar o recibir (la herramienta los calcula). Después se presenta el informe y se paga en el servicio de declaración en línea de la Autoridad Tributaria, antes de la fecha de ese período. La presentación en sí se hace allí, no aquí.</p></details>
+</section>
+<!--/seo-txt-->

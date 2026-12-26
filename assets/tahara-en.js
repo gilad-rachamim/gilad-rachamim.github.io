@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-/* Mikvah calendar and niddah (veset) calculator in English: /kodesh/tahara/en/
+/* Mikvah calendar and niddah (veset) calculator in English: /kodesh/tahara/en/, Spanish: /kodesh/tahara/es/
    and in French: /kodesh/tahara/fr/ (by <html lang>; French uses the diaspora Yom Tov calendar).
    Calculation module: assets/tahara-core.js (same rules and sources as the Hebrew tools, docs/tahara-rules.md).
    Everything runs in the browser; nothing is saved or sent. A calculation aid, not a halachic ruling. */
@@ -99,20 +99,71 @@
     h24: 'Coutume Habad\u00a0: les 24 heures entières du 30e jour.',
     vNote: 'Ce sont les moments où il faut être vigilante et vérifier s’il y a un écoulement, selon la coutume que vous avez choisie. Une femme qui a un veset fixe, qui est enceinte ou qui allaite, ou qui prend un traitement hormonal, suit d’autres règles\u00a0: demandez à un rav.'
   };
-  var isFr = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'fr';
-  var S = isFr ? FR : EN;
+  // español (es-419), trato de usted; calendario de la diáspora como en francés
+  var ES = {
+    methods: [
+      ['sephardi_ovadia', 'Sefardí (Rav Ovadia Yosef)'],
+      ['morocco', 'Costumbre marroquí'],
+      ['ben_ish_chai', 'Ben Ish Jai / Rav Mordejai Eliyahu'],
+      ['ashkenaz', 'Ashkenazí (Shulján Aruj, Ramá, Shaj)'],
+      ['chabad', 'Jabad (Shulján Aruj HaRav)']
+    ],
+    alert: {
+      hefsek_yom_tov: 'El hefsek tahará cae en Yom Tov. Consulte a un rabino cómo hacerlo.',
+      hefsek_shabbat: 'El hefsek tahará cae en Shabat. Consulte a un rabino cómo hacerlo.',
+      postponed_yom_kippur: 'El séptimo día limpio termina en Yom Kipur, así que la inmersión pasa a la noche siguiente.',
+      postponed_tisha_bav: 'El séptimo día limpio termina en Tishá BeAv, así que la inmersión pasa a la noche siguiente.',
+      leil_shabbat: 'La noche de la mikve es un viernes a la noche (Shabat). Consulte a un rabino sobre su costumbre.',
+      motzei_shabbat: 'La noche de la mikve es el sábado a la noche, después de que termina Shabat. Planifique los preparativos con anticipación.',
+      yom_tov: 'La noche de la mikve es una noche de Yom Tov. Consulte a un rabino.'
+    },
+    diaspora: ' (Segundo día de fiesta, que se observa fuera de Israel.)',
+    unv: {
+      min_days: 'La cantidad de días de espera antes del hefsek no se verificó para esta costumbre en las fuentes usadas aquí, por lo que se muestra la cuenta más estricta. Consulte a un rabino.',
+      leil_shabbat: 'La inmersión un viernes a la noche no se verificó para esta costumbre. Consulte a un rabino.'
+    },
+    night: function (g, h) { return 'Noche: la noche del ' + g + ' (después del anochecer) · ' + h; },
+    day: function (g, h) { return 'Día: ' + g + ' · ' + h; },
+    hintM: 'Elija el día en que empezó el período y el resultado aparece aquí.',
+    hintV: 'Ingrese el comienzo del último período y aquí aparecen los días de precaución.',
+    earliest: 'Hefsek tahará más temprano',
+    dayN: function (n) { return 'Día ' + n + ', contando el primer día del sangrado como día 1'; },
+    yours: 'Su hefsek tahará', clean: 'Siete días limpios', to: function (a, b) { return 'Del ' + a + ' al ' + b; },
+    cleanNote: 'Contados desde el día siguiente al hefsek tahará',
+    mikvah: 'Noche de la mikve', eve: function (g) { return 'La noche del ' + g; },
+    begins: function (h) { return 'Después del anochecer · la noche con la que empieza el ' + h; },
+    mNote: 'Las fechas suponen que el sangrado cesó y que el hefsek tahará y cada uno de los siete días se cumplieron como se lo enseñó su rabino. Si algo fue distinto, consulte a un rabino.',
+    beinonit: 'Oná beinonit (el día 30)', beinonitN: 'El día 30, contando el día del período como día 1.',
+    chodesh: 'Veset hajódesh (misma fecha hebrea del mes siguiente)',
+    sameDay: 'Este mes coincide con el día 30.', byDate: 'Se cuenta por la fecha hebrea y no por la cantidad de días.',
+    both: 'El período empezó el 30 del mes hebreo y el mes siguiente tiene solo 29 días. Se muestran las dos fechas, y hay que consultar a un rabino.',
+    haflaga: 'Veset haflagá (el mismo intervalo otra vez)',
+    haflagaN: function (n) { return 'El intervalo entre los dos últimos períodos fue de ' + n + ' días, contando ambos días.'; },
+    from: 'A partir del período que empezó: ',
+    morocco: 'Costumbre marroquí: 5 días, según la indicación del Rav Shaul Azriel. La costumbre original del norte de África era de 7 días; si esa es su práctica, cuente 7. Importante: los 5 días son la práctica preferida (lejatjilá). En caso de necesidad apremiante hay mucho lugar para ser indulgente, según el Shulján Aruj: (a) bastan 4 días, con el hefsek tahará el día 4 (el Shulján Aruj cuenta desde el día de las relaciones, YD 196:11); (b) incluso sin esperar 4 días, lave bien ese lugar con agua caliente (o límpielo a fondo), haga el hefsek tahará apenas cese el sangrado y empiece los siete días limpios al día siguiente (YD 196:13). Si no hubo relaciones, según el Shulján Aruj no hay ninguna espera (YD 196:11). En la práctica, consulte a un rabino.',
+    orZarua: function (rec, w) { return 'Or zarúa: la oná que precede inmediatamente a cada una de estas fechas ' + (rec ? 'se recomienda como práctica más estricta' : 'también se observa') + ' según su costumbre (antes del día 30: ' + w + ').'; },
+    d31: 'Costumbre ashkenazí: se observa el día 31 además del 30, de modo que un mes completo muestra dos días de precaución.',
+    h24: 'Costumbre Jabad: las 24 horas completas del día 30.',
+    vNote: 'Estos son los momentos en que hay que estar atenta y revisar si hay flujo, según la costumbre que eligió. Una mujer con un veset fijo, embarazada o en período de lactancia, o que usa medicación hormonal, sigue otras reglas: consulte a un rabino.'
+  };
+  var lang = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
+  var isFr = lang === 'fr', isEs = lang === 'es', isAbroad = isFr || isEs;
+  var S = isFr ? FR : isEs ? ES : EN;
   // ל-hebcal אין locale צרפתי: שמות החודשים כמו ב-zmanim-en.js
   var HM_FR = { 'Nisan': 'Nissan', 'Iyyar': 'Iyar', 'Sivan': 'Sivan', 'Tamuz': 'Tamouz', 'Av': 'Av', 'Elul': 'Eloul', 'Tishrei': 'Tichri', 'Cheshvan': '‘Hechvan', 'Kislev': 'Kislev', 'Tevet': 'Tévet', "Sh'vat": 'Chevat', 'Adar': 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' };
+  var HM_ES = { 'Nisan': 'Nisán', 'Iyyar': 'Iyar', 'Sivan': 'Siván', 'Tamuz': 'Tamuz', 'Av': 'Av', 'Elul': 'Elul', 'Tishrei': 'Tishrei', 'Cheshvan': 'Jeshván', 'Kislev': 'Kislev', 'Tevet': 'Tevet', "Sh'vat": 'Shevat', 'Adar': 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function gd(g) {
     if (isFr) return new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(g).replace(/ 1 /, ' 1er ');
+    if (isEs) return new Intl.DateTimeFormat('es-419', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(g);
     return DOW[g.getDay()] + ', ' + MON[g.getMonth()] + ' ' + g.getDate() + ', ' + g.getFullYear();
   }
   function hd(abs) {
     var d = new H.HDate(abs);
+    if (isEs) return d.getDate() + ' de ' + (HM_ES[d.getMonthName()] || d.getMonthName()) + ' de ' + d.getFullYear();
     if (!isFr) return d.render('en');
     return (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + (HM_FR[d.getMonthName()] || d.getMonthName()) + ' ' + d.getFullYear();
   }
@@ -131,7 +182,7 @@
     var out = $('tm-out'), v = $('tm-start').value;
     if (!v) { out.innerHTML = '<p class="tm-hint">' + S.hintM + '</p>'; return; }
     var p = preset($('tm-method').value), start = C.absFromYmd(v), hv = $('tm-hefsek').value;
-    var r = C.mikveh(start, p, hv ? C.absFromYmd(hv) : null, !isFr);
+    var r = C.mikveh(start, p, hv ? C.absFromYmd(hv) : null, !isAbroad);
     var h = '<dl class="tm-res">' +
       '<div><dt>' + S.earliest + '</dt><dd><b>' + gd(r.earliestHefsek.greg) + '</b><span>' + S.dayN(r.minDays) + ' &middot; ' + esc(hd(r.earliestHefsek.abs)) + '</span></dd></div>' +
       (r.hefsekLate ? '<div><dt>' + S.yours + '</dt><dd><b>' + gd(r.hefsek.greg) + '</b><span>' + esc(hd(r.hefsek.abs)) + '</span></dd></div>' : '') +
@@ -142,9 +193,9 @@
     r.alerts.forEach(function (a) {
       if (!S.alert[a]) return;
       var t = S.alert[a];
-      // בצרפתית: יום טוב שקיים רק בחוץ לארץ מסומן כך, לקוראים בישראל
+      // בצרפתית ובספרדית: יום טוב שקיים רק בחוץ לארץ מסומן כך, לקוראים בישראל
       var ytAbs = a === 'yom_tov' ? r.tevila.abs : a === 'hefsek_yom_tov' ? r.hefsek.abs : null;
-      if (isFr && ytAbs != null && C.holidayKinds(ytAbs).indexOf('yom_tov') < 0) t += S.diaspora;
+      if (isAbroad && ytAbs != null && C.holidayKinds(ytAbs).indexOf('yom_tov') < 0) t += S.diaspora;
       notes.push(t);
     });
     (p.unverified || []).forEach(function (u) { if (S.unv[u]) notes.push(S.unv[u]); });

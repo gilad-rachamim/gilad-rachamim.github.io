@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_galgal_es",
+ "title": "Ruleta aleatoria online gratis: gírela ya",
+ "description": "Ruleta aleatoria online gratis: escriba nombres u opciones, gírela y que la suerte elija. Para clase, fiestas o sorteos, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo agregar nombres a la rueda de la suerte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba en la caja un nombre u opción por línea, o pegue una lista ya hecha. La rueda se actualiza al instante.\"}}, {\"@type\": \"Question\", \"name\": \"¿La rueda es realmente al azar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada opción tiene la misma probabilidad en cada giro, y la elección se hace en su equipo con el generador aleatorio del navegador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede quitar a quien ya salió?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Marque «Quitar de la rueda a quien salga sorteado» o toque «Quitar de la rueda» después del giro. «Devolver a todos» restaura la lista completa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo compartir la rueda que hice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Enviar la rueda» crea un enlace para WhatsApp. Quien lo abre recibe la misma rueda con las mismas opciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas opciones caben en la rueda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 300. Con más de 120 opciones, los nombres no se escriben en la rueda, pero el sorteado se muestra en grande.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-es.js\" defer></script>",
+ "og_title": "Ruleta aleatoria online gratis: gírela ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Rueda de la suerte",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Rueda de la suerte</h1>
+  <p class="sub">Escriba nombres u opciones, gire la rueda y ella elige. Para la clase, la familia, una fiesta y cualquier decisión pequeña.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Rueda"></canvas><button class="gr-hub" type="button" id="gr-spin">Girar</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Girar la rueda</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">¿Qué va en la rueda? <span class="opt">(una línea por cada nombre u opción)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mezclar</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Vaciar</button></div>
+    <div class="field"><label for="gr-title">Nombre de la rueda <span class="opt">(opcional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ruedas listas</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">¿Qué comemos?</button><button type="button" data-preset="yesno">Sí o no</button><button type="button" data-preset="nums">Número del 1 al 10</button><button type="button" data-preset="chores">Tareas de la casa</button><button type="button" data-preset="prizes">Rueda de premios</button><button type="button" data-preset="names">Nombres</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Quitar de la rueda a quien salga sorteado</label><label><input type="checkbox" id="gr-sound"> Sonidos</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Quién salió sorteado</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar los resultados</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copiar</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Borrar</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la rueda</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copiar enlace de la rueda</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Pantalla completa</button></div>
+  <p class="gr-fair gr-hide">La elección es totalmente al azar y se hace en su equipo. No se envía nada a ningún lado y no tenemos forma de influir en el resultado.</p>
+  <nav class="gr-links gr-hide" aria-label="Más formas de sortear"><a href="/kelim/chashiva/galgal/" aria-current="page">🎡 Rueda de la suerte</a><a href="/kelim/chashiva/galgal-shemot/">👥 Rueda de nombres</a><a href="/kelim/chashiva/hagrala/">🎟 Sorteo</a><a href="/kelim/chashiva/kubiya/">🎲 Tirar dados</a><a href="/kelim/chashiva/matbea/">🌳 Lanzar moneda</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="גלגל המזל בחינם: כותבים שמות או אפשרויות, מסובבים, והגלגל בוחר:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<nav class="gr-links" aria-label="Más ruedas"><a href="/kelim/chashiva/galgal/" aria-current="page">🎡 Rueda de la suerte</a><a href="/kelim/chashiva/galgal/ken-o-lo/">Rueda de sí o no</a><a href="/kelim/chashiva/galgal/sheelot/">Rueda de preguntas</a><a href="/kelim/chashiva/galgal-shemot/">Rueda de nombres</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Rueda de la suerte online: escriba, gire y la rueda decide</h2>
+  <p>La rueda de la suerte es la forma más divertida de elegir al azar. Escriba en cada línea un nombre u opción, toque «Girar», y la rueda da vueltas y se detiene en una de ellas. Sirve para la escuela y el jardín de niños, una noche en familia, una fiesta de cumpleaños, el reparto de premios, un sorteo entre amigos y también para decisiones pequeñas: qué se cena, qué película se ve y quién lava los platos.</p>
+  <h3>Cómo se usa</h3>
+  <p>Borre el ejemplo y escriba sus opciones, una por línea. También puede pegar una lista completa. Póngale nombre a la rueda y toque la rueda o el botón. Después del giro ve quién salió, y puede girar otra vez o quitarlo de la rueda. También hay ruedas listas: sí o no, números, tareas de la casa y rueda de premios.</p>
+  <h3>Envíe la rueda con un enlace</h3>
+  <p>El botón «Enviar la rueda» crea un enlace con todas las opciones que escribió. Quien lo abre recibe la misma rueda y puede girarla. Así prepara una sola rueda para toda la clase o toda la familia. «Pantalla completa» muestra solo la rueda, en grande, para un proyector o un televisor.</p>
+  <h3>Un sorteo justo</h3>
+  <p>En cada giro, cada opción tiene exactamente la misma probabilidad. La elección se hace en su equipo, con el generador de números aleatorios del navegador, y no se envía nada a ningún lado. ¿Quiere que una opción salga más? Escríbala en varias líneas. ¿Necesita sortear varios ganadores a la vez? Tiene el <a href="/kelim/chashiva/hagrala/">Sorteo de nombres y números</a>, y también <a href="/kelim/chashiva/kubiya/">Tirar dados</a> y <a href="/kelim/chashiva/matbea/">Lanzar moneda</a>.</p>
+  <h3>Ideas para la rueda de la suerte</h3>
+  <p>En clase: quién responde la siguiente pregunta, quién borra la pizarra o qué tema se repasa hoy. En casa: qué se cena, quién elige la película y qué tarea hace cada hijo. En el trabajo: quién presenta primero en la reunión y quién gana un sorteo entre empleados. En eventos: una rueda de preguntas para conocerse o una rueda de retos para una fiesta. De cada idea sale su propia rueda en un minuto, y puede guardarla en un enlace y volver a usarla.</p>
+  <h3>Rueda de la suerte para la escuela y el jardín</h3>
+  <p>Las maestras usan la rueda de la suerte para elegir a un alumno que responda, repartir turnos, fijar el orden de las presentaciones o sortear un premio pequeño al final de la clase. Escriba una vez los nombres de los niños, proyecte en la pizarra, y en cada giro la rueda elige a un niño. Como es al azar y se ve en pantalla, ningún niño siente que lo eligieron a propósito, y la clase espera con curiosidad en quién se detendrá.</p>
+  <h3>Rueda de la suerte para fiestas, familia y trabajo</h3>
+  <p>En un cumpleaños, la rueda decide quién recibe un reto o quién abre un regalo. En casa decide qué se cena, qué película se ve o quién lava los platos. En el equipo de trabajo elige quién presenta primero en la reunión o quién lleva el pastel el jueves. Cuando hay varias buenas opciones y nadie quiere decidir, un giro cierra el asunto sin discusión. Funciona en celular y computadora, gratis, sin registro ni anuncios, y sin límite de giros.</p>
+  <h3>Consejos para una rueda justa</h3>
+  <p>Escriba todas las opciones antes del primer giro y acuerde de antemano con todos que lo que salga vale. Si quiere dar más probabilidad a una opción, escríbala dos veces. Con muchos participantes conviene girar frente a todos o proyectar la pantalla, para que se vea que el resultado es al azar. Y si a nadie le gusta el resultado, es señal de que ya sabían lo que querían, y eso también es una respuesta.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo agregar nombres a la rueda de la suerte?</summary><p>Escriba en la caja un nombre u opción por línea, o pegue una lista ya hecha. La rueda se actualiza al instante.</p></details>
+  <details><summary>¿La rueda es realmente al azar?</summary><p>Sí. Cada opción tiene la misma probabilidad en cada giro, y la elección se hace en su equipo con el generador aleatorio del navegador.</p></details>
+  <details><summary>¿Se puede quitar a quien ya salió?</summary><p>Sí. Marque «Quitar de la rueda a quien salga sorteado» o toque «Quitar de la rueda» después del giro. «Devolver a todos» restaura la lista completa.</p></details>
+  <details><summary>¿Puedo compartir la rueda que hice?</summary><p>Sí. «Enviar la rueda» crea un enlace para WhatsApp. Quien lo abre recibe la misma rueda con las mismas opciones.</p></details>
+  <details><summary>¿Cuántas opciones caben en la rueda?</summary><p>Hasta 300. Con más de 120 opciones, los nombres no se escriben en la rueda, pero el sorteado se muestra en grande.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

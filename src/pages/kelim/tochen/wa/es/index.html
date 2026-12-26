@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "wa_editor_es",
+ "title": "Negrita en WhatsApp: escriba con formato ya",
+ "description": "Negrita en WhatsApp, cursiva, tachado y listas: escriba su mensaje, toque un botón y vea la vista previa. Gratis, sin registro ni publicidad.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.we-bar{display:flex;flex-wrap:wrap;gap:.35rem}.we-bar button{font:inherit;font-size:.98rem;min-width:2.6rem;padding:.4rem .65rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer}.we-bar button:hover{border-color:var(--gold-soft)}.we-emo button{font-size:1.2rem;min-width:2.4rem;padding:.25rem .4rem}#we-text{min-height:12rem;font-size:1.08rem;line-height:1.6}.we-chat{margin-top:1rem;padding:1rem;border-radius:16px;background:#0b141a}.we-bub{max-width:92%;margin-inline-start:auto;background:#005c4b;color:#e9edef;padding:.6rem .8rem .4rem;border-radius:10px 0 10px 10px;white-space:pre-wrap;word-wrap:break-word;font-family:Assistant,system-ui,sans-serif;font-size:1.02rem;line-height:1.45}.we-bub code{font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.2);padding:0 .2rem;border-radius:4px}.we-bub blockquote{border-inline-start:3px solid #8bd8c4;padding-inline-start:.5rem;margin:.1rem 0;color:#c8d1d6}.we-bub .tm{display:block;text-align:left;font-size:.75rem;color:#d2dedc;margin-top:.2rem}.we-cnt{color:var(--muted);font-size:.9rem;text-align:left}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se escribe en negrita en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga un asterisco antes y después de la palabra. En el editor seleccione la palabra y toque “Negrita”, y los símbolos se colocan solos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se tacha un texto en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga una virgulilla (~) antes y después del texto. En el editor selecciónelo y toque “Tachado”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver cómo quedará el mensaje antes de enviarlo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Debajo del editor hay una vista previa que muestra el mensaje como en WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿El editor es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se escribe en cursiva en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga un guion bajo (_) antes y después de la palabra, pegado a ella. En el editor selecciónela y toque “Cursiva”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se hace una lista con viñetas en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Comience cada línea con un guion y un espacio. En una lista numerada, comience con un número, un punto y un espacio. En el editor hay botones para las dos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no me funciona la negrita en hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque el asterisco no está pegado a la palabra o quedó del lado equivocado. En el editor los símbolos entran bien, y en la vista previa se ve el resultado.\"}}]}</script>",
+ "foot": "<script src=\"/assets/wa-editor.js\" defer></script>",
+ "og_title": "Negrita en WhatsApp: escriba con formato ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Editor de mensajes para WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Negrita en WhatsApp, cursiva y tachado</h1>
+  <p class="sub">Un mensaje de grupo que se ve ordenado: seleccione palabras y toque negrita, cursiva o lista. Vea al instante cómo quedará en WhatsApp.</p>
+</header>
+<div class="tool">
+  <div class="k-form">
+    <div class="we-bar" role="toolbar" aria-label="Formato">
+      <button type="button" data-w="*" title="Negrita"><b>Negrita</b></button>
+      <button type="button" data-w="_" title="Cursiva"><i>Cursiva</i></button>
+      <button type="button" data-w="~" title="Tachado"><s>Tachado</s></button>
+      <button type="button" data-w="```" title="Monoespaciado">Código</button>
+      <button type="button" data-l="• " title="Lista"><span lang="he" dir="rtl">•</span> Lista</button>
+      <button type="button" data-l="1" title="Numeración">1. Numeración</button>
+      <button type="button" data-l="> " title="Cita"><span lang="he" dir="rtl">❝</span> Cita</button>
+    </div>
+    <textarea id="we-text" aria-label="El mensaje" placeholder="Escriba aquí su mensaje…
+
+Seleccione una palabra y toque “Negrita” arriba."></textarea>
+    <div class="we-bar we-emo" id="we-emo" aria-label="Emoji"></div>
+    <p class="we-cnt" id="we-cnt"></p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">Así se verá en WhatsApp</h2>
+  <div class="we-chat"><div class="we-bub" id="we-prev"></div></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="we-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="we-copy">Copiar</button>
+    <button class="btn btn-line btn-sm" type="button" id="we-clear">Borrar</button>
+  </div>
+  <p class="disclaimer">El mensaje se guarda como borrador en el celular hasta que lo borre. En WhatsApp usted elige a quién enviarlo.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="עורך הודעות לווטסאפ עם מודגש, רשימות ותצוגה מקדימה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<p class="k-next no-print">🏢 ¿Escribe al grupo del edificio? <a href="/bait/hodaa-ladayarim/">El generador de mensajes para vecinos</a> prepara una imagen y un texto listos para WhatsApp.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo escribir en negrita, cursiva y tachado en WhatsApp</h2>
+  <p>Un mensaje largo de grupo se lee mucho mejor cuando tiene un título en negrita y una lista ordenada. El editor sirve para la comisión del edificio, para los gabaím, para maestras que escriben a los padres, para organizadores de eventos y para todo el que envía mensajes a grupos y quiere que los lean hasta el final.</p>
+  <h3>Los símbolos de WhatsApp</h3>
+  <p>WhatsApp da formato al texto según símbolos que se escriben alrededor de las palabras: un asterisco a cada lado para la negrita, un guion bajo a cada lado para la cursiva y una virgulilla a cada lado para el tachado. Cuesta recordarlo, y en hebreo además los símbolos saltan al lado equivocado. Aquí no hace falta recordar nada.</p>
+  <h3>Cómo usar el editor</h3>
+  <p>Escriba el mensaje, seleccione palabras y toque el botón: negrita, cursiva, tachado o código. También hay botones para lista con viñetas, numeración y cita. Debajo aparece una vista previa que muestra cómo se verá el mensaje en WhatsApp, así ve el resultado antes de enviar.</p>
+  <h3>Envíe o copie</h3>
+  <p>Cuando el mensaje esté listo, toque <span lang="he" dir="rtl">“</span>Enviar por WhatsApp<span lang="he" dir="rtl">”</span> y en WhatsApp elija a quién enviarlo. También puede copiarlo y pegarlo donde quiera. El mensaje se guarda como borrador en el celular hasta que lo borre, así que puede volver a él.</p>
+  <h3>Ideas de uso</h3>
+  <p>Un mensaje semanal al grupo de padres con título en negrita y lista de fechas, una invitación a un evento con los datos importantes resaltados, o un mensaje de la comisión con puntos numerados. El editor es gratis, sin registro y sin anuncios. ¿Necesita un texto listo? También hay mensajes listos para cada ocasión.</p>
+  <h3>Todos los símbolos de formato de WhatsApp en una tabla</h3>
+  <p><b>Negrita:</b> un asterisco a cada lado, *así*. <b>Cursiva:</b> un guion bajo a cada lado, _así_. <b>Tachado:</b> una virgulilla a cada lado, ~así~. <b>Código (fuente fija):</b> tres acentos graves a cada lado. <b>Lista con viñetas:</b> un guion y un espacio al inicio de la línea. <b>Lista numerada:</b> un número, un punto y un espacio (<span lang="he" dir="rtl">“</span>1. <span lang="he" dir="rtl">”).</span> <b>Cita:</b> el signo &gt; y un espacio al inicio de la línea. En el editor todos los botones ponen los símbolos en el lugar correcto, también cuando el texto está en hebreo.</p>
+  <h3>Por qué en hebreo a veces no funciona</h3>
+  <p>Al escribir en hebreo, el teclado del celular a veces pone el asterisco o el guion bajo del lado equivocado de la palabra, o deja un espacio entre el símbolo y la palabra. WhatsApp da formato solo cuando el símbolo está pegado a la palabra, y por eso la negrita <span lang="he" dir="rtl">“</span>desaparece<span lang="he" dir="rtl">”.</span> En el editor los símbolos entran pegados, y en la vista previa se ve al instante si funcionó. ¿Necesita un texto listo para un cumpleaños, un pésame o una bendición? Hay <a class="gold" href="/kelim/kesharim/hodaot/">mensajes listos para cada ocasión (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se escribe en negrita en WhatsApp?</summary><p>Ponga un asterisco antes y después de la palabra. En el editor seleccione la palabra y toque <span lang="he" dir="rtl">“</span>Negrita<span lang="he" dir="rtl">”</span>, y los símbolos se colocan solos.</p></details>
+  <details><summary>¿Cómo se tacha un texto en WhatsApp?</summary><p>Ponga una virgulilla (~) antes y después del texto. En el editor selecciónelo y toque <span lang="he" dir="rtl">“</span>Tachado<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Se puede ver cómo quedará el mensaje antes de enviarlo?</summary><p>Sí. Debajo del editor hay una vista previa que muestra el mensaje como en WhatsApp.</p></details>
+  <details><summary>¿El editor es gratis?</summary><p>Sí. Gratis y sin registro.</p></details>
+  <details><summary>¿Cómo se escribe en cursiva en WhatsApp?</summary><p>Ponga un guion bajo (_) antes y después de la palabra, pegado a ella. En el editor selecciónela y toque <span lang="he" dir="rtl">“</span>Cursiva<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Cómo se hace una lista con viñetas en WhatsApp?</summary><p>Comience cada línea con un guion y un espacio. En una lista numerada, comience con un número, un punto y un espacio. En el editor hay botones para las dos.</p></details>
+  <details><summary>¿Por qué no me funciona la negrita en hebreo?</summary><p>Porque el asterisco no está pegado a la palabra o quedó del lado equivocado. En el editor los símbolos entran bien, y en la vista previa se ve el resultado.</p></details>
+</section>
+<!--/seo-txt-->

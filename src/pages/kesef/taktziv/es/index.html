@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "taktziv",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "taktziv_es",
+ "title": "Presupuesto familiar gratis: hágalo ahora",
+ "description": "Presupuesto familiar gratis y sin registro: anote ingresos y gastos fijos y vea cuánto queda por mes, por semana y por día.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Hace falta Excel para usar la herramienta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Usted escribe los números directamente en la página. Si quiere, puede guardar un archivo que se abre en Excel.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mis números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El presupuesto se guarda solo en su teléfono y ningún número se envía a ninguna parte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber cuánto queda por semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Después de anotar los ingresos y los gastos fijos, la herramienta calcula cuánto queda por mes, por semana y por día.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro ni publicidad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre lo previsto y lo real en el presupuesto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En lo previsto anota cuánto pensaba gastar, y en lo real cuánto salió de verdad. La diferencia muestra lo que vale la pena ajustar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede abrir el presupuesto en Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Guarde un archivo que se abre en Excel o en Google Sheets.\"}}]}</script>",
+ "og_title": "Presupuesto familiar mensual",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Presupuesto familiar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Presupuesto familiar mensual</h1>
+  <p class="sub">Lo que entra, lo que sale en gastos fijos y cuánto nos queda por semana. Sin tablas complicadas.</p>
+</header>
+
+<div class="tool" id="taktziv">
+  <section class="box" aria-labelledby="in-h">
+    <h2 id="in-h">Lo que entra cada mes <small id="t-in-sum">0 ₪</small></h2>
+    <p class="note">Sueldos, asignaciones, alquileres cobrados. Después de impuestos, lo que llega a la cuenta.</p>
+    <div class="lrows" id="t-in"></div>
+    <button class="add" type="button" data-add="in">+ Agregar un ingreso</button>
+  </section>
+
+  <section class="box" aria-labelledby="fix-h">
+    <h2 id="fix-h">Lo que sale cada mes en gastos fijos <small id="t-fix-sum">0 ₪</small></h2>
+    <p class="note">Alquiler o hipoteca, servicios, seguros, guardería, préstamos, suscripciones. Todo lo que se descuenta cada mes.</p>
+    <div class="chips" id="t-fix-chips" aria-label="Agregar rápido">
+      <button type="button">Alquiler / hipoteca</button><button type="button">Electricidad</button><button type="button">Agua</button><button type="button">Arnona (impuesto municipal)</button><button type="button">Cuota del edificio</button><button type="button">Gas</button><button type="button">Teléfono e internet</button><button type="button">Seguros</button><button type="button">Guardería / jardín</button><button type="button">Actividades de los hijos</button><button type="button">Gasolina y transporte</button><button type="button">Pago de préstamo</button><button type="button">Ahorro fijo</button>
+    </div>
+    <div class="lrows" id="t-fix"></div>
+    <button class="add" type="button" data-add="fix">+ Agregar un gasto fijo</button>
+  </section>
+
+  <section class="box" aria-labelledby="spent-h">
+    <h2 id="spent-h">Lo que ya gastamos este mes</h2>
+    <p class="note">Alimentos, compras, salidas. Opcional: si lo completa, el cálculo semanal se hará sobre lo que queda hasta fin de mes.</p>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="t-spent">Gastado hasta hoy</label><input id="t-spent" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="t-save">Para apartar</label><input id="t-save" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="t-week-lbl">Nos queda por semana</div>
+    <div class="big" id="t-week">0 ₪</div>
+    <div class="sub2" id="t-week-sub"></div>
+    <div class="bar2" id="t-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="t-left">0 ₪</b><span>Queda para el mes</span></div>
+      <div><b id="t-day">0 ₪</b><span>Por día</span></div>
+      <div><b id="t-fixpct">0%</b><span>Del ingreso se va en gastos fijos</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="t-plan-box" hidden>
+    <h2>Previsto y real <small id="t-plan-m"></small></h2>
+    <p class="note">Lo que salió por categoría, según la herramienta «análisis del resumen de la tarjeta de crédito». Indique junto a cada categoría cuánto prevé y vea dónde se pasó.</p>
+    <p class="sub2" id="t-plan-sum" style="margin:.5rem 0"></p>
+    <div class="ykids" id="t-plan"></div>
+    <button class="add" type="button" id="t-plan-fill">Completar lo previsto según este mes</button>
+    <button class="add" type="button" id="t-plan-spent">Pasar los gastos variables a «Gastado hasta hoy»</button>
+    <p class="saved" id="t-plan-msg" role="status"></p>
+  </section>
+
+  <button class="big-btn" type="button" id="t-csv">Guardar un archivo que se abre en Excel</button>
+  <button class="big-btn soft" type="button" id="t-print">Imprimir</button>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda automáticamente solo en su teléfono. Ningún número se envía a ninguna parte.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="taktziv">Borrar del teléfono</button></div>
+</div>
+
+<p class="not-advice"><b>Es una calculadora, no un asesoramiento.</b> El cálculo se basa solo en los números que usted escribió.</p>
+
+<p class="k-next no-print">🏢 ¿Administra la caja de un edificio? <a href="/bait/hodaa-ladayarim/es/">Mensaje a los vecinos sobre el pago de las cuotas, diagramado para imprimir y para WhatsApp (en hebreo)</a>.</p>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Control de gastos y presupuesto: aplicación gratuita para Android (en hebreo)</h2>
+  <div class="ap-card ap-one" style="--ap:#9f1239">
+    <img src="/assets/apps/icon-hotzaot-96.webp" srcset="/assets/apps/icon-hotzaot-96.webp 1x, /assets/apps/icon-hotzaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícono de la aplicación Control de gastos y presupuesto">
+    <p>Anote un gasto en un segundo y vea lo que queda este mes</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.hotzaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dhotzaot_app" target="_blank" rel="noopener" data-app-dl="hotzaot" data-mv="app_hotzaot_tool" aria-label="Descargar en Google Play: Control de gastos y presupuesto"><span aria-hidden="true">▶</span> Descargar en Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un presupuesto familiar sin tablas complicadas</h2>
+  <p>La mayoría de las familias no necesitan un programa complicado. Necesitan saber una sola cosa: cuánto nos queda esta semana. La herramienta sirve para parejas jóvenes, para familias que quieren poner orden y para quienes probaron una tabla de Excel y la abandonaron a mitad de camino.</p>
+  <h3>Cómo armar el presupuesto</h3>
+  <p>Primero anote lo que entra cada mes: sueldos, asignaciones y alquileres cobrados, después de impuestos. Luego anote los gastos fijos: alquiler o hipoteca, electricidad, agua, arnona (impuesto municipal), teléfono e internet, seguros, guardería, actividades de los hijos, gasolina, pagos de préstamos y ahorro fijo. La lista ya viene preparada: solo escriba los montos y agregue lo que falte. Verá de inmediato cuánto queda por mes, por semana y por día, y qué parte del ingreso se va en gastos fijos.</p>
+  <h3>A mitad de mes</h3>
+  <p>Puede anotar cuánto ya gastó este mes en alimentos, compras y salidas, y cuánto quiere apartar. El cálculo semanal se actualiza según lo que queda hasta fin de mes. También hay una sección «previsto y real»: indique junto a cada categoría cuánto prevé y vea dónde se pasó.</p>
+  <h3>Guardado y privacidad</h3>
+  <p>El presupuesto se guarda automáticamente solo en su teléfono, y ningún número se envía a ninguna parte. Puede guardar un archivo que se abre en Excel, o imprimir. Es una calculadora, no un asesoramiento, y el cálculo se basa solo en los números ingresados. La herramienta es gratis, sin registro ni publicidad. ¿Quiere ver en qué se va el dinero? La herramienta «análisis del resumen de la tarjeta de crédito» reparte los gastos por categorías.</p>
+  <h3>Cómo hacer un presupuesto familiar en tres pasos</h3>
+  <p><b>1. Los ingresos:</b> sueldos netos, asignaciones y todo lo que entra con regularidad. <b>2. Los gastos fijos:</b> alquiler o hipoteca, arnona, servicios, seguros, guardería, transporte y suscripciones. <b>3. Lo que queda:</b> la herramienta lo reparte por mes, por semana y por día. El monto por día es la cifra más útil, porque se recuerda fácilmente en el supermercado. A fin de mes, compare lo previsto con lo que realmente pasó y corrija. Para los gastos anuales que sorprenden, están los <a class="gold" href="/kesef/shana/">gastos a lo largo del año (en hebreo)</a>.</p>
+  <p>Antes de armar un presupuesto conviene revisar el <a class="gold" href="/kesef/ashrai/es/">resumen de la tarjeta de crédito (en hebreo)</a> para ver en qué se va el dinero.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Hace falta Excel para usar la herramienta?</summary><p>No. Usted escribe los números directamente en la página. Si quiere, puede guardar un archivo que se abre en Excel.</p></details>
+  <details><summary>¿Ustedes guardan mis números?</summary><p>No. El presupuesto se guarda solo en su teléfono y ningún número se envía a ninguna parte.</p></details>
+  <details><summary>¿Cómo saber cuánto queda por semana?</summary><p>Después de anotar los ingresos y los gastos fijos, la herramienta calcula cuánto queda por mes, por semana y por día.</p></details>
+  <details><summary>¿La herramienta es gratis?</summary><p>Sí. Gratis, sin registro ni publicidad.</p></details>
+  <details><summary>¿Qué diferencia hay entre lo previsto y lo real en el presupuesto?</summary><p>En lo previsto anota cuánto pensaba gastar, y en lo real cuánto salió de verdad. La diferencia muestra lo que vale la pena ajustar.</p></details>
+  <details><summary>¿Se puede abrir el presupuesto en Excel?</summary><p>Sí. Guarde un archivo que se abre en Excel o en Google Sheets.</p></details>
+</section>
+<!--/seo-txt-->
+<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Presupuesto familiar simple: ingresos, gastos fijos y lo que queda por semana. Herramienta gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Instalar en el teléfono, como una aplicación</button>
+    <p class="ios-tip" id="ios-tip" hidden>En iPhone: toque el botón de compartir <b>⬆︎</b> abajo en Safari, y luego «Agregar a inicio».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/es/">Todas las herramientas de dinero</a> · Gratis · Sin registro · Sus datos quedan en su teléfono</p>
+</div>

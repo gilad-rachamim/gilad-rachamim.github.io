@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "halvaa",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "halvaa_es",
+ "title": "Calculadora de hipoteca en Israel: simule ya",
+ "description": "Calculadora de hipoteca en Israel: con monto, tasa y plazo vea la cuota mensual, los intereses totales y qué pasa si sube la tasa. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre Spitzer y capital constante?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Con Spitzer usted paga el mismo monto cada mes; es el método más común. Con capital constante, la cuota empieza alta y luego baja.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora sirve para una hipoteca real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ayuda a entender el orden de magnitud. El cálculo es con tasa fija, sin indexación al índice de precios y sin comisiones, mientras que una hipoteca real tiene varios tramos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver qué pasa si sube la tasa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la sección «¿Y si?», cambie la tasa, el plazo o el pago mensual adicional y vea qué cambia.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es un asesoramiento financiero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es solo una calculadora. Antes de un préstamo o una hipoteca, pida una oferta al banco y consulte a un asesor calificado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto se ahorra al acortar el plazo del préstamo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende del monto y de la tasa. Cambie la cantidad de años en la herramienta y vea enseguida la cuota y el total de intereses.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la cuota de una hipoteca?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir del monto prestado, la tasa anual y la cantidad de años. La calculadora hace el cálculo y muestra la cuota y el total de intereses.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pesa más en los intereses: la tasa o el plazo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los dos pesan mucho. Cuanto más largo el plazo, más años de intereses paga, y un punto más de tasa termina siendo una suma grande. La calculadora permite cambiar cada uno y ver la diferencia.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora de hipoteca es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin publicidad, y no se pide ningún dato personal.\"}}]}</script>",
+ "og_title": "Calculadora de hipoteca en Israel",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calculadora de hipoteca",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de hipoteca en Israel</h1>
+  <p class="sub">Cuánto paga cada mes, cuánto de intereses en total, y qué pasa cuando cambia un dato.</p>
+</header>
+
+<div class="tool" id="halvaa">
+  <section class="box">
+    <div class="field"><label for="h-amt">Monto del préstamo (₪)</label><input id="h-amt" class="num-in" type="text" inputmode="decimal" placeholder="500 000"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="h-rate">Tasa de interés anual (%)</label><input id="h-rate" class="num-in" type="text" inputmode="decimal" placeholder="4,5"></div>
+      <div class="field"><label for="h-years">Plazo en años</label><input id="h-years" class="num-in" type="text" inputmode="decimal" placeholder="25"></div>
+    </div>
+    <div class="field" style="margin-top:.8rem"><span class="label">Método de pago</span>
+      <div class="seg" id="h-method" role="group" aria-label="Método de pago">
+        <button type="button" data-m="spitzer" aria-pressed="true">Spitzer (cuota fija)</button>
+        <button type="button" data-m="keren" aria-pressed="false">Capital constante</button>
+      </div>
+      <p class="note" id="h-method-note" style="margin-top:.3rem">Spitzer: el mismo monto cada mes. Es el método más común.</p>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="h-pay-lbl">Cuota mensual</div>
+    <div class="big" id="h-pay">0 ₪</div>
+    <div class="sub2" id="h-pay-sub"></div>
+    <div class="bar2" id="h-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="h-int">0 ₪</b><span>Total de intereses</span></div>
+      <div><b id="h-total">0 ₪</b><span>Total pagado</span></div>
+      <div><b id="h-ratio">0</b><span>por cada 1 ₪ prestado</span></div>
+    </div>
+  </section>
+
+  <section class="box whatif" aria-labelledby="wi-h">
+    <h2 id="wi-h">¿Y si?</h2>
+    <p class="note">Mueva los controles y vea qué cambia respecto de sus datos de arriba.</p>
+    <div class="slide"><label for="h-wrate">Tasa <b id="h-wrate-v"></b></label><input id="h-wrate" type="range" min="-3" max="3" step="0.25" value="1"></div>
+    <div class="slide"><label for="h-wyears">Años <b id="h-wyears-v"></b></label><input id="h-wyears" type="range" min="-15" max="10" step="1" value="-5"></div>
+    <div class="slide"><label for="h-wextra">Pago adicional cada mes <b id="h-wextra-v"></b></label><input id="h-wextra" type="range" min="0" max="3000" step="100" value="500"></div>
+    <table>
+      <thead><tr><th></th><th>Cuota mensual</th><th>Total de intereses</th><th>Termina después de</th></tr></thead>
+      <tbody id="h-table"></tbody>
+    </table>
+  </section>
+
+  <details class="years box"><summary>Detalle año por año</summary>
+    <div class="whatif"><table><thead><tr><th>Año</th><th>Pagado</th><th>De ello, intereses</th><th>Capital pendiente</th></tr></thead><tbody id="h-years-t"></tbody></table></div>
+  </details>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>El cálculo se hace con tasa fija, sin indexación al índice de precios y sin comisiones. Una hipoteca real tiene varios tramos y cada uno se comporta de forma distinta. Estos números sirven para entender el orden de magnitud.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="halvaa">Borrar</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no un asesoramiento.</b> Antes de tomar un préstamo o una hipoteca, pida al banco una oferta por escrito y consulte a un asesor calificado.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cálculo de la cuota de un préstamo o una hipoteca</h2>
+  <p>Antes de pedir prestado, conviene saber cuánto costará de verdad el préstamo. La calculadora es para parejas que piensan en una hipoteca, para quienes consideran un préstamo para un auto o una reforma, y para quienes ya están pagando un préstamo y quieren entender cuántos intereses pagan. No reemplaza la oferta del banco, pero ayuda a captar el orden de magnitud.</p>
+  <h3>Cómo usarla</h3>
+  <p>Ingrese tres datos: el monto del préstamo, la tasa anual y el plazo en años. Verá enseguida la cuota mensual, el total de intereses y cuánto devuelve en total por cada shékel prestado. Abajo, un detalle por año: lo que pagó, la parte de intereses y el capital pendiente.</p>
+  <h3>Spitzer o capital constante</h3>
+  <p>Con el método Spitzer usted paga el mismo monto cada mes, y es el método más común. Con capital constante, la cuota empieza alta y luego baja. Elija un método en la calculadora y compare.</p>
+  <h3>¿Y si?</h3>
+  <p>En la sección «¿Y si?», cambie la tasa, el plazo o agregue un monto fijo cada mes y vea qué cambia: la cuota, el total de intereses y la fecha en que termina el préstamo. Verá, por ejemplo, cuánto se ahorra al acortar unos años.</p>
+  <h3>Para saber</h3>
+  <p>El cálculo se hace con tasa fija, sin indexación al índice de precios y sin comisiones. Una hipoteca real tiene varios tramos que se comportan de forma distinta. Es una calculadora y no un asesoramiento: antes de pedir prestado, pida al banco una oferta por escrito y consulte a un asesor calificado. La calculadora es gratis, sin registro y sin publicidad.</p>
+  <h3>¿Spitzer o capital constante?</h3>
+  <p>Con<b>Spitzer</b> , la cuota se mantiene fija durante todo el plazo, y al principio sirve sobre todo para pagar intereses. Con<b>capital constante</b> , usted devuelve cada mes la misma parte del capital: la cuota empieza alta y luego baja, y paga menos intereses en total. Spitzer conviene para un presupuesto fijo; el capital constante sale más barato a quien puede asumir una cuota alta al principio. La herramienta muestra los dos. Es una calculadora, no un asesoramiento: las condiciones exactas se verifican con el banco.</p>
+  <h3>Qué muestra el resultado</h3>
+  <p>La cuota mensual, la suma de todos los pagos durante el plazo y la parte de intereses. Cuanto más largo el plazo, más baja la cuota pero más altos los intereses, y la calculadora cuantifica ese costo. Así puede comparar un plazo corto con cuota alta y un plazo largo con cuota baja, y elegir según sus ingresos.</p>
+  <h3>Antes de tomar una hipoteca</h3>
+  <p>Una hipoteca real (mashkanta) suele estar compuesta por varios tramos, cada uno con su tasa; algunos están indexados al índice de precios o tienen tasa variable. La calculadora sirve para entender los órdenes de magnitud: la cuota aproximada y el costo de cada punto de tasa o de cinco años más. Calcule cada tramo por separado y luego sume las cuotas. La oferta viene del banco: compare varios bancos y consulte a un asesor hipotecario. La calculadora es una ayuda, no un asesoramiento financiero.</p>
+  <h3>Consejo: revise qué pasa si sube la tasa</h3>
+  <p>Antes de comprometerse, suba la tasa uno o dos puntos en la calculadora y vea si la nueva cuota sigue siendo soportable. Si hoy ya está justa, una suba de tasas puede ponerlo en apuros. De la misma manera, acorte el plazo para ver los intereses que se ahorran.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué diferencia hay entre Spitzer y capital constante?</summary><p>Con Spitzer usted paga el mismo monto cada mes; es el método más común. Con capital constante, la cuota empieza alta y luego baja.</p></details>
+  <details><summary>¿La calculadora sirve para una hipoteca real?</summary><p>Ayuda a entender el orden de magnitud. El cálculo es con tasa fija, sin indexación al índice de precios y sin comisiones, mientras que una hipoteca real tiene varios tramos.</p></details>
+  <details><summary>¿Se puede ver qué pasa si sube la tasa?</summary><p>Sí. En la sección «¿Y si?», cambie la tasa, el plazo o el pago mensual adicional y vea qué cambia.</p></details>
+  <details><summary>¿La calculadora es un asesoramiento financiero?</summary><p>No. Es solo una calculadora. Antes de un préstamo o una hipoteca, pida una oferta al banco y consulte a un asesor calificado.</p></details>
+  <details><summary>¿Cuánto se ahorra al acortar el plazo del préstamo?</summary><p>Depende del monto y de la tasa. Cambie la cantidad de años en la herramienta y vea enseguida la cuota y el total de intereses.</p></details>
+  <details><summary>¿Cómo se calcula la cuota de una hipoteca?</summary><p>A partir del monto prestado, la tasa anual y la cantidad de años. La calculadora hace el cálculo y muestra la cuota y el total de intereses.</p></details>
+  <details><summary>¿Qué pesa más en los intereses: la tasa o el plazo?</summary><p>Los dos pesan mucho. Cuanto más largo el plazo, más años de intereses paga, y un punto más de tasa termina siendo una suma grande. La calculadora permite cambiar cada uno y ver la diferencia.</p></details>
+  <details><summary>¿La calculadora de hipoteca es gratis?</summary><p>Sí. Gratis, sin registro y sin publicidad, y no se pide ningún dato personal.</p></details>
+</section>
+<!--/seo-txt-->
+<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de préstamo hipotecario: cuota mensual, intereses totales y «¿y si?»:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Instalar en el teléfono, como una aplicación</button>
+    <p class="ios-tip" id="ios-tip" hidden>En iPhone: toque el botón de compartir <b>⬆︎</b> abajo en Safari, y luego «Agregar a inicio».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/es/">Todas las herramientas de dinero</a> · Gratis · Sin registro · Sus datos quedan en su teléfono</p>
+</div>

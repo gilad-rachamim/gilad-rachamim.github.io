@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machol_tashbetz_es",
+ "title": "Crear crucigrama gratis: ármelo e imprímalo",
+ "description": "Crear crucigrama en hebreo o en inglés: escriba palabras y definiciones o elija un tema y la cuadrícula se arma sola. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo hago un crucigrama yo mismo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba en cada línea una palabra, un guion y la pista, o elija un tema preparado, y toque «Armar el crucigrama». Las palabras se acomodan solas para cruzarse, con números y pistas horizontales y verticales. Puede resolverlo en la pantalla, imprimirlo o guardarlo en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago si una palabra no entró en el crucigrama?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una palabra entra solo si comparte una letra con otra palabra. Toque «Otra distribución», elija un tablero más grande o agregue más palabras del tema. Las palabras que no entraron aparecen en un aviso sobre el crucigrama.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede hacer un crucigrama en inglés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba las palabras en inglés y las pistas en hebreo (o en inglés), y el crucigrama se arma de izquierda a derecha. En los temas preparados hay listas de palabras en inglés para niños con la traducción como pista.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo envío el crucigrama a mis alumnos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque «Enviar para resolver en el celular» y mande el enlace por WhatsApp o por correo. Cada alumno lo abre y lo resuelve en su celular, con comprobación y pista, sin registro. Todo el crucigrama queda guardado dentro del enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay hoja de soluciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Al imprimir y en el PDF se agrega una hoja de soluciones con el tablero completo y la lista de respuestas por número. Puede desactivarla en los ajustes. En la pantalla están «Comprobar», «Una letra» y «Revelar todo».\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre un crucigrama y un crucigrama críptico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En un crucigrama la pista describe la palabra directamente. En un crucigrama críptico (tashjetz) cada pista es un acertijo con juego de palabras. Aquí usted prepara un crucigrama normal propio, y en el sitio también hay un crucigrama críptico diario en hebreo con la explicación de cada pista.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-es.js\" defer></script><script src=\"/assets/machol-core-es.js\" defer></script><script src=\"/assets/machol-tashbetz-es.js\" defer></script>",
+ "og_title": "Crear crucigrama gratis: ármelo e imprímalo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Generador de crucigramas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Crear crucigrama para imprimir</h1>
+  <p class="sub">Sus palabras y pistas, un tema ya preparado, o una mezcla de ambos. El crucigrama se arma solo, con numeración y hoja de soluciones. Resuélvalo en el celular, imprímalo o envíelo a su clase. Gratis, sin registro.</p>
+</header>
+<div class="tool" id="tb-app">
+  <div class="mc-from mc-sonly" id="tb-from" hidden>
+    <span>🧩 Le enviaron un crucigrama</span><b id="tb-from-t">Crucigrama</b>
+    <p class="note">Toque una casilla y escriba. Un segundo toque en la misma casilla cambia entre horizontal y vertical. Todo se guarda en el celular.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tb-own">🧩 Crear mi propio crucigrama</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Las palabras y las pistas</h2>
+    <div class="mc-box-ui"><div id="tb-words"></div></div>
+    <h2 class="mc-step"><b>2</b> Cómo se verá el crucigrama</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tb-size">Tamaño máximo</label><select id="tb-size"><option value="11">Pequeño: hasta 11 casillas</option><option value="14">Normal: hasta 14</option><option value="18">Grande: hasta 18</option></select></div>
+        <div class="field"><label for="tb-title">Título <span class="opt">(opcional)</span></label><input id="tb-title" type="text" maxlength="50" placeholder="Crucigrama de Janucá para 4.º grado"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="tb-bankon"> Banco de palabras debajo del crucigrama (para los pequeños)</label>
+        <label><input type="checkbox" id="tb-ans"> Hoja de soluciones al imprimir</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tb-make">🧩 Armar el crucigrama</button>
+  </div>
+
+  <div id="tb-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> El crucigrama está listo</h2>
+    <p class="mc-sum" id="tb-sum"></p>
+    <div class="mc-warn" id="tb-miss" hidden></div>
+    <div class="tb-now" id="tb-now" aria-live="polite"></div>
+    <div class="tb-grid" id="tb-grid" role="group"></div>
+    <p class="mc-msg" id="tb-msg" aria-live="polite"></p>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tb-check"><span lang="he" dir="rtl">✓</span> Comprobar</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-hint">💡 Una letra</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-reveal">Revelar todo</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-clear">Borrar</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-new">🔀 Otra distribución</button>
+    </div>
+    <div class="tb-clues" id="tb-clues"></div>
+    <div class="tb-bank" id="tb-bank" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tb-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-pdf">📄 Archivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-send"><svg class="ic"><use href="#wa"/></svg> Enviar para resolver en el celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-copy">🔗 Copiar enlace</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Así se verá en la hoja</h2>
+      <div class="mc-prev" id="tb-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🎯 Más generadores: <a class="gold" href="/kelim/chashiva/tifzoret/">Generador de sopas de letras</a> · <a class="gold" href="/kelim/chashiva/bingo/">Generador de bingo</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorear por números</a>. ¿Le gustan los retos? <a class="gold" href="/kelim/chashiva/tashchetz/">Crucigrama críptico diario (en hebreo)</a>.</p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחולל תשבצים בחינם: כותבים מילים או בוחרים נושא, והתשבץ נבנה לבד – להדפסה או לפתרון בטלפון:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo crear un crucigrama propio en pocos minutos</h2>
+  <p>Armar un crucigrama a mano es un trabajo de una hora: acomodar las palabras para que se crucen, contar casillas, numerar, escribir las pistas y preparar la hoja de soluciones. El generador de crucigramas hace toda la parte técnica solo. Usted solo decide las palabras y las pistas, y él las ordena en el tablero para que compartan letras, agrega números según el orden de lectura y divide las pistas en horizontales y verticales. ¿No le gustó la distribución? «Otra distribución» arma de nuevo el crucigrama con las mismas palabras.</p>
+  <h3>Palabras y pistas: tres maneras</h3>
+  <p><b>Yo escribo:</b> En cada línea, una palabra, un guion y la pista; por ejemplo «<span lang="he" dir="rtl">אריה - מלך החיות</span>» (león: el rey de los animales). <b>Por tema:</b> Elija un tema preparado (fiestas, animales, el cuerpo humano, el espacio, personajes del Tanaj, profesiones, inglés y más) y reciba palabras con pistas redactadas para niños, que puede editar. <b>Las dos cosas:</b> Escriba algunas palabras propias, incluso sin pista, y el generador completa con palabras del tema y agrega pistas a las palabras que conoce.</p>
+  <h3>Crucigrama para niños para imprimir, con banco de palabras</h3>
+  <p>Para niños pequeños conviene agregar un «banco de palabras»: la lista de todas las respuestas debajo del crucigrama. Así practican lectura y escritura aunque no sepan todas las respuestas de memoria. Al imprimir sale una hoja A4 limpia: título, una línea para el nombre y la fecha, el tablero, las pistas en dos columnas y, en una hoja aparte, la solución para el maestro o los padres. También puede guardar un archivo PDF y enviarlo por WhatsApp.</p>
+  <h3>Crucigrama para la clase: un enlace que cada alumno resuelve en el celular</h3>
+  <p>El botón «Enviar para resolver en el celular» crea un enlace que contiene todo el crucigrama. El alumno que lo abre ve solo el crucigrama, lo resuelve tocando, comprueba sus respuestas y recibe una pista de una letra cuando se traba. No hace falta cuenta ni aplicación, y lo que escribe se guarda en su equipo. Funciona muy bien para tareas, para repasar antes de un examen y para una actividad en una fiesta.</p>
+  <h3>Cómo escribir buenas pistas</h3>
+  <p>Una buena pista es corta, clara y lleva a una sola respuesta. Para los pequeños son mejores las pistas de la vida diaria («dice miau») o completar una frase («Un gran milagro ocurrió ___»). Para los mayores puede usar pistas que exijan lo aprendido en clase. No escriba la palabra de la respuesta dentro de la pista y fíjese en el número de letras: aparece entre paréntesis junto a cada pista. ¿Una palabra no logró entrar en el tablero? Por lo general no comparte letras con las demás. Agregue más palabras o elija un tablero más grande.</p>
+  <h3>Crucigrama en inglés</h3>
+  <p>Palabras en inglés con la pista en hebreo son una excelente forma de practicar vocabulario: el crucigrama se arma de izquierda a derecha, y en el tema «Inglés» hay listas preparadas de colores, miembros de la familia, escuela y animales. Con las mismas palabras también puede preparar una <a class="gold" href="/kelim/chashiva/tifzoret/">sopa de letras</a> o un <a class="gold" href="/kelim/chashiva/bingo/">bingo</a>. Y para quien ama los crucigramas de lógica, hay un <a class="gold" href="/kelim/chashiva/tashchetz/">Crucigrama críptico diario (en hebreo)</a> y un <a class="gold" href="/kodesh/chanuka/tashbetz/">crucigrama de Janucá</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo hago un crucigrama yo mismo?</summary><p>Escriba en cada línea una palabra, un guion y la pista, o elija un tema preparado, y toque «Armar el crucigrama». Las palabras se acomodan solas para cruzarse, con números y pistas horizontales y verticales. Puede resolverlo en la pantalla, imprimirlo o guardarlo en PDF.</p></details>
+  <details><summary>¿Qué hago si una palabra no entró en el crucigrama?</summary><p>Una palabra entra solo si comparte una letra con otra palabra. Toque «Otra distribución», elija un tablero más grande o agregue más palabras del tema. Las palabras que no entraron aparecen en un aviso sobre el crucigrama.</p></details>
+  <details><summary>¿Se puede hacer un crucigrama en inglés?</summary><p>Sí. Escriba las palabras en inglés y las pistas en hebreo (o en inglés), y el crucigrama se arma de izquierda a derecha. En los temas preparados hay listas de palabras en inglés para niños con la traducción como pista.</p></details>
+  <details><summary>¿Cómo envío el crucigrama a mis alumnos?</summary><p>Toque «Enviar para resolver en el celular» y mande el enlace por WhatsApp o por correo. Cada alumno lo abre y lo resuelve en su celular, con comprobación y pista, sin registro. Todo el crucigrama queda guardado dentro del enlace.</p></details>
+  <details><summary>¿Hay hoja de soluciones?</summary><p>Sí. Al imprimir y en el PDF se agrega una hoja de soluciones con el tablero completo y la lista de respuestas por número. Puede desactivarla en los ajustes. En la pantalla están «Comprobar», «Una letra» y «Revelar todo».</p></details>
+  <details><summary>¿Cuál es la diferencia entre un crucigrama y un crucigrama críptico?</summary><p>En un crucigrama la pista describe la palabra directamente. En un crucigrama críptico (tashjetz) cada pista es un acertijo con juego de palabras. Aquí usted prepara un crucigrama normal propio, y en el sitio también hay un crucigrama críptico diario en hebreo con la explicación de cada pista.</p></details>
+</section>
+<!--/seo-txt-->

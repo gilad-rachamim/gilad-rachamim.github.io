@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "miluim_maanak_shichrur_es",
+ "title": "Maanak shichrur: calcule su bono 2026",
+ "description": "Maanak shichrur: calcule gratis el bono de liberación militar y el pikadón 2026 según sus meses de servicio. Sin registro ni publicidad.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-maanak-shichrur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto bono de liberación recibe un combatiente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"687.61 ₪ por cada mes de servicio como combatiente, según los montos de octubre de 2026. Un combatiente con 28 meses como combatiente y 4 meses de entrenamiento como apoyo de combate recibe un bono de unos 21,543 ₪, además de un depósito de unos 31,158 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto bono recibe quien sirvió como apoyo de combate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"572.60 ₪ por cada mes de servicio, además de un depósito de 828.67 ₪ por mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto se recibe en servicio de retaguardia o en servicio nacional?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un bono de 457.58 ₪ y un depósito de 662.94 ₪ por cada mes de servicio. Por 24 meses son unos 10,982 ₪ de bono y unos 15,911 ₪ de depósito.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se recibe el bono de liberación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dentro de los 60 días posteriores al fin del servicio, en la cuenta bancaria en la que entraba el sueldo. Los soldados solitarios reciben un anticipo entre 14 y 30 días.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para qué se puede usar el depósito personal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para estudios, capacitación profesional, un negocio propio, clases de manejo, matrimonio y compra de un departamento o un terreno. Después de 5 años el saldo pasa a la cuenta bancaria para cualquier fin.\"}}, {\"@type\": \"Question\", \"name\": \"¿Quién tiene derecho al bono de liberación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quien haya cumplido al menos 12 meses de servicio, o haya sido dado de baja por motivos de salud aunque haya servido menos. También quienes terminan el servicio nacional-civil.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-maanak-shichrur-es.js\" defer></script>",
+ "og_title": "Maanak shichrur: calcule su bono 2026",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ejército y reserva",
+   "/kelim/miluim/es/"
+  ],
+  [
+   "Bono de liberación",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Maanak shichrur y pikadón: cálculo 2026</h1>
+  <p class="sub">Escriba cuántos meses sirvió en cada función y vea cuánto bono de liberación y cuánto depósito personal le corresponden.</p>
+</header>
+
+<div class="tool" id="ms-tool">
+  <div class="field"><label for="ms-sex">Serví como</label><select id="ms-sex"><option value="m">Soldado (depósito hasta 32 meses)</option><option value="f">Soldada (depósito hasta 24 meses)</option></select></div>
+  <p class="ms-lead">Cuántos meses de servicio efectivo hubo en cada tipo de servicio:</p>
+  <div class="ns-grid2">
+    <div class="field"><label for="ms-lochem">Meses como combatiente</label><input id="ms-lochem" type="text" inputmode="numeric" autocomplete="off" value="28" dir="ltr" aria-describedby="ms-lochem-h"><small id="ms-lochem-h">Los 4 meses de entrenamiento de los combatientes se cuentan como apoyo de combate.</small></div>
+    <div class="field"><label for="ms-tomech">Meses como apoyo de combate</label><input id="ms-tomech" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr" aria-describedby="ms-tomech-h"><small id="ms-tomech-h">Los 2 meses de entrenamiento de apoyo de combate se cuentan como «otro».</small></div>
+    <div class="field"><label for="ms-acher">Meses en otra función o en servicio nacional</label><input id="ms-acher" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <details class="ms-more"><summary>Trayectorias civiles</summary><div class="ns-grid2">
+    <div class="field"><label for="ms-beinaim">Meses en trayectoria civil intermedia</label><input id="ms-beinaim" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+    <div class="field"><label for="ms-mefutzal">Meses en trayectoria civil dividida</label><input id="ms-mefutzal" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div></details>
+  <p class="ms-check"><input type="checkbox" id="ms-med"> <label for="ms-med">Me dieron de baja por motivos de salud antes de cumplir 12 meses</label></p>
+  <p id="ms-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ms-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Bono de liberación y depósito personal, en total:</span><br><b class="ns-big" id="ms-total"></b><br><span>Según <b id="ms-months"></b> meses de servicio</span></div>
+    <div class="ms-kpi"><div><span>Bono de liberación (para cualquier fin)</span><b id="ms-grant"></b></div><div><span>Depósito personal</span><b id="ms-dep"></b></div></div>
+    <p class="ms-actions"><button type="button" class="btn btn-line btn-sm" id="ms-copy">Copiar el resultado</button> <span id="ms-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo es una estimación, según el sitio de la Dirección de Soldados Liberados y Reservas. El monto real se fija según el informe de las FDI y aparece en el área personal. Esto no es asesoría legal.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון מענק שחרור ופיקדון 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kelim/miluim/tagmul/">🪖 Pagos de la reserva</a> · <a href="/kelim/miluim/yamim/">Contador de días de reserva</a> · <a href="/kesef/taktziv/">Presupuesto (en hebreo)</a> · <a href="/kesef/ribit-dribit/">Interés compuesto</a> · <a href="/kelim/miluim/">Todas las herramientas del ejército y la reserva</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora del bono de liberación y depósito 2026: cuánto dinero se recibe después de la baja</h2>
+  <p>Todo soldado y soldada dado de baja que haya cumplido al menos 12 meses de servicio recibe de la Dirección de Soldados Liberados y Reservas del Ministerio de Defensa dos montos: el bono de liberación (maanak shichrur), que se deposita en la cuenta bancaria y puede usarse para cualquier cosa, y el depósito personal (pikadón), destinado a fines específicos durante los primeros cinco años. La calculadora de arriba calcula ambos según el tipo de servicio y la cantidad de meses, con los montos actualizados a octubre de 2026. Es gratis, sin registro, sin entrar al área personal y sin anuncios.</p>
+  <h2>Cuánto bono de liberación se recibe por cada mes de servicio</h2>
+  <p>El monto del bono depende de la duración del servicio efectivo y del tipo de servicio. Se multiplica el monto mensual por la cantidad de meses de servicio de cada tipo y se suman:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Tipo de servicio</th><th scope="col">Bono de liberación por mes</th><th scope="col">Depósito personal por mes</th></tr></thead><tbody><tr><td>Combatientes</td><td>687.61 <span lang="he" dir="rtl">₪</span></td><td>994.41 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Apoyo de combate</td><td>572.60 <span lang="he" dir="rtl">₪</span></td><td>828.67 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Otra función (retaguardia) y servicio nacional-civil</td><td>457.58 <span lang="he" dir="rtl">₪</span></td><td>662.94 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Trayectoria civil intermedia</td><td>343.80 <span lang="he" dir="rtl">₪</span></td><td>497.27 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Trayectoria civil dividida</td><td>228.79 <span lang="he" dir="rtl">₪</span></td><td>331.51 <span lang="he" dir="rtl">₪</span></td></tr></tbody></table>
+  <h2>Ejemplos de cálculo del bono y el depósito</h2>
+  <p>Un combatiente que sirvió 32 meses, de los cuales 4 meses de entrenamiento se cuentan como apoyo de combate: un bono de unos 21,543 <span lang="he" dir="rtl">₪</span> y un depósito de unos 31,158 <span lang="he" dir="rtl">₪</span>, en total cerca de 52,700 <span lang="he" dir="rtl">₪.</span> Una soldada que sirvió 24 meses en una función de retaguardia: un bono de unos 10,982 <span lang="he" dir="rtl">₪</span> y un depósito de unos 15,911 <span lang="he" dir="rtl">₪.</span> Quien termina 24 meses de servicio nacional recibe los mismos montos que una soldada en otra función.</p>
+  <h2>Cuál es la diferencia entre el bono de liberación y el depósito personal</h2>
+  <p>El bono de liberación es dinero libre. Se transfiere directamente a la cuenta bancaria en la que entraba el sueldo durante el servicio y puede usarse para cualquier fin. El depósito personal es una suma que está a su disposición para los fines que fija la ley, y solo después de cinco años lo que no se haya usado pasa a la cuenta y sirve para cualquier fin.</p>
+  <h2>Cuándo se recibe el bono de liberación</h2>
+  <p>El bono se transfiere dentro de los 60 días posteriores al fin del servicio, por eso conviene mantener activa la cuenta bancaria en ese período. Los soldados y soldadas solitarios reciben un anticipo del bono entre 14 y 30 días después de la baja. Si pasaron 60 días y el dinero no llegó, llame al centro de atención de la Dirección al *5266.</p>
+  <h2>Para qué se puede usar el dinero del depósito</h2>
+  <p>El depósito se puede usar desde el día 14 después del fin del servicio, para seis fines: estudios académicos y examen psicométrico, cursos y capacitación profesional, financiamiento de un negocio propio, clases de manejo, matrimonio, y compra de un departamento, una casa o un terreno para construirla. El dinero solo se puede usar dentro de Israel. Cinco años después del día de la baja, el saldo pasa automáticamente a la cuenta bancaria actualizada en el área personal.</p>
+  <h2>Quién tiene derecho al bono y al depósito</h2>
+  <p>Tienen derecho los soldados y soldadas dados de baja y quienes terminan el servicio nacional-civil, con un servicio de al menos 12 meses. Quien fue dado de baja por motivos de salud tiene derecho aunque haya servido menos. En la calculadora marque la casilla correspondiente y el cálculo se hará también para un servicio corto.</p>
+  <h2>Cómo se cuentan los meses de servicio</h2>
+  <p>Se cuentan los meses de servicio efectivo, sin los períodos que la ley define como no computables. Los meses de entrenamiento al inicio del servicio a veces se clasifican de forma distinta a la función: los cuatro meses de entrenamiento de los combatientes se cuentan como apoyo de combate, y los dos meses de entrenamiento de apoyo de combate se cuentan como otro servicio. También se cuenta el servicio regular adicional (Shasán), y el Shalat puede completar el período hasta 32 meses para un soldado y 24 para una soldada. El depósito se paga hasta 32 meses de servicio para un soldado y hasta 24 para una soldada.</p>
+  <h2>Hay diferencia entre la calculadora y el monto que recibí</h2>
+  <p>Las FDI envían a la Dirección un informe sobre la duración y el tipo de servicio. Si el informe no coincide con el servicio que usted hizo, por ejemplo si fue combatiente y lo registraron como apoyo de combate, puede apelar a través de la administración «Sháar LeAtid» de las FDI. Los montos exactos que le fijaron aparecen en el área personal, más o menos una semana después del fin del servicio.</p>
+  <h2>Más herramientas para soldados dados de baja y reservistas</h2>
+  <p>Después de la baja conviene armar un <a href="/kesef/taktziv/">presupuesto mensual (en hebreo)</a>, y ver cuánto puede crecer el depósito si no lo toca, con la <a href="/kesef/ribit-dribit/">calculadora de interés compuesto</a>. Los soldados dados de baja también tienen derecho a <a href="/kesef/nekudot-zikui/">puntos de crédito (en hebreo)</a> en el impuesto a la renta. Para quien sigue en la reserva hay una <a href="/kelim/miluim/tagmul/">calculadora de pagos de reserva</a> y un <a href="/kelim/miluim/yamim/">Contador de días de reserva</a>, y las demás herramientas en la <a href="/kelim/miluim/">página de ejército y reserva</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos se basan en el sitio de la Dirección de Soldados Liberados y Reservas del Ministerio de Defensa: la página <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/Pages/Grant.aspx" rel="noopener" target="_blank">Bono de liberación</a> y la página <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/DepositUpTo5" rel="noopener" target="_blank">depósito personal hasta 5 años (en hebreo)</a>, con los montos actualizados a octubre de 2026. Se verificaron el 3 de diciembre de 2026. Para ver los montos que le fijaron en la práctica, entre al área personal en el sitio de la Dirección.</p>
+  <p>La calculadora es gratis, sin límite, sin registro y sin anuncios, y el cálculo se hace en su navegador. Es parte del proyecto de herramientas de Gilad Rachamim, una obra de jésed (bondad) sin fines de lucro.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto bono de liberación recibe un combatiente?</summary><p>687.61 <span lang="he" dir="rtl">₪</span> por cada mes de servicio como combatiente, según los montos de octubre de 2026. Un combatiente con 28 meses como combatiente y 4 meses de entrenamiento como apoyo de combate recibe un bono de unos 21,543 <span lang="he" dir="rtl">₪</span>, además de un depósito de unos 31,158 <span lang="he" dir="rtl">₪.</span></p></details>
+  <details><summary>¿Cuánto bono recibe quien sirvió como apoyo de combate?</summary><p>572.60 <span lang="he" dir="rtl">₪</span> por cada mes de servicio, además de un depósito de 828.67 <span lang="he" dir="rtl">₪</span> por mes.</p></details>
+  <details><summary>¿Cuánto se recibe en servicio de retaguardia o en servicio nacional?</summary><p>Un bono de 457.58 <span lang="he" dir="rtl">₪</span> y un depósito de 662.94 <span lang="he" dir="rtl">₪</span> por cada mes de servicio. Por 24 meses son unos 10,982 <span lang="he" dir="rtl">₪</span> de bono y unos 15,911 <span lang="he" dir="rtl">₪</span> de depósito.</p></details>
+  <details><summary>¿Cuándo se recibe el bono de liberación?</summary><p>Dentro de los 60 días posteriores al fin del servicio, en la cuenta bancaria en la que entraba el sueldo. Los soldados solitarios reciben un anticipo entre 14 y 30 días.</p></details>
+  <details><summary>¿Para qué se puede usar el depósito personal?</summary><p>Para estudios, capacitación profesional, un negocio propio, clases de manejo, matrimonio y compra de un departamento o un terreno. Después de 5 años el saldo pasa a la cuenta bancaria para cualquier fin.</p></details>
+  <details><summary>¿Quién tiene derecho al bono de liberación?</summary><p>Quien haya cumplido al menos 12 meses de servicio, o haya sido dado de baja por motivos de salud aunque haya servido menos. También quienes terminan el servicio nacional-civil.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

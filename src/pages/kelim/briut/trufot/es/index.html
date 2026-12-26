@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "trufot_es",
+ "title": "Tabla de medicamentos: lleve su control hoy",
+ "description": "Tabla de medicamentos de mañana, mediodía, tarde y noche con control de lo ya tomado. Imprímala o envíela al médico. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.tf-times{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--body)}.tf-today h3{font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-top:1rem}.tf-slot{margin-top:.6rem}.tf-meds .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.tf-meds li{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem .3rem;border-bottom:1px solid var(--line);color:var(--parchment)}.tf-meds small{display:block;color:var(--muted)}.tf-today li{border:0!important;padding:0!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo acordarse de tomar los medicamentos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ordene todos los medicamentos por hora del día y marque cada uno al tomarlo. Las marcas se borran cada mañana, así se ve enseguida qué falta tomar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir la lista de medicamentos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón «Imprimir hoja de medicamentos» prepara una hoja para la billetera o el refrigerador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden anotar alergias?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay un espacio para las alergias y también aparecen en la hoja impresa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las marcas se borran cada día?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada mañana las marcas se borran solas y la lista permanece.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se escribe en una lista de medicamentos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El nombre del medicamento, la dosis y cuándo se toma: mañana, mediodía, tarde o noche. Puede agregar una nota, como «con comida».\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar la lista a un familiar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Envíela por WhatsApp o imprímala. La lista se guarda solo en su celular.\"}}]}</script>",
+ "foot": "<script src=\"/assets/trufot.js\" defer></script>",
+ "og_title": "Tabla de medicamentos: lleve su control hoy",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/"
+  ],
+  [
+   "Mis medicamentos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Tabla de medicamentos diaria</h1>
+  <p class="sub">Todos los medicamentos en un solo lugar, según la hora del día. Marque lo que ya tomó hoy; por la mañana las marcas se borran solas.</p>
+</header>
+<div class="tool no-print">
+  <div class="res tf-today" id="tf-today"></div>
+  <form class="k-form" id="tf-form" novalidate style="margin-top:1.2rem">
+    <h3 style="font-family:var(--serif);color:var(--cream)">Agregar un medicamento</h3>
+    <div class="field"><label for="tf-name">Nombre del medicamento</label><input id="tf-name" type="text" maxlength="40" required placeholder="Omeprazol"></div>
+    <div class="field"><label for="tf-dose">Dosis <span class="opt">(opcional)</span></label><input id="tf-dose" type="text" maxlength="30" placeholder="20 mg, una pastilla"></div>
+    <div class="field"><span class="label">¿Cuándo?</span><div class="tf-times" id="tf-times"></div></div>
+    <div class="field"><label for="tf-note">Nota <span class="opt">(opcional)</span></label><input id="tf-note" type="text" maxlength="60" placeholder="Antes de comer / con agua"></div>
+    <button class="btn btn-gold btn-block" type="submit">Agregar a la lista</button>
+    <p class="note" id="tf-msg" aria-live="polite"></p>
+  </form>
+  <h3 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">La lista</h3>
+  <ul class="tf-meds" id="tf-meds" style="list-style:none"></ul>
+  <div class="field" style="margin-top:1rem"><label for="tf-allerg">Alergias</label><input id="tf-allerg" type="text" maxlength="100" placeholder="Ninguna / penicilina"></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="tf-print">Imprimir hoja de medicamentos</button>
+    <a class="btn btn-line btn-sm" href="#" id="tf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la lista</a>
+  </div>
+</div>
+<div id="tf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La herramienta ayuda a recordar y no da consejos médicos. Cualquier cambio de dosis o de medicamento, solo con el médico o el farmacéutico. Todo se guarda únicamente en este celular.</p>
+  <p class="k-next no-print"><span lang="he" dir="rtl">⏰</span> ¿Quiere que el celular le avise a tiempo, incluso con la página cerrada? <a class="gold" href="/kelim/briut/tizkorot/">Recordatorio de medicamentos</a> : lleva esta lista a su calendario.</p>
+  <p class="k-next no-print">🩺 ¿Tiene turno con el médico? <a class="gold" href="/kelim/briut/rofe/">Hoja para preparar la consulta</a>, con esta lista a mano.</p>
+  <p class="k-next no-print">🗂 ¿Varios médicos y documentos? <a class="gold" href="/kelim/briut/tik-refui/">Carpeta médica personal</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Cómo obtener un resumen de su información médica</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="רשימת תרופות בטלפון עם סימון יומי של מה כבר נלקח. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lista de medicamentos ordenada y control diario</h2>
+  <p>«¿Ya tomé la pastilla de la mañana?» Aquí están todos los medicamentos en una sola lista, por mañana, mediodía, tarde y noche. Marque lo que ya tomó hoy; por la mañana las marcas se borran solas.</p>
+  <h3>Para cada medicamento: dosis, horario y nota</h3>
+  <p>Escriba el nombre del medicamento, la dosis y cuándo se toma, y agregue una nota como «después de comer». También puede anotar alergias, para que estén a la vista de quien lo necesite.</p>
+  <h3>Una hoja para la billetera, el médico y la familia</h3>
+  <p>Imprima una hoja de medicamentos para la billetera o el refrigerador, y envíe la lista al médico, al farmacéutico o al familiar que ayuda. Con un médico nuevo o en urgencias, ya tendrá la lista preparada.</p>
+  <p>La herramienta ayuda a recordar y no da consejos médicos. Cualquier cambio de dosis o de medicamento se hace solo con el médico o el farmacéutico. Todo se guarda únicamente en el celular. Más: <a class="gold" href="/kelim/briut/tizkorot/">Recordatorio de medicamentos</a> que suena a tiempo, <a class="gold" href="/kelim/briut/rofe/">Preparar la consulta médica</a> y <a class="gold" href="/kelim/briut/madadim/">Registro de mediciones</a>.</p>
+  <h3>A quién le sirve</h3>
+  <p>A quien toma varios medicamentos al día, a padres mayores y a quien cuida a un familiar. En una casa donde se le dan medicamentos a un familiar, el celular con la lista muestra qué se dio hoy y qué falta.</p>
+  <h3>Antes de una consulta médica</h3>
+  <p>Un médico nuevo pregunta ante todo qué medicamentos toma usted. Con la lista impresa, o en el celular, responde al instante, con dosis y alergias. Conviene actualizar la lista con cada cambio que haga el médico.</p>
+  <h3>La lista es suya</h3>
+  <p>La lista se guarda solo en su celular, sin registro, y nadie ve qué medicamentos toma. La herramienta ayuda a recordar y no da consejos médicos: cualquier cambio de dosis o de medicamento, solo según el médico.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar, que envíe la página a un amigo al que le sirva. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <h3>Por qué importa tener impresa la lista de medicamentos</h3>
+  <p>En urgencias, con un médico nuevo o en el hospital, la primera pregunta es «¿qué medicamentos toma?». Una lista impresa en la billetera la responde al instante, incluso cuando cuesta recordar o hablar. También ayuda a los familiares que cuidan a un padre mayor y evita duplicaciones. Actualice la lista con cada cambio del médico. Para un aviso que suene a tiempo está el <a class="gold" href="/kelim/briut/tizkorot/">Recordatorio de medicamentos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo acordarse de tomar los medicamentos?</summary><p>Ordene todos los medicamentos por hora del día y marque cada uno al tomarlo. Las marcas se borran cada mañana, así se ve enseguida qué falta tomar.</p></details>
+  <details><summary>¿Se puede imprimir la lista de medicamentos?</summary><p>Sí. El botón «Imprimir hoja de medicamentos» prepara una hoja para la billetera o el refrigerador.</p></details>
+  <details><summary>¿Se pueden anotar alergias?</summary><p>Sí. Hay un espacio para las alergias y también aparecen en la hoja impresa.</p></details>
+  <details><summary>¿Ustedes guardan la lista?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Las marcas se borran cada día?</summary><p>Sí. Cada mañana las marcas se borran solas y la lista permanece.</p></details>
+  <details><summary>¿Qué se escribe en una lista de medicamentos?</summary><p>El nombre del medicamento, la dosis y cuándo se toma: mañana, mediodía, tarde o noche. Puede agregar una nota, como «con comida».</p></details>
+  <details><summary>¿Se puede enviar la lista a un familiar?</summary><p>Sí. Envíela por WhatsApp o imprímala. La lista se guarda solo en su celular.</p></details>
+</section>
+<!--/seo-txt-->
