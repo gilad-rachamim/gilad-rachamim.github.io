@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tlush",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tlush_es",
+ "title": "Salario mínimo en Israel: revise su tlush",
+ "description": "Salario mínimo en Israel: revise en su tlush sueldo, pensión y vacaciones. ¿Recibió lo que le corresponde? Los datos quedan en su celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué revisa la herramienta en el recibo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si el sueldo supera el salario mínimo, si hay aportes a la pensión, cuánto se descontó del bruto y los saldos de vacaciones y enfermedad. También sugiere preguntas para el empleador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mi recibo se sube a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El recibo no se sube a ningún lado y los números se guardan solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo completar los datos desde el recibo en PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay un botón que intenta llenar los campos a partir del archivo PDF del recibo. Conviene comprobar que los números sean correctos.\"}}, {\"@type\": \"Question\", \"name\": \"¿La revisión reemplaza la asesoría legal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una revisión general. Para preguntas sobre sus derechos, acuda a Kol-Zchut, a la Histadrut o a un abogado laboral.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "og_title": "Salario mínimo en Israel: revise su tlush",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Verificador de recibo de sueldo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Salario mínimo en Israel: revise su tlush</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más a su disposición</a></p>
+  <p class="sub">Copie unos pocos números de su recibo de sueldo (tlush) y vea si lo importante está en orden en Israel: salario mínimo, pensión, vacaciones y días de enfermedad. Y qué preguntarle a su empleador.</p>
+</header>
+
+<div class="tool" id="tlush">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="p-lbl">Resultado</div>
+    <div class="big" id="p-big">Complete los datos abajo</div>
+    <div class="sub2" id="p-sub"></div>
+    <div class="stats">
+      <div><b id="p-gross"><span lang="he" dir="rtl">₪</span>0</b><span>Bruto</span></div>
+      <div><b id="p-net"><span lang="he" dir="rtl">₪</span>0</b><span>Neto</span></div>
+      <div><b id="p-cut">-</b><span>Descontado del bruto</span></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>El empleo</h2>
+    <div class="seg" id="p-kind" role="group" aria-label="Tipo de empleo">
+      <button type="button" data-v="full" aria-pressed="true">Tiempo completo</button>
+      <button type="button" data-v="part" aria-pressed="false">Tiempo parcial</button>
+      <button type="button" data-v="hour" aria-pressed="false">Por hora</button>
+    </div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field" id="p-pct-w" hidden><span>Porcentaje de jornada</span><input id="p-pct" class="num-in" inputmode="decimal" placeholder="50"></label>
+      <label class="field" id="p-hours-w" hidden><span>Horas por mes</span><input id="p-hours" class="num-in" inputmode="decimal" placeholder="120"></label>
+      <label class="field"><span>Cuántos meses lleva trabajando allí</span><input id="p-months" class="num-in" inputmode="numeric" placeholder="14"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Los números del recibo</h2>
+    <p class="note">Los nombres en el recibo cambian según el empleador. Junto a cada campo se indica cómo suele llamarse.</p>
+    <label class="add" for="p-pdf" style="display:block;text-align:center;margin-top:.6rem">📄 Tengo el recibo en PDF: intentar completar los campos con él</label>
+    <input type="file" id="p-pdf" accept=".pdf,application/pdf" hidden>
+    <div class="cancel-box" id="p-pdf-out" hidden role="status"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field"><span>Bruto <small class="note">"<span lang="he" dir="rtl">סך הכל תשלומים"</span> (total de pagos)</small></span><input id="p-g" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Neto <small class="note">"<span lang="he" dir="rtl">שכר נטו לתשלום"</span> (sueldo neto a pagar)</small></span><input id="p-n" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Horas extra y viáticos <small class="note">El total de ambos</small></span><input id="p-x" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Pensión, su descuento <small class="note">"<span lang="he" dir="rtl">קרן פנסיה</span> / <span lang="he" dir="rtl">תגמולי עובד"</span> (fondo de pensión / aporte del empleado)</small><small style="color:var(--good);font-weight:700">💰 Es ahorro suyo, no un gasto</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Pensión, aporte del empleador <small class="note">"<span lang="he" dir="rtl">תגמולי מעביד"</span> (aporte del empleador)</small><small style="color:var(--good);font-weight:700">💰 Ahorro a su nombre, del empleador</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Indemnización, del empleador <small class="note">"<span lang="he" dir="rtl">פיצויים"</span> (indemnización)</small></span><input id="p-pz" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Keren hishtalmut, su parte<small style="color:var(--good);font-weight:700">💰 Es ahorro suyo, no un gasto</small></span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (si tiene)"></label>
+      <label class="field"><span>Keren hishtalmut, del empleador<small style="color:var(--good);font-weight:700">💰 Ahorro a su nombre, del empleador</small></span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (si tiene)"></label>
+      <label class="field"><span>Saldo de días de vacaciones</span><input id="p-vac" class="num-in" inputmode="decimal" placeholder="Días"></label>
+      <label class="field"><span>Saldo de días de enfermedad</span><input id="p-sick" class="num-in" inputmode="decimal" placeholder="Días"></label>
+    </div>
+  </section>
+
+  <section class="box" id="p-res" hidden>
+    <h2>Lo que encontramos</h2>
+    <ul class="why" id="p-list"></ul>
+  </section>
+
+  <section class="cancel-box" id="p-ask" hidden>
+    <b>Qué preguntar a su empleador (o a quien prepara los recibos)</b>
+    <ul id="p-ask-list"></ul>
+  </section>
+
+  <section class="box">
+    <h2>Recibo contra recibo</h2>
+    <p class="note">Guarde el recibo de cada mes y vea qué cambió respecto del mes anterior.</p>
+    <div class="grid2" style="margin-top:.6rem;align-items:end">
+      <label class="field"><span>Mes del recibo</span><input type="month" id="p-month"></label>
+      <button class="big-btn" type="button" id="p-keep" style="margin:0">Guardar el mes</button>
+    </div>
+    <p class="saved" id="p-kept" role="status"></p>
+    <div id="p-hist-box" hidden>
+      <div class="cancel-box" id="p-diff" style="margin-top:.6rem"></div>
+      <div class="whatif"><table>
+        <thead><tr><th>Mes</th><th>Bruto</th><th>Neto</th><th></th></tr></thead>
+        <tbody id="p-hist"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <button class="big-btn soft" type="button" id="p-print">Imprimir o guardar como PDF</button>
+
+  <div class="local-note"><span class="ic2"><span lang="he" dir="rtl">ℹ</span>️</span><span>Según la ley en Israel, vigente a noviembre de 2026: salario mínimo de 6,443.85 <span lang="he" dir="rtl">₪</span> por tiempo completo y 35.40 <span lang="he" dir="rtl">₪</span> por hora (desde abril de 2026). Pensión obligatoria: 6% del empleado, 6.5% de aporte del empleador (tagmulim) y además 6% de indemnización del empleador. En un sector con convenio colectivo u orden de extensión, puede corresponderle más.</span></div>
+  <div class="local-note"><span class="ic2">💰</span><span>La pensión y la keren hishtalmut (fondo de capacitación) son ahorro a su nombre. Parte del dinero de la pensión se usa para comisiones de administración y seguro.</span></div>
+  <div class="local-note"><span class="ic2">📅</span><span>El salario mínimo se actualiza cada año el 1 de abril. Si su recibo es de abril o posterior, conviene comprobar que la cifra de aquí esté al día.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular. El recibo no se sube a ningún lado.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8" target="_blank" rel="noopener">Sobre el recibo de sueldo en Kol-Zchut (en hebreo)</a><button class="linkish" type="button" data-wipe="tlush">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta es una calculadora, no asesoría.</b> La revisión es general y se basa en lo que usted ingresó. Para preguntas sobre sus derechos: Kol-Zchut, la Histadrut o un abogado laboral.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo leer un recibo de sueldo en Israel</h2>
+  <p>Un recibo de sueldo está lleno de números y abreviaturas, y la mayoría de la gente solo mira el último renglón. Esta herramienta ayuda a comprobar que lo importante esté en orden. Sirve para jóvenes en su primer trabajo, para quienes cobran por hora y para cualquiera que quiera entender qué dice su recibo.</p>
+  <h3>Cómo revisar</h3>
+  <p>Elija el tipo de empleo: tiempo completo, parcial o por hora. Después copie unos pocos números del recibo: bruto, neto, descuento de pensión del empleado y aporte del empleador, indemnización, y los saldos de vacaciones y enfermedad. Los nombres cambian según el empleador, por eso junto a cada campo se indica cómo suele llamarse. Si tiene el recibo como archivo PDF, puede intentar completar los campos con él.</p>
+  <h3>Qué obtiene</h3>
+  <p>La herramienta muestra en lenguaje sencillo lo que encontró: si el sueldo está por encima del salario mínimo, si hay aportes a la pensión y cuánto se descontó del bruto. También prepara una lista de preguntas para su empleador o para quien prepara los recibos. Puede guardar el recibo de cada mes, ver qué cambió respecto del anterior, e imprimir o guardar como PDF.</p>
+  <h3>Importante</h3>
+  <p>La revisión es general, según los números que usted ingresó y las reglas que se detallan en la página con la fecha en que se actualizaron. El salario mínimo cambia cada año, y en sectores con convenio colectivo puede haber derechos adicionales. Es una calculadora y no asesoría: para preguntas sobre sus derechos, acuda a Kol-Zchut, a la Histadrut o a un abogado laboral. El recibo no se sube a ningún lado y todo se guarda solo en el celular. Gratis y sin registro.</p>
+  <p>¿Quiere ver si vale la pena pedir una devolución de impuestos? <a class="gold" href="/kesef/hechzer/">Revise su devolución de impuestos con unas pocas preguntas (en hebreo)</a>.</p>
+  <h3>Qué aparece en el recibo</h3>
+  <p>Días de vacaciones, aportes a la pensión y puntos de crédito fiscal.</p>
+  <p>¿Conoce a alguien que lee ruso y no entiende su recibo? Hay un <a href="/kesef/tlush/ru/#obrazec" hreflang="ru">recibo de ejemplo explicado en ruso</a> (<span lang="ru" dir="ltr">Тлуш маскорет: образец</span>).</p>
+</section>
+<section class="k-sec">
+  <p>¿Quiere comparar las horas del recibo con las que trabajó? <a class="gold" href="/kelim/asakim/shaon-nochechut/">El reloj de asistencia (en hebreo)</a> las guarda en el celular y genera un informe.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué revisa la herramienta en el recibo?</summary><p>Si el sueldo supera el salario mínimo, si hay aportes a la pensión, cuánto se descontó del bruto y los saldos de vacaciones y enfermedad. También sugiere preguntas para el empleador.</p></details>
+  <details><summary>¿Mi recibo se sube a internet?</summary><p>No. El recibo no se sube a ningún lado y los números se guardan solo en su celular.</p></details>
+  <details><summary>¿Puedo completar los datos desde el recibo en PDF?</summary><p>Sí. Hay un botón que intenta llenar los campos a partir del archivo PDF del recibo. Conviene comprobar que los números sean correctos.</p></details>
+  <details><summary>¿La revisión reemplaza la asesoría legal?</summary><p>No. Es una revisión general. Para preguntas sobre sus derechos, acuda a Kol-Zchut, a la Histadrut o a un abogado laboral.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Verificador de recibo de sueldo en Israel: salario mínimo, pensión, vacaciones y qué preguntar al empleador. Herramienta gratuita}}
