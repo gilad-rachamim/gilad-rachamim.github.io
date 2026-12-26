@@ -2,6 +2,7 @@
 """תרומות ומעשרות: כותבים פרי, ירק או מצב ומקבלים אם להפריש ואם לברך, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/trumot-azriel.js ומעדכן את הכלי והטבלה בדף. הרצה מקומית: python -I -X utf8 tools/gen_trumot.py"""
 import glob, html, json, os, re
+import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'C:/tmp/ravazriel-site'
@@ -21,24 +22,19 @@ CODES = {
 SOURCES = [
     ('shuk', 'נקנה בשוק או בחנות בלי השגחה', 'שוק בשוק מהשוק דוכן ירקן מהירקן בלי ללא קניתי', 's',
      'לפי הרב, בימינו לא בטוח שרוב הפירות שבשוק מעושרים, ולכן עד שלא יתברר מפרישים בלי ברכה.', [46483, 46423]),
-    ('hechsher', 'חנות עם תעודת השגחה', 'השגחה תעודה תעודת הכשר כשרות סופר בסופר מהסופר', 'q',
-     'לא מצאנו תשובה מפורשת של הרב על תוצרת מחנות בהשגחה. בדקו שהתעודה תקפה ושכתוב בה שהופרשו תרומות ומעשרות, ושאלו רב.', []),
+    ('hechsher', 'חנות עם תעודת השגחה', 'השגחה תעודה תעודת הכשר כשרות סופר בסופר מהסופר', 'c', 'ירקות ארוזים, כמו של חסלט, שכתוב עליהם שהופרשו תרומות ומעשרות: אין צורך להפריש. על תוצרת בתפזורת בחנות עם תעודה לא מצאנו תשובה מפורשת של הרב: בדקו שהתעודה תקפה ושכתוב בה שהופרשו, ובספק שאלו רב.', [30033]),
     ('mine', 'מהעץ או מהגינה שלי, והכנסתי הביתה', 'גינה מהגינה בגינה גינתי חצר מהחצר בחצר שלי מהעץ', 'b',
      'תוצרת מהחצר שלכם שלא הופרשה: מפרישים מעט יותר מאחוז, כל מין על מינו, ומברכים לפני ההפרשה.', [43115, 35563]),
-    ('tree', 'אוכלים פרי אחד בכל פעם ליד העץ', 'תחת מתחת אחד', 'n',
-     'אכילת עראי: קוטפים פרי אחד ואוכלים אותו שם, בלי להכניס הביתה (גם הרכב מסתבר שנחשב כחצר). יותר מפרי אחד, או הכנסה הביתה: חייבים להפריש.', [43077, 43165]),
-    ('katif', 'קטיף עצמי בשדה', 'קטיף בקטיף קטפנו', 'd',
-     'אי אפשר לאכול תוך כדי הקטיף בלי להפריש. אם בעל השדה כבר הפריש, אין צורך.', [43079, 9169]),
+    ('tree', 'אוכלים פרי אחד בכל פעם ליד העץ', 'תחת מתחת אחד', 'n', 'אכילת עראי: קוטפים פרי אחד, אוכלים אותו ליד העץ, ורק אחרי שסיימו קוטפים עוד אחד. קטפתם יותר מאחד, או הכנסתם הביתה (ומסתבר שגם לרכב): חייבים להפריש. ברימון ובענבים כל גרגר נחשב פרי, ולכן רימון או אשכול שלם חייבים.', [1156, 43077, 43165]),
+    ('katif', 'קטיף עצמי בשדה', 'קטיף בקטיף קטפנו', 's', 'מפרישים לפני שאוכלים, גם בשדה, ובלי ברכה, כי לפי הרב יש בהפרשה הזו כמה ספקות. אפשר לקטוף כמות, להפריש ולאכול, וכך כמה פעמים. אי אפשר לאכול תוך כדי הקטיף בלי להפריש. אם בעל השדה כבר הפריש, אין צורך.', [43079, 9169]),
     ('gift', 'מתנה משכן או מקרוב, מגינה פרטית', 'מתנה שכן משכן חבר מחבר קיבלתי קיבלנו קרוב הביאו', 'd',
      'כל מי שמקבל תוצרת מגינה פרטית צריך לבדוק אם הופרשה, או להפריש מעצמו מספק (בלי ברכה). כשוודאי שלא הופרש, מברכים.', [41122, 25507]),
     ('pot', 'עציץ נקוב או אדנית במרפסת', 'אדנית באדנית מרפסת במרפסת נקוב', 'b',
      'עציץ נקוב חייב כמו כל ירק. גם באדנית במרפסת מקורה מפרישים בברכה.', [45768, 40405]),
     ('potin', 'עציץ לא נקוב בתוך הבית', 'עציץ בעציץ בית בבית', 'q',
      'בעבר ענה הרב שגם עציץ שאינו נקוב חייב מדרבנן, ובתשובה מאוחרת כתב שיש הבדל בין עציץ נקוב ללא נקוב. לכן שאלו רב.', [46644, 30260]),
-    ('water', 'גידול בכוס מים', 'מים במים כוס בכוס הנבטה', 's',
-     'ירקות שמגדלים בכוס מים: מפרישים בלי ברכה מצד הספק.', [12393]),
-    ('goy', 'נכרי גידל וקטף', 'נכרי מנכרי גוי מגוי ערבי מערבי דרוזי', 'n',
-     'תוצרת שנכרי גידל וקטף אין בה חיוב. אם יהודי גידל, גם כשקניתם מנכרי, שאלו רב.', [41156, 20984]),
+    ('water', 'גידול בכוס מים', 'מים במים כוס בכוס', 'c', 'בתשובה על ירקות בכוס מים הורה הרב להפריש בלי ברכה מצד הספק. בתשובה מאוחרת, על גינה הידרופונית במרפסת מקורה, כתב שיש בזה מחלוקת והרבה צדדים לומר שלא צריך להפריש, ומי שרוצה יפריש בלי ברכה.', [42744, 12393]),
+    ('goy', 'נכרי גידל וקטף', 'נכרי מנכרי גוי מגוי ערבי מערבי דרוזי', 'n', 'תוצרת שנכרי גידל וקטף אין בה חיוב. אם יהודי גידל, צריך להפריש גם כשקניתם מנכרי. קניתם מנכרי ולא ידוע מי גידל: מספק אין צורך להפריש.', [6516, 41156, 20984]),
     ('chul', 'תוצרת שגדלה בחוץ לארץ', 'חול חוץ מיובא מיובאים לארץ ייבוא', 'n',
      'אין תרומות ומעשרות בתוצרת שגדלה בחוץ לארץ.', [30663]),
     ('hefker', 'הפקר ממש, בלי בעלים', 'הפקר מהפקר', 'n',
@@ -59,8 +55,8 @@ ITEMS = [
     P('פטריות', 'פטריה פטריות', 'veg', 'n', 'פטריות פטורות מתרומות ומעשרות.', [19494]),
     P('רוזמרין', 'רוזמרין', 'veg', 'c', 'כשאוכלים אותו: מפרישים. כשמניחים אותו רק לטעם ולא אוכלים: פטור.', [39582, 19456]),
     P('מרווה', 'מרווה', 'veg', '', 'משמשת גם כתבלין, ולכן חייבת גם כששמים אותה רק בתה.', [46395]),
-    P('נענע', 'נענע', 'veg', '', 'הרבה אוכלים את העלים, ולכן חייבת.', [30257, 46395]),
-    P('אתרוג', 'אתרוג אתרוגים', 'etrog', '', 'אתרוג שנקטף לאכילה חייב כמו כל פרי.', [40547]),
+    P('נענע', 'נענע', 'veg', '', 'הרבה אוכלים את העלים, ולכן מפרישים. מי שלעולם לא אוכל את העלים ורק שם אותם לטעם, למשל בתה, לא צריך להפריש.', [46395, 30257]),
+    P('אתרוג', 'אתרוג אתרוגים', 'etrog', 'c', 'אתרוג שנקטף או נקנה סתם לאכילה חייב כמו כל פרי. אתרוג שקניתם ממקום מסודר לפני סוכות: לא צריך להפריש, כי בוודאי הפרישו ממנו לפני החג.', [38971, 40547]),
     P('זיתים ושמן', 'זית זיתים שמן', 'fruit', '', 'שמן זית מעשרים כמו כל פרי. בבית בד מפרישים מהשמן לפי הסידור.', [16845, 2979]),
     P('ענבים ויין', 'ענב ענבים יין', 'fruit', '', 'כשעושים יין, מפרישים מהיין, כי זה גמר מלאכת הפרי.', [46288]),
     P('מיץ', 'מיץ', 'fruit', '', 'פירות שמיועדים לסחיטה: מפרישים לפני הסחיטה.', [39581]),
@@ -134,14 +130,14 @@ JS = r'''/* תרומות ומעשרות: כותבים פרי, ירק או מצב
   function decide(q, picked) {
     var p = parse(q), id = picked || p.src, it = p.item;
     if (p.unknown.length) return { code: 'q', name: norm(q), note: 'לא מצאנו תשובה ברורה של הרב על "' + p.unknown.join(' ') + '". כתבו שם של פרי או ירק, בחרו מאיפה הגיע, או שאלו את הרב.', urls: [] };
-    if (it && it.code === 'n') return { code: 'n', name: it.name, note: it.note, urls: it.urls, kind: it.kind };
-    if (!id) return it ? { code: '', name: it.name, note: 'בחרו מאיפה הגיעה התוצרת.', urls: [], kind: it.kind } : null;
+    if (it && it.code === 'n') return { code: 'n', name: it.name, note: it.note, urls: it.urls, kind: it.kind, pns: [it.pn] };
+    if (!id) return it ? { code: '', name: it.name, note: 'בחרו מאיפה הגיעה התוצרת.', urls: [], kind: it.kind, pns: it.note ? [it.pn] : [] } : null;
     var s = source(id), notes = [s.note], urls = s.urls.slice(), code = s.code;
     if (it) {
       if (it.note) { notes.unshift(it.note); urls = it.urls.concat(urls); }
-      if (it.code === 'c' && code !== 'n') code = 'c';
+      if (it.code === 'c' && code !== 'n' && code !== 'q') code = 'c';
     }
-    return { code: code, name: (it ? it.name + ', ' : '') + s.name, note: notes.join(' '), urls: urls, kind: it ? it.kind : 'veg', src: id };
+    return { code: code, name: (it ? it.name + ', ' : '') + s.name, note: notes.join(' '), urls: urls, kind: it ? it.kind : 'veg', src: id, pns: [it && it.note ? it.pn : null, s.pn] };
   }
   if (typeof module !== 'undefined') module.exports = { parse: parse, decide: decide, SOURCES: SOURCES, ITEMS: ITEMS, CODES: CODES };
   if (!root.document) return;
@@ -151,7 +147,7 @@ JS = r'''/* תרומות ומעשרות: כותבים פרי, ירק או מצב
   var input = $('q'), sel = $('src'), res = $('res'), msg = $('msg'), text = '', last = null;
   function el(tag, cls, t) { var e = doc.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; return e; }
   function link(href, t, cls) { var a = el('a', cls, t); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
-  function toNusach() {
+__PNJS__  function toNusach() {
     var g = doc.querySelector('[data-g50="trumot"]');
     if (!g || !last) return;
     function set(sl, v) { var e = g.querySelector(sl); if (e) { e.value = v; e.dispatchEvent(new root.Event('change', { bubbles: true })); } }
@@ -177,6 +173,7 @@ JS = r'''/* תרומות ומעשרות: כותבים פרי, ירק או מצב
       b.type = 'button'; b.addEventListener('click', toNusach);
       var w = el('div', 'g49-btns'); w.appendChild(b); c.appendChild(w);
     }
+    (r.pns || []).forEach(function (p) { pnBlock(c, p); });
     r.urls.forEach(function (u, i) {
       var p = el('p', 'g49-note'); p.appendChild(link(u, i ? 'תשובה נוספת של הרב' : 'לתשובת הרב המלאה', 'gold')); c.appendChild(p);
     });
@@ -188,7 +185,7 @@ JS = r'''/* תרומות ומעשרות: כותבים פרי, ירק או מצב
     res.appendChild(c);
     if (r.code) {
       text = r.name + ': ' + CODES[r.code] + '. ' + r.note + (r.code === 'b' ? '\n' + BLESS : '') +
-        '\n(לפי הרב שאול עזריאל) https://hakelim.com/kodesh/brachot/trumot-maasrot/';
+        '\n(לפי הרב שאול עזריאל' + ((r.pns || []).some(function (p) { return p && p[0] === 'differ'; }) ? '; בפניני הלכה דעה אחרת' : '') + ') https://hakelim.com/kodesh/brachot/trumot-maasrot/';
     }
   }
   input.addEventListener('input', draw);
@@ -222,23 +219,26 @@ def tool():
             '<div data-tm="res" role="status"></div>'
             '<div class="g49-btns" data-tm="btns" hidden><button type="button" class="g49-b g49-main" data-tm="copy">העתקה</button><button type="button" class="g49-b" data-tm="share">שיתוף</button></div>'
             '<p class="g49-note" data-tm="msg" role="status"></p>'
-            '<p class="g49-note">לפי פסקי הרב שאול עזריאל לשואלים. אין תשובה ברורה? שאלו רב. בשבת ויום טוב לא מפרישים.</p></div>\n</section>')
+            '<p class="g49-note">' + pn_card.NOTE + ' אין תשובה ברורה? שאלו רב. בשבת ויום טוב לא מפרישים.</p></div>\n</section>')
 
 
 def table():
+    PN = pn_card.load('trumot')
     def cell(s):
         return '<a class="gold" href="%s" target="_blank" rel="noopener">%s</a>' % (url(s[5][0]), s[1]) if s[5] else s[1]
-    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (cell(s), CODES[s[3]]) for s in SOURCES)
-    return '<table class="g36-table"><tr><th scope="col">מאיפה הגיעה התוצרת</th><th scope="col">מה עושים</th></tr>' + rows + '</table>'
+    rows = ''.join('<tr data-pn="%s"><td>%s</td><td>%s</td><td>%s</td></tr>' % (PN[s[1]][0], cell(s), CODES[s[3]], pn_card.cell(PN[s[1]])) for s in SOURCES)
+    return (pn_card.CSS + pn_card.button([PN[s[1]] for s in SOURCES]) + '<table class="g36-table"><tr><th scope="col">מאיפה הגיעה התוצרת</th>'
+            '<th scope="col">הרב עזריאל</th><th scope="col">פניני הלכה</th></tr>' + rows + '</table>')
 
 
 def main():
-    src = [{'id': i, 'name': n, 'words': w.split(), 'code': c, 'note': t, 'urls': [url(x) for x in ids]}
+    PN = pn_card.load('trumot')
+    src = [{'id': i, 'name': n, 'words': w.split(), 'code': c, 'note': t, 'urls': [url(x) for x in ids], 'pn': PN[n]}
            for i, n, w, c, t, ids in SOURCES]
-    items = [{'name': n, 'words': w.split(), 'kind': k, 'code': c, 'note': t, 'urls': [url(x) for x in ids]}
+    items = [{'name': n, 'words': w.split(), 'kind': k, 'code': c, 'note': t, 'urls': [url(x) for x in ids], 'pn': PN.get(n) if t else None}
              for n, w, k, c, t, ids in ITEMS]
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    js = JS.replace('__CODES__', dump(CODES)).replace('__SOURCES__', dump(src)).replace('__ITEMS__', dump(items)).replace('__FILLER__', dump(FILLER))
+    js = JS.replace('__CODES__', dump(CODES)).replace('__SOURCES__', dump(src)).replace('__ITEMS__', dump(items)).replace('__FILLER__', dump(FILLER)).replace('__PNJS__', pn_card.JS)
     open(ROOT + '/assets/trumot-azriel.js', 'w', encoding='utf-8', newline='\n').write(js)
     s = open(PAGE, encoding='utf-8').read()
     sec = r'<section class="k-sec g49" data-trumot-az>.*?</section>'
@@ -246,7 +246,7 @@ def main():
         s = re.sub(sec, lambda m: tool(), s, flags=re.S)
     else:
         s = s.replace('<section class="k-sec g50" data-g50="trumot">', tool() + '\n\n<section class="k-sec g50" data-g50="trumot">')
-    s = re.sub(r'(<h2>שוק, גינה, מתנה: מתי צריך להפריש</h2>\s*(?:<div class="g50-scroll">)?)<table.*?</table>', lambda m: m.group(1) + table(), s, flags=re.S)
+    s = re.sub(r'(<h2>שוק, גינה, מתנה: מתי צריך להפריש</h2>\s*(?:<div class="g50-scroll">)?)(?:<style>(?:(?!</style>).)*</style>)?(?:<p><button[^>]*data-pk-only.*?</p>)?<table.*?</table>', lambda m: m.group(1) + table(), s, flags=re.S)
     open(PAGE, 'w', encoding='utf-8', newline='\n').write(s)
     print(len(SOURCES), 'sources;', len(ITEMS), 'items')
 
