@@ -17,6 +17,7 @@
    "n": "תפילה וברכות",
    "e": "🙏",
    "prefix": [
+    "/kodesh/ester-hamalka/",
     "/kodesh/pirush-chalomot/",
     "/kodesh/lashon-hara/",
     "/kodesh/shir-hashirim/",
@@ -210,6 +211,7 @@
    "n": "תוכן, עיצוב ווידאו",
    "e": "🎬",
    "prefix": [
+    "/kelim/palettat-tzvaim/",
     "/kelim/mishpatim/",
     "/kelim/tochen/",
     "/kelim/shir/",
