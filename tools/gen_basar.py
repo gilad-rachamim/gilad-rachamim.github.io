@@ -2,6 +2,7 @@
 """מה קרה במטבח (בשר וחלב): כותבים מצב ומקבלים מה מותר, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/basar.js ואת הדף. הרצה מקומית: python -I -X utf8 tools/gen_basar.py"""
 import glob, html, json, os, re
+import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'C:/tmp/ravazriel-site'
@@ -110,7 +111,7 @@ ITEMS = [
     ('חימום במיקרוגל: בשרי וחלבי', [['MICRO']], ['PAR'], 't',
      'אפשר מיקרוגל אחד לשניהם, בזה אחר זה, כשהמשטח נקי והאוכל בתוך כלי. מייחדים כיסוי לחלבי וכיסוי לבשרי. אם חיממו בשר בכלי חלבי או בכיסוי הלא נכון: זה יכול לאסור, ראו "חיממתי עוף בצלחת חלבית".', 27454, 2),
     ('חיממתי במיקרוגל בשר בכלי חלבי (או להפך)', [['MICRO'], ['BSN', 'BSA'], ['CHA', 'CHN'], ['PLATE', 'LID']], ['PAR'], 'k',
-     'כלי שאינו בן יומו: האוכל מותר, והכלי צריך הגעלה. כלי בן יומו: גם האוכל אסור. כיסוי לא נכון: תלוי מתי השתמשו בו לאחרונה, שאלו רב.', 46058, 6),
+     'כלי שאינו בן יומו: האוכל מותר, והכלי צריך הגעלה. כלי בן יומו: גם האוכל אסור. צלחת מחרס וכיוצא בו, וגם מפורצלן: אין לה תקנה. כיסוי לא נכון: תלוי מתי השתמשו בו לאחרונה, שאלו רב.', 28252, 6),
     ('מאכל פרווה במיקרוגל או בקופסה בשרית', [['MICRO'], ['PAR'], ['BSA', 'CHA']], [], 't',
      'בקופסה נקייה: המאכל פרווה לגמרי. עם כיסוי בשרי מתייחסים אליו כאל בשרי.', 40898, 4),
     ('מדיח כלים: בשרי וחלבי', [['DISH']], [], 't',
@@ -118,7 +119,7 @@ ITEMS = [
     ('כיור אחד לבשרי ולחלבי', [['SINK']], ['DROP'], 'm',
      'אפשר לשטוף כרגיל. נזהרים לא להשאיר כלים בשריים וחלביים עם שאריות אוכל 24 שעות, ולא לשפוך שאריות חמות לכיור שיש בו כלים מהמין השני.', 38749, 2),
     ('שטפתי כלי בספוג של המין השני', [['SPONGE']], [], 'm',
-     'במים קרים ובכלי נקי, שטיפה בספוג של המין השני לא אוסרת. אם המים היו רותחים או שיש על הספוג שאריות אוכל: שאלו רב.', 45299, 3),
+     'אין בזה בעיה: הסבון פוגם את שאריות המאכל שבספוג. גם אין חובה לייחד ספוג לבשרי וספוג לחלבי, ומי שמייחד עושה זאת כחומרה.', 31404, 3),
     ('בשר וחלב על אותו שולחן', [['TABLE']], [], 't',
      'שניים שאוכלים בשר וחלב בשולחן אחד: אם אין אחד מגיע למזון של חברו אפשר, ואם אפשר להגיע בקצת מאמץ, מסתבר שזה בעייתי. סימן מזכיר מועיל.', 44775, 3),
     ('בלנדר, מיקסר או פומפיה של המין השני', [['BLEND']], ['OVEN'], 't',
@@ -230,12 +231,13 @@ JS = r'''/* מה קרה במטבח. נוצר ע"י tools/gen_basar.py - לא ל�
     c.appendChild(el('p', 'bs-name', it[0]));
     c.appendChild(el('p', 'g49-out bs-' + it[3], CODES[it[3]]));
     c.appendChild(el('p', 'g49-note', it[4]));
+    pnBlock(c, it[7]);
     var p = el('p', 'g49-note');
     p.appendChild(link(it[5], 'לתשובת הרב המלאה', 'gold'));
     c.appendChild(p);
     return c;
   }
-  function ask(q, found) {
+__PNJS__  function ask(q, found) {
     var c = el('div', 'bs-item');
     if (!found) {
       c.appendChild(el('p', 'g49-out bs-q', 'שאלו רב'));
@@ -255,7 +257,7 @@ JS = r'''/* מה קרה במטבח. נוצר ע"י tools/gen_basar.py - לא ל�
       list.forEach(function (it) { res.appendChild(card(it)); });
       res.appendChild(ask(input.value.trim(), list.length));
     }
-    if (list[0]) text = list[0][0] + ': ' + list[0][4] + '\n(לפי הרב שאול עזריאל) https://hakelim.com/kodesh/basar-vechalav/';
+    if (list[0]) text = list[0][0] + ': ' + list[0][4] + '\n(לפי הרב שאול עזריאל' + (list[0][7] && list[0][7][0] === 'differ' ? '; בפניני הלכה דעה אחרת' : '') + ') https://hakelim.com/kodesh/basar-vechalav/';
     $('btns').hidden = !list[0];
   }
   input.addEventListener('input', draw);
@@ -286,12 +288,13 @@ def tool():
             '<div data-bs="res" role="status"></div>'
             '<div class="g49-btns" data-bs="btns" hidden><button type="button" class="g49-b g49-main" data-bs="copy">העתקה</button><button type="button" class="g49-b" data-bs="share">שיתוף</button></div>'
             '<p class="g49-note" data-bs="msg" role="status"></p>'
-            '<p class="g49-note">לפי פסקי הרב שאול עזריאל לשואלים. כל מקרה שונה: קראו את התשובה המלאה, ובספק שאלו רב.</p></div>\n</section>')
+            '<p class="g49-note">' + pn_card.NOTE + ' כל מקרה שונה: קראו את התשובה המלאה, ובספק שאלו רב.</p></div>\n</section>')
 
 
 def table():
-    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (a(url(i[5]), html.escape(i[0])), CODES[i[3]]) for i in ITEMS)
-    return '<table class="g36-table"><tr><th scope="col">מה קרה</th><th scope="col">בקצרה</th></tr>' + rows + '</table>'
+    PN = pn_card.load('basar')
+    rows = ''.join('<tr data-pn="%s"><td>%s</td><td>%s</td><td>%s</td></tr>' % (PN[i[0]][0], a(url(i[5]), html.escape(i[0])), CODES[i[3]], pn_card.cell(PN[i[0]])) for i in ITEMS)
+    return pn_card.CSS + pn_card.button(PN.values()) + '<table class="g36-table"><tr><th scope="col">מה קרה</th><th scope="col">הרב עזריאל</th><th scope="col">פניני הלכה</th></tr>' + rows + '</table>'
 
 
 def page():
@@ -336,7 +339,7 @@ def page():
 <h2>תנור בשרי חלבי: איך עוברים</h2>
 <p>תנור אחד יכול לשמש את שני המינים, בזה אחר זה. לפני המעבר מנקים את החלל משאריות, מחליפים תבניות ומחממים על חום גבוה כחצי שעה. לא צריך להמתין יממה. את התבניות מייחדים, גם כשאופים בחד פעמי, כי נוזל יכול להישפך. מאכל פרווה בתנור נקי נשאר פרווה. הבעיה היא בתבנית עצמה: מגש ששימש לבשר ובלי חימום ביניהם שמו עליו חלבי, גם עם נייר אפייה חדש, הרב כתב שזה מקרה רציני.</p>
 <h2>מיקרוגל ומדיח</h2>
-<p>במיקרוגל מחממים בשרי וחלבי בזה אחר זה, כשהמשטח נקי והאוכל בתוך כלי, ומייחדים כיסוי לכל מין. טעות נפוצה היא לחמם עוף בצלחת חלבית: אם הצלחת לא שימשה לחלב חם ביממה האחרונה העוף מותר והצלחת צריכה הגעלה, ואם שימשה, גם העוף אסור. במדיח, כלים בלי שאריות דבוקות אפשר להכניס יחד, ושמנונית תלויה בסוג המדיח.</p>
+<p>במיקרוגל מחממים בשרי וחלבי בזה אחר זה, כשהמשטח נקי והאוכל בתוך כלי, ומייחדים כיסוי לכל מין. טעות נפוצה היא לחמם עוף בצלחת חלבית: אם הצלחת לא שימשה לחלב חם ביממה האחרונה העוף מותר והצלחת צריכה הגעלה, ואם שימשה, גם העוף אסור. צלחת מחרס או מפורצלן: אין לה תקנה. במדיח, כלים בלי שאריות דבוקות אפשר להכניס יחד, ושמנונית תלויה בסוג המדיח.</p>
 <h2>כיור, ספוג ושולחן</h2>
 <p>כיור אחד לשני המינים הוא דבר רגיל. שוטפים כרגיל, רק לא משאירים כלים משני המינים עם שאריות אוכל ליממה, ולא שופכים שאריות חמות על כלים מהמין השני. בשולחן אחד, שניים שאחד אוכל בשר והשני חלב צריכים מרחק או סימן מזכיר. מה שהגיע לשולחן ולא נגע במאכל של המין השני נשאר כפי שהיה.</p>
 <h2>כלי, אוכל ומה שביניהם</h2>
@@ -353,12 +356,20 @@ def page():
 
 
 def main():
-    items = [[t, req, no, c, s, url(i), p] for t, req, no, c, s, i, p in ITEMS]
+    PN = pn_card.load('basar')
+    items = [[t, req, no, c, s, url(i), p, PN[t]] for t, req, no, c, s, i, p in ITEMS]
     js = (JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__C__', json.dumps(C, ensure_ascii=False))
-          .replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':'))))
+          .replace('__PNJS__', pn_card.JS).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':'))))
     open(ROOT + '/assets/basar.js', 'w', encoding='utf-8', newline='\n').write(js)
     os.makedirs(os.path.dirname(PAGE), exist_ok=True)
-    open(PAGE, 'w', encoding='utf-8', newline='\n').write(page())
+    if os.path.exists(PAGE):  # דף קיים: מחליפים רק את הכלי ואת הטבלה, כדי לא למחוק תוספות מאוחרות
+        h = open(PAGE, encoding='utf-8').read()
+        h, a_ = re.subn(r'<section class="k-sec g49" data-basar>.*?</section>', lambda m: tool(), h, flags=re.S)
+        h, b_ = re.subn(r'(?:<style>(?:(?!</style>).)*</style>)?(?:<p><button[^>]*data-pk-only.*?</p>)?<table class="g36-table"><tr><th scope="col">מה קרה</th>.*?</table>', lambda m: table(), h, flags=re.S)
+        assert a_ == 1 and b_ == 1, (a_, b_)
+    else:
+        h = page()
+    open(PAGE, 'w', encoding='utf-8', newline='\n').write(h)
     print(len(ITEMS), 'items; no own anchor:', sorted(set(MISSING)))
 
 
