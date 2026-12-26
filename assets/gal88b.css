@@ -1,0 +1,24 @@
+/* גל 88 (ב). צבעים מהעיצוב המשותף. */
+.g88b-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.g88b-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.g88b-two fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.g88b-two .g73-in, .g88b-pts .g73-in { width: 100%; min-width: 0; box-sizing: border-box; }
+.g88b-pts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; direction: ltr; }
+.g88b-out { margin: 12px 0; overflow-wrap: anywhere; }
+.g88b-eq { font-size: 1.4em; font-weight: 700; text-align: center; }
+.g88b-out ol { padding: 0; list-style-position: inside; }
+.g88b-out li[dir="ltr"] { text-align: left; }
+.g88b-graph { overflow: hidden; }
+.g88b-graph svg { display: block; width: 100%; max-width: 360px; margin: 10px auto; border: 1px solid var(--line); border-radius: 10px; }
+.g88b-graph .g88b-axis { stroke: var(--parchment); stroke-width: 1; opacity: .5; }
+.g88b-graph .g88b-line { stroke: #c9702e; stroke-width: 2.5; }
+.g88b-graph circle { fill: #c9702e; }
+.g88b-graph text { fill: var(--parchment); font-size: 12px; }
+.g88b-q { font-size: 1.2em; font-weight: 700; }
+.g88b-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.g88b-opts .g73-b { min-height: 48px; }
+.g88b-opts .g73-b.is-ok { background: #1f6b45; color: #fff; }
+.g88b-opts .g73-b.is-no { background: #a8401a; color: #fff; }
+.g88b-explain { min-height: 1.6em; }
+.g88b-bad { color: #c2410c; }
+.g88b-good { color: #2f8f5b; }
