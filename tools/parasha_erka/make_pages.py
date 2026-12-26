@@ -9,7 +9,7 @@ d = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
 SCRIPT = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"
-JS = '<script src="/assets/matana.js?v=0112" defer></script>'
+JS = '<script src="/assets/matana.js?v=2612" defer></script>'
 
 CSS = """<style>
 .mt h1{font-size:1.8rem;text-wrap:balance}.mt h1 .free{display:inline-block;background:#ffc400;color:#001a5c;border-radius:10px;padding:0 10px;font-size:2.1rem;transform:rotate(-2deg)}
