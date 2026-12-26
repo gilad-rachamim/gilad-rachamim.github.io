@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "video-parasha_ru",
+ "title": "Видео по недельной главе: каркас готов, слова ваши",
+ "description": "Видео по недельной главе: каркас с названием главы, первым стихом и временами Шаббата. Вставьте двар Тора и получите ролик для WhatsApp. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.vd-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#vp-body{min-height:10rem}.k-form textarea#vp-pasuk{min-height:4.5rem}.vp-mode{display:flex;gap:.5rem;flex-wrap:wrap}.vp-mode label{flex:1;min-width:7.5rem;display:flex;gap:.45rem;align-items:center;justify-content:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;cursor:pointer}.vp-mode input{width:auto;min-height:0;margin:0;flex:none}.vp-chk input{width:auto;min-height:0;margin:0;flex:none}.vp-mode input:checked+span{color:var(--gold-hi,#e6c57e);font-weight:700}.vp-chk{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}.vp-loc{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.vp-st{color:var(--muted,#9aa6bf);font-size:.9rem}.vp-week{border:1px solid var(--gold-soft,rgba(212,176,98,.4));background:rgba(212,176,98,.07);border-radius:12px;padding:.7rem .9rem;margin:0 0 .9rem;line-height:1.55}.vp-week b{color:var(--gold-hi,#e6c57e)}#vd-stage{display:flex;justify-content:center;margin-top:1rem}#vd-canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;border:1px solid var(--line);background:#000}#vd-info{text-align:center;color:var(--muted,#9aa6bf);font-size:.95rem;margin:.6rem 0 0}#vd-prog{width:100%;height:8px;margin-top:.6rem;accent-color:#d4b062}#vd-slides{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#vd-slides li{display:grid;grid-template-columns:76px 1fr;gap:.7rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.4rem}#vd-slides img{width:76px;height:76px;object-fit:cover;border-radius:9px;cursor:pointer}#vd-slides span{font-size:.9rem;line-height:1.45}#vd-slides small{display:block;opacity:.7;font-size:.78rem}#vd-result{margin-top:1rem;text-align:center}#vd-result video{max-width:100%;max-height:70vh;border-radius:14px;background:#000}.vd-credits{font-size:.8rem;line-height:1.6;opacity:.85}.vd-credits li{margin:.1rem 0}[hidden]{display:none!important}@media(max-width:520px){.vd-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как делать еженедельный ролик по главе?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Инструмент определяет недельную главу и готовит каркас. Вставьте двар Тора и нажмите «Создать ролик».\"}}, {\"@type\": \"Question\", \"name\": \"Времена Шаббата обновляются сами?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, по выбранному вами городу или по вашему местоположению.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно каждую неделю заполнять всё заново?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Подпись, подразделение и город сохраняются в телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Текст отправляется вам?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё остаётся в телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Откуда берётся начальный стих?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Из Сефарии, по главе этой недели. Его можно изменить, если нужен другой стих.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/video-parasha-ru.js\" defer></script>",
+ "og_title": "Видео по недельной главе — для WhatsApp и статуса",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Еженедельное видео к главе",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Видео по недельной главе: каждую неделю</h1>
+  <p class="sub">Каждую неделю каркас уже готов: начало с названием главы, её первый стих, а в конце «Шаббат шалом» с временами Шаббата по городу или базе. Остаётся только вставить двар Тора — и получить ролик для группы и статуса.</p>
+</header>
+<div class="tool">
+  <p class="vp-week" id="vp-week" aria-live="polite">Определяет недельную главу…</p>
+  <form class="k-form lead-form" id="vp-form" novalidate>
+    <div class="field"><span class="label">Для кого ролик?</span>
+      <div class="vp-mode">
+        <label><input type="radio" name="mode" value="kehila" checked><span>Раввин общины</span></label>
+        <label><input type="radio" name="mode" value="tzava"><span>Военный раввинат</span></label>
+      </div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-par">Глава или праздник</label><select id="vp-par" name="par"></select></div>
+      <div class="field"><label for="vp-title">Заголовок <span class="opt">(необязательно)</span></label><input id="vp-title" name="title" type="text" maxlength="60" placeholder="Идти к самому себе"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-pon" name="pon" checked> <span>Слайд с начальным стихом главы</span></label>
+    <div class="field" id="vp-pasuk-f"><label for="vp-pasuk">Стих <span class="opt">(берётся из Сефарии автоматически, можно изменить)</span></label><textarea id="vp-pasuk" name="pasuk" maxlength="400"></textarea><small class="vp-st" id="vp-ref"></small></div>
+    <div class="field"><label for="vp-body">Двар Тора этой недели</label><textarea id="vp-body" name="body" required maxlength="5000" placeholder="Вставьте сюда двар Тора. Каждые одно-два предложения станут отдельным слайдом. Советуем не больше 8–10 предложений, чтобы ролик оставался коротким."></textarea></div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-rav">Подпись</label><input id="vp-rav" name="rav" type="text" maxlength="50" placeholder="Рав Моше Коэн · синагога «Оэль Ицхак»"></div>
+      <div class="field" id="vp-unit-f" hidden><label for="vp-unit">Название части</label><input id="vp-unit" name="unit" type="text" maxlength="50" placeholder="Бригада «Гивати» · батальон «Цабар»"></div>
+      <div class="field" id="vp-foot-f"><label for="vp-foot">Мелкая строка в конце <span class="opt">(необязательно)</span></label><input id="vp-foot" name="foot" type="text" maxlength="60" placeholder="В память о... / как вступить в группу"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-ton" name="ton" checked> <span>Время начала и окончания Шаббата в конце ролика</span></label>
+    <div class="field" id="vp-loc-f"><label for="vp-place" id="vp-place-l">Город для расчёта времени</label>
+      <div class="vp-loc"><select id="vp-place" name="place"></select><button class="btn btn-line btn-sm" type="button" id="vp-gps">📍 Моё местоположение</button><span class="vp-st" id="vp-gps-st"></span></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-size">Форма</label><select id="vp-size" name="size"><option value="story">Вертикально (статус)</option><option value="square">Квадрат (для группы)</option></select></div>
+      <div class="field"><label for="vp-pace">Темп</label><select id="vp-pace" name="pace"><option value="1">Обычно</option><option value="1.3">Медленно, больше времени на чтение</option><option value="0.8">Быстро</option></select></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-music">Музыка</label><select id="vp-music" name="music"><option value="soft">Тихая мелодия</option><option value="none">Без музыки</option></select></div>
+      <div class="field"><label for="vp-look">Вид текста</label><select id="vp-look" name="look"><option value="gold">Белый с золотыми заголовками</option><option value="white">Только белый</option></select></div>
+    </div>
+  </form>
+
+  <div id="vd-stage"><canvas id="vd-canvas" width="720" height="1280" role="img" aria-label="Предварительный вид видео"></canvas></div>
+  <p id="vd-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="vd-play">▶ Посмотреть заранее</button>
+    <button class="btn btn-gold btn-sm" type="button" id="vd-make">Создать видео</button>
+    <button class="btn btn-line btn-sm" type="button" id="vd-shuffle">Другие картинки</button>
+  </div>
+  <progress id="vd-prog" max="1" value="0" hidden></progress>
+
+  <div id="vd-result" hidden>
+    <video id="vd-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="vd-share"><svg class="ic"><use href="#wa"/></svg> Поделиться в WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Сохранить видео</button>
+    </div>
+    <p class="ios-tip" id="vd-tip" hidden>Видео сохранено. Теперь откройте WhatsApp и прикрепите его из галереи или из файлов.</p>
+    <p class="disclaimer" id="vd-fmt"></p>
+  </div>
+
+  <ol id="vd-slides" aria-label="Слайды"></ol>
+  <p class="disclaimer">Подпись, подразделение и город сохраняются в вашем телефоне, так что на следующей неделе нужно только вставить двар Тора. Текст к нам не отправляется. Нажмите на картинку в списке, чтобы заменить её. Ролик создаётся в реальном времени, поэтому минутное видео занимает минуту: лучше оставаться на странице до конца.</p>
+  <p class="disclaimer">Глава и времена рассчитываются библиотекой hebcal по календарю Земли Израиля. Зажигание свечей — по обычаю города (в Иерусалиме за 40 минут до захода солнца, в большинстве мест за 20), окончание Шаббата — когда солнце на 8,5 градуса ниже горизонта. Стих — из Сефарии (sefaria.org), без огласовок.</p>
+  <details class="disclaimer"><summary>Откуда картинки и музыка</summary>
+    <p>Все картинки взяты с Викисклада (Wikimedia Commons) по лицензии CC0: их можно свободно использовать для любых целей, даже без указания автора. Тем не менее спасибо фотографам:</p>
+    <ul class="vd-credits" id="vd-credits"></ul>
+    <p>Мелодия создаётся прямо в браузере – простые ноты, написанные для этого инструмента. В ней нет ничьей записи, и ею можно пользоваться свободно.</p>
+  </details>
+  <p class="disclaimer">Нужен ролик из урока не по недельной главе? <a class="gold" href="/kodesh/video/ru/">Видео из урока Торы</a>. Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Видео по недельной главе, готово каждую неделю</h2>
+  <p>Каркас уже готов: начало с названием главы, её первый стих из Сефарии, а в конце «Шаббат шалом» с временами начала и окончания Шаббата по городу или базе. Остаётся только вставить двар Тора этой недели.</p>
+  <h3>Для раввина общины и военного раввината</h3>
+  <p>Выберите, для кого ролик. Подпись, подразделение и город сохраняются в телефоне, так что на следующей неделе нужно только вставить двар Тора. Выберите оформление, темп и музыку и поделитесь в WhatsApp.</p>
+  <p>Глава и времена — по календарю Земли Израиля, а зажигание свечей — по обычаю города. Точные времена для галахи проверяйте по местному календарю. Ролик из другого урока: <a class="gold" href="/kodesh/video/ru/">Видео из урока Торы</a>.</p>
+  <h3>Каждую неделю заново</h3>
+  <p>В первый раз вы заполняете подпись, подразделение или общину и город. На следующей неделе страница уже знает, какая глава, берёт её первый стих и рассчитывает времена Шаббата. Остаётся только вставить двар Тора и нажать «Создать».</p>
+  <h3>Шаббатний ролик для подразделения</h3>
+  <p>В режиме военного раввината вы указываете название подразделения, а времена могут быть по городу или по «Моему местоположению», если подразделение на базе без названия населённого пункта. Ролик отправляют в группу подразделения перед Шаббатом.</p>
+  <h3>Что видно в ролике</h3>
+  <p>Начало с названием главы, слайд с начальным стихом, ваш двар Тора, разделённый на слайды, а в конце «Шаббат шалом» с временами начала и окончания Шаббата. Можно выбрать оформление, темп и музыку. Подпись, подразделение и город сохраняются в телефоне, поэтому каждая неделя занимает несколько минут. Глава и времена — по календарю Земли Израиля.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Инструмент сделан как хесед, без рекламы и без сбора данных. Пользуйтесь сколько угодно и пересылайте габаю, раввину или друзьям.</p>
+  <h3>Готово к четвергу</h3>
+  <p>Короткий ролик перед Шаббатом вовремя дойдёт до всех.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как делать еженедельный ролик по главе?</summary><p>Инструмент определяет недельную главу и готовит каркас. Вставьте двар Тора и нажмите «Создать ролик».</p></details>
+  <details><summary>Времена Шаббата обновляются сами?</summary><p>Да, по выбранному вами городу или по вашему местоположению.</p></details>
+  <details><summary>Нужно каждую неделю заполнять всё заново?</summary><p>Нет. Подпись, подразделение и город сохраняются в телефоне.</p></details>
+  <details><summary>Текст отправляется вам?</summary><p>Нет. Всё остаётся в телефоне.</p></details>
+  <details><summary>Откуда берётся начальный стих?</summary><p>Из Сефарии, по главе этой недели. Его можно изменить, если нужен другой стих.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

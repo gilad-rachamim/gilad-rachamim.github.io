@@ -86,7 +86,7 @@
       var days = Math.round((new Date(next.date + 'T12:00:00') - new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12)) / 864e5);
       $('[data-next]').textContent = 'Ближайший Йом Кипур: ' + heb(next.date);
       $('[data-left]').textContent = days > 1 ? 'Через ' + days + ' дн.' : days === 1 ? 'Завтра!' : 'Сегодня. Гмар хатима това (хорошей записи в Книгу жизни)';
-      $('[data-times]').textContent = city.value + ': начало поста накануне вечером ' + t[0] + ', исход поста ' + t[1];
+      $('[data-times]').textContent = city.options[city.selectedIndex].text + ': начало поста накануне вечером ' + t[0] + ', исход поста ' + t[1];
     };
     city.addEventListener('change', show); show();
   }

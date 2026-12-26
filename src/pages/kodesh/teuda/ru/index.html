@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "teuda_ru",
+ "title": "Сертификат за изучение Торы: печать грамоты",
+ "description": "Сертификат за изучение Торы и благодарственная грамота для печати на A4: хатан Тора, сиюм, габаю, жертвователю, ученику. Бесплатно и без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#te-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.te-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A4 landscape;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что пишут в почётной грамоте?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Имя получателя, за что благодарность (например, «за преданность синагоге»), название учреждения, дату и подпись. Страница оформит всё в достойном дизайне.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли напечатать в типографии?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. В окне печати выберите «Сохранить как PDF» и отправьте файл в типографию.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли грамота для хатана Тора и хатана Берешит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, а также на завершение трактата, для габая, жертвователя и отличившегося ученика.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Без регистрации, и грамота у нас не сохраняется.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сделать благодарственную грамоту?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «Другое» и напишите свой заголовок, например «Благодарственная грамота»: ученику, волонтёру, учителю или сотруднику.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/teuda-ru.js\" defer></script>",
+ "og_title": "Сертификат за изучение Торы: красивая грамота для печати на A4",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Почётная грамота",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сертификат за изучение Торы и почётная грамота</h1>
+  <p class="sub">Для хатана Тора и хатана Берешит, на завершение трактата, для габая, жертвователя или отличившегося ученика. Укажите имя и подписи и получите красиво оформленную грамоту для печати на A4.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="te-form" novalidate>
+    <div class="field"><label for="te-k">Для какой грамоты?</label><select id="te-k" name="k"><option value="torah">Хатан Тора</option><option value="bereshit">Хатан Берешит</option><option value="siyum">Сиюм (завершение трактата)</option><option value="gabai">Благодарность габаю</option><option value="torem">Благодарность жертвователю</option><option value="metzayen">Отличившийся ученик</option><option value="other">Другое</option></select></div>
+    <div class="field"><label for="te-name">Имя получателя</label><input id="te-name" name="name" type="text" maxlength="40" placeholder="р. Авраам Леви"></div>
+    <div class="field"><label for="te-title">Подзаголовок</label><input id="te-title" name="title" type="text" maxlength="40" placeholder="Хатан Тора"></div>
+    <div class="field"><label for="te-why">За что</label><input id="te-why" name="why" type="text" maxlength="90" placeholder="В честь удостоения звания «хатан Тора» в Симхат Тора"></div>
+    <div class="te-row">
+      <div class="field"><label for="te-date">Дата <span class="opt">(необязательно)</span></label><input id="te-date" name="date" type="text" maxlength="40" placeholder="Симхат Тора 5787"></div>
+      <div class="field"><label for="te-org">Синагога или учреждение</label><input id="te-org" name="org" type="text" maxlength="40" placeholder="Синагога «Оэль Ицхак»"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-sig1">Подпись 1</label><input id="te-sig1" name="sig1" type="text" maxlength="30" placeholder="Рав Моше Коэн, раввин общины"></div>
+      <div class="field"><label for="te-sig2">Подпись 2 <span class="opt">(необязательно)</span></label><input id="te-sig2" name="sig2" type="text" maxlength="30" placeholder="Яаков Леви, габай"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-theme">Оформление</label><select id="te-theme" name="theme"><option value="parch">Пергамент</option><option value="paper">Чистый белый (экономит чернила)</option><option value="night">Синий с золотом</option><option value="black">Чёрный с золотом</option></select></div>
+      <div class="field"><label for="te-size">Размер</label><select id="te-size" name="size"><option value="a4l">Лист A4, альбомный</option><option value="square">Квадрат (для WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="te-canvas" width="1754" height="1240" role="img" aria-label="Предварительный просмотр грамоты"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="te-print">Распечатать грамоту A4</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-dl">Сохранить картинку</button>
+  </div>
+  <p class="ios-tip" id="te-tip" hidden>Картинка сохранена в телефоне. Теперь откройте WhatsApp и прикрепите её из галереи.</p>
+  <p class="disclaimer">При печати выберите «альбомная ориентация»; можно также «Сохранить как PDF» и отправить в типографию. Рекомендуем печатать на плотной бумаге. Грамота создаётся на вашем телефоне и у нас не сохраняется.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Нужен ещё один дизайн? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Красивая почётная грамота без дизайнера</h2>
+  <p>Приближается Симхат Тора, в Шаббат завершают трактат или хочется сказать спасибо габаю, который весь год тихо трудится? Здесь вы вписываете имя, за что благодарность и кто подписывает, и получаете достойную грамоту для печати, без программ и без дизайнера.</p>
+  <h3>На любой случай</h3>
+  <p>Хатан Тора, хатан Берешит, завершение трактата, благодарность габаю, благодарность жертвователю, отличившийся ученик или любой другой заголовок, который вы напишете. Можно добавить название синагоги или учреждения, дату и до двух подписей.</p>
+  <h3>Четыре дизайна</h3>
+  <p>Пергамент, чистый белый с экономией чернил, синий с золотом и чёрный с золотом. Распечатайте A4 в альбомной ориентации на плотной бумаге, сохраните в PDF для типографии или отправьте квадратной картинкой в WhatsApp. Ещё для синагоги: <a class="gold" href="/kodesh/misheberach/ru/">Ми шеберах для габая</a> и <a class="gold" href="/kodesh/simcha/ru/">Приглашения на любое торжество</a>.</p>
+  <h2>Почётная грамота: что в ней пишут</h2>
+  <p>Хорошая грамота личная. Пишут имя получателя, подзаголовок и одну фразу о том, за что благодарность: не общее «за вклад», а что человек сделал на деле, например «за то, что годами открывал синагогу каждое утро». Добавляют название синагоги или учреждения, дату и одну или две подписи, например раввина и габая. Личная фраза — это то, что запоминается. На выбор есть четыре оформления.</p>
+  <h2>Благодарственная грамота ученику, волонтёру и сотруднику</h2>
+  <p>Та же страница подходит и для благодарственной грамоты: выберите «Другое» и напишите нужный заголовок. Учителя готовят грамоту отличившемуся ученику или к окончанию года, общественные организации благодарят волонтёров, а руководители провожают сотрудника, выходящего на пенсию. Распечатайте на плотной бумаге, можно и в рамку. Можно также отправить квадратной картинкой в WhatsApp тому, кто не смог прийти на церемонию.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Грамота — это простой способ сказать спасибо, и для неё не нужны ни дизайнер, ни программы. Даже тот, кто не привык к компьютеру, за несколько минут сделает грамоту с телефона. Инструмент входит в «Кли кодеш»: без регистрации, без рекламы, и грамота у нас не сохраняется.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что пишут в почётной грамоте?</summary><p>Имя получателя, за что благодарность (например, «за преданность синагоге»), название учреждения, дату и подпись. Страница оформит всё в достойном дизайне.</p></details>
+  <details><summary>Можно ли напечатать в типографии?</summary><p>Да. В окне печати выберите «Сохранить как PDF» и отправьте файл в типографию.</p></details>
+  <details><summary>Есть ли грамота для хатана Тора и хатана Берешит?</summary><p>Да, а также на завершение трактата, для габая, жертвователя и отличившегося ученика.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да. Без регистрации, и грамота у нас не сохраняется.</p></details>
+  <details><summary>Можно ли сделать благодарственную грамоту?</summary><p>Да. Выберите «Другое» и напишите свой заголовок, например «Благодарственная грамота»: ученику, волонтёру, учителю или сотруднику.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->

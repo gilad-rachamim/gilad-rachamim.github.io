@@ -1,0 +1,97 @@
+<!--meta{
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machberet_kita_ru",
+ "title": "Домашние задания в тетради: страница учителя",
+ "description": "Домашние задания в тетради: дайте 3–4 упражнения, следите в реальном времени, кто застрял, и отправляйте подсказки. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Нужна ли ученикам регистрация?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Каждый открывает ссылку класса и выбирает себе прозвище, без полного имени, телефона и электронной почты.\"}}, {\"@type\": \"Question\", \"name\": \"Как учитель видит, кто застрял?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ученик нажимает «Я застрял», и на странице учителя появляется отметка. Можно отправить подсказку или открыть ответ.\"}}, {\"@type\": \"Question\", \"name\": \"Как проверяется решение?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Каждая строка ученика сверяется с предыдущей, а учитель видит прогресс в реальном времени.\"}}, {\"@type\": \"Question\", \"name\": \"Что сохраняется о классе?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Только название класса, прозвища и строки в тетради. Класс без активности полгода удаляется сам, а задание можно удалить одним нажатием.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Страницей можно пользоваться бесплатно и без регистрации.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-machberet-math-ru.js\"></script><script src=\"/assets/limudim-kita-hw-ru.js\"></script>",
+ "og_title": "Тетрадь для первоклассника и старших: домашние задания",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Тетрадь",
+   "/limudim/machberet/"
+  ],
+  [
+   "Домашние задания — учителю",
+   null
+  ]
+ ]
+}
+-->
+<header class="k-hero">
+  <h1>Домашние задания в тетради: страница учителя</h1>
+  <p class="sub">Дайте классу несколько упражнений и смотрите в реальном времени, кто решил, кто в процессе и кто застрял. Застрявший нажимает «Я застрял», а вы отправляете ему подсказку или открываете ответ.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <!-- אין כיתה עדיין -->
+  <section class="panel" id="kh-new-class" hidden>
+    <h2>Откройте класс (один раз)</h2>
+    <p>Это общий класс с игрой <a class="gold" href="/kelim/chashiva/kita/ru/">«Класс играет»</a>: тот же код, те же ученики, и решённое в тетради упражнение добавляет очки на доску класса.</p>
+    <label class="pt-lbl" for="kh-cname">Название класса</label><input class="kh-in" id="kh-cname" maxlength="40" placeholder="Например: 8-2, математика">
+    <label class="pt-lbl" for="kh-cteacher">Как подписываться <small>(необязательно)</small></label><input class="kh-in" id="kh-cteacher" maxlength="30" placeholder="Например: учительница Рахель">
+    <button type="button" class="btn btn-gold" id="kh-create">Открыть класс</button>
+    <p class="pt-err" id="kh-cerr" hidden></p>
+  </section>
+
+  <section id="kh-main" hidden>
+    <div class="panel kh-class">
+      <div class="kh-row"><b id="kh-cls-name"></b><select id="kh-cls" aria-label="Класс" hidden></select></div>
+      <p>Код класса: <b class="kh-code" id="kh-code" dir="ltr"></b> · <span id="kh-nst"></span></p>
+      <p>Ссылка для учеников (один раз на весь класс):</p>
+      <div class="kh-link"><input class="kh-in" id="kh-slink" readonly dir="ltr"><button type="button" class="btn btn-sm" id="kh-copy">Скопировать</button><a class="btn btn-sm" id="kh-wa" target="_blank" rel="noopener">WhatsApp классу</a></div>
+      <p class="note">⚠️ Сохраните эту страницу (добавьте в закладки). Её ссылка — ваш ключ к классу: <a class="gold" id="kh-mylink" href="#">Ссылка для учителя</a>.</p>
+    </div>
+
+    <details class="panel kh-newhw" id="kh-newhw" open>
+      <summary><b>➕ Новое задание</b></summary>
+      <label class="pt-lbl" for="kh-title">Название задания</label><input class="kh-in" id="kh-title" maxlength="60" placeholder="Например: квадратные уравнения — домашнее задание">
+      <label class="pt-lbl" for="kh-ex">Упражнения — каждое на отдельной строке</label>
+      <textarea class="kh-in" id="kh-ex" rows="4" dir="ltr" placeholder="x^2-5x+6=0&#10;2(x-3)=x+4&#10;f(x)=x^3-3x"></textarea>
+      <details class="kh-more"><summary>Готовые подсказки и ответы (необязательно; ученики не видят их, пока вы не откроете)</summary>
+        <label class="pt-lbl" for="kh-hints">Подсказка к каждому упражнению, в том же порядке</label><textarea class="kh-in" id="kh-hints" rows="3" placeholder="Разложение на множители: два числа с произведением 6 и суммой 5"></textarea>
+        <label class="pt-lbl" for="kh-ans">Ответ к каждому упражнению, в том же порядке</label><textarea class="kh-in" id="kh-ans" rows="3" dir="ltr" placeholder="x=2 или x=3"></textarea>
+      </details>
+      <div class="kh-prev" id="kh-exprev"></div>
+      <button type="button" class="btn btn-gold" id="kh-send">Дать классу</button>
+      <p class="pt-err" id="kh-err" hidden></p>
+    </details>
+
+    <section class="panel">
+      <h2>Задания</h2>
+      <ul class="kh-list" id="kh-list"><li class="note">Заданий пока нет.</li></ul>
+    </section>
+
+    <section class="panel kh-live" id="kh-live" hidden>
+      <div class="kh-row"><h2 id="kh-live-t"></h2><span class="kh-upd" id="kh-upd" aria-live="polite"></span></div>
+      <p class="note">✓ решил · ✏️ в процессе (и сколько строк с «?») · 🙋 застрял · · ещё не начал. Нажмите на клетку, чтобы увидеть решение и отправить подсказку.</p>
+      <div class="kh-gridwrap"><table class="kh-grid" id="kh-grid"></table></div>
+      <div class="kh-detail" id="kh-detail" hidden></div>
+      <div class="btns kh-hwacts">
+        <button type="button" class="btn btn-sm" id="kh-all">💬 Подсказка всему классу</button>
+        <button type="button" class="btn btn-sm" id="kh-close">Закрыть задание</button>
+        <button type="button" class="btn btn-sm" id="kh-del">Удалить задание</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel kh-how">
+    <h2>Как это работает</h2>
+    <ol class="cx-steps">
+      <li>Отправьте классу ссылку для учеников. Каждый ученик выбирает прозвище, без полного имени и без регистрации.</li>
+      <li>Дайте задание: 3–4 упражнения. Оно появится у учеников в тетради на вкладке «Домашние задания».</li>
+      <li>Каждая строка ученика сама проверяется по предыдущей, а вы видите здесь прогресс в реальном времени.</li>
+      <li>Застрявший нажимает «Я застрял». Вы видите 🙋 и отправляете ему подсказку или открываете ответ.</li>
+      <li>Правильно решённое упражнение добавляет 20 очков на доску игры  <a class="gold" href="/kelim/chashiva/kita/ru/">«Класс играет»</a>.</li>
+    </ol>
+    <p class="note">🔒 Сохраняются только название класса, прозвища и строки в тетради. Без полных имён, телефонов и e-mail. Класс без активности полгода удаляется сам, а задание можно удалить одним нажатием. <a class="gold" href="/limudim/batei-sefer/ru/">Страница для школы и родителей</a></p>
+  </section>
+
+<!--fix26-->
+<section class="k-sec seo-faq"><h2>Вопросы и ответы: домашние задания в тетради</h2><details><summary>Нужна ли ученикам регистрация?</summary><p>Нет. Каждый открывает ссылку класса и выбирает себе прозвище, без полного имени, телефона и электронной почты.</p></details><details><summary>Как учитель видит, кто застрял?</summary><p>Ученик нажимает «Я застрял», и на странице учителя появляется отметка. Можно отправить подсказку или открыть ответ.</p></details><details><summary>Как проверяется решение?</summary><p>Каждая строка ученика сверяется с предыдущей, а учитель видит прогресс в реальном времени.</p></details><details><summary>Что сохраняется о классе?</summary><p>Только название класса, прозвища и строки в тетради. Класс без активности полгода удаляется сам, а задание можно удалить одним нажатием.</p></details><details><summary>Сколько это стоит?</summary><p>Страницей можно пользоваться бесплатно и без регистрации.</p></details></section>
+<section class="k-sec"><h2>Домашние задания в тетради: ссылка учителя</h2><p>После открытия класса сохраните страницу в закладки: её ссылка служит ключом учителя к классу. Ученикам отправляют отдельную ссылку, один раз на весь класс. Для начала достаточно дать три или четыре упражнения, каждое с новой строки, и при желании заранее приготовить подсказки и ответы.</p></section>
+</div>

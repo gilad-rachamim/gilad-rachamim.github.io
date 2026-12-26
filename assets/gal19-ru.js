@@ -18,39 +18,39 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   /* ---- מספר למילים ---- */
-  var UM = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять"];
-  var UF = ["", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять"];
-  var TM = ["десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
-  var TF = ["десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
-  var TENS = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"];
-  var CONST = ["", "", "", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять"];
+  var UM = ["", "אחד", "שניים", "שלושה", "ארבעה", "חמישה", "שישה", "שבעה", "שמונה", "תשעה", "עשרה"];
+  var UF = ["", "אחת", "שתיים", "שלוש", "ארבע", "חמש", "שש", "שבע", "שמונה", "תשע", "עשר"];
+  var TM = ["עשרה", "אחד עשר", "שנים עשר", "שלושה עשר", "ארבעה עשר", "חמישה עשר", "שישה עשר", "שבעה עשר", "שמונה עשר", "תשעה עשר"];
+  var TF = ["עשר", "אחת עשרה", "שתים עשרה", "שלוש עשרה", "ארבע עשרה", "חמש עשרה", "שש עשרה", "שבע עשרה", "שמונה עשרה", "תשע עשרה"];
+  var TENS = ["", "", "עשרים", "שלושים", "ארבעים", "חמישים", "שישים", "שבעים", "שמונים", "תשעים"];
+  var CONST = ["", "", "", "שלושת", "ארבעת", "חמשת", "ששת", "שבעת", "שמונת", "תשעת", "עשרת"];
   function join(parts) {
-    if (parts.length > 1) parts[parts.length - 1] = "" + parts[parts.length - 1];
+    if (parts.length > 1) parts[parts.length - 1] = "ו" + parts[parts.length - 1];
     return parts.join(" ");
   }
   function group(n, fem) {
     var U = fem ? UF : UM, T = fem ? TF : TM, p = [], h = Math.floor(n / 100), r = n % 100;
-    if (h === 1) p.push("сто"); else if (h === 2) p.push("двести"); else if (h > 2) p.push(UF[h] + " сотен");
+    if (h === 1) p.push("מאה"); else if (h === 2) p.push("מאתיים"); else if (h > 2) p.push(UF[h] + " מאות");
     if (r >= 20) { p.push(TENS[Math.floor(r / 10)]); if (r % 10) p.push(U[r % 10]); }
     else if (r >= 10) p.push(T[r - 10]);
     else if (r > 0) p.push(U[r]);
     return p;
   }
   function words(n, fem) {
-    if (n === 0) return "ноль";
+    if (n === 0) return "אפס";
     var parts = [], b = Math.floor(n / 1e9), m = Math.floor(n / 1e6) % 1000, t = Math.floor(n / 1000) % 1000, r = n % 1000;
-    if (b) parts.push(b === 1 ? "миллиард" : b === 2 ? "два миллиарда" : join(group(b, false)) + " млрд");
-    if (m) parts.push(m === 1 ? "миллион" : m === 2 ? "два миллиона" : join(group(m, false)) + " млн");
-    if (t) parts.push(t === 1 ? "тысяча" : t === 2 ? "две тысячи" : (t >= 3 && t <= 10) ? CONST[t] + " тыс." : join(group(t, false)) + " тыс.");
+    if (b) parts.push(b === 1 ? "מיליארד" : b === 2 ? "שני מיליארד" : join(group(b, false)) + " מיליארד");
+    if (m) parts.push(m === 1 ? "מיליון" : m === 2 ? "שני מיליון" : join(group(m, false)) + " מיליון");
+    if (t) parts.push(t === 1 ? "אלף" : t === 2 ? "אלפיים" : (t >= 3 && t <= 10) ? CONST[t] + " אלפים" : join(group(t, false)) + " אלף");
     if (r) parts.push(join(group(r, fem)));
-    if (parts.length > 1) { var last = parts[parts.length - 1]; if (last.charAt(0) !== "") parts[parts.length - 1] = "" + last; }
+    if (parts.length > 1) { var last = parts[parts.length - 1]; if (last.charAt(0) !== "ו") parts[parts.length - 1] = "ו" + last; }
     return parts.join(" ");
   }
   function numwords(root) {
     var out = $("[data-out]", root);
     function money(n, unit1, unit2, unitN, fem) {
-      if (n === 1) return fem ? unit1 + " одна" : unit1 + " один";
-      if (n === 2) return fem ? "две " + unitN : "два " + unitN;
+      if (n === 1) return fem ? unit1 + " אחת" : unit1 + " אחד";
+      if (n === 2) return fem ? "שתי " + unitN : "שני " + unitN;
       return words(n, fem) + " " + unitN;
     }
     function run() {
@@ -62,12 +62,12 @@
       var n = parseInt(ip, 10), txt;
       if (m === "nis") {
         var ag = parseInt((fp + "00").slice(0, 2), 10);
-        txt = n === 0 && ag === 0 ? "ноль шекелей" : (n > 0 || ag === 0 ? money(n, "шекель", "", "шекелей", false) : "");
+        txt = n === 0 && ag === 0 ? "אפס שקלים" : (n > 0 || ag === 0 ? money(n, "שקל", "", "שקלים", false) : "");
         if (n === 0 && ag > 0) txt = "";
-        if (ag > 0) txt += (txt ? " и " : "") + money(ag, "агора", "", "агорот", true);
-        txt += " ровно";
-        if (neg) txt = "минус " + txt;
-        show(out, "g17-yes", '<p class="g17-big" data-copy>' + esc(txt) + "</p><p>Для чека или счёта: " + esc(Number(ip).toLocaleString("en-US")) + (ag ? "." + (fp + "00").slice(0, 2) : "") + " ₪.</p>");
+        if (ag > 0) txt += (txt ? " ו" : "") + money(ag, "אגורה", "", "אגורות", true);
+        txt += " בלבד";
+        if (neg) txt = "מינוס " + txt;
+        show(out, "g17-yes", '<p class="g17-big" data-copy>' + esc(txt) + "</p><p>Для чека или счёта-фактуры: " + esc(Number(ip).toLocaleString("en-US")) + (ag ? "." + (fp + "00").slice(0, 2) : "") + " ₪.</p>");
         return;
       }
       var fem = m === "f"; txt = words(n, fem);
