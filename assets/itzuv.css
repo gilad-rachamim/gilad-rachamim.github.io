@@ -31,7 +31,7 @@ body.hk-iz .hk-new button{background:#ffc21a;color:#14236e}
 body.hk-iz main .dom.hk-car,body.hk-iz main ul.list.hk-car{display:flex!important;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem .2rem 1.2rem;perspective:800px;scrollbar-width:none}
 body.hk-iz main .hk-car>*{flex:0 0 76%!important;scroll-snap-align:center;margin:0!important;border-radius:20px!important;border:3px solid var(--o)!important;background:#fff!important;padding:1.1rem!important;box-shadow:0 14px 26px rgba(20,35,110,.22);transform:rotateY(var(--turn,0deg)) scale(var(--s,1));display:flex!important;flex-direction:column;gap:.4rem;text-align:center}
 body.hk-iz main .hk-car>* :is(b,strong){color:#14236e!important;font-size:1.2rem}
-body.hk-iz main .hk-car>* span{color:#333!important}
+body.hk-iz main .hk-car>* span:not(.badge){color:#333!important}
 .hk-iz .hk-car>*:nth-child(4n+1){--o:#ffc21a}.hk-car>*:nth-child(4n+2){--o:#19d3a2}.hk-car>*:nth-child(4n+3){--o:#ff4d9d}.hk-car>*:nth-child(4n){--o:#41a8ff}
 body.hk-iz main .hk-car li::before{display:none}
 .hk-dots{display:flex;justify-content:center;gap:.4rem;margin:-.4rem 0 .6rem}
