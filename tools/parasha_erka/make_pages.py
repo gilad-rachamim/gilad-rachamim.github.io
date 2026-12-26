@@ -204,14 +204,8 @@ thanks = f"""
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
 
-<section class="pr-card pr-share" aria-labelledby="sh-h">
-<h2 id="sh-h">🤝 עוד משפחה אחת לשולחן?</h2>
-<p>שלחו את הערכה לאח, לשכנה או לקבוצת ההורים. לחיצה אחת, וההודעה כבר כתובה.</p>
-<a class="mt-btn mt-green" data-ev="share_wa" href="https://wa.me/?text={U.quote(SHARE_TXT)}" rel="noopener">לשלוח בווטסאפ לחברים</a>
-</section>
-
 <section class="pr-card pr-hkbig" aria-labelledby="hk-h">
-<h2 id="hk-h">🕯️ הקדישו את העלון הקרוב</h2>
+<h2 id="hk-h">🕯️ הקדישו את העלון הקרוב ליקיריכם</h2>
 <p>לעילוי נשמת, לרפואה או להצלחה. השם שלכם יופיע במסגרת בראש הערכה, במייל שנשלח לכל המשפחות ובדפי פרשת השבוע באתר.</p>
 <p class="pr-hkprev" aria-live="polite">דברי התורה השבוע מוקדשים<br><b id="hk-prev">לעילוי נשמת …</b></p>
 <form id="hk-form" class="pr-hkform" action="{SCRIPT}" method="POST">
@@ -221,7 +215,7 @@ thanks = f"""
 <label>איזה עלון?<select name="week">{weeks()}</select></label>
 <label>השם שלכם<input name="name" type="text" maxlength="60" required autocomplete="name"></label>
 <label>טלפון, לאישור הנוסח<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
-<button class="mt-btn mt-gold" type="submit">להקדיש את העלון</button>
+<button class="mt-btn mt-gold" type="submit">הקדישו את העלון</button>
 <p class="pr-micro">בכל סכום, למשל 18 ₪ או 36 ₪. הערכה נשארת בחינם לכולם. מיזם חסד, בלי כוונת רווח.</p>
 </form>
 <div id="hk-pay" hidden tabindex="-1">
@@ -231,6 +225,12 @@ thanks = f"""
 <div class="pr-pay"><button class="mt-btn pr-copy" type="button" data-copy="0584049049">להעתיק את המספר</button>
 <a class="mt-btn pr-line" data-ev="donate_paypal" href="https://paypal.me/giladrachamim" target="_blank" rel="noopener">באשראי או ב-PayPal</a></div>
 </div>
+</section>
+
+<section class="pr-card pr-share" aria-labelledby="sh-h">
+<h2 id="sh-h">🤝 עוד משפחה אחת לשולחן?</h2>
+<p>שלחו את הערכה לאח, לשכנה או לקבוצת ההורים. לחיצה אחת, וההודעה כבר כתובה.</p>
+<a class="mt-btn mt-green" data-ev="share_wa" href="https://wa.me/?text={U.quote(SHARE_TXT)}" rel="noopener">לשלוח בווטסאפ לחברים</a>
 </section>
 
 <h2 class="mt-center pr-gifts">🎁 ועוד מתנות בשבילכם, מיד ובלי הרשמה</h2>
