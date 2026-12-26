@@ -1,0 +1,198 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "kivun-yerushalayim_ru",
+ "title": "Компас для молитвы: направление на Иерусалим",
+ "description": "Компас для молитвы онлайн: найдите направление на Иерусалим оттуда, где стоите, и посмотрите его на карте. Бесплатно и без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#kv-wrap{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:1rem auto .4rem;touch-action:none}#kv-dial{width:100%;height:100%}#kv-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #E8C766}#kv-deg{font-size:2rem;font-weight:800;text-align:center;margin:.4rem 0 0}#kv-msg{text-align:center;font-size:1.15rem;font-weight:700;min-height:1.6rem;margin:.2rem 0 .8rem}#kv-msg.ok{color:#6EE7A0}#kv-where{text-align:center;opacity:.85}.kv-row{display:grid;grid-template-columns:1fr;gap:.7rem;max-width:420px;margin:0 auto}.kv-row select{width:100%}#kv-map{height:320px;max-width:420px;margin:.7rem auto 0;border-radius:12px;direction:ltr}#kv-map[hidden]{display:none}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"В какой стороне Иерусалим из Тель-Авива?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Из Тель-Авива молятся в направлении на востоко-юго-восток, примерно 100 градусов от севера. Компас выше вычисляет точный угол по вашему местоположению.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать, куда молиться за границей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите в инструменте город из списка или разрешите определить местоположение, и золотая стрелка покажет кратчайшее направление на Иерусалим по прямой. В США, например, это северо-восток, а в Европе юго-восток.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли компас без интернета?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После загрузки страницы расчёт выполняется в вашем браузере и не зависит от сети. Датчик компаса и определение местоположения работают локально в телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Почему у меня компас не двигается?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На некоторых устройствах нужно разрешить доступ к датчикам движения. Если датчика компаса нет, перетащите циферблат пальцем и поверните его в ту сторону, куда вы смотрите.\"}}, {\"@type\": \"Question\", \"name\": \"На какую точку в Иерусалиме направляются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На Храмовую гору, место Храма. По Галахе молятся в сторону Иерусалима, а тот, кто находится в Иерусалиме, обращается к Храмовой горе.\"}}, {\"@type\": \"Question\", \"name\": \"Выносит ли инструмент галахические решения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Это вспомогательный инструмент, вычисляющий географическое направление по прямой. С галахическим вопросом, например в автобусе, поезде или закрытой комнате, обратитесь к раву.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли приложение для телефона?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Можно бесплатно присоединиться к тестированию приложения в Google Play, и оно работает без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё бесплатно, без регистрации и без рекламы. Это проект милосердия, без цели получения прибыли.\"}}]}</script>",
+ "og_title": "Компас для молитвы: направление на Иерусалим",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Направление на Иерусалим – компас",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Компас для молитвы: направление на Иерусалим</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Проект милосердия: бесплатно, без ограничений, без регистрации и без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">и ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Выберите город или разрешите определить местоположение, и получите золотую стрелку, показывающую, куда молиться. Без регистрации, без рекламы и без оплаты.</p>
+</header>
+<div class="tool">
+  <div id="kv-where">Выберите местоположение, чтобы начать</div>
+  <div id="kv-wrap"><div id="kv-ptr"></div>
+  <svg id="kv-dial" viewBox="-100 -100 200 200" role="img" aria-label="Компас, показывающий направление на Иерусалим">
+   <g id="kv-rot">
+    <circle r="96" fill="#183560" stroke="#E8C766" stroke-width="2"/>
+    <g id="kv-ticks"></g>
+    <text x="0" y="-70" text-anchor="middle" fill="#FF9C8F" font-size="13" font-weight="800">С</text>
+    <text x="0" y="82" text-anchor="middle" fill="#F2F5FB" font-size="13">Ю</text>
+    <text x="76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">В</text>
+    <text x="-76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">З</text>
+    <g id="kv-tgt"><path d="M0 -92 L9 -58 L0 -66 L-9 -58 Z" fill="#E8C766"/><circle cy="-48" r="3" fill="#E8C766"/></g>
+   </g>
+   <circle r="4" fill="#E8C766"/>
+  </svg></div>
+  <div id="kv-deg">--</div>
+  <div id="kv-msg">Поиск датчика…</div>
+  <div class="kv-row">
+    <select id="kv-city" aria-label="Выбор города"></select>
+    <button type="button" class="btn" id="kv-gps">Найти моё местоположение</button>
+    <div id="kv-gmsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-sensor">Включить датчик компаса</button>
+    <div id="kv-smsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-mapbtn" aria-controls="kv-map">Показать на карте</button>
+    <div id="kv-mmsg" class="sub" role="status"></div>
+  </div>
+  <div id="kv-map" hidden></div>
+  <p class="sub">Инструмент показывает приблизительное направление на Иерусалим (Храмовую гору) по прямой. Это не галахическое решение. Вдали от металла и магнитов точность выше. Проект милосердия, без цели получения прибыли.</p>
+  <p class="sub">Хотите в телефоне? <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Присоединяйтесь к бесплатному тестированию приложения «Направление на Иерусалим»</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Направление на Иерусалим: приложение для Android, скачать бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#92400e">
+    <img src="/assets/apps/icon-kivun-96.webp" srcset="/assets/apps/icon-kivun-96.webp 1x, /assets/apps/icon-kivun-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения «Направление на Иерусалим»">
+    <p>Компас, показывающий, где Иерусалим относительно вас</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kivun&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkivun_app" target="_blank" rel="noopener" data-app-dl="kivun" data-mv="app_kivun_tool" aria-label="Скачать из Google Play: «Направление на Иерусалим»"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/ru/#app-kivun">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/ru/#app-shaot" data-mv="apps_prev">→ Учёт смен и часов</a><a href="/kelim/apps/ru/" data-mv="apps_all">Все приложения</a><a href="/kelim/apps/ru/#app-kniyot" data-mv="apps_next">Список покупок для софера ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Направление на Иерусалим: куда обращаться в молитве</h2>
+  <p>Евреи молятся в сторону Иерусалима, а в нём в сторону Храмовой горы, места Храма. Тот, кто находится в Земле Израиля, обращается к Иерусалиму, тот, кто в Иерусалиме, к Храмовой горе, а тот, кто за границей, к Земле Израиля. Практическая трудность проста: в новом доме, в гостинице, за границей или на военной базе не всегда знаешь, куда именно повернуться. Компас вверху страницы отвечает на этот вопрос за несколько секунд.</p>
+  <h3>Как пользоваться компасом</h3>
+  <p>Выберите город из списка или нажмите «Найти моё местоположение». Инструмент вычисляет угол от вашего места на Иерусалим и показывает его в градусах от севера. В телефоне с датчиком компаса циферблат вращается вместе с вами, а золотая стрелка указывает на Иерусалим. Когда вы наведётесь с точностью до пяти градусов, появится сообщение «Вы смотрите на Иерусалим», а телефон слегка завибрирует.</p>
+  <h3>Что делать, если нет датчика</h3>
+  <p>В настольном компьютере датчика компаса нет. Тогда перетащите циферблат пальцем или мышью и поверните его по известному вам направлению на север, например по окну, улице или другому компасу. Стрелка всё равно покажет правильный угол относительно севера.</p>
+  <h2>Направление на Иерусалим по городам</h2>
+  <p>Угол меняется в зависимости от места. Вот несколько примеров для общего представления, а инструмент точно вычисляет каждый:</p>
+  <h3>В Израиле</h3>
+  <p>Из Тель-Авива, Ашдода и Нетании направление на восток с небольшим уклоном к югу. Из Хайфы, Тверии и Цфата на юго-восток или юг. Из Беэр-Шевы на северо-восток, а из Эйлата на север с уклоном к северо-западу. Из Бейт-Шемеша на востоко-северо-восток, а из Ариэля на юго-юго-восток.</p>
+  <h3>В Северной Америке</h3>
+  <p>Из Нью-Йорка, Торонто и Лос-Анджелеса молятся в сторону северо-востока, потому что кратчайший путь по поверхности Земли проходит над Атлантическим океаном и севернее него. Это удивляет тех, кто ждёт направления строго на восток.</p>
+  <h3>В Европе</h3>
+  <p>Из Лондона, Парижа, Амстердама и Цюриха направление на юго-восток. Из Москвы на юг с небольшим уклоном к юго-западу.</p>
+  <h3>В Южном полушарии и Африке</h3>
+  <p>Из Буэнос-Айреса и Йоханнесбурга направление на северо-восток или востоко-северо-восток, а из Сиднея и Мельбурна на западо-северо-запад, через Азию. Из Касабланки на восток.</p>
+  <h2>Почему угол не всегда кажется логичным</h2>
+  <p>Земля круглая, поэтому кратчайший путь между двумя точками — это дуга, а не прямая линия на плоской карте. На обычной карте Нью-Йорк выглядит «строго западнее» Иерусалима, но верное направление — северо-восток. Инструмент использует расчёт по большому кругу, тот же метод, которым лётчики и моряки прокладывают маршруты.</p>
+  <h3>Чем отличается магнитный север от истинного</h3>
+  <p>Компас телефона считывает магнитное поле Земли и почти всегда поправляет его на истинный север. Тем не менее местные магнитные поля от магнитов, железных корпусов и машины могут исказить показания. Стоит держаться от них подальше и откалибровать устройство, описав в воздухе движение ∞.</p>
+  <h2>Когда это важно</h2>
+  <p>В каждой молитве, когда обращаются к Иерусалиму: <a class="gold" href="/kodesh/boker/ru/">Молитва шахарит</a>, <a class="gold" href="/kodesh/mincha/en/">минха (на английском)</a> и <a class="gold" href="/kodesh/arvit/en/">арвит (на английском)</a>, и особенно в молитве Амида. В поездке, на прогулке, в больнице и на милуиме не всегда есть постоянная синагога с арон а-кодеш, указывающим направление.</p>
+  <h3>В гостинице, в новом доме и на базе</h3>
+  <p>Тот, кто гостит в чужом доме, живёт в гостинице или служит на базе, может проверить направление один раз и отметить его в комнате. Инструмент запоминает последний выбранный город, так что в следующий раз он открывается сразу.</p>
+  <h3>Ещё инструменты для молитвы на сайте</h3>
+  <p>На сайте есть также <a class="gold" href="/kodesh/dapei-tefila/en/">листы молитв для печати (на английском)</a>, <a class="gold" href="/kodesh/tehillim/ru/">Теилим по ссылке</a>, <a class="gold" href="/kodesh/luach-ivri/ru/">еврейский календарь</a>, <a class="gold" href="/kodesh/taarichim/ru/">калькулятор дат</a> и <a class="gold" href="/kodesh/beit-knesset/ru/">инструменты для синагоги</a>.</p>
+  <h2>Компас для молитвы на карте</h2>
+  <p>Нажатие на «Показать на карте» открывает карту с линией от вашего места до Храмовой горы. Это помогает, когда в телефоне нет датчика или датчик скачет: найдите на карте улицу, на которой стоите, посмотрите, куда уходит линия относительно неё, и повернитесь в ту же сторону. Угловой дом, главная дорога или берег моря дают более понятный ориентир, чем число градусов. Карта загружается только после нажатия, поэтому страница остаётся лёгкой и быстрой, а берётся она из OpenStreetMap.</p>
+  <h3>Направление молитвы без компаса и без телефона</h3>
+  <p>Есть приметы, которые помогают и без устройств. В синагоге арон а-кодеш обычно стоит у той стены, в сторону которой молятся. В Израиле солнце встаёт на востоке и садится на западе, а в полдень находится на юге, так что стороны света можно прикинуть. Кто знает, где от него Средиземное море, знает, что там запад. Эти приметы дают лишь общее направление, поэтому стоит один раз проверить по компасу и запомнить.</p>
+  <h3>Как читать градусы</h3>
+  <p>Число под циферблатом отсчитывается от севера по часовой стрелке. Ноль — север, девяносто — восток, сто восемьдесят — юг, двести семьдесят — запад. Если у вас написано сто, повернитесь на восток и чуть к югу. Если написано сорок пять, встаньте точно между севером и востоком.</p>
+  <h2>Что проверить, если направление кажется неверным</h2>
+  <p>Сначала проверьте, что выбран правильный город или что определение местоположения разрешено. Затем отойдите от компьютера, холодильника, динамика и железных рам и держите телефон плашмя, параллельно полу. Чехол с магнитом может отклонить показания на десятки градусов, и его стоит на минуту снять. Если циферблат всё ещё скачет, воспользуйтесь картой.</p>
+  <h2>Без регистрации, без рекламы, бесплатно</h2>
+  <p>Большинство молитвенных компасов требуют регистрации, показывают рекламу или работают только в приложении. Здесь всё открыто: зашли, выбрали город и получили направление. Ваше местоположение нам не отправляется, а расчёт выполняется в браузере. Инструмент входит в «Келим кодеш», бесплатные инструменты для общины, проект милосердия без цели получения прибыли.</p>
+  <h3>Приложение в телефоне</h3>
+  <p>Кому нужен компас, который всегда работает с главного экрана, не открывая браузер, может присоединиться к бесплатному тестированию приложения через <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Google Play</a>. Приложение работает и без подключения к интернету.</p>
+  <h3>Галахическое замечание</h3>
+  <p>Инструмент вычисляет только географическое направление. Галахические вопросы, например о молитве в транспорте, в закрытой комнате или когда направление узнать невозможно, следует задать раву.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>В какой стороне Иерусалим из Тель-Авива?</summary><p>Из Тель-Авива молятся в направлении на востоко-юго-восток, примерно 100 градусов от севера. Компас выше вычисляет точный угол по вашему местоположению.</p></details>
+  <details><summary>Как узнать, куда молиться за границей?</summary><p>Выберите в инструменте город из списка или разрешите определить местоположение, и золотая стрелка покажет кратчайшее направление на Иерусалим по прямой. В США, например, это северо-восток, а в Европе юго-восток.</p></details>
+  <details><summary>Работает ли компас без интернета?</summary><p>Да. После загрузки страницы расчёт выполняется в вашем браузере и не зависит от сети. Датчик компаса и определение местоположения работают локально в телефоне.</p></details>
+  <details><summary>Почему у меня компас не двигается?</summary><p>На некоторых устройствах нужно разрешить доступ к датчикам движения. Если датчика компаса нет, перетащите циферблат пальцем и поверните его в ту сторону, куда вы смотрите.</p></details>
+  <details><summary>На какую точку в Иерусалиме направляются?</summary><p>На Храмовую гору, место Храма. По Галахе молятся в сторону Иерусалима, а тот, кто находится в Иерусалиме, обращается к Храмовой горе.</p></details>
+  <details><summary>Выносит ли инструмент галахические решения?</summary><p>Нет. Это вспомогательный инструмент, вычисляющий географическое направление по прямой. С галахическим вопросом, например в автобусе, поезде или закрытой комнате, обратитесь к раву.</p></details>
+  <details><summary>Есть ли приложение для телефона?</summary><p>Да. Можно бесплатно присоединиться к тестированию приложения в Google Play, и оно работает без регистрации и без рекламы.</p></details>
+  <details><summary>Инструмент бесплатный?</summary><p>Да. Всё бесплатно, без регистрации и без рекламы. Это проект милосердия, без цели получения прибыли.</p></details>
+</section>
+<!--/seo-txt-->
+<script>
+(function(){
+var JER=[31.7780,35.2354];
+var CITIES=[
+["Иерусалим – центр",31.7683,35.2137],["Бейт-Шемеш",31.7305,34.9886],["Тель-Авив",32.0853,34.7818],["Хайфа",32.7940,34.9896],["Беэр-Шева",31.2530,34.7915],["Эйлат",29.5577,34.9519],["Тверия",32.7959,35.5311],["Цфат",32.9646,35.4960],["Ашдод",31.8044,34.6553],["Нетания",32.3215,34.8532],["Петах-Тиква",32.0840,34.8878],["Бней-Брак",32.0840,34.8338],["Модиин-Илит",31.9333,35.0436],["Ариэль",32.1060,35.1690],["Кирьят-Шмона",33.2075,35.5696],
+["Нью-Йорк",40.7128,-74.0060],["Лос-Анджелес",34.0522,-118.2437],["Майами",25.7617,-80.1918],["Торонто",43.6532,-79.3832],["Лондон",51.5072,-0.1276],["Париж",48.8566,2.3522],["Москва",55.7558,37.6173],["Берлин",52.5200,13.4050],["Буэнос-Айрес",-34.6037,-58.3816],["Сидней",-33.8688,151.2093],["Йоханнесбург",-26.2041,28.0473],["Мельбурн",-37.8136,144.9631],["Касабланка",33.5731,-7.5898],["Амстердам",52.3676,4.9041],["Цюрих",47.3769,8.5417]];
+var S={city:0,lat:null,lon:null};
+try{var t=JSON.parse(localStorage.getItem("kivun-web-v1"));if(t)S=t}catch(e){}
+function save(){try{localStorage.setItem("kivun-web-v1",JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}
+var rad=Math.PI/180;
+function bearing(la,lo){var p1=la*rad,p2=JER[0]*rad,dl=(JER[1]-lo)*rad;var y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)/rad+360)%360}
+function dist(la,lo){var p1=la*rad,p2=JER[0]*rad,dp=p2-p1,dl=(JER[1]-lo)*rad;var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+var tk="";for(var i=0;i<72;i++){var a=i*5,l=a%90===0?12:a%30===0?8:4;tk+='<line x1="0" y1="-92" x2="0" y2="'+(-92+l)+'" stroke="#A9BBDA" stroke-width="'+(a%30===0?1.6:.8)+'" transform="rotate('+a+')"/>'}
+$("#kv-ticks").innerHTML=tk;
+var sel=$("#kv-city");
+sel.innerHTML='<option value="gps" hidden>Найденное место</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
+function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"Моё местоположение"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
+var brg=0,head=0,hasSensor=false,aligned=false,lastHead=null;
+function refresh(){var p=pos();brg=bearing(p[0],p[1]);var d=dist(p[0],p[1]);sel.value=String(S.city);
+$("#kv-where").textContent=p[2]+" · "+(d<1?"меньше км":Math.round(d).toLocaleString("ru-RU")+" км до Иерусалима");
+$("#kv-tgt").setAttribute("transform","rotate("+brg.toFixed(1)+")");draw();if(map)drawMap()}
+function draw(){$("#kv-rot").setAttribute("transform","rotate("+(-head).toFixed(1)+")");
+var diff=((brg-head+540)%360)-180,ad=Math.abs(diff);
+$("#kv-deg").textContent=Math.round(brg)+"° от севера";
+var m=$("#kv-msg");
+if(!hasSensor&&lastHead===null){m.textContent="Поверните циферблат пальцем или включите датчик компаса";m.className="";return}
+if(ad<=5){m.textContent="✓ Вы смотрите на Иерусалим";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
+else{aligned=false;m.className="";m.textContent=(diff>0?"Поверните направо на ":"Поверните налево на ")+Math.round(ad)+"°"}}
+function onOri(e){var az=null;
+if(typeof e.webkitCompassHeading==="number")az=e.webkitCompassHeading;
+else if(e.absolute&&typeof e.alpha==="number")az=(360-e.alpha)%360;
+if(az===null)return;hasSensor=true;lastHead=az;
+var d=((az-head+540)%360)-180;head=(head+d*0.35+360)%360;draw()}
+function startSensor(){
+var D=window.DeviceOrientationEvent;
+if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="Нет доступа к датчику – перетащите циферблат пальцем."}).catch(function(){$("#kv-smsg").textContent="Датчик недоступен – перетащите циферблат пальцем."})}
+else if(D){window.addEventListener("deviceorientationabsolute",onOri,true);window.addEventListener("deviceorientation",onOri,true);
+setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="Датчик компаса не обнаружен – перетащите циферблат пальцем."},2500)}
+else $("#kv-smsg").textContent="Нет датчика компаса – перетащите циферблат пальцем."}
+sel.onchange=function(){if(sel.value==="gps")return;S.city=+sel.value;save();refresh()};
+$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="Поиск…";
+if(!navigator.geolocation){g.textContent="Здесь недоступно – выберите город из списка.";return}
+navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="Местоположение найдено ✓";refresh()},function(er){g.textContent=er.code===1?"Нет доступа к местоположению – выберите город из списка.":"Местоположение не найдено – выберите город из списка."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
+$("#kv-sensor").onclick=startSensor;
+var drag=null,dw=$("#kv-wrap");
+function ang(e){var r=dw.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))/rad}
+dw.onpointerdown=function(e){if(hasSensor)return;drag={a:ang(e),h:head};dw.setPointerCapture(e.pointerId)};
+dw.onpointermove=function(e){if(!drag)return;head=(drag.h-(ang(e)-drag.a)+720)%360;lastHead=head;draw()};
+dw.onpointerup=function(){drag=null};
+var map=null,line=null,marks=null;
+function drawMap(){if(!map)return;var p=pos(),a=[p[0],p[1]],L=window.L;
+if(line){map.removeLayer(line);map.removeLayer(marks)}
+var pts=[],la1=a[0]*rad,lo1=a[1]*rad,la2=JER[0]*rad,lo2=JER[1]*rad,d=dist(a[0],a[1])/6371;
+for(var i=0;i<=64;i++){var f=i/64,A=d?Math.sin((1-f)*d)/Math.sin(d):1-f,B=d?Math.sin(f*d)/Math.sin(d):f;
+var x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2);
+var lon=Math.atan2(y,x)/rad;if(pts.length){var prev=pts[pts.length-1][1];while(lon-prev>180)lon-=360;while(lon-prev<-180)lon+=360}
+pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))/rad,lon])}
+var end=pts[pts.length-1];
+line=L.polyline(pts,{color:"#d97706",weight:4}).addTo(map);
+marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("Вы здесь"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("Храмовая гора")]).addTo(map);
+map.fitBounds(line.getBounds(),{padding:[30,30],maxZoom:15,animate:false})}
+function showMap(){var box=$("#kv-map"),m=$("#kv-mmsg");box.hidden=false;map=window.L.map(box,{scrollWheelZoom:false});
+window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);m.textContent="";drawMap()}
+$("#kv-mapbtn").onclick=function(){var b=this,m=$("#kv-mmsg");if(map){drawMap();return}
+b.disabled=true;m.textContent="Загрузка карты…";
+var c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+var j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+function fail(){b.disabled=false;m.textContent="Карта не загрузилась. Проверьте соединение и попробуйте снова.";j.remove();c.remove()}
+c.onload=function(){document.body.appendChild(j)};c.onerror=fail;j.onload=function(){b.disabled=false;showMap()};j.onerror=fail;
+document.head.appendChild(c)};
+refresh();
+var D2=window.DeviceOrientationEvent;
+if(D2&&typeof D2.requestPermission!=="function"){startSensor()}
+})();
+</script>

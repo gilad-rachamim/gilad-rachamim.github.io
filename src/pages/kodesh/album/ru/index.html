@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "album_ru",
+ "title": "Фотоальбом для печати: бесплатный PDF",
+ "description": "Фотоальбом для печати: выберите снимки, стиль и макет, добавьте имена, дату и посвящение и скачайте PDF. Фото никуда не загружаются. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/album.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать фотоальбом для печати?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите фото, стиль и макет страницы, напишите заголовок и посвящение и нажмите «Сохранить в PDF или распечатать». PDF отправьте в типографию или фотосалон.\"}}, {\"@type\": \"Question\", \"name\": \"Почему не печатаются цвета?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отметьте в окне печати «Фоновая графика», тогда напечатаются и фон, и цвета.\"}}, {\"@type\": \"Question\", \"name\": \"Фото загружаются в интернет?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они остаются в вашем браузере и никуда не отправляются.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сам альбом бесплатный. Платить нужно только за печать.\"}}, {\"@type\": \"Question\", \"name\": \"Где напечатать альбом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сохраните PDF и отправьте в фотосалон или типографию либо распечатайте дома на цветном принтере.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/album-ru.js\" defer></script>",
+ "og_title": "Фотоальбом к семейному торжеству, PDF для печати",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Фотоальбом для печати",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Фотоальбом для печати</h1>
+  <p class="sub">К бар-мицве, бат-мицве, свадьбе, брит-миле и любому торжеству. Выберите фото и стиль, напишите имена и посвящение и получите PDF для печати дома или в типографии.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="al-form" onsubmit="return false">
+    <label class="al-drop" id="al-drop"><b>📷 Выбрать фото</b><span>или перетащите сюда. Можно сразу несколько.</span>
+      <input type="file" id="al-files" accept="image/*" multiple></label>
+    <p id="al-status" aria-live="polite"></p>
+    <ul class="al-thumbs" id="al-thumbs"></ul>
+    <div class="share-row" id="al-tools" hidden><span class="opt" style="align-self:center">☆ = фото на обложку · стрелки меняют порядок</span><button class="btn btn-line btn-sm" type="button" id="al-clear">Удалить все фото</button></div>
+    <div class="al-row" style="margin-top:1rem">
+      <div class="field"><label for="al-event">Торжество</label><select id="al-event" name="event"><option value="barmitzva">Бар-мицва</option><option value="batmitzva">Бат-мицва</option><option value="chatuna">Свадьба</option><option value="brit">Брит-мила</option><option value="other">Другое</option></select></div>
+      <div class="field"><label for="al-title">Заголовок <span class="opt">(можно изменить)</span></label><input id="al-title" name="title" type="text" maxlength="50" placeholder="по торжеству"></div>
+    </div>
+    <div class="field"><label for="al-names">Имена</label><input id="al-names" name="names" type="text" maxlength="60" placeholder="Нетанэль · или: Элия и Шира"></div>
+    <div class="field"><label for="al-date">Дата</label><input id="al-date" name="date" type="text" maxlength="50" placeholder="Рош ходеш адар 5787"></div>
+    <fieldset class="al-styles"><legend>Стиль</legend>
+      <label><input type="radio" name="st" value="lavan" checked><span class="sw sw-lavan"></span>Белый с золотом</label>
+      <label><input type="radio" name="st" value="blue"><span class="sw sw-blue"></span>Синий с золотом</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Чёрный с золотом</label>
+      <label><input type="radio" name="st" value="pastel"><span class="sw sw-pastel"></span>Нежная пастель</label>
+    </fieldset>
+    <div class="al-row">
+      <div class="field"><label for="al-layout">Фото на странице</label><select id="al-layout" name="layout"><option value="mix" selected>По-разному (от 1 до 4)</option><option value="1">Одно фото</option><option value="2">Два</option><option value="3">Три</option><option value="4">Четыре</option></select></div>
+      <div class="field"><label for="al-size">Размер</label><select id="al-size" name="size"><option value="land" selected>A4 альбомный</option><option value="port">A4 книжный</option><option value="sq">Квадрат 21 на 21</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="fit"> <span>Не обрезать фото (кадр помещается целиком)</span></label>
+    <div class="field" style="margin-top:.8rem"><label for="al-ded">Фраза на последнюю страницу <span class="opt">(поздравление или посвящение)</span></label><textarea id="al-ded" name="ded" rows="2" maxlength="220"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="al-printbtn">🖨️ Сохранить в PDF или распечатать</button></div>
+    <p class="privacy">Фото не загружаются ни на какой сервер. Они остаются в вашем браузере, и после закрытия страницы ничего не сохраняется. В окне печати выберите «Сохранить как PDF» и отметьте «Фоновая графика», чтобы цвета напечатались. PDF можно отправить в типографию или фотосалон.</p>
+  </form>
+</div>
+
+<div class="tool" id="al-prev-wrap">
+  <p class="al-prev-h">Так это будет выглядеть <span id="al-count"></span></p>
+  <div class="al-book" id="al-book"></div>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Ещё к празднику: <a class="gold" href="/kodesh/brachon/ru/">Брошюры с благословениями для печати с посвящением</a> · <a class="gold" href="/kelim/tochen/matzeget/en/">Презентация и ролик из фотографий (на английском)</a> · <a class="gold" href="/kodesh/simcha/ru/">Приглашения на любое торжество</a> · <a class="gold" href="/kodesh/brachot/ru/">Поздравления на любой случай</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Красивый фотоальбом без приложения и без оплаты</h2>
+  <p>Альбом с бар-мицвы, бат-мицвы, свадьбы или брит-милы – память на всю жизнь. Здесь вы выбираете фото, стиль и макет страницы, пишете имена, дату и посвящение и получаете PDF, готовый к печати дома, в фотосалоне или в типографии.</p>
+  <h3>Расставляем страницы</h3>
+  <p>Загрузите сразу несколько фото, отметьте звёздочкой снимок для обложки и меняйте порядок стрелками. Выберите от одного до четырёх фото на странице или разное количество, а при желании сделайте так, чтобы снимки не обрезались.</p>
+  <h3>Четыре стиля и три размера</h3>
+  <p>Белый с золотом, синий с золотом, чёрный с золотом и нежная пастель. A4 альбомный, A4 книжный или квадрат 21 на 21. На последней странице есть место для поздравления или посвящения.</p>
+  <h3>Фото остаются у вас</h3>
+  <p>Фото не загружаются ни на какой сервер. Они остаются в браузере, и после закрытия страницы ничего не сохраняется. Ещё к празднику: <a class="gold" href="/kodesh/brachon/ru/">Брошюры с благословениями для печати</a>, <a class="gold" href="/kelim/tochen/matzeget/en/">Презентация из фотографий (на английском)</a> и <a class="gold" href="/kodesh/simcha/ru/">Приглашения на любое торжество</a>.</p>
+  <h3>Как собрать альбом</h3>
+  <p>Выберите фото из телефона или компьютера, сколько угодно за один раз. Отметьте звёздочкой снимок для обложки и переставьте фото стрелками. Выберите, сколько снимков на странице – от одного до четырёх – или вариант «По-разному» для разнообразной вёрстки.</p>
+  <h3>Размер для печати</h3>
+  <p>A4 альбомный или книжный, либо квадрат 21 на 21 сантиметр. Опция «Не обрезать фото» оставляет каждый снимок целым. В конце сохраните PDF и отправьте в фотосалон или типографию либо распечатайте дома.</p>
+  <h3>Ваши фото остаются у вас</h3>
+  <p>Альбом собирается в браузере. Фото не загружаются ни на какой сервер, регистрация не нужна. На последней странице можно добавить поздравление или посвящение.</p>
+  <h3>Бесплатно, ради общего блага</h3>
+  <p>Здесь нет оплаты, подписки и рекламы, и регистрироваться не нужно. Страница сделана так, чтобы каждый мог легко ею пользоваться с телефона или компьютера. Если она вам помогла, поделитесь ею с общиной или семьёй.</p>
+  <h3>Страница посвящения</h3>
+  <p>Первая страница с поздравлением, именем и датой.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать фотоальбом для печати?</summary><p>Выберите фото, стиль и макет страницы, напишите заголовок и посвящение и нажмите «Сохранить в PDF или распечатать». PDF отправьте в типографию или фотосалон.</p></details>
+  <details><summary>Почему не печатаются цвета?</summary><p>Отметьте в окне печати «Фоновая графика», тогда напечатаются и фон, и цвета.</p></details>
+  <details><summary>Фото загружаются в интернет?</summary><p>Нет. Они остаются в вашем браузере и никуда не отправляются.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Сам альбом бесплатный. Платить нужно только за печать.</p></details>
+  <details><summary>Где напечатать альбом?</summary><p>Сохраните PDF и отправьте в фотосалон или типографию либо распечатайте дома на цветном принтере.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Можно ли сделать цифровой альбом к бат-мицве или бар-мицве?</summary><p>Да. Получается файл PDF, его можно отправить в WhatsApp или листать на телефоне, даже не печатая.</p></details>
+  <details><summary>Как оформить альбом к бар-мицве?</summary><p>Выберите цветовой стиль и число фото на странице, отметьте звёздочкой снимок для обложки и добавьте имя, дату и фразу на последнюю страницу.</p></details>
+</section>
+<!--/seo-txt-->

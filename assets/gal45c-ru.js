@@ -10,7 +10,8 @@
   function yearsText(y) {
     var n = parseInt(y, 10);
     if (!n || n < 1 || n > 90) return 'За все годы';
-    return n === 1 ? 'год' : n === 2 ? '2 года' : n + ' лет';
+    var d = n % 10, h = n % 100;
+    return n + (d === 1 && h !== 11 ? ' год' : d >= 2 && d <= 4 && (h < 10 || h >= 20) ? ' года' : ' лет');
   }
   function fill(tpl, name, years, fallback, from) {
     var t = tpl.split('{שם}').join((name || '').trim() || fallback).split('{שנים}').join(yearsText(years));
