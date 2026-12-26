@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "yomi",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "yomi_ru",
+ "title": "Ежедневная учеба Танаха и Мишны: план до даты",
+ "description": "Ежедневная учеба Танаха и Мишны: выберите книгу и срок и получите дневную норму, таблицу для отметок, ссылку на Сефарию и файл для календаря.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько глав в день, чтобы закончить Танах за год?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 глав за год – это примерно от двух до трёх глав в день. Инструмент точно считает по выбранным вами датам.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько глав в Мишне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"525 глав и 4192 мишны в 63 трактатах.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли добавить план в календарь?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Скачайте файл календаря, и каждый день добавится со своими главами и ссылкой на Сефарию.\"}}, {\"@type\": \"Question\", \"name\": \"Можно не учить в шаббат?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отметьте, учить ли в шаббат, и расчёт обновится.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько глав в Танахе?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 глав.\"}}, {\"@type\": \"Question\", \"name\": \"Если я пропустил день, план ломается?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Можно наверстать или составить новый план с сегодняшнего дня с той же датой окончания, и инструмент распределит заново.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-ru.js\"></script><script src=\"/assets/hitkadmut-ru.js\" defer></script>",
+ "og_title": "Ежедневная учеба Танаха и Мишны",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Ежедневная учеба",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Ежедневная учеба Танаха и Мишны</h1>
+  <p class="sub">Закончить весь Танах, Мишну или любую другую книгу. Выберите срок и получите норму на каждый день.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="ly-plans-wrap" hidden>
+    <div class="field"><label for="ly-plans">Мои планы</label><select id="ly-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-newplan">+ Новый план</button><button class="linkish" type="button" id="ly-del">Удалить план</button></div>
+  </div>
+
+  <div id="ly-out" hidden>
+    <p class="hk-strip no-print" data-hk="yomi" data-goal="5" data-tool="yomi" data-what="Учёба" hidden style="margin-top:1rem"></p>
+    <div class="today-box" id="ly-today" style="margin-top:1rem"></div>
+    <div id="ly-hk" class="no-print" hidden></div>
+    <div class="sum-box" id="ly-sum" style="margin-top:1rem"></div>
+    <div class="panel no-print">
+      <div class="row2">
+        <div class="field"><label for="ly-ics-range">Что добавить в календарь?</label><select id="ly-ics-range"><option value="31">Ближайший месяц</option><option value="92">Ближайшие 3 месяца</option><option value="all">Весь план</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn btn-gold" type="button" id="ly-ics">Добавить в календарь (ics)</button></div>
+      </div>
+      <p class="ios-tip" id="ly-tip" hidden>Файл скачан. Откройте его, и календарь предложит добавить дни учёбы, каждый с главами этого дня и ссылкой на Сефарию. В Google Календаре на компьютере: Настройки ← Импорт.</p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-print">Распечатать таблицу</button></div>
+    </div>
+    <div id="ly-table" style="margin-top:1rem"></div>
+  </div>
+
+  <form class="panel no-print" id="ly-form" novalidate>
+    <h2>Новый план</h2>
+    <div class="field"><span class="label">В одно нажатие</span>
+      <div class="chips">
+        <button type="button" data-preset="tanakh|all|y1">Танах за год</button>
+        <button type="button" data-preset="tanakh|all|y3">Танах за 3 года</button>
+        <button type="button" data-preset="mishnah|all|y3|m">Мишна за 3 года</button>
+        <button type="button" data-preset="tanakh|=תהילים|m1">Теилим за месяц</button>
+        <button type="button" data-preset="mishnah|=אבות|m1">Пиркей Авот за месяц</button>
+        <button type="button" data-preset="rambam|all|y3">Рамбам за 3 года</button>
+        <button type="button" data-preset="bavli|=ברכות|m3">Трактат Брахот за 3 месяца</button>
+      </div>
+      <span class="note">Или выберите сами:</span></div>
+    <div class="field"><label for="ly-what">Что учим?</label><select id="ly-what"><option value="tanakh">Танах</option><option value="mishnah">Мишна</option><option value="rambam">Рамбам, «Мишне Тора»</option><option value="bavli">Гемара, Вавилонский Талмуд</option><option value="other">Другая книга</option></select></div>
+    <div class="field" id="ly-part-wrap"><label for="ly-part">Какая часть?</label><select id="ly-part"></select></div>
+    <div class="field" id="ly-unit-wrap" hidden><label for="ly-unit">Согласно</label><select id="ly-unit"><option value="c">главы (525)</option><option value="m">мишны (4192)</option></select></div>
+    <div id="ly-other" hidden style="display:grid;gap:.9rem">
+      <div class="field"><label for="ly-oname">Название книги</label><input id="ly-oname" type="text" maxlength="50" placeholder="Например: «Мишна брура», часть 1; трактат Брахот"></div>
+      <div class="row2">
+        <div class="field"><label for="ly-ocount">Сколько в ней?</label><input id="ly-ocount" type="number" min="1" max="20000" inputmode="numeric" placeholder="Например: 63"></div>
+        <div class="field"><label for="ly-ounit">Чего?</label><select id="ly-ounit"><option value="perek">Глав</option><option value="daf">Листов</option><option value="amud">Страниц</option><option value="siman">Параграфов</option><option value="shiur">Уроков</option></select></div>
+      </div>
+      <div class="field"><label for="ly-ofirst">Начать с номера <span class="opt">(в Гемаре начинают с листа 2)</span></label><input id="ly-ofirst" type="number" min="1" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="ly-len">За какой срок закончить?</label><select id="ly-len"><option value="m1">Месяц</option><option value="m3">3 месяца</option><option value="m6">Полгода</option><option value="y1" selected>Год</option><option value="y2">Два года</option><option value="y3">Три года</option><option value="date">До даты, которую выберу</option></select></div>
+      <div class="field"><label for="ly-start">Начать</label><input id="ly-start" type="date"></div>
+    </div>
+    <div class="field" id="ly-end-wrap" hidden><label for="ly-end">Закончить к</label><input id="ly-end" type="date"></div>
+    <div class="row2">
+      <div class="field"><label for="ly-time">Время в календаре</label><input id="ly-time" type="time" value="21:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="ly-shabbat" checked> Учить и в шаббат</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Посчитать, сколько в день</button>
+    <p class="status" id="ly-st" role="status"></p>
+  </form>
+
+  <p class="note no-print" style="margin-top:.8rem">Количество глав – по Сефарии: 929 глав в Танахе (39 книг), 525 глав в Мишне (63 трактата, включая 6-ю главу Авот и 4-ю главу Бикурим), 4192 мишны. Рамбам, «Мишне Тора»: 84 раздела законов, 1006 глав (включая порядок молитв). Вавилонский Талмуд: 37 трактатов, 2684 листа. Текст на сегодня загружается из Сефарии по открытой лицензии.</p>
+  <div class="local-note no-print"><span>🔒</span><span>План и отметки хранятся только в этом телефоне.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Ежедневная учеба Танаха и Мишны: сколько глав в день, таблица для отметок и календарь. Бесплатно" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+  <p class="disclaimer no-print"><a class="gold" href="/limudim/ru/">Все инструменты для учёбы</a> · бесплатно · без регистрации</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ежедневный план учёбы, чтобы закончить Танах или Мишну</h2>
+  <p>Хотите закончить весь Танах за год, Мишну за три года или другую книгу к определённой дате? Выберите что и за сколько и получите норму на каждый день с таблицей по датам для отметок.</p>
+  <h3>Планы в одно нажатие</h3>
+  <p>Танах за год, Танах за три года, Мишна за три года, Теилим за месяц, Пиркей Авот за месяц, Рамбам за три года и трактат Брахот за три месяца. Или выберите сами: Гемара, Рамбам или любая книга, для которой вы укажете число глав или листов.</p>
+  <h3>В календаре и на бумаге</h3>
+  <p>Добавьте план в календарь телефона: каждый день со своими главами и ссылкой на учёбу в Сефарии. Таблицу можно также распечатать и повесить. Можно выбрать, учить ли в шаббат.</p>
+  <p>929 глав Танаха, 525 глав Мишны, 2684 листа Гемары. Постоянные циклы по всем ним есть на странице <a class="gold" href="/limudim/olami/ru/">«Учим вместе со всем миром»</a>, а для возвышения души: <a class="gold" href="/limudim/ilui/ru/">мишны по буквам имени</a>.</p>
+  <h3>Сколько учить в день, чтобы закончить</h3>
+  <p>Танах разделён на 929 глав: по главе в день – примерно два с половиной года, по три главы – меньше года. Мишна разделена на 525 глав: по главе в день – чуть меньше полутора лет. Инструмент считает, сколько глав в день нужно к дате, к которой вы хотите закончить, и строит таблицу для отметок. Кто предпочитает учиться вместе со всеми в одном темпе, найдёт даф йоми, Рамбам йоми и 929 на странице <a class="gold" href="/limudim/olami/ru/">«Учим вместе со всем миром»</a>.</p>
+  <h3>В заслугу кому-то</h3>
+  <p>Учёбу можно посвятить возвышению души или выздоровлению.</p>
+  <h3>Что учить сегодня</h3>
+  <p>Каждый день в календаре указано, что учить.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сколько глав в день, чтобы закончить Танах за год?</summary><p>929 глав за год – это примерно от двух до трёх глав в день. Инструмент точно считает по выбранным вами датам.</p></details>
+  <details><summary>Сколько глав в Мишне?</summary><p>525 глав и 4192 мишны в 63 трактатах.</p></details>
+  <details><summary>Можно ли добавить план в календарь?</summary><p>Да. Скачайте файл календаря, и каждый день добавится со своими главами и ссылкой на Сефарию.</p></details>
+  <details><summary>Можно не учить в шаббат?</summary><p>Да. Отметьте, учить ли в шаббат, и расчёт обновится.</p></details>
+  <details><summary>Сколько глав в Танахе?</summary><p>929 глав.</p></details>
+  <details><summary>Если я пропустил день, план ломается?</summary><p>Нет. Можно наверстать или составить новый план с сегодняшнего дня с той же датой окончания, и инструмент распределит заново.</p></details>
+</section>
+<!--/seo-txt-->
