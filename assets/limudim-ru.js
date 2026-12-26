@@ -23,16 +23,8 @@
   function longDate(s) { var d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
-  // ---------- גימטריה למספרי פרקים ----------
-  function gem(n) {
-    var ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
-    var s = '';
-    while (n >= 400) { s += 'ת'; n -= 400; }
-    if (n >= 100) { s += hund[Math.floor(n / 100)]; n %= 100; }
-    if (n === 15) return s + 'טו';
-    if (n === 16) return s + 'טז';
-    return s + tens[Math.floor(n / 10)] + ones[n % 10];
-  }
+  // ---------- מספרי פרקים בספרות (קוראי רוסית) ----------
+  function gem(n) { return String(n); }
 
   // ---------- קובץ ליומן (ics) ----------
   function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
@@ -969,7 +961,7 @@
     function txt(e) {
       if (FOREIGN) return e.render('en').replace(/^Daf Yomi:\s*/, '').replace(/\s*\(\d+\)\s*$/, '');
       var s = e.render('he').replace(/[֑-ֽֿ-ׇ]/g, '').replace(/^דף יומי:\s*/, '').replace(/\s*\(\d+\)\s*$/, '');
-      return s.replace(/\d+/g, function (n) { return H.gematriya(+n).replace(/[׳״]/g, ''); });
+      return s;
     }
     function full(c, e) { var p = c.pre ? c.pre(e) : ''; return (p ? p + ', ' : '') + txt(e); }
     function isFresh(c, dateStr) {
