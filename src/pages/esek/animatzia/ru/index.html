@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "esek",
+ "nav": "animatzia",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "esek_animatzia_ru",
+ "title": "Создать анимационный ролик бесплатно онлайн",
+ "description": "Создать анимационный ролик на русском: выберите тему, текст и стиль и скачайте видео для статуса, Reels или YouTube. Без регистрации и водяного знака.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как бесплатно создать анимационный ролик?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите категорию и текст, затем стиль и цвета и нажмите «Создать». Ролик скачается на телефон или компьютер без регистрации и без оплаты.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли на ролике водяной знак?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Ни водяного знака, ни нашего логотипа, ни ограничения на количество роликов.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени занимает создание ролика?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ролик длится десять секунд, и запись занимает примерно столько же. Весь процесс вместе с набором текста занимает минуту-две.\"}}, {\"@type\": \"Question\", \"name\": \"Какой файл получается?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На большинстве устройств MP4, подходящий для WhatsApp, Instagram и YouTube. В некоторых браузерах получается WEBM.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли устанавливать программу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё работает в браузере телефона или компьютера.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли написать свой текст?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Готовые тексты — это лишь начало. Можно изменить заголовок, сообщение, кнопку в конце, название и телефон.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли использовать ролик для платной рекламы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Ролик ваш, а музыка создаётся на странице, и на неё нет чужих прав.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/mizam-core-ru.js\" defer></script><script src=\"/assets/mizam-anim-ru.js\" defer></script>",
+ "og_title": "Создать анимационный ролик бесплатно за минуту",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Анимационный ролик",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Создать анимационный ролик: бесплатное имиджевое видео</h1>
+  <p class="sub">Выберите, что хотите сказать, и получите 10-секундный анимированный ролик для скачивания. На русском, на телефоне, без регистрации.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="an-cats-l">1. О чём ролик?</span><div class="mz-picks" id="an-cats" role="group" aria-labelledby="an-cats-l"></div>
+<span class="mz-label" id="an-msgs-l">2. Выберите готовый текст (его можно изменить)</span><div class="mz-picks" id="an-msgs" role="group" aria-labelledby="an-msgs-l"></div>
+<div class="field"><label for="an-head">Заголовок в начале</label><input id="an-head" type="text" maxlength="30" placeholder="" value=""></div>
+<div class="field"><label for="an-msg">Сообщение</label><textarea id="an-msg" rows="3" maxlength="120"></textarea></div>
+<div class="es-row"><div class="field"><label for="an-cta">Кнопка в конце</label><input id="an-cta" type="text" maxlength="28" placeholder="" value=""></div></div>
+<div class="es-row"><div class="field"><label for="an-name">Название проекта или бизнеса</label><input id="an-name" type="text" maxlength="40" placeholder="Проект «Открытый дом»" value=""></div><div class="field"><label for="an-contact">Телефон или сайт</label><input id="an-contact" type="text" maxlength="50" placeholder="050-0000000" value=""></div></div>
+<div class="field"><label for="an-size">Формат</label><select id="an-size"><option value="story">Вертикальный 9:16 (статус, Reels, TikTok, Shorts)</option><option value="feed">4:5 (лента Instagram и Facebook)</option><option value="square">Квадрат 1:1</option><option value="wide">Горизонтальный 16:9 (YouTube, экран на мероприятии)</option></select></div>
+</form>
+<canvas id="an-canvas" class="mz-canvas" width="720" height="1280" role="img" aria-label="Предпросмотр анимации"></canvas>
+<p><button type="button" class="btn btn-line btn-sm" id="an-again">▶ Проиграть сначала</button> <label class="check"><input type="checkbox" id="an-music" checked> <span>С музыкой</span></label></p>
+<span class="mz-label" id="an-styles-l">3. Стиль анимации</span><div class="mz-picks" id="an-styles" role="group" aria-labelledby="an-styles-l"></div>
+<span class="mz-label" id="an-pals-l">Цвета</span><div class="mz-picks" id="an-pals" role="group" aria-labelledby="an-pals-l"></div>
+<span class="mz-label" id="an-icons-l">Значок</span><div class="mz-picks" id="an-icons" role="group" aria-labelledby="an-icons-l"></div><div class="field"><label for="an-logo">Есть логотип? Загрузите его (он останется у вас)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Убрать логотип</button></div><div class="field"><label for="an-logo">Есть логотип? Загрузите его (он останется у вас)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Убрать логотип</button></div>
+<button type="button" class="btn btn-gold mz-big" id="an-make">🎬 Создать ролик для скачивания</button>
+<p class="mz-status" id="an-status" role="status"></p>
+<div id="an-done" hidden><video id="an-video" class="mz-video" controls playsinline></video>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="an-share"><svg class="ic"><use href="#wa"/></svg> Поделиться</button> <button type="button" class="btn btn-line btn-sm" id="an-dl">Скачать ролик</button></div></div>
+<p><button type="button" class="btn btn-line btn-sm" id="an-png">Скачать и как картинку</button></p>
+<p class="mz-label">То же название и те же цвета, продолжайте в один клик:</p><div class="mz-next"><a class="btn btn-line" href="/esek/status/ru/">📱 Статус для публикации</a><a class="btn btn-line" href="/esek/logo/ru/">✒️ Логотип</a><a class="btn btn-line" href="/esek/tmunat-profil/ru/">🙂 Фото профиля</a><a class="btn btn-line" href="/esek/prospekt/ru/">📄 Буклет</a></div>
+<p class="disclaimer">Ролик создаётся прямо на вашем телефоне. Ни текст, ни файлы не отправляются на сервер.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Как сделать анимированное видео для проекта и бизнеса</h2>
+<h3>Анимационный ролик бесплатно за три шага</h3>
+<p>Чтобы сделать анимированное видео, не нужны ни программы, ни курсы, ни дизайнер. Выберите, о чём ролик, возьмите один из готовых текстов или напишите свой, затем подберите стиль и цвета. Предпросмотр меняется сразу, так что вы точно видите, что получите. Одно нажатие на «Создать ролик», и примерно через десять секунд есть видеофайл, который можно скачать или отправить.</p>
+<h3>Какие есть стили анимации</h3>
+<ul><li><b>Лучи света</b> : вращающийся фон и выскакивающий заголовок. Подходит для запуска нового проекта или бизнеса.</li><li><b>Конфетти</b> : целый праздник на экране. Для мероприятия, приглашения или дня рождения бизнеса.</li><li><b>Сердечки</b> : мягко и тепло, для благотворительности, пожертвований и волонтёрства.</li><li><b>Поднимающиеся буквы</b> : буквы, всплывающие снизу. Для урока, совместной учёбы и обращения к общине.</li><li><b>Взрыв распродажи</b> : кольца и молнии, когда нужно, чтобы зритель перестал листать.</li><li><b>Звёздное небо</b> : спокойно и празднично, для поздравления и праздника.</li></ul>
+<h3>Короткий имиджевый ролик: что в нём писать</h3>
+<p>Имиджевый ролик для соцсетей должен быть коротким. Здесь он состоит из трёх частей, как в рекламе: три секунды вступления с крупным словом, которое цепляет взгляд, четыре секунды самого сообщения короткими строками и три секунды названия, кнопки призыва к действию и контактов.</p>
+<p>Во вступлении напишите всего два-три слова. В сообщении — одну ясную пользу: что получает зритель. В конце — одно действие: позвонить, присоединиться, заказать или зайти на сайт. Одно сообщение в ролике работает лучше трёх.</p>
+<h3>Примеры текстов, которые работают</h3>
+<ul><li>Для благотворительного проекта: «Сможете помочь?», затем «Ищем волонтёров на один час в неделю», а в конце «Напишите нам».</li><li>Для бизнеса: «Акция!», затем «1+1 на всё только до четверга», а в конце номер для заказов.</li><li>Для урока Торы: «Приходите учиться», затем день, время и место.</li><li>Для мероприятия: «Запомните дату», затем что празднуем и когда.</li></ul>
+<h3>Ролик для группы WhatsApp и для владельцев бизнеса</h3>
+<p>Ведёте группу? В категории «Группа WhatsApp» есть приветствие, напоминание о собрании и правила группы. Короткий ролик читают охотнее, чем длинное сообщение. Владельцы бизнеса найдут тексты об услугах, часах работы и акции, а ещё можно загрузить логотип бизнеса, и он появится в ролике.</p>
+<h3>Куда загружать ролик</h3>
+<p>Для статуса в WhatsApp, Reels, TikTok и Shorts выбирайте вертикальный формат. Для ленты Instagram и Facebook подходит 4:5. Для экрана на мероприятии, презентации или YouTube выбирайте горизонтальный. Один и тот же ролик можно сделать во всех форматах: меняете только выбор и создаёте снова, ничего не набирая заново.</p>
+<h3>Конфиденциальность, качество и советы</h3>
+<p>Ролик рисуется и записывается в вашем браузере, поэтому на сервер ничего не загружается. Пока он готовится, лучше не закрывать экран. На большинстве телефонов и компьютеров получается файл MP4, а в некоторых браузерах WEBM. Чтобы получить MP4, откройте страницу в свежей версии Chrome или Safari.</p>
+<p>Музыка создаётся прямо на странице и не является известной песней, поэтому проблем с авторскими правами нет.</p>
+<h3>Доведите образ проекта до конца</h3>
+<p>После ролика хорошо, чтобы всё выглядело в одном стиле: <a class="gold" href="/esek/logo/ru/">Создать логотип бесплатно</a>, <a class="gold" href="/esek/tmunat-profil/ru/">Фото профиля для WhatsApp</a> и<a class="gold" href="/esek/prospekt/ru/">Буклет для бизнеса</a> Название и выбранные цвета сохраняются. Есть ещё <a class="gold" href="/kelim/tochen/matzeget/en/">Слайд-шоу из фото для мероприятия (на английском)</a>, <a class="gold" href="/kelim/tochen/chaye/ru/">Оживить фото</a> и<a class="gold" href="/esek/mivtza/ru/">Объявление об акции</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Вопросы и ответы</h2>
+<details><summary>Как бесплатно создать анимационный ролик?</summary><p>Выберите категорию и текст, затем стиль и цвета и нажмите «Создать». Ролик скачается на телефон или компьютер без регистрации и без оплаты.</p></details>
+<details><summary>Есть ли на ролике водяной знак?</summary><p>Нет. Ни водяного знака, ни нашего логотипа, ни ограничения на количество роликов.</p></details>
+<details><summary>Сколько времени занимает создание ролика?</summary><p>Ролик длится десять секунд, и запись занимает примерно столько же. Весь процесс вместе с набором текста занимает минуту-две.</p></details>
+<details><summary>Какой файл получается?</summary><p>На большинстве устройств MP4, подходящий для WhatsApp, Instagram и YouTube. В некоторых браузерах получается WEBM.</p></details>
+<details><summary>Нужно ли устанавливать программу?</summary><p>Нет. Всё работает в браузере телефона или компьютера.</p></details>
+<details><summary>Можно ли написать свой текст?</summary><p>Да. Готовые тексты — это лишь начало. Можно изменить заголовок, сообщение, кнопку в конце, название и телефон.</p></details>
+<details><summary>Можно ли использовать ролик для платной рекламы?</summary><p>Да. Ролик ваш, а музыка создаётся на странице, и на неё нет чужих прав.</p></details>
+</section>
+<!--/seo-txt-->

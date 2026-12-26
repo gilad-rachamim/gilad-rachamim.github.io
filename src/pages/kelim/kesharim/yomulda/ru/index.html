@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "yomulda_ru",
+ "title": "Напоминание о днях рождения: список и календарь",
+ "description": "Напоминание о днях рождения: все дни рождения, годовщины и даты в одном списке, отсчёт дней и добавление в календарь телефона с напоминанием раз в год.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.yd-list{list-style:none;display:grid;gap:.45rem;margin-top:.8rem}.yd-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.yd-list li.now{border-color:var(--gold);background:rgba(216,179,95,.1)}.yd-list .d{font-family:var(--serif);color:var(--gold);font-size:1.15rem;text-align:center;min-width:3.6rem;line-height:1.15}.yd-list .d small{display:block;font-size:.75rem;color:var(--muted);font-family:var(--sans)}.yd-list small{display:block;color:var(--muted);font-size:.9rem}.yd-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.yd-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как не забывать о днях рождения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Добавьте все даты в список и нажмите «Добавить всех в календарь». Каждая дата повторяется каждый год, с напоминанием за день.\"}}, {\"@type\": \"Question\", \"name\": \"Можно без года рождения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отметьте «Год не знаю» и запишите только день и месяц.\"}}, {\"@type\": \"Question\", \"name\": \"Работает с айфоном и андроидом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Файл открывается в календаре любого телефона.\"}}, {\"@type\": \"Question\", \"name\": \"Вы храните список?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он хранится только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Можно увидеть, сколько дней осталось до дня рождения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Рядом с каждым именем показан обратный отсчёт, а список отсортирован по близости.\"}}, {\"@type\": \"Question\", \"name\": \"Как получить напоминание перед днём рождения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Добавить в календарь», и все дни рождения попадут в календарь телефона с ежегодным напоминанием.\"}}, {\"@type\": \"Question\", \"name\": \"Можно увидеть, сколько лет кому-то исполнится?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Рядом с каждым именем видно, сколько дней осталось и сколько лет исполнится.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/yomulda-ru.js\" defer></script>",
+ "og_title": "Напоминание о днях рождения: никого не забудете",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Общество и связи",
+   "/kelim/kesharim/ru/"
+  ],
+  [
+   "Дни рождения и даты",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Напоминание о днях рождения: важные даты с обратным отсчётом</h1>
+  <p class="sub">Все, кто вам дорог, в одном списке. Видно, кто следующий, и все добавляются в календарь телефона одним нажатием.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="yd-form" novalidate>
+    <div class="field"><label for="yd-name">Кто?</label><input id="yd-name" type="text" maxlength="40" placeholder="Бабушка Рахель"></div>
+    <div class="yd-row">
+      <div class="field"><label for="yd-date">Дата</label><input id="yd-date" type="date"></div>
+      <div class="field"><label for="yd-kind">Что?</label><select id="yd-kind"><option>День рождения</option><option>Годовщина свадьбы</option><option>День памяти</option><option>Другое</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="yd-noyear"> <span>Год не знаю (только день и месяц)</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Добавить</button>
+    <p class="note" id="yd-msg" aria-live="polite"></p>
+  </form>
+  <ul class="yd-list" id="yd-list"></ul>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="yd-ics">Добавить всех в календарь</button>
+    <a class="btn btn-line btn-sm" href="#" id="yd-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить список</a>
+  </div>
+  <p class="disclaimer">«Добавить в календарь» скачивает файл, который телефон открывает в календаре: каждая дата повторяется каждый год, с напоминанием за день. Даты здесь по григорианскому календарю. Готовое поздравление: <a class="gold" href="/kodesh/brachot/ru/">Поздравления от всего сердца</a>. Список хранится только в этом телефоне.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Список дней рождения и дат в телефоне, с обратным отсчётом и добавлением в календарь. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Напоминание о днях рождения каждый год</h2>
+  <p>Снова забыли день рождения хорошего друга? Все дни рождения, годовщины свадеб и дни памяти собраны здесь в один список. Видно, кто следующий, сколько дней осталось и сколько лет исполнится.</p>
+  <h3>Всё в календарь одним нажатием</h3>
+  <p>Одна кнопка скачивает файл, который телефон открывает в календаре: каждая дата повторяется каждый год, с напоминанием за день. Не знаете год? Отметьте только день и месяц.</p>
+  <h3>А что написать?</h3>
+  <p>Когда придёт напоминание, есть <a class="gold" href="/kodesh/brachot/yom-huledet/en/">Поздравления с днём рождения (на английском)</a> , готовые, с именем внутри. Даты здесь григорианские. Для напоминания по еврейской дате есть генератор в разделе<a class="gold" href="/kodesh/brachot/ru/">поздравления на любое событие</a>. Список хранится только в телефоне.</p>
+  <h3>Обратный отсчёт до каждой даты</h3>
+  <p>Рядом с каждым именем показано, сколько дней осталось до большого дня, а список отсортирован по близости. Для дня рождения видно, сколько лет исполнится, а для годовщины, сколько лет прошло. Уже в начале месяца вы знаете, кому купить подарок или позвонить.</p>
+  <h3>В календарь телефона</h3>
+  <p>«Добавить всех в календарь» скачивает один файл. Откройте его, и календарь телефона добавит каждую дату как ежегодное событие. Это работает в календаре айфона, Google и Outlook. В Google Календаре уведомления для событий можно настроить после импорта в настройках календаря.</p>
+  <h3>Список остаётся у вас</h3>
+  <p>Для каждой даты выбирают тип: день рождения, годовщина свадьбы, день памяти или другое. Список хранится только в вашем телефоне, без регистрации, и никто другой не видит даты. Перед сменой телефона перенесите список в календарь, и даты переедут вместе с ним.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты Гилада Рахамима создаются как доброе дело: без оплаты, без рекламы и без регистрации, чтобы ими мог пользоваться каждый. Хотите помочь – отправьте страницу другу, которому она пригодится. Не хватает инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">попросить новый инструмент</a>.</p>
+  <h3>Еврейские и григорианские дни рождения</h3>
+  <p>Одни семьи отмечают по григорианской дате, другие — по еврейской, которая каждый год сдвигается в обычном календаре. Стоит отметить рядом с каждым, как он празднует, чтобы напоминание пришло в нужный день. Годовщины свадеб, йорцайты и другие семейные даты входят в тот же список. Для йорцайтов целой общины есть <a class="gold" href="/kelim/kehila/azkarot/ru/">Йорцайты общины</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как не забывать о днях рождения?</summary><p>Добавьте все даты в список и нажмите «Добавить всех в календарь». Каждая дата повторяется каждый год, с напоминанием за день.</p></details>
+  <details><summary>Можно без года рождения?</summary><p>Да. Отметьте «Год не знаю» и запишите только день и месяц.</p></details>
+  <details><summary>Работает с айфоном и андроидом?</summary><p>Да. Файл открывается в календаре любого телефона.</p></details>
+  <details><summary>Вы храните список?</summary><p>Нет. Он хранится только в вашем телефоне.</p></details>
+  <details><summary>Можно увидеть, сколько дней осталось до дня рождения?</summary><p>Да. Рядом с каждым именем показан обратный отсчёт, а список отсортирован по близости.</p></details>
+  <details><summary>Как получить напоминание перед днём рождения?</summary><p>Нажмите «Добавить в календарь», и все дни рождения попадут в календарь телефона с ежегодным напоминанием.</p></details>
+  <details><summary>Можно увидеть, сколько лет кому-то исполнится?</summary><p>Да. Рядом с каждым именем видно, сколько дней осталось и сколько лет исполнится.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

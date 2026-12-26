@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "bait",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "bait_shigra_ru",
+ "title": "Распорядок дня для детей: утро и вечер со звёздами",
+ "description": "Распорядок дня для детей с картинками: ребёнок отмечает дела утром и вечером, копит звёздочки и получает награду. Лист для печати. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как добиться, чтобы дети делали утренние дела?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Список в картинках, отметка каждого дела и звёздочка в конце работают лучше напоминаний. Ребёнок видит свой прогресс и гордится.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать доску на холодильник?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Лист на холодильник» готовит доску для печати.\"}}, {\"@type\": \"Question\", \"name\": \"Можно для нескольких детей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Добавьте детей, и у каждого будут свои звёздочки, подарок и копилки.\"}}, {\"@type\": \"Question\", \"name\": \"Вы храните данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё хранится только в телефоне и переходит в другой только по ссылке, которую вы отправляете.\"}}, {\"@type\": \"Question\", \"name\": \"С какого возраста подходит распорядок с картинками?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Примерно с трёх лет. Картинки позволяют ребёнку, который ещё не читает, самому понять задание.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое три копилки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Распределение денег, которые копит ребёнок: копилка на траты, копилка накоплений (родители удваивают) и копилка цдаки.\"}}, {\"@type\": \"Question\", \"name\": \"С какого возраста подходит доска распорядка?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Уже с трёх лет, с картинками без слов. Детям постарше нравится отмечать самим и копить звёздочки на небольшой приз, который вы назначили заранее.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "og_title": "Распорядок дня для детей: утро и вечер со звёздочками",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Распорядок для детей",
+   null
+  ]
+ ]
+} -->
+<style>#sg-grid:empty{min-height:100vh}</style>
+<header class="k-hero no-print">
+  <h1>Распорядок дня для детей: утро и вечер</h1>
+  <p class="sub">Ребёнок нажимает на каждую картинку, когда закончил дело, и в конце получает звёздочку. Меньше «сколько раз тебе говорить», больше «смотрите, что я сделал».</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <div class="chips" id="sg-kids" style="justify-content:center"></div>
+    <div class="seg" role="group" aria-label="Утро или вечер">
+      <button type="button" data-sg-mode="boker" aria-pressed="true">☀️ Утро</button>
+      <button type="button" data-sg-mode="erev" aria-pressed="false">🌙 Вечер</button>
+    </div>
+    <div class="kn-meter" style="position:static"><div class="track"><div class="fill" id="sg-bar"></div></div><p id="sg-txt" aria-live="polite"></p></div>
+    <div class="sg-win" id="sg-win" hidden>⭐</div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="sg-print">🖨️ Лист на холодильник</button>
+      <button class="btn btn-line btn-sm" type="button" id="sg-again">Начать заново</button>
+    </div>
+    <section class="pz box" id="pz-root" aria-labelledby="pz-h">
+      <div class="pz-top"><h2 id="pz-h">🏆 Цель: <span id="pz-name"></span></h2><span class="pz-stars" id="pz-stars"></span></div>
+      <div class="kn-meter" style="position:static;background:none;border:0;padding:.3rem 0 0;margin:0"><div class="track"><div class="fill" id="pz-goal-bar"></div></div><p id="pz-goal-txt" style="font-size:1rem"></p></div>
+      <div class="tools" style="margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pz-got" hidden>🎁 Подарок получен</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-plus">+⭐ Звёздочка за хороший поступок</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-minus" aria-label="Убрать звёздочку">−⭐</button>
+      </div>
+
+      <h3 class="pz-h3">Три копилки</h3>
+      <div class="pz-jars">
+        <div class="pz-jar"><span class="e">🛍️</span><b>Траты</b><span class="v" id="pz-j-sp"></span><button type="button" class="btn btn-line btn-sm" data-jar="spend">Я что-то купил</button></div>
+        <div class="pz-jar sv"><span class="e">🐷</span><b>Накопления</b><span class="v" id="pz-j-sv"></span><button type="button" class="btn btn-line btn-sm" data-jar="save">Взять из накоплений</button></div>
+        <div class="pz-jar tz"><span class="e">💝</span><b>Цдака</b><span class="v" id="pz-j-tz"></span><button type="button" class="btn btn-line btn-sm" data-jar="tz">Отдал ✓</button></div>
+      </div>
+      <p class="pz-given" id="pz-given"></p>
+      <p class="pz-quote">Цдака (пожертвование) — это часть наших денег. И когда деньги уходят от нас щедро, Всевышний заботится о том, чтобы щедро направить их к нам.</p>
+
+      <h3 class="pz-h3">Обменять звёздочки на деньги</h3>
+      <div class="pz-form">
+        <label>Сколько звёздочек? <input id="pz-n" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>💝 На цдаку <b id="pz-tz-v"></b><input id="pz-tz" type="range" min="10" max="50" step="5" value="10"></label>
+        <label>🐷 В накопления <b id="pz-sv-v"></b><input id="pz-sv" type="range" min="0" max="90" step="10" value="50"></label>
+        <p class="muted" id="pz-mult-t"></p>
+        <p class="pz-prev" id="pz-prev"></p>
+        <button class="btn btn-gold btn-sm" type="button" id="pz-go">Переложить в копилки</button>
+      </div>
+
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;color:var(--cream);font-weight:600">⚙️ Настроить цель</summary>
+        <div class="ms-form" style="margin-top:.6rem">
+          <label>Сколько звёздочек до подарка? <input id="pz-g-n" type="number" inputmode="numeric" min="1"></label>
+          <label>Какой подарок? <input id="pz-g-p" type="text" maxlength="40" placeholder="🍦 Поход за мороженым, 🚲 велосипед, новая книга"></label>
+          <label>Сколько стоит одна звёздочка? <span>(₪)</span> <input id="pz-val" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Папа и мама добавляют к накоплениям <select id="pz-mult"><option value="1">Без добавки</option><option value="1.5">Полшекеля на каждый шекель</option><option value="2">Шекель на каждый шекель (в 2 раза больше)</option><option value="3">В 3 раза больше</option></select></label>
+          <label>На цдаку, минимум <span>(%)</span> <input id="pz-mintz" type="number" inputmode="numeric" min="0" max="100"></label>
+        </div>
+        <p class="muted" style="margin-top:.4rem">Подарок и копилки у каждого ребёнка свои. Хотите копить вместе на общую семейную цель? <a class="gold" href="/kesef/mivtza/ru/">Семейный проект</a>.</p>
+      </details>
+    </section>
+    <details class="box" id="sg-edit">
+      <summary style="cursor:pointer;color:var(--cream);font-weight:600">✏️ Изменить список и имена</summary>
+      <h2>Что делать <small>Сейчас показанный список</small></h2>
+      <div id="sg-items"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-iadd">+ Ещё задание</button><button class="btn btn-line btn-sm" type="button" id="sg-reset">Вернуть исходный список</button></div>
+      <h2>Дети</h2>
+      <div id="sg-kidlist"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-kadd">+ Ещё ребёнок</button></div>
+    </details>
+    <section class="box bt-sync" aria-labelledby="sg-sync-h">
+      <h2 id="sg-sync-h">Тот же распорядок и у супруга</h2>
+      <p class="muted">Отправьте ссылку, в которой есть списки, звёздочки, цель и копилки. Второй открывает, нажимает «Импортировать», и вы оба видите одно и то же состояние. Ребёнок получил звёздочку у одного из вас? Отправьте снова с того телефона, где это обновили.</p>
+      <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="sg-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить супругу</a><button class="btn btn-line btn-sm" type="button" id="sg-sync-copy">Скопировать ссылку</button></div>
+    </section>
+    <p class="disclaimer">Отметки сами обнуляются каждый день. Звёздочки сохраняются и накапливаются в этом телефоне и переходят в другой только по ссылке, которую вы отправляете.</p>
+  </div>
+  <div class="paper print-me print-only" id="sg-paper"></div>
+  <p class="k-next no-print">💾 Всё хранится только в этом телефоне. Меняете телефон или хотите видеть и на компьютере? <a class="gold" href="/bait/#gibui">Резервная копия всех домашних инструментов одним нажатием ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Доска утреннего и вечернего распорядка для детей, с картинками и звёздочками. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Доска заданий для детей, которая действительно работает</h2>
+  <p>Почистить зубы, одеться, собрать рюкзак. Вместо десяти напоминаний ребёнок видит список в картинках и нажимает на каждое выполненное дело. В конце распорядка он получает звёздочку. Меньше «сколько раз тебе говорить», больше «смотрите, что я сделал».</p>
+  <h3>Утренний и вечерний распорядок</h3>
+  <p>Задания и имена можно менять и добавлять ещё детей. Отметки сами обнуляются каждый день, а звёздочки сохраняются и накапливаются. Есть и лист для печати на холодильник.</p>
+  <h3>Звёздочки, подарок и три копилки</h3>
+  <p>Задайте, сколько звёздочек до подарка, или превратите звёздочки в деньги в трёх копилках: потратить, накопить и цдака. Родители могут добавлять к накоплениям и заодно учить ценить деньги и отдавать. Для общих семейных накоплений: <a class="gold" href="/kesef/mivtza/ru/">Семейный проект</a>.</p>
+  <h3>И у супруга тоже</h3>
+  <p>Отправьте ссылку, и второй увидит то же состояние в своём телефоне. Всё хранится только в вашем телефоне.</p>
+  <h3>Почему доска распорядка помогает детям</h3>
+  <p>Дети чувствуют себя спокойно, когда знают, что будет дальше. Доска с простыми картинками (почистить зубы, одеться, собрать рюкзак) превращает утро и вечер из споров в список, который ребёнок отмечает сам. Каждая отметка даёт звёздочку, а заранее оговорённое число звёздочек приносит маленький подарок или деньги в копилки. Для детей постарше, которые хотят научиться копить, есть <a class="gold" href="/kesef/yeladim/ru/">накопления для детей</a> и<a class="gold" href="/kesef/mivtza/ru/">Семейный проект</a>.</p>
+  <h3>Сколько заданий разместить на доске?</h3>
+  <p>Маленьким детям лучше немного: четыре-шесть заданий утром и вечером, с понятной картинкой для каждого: почистить зубы, одеться, собрать рюкзак, принять душ, убрать игрушки. Когда ребёнок отмечает сам, он чувствует, что это его дело, и напоминать приходится меньше. Через неделю-две, когда распорядок приживётся, можно добавить одно новое задание, не больше.</p>
+  <h3>Спокойный вечерний распорядок</h3>
+  <p>Вечером помогает постоянный и спокойный порядок: душ, пижама, зубы, сказка и сон, каждый день в одной последовательности. Когда ребёнок видит на доске, что за чем идёт, меньше споров и меньше «ещё пять минуточек».</p>
+  <p>Рецепт с зарубежного сайта? <a class="gold" href="/kelim/cheshbon/hamara/fahrenheit-letzelzius/ru/">Перевод градусов Фаренгейта в Цельсий</a> для духовки.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как добиться, чтобы дети делали утренние дела?</summary><p>Список в картинках, отметка каждого дела и звёздочка в конце работают лучше напоминаний. Ребёнок видит свой прогресс и гордится.</p></details>
+  <details><summary>Можно распечатать доску на холодильник?</summary><p>Да. Кнопка «Лист на холодильник» готовит доску для печати.</p></details>
+  <details><summary>Можно для нескольких детей?</summary><p>Да. Добавьте детей, и у каждого будут свои звёздочки, подарок и копилки.</p></details>
+  <details><summary>Вы храните данные?</summary><p>Нет. Всё хранится только в телефоне и переходит в другой только по ссылке, которую вы отправляете.</p></details>
+  <details><summary>С какого возраста подходит распорядок с картинками?</summary><p>Примерно с трёх лет. Картинки позволяют ребёнку, который ещё не читает, самому понять задание.</p></details>
+  <details><summary>Что такое три копилки?</summary><p>Распределение денег, которые копит ребёнок: копилка на траты, копилка накоплений (родители удваивают) и копилка цдаки.</p></details>
+  <details><summary>С какого возраста подходит доска распорядка?</summary><p>Уже с трёх лет, с картинками без слов. Детям постарше нравится отмечать самим и копить звёздочки на небольшой приз, который вы назначили заранее.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
