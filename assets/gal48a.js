@@ -247,6 +247,12 @@
       return o;
     }
     function draw() { result = MAKE[kind](read()); sheet.innerHTML = html(result); }
+    root.addEventListener('change', function (e) {
+      var n = root.querySelector('[data-g48-name]');
+      if (!n || !e.target.hasAttribute('data-g48-g')) return;
+      var f = e.target.value === 'f';
+      if (n.value === (f ? 'דוד' : 'רחל')) n.value = f ? 'רחל' : 'דוד';
+    });
     root.addEventListener('input', draw);
     root.addEventListener('change', draw);
     root.addEventListener('click', function (e) {

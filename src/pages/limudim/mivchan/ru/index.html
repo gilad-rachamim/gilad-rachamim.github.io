@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "mivchan_ru",
+ "title": "План подготовки к экзамену: расписание по дням",
+ "description": "План подготовки к экзамену бесплатно: укажите дату и темы и получите расписание занятий по дням для календаря, с днями общего повторения в конце.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как составить план подготовки к экзамену?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Укажите дату экзамена и темы, выберите, сколько времени учиться в день, и планировщик распределит материал по дням и оставит дни повторения в конце.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли добавить план в календарь?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Скачайте один файл, и календарь Google, iPhone или Outlook добавит все учебные дни с напоминанием.\"}}, {\"@type\": \"Question\", \"name\": \"Что делать, если пропущен день?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Измените даты и постройте план заново. Отметки о пройденном сохранятся.\"}}, {\"@type\": \"Question\", \"name\": \"Можно не учиться в Шаббат?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отметьте «Не учиться в Шаббат», можно отключить и пятницу.\"}}, {\"@type\": \"Question\", \"name\": \"За сколько до экзамена начинать учить?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Зависит от объёма материала. К багруту или большому экзамену стоит начинать за две-три недели, с днями повторения в конце.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-ru.js\" defer></script>",
+ "og_title": "План подготовки к экзамену – бесплатно",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Планировщик к экзамену",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>План подготовки к экзамену по дням</h1>
+  <p class="sub">Сколько тем, сколько дней и что учить сегодня. План распределяет материал и оставляет дни на повторение перед экзаменом.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">Мои экзамены</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ Новый экзамен</button><button class="linkish" type="button" id="mv-del">Удалить план</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="Учёба" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">Добавить в календарь (файл ics)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">Распечатать / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>Файл скачан. Откройте его, и календарь (Google, iPhone или Outlook) предложит добавить все учебные дни с напоминанием за 5 минут. В Google Календаре на компьютере: Настройки → Импорт.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">Отмечайте ✓ каждый день, когда позанимались. Пропустили день? Бывает. Можно изменить даты и построить план заново — отметки сохранятся.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">Какой экзамен?</label><input id="mv-name" type="text" maxlength="50" placeholder="Например: багрут по английскому, экзамен раввината по законам Шаббата"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">Дата экзамена</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">Начинаю учить</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">Темы, по одной в строке <span class="opt">(можно вставить из программы курса)</span></label>
+      <textarea id="mv-topics" placeholder="Прошедшие времена Словарный запас, unit 1 Понимание прочитанного Сочинение"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">Дни общего повторения перед экзаменом</label><select id="mv-rev"><option value="0">Нет</option><option value="1">Один день</option><option value="2" selected>2 дня</option><option value="3">3 дня</option><option value="4">4 дня</option><option value="5">5 дней</option></select></div>
+      <div class="field"><label for="mv-mins">Сколько минут в день?</label><select id="mv-mins"><option value="30">Полчаса</option><option value="45">45 минут</option><option value="60" selected>Время</option><option value="90">Полтора часа</option><option value="120">Два часа</option><option value="180">3 часа</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">Во сколько поставить в календаре?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> Не учиться в Шаббат</label><label><input type="checkbox" id="mv-fri"> И в пятницу тоже</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Составить план</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>План хранится только в этом телефоне.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="План подготовки к экзамену бесплатно: дата и темы — и готово расписание по дням для календаря" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+  <p class="disclaimer no-print">Хотите запомнить материал? <a class="gold" href="/limudim/kartisiot/en/">Карточки для повторения (на английском)</a> · Учиться сосредоточенно? <a class="gold" href="/limudim/timer/ru/">Таймер для учёбы</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как составить план подготовки к экзамену</h2>
+  <p>Многие ученики знают, что нужно выучить, но не знают, с чего начать. Планировщик подойдёт старшеклассникам перед багрутом, студентам в сессию и родителям, которые хотят помочь ребёнку распределить материал, а не учить всё в последнюю ночь.</p>
+  <h3>Как пользоваться</h3>
+  <p>Напишите, что это за экзамен, когда он и когда вы начинаете учить. Впишите темы, по одной в строке, — их можно вставить прямо из программы курса. Выберите, сколько дней общего повторения нужно перед экзаменом, сколько времени заниматься в день, от получаса до трёх часов, и в какое время. Можно отметить, что вы не учитесь в Шаббат и в пятницу. Нажмите «Составить план» и получите расписание: что учить в каждый день.</p>
+  <h3>В календарь и на печать</h3>
+  <p>План можно распечатать или сохранить как PDF. Можно также скачать один файл, который добавит все учебные дни в календарь Google, iPhone или Outlook с напоминанием за пять минут. Можно вести несколько экзаменов одновременно.</p>
+  <h3>Если пропустили день</h3>
+  <p>Ставьте галочку каждый день, когда позанимались. Пропустили день? Такое бывает со всеми. Измените даты и постройте план заново — отметки сохранятся. План хранится только в телефоне, бесплатно и без регистрации. Чтобы запомнить материал, есть карточки для повторения, а чтобы учиться сосредоточенно — таймер для учёбы.</p>
+  <h3>Как составить план подготовки к экзамену</h3>
+  <p>Начните с конца: сколько дней осталось до экзамена и какие темы нужно знать. Распределите темы по дням, трудные поставьте в начало, пока сил больше, и оставьте хотя бы день-два на общее повторение и разбор экзаменов прошлых лет. Учебный день проходит лучше, когда он разделён на отрезки по 25–45 минут с короткими перерывами. Для самостоятельной тренировки есть <a class="gold" href="/limudim/kartisiot/en/">Карточки для повторения (на английском)</a>, а для времени занятий — <a class="gold" href="/limudim/timer/ru/">Таймер</a>.</p>
+  <h3>Повторение в конце</h3>
+  <p>Последний день перед экзаменом — только повторение.</p>
+  <p>Перед экзаменом можно сыграть в <a class="gold" href="/limudim/kahoot/ru/">готовый Kahoot</a> всем классом.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как составить план подготовки к экзамену?</summary><p>Укажите дату экзамена и темы, выберите, сколько времени учиться в день, и планировщик распределит материал по дням и оставит дни повторения в конце.</p></details>
+  <details><summary>Можно ли добавить план в календарь?</summary><p>Да. Скачайте один файл, и календарь Google, iPhone или Outlook добавит все учебные дни с напоминанием.</p></details>
+  <details><summary>Что делать, если пропущен день?</summary><p>Измените даты и постройте план заново. Отметки о пройденном сохранятся.</p></details>
+  <details><summary>Можно не учиться в Шаббат?</summary><p>Да. Отметьте «Не учиться в Шаббат», можно отключить и пятницу.</p></details>
+  <details><summary>За сколько до экзамена начинать учить?</summary><p>Зависит от объёма материала. К багруту или большому экзамену стоит начинать за две-три недели, с днями повторения в конце.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
