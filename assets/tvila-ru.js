@@ -67,7 +67,7 @@
       c.appendChild(h);
     }
     var p = el('p', 'g49-note');
-    p.appendChild(el('strong', '', 'По раву Шаулю Азриэлю')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Ответ рава об этом (на иврите)', 'gold'));
+    p.appendChild(el('strong', '', 'По мнению рава Шауля Азриэля')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Ответ рава на этот вопрос (на иврите)', 'gold'));
     c.appendChild(p);
     return c;
   }

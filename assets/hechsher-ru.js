@@ -67,7 +67,7 @@
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
       var p = el('p', 'g49-note');
-      p.appendChild(el('strong', '', 'По раву Шаулю Азриэлю')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Ответ рава об этом (на иврите)', 'gold'));
+      p.appendChild(el('strong', '', 'По мнению рава Шауля Азриэля')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Ответ рава на этот вопрос (на иврите)', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('Здравствуйте, рав! Вопрос о кашеровании: ' + it[0] + ': '), 'Вопрос раву', 'gold'));
       c.appendChild(p);
       res.appendChild(c);
