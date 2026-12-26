@@ -92,6 +92,8 @@
    "n": "שבת, חגים וזמנים",
    "e": "🕯️",
    "prefix": [
+    "/kodesh/sukkot/chidot/",
+    "/kodesh/purim/chidon/",
     "/kodesh/shiva/",
     "/kodesh/muktzeh/",
     "/kodesh/borer/",
