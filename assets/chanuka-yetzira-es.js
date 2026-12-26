@@ -13,7 +13,7 @@
   }
   function footer() { return '<text x="95" y="270" text-anchor="middle" font-size="3.6" fill="#666" ' + F + '>hakelim.com/kodesh/chanuka/yetzira/</text>'; }
   function dreidel() {
-    var s = 40, y0 = 95, xs = [15, 55, 95, 135], L = ['נ', 'ג', 'ה', 'פ'], i, o = '';
+    var s = 40, y0 = 95, xs = [15, 55, 95, 135], L = ['נ', 'ג', 'ה', 'ש'], i, o = '';
     var cut = 'fill="none" stroke="#000" stroke-width=".7"', fold = 'fill="none" stroke="#000" stroke-width=".4" stroke-dasharray="2 1.6"';
     // לשוניות (חיתוך)
     function tab(x1, y1, x2, y2, dx, dy) { return '<path d="M' + x1 + ' ' + y1 + ' L' + (x1 + dx * 1.2 + (dy ? (x2 > x1 ? 4 : -4) * 0 : 0)) + ' ' + (y1 + dy * 1.2) + ' L' + (x2 + dx * 1.2) + ' ' + (y2 + dy * 1.2) + ' L' + x2 + ' ' + y2 + '" ' + cut + '/>'; }
@@ -41,7 +41,7 @@
       '<text x="95" y="208" text-anchor="middle" font-size="4.6" ' + F + '>Pase un palillo redondo por el agujero central y gírelo. Se recomienda papel grueso.</text>';
     // קווי קיפול אנכיים בין הפאות
     o += '<g ' + fold + '><line x1="55" y1="95" x2="55" y2="135"/><line x1="95" y1="95" x2="95" y2="135"/><line x1="135" y1="95" x2="135" y2="135"/></g>';
-    return wrap(title('Sevivón para imprimir y recortar', 'Cubo con נ ג ה פ: aquí ocurrió un gran milagro') + o + note + footer());
+    return wrap(title('Sevivón para imprimir y recortar', 'Cubo con נ ג ה ש: un gran milagro ocurrió allí') + o + note + footer());
   }
   function chanukiya() {
     var o = '', i, cut = 'fill="none" stroke="#000" stroke-width=".7"';
@@ -78,7 +78,7 @@
     return wrap(title('Vasija de aceite para colorear', 'Colorear, escribir y recortar') + o + footer());
   }
   function garland() {
-    var o = '', i, L = ['נ', 'ג', 'ה', 'פ'], cut = 'fill="none" stroke="#000" stroke-width=".7"';
+    var o = '', i, L = ['נ', 'ג', 'ה', 'ש'], cut = 'fill="none" stroke="#000" stroke-width=".7"';
     for (i = 0; i < 8; i++) {
       var cx = 50 + (i % 2) * 90, cy = 56 + Math.floor(i / 2) * 55;
       o += '<path d="M' + (cx - 4) + ' ' + (cy - 24) + ' H' + (cx + 4) + ' V' + (cy - 15) + ' H' + (cx + 24) + ' V' + (cy + 11) + ' L' + (cx + 4) + ' ' + (cy + 24) + ' H' + (cx - 4) + ' L' + (cx - 24) + ' ' + (cy + 11) + ' V' + (cy - 15) + ' H' + (cx - 4) + ' Z" ' + cut + '/>';
