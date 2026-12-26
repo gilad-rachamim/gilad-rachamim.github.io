@@ -41,7 +41,34 @@
   function isHeb(t) { return /[֐-׿]/.test(t); }
 
   // ---------- טעינת קובץ ----------
+  // צילום של טופס הופך לדף PDF אחד, וממנו ממשיכים כרגיל
+  function fromImage(file, how) {
+    var url = URL.createObjectURL(file), im = new Image();
+    msg('מכין את הצילום…');
+    im.onload = function () {
+      var k = Math.min(1, 2200 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      script(V + 'pdf-lib/pdf-lib.min.js').then(function () {
+        return window.PDFLib.PDFDocument.create().then(function (doc) {
+          var bin = atob(cv.toDataURL('image/jpeg', 0.9).split(',')[1]), b = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+          return doc.embedJpg(b).then(function (jpg) {
+            var w = 595, hh = w * cv.height / cv.width;
+            doc.addPage([w, hh]).drawImage(jpg, { x: 0, y: 0, width: w, height: hh });
+            return doc.save();
+          });
+        });
+      }).then(function (bytes) {
+        loadFile(new File([bytes], (file.name || 'tofes').replace(/\.[^.]*$/, '') + '.pdf', { type: 'application/pdf' }), how);
+      }).catch(function () { msg('לא הצלחתי להפוך את התמונה ל-PDF. בדקו את החיבור ונסו שוב.', 'bad'); });
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); msg('לא הצלחתי לפתוח את התמונה. נסו צילום JPG או PNG.', 'bad'); };
+    im.src = url;
+  }
   function loadFile(file, how) {
+    if (file && /^image\//.test(file.type || '')) { fromImage(file, how); return; }
     if (!file) return;
     if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg(tr({ he: 'זה לא קובץ PDF. בחרו קובץ שהשם שלו נגמר ב-‎.pdf', en: 'This is not a PDF file. Choose a file whose name ends in .pdf', fr: 'Ce n’est pas un fichier PDF. Choisissez un fichier dont le nom se termine par .pdf', ru: 'Это не PDF-файл. Выберите файл, имя которого заканчивается на .pdf' }), 'bad'); return; }
     if (S.dirty && !S.sample && !confirm(tr({ he: 'יש שינויים שלא נשמרו בקובץ הקודם. לפתוח קובץ חדש בכל זאת?', en: 'The previous file has unsaved changes. Open a new file anyway?', fr: 'Le fichier précédent contient des modifications non enregistrées. Ouvrir quand même un nouveau fichier ?', ru: 'В предыдущем файле есть несохранённые изменения. Всё равно открыть новый файл?' }))) return;

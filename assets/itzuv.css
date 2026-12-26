@@ -1,7 +1,10 @@
 /* העיצוב המאושר לכל דפי הכלים (tools/itzuv.py): תלת-ממד, פס התקדמות, כרטיסים בדפדוף, גלילה חיה */
 body.hk-iz main{overflow-x:clip}
-.hk-bar{position:fixed;left:0;right:0;top:0;height:5px;z-index:99;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,#19d3a2,#ffc21a,#ff4d9d)}
-[dir=ltr] .hk-bar{transform-origin:left}
+.hk-up{position:fixed;left:12px;bottom:calc(116px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;padding:5px;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(#19d3a2,#ffc21a var(--p,0%),#c9cfe8 0);box-shadow:0 8px 18px rgba(11,17,71,.4);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.hk-up.on{opacity:1;visibility:visible}
+.hk-up span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#14236e;color:#fff;font:700 11px/1.1 system-ui,sans-serif}
+.hk-up b{color:#ffc21a;font-size:13px}
+.hk-calm .hk-up{transition:none}
 .hk-iz .k-hero{perspective:700px}
 .hk-art{display:block;width:auto;height:clamp(84px,24vw,124px);margin:0 auto .2rem;filter:drop-shadow(0 8px 8px rgba(0,8,50,.35));animation:hk-float 4s ease-in-out infinite;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
 .hk-calm .hk-art{animation:none}
@@ -36,5 +39,6 @@ body.hk-iz main .hk-car li::before{display:none}
 .hk-dots i.on{width:24px;background:#14236e}
 .hk-rise{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(40px)}
 .hk-rise-go{transition:opacity .6s,transform .6s}
-@media print{.hk-bar,.hk-dots{display:none}}
+@media print{.hk-up,.hk-dots{display:none}}
 @media(prefers-reduced-motion:reduce){.hk-art{animation:none}.hk-c3,.hk-rise-go{transition:none}}
+#bk-bar{z-index:60}
