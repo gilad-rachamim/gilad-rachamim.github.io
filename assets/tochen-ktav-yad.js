@@ -104,7 +104,9 @@
   function render(scale) {   // מחזיר canvas חתוך בגודל אמיתי
     scale = scale || 3;
     var W, H, cv = document.createElement('canvas'), g;
-    if (st.mode === 'draw') {
+    if (st.mode === 'photo') {
+      return photo ? trim(photo) : null;
+    } else if (st.mode === 'draw') {
       if (!strokes.length) return null;
       var r = pad.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = Math.round(W * scale); cv.height = Math.round(H * scale); g = cv.getContext('2d');
@@ -127,12 +129,66 @@
     return o;
   }
   var lastOut = null;
+
+  // ---------- חתימה מצילום: מסירים את הנייר ומשאירים את הדיו ----------
+  var photo = null, photoImg = null;
+  function fromPhoto() {
+    if (!photoImg) return;
+    var k = Math.min(1, 1400 / Math.max(photoImg.width, photoImg.height));
+    var W = Math.max(1, Math.round(photoImg.width * k)), H = Math.max(1, Math.round(photoImg.height * k));
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(photoImg, 0, 0, W, H);
+    var img = g.getImageData(0, 0, W, H), d = img.data, n = W * H, lum = new Float32Array(n), sum = new Float64Array((W + 1) * (H + 1)), x, y, i;
+    for (y = 0; y < H; y++) {
+      var row = 0;
+      for (x = 0; x < W; x++) {
+        i = y * W + x; lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+        row += lum[i]; sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row;
+      }
+    }
+    // בהירות הנייר נמדדת בסביבה של כל נקודה, כך שצל על הדף לא הופך לדיו
+    var R = Math.max(12, Math.round(Math.max(W, H) / 16)), T = +($('ky-ink') || {}).value || 28, mask = new Uint8Array(n);
+    for (y = 0; y < H; y++) {
+      var y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1);
+      for (x = 0; x < W; x++) {
+        var x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1);
+        var bg = (sum[y1 * (W + 1) + x1] - sum[y0 * (W + 1) + x1] - sum[y1 * (W + 1) + x0] + sum[y0 * (W + 1) + x0]) / ((y1 - y0) * (x1 - x0));
+        i = y * W + x; var diff = bg - lum[i];
+        if (diff > T) mask[i] = Math.min(255, 120 + Math.round((diff - T) * 6));
+      }
+    }
+    // כתמים זעירים (גרגרי נייר) נמחקים
+    var seen = new Uint8Array(n), stack = [], min = Math.max(8, Math.round(n / 40000));
+    for (i = 0; i < n; i++) {
+      if (!mask[i] || seen[i]) continue;
+      var part = [i]; stack.push(i); seen[i] = 1;
+      while (stack.length) {
+        var p = stack.pop(), px = p % W, py = (p - px) / W;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var nx = px + dx, ny = py + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          var q = ny * W + nx; if (mask[q] && !seen[q]) { seen[q] = 1; stack.push(q); part.push(q); }
+        }
+      }
+      if (part.length < min) part.forEach(function (q) { mask[q] = 0; });
+    }
+    var hex = PENS[st.pen], cr = parseInt(hex.slice(1, 3), 16), cg = parseInt(hex.slice(3, 5), 16), cb = parseInt(hex.slice(5, 7), 16);
+    for (i = 0; i < n; i++) { d[i * 4] = cr; d[i * 4 + 1] = cg; d[i * 4 + 2] = cb; d[i * 4 + 3] = mask[i]; }
+    g.putImageData(img, 0, 0);
+    photo = cv;
+  }
+  function loadPhoto(file) {
+    if (!file) return;
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () { photoImg = im; fromPhoto(); URL.revokeObjectURL(url); out(); msg(photo && trim(photo) ? '✓ החתימה נחתכה מהצילום. אפשר להוריד אותה או לחתום איתה על PDF.' : 'לא מצאתי דיו בצילום. נסו להזיז את מחוון הרגישות, או לצלם באור טוב.'); used('photo'); };
+    im.onerror = function () { URL.revokeObjectURL(url); msg('לא הצלחתי לפתוח את התמונה. נסו צילום JPG או PNG.'); };
+    im.src = url;
+  }
   function out() {
     var box = $('ky-out'); if (!box) return;
     var c = render(2);
     lastOut = c;
     box.innerHTML = '';
-    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'draw' ? L({ he: 'חותמים בתוך המסגרת למעלה', fr: 'Signez dans le cadre ci-dessus' }) : L({ he: 'כותבים שם למעלה', fr: 'Écrivez un nom ci-dessus' })) + L({ he: ' – והחתימה תופיע כאן.</p>', fr: ' : la signature apparaîtra ici.</p>' }); return; }
+    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'photo' ? 'מצלמים את החתימה למעלה' : st.mode === 'draw' ? L({ he: 'חותמים בתוך המסגרת למעלה', fr: 'Signez dans le cadre ci-dessus' }) : L({ he: 'כותבים שם למעלה', fr: 'Écrivez un nom ci-dessus' })) + L({ he: ' – והחתימה תופיע כאן.</p>', fr: ' : la signature apparaîtra ici.</p>' }); return; }
     var im = new Image(); im.alt = L({ he: 'החתימה שלכם', fr: 'Votre signature' }); im.src = c.toDataURL('image/png'); box.appendChild(im);
     box.classList.toggle('ky-white', !!st.white);
   }
@@ -176,9 +232,10 @@
 
   function mode(m) {
     st.mode = m; saveSt();
+    if ($('ky-photo')) { $('ky-photo').hidden = m !== 'photo'; $('ky-tab-photo').setAttribute('aria-pressed', String(m === 'photo')); }
     $('ky-draw').hidden = m !== 'draw'; $('ky-type').hidden = m !== 'type';
     $('ky-tab-draw').setAttribute('aria-pressed', String(m === 'draw')); $('ky-tab-type').setAttribute('aria-pressed', String(m === 'type'));
-    if (m === 'draw') padSize(); else stylesGrid();
+    if (m === 'draw') padSize(); else if (m === 'type') stylesGrid();
     out();
   }
 
@@ -194,17 +251,22 @@
       b.addEventListener('click', function () {
         st.pen = b.dataset.pen; saveSt();
         [].forEach.call(document.querySelectorAll('[data-pen]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        strokes.forEach(function (s) { s.c = st.pen; }); redraw(); if (st.mode === 'type') stylesGrid(); out();
+        strokes.forEach(function (s) { s.c = st.pen; }); redraw(); if (st.mode === 'photo') fromPhoto(); if (st.mode === 'type') stylesGrid(); out();
       });
     });
     $('ky-tab-draw').addEventListener('click', function () { mode('draw'); });
     $('ky-tab-type').addEventListener('click', function () { mode('type'); });
+    if ($('ky-photo')) {
+      $('ky-tab-photo').addEventListener('click', function () { mode('photo'); });
+      $('ky-file').addEventListener('change', function () { loadPhoto(this.files[0]); this.value = ''; });
+      $('ky-ink').addEventListener('input', function () { fromPhoto(); out(); });
+    }
     $('ky-name').addEventListener('input', function () { st.name = this.value; saveSt(); stylesGrid(); out(); });
     $('ky-w').addEventListener('input', function () { st.w = +this.value || 3; saveSt(); strokes.forEach(function (s) { s.w = st.w; }); redraw(); out(); });
     $('ky-white').addEventListener('change', function () { st.white = this.checked; saveSt(); out(); });
     $('ky-undo').addEventListener('click', function () { strokes.pop(); redraw(); out(); });
     $('ky-clear').addEventListener('click', function () { strokes = []; redraw(); out(); });
-    function need() { var c = render(3); if (!c) msg(st.mode === 'draw' ? L({ he: 'קודם חותמים בתוך המסגרת.', fr: 'Signez d\'abord dans le cadre.' }) : L({ he: 'קודם כותבים שם.', fr: 'Écrivez d\'abord un nom.' })); return c; }
+    function need() { var c = render(3); if (!c) msg(st.mode === 'photo' ? 'קודם מצלמים או בוחרים תמונה של החתימה.' : st.mode === 'draw' ? L({ he: 'קודם חותמים בתוך המסגרת.', fr: 'Signez d\'abord dans le cadre.' }) : L({ he: 'קודם כותבים שם.', fr: 'Écrivez d\'abord un nom.' })); return c; }
     $('ky-png').addEventListener('click', function () {
       var c = need(); if (!c) return;
       var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = st.white ? 'chatima.png' : 'chatima-shkufa.png';

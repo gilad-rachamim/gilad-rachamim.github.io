@@ -32,8 +32,9 @@
   <p class="sub">קיבלתם טופס PDF במייל ואין מדפסת? פותחים אותו כאן, כותבים על הקווים, חותמים באצבע ושולחים בחזרה. בלי להדפיס, בלי לסרוק ובלי להעלות לאף אתר.</p>
 </header>
 <div class="tool ch-tool" id="ch-app">
+  <p class="note" style="font-weight:700">📷 הטופס על נייר? מצלמים אותו, ממלאים וחותמים, ומקבלים PDF.</p>
   <p class="tm-safe">🔒 הקובץ והחתימה לא עולים לשום מקום: הכול קורה בתוך הטלפון או המחשב שלכם.</p>
-  <label class="ch-pick" for="ch-file"><b>📄 לבחור קובץ PDF</b>מהטלפון או מהמחשב (אפשר גם לגרור לכאן)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <label class="ch-pick" for="ch-file"><b>📄 לבחור קובץ PDF או לצלם טופס</b>מהטלפון או מהמחשב (אפשר גם לגרור לכאן)<input id="ch-file" type="file" accept="application/pdf,.pdf,image/*" hidden></label>
   <p class="ch-sample" id="ch-sample" hidden>👀 זה טופס לדוגמה כדי לנסות. כבר מילאנו בו שם ווי. בחרו את הקובץ שלכם למעלה.</p>
   <p class="ch-fname" id="ch-fname"></p>
   <div class="ch-tools" id="ch-tools">
@@ -74,7 +75,7 @@
   <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
   <div class="actions ch-actions">
     <button class="btn btn-gold" type="button" id="ch-save">💾 לשמור PDF חתום</button>
-    <label class="btn btn-line" for="ch-file2">קובץ אחר<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+    <label class="btn btn-line" for="ch-file2">קובץ אחר<input id="ch-file2" type="file" accept="application/pdf,.pdf,image/*" hidden></label>
   </div>
   <div class="share-row ch-out" id="ch-out" hidden>
     <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ להוריד את הקובץ החתום</a>
