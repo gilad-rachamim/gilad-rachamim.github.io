@@ -14,7 +14,7 @@
   var XS = [];  // מיקום x של כל תא: 0 = הימני ביותר
   function slotX(i) { return 330 - i * 40; }  // תא 0 בימין
 
-  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('Coloque las velas: presione «Agregar una vela» para poner la vela de la noche. Una vela nueva siempre se coloca a la derecha.'); }
+  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('Coloque las velas: presione «Agregar una vela» para poner la vela de la noche. Una vela nueva siempre se coloca a la izquierda.'); }
 
   function draw() {
     var n = st.night, h = '', i;
@@ -45,7 +45,7 @@
   function add() {
     if (g.done || g.placed >= st.night) return;
     g.placed++;
-    if (g.placed < st.night) say('Faltan ' + (st.night - g.placed) + ' vela(s) por colocar. La nueva siempre va a la derecha.');
+    if (g.placed < st.night) say('Faltan ' + (st.night - g.placed) + ' vela(s) por colocar. La nueva siempre va a la izquierda.');
     else say('Las velas están en su lugar. Encienda ahora: primero el shamash, luego la vela de la izquierda, y siga hacia la derecha.');
     draw(); used('add');
   }

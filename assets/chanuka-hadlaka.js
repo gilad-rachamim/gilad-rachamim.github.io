@@ -14,7 +14,7 @@
   var XS = [];  // מיקום x של כל תא: 0 = הימני ביותר
   function slotX(i) { return 330 - i * 40; }  // תא 0 בימין
 
-  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('מניחים נרות: לוחצים על "הוסף נר" כדי להציב את הנר של הלילה. נר חדש תמיד מימין.'); }
+  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('מניחים נרות: לוחצים על "הוסף נר" כדי להציב את הנר של הלילה. נר חדש תמיד משמאל.'); }
 
   function draw() {
     var n = st.night, h = '', i;
@@ -45,7 +45,7 @@
   function add() {
     if (g.done || g.placed >= st.night) return;
     g.placed++;
-    if (g.placed < st.night) say('עוד ' + (st.night - g.placed) + ' נרות להציב. הנר החדש תמיד מימין.');
+    if (g.placed < st.night) say('עוד ' + (st.night - g.placed) + ' נרות להציב. הנר החדש תמיד משמאל.');
     else say('הנרות במקום. עכשיו מדליקים: קודם את השמש, ואז את הנר השמאלי, ומשם ימינה.');
     draw(); used('add');
   }

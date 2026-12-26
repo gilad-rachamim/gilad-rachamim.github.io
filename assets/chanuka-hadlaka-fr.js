@@ -14,7 +14,7 @@
   var XS = [];  // מיקום x של כל תא: 0 = הימני ביותר
   function slotX(i) { return 330 - i * 40; }  // תא 0 בימין
 
-  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('Placez les bougies : cliquez sur « Ajouter une bougie » pour poser la bougie du soir. Une nouvelle bougie se place toujours à droite.'); }
+  function reset() { g = { placed: 0, lit: 0, sh: false, errs: 0, done: false }; draw(); say('Placez les bougies : cliquez sur « Ajouter une bougie » pour poser la bougie du soir. Une nouvelle bougie se place toujours à gauche.'); }
 
   function draw() {
     var n = st.night, h = '', i;
@@ -45,7 +45,7 @@
   function add() {
     if (g.done || g.placed >= st.night) return;
     g.placed++;
-    if (g.placed < st.night) say('Encore ' + (st.night - g.placed) + ' bougie(s) à placer. La nouvelle va toujours à droite.');
+    if (g.placed < st.night) say('Encore ' + (st.night - g.placed) + ' bougie(s) à placer. La nouvelle va toujours à gauche.');
     else say('Les bougies sont en place. Allumez maintenant : d’abord le chamach, puis la bougie de gauche, et continuez vers la droite.');
     draw(); used('add');
   }

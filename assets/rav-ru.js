@@ -254,7 +254,7 @@
       } else if (t.hasAttribute('data-qr')) {
         var qb = el.querySelector('[data-qrbox]');
         if (qb.innerHTML) { qb.innerHTML = ''; return; }
-        qb.innerHTML = '<div class="rv-qr"></div><p class="rv-muted">Отсканируйте код, чтобы открыть страницу. Для печати в виде таблички: <a href="/kodesh/qr/" style="color:var(--racc)">QR-табличка (на иврите)</a></p>';
+        qb.innerHTML = '<div class="rv-qr"></div><p class="rv-muted">Отсканируйте код, чтобы открыть страницу. Для печати в виде таблички: <a href="/kodesh/qr/ru/" style="color:var(--racc)">QR-табличка</a></p>';
         if (window.QRCode) new window.QRCode(qb.querySelector('.rv-qr'), { text: o._url || location.href, width: 200, height: 200, correctLevel: window.QRCode.CorrectLevel.L });
       } else ev('rav_' + t.getAttribute('data-ev'));
     });

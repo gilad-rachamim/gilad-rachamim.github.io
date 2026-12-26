@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "qr_shelet_ru",
+ "title": "QR-код для синагоги: группа, ссылка или телефон",
+ "description": "QR-код для синагоги на табличке: вступление в группу WhatsApp, расписание молитв, пожертвование, записи уроков или телефон габая. Распечатайте.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#qr-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать QR для группы WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «Группа WhatsApp», вставьте ссылку-приглашение, добавьте заголовок и распечатайте.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сделать QR для телефона габая?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «Телефонный звонок» или «Личный WhatsApp».\"}}, {\"@type\": \"Question\", \"name\": \"Код будет работать всегда?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, пока работает сама ссылка. Код не зависит от нашего сайта.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Как создать QR для группы WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Скопируйте ссылку-приглашение из WhatsApp, выберите «Группа WhatsApp», вставьте и распечатайте табличку.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/qr-shelet-ru.js\" defer></script>",
+ "og_title": "QR-код для синагоги – печать за минуту",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "QR-табличка для синагоги",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>QR-код для синагоги: группа, ссылка или телефон</h1>
+  <p class="sub">Группа WhatsApp, расписание молитв, пожертвование, записи уроков или телефон габая. Введите ссылку, добавьте заголовок и распечатайте табличку.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <div class="qr-row">
+      <div class="field"><label for="qr-type">Куда ведёт код?</label><select id="qr-type" name="type"><option value="group">Группа в WhatsApp</option><option value="link">Ссылка на сайт или страницу</option><option value="wa">Личный WhatsApp</option><option value="phone">Телефонный звонок</option></select></div>
+      <div class="field"><label for="qr-val" id="qr-val-l">Ссылка-приглашение в группу</label><input id="qr-val" name="val" type="text" maxlength="300" dir="ltr" style="text-align:right" placeholder="https://chat.whatsapp.com/..."></div>
+    </div>
+    <div class="field"><label for="qr-title">Заголовок таблички</label><input id="qr-title" name="title" type="text" maxlength="50" placeholder="Вступайте в группу синагоги"></div>
+    <div class="field"><label for="qr-sub">Строка пояснения <span class="opt">(необязательно)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Расписание молитв, уроки и объявления – прямо в телефон"></div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-cta">Под кодом <span class="opt">(необязательно)</span></label><input id="qr-cta" name="cta" type="text" maxlength="40" placeholder="Отсканируйте и вступите в группу"></div>
+      <div class="field"><label for="qr-org">Синагога <span class="opt">(необязательно)</span></label><input id="qr-org" name="org" type="text" maxlength="40" placeholder="Синагога «Оэль Ицхак»"></div>
+    </div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-theme">Оформление</label><select id="qr-theme" name="theme"><option value="night">Синий с золотом</option><option value="paper">Чистый белый (экономит чернила)</option><option value="parch">Пергамент</option><option value="black">Чёрный с золотом</option><option value="sky">Голубой</option></select></div>
+      <div class="field"><label for="qr-size">Размер</label><select id="qr-size" name="size"><option value="a5">Лист A5</option><option value="square">Квадрат (для WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="qr-canvas" width="1240" height="1754" role="img" aria-label="Предпросмотр таблички"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">Распечатать табличку</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Сохранить картинку</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>Картинка сохранена в телефоне.</p>
+  <p class="disclaimer">Перед тем как повесить, отсканируйте табличку телефоном и убедитесь, что она ведёт куда нужно. Ссылка остаётся в вашем телефоне и у нас не сохраняется.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Целая страница для синагоги с QR: <a class="gold" href="/kodesh/beit-knesset/ru/">Лист для синагоги</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Табличка с QR-кодом для группы WhatsApp синагоги</h2>
+  <p>Вместо того чтобы писать номера на листке у входа, повесьте табличку с QR-кодом. Кто отсканирует, вступит в группу WhatsApp синагоги, увидит расписание молитв, пожертвует, послушает записи уроков или позвонит габаю.</p>
+  <h3>Куда ведёт код</h3>
+  <p>Группа WhatsApp, ссылка на сайт или страницу, личный WhatsApp или телефонный звонок. Добавьте заголовок, строку пояснения и название синагоги.</p>
+  <h3>Оформление и печать</h3>
+  <p>Синий с золотом, чистый белый, экономящий чернила, пергамент, чёрный с золотом или голубой. Лист A5 для подвешивания или квадрат для отправки в WhatsApp. Перед тем как повесить, отсканируйте и проверьте, что код ведёт куда нужно.</p>
+  <p>Целая страница для синагоги с расписанием и QR: <a class="gold" href="/kodesh/beit-knesset/ru/">Лист для синагоги</a>.</p>
+  <h3>Как получить ссылку на группу</h3>
+  <p>В WhatsApp войдите в группу, нажмите на её название и выберите «Приглашение в группу по ссылке». Скопируйте ссылку и вставьте в поле. Чтобы видеть эту опцию, нужно быть администратором группы.</p>
+  <h3>Где вешать</h3>
+  <p>У входа в синагогу, рядом с доской объявлений, на столе урока или в женском отделении. Табличка A5 достаточно мала, чтобы не мешать, и достаточно велика для сканирования с метра. Квадрат подходит для отправки в WhatsApp и для статуса.</p>
+  <h3>Сканирование телефоном</h3>
+  <p>На большинстве телефонов откройте камеру и наведите на код – появится ссылка для нажатия. Специальное приложение не нужно. Под кодом стоит написать словами, что произойдёт, например «Вступить в группу синагоги».</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Инструмент сделан как хесед, без рекламы и без сбора данных. Пользуйтесь сколько угодно и пересылайте габаю, раввину или друзьям.</p>
+  <h3>Размер для печати</h3>
+  <p>Табличка A5 легко сканируется с расстояния метра-двух.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать QR для группы WhatsApp?</summary><p>Выберите «Группа WhatsApp», вставьте ссылку-приглашение, добавьте заголовок и распечатайте.</p></details>
+  <details><summary>Можно ли сделать QR для телефона габая?</summary><p>Да. Выберите «Телефонный звонок» или «Личный WhatsApp».</p></details>
+  <details><summary>Код будет работать всегда?</summary><p>Да, пока работает сама ссылка. Код не зависит от нашего сайта.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да, без регистрации.</p></details>
+  <details><summary>Как создать QR для группы WhatsApp?</summary><p>Скопируйте ссылку-приглашение из WhatsApp, выберите «Группа WhatsApp», вставьте и распечатайте табличку.</p></details>
+</section>
+<!--/seo-txt-->

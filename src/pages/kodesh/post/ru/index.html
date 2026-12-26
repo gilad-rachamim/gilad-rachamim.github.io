@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "post_ru",
+ "title": "Красивый пост из текста: картинка для статуса",
+ "description": "Красивый пост из текста: напишите фразу, цитату или объявление и получите картинку для статуса, Facebook или Instagram с вашей подписью.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#pt-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.pt-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#pt-body{min-height:8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как превратить текст в картинку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Напишите текст, выберите оформление и размер и сохраните картинку или поделитесь ею.\"}}, {\"@type\": \"Question\", \"name\": \"Какой размер для статуса в WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «Вертикальный (статус, сторис)», и картинка получится нужного размера.\"}}, {\"@type\": \"Question\", \"name\": \"Есть водяной знак?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Можно использовать это не только для слов Торы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Любой текст: благословение, объявление для общины, вдохновляющая фраза или афиша. Выберите оформление и размер и сохраните картинку.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/post-ru.js\" defer></script>",
+ "og_title": "Красивый пост из текста – картинка для соцсетей",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "оформленный пост",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Красивый пост из текста: для статуса и соцсетей</h1>
+  <p class="sub">Фраза, цитата, объявление для общины или мысль к Шаббату. Пишите, выбирайте оформление и получайте картинку для статуса, Facebook или Instagram.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="pt-form" novalidate>
+    <div class="field"><label for="pt-head">Заголовок <span class="opt">(необязательно)</span></label><input id="pt-head" name="head" type="text" maxlength="50" placeholder="Мысль к Шаббату"></div>
+    <div class="field"><label for="pt-body">Текст</label><textarea id="pt-body" name="body" required maxlength="1500" placeholder="Нет ничего, что устоит перед волей."></textarea></div>
+    <div class="field"><label for="pt-sig">Подпись <span class="opt">(необязательно)</span></label><input id="pt-sig" name="sig" type="text" maxlength="50" placeholder="Раввин Моше Коэн · община «Оэль Ицхак»"></div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-style">Стиль</label><select id="pt-style" name="style"><option value="quote">Крупная цитата</option><option value="text">Обычный текст</option></select></div>
+      <div class="field"><label for="pt-align">Выравнивание</label><select id="pt-align" name="align"><option value="center">По центру</option><option value="right">По правому краю</option></select></div>
+    </div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-theme">Оформление</label><select id="pt-theme" name="theme"><option value="night">Синий с золотом</option><option value="parch">Пергамент</option><option value="black">Чёрный с золотом</option><option value="white">Чистый белый</option><option value="sky">Голубой</option><option value="olive">Оливковый</option></select></div>
+      <div class="field"><label for="pt-size">Размер</label><select id="pt-size" name="size"><option value="square">Квадрат (Instagram, группа)</option><option value="story">Вертикальный (статус, сторис)</option><option value="wide">Горизонтальный (Facebook)</option></select></div>
+    </div>
+    <div class="field"><label for="pt-foot">Маленькая строка внизу <span class="opt">(необязательно)</span></label><input id="pt-foot" name="foot" type="text" maxlength="60" placeholder="Вступить в группу: 050-0000000"></div>
+  </form>
+  <canvas id="pt-canvas" width="1080" height="1080" role="img" aria-label="Предпросмотр поста"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="pt-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-dl">Сохранить картинку</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-text">Скопировать текстом</button>
+  </div>
+  <p class="ios-tip" id="pt-tip" hidden>Картинка сохранена в телефоне. Теперь откройте приложение и добавьте её из галереи.</p>
+  <p class="disclaimer">Картинка создаётся в вашем телефоне и у нас не сохраняется. Для вопроса и ответа есть свой инструмент: <a class="gold" href="/kodesh/shut/ru/">Вопросы и ответы для публикации</a>.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Нужен ещё один дизайн? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Превратить текст в картинку для статуса и Instagram</h2>
+  <p>Понравившаяся фраза, цитата, объявление для общины или мысль к Шаббату. Напишите, выберите оформление и получите красивую картинку для статуса в WhatsApp, Facebook или Instagram со своей подписью.</p>
+  <h3>Шесть оформлений и три размера</h3>
+  <p>Синий с золотом, пергамент, чёрный с золотом, чистый белый, голубой и оливково-зелёный. Крупная цитата или обычный текст, по центру или по правому краю. Квадрат для Instagram, вертикальный для статуса и сторис или горизонтальный для Facebook.</p>
+  <p>Картинка создаётся в телефоне без водяного знака и у нас не сохраняется. Для вопроса и ответа: <a class="gold" href="/kodesh/shut/ru/">Вопросы и ответы для публикации</a>, а для слова Торы: <a class="gold" href="/kodesh/dvar-torah/ru/">Оформленное слово Торы</a>.</p>
+  <h3>Какой размер выбрать</h3>
+  <p>Квадрат подходит для Instagram и групп в WhatsApp. Вертикальный – для статуса и сторис, которые занимают весь экран телефона. Горизонтальный – для поста в Facebook. Один и тот же текст можно сделать в нескольких размерах и сохранить каждый.</p>
+  <h3>Текст, который читают</h3>
+  <p>Одна сильная фраза лучше длинного абзаца. Крупная цитата подходит для короткой фразы, а обычный текст – для нескольких строк. Подпись внизу напоминает, откуда это, а «Скопировать как текст» даёт и обычную версию для вставки.</p>
+  <h3>Оформление и подпись</h3>
+  <p>Синий с золотом, пергамент, чёрный с золотом, чистый белый, голубой и оливково-зелёный. Текст выравнивается по центру или по правому краю. Внизу можно добавить маленькую строку, например название общины или ссылку. Картинка создаётся в телефоне и у нас не сохраняется.</p>
+  <h3>Бесплатно, ради общего блага</h3>
+  <p>Здесь нет оплаты, подписки и рекламы, и регистрироваться не нужно. Страница сделана так, чтобы каждый мог легко ею пользоваться с телефона или компьютера. Если она вам помогла, поделитесь ею с общиной или семьёй.</p>
+  <h3>Короткое читают охотнее</h3>
+  <p>Короткий пост читают охотнее длинного абзаца.</p>
+  <h3>Подписаться именем</h3>
+  <p>Имя раввина или синагоги внизу поста, чтобы знали, от кого он.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как превратить текст в картинку?</summary><p>Напишите текст, выберите оформление и размер и сохраните картинку или поделитесь ею.</p></details>
+  <details><summary>Какой размер для статуса в WhatsApp?</summary><p>Выберите «Вертикальный (статус, сторис)», и картинка получится нужного размера.</p></details>
+  <details><summary>Есть водяной знак?</summary><p>Нет.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да, без регистрации.</p></details>
+  <details><summary>Можно использовать это не только для слов Торы?</summary><p>Да. Любой текст: благословение, объявление для общины, вдохновляющая фраза или афиша. Выберите оформление и размер и сохраните картинку.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->

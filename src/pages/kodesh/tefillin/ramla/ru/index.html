@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "tefillin_ir_ru",
+ "title": "Время тфилин в Рамле: начало и закат сегодня",
+ "description": "Время тфилин в Рамле: мишеякир и закат на сегодня, таблица на год, отсчёт и напоминание в календаре по закату. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"С какого часа накладывают тфилин в Рамле сегодня?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"26.11.2026 в Рамле это можно делать с мишеякир в 05:24, а по мнению некоторых законоучителей нашего поколения — с 05:21. Для других дней в Рамле на странице есть таблица.\"}}, {\"@type\": \"Question\", \"name\": \"До какого времени накладывают тфилин в Рамле?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До заката в Рамле: 26.11.2026 — в 16:36, а в течение года — между 16:35 и 19:50.\"}}, {\"@type\": \"Question\", \"name\": \"Когда мишеякир в Рамле самый ранний и самый поздний?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Самый ранний в Рамле — 14.6.2027, в 04:34. Самый поздний — 30.10.2027, в 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени есть в Рамле, чтобы наложить тфилин, в короткий зимний день?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Между мишеякир и закатом в Рамле в самый короткий день года — 10 ч 59 мин (21.12.2026, с 05:41 до 16:40), а в самый длинный — 15 ч 14 мин (21.6.2027, с 04:35 до 19:49).\"}}, {\"@type\": \"Question\", \"name\": \"Чем время тфилин в Рамле отличается от времени в Иерусалиме?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В конце июня мишеякир в Рамле наступает на 1 мин. позже, чем в Иерусалиме, а закат — на 2 мин. позже, чем в Иерусалиме. В конце декабря мишеякир в Рамле наступает на 2 мин. позже, чем в Иерусалиме, а закат — на 1 мин. позже, чем в Иерусалиме.\"}}, {\"@type\": \"Question\", \"name\": \"Как получать напоминание о тфилин по времени Рамлы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите в инструменте «Календарь на полгода для Рамлы» и откройте файл на телефоне. Каждое напоминание рассчитано по закату в Рамле в этот день, бесплатно и без регистрации.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-ru.js\" defer></script>",
+ "og_title": "Время тфилин в Рамле",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Порядок наложения тфилин",
+   "/kodesh/tefillin/ru/"
+  ],
+  [
+   "Рамле",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Время тфилин в Рамле: с какого часа и до какого</h1>
+  <p class="sub">Мишеякир и закат в Рамле на сегодня, сколько времени осталось, напоминание и таблица на целый год. Бесплатно, без регистрации и без рекламы.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="31.93,34.87" data-name="Рамла">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Проверяю закат в Рамле…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">Наложил тфилин ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">Сегодня я освобождён</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="Последняя неделя. Нажмите на прошедший день: наложил / был освобождён"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Точки</span><b id="tf-lvl">Первый шаг</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Место:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Моё местоположение</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Напоминание до заката в Рамле</label>
+    <select id="tf-before"><option value="15">15 минут</option><option value="30">30 минут</option><option value="45">45 минут</option><option value="60">Время</option><option value="90">Полтора часа</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Календарь на полгода для Рамлы</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Включить уведомления на телефоне</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Время тфилин в Рамле на сегодня, 26.11.2026</h2>
+  <p>В Рамле тфилин сегодня накладывают с<bdi>05:24</bdi> (мишеякир) до <bdi>16:36</bdi> (закат), а восход (нец) в Рамле — в<bdi>06:18</bdi>. По мнению некоторых законоучителей нашего поколения (66 временных минут до восхода), время в Рамле начинается в<bdi>05:21</bdi>, а тот, кто хочет на это полагаться, пусть спросит своего раввина.</p>
+  <h3>Таблица времени тфилин в Рамле на год</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Таблица времени тфилин в Рамле"><table class="tf-tbl">
+  <caption>Время тфилин в Рамле: с декабря 2026 по ноябрь 2027, по израильскому времени (с учётом летнего).</caption>
+  <thead><tr><th scope="col">Дата</th><th scope="col">Раннее*</th><th scope="col">Мишеякир</th><th scope="col">Восход (нец)</th><th scope="col">Заход солнца (шкия)</th><th scope="col">Звёзды</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1 декабря</th><td>05:26</td><td>05:28</td><td>06:22</td><td>16:36</td><td>17:15</td></tr>
+<tr><th scope="row">15 декабря</th><td>05:37</td><td>05:38</td><td>06:33</td><td>16:37</td><td>17:17</td></tr>
+<tr><th scope="row">1 января</th><td>05:45</td><td>05:46</td><td>06:40</td><td>16:47</td><td>17:26</td></tr>
+<tr><th scope="row">15 января</th><td>05:44</td><td>05:47</td><td>06:41</td><td>16:58</td><td>17:37</td></tr>
+<tr><th scope="row">1 февраля</th><td>05:35</td><td>05:41</td><td>06:34</td><td>17:14</td><td>17:52</td></tr>
+<tr><th scope="row">15 февраля</th><td>05:22</td><td>05:31</td><td>06:23</td><td>17:26</td><td>18:03</td></tr>
+<tr><th scope="row">1 марта</th><td>05:05</td><td>05:17</td><td>06:08</td><td>17:37</td><td>18:14</td></tr>
+<tr><th scope="row">15 марта</th><td>04:45</td><td>05:00</td><td>05:51</td><td>17:48</td><td>18:24</td></tr>
+<tr><th scope="row">1 апреля</th><td>05:20</td><td>05:38</td><td>06:29</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">15 апреля</th><td>05:01</td><td>05:20</td><td>06:12</td><td>19:09</td><td>19:46</td></tr>
+<tr><th scope="row">1 мая</th><td>04:41</td><td>05:00</td><td>05:55</td><td>19:20</td><td>19:59</td></tr>
+<tr><th scope="row">15 мая</th><td>04:27</td><td>04:47</td><td>05:43</td><td>19:30</td><td>20:10</td></tr>
+<tr><th scope="row">1 июня</th><td>04:17</td><td>04:36</td><td>05:35</td><td>19:41</td><td>20:23</td></tr>
+<tr><th scope="row">15 июня</th><td>04:15</td><td>04:34</td><td>05:34</td><td>19:47</td><td>20:30</td></tr>
+<tr><th scope="row">1 июля</th><td>04:19</td><td>04:38</td><td>05:38</td><td>19:50</td><td>20:32</td></tr>
+<tr><th scope="row">15 июля</th><td>04:27</td><td>04:46</td><td>05:45</td><td>19:47</td><td>20:28</td></tr>
+<tr><th scope="row">1 августа</th><td>04:40</td><td>04:59</td><td>05:55</td><td>19:37</td><td>20:17</td></tr>
+<tr><th scope="row">15 августа</th><td>04:51</td><td>05:10</td><td>06:04</td><td>19:24</td><td>20:03</td></tr>
+<tr><th scope="row">1 сентября</th><td>05:05</td><td>05:23</td><td>06:15</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">15 сентября</th><td>05:16</td><td>05:33</td><td>06:24</td><td>18:47</td><td>19:23</td></tr>
+<tr><th scope="row">1 октября</th><td>05:28</td><td>05:43</td><td>06:34</td><td>18:26</td><td>19:02</td></tr>
+<tr><th scope="row">15 октября</th><td>05:40</td><td>05:52</td><td>06:43</td><td>18:08</td><td>18:45</td></tr>
+<tr><th scope="row">1 ноября</th><td>04:56</td><td>05:04</td><td>05:56</td><td>16:51</td><td>17:28</td></tr>
+<tr><th scope="row">15 ноября</th><td>05:10</td><td>05:15</td><td>06:08</td><td>16:41</td><td>17:19</td></tr>
+  </tbody></table></div>
+  <p class="note">* Раннее: по мнению некоторых законоучителей нашего поколения. Таблица для Рамлы рассчитана на уровне моря.</p>
+  <h3>Как меняется время в Рамле в течение года</h3>
+  <p>Мишеякир в Рамле колеблется между <bdi>04:34</bdi> (14.6.2027) и <bdi>06:03</bdi> (30.10.2027). Самый ранний закат в Рамле —<bdi>16:35</bdi> (3.12.2026), а самый поздний —<bdi>19:50</bdi> (30.6.2027). В самый короткий день в Рамле — 10 ч 59 мин (21.12.2026, с 05:41 до 16:40), а в самый длинный — 15 ч 14 мин (21.6.2027, с 04:35 до 19:49).</p>
+  <p>Восход (нец) в Рамле тоже меняется: самый ранний —<bdi>05:34</bdi> (4.6.2027), а самый поздний —<bdi>06:54</bdi> (29.10.2027). Тот, кто в Рамле молится «ватикин» (к самому восходу), накладывает тфилин до восхода, начиная с мишеякир, и найдёт оба времени для каждого периода в таблице для Рамлы.</p>
+  <p>Выход звёзд (цет а-кохавим) в Рамле сегодня, 26.11.2026, — в<bdi>17:15</bdi>. Время для Рамлы в инструменте вверху страницы обновляется каждый день, и там же можно выбрать другое место или ваше местоположение.</p>
+  <h3>Рамла: расположение и закат</h3>
+  <p>Рамла расположена в Шфеле, вплотную к Лоду с юга. Время Шаббата в обоих городах почти одинаковое.</p>
+  <h3>Рамла в сравнении с Иерусалимом</h3>
+  <p>Летом, 21.6.2027, мишеякир в Рамле наступает на 1 мин. позже, чем в Иерусалиме, а закат — на 2 мин. позже, чем в Иерусалиме. Зимой, 21.12.2026, мишеякир в Рамле наступает на 2 мин. позже, чем в Иерусалиме, а закат — на 1 мин. позже, чем в Иерусалиме.</p>
+  <h3>Города неподалёку от Рамлы</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/lod/ru/">Время тфилин в Лоде</a>: около 3 км от Рамлы, мишеякир <bdi>05:24</bdi> и закат <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/rehovot/ru/">Время тфилин в Реховоте</a>: около 7 км от Рамлы, мишеякир <bdi>05:24</bdi> и закат <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/rishon-lezion/ru/">Время тфилин в Ришон-ле-Ционе</a>: около 9 км от Рамлы, мишеякир <bdi>05:25</bdi> и закат <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/modiin/ru/">Время тфилин в Модиине</a>: около 13 км от Рамлы, мишеякир <bdi>05:24</bdi> и закат <bdi>16:36</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/ru/">Полный порядок наложения тфилин</a> · <a href="/kodesh/zmanim/ramla/en/">Времена дня в Рамле (на английском)</a> · <a href="/kodesh/shabat/ramla/ru/">Начало Шаббата в Рамле</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>С какого часа накладывают тфилин в Рамле сегодня?</summary><p>26.11.2026 в Рамле это можно делать с мишеякир в 05:24, а по мнению некоторых законоучителей нашего поколения — с 05:21. Для других дней в Рамле на странице есть таблица.</p></details>
+  <details><summary>До какого времени накладывают тфилин в Рамле?</summary><p>До заката в Рамле: 26.11.2026 — в 16:36, а в течение года — между 16:35 и 19:50.</p></details>
+  <details><summary>Когда мишеякир в Рамле самый ранний и самый поздний?</summary><p>Самый ранний в Рамле — 14.6.2027, в 04:34. Самый поздний — 30.10.2027, в 06:03.</p></details>
+  <details><summary>Сколько времени есть в Рамле, чтобы наложить тфилин, в короткий зимний день?</summary><p>Между мишеякир и закатом в Рамле в самый короткий день года — 10 ч 59 мин (21.12.2026, с 05:41 до 16:40), а в самый длинный — 15 ч 14 мин (21.6.2027, с 04:35 до 19:49).</p></details>
+  <details><summary>Чем время тфилин в Рамле отличается от времени в Иерусалиме?</summary><p>В конце июня мишеякир в Рамле наступает на 1 мин. позже, чем в Иерусалиме, а закат — на 2 мин. позже, чем в Иерусалиме. В конце декабря мишеякир в Рамле наступает на 2 мин. позже, чем в Иерусалиме, а закат — на 1 мин. позже, чем в Иерусалиме.</p></details>
+  <details><summary>Как получать напоминание о тфилин по времени Рамлы?</summary><p>Нажмите в инструменте «Календарь на полгода для Рамлы» и откройте файл на телефоне. Каждое напоминание рассчитано по закату в Рамле в этот день, бесплатно и без регистрации.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Время накладывания тфилин в других городах</h2>
+  <nav class="sb-chips" aria-label="Время накладывания тфилин в других городах"><a href="/kodesh/tefillin/yerushalaim/ru/">Иерусалим</a><a href="/kodesh/tefillin/tel-aviv/ru/">Тель-Авив</a><a href="/kodesh/tefillin/haifa/ru/">Хайфа</a><a href="/kodesh/tefillin/beer-sheva/ru/">Беэр-Шева</a><a href="/kodesh/tefillin/petah-tikva/ru/">Петах-Тиква</a><a href="/kodesh/tefillin/rishon-lezion/ru/">Ришон-ле-Цион</a><a href="/kodesh/tefillin/netanya/ru/">Нетания</a><a href="/kodesh/tefillin/ashdod/ru/">Ашдод</a><a href="/kodesh/tefillin/bnei-brak/ru/">Бней-Брак</a><a href="/kodesh/tefillin/holon/ru/">Холон</a><a href="/kodesh/tefillin/ramat-gan/ru/">Рамат-Ган</a><a href="/kodesh/tefillin/bat-yam/ru/">Бат-Ям</a><a href="/kodesh/tefillin/rehovot/ru/">Реховот</a><a href="/kodesh/tefillin/ashkelon/ru/">Ашкелон</a><a href="/kodesh/tefillin/beit-shemesh/ru/">Бейт-Шемеш</a><a href="/kodesh/tefillin/modiin/ru/">Модиин</a><a href="/kodesh/tefillin/herzliya/ru/">Герцлия</a><a href="/kodesh/tefillin/kfar-saba/ru/">Кфар-Сава</a><a href="/kodesh/tefillin/raanana/ru/">Раанана</a><a href="/kodesh/tefillin/hadera/ru/">Хадера</a><a href="/kodesh/tefillin/lod/ru/">Лод</a><a href="/kodesh/tefillin/ramla/ru/" aria-current="page">Рамле</a><a href="/kodesh/tefillin/kiryat-gat/ru/">Кирьят-Гат</a><a href="/kodesh/tefillin/dimona/ru/">Димона</a><a href="/kodesh/tefillin/eilat/ru/">Эйлат</a><a href="/kodesh/tefillin/hevron/ru/">Хеврон и Кирьят-Арба</a><a href="/kodesh/tefillin/tveria/ru/">Тверия</a><a href="/kodesh/tefillin/tzfat/ru/">Цфат</a><a href="/kodesh/tefillin/afula/ru/">Афула</a><a href="/kodesh/tefillin/akko/ru/">Акко</a><a href="/kodesh/tefillin/nahariya/ru/">Нагария</a><a href="/kodesh/tefillin/karmiel/ru/">Кармиэль</a><a href="/kodesh/tefillin/kiryat-shmona/ru/">Кирьят-Шмона</a></nav>
+</section>
