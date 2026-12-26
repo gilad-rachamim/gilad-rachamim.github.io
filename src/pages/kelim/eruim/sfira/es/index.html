@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_sfira_es",
+ "title": "Cuenta regresiva: cree la suya ya",
+ "description": "Cuenta regresiva: elija la fecha de su cumpleaños, viaje, boda o examen y comparta el enlace en vivo por WhatsApp. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-sfira.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace una cuenta regresiva para una fecha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba un nombre, elija una fecha y, si quiere, también una hora. La cuenta empieza al instante y muestra cuántos días, horas, minutos y segundos faltan.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se comparte la cuenta regresiva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque «Enviar la cuenta» y mándela por WhatsApp, o copie el enlace. Quien abre el enlace ve la misma cuenta, y se actualiza sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden guardar varias cuentas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada cuenta se guarda en la lista «Mis cuentas regresivas» de ese dispositivo, y puede pasar de una a otra o borrarlas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa cuando llega la fecha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ese día aparece «¡Llegó el día!». Después la página muestra cuántos días pasaron desde entonces.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Las cuentas se guardan únicamente en su dispositivo. En el enlace para compartir, el nombre y la fecha van dentro del propio enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se envía una cuenta regresiva por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba un nombre y una fecha, y envíe el enlace. Quien lo abre ve la cuenta actualizándose.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede contar hasta una hora determinada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija fecha y hora, y la cuenta muestra días, horas, minutos y segundos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-sfira-es.js\" defer></script>",
+ "og_title": "Cuenta regresiva: cree la suya ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Cuenta regresiva",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cuenta regresiva</h1>
+  <p class="sub">¿Cuántos días faltan para el cumpleaños, las vacaciones, la boda o el examen? Escriba un nombre y una fecha, y envíe un enlace que cuenta solo.</p>
+</header>
+
+<div class="tool">
+  <div class="sf-card s0" id="sf-card">
+    <div class="sf-em" id="sf-em" aria-hidden="true">🎂</div>
+    <h2 class="sf-name" id="sf-name">El cumpleaños de la abuela Rajel</h2>
+    <p class="sf-pre" id="sf-pre">Faltan</p>
+    <div class="sf-nums" id="sf-nums">
+      <div><b id="sf-d">30</b><span id="sf-dl">días</span></div>
+      <div><b id="sf-h">00</b><span>horas</span></div>
+      <div><b id="sf-m">00</b><span>minutos</span></div>
+      <div><b id="sf-s">00</b><span>segundos</span></div>
+    </div>
+    <p class="sf-extra" id="sf-extra"></p>
+    <p class="sf-date" id="sf-date"></p>
+  </div>
+  <p class="vh" id="sf-live" role="status"></p>
+  <p class="sf-note sf-hide" id="sf-note"><span>Este es un ejemplo. Escriba abajo su propio nombre y fecha, y se reemplaza.</span></p>
+
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm sf-hide" href="#" id="sf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la cuenta</a>
+    <button class="btn btn-line btn-sm sf-hide" type="button" id="sf-copy">🔗 Copiar enlace</button>
+    <a class="btn btn-line btn-sm sf-hide" href="#" id="sf-cal" target="_blank" rel="noopener">📅 Agregar a Google Calendar</a>
+    <button class="btn btn-line btn-sm" type="button" id="sf-full">Pantalla completa</button>
+  </div>
+
+  <form class="k-form sf-form sf-hide" id="sf-form" novalidate>
+    <div class="field"><label for="sf-n">¿Para qué cuenta?</label><input id="sf-n" type="text" maxlength="60" autocomplete="off" placeholder="Por ejemplo: el cumpleaños de papá"></div>
+    <div class="er-two">
+      <div class="field"><label for="sf-dt">Fecha</label><input id="sf-dt" type="date"></div>
+      <div class="field"><label for="sf-tm">Hora <span class="opt">(opcional)</span></label><input id="sf-tm" type="time"></div>
+    </div>
+    <div class="field"><span class="label" id="sf-types-l">¿Qué evento es?</span><div class="er-chips" id="sf-types" role="group" aria-labelledby="sf-types-l"></div></div>
+    <div class="field"><span class="label" id="sf-styles-l">Color</span><div class="er-chips" id="sf-styles" role="group" aria-labelledby="sf-styles-l"></div></div>
+    <p class="er-hint">La cuenta se guarda sola, únicamente en este dispositivo.</p>
+  </form>
+
+  <section class="er-sec sf-hide" id="sf-mine" hidden aria-labelledby="sf-mine-h">
+    <h2 id="sf-mine-h">Mis cuentas regresivas</h2>
+    <div id="sf-list"></div>
+  </section>
+  <div class="er-tools sf-hide"><button class="btn btn-line btn-sm" type="button" id="sf-new"><span lang="he" dir="rtl">➕</span> Nueva cuenta</button></div>
+
+  <div class="sf-hide">
+    <p class="disclaimer">¿Necesita un temporizador de minutos o un cronómetro? <a class="gold" href="/limudim/timer/">Temporizador en línea</a> · <a class="gold" href="/limudim/shaon-etzer/">Cronómetro</a></p>
+    <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="ספירה לאחור לכל תאריך: יום הולדת, חופשה, חתונה או מבחן. עם קישור שסופר לבד. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cuenta regresiva para cualquier fecha, con enlace para compartir</h2>
+  <p>¿Cuántos días faltan para el cumpleaños? ¿Para el vuelo? ¿Para la boda? Aquí usted escribe un nombre y una fecha, y la página cuenta hacia atrás: días, horas, minutos y segundos. Sirve para un cumpleaños, unas vacaciones, una boda, un bar o bat mitzvá, un examen, un nacimiento, el fin del servicio militar y cualquier día que se espera.</p>
+  <h3>Cómo se usa</h3>
+  <p>Escriba para qué cuenta, elija una fecha y, si quiere, también una hora. Elija un icono para el evento y uno de tres colores. La cuenta empieza al instante y se guarda sola en el dispositivo. Puede guardar varias y pasar de una a otra en la lista «Mis cuentas regresivas».</p>
+  <h3>Envíe un enlace que cuenta solo</h3>
+  <p>El botón «Enviar la cuenta» abre un mensaje de WhatsApp con un enlace. Quien lo abre ve la misma cuenta regresiva, y se sigue actualizando a cada momento. Así toda la familia cuenta junta los días para las vacaciones, y los invitados ven cuánto falta para la fiesta. También puede agregar la fecha a Google Calendar con un toque y mostrar la cuenta en pantalla completa en una computadora o un televisor.</p>
+  <h3>Más herramientas para el evento</h3>
+  <p>¿Está preparando un evento? Aquí también hay un <a href="/kelim/eruim/hazmana/">creador de invitaciones</a>, <a href="/kelim/eruim/ishurim/">confirmaciones de asistencia</a> y <a href="/kelim/eruim/hachana/">presupuesto y tareas</a>. Para los cumpleaños de toda la familia está el <a href="/kelim/kesharim/yomulda/">registro de cumpleaños</a>, y para medir minutos y segundos está el <a href="/limudim/timer/">temporizador y cronómetro</a>.</p>
+  <h3>Ideas para una cuenta regresiva</h3>
+  <p>Una cuenta para la boda que se envía a los amigos, para las vacaciones tan esperadas, para el fin del servicio militar o de la reserva, para el examen final de bachillerato, para el cumpleaños de un niño que no deja de preguntar «¿cuántos días faltan?» o para una festividad. El enlace cuenta solo en el dispositivo de quien lo abre, así que puede ponerlo en su estado o en un grupo. Y si quiere una invitación completa para el evento, está el <a class="gold" href="/kelim/eruim/hazmana/">creador de invitaciones</a>.</p>
+  <h3>Cuántos días faltan, también en semanas y horas</h3>
+  <p>La cuenta muestra días, horas y minutos, y también cuántas semanas son.</p>
+  <p>¿Están de fiesta? <a class="gold" href="/kodesh/brachot/yom-huledet/">Felicitaciones de cumpleaños</a> para una esposa, una mamá, una amiga y para los 50 años, con el nombre incluido.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace una cuenta regresiva para una fecha?</summary><p>Escriba un nombre, elija una fecha y, si quiere, también una hora. La cuenta empieza al instante y muestra cuántos días, horas, minutos y segundos faltan.</p></details>
+  <details><summary>¿Cómo se comparte la cuenta regresiva?</summary><p>Toque «Enviar la cuenta» y mándela por WhatsApp, o copie el enlace. Quien abre el enlace ve la misma cuenta, y se actualiza sola.</p></details>
+  <details><summary>¿Se pueden guardar varias cuentas?</summary><p>Sí. Cada cuenta se guarda en la lista «Mis cuentas regresivas» de ese dispositivo, y puede pasar de una a otra o borrarlas.</p></details>
+  <details><summary>¿Qué pasa cuando llega la fecha?</summary><p>Ese día aparece «¡Llegó el día!». Después la página muestra cuántos días pasaron desde entonces.</p></details>
+  <details><summary>¿Ustedes guardan los datos?</summary><p>No. Las cuentas se guardan únicamente en su dispositivo. En el enlace para compartir, el nombre y la fecha van dentro del propio enlace.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Cómo se envía una cuenta regresiva por WhatsApp?</summary><p>Escriba un nombre y una fecha, y envíe el enlace. Quien lo abre ve la cuenta actualizándose.</p></details>
+  <details><summary>¿Se puede contar hasta una hora determinada?</summary><p>Sí. Elija fecha y hora, y la cuenta muestra días, horas, minutos y segundos.</p></details>
+</section>
+<!--/seo-txt-->

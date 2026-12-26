@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_tabaat_es",
+ "title": "Talla de anillos: mídala en pantalla",
+ "description": "Talla de anillos: ponga un anillo sobre el círculo o mida su dedo con un hilo y vea la talla de Israel, EE. UU. y Reino Unido. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kd-safe{font-size:.92rem;color:var(--muted)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.sr-status{text-align:center;font-size:.95rem;margin:.2rem 0 .6rem;min-height:2.6em}.sr-status.warn{color:#f0a868}.sr-status.ok{color:#6fd28a}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem .8rem;margin:.4rem 0 .8rem}.kf label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.2rem}.kf input,.kf select{width:100%;min-height:44px;box-sizing:border-box}.kpills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.kpills label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:44px;cursor:pointer}.kpills input{accent-color:var(--gold)}.ktab{width:100%;border-collapse:collapse;font-size:.95rem}.ktab th,.ktab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center}.rt-stage{display:flex;justify-content:center;align-items:center;min-height:9rem;margin:.6rem 0}.rt-ring{border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;background:rgba(216,178,90,.08)}.rt-card{border:2px dashed var(--gold);border-radius:8px;margin:.5rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo sé cuál es mi talla de anillo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Apoye un anillo que le quede bien sobre el círculo de la herramienta y cambie el tamaño hasta que coincida con su borde interior, o mida el contorno del dedo con un hilo y escriba el largo en milímetros.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué significa la talla 54 de anillo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Israel y en Europa la talla es el contorno interior en milímetros. Talla 54 = contorno de 54 mm, diámetro de unos 17.2 mm, y aproximadamente US 7 o UK N½.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se convierte una talla israelí a la estadounidense?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se calcula el diámetro (contorno dividido entre 3.14) y luego la talla estadounidense = (diámetro menos 11.63) dividido entre 0.81. En la tabla de la herramienta la conversión ya está hecha.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué hay que calibrar la pantalla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El navegador no sabe cuánto mide realmente su pantalla. La calibración con una tarjeta de crédito, que tiene un tamaño estándar, hace que el círculo quede a tamaño real.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la talla de anillo promedio de mujer y de hombre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En mujeres, alrededor de 50–56 (US 5–7½); en hombres, alrededor de 58–66 (US 8½–11). Es solo un promedio: conviene medir.\"}}, {\"@type\": \"Question\", \"name\": \"Dudo entre dos tallas, ¿cuál elijo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La mayor. El anillo tiene que pasar por el nudillo, y un anillo ancho suele necesitar media talla más.\"}}, {\"@type\": \"Question\", \"name\": \"¿La medida se guarda o se envía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No se envía. Solo la calibración de la pantalla se guarda en su dispositivo, para que no tenga que calibrar de nuevo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/bait-tabaat-es.js\" defer></script>",
+ "og_title": "Talla de anillos: mídala en pantalla",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Talla de anillo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Talla de anillos: mida la suya en casa</h1>
+  <p class="sub">Apoye un anillo sobre el círculo o mida el dedo con un hilo, y obtenga la talla israelí, de EE. UU. y del Reino Unido.</p>
+</header>
+
+<div class="tool" id="rt-tool">
+  <p class="sr-status warn" id="rt-status" aria-live="polite"></p>
+  <p class="kd-safe">Apoye sobre el círculo un anillo que le quede bien, y agrándelo o achíquelo hasta que la línea dorada quede justo en el borde interior del anillo.</p>
+  <div class="rt-stage"><div class="rt-ring" id="rt-ring" aria-hidden="true"></div></div>
+  <div class="kd-row">
+    <button class="btn btn-line" type="button" id="rt-minus" aria-label="Achicar el círculo"><span lang="he" dir="rtl">➖</span></button>
+    <input type="range" id="rt-range" min="12" max="25" step="0.1" value="17.3" aria-label="Diámetro interior en milímetros">
+    <button class="btn btn-line" type="button" id="rt-plus" aria-label="Agrandar el círculo"><span lang="he" dir="rtl">➕</span></button>
+  </div>
+  <p class="kd-safe" style="text-align:center">Diámetro: <b id="rt-dia" dir="ltr">17.3</b> mm</p>
+  <div class="kd-box" aria-live="polite"><div class="kd-big" id="rt-out"></div></div>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="rt-cal">💳 Calibrar la pantalla con una tarjeta de crédito</button></div>
+  <div class="kd-box" id="rt-calbox" hidden>
+    <p><b>Calibración:</b> Apoye una tarjeta de crédito (o una tarjeta de transporte o licencia de conducir: todas miden lo mismo) sobre el marco, pegada a la esquina izquierda, y ajuste hasta que el marco tenga exactamente el tamaño de la tarjeta.</p>
+    <div dir="ltr" style="overflow:hidden"><div class="rt-card" id="rt-card"></div></div>
+    <div class="kd-row">
+      <button class="btn btn-line" type="button" id="rt-cmin" aria-label="Achicar el marco"><span lang="he" dir="rtl">➖</span></button>
+      <input type="range" id="rt-calrange" min="2" max="15" step="0.002" aria-label="Tamaño del marco">
+      <button class="btn btn-line" type="button" id="rt-cplus" aria-label="Agrandar el marco"><span lang="he" dir="rtl">➕</span></button>
+    </div>
+    <button class="btn btn-gold" type="button" id="rt-csave"><span lang="he" dir="rtl">✓</span> Tamaño exacto: guardar</button>
+  </div>
+  <div class="kd-box">
+    <label for="rt-circ"><b>¿No tiene anillo? Mida el dedo</b></label>
+    <p class="kd-safe">Enrolle un hilo o una tira de papel alrededor de la base del dedo, marque y mida el largo en milímetros con una regla.</p>
+    <input id="rt-circ" type="text" inputmode="decimal" placeholder="Contorno en mm, por ejemplo 54" style="max-width:14rem;min-height:44px">
+    <p id="rt-circout" aria-live="polite"></p>
+  </div>
+  <h2 style="margin-top:1.2rem">Tabla de tallas de anillos: Israel, EE. UU. y Reino Unido</h2>
+  <div style="overflow-x:auto"><table class="ktab"><thead><tr><th>Talla israelí / europea (contorno en mm)</th><th>Diámetro en mm</th><th>US</th><th>UK</th></tr></thead><tbody id="rt-table"></tbody></table></div>
+  <p class="kd-safe">🔒 Todo ocurre en el navegador. La calibración se guarda solo en su dispositivo y se comparte con <a href="/kelim/machshev/sargel/">la regla en línea</a>.</p>
+  <p class="disclaimer">La medida en pantalla solo es precisa después de calibrar. Antes de una compra costosa, sobre todo de un anillo que no se puede ajustar, conviene confirmarla con un joyero.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מידת טבעת על המסך בגודל אמיתי, בלי ללכת לצורף: https://hakelim.com/kelim/eruim/midat-tabaat/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kelim/eruim/matana-chatuna/">💰 Cuánto regalar en una boda</a> · <a href="/kelim/eruim/hazmana/">Creador de invitaciones</a> · <a href="/kelim/machshev/sargel/">📏 Regla en línea</a> · <a href="/kelim/eruim/hoshava/">Distribución de mesas</a> · <a href="/kelim/eruim/">Todas las herramientas para eventos</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Talla de anillo: cómo medirla en casa</h2>
+  <p>Hay dos maneras de saber la talla de anillo sin ir al joyero. La primera, con un anillo que ya le quede bien: apóyelo sobre el círculo de arriba y cambie el tamaño hasta que la línea dorada quede justo en su borde interior. La herramienta calcula el diámetro y el contorno interiores, y muestra al instante la talla israelí, estadounidense y británica. La segunda, sin anillo: mida el contorno del dedo con un hilo o una tira de papel y escriba el número en milímetros. Gratis, sin registro y sin anuncios.</p>
+  <p>Para que el círculo de la pantalla tenga tamaño real, calibre una sola vez con una tarjeta de crédito: son diez segundos. Sin calibrar, el círculo es solo aproximado, porque el navegador no sabe cuánto mide realmente su pantalla. Si ya calibró la regla del sitio, la calibración quedó guardada y no hace falta repetirla.</p>
+  <h2>Cómo medir la talla de anillo con un hilo</h2>
+  <ol>
+    <li>Enrolle un hilo fino o una tira de papel alrededor de la base del dedo: la parte ancha, donde va el anillo.</li>
+    <li>Ajuste con suavidad: ceñido, pero sin que duela. El anillo también tiene que pasar por el nudillo.</li>
+    <li>Marque con un bolígrafo el punto donde se junta el hilo y mida el largo en milímetros con una regla.</li>
+    <li>Escriba el número en la herramienta. ¿Duda entre dos tallas? Elija la mayor.</li>
+  </ol>
+  <p>Consejos: mida al final del día, cuando los dedos están un poco hinchados, y no cuando hace frío (porque se contraen). Mida tres veces y saque el promedio. Un anillo ancho (6 mm o más) suele necesitar entre media talla y una talla más.</p>
+  <h2>Tallas de anillos en Israel: qué significa el número</h2>
+  <p>En Israel y en Europa la talla es el contorno interior del anillo en milímetros, según la norma internacional ISO 8653. Un anillo talla 54 tiene un contorno interior de 54 milímetros y un diámetro de unos 17.2 milímetros. Por eso es fácil pasar de la talla a la medida con hilo: el largo del hilo en milímetros ya es la talla. En EE. UU. las tallas son números pequeños (5, 6, 7) y en el Reino Unido son letras (L, N, P). En la tabla de arriba aparecen todas, una junto a otra.</p>
+  <h2>Tallas de anillos de mujer y de hombre: lo habitual</h2>
+  <p>En las mujeres las tallas comunes van de 50 a 56 aproximadamente (US 5 a 7½), y en los hombres de 58 a 66 (US 8½ a 11). Son solo promedios: hay dedos finos y gruesos a cualquier edad. El dedo de la mano dominante (la derecha en la mayoría) suele ser algo más grueso, por eso mida el dedo en el que se usará el anillo.</p>
+  <h2>Talla del anillo de compromiso: cuando quiere dar una sorpresa</h2>
+  <p>¿Quiere comprar un anillo de compromiso sin que ella se entere? «Tome prestado» discretamente un anillo que ella ya use en ese mismo dedo y mídalo aquí en la pantalla: en dos minutos lo devuelve. Si el anillo que tomó se usa en otro dedo, agregue media talla para un dedo más grueso. La mayoría de las joyerías agrandan o achican un anillo sencillo, pero uno con piedras alrededor (alianza de eternidad) casi no se puede modificar: ahí es importante acertar.</p>
+  <h2>¿Qué tan precisa es la medida en pantalla?</h2>
+  <p>Después de calibrar con una tarjeta, la precisión es de aproximadamente un cuarto de milímetro en el diámetro, menos de media talla. Para afinar: mire el anillo directamente desde arriba, apóyelo sin presionar y apunte al borde interior, no al exterior. En el celular puede agrandar el círculo por décimas de milímetro con los botones <span lang="he" dir="rtl">➕</span> y <span lang="he" dir="rtl">➖.</span></p>
+  <h2>Más herramientas para bodas y eventos</h2>
+  <p>¿Está planeando una boda? <a href="/kelim/eruim/matana-chatuna/">Cuánto regalar en una boda: calculadora de regalo</a>, <a href="/kelim/eruim/hazmana/">Creador de invitaciones</a>, <a href="/kelim/eruim/hoshava/">Distribución de mesas</a> y <a href="/kelim/eruim/hachana/">Presupuesto y tareas del evento</a>. Para otras medidas: <a href="/kelim/machshev/sargel/">regla en línea a tamaño real</a>. Todas las herramientas en <a href="/kelim/eruim/">herramientas para eventos y celebraciones</a> <span lang="he" dir="rtl">–</span> el proyecto de herramientas de Gilad Rachamim: gratis, sin límites, sin registro y sin anuncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo sé cuál es mi talla de anillo?</summary><p>Apoye un anillo que le quede bien sobre el círculo de la herramienta y cambie el tamaño hasta que coincida con su borde interior, o mida el contorno del dedo con un hilo y escriba el largo en milímetros.</p></details>
+  <details><summary>¿Qué significa la talla 54 de anillo?</summary><p>En Israel y en Europa la talla es el contorno interior en milímetros. Talla 54 = contorno de 54 mm, diámetro de unos 17.2 mm, y aproximadamente US 7 o UK N½.</p></details>
+  <details><summary>¿Cómo se convierte una talla israelí a la estadounidense?</summary><p>Se calcula el diámetro (contorno dividido entre 3.14) y luego la talla estadounidense = (diámetro menos 11.63) dividido entre 0.81. En la tabla de la herramienta la conversión ya está hecha.</p></details>
+  <details><summary>¿Por qué hay que calibrar la pantalla?</summary><p>El navegador no sabe cuánto mide realmente su pantalla. La calibración con una tarjeta de crédito, que tiene un tamaño estándar, hace que el círculo quede a tamaño real.</p></details>
+  <details><summary>¿Cuál es la talla de anillo promedio de mujer y de hombre?</summary><p>En mujeres, alrededor de 50<span lang="he" dir="rtl">–</span>56 (US 5<span lang="he" dir="rtl">–</span>7½); en hombres, alrededor de 58<span lang="he" dir="rtl">–</span>66 (US 8½<span lang="he" dir="rtl">–</span>11). Es solo un promedio: conviene medir.</p></details>
+  <details><summary>Dudo entre dos tallas, ¿cuál elijo?</summary><p>La mayor. El anillo tiene que pasar por el nudillo, y un anillo ancho suele necesitar media talla más.</p></details>
+  <details><summary>¿La medida se guarda o se envía?</summary><p>No se envía. Solo la calibración de la pantalla se guarda en su dispositivo, para que no tenga que calibrar de nuevo.</p></details>
+</section>
+<!--/seo-txt-->

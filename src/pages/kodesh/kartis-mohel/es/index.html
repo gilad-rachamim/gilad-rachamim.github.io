@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "mohalim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "kartis_mohel_es",
+ "title": "Tarjeta de presentación digital: cree la suya",
+ "description": "Tarjeta de presentación digital: cree una para mohel con botones de llamada, WhatsApp y guardar contacto, más un código QR. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.km{margin-top:1rem;padding:1.6rem 1.2rem 1.2rem;border:1px solid var(--gold-soft);border-radius:22px;background:linear-gradient(170deg,rgba(212,176,98,.16),rgba(212,176,98,.03) 60%);text-align:center}.km .bsd{display:block;text-align:right;color:var(--gold);font-size:.85rem}.km-ph{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:.2rem auto .6rem;background:#fff}.km h2{font-family:var(--serif);color:var(--cream);font-size:clamp(1.8rem,7.5vw,2.4rem);line-height:1.2}.km-sm{color:var(--gold);font-size:1.15rem;margin-top:.25rem}.km-area{color:var(--body);margin-top:.35rem}.km-nus{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-top:.7rem}.km-nus span{border:1px solid var(--gold-soft);border-radius:99px;padding:.15rem .7rem;font-size:.9rem;color:var(--parchment)}.km-note{margin-top:.9rem;color:var(--parchment);font-family:var(--serif);font-size:1.12rem}.km-btns{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem}.km-btns .btn{justify-content:center;font-size:1rem}.km-btns .km-wide{grid-column:1/-1}.km-share{display:inline-block;margin-top:.8rem;background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}body.km-view #fb,body.km-view .k-hero{display:none}.km-credit{margin-top:1.3rem;color:var(--muted);font-size:.8rem}.km-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(212,176,98,.45);text-underline-offset:3px}fieldset.field{border:0;padding:0;margin-inline:0}fieldset.field legend{font-weight:700;color:var(--cream);margin-bottom:.4rem}.km-checks{display:flex;flex-wrap:wrap;gap:.4rem .9rem}.km-checks label{display:flex;align-items:center;gap:.35rem;font-weight:400;color:var(--body)}.km-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#km-link{direction:ltr;font-size:.85rem}#km-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}#km-photo-clear{margin-top:.4rem}.km-h{font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.8rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo obtiene un mohel una tarjeta de presentación digital?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Llene los datos y pulse «Crear mi tarjeta». Recibe el enlace al instante.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los padres pueden guardarme en sus contactos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con un clic desde la tarjeta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una versión para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Una imagen con QR en hoja A5, o para el estado y WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Con el enlace corto la tarjeta se guarda solo para que el enlace la abra, y puede pedir que se borre. También hay un enlace largo sin guardar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir la tarjeta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija el tamaño «Hoja» para imprimir en A5, con un código QR que lleva a la tarjeta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/kartis-mohel.js\" defer></script>",
+ "og_title": "Tarjeta de presentación digital: cree la suya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למוהלים",
+   "/kodesh/mohalim/"
+  ],
+  [
+   "Tarjeta para mohel",
+   null
+  ]
+ ]
+} -->
+<div id="km-build">
+<header class="k-hero">
+  <h1>Tarjeta de presentación digital para mohel</h1>
+  <p class="sub">Llene una vez y reciba su propia tarjeta: los padres tocan y lo guardan en sus contactos, le escriben por WhatsApp o lo llaman. También hay una imagen con QR para imprimir y para el estado, para quien no tiene sitio web.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="km-form" novalidate>
+    <div class="field"><label for="km-name">Nombre</label><input id="km-name" name="name" type="text" required maxlength="50" placeholder="Por ejemplo: Moshé Cohen"></div>
+    <div class="field"><label for="km-smicha">Certificación</label><input id="km-smicha" name="smicha" type="text" maxlength="70" value="מוהל מוסמך" placeholder="Mohel certificado"></div>
+    <div class="km-row">
+      <div class="field"><label for="km-phone">Teléfono (también para WhatsApp)</label><input id="km-phone" name="phone" type="tel" inputmode="tel" required maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="km-area">Ciudad o zona</label><input id="km-area" name="area" type="text" maxlength="50" placeholder="Jerusalén y alrededores"></div>
+    </div>
+    <fieldset class="field"><legend>Ritos (nusaj) <span class="opt">(opcional)</span></legend>
+      <div class="km-checks">
+        <label><input type="checkbox" name="nusach" value="נוסח ספרדי"> Sefardí</label>
+        <label><input type="checkbox" name="nusach" value="נוסח עדות המזרח"> Edot HaMizraj (comunidades orientales)</label>
+        <label><input type="checkbox" name="nusach" value="נוסח אשכנזי"> Ashkenazí</label>
+        <label><input type="checkbox" name="nusach" value="נוסח תימני"> Yemenita</label>
+        <label><input type="checkbox" name="nusach" value="נוסח חב״ד"> Jabad</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="km-note">Frase personal <span class="opt">(opcional)</span></label><input id="km-note" name="note" type="text" maxlength="90" placeholder="Un brit con alegría, amor y calma"></div>
+    <div class="field"><label for="km-photo">Foto o logotipo <span class="opt">(opcional)</span></label><input id="km-photo" type="file" accept="image/*"><button class="btn btn-line btn-sm" type="button" id="km-photo-clear" hidden>Quitar la foto</button></div>
+    <button class="btn btn-gold btn-block" type="submit">Crear mi tarjeta</button>
+    <p class="privacy">Usted recibe un enlace corto: la tarjeta queda guardada conmigo solo para que el enlace la abra, y puede pedirme que la borre cuando quiera. ¿Prefiere sin guardarla? También hay un enlace largo, que lleva los datos dentro.</p>
+    <div class="res" id="km-ready" hidden>
+      <h3>¡La tarjeta está lista!</h3>
+      <div class="field"><input id="km-link" type="text" readonly aria-label="Enlace de la tarjeta"></div>
+      <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="km-copy">Copiar el enlace</button><a class="btn btn-line btn-sm" id="km-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a><a class="btn btn-line btn-sm" id="km-open" href="#">Abrir la tarjeta</a></div>
+      <p class="note" id="km-kind"></p>
+      <button class="km-share" type="button" id="km-long">¿Prefiere un enlace largo, sin que yo guarde nada?</button>
+      <p class="note">Consejo: ponga el enlace en su perfil de WhatsApp, en su firma y en su estado. Si cambian los datos, se crea un enlace nuevo.</p>
+    </div>
+    <h2 class="km-h">Así se verá la tarjeta en el celular</h2>
+  </form>
+</div>
+</div>
+<div class="tool"><div id="km-card" hidden></div>
+  <p id="km-mine" class="disclaimer" hidden><a class="gold" href="/kodesh/kartis-mohel/?utm_source=kartis_mohel&amp;utm_medium=card">¿Usted también es mohel? Cree una tarjeta así gratis <span lang="he" dir="rtl">→</span></a></p>
+</div>
+<div class="tool" id="km-img">
+  <h2 class="km-h">Imagen de la tarjeta con QR, para imprimir y para WhatsApp</h2>
+  <p>Para quien no tiene sitio web: envíe la imagen por WhatsApp, póngala en su estado o imprímala. Al escanear el código se llega a la tarjeta.</p>
+  <form class="k-form" id="km-imgform" novalidate>
+    <div class="km-row">
+      <div class="field"><label for="km-theme">Diseño</label><select id="km-theme" name="theme"><option value="night">Azul y dorado</option><option value="black">Negro y dorado</option><option value="parch">Pergamino</option><option value="paper">Blanco limpio (ahorra tinta)</option><option value="sky">Celeste</option></select></div>
+      <div class="field"><label for="km-size">Tamaño</label><select id="km-size" name="size"><option value="story">Estado (vertical)</option><option value="square">Cuadrado (para WhatsApp)</option><option value="a5">Hoja A5 para imprimir</option></select></div>
+    </div>
+  </form>
+  <canvas id="km-canvas" width="1080" height="1080" role="img" aria-label="Vista previa de la imagen de la tarjeta"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="km-share"><svg class="ic"><use href="#wa"/></svg> Compartir como imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="km-dl">Guardar la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="km-print">Imprimir</button>
+  </div>
+  <p class="ios-tip" id="km-tip" hidden>La imagen se guardó en el celular.</p>
+  <p class="disclaimer">Antes de imprimir, escanee el código con el celular y compruebe que abre la tarjeta. Su foto no va dentro del código, para que sea fácil de escanear.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/mohalim/">las herramientas para mohalim</a>. ¿Falta algo en la tarjeta? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tarjeta de presentación digital para mohalim, gratis</h2>
+  <p>Llene nombre, certificación, teléfono, zona y ritos, y agregue una frase personal y una foto o logotipo. Recibe su propia tarjeta: los padres tocan y lo guardan en sus contactos, le escriben por WhatsApp o lo llaman.</p>
+  <h3>Imagen con QR</h3>
+  <p>Para quien no tiene sitio web: una imagen de la tarjeta con código QR para el estado, para WhatsApp o para imprimir en una hoja A5. Al escanear el código se llega a la tarjeta. Cinco diseños.</p>
+  <p>Consejo: ponga el enlace en su perfil de WhatsApp, en su firma y en su estado. Más para mohalim: <a class="gold" href="/kodesh/tofes-brit/">Formulario con los datos del brit</a> y <a class="gold" href="/kodesh/hachlama/">Mensajes de recuperación para los padres</a>.</p>
+  <h3>Qué ven los padres</h3>
+  <p>Nombre, certificación, zona y ritos, y una frase personal. Y botones: llamar, escribir por WhatsApp y guardarlo en los contactos con un clic. Así los padres que recibieron la tarjeta de un amigo lo encuentran incluso meses después.</p>
+  <h3>Enlace o imagen</h3>
+  <p>El enlace sirve para la firma, la biografía y los mensajes. La imagen con QR sirve para el estado, para grupos y para imprimir en una hoja A5 que se deja en la sinagoga. Elija uno de cinco diseños y el tamaño: estado, cuadrado u hoja para imprimir.</p>
+  <h3>Actualizar datos</h3>
+  <p>¿Cambiaron los datos? Llene otra vez y cree una tarjeta nueva. Quien prefiera no guardar los datos en el servidor puede elegir un enlace largo, que lleva todos los datos escritos dentro. La tarjeta funciona en cualquier celular, sin aplicación.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de la sección Kodesh (temas sagrados) se crean como un jésed (acto de bondad), para rabinos, gabaím, sinagogas y toda la familia: sin pago, sin anuncios y sin registro. Quien quiera ayudar, envíe la página a quien le pueda servir.</p>
+  <h3>Qué conviene que tenga la tarjeta</h3>
+  <p>Nombre completo, teléfono con WhatsApp de un clic, zona de trabajo y certificación. Los padres guardan la tarjeta en sus contactos con un clic, y pueden pasarla a amigos que buscan un mohel. Para el formulario con los datos del brit: <a class="gold" href="/kodesh/tofes-brit/">Formulario con los datos del brit</a>.</p>
+  <h3>Actualizar sin imprimir</h3>
+  <p>¿Cambió de número o de zona? Cree una tarjeta actualizada en un minuto y reemplace el enlace en el perfil, la firma y el estado. Sin reimprimir pilas de tarjetas y sin esperar a la imprenta.</p>
+  <h3>Cómo encuentran los padres a un mohel</h3><p>La mayoría de los padres encuentra un mohel por recomendación de amigos, de la familia o de la sinagoga. Cuando padres satisfechos pasan una tarjeta digital, y no solo un número, quien la recibe ve enseguida el nombre, la zona y los ritos, y guarda los datos con un clic. Así la recomendación no se pierde entre los mensajes.</p><h3>Ideas para la frase personal</h3><p>La frase personal es el lugar para decir en una oración lo que le importa que los padres sepan. Por ejemplo: disponibilidad para preguntas antes y después del brit, las zonas en las que trabaja o los idiomas en que habla con las familias. Conviene escribir una frase corta y cálida, y dejar los detalles largos para la conversación con los padres.</p><h3>Foto o logotipo</h3><p>Una foto clara del rostro, con fondo limpio, ayuda a los padres a reconocerlo cuando llega al brit. Quien prefiera no poner foto puede subir un logotipo o dejar la tarjeta sin imagen. En cualquier caso, conviene revisar cómo se ve la tarjeta en el celular antes de enviarla.</p><h3>Tarjeta impresa en la sinagoga</h3><p>La imagen con código QR se puede imprimir en una hoja A5 y dejar en la sinagoga, en la ezrat nashim (sección de mujeres) o en una tienda para bebés del barrio, con permiso del lugar. Los padres escanean el código con el celular y llegan directo a la tarjeta, sin marcar un número.</p>
+  <h3>Enviar la tarjeta después del brit</h3><p>Después del brit muchos padres quieren agradecer y recomendar a sus amigos. Conviene enviarles el enlace de la tarjeta junto con un saludo de mazal tov. Así tienen a mano algo ordenado para pasar, y los amigos que esperan un nacimiento recibirán sus datos con claridad, con el teléfono y la zona, en un clic.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo obtiene un mohel una tarjeta de presentación digital?</summary><p>Llene los datos y pulse «Crear mi tarjeta». Recibe el enlace al instante.</p></details>
+  <details><summary>¿Los padres pueden guardarme en sus contactos?</summary><p>Sí, con un clic desde la tarjeta.</p></details>
+  <details><summary>¿Hay una versión para imprimir?</summary><p>Sí. Una imagen con QR en hoja A5, o para el estado y WhatsApp.</p></details>
+  <details><summary>¿Se guardan los datos?</summary><p>Con el enlace corto la tarjeta se guarda solo para que el enlace la abra, y puede pedir que se borre. También hay un enlace largo sin guardar nada.</p></details>
+  <details><summary>¿Se puede imprimir la tarjeta?</summary><p>Sí. Elija el tamaño «Hoja» para imprimir en A5, con un código QR que lleva a la tarjeta.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
