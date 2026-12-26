@@ -150,7 +150,7 @@
       var s = '<li class="tk-d' + (ok ? ' is-ok' : '') + '" data-k="' + d.k + '"><div class="tk-top">';
       if (info) s += '<span class="tk-mark" aria-hidden="true">' + (ok ? '✓' : '') + '</span>';
       else s += '<label class="tk-chk"><input type="checkbox" data-done="' + d.k + '"' + (ok ? ' checked' : '') + '><span class="vh">Lo tengo</span></label>';
-      s += '<div class="tk-txt"><b>' + esc(d.t) + '</b><span>' + esc(d.h) + '</span></div></div>';
+      s += '<div class="tk-txt"><b>' + esc(d.t) + '</b><span>' + esc(d.h).replace(/[\u05d0-\u05ea]+(?: [\u05d0-\u05ea]+)*/g, '<span lang="he" dir="rtl" style="font-size:inherit">$&</span>') + '</span></div></div>';
       if (info && pend && pend.k === d.k) s += aiCard();
       else if (info) {
         s += '<div class="tk-up no-print">';

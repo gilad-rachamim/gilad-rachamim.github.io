@@ -32,7 +32,7 @@
       else if (b.rows) h += '<div class="md-tw"><table class="md-t"><thead><tr>' + b.rows[0].map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       else if (b.p) h += '<p' + (b.c ? ' class="md-c"' : '') + '>' + esc(b.p) + '</p>';
     });
-    out.innerHTML = h;
+    out.innerHTML = '<div lang="he" dir="rtl">' + h + '</div>';
     if (wv) {
       var w = d.warn || [];
       wv.hidden = !w.length;

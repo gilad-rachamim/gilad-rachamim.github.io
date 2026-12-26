@@ -36,9 +36,9 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
   function rowHtml(name, amt, ph1, ph2) {
-    return '<div class="lrow"><input type="text" data-k="n" maxlength="40" aria-label="' + T({ he: 'שם', fr: 'Nom' }) + '" placeholder="' + esc(ph1) + '" value="' + esc(name) + '">' +
-      '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', fr: 'Montant en shekels' }) + '" placeholder="' + esc(ph2 || '₪') + '" value="' + esc(amt) + '">' +
-      '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק את השורה', fr: 'Supprimer la ligne' }) + '">×</button></div>';
+    return '<div class="lrow"><input type="text" data-k="n" maxlength="40" aria-label="' + T({ he: 'שם', es: 'Nombre', fr: 'Nom' }) + '" placeholder="' + esc(ph1) + '" value="' + esc(name) + '">' +
+      '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', es: 'Monto en shekels', fr: 'Montant en shekels' }) + '" placeholder="' + esc(ph2 || '₪') + '" value="' + esc(amt) + '">' +
+      '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק את השורה', es: 'Eliminar la fila', fr: 'Supprimer la ligne' }) + '">×</button></div>';
   }
 
   // שם להשוואה: בלי רווחים כפולים, אותיות קטנות, בלי מספרים בסוף ("נטפליקס 123" = "נטפליקס")
@@ -136,7 +136,7 @@
   document.addEventListener('click', function (e) {
     var wipe = e.target.closest('[data-wipe]');
     if (!wipe) return;
-    if (!confirm({ en: 'Delete everything you saved in this tool from this device? This can’t be undone.', fr: 'Supprimer de cet appareil tout ce que vous avez enregistré dans cet outil\u00a0? Action irréversible.', ru: 'Удалить с этого устройства всё, что вы сохранили в этом инструменте? Это нельзя отменить.' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'למחוק מהטלפון את כל מה ששמרת בכלי הזה? אי אפשר להחזיר.')) return;
+    if (!confirm({ es: '¿Borrar de este dispositivo todo lo que guardó en esta herramienta? No se puede deshacer.', en: 'Delete everything you saved in this tool from this device? This can’t be undone.', fr: 'Supprimer de cet appareil tout ce que vous avez enregistré dans cet outil\u00a0? Action irréversible.', ru: 'Удалить с этого устройства всё, что вы сохранили в этом инструменте? Это нельзя отменить.' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'למחוק מהטלפון את כל מה ששמרת בכלי הזה? אי אפשר להחזיר.')) return;
     wipe.getAttribute('data-wipe').split(',').forEach(drop);
     location.reload();
   });
@@ -146,9 +146,9 @@
   // =====================================================================
   (function () {
     if (!$('taktziv')) return;
-    var st = load('taktziv', null) || { in: [{ n: T({ he: 'משכורת', fr: 'Salaire' }), a: '' }], fix: [{ n: T({ he: 'שכירות / משכנתא', fr: 'Loyer / prêt immobilier' }), a: '' }], spent: '', save: '' };
+    var st = load('taktziv', null) || { in: [{ n: T({ he: 'משכורת', es: 'Sueldo', fr: 'Salaire' }), a: '' }], fix: [{ n: T({ he: 'שכירות / משכנתא', es: 'Alquiler / hipoteca', fr: 'Loyer / prêt immobilier' }), a: '' }], spent: '', save: '' };
     var lists = { in: $('t-in'), fix: $('t-fix') };
-    var ph = { in: [T({ he: 'משכורת, קצבה...', fr: 'Salaire, allocation...' }), '₪'], fix: [T({ he: 'חשמל, ביטוח...', fr: 'Électricité, assurance...' }), '₪'] };
+    var ph = { in: [T({ he: 'משכורת, קצבה...', es: 'Sueldo, asignación...', fr: 'Salaire, allocation...' }), '₪'], fix: [T({ he: 'חשמל, ביטוח...', es: 'Electricidad, seguro...', fr: 'Électricité, assurance...' }), '₪'] };
 
     function draw(key) {
       lists[key].innerHTML = st[key].map(function (r) { return rowHtml(r.n, r.a, ph[key][0], ph[key][1]); }).join('');
@@ -165,15 +165,15 @@
       $('t-fix-sum').textContent = ils(F);
       if (S > 0) {
         perWeek = left / (daysLeft / 7); perDay = left / daysLeft;
-        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע, עד סוף החודש', fr: 'Il nous reste par semaine, jusqu’à la fin du mois' });
-        sub = T({ he: 'נשארו ', fr: 'Il reste ' }) + ils(left) + T({ he: ' ל-', fr: ' pour les ' }) + daysLeft + T({ he: ' הימים שנשארו בחודש', fr: ' jours restants du mois' });
+        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע, עד סוף החודש', es: 'Nos queda por semana, hasta fin de mes', fr: 'Il nous reste par semaine, jusqu’à la fin du mois' });
+        sub = T({ he: 'נשארו ', es: 'Quedan ', fr: 'Il reste ' }) + ils(left) + T({ he: ' ל-', es: ' para los ', fr: ' pour les ' }) + daysLeft + T({ he: ' הימים שנשארו בחודש', es: ' días que quedan del mes', fr: ' jours restants du mois' });
       } else {
         perWeek = free / (dim / 7); perDay = free / dim;
-        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע', fr: 'Il nous reste par semaine' });
-        sub = T({ he: 'מתוך ', fr: 'Sur ' }) + ils(free) + T({ he: ' פנויים בחודש, אחרי הקבועות', fr: ' disponibles ce mois-ci, après les dépenses fixes' }) + (V ? T({ he: ' והחיסכון', fr: ' et l’épargne' }) : '');
+        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע', es: 'Nos queda por semana', fr: 'Il nous reste par semaine' });
+        sub = T({ he: 'מתוך ', es: 'De ', fr: 'Sur ' }) + ils(free) + T({ he: ' פנויים בחודש, אחרי הקבועות', es: ' libres en el mes, después de los gastos fijos', fr: ' disponibles ce mois-ci, après les dépenses fixes' }) + (V ? T({ he: ' והחיסכון', es: ' y el ahorro', fr: ' et l’épargne' }) : '');
       }
-      if (!I) sub = T({ he: 'ממלאים למעלה כמה נכנס בחודש, והחשבון יופיע כאן', fr: 'Indiquez ci-dessus ce qui rentre chaque mois et le calcul apparaîtra ici' });
-      else if (left < 0) sub = T({ he: 'ההוצאות גבוהות מההכנסות ב-', fr: 'Les dépenses dépassent les revenus de ' }) + ils(-left) + T({ he: ' בחודש. אולי יש הוצאה קבועה שאפשר להקטין?', fr: ' par mois. Une dépense fixe peut-elle être réduite ?' });
+      if (!I) sub = T({ he: 'ממלאים למעלה כמה נכנס בחודש, והחשבון יופיע כאן', es: 'Complete arriba cuánto entra al mes y el cálculo aparecerá aquí', fr: 'Indiquez ci-dessus ce qui rentre chaque mois et le calcul apparaîtra ici' });
+      else if (left < 0) sub = T({ he: 'ההוצאות גבוהות מההכנסות ב-', es: 'Los gastos superan los ingresos en ', fr: 'Les dépenses dépassent les revenus de ' }) + ils(-left) + T({ he: ' בחודש. אולי יש הוצאה קבועה שאפשר להקטין?', es: ' al mes. ¿Tal vez haya un gasto fijo que se pueda reducir?', fr: ' par mois. Une dépense fixe peut-elle être réduite ?' });
       $('t-week').textContent = ils(perWeek);
       $('t-week').classList.toggle('neg', perWeek < 0);
       $('t-week-sub').textContent = sub;
@@ -210,20 +210,20 @@
     $('t-spent').addEventListener('input', function () { st.spent = this.value; store(); calc(); });
     $('t-save').addEventListener('input', function () { st.save = this.value; store(); calc(); });
     $('t-csv').addEventListener('click', function () {
-      var rows = [[T({ he: 'סוג', fr: 'Type' }), T({ he: 'שם', fr: 'Nom' }), T({ he: 'סכום בחודש (₪)', fr: 'Montant mensuel (₪)' })]];
-      st.in.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הכנסה', fr: 'Revenu' }), r.n, num(r.a)]); });
-      st.fix.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הוצאה קבועה', fr: 'Dépense fixe' }), r.n, num(r.a)]); });
-      if (num(st.save)) rows.push([T({ he: 'חיסכון', fr: 'Épargne' }), T({ he: 'שמים בצד', fr: 'Mis de côté' }), num(st.save)]);
-      if (num(st.spent)) rows.push([T({ he: 'הוצאות משתנות', fr: 'Dépenses variables' }), T({ he: 'הוצאנו עד היום', fr: 'Dépensé à ce jour' }), num(st.spent)]);
+      var rows = [[T({ he: 'סוג', es: 'Tipo', fr: 'Type' }), T({ he: 'שם', es: 'Nombre', fr: 'Nom' }), T({ he: 'סכום בחודש (₪)', es: 'Monto mensual (₪)', fr: 'Montant mensuel (₪)' })]];
+      st.in.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הכנסה', es: 'Ingreso', fr: 'Revenu' }), r.n, num(r.a)]); });
+      st.fix.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הוצאה קבועה', es: 'Gasto fijo', fr: 'Dépense fixe' }), r.n, num(r.a)]); });
+      if (num(st.save)) rows.push([T({ he: 'חיסכון', es: 'Ahorro', fr: 'Épargne' }), T({ he: 'שמים בצד', es: 'Apartado', fr: 'Mis de côté' }), num(st.save)]);
+      if (num(st.spent)) rows.push([T({ he: 'הוצאות משתנות', es: 'Gastos variables', fr: 'Dépenses variables' }), T({ he: 'הוצאנו עד היום', es: 'Gastado hasta hoy', fr: 'Dépensé à ce jour' }), num(st.spent)]);
       var I = sum(st.in), F = sum(st.fix);
-      rows.push([], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'סך הכנסות', fr: 'Total des revenus' }), I], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'סך הוצאות קבועות', fr: 'Total des dépenses fixes' }), F], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'נשאר לחודש', fr: 'Reste pour le mois' }), I - F - num(st.save) - num(st.spent)], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'לשבוע', fr: 'Par semaine' }), $('t-week').textContent.replace(/[^\d.\-]/g, '')]);
-      csvDownload(T({ he: 'תקציב משפחתי', fr: 'Budget familial' }), rows);
-      flash($('t-saved'), T({ he: 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.', fr: 'Fichier enregistré. Vous pouvez l’ouvrir dans Excel ou Google Sheets.' }));
+      rows.push([], [T({ he: 'סיכום', es: 'Resumen', fr: 'Bilan' }), T({ he: 'סך הכנסות', es: 'Total de ingresos', fr: 'Total des revenus' }), I], [T({ he: 'סיכום', es: 'Resumen', fr: 'Bilan' }), T({ he: 'סך הוצאות קבועות', es: 'Total de gastos fijos', fr: 'Total des dépenses fixes' }), F], [T({ he: 'סיכום', es: 'Resumen', fr: 'Bilan' }), T({ he: 'נשאר לחודש', es: 'Queda para el mes', fr: 'Reste pour le mois' }), I - F - num(st.save) - num(st.spent)], [T({ he: 'סיכום', es: 'Resumen', fr: 'Bilan' }), T({ he: 'לשבוע', es: 'Por semana', fr: 'Par semaine' }), $('t-week').textContent.replace(/[^\d.\-]/g, '')]);
+      csvDownload(T({ he: 'תקציב משפחתי', es: 'Presupuesto familiar', fr: 'Budget familial' }), rows);
+      flash($('t-saved'), T({ he: 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.', es: 'Se guardó el archivo. Puede abrirlo en Excel o en Google Sheets.', fr: 'Fichier enregistré. Vous pouvez l’ouvrir dans Excel ou Google Sheets.' }));
       used('csv');
     });
     $('t-print').addEventListener('click', function () { used('print'); window.print(); });
     // תכנון מול בפועל: הקטגוריות מהחודש האחרון שנטען בכלי האשראי (kesef-ashrai), מול תכנון לכל קטגוריה (st.plan)
-    var MONS = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] });
+    var MONS = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] });
     st.plan = st.plan || {};
     function actual() {
       var a = load('ashrai', null);
@@ -239,16 +239,16 @@
       $('t-plan-box').hidden = !A;
       if (!A) return;
       var p = A.m.split('-');
-      $('t-plan-m').textContent = A.m ? T({ he: 'לפי האשראי של ', fr: 'D’après la carte de crédit, ' }) + MONS[+p[1] - 1] + ' ' + p[0] : T({ he: 'לפי האשראי', fr: 'D’après la carte de crédit' });
+      $('t-plan-m').textContent = A.m ? T({ he: 'לפי האשראי של ', es: 'Según la tarjeta de crédito de ', fr: 'D’après la carte de crédit, ' }) + MONS[+p[1] - 1] + ' ' + p[0] : T({ he: 'לפי האשראי', es: 'Según la tarjeta de crédito', fr: 'D’après la carte de crédit' });
       var pt = 0, over = 0;
       $('t-plan').innerHTML = A.cats.map(function (c) {
         var pl = num(st.plan[c[0]]), w = pl ? Math.min(100, c[1] / pl * 100) : 0, bad = pl && c[1] > pl;
         pt += pl; if (bad) over += c[1] - pl;
         return '<div class="yk"><div class="yk-top"><b>' + esc(c[0]) + '</b><span class="n' + (bad ? ' neg' : '') + '">' + ils(c[1]) + '</span></div>' +
-          '<label class="field" style="margin:.3rem 0 0"><span class="note">' + T({ he: 'תכנון לחודש', fr: 'Prévu par mois' }) + '</span><input class="num-in" inputmode="decimal" data-cat="' + esc(c[0]) + '" value="' + esc(st.plan[c[0]] || '') + '" placeholder="₪"></label>' +
-          (pl ? '<div class="bar2"><i style="width:' + w.toFixed(1) + '%;background:' + (bad ? 'var(--bad)' : 'var(--good)') + '"></i></div><span class="note">' + (bad ? T({ he: 'מעל התכנון ב-', fr: 'Dépassement de ' }) + ils(c[1] - pl) : T({ he: 'נשארו ', fr: 'Reste ' }) + ils(pl - c[1])) + '</span>' : '') + '</div>';
+          '<label class="field" style="margin:.3rem 0 0"><span class="note">' + T({ he: 'תכנון לחודש', es: 'Plan por mes', fr: 'Prévu par mois' }) + '</span><input class="num-in" inputmode="decimal" data-cat="' + esc(c[0]) + '" value="' + esc(st.plan[c[0]] || '') + '" placeholder="₪"></label>' +
+          (pl ? '<div class="bar2"><i style="width:' + w.toFixed(1) + '%;background:' + (bad ? 'var(--bad)' : 'var(--good)') + '"></i></div><span class="note">' + (bad ? T({ he: 'מעל התכנון ב-', es: 'Excede el plan en ', fr: 'Dépassement de ' }) + ils(c[1] - pl) : T({ he: 'נשארו ', es: 'Quedan ', fr: 'Reste ' }) + ils(pl - c[1])) + '</span>' : '') + '</div>';
       }).join('');
-      $('t-plan-sum').innerHTML = T({ he: 'בפועל ', fr: 'Réel : ' }) + ils(A.tot) + (pt ? T({ he: ' · תכנון ', fr: ' · prévu : ' }) + ils(pt) + (over ? T({ he: ' · <b>מעל התכנון ב-', fr: ' · <b>dépassement de ' }) + ils(over) + '</b>' : T({ he: ' · בתוך התכנון ✓', fr: ' · dans les limites ✓' })) : '') + '<br><small class="note">' + T({ he: 'מזה ', fr: 'dont ' }) + ils(A.vary) + T({ he: ' הוצאות משתנות (בלי חיובים חוזרים, שכבר נמצאים בקבועות).', fr: ' de dépenses variables (hors prélèvements récurrents, déjà dans les dépenses fixes).' }) + '</small>';
+      $('t-plan-sum').innerHTML = T({ he: 'בפועל ', es: 'Real: ', fr: 'Réel : ' }) + ils(A.tot) + (pt ? T({ he: ' · תכנון ', es: ' · plan: ', fr: ' · prévu : ' }) + ils(pt) + (over ? T({ he: ' · <b>מעל התכנון ב-', es: ' · <b>excede el plan en ', fr: ' · <b>dépassement de ' }) + ils(over) + '</b>' : T({ he: ' · בתוך התכנון ✓', es: ' · dentro del plan ✓', fr: ' · dans les limites ✓' })) : '') + '<br><small class="note">' + T({ he: 'מזה ', es: 'de esto, ', fr: 'dont ' }) + ils(A.vary) + T({ he: ' הוצאות משתנות (בלי חיובים חוזרים, שכבר נמצאים בקבועות).', es: ' de gastos variables (sin cargos recurrentes, que ya están en los fijos).', fr: ' de dépenses variables (hors prélèvements récurrents, déjà dans les dépenses fixes).' }) + '</small>';
     }
     $('t-plan').addEventListener('change', function (e) {
       var c = e.target.getAttribute('data-cat'); if (!c) return;
@@ -257,12 +257,12 @@
     $('t-plan-fill').addEventListener('click', function () {
       var A = actual(); if (!A) return;
       A.cats.forEach(function (c) { if (!num(st.plan[c[0]])) st.plan[c[0]] = String(Math.ceil(c[1] / 50) * 50); });
-      store(); drawPlan(); flash($('t-plan-msg'), T({ he: 'מילאנו תכנון לפי החודש הזה, מעוגל ל-50 ₪. אפשר לשנות כל מספר.', fr: 'Prévisionnel rempli d’après ce mois, arrondi à 50 ₪. Chaque chiffre reste modifiable.' })); used('plan_fill');
+      store(); drawPlan(); flash($('t-plan-msg'), T({ he: 'מילאנו תכנון לפי החודש הזה, מעוגל ל-50 ₪. אפשר לשנות כל מספר.', es: 'Completamos un plan según este mes, redondeado a 50 ₪. Puede cambiar cada número.', fr: 'Prévisionnel rempli d’après ce mois, arrondi à 50 ₪. Chaque chiffre reste modifiable.' })); used('plan_fill');
     });
     $('t-plan-spent').addEventListener('click', function () {
       var A = actual(); if (!A) return;
       st.spent = String(Math.round(A.vary)); $('t-spent').value = st.spent; store(); calc();
-      flash($('t-plan-msg'), T({ he: 'הכנסנו ', fr: 'Reporté : ' }) + ils(A.vary) + T({ he: ' ב"הוצאנו עד היום".', fr: ' dans « Dépensé à ce jour ».' })); used('plan_spent');
+      flash($('t-plan-msg'), T({ he: 'הכנסנו ', es: 'Pusimos ', fr: 'Reporté : ' }) + ils(A.vary) + T({ he: ' ב"הוצאנו עד היום".', es: ' en "Gastado hasta hoy".', fr: ' dans « Dépensé à ce jour ».' })); used('plan_spent');
     });
     drawPlan();
     calc();
@@ -295,16 +295,16 @@
     }
     function dur(m) {
       var y = Math.floor(m / 12), r = m % 12, s = [];
-      if (y) s.push(T({ he: y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : y + ' שנים', fr: y + (y === 1 ? ' an' : ' ans') }));
-      if (r) s.push(T({ he: r === 1 ? 'חודש' : r + ' חודשים', fr: r + ' mois' }));
-      return s.join(T({ he: ' ו-', fr: ' et ' })) || '0';
+      if (y) s.push(T({ he: y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : y + ' שנים', es: y + (y === 1 ? ' año' : ' años'), fr: y + (y === 1 ? ' an' : ' ans') }));
+      if (r) s.push(T({ he: r === 1 ? 'חודש' : r + ' חודשים', es: r + (r === 1 ? ' mes' : ' meses'), fr: r + ' mois' }));
+      return s.join(T({ he: ' ו-', es: ' y ', fr: ' et ' })) || '0';
     }
     var amt = $('h-amt'), rate = $('h-rate'), years = $('h-years');
     amt.value = fv(st.amt); rate.value = fv(st.rate); years.value = fv(st.years);
     function setMethod(m) {
       st.m = m;
       $$('#h-method button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === m ? 'true' : 'false'); });
-      $('h-method-note').textContent = m === 'keren' ? T({ he: 'קרן שווה: מחזירים אותו חלק מהקרן כל חודש, אז ההחזר גבוה בהתחלה ויורד עם הזמן. סך הריבית נמוך יותר.', fr: 'Capital constant : vous remboursez chaque mois la même part du capital, la mensualité est donc plus élevée au début puis diminue. Le total des intérêts est plus faible.' }) : T({ he: 'שפיצר: אותו סכום כל חודש. זו השיטה הנפוצה.', fr: 'Spitzer : le même montant chaque mois. C’est la méthode la plus courante.' });
+      $('h-method-note').textContent = m === 'keren' ? T({ he: 'קרן שווה: מחזירים אותו חלק מהקרן כל חודש, אז ההחזר גבוה בהתחלה ויורד עם הזמן. סך הריבית נמוך יותר.', es: 'Capital constante: cada mes se devuelve la misma parte del capital, así que la cuota es alta al principio y baja con el tiempo. El interés total es menor.', fr: 'Capital constant : vous remboursez chaque mois la même part du capital, la mensualité est donc plus élevée au début puis diminue. Le total des intérêts est plus faible.' }) : T({ he: 'שפיצר: אותו סכום כל חודש. זו השיטה הנפוצה.', es: 'Sistema francés (Spitzer): el mismo monto cada mes. Es el método más común.', fr: 'Spitzer : le même montant chaque mois. C’est la méthode la plus courante.' });
     }
     function calc() {
       st.amt = SV(amt.value); st.rate = SV(rate.value); st.years = SV(years.value); save('halvaa', st);
@@ -312,30 +312,30 @@
       var dr = num($('h-wrate').value), dy = num($('h-wyears').value), ex = num($('h-wextra').value);
       var r2 = Math.max(0, r + dr), Y2 = Math.max(1, Y + dy);
       $('h-wrate-v').textContent = (dr > 0 ? '+' : '') + pc(dr) + ' → ' + pc(r2.toFixed(2).replace(/\.?0+$/, ''));
-      $('h-wyears-v').textContent = Y2 + T({ he: ' שנים', fr: Y2 > 1 ? ' ans' : ' an' });
+      $('h-wyears-v').textContent = Y2 + T({ he: ' שנים', es: ' años', fr: Y2 > 1 ? ' ans' : ' an' });
       $('h-wextra-v').textContent = ils(ex);
       if (!P || !Y) {
-        $('h-pay').textContent = ils(0); $('h-pay-sub').textContent = T({ he: 'ממלאים סכום ושנים, והחשבון יופיע כאן', fr: 'Indiquez un montant et une durée, le calcul s’affichera ici' });
+        $('h-pay').textContent = ils(0); $('h-pay-sub').textContent = T({ he: 'ממלאים סכום ושנים, והחשבון יופיע כאן', es: 'Complete el monto y los años, y el cálculo aparecerá aquí', fr: 'Indiquez un montant et une durée, le calcul s’affichera ici' });
         $('h-int').textContent = $('h-total').textContent = ils(0); $('h-ratio').textContent = '0';
         $('h-table').innerHTML = ''; $('h-years-t').innerHTML = ''; $('h-bar').innerHTML = '';
         return;
       }
       var base = sched(P, r, Math.round(Y * 12), st.m, 0);
-      $('h-pay-lbl').textContent = st.m === 'keren' ? T({ he: 'החזר בחודש הראשון', fr: 'Mensualité du premier mois' }) : T({ he: 'החזר חודשי', fr: 'Mensualité' });
+      $('h-pay-lbl').textContent = st.m === 'keren' ? T({ he: 'החזר בחודש הראשון', es: 'Cuota del primer mes', fr: 'Mensualité du premier mois' }) : T({ he: 'החזר חודשי', es: 'Cuota mensual', fr: 'Mensualité' });
       $('h-pay').textContent = ils(base.first);
-      $('h-pay-sub').textContent = st.m === 'keren' ? T({ he: 'ויורד עד ' + ils(base.last) + ' בחודש האחרון, אחרי ' + dur(base.months), fr: 'puis diminue jusqu’à ' + ils(base.last) + ' au dernier mois, après ' + dur(base.months) }) : T({ he: 'כל חודש, במשך ' + dur(base.months), fr: 'chaque mois, pendant ' + dur(base.months) });
+      $('h-pay-sub').textContent = st.m === 'keren' ? T({ he: 'ויורד עד ' + ils(base.last) + ' בחודש האחרון, אחרי ' + dur(base.months), es: 'y baja hasta ' + ils(base.last) + ' en el último mes, después de ' + dur(base.months), fr: 'puis diminue jusqu’à ' + ils(base.last) + ' au dernier mois, après ' + dur(base.months) }) : T({ he: 'כל חודש, במשך ' + dur(base.months), es: 'cada mes, durante ' + dur(base.months), fr: 'chaque mois, pendant ' + dur(base.months) });
       $('h-int').textContent = ils(base.totInt);
       $('h-total').textContent = ils(base.total);
       $('h-ratio').textContent = ils(base.total / P, 2);
       var ip = base.totInt / base.total * 100;
       $('h-bar').innerHTML = '<i style="width:' + (100 - ip).toFixed(1) + '%;background:var(--good)"></i><i style="width:' + ip.toFixed(1) + '%;background:var(--bad)"></i>';
-      $('h-pay-sub').title = T({ he: 'ירוק: קרן. אדום: ריבית.', fr: 'Vert : capital. Rouge : intérêts.' });
+      $('h-pay-sub').title = T({ he: 'ירוק: קרן. אדום: ריבית.', es: 'Verde: capital. Rojo: interés.', fr: 'Vert : capital. Rouge : intérêts.' });
       var rows = [
-        [T({ he: 'מה שהכנסתם', fr: 'Vos chiffres' }), base],
-        [T({ he: 'ריבית ', fr: 'Taux ' }) + pc(r2.toFixed(2).replace(/\.?0+$/, '')), sched(P, r2, Math.round(Y * 12), st.m, 0)],
-        [Y2 + T({ he: ' שנים', fr: Y2 > 1 ? ' ans' : ' an' }), sched(P, r, Math.round(Y2 * 12), st.m, 0)],
-        [T({ he: 'תוספת ' + ils(ex) + ' בחודש', fr: ils(ex) + ' de plus par mois' }), sched(P, r, Math.round(Y * 12), st.m, ex)],
-        [T({ he: 'הכול ביחד', fr: 'Tout cumulé' }), sched(P, r2, Math.round(Y2 * 12), st.m, ex)]
+        [T({ he: 'מה שהכנסתם', es: 'Lo que usted ingresó', fr: 'Vos chiffres' }), base],
+        [T({ he: 'ריבית ', es: 'Interés ', fr: 'Taux ' }) + pc(r2.toFixed(2).replace(/\.?0+$/, '')), sched(P, r2, Math.round(Y * 12), st.m, 0)],
+        [Y2 + T({ he: ' שנים', es: ' años', fr: Y2 > 1 ? ' ans' : ' an' }), sched(P, r, Math.round(Y2 * 12), st.m, 0)],
+        [T({ he: 'תוספת ' + ils(ex) + ' בחודש', es: 'Suplemento de ' + ils(ex) + ' por mes', fr: ils(ex) + ' de plus par mois' }), sched(P, r, Math.round(Y * 12), st.m, ex)],
+        [T({ he: 'הכול ביחד', es: 'Todo junto', fr: 'Tout cumulé' }), sched(P, r2, Math.round(Y2 * 12), st.m, ex)]
       ];
       $('h-table').innerHTML = rows.map(function (row, k) {
         var s = row[1], d = s.totInt - base.totInt;
@@ -483,7 +483,7 @@
       else if (!weekly) eta = 'חסרים ' + ils(target - have);
       else {
         var w = Math.ceil((target - have) / weekly), d = new Date(Date.now() + w * 7 * 864e5);
-        eta = 'חסרים ' + ils(target - have) + ' · עוד כ-' + (w === 1 ? 'שבוע אחד' : w + ' שבועות') + ' (בערך ' + d.toLocaleDateString('he-IL', { day: 'numeric', month: 'long' }) + ')';
+        eta = 'חסרים ' + ils(target - have) + ' · עוד כ-' + (w === 1 ? 'שבוע אחד' : w + ' שבועות') + ' (בערך ' + d.toLocaleDateString(LG === 'es' ? 'es-419' : 'he-IL', { day: 'numeric', month: 'long' }) + ')';
       }
       $('v-eta').textContent = eta;
       // כרטיס לכל אחד: כמה שם, כפתור "שמתי", ו-8 השבועות האחרונים
@@ -634,7 +634,7 @@
     function rowS(r) {
       return '<div class="sub-item"><div class="lrow yr"><input type="text" data-k="n" maxlength="40" aria-label="שם ההוצאה" placeholder="שם ההוצאה" value="' + esc(r.n) + '">' +
         '<button class="del" type="button" data-del aria-label="למחוק">×</button>' +
-        '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', fr: 'Montant en shekels' }) + '" placeholder="₪" value="' + esc(r.a) + '">' +
+        '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', es: 'Monto en shekels', fr: 'Montant en shekels' }) + '" placeholder="₪" value="' + esc(r.a) + '">' +
         '<select data-k="f" aria-label="כל כמה זמן">' + FREQ.map(function (f) { return '<option value="' + f[0] + '"' + (r.f === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') + '</select>' +
         '<select data-k="mo" aria-label="באיזה חודש"' + (r.f === 'm' ? ' hidden' : '') + '>' + MON.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (+r.mo === i + 1 ? ' selected' : '') + '>' + (r.f === 'm' ? 'כל חודש' : (r.f === 'y' || r.f === 'o' ? 'ב' : 'החל מ') + m) + '</option>'; }).join('') + '</select>' +
         '</div></div>';
@@ -778,7 +778,7 @@
         ['yakar', 'קבלות על דברים יקרים (מחשב, תכשיטים, ריהוט)', 'כל זמן שהם אצלך', 'לביטוח דירה, אם קורה משהו'],
         ['refui', 'קבלות רפואיות (תרופות, טיפולים, משקפיים)', '3 שנים', 'להחזרים מהביטוח המשלים או הפרטי']
       ]]
-    ], fr: [
+    ], es: [['Ingresos e impuestos', '💼', [['tlush', 'Recibos de sueldo', 'Al menos 7 años, mejor hasta la jubilación', 'Si hay un error en la pensión o en los derechos, el recibo es la prueba'], ['106', 'Formulario 106 (de cada empleador, cada año)', '7 años', 'Se necesita para la devolución de impuestos, que se puede pedir hasta 6 años atrás'], ['867', 'Formulario 867 del banco (intereses y ganancias)', '7 años', ''], ['truma', 'Recibos de donaciones (artículo 46)', '7 años', 'Dan un crédito fiscal'], ['shuma', 'Cartas de la Autoridad Tributaria y liquidaciones', '7 años', '']]], ['Banco y crédito', '🏦', [['bank', 'Estados de cuenta bancarios', '7 años', 'La mayoría de los bancos también los guarda, pero es mejor tener copia'], ['ashrai', 'Resúmenes de tarjetas de crédito', '2 años, o más si incluyen un gasto deducible', ''], ['halvaa', 'Contratos de préstamos', 'Hasta terminar de pagar', ''], ['silluk', 'Constancia de cancelación de un préstamo o hipoteca', 'Para siempre', 'Prueba que la deuda quedó cerrada']]], ['Seguros', '🛡️', [['polisa', 'Pólizas de seguro (salud, vida, vivienda, auto)', 'Mientras estén vigentes, y 3 años más', 'Se puede reclamar incluso después de que la póliza termine'], ['tvia', 'Reclamos y respuestas de las aseguradoras', 'Hasta que se cierre el asunto, y 3 años más', '']]], ['Vivienda', '🏠', [['schirut', 'Contrato de alquiler', 'Todo el alquiler, y 7 años más', ''], ['taboo', 'Documentos de compra de una vivienda (contrato, extracto del registro)', 'Para siempre', ''], ['arnona', 'Arnona (impuesto municipal), electricidad, agua, gas', 'De 1 a 2 años', '¿Descuento en la arnona? Guarde la constancia hasta que se renueve']]], ['Vehículo', '🚗', [['rishayon', 'Licencia del vehículo y seguro obligatorio', 'Mientras el vehículo sea suyo', ''], ['mechira', 'Contrato de compra o venta de un vehículo', '7 años después de la venta', 'Prueba desde cuándo el vehículo ya no es suyo (multas, accidentes)']]], ['Pensión y ahorro', '🌱', [['pensia', 'Informes anuales de pensión, gemel y fondo de capacitación', 'Hasta la jubilación', 'Para verificar que entraron todos los aportes'], ['yeladim', 'Ahorro para cada hijo y depósitos', 'Hasta retirar el dinero', '']]], ['Derechos', '📜', [['nechut', 'Constancias de discapacidad (comisiones médicas, Bituaj Leumí, Ministerio de Defensa)', 'Para siempre', 'Sirven para beneficios de impuestos, arnona y más'], ['bituach', 'Cartas de Bituaj Leumí (asignaciones, decisiones)', 'Para siempre', ''], ['shichrur', 'Certificado de baja del servicio', 'Para siempre', 'Puntos fiscales y beneficios para soldados dados de baja']]], ['Recibos y garantías', '🧾', [['achrayut', 'Certificados de garantía y facturas de productos', 'Mientras dure la garantía', ''], ['yakar', 'Recibos de cosas de valor (computadora, joyas, muebles)', 'Mientras las tenga', 'Para el seguro de la vivienda, si pasa algo'], ['refui', 'Recibos médicos (medicamentos, tratamientos, anteojos)', '3 años', 'Para reembolsos del seguro complementario o privado']]]], fr: [
       ['Revenus et impôts', '💼', [
         ['tlush', 'Fiches de paie', 'au moins 7 ans, et de préférence jusqu’à la retraite', 'En cas d’erreur sur la retraite ou sur vos droits, la fiche de paie sert de preuve'],
         ['106', 'Formulaire 106 (de chaque employeur, chaque année)', '7 ans', 'Nécessaire pour un remboursement d’impôt, que l’on peut demander jusqu’à 6 ans en arrière'],
@@ -825,30 +825,30 @@
     CATS.forEach(function (c) { total += c[2].length; });
     $('d-list').innerHTML = CATS.map(function (c) {
       return '<section class="box"><h2>' + c[1] + ' ' + esc(c[0]) + '</h2><div class="checks">' + c[2].map(function (d) {
-        return '<label class="doc"><input type="checkbox" data-id="' + d[0] + '"' + (st.done[d[0]] ? ' checked' : '') + '><span><b>' + esc(d[1]) + '</b><small>' + T({ he: 'לשמור: ', fr: 'À conserver : ' }) + esc(d[2]) + (d[3] ? ' · ' + esc(d[3]) : '') + '</small></span></label>';
+        return '<label class="doc"><input type="checkbox" data-id="' + d[0] + '"' + (st.done[d[0]] ? ' checked' : '') + '><span><b>' + esc(d[1]) + '</b><small>' + T({ he: 'לשמור: ', es: 'Guardar: ', fr: 'À conserver : ' }) + esc(d[2]) + (d[3] ? ' · ' + esc(d[3]) : '') + '</small></span></label>';
       }).join('') + '</div></section>';
     }).join('');
-    var TREE = T({ he: 'כסף\n', fr: 'Argent\n' }) + CATS.map(function (c, i) { return (i === CATS.length - 1 ? '└── ' : '├── ') + c[0]; }).join('\n') + T({ he: '\n\nבתוך כל תיקייה: תיקייה לכל שנה (2025, 2026...)', fr: '\n\nDans chaque dossier : un sous-dossier par année (2025, 2026...)' });
+    var TREE = T({ he: 'כסף\n', es: 'Dinero\n', fr: 'Argent\n' }) + CATS.map(function (c, i) { return (i === CATS.length - 1 ? '└── ' : '├── ') + c[0]; }).join('\n') + T({ he: '\n\nבתוך כל תיקייה: תיקייה לכל שנה (2025, 2026...)', es: '\n\nDentro de cada carpeta: una carpeta por año (2025, 2026...)', fr: '\n\nDans chaque dossier : un sous-dossier par année (2025, 2026...)' });
     $('d-tree').textContent = TREE;
     function calc() {
       var n = Object.keys(st.done).filter(function (k) { return st.done[k]; }).length, p = Math.round(n / total * 100);
-      $('d-pct').textContent = p + T({ he: '%', fr: '\u00a0%' });
+      $('d-pct').textContent = p + T({ he: '%', es: '%', fr: '\u00a0%' });
       $('d-bar').style.width = p + '%';
-      $('d-sub').textContent = n === total ? T({ he: 'הכול מסודר. כל הכבוד!', fr: 'Tout est classé. Bravo !' }) : T({ he: n + ' מתוך ' + total + ' סוגי מסמכים. מסמנים מה כבר שמור במקום שלו.', fr: n + ' sur ' + total + ' types de documents. Cochez ce qui est déjà rangé à sa place.' });
+      $('d-sub').textContent = n === total ? T({ he: 'הכול מסודר. כל הכבוד!', es: 'Todo ordenado. ¡Muy bien!', fr: 'Tout est classé. Bravo !' }) : T({ he: n + ' מתוך ' + total + ' סוגי מסמכים. מסמנים מה כבר שמור במקום שלו.', es: n + ' de ' + total + ' tipos de documentos. Marque lo que ya está guardado en su lugar.', fr: n + ' sur ' + total + ' types de documents. Cochez ce qui est déjà rangé à sa place.' });
     }
     $('d-list').addEventListener('change', function (e) {
       var id = e.target.getAttribute('data-id'); if (!id) return;
       st.done[id] = e.target.checked; save('mismachim', st); calc(); used('check');
     });
     $('d-dl').addEventListener('click', function () {
-      var txt = T({ he: 'מסמכי הכסף שלי – ', fr: 'Mes documents financiers – ' }) + today() + '\n\n' + CATS.map(function (c) {
-        return c[0] + '\n' + c[2].map(function (d) { return (st.done[d[0]] ? '[✓] ' : '[ ] ') + d[1] + T({ he: ' – לשמור: ', fr: ' – à conserver : ' }) + d[2]; }).join('\n');
-      }).join('\n\n') + T({ he: '\n\nתבנית תיקיות:\n', fr: '\n\nModèle de dossiers :\n' }) + TREE + T({ he: '\n\nמתוך כלים לכסף: https://hakelim.com/kesef/mismachim/\n', fr: '\n\nOutils argent : https://hakelim.com/kesef/mismachim/fr/\n' });
+      var txt = T({ he: 'מסמכי הכסף שלי – ', es: 'Mis documentos de dinero: ', fr: 'Mes documents financiers – ' }) + today() + '\n\n' + CATS.map(function (c) {
+        return c[0] + '\n' + c[2].map(function (d) { return (st.done[d[0]] ? '[✓] ' : '[ ] ') + d[1] + T({ he: ' – לשמור: ', es: ' – guardar: ', fr: ' – à conserver : ' }) + d[2]; }).join('\n');
+      }).join('\n\n') + T({ he: '\n\nתבנית תיקיות:\n', es: '\n\nModelo de carpetas:\n', fr: '\n\nModèle de dossiers :\n' }) + TREE + T({ he: '\n\nמתוך כלים לכסף: https://hakelim.com/kesef/mismachim/\n', es: '\n\nDe las herramientas de dinero: https://hakelim.com/kesef/mismachim/es/\n', fr: '\n\nOutils argent : https://hakelim.com/kesef/mismachim/fr/\n' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/plain;charset=utf-8' }));
-      a.download = T({ he: 'מסמכי הכסף שלי – ', fr: 'Mes documents financiers – ' }) + today() + '.txt';
+      a.download = T({ he: 'מסמכי הכסף שלי – ', es: 'Mis documentos de dinero: ', fr: 'Mes documents financiers – ' }) + today() + '.txt';
       document.body.appendChild(a); a.click(); a.remove();
-      flash($('d-saved'), T({ he: 'נשמר קובץ עם הרשימה והתבנית.', fr: 'Un fichier avec la liste et le modèle a été enregistré.' })); used('download');
+      flash($('d-saved'), T({ he: 'נשמר קובץ עם הרשימה והתבנית.', es: 'Se guardó un archivo con la lista y el modelo.', fr: 'Un fichier avec la liste et le modèle a été enregistré.' })); used('download');
     });
     calc();
   })();
@@ -858,7 +858,7 @@
   // =====================================================================
   (function () {
     if (!$('hechzer')) return;
-    var BASE_DOCS = T({ he: [['106', 'טופס 106 מכל מעסיק, לכל שנה'], ['tz', 'צילום תעודת זהות עם הספח'], ['bank', 'אישור ניהול חשבון בנק (להעברת ההחזר)']], fr: [['106', 'Formulaire 106 de chaque employeur, pour chaque année'], ['tz', 'Copie de la carte d’identité (teoudat zehout) avec son annexe'], ['bank', 'Attestation de compte bancaire (pour le virement du remboursement)']] });
+    var BASE_DOCS = T({ he: [['106', 'טופס 106 מכל מעסיק, לכל שנה'], ['tz', 'צילום תעודת זהות עם הספח'], ['bank', 'אישור ניהול חשבון בנק (להעברת ההחזר)']], es: [['106', 'Formulario 106 de cada empleador, por cada año'], ['tz', 'Copia del documento de identidad (teudat zehut) con su anexo'], ['bank', 'Constancia de cuenta bancaria (para depositar la devolución)']], fr: [['106', 'Formulaire 106 de chaque employeur, pour chaque année'], ['tz', 'Copie de la carte d’identité (teoudat zehout) avec son annexe'], ['bank', 'Attestation de compte bancaire (pour le virement du remboursement)']] });
     var QS = T({ he: [
       ['part', 'עבדתם רק חלק מהשנה? (התחלתם או הפסקתם לעבוד באמצע שנה, חל"ת, לימודים)', 'כשעובדים רק חלק מהשנה, המס מחושב לפעמים כאילו עבדתם כל השנה, ונוצר עודף.', []],
       ['two', 'עבדתם אצל יותר ממעסיק אחד באותה שנה, בלי תיאום מס?', 'בלי תיאום מס, מעסיק שני מנכה לפעמים מס גבוה מדי.', []],
@@ -872,7 +872,7 @@
       ['yishuv', 'גרתם ביישוב שמקבל הטבות מס?', 'לתושבי יישובים מזכים יש הנחה במס. לפעמים היא לא הוחלה כל השנה.', [['toshav', 'אישור תושבות מהרשות המקומית']]],
       ['oleh', 'עליתם לארץ, או חזרתם אחרי שנים בחו"ל, בשנים האחרונות?', 'לעולים חדשים ולתושבים חוזרים יש נקודות זיכוי.', [['oleh', 'תעודת עולה או אישור תושב חוזר']]],
       ['stocks', 'היה לכם הפסד בבורסה, או ריבית בבנק שנוכה ממנה מס?', 'אפשר לקזז הפסדים, ולפעמים לקבל בחזרה מס שנוכה.', [['867', 'טופס 867 מכל בנק ובית השקעות']]]
-    ], fr: [
+    ], es: [['part', '¿Trabajó solo parte del año? (empezó o dejó de trabajar a mitad de año, licencia sin goce, estudios)', 'Cuando se trabaja solo parte del año, a veces el impuesto se calcula como si hubiera trabajado todo el año y queda un excedente.', []], ['two', '¿Trabajó para más de un empleador en el mismo año, sin coordinación de impuestos?', 'Sin coordinación de impuestos, el segundo empleador a veces descuenta demasiado.', []], ['donate', '¿Recibió un recibo según el artículo 46 por una donación a una organización?', 'Las donaciones a organizaciones reconocidas dan un crédito fiscal.', [['46', 'Recibos de donaciones (artículo 46)']]], ['degree', '¿Terminó un título académico o estudios profesionales en los últimos años?', 'Después de un título o estudios profesionales hay puntos fiscales por un tiempo limitado.', [['toar', 'Constancia de derecho al título o certificado de fin de estudios']]], ['army', '¿Terminó el servicio militar o nacional en los últimos años?', 'Los soldados dados de baja reciben puntos fiscales por un tiempo.', [['shichrur', 'Certificado de baja']]], ['nechut', '¿Usted (o su cónyuge) tiene una discapacidad médica alta, o ceguera?', 'Una discapacidad alta (por lo general 90% o más) puede dar exención de impuesto sobre ingresos del trabajo, hasta un tope. También conviene que lo revisen los discapacitados de las FDI.', [['nechut', 'Constancia de discapacidad (comisión médica, Bituaj Leumí o Ministerio de Defensa)']]], ['family', '¿Tiene un hijo con discapacidad, o un familiar en una institución cuyo costo usted paga?', 'Hay puntos fiscales y créditos por gastos así.', [['family', 'Constancias de Bituaj Leumí o recibos de pago a la institución']]], ['withdraw', '¿Retiró dinero de un fondo de ahorro, indemnización o pensión, y le descontaron impuesto?', 'A veces el impuesto descontado en el retiro es mayor del que corresponde.', [['161', 'Constancia del retiro y del impuesto descontado (por ejemplo, formulario 161)']]], ['private', '¿Aporta por su cuenta (no a través del empleador) a un seguro de vida o ahorro previsional?', 'Esos aportes dan un crédito fiscal y el empleador no sabe de ellos.', [['45', 'Constancia anual de la aseguradora o del fondo']]], ['yishuv', '¿Vivió en una localidad con beneficios de impuestos?', 'Los residentes de localidades beneficiadas tienen un descuento. A veces no se aplicó todo el año.', [['toshav', 'Constancia de residencia de la autoridad local']]], ['oleh', '¿Hizo aliá, o volvió después de años en el extranjero, en los últimos años?', 'Los nuevos inmigrantes y los residentes que regresan tienen puntos fiscales.', [['oleh', 'Certificado de olé o constancia de residente que regresa']]], ['stocks', '¿Tuvo pérdidas en la bolsa, o intereses en el banco con impuesto descontado?', 'Se pueden compensar pérdidas y a veces recuperar impuesto descontado.', [['867', 'Formulario 867 de cada banco y casa de inversión']]]], fr: [
       ['part', 'Avez-vous travaillé une partie de l’année seulement ? (début ou arrêt du travail en cours d’année, congé sans solde, études)', 'Quand on ne travaille qu’une partie de l’année, l’impôt est parfois calculé comme si l’on avait travaillé toute l’année, ce qui crée un trop-perçu.', []],
       ['two', 'Avez-vous eu plus d’un employeur la même année, sans coordination fiscale (tioum mas) ?', 'Sans coordination fiscale, un second employeur prélève parfois trop d’impôt.', []],
       ['donate', 'Avez-vous reçu un reçu « article 46 » pour un don à une association ?', 'Les dons aux associations reconnues ouvrent droit à un crédit d’impôt.', [['46', 'Reçus de dons (article 46)']]],
@@ -887,7 +887,7 @@
       ['stocks', 'Avez-vous eu une perte en Bourse, ou des intérêts bancaires soumis à l’impôt ?', 'On peut compenser des pertes, et parfois récupérer l’impôt prélevé.', [['867', 'Formulaire 867 de chaque banque et société d’investissement']]]
     ] });
     var st = load('hechzer', null) || { a: {}, docs: {} };
-    var ANS = T({ he: [['y', 'כן'], ['n', 'לא'], ['u', 'לא בטוח']], fr: [['y', 'Oui'], ['n', 'Non'], ['u', 'Pas sûr']] });
+    var ANS = T({ he: [['y', 'כן'], ['n', 'לא'], ['u', 'לא בטוח']], es: [['y', 'Sí'], ['n', 'No'], ['u', 'No sé']], fr: [['y', 'Oui'], ['n', 'Non'], ['u', 'Pas sûr']] });
     function drawQs() {
       $('r-qs').innerHTML = QS.map(function (q, i) {
         return '<div class="q' + (st.a[q[0]] ? ' done' : '') + '"><p><span class="qn">' + (i + 1) + '</span>' + esc(q[1]) + '</p><div class="seg">' +
@@ -898,12 +898,12 @@
       var yes = QS.filter(function (q) { return st.a[q[0]] === 'y'; }), maybe = QS.filter(function (q) { return st.a[q[0]] === 'u'; });
       var answered = QS.filter(function (q) { return st.a[q[0]]; }).length, show = yes.length || maybe.length;
       var big = $('r-big'), lbl = $('r-lbl'), sub = $('r-sub');
-      if (!answered) { lbl.textContent = T({ he: 'עונים על השאלות למעלה', fr: 'Répondez aux questions ci-dessus' }); big.textContent = T({ he: 'עוד לא ענית', fr: 'Pas encore de réponse' }); sub.textContent = ''; }
-      else if (yes.length) { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: '✅ שווה לבדוק', fr: '✅ Cela vaut la peine de vérifier' }); sub.textContent = T({ he: 'מצאנו ' + (yes.length === 1 ? 'סיבה אחת' : yes.length + ' סיבות') + '. אפשר לבקש עד 6 שנים אחורה.', fr: 'Nous avons trouvé ' + (yes.length === 1 ? 'une raison' : yes.length + ' raisons') + '. La demande peut remonter jusqu’à 6 ans.' }); }
-      else if (maybe.length) { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: '🤔 אולי כדאי לבדוק', fr: '🤔 Peut-être à vérifier' }); sub.textContent = T({ he: 'יש דברים שלא בטוח. שווה לבדוק אותם, ולענות שוב.', fr: 'Certains points sont incertains. Vérifiez-les, puis répondez à nouveau.' }); }
-      else { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: 'לא מצאנו סיבה בולטת', fr: 'Aucune raison évidente' }); sub.textContent = answered < QS.length ? T({ he: 'ענית על ' + answered + ' מתוך ' + QS.length + '.', fr: 'Vous avez répondu à ' + answered + ' question(s) sur ' + QS.length + '.' }) : T({ he: 'לפי התשובות, אין סיבה בולטת. עדיין אפשר לבדוק באתר רשות המסים.', fr: 'D’après vos réponses, aucune raison évidente. Vous pouvez tout de même vérifier sur le site de l’administration fiscale.' }); }
+      if (!answered) { lbl.textContent = T({ he: 'עונים על השאלות למעלה', es: 'Responda las preguntas de arriba', fr: 'Répondez aux questions ci-dessus' }); big.textContent = T({ he: 'עוד לא ענית', es: 'Todavía no respondió', fr: 'Pas encore de réponse' }); sub.textContent = ''; }
+      else if (yes.length) { lbl.textContent = T({ he: 'התשובה', es: 'La respuesta', fr: 'La réponse' }); big.textContent = T({ he: '✅ שווה לבדוק', es: '✅ Vale la pena revisar', fr: '✅ Cela vaut la peine de vérifier' }); sub.textContent = T({ he: 'מצאנו ' + (yes.length === 1 ? 'סיבה אחת' : yes.length + ' סיבות') + '. אפשר לבקש עד 6 שנים אחורה.', es: 'Encontramos ' + (yes.length === 1 ? 'un motivo' : yes.length + ' motivos') + '. Se puede pedir hasta 6 años atrás.', fr: 'Nous avons trouvé ' + (yes.length === 1 ? 'une raison' : yes.length + ' raisons') + '. La demande peut remonter jusqu’à 6 ans.' }); }
+      else if (maybe.length) { lbl.textContent = T({ he: 'התשובה', es: 'La respuesta', fr: 'La réponse' }); big.textContent = T({ he: '🤔 אולי כדאי לבדוק', es: '🤔 Quizás convenga revisar', fr: '🤔 Peut-être à vérifier' }); sub.textContent = T({ he: 'יש דברים שלא בטוח. שווה לבדוק אותם, ולענות שוב.', es: 'Hay cosas que no están claras. Conviene verificarlas y responder otra vez.', fr: 'Certains points sont incertains. Vérifiez-les, puis répondez à nouveau.' }); }
+      else { lbl.textContent = T({ he: 'התשובה', es: 'La respuesta', fr: 'La réponse' }); big.textContent = T({ he: 'לא מצאנו סיבה בולטת', es: 'No encontramos un motivo destacado', fr: 'Aucune raison évidente' }); sub.textContent = answered < QS.length ? T({ he: 'ענית על ' + answered + ' מתוך ' + QS.length + '.', es: 'Usted respondió ' + answered + ' de ' + QS.length + '.', fr: 'Vous avez répondu à ' + answered + ' question(s) sur ' + QS.length + '.' }) : T({ he: 'לפי התשובות, אין סיבה בולטת. עדיין אפשר לבדוק באתר רשות המסים.', es: 'Según las respuestas, no hay un motivo destacado. De todos modos puede consultar en el sitio de la Autoridad Tributaria.', fr: 'D’après vos réponses, aucune raison évidente. Vous pouvez tout de même vérifier sur le site de l’administration fiscale.' }); }
       $('r-why').hidden = !show; $('r-docs').hidden = !show; $('r-how').hidden = !answered;
-      $('r-why-list').innerHTML = yes.concat(maybe).map(function (q) { return '<li><b>' + (st.a[q[0]] === 'u' ? T({ he: 'אולי: ', fr: 'Peut-être : ' }) : '') + esc(q[1].replace(/\?.*$/, '?')) + '</b><br>' + esc(q[2]) + '</li>'; }).join('');
+      $('r-why-list').innerHTML = yes.concat(maybe).map(function (q) { return '<li><b>' + (st.a[q[0]] === 'u' ? T({ he: 'אולי: ', es: 'Quizás: ', fr: 'Peut-être : ' }) : '') + esc(q[1].replace(/\?.*$/, '?')) + '</b><br>' + esc(q[2]) + '</li>'; }).join('');
       var docs = BASE_DOCS.slice(), seen = {};
       docs.forEach(function (d) { seen[d[0]] = 1; });
       yes.concat(maybe).forEach(function (q) { q[3].forEach(function (d) { if (!seen[d[0]]) { seen[d[0]] = 1; docs.push(d); } }); });
@@ -947,13 +947,13 @@
       var g = v('g'), n = v('n'), x = v('x'), base = Math.max(0, g - x), months = v('months');
       $('p-gross').textContent = ils(g); $('p-net').textContent = ils(n);
       $('p-cut').textContent = g > 0 && n > 0 ? p1(pct(g - n, g)) : '-';
-      if (!g) { $('p-big').textContent = T({ he: 'ממלאים למטה', en: 'Fill in below', fr: 'Remplissez ci-dessous' }); $('p-sub').textContent = T({ he: 'מספיק ברוטו כדי להתחיל.', en: 'The gross figure is enough to start.', fr: 'Le brut suffit pour commencer.' }); $('p-res').hidden = $('p-ask').hidden = true; return; }
+      if (!g) { $('p-big').textContent = T({ he: 'ממלאים למטה', es: 'Complete abajo', en: 'Fill in below', fr: 'Remplissez ci-dessous' }); $('p-sub').textContent = T({ he: 'מספיק ברוטו כדי להתחיל.', es: 'Basta el salario bruto para empezar.', en: 'The gross figure is enough to start.', fr: 'Le brut suffit pour commencer.' }); $('p-res').hidden = $('p-ask').hidden = true; return; }
       if (st.tag) {
         // תלוש תגמולים של אגף השיקום: זה לא שכר, אז לא בודקים מינימום ופנסיה. רק מה שולם, מה נוכה ומה נכנס לבנק.
-        $('p-big').textContent = T({ he: n ? 'נכנס לבנק ' + ils(n) : 'תלוש תגמולים', en: n ? 'Paid into the bank: ' + ils(n) : 'Benefit slip', fr: n ? 'Versé en banque : ' + ils(n) : 'Bulletin d’allocation' });
-        $('p-sub').textContent = T({ he: 'תלוש תגמולים של אגף השיקום. שומרים כל חודש ב"תלוש מול תלוש", ורואים מה השתנה.', en: 'A benefit slip from the Ministry of Defense Rehabilitation Department. Save it each month under "Month by month" to see what changed.', fr: 'Un bulletin d’allocation du département de réadaptation du ministère de la Défense. Enregistrez-le chaque mois dans « D’un mois à l’autre » pour voir ce qui change.' });
+        $('p-big').textContent = T({ he: n ? 'נכנס לבנק ' + ils(n) : 'תלוש תגמולים', es: n ? 'Depositado en el banco: ' + ils(n) : 'Comprobante de beneficios', en: n ? 'Paid into the bank: ' + ils(n) : 'Benefit slip', fr: n ? 'Versé en banque : ' + ils(n) : 'Bulletin d’allocation' });
+        $('p-sub').textContent = T({ he: 'תלוש תגמולים של אגף השיקום. שומרים כל חודש ב"תלוש מול תלוש", ורואים מה השתנה.', es: 'Comprobante de pago del Departamento de Rehabilitación. Guárdelo cada mes en "Recibo contra recibo" y vea qué cambió.', en: 'A benefit slip from the Ministry of Defense Rehabilitation Department. Save it each month under "Month by month" to see what changed.', fr: 'Un bulletin d’allocation du département de réadaptation du ministère de la Défense. Enregistrez-le chaque mois dans « D’un mois à l’autre » pour voir ce qui change.' });
         $('p-list').innerHTML = T({ he: '<li style="border-color:var(--gold-soft)"><b>ℹ️ זה תלוש תגמולים, לא תלוש משכורת</b><br>שולם ' + ils(g) + (n ? ', נוכה ' + ils(g - n) + ' (ארגון הנכים, ביטוחים, ניכויים), ונכנס לבנק ' + ils(n) : '') + '. הבדיקות של שכר מינימום ופנסיה שייכות לתלוש משכורת, ולכן לא מופיעות כאן. לשאלה על שורה בתלוש: המחוז או *8150.' +
-          '<br><button class="linkish" type="button" id="p-untag">זה בעצם תלוש משכורת רגיל</button></li>', en: '<li style="border-color:var(--gold-soft)"><b>ℹ️ This is a benefit slip, not a salary payslip</b><br>Paid: ' + ils(g) + (n ? ', deducted: ' + ils(g - n) + ' (disabled veterans organization, insurance, deductions), paid into the bank: ' + ils(n) : '') + '. The minimum wage and pension checks apply to salary payslips, so they do not appear here. For a question about a line on the slip: your district office or *8150.<br><button class="linkish" type="button" id="p-untag">This is actually a regular salary payslip</button></li>', fr: '<li style="border-color:var(--gold-soft)"><b>ℹ️ C’est un bulletin d’allocation, pas une fiche de paie</b><br>Versé : ' + ils(g) + (n ? ', retenu : ' + ils(g - n) + ' (organisation des invalides, assurances, retenues), arrivé en banque : ' + ils(n) : '') + '. Les vérifications du salaire minimum et de la retraite concernent les fiches de paie et n’apparaissent donc pas ici. Pour une question sur une ligne du bulletin : le bureau de district ou *8150.<br><button class="linkish" type="button" id="p-untag">C’est en fait une fiche de paie ordinaire</button></li>' });
+          '<br><button class="linkish" type="button" id="p-untag">זה בעצם תלוש משכורת רגיל</button></li>', es: '<li style="border-color:var(--gold-soft)"><b>ℹ️ Este es un comprobante de beneficios, no un recibo de sueldo</b><br>Se pagó ' + ils(g) + (n ? ', se descontó ' + ils(g - n) + ' (organización de discapacitados, seguros, descuentos) y entraron al banco ' + ils(n) : '') + '. Las comprobaciones de salario mínimo y pensión son para un recibo de sueldo, por eso no aparecen aquí. Para consultar una línea del comprobante: la oficina del distrito o *8150.<br><button class="linkish" type="button" id="p-untag">En realidad es un recibo de sueldo común</button></li>', en: '<li style="border-color:var(--gold-soft)"><b>ℹ️ This is a benefit slip, not a salary payslip</b><br>Paid: ' + ils(g) + (n ? ', deducted: ' + ils(g - n) + ' (disabled veterans organization, insurance, deductions), paid into the bank: ' + ils(n) : '') + '. The minimum wage and pension checks apply to salary payslips, so they do not appear here. For a question about a line on the slip: your district office or *8150.<br><button class="linkish" type="button" id="p-untag">This is actually a regular salary payslip</button></li>', fr: '<li style="border-color:var(--gold-soft)"><b>ℹ️ C’est un bulletin d’allocation, pas une fiche de paie</b><br>Versé : ' + ils(g) + (n ? ', retenu : ' + ils(g - n) + ' (organisation des invalides, assurances, retenues), arrivé en banque : ' + ils(n) : '') + '. Les vérifications du salaire minimum et de la retraite concernent les fiches de paie et n’apparaissent donc pas ici. Pour une question sur une ligne du bulletin : le bureau de district ou *8150.<br><button class="linkish" type="button" id="p-untag">C’est en fait une fiche de paie ordinaire</button></li>' });
         $('p-untag').addEventListener('click', function () { st.tag = 0; calc(); });
         $('p-res').hidden = false; $('p-ask').hidden = true;
         used('check', { tagmul: 1 });
@@ -962,47 +962,47 @@
       var items = [], ask = [];
       function add(ok, title, text, q) { items.push([ok, title, text]); if (!ok && q) ask.push(q); }
       // 1. שכר מינימום (על השכר בלי שעות נוספות ונסיעות)
-      var min = MIN_MONTH, minTxt = T({ he: '6,443.85 ₪ למשרה מלאה', en: '₪6,443.85 for a full-time job', fr: '6 443,85 ₪ à temps plein' });
-      if (st.kind === 'part') { var pp = v('pct'); min = MIN_MONTH * (pp > 0 ? pp : 100) / 100; minTxt = T({ he: ils(min) + ' ל-' + (pp || 100) + '% משרה', en: ils(min) + ' for a ' + (pp || 100) + '% position', fr: ils(min) + ' pour un poste à ' + (pp || 100) + '\u00a0%' }); }
-      if (st.kind === 'hour') { var hh = v('hours'); min = MIN_HOUR * hh; minTxt = T({ he: '35.40 ₪ לשעה' + (hh ? ' × ' + hh + ' שעות = ' + ils(min) : ''), en: '₪35.40 an hour' + (hh ? ' × ' + hh + ' hours = ' + ils(min) : ''), fr: '35,40\u00a0₪ de l’heure' + (hh ? ' × ' + hh + ' heures = ' + ils(min) : '') }); }
+      var min = MIN_MONTH, minTxt = T({ he: '6,443.85 ₪ למשרה מלאה', es: '6,443.85 ₪ por jornada completa', en: '₪6,443.85 for a full-time job', fr: '6 443,85 ₪ à temps plein' });
+      if (st.kind === 'part') { var pp = v('pct'); min = MIN_MONTH * (pp > 0 ? pp : 100) / 100; minTxt = T({ he: ils(min) + ' ל-' + (pp || 100) + '% משרה', es: ils(min) + ' para una jornada del ' + (pp || 100) + '%', en: ils(min) + ' for a ' + (pp || 100) + '% position', fr: ils(min) + ' pour un poste à ' + (pp || 100) + '\u00a0%' }); }
+      if (st.kind === 'hour') { var hh = v('hours'); min = MIN_HOUR * hh; minTxt = T({ he: '35.40 ₪ לשעה' + (hh ? ' × ' + hh + ' שעות = ' + ils(min) : ''), es: '35.40 ₪ por hora' + (hh ? ' × ' + hh + ' horas = ' + ils(min) : ''), en: '₪35.40 an hour' + (hh ? ' × ' + hh + ' hours = ' + ils(min) : ''), fr: '35,40\u00a0₪ de l’heure' + (hh ? ' × ' + hh + ' heures = ' + ils(min) : '') }); }
       if (min > 0) {
         var okMin = base >= min - 0.5;
-        add(okMin, T({ he: okMin ? 'מעל שכר המינימום' : 'נראה שמתחת לשכר המינימום', en: okMin ? 'Above the minimum wage' : 'Looks below the minimum wage', fr: okMin ? 'Au-dessus du salaire minimum' : 'Semble inférieur au salaire minimum' }),
+        add(okMin, T({ he: okMin ? 'מעל שכר המינימום' : 'נראה שמתחת לשכר המינימום', es: okMin ? 'Por encima del salario mínimo' : 'Parece estar por debajo del salario mínimo', en: okMin ? 'Above the minimum wage' : 'Looks below the minimum wage', fr: okMin ? 'Au-dessus du salaire minimum' : 'Semble inférieur au salaire minimum' }),
           T({ he: 'השכר בלי שעות נוספות ונסיעות: ' + ils(base) + '. המינימום: ' + minTxt + '. (לנוער ולחניכים יש מינימום אחר.)' +
-            (MIN_OLD ? ' שימו לב: המספר הזה מאפריל ' + MIN_FROM + '. שכר המינימום מתעדכן כל אפריל, וייתכן שכבר יש מספר חדש (בכל-זכות).' : ''), en: 'Pay without overtime and travel: ' + ils(base) + '. The minimum: ' + minTxt + '. (Youth and apprentices have a different minimum.)' + (MIN_OLD ? ' Note: this figure dates from April ' + MIN_FROM + '. The minimum wage is updated every April, so there may already be a new figure (see Kol Zchut).' : ''), fr: 'Salaire hors heures supplémentaires et transport : ' + ils(base) + '. Le minimum : ' + minTxt + '. (Les jeunes et les apprentis ont un autre minimum.)' + (MIN_OLD ? ' Attention : ce chiffre date d’avril ' + MIN_FROM + '. Le salaire minimum est actualisé chaque mois d’avril, il existe peut-être déjà un nouveau chiffre (voir Kol Zchut).' : '') }),
-          T({ he: 'למה השכר הבסיסי ' + ils(base) + ', כשהמינימום הוא ' + ils(min) + '?', en: 'Why is my base pay ' + ils(base) + ' when the minimum is ' + ils(min) + '?', fr: 'Pourquoi mon salaire de base est-il de ' + ils(base) + ' alors que le minimum est de ' + ils(min) + ' ?' }));
+            (MIN_OLD ? ' שימו לב: המספר הזה מאפריל ' + MIN_FROM + '. שכר המינימום מתעדכן כל אפריל, וייתכן שכבר יש מספר חדש (בכל-זכות).' : ''), es: 'Salario sin horas extra ni viáticos: ' + ils(base) + '. El mínimo: ' + minTxt + '. (Para jóvenes y aprendices hay otro mínimo.)' + (MIN_OLD ? ' Atención: esta cifra rige desde abril de ' + MIN_FROM + '. El salario mínimo se actualiza cada abril y puede que ya haya una cifra nueva (ver Kol Zchut).' : ''), en: 'Pay without overtime and travel: ' + ils(base) + '. The minimum: ' + minTxt + '. (Youth and apprentices have a different minimum.)' + (MIN_OLD ? ' Note: this figure dates from April ' + MIN_FROM + '. The minimum wage is updated every April, so there may already be a new figure (see Kol Zchut).' : ''), fr: 'Salaire hors heures supplémentaires et transport : ' + ils(base) + '. Le minimum : ' + minTxt + '. (Les jeunes et les apprentis ont un autre minimum.)' + (MIN_OLD ? ' Attention : ce chiffre date d’avril ' + MIN_FROM + '. Le salaire minimum est actualisé chaque mois d’avril, il existe peut-être déjà un nouveau chiffre (voir Kol Zchut).' : '') }),
+          T({ he: 'למה השכר הבסיסי ' + ils(base) + ', כשהמינימום הוא ' + ils(min) + '?', es: '¿Por qué mi salario base es ' + ils(base) + ', si el mínimo es ' + ils(min) + '?', en: 'Why is my base pay ' + ils(base) + ' when the minimum is ' + ils(min) + '?', fr: 'Pourquoi mon salaire de base est-il de ' + ils(base) + ' alors que le minimum est de ' + ils(min) + ' ?' }));
       }
       // 2. פנסיה: 6% עובד, 6.5% תגמולי מעסיק, 6% פיצויים
       var ee = v('ee'), er = v('er'), pz = v('pz');
       if (!ee && !er && !pz) {
-        if (months && months < 6) add(true, T({ he: 'עוד אין הפרשה לפנסיה', en: 'No pension contribution yet', fr: 'Pas encore de versement retraite' }), T({ he: 'אצל מעסיק חדש חובה להתחיל אחרי 6 חודשים (או מהיום הראשון, אם כבר הייתה לך קרן פנסיה). אחר כך המעסיק משלים גם אחורה.', en: 'A new employer must start after 6 months (or from the first day if you already had a pension fund). The employer then also makes up the earlier months.', fr: 'Un nouvel employeur doit commencer après 6 mois (ou dès le premier jour si vous aviez déjà une caisse de retraite). Il complète ensuite aussi rétroactivement.' }), null);
-        else add(false, T({ he: 'לא רואים הפרשה לפנסיה', en: 'No pension contribution found', fr: 'Aucun versement retraite visible' }), T({ he: 'אחרי 6 חודשי עבודה המעסיק חייב להפריש לפנסיה. אם השורה קיימת בתלוש ולא מילאת אותה, אפשר להוסיף.', en: 'After 6 months of work your employer must contribute to a pension. If the line is on your payslip and you did not fill it in, you can add it.', fr: 'Après 6 mois de travail, l’employeur doit cotiser pour la retraite. Si la ligne figure sur la fiche de paie et que vous ne l’avez pas remplie, ajoutez-la.' }), T({ he: 'האם מפרישים לי לפנסיה, לאיזו קרן, ומאיזה חודש?', en: 'Am I getting pension contributions, to which fund, and from which month?', fr: 'Cotise-t-on pour ma retraite, auprès de quelle caisse et depuis quel mois ?' }));
+        if (months && months < 6) add(true, T({ he: 'עוד אין הפרשה לפנסיה', es: 'Todavía no hay aportes a la pensión', en: 'No pension contribution yet', fr: 'Pas encore de versement retraite' }), T({ he: 'אצל מעסיק חדש חובה להתחיל אחרי 6 חודשים (או מהיום הראשון, אם כבר הייתה לך קרן פנסיה). אחר כך המעסיק משלים גם אחורה.', es: 'Con un empleador nuevo es obligatorio empezar después de 6 meses (o desde el primer día, si ya tenía un fondo de pensión). Luego el empleador completa también hacia atrás.', en: 'A new employer must start after 6 months (or from the first day if you already had a pension fund). The employer then also makes up the earlier months.', fr: 'Un nouvel employeur doit commencer après 6 mois (ou dès le premier jour si vous aviez déjà une caisse de retraite). Il complète ensuite aussi rétroactivement.' }), null);
+        else add(false, T({ he: 'לא רואים הפרשה לפנסיה', es: 'No se ven aportes a la pensión', en: 'No pension contribution found', fr: 'Aucun versement retraite visible' }), T({ he: 'אחרי 6 חודשי עבודה המעסיק חייב להפריש לפנסיה. אם השורה קיימת בתלוש ולא מילאת אותה, אפשר להוסיף.', es: 'Después de 6 meses de trabajo el empleador debe aportar a la pensión. Si la línea está en el recibo y no la completó, puede agregarla.', en: 'After 6 months of work your employer must contribute to a pension. If the line is on your payslip and you did not fill it in, you can add it.', fr: 'Après 6 mois de travail, l’employeur doit cotiser pour la retraite. Si la ligne figure sur la fiche de paie et que vous ne l’avez pas remplie, ajoutez-la.' }), T({ he: 'האם מפרישים לי לפנסיה, לאיזו קרן, ומאיזה חודש?', es: '¿Me están aportando a la pensión, a qué fondo y desde qué mes?', en: 'Am I getting pension contributions, to which fund, and from which month?', fr: 'Cotise-t-on pour ma retraite, auprès de quelle caisse et depuis quel mois ?' }));
       } else {
         var exp = { ee: base * 0.06, er: base * 0.065, pz: base * 0.06 };
         var low = [];
-        if (ee < exp.ee - 1) low.push(T({ he: 'ממך ' + ils(ee) + ' (לפחות 6% = ' + ils(exp.ee) + ')', en: 'from you ' + ils(ee) + ' (at least 6% = ' + ils(exp.ee) + ')', fr: 'votre part ' + ils(ee) + ' (au moins 6\u00a0% = ' + ils(exp.ee) + ')' }));
-        if (er < exp.er - 1) low.push(T({ he: 'תגמולי מעסיק ' + ils(er) + ' (לפחות 6.5% = ' + ils(exp.er) + ')', en: 'employer pension ' + ils(er) + ' (at least 6.5% = ' + ils(exp.er) + ')', fr: 'retraite employeur ' + ils(er) + ' (au moins 6,5\u00a0% = ' + ils(exp.er) + ')' }));
-        if (pz < exp.pz - 1) low.push(T({ he: 'פיצויים ' + ils(pz) + ' (לפחות 6% = ' + ils(exp.pz) + ')', en: 'severance ' + ils(pz) + ' (at least 6% = ' + ils(exp.pz) + ')', fr: 'indemnité ' + ils(pz) + ' (au moins 6\u00a0% = ' + ils(exp.pz) + ')' }));
-        add(!low.length, T({ he: low.length ? 'הפנסיה נראית נמוכה מהחוק' : 'הפנסיה לפי החוק', en: low.length ? 'Pension looks lower than the law requires' : 'Pension meets the law', fr: low.length ? 'Les cotisations retraite semblent inférieures au minimum légal' : 'Les cotisations retraite sont conformes à la loi' }),
-          low.length ? low.join(' · ') + T({ he: '. החשבון מהשכר בלי שעות נוספות ונסיעות, ולפעמים הבסיס שונה.', en: '. Calculated on pay without overtime and travel; sometimes the base is different.', fr: '. Calcul sur le salaire hors heures supplémentaires et transport ; la base est parfois différente.' }) :
-            T({ he: 'ממך ' + p1(pct(ee, base)) + ', תגמולי מעסיק ' + p1(pct(er, base)) + ', פיצויים ' + p1(pct(pz, base)) + ' מהשכר.', en: 'From you ' + p1(pct(ee, base)) + ', employer pension ' + p1(pct(er, base)) + ', severance ' + p1(pct(pz, base)) + ' of pay.', fr: 'Votre part ' + p1(pct(ee, base)) + ', retraite employeur ' + p1(pct(er, base)) + ', indemnité ' + p1(pct(pz, base)) + ' du salaire.' }),
-          T({ he: 'מאיזה סכום מחושבת הפנסיה, ולמה ההפרשה נמוכה מ-6% / 6.5% / 6%?', en: 'What amount is my pension calculated on, and why is the contribution below 6% / 6.5% / 6%?', fr: 'Sur quel montant la retraite est-elle calculée, et pourquoi le versement est-il inférieur à 6 % / 6,5 % / 6 % ?' }));
+        if (ee < exp.ee - 1) low.push(T({ he: 'ממך ' + ils(ee) + ' (לפחות 6% = ' + ils(exp.ee) + ')', es: 'De usted ' + ils(ee) + ' (al menos 6% = ' + ils(exp.ee) + ')', en: 'from you ' + ils(ee) + ' (at least 6% = ' + ils(exp.ee) + ')', fr: 'votre part ' + ils(ee) + ' (au moins 6\u00a0% = ' + ils(exp.ee) + ')' }));
+        if (er < exp.er - 1) low.push(T({ he: 'תגמולי מעסיק ' + ils(er) + ' (לפחות 6.5% = ' + ils(exp.er) + ')', es: 'Aportes del empleador ' + ils(er) + ' (al menos 6.5% = ' + ils(exp.er) + ')', en: 'employer pension ' + ils(er) + ' (at least 6.5% = ' + ils(exp.er) + ')', fr: 'retraite employeur ' + ils(er) + ' (au moins 6,5\u00a0% = ' + ils(exp.er) + ')' }));
+        if (pz < exp.pz - 1) low.push(T({ he: 'פיצויים ' + ils(pz) + ' (לפחות 6% = ' + ils(exp.pz) + ')', es: 'Indemnización ' + ils(pz) + ' (al menos 6% = ' + ils(exp.pz) + ')', en: 'severance ' + ils(pz) + ' (at least 6% = ' + ils(exp.pz) + ')', fr: 'indemnité ' + ils(pz) + ' (au moins 6\u00a0% = ' + ils(exp.pz) + ')' }));
+        add(!low.length, T({ he: low.length ? 'הפנסיה נראית נמוכה מהחוק' : 'הפנסיה לפי החוק', es: low.length ? 'La pensión parece menor que la exigida por ley' : 'La pensión cumple con la ley', en: low.length ? 'Pension looks lower than the law requires' : 'Pension meets the law', fr: low.length ? 'Les cotisations retraite semblent inférieures au minimum légal' : 'Les cotisations retraite sont conformes à la loi' }),
+          low.length ? low.join(' · ') + T({ he: '. החשבון מהשכר בלי שעות נוספות ונסיעות, ולפעמים הבסיס שונה.', es: '. El cálculo usa el salario sin horas extra ni viáticos, y a veces la base es distinta.', en: '. Calculated on pay without overtime and travel; sometimes the base is different.', fr: '. Calcul sur le salaire hors heures supplémentaires et transport ; la base est parfois différente.' }) :
+            T({ he: 'ממך ' + p1(pct(ee, base)) + ', תגמולי מעסיק ' + p1(pct(er, base)) + ', פיצויים ' + p1(pct(pz, base)) + ' מהשכר.', es: 'De usted ' + p1(pct(ee, base)) + ', del empleador ' + p1(pct(er, base)) + ', indemnización ' + p1(pct(pz, base)) + ' del salario.', en: 'From you ' + p1(pct(ee, base)) + ', employer pension ' + p1(pct(er, base)) + ', severance ' + p1(pct(pz, base)) + ' of pay.', fr: 'Votre part ' + p1(pct(ee, base)) + ', retraite employeur ' + p1(pct(er, base)) + ', indemnité ' + p1(pct(pz, base)) + ' du salaire.' }),
+          T({ he: 'מאיזה סכום מחושבת הפנסיה, ולמה ההפרשה נמוכה מ-6% / 6.5% / 6%?', es: '¿Sobre qué monto se calcula la pensión y por qué el aporte es menor que 6% / 6.5% / 6%?', en: 'What amount is my pension calculated on, and why is the contribution below 6% / 6.5% / 6%?', fr: 'Sur quel montant la retraite est-elle calculée, et pourquoi le versement est-il inférieur à 6 % / 6,5 % / 6 % ?' }));
       }
       // 3. קרן השתלמות (לא חובה בחוק לכולם)
       var he = v('he'), hr = v('hr');
-      if (he || hr) items.push([true, T({ he: 'יש קרן השתלמות', en: 'You have a study fund', fr: 'Vous avez une keren hishtalmout' }), T({ he: 'ממך ' + p1(pct(he, base)) + ', מהמעסיק ' + p1(pct(hr, base)) + '. מקובל: 2.5% ממך ו-7.5% מהמעסיק. אפשר לבדוק את המסלול שלה בכלי "מעקב קרנות".', en: 'From you ' + p1(pct(he, base)) + ', from your employer ' + p1(pct(hr, base)) + '. Common: 2.5% from you and 7.5% from the employer. You can check its track with the fund tracker tool (in Hebrew).', fr: 'Votre part ' + p1(pct(he, base)) + ', employeur ' + p1(pct(hr, base)) + '. Usuel : 2,5\u00a0% à votre charge et 7,5\u00a0% à la charge de l’employeur. Vous pouvez vérifier sa formule avec l’outil de suivi des fonds (en hébreu).' })]);
-      else { items.push([null, T({ he: 'אין קרן השתלמות בתלוש', en: 'No study fund on the payslip', fr: 'Pas de keren hishtalmout sur la fiche de paie' }), T({ he: 'זה לא חובה לפי החוק לכל העובדים, אבל בענפים רבים יש הסכם או צו הרחבה שמחייבים. שווה לשאול.', en: 'The law does not require it for all employees, but in many sectors an agreement or extension order does. Worth asking.', fr: 'La loi ne l’impose pas à tous les salariés, mais dans de nombreuses branches une convention ou un arrêté d’extension l’exige. Cela vaut la peine de demander.' })]); ask.push(T({ he: 'האם מגיעה לי קרן השתלמות לפי ההסכם או הענף?', en: 'Am I entitled to a study fund under the agreement or in this sector?', fr: 'Ai-je droit à une keren hishtalmout selon la convention ou la branche ?' })); }
+      if (he || hr) items.push([true, T({ he: 'יש קרן השתלמות', es: 'Hay fondo de capacitación (keren hishtalmut)', en: 'You have a study fund', fr: 'Vous avez une keren hishtalmout' }), T({ he: 'ממך ' + p1(pct(he, base)) + ', מהמעסיק ' + p1(pct(hr, base)) + '. מקובל: 2.5% ממך ו-7.5% מהמעסיק. אפשר לבדוק את המסלול שלה בכלי "מעקב קרנות".', es: 'De usted ' + p1(pct(he, base)) + ', del empleador ' + p1(pct(hr, base)) + '. Lo habitual: 2.5% de usted y 7.5% del empleador.', en: 'From you ' + p1(pct(he, base)) + ', from your employer ' + p1(pct(hr, base)) + '. Common: 2.5% from you and 7.5% from the employer. You can check its track with the fund tracker tool (in Hebrew).', fr: 'Votre part ' + p1(pct(he, base)) + ', employeur ' + p1(pct(hr, base)) + '. Usuel : 2,5\u00a0% à votre charge et 7,5\u00a0% à la charge de l’employeur. Vous pouvez vérifier sa formule avec l’outil de suivi des fonds (en hébreu).' })]);
+      else { items.push([null, T({ he: 'אין קרן השתלמות בתלוש', es: 'No figura fondo de capacitación en el recibo', en: 'No study fund on the payslip', fr: 'Pas de keren hishtalmout sur la fiche de paie' }), T({ he: 'זה לא חובה לפי החוק לכל העובדים, אבל בענפים רבים יש הסכם או צו הרחבה שמחייבים. שווה לשאול.', es: 'La ley no lo exige para todos los empleados, pero en muchos sectores hay un convenio o una orden de extensión que obliga. Conviene preguntar.', en: 'The law does not require it for all employees, but in many sectors an agreement or extension order does. Worth asking.', fr: 'La loi ne l’impose pas à tous les salariés, mais dans de nombreuses branches une convention ou un arrêté d’extension l’exige. Cela vaut la peine de demander.' })]); ask.push(T({ he: 'האם מגיעה לי קרן השתלמות לפי ההסכם או הענף?', es: '¿Me corresponde fondo de capacitación según el convenio o el sector?', en: 'Am I entitled to a study fund under the agreement or in this sector?', fr: 'Ai-je droit à une keren hishtalmout selon la convention ou la branche ?' })); }
       // 4. חופש ומחלה
-      if ($('p-vac').value === '' && $('p-sick').value === '') { items.push([null, T({ he: 'אין יתרת חופש ומחלה', en: 'No vacation and sick day balance', fr: 'Pas de solde de congés ni de maladie' }), T({ he: 'בתלוש חייבת להופיע יתרת ימי חופש ומחלה. אם אין, שווה לבקש.', en: 'A payslip must show your vacation and sick day balances. If it does not, ask for them.', fr: 'La fiche de paie doit indiquer les soldes de jours de congé et de maladie. S’ils manquent, demandez-les.' })]); ask.push(T({ he: 'כמה ימי חופש ומחלה צברתי?', en: 'How many vacation and sick days have I accrued?', fr: 'Combien de jours de congé et de maladie ai-je cumulés ?' })); }
-      else items.push([true, T({ he: 'יתרת חופש ' + (v('vac') || 0) + ' ימים, מחלה ' + (v('sick') || 0) + ' ימים', en: 'Vacation balance ' + (v('vac') || 0) + ' days, sick ' + (v('sick') || 0) + ' days', fr: 'Solde de congés ' + (v('vac') || 0) + ' jours, maladie ' + (v('sick') || 0) + ' jours' }), T({ he: 'מחלה: נצברים 1.5 ימים כל חודש, עד 90. חופש: לפי הוותק, ובשנים הראשונות לפחות 12 ימי עבודה בשנה (בשבוע של 5 ימים).', en: 'Sick days: 1.5 accrue each month, up to 90. Vacation: depends on seniority, and in the first years at least 12 working days a year (in a 5-day week).', fr: 'Maladie : 1,5 jour acquis par mois, jusqu’à 90. Congés : selon l’ancienneté, et les premières années au moins 12 jours ouvrés par an (semaine de 5 jours).' })]);
+      if ($('p-vac').value === '' && $('p-sick').value === '') { items.push([null, T({ he: 'אין יתרת חופש ומחלה', es: 'No hay saldo de vacaciones ni de enfermedad', en: 'No vacation and sick day balance', fr: 'Pas de solde de congés ni de maladie' }), T({ he: 'בתלוש חייבת להופיע יתרת ימי חופש ומחלה. אם אין, שווה לבקש.', es: 'En el recibo debe figurar el saldo de días de vacaciones y de enfermedad. Si no aparece, conviene pedirlo.', en: 'A payslip must show your vacation and sick day balances. If it does not, ask for them.', fr: 'La fiche de paie doit indiquer les soldes de jours de congé et de maladie. S’ils manquent, demandez-les.' })]); ask.push(T({ he: 'כמה ימי חופש ומחלה צברתי?', es: '¿Cuántos días de vacaciones y de enfermedad acumulé?', en: 'How many vacation and sick days have I accrued?', fr: 'Combien de jours de congé et de maladie ai-je cumulés ?' })); }
+      else items.push([true, T({ he: 'יתרת חופש ' + (v('vac') || 0) + ' ימים, מחלה ' + (v('sick') || 0) + ' ימים', es: 'Saldo de vacaciones: ' + (v('vac') || 0) + ' días, enfermedad: ' + (v('sick') || 0) + ' días', en: 'Vacation balance ' + (v('vac') || 0) + ' days, sick ' + (v('sick') || 0) + ' days', fr: 'Solde de congés ' + (v('vac') || 0) + ' jours, maladie ' + (v('sick') || 0) + ' jours' }), T({ he: 'מחלה: נצברים 1.5 ימים כל חודש, עד 90. חופש: לפי הוותק, ובשנים הראשונות לפחות 12 ימי עבודה בשנה (בשבוע של 5 ימים).', es: 'Enfermedad: se acumulan 1.5 días por mes, hasta 90. Vacaciones: según la antigüedad, y en los primeros años al menos 12 días hábiles al año (con semana de 5 días).', en: 'Sick days: 1.5 accrue each month, up to 90. Vacation: depends on seniority, and in the first years at least 12 working days a year (in a 5-day week).', fr: 'Maladie : 1,5 jour acquis par mois, jusqu’à 90. Congés : selon l’ancienneté, et les premières années au moins 12 jours ouvrés par an (semaine de 5 jours).' })]);
       // 5. הבראה
-      if (months >= 12) items.push([null, T({ he: 'דמי הבראה', en: 'Recuperation pay (havraa)', fr: 'Prime de convalescence (havraa)' }), T({ he: 'אחרי שנה בעבודה מגיעים דמי הבראה, פעם בשנה או כל חודש. לבדוק שמופיע בתלוש של החודש שבו משלמים.', en: 'After a year on the job you are due recuperation pay, once a year or monthly. Check that it appears on the payslip of the month it is paid.', fr: 'Après un an de travail, la prime de convalescence est due, une fois par an ou chaque mois. Vérifiez qu’elle figure sur la fiche du mois où elle est versée.' })]);
+      if (months >= 12) items.push([null, T({ he: 'דמי הבראה', es: 'Dmei havraa (bono de recreación)', en: 'Recuperation pay (havraa)', fr: 'Prime de convalescence (havraa)' }), T({ he: 'אחרי שנה בעבודה מגיעים דמי הבראה, פעם בשנה או כל חודש. לבדוק שמופיע בתלוש של החודש שבו משלמים.', es: 'Después de un año de trabajo corresponden dmei havraa, una vez al año o cada mes. Verifique que aparezcan en el recibo del mes en que se pagan.', en: 'After a year on the job you are due recuperation pay, once a year or monthly. Check that it appears on the payslip of the month it is paid.', fr: 'Après un an de travail, la prime de convalescence est due, une fois par an ou chaque mois. Vérifiez qu’elle figure sur la fiche du mois où elle est versée.' })]);
       // 6. נטו
-      if (n > 0) items.push([null, T({ he: 'מהברוטו ירד ' + ils(g - n), en: ils(g - n) + ' was deducted from gross', fr: ils(g - n) + ' retenus sur le brut' }), T({ he: 'זה ' + p1(pct(g - n, g)) + ': מס הכנסה, ביטוח לאומי ומס בריאות, פנסיה ושאר ניכויים. אם ירד הרבה יותר מבחודשים אחרים, שווה לבדוק את נקודות הזיכוי.', en: 'That is ' + p1(pct(g - n, g)) + ': income tax, Bituach Leumi and health tax, pension and other deductions. If much more was deducted than in other months, check your tax credit points.', fr: 'Soit ' + p1(pct(g - n, g)) + ' : impôt sur le revenu, Bitouah Leoumi et cotisation santé, retraite et autres retenues. Si la retenue est bien plus forte que les autres mois, vérifiez vos points de crédit.' })]);
+      if (n > 0) items.push([null, T({ he: 'מהברוטו ירד ' + ils(g - n), es: 'Del bruto se descontaron ' + ils(g - n), en: ils(g - n) + ' was deducted from gross', fr: ils(g - n) + ' retenus sur le brut' }), T({ he: 'זה ' + p1(pct(g - n, g)) + ': מס הכנסה, ביטוח לאומי ומס בריאות, פנסיה ושאר ניכויים. אם ירד הרבה יותר מבחודשים אחרים, שווה לבדוק את נקודות הזיכוי.', es: 'Es el ' + p1(pct(g - n, g)) + ': impuesto sobre la renta, Bituaj Leumí e impuesto de salud, pensión y otros descuentos. Si se descontó mucho más que otros meses, conviene revisar los puntos de crédito fiscal.', en: 'That is ' + p1(pct(g - n, g)) + ': income tax, Bituach Leumi and health tax, pension and other deductions. If much more was deducted than in other months, check your tax credit points.', fr: 'Soit ' + p1(pct(g - n, g)) + ' : impôt sur le revenu, Bitouah Leoumi et cotisation santé, retraite et autres retenues. Si la retenue est bien plus forte que les autres mois, vérifiez vos points de crédit.' })]);
 
       var bad = items.filter(function (i) { return i[0] === false; }).length, good = items.filter(function (i) { return i[0] === true; }).length;
-      $('p-big').textContent = T({ he: bad ? '⚠️ ' + (bad === 1 ? 'דבר אחד' : bad + ' דברים') + ' לבדוק' : '✅ נראה תקין', en: bad ? '⚠️ ' + (bad === 1 ? 'One thing' : bad + ' things') + ' to check' : '✅ Looks fine', fr: bad ? '⚠️ ' + (bad === 1 ? 'Un point' : bad + ' points') + ' à vérifier' : '✅ Tout semble correct' });
-      $('p-sub').textContent = T({ he: good + ' בדיקות עברו' + (bad ? ', ' + bad + ' לבדוק עם המעסיק.' : '. שווה לשמור את התלוש.'), en: (good === 1 ? '1 check passed' : good + ' checks passed') + (bad ? ', ' + bad + ' to check with your employer.' : '. Worth saving this payslip.'), fr: (good === 1 ? '1 vérification réussie' : good + ' vérifications réussies') + (bad ? ', ' + bad + ' à revoir avec l’employeur.' : '. Pensez à enregistrer la fiche de paie.') });
+      $('p-big').textContent = T({ he: bad ? '⚠️ ' + (bad === 1 ? 'דבר אחד' : bad + ' דברים') + ' לבדוק' : '✅ נראה תקין', es: bad ? '⚠️ ' + (bad === 1 ? 'Un punto' : bad + ' puntos') + ' por revisar' : '✅ Parece correcto', en: bad ? '⚠️ ' + (bad === 1 ? 'One thing' : bad + ' things') + ' to check' : '✅ Looks fine', fr: bad ? '⚠️ ' + (bad === 1 ? 'Un point' : bad + ' points') + ' à vérifier' : '✅ Tout semble correct' });
+      $('p-sub').textContent = T({ he: good + ' בדיקות עברו' + (bad ? ', ' + bad + ' לבדוק עם המעסיק.' : '. שווה לשמור את התלוש.'), es: (good === 1 ? '1 comprobación superada' : good + ' comprobaciones superadas') + (bad ? ', ' + bad + ' por revisar con el empleador.' : '. Conviene guardar el recibo.'), en: (good === 1 ? '1 check passed' : good + ' checks passed') + (bad ? ', ' + bad + ' to check with your employer.' : '. Worth saving this payslip.'), fr: (good === 1 ? '1 vérification réussie' : good + ' vérifications réussies') + (bad ? ', ' + bad + ' à revoir avec l’employeur.' : '. Pensez à enregistrer la fiche de paie.') });
       $('p-list').innerHTML = items.map(function (i) {
         var ic = i[0] === true ? '✅' : i[0] === false ? '⚠️' : 'ℹ️';
         return '<li style="border-color:' + (i[0] === false ? 'var(--bad)' : i[0] === true ? 'var(--good)' : 'var(--gold-soft)') + '"><b>' + ic + ' ' + esc(i[1]) + '</b><br>' + esc(i[2]) + '</li>';
@@ -1014,18 +1014,18 @@
     // מילוי מ-PDF: מוצאים שורה לפי השם שלה בתלוש, ולוקחים את המספר האחרון בשורה (עמודת הסכום, הכי שמאלית).
     // לא ממלאים בשקט: מציגים מה נמצא, וממלאים רק מה שמסמנים.
     var PDF_F = [
-      ['g', T({ he: 'ברוטו', en: 'Gross', fr: 'Brut' }), [/סה"?כ\s*(ה)?תשלומים/, /סך\s*הכו?ל\s*תשלומים/, /שכר\s*ברוטו/, /ברוטו(?!\s*ל)/, /ברוטו/]],
-      ['n', T({ he: 'נטו', en: 'Net', fr: 'Net' }), [/נטו\s*לתשלום/, /שכר\s*נטו/, /לתשלום\s*נטו/, /נטו(?!\s*ל?מס)/]],
-      ['er', T({ he: 'פנסיה, מהמעסיק', en: 'Pension, employer', fr: 'Retraite, employeur' }), [/תגמולי\s*מע[בס]ידי?/, /(פנסיה|גמל).*מע[בס]יד/, /מע[בס]יד.*(פנסיה|תגמול)/]],
-      ['ee', T({ he: 'פנסיה, ממך', en: 'Pension, you', fr: 'Retraite, votre part' }), [/תגמולי\s*עובד/, /(פנסיה|גמל).*עובד/, /ניכוי.*פנסיה/, /^(קרן\s*)?פנסיה(?!.*(מע[בס]יד|פיצו))/]],
-      ['pz', T({ he: 'פיצויים', en: 'Severance', fr: 'Indemnité (pitsouim)' }), [/פיצויים(?!.*עובד)/]],
-      ['hr', T({ he: 'השתלמות, מהמעסיק', en: 'Study fund, employer', fr: 'Hishtalmout, employeur' }), [/השתלמות.*מע[בס]יד/]],
-      ['he', T({ he: 'השתלמות, ממך', en: 'Study fund, you', fr: 'Hishtalmout, votre part' }), [/השתלמות.*עובד/, /השתלמות(?!.*מע[בס]יד)/]],
-      ['vac', T({ he: 'יתרת חופש', en: 'Vacation balance', fr: 'Solde de congés' }), [/יתרת?\s*(ימי\s*)?(חופש|חופשה)/, /חופשה.*יתרה/]],
-      ['sick', T({ he: 'יתרת מחלה', en: 'Sick day balance', fr: 'Solde maladie' }), [/יתרת?\s*(ימי\s*)?מחלה/, /מחלה.*יתרה/]]
+      ['g', T({ he: 'ברוטו', es: 'Bruto', en: 'Gross', fr: 'Brut' }), [/סה"?כ\s*(ה)?תשלומים/, /סך\s*הכו?ל\s*תשלומים/, /שכר\s*ברוטו/, /ברוטו(?!\s*ל)/, /ברוטו/]],
+      ['n', T({ he: 'נטו', es: 'Neto', en: 'Net', fr: 'Net' }), [/נטו\s*לתשלום/, /שכר\s*נטו/, /לתשלום\s*נטו/, /נטו(?!\s*ל?מס)/]],
+      ['er', T({ he: 'פנסיה, מהמעסיק', es: 'Pensión, del empleador', en: 'Pension, employer', fr: 'Retraite, employeur' }), [/תגמולי\s*מע[בס]ידי?/, /(פנסיה|גמל).*מע[בס]יד/, /מע[בס]יד.*(פנסיה|תגמול)/]],
+      ['ee', T({ he: 'פנסיה, ממך', es: 'Pensión, de usted', en: 'Pension, you', fr: 'Retraite, votre part' }), [/תגמולי\s*עובד/, /(פנסיה|גמל).*עובד/, /ניכוי.*פנסיה/, /^(קרן\s*)?פנסיה(?!.*(מע[בס]יד|פיצו))/]],
+      ['pz', T({ he: 'פיצויים', es: 'Indemnización', en: 'Severance', fr: 'Indemnité (pitsouim)' }), [/פיצויים(?!.*עובד)/]],
+      ['hr', T({ he: 'השתלמות, מהמעסיק', es: 'Capacitación, del empleador', en: 'Study fund, employer', fr: 'Hishtalmout, employeur' }), [/השתלמות.*מע[בס]יד/]],
+      ['he', T({ he: 'השתלמות, ממך', es: 'Capacitación, de usted', en: 'Study fund, you', fr: 'Hishtalmout, votre part' }), [/השתלמות.*עובד/, /השתלמות(?!.*מע[בס]יד)/]],
+      ['vac', T({ he: 'יתרת חופש', es: 'Saldo de vacaciones', en: 'Vacation balance', fr: 'Solde de congés' }), [/יתרת?\s*(ימי\s*)?(חופש|חופשה)/, /חופשה.*יתרה/]],
+      ['sick', T({ he: 'יתרת מחלה', es: 'Saldo de enfermedad', en: 'Sick day balance', fr: 'Solde maladie' }), [/יתרת?\s*(ימי\s*)?מחלה/, /מחלה.*יתרה/]]
     ];
     // שורת שמות ("תשלומים | ניכויים | העברה לבנק") ומתחתיה שורת מספרים באותו מספר תאים – כמו בתלוש התגמולים של אגף השיקום
-    var HV = [['g', T({ he: 'ברוטו', en: 'Gross', fr: 'Brut' }), /^(סה"?כ\s*)?(ה)?תשלומים$|ברוטו/], ['n', T({ he: 'נטו', en: 'Net', fr: 'Net' }), /העברה\s*לבנק|נטו/]];
+    var HV = [['g', T({ he: 'ברוטו', es: 'Bruto', en: 'Gross', fr: 'Brut' }), /^(סה"?כ\s*)?(ה)?תשלומים$|ברוטו/], ['n', T({ he: 'נטו', es: 'Neto', en: 'Net', fr: 'Net' }), /העברה\s*לבנק|נטו/]];
     function slipFind(lines) {
       var texts = lines.map(function (L) { return L.map(function (c) { return c.t; }); }), taken = {}, found = [], have = {};
       var isNum = function (c) { return /^-?[\d,]+(\.\d+)?$/.test(c.replace(/[₪\s]/g, '')); };
@@ -1062,41 +1062,41 @@
     $('p-pdf').addEventListener('change', function () {
       var f = this.files && this.files[0]; this.value = '';
       if (!f) return;
-      var box = $('p-pdf-out'); box.hidden = false; box.innerHTML = T({ he: '<p class="note">קורא את ה-PDF…</p>', en: '<p class="note">Reading the PDF…</p>', fr: '<p class="note">Lecture du PDF…</p>' });
+      var box = $('p-pdf-out'); box.hidden = false; box.innerHTML = T({ he: '<p class="note">קורא את ה-PDF…</p>', es: '<p class="note">Leyendo el PDF…</p>', en: '<p class="note">Reading the PDF…</p>', fr: '<p class="note">Lecture du PDF…</p>' });
       pdfLines(f, function (lines, info) {
-        if (info.chars < 30) { box.innerHTML = T({ he: '<p>⚠️ לא מצאנו טקסט בקובץ. נראה שזה PDF סרוק או צילום, ואת זה עוד אי אפשר לקרוא בטלפון. מקלידים את המספרים ידנית.</p>', en: '<p>⚠️ We found no text in the file. It looks like a scanned PDF or a photo, which cannot be read on the phone yet. Type the numbers in by hand.</p>', fr: '<p>⚠️ Aucun texte trouvé dans le fichier. Il s’agit sans doute d’un PDF scanné ou d’une photo, qu’on ne peut pas encore lire sur le téléphone. Saisissez les chiffres à la main.</p>' }); used('pdf', { ok: 0 }); return; }
+        if (info.chars < 30) { box.innerHTML = T({ he: '<p>⚠️ לא מצאנו טקסט בקובץ. נראה שזה PDF סרוק או צילום, ואת זה עוד אי אפשר לקרוא בטלפון. מקלידים את המספרים ידנית.</p>', es: '<p>⚠️ No encontramos texto en el archivo. Parece un PDF escaneado o una foto, y eso todavía no se puede leer en el teléfono. Escriba los números a mano.</p>', en: '<p>⚠️ We found no text in the file. It looks like a scanned PDF or a photo, which cannot be read on the phone yet. Type the numbers in by hand.</p>', fr: '<p>⚠️ Aucun texte trouvé dans le fichier. Il s’agit sans doute d’un PDF scanné ou d’une photo, qu’on ne peut pas encore lire sur le téléphone. Saisissez les chiffres à la main.</p>' }); used('pdf', { ok: 0 }); return; }
         var found = slipFind(lines);
-        if (!found.length) { box.innerHTML = T({ he: '<p>⚠️ קראנו את הקובץ, אבל לא זיהינו את השורות של התלוש. מקלידים את המספרים ידנית.</p>', en: '<p>⚠️ We read the file but did not recognize the payslip lines. Type the numbers in by hand.</p>', fr: '<p>⚠️ Le fichier a été lu, mais les lignes de la fiche de paie n’ont pas été reconnues. Saisissez les chiffres à la main.</p>' }); used('pdf', { ok: 0 }); return; }
+        if (!found.length) { box.innerHTML = T({ he: '<p>⚠️ קראנו את הקובץ, אבל לא זיהינו את השורות של התלוש. מקלידים את המספרים ידנית.</p>', es: '<p>⚠️ Leímos el archivo, pero no reconocimos las líneas del recibo. Escriba los números a mano.</p>', en: '<p>⚠️ We read the file but did not recognize the payslip lines. Type the numbers in by hand.</p>', fr: '<p>⚠️ Le fichier a été lu, mais les lignes de la fiche de paie n’ont pas été reconnues. Saisissez les chiffres à la main.</p>' }); used('pdf', { ok: 0 }); return; }
         var g = (found.filter(function (x) { return x.k === 'g'; })[0] || {}).v, n = (found.filter(function (x) { return x.k === 'n'; })[0] || {}).v;
         var odd = g && n && n >= g;
         var all = lines.map(function (L) { return L.map(function (c) { return c.t; }).join(' '); }).join('\n');
         var tag = /תלוש\s*תגמולים|אגף\s*ה?שיקום/.test(all);
         var mm = all.match(/(?:לחודש|חודש)\s*:?\s*(\d{1,2})\s*[\/.\-]\s*(\d{4})/);
-        if (tag) { found = found.filter(function (x) { return x.k === 'g' || x.k === 'n'; }); found.forEach(function (x) { x.lbl = T({ he: x.k === 'g' ? 'תשלומים (כל מה ששולם)' : 'נכנס לבנק', en: x.k === 'g' ? 'Payments (everything paid)' : 'Paid into the bank', fr: x.k === 'g' ? 'Versements (tout ce qui a été payé)' : 'Versé en banque' }); }); }
-        box.innerHTML = (tag ? T({ he: '<p>📄 <b>זה תלוש תגמולים של אגף השיקום.</b> נמלא כמה שולם וכמה נכנס לבנק. בדיקות שכר המינימום והפנסיה לא שייכות לתלוש כזה.</p>', en: '<p>📄 <b>This is a benefit slip from the Rehabilitation Department.</b> We will fill in how much was paid and how much reached the bank. The minimum wage and pension checks do not apply to this kind of slip.</p>', fr: '<p>📄 <b>C’est un bulletin d’allocation du département de réadaptation.</b> Nous remplirons le montant versé et le montant arrivé en banque. Les vérifications du salaire minimum et de la retraite ne concernent pas ce type de bulletin.</p>' }) : '') +
+        if (tag) { found = found.filter(function (x) { return x.k === 'g' || x.k === 'n'; }); found.forEach(function (x) { x.lbl = T({ he: x.k === 'g' ? 'תשלומים (כל מה ששולם)' : 'נכנס לבנק', es: x.k === 'g' ? 'Pagos (todo lo que se pagó)' : 'Depositado en el banco', en: x.k === 'g' ? 'Payments (everything paid)' : 'Paid into the bank', fr: x.k === 'g' ? 'Versements (tout ce qui a été payé)' : 'Versé en banque' }); }); }
+        box.innerHTML = (tag ? T({ he: '<p>📄 <b>זה תלוש תגמולים של אגף השיקום.</b> נמלא כמה שולם וכמה נכנס לבנק. בדיקות שכר המינימום והפנסיה לא שייכות לתלוש כזה.</p>', es: '<p>📄 <b>Este es un comprobante de pago del Departamento de Rehabilitación.</b> Completaremos cuánto se pagó y cuánto entró al banco. Las comprobaciones de salario mínimo y pensión no corresponden a este tipo de comprobante.</p>', en: '<p>📄 <b>This is a benefit slip from the Rehabilitation Department.</b> We will fill in how much was paid and how much reached the bank. The minimum wage and pension checks do not apply to this kind of slip.</p>', fr: '<p>📄 <b>C’est un bulletin d’allocation du département de réadaptation.</b> Nous remplirons le montant versé et le montant arrivé en banque. Les vérifications du salaire minimum et de la retraite ne concernent pas ce type de bulletin.</p>' }) : '') +
           T({ he: '<p><b>מצאנו בתלוש ' + found.length + ' מספרים' + (mm ? ', של ' + mm[1] + '/' + mm[2] : '') + '.</b> בודקים מול התלוש, מורידים את הסימון ממה שלא נכון, ולוחצים "למלא".' + (info.flip ? ' (העברית בקובץ הייתה שמורה הפוך, והפכנו אותה.)' : '') + (odd ? '<br>⚠️ הנטו יצא גדול מהברוטו. כנראה התבלבלנו בשורה, כדאי לבדוק.' : '') + '</p>',
             en: '<p><b>Numbers found on the payslip: ' + found.length + (mm ? ', for ' + mm[1] + '/' + mm[2] : '') + '.</b> Check them against the payslip, untick anything wrong, and tap the fill button.' + (info.flip ? ' (The Hebrew in the file was stored backwards, so we reversed it.)' : '') + (odd ? '<br>⚠️ Net came out higher than gross. We probably picked the wrong line, so please check.' : '') + '</p>',
             fr: '<p><b>Chiffres trouvés sur la fiche de paie : ' + found.length + (mm ? ', pour ' + mm[1] + '/' + mm[2] : '') + '.</b> Comparez avec la fiche, décochez ce qui est faux, puis appuyez sur le bouton de remplissage.' + (info.flip ? ' (L’hébreu du fichier était enregistré à l’envers, nous l’avons remis à l’endroit.)' : '') + (odd ? '<br>⚠️ Le net dépasse le brut. Nous nous sommes sans doute trompés de ligne, vérifiez.' : '') + '</p>' }) +
           '<div class="log">' + found.map(function (x, i) {
             return '<label style="display:flex;gap:.5rem;align-items:flex-start;padding:.35rem 0"><input type="checkbox" data-i="' + i + '"' + (odd && (x.k === 'g' || x.k === 'n') ? '' : ' checked') + '>' +
-              '<span style="flex:1">' + esc(x.lbl) + ': <b>' + (x.k === 'vac' || x.k === 'sick' ? T({ he: x.v + ' ימים', en: x.v + ' days', fr: x.v + ' jours' }) : ils(x.v, 2)) + T({ he: '</b><br><small class="note">מהשורה: ', en: '</b><br><small class="note">From the line: ', fr: '</b><br><small class="note">Ligne : ' }) + esc(x.line.slice(0, 70)) + '</small></span></label>';
+              '<span style="flex:1">' + esc(x.lbl) + ': <b>' + (x.k === 'vac' || x.k === 'sick' ? T({ he: x.v + ' ימים', es: '<p><b>Encontramos en el recibo ' + found.length + ' números' + (mm ? ', de ' + mm[1] + '/' + mm[2] : '') + '.</b> Compárelos con el recibo, quite la marca de lo que no esté bien y toque el botón para completar.' + (info.flip ? ' (El hebreo del archivo estaba guardado al revés y lo dimos vuelta.)' : '') + (odd ? '<br>⚠️ El neto salió mayor que el bruto. Probablemente confundimos una línea; conviene revisarlo.' : '') + '</p>', en: x.v + ' days', fr: x.v + ' jours' }) : ils(x.v, 2)) + T({ he: '</b><br><small class="note">מהשורה: ', es: '</b><br><small class="note">De la línea: ', en: '</b><br><small class="note">From the line: ', fr: '</b><br><small class="note">Ligne : ' }) + esc(x.line.slice(0, 70)) + '</small></span></label>';
           }).join('') + '</div>' +
-          T({ he: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">למלא את מה שסימנתי</button>', en: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">Fill in the ticked items</button>', fr: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">Remplir les lignes cochées</button>' }) +
-          (tag ? '' : T({ he: '<p class="note">שעות נוספות ונסיעות לא ממלאים אוטומטית. אם יש, מקלידים את הסכום ביחד.</p>', en: '<p class="note">Overtime and travel are not filled in automatically. If there are any, type their combined total.</p>', fr: '<p class="note">Les heures supplémentaires et le transport ne sont pas remplis automatiquement. S’il y en a, saisissez leur total.</p>' }));
+          T({ he: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">למלא את מה שסימנתי</button>', es: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">Completar lo que marqué</button>', en: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">Fill in the ticked items</button>', fr: '<button class="big-btn" type="button" id="p-pdf-fill" style="margin-top:.6rem">Remplir les lignes cochées</button>' }) +
+          (tag ? '' : T({ he: '<p class="note">שעות נוספות ונסיעות לא ממלאים אוטומטית. אם יש, מקלידים את הסכום ביחד.</p>', es: '<p class="note">Las horas extra y los viáticos no se completan automáticamente. Si los hay, escriba el total a mano.</p>', en: '<p class="note">Overtime and travel are not filled in automatically. If there are any, type their combined total.</p>', fr: '<p class="note">Les heures supplémentaires et le transport ne sont pas remplis automatiquement. S’il y en a, saisissez leur total.</p>' }));
         $('p-pdf-fill').addEventListener('click', function () {
           var c = 0;
           $$('input[data-i]', box).forEach(function (cb) { if (!cb.checked) return; var x = found[+cb.getAttribute('data-i')]; $('p-' + x.k).value = String(x.v); c++; });
           st.tag = tag ? 1 : 0;
           if (mm) $('p-month').value = mm[2] + '-' + ('0' + mm[1]).slice(-2);
-          box.innerHTML = T({ he: '<p>✓ מילאנו ' + c + ' שדות' + (mm ? ', והחודש ' + mm[1] + '/' + mm[2] + ' כבר בחור ב"תלוש מול תלוש" למטה' : '') + '. אפשר לתקן כל שדה ידנית.</p>', en: '<p>✓ Fields filled: ' + c + (mm ? ', and the month ' + mm[1] + '/' + mm[2] + ' is already selected under "Month by month" below' : '') + '. You can correct any field by hand.</p>', fr: '<p>✓ Champs remplis : ' + c + (mm ? ', et le mois ' + mm[1] + '/' + mm[2] + ' est déjà sélectionné dans « D’un mois à l’autre » ci-dessous' : '') + '. Vous pouvez corriger chaque champ à la main.</p>' }); calc(); used('pdf_fill', { n: c, tagmul: tag ? 1 : 0 });
+          box.innerHTML = T({ he: '<p>✓ מילאנו ' + c + ' שדות' + (mm ? ', והחודש ' + mm[1] + '/' + mm[2] + ' כבר בחור ב"תלוש מול תלוש" למטה' : '') + '. אפשר לתקן כל שדה ידנית.</p>', es: '<p>✓ Completamos ' + c + ' campos' + (mm ? ', y el mes ' + mm[1] + '/' + mm[2] + ' ya está elegido en "Recibo contra recibo", más abajo' : '') + '. Puede corregir cualquier campo a mano.</p>', en: '<p>✓ Fields filled: ' + c + (mm ? ', and the month ' + mm[1] + '/' + mm[2] + ' is already selected under "Month by month" below' : '') + '. You can correct any field by hand.</p>', fr: '<p>✓ Champs remplis : ' + c + (mm ? ', et le mois ' + mm[1] + '/' + mm[2] + ' est déjà sélectionné dans « D’un mois à l’autre » ci-dessous' : '') + '. Vous pouvez corriger chaque champ à la main.</p>' }); calc(); used('pdf_fill', { n: c, tagmul: tag ? 1 : 0 });
         });
         used('pdf', { ok: found.length });
-      }, function () { box.innerHTML = T({ he: '<p>⚠️ לא הצלחנו לפתוח את הקובץ. בודקים אינטרנט ומנסים שוב, או מקלידים ידנית.</p>', en: '<p>⚠️ We could not open the file. Check your internet connection and try again, or type the numbers in.</p>', fr: '<p>⚠️ Impossible d’ouvrir le fichier. Vérifiez la connexion et réessayez, ou saisissez les chiffres à la main.</p>' }); });
+      }, function () { box.innerHTML = T({ he: '<p>⚠️ לא הצלחנו לפתוח את הקובץ. בודקים אינטרנט ומנסים שוב, או מקלידים ידנית.</p>', es: '<p>⚠️ No pudimos abrir el archivo. Revise la conexión a internet e inténtelo otra vez, o escriba los datos a mano.</p>', en: '<p>⚠️ We could not open the file. Check your internet connection and try again, or type the numbers in.</p>', fr: '<p>⚠️ Impossible d’ouvrir le fichier. Vérifiez la connexion et réessayez, ou saisissez les chiffres à la main.</p>' }); });
     });
     $('p-kind').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) { setKind(b.getAttribute('data-v')); calc(); } });
     $('tlush').addEventListener('input', calc);
     // תלוש מול תלוש: שומרים כל חודש, ומשווים לחודש הקודם שנשמר
-    var HF = [['g', T({ he: 'ברוטו', en: 'Gross', fr: 'Brut' })], ['n', T({ he: 'נטו', en: 'Net', fr: 'Net' })], ['x', T({ he: 'שעות נוספות ונסיעות', en: 'Overtime and travel', fr: 'Heures sup. et transport' })], ['ee', T({ he: 'פנסיה ממך', en: 'Your pension contribution', fr: 'Votre part retraite' })], ['er', T({ he: 'פנסיה מהמעסיק', en: 'Employer pension', fr: 'Retraite employeur' })], ['pz', T({ he: 'פיצויים', en: 'Severance', fr: 'Indemnité (pitsouim)' })], ['he', T({ he: 'השתלמות ממך', en: 'Your study fund share', fr: 'Votre part hishtalmout' })], ['hr', T({ he: 'השתלמות מהמעסיק', en: 'Employer study fund', fr: 'Hishtalmout employeur' })]];
+    var HF = [['g', T({ he: 'ברוטו', es: 'Bruto', en: 'Gross', fr: 'Brut' })], ['n', T({ he: 'נטו', es: 'Neto', en: 'Net', fr: 'Net' })], ['x', T({ he: 'שעות נוספות ונסיעות', es: 'Horas extra y viáticos', en: 'Overtime and travel', fr: 'Heures sup. et transport' })], ['ee', T({ he: 'פנסיה ממך', es: 'Pensión de usted', en: 'Your pension contribution', fr: 'Votre part retraite' })], ['er', T({ he: 'פנסיה מהמעסיק', es: 'Pensión del empleador', en: 'Employer pension', fr: 'Retraite employeur' })], ['pz', T({ he: 'פיצויים', es: 'Indemnización', en: 'Severance', fr: 'Indemnité (pitsouim)' })], ['he', T({ he: 'השתלמות ממך', es: 'Capacitación de usted', en: 'Your study fund share', fr: 'Votre part hishtalmout' })], ['hr', T({ he: 'השתלמות מהמעסיק', es: 'Capacitación del empleador', en: 'Employer study fund', fr: 'Hishtalmout employeur' })]];
     var MON = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'],
       en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] });
@@ -1108,29 +1108,29 @@
       $('p-hist-box').hidden = !h.length;
       if (!h.length) return;
       $('p-hist').innerHTML = h.slice().reverse().map(function (r, i) {
-        return '<tr><td>' + mName(r.m) + '</td><td class="n">' + ils(num(r.g)) + '</td><td class="n">' + ils(num(r.n)) + '</td><td><button class="linkish" type="button" data-hdel="' + esc(r.m) + T({ he: '">מחיקה</button></td></tr>', en: '">Delete</button></td></tr>', fr: '">Supprimer</button></td></tr>' });
+        return '<tr><td>' + mName(r.m) + '</td><td class="n">' + ils(num(r.g)) + '</td><td class="n">' + ils(num(r.n)) + '</td><td><button class="linkish" type="button" data-hdel="' + esc(r.m) + T({ he: '">מחיקה</button></td></tr>', es: '">Borrar</button></td></tr>', en: '">Delete</button></td></tr>', fr: '">Supprimer</button></td></tr>' });
       }).join('');
-      if (h.length < 2) { $('p-diff').innerHTML = T({ he: '<p class="note">כששומרים עוד חודש, רואים כאן מה השתנה.</p>', en: '<p class="note">Save one more month to see here what changed.</p>', fr: '<p class="note">Enregistrez un mois de plus pour voir ici ce qui a changé.</p>' }); return; }
+      if (h.length < 2) { $('p-diff').innerHTML = T({ he: '<p class="note">כששומרים עוד חודש, רואים כאן מה השתנה.</p>', es: '<p class="note">Cuando guarde otro mes, verá aquí qué cambió.</p>', en: '<p class="note">Save one more month to see here what changed.</p>', fr: '<p class="note">Enregistrez un mois de plus pour voir ici ce qui a changé.</p>' }); return; }
       var a = h[h.length - 2], b = h[h.length - 1], lines = [];
       HF.forEach(function (f) {
         var d = num(b[f[0]]) - num(a[f[0]]);
-        var nm = T({ he: st.tag && f[0] === 'g' ? 'מה ששולם' : st.tag && f[0] === 'n' ? 'מה שנכנס לבנק' : f[1], en: st.tag && f[0] === 'g' ? 'Amount paid' : st.tag && f[0] === 'n' ? 'Amount paid into the bank' : f[1], fr: st.tag && f[0] === 'g' ? 'Montant versé' : st.tag && f[0] === 'n' ? 'Montant arrivé en banque' : f[1] });
+        var nm = T({ he: st.tag && f[0] === 'g' ? 'מה ששולם' : st.tag && f[0] === 'n' ? 'מה שנכנס לבנק' : f[1], es: st.tag && f[0] === 'g' ? 'Monto pagado' : st.tag && f[0] === 'n' ? 'Monto depositado en el banco' : f[1], en: st.tag && f[0] === 'g' ? 'Amount paid' : st.tag && f[0] === 'n' ? 'Amount paid into the bank' : f[1], fr: st.tag && f[0] === 'g' ? 'Montant versé' : st.tag && f[0] === 'n' ? 'Montant arrivé en banque' : f[1] });
         if (Math.abs(d) >= 1) lines.push(T({ he: '<li>' + nm + ' ' + (d > 0 ? 'עלה' : 'ירד') + ' ב-<b>' + ils(Math.abs(d)) + '</b> (מ-' + ils(num(a[f[0]])) + ' ל-' + ils(num(b[f[0]])) + ')</li>',
           en: '<li>' + nm + ': ' + (d > 0 ? 'up' : 'down') + ' by <b>' + ils(Math.abs(d)) + '</b> (from ' + ils(num(a[f[0]])) + ' to ' + ils(num(b[f[0]])) + ')</li>',
           fr: '<li>' + nm + ' : ' + (d > 0 ? 'hausse' : 'baisse') + ' de <b>' + ils(Math.abs(d)) + '</b> (de ' + ils(num(a[f[0]])) + ' à ' + ils(num(b[f[0]])) + ')</li>' }));
       });
       var dg = num(b.g) - num(a.g), dn = num(b.n) - num(a.n), hint = '';
-      if (dn <= -50 && Math.abs(dg) < 50) hint = '<p style="margin-top:.5rem">' + (T({ he: st.tag ? 'התשלומים כמעט לא השתנו, אבל לבנק נכנס פחות. שווה לבדוק בתלוש אילו ניכויים נוספו או גדלו.' : 'הברוטו כמעט לא השתנה, אבל הנטו ירד. שווה לבדוק בתלוש את הניכויים: מס הכנסה (ונקודות הזיכוי), ביטוח לאומי, וניכויים אחרים.', en: st.tag ? 'The payments hardly changed, but less reached the bank. Check the slip for deductions that were added or increased.' : 'Gross hardly changed, but net went down. Check the deductions on the payslip: income tax (and tax credit points), Bituach Leumi and other deductions.', fr: st.tag ? 'Les versements n’ont presque pas changé, mais moins est arrivé en banque. Vérifiez sur le bulletin quelles retenues ont été ajoutées ou ont augmenté.' : 'Le brut n’a presque pas changé, mais le net a baissé. Vérifiez les retenues sur la fiche : impôt sur le revenu (et points de crédit), Bitouah Leoumi et autres retenues.' })) + '</p>';
-      else if (st.tag && Math.abs(dg) >= 50) hint = T({ he: '<p style="margin-top:.5rem">בתלוש תגמולים, חודש גדול בדרך כלל אומר הפרשים או החזר חד-פעמי (תרופות, טיפולים, מענק). השורות עצמן מופיעות בתלוש.</p>', en: '<p style="margin-top:.5rem">On a benefit slip, a large month usually means back payments or a one-off reimbursement (medicines, treatments, a grant). The lines themselves appear on the slip.</p>', fr: '<p style="margin-top:.5rem">Sur un bulletin d’allocation, un mois élevé signifie en général des rappels ou un remboursement ponctuel (médicaments, soins, subvention). Le détail figure sur le bulletin.</p>' });
-      $('p-diff').innerHTML = '<p><b>' + T({ he: mName(b.m) + ' מול ' + mName(a.m) + ':</b></p>', en: mName(b.m) + ' vs ' + mName(a.m) + ':</b></p>', fr: mName(b.m) + ' par rapport à ' + mName(a.m) + ' :</b></p>' }) + (lines.length ? '<ul>' + lines.join('') + '</ul>' : T({ he: '<p>אין שינוי במספרים העיקריים.</p>', en: '<p>No change in the main numbers.</p>', fr: '<p>Aucun changement dans les principaux chiffres.</p>' })) + hint;
+      if (dn <= -50 && Math.abs(dg) < 50) hint = '<p style="margin-top:.5rem">' + (T({ he: st.tag ? 'התשלומים כמעט לא השתנו, אבל לבנק נכנס פחות. שווה לבדוק בתלוש אילו ניכויים נוספו או גדלו.' : 'הברוטו כמעט לא השתנה, אבל הנטו ירד. שווה לבדוק בתלוש את הניכויים: מס הכנסה (ונקודות הזיכוי), ביטוח לאומי, וניכויים אחרים.', es: '<li>' + nm + ': ' + (d > 0 ? 'subió' : 'bajó') + ' <b>' + ils(Math.abs(d)) + '</b> (de ' + ils(num(a[f[0]])) + ' a ' + ils(num(b[f[0]])) + ')</li>', en: st.tag ? 'The payments hardly changed, but less reached the bank. Check the slip for deductions that were added or increased.' : 'Gross hardly changed, but net went down. Check the deductions on the payslip: income tax (and tax credit points), Bituach Leumi and other deductions.', fr: st.tag ? 'Les versements n’ont presque pas changé, mais moins est arrivé en banque. Vérifiez sur le bulletin quelles retenues ont été ajoutées ou ont augmenté.' : 'Le brut n’a presque pas changé, mais le net a baissé. Vérifiez les retenues sur la fiche : impôt sur le revenu (et points de crédit), Bitouah Leoumi et autres retenues.' })) + '</p>';
+      else if (st.tag && Math.abs(dg) >= 50) hint = T({ he: '<p style="margin-top:.5rem">בתלוש תגמולים, חודש גדול בדרך כלל אומר הפרשים או החזר חד-פעמי (תרופות, טיפולים, מענק). השורות עצמן מופיעות בתלוש.</p>', es: '<p style="margin-top:.5rem">En un comprobante de beneficios, un mes grande suele significar diferencias o un reembolso único (medicamentos, tratamientos, subsidio). Las líneas figuran en el comprobante.</p>', en: '<p style="margin-top:.5rem">On a benefit slip, a large month usually means back payments or a one-off reimbursement (medicines, treatments, a grant). The lines themselves appear on the slip.</p>', fr: '<p style="margin-top:.5rem">Sur un bulletin d’allocation, un mois élevé signifie en général des rappels ou un remboursement ponctuel (médicaments, soins, subvention). Le détail figure sur le bulletin.</p>' });
+      $('p-diff').innerHTML = '<p><b>' + T({ he: mName(b.m) + ' מול ' + mName(a.m) + ':</b></p>', es: mName(b.m) + ' frente a ' + mName(a.m) + ':</b></p>', en: mName(b.m) + ' vs ' + mName(a.m) + ':</b></p>', fr: mName(b.m) + ' par rapport à ' + mName(a.m) + ' :</b></p>' }) + (lines.length ? '<ul>' + lines.join('') + '</ul>' : T({ he: '<p>אין שינוי במספרים העיקריים.</p>', es: '<p>No hay cambios en los números principales.</p>', en: '<p>No change in the main numbers.</p>', fr: '<p>Aucun changement dans les principaux chiffres.</p>' })) + hint;
     }
     $('p-keep').addEventListener('click', function () {
       var m = $('p-month').value;
-      if (!m) { flash($('p-kept'), T({ he: 'בוחרים חודש', en: 'Choose a month', fr: 'Choisissez un mois' })); return; }
-      if (!v('g')) { flash($('p-kept'), T({ he: 'קודם ממלאים ברוטו', en: 'Fill in the gross figure first', fr: 'Saisissez d’abord le brut' })); return; }
+      if (!m) { flash($('p-kept'), T({ he: 'בוחרים חודש', es: 'Elija un mes', en: 'Choose a month', fr: 'Choisissez un mois' })); return; }
+      if (!v('g')) { flash($('p-kept'), T({ he: 'קודם ממלאים ברוטו', es: 'Primero complete el bruto', en: 'Fill in the gross figure first', fr: 'Saisissez d’abord le brut' })); return; }
       var r = { m: m }; HF.forEach(function (f) { r[f[0]] = SV($('p-' + f[0]).value); });
       st.hist = st.hist.filter(function (x) { return x.m !== m; }).concat([r]).sort(function (x, y) { return x.m < y.m ? -1 : 1; });
-      save('tlush', st); drawHist(); flash($('p-kept'), T({ he: 'נשמר התלוש של ' + mName(m) + ' ✓', en: 'Payslip for ' + mName(m) + ' saved ✓', fr: 'Fiche de ' + mName(m) + ' enregistrée ✓' })); used('keep');
+      save('tlush', st); drawHist(); flash($('p-kept'), T({ he: 'נשמר התלוש של ' + mName(m) + ' ✓', es: 'Se guardó el recibo de ' + mName(m) + ' ✓', en: 'Payslip for ' + mName(m) + ' saved ✓', fr: 'Fiche de ' + mName(m) + ' enregistrée ✓' })); used('keep');
     });
     $('p-hist').addEventListener('click', function (e) {
       var b = e.target.closest('[data-hdel]'); if (!b) return;
@@ -1559,8 +1559,8 @@
     // שורה: [ברקוד, שם, הכי זול, אמצע, [מחיר לכל רשת], הכי יקר]
     function norm(s) { return String(s || '').replace(/["'״׳`.,\-]/g, '').replace(/\s+/g, ' ').trim(); }
     function sh(n) { var v = n.toFixed(2).replace(/\.00$/, ''); return LG === 'fr' ? v.replace('.', ',') + '\u00a0₪' : '₪' + v; }
-    function cn(n) { return T({ he: n, fr: { 'שופרסל': 'Shufersal', 'קרפור': 'Carrefour', 'חצי חינם': 'Hatzi Hinam' }[n] || n }); }
-    function heDate(iso) { var p = String(iso).split('-'); return T({ he: +p[2] + '.' + +p[1] + '.' + p[0], fr: p[2] + '/' + p[1] + '/' + p[0] }); }
+    function cn(n) { return T({ he: n, es: { 'שופרסל': 'Shufersal', 'קרפור': 'Carrefour', 'חצי חינם': 'Hatzi Hinam' }[n] || n, fr: { 'שופרסל': 'Shufersal', 'קרפור': 'Carrefour', 'חצי חינם': 'Hatzi Hinam' }[n] || n }); }
+    function heDate(iso) { var p = String(iso).split('-'); return T({ he: +p[2] + '.' + +p[1] + '.' + p[0], es: p[2] + '/' + p[1] + '/' + p[0], fr: p[2] + '/' + p[1] + '/' + p[0] }); }
     function search() {
       var q = norm($('m-q').value), box = $('m-list');
       if (!D || q.length < 2) { box.innerHTML = ''; return; }
@@ -1573,10 +1573,10 @@
         hits.sort(function (a, b) { return (a._n.indexOf(words[0]) === 0 ? 0 : 1) - (b._n.indexOf(words[0]) === 0 ? 0 : 1) || a[1].length - b[1].length; });
       }
       used('search');
-      if (!hits.length) { box.innerHTML = T({ he: '<p class="note">לא מצאנו. אפשר לנסות מילה אחת (למשל "קוטג"), או את הברקוד שעל המוצר.</p>', fr: '<p class="note">Rien trouvé. Les noms des produits sont en hébreu : essayez un seul mot tel qu’écrit sur l’emballage, ou le code-barres.</p>' }); return; }
+      if (!hits.length) { box.innerHTML = T({ he: '<p class="note">לא מצאנו. אפשר לנסות מילה אחת (למשל "קוטג"), או את הברקוד שעל המוצר.</p>', es: '<p class="note">No lo encontramos. Pruebe con una sola palabra (por ejemplo "cottage") o con el código de barras del producto.</p>', fr: '<p class="note">Rien trouvé. Les noms des produits sont en hébreu : essayez un seul mot tel qu’écrit sur l’emballage, ou le code-barres.</p>' }); return; }
       box.innerHTML = hits.slice(0, 12).map(function (r) {
         return '<button type="button" role="option" data-c="' + r[0] + '"><span>' + esc(r[1]) + '</span><b>' + sh(r[2]) + '–' + sh(r[5]) + '</b></button>';
-      }).join('') + (hits.length > 12 ? T({ he: '<p class="note">ועוד ' + (hits.length - 12) + '. כדאי להוסיף מילה (גודל, טעם).</p>', fr: '<p class="note">Et ' + (hits.length - 12) + ' de plus. Ajoutez un mot (taille, goût).</p>' }) : '');
+      }).join('') + (hits.length > 12 ? T({ he: '<p class="note">ועוד ' + (hits.length - 12) + '. כדאי להוסיף מילה (גודל, טעם).</p>', es: '<p class="note">Y ' + (hits.length - 12) + ' más. Conviene agregar una palabra (tamaño, sabor).</p>', fr: '<p class="note">Et ' + (hits.length - 12) + ' de plus. Ajoutez un mot (taille, goût).</p>' }) : '');
     }
     function pick(code) {
       cur = null;
@@ -1590,9 +1590,9 @@
       var rows = D.chains.map(function (c, i) { return [c.name, cur[4][i], c.date]; }).filter(function (x) { return x[1] != null; });
       rows.sort(function (a, b) { return a[1] - b[1]; });
       $('m-chains').innerHTML = rows.map(function (x, i) {
-        return '<tr><td>' + esc(cn(x[0])) + (x[2] && x[2] !== D.date ? ' <small class="note">(' + heDate(x[2]) + ')</small>' : '') + (i === 0 && x[1] < rows[rows.length - 1][1] ? T({ he: ' <span class="m-tag">הכי זול</span>', fr: ' <span class="m-tag">Le moins cher</span>' }) : '') + '</td><td class="n">' + sh(x[1]) + '</td></tr>';
+        return '<tr><td>' + esc(cn(x[0])) + (x[2] && x[2] !== D.date ? ' <small class="note">(' + heDate(x[2]) + ')</small>' : '') + (i === 0 && x[1] < rows[rows.length - 1][1] ? T({ he: ' <span class="m-tag">הכי זול</span>', es: ' <span class="m-tag">El más barato</span>', fr: ' <span class="m-tag">Le moins cher</span>' }) : '') + '</td><td class="n">' + sh(x[1]) + '</td></tr>';
       }).join('');
-      $('m-code').textContent = T({ he: 'ברקוד ' + cur[0] + '. מחיר אמצע בין כמה סניפים בכל רשת, לפי מחירי הרשתות בתאריך ' + heDate(D.date) + '.', fr: 'Code-barres ' + cur[0] + '. Prix médian de plusieurs magasins par chaîne, d’après les prix des chaînes au ' + heDate(D.date) + '.' });
+      $('m-code').textContent = T({ he: 'ברקוד ' + cur[0] + '. מחיר אמצע בין כמה סניפים בכל רשת, לפי מחירי הרשתות בתאריך ' + heDate(D.date) + '.', es: 'Código de barras ' + cur[0] + '. Precio mediano entre varias sucursales de cada cadena, según los precios de las cadenas al ' + heDate(D.date) + '.', fr: 'Code-barres ' + cur[0] + '. Prix médian de plusieurs magasins par chaîne, d’après les prix des chaînes au ' + heDate(D.date) + '.' });
       verdict();
       used('view');
       $('m-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1601,15 +1601,15 @@
       var el = $('m-verdict'), dot = $('m-dot');
       if (!cur) return;
       var p = num($('m-my').value.replace(',', '.')), lo = cur[2], mid = cur[3], hi = cur[5];
-      if (!p) { el.className = 'm-verdict'; el.textContent = T({ he: 'מקלידים את המחיר שרואים, ונגיד אם הוא יקר, סביר או מציאה.', fr: 'Saisissez le prix affiché : nous vous dirons s’il est cher, correct ou une bonne affaire.' }); dot.hidden = true; return; }
+      if (!p) { el.className = 'm-verdict'; el.textContent = T({ he: 'מקלידים את המחיר שרואים, ונגיד אם הוא יקר, סביר או מציאה.', es: 'Escriba el precio que ve y le diremos si es caro, razonable o una ganga.', fr: 'Saisissez le prix affiché : nous vous dirons s’il est cher, correct ou une bonne affaire.' }); dot.hidden = true; return; }
       var v, cls;
-      if (p <= lo) { v = T({ he: 'מציאה', fr: 'Bonne affaire' }); cls = 'good'; }
-      else if (p > hi * 1.02 || p > mid * 1.12) { v = T({ he: 'יקר', fr: 'Cher' }); cls = 'bad'; }
-      else { v = T({ he: 'סביר', fr: 'Correct' }); cls = 'ok'; }
+      if (p <= lo) { v = T({ he: 'מציאה', es: 'Ganga', fr: 'Bonne affaire' }); cls = 'good'; }
+      else if (p > hi * 1.02 || p > mid * 1.12) { v = T({ he: 'יקר', es: 'Caro', fr: 'Cher' }); cls = 'bad'; }
+      else { v = T({ he: 'סביר', es: 'Razonable', fr: 'Correct' }); cls = 'ok'; }
       var diff = p - lo;
       el.className = 'm-verdict ' + cls;
-      el.innerHTML = '<b>' + v + '</b> ' + (cls === 'good' ? T({ he: 'זה המחיר הכי נמוך שראינו, או פחות.', fr: 'C’est le prix le plus bas que nous ayons vu, ou moins.' }) :
-        T({ he: 'יקר ב-' + sh(diff) + ' מהמחיר הכי זול' + (cls === 'bad' ? ', ומעל מה שרוב הרשתות מבקשות.' : '. בטווח הרגיל.'), fr: sh(diff) + ' de plus que le prix le plus bas' + (cls === 'bad' ? ', et au-dessus de ce que demandent la plupart des chaînes.' : '. Dans la fourchette habituelle.') }));
+      el.innerHTML = '<b>' + v + '</b> ' + (cls === 'good' ? T({ he: 'זה המחיר הכי נמוך שראינו, או פחות.', es: 'Este es el precio más bajo que hemos visto, o menos.', fr: 'C’est le prix le plus bas que nous ayons vu, ou moins.' }) :
+        T({ he: 'יקר ב-' + sh(diff) + ' מהמחיר הכי זול' + (cls === 'bad' ? ', ומעל מה שרוב הרשתות מבקשות.' : '. בטווח הרגיל.'), es: 'Más caro en ' + sh(diff) + ' que el precio más bajo' + (cls === 'bad' ? ', y por encima de lo que pide la mayoría de las cadenas.' : '. Dentro del rango normal.'), fr: sh(diff) + ' de plus que le prix le plus bas' + (cls === 'bad' ? ', et au-dessus de ce que demandent la plupart des chaînes.' : '. Dans la fourchette habituelle.') }));
       var span = hi - lo, pos = span > 0 ? (p - lo) / span : (p <= lo ? 0 : 1);
       dot.hidden = false; dot.style.insetInlineStart = (Math.max(0, Math.min(1, pos)) * 100) + '%';
       used('price');
@@ -1619,8 +1619,8 @@
     $('m-my').addEventListener('input', verdict);
     fetch('/kesef/mechir.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       D = d; d.items.forEach(function (r) { r._n = norm(r[1]); });
-      $('m-src').textContent = T({ he: 'לפי מחירי הרשתות בתאריך ', fr: 'D’après les prix des chaînes au ' }) + heDate(d.date) + ': ' + d.chains.filter(function (c) { return c.date !== null; }).map(function (c) { return cn(c.name) + (c.date && c.date !== d.date ? ' (' + heDate(c.date) + ')' : ''); }).join(', ') + '. ' + d.items.length + T({ he: ' מוצרים נפוצים.', fr: ' produits courants.' });
+      $('m-src').textContent = T({ he: 'לפי מחירי הרשתות בתאריך ', es: 'Según los precios de las cadenas al ', fr: 'D’après les prix des chaînes au ' }) + heDate(d.date) + ': ' + d.chains.filter(function (c) { return c.date !== null; }).map(function (c) { return cn(c.name) + (c.date && c.date !== d.date ? ' (' + heDate(c.date) + ')' : ''); }).join(', ') + '. ' + d.items.length + T({ he: ' מוצרים נפוצים.', es: ' productos comunes.', fr: ' produits courants.' });
       if ($('m-q').value) search();
-    }).catch(function () { $('m-src').textContent = T({ he: 'לא הצלחנו לטעון את המחירים. בודקים אינטרנט ומרעננים.', fr: 'Impossible de charger les prix. Vérifiez la connexion et actualisez la page.' }); });
+    }).catch(function () { $('m-src').textContent = T({ he: 'לא הצלחנו לטעון את המחירים. בודקים אינטרנט ומרעננים.', es: 'No pudimos cargar los precios. Revise la conexión a internet y actualice la página.', fr: 'Impossible de charger les prix. Vérifiez la connexion et actualisez la page.' }); });
   })();
 })();
