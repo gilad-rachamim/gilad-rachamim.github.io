@@ -142,3 +142,36 @@ html[data-theme="dark"] body.hk-iz main .hk-car>*{background:#143138!important;c
 html[data-theme="dark"] body.hk-iz main .hk-car>* :is(h2,h3,p,li,b,strong,small,span:not([class*="badge"])){color:#f6f1e7!important}
 html[data-theme="dark"] body.hk-iz main .hk-car>* a:not(.btn){color:#e0bd7d!important}
 html[data-theme="dark"] body[data-site] main :is(.bt .chip,.md-title){background:#143138!important;color:#f6f1e7!important}
+/* 26.12.2026 (ב): טקסט בתוך כרטיסים, משטחים בהירים במצב כהה ופרטים בודדים */
+html[data-theme="dark"] body[data-site] [class*="-card"] span:not([class*="badge"],[class*="tag"]){color:#f6f1e7}
+body[data-site] :is([class$="-b"],[class*="-b "]):is(button,a) span{color:inherit}
+html[data-theme="dark"] body[data-site] main :is(#et-sheet,.bk-paper,.gm-un,.g25-list,.shr-msg,.g38-c,.gm-snd){--parchment:#1d3a40;--body:#2c464c;--muted:#465d62;--gold:#8a3d14;color:#122a2f}
+html[data-theme="dark"] body[data-site] main :is(.bk-paper,.gm-un,.g25-list) :is(h2,h3,p,li,b,small,span,div){color:#122a2f}
+html[data-theme="dark"] body[data-site] main :is(.gm-un,.g25-list) a{color:#8a3d14}
+html[data-theme="dark"] body[data-site] main .g38-c.red,html[data-theme="dark"] body[data-site] main .g38-c.red b{color:#b3261e}
+html[data-theme="dark"] body[data-site] main .g38-c:not(.red) b{color:#122a2f}
+html[data-theme="dark"] body[data-site] main :is(.t-lavan .i,.gal90-ev small){color:#e8e0cf}
+html[data-theme="dark"] body[data-site] main :is(.hh-card span,.sd-safe b,a.urgent b,a.urgent span,.tool a>b,a>span.sub){color:#f6f1e7}
+html[data-theme="dark"] body[data-site] :is(.hh-more,.fine a,.box.cta span){color:#e0bd7d!important}
+html[data-theme="dark"] body[data-site] main :is(li small,p.i,p.i em){color:#c3bda9}
+html[data-theme="dark"] body[data-site] main :is(.bk-paper,.gm-un) small{color:#465d62}
+html[data-theme="dark"] body[data-site] main i.ok{color:#14532d}
+html[data-theme="dark"] body[data-site] main :is(button.on,button.x){color:#fff}
+html[data-theme="dark"] body[data-site] main .mi-lvl.bad{color:#ffc2b8}
+body[data-site] main .tz-meter p{color:#fcd34d}
+body[data-site] main .ky-hintx{color:#5c5442}
+html[data-theme="dark"] body[data-site] main .ky-hintx{color:#c3bda9}
+body[data-site] main a.gm-btn.g{background:#14703a}
+html[data-theme="dark"] body[data-site] main :is(.bk-paper,.gm-un) :is(h2,h3,b,span){color:#122a2f!important}
+html[data-theme="dark"] body[data-site] main .gm-un a{color:#8a3d14!important}
+html[data-theme="dark"] body[data-site] main :is(.g38-c,.g38-c b){color:#122a2f!important;--parchment:#122a2f}
+html[data-theme="dark"] body[data-site] main :is(.g38-c.red,.g38-c.red b){color:#b3261e!important}
+html[data-theme="dark"] body[data-site] main :is(button.on,button.x,a.ap-dl,.gal90-ev small,.sd-safe b){color:#fff!important}
+html[data-theme="dark"] body[data-site] main .mi-lvl.bad{color:#ffc2b8!important}
+html[data-theme="dark"] body[data-site] main :is(a.urgent,a[class="urgent"],.tool a) :is(b,span){color:#f6f1e7!important}
+html[data-theme="dark"] body[data-site] main .shr-msg b{color:#122a2f}
+body[data-site] main .tz-meter p{color:#fcd34d!important}
+body[data-site] main .tp-f button[aria-pressed="true"],body[data-site] main button[style*="0a5cff"]{background:#0e3b43!important;color:#fff!important}
+html[data-theme="dark"] body[data-site] main tr[style] td,html[data-theme="dark"] body[data-site] main td[style*="#eef"]{color:#122a2f}
+html[data-theme="dark"] body[data-site] main :is(.hh-note,.tool>p[style],span.off){color:#c3bda9!important}
+html[data-theme="dark"] body[data-site] main a[href^="tel:"] :is(b,span){color:#f6f1e7!important}
