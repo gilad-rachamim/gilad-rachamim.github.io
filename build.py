@@ -21,7 +21,7 @@ _ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.env
 LANG = _ap.parse_known_args()[0].lang
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash, itzuv
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 
@@ -2433,6 +2433,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     html = oss_notice(html, meta.get("lang"))
     html = focus.apply(url_path, html)  # פיילוט "ראש קצר, כלי למעלה", 10 דפים: tools/focus.py
     html = chadash.apply(url_path, html)  # שורת "חדש" עם דוגמה בדפים ששודרגו: tools/chadash.py
+    html = itzuv.apply(url_path, html, meta)  # העיצוב המאושר על כל דפי הכלים: tools/itzuv.py
     if not site and url_path.startswith("/mohel/") and "/assets/site.css" in html:  # דפי המוהל בעיצוב הבהיר, אחרי סגנון הדף
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/mohel-light.css"></head>', 1)
         html = html.replace('<meta name="theme-color" content="#16130f">', '<meta name="theme-color" content="#001a5c">', 1)
