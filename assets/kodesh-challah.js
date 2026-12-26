@@ -9,7 +9,8 @@
     if (flour.value !== "white" && flour.value !== "whole") return "הרב ענה על קמח חיטה. לקמח אחר שאלו רב.";
     if ($("ch-cook").checked) return "בצק לטיגון, כמו ספינג': הרב ענה שלא מפרישים כלל. לבצק לבישול שאלו רב.";
     if (g < 1500) return 'לא מפרישים (פחות מקילו וחצי). בדקו אם יש בצקים שמצטרפים.';
-    if ($("ch-juice").checked || $("ch-minor").checked) return "על המקרה שסימנתם אין כאן תשובה של הרב. שאלו רב.";
+    if ($("ch-juice").checked && !$("ch-minor").checked) return "עם מי פירות או חלב בלי מים הרב ענה: מפרישים בברכה. עם ביצים בלבד שאלו רב.";
+    if ($("ch-minor").checked) return "על המקרה שסימנתם אין כאן תשובה של הרב. שאלו רב.";
     return "מפרישים חלה בברכה.";
   }
   function calc() {
