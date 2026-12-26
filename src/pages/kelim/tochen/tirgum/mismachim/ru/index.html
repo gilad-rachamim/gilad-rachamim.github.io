@@ -1,0 +1,145 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_tirgum_docs_ru",
+ "title": "Перевод документов онлайн бесплатно: PDF и Word",
+ "description": "Перевод документов онлайн бесплатно: загрузите PDF или Word и скачайте перевод файлом Word – на иврит, английский и 20 языков.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как бесплатно перевести файл PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите 📄 «Документ» и выберите файл PDF. Текст прочитается и переведётся, а перевод можно скачать файлом Word.\"}}, {\"@type\": \"Question\", \"name\": \"Можно перевести файл Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, файл docx. Старый файл Word (doc) сначала сохраните в Word как docx.\"}}, {\"@type\": \"Question\", \"name\": \"Почему в моём PDF не найден текст?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вероятно, он отсканирован – это картинка страницы без текста. Сфотографируйте страницу и переведите через 📷 «Фото».\"}}, {\"@type\": \"Question\", \"name\": \"Мой документ сохраняется у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Файл читается в вашем браузере. В Chrome на компьютере и перевод выполняется на компьютере; на телефоне текст отправляется на сервер только для перевода и не сохраняется.\"}}, {\"@type\": \"Question\", \"name\": \"Какой длины может быть документ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 60000 знаков за раз, примерно 25 страниц. Более длинный документ разделите на несколько файлов.\"}}, {\"@type\": \"Question\", \"name\": \"Перевод документов здесь действительно бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Переводчик бесплатный, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Переводчик работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно говорить в микрофон и фотографировать текст.\"}}, {\"@type\": \"Question\", \"name\": \"Мои переводы сохраняются у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли полагаться на перевод для официального документа?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Перевод хорош, чтобы понять текст и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-ru.js\" defer></script>",
+ "og_title": "Перевод документов онлайн бесплатно – PDF и Word",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Переводчик с иврита с озвучкой",
+   "/kelim/tochen/tirgum/ru/"
+  ],
+  [
+   "Перевод документов",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Перевод документов онлайн бесплатно:  <bdi>PDF</bdi> и<bdi>Word</bdi></h1>
+  <p class="sub">Нажмите 📄 «Документ», выберите файл <bdi>PDF</bdi>, <bdi>Word</bdi> или <bdi>TXT</bdi>, и текст прочитается и переведётся. В конце нажмите ⬇️ <bdi>Word</bdi> и получите перевод файлом.</p>
+  <p class="tg-free">🔒 Бесплатно · без регистрации · в Chrome на компьютере перевод остаётся на вашем компьютере</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="auto" data-to="he" data-ex-src="This agreement shall take effect on the date of signature and remain valid for twelve months." data-ex-out="הסכם זה ייכנס לתוקף במועד החתימה ויעמוד בתוקפו במשך שנים עשר חודשים.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Переводим с</span><select id="tg-from" aria-label="Язык оригинала"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Поменять языки местами" title="Поменять языки местами">⇄</button>
+    <label class="tg-l"><span class="sr">Переводим на</span><select id="tg-to" aria-label="Язык перевода"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Напишите или вставьте текст здесь, нажмите на микрофон и говорите или сфотографируйте вывеску и письмо через 📷" aria-label="Текст для перевода"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Говорить вместо набора">🎙️<span>Говорить</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Перевести с картинки или фото">📷<span>Картинка</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Перевести документ: PDF, Word или TXT">📄<span>Документ</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Перевести голосовое сообщение или запись">🎧<span>Запись</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Прочитать оригинал вслух">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Очистить">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Перевод"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Прочитать перевод вслух">🔊<span>Озвучить</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Скорость чтения"><option value="0.75">Медленно</option><option value="1" selected>Обычно</option><option value="1.25">Быстро</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Скопировать">📋<span>Скопировать</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Скачать перевод файлом Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Отправить в WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Перевести</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Чтобы переводить прямо на компьютере, Chrome один раз скачивает модель перевода для этих языков. После этого всё работает быстро и даже без интернета.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Режим разговора</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Личный словарь</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 История</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Аа Крупный шрифт</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Режим разговора">
+    <p class="note">Два человека, два языка, один телефон. Каждый нажимает свою кнопку и говорит, а перевод озвучивается собеседнику.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Иврит</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Личный словарь">
+    <p class="note">Слово или выражение, которое вам важно всегда переводить одинаково: название компании, профессиональный термин, прозвище. Переводчик будет каждый раз использовать ваш вариант.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="В оригинале (например: Board)" aria-label="Слово в оригинале" required>
+      <input id="tg-gl-b" placeholder="Мой перевод (например: правление)" aria-label="Предпочтительный перевод" required>
+      <button class="btn btn-gold btn-sm" type="submit">Добавить</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="История">
+    <p class="note">Последние переводы, сохраняются только на этом устройстве. Нажатие возвращает перевод на экран.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Удалить историю</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Перевод документов, которые остаются у вас</h2>
+  <p>Договор аренды на английском, письмо из зарубежного банка, инструкция к прибору, учебная работа или документ из посольства – всё это приходит файлом. Вместо того чтобы копировать страницу за страницей, загрузите весь файл, и его текст прочитается в браузере и переведётся.</p>
+  <h3>Какие файлы можно переводить</h3>
+  <p>PDF с текстом, Word (docx) и текстовые файлы (TXT), до 60000 знаков за раз – примерно 25 страниц. В отсканированном PDF (картинке страницы) нет текста для чтения, поэтому сфотографируйте страницу и переведите через 📷 «Фото». Старый файл Word (doc) сначала сохраните как docx.</p>
+  <h3>Файл никуда не загружается</h3>
+  <p>Файл читается в вашем браузере. В Chrome на компьютере и сам перевод выполняется на компьютере, так что договор или медицинский документ вообще не покидают компьютер. На телефоне текст отправляется на сервер перевода проекта инструментов только для перевода и не сохраняется.</p>
+  <h3>Скачать файлом Word</h3>
+  <p>После перевода нажмите ⬇️ Word и получите файл docx с переводом; на иврите и арабском он выстроен справа налево. Откройте его в Word или Google Docs, исправьте что нужно и отправьте. Можно также скопировать или отправить в WhatsApp.</p>
+  <h3>Постоянные термины в словаре</h3>
+  <p>В профессиональных документах повторяются одни и те же термины: название компании, «арендатор» и «арендодатель», название лекарства. Сохраните их в личном словаре, и переводчик будет использовать ваш перевод во всём документе. Для важного юридического или медицинского документа стоит показать перевод специалисту.</p>
+  <h3>Как пользоваться: перевод документов в три шага</h3>
+  <p>Напишите, вставьте, надиктуйте или сфотографируйте текст в верхнее поле. Проверьте языки оригинала и перевода – на этой странице они уже заданы. Перевод появится во втором поле: оттуда его можно скопировать, прослушать или отправить в WhatsApp. Если что-то вышло не так, поправьте оригинал и переведите снова.</p>
+  <h3>Все возможности переводчика на одной странице</h3>
+  <p>Рядом с полем текста есть микрофон для диктовки и кнопка 📷 для перевода с картинки или фото. Рядом с переводом – озвучка, копирование и отправка в WhatsApp. В режиме разговора два человека говорят каждый на своём языке и слышат перевод. В личном словаре сохраняются ваши постоянные термины и имена, чтобы они всегда переводились одинаково. А история хранит последние переводы только на вашем устройстве.</p>
+  <h3>Советы для более точного перевода</h3>
+  <p>Пишите целые короткие предложения с точкой в конце каждого. Избегайте сокращений и сленга, понятного только тем, кто вас знает. Имена людей, названия компаний и мест лучше сохранить в личном словаре. Длинный текст удобнее переводить по абзацам – так легче проверить каждую часть. А для важного документа – договора, медицинского или официального – перевод здесь помогает понять смысл, но для подписи или подачи нужен профессиональный переводчик.</p>
+  <h3>Кому подходит перевод документов</h3>
+  <p>Школьникам и студентам, новым репатриантам и их семьям, владельцам бизнеса, которые пишут клиентам и поставщикам, путешественникам и всем, кто получил сообщение или документ на языке, который не читает. Кнопки, пояснения и примеры здесь на русском, так что знать английский для работы с переводчиком не нужно.</p>
+  <h3>Конфиденциальность, цена и ограничения</h3>
+  <p>Переводчик бесплатный, без регистрации и без рекламы. В Chrome на компьютере перевод выполняется прямо на компьютере, и текст никуда не уходит. На телефоне действует щедрая дневная квота. Приложение устанавливать не нужно: страница работает в браузере телефона и компьютера, её можно добавить в закладки и возвращаться в любой момент.</p>
+  <h3>Другие страницы перевода</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/ru/">Перевод с английского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/en/">Перевод с иврита на английский (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/en/">Перевод с арабского на иврит (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/ru/">Перевод с иврита на арабский</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/ru/">Перевод с русского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/ru/">Перевод по фото</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/ru/">Перевод с иврита на русский</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/ru/">Перевод с французского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/ru/">Перевод с испанского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/en/">Перевод с амхарского на иврит (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/ru/">Голосовой перевод</a>. А чтобы расшифровать запись перед переводом, есть <a class="gold" href="/kelim/tamlul/ru/">инструмент расшифровки</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как бесплатно перевести файл PDF?</summary><p>Нажмите 📄 «Документ» и выберите файл PDF. Текст прочитается и переведётся, а перевод можно скачать файлом Word.</p></details>
+  <details><summary>Можно перевести файл Word?</summary><p>Да, файл docx. Старый файл Word (doc) сначала сохраните в Word как docx.</p></details>
+  <details><summary>Почему в моём PDF не найден текст?</summary><p>Вероятно, он отсканирован – это картинка страницы без текста. Сфотографируйте страницу и переведите через 📷 «Фото».</p></details>
+  <details><summary>Мой документ сохраняется у вас?</summary><p>Нет. Файл читается в вашем браузере. В Chrome на компьютере и перевод выполняется на компьютере; на телефоне текст отправляется на сервер только для перевода и не сохраняется.</p></details>
+  <details><summary>Какой длины может быть документ?</summary><p>До 60000 знаков за раз, примерно 25 страниц. Более длинный документ разделите на несколько файлов.</p></details>
+  <details><summary>Перевод документов здесь действительно бесплатный?</summary><p>Да. Переводчик бесплатный, без регистрации и без рекламы.</p></details>
+  <details><summary>Переводчик работает и на телефоне?</summary><p>Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно говорить в микрофон и фотографировать текст.</p></details>
+  <details><summary>Мои переводы сохраняются у вас?</summary><p>История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.</p></details>
+  <details><summary>Можно ли полагаться на перевод для официального документа?</summary><p>Перевод хорош, чтобы понять текст и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.</p></details>
+</section>
+<!--/seo-txt-->
