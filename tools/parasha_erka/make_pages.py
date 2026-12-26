@@ -203,6 +203,11 @@ thanks = f"""
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
+<section class="pr-card" aria-labelledby="in-box">
+<h2 id="in-box">📬 שהמייל יגיע תמיד לתיבה</h2>
+<ol><li>חפשו במייל את המילה <b dir="ltr">hakelim</b>.</li><li>הגיע לספאם או ל"קידומי מכירות"? גררו אותו לתיבה הראשית.</li><li>שמרו באנשי הקשר את <b dir="ltr">gilad@mail.hakelim.com</b></li></ol>
+<a class="mt-btn mt-green" data-wa="lokibalti" href="{wa('שלום גילעד רחמים, לא קיבלתי את ערכת שולחן השבת. אפשר לשלוח לי בווטסאפ? המייל שלי: ')}" rel="noopener">לא קיבלתי? שלחו לי בווטסאפ</a>
+</section>
 
 <section class="pr-card pr-hkbig" aria-labelledby="hk-h">
 <h2 id="hk-h">🕯️ הקדישו את העלון הקרוב ליקיריכם</h2>
