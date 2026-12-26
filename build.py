@@ -1256,6 +1256,8 @@ def cta_quiet(q):
         return "more"
     if q == "/kelim/chashiva/kita/beit-sefer/":  # דף "מה נשמר ומה לא", לא משחק
         return "more"
+    if q == "/kelim/chashiva/chidot/shachmat/":  # חידות על לוח: משחקים, לא קוראים
+        return "play"
     if q == "/kelim/dargu/":
         return "rate"
     if q.startswith(("/nefesh/hetkef-charada/", "/nefesh/rega/")):
