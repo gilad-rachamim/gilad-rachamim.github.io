@@ -1,8 +1,9 @@
-/* דף ניסיון לתמלול: פס התקדמות, הטיית תלת-ממד, נחיתת כרטיסים, דפדוף עם עומק. */
+/* העיצוב המאושר לדפי הכלים: פס התקדמות, הטיית תלת-ממד, נחיתת כרטיסים, דפדוף עם עומק. */
 (function () {
   'use strict';
-  var d = document, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = d.createElement('div'); bar.className = 'dg-bar no-print'; d.body.appendChild(bar);
+  var d = document, still = matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    d.body.classList.contains('hk-calm');
+  var bar = d.createElement('div'); bar.className = 'hk-bar no-print'; d.body.appendChild(bar);
   addEventListener('scroll', function () {
     var h = d.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
@@ -10,9 +11,10 @@
 
   d.querySelectorAll('main .k-sec .dom, main .k-sec ul.list').forEach(function (car) {
     var cards = [].slice.call(car.children);
-    if (cards.length < 3) return;
-    car.classList.add('dg-car');
-    var dots = d.createElement('div'); dots.className = 'dg-dots'; dots.setAttribute('aria-hidden', 'true');
+    // רשימות ארוכות ורשימות עם שדות נשארות כמו שהן
+    if (cards.length < 3 || cards.length > 12 || car.querySelector('input,select,textarea')) return;
+    car.classList.add('hk-car');
+    var dots = d.createElement('div'); dots.className = 'hk-dots'; dots.setAttribute('aria-hidden', 'true');
     cards.forEach(function () { dots.appendChild(d.createElement('i')); });
     car.after(dots);
     var raf = 0;
@@ -33,7 +35,7 @@
     turn();
   });
 
-  var mic = d.querySelector('.dg-mic');
+  var mic = d.querySelector('.hk-art');
   if (mic && !still) addEventListener('pointermove', function (e) {
     mic.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 24).toFixed(1) + 'deg');
     mic.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 12).toFixed(1) + 'deg');
@@ -43,14 +45,14 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.classList.add('dg-rise-go');
-      e.target.classList.remove('dg-wait', 'dg-rise');
+      e.target.classList.add('hk-rise-go');
+      e.target.classList.remove('hk-wait', 'hk-rise');
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  var stage = d.querySelector('.dg-stage');
-  if (stage) { stage.classList.add('dg-wait'); io.observe(stage); }
+  var stage = d.querySelector('.hk-stage');
+  if (stage) { stage.classList.add('hk-wait'); io.observe(stage); }
   d.querySelectorAll('main .k-sec').forEach(function (s) {
-    if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('dg-rise'); io.observe(s); }
+    if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('hk-rise'); io.observe(s); }
   });
 })();
