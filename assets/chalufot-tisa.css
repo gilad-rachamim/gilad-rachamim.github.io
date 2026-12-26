@@ -1,0 +1,19 @@
+/* מחשבון פיצוי טיסה וביטול עסקה */
+.pt-res{border:2px solid var(--gold);border-radius:16px;padding:.8rem 1rem;margin:.9rem 0;text-align:right}
+.pt-res ul{margin:.4rem 0;padding-inline-start:1.2rem}.pt-res li{margin:.25rem 0}
+.pt-big{font-size:2rem;font-weight:900;color:var(--gold);text-align:center;margin:.1rem 0;line-height:1.25}
+.pt-sub{text-align:center;margin:.2rem 0}
+.pt-keep,.pt-eu{border-top:1px solid var(--line);padding-top:.5rem;margin:.5rem 0 0}
+.pt-warn{border:1px solid #f0a868;border-radius:12px;padding:.5rem .7rem;margin:.5rem 0 0}
+.pt-airport{border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;margin:1.2rem 0}
+.pt-airport h2{font-size:1.15rem;margin:.1rem 0 .6rem}
+.pt-airport label{display:block;font-weight:700;margin:.5rem 0 .2rem}
+.pt-airport input{min-height:44px;box-sizing:border-box;width:100%}
+.pt-row{display:flex;flex-wrap:wrap;gap:.45rem}.pt-row input{flex:1 1 14rem;width:auto}.pt-row .btn{min-height:44px}
+.pt-clock{font-weight:800;margin:.5rem 0}
+.pt-log{list-style:none;padding:0;margin:.5rem 0}
+.pt-log li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border-bottom:1px solid var(--line);padding:.3rem 0;overflow-wrap:anywhere}
+.pt-del{min-height:44px;min-width:44px;background:none;border:1px solid var(--line);border-radius:10px;color:inherit;font:inherit;cursor:pointer}
+.pt-t{width:100%;border-collapse:collapse;margin:.5rem 0}.pt-t th,.pt-t td{border:1px solid var(--line);padding:.35rem .5rem;text-align:right}
+.md-form [hidden]{display:none!important}
+.ba-date{font-size:1.5rem}

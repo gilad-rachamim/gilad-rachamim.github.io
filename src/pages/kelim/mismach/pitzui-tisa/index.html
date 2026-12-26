@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "mismach_pitzui_tisa",
+ "title": "חוק טיבי: פיצוי טיסה שהתעכבה או בוטלה",
+ "description": "חוק טיבי, פיצוי טיסה שהתעכבה או בוטלה: בדקו כמה מגיע לכם ושלחו מכתב דרישה מוכן. בלי עמלה.",
+ "og_title": "פיצוי על טיסה שהתעכבה – בדקו כמה מגיע לכם",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מסמכים וחוזים",
+   "/kelim/mismach/"
+  ],
+  [
+   "פיצוי על טיסה",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"כמה שעות איחור מזכות בפיצוי כספי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לפי החוק הישראלי, איחור של 8 שעות ומעלה נחשב ביטול ומזכה בפיצוי. לפי החוק האירופי, כשהוא חל, מספיק איחור של 3 שעות בנחיתה.\"}}, {\"@type\": \"Question\", \"name\": \"האם חברה זרה חייבת לשלם לפי חוק טיבי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. החוק חל על טיסה מישראל או לישראל, גם בחברה זרה וגם עם עצירת ביניים.\"}}, {\"@type\": \"Question\", \"name\": \"עד מתי אפשר לתבוע?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תקופת ההתיישנות לפי החוק היא 4 שנים. כדאי לפנות בכתב כמה שיותר מוקדם, כשהמסמכים עוד זמינים.\"}}, {\"@type\": \"Question\", \"name\": \"החברה נתנה לי שובר. זה סוגר את העניין?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא בהכרח. בדקו אם חתמתם על ויתור. שובר יכול להחליף החזר או פיצוי רק אם הסכמתם לזה.\"}}, {\"@type\": \"Question\", \"name\": \"הטיסה בוטלה בגלל המלחמה. מגיע לי משהו?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"החזר כספי או טיסה חלופית – כן. פיצוי כספי תלוי בתאריך ובנסיבות: בחלק מהתקופות החוק ביטל אותו, ובאחרות בתי המשפט דנים בכל מקרה.\"}}, {\"@type\": \"Question\", \"name\": \"צריך חברת תביעה כדי לקבל פיצוי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אפשר לשלוח את המכתב לבד, ואם לא משלמים – להגיש תביעה קטנה. כך לא משלמים עמלה.\"}}, {\"@type\": \"Question\", \"name\": \"הפרטים שלי נשלחים לאתר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הכול קורה בטלפון או במחשב שלכם. יומן הראיות נשמר רק אצלכם.\"}}]}</script>",
+ "foot": "<script src=\"/assets/pitzui-tisa.js\" defer></script><script src=\"/assets/mismach.js\" defer></script>"
+} -->
+
+<header class="k-hero">
+  <h1>חוק טיבי: פיצוי טיסה שהתעכבה או בוטלה – מחשבון ומכתב</h1>
+  <p class="sub">עונים על כמה שאלות, רואים כמה מגיע לכם לכאורה, ומקבלים מכתב דרישה מוכן לחברת התעופה. בחינם, בלי עמלה.</p>
+</header>
+
+<div class="tool" id="pt-tool">
+  <p class="kd-safe">כבר מולאה דוגמה: טיסה מתל אביב לפריז שהתעכבה 9 שעות. שנו את הפרטים לשלכם.</p>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>מה קרה לטיסה</legend><div class="md-checks" role="radiogroup" aria-label="מה קרה לטיסה">
+    <label><input type="radio" name="kind" value="delay" checked> ⏰ התעכבה</label>
+    <label><input type="radio" name="kind" value="cancel"> ❌ בוטלה</label>
+    <label><input type="radio" name="kind" value="advance"> ⏪ הוקדמה</label>
+    <label><input type="radio" name="kind" value="denied"> 🚫 לא העלו אותי לטיסה</label></div></fieldset>
+<div class="field"><label for="md-from">מאיפה טסתם</label><select id="md-from" name="from"></select></div><div class="field"><label for="md-to">היעד הסופי</label><select id="md-to" name="to"></select><p class="md-hint">בטיסת קונקשן – היעד האחרון</p></div><div class="field"><label for="md-date">תאריך הטיסה</label><input id="md-date" name="date" type="date" value="2026-11-15"></div><div class="field"><label for="md-pax">כמה נוסעים</label><input id="md-pax" name="pax" type="number" inputmode="decimal" min="0" max="20" step="any" value="2"></div><div class="field" data-k="delay"><label for="md-hours">כמה שעות איחור בהמראה</label><input id="md-hours" name="hours" type="number" inputmode="decimal" min="0" max="200" step="any" value="9"></div><div class="field" data-k="delay"><label for="md-arrdelay">איחור בנחיתה (לחוק האירופי)</label><input id="md-arrdelay" name="arrdelay" type="number" inputmode="decimal" min="0" max="200" step="any" value=""><p class="md-hint">אפשר להשאיר ריק</p></div><div class="field" data-k="cancel"><label for="md-notice">כמה ימים לפני הטיסה הודיעו על הביטול</label><input id="md-notice" name="notice" type="number" inputmode="decimal" min="0" max="400" step="any" value="0"><p class="md-hint">0 אם גיליתם בשדה</p></div><div class="field" data-k="cancel"><label for="md-alt">הציעו טיסה חלופית ולקחתם אותה?</label><select id="md-alt" name="alt"><option value="no" selected>לא</option><option value="yes">כן</option></select></div><div class="field" data-k="cancel advance"><label for="md-early">בכמה שעות הטיסה (או החלופה) יצאה מוקדם יותר</label><input id="md-early" name="early" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><div class="field" data-k="cancel"><label for="md-arr">בכמה שעות החלופה נחתה מאוחר יותר</label><input id="md-arr" name="arr" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><fieldset><legend>דברים שמשנים את התשובה</legend><div class="md-checks"><label><input type="checkbox" name="security"> ביטול בגלל לחימה או סגירת המרחב האווירי</label><label><input type="checkbox" name="special"> החברה טוענת לנסיבות מיוחדות</label><label><input type="checkbox" name="eucarrier"> חברת תעופה אירופית</label><label><input type="checkbox" name="free"> כרטיס חינם או הנחת עובדים</label></div></fieldset>
+  <fieldset><legend>פרטים למכתב</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">שם מלא (ושמות שאר הנוסעים)</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-airline">חברת התעופה</label><input id="md-airline" name="airline" type="text" value="חברת התעופה"></div><div class="field"><label for="md-flight">מספר טיסה</label><input id="md-flight" name="flight" type="text" value="XX123"></div><div class="field"><label for="md-ref">מספר הזמנה</label><input id="md-ref" name="ref" type="text" value=""></div><div class="field"><label for="md-pid">תעודת זהות (לא חובה)</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">טלפון</label><input id="md-phone" name="phone" type="text" value=""></div><fieldset><legend>איזה מכתב</legend><div class="md-checks"><label><input type="checkbox" name="second"> זו תזכורת, כבר פניתי</label><label><input type="checkbox" name="en"> מכתב באנגלית</label><label><input type="checkbox" name="withlog" checked> לצרף את יומן הראיות</label></div></fieldset>
+  </div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ להדפיס או לשמור PDF</button><button class="btn btn-line" type="button" id="md-word">📄 להוריד קובץ Word</button><button class="btn btn-line" type="button" id="md-copy">📋 להעתיק את המכתב</button><button class="btn btn-line" type="button" id="md-clear">🧹 לנקות את הדוגמה</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="המכתב שנוצר"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="pt-ics">📅 תזכורת ביומן בעוד 45 יום</button></p>
+
+  <section class="pt-airport no-print" aria-labelledby="pt-air-h">
+    <h2 id="pt-air-h">🛫 אתם בשדה עכשיו? שעון איחור ויומן ראיות</h2>
+    <label for="pt-sched">מתי הטיסה הייתה אמורה להמריא</label>
+    <input id="pt-sched" type="datetime-local">
+    <p id="pt-clock" class="pt-clock" role="status"></p>
+    <label for="pt-note">מה קרה עכשיו? (מה אמרו בדלפק, קבלה, שלט)</label>
+    <div class="pt-row"><input id="pt-note" type="text" placeholder="למשל: נציג אמר שיש תקלה במטוס"><button class="btn btn-gold" type="button" id="pt-add">להוסיף ליומן</button></div>
+    <ul id="pt-log" class="pt-log"></ul>
+    <p class="md-hint">היומן נשמר רק בטלפון שלכם, ומצטרף למכתב.</p>
+  </section>
+</div>
+
+<div class="seo-txt no-print">
+<h2>כמה פיצוי מגיע על טיסה שהתעכבה או בוטלה?</h2>
+<p>חוק שירותי תעופה, שמוכר בשם <b>חוק טיבי</b>, קובע פיצוי קבוע לנוסע לפי המרחק בקו אווירי עד היעד הסופי. הסכומים מעודכנים ל-2026:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>מרחק</th><th>פיצוי לנוסע</th></tr></thead><tbody>
+<tr><td>עד 2,000 ק"מ (לרנקה, אתונה, רומא)</td><td>1,530 ₪</td></tr><tr><td>2,000 עד 4,500 ק"מ (פריז, לונדון, דובאי)</td><td>2,450 ₪</td></tr><tr><td>מעל 4,500 ק"מ (ניו יורק, בנגקוק)</td><td>3,670 ₪</td></tr></tbody></table></div>
+<p>הפיצוי הוא לכל נוסע, גם לילדים עם כרטיס בתשלום. משפחה של ארבעה בטיסה לניו יורק יכולה להגיע ליותר מ-14,000 ₪.</p>
+<h2>איחור בטיסה: מה מקבלים אחרי כמה שעות</h2>
+<h3>אחרי שעתיים</h3><p>אוכל ושתייה לפי זמן ההמתנה, שתי שיחות טלפון ומייל או פקס, ואם צריך ללון – מלון והסעה.</p>
+<h3>אחרי 5 שעות</h3><p>אפשר לבחור: החזר כספי מלא על הכרטיס, או כרטיס טיסה חלופי.</p>
+<h3>אחרי 8 שעות</h3><p>הטיסה נחשבת מבוטלת, ומגיע גם פיצוי כספי לפי הטבלה.</p>
+<h2>ביטול טיסה: מתי אין פיצוי</h2>
+<p>אין פיצוי כספי אם הודיעו 14 יום מראש או יותר. אין גם אם ההודעה באה בין 7 ל-14 יום והציעו טיסה שיוצאת עד שעתיים קודם ונוחתת עד 4 שעות אחרי, או בפחות מ-7 ימים עם טיסה שיוצאת עד שעה קודם ונוחתת עד שעתיים אחרי. אם לקחתם טיסה חלופית שנחתה באיחור קטן (2, 3 או 4 שעות לפי המרחק), החברה רשאית להפחית חצי מהפיצוי. גם כשאין פיצוי, ההחזר הכספי או הטיסה החלופית נשארים.</p>
+<h2>נסיבות מיוחדות ומלחמה</h2>
+<p>חברת התעופה פטורה מפיצוי כשהביטול נגרם מנסיבות שלא בשליטתה ושלא יכלה למנוע, משביתה מוגנת, או כדי לא לחלל שבת או חג. בחלק מתקופות הלחימה ב-2023 וב-2024 החוק ביטל במפורש את הפיצוי, והמחשבון בודק את התאריכים האלה. לחוק יש גם סמכות לשר להוסיף תקופות בצו. לגבי מבצעים מאוחרים יותר, כמו "עם כלביא" ב-2025, בתי המשפט דנים, והמצב עשוי להשתנות – בדקו לפני שתובעים.</p>
+<h2>החוק האירופי EU261: לפעמים עדיף</h2>
+<p>בטיסה שיוצאת מנמל באיחוד האירופי (כולל איסלנד, נורווגיה ושווייץ), או שנוחתת שם בחברה אירופית, חלה גם תקנה 261/2004: 250, 400 או 600 אירו, וכבר מאיחור של 3 שעות בנחיתה. המחשבון משווה ומראה את שני המסלולים. לא מקבלים פעמיים על אותה טיסה.</p>
+<h2>איך תובעים פיצוי לבד, בלי חברת תביעה</h2>
+<ol><li>אוספים כרטיס עלייה למטוס, אישור הזמנה, הודעות מהחברה וקבלות.</li><li>שולחים דרישה בכתב – המכתב כאן מוכן להעתקה, להדפסה או ל-Word.</li><li>לחברה יש 45 יום לשלם.</li><li>לא שילמה? שולחים תזכורת, ואם צריך מגישים <a href="/bait/mismachim/tvia-ktana/">תביעה קטנה</a>.</li></ol>
+<p>חברות תביעה לוקחות עמלה, בדרך כלל 25% עד 35% מהפיצוי. במקרה פשוט אפשר לעשות את זה לבד, והכול נשאר אצלכם. במקרה מסובך – כדאי להתייעץ עם עורך דין.</p>
+<h2>טעויות נפוצות שעולות כסף</h2>
+<ul><li>לקבל שובר במקום פיצוי בלי לבדוק מה הוא שווה ומה התוקף שלו.</li><li>לזרוק קבלות על אוכל, מלון ומוניות.</li><li>לבקש "החזר על הכרטיס" ולשכוח שיש גם פיצוי נפרד.</li><li>לחכות שנים: התיישנות התביעה היא 4 שנים מהטיסה.</li></ul>
+<h2>עוד כלים שיעזרו</h2>
+<ul><li><a href="/kelim/mismach/bitul-iska/">מכתב ביטול עסקה</a> – לביטול חבילה, מנוי או קנייה.</li><li><a href="/bait/mismachim/tvia-ktana/">מחשבון אגרה וטיוטת תביעה קטנה</a>.</li><li><a href="/kelim/tiyulim/zman-tisa/">כמה זמן טיסה</a> ליעדים מתל אביב.</li><li><a href="/kelim/tiyulim/hotzaot/">חלוקת הוצאות בטיול</a>: מי מעביר למי.</li><li><a href="/kelim/mismach/">כל מחוללי המסמכים</a>.</li><li><a href="/kelim/machshev/chatima/">חתימה על PDF</a> בטלפון.</li></ul>
+<p class="md-hint">מקורות: חוק שירותי תעופה (פיצוי וסיוע בשל ביטול טיסה או שינוי בתנאיה), תשע"ב-2012; תקנה (EC) 261/2004. נבדק ב-26.12.2026. המחשבון נותן הערכה ואינו ייעוץ משפטי.</p>
+
+<h2>שאלות ותשובות</h2>
+<h3>כמה שעות איחור מזכות בפיצוי כספי?</h3>
+<p>לפי החוק הישראלי, איחור של 8 שעות ומעלה נחשב ביטול ומזכה בפיצוי. לפי החוק האירופי, כשהוא חל, מספיק איחור של 3 שעות בנחיתה.</p>
+<h3>האם חברה זרה חייבת לשלם לפי חוק טיבי?</h3>
+<p>כן. החוק חל על טיסה מישראל או לישראל, גם בחברה זרה וגם עם עצירת ביניים.</p>
+<h3>עד מתי אפשר לתבוע?</h3>
+<p>תקופת ההתיישנות לפי החוק היא 4 שנים. כדאי לפנות בכתב כמה שיותר מוקדם, כשהמסמכים עוד זמינים.</p>
+<h3>החברה נתנה לי שובר. זה סוגר את העניין?</h3>
+<p>לא בהכרח. בדקו אם חתמתם על ויתור. שובר יכול להחליף החזר או פיצוי רק אם הסכמתם לזה.</p>
+<h3>הטיסה בוטלה בגלל המלחמה. מגיע לי משהו?</h3>
+<p>החזר כספי או טיסה חלופית – כן. פיצוי כספי תלוי בתאריך ובנסיבות: בחלק מהתקופות החוק ביטל אותו, ובאחרות בתי המשפט דנים בכל מקרה.</p>
+<h3>צריך חברת תביעה כדי לקבל פיצוי?</h3>
+<p>לא. אפשר לשלוח את המכתב לבד, ואם לא משלמים – להגיש תביעה קטנה. כך לא משלמים עמלה.</p>
+<h3>הפרטים שלי נשלחים לאתר?</h3>
+<p>לא. הכול קורה בטלפון או במחשב שלכם. יומן הראיות נשמר רק אצלכם.</p>
+</div>
