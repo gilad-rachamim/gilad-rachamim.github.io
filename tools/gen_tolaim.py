@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """תולעים בחסה ובירקות: כותבים שם של ירק, פרי או מזון ומקבלים אם לבדוק ואיך, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/tolaim.js ואת הדף. הרצה מקומית: python -I -X utf8 tools/gen_tolaim.py"""
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'C:/tmp/ravazriel-site'
@@ -64,6 +64,10 @@ def anchors():
 
 A = anchors()
 MISSING = []
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rav_exact
 
 
 def url(i):
@@ -137,7 +141,7 @@ JS = r'''/* תולעים בחסה ובירקות. נוצר ע"י tools/gen_tolai
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]]));
     c.appendChild(el('p', 'g49-note', it[3]));
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
     c.appendChild(p);
     return c;
   }
@@ -203,7 +207,7 @@ def a(href, t):
 
 
 def table():
-    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (a(url(i[4]), html.escape(i[0])), CODES[i[2]]) for i in ITEMS)
+    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (a(rav_exact.best(i[3], [i[4]], url), html.escape(i[0])), CODES[i[2]]) for i in ITEMS)
     return '<table class="g36-table"><tr><th scope="col">מה</th><th scope="col">מה עושים</th></tr>' + rows + '</table>'
 
 
@@ -257,7 +261,7 @@ def page():
 
 
 def main():
-    items = [[n, k, c, s, url(i), f] for n, k, c, s, i, f in ITEMS]
+    items = [[n, k, c, s, rav_exact.best(s, [i], url), f] for n, k, c, s, i, f in ITEMS]
     js = JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
     open(ROOT + '/assets/tolaim.js', 'w', encoding='utf-8', newline='\n').write(js)
     os.makedirs(os.path.dirname(PAGE), exist_ok=True)

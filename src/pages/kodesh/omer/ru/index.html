@@ -1,0 +1,418 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kodesh-omer_ru",
+ "title": "Счёт омера сегодня: браха и полный текст",
+ "description": "Счёт омера сегодня: откройте, произнесите браху и посчитайте. Текст с огласовками по еврейской дате, три нусаха, все 49 дней. Забыли? Проверьте, что делать.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal36.css\"><link rel=\"stylesheet\" href=\"/assets/gal49.css\"><style>.kd-he{font-size:1.45rem;line-height:2;text-align:center;font-weight:600}.kd-who{text-align:center;font-weight:700;margin:6px 0 0}.om-e,.om-s,.om-a{display:none}body:not(.om-sf):not(.om-ak) .om-e,body.om-sf .om-s,body.om-ak .om-a{display:block}.om-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.om-acts button,.om-acts a{font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;border:2px solid #0a3fb5;background:#fff;color:#0a3fb5;text-decoration:none;cursor:pointer}.om-acts [aria-pressed=true]{background:#0a3fb5;color:#fff}.om-big{font-size:1.5rem;font-weight:800;text-align:center}.om-d{cursor:pointer;border-top:1px solid #c7d2e8;padding-top:6px}body.kd-big .kd-he{font-size:2.1rem}#om-all>summary{font-size:1.25rem;font-weight:800;cursor:pointer;text-align:center;padding:10px}@media print{.om-acts,[data-psak],.seo-txt,.seo-faq,#om-tonight{display:none!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Какой сегодня день омера?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Блок вверху страницы показывает по еврейской дате день, который считают сегодня вечером, с брахой и текстом с огласовками. Вне дней счёта показано, когда он начинается.\"}}, {\"@type\": \"Question\", \"name\": \"Забыл посчитать ночью, что делать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По раву Шаулю Азриэлю, если день ещё не прошёл, сейчас называют правильный день без брахи, а вечером продолжают считать с брахой. Если прошли ночь и день без счёта, по нашему обычаю он больше не считает с брахой.\"}}, {\"@type\": \"Question\", \"name\": \"Я не помню, считал ли вчера. Можно произнести браху?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По ответу рава, можно продолжать считать с брахой.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли считать до появления звёзд?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По ответу рава, изначально можно считать с захода солнца, ждать появления звёзд не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли слушать музыку в дни счёта омера?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По раву Шаулю Азриэлю, нет запрета слушать песни в дни счёта омера, и это не обычай наших отцов. Тот, кто поступает иначе по обычаю своей общины, пусть спросит своего раввина.\"}}, {\"@type\": \"Question\", \"name\": \"Чем отличаются нусахи?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Страница показывает три нусаха: эдот а-мизрах, сфарад и ашкеназ. Переключаются одним нажатием, выбор сохраняется на устройстве. Заметное отличие: в ашкеназском сидуре на странице заканчивают «בעומר», а в двух других — «לעומר».\"}}]}</script>",
+ "foot": "<script src=\"/assets/omer-tonight-ru.js\" defer></script><script src=\"/assets/omer-ru.js\" defer></script>",
+ "og_title": "Счёт омера сегодня: браха и полный текст",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Благословения на все случаи",
+   "/kodesh/brachot/ru/"
+  ],
+  [
+   "Счёт омера",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Счёт омера: браха и текст на все 49 дней</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Благотворительный проект: бесплатно, без ограничений, без регистрации и без рекламы. И ещё сотни инструментов в подарок.</p>
+  <p class="sub">Сегодняшний вечерний счёт появляется сам по еврейской дате, вместе с брахой. Забыли или сомневаетесь? Напишите, что случилось, и получите решение по раву Шаулю Азриэлю.</p>
+</header>
+
+<section class="k-sec" id="om-tonight" aria-labelledby="om-tn-title" aria-live="polite">
+  <h2 class="om-big" id="om-tn-title">Счёт омера сегодня</h2>
+  <p class="g49-note" id="om-tn-sub">Выберите день в списке всех дней.</p>
+  <div id="om-tn-box"></div>
+  <div class="om-acts" id="om-nus" role="group" aria-label="Выбор текста">
+    <button type="button" data-n="e" aria-pressed="true">Эдот а-мизрах</button>
+    <button type="button" data-n="s" aria-pressed="false">Сфарад</button>
+    <button type="button" data-n="a" aria-pressed="false">Ашкеназский</button>
+  </div>
+  <div class="om-acts">
+    <button type="button" id="kd-big" aria-pressed="false">Крупный шрифт</button>
+    <a href="#" id="kd-wa" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+    <button type="button" id="kd-print">Распечатать 49 дней</button>
+    <a href="#om-q">Забыли? Проверьте, что делать</a>
+  </div>
+</section>
+
+<template id="om-tpl">
+<div id="om-bless"><p class="kd-who">Произносим браху</p>
+<p class="kd-he om-e" lang="he">בָּרוּךְ אַתָּה יי, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">בָּרוּךְ אַתָּה יי אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">בָּרוּךְ אַתָּה יי אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+</div>
+<div id="om-hara"><p class="kd-who">После счёта</p>
+<p class="kd-he om-e" lang="he">הָרַחֲמָן הוּא יַחֲזִיר עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְיָמֵינוּ אָמֵן:</p>
+<p class="kd-he om-s" lang="he">הָרַחֲמָן הוּא יַחֲזִיר לָנוּ עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְּיָמֵינוּ אָמֵן סֶלָה:</p>
+<p class="kd-he om-a" lang="he">הָרַחֲמָן הוּא יַחֲזִיר לָנוּ עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְּיָמֵינוּ אָמֵן סֶלָה:</p>
+</div>
+</template>
+
+<section class="k-sec" id="om-list">
+<details id="om-all"><summary>Все 49 дней счёта омера — нажмите на день</summary>
+<div class="kd-b om-d" id="day-1" data-n="1">
+<p class="kd-who">1-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם יוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם יוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם יוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-2" data-n="2">
+<p class="kd-who">2-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-3" data-n="3">
+<p class="kd-who">3-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-4" data-n="4">
+<p class="kd-who">4-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-5" data-n="5">
+<p class="kd-who">5-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-6" data-n="6">
+<p class="kd-who">6-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-7" data-n="7">
+<p class="kd-who">7-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-8" data-n="8">
+<p class="kd-who">8-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-9" data-n="9">
+<p class="kd-who">9-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-10" data-n="10">
+<p class="kd-who">10-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם עֲשָׂרָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם עֲשָׂרָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם עֲשָׂרָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-11" data-n="11">
+<p class="kd-who">11-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-12" data-n="12">
+<p class="kd-who">12-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-13" data-n="13">
+<p class="kd-who">13-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-14" data-n="14">
+<p class="kd-who">14-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-15" data-n="15">
+<p class="kd-who">15-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת ויוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-16" data-n="16">
+<p class="kd-who">16-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-17" data-n="17">
+<p class="kd-who">17-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-18" data-n="18">
+<p class="kd-who">18-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-19" data-n="19">
+<p class="kd-who">19-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-20" data-n="20">
+<p class="kd-who">20-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם עֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם עֶשְׂרִים יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם עֶשְׂרִים יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-21" data-n="21">
+<p class="kd-who">21-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-22" data-n="22">
+<p class="kd-who">22-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-23" data-n="23">
+<p class="kd-who">23-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-24" data-n="24">
+<p class="kd-who">24-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-25" data-n="25">
+<p class="kd-who">25-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-26" data-n="26">
+<p class="kd-who">26-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-27" data-n="27">
+<p class="kd-who">27-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-28" data-n="28">
+<p class="kd-who">28-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-29" data-n="29">
+<p class="kd-who">29-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-30" data-n="30">
+<p class="kd-who">30-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-31" data-n="31">
+<p class="kd-who">31-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-32" data-n="32">
+<p class="kd-who">32-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-33" data-n="33">
+<p class="kd-who">33-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-34" data-n="34">
+<p class="kd-who">34-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-35" data-n="35">
+<p class="kd-who">35-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-36" data-n="36">
+<p class="kd-who">36-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-37" data-n="37">
+<p class="kd-who">37-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-38" data-n="38">
+<p class="kd-who">38-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-39" data-n="39">
+<p class="kd-who">39-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-40" data-n="40">
+<p class="kd-who">40-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-41" data-n="41">
+<p class="kd-who">41-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-42" data-n="42">
+<p class="kd-who">42-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-43" data-n="43">
+<p class="kd-who">43-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-44" data-n="44">
+<p class="kd-who">44-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-45" data-n="45">
+<p class="kd-who">45-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-46" data-n="46">
+<p class="kd-who">46-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-47" data-n="47">
+<p class="kd-who">47-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-48" data-n="48">
+<p class="kd-who">48-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-49" data-n="49">
+<p class="kd-who">49-й день омера</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+</details>
+</section>
+
+<!--psak-->
+<section class="k-sec g49" data-psak>
+<div class="g49-card"><div class="g49-fields"><label class="g49-f">Что случилось? Напишите в нескольких словах<input class="g49-in tv-q-in" type="search" list="pk-list" autocomplete="off" placeholder="Например: я забыл посчитать ночью" data-pk="q"></label></div><datalist id="pk-list"><option value="Забыл посчитать ночью"><option value="Прошли ночь и день, а я не посчитал"><option value="Забыл посчитать в первую ночь и вспомнил днём"><option value="Не помню, посчитал ли"><option value="Сомневаюсь, назвал ли верное число"><option value="Посчитал неверное число (обнаружил в тот же вечер)"><option value="Несколько дней назад посчитал один и тот же день дважды"><option value="Забыл ночью, а утром только слышал кантора"><option value="Не благословлял два дня, но считал днём без благословения"><option value="Посчитал днём без благословения — благословлять ли вечером"><option value="Благословить после захода солнца, до появления звёзд"><option value="Считать до арвита (опоздал, а община считает)"><option value="Есть перед счётом омера (основательная трапеза)"><option value="Вспомнил после омовения рук"><option value="Исполнить обязанность благословением шалиах цибур"><option value="Отвечать «барух ху у-варух шмо» на благословение"><option value="Женщины в счёте омера (благословение)"><option value="Мальчик достиг совершеннолетия в дни счёта (бар-мицва)"><option value="Ребёнок забыл посчитать"><option value="Когда считают в арвите"><option value="Кадиш после «Алейну» в дни омера (хаци кадиш или «Йе шлама»)"><option value="«Лешем йихуд» перед счётом"><option value="«Биршут морай ве-работай»"><option value="«а-Рахаман ху яхазир» или «ивне»"><option value="Мешочек с солью"><option value="Слушать музыку и песни"><option value="Играть на инструменте (гитара, пианино)"><option value="Танцы"><option value="Свадьба в дни омера (жениться)"><option value="Свадьба, отложенная из-за войны"><option value="Пойти на чужую свадьбу"><option value="Стричься (стрижка)"><option value="Бриться (бритьё бороды)"><option value="Побриться в пятницу в честь Шаббата"><option value="Стрижка для женщин"><option value="Халаке для мальчика 3 лет"><option value="Подровнять усы (то, что мешает есть)"><option value="Волосы в носу и ушах"><option value="Удаление волос на теле"><option value="Стрижка для сандака в день брит-милы"><option value="Стрижка для мальчика на бар-мицву"><option value="Стрижка для скорбящего после тридцати дней"><option value="Бритьё перед встречей или на работу"><option value="Парикмахер (работает в парикмахерской)"><option value="Купить новую одежду"><option value="Произносить «Шеэхеяну»"><option value="Купить машину"><option value="Купить квартиру или переехать"><option value="Купить мебель"><option value="Ремонт и покраска"><option value="Новоселье"><option value="Море и бассейн"><option value="Отпуск и гостиница"><option value="Лететь за границу"><option value="Бар-мицва (мероприятие) в дни омера"><option value="Бат-мицва"><option value="Внесение свитка Торы"><option value="Когда стригутся: в Лаг ба-омер или в 34-й день омера"><option value="Работа для женщин после захода солнца"><option value="Лаг ба-омер в воскресенье — бреются ли в пятницу?"></datalist><div class="g49-btns"><button type="button" class="g49-b" data-pk-pick="Забыл посчитать ночью">Я забыл посчитать ночью</button><button type="button" class="g49-b" data-pk-pick="Не помню, считал ли">Не помню, считал ли я</button><button type="button" class="g49-b" data-pk-pick="бритье">Бритьё</button><button type="button" class="g49-b" data-pk-pick="музыка">Музыка</button><button type="button" class="g49-b" data-pk-pick="свадьба">Свадьба</button></div><div data-pk="res" role="status"></div><div class="g49-btns" data-pk="btns" hidden><button type="button" class="g49-b g49-main" data-pk="copy">Скопировать</button><button type="button" class="g49-b" data-pk="share">Поделиться</button></div><p class="g49-note" data-pk="msg" role="status"></p><p class="g49-note">По ответам рава Шауля Азриэля спрашивающим, а рядом краткое изложение «Пниней Галаха» своими словами. На практике: по вашему обычаю.</p></div>
+</section>
+<!--/psak-->
+
+<div id="om-q"></div>
+
+<!--psak-t-->
+<h2>Решения о днях счёта омера</h2>
+<p><button type="button" class="btn btn-line" data-pk-only aria-pressed="false">Где авторитеты расходятся (5 из 60)</button></p>
+<div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-01/" target="_blank" rel="noopener">Пниней Галаха: галаха 1 — Заповедь счёта и её смысл</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.03.html#q5623" target="_blank" rel="noopener">Выполнить заповедь брахой посланника общины</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: так делают. Что касается брахи, можно исполнить обязанность, услышав её от него, а насчёт самого счёта дней есть спор, и изначально считают сами.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-03/" target="_blank" rel="noopener">Пниней Галаха: галаха 3 — Текст счёта</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-27851.html" target="_blank" rel="noopener">«Ле-шем йихуд» перед счётом</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: так делают. Это одно из немногих мест, где укоренился обычай это произносить.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-04/" target="_blank" rel="noopener">Пниней Галаха: галаха 4 — Статус заповеди после разрушения Храма</a></h3><ul class="pk-list"><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-02.07.05.html#q44035" target="_blank" rel="noopener">Произнести браху после захода солнца, до появления звёзд</a></b> <span class="pk-st pk-st-differ">⇄ расходятся</span></p><p>Рав Азриэль: разрешено. Изначально можно считать уже с захода солнца, ждать появления звёзд не нужно.</p><p>Пниней Галаха: тот, кто посчитал между заходом солнца и появлением звёзд, по мнению большинства авторитетов, выполнил обязанность, поскольку при сомнении в постановлении мудрецов решают мягче. Но, по мнению многих поздних авторитетов, правильно посчитать ещё раз после появления звёзд, без брахи.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-05/" target="_blank" rel="noopener">Пниней Галаха: галаха 5 — Время счёта ночью</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-02.03.11.html#q40423" target="_blank" rel="noopener">Когда в арвите считают</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: так делают. В большинстве общин — после «Барху» и перед «Алейну лешабеах», а в некоторых — сразу после кадиша «Титкабаль» и перед «Шир ламаалот».</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-06/" target="_blank" rel="noopener">Пниней Галаха: галаха 6 — Тот, кто забыл посчитать ночью, и тот, кто забыл посчитать</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44121.html" target="_blank" rel="noopener">Я забыл посчитать ночью</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: считают без брахи. Сейчас называют правильный день без брахи, а вечером продолжают считать с брахой.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-40446.html" target="_blank" rel="noopener">Прошли ночь и день, а я не посчитал</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: считают без брахи. По нашему обычаю он больше не считает с брахой.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q32745" target="_blank" rel="noopener">Забыл посчитать в первую ночь и вспомнил днём</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: считают без брахи. Считают сейчас, до вечера, без брахи, а вечером — с брахой.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-07/" target="_blank" rel="noopener">Пниней Галаха: галаха 7 — Во всех сомнительных случаях следует продолжать считать с брахой</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q33169" target="_blank" rel="noopener">Не помню, считал ли я</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: продолжают считать с брахой. Можно продолжать считать с брахой.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-40477.html" target="_blank" rel="noopener">Сомневаюсь, назвал ли я правильное число</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: продолжают считать с брахой. Тот, кто сомневается, посчитал ли как следует, или запутался, может продолжать в остальные дни с брахой.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q33270" target="_blank" rel="noopener">Два дня не произносил браху, но считал днём без брахи</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: продолжают считать с брахой. Тот, кто по принуждению обстоятельств два дня подряд не произносил браху, но считал днём без брахи, может продолжать считать с брахой.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q13697" target="_blank" rel="noopener">Я посчитал днём без брахи — произносить ли браху вечером</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: продолжают считать с брахой. Тот, кто забыл вечером и посчитал на следующий день без брахи, вечером произносит браху как обычно.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36801.html" target="_blank" rel="noopener">Мальчик, достигший совершеннолетия в дни счёта (бар-мицва)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: продолжают считать с брахой. Если он до сих пор считал все дни, он может считать и произносить браху.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-08/" target="_blank" rel="noopener">Пниней Галаха: галаха 8 — Подробности законов</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44057.html" target="_blank" rel="noopener">Женщины и счёт омера (браха)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: зависит от обычая. Это заповедь, зависящая от времени, и они не могут произносить браху, если только у них нет семейного обычая, по которому женщины произносят браху на такие заповеди.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-04/" target="_blank" rel="noopener">Пниней Галаха: галаха 4 — Свадьбы и помолвки в дни счёта омера</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Свадьба в дни счёта (жениться)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: запрещено. В дни счёта омера жениться запрещено.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44350.html" target="_blank" rel="noopener">Пойти на чужую свадьбу</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Можно пойти на свадьбу и даже участвовать в танцах.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-05/" target="_blank" rel="noopener">Пниней Галаха: галаха 5 — Стрижка и бритьё</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Постричься (стрижка)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: запрещено. Всё, что запрещено в дни счёта, — это жениться и стричься.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Побриться (бритьё бороды)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: зависит от обычая. Насчёт бритья обычаи различаются.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36738.html" target="_blank" rel="noopener">Побриться в пятницу в честь Шаббата</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: зависит от обычая. Зависит от семейного обычая: у одних принято облегчать, у других — устрожать, а если обычай неизвестен, можно облегчить.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q32779" target="_blank" rel="noopener">Стрижка для женщин</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: запрещено. В вопросе счёта омера между женщинами и мужчинами нет различия.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q44340" target="_blank" rel="noopener">Халаке для трёхлетнего мальчика</a></b> <span class="pk-st pk-st-differ">⇄ расходятся</span></p><p>Рав Азриэль: разрешено. Устроить халаке трёхлетнему мальчику — в этом нет проблемы.</p><p>Пниней Галаха: маленьких детей тоже не стригут в дни траура счёта, кроме случая большой необходимости, чтобы избавить их от страданий. Те, кто следует обычаю по АРИ, стригут маленьких детей в Лаг ба-омер.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.03.html#q13348" target="_blank" rel="noopener">Подровнять усы (то, что мешает есть)</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Тому, кто строго относится к бритью бороды, нельзя подравнивать бороду, а слегка подровнять усы там, где они мешают есть, — можно.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.05.html#q36854" target="_blank" rel="noopener">Стрижка для сандака в день брит-милы</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Сандак может постричься в дни омера в честь брит-милы.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-06/" target="_blank" rel="noopener">Пниней Галаха: галаха 6 — Танцы, музыкальные инструменты и прослушивание музыки</a></h3><ul class="pk-list"><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.07.html#q40767" target="_blank" rel="noopener">Слушать музыку и песни</a></b> <span class="pk-st pk-st-differ">⇄ расходятся</span></p><p>Рав Азриэль: разрешено. Нет никакого запрета слушать песни в дни счёта омера, это не обычай наших отцов.</p><p>Пниней Галаха: в дни траура счёта не слушают весёлые песни, в том числе с устройства. Обычные или грустные песни можно слушать с устройства, но не громко; а на трапезе мицвы разрешена и весёлая музыка.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.08.html#q36678" target="_blank" rel="noopener">Играть на музыкальном инструменте (гитара, фортепиано)</a></b> <span class="pk-st pk-st-differ">⇄ расходятся</span></p><p>Рав Азриэль: разрешено. Нет запрета слушать песни или играть на музыкальных инструментах.</p><p>Пниней Галаха: в дни траура счёта принято не играть. Разрешено учиться и преподавать игру, играть ради заработка на вечеринках неевреев, играть песни памяти и духовного пробуждения и играть на трапезе мицвы.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36667.html" target="_blank" rel="noopener">Танцы</a></b> <span class="pk-st pk-st-differ">⇄ расходятся</span></p><p>Рав Азриэль: разрешено. Танцевать можно: в дни счёта запрещено жениться и стричься, а сверх этого нет никакого запрета или ограничения.</p><p>Пниней Галаха: в дни траура счёта запрещены танцы ради удовольствия. На трапезе мицвы, например на брит-миле или на бар-мицве в день вступления в обязанность заповедей, можно танцевать как обычно, и занятия аэробикой (физкультурой) тоже можно проводить.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-07/" target="_blank" rel="noopener">Пниней Галаха: галаха 7 — Брит-мила, внесение свитка Торы и бар-мицва</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.08.html#q36127" target="_blank" rel="noopener">Бар-мицва (празднование) в дни счёта</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Нет проблемы устроить бар-мицву, только тфилин начинают надевать в свой срок.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-39442.html" target="_blank" rel="noopener">Бат-мицва</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. С точки зрения галахи по нашему обычаю можно, но стоит учесть, что некоторые гости не придут из-за дней омера.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.09.html#q8837" target="_blank" rel="noopener">Внесение свитка Торы</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Я не вижу в этом проблемы.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-08/" target="_blank" rel="noopener">Пниней Галаха: Галаха 8 - «Шехехеяну», вечеринки и поездки | Глава 3 - Обычаи траура в дни омера | Пниней Галаха - рав Элиэзер Меламед</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q36762" target="_blank" rel="noopener">Купить новую одежду</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Нет проблемы покупать новые вещи.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q44393" target="_blank" rel="noopener">Произнести «Шеэхеяну»</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Нет запрета покупать новые вещи и произносить «Шеэхеяну».</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q18500" target="_blank" rel="noopener">Купить мебель</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Нет запрета купить и произнести «Шеэхеяну».</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.12.html#q25902" target="_blank" rel="noopener">Отпуск и гостиница</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Нет никакой проблемы поехать отдыхать.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.09.html#q39680" target="_blank" rel="noopener">Полететь за границу</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: разрешено. Это безусловно разрешено.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-09/" target="_blank" rel="noopener">Пниней Галаха: галаха 9 — Радостные дни в период траура счёта омера</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.02.html#q9770" target="_blank" rel="noopener">Когда стригутся: 33-го или 34-го дня омера</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: зависит от обычая. Насчёт стрижки было два обычая: одни стриглись 33-го омера (Лаг ба-омер), другие — 34-го.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.02.html#q36877" target="_blank" rel="noopener">Лаг ба-омер в воскресенье — бриться в пятницу?</a></b> <span class="pk-st pk-st-same">= совпадает</span></p><p>Рав Азриэль: зависит от обычая. Когда Лаг ба-омер выпадает на воскресенье, по обычаю можно побриться в предшествующую пятницу в честь Шаббата; кто соблюдает до 34-го, бреется в понедельник.</p></li></ul></div><div class="pk-group"><h3>В «Пниней Галаха» не рассматривается</h3><ul class="pk-list"><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q18871" target="_blank" rel="noopener">Я назвал неверное число (обнаружил тем же вечером)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: продолжают считать с брахой. Нужно посчитать заново с брахой; названное число неверно, и считается, будто он не считал вовсе.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q18831" target="_blank" rel="noopener">Несколько дней назад я дважды посчитал один и тот же день</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: считают без брахи. Если дважды посчитанный день — не самый последний, считается, что он пропустил день, и больше не сможет считать с брахой.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q28108" target="_blank" rel="noopener">Забыл ночью, а утром только услышал хазана</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: этим обязанность не выполняется. В данном случае то, что услышано от хазана, не помогает. В этом ответе рав предложил упомянуть при счёте и прошедший день, но в более позднем ответе он сказал, что забывший на ночь и день, по нашему обычаю, больше не считает с брахой.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44093.html" target="_blank" rel="noopener">Посчитать до арвита (я опоздал, а община считает)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Нет проблемы посчитать вместе с общиной, а затем помолиться.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-33251.html" target="_blank" rel="noopener">Есть перед счётом омера (основательная трапеза)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: запрещено. Основательная еда перед счётом омера, на первый взгляд, запрещена. В более позднем ответе тому, кто принял Шаббат рано и закончил молиться в пределах получаса до времени счёта, рав разрешил сделать кидуш и посчитать во время трапезы.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.02.html#q18845" target="_blank" rel="noopener">Вспомнил после омовения рук</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: так делают. Произносят «а-Моци», а после биркат а-мазон считают.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.03.html#q32749" target="_blank" rel="noopener">Отвечать «Барух ху у-варух шмо» на браху</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Отвечают без всяких сомнений, и не нужно намереваться не исполнить обязанность брахой посланника общины.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.08.html#q26005" target="_blank" rel="noopener">Мальчик, который забыл посчитать</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: зависит от возраста. Если он совсем маленький, ему можно произносить браху; если уже большой, по мнению рава, ему не следует больше произносить браху, ведь это тоже воспитание.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44425.html" target="_blank" rel="noopener">Кадиш после «Алейну» в дни омера (полукадиш или «Йе шлама»)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: зависит от обычая. Существовали оба обычая; по предположению рава, «Йе шлама» — более новый.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.04.html#q22613" target="_blank" rel="noopener">«Бе-ршут морай ве-работай» (с позволения учителей и господ)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: зависит от обычая. Обычаи разные: у кого-то принято, у кого-то нет.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.04.html#q5777" target="_blank" rel="noopener">«А-Рахаман ху яхазир» или «ивне»</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: так делают. Обе формулировки были приняты в Марокко, и ни одна не имеет преимущества.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-22358.html" target="_blank" rel="noopener">Мешочек с солью</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: так делают. Никто не знает, в чём корень этого обычая; так поступали по обычаю своих отцов.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-06.04.08.html#q43582" target="_blank" rel="noopener">Свадьба, перенесённая из-за войны</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Если Главный раввинат разрешает вступать в брак в дни омера, по нашему обычаю тоже нет проблемы.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-18527.html" target="_blank" rel="noopener">Волосы в носу и ушах</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. В этих вещах можно облегчить.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36408.html" target="_blank" rel="noopener">Удалить волосы на теле</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Запрет принят только для волос на голове, с бородой зависит от обычая, а на остальных местах — нет; ради обследования, конечно, нет проблемы.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.07.html#q36664" target="_blank" rel="noopener">Стрижка мальчика на бар-мицву</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: запрещено. Можно побриться, но не постричься.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.04.html#q40449" target="_blank" rel="noopener">Стрижка скорбящего после тридцати дней</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Ему можно разрешить постричься после тридцати дней и после того, как ему сделают замечание («геара»), в том числе в дни счёта.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.05.html#q13356" target="_blank" rel="noopener">Бритьё перед встречей / на работу</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: спросите раввина. Разрешение есть, если это необходимо, но по каждому случаю нужен отдельный вопрос раввину.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q33013" target="_blank" rel="noopener">Парикмахер (работает в салоне)</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Им можно работать.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-43709.html" target="_blank" rel="noopener">Купить машину</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Нет проблемы, это не период «бейн а-мецарим».</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.11.html#q4667" target="_blank" rel="noopener">Купить квартиру или переехать</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Переезжать можно; мы не нашли, чтобы устрожали в покупке и создании новых вещей.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-18696.html" target="_blank" rel="noopener">Ремонт и покраска</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Нет проблемы красить, чинить и ремонтировать, покупать и продавать.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.11.html#q12983" target="_blank" rel="noopener">Новоселье</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: разрешено. Это разрешено.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.06.06.html#q36814" target="_blank" rel="noopener">Море и бассейн</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: зависит от обычая. Некоторые опасались из-за траура или из-за опасности, но не все придерживались этого.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.01.html#q10031" target="_blank" rel="noopener">Работа для женщин после захода солнца</a></b> <span class="pk-st pk-st-none">… не рассматривается</span></p><p>Рав Азриэль: так делают. Так объясняется в «Шульхан арух»: у женщин принято не выполнять работу после захода солнца; неизвестно, насколько строго это соблюдали, и есть те, кто облегчает, поэтому можно прервать работу на короткое время, а потом продолжить.</p></li></ul></div>
+<p>По ответам рава Шауля Азриэля спрашивающим. Каждая строка ведёт к полному ответу.</p>
+<!--/psak-t-->
+
+<!--halacha-nav-->
+<link rel="stylesheet" href="/assets/halacha-hub.css"><nav class="hh-back no-print" aria-label="Ещё галахические решения" style="--c:#0f766e"><a class="hh-up" href="/kodesh/halacha/moadim/ru/">📅 Все инструменты о праздниках и датах ←</a><ul><li><a href="/kodesh/tishat-hayamim/ru/">Можно ли это в девять дней?</a></li><li><a href="/kodesh/arbaat-haminim/ru/">Лулав или этрог годятся?</a></li><li><a href="/kodesh/bdikat-chametz/ru/">Нужно ли здесь проверять хамец?</a></li></ul></nav>
+<!--/halacha-nav-->
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Счёт омера сегодня: как пользоваться страницей</h2>
+<p>Открываете страницу и видите в самом верху сегодняшний вечерний счёт: браху, а за ней «<span lang="he" dir="rtl">היום</span>» с числом дней и недель, с полными огласовками. Не нужно ни вычислять, ни искать день в списке: страница берёт еврейскую дату с вашего устройства. Тот, кто открывает её после полуночи и до утра, получает счёт этой ночи, а не следующего вечера.</p>
+<p>Прежде чем произносить браху, стоит взглянуть на строку под заголовком. В ней указано, к какому вечеру относится счёт, так что легко заметить, если на устройстве неверно выставлены часы или дата. Если вы считаете за другой день, откройте список всех дней и нажмите на нужный. Он появится наверху вместе с брахой.</p>
+<h3>Крупный шрифт, отправка и печать</h3>
+<p>Кнопка «Крупный шрифт» увеличивает текст для тех, кто читает издалека или без очков. Кнопка «Поделиться» отправляет в WhatsApp ссылку на счёт — удобно для семейной группы или синагоги. Кнопка печати распечатывает все сорок девять дней в выбранном вами нусахе, чтобы повесить на холодильник или рядом с подсвечниками.</p>
+<h2>Браха и нусах: эдот а-мизрах, сфарад и ашкеназ</h2>
+<p>По умолчанию выбран нусах эдот а-мизрах. Одним нажатием можно перейти на нусах сфарад или ашкеназ, и устройство запомнит выбор до следующего раза. Если вы не знаете свой нусах, спросите раввина.</p>
+<h3>Благословение</h3>
+<p>Браху произносят перед счётом, а сразу после неё называют день. Тот, кто уже назвал число сегодняшнего вечера, например отвечая спросившему другу, и сомневается, можно ли ещё произнести браху, пусть спросит раввина. Страница не выносит решения в случаях, на которые не нашлось ясного ответа.</p>
+<h3>Дни и недели</h3>
+<p>В первые шесть ночей называют только число дней. С седьмой ночи добавляют и счёт по неделям: одна неделя, одна неделя и один день, две недели и так далее до семи недель в сорок девятую ночь. Поэтому текст меняется каждую ночь, и удобно, что он записан перед вами полностью.</p>
+<h3>«А-Рахаман» после счёта</h3>
+<p>После счёта принято произносить просьбу «а-Рахаман» о восстановлении службы в Храме. Она появляется в блоке вверху страницы после счёта, в выбранном вами нусахе. Некоторые добавляют после неё псалом <a href="/kodesh/tehillim/sefer/67/">Теилим 67 (на иврите)</a> и молитву «Ана бе-коах» по своему сидуру.</p>
+<h2>Когда считают омер</h2>
+<p>Счёт начинается в ночь на 16 нисана, вторую ночь Песаха, и длится сорок девять ночей до кануна праздника Шавуот. Еврейский день начинается с вечера, поэтому счёт определённого дня произносят накануне вечером. Чтобы узнать время захода солнца и появления звёзд в вашем городе, можно воспользоваться страницей <a href="/kodesh/zmanim/ru/">Зманим (галахические времена)</a>, а даты смотрите на странице <a href="/kodesh/luach-ivri/ru/">Еврейский календарь</a>.</p>
+<h3>Перед арвитом и перед трапезой</h3>
+<p>По ответам рава Шауля Азриэля, тот, кто вошёл в синагогу, когда община считает, и ещё не молился арвит, может посчитать вместе с ней. А вот основательная трапеза перед счётом на первый взгляд запрещена. Тот, кто вспомнил после омовения рук, произносит «а-Моци» и считает после биркат а-мазон.</p>
+<h2>Я забыл посчитать омер</h2>
+<p>Это самый частый вопрос в эти дни. По мнению рава, тот, кто вспомнил днём, считает без брахи, а вечером продолжает с брахой. Тот, у кого прошли ночь и день без счёта, по нашему обычаю больше не считает с брахой. Если забывший ночью утром только услышал счёт от хазана, не произнося сам, в этом случае услышанное не помогает. Если пропущен только один день, по мнению рава можно при счёте упомянуть и прошедший день, и нынешний. Напишите в инструменте на странице, что у вас случилось, и получите решение со ссылкой на полный ответ.</p>
+<h3>Сомнение</h3>
+<p>Тот, кто не помнит, произнёс ли вчера браху, или сомневается, назвал ли правильное число, по ответам рава может продолжать считать с брахой. Тот, кто тем же вечером обнаружил, что назвал неверное число, считает заново с брахой.</p>
+<h2>Что принято в дни счёта омера</h2>
+<p>По ответам рава Шауля Азриэля, по обычаю Марокко в эти дни запрещено жениться и стричься, а насчёт бритья бороды в разных семьях разные обычаи. Слушать песни, покупать новые вещи и произносить «Шеэхеяну» по его ответам разрешено. В других общинах поступают иначе, и тот, кто к ним принадлежит, пусть спросит своего раввина. Таблица выше собирает решения со ссылкой на каждый ответ.</p>
+<h3>Вопросы о стрижке</h3>
+<p>В таблице много случаев: маленький ребёнок и халаке, сандак в день брит-милы, скорбящий после тридцати дней, мальчик на бар-мицву и деловая встреча. У каждого случая свой ответ, поэтому ищите именно свой и не делайте вывод из одного о другом.</p>
+<h2>Учить что-то в каждый день счёта</h2>
+<p>Счёт — хорошая возможность для короткого регулярного занятия. На странице <a href="/kodesh/omer-avot/ru/">«Пиркей авот на каждый день омера»</a> вас ждёт короткий ежедневный урок. Можно также почитать <a href="/kodesh/tehillim/ru/">Псалмы (Теилим)</a> или посмотреть <a href="/kodesh/parasha/ru/">Недельная глава</a>.</p>
+<p class="kd-src">Источники текста через Sefaria: эдот а-мизрах по Siddur Edot HaMizrach, издание Shaliehsaboo (CC0). Сфарад и ашкеназ по The Metsudah Siddur, 1981 (CC-BY). Имя Всевышнего записано сокращённо.</p>
+<p>По практическому вопросу обратитесь к раввину. Другие ответы: <a href="https://ravazriel.co.il/" target="_blank" rel="noopener">Сайт рава Шауля Азриэля</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Вопросы и ответы</h2>
+<details><summary>Какой сегодня день омера?</summary><p>Блок вверху страницы показывает по еврейской дате день, который считают сегодня вечером, с брахой и текстом с огласовками. Вне дней счёта показано, когда он начинается.</p></details>
+<details><summary>Забыл посчитать ночью, что делать?</summary><p>По раву Шаулю Азриэлю, если день ещё не прошёл, сейчас называют правильный день без брахи, а вечером продолжают считать с брахой. Если прошли ночь и день без счёта, по нашему обычаю он больше не считает с брахой.</p></details>
+<details><summary>Я не помню, считал ли вчера. Можно произнести браху?</summary><p>По ответу рава, можно продолжать считать с брахой.</p></details>
+<details><summary>Можно ли считать до появления звёзд?</summary><p>По ответу рава, изначально можно считать с захода солнца, ждать появления звёзд не нужно.</p></details>
+<details><summary>Можно ли слушать музыку в дни счёта омера?</summary><p>По раву Шаулю Азриэлю, нет запрета слушать песни в дни счёта омера, и это не обычай наших отцов. Тот, кто поступает иначе по обычаю своей общины, пусть спросит своего раввина.</p></details>
+<details><summary>Чем отличаются нусахи?</summary><p>Страница показывает три нусаха: эдот а-мизрах, сфарад и ашкеназ. Переключаются одним нажатием, выбор сохраняется на устройстве. Заметное отличие: в ашкеназском сидуре на странице заканчивают «<span lang="he" dir="rtl">בעומר</span>», а в двух других — «<span lang="he" dir="rtl">לעומר</span>».</p></details>
+</section>
+<!--/seo-txt-->

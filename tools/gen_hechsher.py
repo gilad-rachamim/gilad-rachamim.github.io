@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """איך מכשירים: כותבים שם של מכשיר או כלי ומקבלים אם אפשר להכשיר ואיך, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/hechsher.js ומעדכן את הדף. הרצה מקומית: python -I -X utf8 tools/gen_hechsher.py"""
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -76,6 +76,10 @@ def anchors():
 A = anchors()
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rav_exact
+
+
 def url(i):
     if os.path.exists('%s/shela-%d.html' % (SITE, i)):
         return RAV_URL + 'shela-%d.html' % i
@@ -140,6 +144,8 @@ __PNJS__  function draw() {
       c.appendChild(el('p', 'g49-out hk-q', 'שאלו רב'));
       c.appendChild(el('p', 'g49-note', 'לא מצאנו תשובה ברורה של הרב על "' + q + '". נסו שם קצר יותר, או שאלו את הרב.'));
       var p = el('p', 'g49-note');
+      p.appendChild(doc.createTextNode(' · '));
+      p.appendChild(doc.createTextNode(' · '));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, איך מכשירים ' + q + '?'), 'שאלה לרב בוואטסאפ', 'g49-b g49-main'));
       c.appendChild(p);
       res.appendChild(c);
@@ -149,11 +155,11 @@ __PNJS__  function draw() {
       c.appendChild(el('p', 'hk-name', it[0]));
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
-      pnBlock(c, it[5]);
-      var p = el('p', 'g49-note');
-      p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
+        var p = el('p', 'g49-note');
+      p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, שאלה על הכשרת ' + it[0] + ': '), 'שאלה לרב', 'gold'));
       c.appendChild(p);
+    pnBlock(c, it[5]);
       res.appendChild(c);
     });
     var first = list[0];
@@ -192,14 +198,14 @@ def tool():
 def table():
     PN = pn_card.load('hechsher')
     rows = ''.join('<tr data-pn="%s"><td><a class="gold" href="%s" target="_blank" rel="noopener">%s</a></td><td><strong>%s.</strong> %s</td><td>%s</td></tr>'
-                   % (PN[i[0]][0], url(i[4]), html.escape(i[0]), CODES[i[2]], html.escape(i[3]), pn_card.cell(PN[i[0]])) for i in ITEMS)
+                   % (PN[i[0]][0], rav_exact.best(i[3], [i[4]], url), html.escape(i[0]), CODES[i[2]], html.escape(i[3]), pn_card.cell(PN[i[0]])) for i in ITEMS)
     return (pn_card.CSS + pn_card.button(PN.values()) + '<table class="g36-table"><tr><th scope="col">המכשיר או הכלי</th>'
             '<th scope="col">הרב עזריאל</th><th scope="col">פניני הלכה</th></tr>' + rows + '</table>')
 
 
 def main():
     PN = pn_card.load('hechsher')
-    items = [[n, k, c, s, url(i), PN[n]] for n, k, c, s, i in ITEMS]
+    items = [[n, k, c, s, rav_exact.best(s, [i], url), PN[n]] for n, k, c, s, i in ITEMS]
     js = JS.replace('__PNJS__', pn_card.JS).replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
     open(ROOT + '/assets/hechsher.js', 'w', encoding='utf-8', newline='\n').write(js)
     s = open(PAGE, encoding='utf-8').read()

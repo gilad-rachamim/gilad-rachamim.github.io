@@ -66,7 +66,7 @@
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
       var p = el('p', 'g49-note');
-      p.appendChild(link(it[4], 'La réponse complète du rav', 'gold'));
+      p.appendChild(el('strong', '', 'Selon le rav Shaoul Azriel')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Sa réponse sur ce point (en hébreu)', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('Bonjour Rav, une question sur la cacherisation de ' + it[0] + ': '), 'Question au Rav', 'gold'));
       c.appendChild(p);
       res.appendChild(c);

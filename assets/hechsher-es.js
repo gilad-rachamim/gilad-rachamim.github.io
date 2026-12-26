@@ -67,7 +67,7 @@
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
       var p = el('p', 'g49-note');
-      p.appendChild(link(it[4], 'La respuesta completa del Rav (en hebreo)', 'gold'));
+      p.appendChild(el('strong', '', 'Según el Rav Shaul Azriel')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Su respuesta sobre esto (en hebreo)', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('Hola Rav, una pregunta sobre la kasherización de ' + it[0] + ': '), 'Pregunte al Rav', 'gold'));
       c.appendChild(p);
       res.appendChild(c);

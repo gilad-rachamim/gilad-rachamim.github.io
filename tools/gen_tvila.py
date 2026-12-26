@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """טבילת כלים: כותבים שם של כלי ומקבלים אם לטבול ואם לברך, לפי פסקי הרב שאול עזריאל.
 יוצר את assets/tvila.js ומעדכן את הטבלה בדף. הרצה מקומית: python -I -X utf8 tools/gen_tvila.py"""
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 import pn_card
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,6 +82,10 @@ def anchors():
 A = anchors()
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rav_exact
+
+
 def url(i):
     if os.path.exists('%s/shela-%d.html' % (SITE, i)):
         return RAV_URL + 'shela-%d.html' % i
@@ -149,16 +153,16 @@ JS = r'''/* טבילת כלים: כותבים שם של כלי. נוצר ע"י t
     c.appendChild(el('p', 'tv-name', it[0]));
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]][0]));
     c.appendChild(el('p', 'g49-note', it[3]));
-    pnBlock(c, it[6]);
+    var p = el('p', 'g49-note');
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
+    c.appendChild(p);
     if (it[2] === 'e') {
       c.appendChild(el('p', 'g49-note tv-how', 'איך עושים: אומרים בפני שני עדים כשרים, שעומדים מולכם ואינם קרובים זה לזה או אליכם: "המכשיר הזה שייך ל..." ושם של גוי מסוים. הוא לא צריך להיות שם ולא לדעת. מאז משתמשים בו ככלי שאול, בלי טבילה ובלי ברכה.'));
       var h = el('p', 'g49-note');
       h.appendChild(link(__HOW__, 'תשובת הרב: איך עושים קניין אודיתא', 'gold'));
       c.appendChild(h);
     }
-    var p = el('p', 'g49-note');
-    p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
-    c.appendChild(p);
+    pnBlock(c, it[6]);
     return c;
   }
 __PNJS__  function draw() {
@@ -220,14 +224,14 @@ def tool():
 def table():
     PN = pn_card.load('tvila')
     rows = ''.join('<tr data-pn="%s"><td><a class="gold" href="%s" target="_blank" rel="noopener">%s</a></td><td>%s</td><td>%s</td></tr>'
-                   % (PN[i[0]][0], url(i[4]), html.escape(i[0]), CODES[i[2]][0], pn_card.cell(PN[i[0]])) for i in ITEMS)
+                   % (PN[i[0]][0], rav_exact.best(i[3], [i[4]], url), html.escape(i[0]), CODES[i[2]][0], pn_card.cell(PN[i[0]])) for i in ITEMS)
     return (pn_card.CSS + pn_card.button(PN.values()) + '<table class="g36-table"><tr><th scope="col">הכלי</th><th scope="col">הרב עזריאל</th>'
             '<th scope="col">פניני הלכה</th></tr>' + rows + '</table>')
 
 
 def main():
     PN = pn_card.load('tvila')
-    items = [[n, k, c, s, url(i), m, PN[n]] for n, k, c, s, i, m in ITEMS]
+    items = [[n, k, c, s, rav_exact.best(s, [i], url), m, PN[n]] for n, k, c, s, i, m in ITEMS]
     js = JS.replace('__CODES__', json.dumps(CODES, ensure_ascii=False)).replace('__HOW__', json.dumps(url(33124))).replace('__PNJS__', pn_card.JS).replace('__ITEMS__', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
     open(ROOT + '/assets/tvila.js', 'w', encoding='utf-8', newline='\n').write(js)
     s = open(PAGE, encoding='utf-8').read()

@@ -57,7 +57,7 @@
     c.appendChild(el('p', 'g49-out bs-' + it[3], CODES[it[3]]));
     c.appendChild(el('p', 'g49-note', it[4]));
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[5], 'Ir a la respuesta completa del Rav (en hebreo)', 'gold'));
+    p.appendChild(el('strong', '', 'Según el Rav Shaul Azriel')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[5], 'Su respuesta sobre esto (en hebreo)', 'gold'));
     c.appendChild(p);
     return c;
   }

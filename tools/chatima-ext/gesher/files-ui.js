@@ -5,7 +5,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var ask = function (m) { return chrome.runtime.sendMessage(m); };
-  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'גדול מדי (עד 100MB)', idle: 'החיבור נקטע באמצע – לא נשאר קובץ חלקי', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', unpaired: 'אין טלפון מחובר', space: 'אין מקום בטלפון', order: 'שגיאת סדר', err: 'שגיאה' };
+  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'גדול מדי (עד 500MB לטלפון)', bignet: 'מעל 100MB עובר רק כשהטלפון והמחשב באותה רשת', idle: 'החיבור נקטע באמצע – לא נשאר קובץ חלקי', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', unpaired: 'אין טלפון מחובר', space: 'אין מקום בטלפון', order: 'שגיאת סדר', err: 'שגיאה' };
   var live = {};   // fid -> {pct} להעברות שיוצאות מהדף הזה (מהיר יותר מהרשימה)
 
   function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
@@ -14,7 +14,7 @@
   function msg(t) { $('file-msg').textContent = t || ''; }
 
   function sendFile(f) {
-    if (f.size > 100 * 1024 * 1024) { msg('"' + f.name + '" גדול מדי (עד 100MB)'); return Promise.resolve(); }
+    if (f.size > 500 * 1024 * 1024) { msg('"' + f.name + '" גדול מדי (עד 500MB)'); return Promise.resolve(); }
     return f.arrayBuffer().then(function (ab) {
       return crypto.subtle.digest('SHA-256', ab).then(function (d) {
         return ask({ t: 'gesher-file-start', name: f.name, mime: f.type || 'application/octet-stream', size: f.size, sha: hex(d), room: $('file-to').value || undefined });
@@ -22,7 +22,12 @@
         if (!s || !s.ok) { msg('"' + f.name + '" לא נשלח: ' + (WHY[s && s.why] || WHY.err)); return; }
         var u8 = new Uint8Array(ab), i = 0;
         live[s.fid] = { pct: 0 };
-        return (function next() {
+        var api = {
+          offer: function (fid) { return ask({ t: 'gesher-file-offer', fid: fid }); },
+          prog: function (fid, pct) { ask({ t: 'gesher-file-sent', fid: fid, pct: pct }); },
+          end: function (fid, ok) { return ask({ t: 'gesher-file-done', fid: fid, ok: ok }); }
+        };
+        function chunks() { return (function next() {
           if (i >= s.parts) { delete live[s.fid]; return; }
           var part = i++;
           return ask({ t: 'gesher-file-part', fid: s.fid, part: part, data: b64(u8.subarray(part * s.chunk, (part + 1) * s.chunk)) }).then(function (r) {
@@ -31,7 +36,11 @@
             bar(s.fid, live[s.fid].pct);
             return next();
           });
-        })();
+        })(); }
+        return self.GesherDirect.send(api, s.fid, u8, function (pct) { live[s.fid].pct = pct; bar(s.fid, pct); }).then(function (how) {
+          if (how === 'chunks') return chunks();
+          delete live[s.fid];
+        });
       });
     });
   }

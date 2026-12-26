@@ -66,7 +66,7 @@
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
       var p = el('p', 'g49-note');
-      p.appendChild(link(it[4], 'The rabbi\'s full answer (in Hebrew)', 'gold'));
+      p.appendChild(el('strong', '', 'According to Rav Shaul Azriel')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'His answer on this (in Hebrew)', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('Hello Rabbi, a question about kashering ' + it[0] + ': '), 'Ask a rabbi', 'gold'));
       c.appendChild(p);
       res.appendChild(c);
