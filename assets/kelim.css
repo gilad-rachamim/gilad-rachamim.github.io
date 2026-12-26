@@ -822,4 +822,4 @@ body[data-site] main .ch-felt .rv-hand .rv-cat small{color:#e8d6ae}
 .erka-msg{margin:0;font-weight:800;text-align:center}.erka-msg:empty{display:none}
 .kurs-pop button.kurs-pop-yes{width:100%}
 .kurs-pop .erka-form{margin-top:.2rem}
-
+.hk-aa::before{content:"Aא"}
