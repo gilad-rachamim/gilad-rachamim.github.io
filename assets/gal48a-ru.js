@@ -160,10 +160,10 @@
     var f = o.g === 'f', w = who(o.name, o.parent, o.g), sub = clean(o.subject);
     if (o.length === 'after') {
       return { title: 'Благодарность после экзамена', parts: [verse('nechOut'),
-        own('Властелин мира, благодарю Тебя за силы учиться и сдавать экзамен' + (sub ? ' в ' + sub : '') + '. Дай мне принять результат с цельным сердцем и продолжать учиться с радостью.')] };
+        own('Властелин мира, благодарю Тебя за силы учиться и сдавать экзамен' + (sub ? ' по предмету «' + sub + '»' : '') + '. Дай мне принять результат с цельным сердцем и продолжать учиться с радостью.')] };
     }
-    var ask = own('Властелин мира, я' + (w ? ' ' + w : '') + ', ' + (f ? 'иду' : 'иду') + ' сегодня на экзамен' + (sub ? ' в ' + sub : '') +
-      '. Свою часть в учёбе я выполнил(а). Дай мне спокойствие духа, чтобы понять вопросы, вспомнить то, что учил(а), и отвечать честно. А то, что от меня не зависит, я ' + (f ? 'оставляю' : 'оставляю') + ' в Твоих руках.');
+    var ask = own('Властелин мира, я' + (w ? ' ' + w : '') + ', ' + 'иду сегодня на экзамен' + (sub ? ' по предмету «' + sub + '»' : '') +
+      '. Свою часть в учёбе я ' + (f ? 'выполнила' : 'выполнил') + '. Дай мне спокойствие духа, чтобы понять вопросы, вспомнить то, что ' + (f ? 'учила' : 'учил') + ', и отвечать честно. А то, что от меня не зависит, я ' + (f ? 'оставляю' : 'оставляю') + ' в Твоих руках.');
     var parts = o.length === 'full'
       ? [verse('daat'), verse('nech'), verse('p119_34'), verse('p119_66'), verse('mi16'), ask, verse('p118')]
       : [verse('p119_66'), ask, verse('p118')];
@@ -247,6 +247,12 @@
       return o;
     }
     function draw() { result = MAKE[kind](read()); sheet.innerHTML = html(result); }
+    root.addEventListener('change', function (e) {
+      var n = root.querySelector('[data-g48-name]');
+      if (!n || !e.target.hasAttribute('data-g48-g')) return;
+      var f = e.target.value === 'f';
+      if (n.value === (f ? 'Давид' : 'Рахель')) n.value = f ? 'Рахель' : 'Давид';
+    });
     root.addEventListener('input', draw);
     root.addEventListener('change', draw);
     root.addEventListener('click', function (e) {
