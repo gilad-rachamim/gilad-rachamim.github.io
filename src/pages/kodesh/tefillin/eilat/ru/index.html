@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "tefillin_ir_ru",
+ "title": "Время тфилин в Эйлате: начало и закат сегодня",
+ "description": "Время тфилин в Эйлате: мишеякир и закат на сегодня, таблица на год, отсчёт и напоминание в календаре по закату. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"С какого часа накладывают тфилин в Эйлате сегодня?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"26.11.2026 в Эйлате это можно делать с мишеякир в 05:20, а по мнению некоторых законоучителей нашего поколения — с 05:15. Для других дней в Эйлате на странице есть таблица.\"}}, {\"@type\": \"Question\", \"name\": \"До какого времени накладывают тфилин в Эйлате?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До заката в Эйлате: 26.11.2026 — в 16:41, а в течение года — между 16:40 и 19:44.\"}}, {\"@type\": \"Question\", \"name\": \"Когда мишеякир в Эйлате самый ранний и самый поздний?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Самый ранний в Эйлате — 13.6.2027, в 04:42. Самый поздний — 30.10.2027, в 06:01.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени есть в Эйлате, чтобы наложить тфилин, в короткий зимний день?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Между мишеякир и закатом в Эйлате в самый короткий день года — 11 ч 9 мин (21.12.2026, с 05:37 до 16:45), а в самый длинный — 15 ч (21.6.2027, с 04:43 до 19:43).\"}}, {\"@type\": \"Question\", \"name\": \"Чем время тфилин в Эйлате отличается от времени в Иерусалиме?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В конце июня мишеякир в Эйлате наступает на 9 мин. позже, чем в Иерусалиме, а закат — на 4 мин. раньше, чем в Иерусалиме. В конце декабря мишеякир в Эйлате наступает на 3 мин. раньше, чем в Иерусалиме, а закат — на 6 мин. позже, чем в Иерусалиме.\"}}, {\"@type\": \"Question\", \"name\": \"Как получать напоминание о тфилин по времени Эйлата?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите в инструменте «Календарь на полгода для Эйлата» и откройте файл на телефоне. Каждое напоминание рассчитано по закату в Эйлате в этот день, бесплатно и без регистрации.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-ru.js\" defer></script>",
+ "og_title": "Время тфилин в Эйлате",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Порядок наложения тфилин",
+   "/kodesh/tefillin/ru/"
+  ],
+  [
+   "Эйлат",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Время тфилин в Эйлате: с какого часа и до какого</h1>
+  <p class="sub">Мишеякир и закат в Эйлате на сегодня, сколько времени осталось, напоминание и таблица на целый год. Бесплатно, без регистрации и без рекламы.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="29.557,34.952" data-name="Эйлат">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Проверяю закат в Эйлате…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">Наложил тфилин ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">Сегодня я освобождён</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="Последняя неделя. Нажмите на прошедший день: наложил / был освобождён"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Точки</span><b id="tf-lvl">Первый шаг</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Место:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Моё местоположение</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Напоминание до заката в Эйлате</label>
+    <select id="tf-before"><option value="15">15 минут</option><option value="30">30 минут</option><option value="45">45 минут</option><option value="60">Время</option><option value="90">Полтора часа</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Календарь на полгода для Эйлата</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Включить уведомления на телефоне</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Время тфилин в Эйлате на сегодня, 26.11.2026</h2>
+  <p>В Эйлате тфилин сегодня накладывают с<bdi>05:20</bdi> (мишеякир) до <bdi>16:41</bdi> (закат), а восход (нец) в Эйлате — в<bdi>06:13</bdi>. По мнению некоторых законоучителей нашего поколения (66 временных минут до восхода), время в Эйлате начинается в<bdi>05:15</bdi>, а тот, кто хочет на это полагаться, пусть спросит своего раввина.</p>
+  <h3>Таблица времени тфилин в Эйлате на год</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Таблица времени тфилин в Эйлате"><table class="tf-tbl">
+  <caption>Время тфилин в Эйлате: с декабря 2026 по ноябрь 2027, по израильскому времени (с учётом летнего).</caption>
+  <thead><tr><th scope="col">Дата</th><th scope="col">Раннее*</th><th scope="col">Мишеякир</th><th scope="col">Восход (нец)</th><th scope="col">Заход солнца (шкия)</th><th scope="col">Звёзды</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1 декабря</th><td>05:20</td><td>05:24</td><td>06:17</td><td>16:40</td><td>17:19</td></tr>
+<tr><th scope="row">15 декабря</th><td>05:30</td><td>05:33</td><td>06:27</td><td>16:43</td><td>17:21</td></tr>
+<tr><th scope="row">1 января</th><td>05:38</td><td>05:41</td><td>06:34</td><td>16:52</td><td>17:30</td></tr>
+<tr><th scope="row">15 января</th><td>05:38</td><td>05:43</td><td>06:35</td><td>17:03</td><td>17:41</td></tr>
+<tr><th scope="row">1 февраля</th><td>05:30</td><td>05:38</td><td>06:29</td><td>17:17</td><td>17:54</td></tr>
+<tr><th scope="row">15 февраля</th><td>05:18</td><td>05:29</td><td>06:19</td><td>17:29</td><td>18:05</td></tr>
+<tr><th scope="row">1 марта</th><td>05:02</td><td>05:17</td><td>06:06</td><td>17:39</td><td>18:14</td></tr>
+<tr><th scope="row">15 марта</th><td>04:44</td><td>05:01</td><td>05:50</td><td>17:48</td><td>18:23</td></tr>
+<tr><th scope="row">1 апреля</th><td>05:21</td><td>05:40</td><td>06:30</td><td>18:58</td><td>19:34</td></tr>
+<tr><th scope="row">15 апреля</th><td>05:03</td><td>05:23</td><td>06:14</td><td>19:06</td><td>19:43</td></tr>
+<tr><th scope="row">1 мая</th><td>04:45</td><td>05:05</td><td>05:58</td><td>19:16</td><td>19:54</td></tr>
+<tr><th scope="row">15 мая</th><td>04:32</td><td>04:53</td><td>05:47</td><td>19:25</td><td>20:04</td></tr>
+<tr><th scope="row">1 июня</th><td>04:24</td><td>04:44</td><td>05:40</td><td>19:35</td><td>20:15</td></tr>
+<tr><th scope="row">15 июня</th><td>04:22</td><td>04:42</td><td>05:39</td><td>19:41</td><td>20:22</td></tr>
+<tr><th scope="row">1 июля</th><td>04:26</td><td>04:46</td><td>05:43</td><td>19:44</td><td>20:25</td></tr>
+<tr><th scope="row">15 июля</th><td>04:33</td><td>04:53</td><td>05:50</td><td>19:42</td><td>20:21</td></tr>
+<tr><th scope="row">1 августа</th><td>04:45</td><td>05:05</td><td>05:59</td><td>19:33</td><td>20:11</td></tr>
+<tr><th scope="row">15 августа</th><td>04:55</td><td>05:15</td><td>06:07</td><td>19:21</td><td>19:58</td></tr>
+<tr><th scope="row">1 сентября</th><td>05:07</td><td>05:26</td><td>06:17</td><td>19:02</td><td>19:38</td></tr>
+<tr><th scope="row">15 сентября</th><td>05:16</td><td>05:35</td><td>06:24</td><td>18:45</td><td>19:21</td></tr>
+<tr><th scope="row">1 октября</th><td>05:27</td><td>05:44</td><td>06:33</td><td>18:26</td><td>19:01</td></tr>
+<tr><th scope="row">15 октября</th><td>05:38</td><td>05:52</td><td>06:41</td><td>18:10</td><td>18:45</td></tr>
+<tr><th scope="row">1 ноября</th><td>04:52</td><td>05:02</td><td>05:53</td><td>16:54</td><td>17:30</td></tr>
+<tr><th scope="row">15 ноября</th><td>05:05</td><td>05:12</td><td>06:04</td><td>16:45</td><td>17:22</td></tr>
+  </tbody></table></div>
+  <p class="note">* Раннее: по мнению некоторых законоучителей нашего поколения. Таблица для Эйлата рассчитана на уровне моря.</p>
+  <h3>Как меняется время в Эйлате в течение года</h3>
+  <p>Мишеякир в Эйлате колеблется между <bdi>04:42</bdi> (13.6.2027) и <bdi>06:01</bdi> (30.10.2027). Самый ранний закат в Эйлате —<bdi>16:40</bdi> (2.12.2026), а самый поздний —<bdi>19:44</bdi> (30.6.2027). В самый короткий день в Эйлате — 11 ч 9 мин (21.12.2026, с 05:37 до 16:45), а в самый длинный — 15 ч (21.6.2027, с 04:43 до 19:43).</p>
+  <p>Восход (нец) в Эйлате тоже меняется: самый ранний —<bdi>05:38</bdi> (25.3.2027), а самый поздний —<bdi>06:51</bdi> (30.10.2027). Тот, кто в Эйлате молится «ватикин» (к самому восходу), накладывает тфилин до восхода, начиная с мишеякир, и найдёт оба времени для каждого периода в таблице для Эйлата.</p>
+  <p>Выход звёзд (цет а-кохавим) в Эйлате сегодня, 26.11.2026, — в<bdi>17:19</bdi>. Время для Эйлата в инструменте вверху страницы обновляется каждый день, и там же можно выбрать другое место или ваше местоположение.</p>
+  <h3>Эйлат: расположение и закат</h3>
+  <p>Эйлат – самый южный город страны, на берегу Красного моря, а с запада его окружают Эйлатские горы. Он ближе всех к экватору, поэтому разница между зимним и летним Шаббатом здесь меньше, чем в любом другом городе на странице. Горы на западе скрывают солнце раньше рассчитанного захода.</p>
+  <h3>Эйлат в сравнении с Иерусалимом</h3>
+  <p>Летом, 21.6.2027, мишеякир в Эйлате наступает на 9 мин. позже, чем в Иерусалиме, а закат — на 4 мин. раньше, чем в Иерусалиме. Зимой, 21.12.2026, мишеякир в Эйлате наступает на 3 мин. раньше, чем в Иерусалиме, а закат — на 6 мин. позже, чем в Иерусалиме.</p>
+  <h3>Города неподалёку от Эйлата</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/dimona/ru/">Время тфилин в Димоне</a>: около 168 км от Эйлата, мишеякир <bdi>05:22</bdi> и закат <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/beer-sheva/ru/">Время тфилин в Беэр-Шеве</a>: около 189 км от Эйлата, мишеякир <bdi>05:23</bdi> и закат <bdi>16:38</bdi></li>
+    <li><a href="/kodesh/tefillin/hevron/ru/">Время тфилин в Хевроне и Кирьят-Арбе</a>: около 220 км от Эйлата, мишеякир <bdi>05:23</bdi> и закат <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/kiryat-gat/ru/">Время тфилин в Кирьят-Гате</a>: около 229 км от Эйлата, мишеякир <bdi>05:24</bdi> и закат <bdi>16:37</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/ru/">Полный порядок наложения тфилин</a> · <a href="/kodesh/zmanim/eilat/en/">зманим в Эйлате (на английском)</a> · <a href="/kodesh/shabat/eilat/ru/">Начало Шаббата в Эйлате</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>С какого часа накладывают тфилин в Эйлате сегодня?</summary><p>26.11.2026 в Эйлате это можно делать с мишеякир в 05:20, а по мнению некоторых законоучителей нашего поколения — с 05:15. Для других дней в Эйлате на странице есть таблица.</p></details>
+  <details><summary>До какого времени накладывают тфилин в Эйлате?</summary><p>До заката в Эйлате: 26.11.2026 — в 16:41, а в течение года — между 16:40 и 19:44.</p></details>
+  <details><summary>Когда мишеякир в Эйлате самый ранний и самый поздний?</summary><p>Самый ранний в Эйлате — 13.6.2027, в 04:42. Самый поздний — 30.10.2027, в 06:01.</p></details>
+  <details><summary>Сколько времени есть в Эйлате, чтобы наложить тфилин, в короткий зимний день?</summary><p>Между мишеякир и закатом в Эйлате в самый короткий день года — 11 ч 9 мин (21.12.2026, с 05:37 до 16:45), а в самый длинный — 15 ч (21.6.2027, с 04:43 до 19:43).</p></details>
+  <details><summary>Чем время тфилин в Эйлате отличается от времени в Иерусалиме?</summary><p>В конце июня мишеякир в Эйлате наступает на 9 мин. позже, чем в Иерусалиме, а закат — на 4 мин. раньше, чем в Иерусалиме. В конце декабря мишеякир в Эйлате наступает на 3 мин. раньше, чем в Иерусалиме, а закат — на 6 мин. позже, чем в Иерусалиме.</p></details>
+  <details><summary>Как получать напоминание о тфилин по времени Эйлата?</summary><p>Нажмите в инструменте «Календарь на полгода для Эйлата» и откройте файл на телефоне. Каждое напоминание рассчитано по закату в Эйлате в этот день, бесплатно и без регистрации.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Время накладывания тфилин в других городах</h2>
+  <nav class="sb-chips" aria-label="Время накладывания тфилин в других городах"><a href="/kodesh/tefillin/yerushalaim/ru/">Иерусалим</a><a href="/kodesh/tefillin/tel-aviv/ru/">Тель-Авив</a><a href="/kodesh/tefillin/haifa/ru/">Хайфа</a><a href="/kodesh/tefillin/beer-sheva/ru/">Беэр-Шева</a><a href="/kodesh/tefillin/petah-tikva/ru/">Петах-Тиква</a><a href="/kodesh/tefillin/rishon-lezion/ru/">Ришон-ле-Цион</a><a href="/kodesh/tefillin/netanya/ru/">Нетания</a><a href="/kodesh/tefillin/ashdod/ru/">Ашдод</a><a href="/kodesh/tefillin/bnei-brak/ru/">Бней-Брак</a><a href="/kodesh/tefillin/holon/ru/">Холон</a><a href="/kodesh/tefillin/ramat-gan/ru/">Рамат-Ган</a><a href="/kodesh/tefillin/bat-yam/ru/">Бат-Ям</a><a href="/kodesh/tefillin/rehovot/ru/">Реховот</a><a href="/kodesh/tefillin/ashkelon/ru/">Ашкелон</a><a href="/kodesh/tefillin/beit-shemesh/ru/">Бейт-Шемеш</a><a href="/kodesh/tefillin/modiin/ru/">Модиин</a><a href="/kodesh/tefillin/herzliya/ru/">Герцлия</a><a href="/kodesh/tefillin/kfar-saba/ru/">Кфар-Сава</a><a href="/kodesh/tefillin/raanana/ru/">Раанана</a><a href="/kodesh/tefillin/hadera/ru/">Хадера</a><a href="/kodesh/tefillin/lod/ru/">Лод</a><a href="/kodesh/tefillin/ramla/ru/">Рамле</a><a href="/kodesh/tefillin/kiryat-gat/ru/">Кирьят-Гат</a><a href="/kodesh/tefillin/dimona/ru/">Димона</a><a href="/kodesh/tefillin/eilat/ru/" aria-current="page">Эйлат</a><a href="/kodesh/tefillin/hevron/ru/">Хеврон и Кирьят-Арба</a><a href="/kodesh/tefillin/tveria/ru/">Тверия</a><a href="/kodesh/tefillin/tzfat/ru/">Цфат</a><a href="/kodesh/tefillin/afula/ru/">Афула</a><a href="/kodesh/tefillin/akko/ru/">Акко</a><a href="/kodesh/tefillin/nahariya/ru/">Нагария</a><a href="/kodesh/tefillin/karmiel/ru/">Кармиэль</a><a href="/kodesh/tefillin/kiryat-shmona/ru/">Кирьят-Шмона</a></nav>
+</section>

@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "shiur_ru",
+ "title": "Флаер для урока Торы: картинка и лист A5 | Еврейские инструменты",
+ "description": "Флаер для урока Торы бесплатно: тема, кто ведёт, когда и где. Получите картинку для группы, текст с навигацией и лист A5 для печати.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#si-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.si-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать объявление об уроке Торы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Укажите тему, ведущего, когда и где, выберите оформление и размер и поделитесь.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, лист A5 или сохранение в PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли объявление для учёбы в память об усопшем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, это один из типов объявлений.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, бесплатно и без регистрации.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/shiur-ru.js\" defer></script>",
+ "og_title": "Флаер для урока Торы: бесплатно и за минуту",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "флаер для урока",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Флаер для урока Торы: оформите и распечатайте</h1>
+  <p class="sub">Для урока, постоянного урока, вечера изучения или лекции. Укажите тему, кто ведёт, когда и где. Получите картинку для группы и лист A5, чтобы повесить в синагоге.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="si-form" novalidate>
+    <div class="si-row">
+      <div class="field"><label for="si-k">Тип</label><select id="si-k" name="k"><option value="shiur">Урок</option><option value="kavua">Постоянный урок</option><option value="erev">Вечер изучения</option><option value="harzaa">Лекция</option><option value="siyum">Сиюм и праздничная трапеза</option><option value="limud">Учёба в память об усопшем</option><option value="other">Другое</option></select></div>
+      <div class="field" id="si-kother-wrap" hidden><label for="si-kother">Что написано сверху</label><input id="si-kother" name="kother" type="text" maxlength="30" placeholder="Включая вечер"></div>
+    </div>
+    <div class="field"><label for="si-topic">Критерий</label><input id="si-topic" name="topic" type="text" maxlength="60" placeholder="Законы Шаббата дома"></div>
+    <div class="field"><label for="si-sub">Строка пояснения <span class="opt">(необязательно)</span></label><input id="si-sub" name="sub" type="text" maxlength="80" placeholder="От Гемары до практической Галахи, простым языком"></div>
+    <div class="field"><label for="si-by">Кто ведёт урок</label><input id="si-by" name="by" type="text" maxlength="40" placeholder="Рав Моше Коэн"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-day">Когда</label><input id="si-day" name="day" type="text" maxlength="50" placeholder="Каждый вторник"></div>
+      <div class="field"><label for="si-time">Время</label><input id="si-time" name="time" type="text" maxlength="20" placeholder="20:30"></div>
+    </div>
+    <div class="field"><label for="si-place">Где</label><input id="si-place" name="place" type="text" maxlength="70" placeholder="Синагога «Оэль Ицхак», улица Герцля, 10"></div>
+    <div class="field"><label for="si-note">Дополнительная строка <span class="opt">(необязательно)</span></label><input id="si-note" name="note" type="text" maxlength="70" placeholder="Лёгкое угощение · для мужчин и женщин"></div>
+    <div class="field"><label for="si-contact">Подробнее <span class="opt">(необязательно)</span></label><input id="si-contact" name="contact" type="text" maxlength="50" placeholder="Подробности: 050-0000000"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-theme">Оформление</label><select id="si-theme" name="theme"><option value="night">Синий с золотом</option><option value="parch">Пергамент</option><option value="black">Чёрный с золотом</option><option value="white">Чистый белый (экономит чернила)</option><option value="sky">Голубой</option><option value="olive">Оливковый</option></select></div>
+      <div class="field"><label for="si-size">Размер</label><select id="si-size" name="size"><option value="square">Квадрат (для группы)</option><option value="story">Вертикально (статус)</option><option value="a5">Лист A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="si-canvas" width="1080" height="1080" role="img" aria-label="Предпросмотр флаера"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="si-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-print">Распечатать лист A5</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="si-wa" target="_blank" rel="noopener">Отправить текстом в WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="si-dl">Сохранить картинку</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-text">Скопировать текстом</button>
+  </div>
+  <p class="ios-tip" id="si-tip" hidden>Картинка сохранена в телефоне. Теперь откройте WhatsApp и прикрепите её из галереи.</p>
+  <p class="disclaimer">При печати можно выбрать «Сохранить как PDF» и отправить файл. Флаер создаётся в вашем телефоне и у нас не сохраняется.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Записываете урок? <a class="gold" href="/kelim/tamlul/shiur/ru/">Расшифровка урока в текст</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Объявление об уроке и вечере изучения за минуту</h2>
+  <p>Для урока, постоянного урока, вечера изучения, лекции, сиюма с праздничной трапезой или учёбы в память об усопшем. Укажите тему, кто ведёт, когда и где, и получите оформленный флаер.</p>
+  <h3>Картинка и лист для печати</h3>
+  <p>Квадрат для группы, вертикальный формат для статуса или лист A5, чтобы повесить в синагоге. Шесть вариантов оформления. Можно также отправить текстом в WhatsApp.</p>
+  <p>Флаер создаётся в телефоне и у нас не сохраняется. Записываете урок? <a class="gold" href="/kelim/tamlul/shiur/ru/">Расшифровка урока в текст</a>. И лист для участников: <a class="gold" href="/kodesh/mekorot/ru/">лист источников</a>.</p>
+  <h2>Оформление флаера: что в нём писать</h2>
+  <p>Флаер урока должен быстро отвечать на вопросы того, кто его видит: какая тема, кто ведёт, когда и где. Тема главная, поэтому она написана крупно. Под ней можно добавить поясняющую строку, например «Законы Шаббата на практике». Дальше идут имя ведущего, день и час, место и ещё одна строка вроде «для мужчин и женщин» или «лёгкое угощение». В конце телефон для подробностей. Стоит попросить кого-нибудь прочитать флаер перед отправкой, чтобы убедиться, что день и час указаны верно.</p>
+  <h3>Флаер для постоянного урока и разового события</h3>
+  <p>Для постоянного урока сделайте один флаер и используйте его каждую неделю: отправляйте в группу в день урока и вешайте в синагоге. Для вечера изучения, лекции, сиюма с праздничной трапезой или учёбы в память об усопшем выберите подходящий тип. Если меняется время, исправьте одну строку и отправьте снова.</p>
+  <h3>Шесть вариантов оформления, три размера</h3>
+  <p>Синий с золотом, пергамент, чёрный с золотом, чистый белый, экономящий чернила, голубой и оливковый. Квадрат для группы в WhatsApp, вертикальный формат для статуса и лист A5 для печати. Можно отправить и просто текст — тем, кто предпочитает обычное сообщение. Выбирайте оформление под настроение: праздничное для сиюма трактата, спокойное для учёбы в память об усопшем.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Тот, кто ведёт урок или организует вечер изучения, обычно делает это добровольно, и у него нет ни времени, ни бюджета на дизайнера. Инструмент входит в еврейские инструменты: без регистрации, без рекламы, и флаер у нас не сохраняется.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать объявление об уроке Торы?</summary><p>Укажите тему, ведущего, когда и где, выберите оформление и размер и поделитесь.</p></details>
+  <details><summary>Можно распечатать?</summary><p>Да, лист A5 или сохранение в PDF.</p></details>
+  <details><summary>Есть ли объявление для учёбы в память об усопшем?</summary><p>Да, это один из типов объявлений.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да, бесплатно и без регистрации.</p></details>
+</section>
+<!--/seo-txt-->
