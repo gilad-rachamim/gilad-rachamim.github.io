@@ -102,6 +102,7 @@
    "n": "שבת, חגים וזמנים",
    "e": "🕯️",
    "prefix": [
+    "/kodesh/tikun-korim/",
     "/kodesh/sukkot/chidot/",
     "/kodesh/purim-halacha/",
     "/kodesh/purim/chidon/",
@@ -166,6 +167,7 @@
    "n": "נפש, אבל ותמיכה",
    "e": "💙",
    "prefix": [
+    "/kodesh/minhagei-avelut/",
     "/kelim/maakav-hergelim/", "/kelim/dapim-super-al/", "/nefesh/",
     "/kodesh/azkara/",
     "/kodesh/yahrzeit/",
