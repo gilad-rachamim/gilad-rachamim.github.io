@@ -1,0 +1,138 @@
+<!--meta {
+ "site": "esek",
+ "nav": "seo",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "esek_seo_es",
+ "title": "Analizador SEO gratis: revise su sitio ahora",
+ "description": "Analizador SEO gratis: puntuación, velocidad y accesibilidad con las herramientas de Google y correcciones ordenadas, también para Wix y WordPress.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-seo.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo reviso gratis el SEO de un sitio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba la dirección en el cuadro de arriba y presione \\\"Revisar el sitio\\\". Después de 20 a 60 segundos recibe un puntaje de SEO, velocidad, accesibilidad y seguridad, y una lista de arreglos en hebreo ordenada por importancia. Sin registro, sin correo y sin límite.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el puntaje SEO y cuál se considera bueno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El puntaje SEO de Lighthouse, la herramienta de Google, revisa los fundamentos técnicos de la página. 90 o más es bueno, de 50 a 89 requiere mejoras, y por debajo de 50 hay un problema que conviene atender de inmediato. Un puntaje de 100 significa que la base está bien, no que la página vaya a ser la primera en Google.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se revisa la velocidad del sitio en Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La revisión ejecuta PageSpeed Insights de Google y muestra las Core Web Vitals: LCP, INP y CLS. Elija \\\"En celular\\\" para ver lo que Google posiciona, o \\\"En computadora\\\" para comparar.\"}}, {\"@type\": \"Question\", \"name\": \"¿La revisión pondrá mi sitio en el primer lugar de Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Nadie puede garantizar un puesto en Google. La revisión encuentra problemas técnicos que estorban a Google, y corregirlos quita obstáculos. El puesto en Google depende también del contenido, de cuánto responde la página a la búsqueda y de los enlaces desde otros sitios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué el puntaje cambia un poco entre una revisión y otra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El puntaje de velocidad se mide de nuevo cada vez, y lo afectan la carga del servidor y la red. Diferencias de unos pocos puntos son normales. Para comparar antes y después de un arreglo, revise la misma dirección en el mismo modo (celular o computadora).\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo revisar todo el sitio y no solo una página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aquí cada revisión es de una página, y puede revisar varias páginas una tras otra. Para escanear todo el sitio, hasta 50 páginas, con títulos duplicados, enlaces rotos y páginas huérfanas, puede pedírselo gratis a Gilad Rachamim por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con la dirección que reviso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se envía solo a Google PageSpeed Insights para la revisión. Nuestro sitio no la guarda. La lista \\\"Mis revisiones\\\" se guarda solo en su navegador, y puede borrarla con un clic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-seo-es.js\" defer></script>",
+ "og_title": "Analizador SEO gratis: revise su sitio ahora",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Análisis SEO de un sitio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Analizador SEO para posicionar en Google</h1>
+  <p class="sub">Escriba la dirección de un sitio y el propio Google lo revisa: puntaje SEO, velocidad en el celular, accesibilidad y seguridad. Recibe una lista de arreglos ordenada por importancia, y para cada uno una explicación sencilla de por qué importa y cómo corregirlo, también en Wix y WordPress. Sin registro y sin correo.</p>
+</header>
+
+<div class="tool sx">
+  <form class="sx-box no-print" id="sx-form" novalidate aria-labelledby="sx-form-h">
+    <h2 id="sx-form-h" class="vh">Revisar un sitio</h2>
+    <label for="sx-url">La dirección del sitio o de una página concreta</label>
+    <div class="sx-in">
+      <input id="sx-url" type="url" inputmode="url" dir="ltr" autocomplete="url" spellcheck="false" placeholder="example.co.il" required>
+      <button class="btn btn-gold" id="sx-go" type="submit">Revisar el sitio</button>
+    </div>
+    <div class="es-tabs" id="sx-strat" role="group" aria-label="Revisar en celular o en computadora">
+      <button type="button" data-s="mobile" aria-pressed="true">📱 En celular (lo que Google posiciona)</button>
+      <button type="button" data-s="desktop" aria-pressed="false">💻 En computadora</button>
+    </div>
+    <div class="sx-prog" id="sx-prog" hidden role="status" aria-live="polite"><span class="sx-spin" aria-hidden="true"></span><span id="sx-step"></span></div>
+    <p class="sx-msg" id="sx-msg" role="alert"></p>
+    <p class="sx-small">La revisión tarda de 20 a 60 segundos y corre en los servidores de Google (PageSpeed Insights). La dirección se envía solo a Google, y sus revisiones anteriores se guardan solo en este navegador.</p>
+  </form>
+
+  <section class="sx-out" id="sx-out" hidden aria-labelledby="sx-rep-h" aria-live="polite"></section>
+
+  <section class="sx-hist no-print" id="sx-hist" hidden aria-labelledby="sx-hist-h">
+    <h2 id="sx-hist-h">Mis revisiones</h2>
+    <p class="sx-small" style="margin:0 0 .5rem">Un clic vuelve a revisar y muestra qué mejoró desde entonces.</p>
+    <ul id="sx-hlist"></ul>
+    <button class="sx-hclear" type="button" id="sx-hclear">Borrar la lista</button>
+  </section>
+
+  <section class="k-sec sx-partner no-print" aria-labelledby="sx-partner-h" style="padding-inline:0">
+    <h2 id="sx-partner-h">¿Quiere más que una revisión? Sea socio del proyecto</h2>
+    <div class="sx-value">
+      <p><b>La revisión aquí es gratuita para todos, sin límite.</b> Forma parte del proyecto de herramientas de Gilad Rachamim: herramientas digitales gratuitas, para que el mundo sea realmente accesible.</p>
+      <p>Quien quiera que su sitio avance lo más lejos posible puede sumarse como socio del proyecto. Los niveles son múltiplos de jai, y cada shéquel se destina a continuar las herramientas gratuitas del sitio.</p>
+    </div>
+    <div class="sx-tiers">
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Escaneo de todo el sitio</span><b>Gratis</b><small>Hasta 50 páginas, informe completo en hebreo</small></div>
+        <ul>
+          <li>Todas las páginas del sitio, no solo una: títulos duplicados, páginas sin H1, enlaces rotos, páginas huérfanas y mapa del sitio.</li>
+          <li>Cada problema según su importancia, y cómo corregirlo.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="אשמח לסריקה חינמית של כל האתר (בדיקת SEO באתר הכלים)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Pedir un escaneo</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Jai</span><b>18 <span lang="he" dir="rtl">₪</span></b><small>Socio del proyecto</small></div>
+        <ul>
+          <li>El informe, y además <b>los 5 arreglos más importantes para su sitio</b>, explicados paso a paso para que usted los haga.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="אשמח לשותפות במיזם במדרגה של 18 ₪ (בדיקת SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Elegir 18 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Jai x 10</span><b>180 <span lang="he" dir="rtl">₪</span></b><small>Socio del proyecto</small></div>
+        <ul>
+          <li><b>Revisión de un experto:</b> qué busca la gente en su rubro y quiénes son los 5 competidores que aparecen antes que usted en Google.</li>
+          <li>Un plan de trabajo página por página, para hasta 5 páginas principales.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="אשמח לשותפות במיזם במדרגה של 180 ₪ (בדיקת מומחה SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Elegir 180 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="sx-tier sx-tier-on">
+        <div class="sx-t-tag">Lo más adecuado para el sitio de un negocio pequeño</div>
+        <div class="sx-t-h"><span>Jai x 20</span><b>360 <span lang="he" dir="rtl">₪</span></b><small>Socio del proyecto, sitio de hasta 15 páginas</small></div>
+        <ul>
+          <li><b>Corrección completa:</b> todos los arreglos técnicos, títulos, descripciones, H1, Schema y enlaces internos.</li>
+          <li>Un nuevo escaneo después de 30 días, con un informe del antes y el después.</li>
+        </ul>
+        <a class="btn btn-gold" data-sx-tier="אשמח לשותפות במיזם במדרגה של 360 ₪ (תיקון SEO מלא)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Elegir 360 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Jai x 50</span><b>900 <span lang="he" dir="rtl">₪</span></b><small>Socio fundador del proyecto, sitio de hasta 50 páginas</small></div>
+        <ul>
+          <li><b>Todo lo del nivel de 360 <span lang="he" dir="rtl">₪</span></b>, para un sitio de hasta 50 páginas.</li>
+          <li>Puesta en orden del perfil del negocio en Google (Google Business).</li>
+          <li><b>2 páginas nuevas</b> para búsquedas que la gente hace y que faltan en el sitio.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="אשמח לשותפות מייסדת במיזם, 900 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Elegir 900 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="sx-tier sx-tier-vip">
+        <div class="sx-t-tag">VIP</div>
+        <div class="sx-t-h"><span>Jai x 100</span><b>1,800 <span lang="he" dir="rtl">₪</span></b><small>Socio VIP del proyecto, un año de acompañamiento</small></div>
+        <ul>
+          <li><b>Todo</b>, y además un año de acompañamiento: un escaneo cada mes y un informe del antes y el después.</li>
+          <li>Una página de aterrizaje ajustada a la búsqueda principal del negocio.</li>
+          <li>El nombre del negocio en la página de socios del proyecto.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="אשמח לשותפות VIP במיזם, 1,800 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Elegir VIP</a>
+      </div>
+    </div>
+    <p class="sx-chesed"><b>Gilad Rachamim está aquí para ayudar a cada persona a definir lo que más le conviene.</b> ¿Un sitio más grande o un pedido especial? Lo conversamos y lo ajustamos juntos. Es <b>un proyecto de jésed: no es una inversión, ni una compra ni una suscripción</b>.</p>
+    <p class="sx-small">Nadie puede garantizar un puesto en Google, y nosotros tampoco. Lo que sí se garantiza: todo lo que está escrito en el nivel se hará, y usted recibirá un informe que muestra qué cambió.</p>
+    <div class="actions"><a class="btn btn-gold" data-sx-tier="אשמח לדבר על שותפות במיזם (בדיקת SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Hablar con Gilad Rachamim por WhatsApp</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Análisis SEO gratis para sitios web, en hebreo, con explicación de cómo corregir cada problema:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo que tenga un sitio</a></div>
+  </section>
+</div>
+<script type="application/json" id="sx-demo-data">{"url":"https://hakelim.com/esek/","final":"https://hakelim.com/esek/","strategy":"mobile","t":1794674865379,"lh":"13.6.0","s":{"seo":100,"performance":90,"accessibility":100,"best-practices":100},"issues":[{"id":"render-blocking-insight","cat":"performance","sev":3,"ti":"Archivos que bloquean la visualización de la página","why":"El navegador espera a los archivos CSS y JavaScript antes de mostrar algo.","fix":"Cargue los scripts con defer y deje al inicio de la página solo el CSS indispensable.","wix":"","wp":"","dv":"Ahorro estimado: 150 ms","it":["https://hakelim.com/assets/esek.css?v=57a23893","https://hakelim.com/assets/kelim.css?v=fc6db9fc","https://hakelim.com/assets/site.css?v=416f172f","https://hakelim.com/assets/seo-txt.css?v=821664ee"],"lt":"Solicitudes que bloquean el renderizado"},{"id":"unused-javascript","cat":"performance","sev":3,"ti":"Código JavaScript que no se usa","why":"El celular descarga y procesa código que no hace nada en esta página.","fix":"Quite los complementos y scripts innecesarios y cargue el código solo en las páginas que lo necesiten.","wix":"","wp":"","dv":"Ahorro estimado: 74 KiB","it":["https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"],"lt":"Reducir el JavaScript sin usar"}],"pass":["La indexación de la página no está bloqueada","El documento tiene un elemento <title>","El documento tiene una metadescripción","El código de estado HTTP de la página es correcto","Los enlaces tienen texto descriptivo","Los enlaces se pueden rastrear","El archivo robots.txt es válido","Las imágenes tienen el atributo [alt]","El documento tiene un hreflang válido","El documento tiene un rel=canonical válido"],"field":null,"lab":{"largest-contentful-paint":{"v":"2.6 s","sc":0.86},"cumulative-layout-shift":{"v":"0","sc":1},"total-blocking-time":{"v":"90 ms","sc":0.99},"first-contentful-paint":{"v":"2.6 s","sc":0.62},"speed-index":{"v":"4.4 s","sc":0.73}},"stack":[]}</script>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Análisis SEO de un sitio: qué se revisa y por qué importa</h2>
+  <p>El SEO (posicionamiento orgánico) es todo lo que ayuda a Google a entender su sitio y a mostrarlo a quien busca. Un análisis SEO encuentra lo que estorba: una página bloqueada para Google por error, un título faltante, una descripción que no invita a hacer clic, imágenes pesadas que vuelven lento el celular o enlaces que Google no puede seguir. La revisión aquí usa PageSpeed Insights y Lighthouse, las herramientas del propio Google, y traduce los resultados a un hebreo sencillo con un orden de trabajo claro.</p>
+  <h3>Revisar el posicionamiento del sitio en Google: cuatro puntajes</h3>
+  <p><b>SEO</b> Revisa los fundamentos técnicos: que la página esté abierta para Google, con título y descripción, enlaces correctos, canonical correcto y un robots.txt correcto. <b>Velocidad</b> Mide qué tan rápido carga la página en un celular promedio con la red celular. <b>Accesibilidad</b> Comprueba que el sitio sea cómodo para todos, incluidos quienes usan un lector de pantalla; en Israel la mayoría de los sitios de negocios y de prestadores de servicios están obligados a ser accesibles según el reglamento. <b>Confiabilidad y seguridad</b> Comprueba HTTPS, errores en la página y buenas prácticas recomendadas. Un puntaje de 90 o más es bueno, de 50 a 89 requiere mejoras, y por debajo de 50 conviene atenderlo cuanto antes.</p>
+  <h3>Prueba de velocidad del sitio: Core Web Vitals</h3>
+  <p>Google mide tres cosas que los visitantes perciben: LCP, cuánto tarda en aparecer el contenido principal (bueno: hasta 2.5 segundos); INP, qué tan rápido responde la página a un clic (bueno: hasta 200 milisegundos); y CLS, cuánto salta la página mientras carga (bueno: hasta 0.1). Cuando hay suficientes visitantes, el informe muestra sus datos reales de Chrome de los últimos 28 días. En un sitio pequeño aparecerán las mediciones de laboratorio de Google.</p>
+  <h3>Qué hacer con el informe</h3>
+  <p>Empiece por arriba. Un problema crítico (por ejemplo, una página bloqueada para Google) importa más que todo lo demás junto. Después de corregirlo, revise de nuevo la misma dirección, y el informe mostrará qué mejoró desde la revisión anterior. Conviene revisar tanto la página de inicio como las páginas que traen clientes: una página de servicio, de precios o de contacto. La revisión técnica es el comienzo; para llegar alto en Google también hace falta contenido que responda exactamente a lo que la gente busca, y enlaces desde otros sitios. Más herramientas para el negocio: <a class="gold" href="/esek/qr/">QR con diseño</a>, <a class="gold" href="/esek/tfutsa/">Lista de difusión para clientes</a> y <a class="gold" href="/esek/ptiha/">Lista de verificación para abrir un negocio</a>, con el paso de Google Business.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo reviso gratis el SEO de un sitio?</summary><p>Escriba la dirección en el cuadro de arriba y presione "Revisar el sitio". Después de 20 a 60 segundos recibe un puntaje de SEO, velocidad, accesibilidad y seguridad, y una lista de arreglos en hebreo ordenada por importancia. Sin registro, sin correo y sin límite.</p></details>
+  <details><summary>¿Qué es el puntaje SEO y cuál se considera bueno?</summary><p>El puntaje SEO de Lighthouse, la herramienta de Google, revisa los fundamentos técnicos de la página. 90 o más es bueno, de 50 a 89 requiere mejoras, y por debajo de 50 hay un problema que conviene atender de inmediato. Un puntaje de 100 significa que la base está bien, no que la página vaya a ser la primera en Google.</p></details>
+  <details><summary>¿Cómo se revisa la velocidad del sitio en Google?</summary><p>La revisión ejecuta PageSpeed Insights de Google y muestra las Core Web Vitals: LCP, INP y CLS. Elija "En celular" para ver lo que Google posiciona, o "En computadora" para comparar.</p></details>
+  <details><summary>¿La revisión pondrá mi sitio en el primer lugar de Google?</summary><p>No. Nadie puede garantizar un puesto en Google. La revisión encuentra problemas técnicos que estorban a Google, y corregirlos quita obstáculos. El puesto en Google depende también del contenido, de cuánto responde la página a la búsqueda y de los enlaces desde otros sitios.</p></details>
+  <details><summary>¿Por qué el puntaje cambia un poco entre una revisión y otra?</summary><p>El puntaje de velocidad se mide de nuevo cada vez, y lo afectan la carga del servidor y la red. Diferencias de unos pocos puntos son normales. Para comparar antes y después de un arreglo, revise la misma dirección en el mismo modo (celular o computadora).</p></details>
+  <details><summary>¿Puedo revisar todo el sitio y no solo una página?</summary><p>Aquí cada revisión es de una página, y puede revisar varias páginas una tras otra. Para escanear todo el sitio, hasta 50 páginas, con títulos duplicados, enlaces rotos y páginas huérfanas, puede pedírselo gratis a Gilad Rachamim por WhatsApp.</p></details>
+  <details><summary>¿Qué pasa con la dirección que reviso?</summary><p>Se envía solo a Google PageSpeed Insights para la revisión. Nuestro sitio no la guarda. La lista "Mis revisiones" se guarda solo en su navegador, y puede borrarla con un clic.</p></details>
+</section>
+<!--/seo-txt-->

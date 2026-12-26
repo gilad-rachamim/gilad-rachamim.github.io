@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kahoot",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kahoot_es",
+ "title": "Crear Kahoot o quiz similar: hágalo gratis",
+ "description": "Crear Kahoot o un quiz parecido, gratis: para docentes y animadores. Elija tema, nivel y número de preguntas y el quiz queda listo. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-kahoot.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se carga el quiz en Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Descargue el archivo. En Kahoot haga clic en Create y luego en Kahoot, y en el lado de las preguntas en Add question y luego en Import spreadsheet. Elija el archivo descargado y haga clic en Add questions.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar el quiz sin Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Mostrar en clase sin Kahoot» presenta las preguntas en la pantalla, una tras otra, con un botón para mostrar la respuesta. También puede imprimir una hoja de preguntas.\"}}, {\"@type\": \"Question\", \"name\": \"Ya tengo preguntas en Word o en WhatsApp. ¿Puedo convertirlas en un archivo de Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Pegue las preguntas en el cuadro de la parte superior de la página: una pregunta por línea, debajo de 2 a 4 respuestas, y un asterisco o ✓ junto a la correcta. Haga clic, verifique que no haya avisos y se descargará un archivo para importar en Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo agregar mis propias preguntas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede editar cada pregunta recibida y agregar preguntas con el botón «Agregar una pregunta propia».\"}}, {\"@type\": \"Question\", \"name\": \"¿El generador cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El generador es gratis y sin registro. Kahoot en sí es un servicio aparte, con sus propias condiciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se prepara un quiz de Kahoot en pocos minutos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija tema, nivel y cantidad de preguntas y el generador prepara un quiz listo. Puede revisar las preguntas y después cargar el quiz en Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse para preparar un quiz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El generador es abierto, gratis y sin registro. Solo para jugar el quiz dentro de Kahoot se necesita una cuenta de Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo crear un Kahoot gratis en hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija aquí tema, nivel y cantidad de preguntas y obtenga un quiz listo en hebreo, gratis y sin registro. Después cárguelo en Kahoot. Kahoot tiene su propia cuenta, con condiciones que fija Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el código de juego de Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El código de juego (Game PIN) es un número que Kahoot crea al iniciar una partida. Los alumnos entran en kahoot.it y lo escriben para unirse. El código se crea en Kahoot y no en este generador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay Kahoot sobre animales o países del mundo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Este generador tiene quizzes sobre festividades, Tanaj y la Tierra de Israel. Todavía no hay quizzes sobre animales o países. Puede agregar sus propias preguntas en cualquier quiz o pedir un tema nuevo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-es.js\" defer></script><script src=\"/assets/limudim-kahoot-es.js\" defer></script><script src=\"/assets/kahoot-paste.js\" defer></script>",
+ "og_title": "Crear Kahoot o quiz similar: hágalo gratis",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Generador de quizzes para Kahoot",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Crear un quiz tipo Kahoot</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límites, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Para maestros y guías. Elija un tema de las festividades, del Tanaj o de la Tierra de Israel y obtenga un quiz listo (en hebreo). Edite lo que quiera y descargue un archivo que entra directo en Kahoot.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <section class="panel no-print" id="kh-paste" aria-labelledby="kh-paste-h" style="margin-bottom:1rem">
+    <h2 id="kh-paste-h">Pegue preguntas y reciba un archivo de Kahoot</h2>
+    <p class="kh-hint">¿Tiene preguntas en Word o en WhatsApp? Una pregunta por línea, debajo de 2 a 4 respuestas, y un asterisco (*) o <span lang="he" dir="rtl">✓</span> junto a la respuesta correcta.</p>
+    <label class="kh-lbl" for="kh-paste-t">Sus preguntas</label>
+    <textarea id="kh-paste-t" rows="7" placeholder="¿Cuál es la capital de Israel?
+Tel Aviv
+Jerusalén *
+Haifa
+
+¿Cuántas velas se encienden el último día de Janucá?
+✓ Ocho y el shamash
+Siete" style="width:100%;box-sizing:border-box;font:inherit;color:var(--body);background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;resize:vertical"></textarea>
+    <div class="btns"><button class="btn btn-gold" type="button" id="kh-paste-go" style="min-height:44px">Convertir en archivo de Kahoot</button><button class="btn btn-line" type="button" id="kh-paste-demo" style="min-height:44px">Ver un ejemplo</button></div>
+    <p class="kh-hint" id="kh-paste-msg" aria-live="polite"></p>
+  </section>
+
+  <form class="panel no-print" id="kh-form" novalidate>
+    <h2>1. ¿Sobre qué es el quiz?</h2>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="kh-season">La próxima festividad</button><button class="linkish" type="button" id="kh-all">Todos los temas</button></div>
+    <div id="kh-topics" style="display:grid;gap:.8rem"></div>
+    <p class="kh-hint" id="kh-avail" aria-live="polite"></p>
+    <div class="kh-row">
+      <div><label for="kh-n">Cuántas preguntas</label><select id="kh-n"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div><label for="kh-lvl">Nivel</label><select id="kh-lvl"><option value="easy">Fácil (jardín y primaria)</option><option value="mid">Intermedio</option><option value="mix" selected>Mixto</option><option value="hard">Desafiante</option></select></div>
+      <div><label for="kh-time">Tiempo por pregunta</label><select id="kh-time"><option value="10">10 segundos</option><option value="20" selected>20 segundos</option><option value="30">30 segundos</option><option value="60">Un minuto</option></select></div>
+    </div>
+    <div><label class="kh-lbl" for="kh-title">Nombre del quiz (opcional)</label><input class="kh-title" id="kh-title" type="text" maxlength="80" placeholder="Por ejemplo: Quiz de Janucá para 5.º grado"></div>
+    <button class="btn btn-gold" type="submit">Armar el quiz</button>
+  </form>
+
+  <section id="kh-out" hidden style="margin-top:1.4rem">
+    <div class="sum-box">
+      <p class="kh-hint" id="kh-example" hidden>Este es un ejemplo sobre la próxima festividad. Puede editarlo o elegir un tema arriba y armar uno nuevo.</p>
+      <label class="kh-lbl" for="kh-qtitle" style="margin-top:.3rem">Nombre del quiz</label>
+      <input class="kh-title" id="kh-qtitle" type="text" maxlength="80">
+      <p class="big-n" id="kh-count" style="margin-top:.5rem"></p>
+      <p class="kh-hint" id="kh-short"></p>
+      <div class="btns no-print" style="margin-top:.8rem">
+        <button class="btn btn-gold" type="button" id="kh-xlsx">Descargar archivo para Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-present">Mostrar en clase sin Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-print-btn">Imprimir hoja de preguntas</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-copy">Copiar como texto</button>
+      </div>
+      <p class="kh-hint" id="kh-msg" aria-live="polite" style="color:var(--no)"></p>
+    </div>
+
+    <div class="kh-how no-print" id="kh-done" hidden style="margin-top:1rem">
+      <b>El archivo se descargó. Así se carga en Kahoot:</b>
+      <ol>
+        <li>Entre en kahoot.com y haga clic en <b>Create</b> <span lang="he" dir="rtl">←</span> <b>Kahoot</b>.</li>
+        <li>En el lado de las preguntas haga clic en <b>Add question</b> <span lang="he" dir="rtl">←</span> <b>Import spreadsheet</b> (importar desde una hoja de cálculo).</li>
+        <li>Elija el archivo descargado y haga clic en <b>Add questions</b>. Las preguntas entran con las respuestas y el tiempo.</li>
+      </ol>
+      <p class="kh-hint" style="margin-top:.4rem">Con textos en hebreo conviene revisar en Kahoot que la primera pregunta se vea bien antes de empezar a jugar en clase.</p>
+    </div>
+
+    <div class="kh-list" id="kh-list"></div>
+    <div class="btns no-print" style="margin-top:1rem">
+      <button class="btn btn-line btn-sm" type="button" id="kh-add">+ Agregar una pregunta propia</button>
+      <button class="linkish" type="button" id="kh-reset">Empezar un quiz nuevo</button>
+    </div>
+  </section>
+
+  <div id="kh-print"></div>
+
+  <div class="kh-show" id="kh-show" hidden role="dialog" aria-label="Presentación del quiz en clase">
+    <div class="bar"><span id="kh-s-pos"></span><span class="clock" id="kh-s-clock"></span><button class="x" type="button" id="kh-s-x">Salir <span lang="he" dir="rtl">✕</span></button></div>
+    <div class="mid"><h2 id="kh-s-q"></h2><div class="tiles" id="kh-s-tiles"></div></div>
+    <div class="nav"><button class="sec" type="button" id="kh-s-prev"><span lang="he" dir="rtl">←</span> Anterior</button><button type="button" id="kh-s-rev">Mostrar la respuesta</button><button type="button" id="kh-s-next">Siguiente pregunta <span lang="he" dir="rtl">→</span></button></div>
+  </div>
+
+  <div class="share-row no-print" style="margin-top:1.6rem"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Generador de cuestionarios para Kahoot sobre las festividades, el Tanaj y la Tierra de Israel. Elija un tema y reciba un cuestionario listo, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un maestro o guía por WhatsApp</a></div>
+  <p class="disclaimer no-print">Hay más de 200 preguntas en el banco y se agregan más. ¿Encontró un error en una pregunta o quiere un tema nuevo? <a class="gold" href="/kelim/bakasha/">Escríbame</a>. La herramienta no está vinculada con la empresa Kahoot. Parte del <a class="gold" href="/kelim/">proyecto de herramientas de Gilad Rachamim</a> · gratis · se guarda solo en su dispositivo.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un Kahoot listo para la clase en un minuto</h2>
+  <p>El generador está pensado para maestros, maestras de jardín, guías de movimientos juveniles y padres que preparan un quiz para la mesa de la festividad. En lugar de escribir veinte preguntas solo, elija un tema y obtenga un quiz de opción múltiple listo, con cuatro respuestas por pregunta (en hebreo).</p>
+  <h3>Cómo preparar un quiz</h3>
+  <p>Elija de qué trata el quiz: la próxima festividad o un tema de las festividades, el Tanaj y la Tierra de Israel. Elija cuántas preguntas, de 5 a 30, el nivel, desde jardín y primaria hasta desafiante, y el tiempo por pregunta. Cuando el quiz está listo puede editar cada pregunta y agregar las suyas. Después hay cuatro formas de usarlo: descargar un archivo de Excel e importarlo a Kahoot, mostrarlo en clase directamente desde la página sin Kahoot, imprimir una hoja de preguntas o copiarlo como texto y enviarlo.</p>
+  <h3>Kahoot en hebreo: qué ya está listo y qué puede adaptar</h3>
+  <p>La forma más corta de tener un Kahoot en hebreo es no escribir pregunta tras pregunta. Elija un tema listo, reciba un quiz en hebreo con cuatro respuestas por pregunta y revíselo. Puede cambiar una respuesta, borrar una pregunta que no conviene al curso o agregar una propia. Así el quiz se ajusta exactamente al grupo, a la edad y al tiempo que tiene. Al final descargue un archivo y cárguelo en Kahoot con tres clics, o muestre las preguntas en la pantalla sin Kahoot, cuando no hay internet en el aula o cuando quiere un juego tranquilo.</p>
+  <p>Consejo para maestros: antes de jugar en clase, pruebe el quiz una vez usted solo. Así ve si la primera pregunta se ve bien y si el tiempo por pregunta es adecuado para la edad. Un quiz de 10 preguntas con veinte segundos cada una dura unos 4 minutos, suficiente para abrir o resumir una clase.</p>
+  <h3>Es bueno saber</h3>
+  <p>El banco tiene más de 200 preguntas y se agregan más. La herramienta no está vinculada con la empresa Kahoot. Solo prepara un archivo en un formato que Kahoot puede importar. Con textos en hebreo conviene revisar en Kahoot que la primera pregunta se vea bien antes de empezar a jugar en clase. ¿Encontró un error en una pregunta o quiere un tema nuevo? Puede escribirme desde la página.</p>
+  <h3>Ideas de uso</h3>
+  <p>Un quiz corto sobre la próxima festividad al empezar la clase, un repaso de una parashá o de un libro del Tanaj antes de un examen, una noche familiar alrededor de la mesa de la festividad o una actividad en el movimiento juvenil. En el nivel fácil las preguntas sirven para jardín y los primeros grados, y en el nivel desafiante también para adultos. Si no hay proyector, puede imprimir una hoja de preguntas y repartirla en grupos, o copiar el quiz como texto y enviarlo al grupo de WhatsApp del curso. Todo es gratis y sus quizzes se guardan solo en su dispositivo.</p>
+  <p>¿Necesita más preguntas de cultura general? <a class="gold" href="/kelim/chashiva/chidon/sheelot/">Preguntas de trivia con respuestas</a>, listas para copiar e imprimir (en hebreo).</p>
+  <h3>De Kahoot al juego en clase</h3>
+  <p>Copie las preguntas a Kahoot y siga como siempre.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se carga el quiz en Kahoot?</summary><p>Descargue el archivo. En Kahoot haga clic en Create y luego en Kahoot, y en el lado de las preguntas en Add question y luego en Import spreadsheet. Elija el archivo descargado y haga clic en Add questions.</p></details>
+  <details><summary>¿Se puede usar el quiz sin Kahoot?</summary><p>Sí. «Mostrar en clase sin Kahoot» presenta las preguntas en la pantalla, una tras otra, con un botón para mostrar la respuesta. También puede imprimir una hoja de preguntas.</p></details>
+  <details><summary>Ya tengo preguntas en Word o en WhatsApp. ¿Puedo convertirlas en un archivo de Kahoot?</summary><p>Sí. Pegue las preguntas en el cuadro de la parte superior de la página: una pregunta por línea, debajo de 2 a 4 respuestas, y un asterisco o <span lang="he" dir="rtl">✓</span> junto a la correcta. Haga clic, verifique que no haya avisos y se descargará un archivo para importar en Kahoot.</p></details>
+  <details><summary>¿Puedo agregar mis propias preguntas?</summary><p>Sí. Puede editar cada pregunta recibida y agregar preguntas con el botón «Agregar una pregunta propia».</p></details>
+  <details><summary>¿El generador cuesta dinero?</summary><p>No. El generador es gratis y sin registro. Kahoot en sí es un servicio aparte, con sus propias condiciones.</p></details>
+  <details><summary>¿Cómo se prepara un quiz de Kahoot en pocos minutos?</summary><p>Elija tema, nivel y cantidad de preguntas y el generador prepara un quiz listo. Puede revisar las preguntas y después cargar el quiz en Kahoot.</p></details>
+  <details><summary>¿Hay que registrarse para preparar un quiz?</summary><p>No. El generador es abierto, gratis y sin registro. Solo para jugar el quiz dentro de Kahoot se necesita una cuenta de Kahoot.</p></details>
+  <details><summary>¿Cómo crear un Kahoot gratis en hebreo?</summary><p>Elija aquí tema, nivel y cantidad de preguntas y obtenga un quiz listo en hebreo, gratis y sin registro. Después cárguelo en Kahoot. Kahoot tiene su propia cuenta, con condiciones que fija Kahoot.</p></details>
+  <details><summary>¿Qué es el código de juego de Kahoot?</summary><p>El código de juego (Game PIN) es un número que Kahoot crea al iniciar una partida. Los alumnos entran en kahoot.it y lo escriben para unirse. El código se crea en Kahoot y no en este generador.</p></details>
+  <details><summary>¿Hay Kahoot sobre animales o países del mundo?</summary><p>Este generador tiene quizzes sobre festividades, Tanaj y la Tierra de Israel. Todavía no hay quizzes sobre animales o países. Puede agregar sus propias preguntas en cualquier quiz o pedir un tema nuevo.</p></details>
+</section>
+<!--/seo-txt-->

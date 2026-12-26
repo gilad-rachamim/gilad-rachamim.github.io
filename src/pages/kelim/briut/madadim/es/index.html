@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "madadim_es",
+ "title": "Registro de presión arterial: anote hoy mismo",
+ "description": "Registro de presión arterial en el celular: presión, glucosa, peso, pulso y temperatura, para enviar al médico. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.md-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.md-row .field{min-width:0}.md-list{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}.md-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.md-list .v{font-family:var(--serif);font-size:1.3rem;color:var(--cream);direction:ltr}.md-list small{display:block;color:var(--muted);font-size:.88rem}.md-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.md-paper{margin-top:1.6rem}.md-paper h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}.md-paper p{color:var(--parchment)}.md-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 .8rem;font-size:.85rem;color:var(--parchment)}.md-table th,.md-table td{border:1px solid var(--muted);padding:.3rem .15rem;text-align:center;height:1.9rem;overflow-wrap:anywhere}#md-pr{display:none}@media print{body.md-printing{background:#fff!important}body.md-printing>*{display:none!important}body.md-printing>#md-pr{display:block!important;direction:rtl;color:#000;background:#fff}#md-pr h2{font-size:18pt;margin:0 0 3mm;color:#000}#md-pr p{font-size:11pt;margin:0 0 3mm;color:#000}#md-pr .md-table{color:#000;font-size:11pt;margin:0 0 3mm}#md-pr th,#md-pr td{border:1px solid #000;height:8.4mm;padding:0 1mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se lleva un diario de presión arterial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada medición con fecha y hora, y agregue una nota cuando haga falta. Con esta herramienta toma un segundo, y toda la lista se le envía al médico.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta dice si la presión es normal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo registra. Pregunte a su médico qué es normal para usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿También puedo anotar glucosa y peso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí: presión arterial, glucosa, peso, pulso y temperatura.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿A qué hora del día debo medir la presión?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A la misma hora cada día, según lo que le haya pedido el médico. Muchos médicos piden medir en la mañana y en la noche.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo envío todas las mediciones al médico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pulse \\\"Enviar al médico\\\" y toda la lista sale en un solo mensaje por WhatsApp o por correo, con fecha y hora de cada medición.\"}}]}</script>",
+ "foot": "<script src=\"/assets/madadim-es.js\" defer></script>",
+ "og_title": "Registro de presión arterial: anote hoy mismo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/"
+  ],
+  [
+   "Diario de mediciones",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Registro de presión arterial, glucosa y peso</h1>
+  <p class="sub">Anote una medición en un segundo y, cuando su médico pregunte, envíele toda la lista. Todo se guarda solo en su celular.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="md-form" novalidate>
+    <div class="tabs" id="md-type" role="tablist"></div>
+    <div class="md-row" id="md-vals"></div>
+    <div class="field"><label for="md-when">¿Cuándo?</label><input id="md-when" type="datetime-local"></div>
+    <div class="field"><label for="md-note">Nota <span class="opt">(opcional)</span></label><input id="md-note" type="text" maxlength="60" placeholder="En ayunas / después de caminar / antes de la pastilla"></div>
+    <button class="btn btn-gold btn-block" type="submit">Anotar</button>
+    <p class="note" id="md-msg" aria-live="polite"></p>
+  </form>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.4rem" id="md-h">Las mediciones</h2>
+  <ul class="md-list" id="md-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="md-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar al médico</a>
+    <button class="btn btn-line btn-sm" type="button" id="md-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">La herramienta solo registra y no interpreta los números. Pregunte a su médico qué es normal para usted. En una emergencia: Maguén David Adom (MADA) <span dir="ltr">101</span>.</p>
+  <section class="md-paper" id="md-paper" aria-labelledby="md-paper-h">
+    <h2 id="md-paper-h">Tabla de control de presión arterial para imprimir</h2>
+    <p>¿Prefiere anotar en papel? Imprima una tabla en blanco de una página o guárdela como PDF.</p>
+    <table class="md-table" id="md-table">
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Sistólica</th><th scope="col">Diastólica</th><th scope="col">Pulso</th><th scope="col">Nota</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <button class="btn btn-gold btn-block" type="button" id="md-print">Imprimir tabla en blanco</button>
+  </section>
+  <p class="k-next no-print">🩺 ¿Tiene cita con el médico? <a class="gold" href="/kelim/briut/rofe/">Hoja para preparar la consulta</a> · 💊 <a class="gold" href="/kelim/briut/trufot/">Lista de medicamentos</a></p>
+  <p class="k-next no-print">🗂 ¿Varios médicos y documentos? <a class="gold" href="/kelim/briut/tik-refui/">Expediente médico personal</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Cómo obtener un resumen de su información médica</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Diario de mediciones en el celular: presión arterial, azúcar, peso. Envíe al médico la lista completa. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Diario de presión y glucosa, sin aplicación</h2>
+  <p>¿El médico le pidió medirse la presión cada mañana durante dos semanas o controlar la glucosa? En lugar de una tabla en papel, notas sueltas y fotos del aparato, anote aquí cada medición en un segundo: presión arterial, glucosa, peso, pulso o temperatura, con fecha y hora.</p>
+  <h3>Envíe toda la lista a su médico</h3>
+  <p>Cuando el médico pregunte "¿cómo estuvo la semana?", envíele por WhatsApp todas las mediciones de una sola vez, o cópielas en un correo. Puede agregar una nota a cada medición, por ejemplo "después de comer" o "antes del medicamento".</p>
+  <h3>Registra, no interpreta</h3>
+  <p>La herramienta solo registra y no dice si el número es normal. Pregunte a su médico qué es normal para usted. En una emergencia, llame a Maguén David Adom (MADA) al 101. Todo se guarda solo en su celular. Antes de una cita: <a class="gold" href="/kelim/briut/rofe/">Hoja para preparar la consulta médica</a> y <a class="gold" href="/kelim/briut/trufot/">Mi lista de medicamentos</a>.</p>
+  <h2>Tabla de control de presión arterial: qué anotar</h2>
+  <p>En cada medición anote lo que muestra el aparato, con fecha y hora. Una nota breve ayuda al médico a entender el panorama: después de descansar, después de comer, antes de un medicamento o después de un esfuerzo. Cuántas veces medir y a qué horas lo decide el médico o la enfermera. Aquí solo se anota, para que ninguna medición se pierda. Lo mismo con la glucosa, el peso, el pulso y la temperatura: elija el tipo de medición y anótela.</p>
+  <h3>Celular o una hoja en el refrigerador</h3>
+  <p>La tabla en papel se queda en casa cuando usted va al médico, y a veces se pierde. La lista en el celular siempre está con usted, y puede enviarla a su médico por WhatsApp o copiarla en un correo antes de la cita. Y si le resulta más cómodo escribir a mano, aquí también hay una <a class="gold" href="#md-paper">Tabla en blanco para imprimir</a>. También sirve para quien acompaña a un padre mayor y anota por él. Así llega a la cita con todos los datos.</p>
+  <h3>Por qué es gratis y sin registro</h3>
+  <p>Las mediciones de salud son información privada. Por eso no hay registro ni cuenta, y las mediciones se guardan solo en su celular y no se nos envían. No hay anuncios ni pagos. La herramienta es parte del proyecto de herramientas de Gilad Rachamim.</p>
+  <h3>Consejos para medir la presión en casa</h3>
+  <p>Mida a la misma hora cada día, después de cinco minutos sentado y tranquilo, con la espalda apoyada y el brazo sobre una mesa a la altura del corazón. No mida justo después de tomar café, fumar o hacer esfuerzo. Conviene medir dos veces con un minuto de diferencia y anotar las dos mediciones. Qué significan los números y cuál es su meta lo decide el médico.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se lleva un diario de presión arterial?</summary><p>Anote cada medición con fecha y hora, y agregue una nota cuando haga falta. Con esta herramienta toma un segundo, y toda la lista se le envía al médico.</p></details>
+  <details><summary>¿La herramienta dice si la presión es normal?</summary><p>No. Solo registra. Pregunte a su médico qué es normal para usted.</p></details>
+  <details><summary>¿También puedo anotar glucosa y peso?</summary><p>Sí: presión arterial, glucosa, peso, pulso y temperatura.</p></details>
+  <details><summary>¿Ustedes guardan mis datos?</summary><p>No. Se guardan solo en su celular.</p></details>
+  <details><summary>¿A qué hora del día debo medir la presión?</summary><p>A la misma hora cada día, según lo que le haya pedido el médico. Muchos médicos piden medir en la mañana y en la noche.</p></details>
+  <details><summary>¿Cómo envío todas las mediciones al médico?</summary><p>Pulse "Enviar al médico" y toda la lista sale en un solo mensaje por WhatsApp o por correo, con fecha y hora de cada medición.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">¿Está controlando su peso? <a href="/kelim/briut/kaloriot/">Un presupuesto semanal que deja espacio para Shabat</a>.</p>

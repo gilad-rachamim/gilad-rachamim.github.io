@@ -1,0 +1,130 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "studio_es",
+ "title": "Editor de fotos online gratis: diseñe ahora",
+ "description": "Editor de fotos online gratis y diseño en hebreo: describa su idea, elija entre 3 propuestas y quite el fondo. Sin registro ni marca de agua.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/studio-fonts.css\"><link rel=\"stylesheet\" href=\"/assets/studio.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿El estudio es de verdad gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin registro y sin pago. El asistente que diseña con palabras tiene un cupo diario gratuito, y el diseño manual siempre está disponible.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede quitar el fondo de una foto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Quitar fondo» recorta a una persona u objeto y lo deja sobre transparencia. Se hace en su dispositivo y la imagen no se envía a ninguna parte.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué formato se guarda el diseño?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Como imagen (PNG o JPG) o como PDF, y también puede imprimirlo o compartirlo directamente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mis diseños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su navegador. Cuando usa el asistente, se le envía una versión pequeña de las imágenes para que pueda verlas, y no se guarda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es una alternativa a Canva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para diseños sencillos como una publicación, una invitación, un anuncio o una historia, sí, gratis y con hebreo completo. Para trabajos grandes con un equipo y cientos de plantillas, Canva todavía ofrece más.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo editar una foto de la galería del celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija una foto de la galería, recórtela, agregue texto o quite el fondo, y guárdela de nuevo en el celular como imagen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar un código QR al diseño?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la sección QR e íconos ingrese un enlace y obtendrá un código QR que puede mover y agrandar dentro del diseño.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/studio-es.js\" defer></script>",
+ "og_title": "Editor de fotos online gratis: diseñe ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Estudio de diseño",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print sd-hero">
+  <h1>Editor de fotos online gratis y diseño en hebreo</h1>
+  <p class="sub">Como Canva, gratis. Escriba con sus palabras lo que quiere y el asistente lo diseña. Luego cambie todo usted mismo: arrastre, agregue imágenes, texto y subtítulos, y guárdelo como imagen o PDF.</p>
+</header>
+<div id="sd-app" class="sd-app no-print">
+  <section class="sd-ai" aria-labelledby="sd-ai-h">
+    <label id="sd-ai-h" for="sd-ai-text"><span lang="he" dir="rtl">✨</span> ¿Qué quiere diseñar? Escríbalo con sus palabras</label>
+    <div class="sd-dest-l">¿Dónde lo va a usar?</div>
+    <div class="sd-dest" id="sd-dest" role="group" aria-label="Dónde lo va a usar"></div>
+    <textarea id="sd-ai-text" rows="2" maxlength="1500" dir="rtl" placeholder="Por ejemplo: invitación al bar mitzvá de Yossi, el jueves a las 18:00 en el salón del jardín, en azul y dorado, con la foto que subí de fondo"></textarea>
+    <div class="sd-ai-row">
+      <button type="button" class="btn btn-gold btn-sm" data-ai="new"><span lang="he" dir="rtl">✨</span> Diséñelo</button>
+      <button type="button" class="btn btn-line btn-sm" data-ai="edit" id="sd-ai-mode-edit">Cambiar el diseño en pantalla</button>
+    </div>
+    <p id="sd-status" class="sd-status" role="status" aria-live="polite" hidden></p>
+    <div id="sd-choices" class="sd-choices" hidden></div>
+  </section>
+
+  <div class="sd-top">
+    <div class="sd-tabs" role="group" aria-label="Herramientas">
+      <button type="button" data-tab="ai"><span lang="he" dir="rtl">✨</span> Asistente</button>
+      <button type="button" data-tab="tpl">Plantillas</button>
+      <button type="button" data-tab="text">Texto</button>
+      <button type="button" data-tab="img">Imágenes y PDF</button>
+      <button type="button" data-tab="shape">Formas</button>
+      <button type="button" data-tab="qr">QR e íconos</button>
+      <button type="button" data-tab="layers">Capas</button>
+      <button type="button" data-tab="bg">Fondo y colores</button>
+      <button type="button" data-tab="size">Tamaño y destino</button>
+      <button type="button" data-tab="file">Proyecto</button>
+    </div>
+    <div class="sd-acts">
+      <button type="button" id="sd-undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><span lang="he" dir="rtl">↶</span> Deshacer</button>
+      <button type="button" id="sd-redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><span lang="he" dir="rtl">↷</span> Rehacer</button>
+    </div>
+  </div>
+
+  <div class="sd-main">
+    <aside class="sd-side" id="sd-side" aria-label="Opciones"><button type="button" class="sd-grab" id="sd-grab" aria-expanded="true" aria-controls="sd-panel"><span></span>Opciones</button><div id="sd-panel"></div></aside>
+    <div class="sd-work">
+      <div class="sd-viewport" id="sd-viewport">
+        <div class="sd-holder" id="sd-holder">
+          <div class="sd-page" id="sd-page"></div>
+          <div class="sd-ui" id="sd-ui"></div>
+        </div>
+      </div>
+      <div class="sd-zoom" id="sd-zoom" role="group" aria-label="Zoom"><button type="button" data-zm="out" aria-label="Reducir"><span lang="he" dir="rtl">−</span></button><span id="sd-zoom-v">100%</span><button type="button" data-zm="in" aria-label="Ampliar">+</button><button type="button" data-zm="fit">Ajustar a la pantalla</button></div>
+      <div class="sd-pages" id="sd-pages"></div>
+      <div class="sd-out">
+        <button type="button" class="btn btn-gold btn-sm" data-out-kind="share"><svg class="ic"><use href="#wa"/></svg> Enviar / compartir</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="png">Guardar imagen (PNG)</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="jpg">JPG</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="pdf">PDF</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="print">Imprimir</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="sd-file-img" accept="image/*" multiple hidden>
+  <input type="file" id="sd-file-bg" accept="image/*" hidden>
+  <input type="file" id="sd-file-pdf" accept="application/pdf,.pdf" hidden>
+  <input type="file" id="sd-file-open" accept=".json,application/json" hidden>
+</div>
+<div class="tool no-print sd-foot">
+  <h2>Cómo se usa</h2>
+  <ol class="sd-how">
+    <li><b>Escriba al asistente</b> lo que quiere (o elija una plantilla). Él prepara 3 propuestas y usted elige una. Puede adjuntar imágenes antes: el asistente las ve, elige colores que combinen con ellas y deja las caras libres de texto.</li>
+    <li><b>Toque cualquier cosa del diseño</b> para cambiarla: arrástrela, agrándela desde las esquinas, gírela desde el círculo de arriba. Con doble clic en un texto se escribe directamente sobre él.</li>
+    <li><b>¿Quiere un cambio?</b> Escriba al asistente «agrande el título y ponga el fondo más oscuro» y toque «Cambiar el diseño en pantalla».</li>
+    <li><b>Imágenes:</b> «Quitar fondo» recorta a una persona u objeto y lo deja sobre transparencia. «Recortar y mover» elige qué parte se ve, y «Marco con forma» convierte la imagen en círculo, corazón, arco, hexágono o estrella.</li>
+    <li><b>En el celular:</b> pellizque con dos dedos para ampliar, arrastre un dedo sobre un espacio vacío para desplazarse, y el panel de opciones se abre desde abajo.</li>
+    <li><b>Guarde</b> como imagen para WhatsApp y estados, o como PDF para imprimir. Un documento PDF se puede abrir, escribir encima y volver a guardar.</li>
+  </ol>
+  <p class="disclaimer">El diseño y las imágenes se guardan solo en su dispositivo, en este navegador. Cuando usa el asistente, se le envía lo que usted escribió, la estructura del diseño y una versión pequeña (512 píxeles) de las imágenes del diseño, para que pueda verlas. No las guardamos, y si no toca el asistente, nada sale del dispositivo. Quitar el fondo se hace por completo en su dispositivo (la primera vez se descarga una herramienta de unos 57MB, y después funciona al instante, incluso sin internet). El asistente es gratuito y tiene un cupo diario; si está ocupado, puede seguir diseñando a mano.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Estudio de diseño en hebreo, como Canva y gratis: escriba con palabras lo que quiere y él lo diseña. Publicaciones, invitaciones, anuncios y texto sobre fotos:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<div id="sd-print" class="sd-print" aria-hidden="true"></div>
+
+<!--madrich-->
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Diseño gratis de publicaciones, anuncios e invitaciones</h2>
+  <p>El estudio es para quien necesita un diseño bonito y no tiene experiencia: dueños de pequeños negocios que preparan una publicación o un anuncio, gabaím (encargados de sinagoga) y organizadores de eventos, maestros, y quien quiera una invitación o un estado de WhatsApp. Todo en hebreo, de derecha a izquierda, con fuentes hebreas.</p>
+  <h3>Cómo diseñar</h3>
+  <p>Escriba al asistente con sus palabras lo que quiere y elija dónde va a usar el diseño. El asistente prepara tres propuestas y usted elige una. También puede empezar con una plantilla lista. Luego cambie todo usted mismo: toque cualquier cosa para arrastrarla, agrandarla o girarla, y con doble clic en un texto escriba directamente sobre él. ¿Quiere un cambio? Escriba al asistente, por ejemplo «agrande el título», y él cambia el diseño en pantalla.</p>
+  <h3>Imágenes, quitar fondo y guardar</h3>
+  <p>«Quitar fondo» recorta a una persona u objeto y lo deja sobre fondo transparente. Puede recortar una imagen y ponerla en un marco en forma de círculo, corazón, arco, hexágono o estrella. También hay capas, códigos QR e íconos. Al final guárdelo como imagen para WhatsApp y estados, o como PDF para imprimir. Un archivo PDF existente se puede abrir, escribir encima y volver a guardar.</p>
+  <h3>Privacidad y límites</h3>
+  <p>El diseño y las imágenes se guardan solo en su navegador. Quitar el fondo se hace por completo en su dispositivo, y la primera vez se descarga para ello una herramienta de unos 57MB. El asistente tiene un cupo diario gratuito, y cuando está ocupado puede seguir diseñando a mano. Sin registro y sin pago.</p>
+  <h3>Editar fotos en hebreo, sin descargar programas</h3>
+  <p>El estudio funciona en el navegador, en el celular y la computadora, y sirve para una edición de fotos sencilla y rápida: recortar y ajustar al tamaño de una publicación, una historia o una impresión, agregar texto en hebreo escrito correctamente de derecha a izquierda, marcos, colores de fondo y quitar el fondo de una foto con un toque. No hace falta registrarse, no hay marca de agua ni versión de pago. Quien está acostumbrado a Canva encontrará aquí la misma idea (elegir una plantilla, cambiar texto e imagen y guardar), pero con un hebreo que no se invierte y con un asistente que diseña según lo que usted le escribe.</p>
+  <h3>Ideas para diseñar</h3>
+  <p>Una invitación de bar mitzvá o de sheva brajot, un anuncio de una clase de Torá, una publicación para un pequeño negocio, un estado de WhatsApp, un letrero para una tienda, un diploma de reconocimiento para una clase o una tarjeta de cumpleaños. Escriba con sus palabras lo que quiere, por ejemplo una invitación para un brit milá el martes por la noche, y el asistente propone tres puntos de partida que puede cambiar.</p>
+  <h3>Consejos para que el diseño se vea bien en el celular</h3>
+  <p>La mayoría de la gente verá el diseño en el celular, así que conviene texto grande y pocas palabras. Un color oscuro sobre fondo claro se lee mejor. Antes de guardar, amplíe la vista al 100% y compruebe que todas las letras se vean claras. Si necesita que se unan a un grupo o a un sitio, agregue un código QR desde la sección QR e íconos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿El estudio es de verdad gratis?</summary><p>Sí. Sin registro y sin pago. El asistente que diseña con palabras tiene un cupo diario gratuito, y el diseño manual siempre está disponible.</p></details>
+  <details><summary>¿Se puede quitar el fondo de una foto?</summary><p>Sí. «Quitar fondo» recorta a una persona u objeto y lo deja sobre transparencia. Se hace en su dispositivo y la imagen no se envía a ninguna parte.</p></details>
+  <details><summary>¿En qué formato se guarda el diseño?</summary><p>Como imagen (PNG o JPG) o como PDF, y también puede imprimirlo o compartirlo directamente.</p></details>
+  <details><summary>¿Ustedes guardan mis diseños?</summary><p>No. Se guardan solo en su navegador. Cuando usa el asistente, se le envía una versión pequeña de las imágenes para que pueda verlas, y no se guarda.</p></details>
+  <details><summary>¿Es una alternativa a Canva?</summary><p>Para diseños sencillos como una publicación, una invitación, un anuncio o una historia, sí, gratis y con hebreo completo. Para trabajos grandes con un equipo y cientos de plantillas, Canva todavía ofrece más.</p></details>
+  <details><summary>¿Puedo editar una foto de la galería del celular?</summary><p>Sí. Elija una foto de la galería, recórtela, agregue texto o quite el fondo, y guárdela de nuevo en el celular como imagen.</p></details>
+  <details><summary>¿Se puede agregar un código QR al diseño?</summary><p>Sí. En la sección QR e íconos ingrese un enlace y obtendrá un código QR que puede mover y agrandar dentro del diseño.</p></details>
+</section>
+<!--/seo-txt-->

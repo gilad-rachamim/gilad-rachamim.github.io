@@ -19,7 +19,7 @@
   function addDays(ymd, n) { var p = ymd.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return today(d); }
   var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
   function dayName(ymd) { var p = ymd.split('-'); return DAYS[new Date(+p[0], +p[1] - 1, +p[2]).getDay()]; }
-  function heDate(ts) { var d = new Date(ts); return d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' · ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); }
+  function heDate(ts) { var d = new Date(ts); return d.toLocaleDateString(ES ? 'es-419' : 'he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' · ' + d.toLocaleTimeString(ES ? 'es-419' : 'he-IL', { hour: '2-digit', minute: '2-digit' }); }
   function telHref(p) { return 'tel:' + String(p || '').replace(/[^\d*#+]/g, ''); }
   function waHref(p, text) {
     var d = String(p || '').replace(/\D/g, '');
@@ -407,11 +407,11 @@
   if (mb) {
     var letters = load('letters', []), shown = -1;
     function renderLetters() {
-      $('m-count').textContent = letters.length ? 'שמורים אצלך ' + letters.length + (letters.length === 1 ? ' מכתב' : ' מכתבים') + '.' : 'עוד אין מכתבים. כשטוב, כתבו את הראשון.';
+      $('m-count').textContent = letters.length ? (ES ? 'Cartas guardadas: ' + letters.length + '.' : 'שמורים אצלך ' + letters.length + (letters.length === 1 ? ' מכתב' : ' מכתבים') + '.') : (ES ? 'Todavía no hay cartas. Cuando esté bien, escriba la primera.' : 'עוד אין מכתבים. כשטוב, כתבו את הראשון.');
       $('m-bad').disabled = !letters.length;
       var box = $('m-list');
       box.innerHTML = letters.slice().reverse().map(function (L) {
-        return '<div class="entry"><div class="when">' + esc(heDate(L.t)) + (L.to ? ' · ' + esc(L.to) : '') + '</div><div class="txt">' + esc(L.text) + '</div><div class="acts"><button class="linkish" type="button" data-mdel="' + L.t + '">למחוק</button></div></div>';
+        return '<div class="entry"><div class="when">' + esc(heDate(L.t)) + (L.to ? ' · ' + esc(L.to) : '') + '</div><div class="txt">' + esc(L.text) + '</div><div class="acts"><button class="linkish" type="button" data-mdel="' + L.t + '">' + (ES ? 'Eliminar' : 'למחוק') + '</button></div></div>';
       }).join('');
     }
     $('m-form').addEventListener('submit', function (e) {
@@ -419,7 +419,7 @@
       var text = $('m-text').value.trim(); if (!text) return;
       letters.push({ t: Date.now(), text: text, to: $('m-to').value });
       save('letters', letters); $('m-text').value = '';
-      renderLetters(); flash($('m-saved'), 'המכתב שמור. הוא יחכה לך ✓');
+      renderLetters(); flash($('m-saved'), ES ? 'Carta guardada. Lo estará esperando ✓' : 'המכתב שמור. הוא יחכה לך ✓');
       used('write');
     });
     $('m-bad').addEventListener('click', function () {
@@ -427,7 +427,7 @@
       shown = shown < 0 ? letters.length - 1 : (shown - 1 + letters.length) % letters.length;
       var L = letters[shown], box = $('m-show');
       box.hidden = false;
-      box.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">ממך, ב-' + esc(new Date(L.t).toLocaleDateString('he-IL')) + '</span>';
+      box.querySelector('.letter').innerHTML = esc(L.text) + '<span class="from">' + (ES ? 'De usted, el ' : 'ממך, ב-') + esc(new Date(L.t).toLocaleDateString(ES ? 'es-419' : 'he-IL')) + '</span>';
       $('m-more').hidden = letters.length < 2;
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
       used('read');
@@ -435,7 +435,7 @@
     $('m-more').addEventListener('click', function () { $('m-bad').click(); });
     $('m-list').addEventListener('click', function (e) {
       var d = e.target.closest('[data-mdel]'); if (!d) return;
-      if (!confirm('למחוק את המכתב הזה?')) return;
+      if (!confirm(ES ? '¿Eliminar esta carta?' : 'למחוק את המכתב הזה?')) return;
       letters = letters.filter(function (x) { return String(x.t) !== d.getAttribute('data-mdel'); });
       save('letters', letters); renderLetters();
     });

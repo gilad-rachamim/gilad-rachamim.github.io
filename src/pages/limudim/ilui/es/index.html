@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "ilui",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "ilui_es",
+ "title": "Mishná por un difunto: estudie según su nombre",
+ "description": "Mishná por un difunto: escriba el nombre y reciba mishnayot según sus letras, o un programa para imprimir y compartir. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué mishnayot se estudian leilui nishmat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se acostumbra estudiar mishnayot que comienzan con las letras del nombre y, para un difunto, también con las letras de \\\"neshamá\\\". La herramienta las encuentra sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede armar un plan de estudio para los shloshim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija 30 días, Mishná o Tanaj, y recibirá el reparto por días.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan el nombre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Queda en el celular y en el enlace que usted envía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una página de dedicatoria para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con unas palabras en la página y firma si quiere.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede estudiar también por la curación o el éxito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija para qué es el estudio: por la elevación del alma, por la curación, por el éxito, por una buena pareja o por el mérito de alguien, y la página de dedicatoria se adapta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-es.js\"></script><script src=\"/assets/mishna-first-es.js\"></script><script src=\"/assets/limudim-ilui-es.js\"></script>",
+ "og_title": "Mishná por un difunto: estudie según su nombre",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Estudio en memoria y por el mérito",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Mishná por un difunto y por mérito</h1>
+  <p class="sub">Mishnayot según las letras del nombre, o un plan corto para la shivá, los shloshim o un año. Con una página de dedicatoria para imprimir y un enlace para compartir con la familia.</p>
+</header>
+
+<div class="tool">
+  <div id="il-out" hidden>
+    <div id="il-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="il-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Compartir por WhatsApp</a>
+        <button class="btn btn-line" type="button" id="il-print">Imprimir la página de dedicatoria</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="il-copy">Copiar el enlace</button><button class="linkish" type="button" id="il-again">Nuevo estudio</button></div>
+      <p class="status" id="il-copy-st" aria-live="polite"></p>
+      <p class="note">Todo lo que eligió está dentro del enlace. Quien lo abre ve la misma página y marca en su propio celular.</p>
+    </div>
+    <div class="panel no-print"><h3>Más para el mismo fin</h3><div class="il-more" id="il-more"></div></div>
+  </div>
+
+  <form class="panel no-print" id="il-new" novalidate>
+    <div id="il-form" style="display:grid;gap:.9rem">
+      <h2>Por quién es el estudio</h2>
+      <div class="field"><label for="il-k">Para qué</label><select id="il-k"><option value="niftar">Por la elevación del alma de</option><option value="refua">Por la curación de</option><option value="hatzlacha">Por el éxito de</option><option value="zivug">Por una buena pareja para</option><option value="zchut">Por el mérito de</option></select></div>
+      <div class="field"><label for="il-n">El nombre</label><input id="il-n" type="text" maxlength="50" placeholder="יעקב" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label for="il-bb">Hijo / hija</label><select id="il-bb"><option>Hijo (ben)</option><option>Hija (bat)</option></select></div>
+        <div class="field"><label for="il-par">Nombre del padre o la madre <span class="opt">(opcional)</span></label><input id="il-par" type="text" maxlength="40" placeholder="שרה" autocomplete="off"></div>
+      </div>
+
+      <div class="field"><span class="label">Qué se estudia</span>
+        <div class="seg2" role="radiogroup">
+          <label><input type="radio" name="il-mode" value="otiyot" checked><span><b>Mishnayot según las letras del nombre</b><small>Una mishná por cada letra</small></span></label>
+          <label><input type="radio" name="il-mode" value="plan"><span><b>Plan de estudio</b><small>Mishná o Tanaj, repartido por días</small></span></label>
+        </div>
+      </div>
+      <div id="il-plan-f" hidden style="display:grid;gap:.9rem">
+        <div class="row2">
+          <div class="field"><label for="il-what">Qué</label><select id="il-what"><option value="mishnah">Mishná</option><option value="tanakh">Tanaj y Tehilim</option></select></div>
+          <div class="field" id="il-unit-w"><label for="il-unit">Cada día</label><select id="il-unit"><option value="c">Capítulos</option><option value="m">Mishnayot</option></select></div>
+        </div>
+        <div class="field"><label for="il-part">Qué parte</label><select id="il-part"></select></div>
+        <div class="row2">
+          <div class="field"><label for="il-len">En cuánto tiempo</label><select id="il-len"><option value="7">Una semana (shivá)</option><option value="30" selected>30 días (shloshim)</option><option value="m11">11 meses</option><option value="y1">Un año</option><option value="date">Hasta una fecha</option></select></div>
+          <div class="field"><label for="il-start">Empezamos el</label><input id="il-start" type="date"></div>
+        </div>
+        <div class="field" id="il-until-w" hidden><label for="il-until">Terminamos el</label><input id="il-until" type="date"></div>
+      </div>
+      <div class="field"><label for="il-x">Unas palabras en la página <span class="opt">(opcional)</span></label><input id="il-x" type="text" maxlength="140" placeholder="A papá le encantaba estudiar mishnayot cada mañana"></div>
+      <div class="field"><label for="il-by">Firma <span class="opt">(opcional)</span></label><input id="il-by" type="text" maxlength="40" placeholder="La familia"></div>
+      <p class="status" id="il-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Preparar el estudio y la página de dedicatoria</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 El nombre queda en el celular y en el enlace que usted envía. Nosotros no guardamos nada.</p>
+    <p class="note" style="text-align:center">La primera letra de cada mishná se verificó con el texto de Sefaria (sefaria.org). La numeración de los capítulos sigue a Sefaria.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Estudio por la elevación del alma: mishnayot según las letras del nombre, con hoja de dedicatoria para imprimir" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mishnayot leilui nishmat según las letras del nombre</h2>
+  <p>Escriba el nombre y reciba una mishná por cada letra. Para un difunto se agregan también las letras de la palabra neshamá (alma). También puede elegir un plan de estudio de Mishná, Tanaj o Tehilim para la shivá, los shloshim, 11 meses o hasta una fecha.</p>
+  <h3>Para cada propósito</h3>
+  <p>Por la elevación del alma, por la curación, por una buena pareja y por el éxito. Recibe una página de dedicatoria para imprimir y un enlace para compartir con la familia. Quien abre el enlace ve la misma página y marca en su celular lo que estudió.</p>
+  <p>La primera letra de cada mishná se verificó con el texto de Sefaria. El nombre queda en el celular y en el enlace que usted envía, y nosotros no guardamos nada. ¿Quiere repartir entre varias personas? <a class="gold" href="/limudim/kvutza/">Estudio compartido en grupo</a>.</p>
+  <h2>Mishnayot según el nombre: cómo funciona la costumbre</h2>
+  <p>Se acostumbra estudiar mishnayot por la elevación del alma del difunto, y muchos recuerdan que la palabra "mishná" se compone de las mismas letras que la palabra "neshamá". Se eligen mishnayot que comienzan con las letras del nombre, letra por letra, y para un difunto se agregan también mishnayot de las letras <span lang="he" dir="rtl">נ, ש, מ, ה.</span> La herramienta hace la búsqueda por usted: escriba el nombre y recibirá la lista de mishnayot en orden, con el texto de Sefaria dentro de la página.</p>
+  <h2>Plan de estudio para la shivá, los shloshim y el año</h2>
+  <p>Quien quiera estudiar más que una mishná por letra elige un plan: Mishná, Tanaj o Tehilim, cuántos capítulos o mishnayot por día y por cuánto tiempo: una semana, treinta días, 11 meses, un año, o hasta una fecha que usted fije, por ejemplo hasta la azkará (yortzait). La herramienta reparte el estudio por días, y cada uno marca lo que estudió.</p>
+  <h3>Estudian juntos, cada uno desde su casa</h3>
+  <p>Todo lo que eligió está dentro del enlace. Envíelo por WhatsApp a la familia y a los amigos, y quien lo abra verá el mismo estudio y la página de dedicatoria. No hace falta registrarse, no hay anuncios y todo es gratis. Ante cualquier duda de halajá o costumbre, consulte a su rabino. Así toda la familia participa en el estudio, incluso quien vive lejos, y la página de dedicatoria se puede imprimir y dejar junto a los libros de Mishná.</p>
+  <h3>Cómo repartir el estudio en la familia</h3><p>Durante la shivá, cuando la familia está reunida, conviene elegir un plan corto y repartirlo entre hermanos, nietos y amigos. Cada uno toma algunas mishnayot y marca cuando termina. Quien vive lejos y no puede venir participa desde su casa con el mismo enlace. Para los shloshim o la azkará del año se puede elegir un plan más largo y volver a enviar el enlace antes de la fecha, para terminar juntos.</p><h3>La página de dedicatoria</h3><p>La página de dedicatoria muestra el nombre del difunto, el propósito del estudio y las mishnayot elegidas. Puede imprimirla y dejarla en la casa de duelo, en la sinagoga o junto a los libros de Mishná, para que quien entre sepa qué se estudia y por el mérito de quién. Antes de imprimir conviene revisar que el nombre y el nombre del padre o la madre estén escritos exactamente como la familia quiere.</p><h3>Para quien no está acostumbrado a estudiar Mishná</h3><p>El texto aparece dentro de la página, así que no hace falta un libro para empezar. Quien no está acostumbrado puede leer la mishná en voz alta, despacio, aunque no entienda cada palabra. Quien quiera profundizar puede elegir un plan pequeño, una o dos mishnayot por día, y preguntar a su rabino o a un amigo que estudie cuando algo no quede claro.</p><h3>Estudio por la curación y el éxito</h3><p>La página no es solo para quienes están de duelo. Puede elegir un estudio por la curación de un enfermo, por el éxito en un examen, por una pareja o antes de un nacimiento, y enviar el enlace a amigos que quieran ayudar. Cuando muchas personas estudian juntas por el mérito de alguien, sienten que hicieron algo por esa persona, aun desde lejos.</p>
+  <h3>Antes de la azkará</h3><p>Unas semanas antes de la azkará conviene abrir el enlace otra vez, ver cuánto se estudió y enviar un recordatorio a la familia. Así todos llegan a terminar, y en la azkará se puede contar que el estudio se completó. Quien quiera hacer un siyum puede elegir un plan que termine justo el día de la azkará y fijar esa fecha en la herramienta.</p>
+  <p>La herramienta es gratis y sin registro, y puede volver cuando quiera, para otro nombre u otro propósito, y armar un nuevo estudio en pocos minutos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <p><strong>¿Estudian cada semana en un grupo fijo?</strong> En el <a href="/limudim/chaluka/">reparto de estudio en grupo</a>  se abre un tablero con un solo enlace, cada uno toma una parte y marca "Estudié", y el tablero se renueva cada semana.</p>
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué mishnayot se estudian leilui nishmat?</summary><p>Se acostumbra estudiar mishnayot que comienzan con las letras del nombre y, para un difunto, también con las letras de "neshamá". La herramienta las encuentra sola.</p></details>
+  <details><summary>¿Se puede armar un plan de estudio para los shloshim?</summary><p>Sí. Elija 30 días, Mishná o Tanaj, y recibirá el reparto por días.</p></details>
+  <details><summary>¿Ustedes guardan el nombre?</summary><p>No. Queda en el celular y en el enlace que usted envía.</p></details>
+  <details><summary>¿Hay una página de dedicatoria para imprimir?</summary><p>Sí, con unas palabras en la página y firma si quiere.</p></details>
+  <details><summary>¿Se puede estudiar también por la curación o el éxito?</summary><p>Sí. Elija para qué es el estudio: por la elevación del alma, por la curación, por el éxito, por una buena pareja o por el mérito de alguien, y la página de dedicatoria se adapta.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

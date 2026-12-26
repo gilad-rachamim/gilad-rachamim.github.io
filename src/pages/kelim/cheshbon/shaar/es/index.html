@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_shaar_es",
+ "title": "Convertidor de shekels: calcule con tasa oficial",
+ "description": "Convertidor de shekels con la tasa representativa del Banco de Israel en cualquier fecha: dólar, euro, diferencias de cambio y facturas de Excel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es el tipo representativo del dólar hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta muestra arriba de la página el último tipo representativo publicado por el Banco de Israel, con su fecha. El tipo de hoy se publica en un día hábil, y hasta entonces se muestra el del día hábil anterior.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre el tipo representativo y el del banco?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El representativo es el tipo oficial que el Banco de Israel publica una vez al día. En el banco y en la casa de cambio se paga un tipo de compra o venta, que incluye un margen, por eso difiere del representativo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tipo se toma un viernes o festivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En los días en que el Banco de Israel no publica tipo, se usa el último representativo publicado antes. La herramienta lo hace sola e indica de qué fecha es.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calculan las diferencias de cambio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique el monto en la moneda por el tipo del día del pago y reste el monto registrado según el tipo del día de la factura. Si sale positivo, es una ganancia por diferencia de cambio; si es negativo, una pérdida.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué el tipo del yen se ve pequeño?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El Banco de Israel publica el tipo del yen japonés por cada 100 yenes. La herramienta divide según eso al convertir.\"}}, {\"@type\": \"Question\", \"name\": \"¿De dónde salen los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Del Banco de Israel, los tipos representativos oficiales. Pasan por un pequeño servidor del sitio que solo los guarda en caché, porque el Banco de Israel no permite que el navegador los lea directamente.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-shaar-es.js\" defer></script>",
+ "og_title": "Convertidor de shekels: calcule con tasa oficial",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Tipo de cambio oficial",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertidor de shekels: dólar y tasa representativa</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed (bondad): gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">El tipo de cambio representativo del Banco de Israel, de hoy y de cualquier fecha. Convierta un monto a shékels, revise las diferencias de cambio entre la factura y el pago, y pase una lista completa desde Excel.</p>
+</header>
+
+<div class="tool ch" id="shaar">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Cargando el tipo de cambio representativo<span lang="he" dir="rtl">…</span></p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Qué quiere hacer">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un monto</button>
+    <button type="button" data-v="diff" aria-pressed="false">Diferencias de cambio</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista desde Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Monto</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Moneda</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Según el tipo de cambio de la fecha</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Dirección</label><select id="sh-dir"><option value="to">De la moneda a shékels</option><option value="from">De shékels a la moneda</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Diferencias de cambio entre la factura y el pago</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Monto en la moneda</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Moneda</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Fecha de la factura</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Fecha del pago</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Lista de facturas en moneda extranjera</h2>
+    <div class="field"><label for="sm-list">Pegue desde Excel: fecha · monto · moneda (USD, EUR, $, <span lang="he" dir="rtl">€</span>) en cada línea. También puede incluir una descripción.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toda la lista</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Fuente: el Banco de Israel, con los tipos de cambio representativos que publica cada día hábil. En un día sin tipo (viernes, Shabat, festivo o antes de la publicación de hoy) se usa el último tipo representativo publicado antes, y la herramienta indica de qué fecha es. Los tipos llegan a través de un pequeño servidor del sitio, porque el Banco de Israel no permite que el navegador los lea directamente; los montos que escribe no se envían a ninguna parte.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tipo de cambio oficial del Banco de Israel de hoy y de cualquier fecha, con conversor y diferencias cambiarias – gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué es el tipo de cambio representativo y para qué se usa</h2>
+  <p>El tipo de cambio representativo es el que el Banco de Israel publica cada día hábil para el dólar, el euro y otras monedas. Se fija según las operaciones del mercado de divisas de ese día y sirve como tipo oficial: para facturas y cobros en moneda extranjera, contabilidad, declaraciones a la Autoridad Tributaria, contratos indexados al dólar y sentencias judiciales. Los bancos y las casas de cambio ofrecen tipos de compra y venta distintos del representativo, por eso quien necesita el tipo oficial lo consulta aquí.</p>
+  <h3>Tipo de cambio representativo de cualquier fecha</h3>
+  <p>Elija una fecha y la herramienta muestra el tipo representativo de ese día para todas las monedas. Si la fecha es viernes, Shabat, festivo o un día en que el Banco de Israel aún no publicó tipo, la herramienta toma el último publicado antes e indica de qué día es. Así se hace también en contabilidad: para una factura de un día sin tipo se registra según el último tipo representativo conocido. Entre las instrucciones de la Autoridad Tributaria hay casos en que se determina otra cosa, así que en caso de duda consulte a su contador.</p>
+  <h3>Diferencias de cambio</h3>
+  <p>Cuando una factura en dólares se registra al tipo del día de la factura y el cliente paga un mes después a otro tipo, surge una diferencia de cambio: ganancia si el tipo subió, pérdida si bajó. En la calculadora de diferencias de cambio escriba monto, moneda, fecha de la factura y fecha del pago, y verá los dos montos en shékels y la diferencia. Un estudio contable puede pegar desde Excel una lista de facturas en moneda extranjera y obtener para cada línea el tipo representativo de su fecha y el monto en shékels, y descargarla de nuevo a Excel.</p>
+  <h3>Yen y libra libanesa</h3>
+  <p>El Banco de Israel publica el tipo del yen japonés por cada 100 yenes, y el de la libra libanesa por cada 10 libras. La herramienta calcula según la unidad correcta y la indica junto al tipo.</p>
+  <p>Más herramientas: <a class="gold" href="/kelim/cheshbon/hakzaa/">Verificador de número de asignación</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de anticipos y declaración de IVA</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Calendario de plazos de declaración</a>, <a class="gold" href="/kesef/maam/">Calculadora de IVA</a>, y todas las <a class="gold" href="/kelim/cheshbon/">herramientas para contadores y asesores fiscales</a>.</p>
+  <p>También hay páginas listas para una sola moneda: <a class="gold" href="/kelim/cheshbon/shaar/euro/">Euro hoy</a> se abre directamente en euros.</p>
+  <p>Y para convertir rápido desde dólares: <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">Convertir dólares a shékels</a>, según el tipo representativo de hoy o de cualquier fecha.</p>
+  <h3>A quién le sirve consultar el dólar hoy</h3>
+  <p>A los autónomos y dueños de negocios que emiten una factura en dólares o euros y necesitan registrarla en shékels. A los tenedores de libros y contadores que comprueban que el tipo de la factura sea correcto. A quien compra por internet en el extranjero y quiere saber cuánto es en shékels. Y a quien recibe un sueldo, un alquiler o una pensión indexados al dólar. En todos estos casos el tipo representativo es el punto de partida habitual, y la página lo muestra sin tener que buscar en tablas.</p>
+  <h3>Tipo representativo frente al de la tarjeta de crédito</h3>
+  <p>El tipo representativo es un tipo promedio que publica el Banco de Israel, y en realidad nadie compra ni vende a ese precio. Cuando paga con tarjeta de crédito en moneda extranjera, o cambia dinero en el banco o en una casa de cambio, recibe otro tipo, y por lo general se suma una comisión de conversión. Por eso el monto que realmente se debita de la cuenta puede ser varios puntos porcentuales más alto que el que resulta del tipo representativo. El conversor de aquí muestra el cálculo solo según el tipo representativo, que es también el que se usa en contabilidad y en contratos. Todo aquí es gratis, sin registro y sin anuncios.</p>
+  <h3>Cuándo se actualiza el tipo representativo</h3>
+  <p>El Banco de Israel publica un tipo representativo en los días de operaciones, y los viernes, sábados y festivos no hay tipo nuevo. En un día sin tipo se usa por lo general el último conocido, publicado antes.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es el tipo representativo del dólar hoy?</summary><p>La herramienta muestra arriba de la página el último tipo representativo publicado por el Banco de Israel, con su fecha. El tipo de hoy se publica en un día hábil, y hasta entonces se muestra el del día hábil anterior.</p></details>
+  <details><summary>¿Qué diferencia hay entre el tipo representativo y el del banco?</summary><p>El representativo es el tipo oficial que el Banco de Israel publica una vez al día. En el banco y en la casa de cambio se paga un tipo de compra o venta, que incluye un margen, por eso difiere del representativo.</p></details>
+  <details><summary>¿Qué tipo se toma un viernes o festivo?</summary><p>En los días en que el Banco de Israel no publica tipo, se usa el último representativo publicado antes. La herramienta lo hace sola e indica de qué fecha es.</p></details>
+  <details><summary>¿Cómo se calculan las diferencias de cambio?</summary><p>Multiplique el monto en la moneda por el tipo del día del pago y reste el monto registrado según el tipo del día de la factura. Si sale positivo, es una ganancia por diferencia de cambio; si es negativo, una pérdida.</p></details>
+  <details><summary>¿Por qué el tipo del yen se ve pequeño?</summary><p>El Banco de Israel publica el tipo del yen japonés por cada 100 yenes. La herramienta divide según eso al convertir.</p></details>
+  <details><summary>¿De dónde salen los datos?</summary><p>Del Banco de Israel, los tipos representativos oficiales. Pasan por un pequeño servidor del sitio que solo los guarda en caché, porque el Banco de Israel no permite que el navegador los lea directamente.</p></details>
+</section>
+<!--/seo-txt-->
