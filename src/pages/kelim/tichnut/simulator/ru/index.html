@@ -1,0 +1,135 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_sim_ru",
+ "title": "Симулятор технического собеседования онлайн",
+ "description": "Симулятор технического собеседования: задачи на JavaScript с тестами, таймером и подсказками, плюс быстрые вопросы по битам, C/C++ и архитектуре.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.sm-tabs{display:flex;gap:.4rem;margin-bottom:1rem}.sm-tabs button{flex:1;padding:.7rem .5rem;border:1px solid var(--line);border-radius:14px;background:none;color:var(--body);font:inherit;cursor:pointer;line-height:1.35}.sm-tabs button b{display:block;font-size:1.05rem;color:var(--parchment)}.sm-tabs button small{color:var(--muted);font-size:.82rem}.sm-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.1)}.sm-tabs button[aria-pressed=true] b{color:var(--cream)}.sm-grid{display:grid;gap:1rem}@media(min-width:820px){.sm-grid{grid-template-columns:14rem 1fr}}.sm-list{display:grid;gap:.25rem;max-height:30rem;overflow:auto;margin-top:.4rem}.sm-list button{text-align:right;padding:.45rem .65rem;border:1px solid var(--line);border-radius:10px;background:none;color:var(--parchment);font:inherit;font-size:.92rem;cursor:pointer}.sm-list button small{color:var(--gold);font-size:.75rem}.sm-list button[aria-current]{border-color:var(--gold);background:rgba(216,179,95,.1);color:var(--cream)}.sm-list button.ok{color:#9fd39b}.sm-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}.sm-top h2{color:var(--cream);font-size:1.3rem;scroll-margin-top:5rem}.sm-time{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-size:1.2rem}.sm-time.late{color:#f0a39b}.sm-meta{color:var(--muted);font-size:.85rem}.sm-q{color:var(--parchment);line-height:1.7;margin:.5rem 0}.sm-ex{display:grid;gap:.25rem}.sm-ex code{font-size:.85rem;color:var(--body);text-align:left;display:block}.sm-in{width:100%;min-height:13rem;margin-top:.7rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;resize:vertical;tab-size:2;unicode-bidi:plaintext}.sm-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sm-ok{color:#9fd39b;font-weight:600;margin:.5rem 0}.sm-bad{color:#f0a39b;margin:.5rem 0}.sm-tests{list-style:none;display:grid;gap:.25rem;font-size:.88rem}.sm-tests li.ok{color:#9fd39b}.sm-tests li.no{color:#f0c2bb}.sm-tests span{color:var(--body)}.sm-hints{list-style:none;display:grid;gap:.3rem;margin:.4rem 0}.sm-hints li{padding:.45rem .7rem;border-radius:8px;background:rgba(216,179,95,.07);color:var(--parchment)}.sm-sol{margin-top:.8rem;padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px;background:rgba(216,179,95,.05)}.sm-sol h3{color:var(--cream);font-size:1.05rem}.sm-sol pre{margin:.5rem 0;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;overflow-x:auto}.sm-sol p{color:var(--parchment);line-height:1.65;margin-top:.3rem}.sm-qtopic{color:var(--muted);font-size:.85rem}.sm-qq{color:var(--cream);font-size:1.2rem;line-height:1.5;margin:.4rem 0 .8rem}.sm-opts{display:grid;gap:.4rem}.sm-opts button{text-align:right;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--parchment);font:inherit;cursor:pointer;line-height:1.5}.sm-opts button:hover{border-color:var(--gold-soft)}.sm-opts.done button{cursor:default}.sm-opts button.right{border-color:#9fd39b;background:rgba(159,211,155,.1);color:#d6efd1}.sm-opts button.wrong{border-color:#f0a39b;background:rgba(240,163,155,.1)}.sm-why{color:var(--parchment);line-height:1.7;margin:.3rem 0 .7rem}.sm-end{text-align:center;padding:1.5rem;border:1px solid var(--gold-soft);border-radius:14px}.sm-end b{font-family:var(--serif);font-size:3rem;color:var(--cream)}.sm-end p{color:var(--parchment);margin:.4rem 0 .9rem}.sm-stats{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.sm-stats li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.92rem}.sm-stats i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.1rem}.sm-mockrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin-bottom:1rem;padding:.8rem .9rem;border:1px dashed var(--gold-soft);border-radius:14px}.sm-mockrow[hidden]{display:none}.sm-mockrow span{color:var(--muted);font-size:.88rem;flex:1 1 14rem;line-height:1.5}.sm-mock{position:sticky;top:3.6rem;z-index:4;margin:0 0 1rem;padding:.6rem .7rem;border:1px solid var(--gold);border-radius:14px;background:rgba(31,25,21,.96);backdrop-filter:blur(8px)}.sm-mhead{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.sm-mhead b{color:var(--cream)}.sm-mhead .sm-time{margin-inline-start:auto}.sm-mitems{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}.sm-mitems button{padding:.3rem .6rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--parchment);font:inherit;font-size:.85rem;cursor:pointer}.sm-mitems button[aria-current]{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.sm-mitems button.ok{color:#9fd39b;border-color:rgba(159,211,155,.5)}.sm-report{margin:0 0 1.2rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;background:rgba(216,179,95,.05);scroll-margin-top:5rem}.sm-report h2{color:var(--cream);font-size:1.25rem}.sm-rnums{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.7rem 0}.sm-rnums div{text-align:center;padding:.5rem;border:1px solid var(--line);border-radius:12px}.sm-rnums b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--cream)}.sm-rnums span{color:var(--muted);font-size:.8rem}.sm-report .sm-tests{margin:.5rem 0}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как готовиться к техническому собеседованию?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Решайте много коротких задач на время и называйте вслух сложность. Симулятор даёт именно это: тесты и отчёт.\"}}, {\"@type\": \"Question\", \"name\": \"На каком языке писать код?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На JavaScript. Код выполняется в браузере, в изолированной среде.\"}}, {\"@type\": \"Question\", \"name\": \"Это вопросы какой-то конкретной компании?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они написаны для тренировки, в духе тем, которые проверяют на собеседованиях.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли регистрироваться?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё бесплатно, а прогресс сохраняется в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Что делать, если застрял посреди задачи?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Скажите вслух, что вы уже пробовали и где застряли. Вернитесь к маленькому примеру и решите его вручную. В симуляторе есть подсказка, но стоит несколько минут попробовать самим, прежде чем нажимать.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени стоит готовиться к техническому собеседованию?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это зависит от вашей подготовки. Помогают регулярные занятия: одна-две задачи в день на время и повторение задач, в которых вы ошиблись. Лучше понемногу каждый день, чем много за один раз.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-sim-data-ru.js\" defer></script><script src=\"/assets/tichnut-sim-ru.js\" defer></script>",
+ "og_title": "Симулятор технического собеседования: код, таймер, подсказки и вопросы по железу",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Симулятор собеседования",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Симулятор технического собеседования: код и вопросы</h1>
+  <p class="sub">К собеседованиям нужно много тренироваться. Здесь вы пишете код, который сразу проверяется, с таймером, как на собеседовании, и подсказками, если застряли, а ещё отвечаете на быстрые вопросы в духе собеседований в компаниях, которые делают железо и софт.</p>
+</header>
+<div class="tool">
+  <div class="sm-mockrow" id="sm-mockrow">
+    <button class="btn btn-gold" type="button" id="sm-mockgo">🎯 Пробное собеседование на 45 минут</button>
+    <span>2 задачи на код (лёгкая и средняя) и 5 вопросов с одним общим таймером, как на настоящем собеседовании. В конце вы получите отчёт: что решено, сколько времени ушло и что подтянуть.</span>
+  </div>
+  <div class="sm-mock" id="sm-mock" hidden>
+    <div class="sm-mhead"><b>🎯 Пробное интервью</b><span class="sm-time" id="sm-mclock" title="Осталось времени">45:00</span><button class="btn btn-line btn-sm" type="button" id="sm-mend">Завершить и получить отчёт</button></div>
+    <div class="sm-mitems" id="sm-mitems"></div>
+  </div>
+  <section class="sm-report" id="sm-report" hidden aria-live="polite"></section>
+  <div class="sm-tabs" role="group" aria-label="Режим тренировки">
+    <button type="button" data-t="code" aria-pressed="true"><b>💻 Задачи на код</b><small><span id="sm-pn"></span> Задачи с тестами</small></button>
+    <button type="button" data-t="quiz" aria-pressed="false"><b>⚡ Быстрые вопросы</b><small><span id="sm-qn"></span> Вопросы: биты, C, архитектура, CUDA</small></button>
+  </div>
+
+  <section id="sm-code">
+    <div class="sm-grid">
+      <div>
+        <div class="field"><label for="sm-tag">Фильтр</label><select id="sm-tag"></select></div>
+        <p class="sm-meta" id="sm-solved"></p>
+        <button class="btn btn-line btn-sm" type="button" id="sm-rand" style="margin-top:.4rem">🎲 Случайная задача (как на собеседовании)</button>
+        <div class="sm-list" id="sm-list"></div>
+      </div>
+      <div>
+        <div class="sm-top"><h2 id="sm-title"></h2><span class="sm-time" id="sm-time" title="Рекомендуется: до 20 минут">0:00</span></div>
+        <p class="sm-meta" id="sm-meta"></p>
+        <p class="sm-q" id="sm-q"></p>
+        <div class="sm-ex" id="sm-ex"></div>
+        <textarea id="sm-in" class="sm-in" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Ваш код"></textarea>
+        <div class="sm-btns">
+          <button class="btn btn-gold btn-sm" type="button" id="sm-run">Запустить тесты (Ctrl+Enter)</button>
+          <button class="btn btn-line btn-sm" type="button" id="sm-hint">Подсказка</button>
+          <button class="btn btn-line btn-sm" type="button" id="sm-giveup">Сдаюсь – показать решение</button>
+          <button class="btn btn-line btn-sm" type="button" id="sm-reset">Начать заново</button>
+        </div>
+        <ul class="sm-hints" id="sm-hints"></ul>
+        <div id="sm-out" aria-live="polite"></div>
+        <div class="sm-sol" id="sm-sol" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sm-quiz" hidden>
+    <div class="field"><label for="sm-topic">Критерий</label><select id="sm-topic"></select></div>
+    <div id="sm-qbox" aria-live="polite"></div>
+    <h2 class="tn-h">Ваши результаты</h2>
+    <ul class="sm-stats" id="sm-stats"></ul>
+    <button class="btn btn-line btn-sm" type="button" id="sm-qreset" style="margin-top:.6rem">Сбросить статистику</button>
+  </section>
+
+  <p class="tn-shut">💛 Этот инструмент бесплатный и без рекламы. Я делаю его один и плачу за него из своего кармана, с любовью. Если он вам помогает, <a class="gold" href="/kelim/tichnut/ru/#shutafim">вы можете стать партнёрами проекта</a>: спонсорство, задача вашего авторства или небольшая поддержка.</p>
+  <p class="disclaimer">Вопросы написаны здесь для тренировки, в духе тем, которые проверяют на собеседованиях (биты, память, параллелизм, CUDA, структуры данных), – это не вопросы какой-то конкретной компании. Код выполняется только в вашем браузере, в изолированной среде (Web Worker). Прогресс сохраняется в телефоне. Темы для подготовки: <a class="gold" href="/kelim/tichnut/reayon-tech/ru/">18 тем для собеседования</a> · <a class="gold" href="/kelim/tichnut/sql/ru/">Тренировка SQL</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Симулятор технического собеседования: код с тестами в браузере, таймер, подсказки и вопросы в духе компаний, делающих железо. Бесплатно." target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу, который готовится к собеседованию</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Тренировка к техническому собеседованию: код проверяется сразу</h2>
+  <p>Вы пишете решение на JavaScript, и оно сразу прогоняется на тестах. Есть таймер, как на собеседовании, подсказка, если застряли, и решение с объяснением, если сдаётесь. Рядом – быстрые вопросы по битам, C и C++, архитектуре, параллелизму и CUDA, в духе тем, которые проверяют в компаниях, делающих железо и софт.</p>
+  <h3>Пробное собеседование на 45 минут</h3>
+  <p>Две задачи на код и 5 вопросов с одним таймером, как на настоящем собеседовании. В конце вы получите отчёт: что решено, сколько времени ушло и что подтянуть. То, в чём вы ошиблись, вернётся снова, а прогресс сохраняется в телефоне.</p>
+  <p>Вопросы написаны здесь для тренировки и не взяты у какой-то конкретной компании. Код выполняется только в вашем браузере. Перед этим посмотрите: <a class="gold" href="/kelim/tichnut/reayon-tech/ru/">18 тем для первого собеседования</a>, а чтобы увидеть, как выполняется код: <a class="gold" href="/kelim/tichnut/tzaad/ru/">пошаговое выполнение кода</a>.</p>
+  <h3>Три режима</h3>
+  <p>Пробное интервью на 45 минут с одним таймером и отчётом в конце; задачи на код по темам или случайная задача, как на собеседовании; и быстрые вопросы для повторения. В задаче нажмите «Запустить тесты» (или Ctrl+Enter) – и увидите, какие тесты пройдены.</p>
+  <h3>Учиться на ошибках</h3>
+  <p>Вопрос, в котором вы ошиблись, вернётся позже, пока вы его не усвоите. Статистика сохраняется в телефоне, а кнопка «Сбросить статистику» начинает всё заново. Советуем попробовать самим, прежде чем нажимать «Подсказка», и через день ещё раз решить задачу, на которой вы сдались.</p>
+  <h3>Что входит в быстрые вопросы</h3>
+  <p>Вопросы по битам, C и C++, архитектуре компьютера, параллелизму и CUDA. Можно выбрать тему и тренировать только слабое место. Вопросы написаны здесь для тренировки и не взяты у какой-то конкретной компании. Так вы занимаетесь тем, что вам действительно нужно, а не повторяете уже известное.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Сайт создан как благотворительный проект, без рекламы и сбора данных, регистрация не нужна. Если инструмент вам помог, отправьте его другу. А если вам чего-то не хватает, <a class="gold" href="/kelim/bakasha/ru/">напишите нам, какой инструмент сделать</a>.</p>
+  <h3>Думать вслух</h3>
+  <p>На настоящем собеседовании оценивают ход мысли, а не только ответ.</p>
+<h3>Метод из шести шагов для любой задачи на собеседовании</h3>
+  <ol style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>Понять вопрос.</strong> Перескажите его своими словами и спросите: какого размера входные данные? Могут ли быть отрицательные числа? Повторы?</li>
+    <li><strong>Маленький пример.</strong> Решите вручную вход из 4–5 элементов. Так быстро станет ясно, правильно ли вы поняли задачу.</li>
+    <li><strong>Сначала простое решение.</strong> Произнесите вслух решение «в лоб» и его сложность, даже если оно медленное.</li>
+    <li><strong>Улучшить.</strong> Спросите себя, что повторяется. Часто подходящая структура данных, например Map или Set, избавляет от целого цикла.</li>
+    <li><strong>Написать код.</strong> Понятные имена переменных и короткие функции.</li>
+    <li><strong>Проверить.</strong> Пройдитесь по коду с примером, а затем с крайними случаями: пустой массив, один элемент, все элементы равны.</li>
+  </ol>
+  <h3>Пример: два числа с заданной суммой</h3>
+  <p>Задача: найти в массиве два числа, сумма которых равна target. Простое решение проверяет каждую пару, это O(n²). Хорошее решение запоминает каждое увиденное число в Map и проверяет, не встречалось ли уже дополняющее его. Так вы проходите массив один раз, за O(n):</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i &lt; nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return null;
+}</code></pre>
+  <p>На собеседовании проговорите этот переход вслух: «Моё первое решение – O(n²), а если запоминать увиденное в Map, получится O(n) ценой O(n) памяти». Эта фраза стоит не меньше самого кода.</p>
+  <h3>Ошибки, которые сильнее всего снижают оценку</h3>
+  <p>Бросаться писать код, не задав ни одного вопроса. Молчать, когда застряли, вместо того чтобы сказать, что вы пробуете. Забывать крайние случаи. И не уметь назвать сложность написанного вами решения. Чтобы быстро прикинуть, уложится ли решение по времени, есть <a class="gold" href="/kelim/tichnut/sibuchiyut/ru/">калькулятор сложности</a>.</p>
+<h3>Пример быстрого вопроса о битах</h3>
+  <p>«Как одной строкой проверить, является ли число степенью двойки?» Ответ: <code>n &gt; 0 &amp;&amp; (n &amp; (n - 1)) === 0</code>. У степени двойки включён ровно один бит, а операция <code>n - 1</code> выключает его и включает все биты ниже, поэтому AND даёт ноль. В таких вопросах ждут не только строчку кода, но и объяснение.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как готовиться к техническому собеседованию?</summary><p>Решайте много коротких задач на время и называйте вслух сложность. Симулятор даёт именно это: тесты и отчёт.</p></details>
+  <details><summary>На каком языке писать код?</summary><p>На JavaScript. Код выполняется в браузере, в изолированной среде.</p></details>
+  <details><summary>Это вопросы какой-то конкретной компании?</summary><p>Нет. Они написаны для тренировки, в духе тем, которые проверяют на собеседованиях.</p></details>
+  <details><summary>Нужно ли регистрироваться?</summary><p>Нет. Всё бесплатно, а прогресс сохраняется в вашем телефоне.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Что делать, если застрял посреди задачи?</summary><p>Скажите вслух, что вы уже пробовали и где застряли. Вернитесь к маленькому примеру и решите его вручную. В симуляторе есть подсказка, но стоит несколько минут попробовать самим, прежде чем нажимать.</p></details>
+  <details><summary>Сколько времени стоит готовиться к техническому собеседованию?</summary><p>Это зависит от вашей подготовки. Помогают регулярные занятия: одна-две задачи в день на время и повторение задач, в которых вы ошиблись. Лучше понемногу каждый день, чем много за один раз.</p></details>
+</section>
+<!--/seo-txt-->

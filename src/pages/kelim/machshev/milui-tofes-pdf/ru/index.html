@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_milui_tofes_pdf_ru",
+ "title": "Заполнить PDF форму онлайн без печати",
+ "description": "Заполнить PDF форму онлайн бесплатно: инструмент находит пустые линии и клетки, вы пишете и сохраняете. Без печати, регистрации и загрузки на сервер.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-chatima.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как заполнить PDF-форму, в которой нельзя печатать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите файл на странице, нажмите на пустую линию или любое место формы и печатайте. Инструмент пишет текст поверх страницы, даже если файл отсканирован или в нём нет полей для заполнения.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли заполнить PDF-форму на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Текст на иврите пишется справа налево как положено, без установки и настройки языка.\"}}, {\"@type\": \"Question\", \"name\": \"Как поставить галочку в клетке?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Галочка» на панели инструментов, а затем на клетку в форме. Отметку можно перетащить, чтобы поправить место.\"}}, {\"@type\": \"Question\", \"name\": \"Можно заполнить и подписать в одном файле?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После заполнения нажмите «Подпись», распишитесь пальцем и скачайте один файл с заполнением и подписью.\"}}, {\"@type\": \"Question\", \"name\": \"Отправляются ли мои данные на сайт?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Файл и написанный текст остаются в вашем браузере и не отправляются ни на какой сервер.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли ограничение на число форм?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Бесплатно, без регистрации, без водяного знака и без ограничений по числу файлов и страниц.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-chatima-ru.js\" defer></script>",
+ "og_title": "Заполнить PDF форму онлайн бесплатно – без печати",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "заполнение PDF-бланка",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Заполнить PDF форму онлайн: заполните и подпишите бесплатно</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Доброе дело: бесплатно, без ограничений, без регистрации и без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">и ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Анкета пришла в PDF и её нужно заполнить? Выберите файл, печатайте на пустых линиях, ставьте галочки и сохраняйте. Без принтера и сканера.</p>
+</header>
+<div class="tool ch-tool" id="ch-app" data-tool="machshev_milui_tofes_pdf" data-start="text">
+  <p class="tm-safe">🔒 Файл и подпись никуда не загружаются: всё происходит внутри вашего телефона или компьютера.</p>
+  <label class="ch-pick" for="ch-file"><b>📄 Выбрать PDF-файл</b>С телефона или компьютера (можно и перетащить сюда)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="ch-sample" id="ch-sample" hidden>👀 Это бланк-пример, чтобы попробовать. Мы уже вписали в него имя и галочку. Выберите свой файл выше.</p>
+  <p class="ch-fname" id="ch-fname"></p>
+  <div class="ch-tools" id="ch-tools">
+    <div class="ch-modes" id="ch-modes" role="group" aria-label="Что добавить на страницу">
+      <button type="button" data-m="text" aria-pressed="true"><span aria-hidden="true">✏️</span> Текст</button>
+      <button type="button" data-m="sig" aria-pressed="false"><span aria-hidden="true">✍️</span> Подпись</button>
+      <button type="button" data-m="date" aria-pressed="false"><span aria-hidden="true">📅</span> Дата</button>
+      <button type="button" data-m="check" aria-pressed="false"><span aria-hidden="true">✔️</span> Галочка</button>
+      <button type="button" data-m="white" aria-pressed="false"><span aria-hidden="true">⬜</span> Закрыть</button>
+    </div>
+    <div class="ch-row2">
+      <span class="ch-color" id="ch-color" role="group" aria-label="Цвет">
+        <button type="button" data-c="#111111" aria-pressed="true" aria-label="Чёрный"><i style="background:#111"></i></button>
+        <button type="button" data-c="#1b3a8f" aria-pressed="false" aria-label="Синий"><i style="background:#1b3a8f"></i></button>
+      </span>
+      <button type="button" id="ch-zout" aria-label="Уменьшить масштаб">🔍−</button>
+      <button type="button" id="ch-zin" aria-label="Увеличить масштаб">🔍+</button>
+      <button type="button" id="ch-undo">↶ Отменить</button>
+      <label class="ch-chk"><input type="checkbox" id="ch-showb" checked> Отметить места для заполнения</label>
+    </div>
+    <p class="ch-hint" id="ch-hint" aria-live="polite"></p>
+  </div>
+  <div class="ch-pages" id="ch-pages"></div>
+  <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
+  <div class="actions ch-actions">
+    <button class="btn btn-gold" type="button" id="ch-save">💾 Сохранить подписанный PDF</button>
+    <label class="btn btn-line" for="ch-file2">Другой файл<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+  </div>
+  <div class="share-row ch-out" id="ch-out" hidden>
+    <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ Скачать подписанный файл</a>
+    <button class="btn btn-line btn-sm" type="button" id="ch-share" hidden>Отправить (WhatsApp, почта…)</button>
+  </div>
+  <p class="disclaimer">Инструмент не меняет уже написанный в файле текст. Он добавляет поверх то, что вы напечатали, подпись, дату и отметки, а всё остальное остаётся как было. Исходный файл он не меняет.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Нужно заполнить PDF-форму? Пишите на телефоне прямо на линиях, без печати и без загрузки на сайты, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+
+<dialog class="ch-dlg" id="ch-sigdlg" aria-labelledby="ch-sig-h">
+  <h2 id="ch-sig-h">Ваша подпись</h2>
+  <div id="ch-saved-w" hidden><p class="note">Сохранённая подпись – один клик:</p><div class="ch-saved" id="ch-saved"></div></div>
+  <p class="note">Распишитесь пальцем или мышью внутри рамки:</p>
+  <canvas class="ch-pad" id="ch-pad" aria-label="Поле для подписи – нарисуйте подпись"></canvas>
+  <div class="ch-padrow">
+    <span class="ch-color" id="ch-pen" role="group" aria-label="Цвет ручки">
+      <button type="button" data-c="#1b3a8f" aria-pressed="true" aria-label="Синяя ручка"><i style="background:#1b3a8f"></i></button>
+      <button type="button" data-c="#111111" aria-pressed="false" aria-label="Чёрная ручка"><i style="background:#111"></i></button>
+    </span>
+    <button type="button" class="btn btn-line btn-sm" id="ch-sig-clear">Очистить</button>
+  </div>
+  <label class="ch-typed-l" for="ch-typed">Или напишите имя вместо рисунка:</label>
+  <input type="text" id="ch-typed" dir="auto" autocomplete="name" placeholder="Например: Исраэль Исраэли">
+  <label class="ch-chk"><input type="checkbox" id="ch-keep" checked> Сохранить подпись на этом устройстве (только у вас, можно удалить)</label>
+  <p class="ch-msg bad" id="ch-sig-msg" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="btn btn-gold" id="ch-sig-ok">Вставить подпись</button><button type="button" class="btn btn-line" id="ch-sig-cancel">Отмена</button></div>
+</dialog>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Заполнить PDF форму онлайн: пишите на линиях и скачивайте готовый файл</h2>
+  <p>Регистрационная форма, заявление в ведомство, декларация, анкета в больничной кассе или от работодателя: чаще всего она приходит в виде PDF, в котором нельзя печатать, и тогда её распечатывают, заполняют ручкой и сканируют. Здесь вы заполняете прямо на экране. Инструмент проходит по каждой странице, находит пустые линии и клетки для галочек и обводит их рамкой, чтобы не пришлось гадать, где писать.</p>
+  <h3>Как заполнить PDF-форму на телефоне и компьютере</h3>
+  <p>Выберите файл – кнопка «Текст» уже активна. Нажмите на пустую линию и печатайте. Буквы подстраиваются под длину линии, а иврит пишется справа налево без всяких настроек. Можно нажать на любое другое место страницы и добавить там текст, например если в форме нет линий. Клетку отмечают кнопкой «Галочка», а сегодняшнюю дату добавляют кнопкой «Дата» и нажатием на место. Ошиблись? «Отменить» возвращает на шаг назад.</p>
+  <h3>Формы, которые не заполнить быстро</h3>
+  <p>Длинную форму не обязательно заполнять за один присест, но файл не сохраняется на сайте, потому что он туда вообще не загружается. Поэтому заполните форму, сохраните её, а потом, если остались поля, снова откройте заполненный файл и дополните. Учтите, что инструмент пишет поверх формы и не меняет исходный текст. Ошибочную строку можно закрыть белым прямоугольником: он только закрывает и не стирает то, что под ним.</p>
+  <h3>Что делать после заполнения</h3>
+  <p>Большинство форм требуют ещё и подпись, для этого в один клик перейдите к кнопке «Подпись» на той же странице. Можно и сразу начать с<a class="gold" href="/kelim/machshev/chatima-pdf/ru/">Подпись PDF</a>. Итоговый файл слишком большой для государственного сайта? <a class="gold" href="/kelim/machshev/pdf/ru/">Сжатие PDF</a> уменьшит его ниже лимита. Есть только фотография формы? <a class="gold" href="/kelim/machshev/tzilumim/ru/">Сожмите и выровняйте её</a> , а затем преобразуйте в PDF. Все остальные возможности, включая добавление текста в любом месте, есть в<a class="gold" href="/kelim/machshev/chatima/ru/">бесплатном редакторе PDF</a>.</p>
+  <h3>Конфиденциальность: в форме личные данные</h3>
+  <p>Заполненная форма содержит имя, номер удостоверения личности и адрес. Поэтому важно, чтобы никто не получил их с сайта заполнения. На этой странице файл открывается и сохраняется в браузере, без загрузки на сервер и без аккаунта, так что данные остаются у вас, пока вы сами их не отправите.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как заполнить PDF-форму, в которой нельзя печатать?</summary><p>Выберите файл на странице, нажмите на пустую линию или любое место формы и печатайте. Инструмент пишет текст поверх страницы, даже если файл отсканирован или в нём нет полей для заполнения.</p></details>
+  <details><summary>Можно ли заполнить PDF-форму на иврите?</summary><p>Да. Текст на иврите пишется справа налево как положено, без установки и настройки языка.</p></details>
+  <details><summary>Как поставить галочку в клетке?</summary><p>Нажмите «Галочка» на панели инструментов, а затем на клетку в форме. Отметку можно перетащить, чтобы поправить место.</p></details>
+  <details><summary>Можно заполнить и подписать в одном файле?</summary><p>Да. После заполнения нажмите «Подпись», распишитесь пальцем и скачайте один файл с заполнением и подписью.</p></details>
+  <details><summary>Отправляются ли мои данные на сайт?</summary><p>Нет. Файл и написанный текст остаются в вашем браузере и не отправляются ни на какой сервер.</p></details>
+  <details><summary>Есть ли ограничение на число форм?</summary><p>Нет. Бесплатно, без регистрации, без водяного знака и без ограничений по числу файлов и страниц.</p></details>
+</section>
+<!--/seo-txt-->

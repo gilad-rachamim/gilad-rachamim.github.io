@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_tzaad_ru",
+ "title": "Пошаговое выполнение кода: что делает программа",
+ "description": "Пошаговое выполнение кода на JavaScript или Python: вставьте код и смотрите строку за строкой переменные, изменения и массивы со стрелками на индексы.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tz-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-bottom:.6rem}.tz-top .field{flex:1 1 14rem;margin:0}.tz-in{width:100%;min-height:16rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;resize:vertical;tab-size:2;unicode-bidi:plaintext}.tz-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.tz-grid2{display:grid;gap:.9rem}@media(min-width:900px){.tz-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.tz-code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;line-height:1.55;max-height:24rem;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#cfe3c8;padding:.4rem 0;position:relative}.tz-ln{white-space:pre;padding:0 .7rem 0 0;border-left:3px solid transparent}.tz-ln span{display:inline-block;width:2.4em;text-align:right;margin-right:.8em;color:#6f7d6a;user-select:none}.tz-ln.cur{background:rgba(216,179,95,.2);border-left-color:var(--gold);color:#fff}.tz-ln.was{background:rgba(255,255,255,.04)}.tz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.6rem 0 .3rem}.tz-ctl button{min-width:2.6rem}.tz-ctl select{width:auto;padding:.35rem .5rem}.tz-range{width:100%;accent-color:var(--gold)}.tz-count{color:var(--muted);font-size:.85rem}.tz-ev{padding:.6rem .8rem;border-radius:12px;background:rgba(216,179,95,.08);border:1px solid var(--gold-soft);color:var(--parchment);line-height:1.7;margin-bottom:.6rem}.tz-frame{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-bottom:.5rem;opacity:.7}.tz-frame.top{opacity:1;border-color:var(--gold)}.tz-frame h3{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;color:var(--cream);text-align:left}.tz-frame h3 small{font-family:var(--sans,inherit);color:var(--muted);font-weight:400}.tz-frame dl{display:grid;gap:.3rem;margin-top:.35rem}.tz-var{display:grid;grid-template-columns:minmax(3.2rem,auto) 1fr;gap:.6rem;align-items:baseline;direction:ltr;padding:.15rem .35rem;border-radius:8px}.tz-var.chg{background:rgba(159,211,155,.13);box-shadow:inset 3px 0 0 #9fd39b}.tz-var dt{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-weight:600;font-size:.9rem;margin:0}.tz-var dd{margin:0;min-width:0}.tz-grid2>div{min-width:0}.tz-var dd{font-family:ui-monospace,Consolas,monospace;color:#e9f5e1;font-size:.88rem;overflow-x:auto;text-align:left}.tz-n{color:#9fd3f0}.tz-s{color:#f0d29b}.tz-k{color:#b9a8e6}.tz-p{color:#cfe3c8}.tz-arr{display:inline-flex;flex-wrap:wrap;gap:2px;padding-bottom:.2rem}.tz-cell{display:inline-grid;justify-items:center;min-width:2.2rem}.tz-cell b{display:block;min-width:2.2rem;text-align:center;padding:.25rem .3rem;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.04);font-weight:400}.tz-cell.on b{border-color:var(--gold);background:rgba(216,179,95,.22)}.tz-cell i{font-style:normal;font-size:.7rem;color:#6f7d6a}.tz-cell em{font-style:normal;font-size:.72rem;color:var(--gold);font-weight:700}.tz-grid{border-collapse:collapse}.tz-grid td{border:1px solid var(--line);padding:.2rem .45rem;text-align:center}.tz-grid td.half{background:rgba(216,179,95,.07)}.tz-grid td.on{background:rgba(216,179,95,.3)}.tz-out{margin-top:.5rem}.tz-out b{color:var(--cream);font-size:.9rem}.tz-out pre{margin-top:.3rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.6rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;text-align:left}.tz-tips{display:grid;gap:.3rem;color:var(--body);font-size:.9rem;line-height:1.6;margin-top:.4rem}.tz-draw{border:1px solid var(--line);border-radius:12px;padding:.45rem .4rem .3rem;margin-bottom:.6rem;overflow-x:auto;background:rgba(0,0,0,.28)}.tz-draw svg{display:block;height:auto;margin:0 auto}.tz-dt{font-size:.82rem;color:var(--cream);margin:0 .35rem .25rem}.tz-dt span{color:var(--muted)}.tz-nd{fill:#1d2a22;stroke:#7d8c78;stroke-width:1.5}.tz-nd.on{stroke:var(--gold);stroke-width:3}.tz-nd.vis{fill:#3f6b45}.tz-nd.que{stroke:var(--gold);stroke-dasharray:4 3;stroke-width:2}.tz-nd.on.que{stroke-dasharray:none}.tz-nt{fill:#f2f7ee;font:600 13px ui-monospace,Consolas,monospace}.tz-pl{fill:var(--gold);font:700 11px ui-monospace,Consolas,monospace}.tz-e{stroke:#a7b8a2;stroke-width:1.6;fill:none}.tz-e.new{stroke:#9fd39b;stroke-width:2.6}.tz-e.on{stroke:var(--gold);stroke-width:2.8}.tz-e.nul{stroke:#6f7d6a;stroke-dasharray:2 2}.tz-ah{fill:#a7b8a2}.tz-ahn{fill:#9fd39b}.tz-nl{fill:#8a9785;font:11px ui-monospace,Consolas,monospace}.tz-w{fill:#f0d29b;font:600 11px ui-monospace,Consolas,monospace}.tz-dd{fill:#9fd3f0;font:600 11px ui-monospace,Consolas,monospace}.tz-lgd{display:flex;flex-wrap:wrap;gap:.35rem .9rem;justify-content:center;font-size:.78rem;color:var(--muted);margin:.25rem 0 0}.tz-lgd span{display:inline-flex;align-items:center;gap:.3rem}.tz-lgd b{color:var(--cream);font-weight:600}.tz-lgd i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:1.5px solid #7d8c78}.tz-lgd i.v{background:#3f6b45}.tz-lgd i.q{border:2px dashed var(--gold)}.tz-lgd i.d{border:0;background:#9fd3f0;width:.5rem;height:.5rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как посмотреть, что делает код, строка за строкой?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте код с вызовом функции в конце и нажмите «Выполнить по шагам». Потом переходите вперёд и назад стрелками.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает с Python?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Python работает в браузере через Pyodide. Нет input() и внешних пакетов.\"}}, {\"@type\": \"Question\", \"name\": \"Можно увидеть рекурсию?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Каждый вызов показан как блок в стеке со своими переменными. Верхний – тот, что выполняется сейчас.\"}}, {\"@type\": \"Question\", \"name\": \"Код отправляется на сервер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он выполняется в вашем браузере в изолированной среде, и ничего никуда не отправляется.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно вернуться на шаг назад?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Каждый шаг сохраняется, и «Назад» возвращает код и все переменные ровно в то состояние, в котором они были. Это и помогает понять, где изменилось значение.\"}}, {\"@type\": \"Question\", \"name\": \"Почему выполнение останавливается на середине?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Есть ограничение в 2000 шагов за запуск, чтобы бесконечный цикл не подвесил браузер. Если код длинный, уменьшите входные данные, например массив из 10 элементов вместо 1000.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/vendor/acorn/acorn.js\" defer></script><script src=\"/assets/tichnut-sim-data-ru.js\" defer></script><script src=\"/assets/tichnut-tzaad-ru.js\" defer></script>",
+ "og_title": "Пошаговое выполнение кода: смотрите, что он делает",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Шаг за шагом",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Пошаговое выполнение кода: что происходит в JavaScript и Python</h1>
+  <p class="sub">Что код делает на самом деле? Здесь это видно в JavaScript или Python: строка, которая выполняется сейчас, каждая переменная и что в ней изменилось, массивы со стрелками на индексы, стек вызовов при рекурсии, а также нарисованные связные списки, деревья и графы. Для учёбы, отладки и подготовки к собеседованию.</p>
+</header>
+<div class="tool">
+  <div id="tz-edit" hidden>
+    <div class="tz-top">
+      <div class="field" style="flex:0 1 9rem"><label for="tz-lang">Язык</label><select id="tz-lang"><option value="js">JavaScript</option><option value="py">Python</option></select></div>
+      <div class="field"><label for="tz-ex">Пример или задача</label><select id="tz-ex"></select></div>
+    </div>
+    <textarea id="tz-in" class="tz-in" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Код"></textarea>
+    <div class="tz-btns"><button class="btn btn-gold btn-sm" type="button" id="tz-run">▶ Выполнить по шагам (Ctrl+Enter)</button></div>
+    <p class="note" id="tz-note-js">Напишите функцию, а в конце – её вызов, например <code dir="ltr">sum([1, 2, 3]);</code>. Можно и <code dir="ltr">console.log</code>.</p>
+    <p class="note" id="tz-note-py" hidden>Напишите функцию с <code dir="ltr">def</code>, а в конце – её вызов, например <code dir="ltr">my_sum([1, 2, 3])</code>. Можно и <code dir="ltr">print</code>. Отступы (пробелы в начале строки) в Python важны.</p>
+  </div>
+  <div id="tz-msg" aria-live="polite"></div>
+
+  <div id="tz-view" hidden>
+    <div class="tz-grid2">
+      <div>
+        <div class="tz-code" id="tz-code"></div>
+        <div class="tz-ctl">
+          <button class="btn btn-line btn-sm" type="button" id="tz-first" title="В начало">⏮</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-prev">← Назад</button>
+          <button class="btn btn-gold btn-sm" type="button" id="tz-next">Вперёд →</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-last" title="В конец">⏭</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-play">▶ Пуск</button>
+          <select id="tz-speed" aria-label="Скорость"><option value="1200">медленно</option><option value="600" selected>обычный</option><option value="250">быстро</option></select>
+        </div>
+        <input class="tz-range" type="range" id="tz-range" min="0" max="0" value="0" aria-label="Шаг">
+        <p class="tz-count" id="tz-count"></p>
+        <button class="btn btn-line btn-sm" type="button" id="tz-editbtn">✏️ Изменить код или выбрать пример</button>
+      </div>
+      <div aria-live="polite">
+        <div class="tz-ev" id="tz-ev"></div>
+        <div id="tz-draw" hidden></div>
+        <div id="tz-frames"></div>
+        <div id="tz-outbox"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="tn-h" style="margin-top:1.4rem;color:var(--cream);font-size:1.1rem">Как пользоваться с толком</h2>
+  <div class="tz-tips">
+    <p>✦ <b>Прежде чем нажать «Вперёд», угадайте,</b> что изменится. Если догадка не совпадает с тем, что происходит, именно там и прячется ошибка или то место, которое вы пока не поняли.</p>
+    <p>✦ <b>Зелёным</b> отмечена переменная, изменившаяся на последнем шаге. <b>Золотым</b> отмечены ячейки массива, на которые указывают переменные i, j, lo, hi, mid, left, right.</p>
+    <p>✦ <b>При рекурсии</b> каждый вызов получает в стеке свой блок со своими переменными. Верхний блок, в золотой рамке, выполняется прямо сейчас. Под ним – вызовы, которые его ждут.</p>
+    <p>✦ <b>Связные списки, деревья и графы рисуются</b> со стрелками. Золотое имя над узлом – это переменная, которая сейчас на него указывает (например, <span dir="ltr">prev, curr</span>), а зелёная стрелка – это стрелка, созданная или изменённая на этом шаге. В графе: зелёный = посетили, пунктирная рамка = ждёт в очереди. Попробуйте примеры «Связный список», «Бинарное дерево поиска» и «BFS по графу».</p>
+    <p>✦ На клавиатуре: стрелка вправо – следующий шаг, стрелка влево – предыдущий.</p>
+  </div>
+
+  <p class="tn-shut">💛 Этот инструмент бесплатный и без рекламы. Я делаю его один и плачу за него из своего кармана, с любовью. Если он вам помогает, <a class="gold" href="/kelim/tichnut/ru/#shutafim">вы можете стать партнёрами проекта</a>: спонсорство, задача вашего авторства или небольшая поддержка.</p>
+  <p class="disclaimer">Код выполняется только в вашем браузере, в изолированной среде (Web Worker), и ничего никуда не отправляется. JavaScript или Python, до 2000 шагов за один запуск. Python работает в браузере через Pyodide: в первый раз загружается около 14 МБ, потом они сохраняются. В Python нет input() и внешних пакетов. Асинхронный код (setTimeout, Promise, async) не показывается по шагам. Для практики: <a class="gold" href="/kelim/tichnut/simulator/ru/">Симулятор собеседований</a> · <a class="gold" href="/kelim/tichnut/miunim/ru/">Сортировки в движении</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Инструмент, который выполняет код по шагам и показывает переменные, массивы и рекурсию. Отлично помогает учиться программировать и понимать алгоритмы, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу, который учится программировать</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Посмотрите, как выполняется код: пошаговое выполнение</h2>
+  <p>Вставьте код на JavaScript или Python и выполняйте его строка за строкой. Выполняемая строка подсвечена, а каждая переменная показана вместе с тем, что изменилось на последнем шаге. В массивах есть стрелки на индексы i, j, lo, hi и mid, а при рекурсии каждый вызов получает свой блок в стеке.</p>
+  <h3>Списки, деревья и графы</h3>
+  <p>Структуры данных нарисованы со стрелками: указатели вроде prev и curr над узлами, зелёная стрелка – то, что изменилось, а в графе видно, кого уже посетили и кто ждёт в очереди. Совет: прежде чем нажать «Вперёд», угадайте, что изменится. Где догадка не совпала, там и ошибка.</p>
+  <p>Код выполняется только в вашем браузере, до 2000 шагов за запуск. Python работает через Pyodide, в первый раз загружается около 14 МБ. Ещё: <a class="gold" href="/kelim/tichnut/simulator/ru/">Симулятор технического собеседования: код и вопросы</a> и<a class="gold" href="/kelim/tichnut/miunim/ru/">Сортировки в движении</a>.</p>
+  <h3>Управление выполнением</h3>
+  <p>«Вперёд» и «Назад» переходят на один шаг, ⏮ и ⏭ прыгают в начало и в конец, а «Пуск» сам выполняет код на скорости «медленно», «обычный» или «быстро». Можно выбрать готовый пример, например сортировку или бинарный поиск, или изменить код и запустить снова.</p>
+  <h3>Кому это поможет</h3>
+  <p>Студентам вводного курса, которые хотят увидеть, что на самом деле делает цикл или рекурсия, преподавателям, объясняющим у доски, и всем, кто ищет ошибку и не понимает, где изменилось значение.</p>
+  <h3>Готовые примеры</h3>
+  <p>Сортировка пузырьком, бинарный поиск с lo, hi и mid, факториал рекурсией, связные списки, деревья и графы. В каждом примере вы видите, как меняются переменные, и понимаете алгоритм наглядно. Можно вставить и свой код.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты Гилада Рахамима создаются как доброе дело: без оплаты, рекламы и регистрации, чтобы ими мог пользоваться каждый. Кто хочет помочь, отправляет страницу другу, которому она пригодится. Не хватает инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">запросить новый инструмент</a>.</p>
+  <h3>Циклы и рекурсия</h3>
+  <p>Видно, как каждый вызов и каждая переменная меняются строка за строкой.</p>
+<h3>Пример: найти ошибку в бинарном поиске</h3>
+  <p>Вот бинарный поиск с небольшой и частой ошибкой:</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def search(a, x):
+    lo, hi = 0, len(a) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if a[mid] == x: return mid
+        if a[mid] &lt; x: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+
+print(search([1, 3, 5, 7], 7))</code></pre>
+  <p>Выполните по шагам и посмотрите на стрелки. После двух проходов <code>lo</code> и<code>hi</code> оба указывают на 7, но условие <code>lo &lt; hi</code> уже не выполняется, и цикл завершается с <code>-1</code>. Исправление: <code>lo &lt;= hi</code>. При чтении кода это легко пропустить. А когда видишь, что стрелки остановились на одной ячейке, всё сразу ясно.</p>
+  <h3>Чем это отличается от обычного отладчика</h3>
+  <p>Отладчик в среде разработки, например в VS Code, останавливается на выбранных точках останова и подходит для большого проекта. Здесь сохраняется каждый шаг, можно вернуться назад, увидеть нарисованные массивы и структуры данных и отправить другу ссылку. Это подходит для одной функции или задачи, а не для целой программы.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как посмотреть, что делает код, строка за строкой?</summary><p>Вставьте код с вызовом функции в конце и нажмите «Выполнить по шагам». Потом переходите вперёд и назад стрелками.</p></details>
+  <details><summary>Это работает с Python?</summary><p>Да. Python работает в браузере через Pyodide. Нет input() и внешних пакетов.</p></details>
+  <details><summary>Можно увидеть рекурсию?</summary><p>Да. Каждый вызов показан как блок в стеке со своими переменными. Верхний – тот, что выполняется сейчас.</p></details>
+  <details><summary>Код отправляется на сервер?</summary><p>Нет. Он выполняется в вашем браузере в изолированной среде, и ничего никуда не отправляется.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+  <details><summary>Можно вернуться на шаг назад?</summary><p>Да. Каждый шаг сохраняется, и «Назад» возвращает код и все переменные ровно в то состояние, в котором они были. Это и помогает понять, где изменилось значение.</p></details>
+  <details><summary>Почему выполнение останавливается на середине?</summary><p>Есть ограничение в 2000 шагов за запуск, чтобы бесконечный цикл не подвесил браузер. Если код длинный, уменьшите входные данные, например массив из 10 элементов вместо 1000.</p></details>
+</section>
+<!--/seo-txt-->

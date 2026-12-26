@@ -1,0 +1,171 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "matzeget_ru",
+ "title": "Презентация на бар-мицву: слайд-шоу из фото",
+ "description": "Презентация на бар-мицву, свадьбу или день рождения: загрузите фото с телефона и получите слайд-шоу с музыкой и альбом. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/matzeget.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать презентацию из фото с музыкой?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Загрузите фото, выберите формат, время на каждое фото и мелодию и нажмите «Создать видео». Сохраните и отправьте в WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько фото можно добавить?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 60 фото.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли тихая мелодия для поминовения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «Тихая и мягкая» или «Без мелодии».\"}}, {\"@type\": \"Question\", \"name\": \"Фото загружаются в интернет?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они остаются в вашем браузере и удаляются при закрытии страницы.\"}}, {\"@type\": \"Question\", \"name\": \"Как сделать презентацию на бар-мицву?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Соберите фото от рождения до сегодняшнего дня, до 60 штук, загрузите их по порядку и выберите радостную мелодию и короткую подпись к каждому фото. Горизонтальное видео подходит для экрана на празднике.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли распечатать фото как альбом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите A4 книжный или квадрат 21 на 21, от одного до четырёх фото на странице, и распечатайте или сохраните PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/sortablejs/Sortable-1.15.2.min.js\" defer></script><script src=\"/assets/matzeget-ru.js\" defer></script>",
+ "og_title": "Слайд-шоу и фотоальбом к празднику, бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Слайд-шоу и альбом к празднику",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Презентация на бар-мицву, свадьбу и любой праздник</h1>
+  <p class="sub">Свадьба, бар- или бат-мицва, брит-мила, день рождения или поминовение. Загрузите фото с телефона и получите видеопрезентацию с мелодией и оформленный альбом для печати. Фото не покидают ваш телефон.</p>
+</header>
+<div class="tool no-print" id="mz-tool">
+  <form class="k-form" id="mz-form" novalidate>
+    <div class="mz-row">
+      <div class="field"><label for="mz-ev">Событие</label><select id="mz-ev" name="ev">
+        <option value="chatuna">Свадьба</option>
+        <option value="bar">Бар-мицва</option>
+        <option value="bat">Бат-мицва</option>
+        <option value="brit">Брит-мила</option>
+        <option value="huledet">День рождения</option>
+        <option value="azkara">Поминовение, в память о близком</option>
+        <option value="other">Другое событие</option>
+      </select></div>
+      <div class="field" id="mz-gen-f" hidden><label for="mz-gen">В память о</label><select id="mz-gen" name="gen"><option value="m">Мужчина</option><option value="f">Женщина</option></select></div>
+    </div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-names">Имена</label><input id="mz-names" name="names" type="text" maxlength="50" placeholder="Ноа и Итай"></div>
+      <div class="field"><label for="mz-date">Дата <span class="opt">(необязательно)</span></label><input id="mz-date" name="date" type="text" maxlength="50" placeholder="18 кислева 5787 · 1.12.2026"></div>
+    </div>
+    <div class="field"><label for="mz-top">Строка над именами</label><input id="mz-top" name="top" type="text" maxlength="40" data-auto="1"></div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-end">Заключительная фраза</label><input id="mz-end" name="end" type="text" maxlength="90" data-auto="1"></div>
+      <div class="field"><label for="mz-endsub">Маленькая строка в конце <span class="opt">(необязательно)</span></label><input id="mz-endsub" name="endsub" type="text" maxlength="60" data-auto="1"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mz-bsd" checked> <span>«<span lang="he" dir="rtl">בס״ד</span>» в углу</span></label>
+  </form>
+
+  <section class="mz-photos" aria-labelledby="mz-ph-h">
+    <h2 id="mz-ph-h">Фотографии</h2>
+    <div class="mz-add">
+      <label class="btn btn-gold" for="mz-files">+ Добавить фото</label>
+      <input id="mz-files" type="file" accept="image/*" multiple hidden>
+      <button class="btn btn-line btn-sm" type="button" id="mz-demo">Попробовать с примерными фото</button>
+      <button class="btn btn-line btn-sm" type="button" id="mz-clear" hidden>Очистить всё</button>
+    </div>
+    <p class="mz-hint" id="mz-count">До 60 фото. Можно выбрать сразу несколько из галереи.</p>
+    <ol id="mz-list" class="mz-list" aria-label="Порядок фото"></ol>
+    <p class="mz-hint" id="mz-drag" hidden>Перетаскивайте фото, чтобы изменить порядок (на телефоне: задержите палец и тяните), или пользуйтесь стрелками. Первое фото служит и обложкой. Под каждым фото можно написать короткую подпись.</p>
+  </section>
+
+  <div class="mz-tabs" role="tablist" aria-label="Что подготовить">
+    <button type="button" role="tab" id="tab-video" aria-controls="pane-video" aria-selected="true">🎬 Видеопрезентация</button>
+    <button type="button" role="tab" id="tab-album" aria-controls="pane-album" aria-selected="false">📖 Альбом для печати</button>
+  </div>
+
+  <section id="pane-video" role="tabpanel" aria-labelledby="tab-video">
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="mz-size">Форма</label><select id="mz-size" name="size"><option value="wide">Горизонтально (экран на празднике, YouTube)</option><option value="story">Вертикально (статус)</option><option value="square">Квадрат (группа)</option></select></div>
+        <div class="field"><label for="mz-pace">Время на каждое фото</label><select id="mz-pace" name="pace"><option value="4">4 секунды</option><option value="5.5" selected>5,5 секунды</option><option value="7">7 секунд, спокойно</option><option value="3">3 секунды, быстро</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="mz-music">Мелодия</label><select id="mz-music" name="music"><option value="auto">По событию</option><option value="joy">Радостная</option><option value="calm">Тихая и мягкая</option><option value="none">Без мелодии</option></select></div>
+        <div class="field"><label for="mz-move">Движение</label><select id="mz-move" name="move"><option value="zoom">Медленное приближение и мягкий переход</option><option value="still">Неподвижное фото и мягкий переход</option></select></div>
+      </div>
+    </div>
+    <div id="mz-stage"><canvas id="mz-canvas" width="1280" height="720" role="img" aria-label="Предварительный вид видео"></canvas></div>
+    <p id="mz-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="mz-play">▶ Посмотреть заранее</button>
+      <button class="btn btn-gold btn-sm" type="button" id="mz-make">Создать видео</button>
+    </div>
+    <progress id="mz-prog" max="1" value="0" hidden></progress>
+    <div id="mz-result" hidden>
+      <video id="mz-video" controls playsinline></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="mz-share"><svg class="ic"><use href="#wa"/></svg> Поделиться в WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="mz-dl">Сохранить видео</button>
+      </div>
+      <p class="ios-tip" id="mz-tip" hidden>Видео сохранено. Теперь откройте WhatsApp и прикрепите его из галереи или из файлов.</p>
+      <p class="disclaimer" id="mz-fmt"></p>
+    </div>
+    <p class="disclaimer">Видео создаётся на вашем телефоне или компьютере в реальном времени, поэтому двухминутная презентация занимает две минуты. Лучше оставаться на странице до конца и не выключать экран.</p>
+  </section>
+
+  <section id="pane-album" role="tabpanel" aria-labelledby="tab-album" hidden>
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="al-size">Размер</label><select id="al-size" name="asize"><option value="a4">A4 книжный</option><option value="sq">Квадрат 21×21</option></select></div>
+        <div class="field"><label for="al-per">Фото на странице</label><select id="al-per" name="per"><option value="auto">По-разному (от 1 до 4)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="al-fit">Фотографии</label><select id="al-fit" name="fit"><option value="cover">Заполняют рамку</option><option value="contain">Целиком, без обрезки</option></select></div>
+        <div class="field"><label for="al-look">Контекст</label><select id="al-look" name="look"><option value="paper">Светлая бумага</option><option value="dark">Тёмный и элегантный</option></select></div>
+      </div>
+    </div>
+    <p id="al-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="al-print">Распечатать или сохранить PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="al-phone">Альбом для просмотра на телефоне</button>
+    </div>
+    <p class="ios-tip" id="al-tip" hidden></p>
+    <p class="disclaimer">Нужен только альбом, с бо́льшим выбором стилей и страницей посвящения? Есть также <a class="gold" href="/kodesh/album/en/">фотоальбом для печати (на иврите) (на английском)</a>.</p>
+    <p class="disclaimer">В окне печати выберите «Сохранить как PDF», чтобы получить файл, или выберите принтер. Стоит отметить «Фоновая графика» и отключить верхние и нижние колонтитулы. «Альбом для просмотра на телефоне» — это один файл со всеми фотографиями, который отправляют в WhatsApp или по почте, и он открывается в браузере у каждого.</p>
+  </section>
+</div>
+
+<div id="al-book" class="al-book" aria-label="Предварительный вид альбома"></div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Конфиденциальность и откуда мелодия и примерные фото</summary>
+    <p>Ваши фото открываются только в вашем браузере. Они не отправляются ни на какой сервер и не сохраняются у нас, а при закрытии страницы удаляются из неё. На телефоне сохраняются только имена и фразы, чтобы не вводить их заново.</p>
+    <p>Мелодия создаётся в самом браузере: простые ноты, написанные для этого инструмента, без чьей-либо записи. Примерные фото — это пейзажи из Викисклада по лицензии CC0.</p>
+  </details>
+  <p class="disclaimer">Часть раздела<a class="gold" href="/kelim/tochen/ru/">инструменты для создания контента</a>. А также:  <a class="gold" href="/kodesh/simcha/ru/">приглашение на праздник</a> · <a class="gold" href="/kodesh/brachot/ru/">поздравления на любой случай</a> · <a class="gold" href="/kelim/kesharim/ishurim/ru/">приглашения с подтверждением участия</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Презентация из фото с музыкой к празднику, бесплатно</h2>
+  <p>Для свадьбы, бар- или бат-мицвы, брит-милы, дня рождения или поминовения. Загрузите до 60 фото с телефона и получите видеопрезентацию с приближением, мягкими переходами и мелодией, а также оформленный альбом для печати.</p>
+  <h3>Видео</h3>
+  <p>Горизонтально для экрана на празднике и YouTube, вертикально для статуса или квадрат для группы. Выберите, сколько времени показывать каждое фото, радостную или тихую мелодию и короткую подпись под каждым фото. Видео создаётся в реальном времени, так что двухминутная презентация занимает две минуты.</p>
+  <h3>Альбом</h3>
+  <p>A4 книжный или квадрат 21 на 21, от одного до четырёх фото на странице и светлый или тёмный фон. Распечатайте, сохраните PDF или отправьте альбом для просмотра на телефоне.</p>
+  <h3>Фотографии остаются у вас</h3>
+  <p>Фото не отправляются ни на какой сервер, а мелодия создаётся в браузере, без чьей-либо записи. Нужен только альбом со страницей посвящения? <a class="gold" href="/kodesh/album/en/">фотоальбом для печати (на иврите) (на английском)</a>.</p>
+  <h2>Презентация на бар-мицву: как её составить</h2>
+  <p>Выберите фото из каждого года, от рождения и до сегодняшнего дня, и расставьте их по времени. Первое фото служит и обложкой. Напишите имя виновника бар-мицвы и дату, строку над именем и заключительную фразу. К каждому фото можно добавить короткую подпись, например «первый день в садике». 40–60 фото по несколько секунд каждое дают презентацию на несколько минут — такую приятно смотреть на празднике. То же самое для бат-мицвы, свадьбы и дня рождения: выберите тип события, и мелодия подстроится сама.</p>
+  <h3>Презентация на свадьбу, брит-милу и поминовение</h3>
+  <p>На свадьбе принята презентация из двух частей: детство жениха, детство невесты, а в конце их общие фото. Для брит-милы достаточно нескольких фото малыша и семьи и короткой презентации. Для поминовения выбирают тихую мягкую мелодию (или обходятся без неё) и простую подпись: имя, годы и одну фразу о том, каким был этот человек.</p>
+  <h3>Как выбрать хорошие фото</h3>
+  <ul>
+    <li>Отдавайте предпочтение чётким и светлым фото. Десять хороших снимков лучше двадцати размытых.</li>
+    <li>Разнообразие: фото одного человека, семьи, друзей и забавных моментов.</li>
+    <li>Не повторяйте один и тот же момент в пяти похожих кадрах. Выберите лучший из них.</li>
+    <li>Старые фото из альбома переснимайте ровно и при дневном свете, без бликов от лампы.</li>
+  </ul>
+  <h3>Перед праздником</h3>
+  <p>Посмотрите презентацию один раз от начала до конца. Сохраните видео на телефоне и заранее узнайте в зале, как подключиться к экрану или проектору и есть ли колонки. На всякий случай стоит взять файл и на флешке.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Презентация для семейного праздника не обязана стоить денег. Здесь вы сделаете её сами, без регистрации и без рекламы, а семейные фото не загружаются ни на какой сервер.</p>
+  <p>Хотите, чтобы одно фото ожило? <a class="gold" href="/kelim/tochen/chaye/ru/">Оживить фото</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать презентацию из фото с музыкой?</summary><p>Загрузите фото, выберите формат, время на каждое фото и мелодию и нажмите «Создать видео». Сохраните и отправьте в WhatsApp.</p></details>
+  <details><summary>Сколько фото можно добавить?</summary><p>До 60 фото.</p></details>
+  <details><summary>Есть ли тихая мелодия для поминовения?</summary><p>Да. Выберите «Тихая и мягкая» или «Без мелодии».</p></details>
+  <details><summary>Фото загружаются в интернет?</summary><p>Нет. Они остаются в вашем браузере и удаляются при закрытии страницы.</p></details>
+  <details><summary>Как сделать презентацию на бар-мицву?</summary><p>Соберите фото от рождения до сегодняшнего дня, до 60 штук, загрузите их по порядку и выберите радостную мелодию и короткую подпись к каждому фото. Горизонтальное видео подходит для экрана на празднике.</p></details>
+  <details><summary>Можно ли распечатать фото как альбом?</summary><p>Да. Выберите A4 книжный или квадрат 21 на 21, от одного до четырёх фото на странице, и распечатайте или сохраните PDF.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->
