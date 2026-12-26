@@ -9,20 +9,20 @@
   if (kind === 'shtar') {
     var doc = $('[data-doc]');
     var val = function (k) { return $('[data-g73-' + k + ']').value.trim() || '______________'; };
-    var day = function (d) { return d.toLocaleDateString('ru-RU'); };
+    var day = function (d) { return d.toLocaleDateString('he-IL'); };
     var make = function () {
       var sum = +$('[data-g73-sum]').value, due = $('[data-g73-due]').value;
       var n = Math.min(120, Math.max(1, Math.floor(+$('[data-g73-pay]').value || 1)));
       doc.textContent = '';
       if (!(sum > 0)) return status('Введите сумму.');
-      var money = function (v) { return v.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₪'; };
-      var when = due ? day(new Date(due + 'T12:00:00')) : 'По требованию';
-      var lines = ['Долговая расписка (штар хов)', '', 'Дата: ______________          Место: ______________', '',
-        'Я, нижеподписавшийся(-аяся) ' + val('dn') + ', уд. личности № ' + val('dz') + ', проживающий(-ая) на ул. ' + val('da') + ', настоящим безоговорочно обязуюсь выплатить лицу: ' + val('cn') + ', уд. личности № ' + val('cz') + ', или по его (её) приказу, сумму ' + money(sum) + ' (прописью: ______________________________).', ''];
-      if (n === 1) lines.push('Срок погашения: ' + when + '.');
+      var money = function (v) { return v.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪'; };
+      var when = due ? day(new Date(due + 'T12:00:00')) : 'עם דרישה';
+      var lines = ['שטר חוב', '', 'תאריך: ______________          מקום: ______________', '',
+        'אני הח"מ ' + val('dn') + ', ת"ז ' + val('dz') + ', מרחוב ' + val('da') + ', מתחייב/ת בזה, ללא תנאי, לשלם ל' + val('cn') + ', ת"ז ' + val('cz') + ', או לפקודתו/ה, סך של ' + money(sum) + ' (במילים: ______________________________).', ''];
+      if (n === 1) lines.push('מועד הפירעון: ' + when + '.');
       else {
         if (!due) return status('Для платежей частями выберите дату первого платежа.');
-        lines.push('Сумма выплачивается ежемесячными платежами, их количество: ' + n + ':');
+        lines.push('הסכום ישולם ב-' + n + ' תשלומים חודשיים:');
         var cents = Math.round(sum * 100), each = Math.floor(cents / n), first = new Date(due + 'T12:00:00');
         for (var i = 0; i < n; i++) {
           var d = new Date(first.getFullYear(), first.getMonth() + i, 1, 12);
@@ -30,9 +30,9 @@
           lines.push((i + 1) + '. ' + day(d) + ' - ' + money((i === n - 1 ? cents - each * (n - 1) : each) / 100));
         }
       }
-      lines.push('', 'Заём предоставляется без процентов.', '',
-        'Подпись заёмщика: ______________', '', 'Поручитель (не обязательно): имя ______________  уд. личности ______________  подпись ______________', '',
-        'Свидетель 1: ______________          Свидетель 2: ______________');
+      lines.push('', 'ההלוואה ניתנת בלי ריבית.', '',
+        'חתימת הלווה: ______________', '', 'ערב (לא חובה): שם ______________  ת"ז ______________  חתימה ______________', '',
+        'עד 1: ______________          עד 2: ______________');
       doc.textContent = lines.join('\n');
       status('Черновик готов. Распечатайте, впишите сумму прописью и подпишите.');
     };

@@ -255,8 +255,8 @@
       var wa = 'Учёба: ' + (c.mode === 'otiyot' ? 'мишнайот по буквам имени' : scopeName(c.sc)) + ' ' + line + '.\nКто хочет присоединиться – всё в ссылке, вместе с текстом:\n' + link(c);
       $('il-wa').href = 'https://wa.me/?text=' + encodeURIComponent(wa);
       $('il-more').innerHTML = c.d.k === 'niftar'
-        ? '<a href="/kodesh/tehillim/shem/">📖 Теилим по буквам имени (псалом 119) (на иврите)</a><a href="/kodesh/tehillim/ru/">👥 Сиюм Теилим по ссылке, каждый берёт главы</a><a href="/limudim/kvutza/">📚 Разделить мишнайот между семьёй и друзьями (на иврите)</a><a href="/kodesh/azkara/">🕯 Объявление об азкаре и шлошим (на иврите)</a>'
-        : '<a href="/kodesh/tehillim/shem/">📖 Теилим по буквам имени (на иврите)</a><a href="/kodesh/tehillim/ru/">👥 Сиюм Теилим по ссылке</a><a href="/limudim/kvutza/">📚 Совместная учёба в группе (на иврите)</a>';
+        ? '<a href="/kodesh/tehillim/shem/">📖 Теилим по буквам имени (псалом 119) (на иврите)</a><a href="/kodesh/tehillim/ru/">👥 Сиюм Теилим по ссылке, каждый берёт главы</a><a href="/limudim/kvutza/ru/">📚 Разделить мишнайот между семьёй и друзьями</a><a href="/kodesh/azkara/">🕯 Объявление об азкаре и шлошим (на иврите)</a>'
+        : '<a href="/kodesh/tehillim/shem/">📖 Теилим по буквам имени (на иврите)</a><a href="/kodesh/tehillim/ru/">👥 Сиюм Теилим по ссылке</a><a href="/limudim/kvutza/ru/">📚 Совместная учёба в группе</a>';
     }
     function lenText(c) {
       var L = { 7: 'за семь дней', 30: 'за тридцать дней', m11: 'за одиннадцать месяцев', y1: 'за год' }[c.len];

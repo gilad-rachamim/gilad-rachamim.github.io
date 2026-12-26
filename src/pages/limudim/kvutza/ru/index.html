@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kvutza",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kvutza_ru",
+ "title": "Совместная учёба мишнайот: разделите в группе",
+ "description": "Совместная учёба мишнайот: разделите мишнайот или Танах по именам на равные доли, отправьте одну ссылку в WhatsApp и читайте тексты из Sefaria.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Почему нет общей для всех отметки о выполнении?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отметка, которую видят все, требует сервера, хранящего состояние, а тогда имена и данные людей тоже лежали бы у нас. Мы выбрали простой и приватный путь: всё распределение хранится внутри ссылки, а тот, кто закончил, одним нажатием сообщает об этом в WhatsApp. Организатор ставит ✓ у себя и отправляет группе обновление, когда захочет. Для завершения Теилим есть инструмент с общей отметкой: сиюм Теилим по ссылке .\"}}, {\"@type\": \"Question\", \"name\": \"Как разделить мишнайот в семье за возвышение души?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите все мишнайот или часть, впишите имена и получите распределение и ссылку для группы.\"}}, {\"@type\": \"Question\", \"name\": \"Распределение равное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Если попросить не разрывать трактат посередине, доли будут менее равными.\"}}, {\"@type\": \"Question\", \"name\": \"Почему нет общей для всех отметки о выполнении?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Чтобы не хранить имена на сервере. Список находится только в ссылке.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать лист сиюма?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько трактатов во всех мишнайот?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"63 трактата, 523 главы, в шести разделах (седарим).\"}}, {\"@type\": \"Question\", \"name\": \"За сколько времени группа успевает закончить мишнайот?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Зависит от числа людей. При тридцати участниках каждому достаётся примерно по две главы в день в течение недели, поэтому к шлошим можно спокойно успеть.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-ru.js\"></script><script src=\"/assets/limudim-ilui-ru.js\"></script>",
+ "og_title": "Разделить класс на группы: делим мишнайот или Танах и заканчиваем вместе",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Совместная учёба в группе (на иврите)",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Совместная учёба мишнайот в группе</h1>
+  <p class="sub">Семья, друзья или синагога делят между собой мишнайот или Танах, и каждый учит свою часть. Заканчиваете вместе.</p>
+</header>
+
+<div class="tool">
+  <div id="kv-out" hidden>
+    <div id="kv-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="kv-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в группу</a>
+        <button class="btn btn-line" type="button" id="kv-print">Распечатать лист сиюма</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="kv-copy">Скопировать ссылку</button><button class="linkish" type="button" id="kv-again">Новое распределение</button></div>
+      <p class="status" id="kv-copy-st" aria-live="polite"></p>
+      <p class="note" id="kv-admin-tip" hidden>Каждый раз, когда вы меняете имя, отправляйте группе заново. Последнее сообщение в группе и есть актуальный список.</p>
+    </div>
+    <details class="panel no-print">
+      <summary><b>Почему нет общей для всех отметки о выполнении?</b></summary>
+      <p class="note">Отметка, которую видят все, требует сервера, хранящего состояние, а тогда имена и данные людей тоже лежали бы у нас. Мы выбрали простой и приватный путь: всё распределение хранится внутри ссылки, а тот, кто закончил, одним нажатием сообщает об этом в WhatsApp. Организатор ставит ✓ у себя и отправляет группе обновление, когда захочет. Для завершения Теилим есть инструмент с общей отметкой: <a class="gold" href="/kodesh/tehillim/ru/">сиюм Теилим по ссылке</a>.</p>
+    </details>
+  </div>
+
+  <form class="panel no-print" id="kv-new" novalidate>
+    <div id="kv-form" style="display:grid;gap:.9rem">
+      <h2>Новое распределение</h2>
+      <div class="row2">
+        <div class="field"><label for="kv-what">Что узнаём</label><select id="kv-what"><option value="mishnah">Что учим</option><option value="tanakh">Танах</option><option value="other">Другая книга</option></select></div>
+        <div class="field" id="kv-part-w"><label for="kv-part">Какая часть</label><select id="kv-part"></select></div>
+      </div>
+      <div id="kv-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="kv-oname">Название книги</label><input id="kv-oname" type="text" maxlength="50" placeholder="Например: Зоар, недельная глава Берешит"></div>
+        <div class="row2">
+          <div class="field"><label for="kv-ocount">Сколько в ней</label><input id="kv-ocount" type="number" min="1" max="5000" inputmode="numeric" placeholder="Например, 40"></div>
+          <div class="field"><label for="kv-ounit">Чего именно</label><select id="kv-ounit"><option>Главы</option><option>листов</option><option>параграфов (симаним)</option><option>страниц</option></select></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="kv-whole" checked> <span>Не разрывать трактат или книгу посередине <span class="opt">(доли получатся менее равными)</span></span></label>
+      <div class="field"><label for="kv-how">Как разделить</label><select id="kv-how"><option value="names">По именам участников</option><option value="count">На несколько частей, имена позже</option></select></div>
+      <div class="field" id="kv-names-w"><label for="kv-names">Имена, по одному в строке</label><textarea id="kv-names" rows="5" placeholder="Аба Давид Михаль семья Леви"></textarea></div>
+      <div class="field" id="kv-count-w" hidden><label for="kv-count">Папа Давид Михаль семья Леви</label><input id="kv-count" type="number" min="1" max="300" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="kv-title">Название учёбы <span class="opt">(необязательно)</span></label><input id="kv-title" type="text" maxlength="60" placeholder="Все мишнайот (Шас) нашей синагоги"></div>
+      <details><summary class="gold">Посвятить учёбу <span class="opt">(необязательно)</span></summary>
+        <div style="display:grid;gap:.9rem;margin-top:.7rem">
+          <div class="field"><label for="kv-k">С какой целью</label><select id="kv-k"><option value="niftar">За возвышение души</option><option value="refua">Ради исцеления</option><option value="hatzlacha">Ради успеха</option><option value="zchut">В заслугу</option></select></div>
+          <div class="field"><label for="kv-n">Имя</label><input id="kv-n" type="text" maxlength="50" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="kv-bb">Сын / дочь</label><select id="kv-bb"><option>сын</option><option>дочь</option></select></div>
+            <div class="field"><label for="kv-par">Имя родителя</label><input id="kv-par" type="text" maxlength="40" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="kv-goal">Закончить до <span class="opt">(необязательно)</span></label><input id="kv-goal" type="date"></div>
+        <div class="field"><label for="kv-by">Кто организует <span class="opt">(необязательно)</span></label><input id="kv-by" type="text" maxlength="40" placeholder="Семья Коэн"></div>
+      </div>
+      <p class="status" id="kv-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Распределить и получить ссылку</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Без регистрации и без сервера. Имена есть только в ссылке, которую вы отправляете.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Разделить класс на группы: делим мишнайот или Танах между всеми и заканчиваем вместе" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/ru/">Все инструменты для учёбы</a> · бесплатно · без регистрации</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Делим мишнайот или Танах между всеми и заканчиваем вместе</h2>
+  <p>Выберите, что учить: все мишнайот (Шас), один раздел (седер), трактат, книгу Танаха или другую книгу. Впишите имена участников или число частей (имена можно потом), и получите равное распределение. Можно попросить не разрывать трактат или книгу посередине.</p>
+  <h3>Для семьи и синагоги</h3>
+  <p>Добавьте название учёбы, посвящение за возвышение души или за выздоровление, дату завершения и имя организатора. Отправьте группе ссылку и распечатайте лист сиюма (завершения). Каждый раз, меняя имя, отправляйте заново: последнее сообщение в группе и есть актуальный список.</p>
+  <p>Без регистрации и без сервера: имена есть только в ссылке, которую вы отправляете. Для учёбы одного человека: <a class="gold" href="/limudim/ilui/ru/">Мишнайот по буквам имени</a>.</p>
+  <h3>Когда учёбу делят в группе</h3>
+  <p>Чаще всего это сиюм мишнайот к тридцатому дню (шлошим) или к годовщине (азкаре), когда семья и друзья делят между собой все мишнайот, чтобы закончить к назначенному дню. А ещё: завершение Теилим или Танаха за выздоровление, учёба в заслугу солдата, сиюм трактата в синагоге к празднику или совместная учёба класса в ешиве. Во всех мишнайот 63 трактата и 523 главы, поэтому при делении на двадцать или тридцать человек каждому достаётся часть, которую можно закончить за несколько дней.</p>
+  <h3>Что отправить группе</h3>
+  <p>Одно сообщение с названием учёбы, посвящением, датой завершения и распределением: рядом с каждым именем то, что этот человек учит. Кто хочет поменяться частью, просит организатора, а тот отправляет обновлённый список. В день завершения распечатайте лист сиюма со всеми именами. Для учёбы одного человека есть <a class="gold" href="/limudim/ilui/ru/">Учёба за возвышение души и в заслугу</a>.</p>
+  <h3>Завершить вовремя</h3>
+  <p>Видно, кто закончил и что осталось, можно отправить напоминание.</p>
+  <h3>К шлошим и азкаре</h3>
+  <p>Делите мишнайот между членами семьи, и каждый знает свою часть.</p>
+</section>
+<section class="k-sec"><h2>Как распределить учёбу между участниками</h2><p>Сначала выберите, что будете учить, затем решите, как делить. Если участники уже известны, впишите их имена, по одному в строке: рядом с каждым именем сразу появится его часть. Если пока известно только число людей, выберите деление на части, а имена добавите позже. Когда имя меняется, отправьте ссылку группе ещё раз, чтобы у всех был последний вариант списка.</p><p>Русскоязычным участникам пригодятся несколько слов. Мишнайот — это тексты Мишны, основы Устного Закона. Сиюм — завершение изучения трактата, раздела или книги. Шлошим — тридцатый день после смерти, азкара — годовщина, когда принято учить в память об умершем. Если вы отмечаете такую дату, укажите её как срок завершения и добавьте посвящение, чтобы каждый участник видел, в чью память он учится и до какого дня нужно закончить свою часть. Всё это делается бесплатно, без регистрации и без рекламы.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как разделить мишнайот в семье за возвышение души?</summary><p>Выберите все мишнайот или часть, впишите имена и получите распределение и ссылку для группы.</p></details>
+  <details><summary>Распределение равное?</summary><p>Да. Если попросить не разрывать трактат посередине, доли будут менее равными.</p></details>
+  <details><summary>Почему нет общей для всех отметки о выполнении?</summary><p>Чтобы не хранить имена на сервере. Список находится только в ссылке.</p></details>
+  <details><summary>Можно распечатать лист сиюма?</summary><p>Да.</p></details>
+  <details><summary>Сколько трактатов во всех мишнайот?</summary><p>63 трактата, 523 главы, в шести разделах (седарим).</p></details>
+  <details><summary>За сколько времени группа успевает закончить мишнайот?</summary><p>Зависит от числа людей. При тридцати участниках каждому достаётся примерно по две главы в день в течение недели, поэтому к шлошим можно спокойно успеть.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Викторина для класса из ваших вопросов: <a href="/limudim/kahoot/ru/">Вставили текст — и файл готов</a>.</p>
