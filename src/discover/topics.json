@@ -68,6 +68,7 @@
     "/kodesh/mechirat-chametz/",
     "/kodesh/tishat-hayamim/",
     "/kodesh/hagalat-kelim/",
+    "/kodesh/ribit-halacha/",
     "/kodesh/halacha/",
     "/kodesh/kashrut/",
     "/kodesh/basar-vechalav/",
@@ -97,6 +98,7 @@
    "e": "🕯️",
    "prefix": [
     "/kodesh/sukkot/chidot/",
+    "/kodesh/purim-halacha/",
     "/kodesh/purim/chidon/",
     "/kodesh/shiva/",
     "/kodesh/muktzeh/",
