@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "album_es",
+ "title": "Álbum de fotos para imprimir: créelo aquí",
+ "description": "Álbum de fotos para imprimir: para bar mitzvá, bat mitzvá, boda o brit milá, listo en PDF. Gratis y sin registro. Suba sus fotos y créelo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/album.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo hago un álbum de fotos para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija las fotos, el estilo y el diseño de página, escriba un título y una dedicatoria, y pulse \\\"Guardar como PDF o imprimir\\\". Envíe el PDF a una imprenta o a una casa de fotos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no se imprimen los colores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la ventana de impresión marque \\\"Gráficos de fondo\\\"; así también se imprimen el fondo y los colores.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las fotos se suben a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se quedan en su navegador y no se envían a ningún lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El álbum en sí es gratis. Solo se paga la impresión.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde imprimo el álbum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Guarde el PDF y envíelo a una casa de fotos o a una imprenta, o imprímalo en casa con una impresora a color.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/album-es.js\" defer></script>",
+ "og_title": "Álbum de fotos para imprimir: créelo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Álbum de fotos para imprimir",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Álbum de fotos para imprimir</h1>
+  <p class="sub">Para bar mitzvá, bat mitzvá, boda, brit milá y toda alegría. Elija fotos y un estilo, escriba los nombres y una dedicatoria, y obtenga un PDF para imprimir en casa o en una imprenta.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="al-form" onsubmit="return false">
+    <label class="al-drop" id="al-drop"><b>📷 Elegir fotos</b><span>o arrástrelas aquí. Puede subir varias a la vez.</span>
+      <input type="file" id="al-files" accept="image/*" multiple></label>
+    <p id="al-status" aria-live="polite"></p>
+    <ul class="al-thumbs" id="al-thumbs"></ul>
+    <div class="share-row" id="al-tools" hidden><span class="opt" style="align-self:center"><span lang="he" dir="rtl">☆</span> = foto de portada · las flechas las mueven</span><button class="btn btn-line btn-sm" type="button" id="al-clear">Quitar todas las fotos</button></div>
+    <div class="al-row" style="margin-top:1rem">
+      <div class="field"><label for="al-event">La celebración</label><select id="al-event" name="event"><option value="barmitzva">Bar mitzvá</option><option value="batmitzva">Bat mitzvá</option><option value="chatuna">Boda</option><option value="brit">Brit milá</option><option value="other">Otra cosa</option></select></div>
+      <div class="field"><label for="al-title">Título <span class="opt">(puede cambiarlo)</span></label><input id="al-title" name="title" type="text" maxlength="50" placeholder="Según la celebración"></div>
+    </div>
+    <div class="field"><label for="al-names">Nombres</label><input id="al-names" name="names" type="text" maxlength="60" placeholder="Netanel · o: Eliá y Shirá"></div>
+    <div class="field"><label for="al-date">Fecha</label><input id="al-date" name="date" type="text" maxlength="50" placeholder="Rosh Jodesh Adar 5787"></div>
+    <fieldset class="al-styles"><legend>Estilo</legend>
+      <label><input type="radio" name="st" value="lavan" checked><span class="sw sw-lavan"></span>Blanco y dorado</label>
+      <label><input type="radio" name="st" value="blue"><span class="sw sw-blue"></span>Azul y dorado</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Negro y dorado</label>
+      <label><input type="radio" name="st" value="pastel"><span class="sw sw-pastel"></span>Pastel suave</label>
+    </fieldset>
+    <div class="al-row">
+      <div class="field"><label for="al-layout">Fotos por página</label><select id="al-layout" name="layout"><option value="mix" selected>Variable (de 1 a 4)</option><option value="1">Una foto</option><option value="2">Dos</option><option value="3">Tres</option><option value="4">Cuatro</option></select></div>
+      <div class="field"><label for="al-size">Tamaño</label><select id="al-size" name="size"><option value="land" selected>A4 horizontal</option><option value="port">A4 vertical</option><option value="sq">Cuadrado de 21 por 21</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="fit"> <span>No recortar las fotos (se muestra la foto completa)</span></label>
+    <div class="field" style="margin-top:.8rem"><label for="al-ded">Frase para la última página <span class="opt">(bendición o dedicatoria)</span></label><textarea id="al-ded" name="ded" rows="2" maxlength="220"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="al-printbtn">🖨️ Guardar como PDF o imprimir</button></div>
+    <p class="privacy">Las fotos no se suben a ningún servidor. Se quedan en su navegador y no se guarda nada al cerrar la página. En la ventana de impresión elija "Guardar como PDF" y marque "Gráficos de fondo" para que se impriman los colores. El PDF se puede enviar a una imprenta o a una casa de fotos.</p>
+  </form>
+</div>
+
+<div class="tool" id="al-prev-wrap">
+  <p class="al-prev-h">Así se verá <span id="al-count"></span></p>
+  <div class="al-book" id="al-book"></div>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas sagradas</a>. Más para su celebración: <a class="gold" href="/kodesh/brachon/">Folletos de bendiciones para imprimir con dedicatoria</a> · <a class="gold" href="/kelim/tochen/matzeget/">Presentación y video con las fotos</a> · <a class="gold" href="/kodesh/simcha/">Invitaciones para toda celebración</a> · <a class="gold" href="/kodesh/brachot/">Saludos para todo evento</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Álbum de fotos con diseño, sin aplicación y sin pagar</h2>
+  <p>Un álbum de bar mitzvá, bat mitzvá, boda o brit milá es un recuerdo para toda la vida. Aquí usted elige las fotos, el estilo y el diseño de página, escribe nombres, fecha y dedicatoria, y obtiene un PDF listo para imprimir en casa, en una casa de fotos o en una imprenta.</p>
+  <h3>Cómo ordenar las páginas</h3>
+  <p>Suba varias fotos a la vez, marque con una estrella la foto de portada y muévalas con las flechas. Elija de una a cuatro fotos por página, o variable, y si quiere, que las fotos no se recorten.</p>
+  <h3>Cuatro estilos y tres tamaños</h3>
+  <p>Blanco y dorado, azul y dorado, negro y dorado y pastel suave. A4 horizontal, A4 vertical o cuadrado de 21 por 21. En la última página hay lugar para una bendición o una dedicatoria.</p>
+  <h3>Las fotos se quedan con ustedes</h3>
+  <p>Las fotos no se suben a ningún servidor. Se quedan en el navegador y no se guarda nada al cerrar la página. Más para su celebración: <a class="gold" href="/kodesh/brachon/">Folletos de bendiciones para imprimir</a>, <a class="gold" href="/kelim/tochen/matzeget/">Presentación con las fotos</a> y <a class="gold" href="/kodesh/simcha/">Invitaciones para toda celebración</a>.</p>
+  <h3>Cómo armar un álbum</h3>
+  <p>Elija fotos del celular o de la computadora, todas las que quiera de una vez. Marque con una estrella la foto de portada y mueva las fotos con las flechas para ordenarlas. Elija cuántas fotos van en cada página, de una a cuatro, o "variable" para un diseño más variado.</p>
+  <h3>Tamaño de impresión</h3>
+  <p>A4 horizontal o vertical, o cuadrado de 21 por 21 centímetros. "No recortar las fotos" deja cada foto completa. Al final, guarde el PDF y envíelo a una casa de fotos o a una imprenta, o imprímalo en casa.</p>
+  <h3>Sus fotos se quedan con ustedes</h3>
+  <p>El álbum se arma en el navegador. Las fotos no se suben a ningún servidor y no hace falta registrarse. En la última página se puede agregar una bendición o una dedicatoria.</p>
+  <h3>Gratis, para el mérito de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le sirvió, compártala con su comunidad o su familia.</p>
+  <h3>Página de dedicatoria</h3>
+  <p>La primera página, con una bendición, un nombre y una fecha.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo hago un álbum de fotos para imprimir?</summary><p>Elija las fotos, el estilo y el diseño de página, escriba un título y una dedicatoria, y pulse "Guardar como PDF o imprimir". Envíe el PDF a una imprenta o a una casa de fotos.</p></details>
+  <details><summary>¿Por qué no se imprimen los colores?</summary><p>En la ventana de impresión marque "Gráficos de fondo"; así también se imprimen el fondo y los colores.</p></details>
+  <details><summary>¿Las fotos se suben a internet?</summary><p>No. Se quedan en su navegador y no se envían a ningún lado.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>El álbum en sí es gratis. Solo se paga la impresión.</p></details>
+  <details><summary>¿Dónde imprimo el álbum?</summary><p>Guarde el PDF y envíelo a una casa de fotos o a una imprenta, o imprímalo en casa con una impresora a color.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Se puede hacer un álbum digital de bat mitzvá o bar mitzvá?</summary><p>Sí. El archivo que se obtiene es un PDF, que puede enviar por WhatsApp u hojear en el celular, incluso sin imprimirlo.</p></details>
+  <details><summary>¿Cómo se diseña un álbum de bar mitzvá?</summary><p>Elija un estilo de colores y la cantidad de fotos por página, marque la foto de portada con una estrella y agregue el nombre, la fecha y una frase para la última página.</p></details>
+</section>
+<!--/seo-txt-->

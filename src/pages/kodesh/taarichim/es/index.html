@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "taarichim_es",
+ "title": "Fecha hebrea: calcule aquí bar mitzvá y más",
+ "description": "Fecha hebrea: calculadora de bar mitzvá, pidión habén, brit milá y shloshim. Gratis y sin registro. Calcule aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el día del brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El brit se hace al octavo día del nacimiento, contando el día del nacimiento como el primero. Si el bebé nació después de la puesta del sol, se cuenta desde el día hebreo siguiente. La calculadora lo hace sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se sabe cuándo es el bar mitzvá en la fecha hebrea?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingrese la fecha de nacimiento e indique si fue antes o después de la puesta del sol. La calculadora muestra el día hebreo en que el varón cumple 13 años y la niña 12, también en fecha civil.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingrese la fecha del fallecimiento e indique si fue antes o después de la puesta del sol, y obtendrá el aniversario en la fecha hebrea para los próximos años.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden guardar las fechas en el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada fecha se guarda en el calendario del celular con un toque.\"}}, {\"@type\": \"Question\", \"name\": \"¿Reemplaza la consulta a un rabino?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La calculadora ayuda a calcular y planificar; ante una duda práctica se consulta al rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿La página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/taarichim.js\" defer></script>",
+ "og_title": "Fecha hebrea: calcule aquí bar mitzvá y más",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora de fechas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de fecha hebrea para el rabino y la familia</h1>
+  <p class="sub">Brit milá, pidión habén, bar y bat mitzvá, shivá, shloshim, yortzait y puesta del sol. Todo en una página, en fecha hebrea y civil.</p>
+</header>
+<div class="tool" id="taarichim">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-for="lida">Nacimiento</button>
+    <button type="button" role="tab" aria-selected="false" data-for="avel">Duelo y yortzait</button>
+    <button type="button" role="tab" aria-selected="false" data-for="shkia">Puesta del sol</button>
+  </div>
+  <form class="panel lead-form" data-pane="lida" novalidate>
+    <div class="field"><span class="label">¿Quién nació?</span><div class="radios"><label><input type="radio" name="sex" value="boy" checked> Niño</label><label><input type="radio" name="sex" value="girl"> Niña</label></div></div>
+    <div class="field"><label for="l-date">Fecha de nacimiento (civil)</label><input id="l-date" name="date" type="date" required></div>
+    <div class="field"><label for="l-time">¿A qué hora? <span class="opt">(opcional, si la sabe)</span></label><input id="l-time" name="time" type="time"></div>
+    <div class="field"><span class="label">¿El nacimiento fue antes o después de la puesta del sol?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Antes de la puesta del sol (de día)</label><label><input type="radio" name="when" value="after"> Después de la puesta del sol (de noche)</label></div></div>
+    <div class="field"><label for="l-pl">¿Dónde? <span class="opt">(la puesta del sol varía un poco en cada lugar)</span></label><select id="l-pl" data-place><option value="31.778,35.235" data-city="ירושלים">Jerusalén</option><option value="32.08,34.78" data-city="תל אביב">Tel Aviv</option><option value="32.084,34.834" data-city="בני ברק">Bnei Brak</option><option value="32.79,34.99" data-city="חיפה">Haifa</option><option value="31.25,34.79" data-city="באר שבע">Beer Sheva</option><option value="31.8,34.65" data-city="אשדוד">Ashdod</option><option value="32.33,34.86" data-city="נתניה">Netania</option><option value="31.9,35.01" data-city="מודיעין">Modiín</option><option value="32.965,35.496" data-city="צפת">Safed</option><option value="32.79,35.53" data-city="טבריה">Tiberíades</option><option value="32.105,35.18" data-city="אריאל">Ariel</option><option value="31.53,35.1" data-city="חברון וקריית ארבע">Hebrón y Kiryat Arbá</option><option value="29.557,34.952" data-city="אילת">Eilat</option><option value="gps">Mi ubicación (del celular)</option></select></div>
+    <label class="check"><input type="checkbox" name="cs"> <span>Nació por cesárea</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Calcular</button>
+  </form>
+  <form class="panel lead-form" data-pane="avel" novalidate hidden>
+    <div class="field"><label for="a-date">Fecha del fallecimiento (civil)</label><input id="a-date" name="date" type="date" required></div>
+    <div class="field"><label for="a-time">¿A qué hora? <span class="opt">(opcional, si la sabe)</span></label><input id="a-time" name="time" type="time"></div>
+    <div class="field"><span class="label">¿El fallecimiento fue antes o después de la puesta del sol?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Antes de la puesta del sol (de día)</label><label><input type="radio" name="when" value="after"> Después de la puesta del sol (de noche)</label></div></div>
+    <div class="field"><label for="a-pl">¿Dónde? <span class="opt">(la puesta del sol varía un poco en cada lugar)</span></label><select id="a-pl" data-place><option value="31.778,35.235" data-city="ירושלים">Jerusalén</option><option value="32.08,34.78" data-city="תל אביב">Tel Aviv</option><option value="32.084,34.834" data-city="בני ברק">Bnei Brak</option><option value="32.79,34.99" data-city="חיפה">Haifa</option><option value="31.25,34.79" data-city="באר שבע">Beer Sheva</option><option value="31.8,34.65" data-city="אשדוד">Ashdod</option><option value="32.33,34.86" data-city="נתניה">Netania</option><option value="31.9,35.01" data-city="מודיעין">Modiín</option><option value="32.965,35.496" data-city="צפת">Safed</option><option value="32.79,35.53" data-city="טבריה">Tiberíades</option><option value="32.105,35.18" data-city="אריאל">Ariel</option><option value="31.53,35.1" data-city="חברון וקריית ארבע">Hebrón y Kiryat Arbá</option><option value="29.557,34.952" data-city="אילת">Eilat</option><option value="gps">Mi ubicación (del celular)</option></select></div>
+    <div class="field"><label for="a-kv">Fecha del entierro <span class="opt">(opcional; sin ella se usa el día del fallecimiento)</span></label><input id="a-kv" name="kvura" type="date"></div>
+    <button class="btn btn-gold btn-block" type="submit">Calcular</button>
+  </form>
+  <form class="panel lead-form" data-pane="shkia" novalidate hidden>
+    <div class="field"><label for="s-date">Fecha</label><input id="s-date" name="date" type="date" required></div>
+    <div class="field"><label for="s-pl">¿Dónde? <span class="opt">(la puesta del sol varía un poco en cada lugar)</span></label><select id="s-pl" data-place><option value="31.778,35.235" data-city="ירושלים">Jerusalén</option><option value="32.08,34.78" data-city="תל אביב">Tel Aviv</option><option value="32.084,34.834" data-city="בני ברק">Bnei Brak</option><option value="32.79,34.99" data-city="חיפה">Haifa</option><option value="31.25,34.79" data-city="באר שבע">Beer Sheva</option><option value="31.8,34.65" data-city="אשדוד">Ashdod</option><option value="32.33,34.86" data-city="נתניה">Netania</option><option value="31.9,35.01" data-city="מודיעין">Modiín</option><option value="32.965,35.496" data-city="צפת">Safed</option><option value="32.79,35.53" data-city="טבריה">Tiberíades</option><option value="32.105,35.18" data-city="אריאל">Ariel</option><option value="31.53,35.1" data-city="חברון וקריית ארבע">Hebrón y Kiryat Arbá</option><option value="29.557,34.952" data-city="אילת">Eilat</option><option value="gps">Mi ubicación (del celular)</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calcular</button>
+  </form>
+  <div id="t-out" aria-live="polite" hidden></div>
+  <p class="disclaimer">La calculadora ayuda a calcular y planificar. Ante cualquier duda halájica práctica, y en casos límite (bein hashmashot, Adar en año bisiesto, una festividad en medio del duelo), se consulta al rabino.</p>
+  <p class="disclaimer">¿Le falta algún cálculo? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a> y lo agregaré.</p>
+</div>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=new Date(),v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');var s=document.getElementById('s-date');if(s&&!s.value)s.value=v;});</script>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Todas las fechas del ciclo de la vida en un solo lugar</h2>
+  <p>Cuándo es el brit milá, cuándo el pidión habén, cuándo es el bar mitzvá en la fecha hebrea, cuándo se levanta la shivá, cuándo terminan los shloshim y cuándo cae el yortzait en los próximos años. En lugar de contar días en el calendario, ingrese una fecha y obtendrá todas las respuestas, en fecha hebrea y civil.</p>
+  <h3>Antes o después de la puesta del sol</h3>
+  <p>En el judaísmo el día comienza con la puesta del sol. Un bebé nacido después de la puesta del sol, o un fallecimiento después de ella, se cuentan para el día hebreo siguiente. Por eso la calculadora pregunta si fue antes o después, y calcula la hora de la puesta del sol según su ciudad o la ubicación del celular.</p>
+  <h3>Brit milá, pidión habén y bar mitzvá</h3>
+  <p>La calculadora muestra la fecha del brit milá al octavo día, la del pidión habén (redención del primogénito) y el día del bar mitzvá y del bat mitzvá en la fecha hebrea. También se puede marcar un nacimiento por cesárea.</p>
+  <h3>Shivá, shloshim y yortzait</h3>
+  <p>Ingrese la fecha del fallecimiento y el día del entierro, y obtendrá el fin de la shivá (los siete días de duelo), el fin de los shloshim (los treinta días) y el yortzait (azkará, aniversario) de los próximos años, con opción de guardarlo en el calendario. La calculadora ayuda a planificar. Ante una duda halájica práctica o casos límite, como bein hashmashot o Adar en año bisiesto, se consulta al rabino.</p>
+  <p>¿Solo quiere saber la fecha hebrea de hoy o convertir una fecha civil a hebrea y viceversa? Está la herramienta de <a class="gold" href="/kodesh/taarich-ivri/">Fecha hebrea y conversión de fechas</a> y un calendario mensual con festividades y parashot: <a class="gold" href="/kodesh/luach-ivri/">Calendario hebreo y civil</a>.</p>
+  <h3>Calculadora de fechas hebreas, no solo para rabinos</h3>
+  <p>La calculadora responde las preguntas que se repiten en el ciclo de la vida: cuándo cae el brit si el bebé nació después de la puesta del sol, cuándo es el pidión habén, cuándo es el bar o bat mitzvá según la fecha hebrea, y cuándo son los shloshim y el yortzait. Escriba una fecha civil y una hora, y la calculadora la convierte a la fecha hebrea y suma los días según las reglas aceptadas, con la fecha civil de cada uno. En cualquier caso complejo (un nacimiento cerca de la puesta del sol, bein hashmashot o casos especiales) se consulta a un rabino, y la calculadora indica cuándo conviene preguntar. Para la fecha hebrea de hoy y la conversión general: <a class="gold" href="/kodesh/taarich-ivri/">Fecha hebrea de hoy</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula el día del brit milá?</summary><p>El brit se hace al octavo día del nacimiento, contando el día del nacimiento como el primero. Si el bebé nació después de la puesta del sol, se cuenta desde el día hebreo siguiente. La calculadora lo hace sola.</p></details>
+  <details><summary>¿Cómo se sabe cuándo es el bar mitzvá en la fecha hebrea?</summary><p>Ingrese la fecha de nacimiento e indique si fue antes o después de la puesta del sol. La calculadora muestra el día hebreo en que el varón cumple 13 años y la niña 12, también en fecha civil.</p></details>
+  <details><summary>¿Cómo se calcula el yortzait?</summary><p>Ingrese la fecha del fallecimiento e indique si fue antes o después de la puesta del sol, y obtendrá el aniversario en la fecha hebrea para los próximos años.</p></details>
+  <details><summary>¿Se pueden guardar las fechas en el calendario?</summary><p>Sí. Cada fecha se guarda en el calendario del celular con un toque.</p></details>
+  <details><summary>¿Reemplaza la consulta a un rabino?</summary><p>No. La calculadora ayuda a calcular y planificar; ante una duda práctica se consulta al rabino.</p></details>
+  <details><summary>¿La página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

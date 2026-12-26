@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "video_es",
+ "title": "Convertir texto en video: hágalo aquí",
+ "description": "Convertir texto en video: transforme una clase escrita en un video corto para WhatsApp y estados. Gratis y sin registro. Pegue el texto y créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.vd-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#vd-body{min-height:11rem}#vd-stage{display:flex;justify-content:center;margin-top:1rem}#vd-canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;border:1px solid var(--line);background:#000}#vd-info{text-align:center;color:var(--muted,#9aa6bf);font-size:.95rem;margin:.6rem 0 0}#vd-prog{width:100%;height:8px;margin-top:.6rem;accent-color:#d4b062}#vd-slides{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#vd-slides li{display:grid;grid-template-columns:76px 1fr;gap:.7rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.4rem}#vd-slides img{width:76px;height:76px;object-fit:cover;border-radius:9px;cursor:pointer}#vd-slides span{font-size:.9rem;line-height:1.45}#vd-slides small{display:block;opacity:.7;font-size:.78rem}#vd-result{margin-top:1rem;text-align:center}#vd-result video{max-width:100%;max-height:70vh;border-radius:14px;background:#000}.vd-credits{font-size:.8rem;line-height:1.6;opacity:.85}.vd-credits li{margin:.1rem 0}@media(max-width:520px){.vd-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se convierte un dvar Torá en video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el texto y pulse \\\"Crear el video\\\". Las diapositivas y las imágenes se eligen solas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden usar las imágenes y la música?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Las imágenes tienen licencia CC0, y la melodía se genera en el navegador y se escribió para esta herramienta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tarda crear un video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Más o menos lo que dura el video, porque se crea en tiempo real.\"}}, {\"@type\": \"Question\", \"name\": \"¿El texto se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El video se crea en su celular o computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto texto conviene pegar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De 100 a 200 palabras, o de 10 a 12 oraciones. Así sale un video de más o menos un minuto, ideal para un estado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo cambiar una imagen que no me gusta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque la imagen en la lista de diapositivas y elija otra, o pulse \\\"Otras imágenes\\\" para cambiarlas todas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre vertical y cuadrado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El vertical llena la pantalla del celular y sirve para estados. El cuadrado se ve bien dentro del chat de un grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo envío el video por WhatsApp desde un iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pulse \\\"Guardar el video\\\", abra WhatsApp y adjunte el video desde la galería o desde los archivos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar una dedicatoria en memoria de alguien?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escríbala en el campo \\\"Una línea pequeña al final\\\" y aparecerá al final del video, junto con la firma.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un video listo para la parashá de la semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en una herramienta aparte: Video semanal de la parashá .\"}}]}</script>",
+ "foot": "<script src=\"/assets/video-engine-es.js\" defer></script><script src=\"/assets/video-kodesh-es.js\" defer></script>",
+ "og_title": "Convertir texto en video: hágalo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "De clase escrita a video",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertir texto en video corto para estados y grupos</h1>
+  <p class="sub">Pegue una clase o un dvar Torá. El texto se divide solo en diapositivas y para cada una se elige una imagen que va con las palabras: el Kótel, el desierto, luz, libros, campos. Obtiene un video corto para su estado y su grupo.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="vd-form" novalidate>
+    <div class="vd-row">
+      <div class="field"><label for="vd-par">Parashá o festividad <span class="opt">(opcional)</span></label><input id="vd-par" name="par" type="text" maxlength="40" placeholder="Parashat Lej Lejá"></div>
+      <div class="field"><label for="vd-title">Título</label><input id="vd-title" name="title" type="text" maxlength="60" placeholder="Ir hacia uno mismo"></div>
+    </div>
+    <div class="field"><label for="vd-body">La clase o el dvar Torá</label><textarea id="vd-body" name="body" required maxlength="5000" placeholder="Pegue aquí el texto. Cada oración o par de oraciones será una diapositiva. Se recomiendan como máximo de 10 a 12 oraciones para que el video sea corto."></textarea></div>
+    <div class="vd-row">
+      <div class="field"><label for="vd-rav">Firma al final</label><input id="vd-rav" name="rav" type="text" maxlength="50" placeholder="Rabino Moshé Cohen · Sinagoga Ohel Itzjak"></div>
+      <div class="field"><label for="vd-foot">Una línea pequeña al final <span class="opt">(opcional)</span></label><input id="vd-foot" name="foot" type="text" maxlength="60" placeholder="En memoria de... / para unirse al grupo"></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vd-size">Formato</label><select id="vd-size" name="size"><option value="story">Vertical (estado)</option><option value="square">Cuadrado (grupo)</option></select></div>
+      <div class="field"><label for="vd-pace">Ritmo</label><select id="vd-pace" name="pace"><option value="1">Normal</option><option value="1.3">Lento, más tiempo para leer</option><option value="0.8">Rápido</option></select></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vd-music">Música</label><select id="vd-music" name="music"><option value="soft">Melodía suave</option><option value="none">Sin música</option></select></div>
+      <div class="field"><label for="vd-look">Apariencia del texto</label><select id="vd-look" name="look"><option value="gold">Blanco con títulos dorados</option><option value="white">Solo blanco</option></select></div>
+    </div>
+  </form>
+
+  <div id="vd-stage"><canvas id="vd-canvas" width="720" height="1280" role="img" aria-label="Vista previa del video"></canvas></div>
+  <p id="vd-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="vd-play"><span lang="he" dir="rtl">▶</span> Vista previa</button>
+    <button class="btn btn-gold btn-sm" type="button" id="vd-make">Crear el video</button>
+    <button class="btn btn-line btn-sm" type="button" id="vd-shuffle">Otras imágenes</button>
+  </div>
+  <progress id="vd-prog" max="1" value="0" hidden></progress>
+
+  <div id="vd-result" hidden>
+    <video id="vd-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="vd-share"><svg class="ic"><use href="#wa"/></svg> Compartir por WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Guardar el video</button>
+    </div>
+    <p class="ios-tip" id="vd-tip" hidden>El video se guardó. Ahora abra WhatsApp y adjúntelo desde la galería o desde los archivos.</p>
+    <p class="disclaimer" id="vd-fmt"></p>
+  </div>
+
+  <ol id="vd-slides" aria-label="Las diapositivas"></ol>
+  <p class="disclaimer">Toque una imagen de la lista para cambiarla. El video se crea en su celular o computadora, en tiempo real, así que crear un video de un minuto tarda un minuto. Conviene quedarse en la página hasta el final. No guardamos el texto.</p>
+  <details class="disclaimer"><summary>De dónde vienen las imágenes y la música</summary>
+    <p>Todas las imágenes son de Wikimedia Commons, con licencia CC0: libres para cualquier uso, incluso sin mencionar al autor. Aun así, gracias a los fotógrafos:</p>
+    <ul class="vd-credits" id="vd-credits"></ul>
+    <p>La melodía se genera en el propio navegador, con notas sencillas escritas para esta herramienta. No contiene la grabación de nadie y puede usarse libremente.</p>
+  </details>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas sagradas</a>. ¿Quiere imágenes de otro tema? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un video corto a partir de un dvar Torá escrito</h2>
+  <p>Pegue una clase o un dvar Torá. El texto se divide solo en diapositivas y para cada una se elige una imagen que va con las palabras: el Kótel, el desierto, luz, libros, campos. Agregue título, parashá y firma, y obtenga un video para estados y grupos.</p>
+  <h3>Elija y cambie</h3>
+  <p>Elija el formato, el ritmo, una melodía suave o sin música, y la apariencia del texto. Toque una imagen de la lista para cambiarla y vea el video antes de crearlo.</p>
+  <p>El video se crea en el celular en tiempo real, por eso un video de un minuto tarda un minuto. Las imágenes son de Wikimedia Commons con licencia libre. Para la parashá de la semana: <a class="gold" href="/kodesh/video-parasha/">Video semanal de la parashá</a>. Para un video que ya grabó: <a class="gold" href="/kodesh/video-shiur/">Edición de videos de clases</a>.</p>
+  <h3>Cómo lograr un buen video</h3>
+  <p>Un texto corto funciona mejor: un dvar Torá de 100 a 200 palabras da un video de más o menos un minuto. Las oraciones cortas se reparten bien en las diapositivas. Un título corto y destacado invita a verlo, y la firma al final recuerda quién lo escribió.</p>
+  <h3>Una imagen para cada diapositiva</h3>
+  <p>Para cada diapositiva se elige una imagen según las palabras, y puede cambiar cualquiera con un toque o pulsar "Otras imágenes". Melodía suave o sin música. Debajo de la herramienta se explica de dónde vienen las imágenes y la música, así que puede compartirlo.</p>
+  <h3>Formato y ritmo</h3>
+  <p>Vertical para estados o cuadrado para grupos. El ritmo normal sirve para la mayoría de los textos, el lento da más tiempo de lectura a las personas mayores y el rápido sirve para textos cortos. "Vista previa" muestra el video antes de crearlo. Es ideal para un dvar Torá de Shabat, un mensaje de ánimo diario, un aviso a la comunidad o un saludo de fiesta.</p>
+  <h3>Gratis, para el mérito de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le sirvió, compártala con su comunidad o su familia.</p>
+  <h3>Duración recomendada</h3>
+  <p>Hasta un minuto para un estado, hasta tres para un grupo. En los estados la gente pasa rápido, así que conviene que toda la idea entre en un minuto. En el grupo de una sinagoga o de una clase fija hay más paciencia y se puede incluir también la fuente y una explicación. Si la clase es larga, es mejor dividirla en dos o tres videos y enviar uno cada día.</p>
+  <h3>De clase escrita a video: una estructura que funciona</h3>
+  <p>Un dvar Torá corto que funciona bien en video suele tener cuatro partes. Empieza con una sola pregunta, por ejemplo "¿Por qué la Torá se extiende aquí?". Luego el versículo o la fuente, en una oración. Después la idea nueva, en dos o tres oraciones cortas. Y al final, un mensaje para la vida, algo que uno pueda llevarse para la semana. Cada una de esas oraciones se convierte en una diapositiva, y de diez a doce diapositivas dan un video de una duración cómoda.</p>
+  <h3>Paso a paso</h3>
+  <p>1. Escriba la parashá o festividad, si quiere que aparezca al inicio. 2. Escriba un título corto. 3. Pegue el texto. 4. Complete la firma, por ejemplo el nombre del rabino y de la sinagoga, y si quiere una línea pequeña al final, como "en memoria de" o una invitación a unirse al grupo. 5. Elija formato, ritmo, música y apariencia. 6. Pulse "Vista previa" y cambie la imagen que no le guste. 7. Pulse "Crear el video" y quédese en la página hasta el final. 8. Compártalo por WhatsApp, o guárdelo y adjúntelo desde la galería.</p>
+  <h3>Errores que conviene evitar</h3>
+  <p>Las oraciones muy largas quedan apretadas en la pantalla y cuesta leerlas mientras pasa la diapositiva. Es mejor dividirlas. Otro error es pegar una clase entera de varias páginas: el video sale largo y pocos lo ven hasta el final. Y conviene revisar el texto antes de crearlo, porque una falta en un versículo se nota mucho sobre una imagen. Quien prefiera escuchar en vez de leer puede grabar la clase en voz alta y editarla con la herramienta de <a class="gold" href="/kodesh/video-shiur/">edición de videos de clases</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se convierte un dvar Torá en video?</summary><p>Pegue el texto y pulse "Crear el video". Las diapositivas y las imágenes se eligen solas.</p></details>
+  <details><summary>¿Se pueden usar las imágenes y la música?</summary><p>Sí. Las imágenes tienen licencia CC0, y la melodía se genera en el navegador y se escribió para esta herramienta.</p></details>
+  <details><summary>¿Cuánto tarda crear un video?</summary><p>Más o menos lo que dura el video, porque se crea en tiempo real.</p></details>
+  <details><summary>¿El texto se envía a un servidor?</summary><p>No. El video se crea en su celular o computadora.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+  <details><summary>¿Cuánto texto conviene pegar?</summary><p>De 100 a 200 palabras, o de 10 a 12 oraciones. Así sale un video de más o menos un minuto, ideal para un estado.</p></details>
+  <details><summary>¿Puedo cambiar una imagen que no me gusta?</summary><p>Sí. Toque la imagen en la lista de diapositivas y elija otra, o pulse "Otras imágenes" para cambiarlas todas.</p></details>
+  <details><summary>¿Cuál es la diferencia entre vertical y cuadrado?</summary><p>El vertical llena la pantalla del celular y sirve para estados. El cuadrado se ve bien dentro del chat de un grupo.</p></details>
+  <details><summary>¿Cómo envío el video por WhatsApp desde un iPhone?</summary><p>Pulse "Guardar el video", abra WhatsApp y adjunte el video desde la galería o desde los archivos.</p></details>
+  <details><summary>¿Se puede agregar una dedicatoria en memoria de alguien?</summary><p>Sí. Escríbala en el campo "Una línea pequeña al final" y aparecerá al final del video, junto con la firma.</p></details>
+  <details><summary>¿Hay un video listo para la parashá de la semana?</summary><p>Sí, en una herramienta aparte: <a class="gold" href="/kodesh/video-parasha/">Video semanal de la parashá</a>.</p></details>
+</section>
+<!--/seo-txt-->

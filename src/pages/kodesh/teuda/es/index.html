@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "teuda_es",
+ "title": "Diploma de reconocimiento: créelo aquí",
+ "description": "Diploma de reconocimiento: para Jatán Torá, fin de un tratado, gabai o donante, listo para imprimir. Gratis y sin registro. Créelo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#te-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.te-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A4 landscape;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué se escribe en un diploma de reconocimiento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El nombre de quien lo recibe, el motivo (por ejemplo \\\"por su dedicación a la sinagoga\\\"), el nombre de la institución, la fecha y la firma. La página acomoda todo en un diseño respetuoso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir en una imprenta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la ventana de impresión elija \\\"Guardar como PDF\\\" y envíe el archivo a la imprenta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay diploma para Jatán Torá y Jatán Bereshit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y también para Siyum Masejet, gabai, donante y alumno destacado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin registro, y el diploma no se guarda con nosotros.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo preparar un diploma de aprecio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija \\\"Otro\\\" y escriba su propio título, por ejemplo \\\"Diploma de aprecio\\\": para un alumno, un voluntario, un maestro o un empleado.\"}}, {\"@type\": \"Question\", \"name\": \"¿También funciona en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/teuda-es.js\" defer></script>",
+ "og_title": "Diploma de reconocimiento: créelo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Diploma de reconocimiento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Diploma de reconocimiento y agradecimiento</h1>
+  <p class="sub">Para el Jatán Torá y el Jatán Bereshit, para un Siyum Masejet, para el gabai, para un donante o un alumno destacado. Complete el nombre y las firmas, y reciba un diploma con diseño para imprimir en A4.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="te-form" novalidate>
+    <div class="field"><label for="te-k">¿Para qué diploma?</label><select id="te-k" name="k"><option value="torah">Jatán Torá</option><option value="bereshit">Jatán Bereshit</option><option value="siyum">Siyum Masejet</option><option value="gabai">Reconocimiento al gabai</option><option value="torem">Reconocimiento a un donante</option><option value="metzayen">Alumno destacado</option><option value="other">Otro</option></select></div>
+    <div class="field"><label for="te-name">Nombre de quien lo recibe</label><input id="te-name" name="name" type="text" maxlength="40" placeholder="Sr. Abraham Levy"></div>
+    <div class="field"><label for="te-title">Subtítulo</label><input id="te-title" name="title" type="text" maxlength="40" placeholder="Jatán Torá"></div>
+    <div class="field"><label for="te-why">Motivo</label><input id="te-why" name="why" type="text" maxlength="90" placeholder="Por haber sido Jatán Torá en Simjat Torá"></div>
+    <div class="te-row">
+      <div class="field"><label for="te-date">Fecha <span class="opt">(opcional)</span></label><input id="te-date" name="date" type="text" maxlength="40" placeholder="Simjat Torá 5787"></div>
+      <div class="field"><label for="te-org">Sinagoga o institución</label><input id="te-org" name="org" type="text" maxlength="40" placeholder="Sinagoga Ohel Itzjak"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-sig1">Firma 1</label><input id="te-sig1" name="sig1" type="text" maxlength="30" placeholder="Rav Moshé Cohen, rabino de la comunidad"></div>
+      <div class="field"><label for="te-sig2">Firma 2 <span class="opt">(opcional)</span></label><input id="te-sig2" name="sig2" type="text" maxlength="30" placeholder="Yaakov Levy, el gabai"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-theme">Diseño</label><select id="te-theme" name="theme"><option value="parch">Pergamino</option><option value="paper">Blanco limpio (ahorra tinta)</option><option value="night">Azul y dorado</option><option value="black">Negro y dorado</option></select></div>
+      <div class="field"><label for="te-size">Tamaño</label><select id="te-size" name="size"><option value="a4l">Hoja A4 horizontal</option><option value="square">Cuadrado (para WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="te-canvas" width="1754" height="1240" role="img" aria-label="Vista previa del diploma"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="te-print">Imprimir diploma A4</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-share"><svg class="ic"><use href="#wa"/></svg> Compartir como imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-dl">Guardar la imagen</button>
+  </div>
+  <p class="ios-tip" id="te-tip" hidden>La imagen quedó guardada en el celular. Ahora abra WhatsApp y adjúntela desde la galería.</p>
+  <p class="disclaimer">Al imprimir elija "Horizontal", y también puede elegir "Guardar como PDF" y enviarlo a una imprenta. Se recomienda imprimir en papel grueso. El diploma se crea en su celular y no se guarda con nosotros.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Textos sagrados</a>. ¿Quiere otro diseño? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Diploma de reconocimiento con diseño, sin diseñador</h2>
+  <p>Se acerca Simjat Torá, hay un Siyum Masejet en Shabat, o quiere dar las gracias al gabai que trabaja en silencio todo el año. Aquí basta con completar el nombre, el motivo y quién firma para obtener un diploma respetuoso para imprimir, sin programas ni diseñador.</p>
+  <h3>Para toda ocasión de honor</h3>
+  <p>Jatán Torá, Jatán Bereshit, Siyum Masejet, reconocimiento al gabai, reconocimiento a un donante, alumno destacado, o cualquier otro título que usted escriba. Puede agregar el nombre de la sinagoga o institución, la fecha y hasta dos firmas.</p>
+  <h3>Cuatro diseños</h3>
+  <p>Pergamino, blanco limpio que ahorra tinta, azul y dorado, y negro y dorado. Imprima en A4 horizontal en papel grueso, guárdelo como PDF para la imprenta, o envíelo como imagen cuadrada por WhatsApp. Más para la sinagoga: <a class="gold" href="/kodesh/misheberach/">Mi Sheberaj para el gabai (en hebreo)</a> y <a class="gold" href="/kodesh/simcha/">Invitaciones para toda celebración (en hebreo)</a>.</p>
+  <h2>Diploma de reconocimiento: qué escribir en él</h2>
+  <p>Un buen diploma es personal. Escriba el nombre de quien lo recibe, un subtítulo y una frase sobre el motivo: no "por su aporte" en general, sino lo que hizo en la práctica, por ejemplo "por años de abrir la sinagoga cada mañana". Agregue el nombre de la sinagoga o institución, la fecha y una o dos firmas, por ejemplo la del rabino y la del gabai. La frase personal es lo que se recuerda. Hay cuatro diseños para elegir.</p>
+  <h2>Diploma de aprecio para alumno, voluntario y empleado</h2>
+  <p>La misma página sirve también para un diploma de aprecio: elija "Otro" y escriba el título que quiera. Los maestros preparan un diploma para un alumno destacado o para el fin de año, las asociaciones agradecen a sus voluntarios y los directivos despiden a un empleado que se jubila. Imprímalo en papel grueso; incluso se puede enmarcar. También puede enviarlo como imagen cuadrada por WhatsApp a quien no esté en la ceremonia.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Un diploma es una forma sencilla de dar las gracias, y no requiere diseñador ni programas. Incluso quien no está acostumbrado a la computadora prepara un diploma en pocos minutos desde el celular. La herramienta es parte de Textos sagrados: sin registro, sin anuncios, y el diploma no se guarda con nosotros.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué se escribe en un diploma de reconocimiento?</summary><p>El nombre de quien lo recibe, el motivo (por ejemplo "por su dedicación a la sinagoga"), el nombre de la institución, la fecha y la firma. La página acomoda todo en un diseño respetuoso.</p></details>
+  <details><summary>¿Se puede imprimir en una imprenta?</summary><p>Sí. En la ventana de impresión elija "Guardar como PDF" y envíe el archivo a la imprenta.</p></details>
+  <details><summary>¿Hay diploma para Jatán Torá y Jatán Bereshit?</summary><p>Sí, y también para Siyum Masejet, gabai, donante y alumno destacado.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Sin registro, y el diploma no se guarda con nosotros.</p></details>
+  <details><summary>¿Puedo preparar un diploma de aprecio?</summary><p>Sí. Elija "Otro" y escriba su propio título, por ejemplo "Diploma de aprecio": para un alumno, un voluntario, un maestro o un empleado.</p></details>
+  <details><summary>¿También funciona en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
