@@ -205,6 +205,8 @@ thanks = f"""
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
 <section class="pr-card" aria-labelledby="in-box">
 <h2 id="in-box">📬 שהמייל יגיע תמיד לתיבה</h2>
+<p>קיבלתם את המייל? לוחצים, שולחים, וזהו. תשובה מכם עוזרת לו להגיע לתיבה גם בפעם הבאה.</p>
+<a class="mt-btn mt-gold" data-ev="kibalti" href="mailto:gilad@hakelim.com?subject=%D7%A7%D7%99%D7%91%D7%9C%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A2%D7%A8%D7%9B%D7%94&amp;body=%D7%A7%D7%99%D7%91%D7%9C%D7%AA%D7%99%2C%20%D7%AA%D7%95%D7%93%D7%94%21">✉️ שלחו לי "קיבלתי"</a>
 <ol><li>חפשו במייל את המילה <b dir="ltr">hakelim</b>.</li><li>הגיע לספאם או ל"קידומי מכירות"? גררו אותו לתיבה הראשית.</li><li>שמרו באנשי הקשר את <b dir="ltr">gilad@mail.hakelim.com</b></li></ol>
 <a class="mt-btn mt-green" data-wa="lokibalti" href="{wa('שלום גילעד רחמים, לא קיבלתי את ערכת שולחן השבת. אפשר לשלוח לי בווטסאפ? המייל שלי: ')}" rel="noopener">לא קיבלתי? שלחו לי בווטסאפ</a>
 </section>
