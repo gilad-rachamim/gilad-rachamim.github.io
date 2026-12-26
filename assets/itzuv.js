@@ -3,10 +3,19 @@
   'use strict';
   var d = document, still = matchMedia('(prefers-reduced-motion: reduce)').matches ||
     d.body.classList.contains('hk-calm');
-  var bar = d.createElement('div'); bar.className = 'hk-bar no-print'; d.body.appendChild(bar);
+  d.body.classList.add('hk-iz');
+  // מחוון גלילה: עיגול צף עם טבעת ואחוזים; לחיצה מחזירה לראש הדף
+  var up = d.createElement('button'), pct;
+  up.type = 'button'; up.className = 'hk-up no-print';
+  up.setAttribute('aria-label', ({ en: 'Back to top', fr: 'Retour en haut', ru: 'Наверх', es: 'Volver arriba' })[(d.documentElement.lang || '').slice(0, 2)] || 'חזרה לראש הדף');
+  up.innerHTML = '<span aria-hidden="true">▲<b>0%</b></span>';
+  pct = up.querySelector('b'); d.body.appendChild(up);
+  up.addEventListener('click', function () { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); });
   addEventListener('scroll', function () {
-    var h = d.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    var h = d.documentElement.scrollHeight - innerHeight, p = h > 0 ? Math.min(1, scrollY / h) : 0;
+    up.classList.toggle('on', scrollY > 200);
+    up.style.setProperty('--p', Math.round(p * 100) + '%');
+    pct.textContent = Math.round(p * 100) + '%';
   }, { passive: true });
 
   d.querySelectorAll('main .k-sec .dom, main .k-sec ul.list').forEach(function (car) {
