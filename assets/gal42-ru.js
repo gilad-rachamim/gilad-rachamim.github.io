@@ -154,37 +154,27 @@
   /* ---------- כתב ברייל (לפי טבלת ru-RU של liblouis) ---------- */
   if (kind === 'braille') {
     var cell = function (dots) { var n = 0; String(dots).split('').forEach(function (d) { n |= 1 << (Number(d) - 1); }); return String.fromCharCode(0x2800 + n); };
-    var H = { 'א': '1', 'ב': '1236', 'ג': '1245', 'ד': '145', 'ה': '125', 'ו': '2456', 'ז': '1356', 'ח': '1346', 'ט': '2345', 'י': '245',
-      'כ': '16', 'ך': '16', 'ל': '123', 'מ': '134', 'ם': '134', 'נ': '1345', 'ן': '1345', 'ס': '234', 'ע': '1246', 'פ': '124', 'ף': '124',
-      'צ': '2346', 'ץ': '2346', 'ק': '12345', 'ר': '1235', 'ש': '146', 'ת': '1456' };
-    var DAG = { 'ב': '12', 'כ': '13', 'פ': '1234' };
+    var H = { 'а': '1', 'б': '12', 'в': '2456', 'г': '1245', 'д': '145', 'е': '15', 'ё': '16', 'ж': '245', 'з': '1356', 'и': '24', 'й': '12346', 'к': '13', 'л': '123', 'м': '134', 'н': '1345', 'о': '135', 'п': '1234', 'р': '1235', 'с': '234', 'т': '2345', 'у': '136', 'ф': '124', 'х': '125', 'ц': '14', 'ч': '12345', 'ш': '156', 'щ': '1346', 'ъ': '12356', 'ы': '2346', 'ь': '23456', 'э': '246', 'ю': '1256', 'я': '1246' };
     var DIG = ['245', '1', '12', '14', '145', '15', '124', '1245', '125', '24'];
-    var PUN = { ',': '2', '.': '256', '?': '26', '!': '235', ':': '25', ';': '23', '-': '36', '־': '36', '"': '356', '״': '356', '\'': '3', '׳': '3' };
-    var enc = function (text, initial) {
-      var res = '', inNum = false, start = true;
-      var s = String(text).replace(/[\u0591-\u05bb\u05bd-\u05c7]/g, '');
+    var PUN = { ',': '2', '.': '256', '?': '26', '!': '235', ':': '25', ';': '23', '-': '36', '«': '236', '»': '356', '"': '356' };
+    var enc = function (text) {
+      var res = '', inNum = false;
+      var s = String(text);
       for (var i = 0; i < s.length; i++) {
-        var c = s[i];
-        if (c >= '0' && c <= '9') { if (!inNum) res += cell('3456'); inNum = true; res += cell(DIG[Number(c)]); start = false; continue; }
-        if (inNum && (c === '.' || c === ',') && /\d/.test(s[i + 1] || '')) { res += cell(c === '.' ? '46' : '2'); continue; }
+        var c = s[i], l = c.toLowerCase();
+        if (c >= '0' && c <= '9') { if (!inNum) res += cell('3456'); inNum = true; res += cell(DIG[Number(c)]); continue; }
+        if (inNum && (c === '.' || c === ',') && /\d/.test(s[i + 1] || '')) { res += cell(c === '.' ? '256' : '2'); continue; }
         inNum = false;
-        if (H[c]) {
-          var hasDag = s[i + 1] === '\u05bc';
-          if (DAG[c] && (hasDag || (initial && start))) res += cell(DAG[c]);
-          else res += cell(H[c]);
-          if (hasDag) i++;
-          start = false;
-        } else if (c === '\u05bc') { continue; }
-        else if (c === '\n') { res += '\n'; start = true; }
-        else if (/\s/.test(c)) { res += '\u2800'; start = true; }
-        else if (PUN[c]) { res += cell(PUN[c]); }
+        if (H[l]) res += cell(H[l]);
+        else if (c === '\n') res += '\n';
+        else if (/\s/.test(c)) res += '\u2800';
+        else if (PUN[c]) res += cell(PUN[c]);
         else res += c;
       }
       return res;
     };
-    var run = function () { out(enc($('[data-g42-in]').value, $('[data-g42-initial]').checked)); say(''); };
+    var run = function () { out(enc($('[data-g42-in]').value)); say(''); };
     $('[data-g42-in]').addEventListener('input', run);
-    $('[data-g42-initial]').addEventListener('change', run);
     on('[data-g42-copy]', function () { copy($('[data-g42-out]').textContent); });
     on('[data-g42-big]', function (el) {
       var big = el.getAttribute('aria-pressed') !== 'true';

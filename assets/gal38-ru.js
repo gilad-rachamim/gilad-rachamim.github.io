@@ -536,9 +536,10 @@
       var s = window.speechSynthesis;
       if (!s) { say('Этот браузер не умеет читать вслух. Прочитайте сами: ' + cur + ', ко мне!'); return; }
       s.cancel();
-      var u = new SpeechSynthesisUtterance(cur + '! ' + cur + ', ' + (sex() === 'f' ? 'ко мне' : 'ко мне') + ' сюда!');
+      var said = (/\(([^)]+)\)/.exec(cur) || [0, cur])[1];
+      var u = new SpeechSynthesisUtterance(said + '! ' + said + ', ко мне!');
       u.lang = 'ru-RU'; u.rate = 0.95; s.speak(u);
-      say('Так это звучит, когда зовут в парке. Если ничего не слышно, на устройстве нет голоса на иврите.');
+      say('Так это звучит, когда зовут в парке. Если ничего не слышно, на устройстве нет русского голоса.');
     }
     function toggleFav() {
       if (!cur) return;

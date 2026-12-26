@@ -259,9 +259,8 @@
     var lists = JSON.parse($('[data-g39-words]').textContent);
     var names = {};
     $$('[data-g39-cat]').forEach(function (b) { names[b.getAttribute('data-g39-cat')] = b.textContent; });
-    var FIN = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' }, BASE = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
-    function norm(w) { return w.replace(/[ךםןףץ]/g, function (c) { return BASE[c]; }); }
-    function final(w) { var l = w.slice(-1); return w.slice(0, -1) + (FIN[l] || l); }
+    function norm(w) { return w.toLowerCase().replace(/ё/g, 'е'); }
+    function final(w) { return w; }
     var dict = {};
     Object.keys(lists).forEach(function (k) { lists[k].forEach(function (w) { dict[norm(w)] = w; }); });
     var cat = 'chayot', level = 1, word = '', letters = [], picked = [], hints = 0, solved = false, score = 0, streak = 0, last = {};
@@ -369,10 +368,10 @@
     function dec(s) {
       try { return decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))).split('').reverse().join(''); } catch (e) { return ''; }
     }
-    function valid(w) { return /^[א-ת]{2,12}$/.test(w); }
+    function valid(w) { return /^[а-яё]{2,12}$/i.test(w); }
     on('data-g39-mix', function () {
-      var w = $('[data-g39-word]').value.trim(), out = $('[data-g39-mixed]'), wa = $('[data-g39-wa]');
-      if (!valid(w)) { out.textContent = 'Введите одно слово на иврите, от 2 до 12 букв, без пробелов.'; wa.hidden = true; return; }
+      var w = norm($('[data-g39-word]').value.trim()), out = $('[data-g39-mixed]'), wa = $('[data-g39-wa]');
+      if (!valid(w)) { out.textContent = 'Введите одно слово по-русски, от 2 до 12 букв, без пробелов.'; wa.hidden = true; return; }
       var seen = {}, list = [];
       for (var i = 0; i < 60 && list.length < 8; i++) {
         var s = final(shuffle(norm(w).split('')).join(''));

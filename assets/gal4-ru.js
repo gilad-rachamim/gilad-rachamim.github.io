@@ -136,7 +136,7 @@
   function hang(root) {
     var words = JSON.parse(root.dataset.words), cat = '', word, got, miss;
     var FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
-    var base = function (c) { return FIN[c] || c; };
+    var base = function (c) { c = c.toLowerCase(); return c === 'ё' ? 'е' : c; };
     var PARTS = ['  +---+', '  |   |', '  O   |', ' /|\\  |', ' / \\  |', '      |', '========='];
     var el = function (s) { return root.querySelector(s); };
     var isLetter = function (c) { return /[а-яё]/i.test(c); };
