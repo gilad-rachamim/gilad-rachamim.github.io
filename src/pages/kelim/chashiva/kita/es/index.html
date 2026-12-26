@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_kita_es",
+ "title": "Tablero de puntos para la clase: créelo gratis online",
+ "description": "Tablero de puntos para la clase, gratis y sin registro: el docente abre una clase y recibe un código, y los alumnos entran con un apodo. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/kita.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se abre una clase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba un nombre para la clase y pulse \\\"Abrir una clase\\\". Recibirá un código de 6 dígitos para los alumnos y un enlace personal de administración, sin correo y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué datos deben dar los alumnos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo un apodo, y mejor no el nombre completo. No hay teléfono, correo ni dirección, y se puede salir y borrar todo con un clic.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo suman puntos los alumnos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada juego de razonamiento resuelto: 10 puntos; reto diario: 10 más; sin pista: 5 más. En la práctica para el bagrut y en la trivia se suman los puntos obtenidos. Hasta 400 puntos al día.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Gratis, sin anuncios y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kita-app-es.js\" defer></script>",
+ "og_title": "Tablero de puntos para la clase: créelo gratis online",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "La clase juega",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tablero de puntos para la clase, gratis</h1>
+  <p class="sub">El docente abre una clase y recibe un código. Los alumnos se unen con un apodo, y cada juego y práctica del sitio suma puntos a la tabla de la clase. Quien más acumula gana lo que el docente eligió.</p>
+</header>
+<div class="tool" id="kt-app" data-page="student">
+
+  <section class="kt-card" id="kt-mine" hidden>
+    <div class="kt-who"><div><span class="kt-pill" id="kt-mine-teacher"></span><br><b id="kt-mine-name"></b></div><span class="kt-pill">Mi apodo: <span id="kt-mine-nick"></span></span></div>
+    <p class="kt-msg" id="kt-mine-msg"></p>
+    <div class="kt-tabs" id="kt-per" role="tablist"><button type="button" data-p="week" aria-selected="true">Esta semana</button><button type="button" data-p="month" aria-selected="false">Este mes</button><button type="button" data-p="round" aria-selected="false">Esta ronda</button><button type="button" data-p="all" aria-selected="false">Desde el inicio</button></div>
+    <div id="kt-mine-goal" hidden></div>
+    <ol class="kt-board" id="kt-mine-board" aria-live="polite"></ol>
+    <p class="kt-msg" id="kt-mine-fire" hidden></p>
+    <p class="kt-err" id="kt-mine-err"></p>
+    <h3 id="kt-mine-gifts-h" hidden>🎁 Qué premios se pueden ganar</h3>
+    <ul class="kt-gifts" id="kt-mine-gifts"></ul>
+    <p class="kt-note">🎁 Y también hay un regalo de Gilad Rachamim: cada mes, el primer puesto de una clase activa puede recibir un vale digital de 50 <span lang="he" dir="rtl">₪</span>, a través del docente. 6 vales al mes, según el orden de las solicitudes de los docentes.</p>
+    <p class="kt-note" id="kt-mine-magen" hidden>Sumar puntos a la nota interna (maguén) es decisión exclusiva del docente y de la escuela. El sitio no pone notas ni promete ningún punto extra.</p>
+    <div class="kt-btns"><a class="btn btn-gold" href="/kelim/chashiva/">🧩 Jugar y sumar puntos</a><a class="btn btn-line" href="/limudim/">📚 Práctica de estudio</a><a class="btn btn-line" id="kt-parents" href="#" target="_blank" rel="noopener">📨 Enviar a los padres</a></div>
+    <details class="kt-note"><summary>¿Cómo se suman puntos?</summary><ul class="kt-list">
+      <li>Cada juego de razonamiento que se resuelve: 10 puntos. Reto diario: 10 más. Sin pista: 5 más.</li>
+      <li>Práctica para el bagrut (examen final) de matemáticas e inglés (duelo y práctica individual) y la trivia: cada ejercicio terminado suma exactamente los puntos que obtuvo en él.</li>
+      <li>🔥 Insignia de constancia: quien practica en 5 días distintos de la semana recibe una insignia junto al apodo, aunque haya sumado pocos puntos. El hábito importa más que la cantidad.</li>
+      <li>Hasta 400 puntos al día, para que todos puedan alcanzar. Los puntos se envían solos; solo hay que estar conectado a la clase en este celular.</li>
+    </ul></details>
+    <div class="kt-btns"><button class="kt-mini" type="button" id="kt-leave">Salir de la clase y borrar mis puntos</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-quiz" hidden>
+    <h2 id="kt-q-title">📝 Práctica del docente</h2>
+    <p id="kt-q-sub"></p>
+    <div id="kt-q-box"></div>
+    <div class="kt-btns"><button class="btn btn-gold" type="button" id="kt-q-start">Empezar</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-join-sec">
+    <h2>Alumnos: unirse a la clase</h2>
+    <p>El docente le da un código de 6 dígitos. Escríbalo, elija un apodo y listo.</p>
+    <form class="kt-f" id="kt-join" novalidate>
+      <label>Código de la clase<input class="kt-code-in" id="kt-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000"></label>
+      <p class="kt-ok" id="kt-code-name" aria-live="polite"></p>
+      <label>Mi apodo en la tabla <small>Mejor no el nombre completo. Sin teléfono y sin palabras feas.</small><input id="kt-nick" maxlength="16" autocomplete="off" placeholder="Por ejemplo: Noa M. 🌸"></label>
+      <p class="kt-err" id="kt-join-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Unirse a la clase</button>
+    </form>
+    <p class="kt-note">Solo se guardan el apodo y los puntos. Aquí no hay nombre, teléfono, correo ni dirección. Se puede salir y borrar todo con un clic.</p>
+  </section>
+
+  <section class="kt-card" id="kt-teach-sec">
+    <h2>Docentes: abran una clase en un minuto</h2>
+    <p>Sin registro y sin correo. Reciba un código para la clase y un enlace personal de administración. En la página de administración elija los premios, entregue una corona e imprima diplomas de excelencia.</p>
+    <div class="kt-mine" id="kt-my-classes" hidden></div>
+    <form class="kt-f" id="kt-new" novalidate>
+      <label>Nombre de la clase<input id="kt-new-name" maxlength="40" placeholder="Por ejemplo: 8.º B, matemáticas"></label>
+      <label>Cómo firmar en la tabla <small>Opcional</small><input id="kt-new-teacher" maxlength="30" placeholder="Por ejemplo: la maestra Raquel"></label>
+      <label>La tabla principal se reinicia<select id="kt-new-period"><option value="week">Cada semana (el domingo)</option><option value="month">Cada mes</option><option value="round">Solo cuando yo empiece una nueva ronda</option></select></label>
+      <p class="kt-err" id="kt-new-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Abrir una clase</button>
+    </form>
+    <div class="kt-btns"><a class="btn btn-line" href="/kelim/chashiva/kita/beit-sefer/">📄 Hoja explicativa para la escuela y los padres</a></div>
+  </section>
+
+  <section class="k-sec no-print" aria-labelledby="kt-share-h">
+    <h2 id="kt-share-h">¿Conoce a un docente?</h2>
+    <p class="lead2">Soy Gilad Rachamim, fui herido en Jan Yunis, y construyo este sitio solo y con cariño, sin anuncios. Esta tabla se creó para que los niños dediquen un poco más a las matemáticas y al inglés, divirtiéndose. Lo que más ayuda: enviarlo a un docente.</p>
+    <div class="actions"><a class="btn btn-gold" href="#" data-share-tool="wa" data-text="Para docentes: tabla de puntos gratis para la clase. Se abre una clase, los alumnos se unen con un apodo y cada juego y práctica suma puntos. Hay premios que elige el docente y diplomas para imprimir:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un docente</a></div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Una tabla de puntos para la clase que anima a practicar cada día</h2>
+  <p>La clase juega fue creada para maestras, maestros, tutores e instructores que quieren animar a los alumnos a pensar y practicar también fuera de la lección. En lugar de otra hoja de ejercicios, la clase compite junta: cada juego de razonamiento resuelto y cada práctica para el bagrut suman puntos a la tabla de la clase.</p>
+  <h3>Docentes: abrir una clase en un minuto</h3>
+  <p>Abra una clase sin correo y sin registro, y reciba un código de 6 dígitos y un enlace personal de administración. Elija si la tabla se reinicia cada semana, cada mes o solo al empezar una nueva ronda. En la página de administración elija los premios por los que se compite, entregue una corona e imprima diplomas de excelencia. También hay una hoja explicativa para la escuela y un mensaje listo para los padres.</p>
+  <h3>Alumnos: unirse y sumar puntos</h3>
+  <p>Entre con el código, elija un apodo y listo. Un juego de razonamiento resuelto vale 10 puntos, el reto diario 10 más, y resolver sin pista 5 más. En la práctica para el bagrut de matemáticas e inglés y en la trivia se suman los puntos obtenidos. Quien practica en cinco días distintos de la semana recibe una insignia de constancia, porque el hábito importa más que la cantidad. Hay un tope de 400 puntos al día, para que todos tengan oportunidad.</p>
+  <h3>Privacidad</h3>
+  <p>Solo se guardan el apodo y los puntos. No hay nombre, teléfono, correo ni dirección, y cada alumno puede salir y borrar todo con un clic. El sitio no pone notas, y todo premio o punto extra es decisión del docente y de la escuela. Todo es gratis y sin anuncios, como parte del proyecto de herramientas de Gilad Rachamim, creado para ayudar a alumnos y docentes en todo el país.</p>
+  <p>Para una clase de repaso o para empezar la mañana sin pantallas también hay <a class="gold" href="/kelim/chashiva/chidon/sheelot/">100 preguntas de trivia con respuestas</a>, para imprimir o leer en voz alta en clase.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se abre una clase?</summary><p>Escriba un nombre para la clase y pulse "Abrir una clase". Recibirá un código de 6 dígitos para los alumnos y un enlace personal de administración, sin correo y sin registro.</p></details>
+  <details><summary>¿Qué datos deben dar los alumnos?</summary><p>Solo un apodo, y mejor no el nombre completo. No hay teléfono, correo ni dirección, y se puede salir y borrar todo con un clic.</p></details>
+  <details><summary>¿Cómo suman puntos los alumnos?</summary><p>Cada juego de razonamiento resuelto: 10 puntos; reto diario: 10 más; sin pista: 5 más. En la práctica para el bagrut y en la trivia se suman los puntos obtenidos. Hasta 400 puntos al día.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. Gratis, sin anuncios y sin registro.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
