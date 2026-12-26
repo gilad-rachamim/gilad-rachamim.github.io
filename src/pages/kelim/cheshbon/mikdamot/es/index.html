@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_mikdamot_es",
+ "title": "Anticipos de impuesto e IVA en Israel: calculadora gratis",
+ "description": "Calculadora de anticipos de impuesto a la renta e IVA en Israel: cuánto pagar este mes y hasta cuándo. Revísela gratis antes de que se le pase el plazo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula un anticipo del impuesto a la renta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se multiplica la facturación del período, antes de IVA, por el porcentaje de anticipo. Por ejemplo, 40.000 ₪ por 5% son 2.000 ₪. De ahí se resta el impuesto retenido en la fuente en el mismo período.\"}}, {\"@type\": \"Question\", \"name\": \"¿El anticipo se calcula antes o después del IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Antes del IVA. La facturación para el anticipo es el monto de las ventas sin IVA, incluidas las ventas exentas y con tasa cero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace con la retención en la fuente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se resta del anticipo del mismo período. Si es mayor que el anticipo, no hay pago en ese período, y la diferencia se toma en cuenta en la declaración anual.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sé cuál es mi porcentaje de anticipo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aparece en la libreta de anticipos, en el aviso de la Autoridad Tributaria y en el área personal de su sitio. El contador puede pedir que lo cambien.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se pagan el IVA y los anticipos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según la ley, el día 15 del mes siguiente al período, pero la Autoridad Tributaria fija fechas actualizadas. Por ejemplo, para octubre de 2026 el plazo es el 16.11.2026. La herramienta muestra la fecha de cada período.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre las compras de equipo y las otras compras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las compras de equipo son el IVA sobre bienes fijos, como una computadora, un auto o una máquina. Las otras compras son el IVA sobre gastos corrientes. En el informe de IVA se declaran en líneas separadas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-mikdamot-es.js\" defer></script>",
+ "og_title": "Anticipos de impuesto e IVA en Israel: calculadora gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Anticipos e informe de IVA",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Anticipos de impuesto a la renta: calculadora de anticipos e informe de IVA</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más, de regalo</a></p>
+  <p class="sub">Ventas, IVA de compras, porcentaje de anticipo y retención en la fuente. Obtenga cuánto IVA pagar (o a favor), cuánto anticipo y hasta qué fecha.</p>
+</header>
+
+<div class="tool ch" id="mikdamot">
+  <div class="seg no-print" id="mk-mode" role="group" aria-label="Un cliente o todo el estudio">
+    <button type="button" data-v="one" aria-pressed="true">Un cliente</button>
+    <button type="button" data-v="many" aria-pressed="false">Todos los clientes desde Excel (para estudios contables)</button>
+  </div>
+
+  <form class="k-form" id="mk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="mk-per">Período del informe</label><select id="mk-per"></select></div>
+      <div class="field"><label for="mk-freq">Declarante</label><select id="mk-freq"><option value="1">Mensual</option><option value="2">Bimestral</option></select></div>
+    </div>
+    <h2>IVA</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-a">Ventas gravadas, antes de IVA</label><input id="mk-a" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-b">Ventas exentas o con tasa cero <span class="opt">(opcional)</span></label><input id="mk-b" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-c">IVA de compras de equipo <span class="opt">(opcional)</span></label><input id="mk-c" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-d">Otro IVA de compras</label><input id="mk-d" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="mk-rate">Tasa de IVA (%)</label><input id="mk-rate" class="num-in" type="text" inputmode="decimal" autocomplete="off" value="18"></div>
+    <h2>Anticipos del impuesto a la renta</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-p">Porcentaje de anticipo (%)</label><input id="mk-p" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-f">Retención en la fuente descontada en el período <span class="opt">(opcional)</span></label><input id="mk-f" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">El porcentaje de anticipo lo fija el inspector de impuestos, y aparece en la libreta de anticipos o en el área personal de la Autoridad Tributaria.</p>
+    <div class="field"><label for="mk-name">Nombre del cliente <span class="opt">(opcional, para el mensaje)</span></label><input id="mk-name" type="text" maxlength="60" autocomplete="off"></div>
+  </form>
+  <div class="res" id="mk-res" aria-live="polite"></div>
+  <div class="btns no-print" id="mk-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-copy">Copiar resumen para el cliente</button>
+    <a class="btn btn-line btn-sm" id="mk-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-clear">Limpiar</button>
+  </div>
+  <p class="msg" id="mk-msg1" aria-live="polite"></p>
+
+  <form class="k-form" id="mk-many" novalidate hidden>
+    <h2>Todos los clientes en una sola tabla</h2>
+    <div class="field"><label for="mk-list">Pegue desde Excel, en este orden: nombre del cliente · ventas gravadas antes de IVA · IVA de compras · porcentaje de anticipo · retención en la fuente (opcional) · ventas exentas (opcional)</label>
+      <textarea id="mk-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="mk-go">Calcular para todos los clientes</button></div>
+    <p class="msg" id="mk-msg" aria-live="polite"></p>
+  </form>
+  <div id="mk-out"></div>
+
+  <p class="src">El cálculo: IVA a pagar = IVA de las ventas menos el IVA de compras. Anticipo = todas las ventas antes de IVA (gravadas, exentas y con tasa cero) por el porcentaje de anticipo, menos la retención en la fuente. Los plazos: según los avisos de la Autoridad Tributaria para 2026 y 2027. Es una herramienta de apoyo para el cálculo; la declaración se presenta en los sistemas de la Autoridad Tributaria.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון מקדמות מס הכנסה ודוח מע״מ, בחינם – כולל ניכוי במקור ומועד התשלום:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo se calculan los anticipos del impuesto a la renta</h2>
+  <p>El trabajador independiente y la empresa pagan el impuesto a la renta durante el año en pagos llamados anticipos. Cada mes, o cada dos meses, se multiplica la facturación del período, es decir, todos los ingresos por ventas antes de IVA, por el porcentaje de anticipo que fijó el inspector. Por ejemplo: una facturación de 40.000 <span lang="he" dir="rtl">₪</span> y un anticipo del 5% dan un anticipo de 2.000 <span lang="he" dir="rtl">₪.</span> Si los clientes le retuvieron impuesto en la fuente en ese período, se descuenta del anticipo. Si la retención es mayor que el anticipo, no hay nada que pagar en ese período, y la diferencia se toma en cuenta en la declaración anual.</p>
+  <h3>El porcentaje de anticipo: de dónde sale</h3>
+  <p>El inspector de impuestos fija el porcentaje según la relación entre el impuesto y los ingresos de años anteriores. Aparece en la libreta de anticipos, en el aviso de la Autoridad Tributaria y en el área personal de su sitio. Un nuevo trabajador independiente recibe un porcentaje inicial al abrir su expediente. Si el porcentaje no se ajusta a los ingresos del año, el contador puede pedir que lo cambien.</p>
+  <h3>El informe periódico de IVA</h3>
+  <p>En el informe de IVA se declaran las ventas y las compras del período. El IVA de las ventas es el 18% de las ventas gravadas (desde el 1.1.2025). A él se le resta el IVA pagado en compras para el negocio: compras de equipo, como una computadora o una máquina, y otras compras. Si el IVA de compras supera al de ventas, resulta un saldo a favor. Las ventas exentas y con tasa cero (por ejemplo, exportaciones) entran en la facturación y en el anticipo, pero no llevan IVA.</p>
+  <h3>Hasta cuándo se paga</h3>
+  <p>Según la ley, el plazo es el día 15 del mes siguiente al período, pero la Autoridad Tributaria fija cada año fechas actualizadas por las fiestas y los fines de semana. La herramienta muestra el plazo según los avisos oficiales para 2026 y 2027, y todos los plazos se pueden ver en el <a class="gold" href="/kelim/cheshbon/moadim/">calendario de fechas de declaración</a>. Un estudio con muchos clientes pega una tabla desde Excel y obtiene para cada cliente el IVA y el anticipo a pagar, con un resumen y exportación de vuelta a Excel.</p>
+  <p>¿Solo tiene una pila de facturas y todavía no las ha sumado? <a class="gold" href="/kelim/cheshbon/doch-maam/">El informe de IVA desde las facturas</a> las suma solo. Más herramientas: <a class="gold" href="/kesef/mas-atzmai/">Calculadora anual de impuestos para independientes</a>, <a class="gold" href="/kesef/maam/">Calculadora de IVA</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">Verificador de número de asignación</a>, <a class="gold" href="/kelim/cheshbon/osek/">Consulta de número de empresa (H.P.) y de contribuyente</a>, y todas las <a class="gold" href="/kelim/cheshbon/">herramientas para contadores y asesores fiscales</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula un anticipo del impuesto a la renta?</summary><p>Se multiplica la facturación del período, antes de IVA, por el porcentaje de anticipo. Por ejemplo, 40.000 <span lang="he" dir="rtl">₪</span> por 5% son 2.000 <span lang="he" dir="rtl">₪.</span> De ahí se resta el impuesto retenido en la fuente en el mismo período.</p></details>
+  <details><summary>¿El anticipo se calcula antes o después del IVA?</summary><p>Antes del IVA. La facturación para el anticipo es el monto de las ventas sin IVA, incluidas las ventas exentas y con tasa cero.</p></details>
+  <details><summary>¿Qué se hace con la retención en la fuente?</summary><p>Se resta del anticipo del mismo período. Si es mayor que el anticipo, no hay pago en ese período, y la diferencia se toma en cuenta en la declaración anual.</p></details>
+  <details><summary>¿Cómo sé cuál es mi porcentaje de anticipo?</summary><p>Aparece en la libreta de anticipos, en el aviso de la Autoridad Tributaria y en el área personal de su sitio. El contador puede pedir que lo cambien.</p></details>
+  <details><summary>¿Hasta cuándo se pagan el IVA y los anticipos?</summary><p>Según la ley, el día 15 del mes siguiente al período, pero la Autoridad Tributaria fija fechas actualizadas. Por ejemplo, para octubre de 2026 el plazo es el 16.11.2026. La herramienta muestra la fecha de cada período.</p></details>
+  <details><summary>¿Cuál es la diferencia entre las compras de equipo y las otras compras?</summary><p>Las compras de equipo son el IVA sobre bienes fijos, como una computadora, un auto o una máquina. Las otras compras son el IVA sobre gastos corrientes. En el informe de IVA se declaran en líneas separadas.</p></details>
+</section>
+<!--/seo-txt-->

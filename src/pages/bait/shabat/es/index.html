@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "bait",
+ "nav": "shabat",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bait_shabat_es",
+ "title": "Menú de Shabat e invitados: planifique cuánto comprar",
+ "description": "Menú de Shabat en el celular: cuántos invitados, qué platos, cuánto comprar y qué preparar el jueves y el viernes. Pase todo a la lista de compras. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánta comida preparar por invitado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta calcula según el número de adultos y niños y los platos que eligió. Un niño cuenta como 0,6 adultos. Son estimaciones para empezar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se puede preparar desde el jueves?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la página hay un horario que reparte los preparativos entre jueves y viernes, según los platos que eligió.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede pasar a una lista de compras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con un toque.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin registro, y se guarda solo en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas jalot hacen falta para un Shabat con 15 personas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Unas tres o cuatro jalot por comida. La herramienta calcula según el número de adultos y niños que usted escriba.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede pasar el menú a una lista de compras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Con un toque todos los ingredientes pasan a la lista de compras, o a la lista \\\"Quién trae qué\\\" si los invitados traen platos.\"}}]}</script>",
+ "og_title": "Planificador de Shabat: cuánto comprar y cuándo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Planificador de Shabat",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Menú de Shabat y planificador de invitados</h1>
+  <p class="sub">Cuántos serán, qué se sirve, cuánto comprar y qué preparar cuándo. Las cantidades son una buena estimación para empezar, y usted conoce mejor que nadie a sus invitados.</p>
+</header>
+<div class="tool bt" id="sh-root">
+  <div class="no-print">
+    <h2>¿Cuántos habrá en la mesa?</h2>
+    <div class="sh-num">
+      <label>Adultos <input id="sh-a" type="number" inputmode="numeric" min="0" max="200"></label>
+      <label>Niños <input id="sh-k" type="number" inputmode="numeric" min="0" max="200"></label>
+    </div>
+    <h2>Las comidas y los platos <small>toque para elegir</small></h2>
+    <div class="sh-meals" id="sh-meals"></div>
+  </div>
+
+  <div class="paper print-me" id="sh-plan">
+    <h3>🕯️ El plan de Shabat</h3>
+    <p class="sub2" id="sh-sum"></p>
+    <h4>Qué comprar</h4>
+    <ul class="sh-out" id="sh-shop"></ul>
+    <h4>Qué preparar y cuándo</h4>
+    <div class="sh-time" id="sh-time"></div>
+    <p class="ft">hakelim.com/bait · Shabat Shalom</p>
+  </div>
+
+  <div class="mv-banner no-print" id="sh-done" hidden><span id="sh-done-txt"></span> <a class="gold" href="/bait/kniyot/">A la lista de compras <span lang="he" dir="rtl">→</span></a></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-to-kn">🛒 Pasar a la lista de compras</button>
+    <a class="btn btn-line btn-sm" href="/bait/mevi/" id="sh-mevi">🎉 ¿Los invitados traen algo? A "Quién trae qué"</a>
+    <a class="btn btn-line btn-sm" href="#" id="sh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar el plan</a>
+    <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-reset">Empezar de nuevo</button>
+  </div>
+  <p class="disclaimer no-print">Un niño cuenta como 0,6 adultos. El plan se guarda solo en este celular.</p>
+  <p class="k-next no-print">💾 Todo se guarda solo en este celular. ¿Cambia de celular o lo quiere también en la computadora? <a class="gold" href="/bait/#gibui">Copia de seguridad de todas las herramientas del hogar con un toque <span lang="he" dir="rtl">→</span></a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מתכנן שבת ואורחים: כמה לקנות מכל דבר ומה מכינים מתי. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cuánta comida preparar para Shabat con invitados</h2>
+  <p>¿Vienen invitados para Shabat y no sabe cuántas jalot, cuánto pollo y cuántas ensaladas necesita? Escriba cuántos adultos y niños habrá, elija los platos de cada comida y vea cuánto comprar de cada cosa.</p>
+  <h3>Horario de preparación</h3>
+  <p>Qué preparar el jueves y qué el viernes, para que no haya apuro antes de que entre Shabat. Las cantidades son una buena estimación para empezar, y un niño cuenta aproximadamente como 0,6 adultos. Usted conoce mejor que nadie a sus invitados.</p>
+  <h3>A la lista de compras con un toque</h3>
+  <p>Todo lo que hace falta pasa con un toque a la <a class="gold" href="/bait/kniyot/">lista de compras</a>. ¿Los invitados traen algo? Páselo a <a class="gold" href="/bait/mevi/">Quién trae qué</a>. También puede enviar el plan o imprimirlo. Todo se guarda solo en el celular.</p>
+  <h2>Menú de Shabat: elija los platos de cada comida</h2>
+  <p>Arme el menú comida por comida. Toque los platos que quiere servir y la herramienta calcula cuánto comprar de cada cosa según el número de adultos y niños. Así ve todo el Shabat de un vistazo y no descubre el viernes al mediodía que falta algo. Puede elegir platos distintos para cada comida y cambiarlos hasta que el menú le convenga.</p>
+  <h3>Cuánta comida preparar, sin desperdiciar</h3>
+  <p>El error más común al recibir invitados es preparar mucho más de lo necesario. Las cantidades de aquí son una estimación inicial. ¿Sus invitados comen mucho, o hay niños pequeños que casi no comen? Cambie los números y la lista se actualiza.</p>
+  <h3>Planifique junto con los invitados</h3>
+  <p>Cuando los invitados preguntan qué llevar, pase el menú a "Quién trae qué" y cada uno elige un plato. Así no llegan tres postres y ninguna ensalada.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Recibir invitados en Shabat es una alegría y también mucho trabajo. La herramienta se creó para aliviar la presión: sin registro, sin anuncios, y el plan se guarda solo en su celular. Puede enviarlo a su esposo o esposa, o imprimirlo y pegarlo en el refrigerador. Forma parte de las herramientas del hogar del proyecto de herramientas.</p>
+  <h3>Cuánta comida preparar para Shabat con invitados</h3>
+  <p>Una regla práctica común: una jalá por cada cuatro o cinco comensales en cada comida, unos 200<span lang="he" dir="rtl">–</span>250 gramos de plato principal (carne o pollo) por adulto y la mitad por niño, tres o cuatro ensaladas para la mesa y una botella de bebida de litro y medio por cada cuatro personas. La herramienta calcula las cantidades según el número de adultos y niños, y reparte el trabajo: qué preparar el jueves (sopas, tortas, guisos que pueden esperar) y qué el viernes (ensaladas frescas, arroz, calentar).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánta comida preparar por invitado?</summary><p>La herramienta calcula según el número de adultos y niños y los platos que eligió. Un niño cuenta como 0,6 adultos. Son estimaciones para empezar.</p></details>
+  <details><summary>¿Qué se puede preparar desde el jueves?</summary><p>En la página hay un horario que reparte los preparativos entre jueves y viernes, según los platos que eligió.</p></details>
+  <details><summary>¿Se puede pasar a una lista de compras?</summary><p>Sí, con un toque.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Sin registro, y se guarda solo en el celular.</p></details>
+  <details><summary>¿Cuántas jalot hacen falta para un Shabat con 15 personas?</summary><p>Unas tres o cuatro jalot por comida. La herramienta calcula según el número de adultos y niños que usted escriba.</p></details>
+  <details><summary>¿Se puede pasar el menú a una lista de compras?</summary><p>Sí. Con un toque todos los ingredientes pasan a la lista de compras, o a la lista "Quién trae qué" si los invitados traen platos.</p></details>
+</section>
+<!--/seo-txt-->

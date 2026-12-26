@@ -1,0 +1,142 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "kranot",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kranot_es",
+ "title": "Compare fondos de pensión y capacitación en Israel",
+ "description": "Compare fondos de capacitación, previsión y pensión en Israel: rendimiento y comisiones frente a planes similares, con datos oficiales. Revíselo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se compara un fondo de capacitación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se elige la compañía y el plan, y se ve el rendimiento y la comisión frente a todos los planes similares, según Gemel Net.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo está disponible un fondo de capacitación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general, seis años después de abrir el fondo. Se ingresa el año de apertura y se ve cuándo está disponible. Para los detalles exactos consulte a la compañía.\"}}, {\"@type\": \"Question\", \"name\": \"¿De dónde salen los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De Gemel Net y Pensia Net del Ministerio de Finanzas. Se actualizan una vez al mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta recomienda cambiar de fondo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo muestra datos. Antes de decidir consulte a un asesor de pensiones autorizado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es la comisión sobre el saldo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un porcentaje que la compañía cobra cada año sobre todo el dinero acumulado en el fondo. Se ingresa en la página cuánto hay en el fondo y el porcentaje del informe anual, y se ve cuánto es en shékels.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "og_title": "Seguimiento de fondos de ahorro y pensión en Israel",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Seguimiento de fondos de ahorro y pensión en Israel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparación de fondos de capacitación y pensión en Israel</h1>
+  <p class="sub">Elija su fondo y vea cómo le fue a su plan frente a todos los planes similares del mercado, y cuánta comisión de administración le cobran. Según los datos de "Gemel Net" y "Pensia Net" del Ministerio de Finanzas.</p>
+</header>
+
+<div class="tool" id="kranot">
+  <section class="box">
+    <h2>Qué fondo</h2>
+    <div class="seg" id="f-kind" role="group" aria-label="Tipo de fondo"></div>
+    <label class="field" style="margin-top:.7rem"><span>Compañía</span><select id="f-corp"></select></label>
+    <label class="field"><span>Plan de inversión</span><select id="f-fund"></select></label>
+    <p class="note" id="f-src">Cargando datos<span lang="he" dir="rtl">…</span></p>
+  </section>
+
+  <div id="f-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="f-name"></div>
+      <div class="big" id="f-y1">-</div>
+      <div class="sub2" id="f-sub"></div>
+      <div class="stats">
+        <div><b id="f-y3">-</b><span>Promedio anual, 3 años</span></div>
+        <div><b id="f-y5">-</b><span>Promedio anual, 5 años</span></div>
+        <div><b id="f-fee">-</b><span>Comisión sobre el saldo</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="f-flag" hidden></section>
+
+    <section class="box">
+      <h2>Frente a planes similares</h2>
+      <p class="note" id="f-grp"></p>
+      <div class="whatif"><table>
+        <thead><tr><th></th><th>El suyo</th><th>Mediana del mercado</th><th>Su puesto</th></tr></thead>
+        <tbody id="f-cmp"></tbody>
+      </table></div>
+      <details class="years"><summary>Ver todos los planes similares</summary><div class="whatif"><table>
+        <thead><tr><th>Plan de inversión</th><th>5 años</th><th>12 meses</th><th>Comisión</th></tr></thead>
+        <tbody id="f-all"></tbody>
+      </table></div></details>
+    </section>
+
+    <section class="box">
+      <h2>Cuánto le cuestan las comisiones</h2>
+      <div class="grid2">
+        <label class="field"><span>Cuánto hay hoy en el fondo</span><input id="f-bal" class="num-in" inputmode="decimal" placeholder="₪"></label>
+        <label class="field"><span>Su comisión <small class="note">del informe, %</small></span><input id="f-myfee" class="num-in" inputmode="decimal" placeholder="0.5"></label>
+      </div>
+      <p class="sub2" id="f-cost" style="margin-top:.6rem"></p>
+    </section>
+
+    <section class="box" id="f-liq-box">
+      <h2>Cuándo está disponible el fondo</h2>
+      <label class="field"><span>Cuándo se abrió el fondo (año)</span><input id="f-open" class="num-in" inputmode="numeric" placeholder="2021"></label>
+      <p class="sub2" id="f-liq" style="margin-top:.6rem"></p>
+    </section>
+
+    <p class="cancel-box" id="f-old" hidden><span lang="he" dir="rtl">⏰</span> <b>Pasó un año</b> desde que guardó este fondo. Conviene revisar de nuevo los números y volver a guardar.</p>
+    <button class="big-btn" type="button" id="f-keep">Guardar el fondo en mi lista</button>
+    <p class="saved" id="f-saved" role="status"></p>
+  </div>
+
+  <section class="box" id="f-mine-box" hidden>
+    <h2>Mis fondos</h2>
+    <p class="cancel-box" id="f-mine-old" hidden></p>
+    <div class="log" id="f-mine"></div>
+  </section>
+
+  <section class="box">
+    <h2>¿Qué son los planes de inversión?</h2>
+    <ul class="why">
+      <li><b>General</b>: mixto: acciones, bonos y préstamos. El más común.</li>
+      <li><b>Acciones</b>: la mayor parte del dinero en acciones. Sube y baja con más fuerza; normalmente para largo plazo.</li>
+      <li><b>Bonos / en shékels</b>: menos fluctuaciones y, por lo general, también menos rendimiento.</li>
+      <li><b>Que siguen índices</b> (por ejemplo, S&amp;P 500): ligado a un índice concreto, sin un administrador que elija acciones.</li>
+      <li><b>Halájico</b>: administrado según asesoramiento halájico (interés, Shabat).</li>
+      <li><b>Escalonado / según la edad</b>: un plan que cambia solo según la edad. De joven, más acciones.</li>
+      <li><b>Pensión integral</b>: el fondo habitual, con seguro de invalidez y de sobrevivientes. <b>Complementaria (general)</b>: para el dinero por encima del tope de la integral, sin los seguros.</li>
+    </ul>
+  </section>
+
+  <section class="cancel-box">
+    <b>Qué preguntar a la compañía o al asesor</b>
+    <ul>
+      <li>¿Cuál es mi comisión sobre el saldo y sobre los aportes, y se puede bajar?</li>
+      <li>¿En qué plan estoy, y es adecuado para mi edad y para cuando necesite el dinero?</li>
+      <li>¿Cuándo está disponible el fondo y qué impuesto se paga al retirar?</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2"><span lang="he" dir="rtl">ℹ</span>️</span><span>El rendimiento pasado no dice lo que pasará. Los datos se actualizan una vez al mes desde Gemel Net y Pensia Net. Los planes para quienes ya cobran pensión no entran en la comparación.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Lo que elige y escribe se guarda solo en su celular.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://gemelnet.cma.gov.il/" target="_blank" rel="noopener">Gemel Net</a><a class="linkish" href="https://pensyanet.cma.gov.il/" target="_blank" rel="noopener">Pensia Net</a><button class="linkish" type="button" data-wipe="kranot">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto muestra datos, no es un asesoramiento.</b> El asesoramiento de pensiones es una profesión con licencia. La herramienta no recomienda cambiar de fondo ni de plan. Antes de decidir: un asesor de pensiones autorizado.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparación de fondos de capacitación y pensión en Israel</h2>
+  <p>La mayoría de la gente no sabe cuánto ganó su fondo en relación con otros ni cuánta comisión paga. Aquí se elige la compañía y el plan, y se ve el rendimiento y la comisión frente a todos los planes similares del mercado, según los datos de Gemel Net y Pensia Net del Ministerio de Finanzas.</p>
+  <h3>Su puesto en el mercado</h3>
+  <p>El rendimiento de 12 meses y el promedio anual de 3 y 5 años, frente a la mediana del mercado. Se ve enseguida si su plan está en la cima o al fondo.</p>
+  <h3>Cuánto le cuestan las comisiones</h3>
+  <p>Ingrese cuánto hay en el fondo y la comisión del informe anual, y vea cuánto es en shékels. También puede comprobar cuándo está disponible el fondo de capacitación (keren hishtalmut) y guardar sus fondos en una lista, con un recordatorio para revisar de nuevo dentro de un año.</p>
+  <p>El rendimiento pasado no dice lo que pasará. La herramienta muestra datos, no da asesoramiento y no recomienda cambiar de fondo ni de plan. Antes de decidir, consulte a un asesor de pensiones autorizado. Más: <a class="gold" href="/kesef/ribit-dribit/">Calculadora de interés compuesto</a>.</p>
+  <h2>Comparar fondos de capacitación: qué mirar</h2>
+  <p>Al comparar fondos de capacitación (keren hishtalmut) se miran dos números: el rendimiento a lo largo del tiempo y la comisión de administración. Es importante comparar un plan con los que se le parecen, un plan de acciones con los de acciones y uno general con los generales, porque planes distintos asumen riesgos distintos. Por eso la herramienta muestra su plan solo frente a los parecidos, y dónde está respecto a la mediana del mercado.</p>
+  <h3>Cuál es la diferencia entre los planes</h3>
+  <p>En la página hay una explicación breve de cada tipo: general, acciones, bonos, que siguen índices, halájico y según la edad, y también la diferencia entre la pensión integral y la complementaria. Hay además una lista de preguntas que conviene hacer a la compañía o al asesor, por ejemplo cuál es mi comisión y si se puede bajar.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Los datos de Gemel Net y Pensia Net están abiertos al público, pero no es fácil leerlos. La herramienta los presenta en lenguaje sencillo, sin registro, sin anuncios y sin que nadie intente venderle un fondo.</p>
+  <h3>Cómo usar la comparación, paso a paso</h3>
+  <p>Elija el tipo de fondo, la compañía y el plan, tal como figuran en el informe anual que envía el fondo. La herramienta muestra el rendimiento promedio anual a tres y cinco años, y la comisión sobre el saldo, junto a planes similares del mercado. Puede guardar el fondo en "Mi lista", y así la próxima vez lo ve enseguida. Lo que elige y escribe se guarda solo en el celular. Los datos son de Gemel Net y Pensia Net del Ministerio de Finanzas, y la comparación es solo información, no un asesoramiento.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se compara un fondo de capacitación?</summary><p>Se elige la compañía y el plan, y se ve el rendimiento y la comisión frente a todos los planes similares, según Gemel Net.</p></details>
+  <details><summary>¿Cuándo está disponible un fondo de capacitación?</summary><p>Por lo general, seis años después de abrir el fondo. Se ingresa el año de apertura y se ve cuándo está disponible. Para los detalles exactos consulte a la compañía.</p></details>
+  <details><summary>¿De dónde salen los datos?</summary><p>De Gemel Net y Pensia Net del Ministerio de Finanzas. Se actualizan una vez al mes.</p></details>
+  <details><summary>¿La herramienta recomienda cambiar de fondo?</summary><p>No. Solo muestra datos. Antes de decidir consulte a un asesor de pensiones autorizado.</p></details>
+  <details><summary>¿Qué es la comisión sobre el saldo?</summary><p>Un porcentaje que la compañía cobra cada año sobre todo el dinero acumulado en el fondo. Se ingresa en la página cuánto hay en el fondo y el porcentaje del informe anual, y se ve cuánto es en shékels.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Seguimiento de fondos de capacitación, previsión y pensión: rendimiento y comisiones frente a planes similares, según Gemel Net y Pensia Net. Herramienta gratis}}

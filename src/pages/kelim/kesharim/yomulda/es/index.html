@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "yomulda_es",
+ "title": "Recordatorio de cumpleaños y fechas importantes",
+ "description": "Anote cumpleaños y aniversarios en una lista, vea cuántos días faltan y páselos al calendario del celular con recordatorio anual. ¡Pruébelo gratis!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.yd-list{list-style:none;display:grid;gap:.45rem;margin-top:.8rem}.yd-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.yd-list li.now{border-color:var(--gold);background:rgba(216,179,95,.1)}.yd-list .d{font-family:var(--serif);color:var(--gold);font-size:1.15rem;text-align:center;min-width:3.6rem;line-height:1.15}.yd-list .d small{display:block;font-size:.75rem;color:var(--muted);font-family:var(--sans)}.yd-list small{display:block;color:var(--muted);font-size:.9rem}.yd-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.yd-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo no olvidar los cumpleaños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote todas las fechas en la lista y haga clic en \\\"Pasar todo al calendario\\\". Cada fecha se repite todos los años, con recordatorio un día antes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede sin el año de nacimiento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Marque \\\"No sé el año\\\" y anote solo el día y el mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona con iPhone y con Android?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El archivo se abre en el calendario de cualquier celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿La lista la guardan ustedes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo ver cuántos días faltan para un cumpleaños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Junto a cada nombre aparece una cuenta regresiva, y la lista se ordena según quién está más cerca.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo recibo un recordatorio antes de un cumpleaños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Haga clic en \\\"Pasar al calendario\\\" y todos los cumpleaños entran en el calendario del celular con recordatorio anual.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo ver cuántos años va a cumplir alguien?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Junto a cada nombre se ve cuántos días faltan y cuántos años va a cumplir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/yomulda-es.js\" defer></script>",
+ "og_title": "Cumpleaños y fechas: no olvide a nadie",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Vida social y relaciones",
+   "/kelim/kesharim/"
+  ],
+  [
+   "Cumpleaños y fechas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cumpleaños y fechas importantes, con cuenta regresiva</h1>
+  <p class="sub">Todas las personas que le importan, en una sola lista. Vea quién sigue y pase todas las fechas al calendario del celular con un clic.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="yd-form" novalidate>
+    <div class="field"><label for="yd-name">¿Quién?</label><input id="yd-name" type="text" maxlength="40" placeholder="Abuela Raquel"></div>
+    <div class="yd-row">
+      <div class="field"><label for="yd-date">Fecha</label><input id="yd-date" type="date"></div>
+      <div class="field"><label for="yd-kind">¿Qué es?</label><select id="yd-kind"><option>Cumpleaños</option><option>Aniversario de boda</option><option>Aniversario de fallecimiento</option><option>Otro</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="yd-noyear"> <span>No sé el año (solo día y mes)</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Agregar</button>
+    <p class="note" id="yd-msg" aria-live="polite"></p>
+  </form>
+  <ul class="yd-list" id="yd-list"></ul>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="yd-ics">Pasar todo al calendario</button>
+    <a class="btn btn-line btn-sm" href="#" id="yd-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la lista</a>
+  </div>
+  <p class="disclaimer">"Pasar al calendario" descarga un archivo que el celular abre en el calendario: cada fecha se repite todos los años, con recordatorio un día antes. Las fechas aquí son del calendario civil (gregoriano). Para una felicitación lista: <a class="gold" href="/kodesh/brachot/">Saludos de corazón (en hebreo)</a>. La lista se guarda solo en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="רשימת ימי הולדת ותאריכים בטלפון, עם ספירה לאחור והכנסה ליומן. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Recordatorio de cumpleaños, todos los años</h2>
+  <p>¿Otra vez olvidó el cumpleaños de un buen amigo? Todos los cumpleaños, aniversarios de boda y aniversarios de fallecimiento entran aquí en una sola lista. Vea quién sigue, cuántos días faltan y cuántos años va a cumplir.</p>
+  <h3>Todo al calendario con un clic</h3>
+  <p>Un botón descarga un archivo que el celular abre en el calendario: cada fecha se repite todos los años, con recordatorio un día antes. ¿No sabe el año? Marque solo el día y el mes.</p>
+  <h3>¿Y qué escribir?</h3>
+  <p>Cuando llegue el recordatorio, hay <a class="gold" href="/kodesh/brachot/yom-huledet/">saludos de cumpleaños (en hebreo)</a> listos, con el nombre incluido. Las fechas aquí son del calendario civil. Para un recordatorio según la fecha hebrea hay un generador en <a class="gold" href="/kodesh/brachot/">saludos para toda ocasión (en hebreo)</a>. La lista se guarda solo en el celular.</p>
+  <h3>Cuenta regresiva para cada fecha</h3>
+  <p>Junto a cada nombre aparece cuántos días faltan para el gran día, y la lista se ordena según quién está más cerca. En los cumpleaños se ve además cuántos años va a cumplir, y en los aniversarios de boda cuántos años se completan. Así, desde principios de mes, ya sabe a quién hay que comprarle un regalo o llamar.</p>
+  <h3>Al calendario del celular</h3>
+  <p>"Pasar todo al calendario" descarga un solo archivo. Al abrirlo, el calendario del celular agrega cada fecha como un evento que se repite todos los años. Funciona en el calendario del iPhone, en Google y en Outlook. En Google Calendar puede configurar las notificaciones de los eventos después de importarlos, en los ajustes del calendario.</p>
+  <h3>La lista se queda con usted</h3>
+  <p>Para cada fecha elija un tipo: cumpleaños, aniversario de boda, aniversario de fallecimiento u otro. La lista se guarda solo en su celular, sin registro, y nadie más ve las fechas. Antes de cambiar de celular, pase la lista al calendario y las fechas se trasladan junto con él.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Si quiere ayudar, envíe la página a un amigo a quien le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva (en hebreo)</a>.</p>
+  <h3>Cumpleaños según la fecha hebrea y la civil</h3>
+  <p>Hay familias que festejan según la fecha civil y otras según la fecha hebrea, que cambia cada año en el calendario civil. Conviene anotar junto a cada persona cómo festeja, para que el recordatorio llegue el día correcto. También los aniversarios de boda, el yortzait (aniversario de fallecimiento) y otras fechas familiares entran en la misma lista. Para los yortzait de toda una comunidad está <a class="gold" href="/kelim/kehila/azkarot/">yortzait de la comunidad (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo no olvidar los cumpleaños?</summary><p>Anote todas las fechas en la lista y haga clic en "Pasar todo al calendario". Cada fecha se repite todos los años, con recordatorio un día antes.</p></details>
+  <details><summary>¿Se puede sin el año de nacimiento?</summary><p>Sí. Marque "No sé el año" y anote solo el día y el mes.</p></details>
+  <details><summary>¿Funciona con iPhone y con Android?</summary><p>Sí. El archivo se abre en el calendario de cualquier celular.</p></details>
+  <details><summary>¿La lista la guardan ustedes?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Puedo ver cuántos días faltan para un cumpleaños?</summary><p>Sí. Junto a cada nombre aparece una cuenta regresiva, y la lista se ordena según quién está más cerca.</p></details>
+  <details><summary>¿Cómo recibo un recordatorio antes de un cumpleaños?</summary><p>Haga clic en "Pasar al calendario" y todos los cumpleaños entran en el calendario del celular con recordatorio anual.</p></details>
+  <details><summary>¿Puedo ver cuántos años va a cumplir alguien?</summary><p>Sí. Junto a cada nombre se ve cuántos días faltan y cuántos años va a cumplir.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

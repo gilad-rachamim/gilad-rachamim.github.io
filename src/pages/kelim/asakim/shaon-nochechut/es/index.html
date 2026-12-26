@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "asakim_shaon_es",
+ "title": "Control de asistencia gratis: entrada, salida e informe",
+ "description": "Control de asistencia gratis: entrada y salida, varios empleados, informe mensual y Excel. Sin registro ni instalación; los datos quedan con usted.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal24.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿El control de asistencia es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin pago, sin registro, sin anuncios y sin límite de tiempo ni de empleados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que instalar algo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Funciona en el navegador del celular y de la computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos empleados puedo agregar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los que necesite. Cada nombre tiene su propio informe mensual.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los datos se sincronizan entre dos dispositivos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cada dispositivo guarda sus propios datos. Se pueden pasar con la copia de seguridad y la restauración.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo corregir una hora mal registrada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, tocando el lápiz junto a la fila.\"}}, {\"@type\": \"Question\", \"name\": \"¿El informe sirve para presentarlo al contador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Incluye fecha, entrada, salida y total de horas, además de un archivo CSV. Confirme con él que sea suficiente para lo que necesita.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un control de asistencia para computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, la misma página funciona también en la computadora, sin instalación.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal24-es.js\" defer></script>",
+ "og_title": "Control de asistencia gratis: entrada, salida e informe",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Negocios",
+   "/kelim/asakim/"
+  ],
+  [
+   "Control de asistencia",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Control de asistencia gratis</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios. Y cientos de herramientas más, de regalo.</p>
+  <p class="sub">Toque al entrar y toque al salir. A fin de mes tiene un informe de horas listo para Excel y para imprimir. Sin registro, sin instalación y sin pago.</p>
+</header>
+
+<section class="k-sec g17" data-g24="shaon">
+  <div class="g17-f g24-noprint"><label>¿Quién registra su entrada? <select data-emp></select></label><input type="text" data-newemp maxlength="30" placeholder="Nombre del nuevo empleado" aria-label="Nombre del nuevo empleado"><button type="button" data-addemp>Agregar</button><button type="button" data-delemp>Eliminar nombre</button></div>
+  <div class="g24-noprint"><div class="g24-clock" data-now></div>
+  <button type="button" data-punch class="g24-punch"><span lang="he" dir="rtl">▶</span> Registrar entrada</button>
+  <p class="g24-state" data-state aria-live="polite"></p></div>
+  <div class="g17-out g24-noprint" data-msg role="status" hidden></div>
+  <h2>El informe mensual de asistencia</h2>
+  <div class="g17-f g24-noprint"><label>Mes <input type="month" data-month></label></div>
+  <div class="g17-out" data-sum></div>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Fecha</th><th>Día</th><th>Entrada</th><th>Salida</th><th>Horas</th><th>Nota</th><th class="g24-act">Corregir</th></tr></thead><tbody data-list></tbody></table></div>
+  <div class="g17-f g24-noprint"><button type="button" data-csv><span lang="he" dir="rtl">⬇</span> Exportar a Excel</button><button type="button" data-print>🖨 Imprimir / PDF</button><button type="button" data-backup>Copia de seguridad en archivo</button><label>Restaurar desde una copia <input type="file" accept=".json,application/json" data-restore></label></div>
+  <div class="g24-noprint"><h2>¿Olvidó registrar? Agregar o corregir a mano</h2>
+  <div class="g17-f"><label>Fecha <input type="date" data-fd></label><label>Entrada <input type="time" data-fi></label><label>Salida <input type="time" data-fo></label><input type="text" data-fn maxlength="60" placeholder="Nota" aria-label="Nota"><button type="button" data-fsave>Agregar registro</button></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Para quién sirve un control de asistencia así</h2>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Para quién</th><th>Cómo se usa</th></tr></thead><tbody><tr><td>Un empleado que quiere llevar su propio control</td><td>Registra en el celular y a fin de mes compara con el recibo de sueldo</td></tr><tr><td>Un pequeño negocio con varios empleados</td><td>Un solo dispositivo junto a la entrada; cada empleado elige su nombre</td></tr><tr><td>Un cuidador, personal de limpieza o profesor particular</td><td>Anota las horas en cada visita y envía un informe</td></tr><tr><td>Un trabajador independiente que cobra por hora</td><td>Escribe en la nota el nombre del cliente y exporta</td></tr></tbody></table></div>
+<h2>Cómo empezar</h2>
+  <p>Si usted trabaja solo, simplemente toque en registrar entrada. Si hay varias personas, agregue los nombres y cada uno elige el suyo antes de tocar. El botón verde registra la entrada y se vuelve rojo hasta que registre la salida. Se puede salir y entrar varias veces el mismo día, por ejemplo en un descanso, y cada tramo se cuenta por separado.</p>
+<h2>Dónde se guardan los datos</h2>
+  <p>Todo se guarda únicamente en el navegador de su dispositivo. No se envía nada a ningún servidor y no vemos nombres ni horas. Esto significa que quien borre los datos de navegación, use el modo privado o cambie de celular perderá los registros. Por eso conviene tocar en copia de seguridad en archivo una vez por semana y guardar el archivo.</p>
+<h2>Turno que pasa la medianoche</h2>
+  <p>Si entró por la noche y salió después de la medianoche, registre como siempre y las horas se calculan bien. El tramo se anota en el día de entrada. También al agregar a mano, una hora de salida anterior a la de entrada se considera del día siguiente.</p>
+<h2>Olvidé registrar</h2>
+  <p>Agregue un registro manual con fecha, entrada y salida, o toque el lápiz junto a una fila existente y corríjala. Un registro que dura más de dieciséis horas se marca con una nota, para que usted no sume por error una noche entera.</p>
+<h2>Exportar a Excel e imprimir</h2>
+  <p>El botón de exportar descarga un archivo CSV que se abre en Excel y en Google Sheets en hebreo, con una columna de horas en formato decimal para calcular el sueldo y una fila de resumen. El botón de imprimir imprime solo el informe del mes, y puede guardarlo como PDF y enviarlo.</p>
+<h2>Cálculo de sueldo y horas extra</h2>
+  <p>El informe cuenta horas y no calcula el sueldo. Para calcular los recargos del 125% y 150%, el sitio tiene una calculadora de horas extra y una calculadora de horas de trabajo para una semana completa. Conviene comparar los montos del recibo con el informe.</p>
+<h2>Qué dice la ley</h2>
+  <p>Según la ley de horas de trabajo y descanso, el empleador debe llevar un registro de las horas trabajadas. La forma de registrarlas, y si un registro determinado es suficiente, dependen de las circunstancias, por lo que el empleador debe confirmarlo con un asesor o contador. Esta herramienta es para un seguimiento sencillo, no sustituye el asesoramiento, y no tiene identificación biométrica ni bloqueo contra correcciones.</p>
+<h2>En qué se diferencia de un sistema de asistencia de pago</h2>
+  <p>Los sistemas comerciales ofrecen reloj de pared, ubicación, aprobaciones de un gerente y conexión con el programa de sueldos. Si necesita eso, vale la pena pagarlo. Si necesita saber cuántas horas trabajó este mes, o llevar tres empleados sin contrato ni suscripción, esta página basta.</p>
+<h2>Consejos para usarlo bien</h2>
+  <p>Agregue la página a la pantalla de inicio del celular para abrirla con un toque. En un negocio, deje una tableta o un celular viejo abierto junto a la entrada. Fije un día al mes en que cada empleado revise su informe y lo apruebe, y envíele el archivo. Así los desacuerdos se resuelven cuando la memoria aún está fresca.</p>
+<h2>Y para quien trabaja en más de un lugar</h2>
+  <p>Puede definir cada lugar de trabajo como un nombre distinto, por ejemplo oficina y clases particulares, y obtener un informe para cada uno.</p>
+<h2>Más herramientas</h2>
+  <p><a class="gold" href="/kesef/shaot-avoda/">Calculadora de horas de trabajo</a> · <a class="gold" href="/kesef/shaot-nosafot/">Calculadora de horas extra</a> · <a class="gold" href="/kesef/tlush/">Revisor de recibos de sueldo</a> · <a class="gold" href="/kelim/shikum/shaot/">Informe de horas para cuidadores</a> · <a class="gold" href="/kelim/asakim/">Todas las herramientas para negocios</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿El control de asistencia es realmente gratis?</summary><p>Sí. Sin pago, sin registro, sin anuncios y sin límite de tiempo ni de empleados.</p></details>
+  <details><summary>¿Hay que instalar algo?</summary><p>No. Funciona en el navegador del celular y de la computadora.</p></details>
+  <details><summary>¿Cuántos empleados puedo agregar?</summary><p>Los que necesite. Cada nombre tiene su propio informe mensual.</p></details>
+  <details><summary>¿Los datos se sincronizan entre dos dispositivos?</summary><p>No. Cada dispositivo guarda sus propios datos. Se pueden pasar con la copia de seguridad y la restauración.</p></details>
+  <details><summary>¿Puedo corregir una hora mal registrada?</summary><p>Sí, tocando el lápiz junto a la fila.</p></details>
+  <details><summary>¿El informe sirve para presentarlo al contador?</summary><p>Incluye fecha, entrada, salida y total de horas, además de un archivo CSV. Confirme con él que sea suficiente para lo que necesita.</p></details>
+  <details><summary>¿Hay un control de asistencia para computadora?</summary><p>Sí, la misma página funciona también en la computadora, sin instalación.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,135 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_tirgum_es",
+ "title": "Traductor de inglés a hebreo con voz, gratis",
+ "description": "Traductor gratis y sin registro de inglés a hebreo, hebreo a inglés y 20 idiomas más, con voz, modo conversación e historial. ¡Pruébelo ya!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿El traductor es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin registro, sin anuncios y sin suscripción. En Chrome en la computadora tampoco hay límite de cantidad de texto, porque la traducción se hace dentro de su computadora. En el celular y en otros navegadores la traducción pasa por el servidor de traducción del proyecto de herramientas, gratis, con una generosa cuota diaria para cada uno.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo traducir con la voz, sin escribir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Haga clic en el micrófono, permita al navegador usarlo y hable. El texto se escribe mientras habla y la traducción aparece enseguida. El botón del altavoz junto a la traducción la lee en voz alta, a la velocidad que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿La traducción es precisa también en oraciones completas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El motor traduce cada oración en su contexto, y no palabra por palabra, así que las oraciones y los párrafos salen en hebreo natural. Para los términos que le importa que se traduzcan siempre igual (nombre de una empresa, término profesional) hay un diccionario personal, y el traductor lo usará en cada traducción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mi texto se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Chrome en la computadora, no. La traducción se hace con un modelo que el navegador descarga una sola vez, y el texto no sale de la computadora. En el celular y en otros navegadores el texto se envía al servidor de traducción del proyecto de herramientas solo para traducir, y no se guarda allí. Una imagen que se traduce se envía al servidor para leer el texto, y tampoco se guarda. El historial y el diccionario personal se guardan solo en su dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué se diferencia de Google Traductor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Chrome en la computadora la traducción es privada y se queda con usted. Hay un diccionario personal que el sitio de Google Traductor no permite, historial guardado solo en su dispositivo, modo conversación en el que cada lado habla su idioma y escucha la traducción, lectura a la velocidad que elija, envío a WhatsApp con un clic y letra grande para quien tiene dificultad para leer.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué idiomas hay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hebreo, inglés, árabe, ruso, francés, español, amárico, ucraniano, alemán, italiano, portugués, turco, rumano, polaco, neerlandés, húngaro, persa, griego, hindi, tailandés, chino, japonés y coreano. Puede traducir entre cualquiera de dos, y el traductor reconoce solo en qué idioma escribió.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-es.js\" defer></script>",
+ "og_title": "Traductor de inglés a hebreo gratis con voz",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Creación de contenido",
+   "/kelim/tochen/"
+  ],
+  [
+   "Traductor de inglés a hebreo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traductor de inglés a hebreo y al revés, gratis y con voz</h1>
+  <p class="sub">Escriba, pegue, hable o tome una foto, y reciba la traducción de oraciones y párrafos completos, de inglés a hebreo, de hebreo a inglés y de 20 idiomas más. Escuche la traducción en voz alta, envíela a WhatsApp y guarde un diccionario personal.</p>
+  <p class="tg-free">🔒 Sin registro · En Chrome en la computadora la traducción se queda en su computadora</p>
+</header>
+<div class="tool tg" id="tg-app">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traducir de</span><select id="tg-from" aria-label="Idioma de origen"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Intercambiar los idiomas" title="Intercambiar los idiomas"><span lang="he" dir="rtl">⇄</span></button>
+    <label class="tg-l"><span class="sr">Traducir a</span><select id="tg-to" aria-label="Idioma de la traducción"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Escriba o pegue aquí un texto, haga clic en el micrófono y hable, o fotografíe un letrero o una carta con 📷" aria-label="El texto para traducir"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Hablar en lugar de escribir">🎙️<span>Hablar</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traducir desde una imagen o foto">📷<span>Imagen</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traducir un documento: PDF, Word o TXT">📄<span>Documento</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traducir un mensaje de voz o una grabación">🎧<span>Grabación</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Leer en voz alta el original">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Borrar"><span lang="he" dir="rtl">✕</span></button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="La traducción"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Leer en voz alta la traducción">🔊<span>Escuchar</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Velocidad de lectura"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.25">Rápida</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copiar">📋<span>Copiar</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Descargar la traducción como archivo de Word"><span lang="he" dir="rtl">⬇</span>️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Enviar por WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traducir</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Para traducir dentro de la computadora, Chrome descarga una sola vez el modelo de traducción para estos idiomas. Después es rápido y funciona también sin internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Modo conversación</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Diccionario personal</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historial</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Letra grande</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Modo conversación">
+    <p class="note">Dos personas, dos idiomas, un celular. Cada uno toca su botón y habla, y la traducción se lee en voz alta para el otro.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l"><span lang="he" dir="rtl">עברית</span></span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Diccionario personal">
+    <p class="note">Una palabra o expresión que le importa que se traduzca siempre igual: el nombre de una empresa, un término profesional, un apodo. El traductor usará su traducción cada vez.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="En el original (por ejemplo: Board)" aria-label="La palabra en el original" required>
+      <input id="tg-gl-b" placeholder="Mi traducción (por ejemplo: Junta directiva)" aria-label="La traducción preferida" required>
+      <button class="btn btn-gold btn-sm" type="submit">Agregar</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historial">
+    <p class="note">Las últimas traducciones, guardadas solo en este dispositivo. Un toque devuelve la traducción a la pantalla.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Borrar el historial</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Traducir de inglés a hebreo, oraciones completas, gratis</h2>
+  <p>Este traductor está hecho para lo que la mayoría necesita a diario: un correo en inglés de una empresa, las instrucciones de un producto, un mensaje de un amigo del extranjero o un texto para estudiar. Pegue el texto y la traducción al hebreo aparece en un segundo: no palabra por palabra, sino una oración completa en hebreo natural. Lo mismo en sentido contrario: traducción de hebreo a inglés de un correo, un currículum o un mensaje a un cliente.</p>
+  <h3>Traductor de voz: hable y escuche</h3>
+  <p>No es obligatorio escribir. Haga clic en el micrófono y hable, en hebreo o en otro idioma, y el texto se escribe solo. El botón de lectura reproduce la traducción en voz alta, despacio o rápido, para oír cómo se dice correctamente. En "Modo conversación" dos personas que hablan idiomas distintos se pasan un celular: cada uno toca su botón, habla, y el otro escucha la traducción. Sirve para el médico, un funcionario, un empleado o un vecino que todavía no habla hebreo.</p>
+  <h3>Traducir con la cámara: fotografíe un letrero, un menú o una carta</h3>
+  <p>Haga clic en 📷, tome o elija una foto, y el texto de la imagen se lee y se traduce: un letrero en la calle en el extranjero, el menú de un restaurante, las instrucciones de un envase, una carta del banco o una captura de pantalla de un mensaje. En la computadora también puede pegar una captura (Ctrl+V) o arrastrar una imagen al cuadro de texto. El texto original aparece arriba, para que pueda corregirlo y traducir de nuevo.</p>
+  <h3>Traducir del árabe, ruso, francés y 20 idiomas más</h3>
+  <p>Además del inglés hay árabe, ruso, francés, español, amárico, ucraniano y más. No hace falta elegir el idioma de origen: el traductor reconoce solo en qué idioma escribió. Si escribió en hebreo, traduce al inglés; si escribió en otro idioma, traduce al hebreo. El botón <span lang="he" dir="rtl">⇄</span> cambia la dirección con un clic.</p>
+  <h3>Una alternativa privada a Google Traductor</h3>
+  <p>En Chrome en la computadora, la traducción se hace con un modelo que Chrome descarga una sola vez a su computadora. El texto no se envía a ningún servidor, así que puede traducir también un documento personal, una carta médica o un contrato sin preocuparse. Después de la primera descarga la traducción es muy rápida y funciona también sin internet. En el celular y en otros navegadores la traducción pasa por el servidor de traducción del proyecto de herramientas, que no guarda el texto.</p>
+  <h3>Traducir documentos y mensajes de voz</h3>
+  <p>Haga clic en 📄 Documento y elija un archivo PDF, Word o TXT: el texto se lee en el navegador y se traduce, y con un clic en <span lang="he" dir="rtl">⬇</span>️ Word recibe la traducción como archivo, ordenada de derecha a izquierda. ¿Recibió un mensaje de voz en un idioma extranjero? Guárdelo como archivo, haga clic en 🎧 Grabación, y la grabación se transcribe en la nube y se traduce. También puede arrastrar un documento o una grabación directamente al cuadro de texto.</p>
+  <h3>Traducción por idioma</h3>
+  <p>Cada dirección común tiene su propia página, con la dirección ya preparada y una explicación adaptada: <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traducir de hebreo a inglés (en hebreo)</a> para correos y currículums, <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Traducir de árabe a hebreo (en hebreo)</a> y <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">de hebreo a árabe (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traducir de ruso a hebreo (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">De hebreo a ruso (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">De francés a hebreo (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">De español a hebreo (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">De amárico a hebreo (en hebreo)</a>, <a class="gold" href="/kelim/tochen/tirgum/mitzlema/">Traducir con la cámara (en hebreo)</a> para letreros, menús y cartas, <a class="gold" href="/kelim/tochen/tirgum/koli/">Traducción de voz (en hebreo)</a> y <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Traducción de documentos (en hebreo)</a> (PDF y Word). Y en la computadora, con la extensión para Chrome: <a class="gold" href="/kelim/tochen/tirgum/atar/">Traducir un sitio web al hebreo (en hebreo)</a> sin que el sitio se rompa, y <a class="gold" href="/kelim/tochen/tirgum/youtube/">Traducir un video de YouTube al hebreo (en hebreo)</a> dentro del reproductor.</p>
+  <h3>Diccionario personal, historial y letra grande</h3>
+  <p>En el diccionario personal usted define cómo se traducirán los términos que se repiten en sus textos, y el traductor los respeta en todos. El historial guarda las últimas traducciones solo en su dispositivo. "Letra grande" agranda el texto para quien tiene dificultad para leer. Para transcribir una grabación larga antes de traducir está la <a class="gold" href="/kelim/tamlul/">herramienta de transcripción (en hebreo)</a>, para dar formato al mensaje antes de enviarlo está el <a class="gold" href="/kelim/tochen/wa/">editor de mensajes para WhatsApp (en hebreo)</a>, y para practicar inglés para el bachillerato está el <a class="gold" href="/limudim/krav-anglit/">duelo en inglés (en hebreo)</a>. Con <a class="gold" href="/kelim/machshev/chatima/tosaf/">la extensión para Chrome del proyecto de herramientas (en hebreo)</a> puede seleccionar texto en cualquier sitio, hacer clic derecho y enviarlo aquí para traducir. Después de traducir puede convertir el texto en un anuncio o una presentación con <a class="gold" href="/kelim/tochen/">las demás herramientas de creación de contenido (en hebreo)</a>.</p>
+</section>
+<section class="k-sec">
+  <p>¿La traducción salió repetitiva? <a class="gold" href="/kelim/tochen/milim-nirdafot/">Los sinónimos en hebreo (en hebreo)</a> ayudan a variar la redacción. Antes de traducir conviene desarrollar las abreviaturas con <a class="gold" href="/kelim/tochen/rashei-tevot/">siglas y su significado (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿El traductor es realmente gratis?</summary><p>Sí. Sin registro, sin anuncios y sin suscripción. En Chrome en la computadora tampoco hay límite de cantidad de texto, porque la traducción se hace dentro de su computadora. En el celular y en otros navegadores la traducción pasa por el servidor de traducción del proyecto de herramientas, gratis, con una generosa cuota diaria para cada uno.</p></details>
+  <details><summary>¿Cómo traducir con la voz, sin escribir?</summary><p>Haga clic en el micrófono, permita al navegador usarlo y hable. El texto se escribe mientras habla y la traducción aparece enseguida. El botón del altavoz junto a la traducción la lee en voz alta, a la velocidad que elija.</p></details>
+  <details><summary>¿La traducción es precisa también en oraciones completas?</summary><p>Sí. El motor traduce cada oración en su contexto, y no palabra por palabra, así que las oraciones y los párrafos salen en hebreo natural. Para los términos que le importa que se traduzcan siempre igual (nombre de una empresa, término profesional) hay un diccionario personal, y el traductor lo usará en cada traducción.</p></details>
+  <details><summary>¿Mi texto se envía a un servidor?</summary><p>En Chrome en la computadora, no. La traducción se hace con un modelo que el navegador descarga una sola vez, y el texto no sale de la computadora. En el celular y en otros navegadores el texto se envía al servidor de traducción del proyecto de herramientas solo para traducir, y no se guarda allí. Una imagen que se traduce se envía al servidor para leer el texto, y tampoco se guarda. El historial y el diccionario personal se guardan solo en su dispositivo.</p></details>
+  <details><summary>¿En qué se diferencia de Google Traductor?</summary><p>En Chrome en la computadora la traducción es privada y se queda con usted. Hay un diccionario personal que el sitio de Google Traductor no permite, historial guardado solo en su dispositivo, modo conversación en el que cada lado habla su idioma y escucha la traducción, lectura a la velocidad que elija, envío a WhatsApp con un clic y letra grande para quien tiene dificultad para leer.</p></details>
+  <details><summary>¿Qué idiomas hay?</summary><p>Hebreo, inglés, árabe, ruso, francés, español, amárico, ucraniano, alemán, italiano, portugués, turco, rumano, polaco, neerlandés, húngaro, persa, griego, hindi, tailandés, chino, japonés y coreano. Puede traducir entre cualquiera de dos, y el traductor reconoce solo en qué idioma escribió.</p></details>
+</section>
+<!--/seo-txt-->

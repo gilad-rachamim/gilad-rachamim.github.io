@@ -1,0 +1,172 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_ishurim_es",
+ "title": "Confirmación de asistencia a bodas y eventos, gratis",
+ "description": "Confirmación de asistencia gratis y sin anuncios: cree el evento, envíe un enlace por WhatsApp y vea quién viene. ¡Cree su evento ahora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-ishurim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hacen confirmaciones de asistencia gratis para un evento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cree un evento con nombre, fecha y lugar y recibirá un enlace. Envíelo por WhatsApp; los invitados lo tocan y responden si vienen, quizás o no, y cuántos serán, y las respuestas aparecen en el panel. Sin pago, sin anuncios y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sé quién no respondió todavía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue la lista de invitados, nombre y teléfono en cada línea. Para cada invitado se crea un enlace personal, y cuando responde queda marcado. Quien confirma pasa solo a la lista de confirmados. Junto a quien no respondió hay un botón de invitación o recordatorio personal por WhatsApp, y el botón \\\"siguiente\\\" los recorre uno tras otro.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta envía mensajes sola?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cada mensaje se abre en su WhatsApp, y usted presiona enviar. No hay mensajes automáticos ni llamadas telefónicas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se guarda en su servidor y por cuánto tiempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el servidor se guardan los datos del evento, las respuestas de los invitados (nombre, cuántos vienen y nota) y la lista con los teléfonos, para que la pareja la vea. La lista la ve solo quien tiene el enlace privado del panel. La imagen de la invitación, si la subió, la ve todo el que reciba un enlace a la invitación. Todo se borra solo 30 días después del evento, o al instante con un toque.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve para confirmaciones de una boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cree la boda como evento, pegue la lista de invitados y envíe a cada uno un enlace por WhatsApp. Al final descargue a Excel cuántos vienen y envíelo al salón.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo hace la pareja un panel de confirmaciones compartido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uno crea el evento y envía al otro el enlace de administración del panel. Los dos ven la misma lista y las mismas respuestas, y cada invitado está asignado a un lado. Hay filtro y resumen por lado, y un enlace aparte para el grupo de WhatsApp de cada familia.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-ishurim-es.js\" defer></script>",
+ "og_title": "Confirmación de asistencia a eventos, gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Confirmación de asistencia",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Confirmación de asistencia para bodas y eventos, gratis</h1>
+  <p class="sub">Envíe un solo enlace por WhatsApp y los invitados responden con un toque: vienen, quizás o no, y cuántos serán. Usted ve todo en un panel y sabe exactamente a quién enviar un recordatorio. Sin pago, sin anuncios y sin registro.</p>
+</header>
+<div class="eh-wrap ish" id="ish">
+  <p class="ish-chesed">Las confirmaciones de asistencia se crearon y existen gratis en el <a class="gold" href="/kelim/">proyecto de herramientas de Gilad Rachamim</a>: un proyecto de jésed, sin fines de lucro. Sin límite, sin registro y sin anuncios.</p>
+  <div class="er-note" id="ish-off" hidden><span>El servidor de confirmaciones no está disponible desde esta red en este momento. Puede volver a intentar en unos minutos y, mientras tanto, marcar a mano en la <a class="gold" href="/kelim/kesharim/ishurim/">lista simple de confirmaciones</a>, que se guarda en el celular.</span></div>
+
+  <section class="panel ish-mine" id="ish-mine" hidden>
+    <h2>Mis eventos</h2>
+    <ul class="ish-evs" id="ish-evs"></ul>
+    <button class="btn btn-line btn-block" type="button" id="ish-new">Evento nuevo +</button>
+  </section>
+
+  <form class="panel ish-form" id="ish-form" novalidate hidden>
+    <h2 id="ish-form-h">Evento nuevo</h2>
+    <div class="field"><label for="f-ttl">Nombre del evento</label><input id="f-ttl" name="host" type="text" maxlength="90" required placeholder="La boda de Daniel y Mijal"></div>
+    <div class="eh-two">
+      <div class="field"><label for="f-dt">Fecha</label><input id="f-dt" name="dt" type="date" required></div>
+      <div class="field"><label for="f-tm">Hora <span class="opt">(opcional)</span></label><input id="f-tm" name="tm" type="time"></div>
+    </div>
+    <div class="field"><label for="f-pl">Lugar <span class="opt">(opcional)</span></label><input id="f-pl" name="pl" type="text" maxlength="90" placeholder="Salón El Jardín, Modiín"></div>
+    <div class="field"><label for="f-ad">Dirección para navegar <span class="opt">(opcional)</span></label><input id="f-ad" name="ad" type="text" maxlength="90" placeholder="Calle HaNajal 5, Modiín"></div>
+    <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="eh-err" id="f-err" hidden></p>
+    <button class="btn btn-gold btn-block" type="submit" id="f-go">Crear enlace de confirmación</button>
+    <button class="btn btn-line btn-block" type="button" id="f-cancel" hidden>Cancelar</button>
+    <p class="eh-hint">¿Ya tiene una invitación del <a class="gold" href="/kelim/eruim/hazmana/">generador de invitaciones</a> con confirmación de asistencia? En su panel hay un botón que la trae aquí, con la lista de invitados.</p>
+  </form>
+
+  <section id="ish-ev" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">Panel de confirmaciones</p>
+      <h2 id="ev-title" class="ish-title"></h2>
+      <p id="ev-when" class="note"></p>
+      <button class="ish-link" type="button" id="ev-edit">Editar datos</button>
+    </header>
+
+    <div class="panel ish-send">
+      <div class="ish-pic">
+        <h3>Imagen de la invitación <span class="opt">(opcional)</span></h3>
+        <img id="pic-prev" alt="La imagen de la invitación que subió" hidden>
+        <label class="btn btn-line btn-block ish-file"><span id="pic-pick-t">🖼 Subir imagen de la invitación</span><input type="file" id="pic-file" accept="image/*"></label>
+        <button class="ish-link" type="button" id="pic-del" hidden>Quitar la imagen</button>
+        <p class="eh-hint" id="pic-msg" role="status" hidden></p>
+        <p class="eh-hint">La imagen aparece en la vista previa de WhatsApp de cada enlace y en la página de los invitados. Se guarda en el servidor, la ve todo el que reciba un enlace y se borra 30 días después del evento.</p>
+      </div>
+      <h3>1. Envíe el enlace a los invitados</h3>
+      <p class="eh-short"><bdi dir="ltr" id="ev-short"></bdi> <button class="btn btn-line" type="button" id="ev-copy">Copiar</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ev-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+        <button class="btn btn-gold wide" type="button" id="ev-pic-wa" hidden>🖼 Enviar con la imagen</button>
+        <a class="btn btn-line wide" id="ev-view" href="#" target="_blank" rel="noopener">¿Cómo lo ven los invitados?</a>
+      </div>
+      <p class="eh-hint" id="pic-share-hint" hidden>"Enviar con la imagen" abre la ventana de compartir del celular: elija WhatsApp y un contacto, y la imagen se envía junto con el mensaje.</p>
+      <p class="eh-hint">El mismo enlace puede enviarse a un grupo o a cada uno por separado. ¿Quiere saber exactamente quién no respondió? Pegue abajo la lista de invitados.</p>
+      <div class="ish-sides">
+        <h4>¿Dos lados? Un enlace aparte para cada familia</h4>
+        <div class="ish-siderow"><input id="side-name-1" type="text" maxlength="30" placeholder="Lado A, por ejemplo: lado del novio" aria-label="Nombre del lado A"><button class="btn btn-line" type="button" id="side-copy-1">Copiar enlace</button><a class="btn btn-line" id="side-wa-1" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Al grupo</a><button class="btn btn-line" type="button" data-picside="1" hidden>🖼 Con imagen</button></div>
+        <div class="ish-siderow"><input id="side-name-2" type="text" maxlength="30" placeholder="Lado B, por ejemplo: lado de la novia" aria-label="Nombre del lado B"><button class="btn btn-line" type="button" id="side-copy-2">Copiar enlace</button><a class="btn btn-line" id="side-wa-2" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Al grupo</a><button class="btn btn-line" type="button" data-picside="2" hidden>🖼 Con imagen</button></div>
+        <p class="eh-hint">Quien responde desde el enlace de un lado se cuenta para ese lado.</p>
+      </div>
+    </div>
+
+    <h3 class="ish-h3">2. Quién responde</h3>
+    <div id="ev-sides" hidden>
+      <div class="eh-tabs" id="ev-side-tabs" role="group" aria-label="Filtrar por lado"></div>
+      <ul id="ev-side-sum"></ul>
+    </div>
+    <div class="eh-stats ish-stats">
+      <div class="stat on"><b id="st-people">0</b><span>personas vienen</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>confirmaron</span></div>
+      <div class="stat"><b id="st-maybe">0</b><span>quizás</span></div>
+      <div class="stat"><b id="st-no">0</b><span>no vendrán</span></div>
+      <div class="stat" id="st-wait-box" hidden><b id="st-wait">0</b><span>sin responder</span></div>
+    </div>
+    <div class="eh-tabs" id="ev-tabs" role="group" aria-label="Filtrar">
+      <button type="button" data-f="all" aria-pressed="true">Todos</button>
+      <button type="button" data-f="yes" aria-pressed="false">Vienen</button>
+      <button type="button" data-f="maybe" aria-pressed="false">quizás</button>
+      <button type="button" data-f="no" aria-pressed="false">No</button>
+      <button type="button" data-f="wait" aria-pressed="false" id="tab-wait" hidden>sin responder</button>
+      <button type="button" id="ev-refresh">Actualizar <span lang="he" dir="rtl">↻</span></button>
+    </div>
+    <ul class="eh-list" id="ev-list"></ul>
+    <p class="eh-err" id="ev-err" hidden></p>
+
+    <div class="panel ish-guests">
+      <h3>3. Lista de invitados <span class="opt">(opcional)</span></h3>
+      <p class="eh-hint">Nombre y teléfono en cada línea. Puede pegar desde Excel o desde los contactos. Cada invitado recibe un enlace personal, y así se ve quién no respondió. La lista la comparten todos los que tengan el enlace del panel, se guarda en el servidor y se borra 30 días después del evento.</p>
+      <textarea id="g-paste" rows="4" maxlength="20000" placeholder="Familia Cohen 050-1234567
+David Levi, 052-7654321
+Abuelo y abuela"></textarea>
+      <label class="ish-pick">Estos invitados son del lado: <select class="ish-sel" id="g-side"><option value="0">Sin lado</option><option value="1">Lado A</option><option value="2">Lado B</option></select></label>
+      <button class="btn btn-gold btn-block" type="button" id="g-add">Agregar a la lista</button>
+      <p class="eh-hint" id="g-sync" hidden></p>
+      <div class="ish-pick" id="g-bulk" hidden></div>
+      <p class="eh-hint" id="g-sum" hidden></p>
+      <a class="btn btn-gold btn-block ish-next" id="g-next" target="_blank" rel="noopener" hidden></a>
+      <ul class="ish-glist" id="g-list"></ul>
+    </div>
+
+    <div class="panel eh-dash-acts">
+      <h3>4. Resumen y guardado</h3>
+      <div class="eh-btns">
+        <a class="btn btn-line wide" id="ev-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Recordatorio general al grupo</a>
+        <button class="btn btn-line" type="button" id="ev-copylist">Copiar la lista</button>
+        <button class="btn btn-line" type="button" id="ev-csv">Descargar para Excel</button>
+        <a class="btn btn-line wide" id="ev-self" href="#" target="_blank" rel="noopener">Enviar el panel a mi pareja (o a mí)</a>
+      </div>
+      <p class="eh-hint">El panel es privado: solo quien tiene el enlace de administración ve las respuestas, la lista y los teléfonos. Envíelo solo a su pareja, no a los invitados. Todo se borra solo 30 días después del evento.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ev-del">Eliminar ahora el evento y todas las respuestas</button>
+    </div>
+    <div class="eh-btns ish-more">
+      <a class="btn btn-line" href="/kelim/eruim/hoshava/">Cuando sepa quién viene: distribución de mesas <span lang="he" dir="rtl">→</span></a>
+      <a class="btn btn-line" href="#" data-share-tool="wa" data-text="אישורי הגעה לאירוע בחינם: קישור לווטסאפ, לוח מעקב ורשימת מוזמנים, בלי פרסומות ובלי הרשמה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a quien organiza una celebración</a>
+    </div>
+  </section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Confirmación de asistencia a eventos, sin centro de llamadas ni pago</h2>
+  <p>Antes de una boda, un bar mitzvá o cualquier gran celebración hay que saber cuántos vendrán: para el salón, el catering y la distribución de mesas. Las empresas de confirmación cobran por eso y llaman a los invitados. Aquí lo hace usted mismo, gratis, con el WhatsApp que ya tiene.</p>
+  <h3>Un solo enlace, y los invitados responden con un toque</h3>
+  <p>Cree un evento: nombre, fecha, hora y lugar. Recibe un enlace corto y lo envía por WhatsApp. El invitado lo abre, elige si viene, quizás o no, escribe cuántos serán y una nota si hace falta, como un plato vegetariano. La respuesta aparece al instante en el panel, y el conteo se actualiza solo.</p>
+  <h3>Lista de invitados: sepa exactamente quién no respondió</h3>
+  <p>Pegue la lista de invitados, nombre y teléfono en cada línea. Para cada invitado se crea un enlace personal, y cuando responde queda marcado en la lista. Junto a quien aún no respondió hay un botón de WhatsApp con un mensaje personal listo, y usted presiona enviar. Al final descargue todo a Excel y envíelo al salón.</p>
+  <h3>Un panel compartido por la pareja, dividido por lado</h3>
+  <p>En una boda cada lado invita a su familia, y los dos necesitan saber el mismo número. Envíe a su pareja el enlace de administración del panel, y cada uno agrega a sus invitados y los asigna a su lado. Al grupo familiar de WhatsApp envíe el enlace de ese lado, y una respuesta escrita con otro nombre se asigna con un toque al invitado de la lista.</p>
+  <h3>Privacidad</h3>
+  <p>En el servidor se guardan los datos del evento, las respuestas de los invitados y la lista con los teléfonos, para que la pareja vea la misma lista. Si subió una imagen de la invitación, también se guarda en el servidor y la ve todo el que reciba un enlace a la invitación. La lista la ve solo quien tiene el enlace privado del panel, y todo se borra solo 30 días después del evento, o al instante con un toque. ¿Quiere además una invitación diseñada? Está en el <a class="gold" href="/kelim/eruim/hazmana/">generador de invitaciones</a>, y después de las confirmaciones pase a la <a class="gold" href="/kelim/eruim/hoshava/">distribución de mesas</a>.</p>
+  <h2>Confirmación de asistencia a una boda: cuándo empezar</h2>
+  <p>Las confirmaciones llevan tiempo, porque no todos responden enseguida. Conviene enviar el enlace una o dos semanas antes de la boda y recordar con delicadeza a quien no respondió unos días después. Pida a cada invitado que escriba cuántos vendrán con él, incluidos pareja e hijos, porque ese número define cuántos platos se encargan al salón. Así sabe temprano cuántos lugares reservar y no paga platos vacíos.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Una boda ya cuesta bastante. La herramienta es parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro, por eso no hay pago, anuncios ni registro. Usted envía los mensajes desde su WhatsApp, y los invitados los reciben de alguien que conocen.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hacen confirmaciones de asistencia gratis para un evento?</summary><p>Cree un evento con nombre, fecha y lugar y recibirá un enlace. Envíelo por WhatsApp; los invitados lo tocan y responden si vienen, quizás o no, y cuántos serán, y las respuestas aparecen en el panel. Sin pago, sin anuncios y sin registro.</p></details>
+  <details><summary>¿Cómo sé quién no respondió todavía?</summary><p>Pegue la lista de invitados, nombre y teléfono en cada línea. Para cada invitado se crea un enlace personal, y cuando responde queda marcado. Quien confirma pasa solo a la lista de confirmados. Junto a quien no respondió hay un botón de invitación o recordatorio personal por WhatsApp, y el botón "siguiente" los recorre uno tras otro.</p></details>
+  <details><summary>¿La herramienta envía mensajes sola?</summary><p>No. Cada mensaje se abre en su WhatsApp, y usted presiona enviar. No hay mensajes automáticos ni llamadas telefónicas.</p></details>
+  <details><summary>¿Qué se guarda en su servidor y por cuánto tiempo?</summary><p>En el servidor se guardan los datos del evento, las respuestas de los invitados (nombre, cuántos vienen y nota) y la lista con los teléfonos, para que la pareja la vea. La lista la ve solo quien tiene el enlace privado del panel. La imagen de la invitación, si la subió, la ve todo el que reciba un enlace a la invitación. Todo se borra solo 30 días después del evento, o al instante con un toque.</p></details>
+  <details><summary>¿Sirve para confirmaciones de una boda?</summary><p>Sí. Cree la boda como evento, pegue la lista de invitados y envíe a cada uno un enlace por WhatsApp. Al final descargue a Excel cuántos vienen y envíelo al salón.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+  <details><summary>¿Cómo hace la pareja un panel de confirmaciones compartido?</summary><p>Uno crea el evento y envía al otro el enlace de administración del panel. Los dos ven la misma lista y las mismas respuestas, y cada invitado está asignado a un lado. Hay filtro y resumen por lado, y un enlace aparte para el grupo de WhatsApp de cada familia.</p></details>
+  <details><summary>¿Cómo se hacen confirmaciones por WhatsApp?</summary><p>Cree un evento, reciba un solo enlace y envíelo a los invitados o a un grupo. Cada invitado lo toca, marca si viene y cuántos, y las respuestas se juntan en un panel.</p></details>
+  <details><summary>¿Cómo se confirma la asistencia de quien no respondió?</summary><p>Guarde una lista de invitados, vea quién no respondió y envíele un recordatorio corto con el mismo enlace.</p></details>
+</section>
+<!--/seo-txt-->

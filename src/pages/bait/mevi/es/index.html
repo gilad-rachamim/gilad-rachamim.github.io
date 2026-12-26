@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "bait",
+ "nav": "mevi",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bait_mevi_es",
+ "title": "¿Quién trae qué? Arme la lista y compártala",
+ "description": "Quién trae qué: arme la lista para un asado, fiesta escolar, Shabat o pícnic, envíela al grupo y cada uno se anota en su celular. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo hacer una lista de quién trae qué en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Arme la lista en la página, envíe el enlace al grupo, y cada uno entra, escribe su nombre junto a lo que trae y envía la actualización.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que descargar una aplicación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo funciona desde el enlace, sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber cuál es la lista actual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra siempre el enlace del último mensaje del grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La lista se guarda en el sitio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Está solo dentro del enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se lleva a un asado con amigos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Carne, panes, ensaladas, salsas, carbón, bebidas, hielo y desechables. La herramienta tiene una plantilla lista para asado, y cada uno se anota con lo que trae.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo evitar que lleguen cinco tortas y ninguna ensalada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba la cantidad de cada artículo en la lista, y cada uno se anota en un artículo concreto. Así se ve qué está tomado y qué falta.\"}}]}</script>",
+ "og_title": "¿Quién trae qué? Lista de evento desde WhatsApp",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Quién trae qué",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quién trae qué</h1>
+  <p class="sub">Arme una lista, envíela al grupo y cada uno se anota en su celular. Sin aplicación y sin registro.</p>
+</header>
+<div class="tool bt" id="mv-root">
+  <div id="mv-edit" hidden>
+    <h2>El evento</h2>
+    <div style="display:grid;gap:.5rem">
+      <input id="mv-t" type="text" maxlength="60" placeholder="¿Qué evento es? (por ejemplo: asado en casa de Dani)" aria-label="Nombre del evento">
+      <input id="mv-w" type="text" maxlength="80" placeholder="¿Cuándo y dónde? (opcional)" aria-label="Cuándo y dónde">
+    </div>
+    <h2>Empezar con una plantilla <small>o escríbala usted</small></h2>
+    <div class="chips" id="mv-tpl"></div>
+    <h2>Qué hace falta</h2>
+    <ul class="mv-list" id="mv-items"></ul>
+    <form class="row" id="mv-add" style="margin-top:.6rem">
+      <input id="mv-new" type="text" maxlength="200" placeholder="Otro artículo…" aria-label="Artículo nuevo" autocomplete="off">
+      <button class="btn btn-gold" type="submit">+</button>
+    </form>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mv-go">Listo, ver la lista <span lang="he" dir="rtl">→</span></button></div>
+  </div>
+
+  <div id="mv-view" hidden>
+    <div class="mv-head"><h2 id="mv-title"></h2><p id="mv-when"></p><p id="mv-count" style="color:var(--gold);font-family:var(--serif);font-size:1.1rem"></p></div>
+    <div class="row" style="margin-top:.8rem"><label class="no-flex" for="mv-me" style="color:var(--cream);font-weight:600">Mi nombre</label><input id="mv-me" type="text" maxlength="20" placeholder="Cómo aparecerá en la lista" autocomplete="given-name"></div>
+    <ul class="mv-list" id="mv-list"></ul>
+    <form class="row" id="mv-mine" style="margin-top:.7rem">
+      <input id="mv-mine-n" type="text" maxlength="50" placeholder="También traeré algo que no está en la lista…" aria-label="Artículo que traigo" autocomplete="off">
+      <button class="btn btn-line" type="submit">Agregar</button>
+    </form>
+    <div class="mv-banner" id="mv-nudge" hidden>Para que todos vean la lista actualizada, envíela al grupo. Puede abrir el grupo y pegarla.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mv-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar actualización al grupo</a>
+      <button class="btn btn-line btn-sm" type="button" id="mv-copy">Copiar el enlace</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-editbtn">Editar la lista</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-newev">Evento nuevo</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">¿Cómo funciona sin aplicación?</b>
+    <p class="muted" style="margin-top:.3rem">Toda la lista está dentro del mismo enlace. Quien se anota presiona "Enviar actualización al grupo" y se envía un mensaje nuevo con la lista completa y un enlace actualizado. Por eso es importante abrir siempre el enlace del <b>último</b> mensaje del grupo. Nosotros no guardamos nada.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מי מביא מה? רשימה לאירוע שכל אחד נרשם אליה מהווטסאפ. בחינם, בלי הרשמה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<p class="k-next no-print">🏢 ¿Fiesta de vecinos o comida en el edificio? <a href="/bait/hodaa-ladayarim/">Aviso a los vecinos para colgar en la entrada y enviar por WhatsApp</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lista de quién trae qué, directo desde el grupo</h2>
+  <p>Un asado, una fiesta de clase, un Shabat en familia o un pícnic, y en el grupo ya hay cien mensajes de "yo llevo las bebidas". Aquí se arma una sola lista de lo que hace falta, se envía al grupo y cada uno se anota en su celular con lo que trae.</p>
+  <h3>Empiece con una plantilla</h3>
+  <p>Hay plantillas listas, o puede escribir usted lo que hace falta. Cada uno escribe su nombre junto a lo que trae y se ve qué falta todavía.</p>
+  <h3>Sin aplicación y sin registro</h3>
+  <p>Toda la lista está dentro del mismo enlace. Quien se anota presiona "Enviar actualización al grupo" y se envía un mensaje nuevo con la lista completa y un enlace actualizado. Por eso siempre se abre el enlace del último mensaje. Nosotros no guardamos nada.</p>
+  <p>¿Está planeando un Shabat con invitados? <a class="gold" href="/bait/shabat/">Planificador de Shabat e invitados</a>. ¿Juntan dinero para un regalo? <a class="gold" href="/bait/matana/">Regalo en grupo</a>.</p>
+  <h3>Lo que suele hacer falta: listas preparadas</h3>
+  <p><b>Asado:</b> carne y pollo, panes y pitas, ensaladas, salsas, carbón y encendedor, bebidas, hielo, platos y vasos desechables, bolsas de basura. <b>Pícnic de la clase:</b> mantas, fruta cortada, tortas, bebidas, bocadillos, toallitas húmedas y una pelota. <b>Shabat en familia:</b> jalot, vino para el kidush, ensaladas, plato principal, guarniciones, postre y fruta. Empiece con una de las plantillas de la herramienta, borre lo que no necesita y agregue lo que falta.</p>
+  <h3>Tres consejos para una lista que funciona</h3>
+  <p>Escriba cantidades ("2 ensaladas", "bebidas para 30 personas"), para que no lleguen cinco tortas y ninguna ensalada. Agregue también lo que es fácil olvidar: sal, cubiertos, encendedor, bolsas de basura. Envíe la lista unos días antes, y la última actualización un día antes, para que todos vean lo que sigue libre.</p>
+  <h3>Quién trae qué en Shabat, pícnic y fiesta de clase</h3>
+  <p>La lista sirve para cualquier evento donde cada uno aporta algo: una comida familiar de Shabat, un pícnic, la fiesta de fin de año del jardín de niños, una reunión de amigos o un Shabat jatán. Se envía un solo enlace al grupo de WhatsApp y cada uno marca lo que trae, así no llegan cinco tortas y ninguna ensalada.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo hacer una lista de quién trae qué en WhatsApp?</summary><p>Arme la lista en la página, envíe el enlace al grupo, y cada uno entra, escribe su nombre junto a lo que trae y envía la actualización.</p></details>
+  <details><summary>¿Hay que descargar una aplicación?</summary><p>No. Todo funciona desde el enlace, sin registro.</p></details>
+  <details><summary>¿Cómo saber cuál es la lista actual?</summary><p>Abra siempre el enlace del último mensaje del grupo.</p></details>
+  <details><summary>¿La lista se guarda en el sitio?</summary><p>No. Está solo dentro del enlace.</p></details>
+  <details><summary>¿Qué se lleva a un asado con amigos?</summary><p>Carne, panes, ensaladas, salsas, carbón, bebidas, hielo y desechables. La herramienta tiene una plantilla lista para asado, y cada uno se anota con lo que trae.</p></details>
+  <details><summary>¿Cómo evitar que lleguen cinco tortas y ninguna ensalada?</summary><p>Escriba la cantidad de cada artículo en la lista, y cada uno se anota en un artículo concreto. Así se ve qué está tomado y qué falta.</p></details>
+</section>
+<!--/seo-txt-->
