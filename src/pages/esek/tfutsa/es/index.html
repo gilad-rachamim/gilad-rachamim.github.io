@@ -1,0 +1,240 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tfutsa",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "esek_tfutsa_es",
+ "title": "Mensajes masivos WhatsApp: envíe ya",
+ "description": "Mensajes masivos WhatsApp: envíe desde Excel un mensaje personal a cada cliente, aunque no haya guardado su número, o por correo. Gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-tfutsa.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo enviar un mensaje de difusión en WhatsApp a quien no guardó mi número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la lista de difusión de WhatsApp, el mensaje llega solo a quien lo tiene a usted guardado en sus contactos. Aquí cada mensaje se abre en un chat personal, por lo que llega a todos, aunque no lo hayan guardado, y sin que usted tenga que guardarlos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden enviar mensajes de WhatsApp desde Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Seleccione en Excel o en Google Sheets las columnas de nombre, teléfono, correo y enlace, cópielas y péguelas. También puede importar un archivo CSV, incluida la exportación de los Contactos de Google.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no hay envío automático a todos con un solo clic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WhatsApp prohíbe el envío automático desde un número común, y los números que lo hacen se bloquean. Aquí cada chat se abre con el mensaje listo y usted toca Enviar. Son unos segundos por persona, y su número sigue seguro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo enviar un correo a varias personas sin que se vean entre sí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga a todos en el campo de copia oculta (CCO). La herramienta divide la lista en grupos y abre Gmail con cada grupo ya en copia oculta. Y si quiere un nombre personal para cada uno, envíe un correo personal a cada destinatario.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué dice la ley antispam sobre los mensajes a clientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según el artículo 30A de la Ley de Comunicaciones de Israel, la publicidad se envía solo a quien aceptó de antemano, o a un cliente existente que dio sus datos al comprar y no se negó. Se escribe “Publicidad” al principio del mensaje o en el asunto del correo, y se ofrece una forma sencilla de darse de baja. Es una explicación general, no asesoría legal.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guarda la lista de clientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en su navegador, en este dispositivo. La lista no se envía al sitio ni a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tfutsa-es.js\" defer></script>",
+ "og_title": "Mensajes masivos WhatsApp: envíe ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Lista de difusión en WhatsApp y correo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mensajes masivos WhatsApp personalizados desde Excel</h1>
+  <p class="sub">Pegue desde Excel su lista de clientes y contactos interesados, escriba un solo mensaje con <b>{שם}</b> y<b>{קישור}</b>, y cada uno recibe un mensaje personal: por WhatsApp, aunque no haya guardado su número, y por correo. Gratis, sin registro, y la lista queda solo con usted.</p>
+</header>
+
+<div class="tool tp">
+  <ol class="tp-steps no-print" aria-label="Tres pasos">
+    <li><a href="#tp-list-h">1. La lista</a></li>
+    <li><a href="#tp-msg-h">2. El mensaje</a></li>
+    <li><a href="#tp-send-h">3. El envío</a></li>
+  </ol>
+
+  <section class="tp-box" aria-labelledby="tp-list-h">
+    <h2 id="tp-list-h">1. Los clientes y contactos</h2>
+    <p class="tp-demo" id="tp-demo" hidden>👀 Esta es una lista de ejemplo, para que vea cómo funciona. Pegue la suya y el ejemplo se borra.</p>
+    <div class="tp-add">
+      <label for="tp-paste">Pegar desde Excel, Google Sheets o el celular</label>
+      <textarea id="tp-paste" rows="4" dir="auto" placeholder="Moshé Cohen	050-1234567	moshe@gmail.com	https://...
+Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
+      <p class="es-hint">Una línea por persona. Las columnas: <b>nombre, teléfono, correo</b>, y también puede agregar <b>enlace personal</b> y<b>nota</b>. No son todas obligatorias y el orden no importa: el correo y el teléfono se reconocen solos.</p>
+      <div class="tp-row">
+        <button class="btn btn-gold btn-sm" type="button" id="tp-add-paste">Agregar a la lista</button>
+        <label class="btn btn-line btn-sm tp-file">📄 Importar un archivo CSV<input type="file" id="tp-csv" accept=".csv,.txt,text/csv,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="tp-one-open" aria-expanded="false">+ Una persona</button>
+      </div>
+      <form class="tp-one" id="tp-one" hidden novalidate>
+        <div class="es-row">
+          <div class="field"><label for="tp-o-name">Nombre</label><input id="tp-o-name" type="text" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="tp-o-phone">Teléfono</label><input id="tp-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+        </div>
+        <div class="es-row">
+          <div class="field"><label for="tp-o-email">Correo</label><input id="tp-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+          <div class="field"><label for="tp-o-link">Enlace personal (opcional)</label><input id="tp-o-link" type="url" dir="ltr" maxlength="400" autocomplete="off"></div>
+        </div>
+        <button class="btn btn-gold btn-sm" type="submit">Agregar</button>
+      </form>
+      <p class="tp-msg" id="tp-add-msg" role="status" aria-live="polite"></p>
+      <details class="tp-how"><summary>¿Cómo sacar una lista de los Contactos de Google?</summary>
+        <p>Entre en <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, seleccione una etiqueta (por ejemplo, <span lang="he" dir="rtl">“</span>Clientes<span lang="he" dir="rtl">”</span>) y en el menú <span lang="he" dir="rtl">⋮</span> elija <b>Exportar</b> <span lang="he" dir="rtl">←</span> <b>Google CSV</b>. Importe aquí el archivo descargado con el botón <span lang="he" dir="rtl">“</span>Importar un archivo CSV<span lang="he" dir="rtl">”.</span> El nombre, el teléfono y el correo entran solos.</p>
+      </details>
+    </div>
+
+    <div class="tp-listhead">
+      <p id="tp-count">0 personas</p>
+      <div class="tp-row">
+        <input type="search" id="tp-find" placeholder="Buscar en la lista" aria-label="Buscar en la lista">
+        <button class="btn btn-line btn-sm" type="button" id="tp-export"><span lang="he" dir="rtl">⬇</span> Guardar como CSV</button>
+        <button class="btn btn-line btn-sm" type="button" id="tp-clear">🗑 Vaciar</button>
+      </div>
+    </div>
+    <ul class="tp-list" id="tp-list" aria-label="Lista de destinatarios"></ul>
+    <p class="es-hint"><span lang="he" dir="rtl">✖</span> borra de la lista. <b>Dar de baja</b> deja a la persona en la lista pero ya no le envía nada, para quien pidió no recibir mensajes.</p>
+  </section>
+
+  <section class="tp-box" aria-labelledby="tp-msg-h">
+    <h2 id="tp-msg-h">2. El mensaje</h2>
+    <div class="field"><label for="tp-biz">Nombre del negocio (aparece en lugar de {עסק} y en la firma)</label><input id="tp-biz" type="text" maxlength="60" placeholder="Estudio Jacobo Zaui · Asesoría fiscal"></div>
+    <p class="tp-lbl">Plantillas listas</p>
+    <div class="es-tabs" id="tp-tpls" role="group" aria-label="Plantillas listas"></div>
+    <div class="field"><label for="tp-subj">Asunto del correo</label><input id="tp-subj" type="text" maxlength="200"></div>
+    <div class="field"><label for="tp-body">El mensaje</label><textarea id="tp-body" rows="10" dir="auto"></textarea></div>
+    <p class="tp-lbl">Insertar donde está el cursor:</p>
+    <div class="tp-chips" id="tp-chips" role="group" aria-label="Variables">
+      <button type="button" data-v="{שם}">{שם}</button><button type="button" data-v="{שם פרטי}">{שם פרטי}</button><button type="button" data-v="{קישור}">{קישור}</button><button type="button" data-v="{הערה}">{הערה}</button><button type="button" data-v="{עסק}">{עסק}</button><button type="button" data-v="{טלפון}">{טלפון}</button>
+    </div>
+    <label class="tp-check"><input type="checkbox" id="tp-ad"> <span><b>Este es un mensaje publicitario</b> (oferta, descuento, producto nuevo). Agrega <span lang="he" dir="rtl">“</span>Publicidad<span lang="he" dir="rtl">”</span> al principio del mensaje y del asunto, y una línea de baja al final, como exige la ley.</span></label>
+    <div class="field" id="tp-rm-wrap"><label for="tp-rm">Línea de baja</label><input id="tp-rm" type="text" maxlength="160"></div>
+
+    <div class="tp-prev" aria-labelledby="tp-prev-h">
+      <div class="tp-prev-top">
+        <h3 id="tp-prev-h">Vista previa</h3>
+        <div class="tp-row"><button class="btn btn-line btn-sm" type="button" id="tp-pv-prev" aria-label="Anterior en la lista"><span lang="he" dir="rtl">→</span></button><span id="tp-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="tp-pv-next" aria-label="Siguiente en la lista"><span lang="he" dir="rtl">←</span></button></div>
+      </div>
+      <p class="tp-pv-subj" id="tp-pv-subj"></p>
+      <div class="tp-bubble" id="tp-pv-body" dir="auto"></div>
+      <p class="tp-warn" id="tp-pv-warn" hidden></p>
+    </div>
+  </section>
+
+  <section class="tp-box" aria-labelledby="tp-send-h">
+    <h2 id="tp-send-h">3. El envío</h2>
+    <div class="es-tabs" id="tp-modes" role="group" aria-label="Forma de envío">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="em" aria-pressed="false">Correo personal</button>
+      <button type="button" data-m="bcc" aria-pressed="false">Un correo para todos</button>
+      <button type="button" data-m="acc" aria-pressed="false">Desde su cuenta</button>
+    </div>
+
+    <div class="tp-mode" data-mode="wa">
+      <p class="tp-prog" id="tp-wa-prog"></p>
+      <div class="tp-next" id="tp-wa-next"></div>
+      <p class="tp-note">📌 <b>¿Por qué hay que tocar <span lang="he" dir="rtl">“</span>Enviar<span lang="he" dir="rtl">”</span> en cada chat?</b> WhatsApp prohíbe el envío automático desde un número común, y los números que envían así en masa se bloquean. Aquí el chat se abre con el mensaje personal ya escrito, y usted solo toca Enviar. Unos segundos por persona, y su número está seguro. El mensaje llega también a quien no guardó su número, y usted no necesita guardar a nadie.</p>
+      <details class="tp-all"><summary>Toda la lista (para abrir en cualquier orden)</summary><ul class="tp-qlist" id="tp-wa-all"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset="wa">Empezar una ronda nueva (borrar las marcas)</button>
+    </div>
+
+    <div class="tp-mode" data-mode="em" hidden>
+      <p class="tp-prog" id="tp-em-prog"></p>
+      <div class="tp-next" id="tp-em-next"></div>
+      <p class="tp-note">📌 Cada correo se abre con el nombre y el enlace de esa persona, y se envía desde su propio correo. <b>Gmail</b> abre Gmail en el navegador; <b>Aplicación</b> abre la aplicación de correo del celular o de la computadora.</p>
+      <details class="tp-all"><summary>Toda la lista (para abrir en cualquier orden)</summary><ul class="tp-qlist" id="tp-em-all"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset="em">Empezar una ronda nueva (borrar las marcas)</button>
+    </div>
+
+    <div class="tp-mode" data-mode="bcc" hidden>
+      <p class="tp-note">📌 Un solo correo, con todos los destinatarios en<b>copia oculta (CCO)</b>: nadie ve las direcciones de los demás. Aquí no hay nombre personal, por eso {שם}, {קישור} y {הערה} salen vacíos. ¿Quiere un nombre personal? Use <span lang="he" dir="rtl">“</span>Correo personal<span lang="he" dir="rtl">”.</span></p>
+      <div class="es-row">
+        <div class="field"><label for="tp-me">Su correo (en el campo <span lang="he" dir="rtl">“</span>Para<span lang="he" dir="rtl">”</span>)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
+        <div class="field"><label for="tp-grp">Cuántos en cada correo</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
+      </div>
+      <p class="es-hint">Gmail común envía hasta unos 500 destinatarios al día, y Google Workspace hasta unos 2,000. ¿Lista larga? Envíe un grupo hoy y el resto mañana.</p>
+      <div class="tp-groups" id="tp-groups"></div>
+    </div>
+
+    <div class="tp-mode" data-mode="acc" hidden>
+      <div class="tp-partner-in" id="tp-acc-out">
+        <p class="tp-note"><span lang="he" dir="rtl">✉</span>️ <b>Envío real desde la cuenta del negocio, con un solo clic:</b> cada cliente recibe un correo personal con su nombre y su enlace, que sale de su Gmail y aparece en sus <span lang="he" dir="rtl">“</span>Enviados<span lang="he" dir="rtl">”.</span> Sin abrir un correo tras otro. Según las cuotas de Google: hasta unos 100 destinatarios al día en Gmail común, y hasta unos 1,500 en Google Workspace.</p>
+        <p class="lead2">Esto es parte de <a class="gold" href="#tp-partner-h">la participación como socio del proyecto</a>. El envío se ejecuta en su cuenta de Google, con un pequeño código que se instala una sola vez, y ningún correo pasa por el sitio.</p>
+        <form class="tp-pcode" id="tp-pcode" novalidate>
+          <div class="field"><label for="tp-pc">El código de socio del proyecto que recibí</label><input id="tp-pc" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Abrir</button>
+          <p class="tp-msg" id="tp-pc-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="tp-acc-in" hidden>
+        <div id="tp-acc-setup">
+          <h3>Instalación, una sola vez (unos 5 minutos)</h3>
+          <ol class="tp-install">
+            <li>Abra <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> en la cuenta de Google del negocio. Se abre un proyecto nuevo.</li>
+            <li>Borre lo que está escrito allí y pegue el código: <button class="btn btn-line btn-sm" type="button" id="tp-copy-code">Copiar el código</button> <span class="tp-msg" id="tp-code-msg" role="status"></span></li>
+            <li>Guarde (💾), elija arriba la función <b>setup</b> y toque <b>Ejecutar</b>. Google pedirá autorizar el permiso para enviar correo en su nombre: autorícelo.</li>
+            <li><b>Implementar</b> <span lang="he" dir="rtl">←</span> <b>Nueva implementación</b> <span lang="he" dir="rtl">→</span> tipo: <b>Aplicación web</b>. <span lang="he" dir="rtl">“</span>Ejecutar como<span lang="he" dir="rtl">”:</span> Yo. <span lang="he" dir="rtl">“</span>Quién tiene acceso<span lang="he" dir="rtl">”:</span> <b>Cualquier persona</b>. Implemente y copie la URL de la aplicación web.</li>
+            <li>Péguela aquí:</li>
+          </ol>
+          <textarea id="tp-code" rows="6" dir="ltr" readonly hidden aria-label="Código de envío"></textarea>
+          <form class="tp-pcode" id="tp-conn" novalidate>
+            <div class="field"><label for="tp-url">URL de la aplicación web</label><input id="tp-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+            <button class="btn btn-gold btn-sm" type="submit">Conectar</button>
+            <p class="tp-msg" id="tp-conn-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="tp-acc-ready" hidden>
+          <p class="tp-ok"><span lang="he" dir="rtl">✓</span> Conectado a la cuenta del negocio. <span id="tp-quota"></span></p>
+          <div class="field"><label for="tp-from">Nombre del remitente (lo que ve el cliente)</label><input id="tp-from" type="text" maxlength="60"></div>
+          <p class="tp-prog" id="tp-acc-prog"></p>
+          <button class="btn btn-gold" type="button" id="tp-acc-send">Enviar los correos personales</button>
+          <p class="tp-msg" id="tp-acc-msg" role="status" aria-live="polite"></p>
+          <p class="es-hint">Se envía solo a quien tiene correo, no está marcado como <span lang="he" dir="rtl">“</span>Dar de baja<span lang="he" dir="rtl">”</span> y aún no lo recibió en esta ronda. Puede detenerse a la mitad y seguir mañana desde el mismo punto.</p>
+          <button class="btn btn-line btn-sm" type="button" id="tp-acc-off">Desconectar este navegador</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-law" aria-labelledby="tp-law-h">
+    <h2 id="tp-law-h"><span lang="he" dir="rtl">⚖</span>️ La ley antispam en resumen (artículo 30A de la Ley de Comunicaciones de Israel)</h2>
+    <ul>
+      <li><b>Publicidad</b> (oferta, descuento, producto) se envía solo a quien aceptó recibirla de antemano, o a un cliente existente que le dio sus datos al comprar, sabía que usted le enviaría ofertas y no se negó. La oferta debe ser de productos parecidos a lo que compró.</li>
+      <li>Escriba <b><span lang="he" dir="rtl">“</span>Publicidad<span lang="he" dir="rtl">”</span></b> al principio del mensaje y, en el correo, al principio del asunto. Escriba el nombre del negocio y una forma de contacto.</li>
+      <li>Ofrezca <b>una forma sencilla de darse de baja</b>, y a quien pidió la baja márquelo como <span lang="he" dir="rtl">“</span>Dar de baja<span lang="he" dir="rtl">”</span> y no le envíe más.</li>
+      <li>Un mensaje que no es publicidad, como el recordatorio de un turno, una novedad sobre un servicio que el cliente ya recibe o un enlace a su expediente, no es «material publicitario».</li>
+    </ul>
+    <p class="es-hint">Explicación general, no es asesoría legal. Cuando marca <span lang="he" dir="rtl">“</span>Este es un mensaje publicitario<span lang="he" dir="rtl">”</span>, la herramienta agrega sola la palabra Publicidad y la línea de baja.</p>
+  </section>
+
+  <section class="k-sec partner" aria-labelledby="tp-partner-h">
+    <h2 id="tp-partner-h">Socios del proyecto</h2>
+    <p><b>Gratis y completo, para todo negocio:</b> la lista, las plantillas, el envío por WhatsApp, el correo personal y la copia oculta. Sin límite de clientes, sin suscripción y sin anuncios, hoy y siempre.</p>
+    <p class="lead2">Los sistemas de envío de correo de pago cuestan cientos de shekels al año. Aquí la herramienta es gratis gracias a los socios del proyecto. Es un proyecto de jésed, no una compra, ni una suscripción, ni una inversión: cada shekel se destina a mantener las herramientas gratuitas del sitio. Si la herramienta ayuda a su negocio a vender, me alegrará que sea socio del proyecto. Y lo que se recibe en cada nivel es un extra, como agradecimiento:</p>
+    <div class="tp-tiers">
+      <div class="tp-tier">
+        <div class="tp-t-h"><span>Jai ×10</span><b>180 <span lang="he" dir="rtl">₪</span></b><small>al año, por negocio</small></div>
+        <ul>
+          <li><b>Envío desde su cuenta con un solo clic:</b> un correo personal para cada cliente, directo desde el Gmail del negocio.</li>
+          <li>El código de socio del proyecto abre además las demás herramientas del sitio sin límite.</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20180%20%E2%82%AA%20(%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%AA%D7%A4%D7%95%D7%A6%D7%94)" target="_blank" rel="noopener">Elegir 180 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="tp-tier tp-tier-on">
+        <div class="tp-t-tag">Lo más adecuado para la mayoría de los negocios</div>
+        <div class="tp-t-h"><span>Jai ×20</span><b>360 <span lang="he" dir="rtl">₪</span></b><small>al año, por negocio</small></div>
+        <ul>
+          <li><b>Todo lo del nivel de 180 <span lang="he" dir="rtl">₪</span></b>, y además:</li>
+          <li><b>Instalación conmigo</b> por teléfono o por Zoom, hasta que salga el primer correo.</li>
+          <li><b>Textos para su negocio:</b> escribiré con usted los mensajes de la primera ronda.</li>
+          <li>Soporte directo por WhatsApp durante el año.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20360%20%E2%82%AA%20(%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%AA%D7%A4%D7%95%D7%A6%D7%94)" target="_blank" rel="noopener">Elegir 360 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+    </div>
+    <p class="es-hint">Estoy aquí para adaptar a cada negocio lo que mejor le convenga. ¿Le conviene algo distinto? <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">Escríbame</a>.</p>
+  </section>
+
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="כלי חינמי לשליחת הודעה אישית לכל הלקוחות, בוואטסאפ ובמייל, ישר מרשימה באקסל:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo que tenga un negocio</a></div>
+  <p class="disclaimer">La lista y los mensajes se guardan solo en su navegador, en este dispositivo, y no se envían al sitio. Parte de <a class="gold" href="/esek/">Herramientas para pequeños negocios</a>. ¿Falta algo? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lista de difusión en WhatsApp, sin que guarden su número</h2>
+  <p>Una lista de difusión común de WhatsApp parece la solución para un negocio, pero tiene una limitación que la mayoría descubre tarde: el mensaje llega solo a quien guardó su número en los contactos. Un cliente nuevo, un contacto que llenó un formulario en el sitio o alguien que compró una vez probablemente no lo guardó, y el mensaje sencillamente no le llega. Además, todos reciben exactamente el mismo mensaje, sin su nombre.</p>
+  <p>Aquí funciona de otra manera. Cada mensaje se abre en un chat personal con la persona, mediante el enlace oficial de WhatsApp, por lo que llega a todos, aunque no lo hayan guardado a usted, y sin que usted tenga que guardarlos. Y el mensaje es personal: <span lang="he" dir="rtl">“</span>Hola, Moshé<span lang="he" dir="rtl">”</span>, con el enlace personal de Moshé, y no <span lang="he" dir="rtl">“</span>Hola a todos<span lang="he" dir="rtl">”.</span></p>
+  <h3>Enviar mensajes de WhatsApp desde Excel</h3>
+  <p>La mayoría de los negocios ya tiene una lista: en Excel, en Google Sheets, en el programa de contabilidad o en los Contactos de Google. Seleccione las columnas, copie y pegue. La herramienta reconoce sola qué es teléfono y qué es correo, pasa números como 050-1234567 al formato de WhatsApp y omite los duplicados. También puede importar un archivo CSV, incluida la exportación de los Contactos de Google.</p>
+  <p>Antes de una fiesta, con saludos listos para cada festividad y una lista que se guarda para la siguiente: <a class="gold" href="/kelim/kesharim/bracha-lechag/">saludo de fiesta con el nombre de cada cliente</a>. El mismo código de envío desde la cuenta funciona en las dos herramientas.</p>
+  <h3>Correo a clientes: personal o con copia oculta</h3>
+  <p>Por correo hay dos caminos. <b>Correo personal</b> para cada destinatario, con su nombre; se abre en Gmail o en la aplicación de correo y usted lo envía. <b>Un correo para todos</b> sale con todos los destinatarios en el campo de copia oculta (CCO), así nadie ve las direcciones de los demás. La herramienta divide una lista larga en grupos para no superar los límites de envío de Gmail.<span class="no-app"> Los socios del proyecto pueden enviar los correos personales con un solo clic, directo desde la cuenta del negocio.</span></p>
+  <h3>Qué escribir en un mensaje a los clientes</h3>
+  <p>Un buen mensaje empieza con el nombre, dice en una frase qué hay de nuevo, propone una sola acción clara (un enlace, un teléfono, <span lang="he" dir="rtl">“</span>responda sí<span lang="he" dir="rtl">”</span>) y se firma con el nombre del negocio. Aquí hay plantillas listas para siete situaciones: nos renovamos, oferta, recordatorio, invitación a un evento, cambio de precios, cerrado por vacaciones y saludo de fiesta. Cada plantilla ya está escrita según la ley antispam, y puede cambiar cualquier palabra.</p>
+  <p>Más para el negocio: <a class="gold" href="/esek/mivtza/">anuncio de oferta para el estado de WhatsApp</a>, <a class="gold" href="/esek/qr/">código QR con diseño para WhatsApp</a>, <a class="gold" href="/kodesh/kartis/">tarjeta de presentación digital</a>, y para contadores <a class="gold" href="/kelim/cheshbon/tik/cheder/">sala de documentos para clientes</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo enviar un mensaje de difusión en WhatsApp a quien no guardó mi número?</summary><p>En la lista de difusión de WhatsApp, el mensaje llega solo a quien lo tiene a usted guardado en sus contactos. Aquí cada mensaje se abre en un chat personal, por lo que llega a todos, aunque no lo hayan guardado, y sin que usted tenga que guardarlos.</p></details>
+  <details><summary>¿Se pueden enviar mensajes de WhatsApp desde Excel?</summary><p>Sí. Seleccione en Excel o en Google Sheets las columnas de nombre, teléfono, correo y enlace, cópielas y péguelas. También puede importar un archivo CSV, incluida la exportación de los Contactos de Google.</p></details>
+  <details><summary>¿Por qué no hay envío automático a todos con un solo clic?</summary><p>WhatsApp prohíbe el envío automático desde un número común, y los números que lo hacen se bloquean. Aquí cada chat se abre con el mensaje listo y usted toca Enviar. Son unos segundos por persona, y su número sigue seguro.</p></details>
+  <details><summary>¿Cómo enviar un correo a varias personas sin que se vean entre sí?</summary><p>Ponga a todos en el campo de copia oculta (CCO). La herramienta divide la lista en grupos y abre Gmail con cada grupo ya en copia oculta. Y si quiere un nombre personal para cada uno, envíe un correo personal a cada destinatario.</p></details>
+  <details><summary>¿Qué dice la ley antispam sobre los mensajes a clientes?</summary><p>Según el artículo 30A de la Ley de Comunicaciones de Israel, la publicidad se envía solo a quien aceptó de antemano, o a un cliente existente que dio sus datos al comprar y no se negó. Se escribe <span lang="he" dir="rtl">“</span>Publicidad<span lang="he" dir="rtl">”</span> al principio del mensaje o en el asunto del correo, y se ofrece una forma sencilla de darse de baja. Es una explicación general, no asesoría legal.</p></details>
+  <details><summary>¿Dónde se guarda la lista de clientes?</summary><p>Solo en su navegador, en este dispositivo. La lista no se envía al sitio ni a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

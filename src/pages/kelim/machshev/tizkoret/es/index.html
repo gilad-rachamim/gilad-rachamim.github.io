@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tizkoret_es",
+ "title": "Recordatorios: cree el suyo en el celular",
+ "description": "Recordatorios: elija hora y repetición para pagos, cumpleaños o llamadas y agréguelos al calendario de iPhone, Samsung o Google. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se pone un recordatorio en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba qué recordar, elija la hora y la frecuencia: todos los días, ciertos días, cada mes, cada año o una sola vez. Toque «Agregar al calendario del celular» en iPhone y Samsung, o «Al calendario de Google», y el calendario sonará a tiempo. Sin descargar ninguna app y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se pone un recordatorio diario que se repita todos los días?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija «Todos los días» y una hora o varias. El recordatorio entra en el calendario como un evento que se repite, y suena cada día a la misma hora hasta que lo borre o hasta la fecha final que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede poner un recordatorio mensual para un pago o anual para un cumpleaños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Cada mes» se repite en la misma fecha todos los meses (por ejemplo, la cuota de mantenimiento del edificio el día 10), y «Cada año» se repite en la misma fecha todos los años (cumpleaños, aniversario de bodas, renovación del seguro). Puede agregar un aviso previo: 15 minutos, una hora, un día o una semana antes.\"}}, {\"@type\": \"Question\", \"name\": \"¿El recordatorio suena con la página cerrada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, después de agregarlo al calendario. El aviso lo envía el calendario del celular, aunque la página y el navegador estén cerrados. Los avisos y la lectura en voz alta de la propia página funcionan solo mientras está abierta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay recordatorio por voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón «Leer en voz alta» lee el recordatorio a su hora, mientras la página esté abierta. En el calendario del celular puede elegir el sonido del aviso, y también hay una opción para que el recordatorio vuelva a sonar a los 10 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en iPhone, Samsung y el calendario de Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En iPhone y Samsung el botón abre la opción de agregar al calendario del celular, y para Google hay un botón aparte. En el calendario de Google el aviso se fija según la configuración del calendario (a veces 30 minutos antes), y puede cambiarlo a «a la hora del evento» editando el evento.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-es.js\" defer></script>",
+ "og_title": "Recordatorios: cree el suyo en el celular",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Recordatorios en el celular",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Recordatorios para no olvidar nada</h1>
+  <p class="sub">Un pago, un cumpleaños, una llamada, sacar la basura. Elija hora y frecuencia y agréguelo al calendario con un toque. El recordatorio suena a tiempo, aunque la página esté cerrada. Gratis, sin registro y sin aplicación.</p>
+</header>
+<div class="tool" data-tz-mode="klali">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Activar avisos con la página abierta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Leer en voz alta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Letra grande</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Avisar a la familia qué se tomó</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Nuevo recordatorio</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">¿Qué tipo de recordatorio es?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">¿Qué hay que recordar?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Pagar el impuesto municipal / llamar a la abuela / cumpleaños de Noa"></div>
+    <div class="field"><label for="tz-who">¿Para quién? <span class="opt">(opcional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mamá / abuelo / yo"></div>
+    <div class="field"><span class="label" id="tz-presets-l">¿A qué horas? <span class="opt">(puede elegir varias)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Otra hora"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Otra hora</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">¿Con qué frecuencia?</label>
+      <select id="tz-rep"><option value="d">Todos los días</option><option value="w">Solo ciertos días de la semana</option><option value="n">Cada tantos días</option><option value="o">Una sola vez</option><option value="m">Cada mes</option><option value="y">Cada año</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">¿Qué días?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">¿Cada cuántos días?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">A partir de la fecha</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Hasta la fecha <span class="opt">(opcional: por ejemplo, fin de un tratamiento)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Nota <span class="opt">(opcional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="El número de teléfono / qué llevar"></div>
+    <details class="tz-more" id="tz-more"><summary>Más opciones: avisar antes y un segundo recordatorio</summary>
+      <input id="tz-stock" type="hidden">
+      <input id="tz-refill" type="hidden">
+      <div class="field"><label for="tz-pre">¿Avisar también antes? <span class="opt">(en el calendario)</span></label><select id="tz-pre"><option value="">No, solo a la hora</option><option value="PT15M">15 minutos antes</option><option value="PT1H">Una hora antes</option><option value="P1D">Un día antes</option><option value="P7D">Una semana antes</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Volver a avisar 10 minutos después (en el calendario)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Guardar el recordatorio</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancelar la edición</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Mis recordatorios</h3>
+    <p class="note">Para que el recordatorio suene aunque la página esté cerrada: toque «Agregar al calendario del celular» (iPhone y Samsung) o «Al calendario de Google».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Todos los recordatorios al calendario, de una vez</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimir un calendario semanal para el refrigerador</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la lista a la familia</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>El archivo se descargó. ¿Y ahora?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> se abre una ventana: toque «Agregar todo» y elija un calendario.</li>
+        <li><b>Samsung:</b> abra el archivo descargado (en la notificación de arriba o en «Mis archivos») <span lang="he" dir="rtl">→</span> «Samsung Calendar» <span lang="he" dir="rtl">→</span> Guardar.</li>
+        <li><b>Calendario de Google en Android:</b> la app no abre archivos: use el botón «Al calendario de Google».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">Qué se marcó en los últimos días</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">Todo se guarda solo en este celular, sin registro. Los recordatorios entran únicamente en su calendario.</p>
+  <p class="k-next">💊 Recordatorios de medicamentos, con conteo de pastillas y renovación de receta: <a class="gold" href="/kelim/briut/tizkorot/">recordatorio de medicamentos</a> (la misma lista). 🛂 Vencimiento de pasaporte, licencia y seguro: <a class="gold" href="/bait/mismachim/">los documentos de la casa</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תזכורת בטלפון לכל דבר – יומית, שבועית, חודשית או פעם אחת. נכנסת ליומן ומצלצלת בזמן, גם כשהדף סגור. בחינם ובלי אפליקציה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<p class="k-next no-print">🏢 ¿Quiere colgar un aviso de recordatorio en el edificio? <a href="/bait/hodaa-ladayarim/">Cree un aviso para los vecinos, con diseño y lo importante en rojo</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Recordatorio en el celular que suena a tiempo, sin aplicación</h2>
+  <p>Todos olvidamos cosas: la cuota de mantenimiento del edificio, el cumpleaños del amigo, la llamada que le prometimos a mamá, la basura la víspera de la recolección. El celular sabe avisar, pero no siempre está claro cómo poner un recordatorio que se repita solo, en iPhone o en Samsung. Aquí es sencillo: escriba en una sola página qué recordar y toque para agregarlo al calendario que ya tiene en el celular. El calendario suena a tiempo, aunque la página esté cerrada, y se repite todo lo que haga falta.</p>
+  <h3>Recordatorio diario, semanal, mensual o anual</h3>
+  <p>Elija una hora o varias, y la frecuencia: todos los días (tomar agua, salir a caminar), solo ciertos días de la semana (la basura domingo y miércoles, una clase el martes), cada tantos días, cada mes en la misma fecha (alquiler, cuota de mantenimiento del edificio, factura de luz), cada año (cumpleaños, aniversario de bodas, renovación del seguro) o una sola vez (un turno, una reunión, una entrega). También puede fijar una fecha final.</p>
+  <h3>Avisar antes y volver a avisar</h3>
+  <p>Para un cumpleaños conviene saberlo un día antes, y así alcanzar a comprar un regalo; para un pago, una semana antes. En cada recordatorio puede agregar un aviso previo: 15 minutos, una hora, un día o una semana antes. Y para quien no lo oyó la primera vez, el recordatorio del calendario puede volver a sonar diez minutos después.</p>
+  <h3>Recordatorio por voz y letra grande</h3>
+  <p>El botón «Leer en voz alta» lee el recordatorio a su hora, mientras la página esté abierta, como un despertador que habla. El botón «Letra grande» agranda la herramienta, lo que ayuda especialmente a los padres y a las personas mayores. Arriba de la página hay una lista de lo que toca hoy, y se marca «Hecho» en cada cosa realizada.</p>
+  <h3>Para toda la familia, sin compartir datos</h3>
+  <p>Envíe la lista por WhatsApp a los de casa, imprima un calendario semanal para el refrigerador y mande un aviso de lo que ya se hizo hoy. No hay registro ni servidor: los recordatorios se guardan solo en su celular y entran únicamente en su calendario. Para los medicamentos está el <a class="gold" href="/kelim/briut/tizkorot/">recordatorio de medicamentos</a> con conteo de pastillas y renovación de receta, en la misma lista. Para el vencimiento de pasaporte, licencia y seguro: <a class="gold" href="/bait/mismachim/">los documentos de la casa</a>. Y más <a class="gold" href="/kelim/machshev/">herramientas para la computadora y el celular</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se pone un recordatorio en el celular?</summary><p>Escriba qué recordar, elija la hora y la frecuencia: todos los días, ciertos días, cada mes, cada año o una sola vez. Toque «Agregar al calendario del celular» en iPhone y Samsung, o «Al calendario de Google», y el calendario sonará a tiempo. Sin descargar ninguna app y sin registro.</p></details>
+  <details><summary>¿Cómo se pone un recordatorio diario que se repita todos los días?</summary><p>Elija «Todos los días» y una hora o varias. El recordatorio entra en el calendario como un evento que se repite, y suena cada día a la misma hora hasta que lo borre o hasta la fecha final que elija.</p></details>
+  <details><summary>¿Se puede poner un recordatorio mensual para un pago o anual para un cumpleaños?</summary><p>Sí. «Cada mes» se repite en la misma fecha todos los meses (por ejemplo, la cuota de mantenimiento del edificio el día 10), y «Cada año» se repite en la misma fecha todos los años (cumpleaños, aniversario de bodas, renovación del seguro). Puede agregar un aviso previo: 15 minutos, una hora, un día o una semana antes.</p></details>
+  <details><summary>¿El recordatorio suena con la página cerrada?</summary><p>Sí, después de agregarlo al calendario. El aviso lo envía el calendario del celular, aunque la página y el navegador estén cerrados. Los avisos y la lectura en voz alta de la propia página funcionan solo mientras está abierta.</p></details>
+  <details><summary>¿Hay recordatorio por voz?</summary><p>Sí. El botón «Leer en voz alta» lee el recordatorio a su hora, mientras la página esté abierta. En el calendario del celular puede elegir el sonido del aviso, y también hay una opción para que el recordatorio vuelva a sonar a los 10 minutos.</p></details>
+  <details><summary>¿Funciona en iPhone, Samsung y el calendario de Google?</summary><p>Sí. En iPhone y Samsung el botón abre la opción de agregar al calendario del celular, y para Google hay un botón aparte. En el calendario de Google el aviso se fija según la configuración del calendario (a veces 30 minutos antes), y puede cambiarlo a «a la hora del evento» editando el evento.</p></details>
+</section>
+<!--/seo-txt-->

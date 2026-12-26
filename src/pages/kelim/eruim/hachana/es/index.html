@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_hachana_es",
+ "title": "Checklist de boda: organice todo",
+ "description": "Checklist de boda: anote proveedores y gastos, lo pagado y lo pendiente, y las tareas del mes, la semana y el día previo. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se arma el presupuesto de una boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada gasto con su proveedor y precio, actualice lo que ya pagó y compárelo con el monto total que decidió. La herramienta suma sola y muestra cuánto queda por pagar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hay que hacer una semana antes de la boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta tiene una lista de tareas por plazos: un mes antes, una semana antes, un día antes y el mismo día. Puede agregar sus propias tareas.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta da asesoría financiera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo suma lo que usted escribe y le recuerda qué hacer.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se guarda únicamente en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta muestra cuánto falta pagar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En cada gasto anote cuánto cuesta y cuánto ya pagó, y la herramienta suma y muestra cuánto falta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hachana-es.js\" defer></script>",
+ "og_title": "Checklist de boda: organice todo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Presupuesto y tareas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Checklist de boda y presupuesto de evento</h1>
+  <p class="sub">Qué se necesita, a quién contratarlo, cuánto cuesta y qué ya está pagado. Y qué hacer un mes antes, una semana antes y un día antes, para que el día de la fiesta no haya que acordarse de nada.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hc-demo" hidden><span>Este es un ejemplo con nombres y montos inventados, para que se vea cómo queda. Escriba los suyos, o borre todo y empiece.</span><button class="btn btn-line btn-sm" type="button" id="hc-demo-x">Borrar y empezar</button></div>
+  <div class="k-form">
+    <div class="er-two">
+      <div class="field"><label for="hc-title">¿Qué celebración?</label><input id="hc-title" type="text" maxlength="70" placeholder="La boda de Noa y Eviatar"></div>
+      <div class="field"><label for="hc-date">Fecha de la celebración</label><input id="hc-date" type="date"></div>
+    </div>
+    <div class="field"><label for="hc-budget">¿Cuánto decidieron gastar en total? <span class="opt">(opcional)</span></label><input id="hc-budget" type="number" min="0" step="1" inputmode="numeric" placeholder="Por ejemplo, 60000"></div>
+  </div>
+  <section class="er-sec"><h2>Gastos y proveedores</h2>
+    <div class="er-sum" id="hc-sum"></div>
+    <form class="k-form" id="hc-form" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-what">Qué</label><input id="hc-what" type="text" maxlength="50" placeholder="Fotógrafo" list="hc-whats"></div>
+        <div class="field"><label for="hc-who">A quién <span class="opt">(proveedor)</span></label><input id="hc-who" type="text" maxlength="50" placeholder="Estudio Luz"></div>
+      </div>
+      <div class="er-two">
+        <div class="field"><label for="hc-cost">Cuánto cuesta</label><input id="hc-cost" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="hc-paid">Cuánto ya está pagado</label><input id="hc-paid" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <datalist id="hc-whats"><option value="אולם וקייטרינג"><option value="צלם"><option value="די-ג'יי ומוזיקה"><option value="הזמנות"><option value="שמלה וחליפה"><option value="איפור ושיער"><option value="פרחים ועיצוב"><option value="טבעות"><option value="הסעות"><option value="מתנות לאורחים"></datalist>
+      <button class="btn btn-gold btn-block" type="submit">Agregar gasto</button>
+      <p class="res" id="hc-msg" aria-live="polite"></p>
+    </form>
+    <div id="hc-list"></div>
+  </section>
+  <section class="er-sec"><h2>Qué hacer y cuándo</h2>
+    <p class="er-hint" id="hc-when"></p>
+    <div id="hc-phases"></div>
+    <form class="k-form" id="hc-tform" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-task">Nueva tarea</label><input id="hc-task" type="text" maxlength="80" placeholder="Confirmar el menú con el salón"></div>
+        <div class="field"><label for="hc-phase">Cuándo</label><select id="hc-phase"><option value="m">Un mes antes</option><option value="w">Una semana antes</option><option value="d">Un día antes</option><option value="h">El mismo día</option></select></div>
+      </div>
+      <button class="btn btn-line btn-block" type="submit">+ Agregar tarea</button>
+    </form>
+  </section>
+  <div class="er-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar resumen</a>
+    <button class="btn btn-line btn-sm" type="button" id="hc-print">Imprimir</button>
+  </div>
+</div>
+<div id="hc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Todos los montos son los que usted escribe. La herramienta solo suma y le recuerda: no da asesoría financiera ni recomienda proveedores. Todo se guarda únicamente en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תקציב ומשימות לאירוע: מה צריך, כמה עולה, מה שולם, ומה עושים חודש, שבוע ויום לפני. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Presupuesto para una boda o un evento, sin Excel</h2>
+  <p>Antes de una boda, un bar mitzvá o un brit milá hay decenas de proveedores, pagos y tareas. La herramienta reúne todo en una sola página: qué se necesita, a quién contratarlo, cuánto cuesta, cuánto ya se pagó y cuánto falta.</p>
+  <h3>Gastos y proveedores</h3>
+  <p>Anote cada gasto: salón, fotógrafo, DJ, invitaciones, vestido. Junto a cada uno: el proveedor, el precio y lo que ya está pagado. También puede escribir el presupuesto total que decidió. Los montos son los que usted escribe, y la herramienta no recomienda proveedores.</p>
+  <h3>Qué hacer y cuándo</h3>
+  <p>Tareas ordenadas en un mes antes, una semana antes, un día antes y el mismo día, con las fechas calculadas según el día de la fiesta. Así, ese día no hay que acordarse de nada.</p>
+  <h3>Comparta e imprima</h3>
+  <p>Envíe un resumen por WhatsApp a su pareja y a los padres, o imprímalo. También para el evento: <a class="gold" href="/kelim/eruim/tochnit/">Programa del evento</a>, <a class="gold" href="/kelim/eruim/hoshava/">Distribución de mesas</a> y <a class="gold" href="/kelim/eruim/hazmana/">Invitaciones gratis</a>.</p>
+  <h3>Cómo armar el presupuesto de un evento</h3>
+  <p>Empiece por el monto total que decidió, si lo tiene. Después agregue cada gasto con su proveedor y precio, y cuando pague un adelanto anote cuánto pagó. La herramienta suma todo y muestra cuánto son los gastos en conjunto, cuánto ya se pagó y cuánto queda por pagar. También puede imprimirlo todo.</p>
+  <h3>Tareas según el plazo</h3>
+  <p>Para cada tarea elija cuándo: un mes antes, una semana antes, un día antes o el mismo día. La fecha se calcula según el día de la fiesta, así se ve hasta cuándo hay que cerrar cada cosa. Ese día, la lista de hoy muestra lo que todavía falta.</p>
+  <h3>Comparta con quienes ayudan</h3>
+  <p>Envíe un resumen por WhatsApp a su pareja y a los padres, o imprímalo. Todo se guarda en el celular, sin registro, y nadie ve los montos excepto usted.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El sitio se creó como un jésed, sin anuncios y sin recopilar datos, y no hace falta registrarse. Si la herramienta le sirvió, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos qué herramienta crear</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se arma el presupuesto de una boda?</summary><p>Anote cada gasto con su proveedor y precio, actualice lo que ya pagó y compárelo con el monto total que decidió. La herramienta suma sola y muestra cuánto queda por pagar.</p></details>
+  <details><summary>¿Qué hay que hacer una semana antes de la boda?</summary><p>La herramienta tiene una lista de tareas por plazos: un mes antes, una semana antes, un día antes y el mismo día. Puede agregar sus propias tareas.</p></details>
+  <details><summary>¿La herramienta da asesoría financiera?</summary><p>No. Solo suma lo que usted escribe y le recuerda qué hacer.</p></details>
+  <details><summary>¿Ustedes guardan los datos?</summary><p>No. Todo se guarda únicamente en su celular.</p></details>
+  <details><summary>¿La herramienta muestra cuánto falta pagar?</summary><p>Sí. En cada gasto anote cuánto cuesta y cuánto ya pagó, y la herramienta suma y muestra cuánto falta.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

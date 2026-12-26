@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_hoshava_es",
+ "title": "Organizar mesas de boda: hágalo aquí",
+ "description": "Organizar mesas de boda: agregue mesas, pegue la lista de invitados, siente a las familias con un toque e imprima la hoja de entrada. Gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se arma el plano de mesas de una boda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingrese la lista de invitados con la cantidad de personas, agregue mesas y ubique a cada familia con un toque. La herramienta muestra qué mesa está llena, y al final imprime una hoja de entrada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ubicar automáticamente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón \\\"Ubicar automáticamente a los que faltan\\\" llena los lugares libres.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir una lista en orden alfabético?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Una hoja de entrada en orden alfabético o una hoja por mesas, en tres estilos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular. Sin registro y gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas personas se sientan en una mesa redonda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente de 10 a 12 en una mesa redonda común de salón. En la herramienta usted define cuántos lugares tiene cada mesa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo conviene hacer el plano de mesas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un borrador cuando la lista de invitados esté lista, y el plano definitivo cuando haya vuelto la mayoría de las confirmaciones, normalmente en la última semana antes del evento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos lugares libres conviene dejar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se acostumbra dejar uno o dos lugares libres cada tantas mesas, para los invitados que llegan sin avisar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede importar la lista de invitados desde Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Copie la columna de Excel y péguela; puede incluir la cantidad de personas junto a cada nombre.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hoshava-es.js\" defer></script>",
+ "og_title": "Organizar mesas de boda: hágalo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Plano de mesas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Organizar mesas de boda y eventos</h1>
+  <p class="sub">Cuántas mesas, cuántos lugares en cada una y quién se sienta dónde. Toque un invitado y luego su mesa (en la computadora también puede arrastrar). Al final imprima una hoja para la entrada, en orden alfabético, para que cada uno encuentre su mesa en un segundo.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hs-demo" hidden><span>Este es un ejemplo con nombres ficticios, para que se vea cómo queda. Agregue sus invitados, o borre todo y empiece.</span><button class="btn btn-line btn-sm" type="button" id="hs-demo-x">Borrar y empezar</button></div>
+  <form class="k-form" id="hs-form" novalidate>
+    <div class="field"><label for="hs-title">¿Qué celebración es?</label><input id="hs-title" type="text" maxlength="70" placeholder="El bar mitzvá de Elías"></div>
+    <div class="field"><label for="hs-names">Agregar invitados <span class="opt">(una línea por familia, con la cantidad de personas al final)</span></label>
+      <p class="er-hint">Por ejemplo: <b>Familia Cohen 4</b>. Sin número: una persona.</p>
+      <textarea id="hs-names" rows="4" maxlength="4000" placeholder="Familia Cohen 4
+Dani y Ruti 2
+Abuela Shoshana"></textarea></div>
+    <div class="field"><label>¿De qué lado? <span class="opt">(opcional)</span></label>
+      <div class="er-chips" id="hs-side"><button type="button" data-s="">Ninguno</button><button type="button" data-s="צד החתן">Lado del novio</button><button type="button" data-s="צד הכלה">Lado de la novia</button><button type="button" data-s="משפחה">Familia</button><button type="button" data-s="חברים">Amigos</button><button type="button" data-s="עבודה">Trabajo</button></div></div>
+    <button class="btn btn-gold btn-block" type="submit">Agregar a la lista</button>
+    <p class="res" id="hs-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Mesas</h2>
+    <div class="er-tadd">
+      <div class="field" style="margin:0"><label for="hs-tname">Nombre o número</label><input id="hs-tname" type="text" maxlength="30" placeholder="Mesa 5"></div>
+      <div class="field" style="margin:0"><label for="hs-tseats">Lugares</label><input id="hs-tseats" type="number" min="1" max="60" inputmode="numeric" value="10"></div>
+      <button class="btn btn-line btn-sm" type="button" id="hs-tadd">+ Mesa</button>
+    </div>
+    <div class="er-sum" id="hs-sum"></div>
+  </section>
+  <section class="er-sec"><h2>Aún sin ubicar</h2>
+    <div class="er-chips2" id="hs-free"></div>
+    <div class="er-pick" id="hs-pick" hidden></div>
+    <div class="er-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="hs-auto">Ubicar automáticamente a los que faltan</button></div>
+  </section>
+  <section class="er-sec"><div class="er-tables" id="hs-tables"></div></section>
+  <div class="field" style="margin-top:1rem"><label>¿Qué va a imprimir?</label>
+    <div class="er-chips" id="hs-view"><button type="button" data-v="ab">Hoja de entrada (A-Z)</button><button type="button" data-v="tables">Por mesas</button></div></div>
+  <div class="field"><label>Estilo de la hoja</label>
+    <div class="er-chips" id="hs-theme"><button type="button" data-t="lavan">Blanco (ahorra tinta)</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergamino</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="hs-print">Imprimir</button>
+    <a class="btn btn-line btn-sm" href="#" id="hs-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+  </div>
+</div>
+<div id="hs-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La lista se guarda solo en este celular. Las confirmaciones de asistencia se gestionan en la herramienta <a href="/kelim/kesharim/ishurim/">Confirmaciones de asistencia</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="סידור הושבה לאירוע: שולחנות, מקומות ומי יושב איפה, עם דף לכניסה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plano de mesas sin hojas de cálculo ni dolores de cabeza</h2>
+  <p>Quién se sienta junto a quién, qué mesa ya está llena y dónde poner a la tía que llegó con tres más. Una herramienta gratuita de plano de mesas para boda, bar mitzvá, brit milá o cualquier evento familiar, directo desde el celular.</p>
+  <h3>Pegue la lista de invitados</h3>
+  <p>Una línea por familia, con la cantidad de personas al final: "Familia Cohen 4". Puede marcar de qué lado es cada uno: del novio, de la novia, familia, amigos o trabajo. La asistencia se administra en las <a class="gold" href="/kelim/kesharim/ishurim/">confirmaciones de asistencia</a>, y desde allí copia la lista.</p>
+  <h3>Ubique con un toque</h3>
+  <p>Agregue mesas y cuántos lugares tiene cada una. Toque un invitado y luego su mesa; en la computadora puede arrastrar. Ve al instante qué mesa está llena y quién aún no tiene lugar, y hay un botón que ubica automáticamente a los que faltan.</p>
+  <h3>Hoja para la entrada del salón</h3>
+  <p>Al final imprima una hoja de entrada en orden alfabético, para que cada invitado encuentre su mesa en un segundo, o una hoja por mesas para los meseros. Tres estilos: blanco que ahorra tinta, verde oliva y pergamino. También puede enviarla por WhatsApp. Más para el evento: <a class="gold" href="/kelim/eruim/tochnit/">programa del evento</a> y <a class="gold" href="/kelim/eruim/hachana/">presupuesto y tareas</a>.</p>
+  <h3>Cómo armar las mesas sin dolores de cabeza</h3>
+  <p>Empiece por las mesas fáciles: la familia cercana junto a la pista, y los amigos de un mismo grupo juntos. Después las mesas mixtas, según edad e intereses. Deje uno o dos lugares libres cada tantas mesas, para los invitados que llegan sin avisar. Y quienes no se llevan bien, que no compartan mesa. Al final imprima la hoja de entrada en orden alfabético, para que cada invitado encuentre su mesa en un segundo.</p>
+  <h3>Plano de mesas para boda: el orden de trabajo</h3>
+  <p>Primero la familia cercana de los novios, junto a la pista y no lejos de la mesa principal. Después los amigos, por grupos: amigos de la yeshivá o de los estudios, del ejército, del trabajo. Cada grupo recibe su propia mesa, para que se sientan cómodos. Al final los vecinos, conocidos e invitados que conocen a poca gente: ubíquelos junto a quienes sí conocen, y no solos en una mesa de extraños. Luego imprima para la entrada la hoja "¿Dónde me siento?".</p>
+  <h3>Cuándo empezar y cuándo cerrar</h3>
+  <p>Puede hacer un primer borrador cuando la lista de invitados esté lista, para saber aproximadamente cuántas mesas pedir al salón. El plano definitivo se hace cuando ya volvió la mayoría de las confirmaciones, normalmente en la última semana. Y la hoja de entrada se imprime uno o dos días antes, después de los cambios de último momento. Conviene preguntar al salón hasta cuándo necesitan el número final de mesas.</p>
+  <h3>Bar mitzvá, brit milá y eventos pequeños</h3>
+  <p>En un bar mitzvá suele haber una mesa para los amigos del festejado, con uno o dos adultos que cuidan. En un brit milá o en Sheva Brajot el evento es más pequeño, y a veces bastan dos o tres mesas largas. Aun así el plano ayuda: se ve de antemano cuántos lugares hacen falta y nadie busca silla cuando la comida ya está servida.</p>
+  <h3>¿Cuántas mesas hacen falta?</h3>
+  <p>Una cuenta sencilla: la cantidad de invitados que confirmaron, dividida entre los lugares por mesa, más una mesa extra por seguridad. Por ejemplo, 230 invitados en mesas de 12 lugares: 230 entre 12 es un poco más de 19, o sea 20 mesas, y una más de reserva. La herramienta cuenta por usted los lugares libres y ocupados en todo momento, así se ve enseguida si falta una mesa.</p>
+  <h3>Errores comunes al armar las mesas</h3>
+  <ul>
+    <li>Llenar cada mesa hasta el último lugar, y luego no hay dónde sumar a quien llegó sin avisar.</li>
+    <li>Olvidar sillas para bebés y niños, o contar a un niño pequeño como una persona completa cuando se sienta en el regazo.</li>
+    <li>Sentar a las personas mayores lejos de los baños o pegadas a los altavoces.</li>
+    <li>Imprimir la hoja de entrada demasiado pronto, y entonces cada cambio exige imprimirla de nuevo.</li>
+  </ul>
+  <p>La herramienta es gratis, sin registro y sin anuncios. Envíe <a class="gold" href="/kelim/eruim/hazmana/">una invitación al evento</a>, reúna <a class="gold" href="/kelim/kesharim/ishurim/">Confirmaciones de asistencia</a>, y al final ubíquelos aquí.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se arma el plano de mesas de una boda?</summary><p>Ingrese la lista de invitados con la cantidad de personas, agregue mesas y ubique a cada familia con un toque. La herramienta muestra qué mesa está llena, y al final imprime una hoja de entrada.</p></details>
+  <details><summary>¿Se puede ubicar automáticamente?</summary><p>Sí. El botón "Ubicar automáticamente a los que faltan" llena los lugares libres.</p></details>
+  <details><summary>¿Se puede imprimir una lista en orden alfabético?</summary><p>Sí. Una hoja de entrada en orden alfabético o una hoja por mesas, en tres estilos.</p></details>
+  <details><summary>¿Ustedes guardan la lista?</summary><p>No. Se guarda solo en su celular. Sin registro y gratis.</p></details>
+  <details><summary>¿Cuántas personas se sientan en una mesa redonda?</summary><p>Normalmente de 10 a 12 en una mesa redonda común de salón. En la herramienta usted define cuántos lugares tiene cada mesa.</p></details>
+  <details><summary>¿Cuándo conviene hacer el plano de mesas?</summary><p>Un borrador cuando la lista de invitados esté lista, y el plano definitivo cuando haya vuelto la mayoría de las confirmaciones, normalmente en la última semana antes del evento.</p></details>
+  <details><summary>¿Cuántos lugares libres conviene dejar?</summary><p>Se acostumbra dejar uno o dos lugares libres cada tantas mesas, para los invitados que llegan sin avisar.</p></details>
+  <details><summary>¿Se puede importar la lista de invitados desde Excel?</summary><p>Sí. Copie la columna de Excel y péguela; puede incluir la cantidad de personas junto a cada nombre.</p></details>
+</section>
+<!--/seo-txt-->
