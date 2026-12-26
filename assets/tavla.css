@@ -1,0 +1,38 @@
+.tv{max-width:720px;margin:0 auto 1rem;padding:0 12px}
+.tv-bar,.tv-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin:.8rem 0}
+.tv input{font:inherit;font-size:1rem;color:var(--parchment);background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:.55rem .6rem;min-width:0}
+.tv-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0;text-align:center}
+.tv-sum>div{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:.6rem .3rem}
+.tv-sum dt{color:var(--body);font-size:.95rem}
+.tv-sum dd{margin:0;font-family:var(--serif);font-size:1.35rem;font-weight:800;color:var(--parchment)}
+.tv-neg .tv-left{border:3px solid #a8401a}
+.tv-note{text-align:center;color:var(--body);margin:.4rem 0 1rem}
+.tv-group{margin:1.3rem 0}
+.tv-group h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--parchment)}
+.tv-group ul{list-style:none;margin:0 0 .5rem;padding:0}
+.tv-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:.4rem;align-items:end;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.tv-row label{display:flex;flex-direction:column;font-size:.8rem;color:var(--body)}
+.tv-row input{width:100%;box-sizing:border-box}
+.tv-del{height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--parchment);font-size:1.3rem;cursor:pointer}
+.tv-tot{margin:.5rem 0 0;font-weight:700;color:var(--parchment)}
+.tv-back{text-align:center}
+@media (max-width:560px){
+  .tv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .tv-row .tv-n{grid-column:1/-1}
+  .tv-sum dd{font-size:1.1rem}
+}
+#tv-print{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body.tv-page>*:not(main),body.tv-page main>*:not(#tv-print){display:none!important}
+  body.tv-page{background:#fff!important;color:#000!important;padding:0!important}
+  body.tv-page main{margin:0!important;padding:0!important}
+  #tv-print{display:block!important;color:#000}
+  #tv-print table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  #tv-print caption{font-size:15pt;font-weight:800;padding-bottom:2mm}
+  #tv-print th,#tv-print td{border:1px solid #444;padding:.6mm 2mm;text-align:start;height:4.6mm;color:#000}
+  #tv-print td+td{width:22%}
+  #tv-print .tv-ph th{background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #tv-print .tv-ps td{font-weight:700}
+  #tv-print p{font-size:8pt;margin:2mm 0 0;text-align:center}
+}
