@@ -89,7 +89,7 @@
   if (kind === 'numerologia') {
     var red = function (n) { while (n > 9 && n !== 11 && n !== 22 && n !== 33) { n = String(n).split('').reduce(function (a, d) { return a + +d; }, 0); } return n; };
     var redAll = function (n) { while (n > 9) { n = String(n).split('').reduce(function (a, d) { return a + +d; }, 0); } return n; };
-    var GV = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ך': 20, 'ל': 30, 'מ': 40, 'ם': 40, 'נ': 50, 'ן': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'ף': 80, 'צ': 90, 'ץ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 };
+    var GV = { 'А': 1, 'Б': 2, 'В': 3, 'Г': 4, 'Д': 5, 'Е': 6, 'Ё': 7, 'Ж': 8, 'З': 9, 'И': 1, 'Й': 2, 'К': 3, 'Л': 4, 'М': 5, 'Н': 6, 'О': 7, 'П': 8, 'Р': 9, 'С': 1, 'Т': 2, 'У': 3, 'Ф': 4, 'Х': 5, 'Ц': 6, 'Ч': 7, 'Ш': 8, 'Щ': 9, 'Ъ': 1, 'Ы': 2, 'Ь': 3, 'Э': 4, 'Ю': 5, 'Я': 6 };
     var meaning = function (n) { var m = document.querySelector('[data-num="' + n + '"]'); return m ? m.textContent : ''; };
     var res = $('[data-res]');
     var card = function (title, n, sub) {
@@ -108,11 +108,11 @@
       var bday = red(d);
       res.appendChild(card('Число жизненного пути', life, 'Рассчитано по полной дате рождения: ' + d + '.' + m + '.' + y));
       res.appendChild(card('Число дня рождения', bday, 'Рассчитано по дню месяца, в который вы родились.'));
-      var letters = nm.split('').filter(function (c) { return GV[c]; });
+      var letters = nm.toUpperCase().split('').filter(function (c) { return GV[c]; });
       if (letters.length) {
         var sum = letters.reduce(function (a, c) { return a + GV[c]; }, 0);
         var nn = red(sum);
-        res.appendChild(card('Число имени', nn, 'Сумма значений букв в имени ' + nm.trim() + ' равна ' + sum + ' (гематрия), затем сводим к одной цифре.'));
+        res.appendChild(card('Число имени', nn, 'Сумма значений букв в имени ' + nm.trim() + ' равна ' + sum + '; затем сводим к одной цифре.'));
       }
       var now = new Date(), py = redAll(red(d) + red(m) + red(now.getFullYear()));
       res.appendChild(card('Личный год: ' + now.getFullYear(), py, 'Рассчитывается по дню и месяцу рождения вместе с текущим годом.'));
