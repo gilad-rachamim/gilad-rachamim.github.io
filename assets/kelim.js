@@ -75,7 +75,7 @@
       if (how === 'copy') {
         var num = d.getAttribute('data-num') || '0584049049';
         (navigator.clipboard ? navigator.clipboard.writeText(num) : Promise.reject()).then(function () {
-          d.textContent = 'הועתק ✓ עכשיו לפתוח את ביט או פייבוקס';
+          d.textContent = { en: 'Copied ✓ now open Bit or PayBox', es: 'Copiado ✓ ahora abra Bit o PayBox', ru: 'Скопировано ✓ теперь откройте Bit или PayBox', fr: 'Copié ✓ ouvrez maintenant Bit ou PayBox' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'הועתק ✓ עכשיו לפתוח את ביט או פייבוקס';
         }).catch(function () { d.textContent = num; });
       }
     }
@@ -105,7 +105,7 @@
     if (cp) {
       e.preventDefault();
       var src = cp.getAttribute('data-copy-from'), el = src && document.querySelector(src);
-      copyText(el ? (el.value || el.textContent).trim() : cp.getAttribute('data-copy'), cp, cp.getAttribute('data-copied') || 'הועתק ✓');
+      copyText(el ? (el.value || el.textContent).trim() : cp.getAttribute('data-copy'), cp, cp.getAttribute('data-copied') || ({ en: 'Copied ✓', es: 'Copiado ✓', ru: 'Скопировано ✓', fr: 'Copié ✓' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'הועתק ✓'));
       ev('copy_click', { what: cp.getAttribute('data-copy-what') || src || '' });
     }
     // על מה לחצו: link_click לכל קישור (פנימי או יוצא), כדי לדעת מה מושך ולשפר. בלי query string ובלי מידע אישי.
