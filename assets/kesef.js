@@ -360,24 +360,24 @@
     if (!$('minuyim')) return;
     var st = load('minuyim', null) || { list: [] };
     var box = $('m-list');
-    var USE = [['a', 'משתמש הרבה'], ['s', 'לפעמים'], ['n', 'כמעט לא']];
+    var USE = [['a', T({ he: 'משתמש הרבה', es: 'Lo uso mucho' })], ['s', T({ he: 'לפעמים', es: 'A veces' })], ['n', T({ he: 'כמעט לא', es: 'Casi nunca' })]];
     function monthly(r) { var p = num(r.p); return r.per === 'y' ? p / 12 : r.per === 'w' ? p * 52 / 12 : p; }
     function draw() {
       box.innerHTML = st.list.map(function (r) {
         return '<div class="sub-item' + (r.cut ? ' cut' : '') + '"><div class="lrow sub">' +
-          '<input type="text" data-k="n" maxlength="40" aria-label="שם המנוי" placeholder="שם המנוי" value="' + esc(r.n) + '">' +
-          '<input type="text" class="num-in" data-k="p" inputmode="decimal" aria-label="מחיר בשקלים" placeholder="₪" value="' + esc(r.p) + '">' +
-          '<select data-k="per" aria-label="כל כמה זמן"><option value="m"' + (r.per === 'm' ? ' selected' : '') + '>בחודש</option><option value="y"' + (r.per === 'y' ? ' selected' : '') + '>בשנה</option><option value="w"' + (r.per === 'w' ? ' selected' : '') + '>בשבוע</option></select>' +
-          '<button class="del" type="button" data-del aria-label="למחוק">×</button>' +
+          '<input type="text" data-k="n" maxlength="40" aria-label="' + T({ he: 'שם המנוי', es: 'Nombre de la suscripción' }) + '" placeholder="' + T({ he: 'שם המנוי', es: 'Nombre de la suscripción' }) + '" value="' + esc(r.n) + '">' +
+          '<input type="text" class="num-in" data-k="p" inputmode="decimal" aria-label="' + T({ he: 'מחיר בשקלים', es: 'Precio en shekels' }) + '" placeholder="₪" value="' + esc(r.p) + '">' +
+          '<select data-k="per" aria-label="' + T({ he: 'כל כמה זמן', es: 'Cada cuánto' }) + '"><option value="m"' + (r.per === 'm' ? ' selected' : '') + '>' + T({ he: 'בחודש', es: 'al mes' }) + '</option><option value="y"' + (r.per === 'y' ? ' selected' : '') + '>' + T({ he: 'בשנה', es: 'al año' }) + '</option><option value="w"' + (r.per === 'w' ? ' selected' : '') + '>' + T({ he: 'בשבוע', es: 'a la semana' }) + '</option></select>' +
+          '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק', es: 'Borrar' }) + '">×</button>' +
           '<div class="use">' + USE.map(function (u) { return '<button type="button" data-use="' + u[0] + '" aria-pressed="' + (r.use === u[0]) + '">' + u[1] + '</button>'; }).join('') +
-          '<button type="button" data-cut aria-pressed="' + !!r.cut + '">' + (r.cut ? 'לבטל ✓' : 'לבטל?') + '</button></div>' +
+          '<button type="button" data-cut aria-pressed="' + !!r.cut + '">' + (r.cut ? T({ he: 'לבטל ✓', es: 'Cancelar ✓' }) : T({ he: 'לבטל?', es: '¿Cancelar?' })) + '</button></div>' +
           '</div></div>';
-      }).join('') || '<p class="note" style="text-align:center">עוד אין מנויים ברשימה. לוחצים על שם למעלה, או על "מנוי אחר".</p>';
+      }).join('') || T({ he: '<p class="note" style="text-align:center">עוד אין מנויים ברשימה. לוחצים על שם למעלה, או על "מנוי אחר".</p>', es: '<p class="note" style="text-align:center">Todavía no hay suscripciones en la lista. Toque un nombre arriba, o “Otra suscripción”.</p>' });
     }
     function calc() {
       var m = st.list.reduce(function (s, r) { return s + monthly(r); }, 0);
       $('m-year').textContent = ils(m * 12);
-      $('m-month').textContent = ils(m) + ' בחודש';
+      $('m-month').textContent = ils(m) + T({ he: ' בחודש', es: ' al mes' });
       $('m-count').textContent = st.list.filter(function (r) { return num(r.p); }).length;
       $('m-day').textContent = ils(m * 12 / 365, 1);
       $('m-10').textContent = ils(m * 120);
@@ -386,13 +386,13 @@
       var html = '';
       if (cut.length) {
         var cm = cut.reduce(function (s, r) { return s + monthly(r); }, 0);
-        html += '<p><b>אם מבטלים את מה שסימנתם</b> (' + cut.map(function (r) { return esc(r.n || 'מנוי'); }).join(', ') + '):<br>חוסכים <b>' + ils(cm) + '</b> בחודש, <b>' + ils(cm * 12) + '</b> בשנה.</p>';
+        html += T({ he: '<p><b>אם מבטלים את מה שסימנתם</b> (', es: '<p><b>Si cancela lo que marcó</b> (' }) + cut.map(function (r) { return esc(r.n || T({ he: 'מנוי', es: 'Suscripción' })); }).join(', ') + '):<br>' + T({ he: 'חוסכים <b>' + ils(cm) + '</b> בחודש, <b>' + ils(cm * 12) + '</b> בשנה.</p>', es: 'ahorra <b>' + ils(cm) + '</b> al mes, <b>' + ils(cm * 12) + '</b> al año.</p>' });
       }
       if (rare.length) {
         var rm = rare.reduce(function (s, r) { return s + monthly(r); }, 0);
-        html += '<p' + (cut.length ? ' style="margin-top:.6rem"' : '') + '>במה כמעט לא משתמשים (' + rare.map(function (r) { return esc(r.n || 'מנוי'); }).join(', ') + '): זה ' + ils(rm * 12) + ' בשנה. שווה לבדוק אם צריך.</p>';
+        html += '<p' + (cut.length ? ' style="margin-top:.6rem"' : '') + '>' + T({ he: 'במה כמעט לא משתמשים (', es: 'Lo que casi no usa (' }) + rare.map(function (r) { return esc(r.n || T({ he: 'מנוי', es: 'Suscripción' })); }).join(', ') + '): ' + T({ he: 'זה ' + ils(rm * 12) + ' בשנה. שווה לבדוק אם צריך.</p>', es: 'son ' + ils(rm * 12) + ' al año. Vale la pena revisar si lo necesita.</p>' });
       }
-      if (!html && st.list.length > 1) html = '<p>מסמנים ליד כל מנוי כמה משתמשים בו, או "לבטל?", ורואים כאן כמה חוסכים.</p>';
+      if (!html && st.list.length > 1) html = T({ he: '<p>מסמנים ליד כל מנוי כמה משתמשים בו, או "לבטל?", ורואים כאן כמה חוסכים.</p>', es: '<p>Marque en cada suscripción cuánto la usa, o “¿Cancelar?”, y verá aquí cuánto ahorra.</p>' });
       $('m-cancel').innerHTML = html; $('m-cancel').hidden = !html;
       if (m) used('calc');
     }
@@ -432,17 +432,17 @@
         st.list.push({ n: x.n, p: String(Math.round(x.a * 100) / 100), per: 'm', use: '', cut: false }); have.push(key(x.n)); c++;
       });
       store(); draw(); calc();
-      flash($('m-saved'), c ? 'נוספו ' + c + ' חיובים חוזרים מהאשראי. מסמנים ליד כל אחד כמה משתמשים בו.' : 'כל החיובים החוזרים כבר כאן ✓');
+      flash($('m-saved'), c ? T({ he: 'נוספו ' + c + ' חיובים חוזרים מהאשראי. מסמנים ליד כל אחד כמה משתמשים בו.', es: 'Cobros recurrentes agregados desde la tarjeta: ' + c + '. Marque en cada uno cuánto lo usa.' }) : T({ he: 'כל החיובים החוזרים כבר כאן ✓', es: 'Todos los cobros recurrentes ya están aquí ✓' }));
       used('import_ashrai');
     });
     $('m-csv').addEventListener('click', function () {
-      var names = { m: 'בחודש', y: 'בשנה', w: 'בשבוע' }, u = { a: 'הרבה', s: 'לפעמים', n: 'כמעט לא' };
-      var rows = [['מנוי', 'מחיר (₪)', 'כל כמה', 'בחודש (₪)', 'בשנה (₪)', 'כמה משתמשים', 'לבטל']];
-      st.list.forEach(function (r) { var m = monthly(r); rows.push([r.n, num(r.p), names[r.per] || '', Math.round(m), Math.round(m * 12), u[r.use] || '', r.cut ? 'כן' : '']); });
+      var names = { m: T({ he: 'בחודש', es: 'al mes' }), y: T({ he: 'בשנה', es: 'al año' }), w: T({ he: 'בשבוע', es: 'a la semana' }) }, u = { a: T({ he: 'הרבה', es: 'mucho' }), s: T({ he: 'לפעמים', es: 'a veces' }), n: T({ he: 'כמעט לא', es: 'casi nunca' }) };
+      var rows = [T({ he: ['מנוי', 'מחיר (₪)', 'כל כמה', 'בחודש (₪)', 'בשנה (₪)', 'כמה משתמשים', 'לבטל'], es: ['Suscripción', 'Precio (₪)', 'Frecuencia', 'Al mes (₪)', 'Al año (₪)', 'Cuánto lo usa', 'Cancelar'] })];
+      st.list.forEach(function (r) { var m = monthly(r); rows.push([r.n, num(r.p), names[r.per] || '', Math.round(m), Math.round(m * 12), u[r.use] || '', r.cut ? T({ he: 'כן', es: 'Sí' }) : '']); });
       var tm = st.list.reduce(function (s, r) { return s + monthly(r); }, 0);
-      rows.push([], ['סך הכול', '', '', Math.round(tm), Math.round(tm * 12)]);
-      csvDownload('המנויים שלי', rows);
-      flash($('m-saved'), 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.');
+      rows.push([], [T({ he: 'סך הכול', es: 'Total' }), '', '', Math.round(tm), Math.round(tm * 12)]);
+      csvDownload(T({ he: 'המנויים שלי', es: 'Mis suscripciones' }), rows);
+      flash($('m-saved'), T({ he: 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.', es: 'Archivo guardado. Puede abrirlo en Excel o en Google Sheets.' }));
       used('csv');
     });
     draw(); calc();
