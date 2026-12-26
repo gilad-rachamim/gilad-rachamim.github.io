@@ -52,7 +52,7 @@
   }, { rootMargin: '0px 0px -12% 0px' });
   var stage = d.querySelector('.hk-stage');
   if (stage) { stage.classList.add('hk-wait'); io.observe(stage); }
-  d.querySelectorAll('main .k-sec').forEach(function (s) {
+  d.querySelectorAll('main .k-sec, main > section').forEach(function (s) {
     if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('hk-rise'); io.observe(s); }
   });
 })();
