@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kishur_wa_es",
+ "title": "Crear link de WhatsApp: genérelo gratis",
+ "description": "Crear link de WhatsApp gratis: escriba un número y un mensaje, y obtenga un enlace wa.me que abre el chat sin guardar el contacto.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se crea un enlace de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el número de teléfono, agregue un mensaje preparado si quiere y copie el link que aparece. El enlace se forma con wa.me y el número en formato internacional.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se escribe un número israelí en el enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sin el primer cero y con el código 972. El número 050-1234567 pasa a ser 972501234567. El generador lo hace solo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar un mensaje preparado al enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escríbalo en el campo del mensaje y aparecerá en el cuadro de escritura de quien toque el enlace. Esa persona todavía tiene que tocar enviar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que guardar el número en los contactos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El enlace abre el chat directamente, también con un número que no está guardado en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no abre mi enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente por un cero de más después del código, un signo más o guiones. En el enlace solo debe haber cifras, en formato internacional.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace funciona también con WhatsApp Business?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Funciona igual en WhatsApp y en WhatsApp Business, en el celular y en la computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se crea un enlace a un grupo de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dentro de WhatsApp: entre al grupo, toque su nombre y elija invitar mediante enlace. Solo un administrador puede crearlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Guardan mi número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El enlace se arma en su navegador y ningún número ni mensaje se envía a un servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límites, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-kishur-wa.js\" defer></script>",
+ "og_title": "Crear link de WhatsApp: genérelo gratis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Enlace de WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Enlace de WhatsApp</h1>
+  <p class="sub">Escriba un número de teléfono y un mensaje preparado, y obtenga un link que abre el chat de WhatsApp con un toque, sin guardar el número en sus contactos.</p>
+</header>
+
+<div class="tool" id="kw-t">
+<div id="kw">
+    <div class="ns-grid2">
+      <div class="field"><label for="kw-tel">Número de teléfono</label><input id="kw-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="050-1234567" dir="ltr"></div>
+      <div class="field"><label for="kw-cc">Código de país</label><input id="kw-cc" type="text" inputmode="numeric" value="972" dir="ltr" aria-describedby="kw-cc-h"><small id="kw-cc-h">Israel: 972. Cámbielo solo para números de otro país.</small></div>
+    </div>
+    <div class="field"><label for="kw-msg">Mensaje preparado (opcional)</label><textarea id="kw-msg" rows="3" placeholder="Hola, me gustaría recibir información"></textarea></div>
+    <div class="ns-chips" id="kw-quick" role="group" aria-label="Mensajes de ejemplo">
+      <button type="button" data-t="שלום, אשמח לקבל פרטים">Información</button>
+      <button type="button" data-t="שלום, אשמח לקבוע תור">Pedir turno</button>
+      <button type="button" data-t="שלום, אשמח לקבל הצעת מחיר">Presupuesto</button>
+      <button type="button" data-t="שלום, ראיתי את המודעה ואשמח לשמוע עוד">Vi un anuncio</button>
+    </div>
+    <p id="kw-err" role="alert" style="color:#b3261e;margin:8px 0 0"></p>
+    <div class="ns-res" id="kw-out" hidden aria-live="polite">
+      <span>Su enlace:</span><br><a id="kw-link" href="#" target="_blank" rel="noopener" dir="ltr" style="word-break:break-all"></a>
+      <div class="ns-row" style="margin-top:12px">
+        <button class="btn btn-sm" type="button" id="kw-copy">📋 Copiar el enlace</button>
+        <a class="btn btn-line btn-sm" id="kw-open" href="#" target="_blank" rel="noopener">Probar que abre</a>
+        <button class="btn btn-line btn-sm" type="button" id="kw-html">Código para un botón en su sitio</button>
+      </div>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kelim/tochen/kishur-wa/">🔗 Enlace de WhatsApp</a> · <a href="/kelim/tochen/sfirat-milim/">🔢 Contador de palabras</a> · <a href="/kelim/tochen/wa/">💬 Formato de texto para WhatsApp</a> · <a href="/kelim/tochen/tirgum/">🌍 Traductor</a> · <a href="/kelim/tochen/moda/">📣 Anuncio</a> · <a href="/mapa/">Mapa del sitio</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Crear un enlace de WhatsApp:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Enlace de WhatsApp: qué es y cómo se crea</h2>
+  <p>Un enlace de WhatsApp es un link común: quien lo toca llega directo a un chat de WhatsApp con un número determinado, sin guardarlo en sus contactos ni buscarlo. También puede agregarle un mensaje preparado, para que al cliente solo le quede tocar "Enviar". Para crearlo, escriba arriba el número de teléfono, agregue un mensaje si quiere y copie el link que aparece.</p>
+  <h3>Cómo se ve el enlace</h3>
+  <p>El enlace oficial de WhatsApp se arma así: la dirección wa.me, después una barra y luego el número de teléfono en formato internacional. Para el número israelí 050-1234567 el enlace es wa.me/972501234567. El generador hace la conversión por usted: quita el primer cero, agrega el código 972 y limpia guiones y espacios.</p>
+  <h3>Formato internacional: sin cero, sin signo + y sin guiones</h3>
+  <p>Es el error más común. En el enlace van solo cifras: primero el código de país (972 para Israel) y después el número sin el cero inicial. No escriba el signo más, ni dos ceros, ni paréntesis, ni guiones. Un enlace con un cero de más en el medio simplemente no abre, y WhatsApp muestra un aviso de que el número no es válido.</p>
+  <h3>Enlace con mensaje preparado</h3>
+  <p>Para que el chat se abra con el texto ya escrito, agregue al final del enlace ?text= y después el mensaje. Los espacios y las letras acentuadas o hebreas necesitan una codificación especial, por eso un enlace así se ve largo y lleno de signos de porcentaje. Es normal, y el generador codifica el mensaje solo. El mensaje no se envía por sí mismo: quien toca el enlace lo ve en el cuadro de escritura, puede cambiarlo y lo envía él mismo.</p>
+  <h3>Por qué le conviene a un negocio</h3>
+  <p>Un cliente que tiene que copiar un número, guardarlo y buscarlo en WhatsApp a veces abandona a mitad de camino. Un enlace reduce todo eso a un toque. Un mensaje preparado como "Vi su anuncio y me gustaría saber más" además le ayuda a saber de dónde llegó la consulta: puede crear un enlace con un texto distinto para cada lugar donde publica y ver cuál trae más consultas.</p>
+  <h3>Dónde poner el enlace</h3>
+  <p>En el perfil de Instagram y TikTok, en la página de Facebook, en la firma del correo, en una tarjeta de presentación digital, en un SMS, en un anuncio y en su sitio como un botón "Hable con nosotros por WhatsApp". El botón "Código para un botón en su sitio" copia una línea de HTML lista para pegar en la página. También puede convertir el enlace en un código QR e imprimirlo en un cartel, un menú o un volante.</p>
+  <h3>Un enlace de grupo es otra cosa</h3>
+  <p>El enlace que se crea aquí abre un chat privado con un solo número. El enlace de invitación a un grupo se crea dentro de WhatsApp: entre al grupo, toque su nombre y elija "Invitar al grupo mediante enlace". Solo los administradores del grupo pueden crearlo.</p>
+  <h3>Enviar un mensaje sin guardar el número</h3>
+  <p>El enlace también le sirve a usted. ¿Quiere mandar un mensaje de una sola vez a un repartidor, un técnico o un vendedor sin agregarlo a sus contactos? Escriba su número arriba, toque "Probar que abre" y se abrirá el chat.</p>
+  <h3>¿Funciona con WhatsApp Business y en la computadora?</h3>
+  <p>Sí. El enlace funciona igual en WhatsApp y en WhatsApp Business, en Android y en iPhone. En la computadora abre WhatsApp para escritorio si está instalado y, si no, WhatsApp Web en el navegador.</p>
+  <h3>Privacidad</h3>
+  <p>El número y el mensaje que escribe aquí se quedan en su navegador. El enlace se arma en su dispositivo y no se envía nada a ningún servidor. Recuerde que quien reciba el enlace verá el número de teléfono que contiene, así que ponga solo un número que no le moleste publicar.</p>
+  <h3>Más herramientas para WhatsApp y texto</h3>
+  <p>¿Quiere que el mensaje se vea bien? En <a href="/kelim/tochen/wa/">formato de texto para WhatsApp</a> puede agregar negrita, cursiva y tachado. ¿Necesita revisar el largo de un texto? Está el <a href="/kelim/tochen/sfirat-milim/">contador de palabras y caracteres</a>. También están <a href="/kelim/tochen/moda/">creación de anuncios</a>, <a href="/kelim/tochen/chatimat-mail/">firma para correo</a>, <a href="/kelim/tochen/tirgum/">traductor</a> y el resto de las <a href="/kelim/tochen/">herramientas de contenido</a>.</p>
+  <h3>Gratis, sin registro y sin anuncios</h3>
+  <p>La herramienta es gratis, sin límites, sin registro y sin anuncios. Todo se hace en su navegador: lo que escribe aquí no se envía a ningún servidor ni lo guardamos. Forma parte de un proyecto de jésed (obra de bondad) con herramientas gratuitas.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se crea un enlace de WhatsApp?</summary><p>Escriba el número de teléfono, agregue un mensaje preparado si quiere y copie el link que aparece. El enlace se forma con wa.me y el número en formato internacional.</p></details>
+  <details><summary>¿Cómo se escribe un número israelí en el enlace?</summary><p>Sin el primer cero y con el código 972. El número 050-1234567 pasa a ser 972501234567. El generador lo hace solo.</p></details>
+  <details><summary>¿Se puede agregar un mensaje preparado al enlace?</summary><p>Sí. Escríbalo en el campo del mensaje y aparecerá en el cuadro de escritura de quien toque el enlace. Esa persona todavía tiene que tocar enviar.</p></details>
+  <details><summary>¿Hay que guardar el número en los contactos?</summary><p>No. El enlace abre el chat directamente, también con un número que no está guardado en el celular.</p></details>
+  <details><summary>¿Por qué no abre mi enlace?</summary><p>Normalmente por un cero de más después del código, un signo más o guiones. En el enlace solo debe haber cifras, en formato internacional.</p></details>
+  <details><summary>¿El enlace funciona también con WhatsApp Business?</summary><p>Sí. Funciona igual en WhatsApp y en WhatsApp Business, en el celular y en la computadora.</p></details>
+  <details><summary>¿Cómo se crea un enlace a un grupo de WhatsApp?</summary><p>Dentro de WhatsApp: entre al grupo, toque su nombre y elija invitar mediante enlace. Solo un administrador puede crearlo.</p></details>
+  <details><summary>¿Guardan mi número?</summary><p>No. El enlace se arma en su navegador y ningún número ni mensaje se envía a un servidor.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin límites, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

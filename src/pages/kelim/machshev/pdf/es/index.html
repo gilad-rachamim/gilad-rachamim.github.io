@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_pdf_es",
+ "title": "Comprimir PDF gratis: reduzca su archivo ya",
+ "description": "Comprimir PDF gratis sin subirlo a un servidor: elija un límite de 1 a 20 MB para un formulario, Bituaj Leumí o un correo electrónico.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tm-q{display:flex;align-items:center;gap:.7rem}.tm-q input{flex:1;accent-color:var(--gold)}.tm-q b{font-family:var(--serif);color:var(--cream);min-width:3ch;text-align:center}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.pd-box{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:1rem;color:var(--parchment)}.pd-box .nm{color:var(--muted);font-size:.92rem;word-break:break-all}.pd-big{font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin:.3rem 0}.pd-big s{color:var(--muted);font-size:1.05rem}.pd-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0}.pd-bar i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .2s}.pd-err{color:#e8833a}.pd-ok{color:var(--gold)}.pd-note{border-inline-start:3px solid var(--gold);padding:.2rem .8rem;margin:1rem 0;color:var(--parchment)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Mi archivo se sube a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La reducción se hace dentro de su celular o computadora y el archivo no se envía a ningún servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo reducir un PDF a 2 MB?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija el archivo, marque «2 MB» en «¿A dónde lo envía?» y toque «Reducir». La herramienta reduce sola hasta que el archivo quepa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede copiar texto del archivo reducido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cada página se convierte en una imagen, así que no se puede seleccionar texto ni rellenar campos. El archivo original se queda con usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo comprimir un PDF en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra la página en el celular, elija el archivo y cuánto se permite enviar: 1, 2, 5, 10 o 20 MB. La herramienta comprime el archivo sola y puede descargarlo o enviarlo por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el tamaño máximo de archivo en WhatsApp, correo y seguro social?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En WhatsApp un documento puede pesar hasta 2 GB. En Gmail y Outlook.com puede adjuntar hasta 25 MB, y 20 MB deja un margen seguro. En el seguro social aparecen límites de 5 y de 10 MB por archivo, así que es mejor 5.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pdf-es.js\" defer></script>",
+ "og_title": "Comprimir PDF gratis: reduzca su archivo ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Reducir PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comprimir PDF: aligere un archivo pesado</h1>
+  <p class="sub">¿Escaneó un documento, pesa 15 MB y el sitio del seguro médico o del seguro social no lo acepta? Aquí se vuelve liviano, dentro del celular, sin subirlo a ningún sitio.</p>
+</header>
+<p class="pdf-ed-link" style="text-align:center;font-weight:700;margin:10px 0">¿Necesita escribir o firmar en el archivo? <a href="/kelim/machshev/chatima/">Editor de PDF en línea, gratis y sin límite</a></p>
+<div class="tool">
+  <p class="tm-safe">🔒 El archivo no se sube a ninguna parte: la compresión ocurre dentro de su celular o computadora. También puede reducir aquí con tranquilidad documentos médicos y recibos de sueldo.</p>
+  <label class="tm-pick" for="pd-file"><b>📄 Elegir un archivo PDF</b>Desde el celular o la computadora<input id="pd-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <div class="field" style="margin-top:1.1rem"><label>Tamaño</label>
+    <div class="tabs" id="pd-size" role="tablist">
+      <button type="button" role="tab" data-d="90">Pequeño</button>
+      <button type="button" role="tab" data-d="130">Normal</button>
+      <button type="button" role="tab" data-d="180">Nítido</button>
+    </div>
+    <p class="note" id="pd-snote"></p>
+  </div>
+  <div class="field tm-q"><label for="pd-q">Calidad</label><input id="pd-q" type="range" min="40" max="90" step="5" value="65"><b id="pd-qv">65</b></div>
+  <div class="field" style="margin-top:1rem"><label>¿A dónde lo envía? (tamaño máximo)</label>
+    <div class="tabs" id="pd-lim" role="tablist">
+      <button type="button" role="tab" data-l="1">1 MB</button>
+      <button type="button" role="tab" data-l="2">2 MB</button>
+      <button type="button" role="tab" data-l="5">5 MB · seguro social</button>
+      <button type="button" role="tab" data-l="10">10 MB</button>
+      <button type="button" role="tab" data-l="20">20 MB · correo</button>
+      <button type="button" role="tab" data-l="0">Sin límite</button>
+    </div>
+    <p class="note">Elija el destino y la herramienta reduce sola cada vez más hasta que el archivo quepa. Un archivo que ya cabe queda como está. Por WhatsApp se puede enviar un documento de hasta 2 GB, así que normalmente no hace falta reducirlo para eso.</p>
+  </div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="pd-go" disabled>Reducir</button></div>
+  <div class="pd-box" id="pd-box" hidden aria-live="polite">
+    <span class="nm" id="pd-name"></span>
+    <div class="pd-big" id="pd-size-out"></div>
+    <div class="pd-bar" id="pd-barw" hidden><i id="pd-bar"></i></div>
+    <p id="pd-msg"></p>
+    <div class="share-row" id="pd-out" hidden>
+      <a class="btn btn-gold btn-sm" id="pd-dl" href="#" download>Descargar el archivo pequeño</a>
+      <button class="btn btn-line btn-sm" type="button" id="pd-share" hidden>Enviar (WhatsApp, correo<span lang="he" dir="rtl">…</span>)</button>
+    </div>
+  </div>
+  <p class="pd-note"><b>Importante saber:</b> Cada página se convierte en una imagen. Por eso en el archivo nuevo ya no se puede seleccionar ni copiar texto, ni rellenar campos. El archivo original se queda con usted sin cambios.</p>
+  <p class="disclaimer">La herramienta es especialmente útil para documentos escaneados y fotos de documentos: formularios y certificados para el seguro médico, el seguro social, el Ministerio de Defensa, la escuela y el trabajo. «Normal» basta para casi cualquier formulario. Si hay letras pequeñas, «Nítido». Un archivo con contraseña hay que abrirlo antes.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Reduzca un archivo PDF pesado antes de enviarlo a su seguro de salud o al Seguro Nacional. En el celular, sin subirlo a ningún sitio, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<p class="sub" style="text-align:center">¿Quiere enviar solo una parte del archivo? <a href="/kelim/machshev/pitzul-pdf/">Dividir PDF</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comprimir PDF: cómo reducir un archivo pesado</h2>
+  <p>¿Escaneó un documento, pesa 15 MB y el sitio del seguro médico o del seguro social solo acepta hasta 2 MB? Justo para esa situación se creó la herramienta. Sirve para quien envía formularios y certificados en línea o por correo y no quiere subir documentos personales a un sitio ajeno.</p>
+  <h3>Cómo se usa</h3>
+  <p>Elija un archivo PDF desde el celular o la computadora. Puede elegir el tamaño (pequeño, normal o nítido) y la calidad. El camino más sencillo: elija cuánto se permite enviar, 1, 2, 5, 10 o 20 MB, y la herramienta reduce sola cada vez más hasta que el archivo quepa. Ve cuánto pesaba antes y cuánto después, y luego lo descarga o lo envía por WhatsApp o correo.</p>
+  <h3>Privacidad: el archivo se queda con usted</h3>
+  <p>La compresión ocurre dentro de su celular o computadora. El archivo no se sube a ningún servidor, así que puede reducir aquí con tranquilidad documentos médicos y recibos de sueldo. El archivo original se queda con usted sin cambios.</p>
+  <h3>Importante saber</h3>
+  <p>Al reducir, cada página se convierte en una imagen. Por eso en el archivo nuevo no se puede seleccionar ni copiar texto, ni rellenar campos. La herramienta es especialmente útil para documentos escaneados y fotos de documentos. «Normal» basta para casi cualquier formulario, y para letras pequeñas es mejor «Nítido». Un archivo protegido con contraseña hay que abrirlo antes. ¿Tiene fotos y no un PDF? La herramienta «De fotos a un solo PDF» las une en un archivo. Todo gratis y sin registro.</p>
+  <h2>Reducir PDF para correo y formularios en línea</h2>
+  <p>Muchos sitios de oficinas y de seguros médicos limitan el tamaño del archivo, y a veces un archivo pesado tampoco se envía por correo. Reducir el PDF lo resuelve sin renunciar al documento: las páginas quedan en el mismo orden y el texto sigue legible. Después de reducir, conviene abrir el archivo nuevo y comprobar que las letras pequeñas sigan claras. Si no, elija «Nítido» y reduzca de nuevo.</p>
+  <h3>Por qué es gratis</h3>
+  <p>La herramienta es parte del proyecto de herramientas de Gilad Rachamim: herramientas gratuitas, sin registro, sin anuncios y sin límite de archivos. Se creó para quien necesita enviar un documento a una oficina y se atasca por el tamaño del archivo.</p>
+  <p>Para firmar un PDF, primero cree <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/">una firma digital</a> y colóquela sobre el documento.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Mi archivo se sube a internet?</summary><p>No. La reducción se hace dentro de su celular o computadora y el archivo no se envía a ningún servidor.</p></details>
+  <details><summary>¿Cómo reducir un PDF a 2 MB?</summary><p>Elija el archivo, marque «2 MB» en «¿A dónde lo envía?» y toque «Reducir». La herramienta reduce sola hasta que el archivo quepa.</p></details>
+  <details><summary>¿Se puede copiar texto del archivo reducido?</summary><p>No. Cada página se convierte en una imagen, así que no se puede seleccionar texto ni rellenar campos. El archivo original se queda con usted.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. Gratis y sin registro.</p></details>
+  <details><summary>¿Cómo comprimir un PDF en el celular?</summary><p>Abra la página en el celular, elija el archivo y cuánto se permite enviar: 1, 2, 5, 10 o 20 MB. La herramienta comprime el archivo sola y puede descargarlo o enviarlo por WhatsApp.</p></details>
+  <details><summary>¿Cuál es el tamaño máximo de archivo en WhatsApp, correo y seguro social?</summary><p>En WhatsApp un documento puede pesar hasta 2 GB. En Gmail y Outlook.com puede adjuntar hasta 25 MB, y 20 MB deja un margen seguro. En el seguro social aparecen límites de 5 y de 10 MB por archivo, así que es mejor 5.</p></details>
+</section>
+<!--/seo-txt-->

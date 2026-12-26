@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_shaar_usd_es",
+ "title": "Dólar a shekel hoy: convierta con tasa oficial",
+ "description": "Dólar a shekel y shekel a dólar con la tasa representativa del Banco de Israel, de hoy o de cualquier fecha. Gratis y sin publicidad.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se convierten dólares a shéqueles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique el monto en dólares por el tipo del dólar. En el conversor de la página escriba el monto y el resultado en shéqueles aparece al instante, según el tipo representativo del Banco de Israel.\"}}, {\"@type\": \"Question\", \"name\": \"¿A cuánto está el dólar hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El último tipo representativo aparece arriba de la página, con su fecha de publicación. En viernes, Shabat y festividades se mantiene el último publicado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué en la tarjeta de crédito me cobraron más?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las compañías de tarjetas y los bancos convierten con un tipo que incluye comisión y margen, por eso el cargo es un poco mayor que el tipo representativo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo convertir shéqueles a dólares?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En el campo \\\"Sentido\\\" elija \\\"De shéqueles a la moneda\\\" y verá cuántos dólares vale el monto en shéqueles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo consultar según la fecha de una factura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija la fecha y la herramienta trae el tipo representativo de ese día. Para calcular la diferencia entre el día de la factura y el del pago está el botón \\\"Diferencias de cambio\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Convertir dólares a shéqueles aquí es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El conversor es gratis, sin registro y sin anuncios, y no hay límite de conversiones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sé cuánta comisión de cambio me cobraron?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En \\\"¿Cuánta comisión me cobraron?\\\" escriba el monto en dólares, lo que se descontó en shéqueles y la fecha, y obtendrá la diferencia en porcentaje y en shéqueles frente al tipo representativo de ese día. La fecha real del cambio puede ser otra, así que es una estimación.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-shaar-es.js\" defer></script><script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/shaar-amla.js\" defer></script>",
+ "og_title": "Dólar a shekel hoy: convierta con tasa oficial",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Tipo de cambio oficial",
+   "/kelim/cheshbon/shaar/es/"
+  ],
+  [
+   "Convertir dólar a shéquel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dólar a shekel: conversión en ambos sentidos</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Escriba un monto en dólares y vea cuánto es en shéqueles, según el tipo representativo del Banco de Israel de hoy o de cualquier otra fecha.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="USD">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Cargando el tipo de cambio representativo<span lang="he" dir="rtl">…</span></p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Qué desea hacer">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un monto</button>
+    <button type="button" data-v="diff" aria-pressed="false">Diferencias de cambio</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista desde Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Monto</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Moneda</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Según el cambio de la fecha</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Sentido</label><select id="sh-dir"><option value="to">De la moneda a shéqueles</option><option value="from">De shéqueles a la moneda</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Diferencias de cambio entre la factura y el pago</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Monto en moneda extranjera</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Moneda</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Fecha de la factura</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Fecha del pago</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Lista de facturas en moneda extranjera</h2>
+    <div class="field"><label for="sm-list">Pegue desde Excel: fecha · monto · moneda (USD, EUR, $, <span lang="he" dir="rtl">€</span>) en cada línea. También puede incluir una descripción.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toda la lista</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <form class="k-form no-print" id="am-form" novalidate>
+    <h2>¿Cuánta comisión me cobraron?</h2>
+    <p class="hint">¿Compró en dólares o cambió dinero? Escriba cuántos dólares, cuánto le descontaron en shéqueles y cuándo, y verá el porcentaje de comisión y margen frente al tipo representativo de ese día.</p>
+    <div class="row2">
+      <div class="field"><label for="am-usd">Cuántos dólares</label><input id="am-usd" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="100"></div>
+      <div class="field"><label for="am-ils">Cuánto le descontaron en shéqueles</label><input id="am-ils" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="330"></div>
+      <div class="field"><label for="am-date">Fecha del cargo o del cambio</label><input id="am-date" type="date"></div>
+    </div>
+    <div class="btns"><button class="btn btn-line" type="button" id="am-ex" style="min-height:44px">Ver un ejemplo</button></div>
+  </form>
+  <div id="am-res" aria-live="polite"></div>
+  <div id="am-bar"></div>
+
+  <p class="src">Fuente: Banco de Israel, los tipos representativos que publica cada día hábil. En un día sin tipo publicado (viernes, Shabat, festividad o antes de la publicación de hoy) se usa el último tipo representativo publicado antes, y la herramienta indica de qué fecha es. Los tipos llegan a través de un pequeño servidor del sitio, porque el Banco de Israel no permite que el navegador los lea directamente; los montos que usted escribe no se envían a ningún lado.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tipo de cambio oficial del Banco de Israel de hoy y de cualquier fecha, con conversor y diferencias cambiarias – gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Conversor de dólar a shéquel con el tipo representativo</h2>
+  <p>Convertir dólares a shéqueles es uno de los cálculos más comunes: una compra en un sitio del extranjero, un sueldo o una factura en dólares, unas vacaciones o un alquiler. Aquí escribe el monto en dólares, y el conversor lo multiplica por el tipo representativo del Banco de Israel y muestra el resultado en shéqueles, con el tipo y la fecha usados. El tipo representativo se actualiza cada día hábil.</p>
+  <h3>De shéqueles a dólares, y en cualquier fecha</h3>
+  <p>¿Quiere saber cuántos dólares recibirá por un monto en shéqueles? Elija "De shéqueles a la moneda". Y si necesita el tipo de un día concreto, por ejemplo el día de la factura o del pago, elija una fecha y la herramienta trae el tipo de ese día, o del último día hábil anterior.</p>
+  <h3>¿Cuánto se descuenta de verdad de la tarjeta?</h3>
+  <p>En una compra con tarjeta de crédito o en un cambio en el banco, el tipo suele incluir una comisión de cambio y un margen, por eso el monto real es un poco más alto que el resultado de aquí. El tipo representativo es la referencia oficial: con él se declara a la autoridad fiscal, y con él conviene comprobar cuánta comisión le cobran.</p>
+  <h3>Más monedas y cálculos</h3>
+  <p>El mismo conversor funciona también con euros, libras esterlinas y otras 11 monedas: <a class="gold" href="/kelim/cheshbon/shaar/">El dólar hoy y tipo representativo</a> y <a class="gold" href="/kelim/cheshbon/shaar/euro/">El euro hoy</a>. Para negocios también hay cálculo de diferencias de cambio entre la factura y el pago, y conversión de una lista completa desde Excel. Y para porcentajes e IVA: <a class="gold" href="/kesef/achuzim/">Calculadora de porcentajes</a> y <a class="gold" href="/kesef/maam/">Calculadora de IVA</a>.</p>
+  <h3>Ejemplo: ¿cuánto son 100 dólares en shéqueles?</h3>
+  <p>Si el tipo representativo es 3.20 <span lang="he" dir="rtl">₪</span> por dólar, 100 dólares valen 320 <span lang="he" dir="rtl">₪</span> y 1,000 dólares valen 3,200 <span lang="he" dir="rtl">₪.</span> En sentido contrario se divide: 500 <span lang="he" dir="rtl">₪</span> entre 3.20 son unos 156 dólares. En el conversor de arriba no hace falta calcular nada: escriba el monto y el resultado aparece según el tipo real de hoy, con su fecha.</p>
+  <h3>Cuándo se necesita convertir dólares a shéqueles</h3>
+  <p>Cuando compra en un sitio del extranjero y quiere saber cuánto cuesta el producto en shéqueles. Cuando recibe un pago en dólares de un cliente del extranjero y debe registrarlo en shéqueles. Cuando alquila una vivienda con precio ligado al dólar. Cuando planea un viaje y quiere entender cuánto vale el presupuesto. Y en contabilidad, cuando una factura en dólares se registra según el tipo representativo del día de la factura.</p>
+  <h3>Tipo representativo, de transferencias y de efectivo</h3>
+  <p>Hay varios tipos de cambio para el dólar. El representativo es un tipo promedio que publica el Banco de Israel, y es el aceptado en contratos y contabilidad. En el banco hay un tipo de compra y uno de venta para transferencias y cheques, y otro distinto para efectivo. En las casas de cambio y en las compañías de tarjetas de crédito el tipo vuelve a ser diferente. El conversor de aquí usa el tipo representativo, así que el resultado es un buen punto de comparación: si le ofrecen un tipo lejano a él, conviene preguntar cuánta comisión cobran. En montos grandes, incluso una pequeña diferencia suma muchos shéqueles, así que vale la pena comprobar antes de cambiar.</p>
+  <h3>Consejos antes de cambiar una suma grande</h3>
+  <p>Compare varios lugares y pregunte siempre cuál es el tipo y la comisión juntos. Consulte aquí el tipo representativo de ese día para saber qué tan lejos está la oferta que recibió. Y anote el tipo y la fecha del cambio, para que sea fácil consultarlos después.</p>
+  <h3>Cómo leer el resultado</h3>
+  <p>El resultado muestra cuántos shéqueles vale el monto en dólares según el tipo representativo. Es un punto de comparación y no una cotización: el monto que reciba o pague en realidad depende del tipo y la comisión de quien le haga el cambio.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se convierten dólares a shéqueles?</summary><p>Multiplique el monto en dólares por el tipo del dólar. En el conversor de la página escriba el monto y el resultado en shéqueles aparece al instante, según el tipo representativo del Banco de Israel.</p></details>
+  <details><summary>¿A cuánto está el dólar hoy?</summary><p>El último tipo representativo aparece arriba de la página, con su fecha de publicación. En viernes, Shabat y festividades se mantiene el último publicado.</p></details>
+  <details><summary>¿Por qué en la tarjeta de crédito me cobraron más?</summary><p>Las compañías de tarjetas y los bancos convierten con un tipo que incluye comisión y margen, por eso el cargo es un poco mayor que el tipo representativo.</p></details>
+  <details><summary>¿Puedo convertir shéqueles a dólares?</summary><p>Sí. En el campo "Sentido" elija "De shéqueles a la moneda" y verá cuántos dólares vale el monto en shéqueles.</p></details>
+  <details><summary>¿Puedo consultar según la fecha de una factura?</summary><p>Sí. Elija la fecha y la herramienta trae el tipo representativo de ese día. Para calcular la diferencia entre el día de la factura y el del pago está el botón "Diferencias de cambio".</p></details>
+  <details><summary>¿Convertir dólares a shéqueles aquí es gratis?</summary><p>Sí. El conversor es gratis, sin registro y sin anuncios, y no hay límite de conversiones.</p></details>
+  <details><summary>¿Cómo sé cuánta comisión de cambio me cobraron?</summary><p>En "¿Cuánta comisión me cobraron?" escriba el monto en dólares, lo que se descontó en shéqueles y la fecha, y obtendrá la diferencia en porcentaje y en shéqueles frente al tipo representativo de ese día. La fecha real del cambio puede ser otra, así que es una estimación.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,244 @@
+{
+ "readable": true,
+ "question_text": "5. Sea la función f(x) = ax * ln(2x), donde a es un parámetro.\na. Determine el dominio de la función f(x).\nSe sabe que la pendiente de la recta tangente a la curva de f(x) en el punto de abscisa x = e/2 es igual a 6.\nb. Determine a.\nSustituya a por 3 en la función f(x) y responda los incisos c a f.\nc. Determine las coordenadas del punto de intersección de la curva de f(x) con el eje de las abscisas.\nd. Determine las coordenadas del extremo de la función f(x) e indique su tipo.\ne. Entre las curvas I a IV que figuran al final del enunciado, determine cuál representa la función f(x) y cuál representa la función derivada f'(x). Justifique sus respuestas.\nf. Calcule el área de la región limitada por la curva de la función derivada f'(x), la recta x = e y el eje de las abscisas.",
+ "topic": "Cálculo diferencial e integral - funciones logarítmicas",
+ "given": [
+  "f(x) = a * x * ln(2x)",
+  "la pendiente de la recta tangente en x = e/2 es igual a 6"
+ ],
+ "parts": [
+  {
+   "label": "a",
+   "steps": [
+    {
+     "say": "La expresión que aparece dentro del logaritmo natural debe ser estrictamente positiva."
+    },
+    {
+     "say": "Apliquemos esta condición a la expresión 2x:",
+     "math": "2x > 0 \\implies x > 0"
+    }
+   ],
+   "answer": "x > 0",
+   "ask": "Determine el dominio de la función f(x)."
+  },
+  {
+   "label": "b",
+   "steps": [
+    {
+     "say": "Derivemos la función f(x) con la fórmula de la derivada de un producto:"
+    },
+    {
+     "say": "Calculemos la derivada:",
+     "math": "f'(x) = a \\cdot \\ln(2x) + ax \\cdot \\frac{2}{2x} = a(\\ln(2x) + 1)"
+    },
+    {
+     "say": "La pendiente de la recta tangente en el punto de abscisa x = e/2 es igual a 6: sustituyamos entonces x por e/2 en la derivada e igualemos a 6:",
+     "math": "f'\\left(\\frac{e}{2}\\right) = a\\left(\\ln\\left(2 \\cdot \\frac{e}{2}\\right) + 1\\right) = a(\\ln(e) + 1) = 2a = 6"
+    },
+    {
+     "say": "Resolvamos la ecuación de incógnita a:",
+     "math": "2a = 6 \\implies a = 3"
+    }
+   ],
+   "answer": "a = 3",
+   "ask": "Determine a."
+  },
+  {
+   "label": "c",
+   "steps": [
+    {
+     "say": "Al sustituir a por 3 en la función, se obtiene:",
+     "math": "f(x) = 3x \\ln(2x)"
+    },
+    {
+     "say": "Para hallar el punto de intersección con el eje de las abscisas, planteemos f(x) = 0:"
+    },
+    {
+     "say": "Resolvamos la ecuación:",
+     "math": "3x \\ln(2x) = 0"
+    },
+    {
+     "say": "Como x > 0 en el dominio, x no es cero y, por lo tanto:",
+     "math": "\\ln(2x) = 0 \\implies 2x = 1 \\implies x = 0.5"
+    }
+   ],
+   "answer": "(0.5, 0)",
+   "ask": "Determine las coordenadas del punto de intersección de la curva de f(x) con el eje de las abscisas."
+  },
+  {
+   "label": "d",
+   "steps": [
+    {
+     "say": "Igualemos a cero la derivada f'(x) para hallar los puntos críticos:"
+    },
+    {
+     "say": "Para a = 3, la derivada es:",
+     "math": "f'(x) = 3(\\ln(2x) + 1) = 0"
+    },
+    {
+     "say": "Resolvamos la ecuación:",
+     "math": "\\ln(2x) = -1 \\implies 2x = e^{-1} = \\frac{1}{e} \\implies x = \\frac{1}{2e} \\approx 0.184"
+    },
+    {
+     "say": "Calculemos la ordenada del extremo:",
+     "math": "f\\left(\\frac{1}{2e}\\right) = 3 \\cdot \\frac{1}{2e} \\cdot \\ln\\left(2 \\cdot \\frac{1}{2e}\\right) = \\frac{3}{2e} \\cdot (-1) = -\\frac{3}{2e} \\approx -0.552"
+    },
+    {
+     "say": "Determinemos el tipo de extremo con la segunda derivada:"
+    },
+    {
+     "say": "Derivemos una vez más la derivada:",
+     "math": "f''(x) = 3 \\cdot \\frac{2}{2x} = \\frac{3}{x}"
+    },
+    {
+     "say": "Para todo x > 0 se tiene f''(x) > 0: por lo tanto, el extremo es un mínimo."
+    }
+   ],
+   "answer": "(1/(2e), -3/(2e)) mínimo (aproximadamente (0.18, -0.55), mínimo)",
+   "ask": "Determine las coordenadas del extremo de la función f(x) e indique su tipo."
+  },
+  {
+   "label": "e",
+   "steps": [
+    {
+     "say": "Estudiemos la función f(x): está definida para x > 0, tiene un único mínimo situado en el cuarto cuadrante, en x = 1/(2e), con ordenada negativa, y corta el eje de las abscisas en x = 0.5. Luego es creciente para todo x > 0.5. Esta descripción corresponde a la curva I."
+    },
+    {
+     "say": "Estudiemos la derivada f'(x) = 3(ln(2x) + 1): está definida para x > 0, es creciente en todo su dominio, negativa para x < 1/(2e), nula en x = 1/(2e) y positiva para x > 1/(2e). Esta descripción corresponde a la curva IV."
+    }
+   ],
+   "answer": "f(x) está representada por la curva I y f'(x) por la curva IV.",
+   "ask": "Entre las curvas I a IV que figuran al final del enunciado, determine cuál representa la función f(x) y cuál representa la función derivada f'(x). Justifique sus respuestas."
+  },
+  {
+   "label": "f",
+   "steps": [
+    {
+     "say": "La región está limitada por la curva de f'(x), el eje de las abscisas y la recta x = e. El punto donde la curva de f'(x) corta el eje de las abscisas corresponde al extremo de f(x), es decir, x = 1/(2e)."
+    },
+    {
+     "say": "En el intervalo de x = 1/(2e) a x = e se tiene f'(x) >= 0. El área está dada por la integral:"
+    },
+    {
+     "say": "Calculemos el área con el teorema fundamental del cálculo:",
+     "math": "S = \\int_{\\frac{1}{2e}}^{e} f'(x) dx = [f(x)]_{\\frac{1}{2e}}^{e} = f(e) - f\\left(\\frac{1}{2e}\\right)"
+    },
+    {
+     "say": "Calculemos el valor de la función en x = e:",
+     "math": "f(e) = 3e \\cdot \\ln(2e) = 3e(\\ln 2 + 1)"
+    },
+    {
+     "say": "Sustituyamos los valores obtenidos y calculemos el área:",
+     "math": "S = 3e \\ln(2e) - \\left(-\\frac{3}{2e}\\right) = 3e \\ln(2e) + \\frac{3}{2e} \\approx 14.36"
+    }
+   ],
+   "answer": "3e * ln(2e) + 3/(2e) (aproximadamente 14.36)",
+   "ask": "Calcule el área de la región limitada por la curva de la función derivada f'(x), la recta x = e y el eje de las abscisas."
+  }
+ ],
+ "tip": "Cuando se pide calcular un área limitada por la curva de la derivada f'(x) y el eje de las abscisas, no olvide que la integral de f'(x) es la primitiva f(x). El punto donde la curva de f'(x) corta el eje de las abscisas es aquel donde f'(x) = 0.",
+ "checks": [
+  {
+   "part": "b",
+   "what": "Verificación de la pendiente de la recta tangente en x=e/2 para a=3",
+   "kind": "equal",
+   "pass": true,
+   "got": 6,
+   "want": 6
+  },
+  {
+   "part": "c",
+   "what": "Verificación del punto de intersección con el eje de las abscisas",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Verificación de que la derivada se anula en el extremo",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Verificación de la ordenada del mínimo",
+   "kind": "equal",
+   "pass": true,
+   "got": -0.5518191617571635,
+   "want": -0.5518191617571635
+  },
+  {
+   "part": "f",
+   "what": "Cálculo de la integral que da el área de 1/(2e) a e",
+   "kind": "integral",
+   "pass": true,
+   "got": 14.359172803224608,
+   "want": 14.35917280322546
+  }
+ ],
+ "verdict": {
+  "ok": true,
+  "parts": [
+   {
+    "label": "a",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "b",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "c",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "d",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 2,
+    "checks_bad": 0
+   },
+   {
+    "label": "e",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "f",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "disagree": 0
+ },
+ "rounds": 1,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash"
+ ],
+ "secs": 52
+}

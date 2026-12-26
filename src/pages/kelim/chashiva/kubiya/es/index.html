@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_kubiya_es",
+ "title": "Tirar dados online: lance ahora con un clic",
+ "description": "Tirar dados online gratis: lance de uno a seis dados con un clic y vea cada resultado y el total. También de 4, 8, 10, 12 y 20 caras.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se lanza un dado online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pulse \\\"Lanzar\\\" o el propio dado. El dado rueda y muestra un número al azar del 1 al 6.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo lanzar dos dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija cuántos dados, de uno a seis, y verá también la suma de todos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un dado de 20 caras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay dados de 4, 6, 8, 10, 12 y 20 caras.\"}}, {\"@type\": \"Question\", \"name\": \"¿El dado es justo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada cara tiene la misma probabilidad en cada lanzamiento, y el resultado se decide en su dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-es.js\" defer></script>",
+ "og_title": "Tirar dados online: lance ahora con un clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Lanzar dados",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lanzar dados</h1>
+  <p class="sub">¿Se perdió el dado? Pulse y los dados ruedan. De uno a seis dados, con la suma.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="dice">
+  <div class="gr-dice" id="gr-dice" role="img" aria-label="Dados"></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">🎲 Lanzar</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="k-form gr-form gr-hide">
+    <div class="field"><span class="label" id="gr-n-l">¿Cuántos dados?</span><div class="gr-chips" role="group" aria-labelledby="gr-n-l"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button></div></div>
+    <div class="field"><span class="label" id="gr-s-l">¿Cuántas caras tiene cada dado?</span><div class="gr-chips" role="group" aria-labelledby="gr-s-l"><button type="button" data-sides="4">4</button><button type="button" data-sides="6">6 (normal)</button><button type="button" data-sides="8">8</button><button type="button" data-sides="10">10</button><button type="button" data-sides="12">12</button><button type="button" data-sides="20">20</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sonidos</label></div>
+  </div>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Últimos lanzamientos</h2>
+    <ol class="gr-hist one" id="gr-hist" reversed></ol>
+    <div class="gr-btns s" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Borrar</button></div>
+  </div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Pantalla completa</button></div>
+  <p class="gr-fair gr-hide">La elección es totalmente al azar y se hace en su dispositivo. No se envía nada a ningún lado, y no tenemos forma de influir en el resultado.</p>
+  <nav class="gr-links gr-hide" aria-label="Más formas de sortear"><a href="/kelim/chashiva/galgal/">🎡 Ruleta de la suerte</a><a href="/kelim/chashiva/galgal-shemot/">👥 Ruleta de nombres</a><a href="/kelim/chashiva/hagrala/">🎟 Sorteo</a><a href="/kelim/chashiva/kubiya/" aria-current="page">🎲 Lanzar dados</a><a href="/kelim/chashiva/matbea/">🌳 Lanzar una moneda</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lanzar dados en línea gratis, de uno a seis dados:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dados virtuales para juegos de mesa, backgammon y el aula</h2>
+  <p>¿Desapareció el dado del juego? Aquí puede lanzar un dado con un clic. Los dados virtuales sirven para Monopoly y otros juegos de mesa, backgammon, juegos de rol, clases de matemáticas y de probabilidad, y siempre que necesite un número al azar del 1 al 6.</p>
+  <h3>Cómo se usa</h3>
+  <p>Elija cuántos dados lanzar, de uno a seis, y pulse "Lanzar" o los propios dados. Verá lo que salió en cada dado y la suma de todos. Los últimos lanzamientos quedan en una lista, para que no haya discusiones sobre lo que salió.</p>
+  <h3>Dados con más caras</h3>
+  <p>Además del dado normal de seis caras, hay dados de 4, 8, 10, 12 y 20 caras, como en los juegos de rol. Elija el número de caras y el dado mostrará un número en lugar de puntos.</p>
+  <h3>Dado virtual para el aula y la clase de probabilidad</h3>
+  <p>En una clase de matemáticas puede lanzar un dado 60 veces y comprobar si cada número sale unas diez veces. Con dos dados se ve por qué el 7 es el que más sale y por qué el 2 y el 12 son raros: hay seis formas de obtener 7 y solo una de obtener 2. La lista de últimos lanzamientos ayuda a anotar resultados sin perder ninguno. "Pantalla completa" muestra los dados en grande en el proyector.</p>
+  <h3>Un lanzamiento justo</h3>
+  <p>Cada cara tiene exactamente la misma probabilidad en cada lanzamiento. El resultado se decide en su dispositivo, con el generador de números aleatorios del navegador. ¿Quiere jugar una partida completa de backgammon? Aquí tiene <a href="/kelim/chashiva/shesh-besh/">Backgammon contra la computadora o contra un amigo</a>. ¿Necesita cara o cruz? Aquí tiene <a href="/kelim/chashiva/matbea/">Lanzar una moneda</a>.</p>
+  <h3>Juegos de mesa sin dado</h3>
+  <p>¿Se perdió el dado del Monopoly? Lance aquí uno, dos o más.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se lanza un dado online?</summary><p>Pulse "Lanzar" o el propio dado. El dado rueda y muestra un número al azar del 1 al 6.</p></details>
+  <details><summary>¿Puedo lanzar dos dados?</summary><p>Sí. Elija cuántos dados, de uno a seis, y verá también la suma de todos.</p></details>
+  <details><summary>¿Hay un dado de 20 caras?</summary><p>Sí. Hay dados de 4, 6, 8, 10, 12 y 20 caras.</p></details>
+  <details><summary>¿El dado es justo?</summary><p>Sí. Cada cara tiene la misma probabilidad en cada lanzamiento, y el resultado se decide en su dispositivo.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

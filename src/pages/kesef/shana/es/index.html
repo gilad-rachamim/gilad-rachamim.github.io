@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "shana",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shana_es",
+ "title": "Presupuesto anual: ordene sus gastos fijos",
+ "description": "Presupuesto anual: todos sus gastos fijos, mensuales y anuales, en una tabla de 12 meses para ver qué se paga este mes y qué mes pesa más.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo sé qué mes es el más caro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote los gastos fijos con el mes en que se cobran, y el calendario muestra el mes más pesado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ingresar un gasto anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija cada cuánto y en qué mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es asesoramiento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda la información?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un gasto fijo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un gasto que se repite en un monto parecido y en una fecha conocida: alquiler, impuesto municipal, seguros, jardín de infantes, suscripciones. Un gasto anual como la inspección del auto también es fijo, solo que con otra frecuencia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo prepararse para el mes más caro del año?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aparte cada mes el promedio mensual que calcula la herramienta. Cuando llegue el mes pesado, el dinero ya estará esperando.\"}}]}</script>",
+ "og_title": "Presupuesto anual: ordene sus gastos fijos",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Gastos a lo largo del año",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Presupuesto anual: ordene sus gastos fijos</h1>
+  <p class="sub">No solo lo que se cobra cada mes, también lo que se cobra una vez al año y sorprende. Vea todo el año por adelantado.</p>
+</header>
+
+<div class="tool" id="shana">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="s-lbl">Este mes se le cobra</div>
+    <div class="big" id="s-now"><span lang="he" dir="rtl">₪</span>0</div>
+    <div class="sub2" id="s-sub"></div>
+    <div class="months" id="s-chart" aria-label="Los próximos 12 meses"></div>
+    <div class="stats">
+      <div><b id="s-year"><span lang="he" dir="rtl">₪</span>0</b><span>Al año</span></div>
+      <div><b id="s-avg"><span lang="he" dir="rtl">₪</span>0</b><span>Promedio mensual</span></div>
+      <div><b id="s-max">-</b><span>El mes más pesado</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="s-soon" hidden></section>
+
+  <section class="box">
+    <h2>Los gastos fijos</h2>
+    <p class="note">Para cada gasto: cuánto, cada cuánto y en qué mes se cobra (en los cargos anuales o trimestrales).</p>
+    <div class="chips" id="s-chips" aria-label="Agregar rápido">
+      <button type="button" data-f="m">Alquiler / hipoteca</button><button type="button" data-f="2">Impuesto municipal (arnona)</button><button type="button" data-f="2">Electricidad</button><button type="button" data-f="2">Agua</button><button type="button" data-f="y">Seguro del auto</button><button type="button" data-f="y">Inspección y patente del auto</button><button type="button" data-f="m">Seguro de salud</button><button type="button" data-f="y">Seguro del hogar</button><button type="button" data-f="m">Jardín de infantes / guardería</button><button type="button" data-f="y">Colonia de vacaciones</button><button type="button" data-f="y">Libros escolares</button><button type="button" data-f="m">Gastos comunes del edificio</button><button type="button" data-f="y">Regalos para las fiestas</button>
+    </div>
+    <div class="lrows" id="s-list"></div>
+    <button class="add" type="button" id="s-add">+ Otro gasto</button>
+    <button class="add" type="button" id="s-import" hidden>Traer las suscripciones de la herramienta "Cuánto me cuesta de verdad"</button>
+    <button class="add" type="button" id="s-import2" hidden>Traer los cargos recurrentes del "Análisis del estado de cuenta de la tarjeta"</button>
+  </section>
+
+  <button class="big-btn" type="button" id="s-csv">Guardar en un archivo que se abre en Excel</button>
+  <p class="saved" id="s-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Idea: el mes más pesado se puede suavizar de antemano si cada mes aparta el promedio.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="shana">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no asesoramiento.</b> El cálculo se basa solo en lo que usted ingresó.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Todos los gastos fijos del año, en un solo calendario</h2>
+  <p>Anote cada gasto fijo: cuánto, cada cuánto y en qué mes se cobra. Alquiler o hipoteca, impuesto municipal, electricidad, agua, seguros, inspección del auto, jardín de infantes, colonia, libros escolares, gastos comunes del edificio y regalos para las fiestas.</p>
+  <h3>Sin sorpresas</h3>
+  <p>Vea cuánto sale este mes, cuánto al año, el promedio mensual y qué mes pesa más. Así el cargo anual del seguro del auto o la colonia no lo sorprende. Puede traer las suscripciones desde <a class="gold" href="/kesef/minuyim/">Cuánto me cuesta de verdad</a>.</p>
+  <p>Esto es una calculadora, no asesoramiento. Todo se guarda en el celular. Más: <a class="gold" href="/kesef/taktziv/">Presupuesto mensual</a>  y <a class="gold" href="/kesef/mismachim/">documentos de dinero</a>.</p>
+  <h3>Los gastos que sorprenden otra vez cada año</h3>
+  <p><b>Agosto y septiembre:</b> Libros escolares, útiles y pagos de padres a la escuela. <b>Fiestas de Tishrei:</b> Comida, regalos y ropa. <b>Una vez al año:</b> Seguro del auto, inspección y patente, seguro del hogar, suscripciones anuales. <b>Verano:</b> Colonias y vacaciones. <b>Cada dos meses:</b> Impuesto municipal, agua y electricidad, que llegan en sumas más grandes porque no se cobran todos los meses. Ninguno de estos gastos es nuevo, y aun así sorprende, porque no aparece en el presupuesto mensual.</p>
+  <h3>El truco: apartar el promedio</h3>
+  <p>La herramienta calcula cuánto sale en promedio por mes entre todos los gastos fijos, incluidos los anuales. Si cada mes aparta esa suma (en una cuenta separada o en un depósito a corto plazo), el mes pesado llega cuando el dinero ya está ahí. Para los cargos escondidos en la tarjeta de crédito está el <a class="gold" href="/kesef/ashrai/">análisis del estado de cuenta de la tarjeta</a>, y para las suscripciones, <a class="gold" href="/kesef/minuyim/">Cuánto me cuesta de verdad</a>.</p>
+  <h3>Un ejemplo de la vida real</h3>
+  <p>Impuesto municipal bimestral, seguro anual del auto, inspección, libros escolares en septiembre y las fiestas en Tishrei: si divide todo entre 12, sabe cuánto apartar cada mes, y septiembre ya no desequilibra la cuenta. Combínelo con la  <a class="gold" href="/kesef/taktziv/">gestión del presupuesto familiar</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo sé qué mes es el más caro?</summary><p>Anote los gastos fijos con el mes en que se cobran, y el calendario muestra el mes más pesado.</p></details>
+  <details><summary>¿Se puede ingresar un gasto anual?</summary><p>Sí. Elija cada cuánto y en qué mes.</p></details>
+  <details><summary>¿Es asesoramiento?</summary><p>No. Es una calculadora.</p></details>
+  <details><summary>¿Se guarda la información?</summary><p>Sí, solo en su celular.</p></details>
+  <details><summary>¿Qué es un gasto fijo?</summary><p>Un gasto que se repite en un monto parecido y en una fecha conocida: alquiler, impuesto municipal, seguros, jardín de infantes, suscripciones. Un gasto anual como la inspección del auto también es fijo, solo que con otra frecuencia.</p></details>
+  <details><summary>¿Cómo prepararse para el mes más caro del año?</summary><p>Aparte cada mes el promedio mensual que calcula la herramienta. Cuando llegue el mes pesado, el dinero ya estará esperando.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Gastos fijos a lo largo del año: cuánto se cobra cada mes y cuándo llega un cargo grande. Herramienta gratis}}

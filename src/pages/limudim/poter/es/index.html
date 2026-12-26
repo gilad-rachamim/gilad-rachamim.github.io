@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "poter_es",
+ "title": "Resolver ejercicios de matemáticas: vea cómo",
+ "description": "Resolver ejercicios de matemáticas del bagrut (3, 4 o 5 unidades): escríbalo, fotografíelo o díctelo y reciba la solución paso a paso.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede fotografiar la pregunta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede fotografiar la pregunta de la hoja, escribirla o decirla en voz alta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las soluciones son siempre correctas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No siempre. El resolutor se apoya en inteligencia artificial, por eso cada solución se revisa dos veces y recibe una marca: ✓ revisado, o ⚠️ conviene verificarlo con el profesor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tarda en llegar la solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una pregunta larga tarda entre un minuto y varios minutos, porque se resuelve y luego se revisa. Conviene dejar la pantalla encendida.\"}}, {\"@type\": \"Question\", \"name\": \"¿El resolutor es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, gratis y sin registro. Hay un cupo diario gratuito, y cuando se agota puede volver a intentar más tarde.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas preguntas se pueden hacer por día?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 12 preguntas por día en cada dispositivo, para que el servicio siga siendo gratis para todos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar el resolutor durante el bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. En el bagrut el celular está prohibido, y solo se permite una calculadora científica no gráfica. El resolutor es para estudiar en casa.\"}}, {\"@type\": \"Question\", \"name\": \"¿El resolutor sirve para 3, 4 y 5 unidades?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija en la parte superior de la herramienta cuántas unidades estudia e ingrese la pregunta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago si mi respuesta es distinta de la del resolutor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recorra el desarrollo completo y busque el paso donde los caminos se separan. Si la solución quedó marcada como \\\"conviene verificarlo con el profesor\\\", pregúntele al profesor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-poter-es.js\"></script>",
+ "og_title": "Resolver ejercicios de matemáticas: vea cómo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora para el bagrut",
+   "/limudim/machshevon/es/"
+  ],
+  [
+   "El resolutor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Resolver ejercicios de matemáticas paso a paso</h1>
+  <p class="sub">Ingrese una pregunta, incluso la más difícil, y reciba la solución completa como en el cuaderno: inciso por inciso, con fórmula, sustitución, cálculo y respuesta. Cada solución se revisa dos veces antes de llegar a usted.</p>
+</header>
+
+<div class="tool" id="pt-app">
+  <div class="cx-exam" role="note">
+    <b>Para aprender, no para el examen.</b> Aquí se aprende cómo resolver, y después se resuelve solo. En el examen de bagrut (matura israelí) solo se permite una calculadora científica <b>no gráfica</b>, y el celular está prohibido.
+    El resolutor se apoya en inteligencia artificial. Es muy buena, pero no perfecta, y por eso cada solución pasa por una revisión y recibe una marca: <b><span lang="he" dir="rtl">✓</span> revisado</b> o <b><span lang="he" dir="rtl">⚠</span>️ conviene verificarlo con el profesor</b>.
+  </div>
+
+  <div class="panel" id="pt-in">
+    <div class="cx-lv" role="group" aria-label="Cuántas unidades estudio">
+      <span>Estudio:</span><button type="button" data-lv="3">3 unidades</button><button type="button" data-lv="4">4 unidades</button><button type="button" data-lv="5" class="on">5 unidades</button>
+    </div>
+    <label for="pt-q" class="pt-lbl">La pregunta</label>
+    <textarea id="pt-q" rows="6" placeholder="Escriba o pegue la pregunta, con todos los incisos. Por ejemplo: Dada la función f(x) = x·ln(2x). a. Halle el dominio. b. Halle los puntos extremos y determine su tipo."></textarea>
+    <div class="pt-topics" role="group" aria-label="Ejemplos por tema">
+      <span>Puede preguntar sobre todo. Un ejemplo por tema:</span>
+      <button type="button" data-ex="rakevet">🚆 Movimiento y trenes</button><button type="button" data-ex="ahuzim">% Porcentajes e interés</button><button type="button" data-ex="mashik">📈 Funciones y recta tangente</button><button type="button" data-ex="shetach"><span lang="he" dir="rtl">▱</span> Área e integral</button><button type="button" data-ex="sidra">🔢 Sucesiones</button><button type="button" data-ex="hastabrut">🎲 Probabilidad</button><button type="button" data-ex="trigo">📐 Trigonometría</button><button type="button" data-ex="avoda">🛠 Potencia y trabajo</button>
+    </div>
+    <div class="pt-tools">
+      <label class="btn pt-photo" for="pt-file">📷 Foto de la pregunta</label>
+      <input type="file" id="pt-file" accept="image/*" hidden>
+      <button type="button" class="btn pt-mic" id="pt-mic" aria-pressed="false">🎤 Decirla en voz alta</button>
+    </div>
+    <div class="pt-img" id="pt-img" hidden>
+      <img id="pt-imgp" alt="La foto de la pregunta">
+      <button type="button" class="linkish" id="pt-imgx">Quitar la foto</button>
+    </div>
+    <p class="note" id="pt-mic-note" hidden></p>
+    <button type="button" class="btn btn-gold pt-go" id="pt-go">Resolver con desarrollo completo</button>
+    <p class="note pt-demo">¿Quiere ver cómo queda? <button type="button" class="linkish" id="pt-demo">Ejemplo: pregunta del bagrut de verano 2024 (4 unidades)</button></p>
+  </div>
+
+  <div class="pt-wait" id="pt-wait" hidden aria-live="polite">
+    <div class="pt-spin" aria-hidden="true"></div>
+    <p id="pt-stage">Leyendo la pregunta<span lang="he" dir="rtl">…</span></p>
+    <ol class="pt-stages" id="pt-stages">
+      <li data-s="0">Leemos la pregunta</li>
+      <li data-s="1">Resolvemos inciso por inciso</li>
+      <li data-s="2">La calculadora sustituye y verifica los cálculos</li>
+      <li data-s="3">Un segundo revisor vuelve a resolver y compara</li>
+    </ol>
+    <p class="note">Una pregunta larga tarda entre un minuto y varios minutos. Vale la pena esperar, porque así la revisión es a fondo. Conviene dejar la pantalla encendida.</p>
+  </div>
+
+  <p class="pt-err" id="pt-err" role="alert" hidden></p>
+
+  <div id="pt-out" aria-live="polite"></div>
+
+  <details class="panel pt-how">
+    <summary><b>¿Cómo se revisa a sí mismo el resolutor?</b></summary>
+    <ol class="cx-steps">
+      <li><b>Primer resolutor</b> escribe el desarrollo completo, y para cada inciso también verificaciones en notación de calculadora: sustituir la solución en la ecuación, derivada, integral.</li>
+      <li><b>La calculadora</b> calcula las verificaciones por sí sola, con números, sin inteligencia artificial. Por ejemplo: sustituye la x hallada y comprueba que dé 0, o revisa la derivada en algunos puntos.</li>
+      <li><b>Segundo revisor</b> resuelve la pregunta de nuevo por su cuenta y compara la respuesta de cada inciso.</li>
+      <li>Si algo no cuadra, el resolutor recibe las observaciones y vuelve a revisar. Solo cuando todo coincide aparece <b><span lang="he" dir="rtl">✓</span> revisado</b>.</li>
+    </ol>
+    <p class="note">Probamos el resolutor con 12 preguntas de los exámenes de bagrut de verano 2024 y verano 2025, de 3, 4 y 5 unidades (problema verbal, cálculo, funciones exponenciales y logarítmicas, trigonometría, vectores, números complejos y geometría analítica). El resolutor las recibió a partir de una foto de la pregunta y llegó a la respuesta correcta en todos los incisos. Aun así, "revisado" tampoco es una promesa. Si usted obtuvo otra respuesta, es una buena oportunidad para preguntar al profesor.</p>
+  </details>
+
+  <p class="note pt-priv">No se guarda ningún dato sobre quién preguntó. Una solución que pasó la revisión (<span lang="he" dir="rtl">✓</span>) se guarda según la pregunta misma, para que quien la vuelva a hacer la reciba al instante. También se guarda un contador diario, para que el servicio siga siendo gratis para todos: hasta 12 preguntas por día en cada dispositivo. ¿Quiere resolver solo, con revisión de cada paso? <a class="gold" href="/limudim/machberet/">El cuaderno (en hebreo)</a> revisa cada línea y da pistas. ¿Quiere practicar sin inteligencia artificial? <a class="gold" href="/limudim/machshevon/">La calculadora para el bagrut</a> resuelve ecuaciones con sus pasos, y <a class="gold" href="/limudim/maslul/">Mi recorrido (en hebreo)</a> le permite practicar paso a paso.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Resolutor de preguntas de bagrut de matemáticas, para estudiar en casa</h2>
+  <p>El resolutor está pensado para alumnos que estudian para el bagrut de matemáticas de 3, 4 o 5 unidades y se trabaron en una pregunta completa: un problema de movimiento, el estudio de una función, probabilidad, sucesiones o trigonometría. Escriba la pregunta, fotografíela de la hoja o dígala en voz alta, y reciba la solución como en el cuaderno: para cada inciso, la fórmula, la sustitución, el cálculo y la respuesta.</p>
+  <h3>Cómo se revisa a sí mismo el resolutor</h3>
+  <p>El resolutor se apoya en inteligencia artificial, y por eso no confía en sí mismo. La calculadora sustituye las respuestas y verifica los cálculos con números, y un segundo revisor resuelve la pregunta de nuevo y compara. La solución que pasa todas las revisiones recibe <span lang="he" dir="rtl">✓</span> revisado, y si algo no cuadró aparece <span lang="he" dir="rtl">⚠</span>️ conviene verificarlo con el profesor. Una pregunta larga tarda entre un minuto y varios minutos. Hay un cupo diario gratuito, y a veces el resolutor está saturado y pide volver a intentar más tarde.</p>
+  <h3>Cómo estudiar bien con un resolutor</h3>
+  <p>Lo mejor es intentar primero solo, y solo después abrir la solución y comparar. Cuando ya la entendió, conviene resolver una pregunta parecida sin ayuda. El resolutor es para aprender, no para el examen: en el bagrut el celular está prohibido, y solo se permite una calculadora científica no gráfica.</p>
+  <h3>Para padres y profesores</h3>
+  <p>Un padre que no recuerda la materia puede recorrer con su hijo la solución paso a paso y preguntarle por qué cada paso es correcto. Los profesores pueden usar el resolutor para preparar la solución de una pregunta de un examen anterior, y revisarla ellos mismos antes de repartirla en clase. ¿Quiere ver cómo queda antes de probar? En la página hay un ejemplo completo, una pregunta del bagrut de verano 2024 de 4 unidades, con todos los incisos.</p>
+  <h3>Verificar una solución que usted escribió</h3>
+  <p>¿Resolvió solo y quiere saber si acertó? Ingrese la pregunta y compare su respuesta con la de cada inciso. Si le dio distinto, recorra el desarrollo completo y busque dónde se separan los caminos: casi siempre es un error de signo, una sustitución en la fórmula equivocada o un dominio olvidado. Quien quiera revisar cada línea que escribe lo encontrará en el <a class="gold" href="/limudim/machberet/">cuaderno (en hebreo)</a>, que da una pista en lugar de la respuesta.</p>
+  <h3>Qué preguntas se pueden resolver</h3>
+  <p>Puede preguntar sobre cualquier tema del programa: problemas de movimiento y de trabajo, porcentajes e interés, sucesiones aritméticas y geométricas, probabilidad, trigonometría, estudio de funciones con derivada y recta tangente, y áreas mediante integrales. En 5 unidades, también vectores, números complejos y geometría analítica. Debajo del cuadro de la pregunta hay un ejemplo de cada tema, y al tocarlo se completa una pregunta de ejemplo.</p>
+  <h3>Cómo ingresar la pregunta para que se resuelva bien</h3>
+  <p>Lo más importante: ingrese la pregunta completa, con todos los datos y todos los incisos, porque el inciso b suele apoyarse en la respuesta del inciso a. En la foto, conviene que la hoja esté derecha y bien iluminada, y que la pregunta entera entre en la imagen. Al escribir, ponga las potencias con ^, por ejemplo x^2, y la raíz como sqrt. Y elija arriba cuántas unidades estudia, para que el desarrollo se ajuste a su materia.</p>
+  <h3>Problemas de matemáticas de bagrut antes del examen</h3>
+  <p>En las semanas previas al bagrut, muchos alumnos resuelven exámenes de años anteriores. Aquí el resolutor ayuda: resuelva solo una pregunta del examen, y las preguntas en las que se trabó ingréselas en el resolutor para aprender el camino. Después conviene volver a la misma pregunta al cabo de uno o dos días y resolverla otra vez sin ayuda. Así se ve si el método realmente quedó. El servicio es gratis, sin registro y sin anuncios, con un cupo diario por dispositivo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Se puede fotografiar la pregunta?</summary><p>Sí. Puede fotografiar la pregunta de la hoja, escribirla o decirla en voz alta.</p></details>
+  <details><summary>¿Las soluciones son siempre correctas?</summary><p>No siempre. El resolutor se apoya en inteligencia artificial, por eso cada solución se revisa dos veces y recibe una marca: <span lang="he" dir="rtl">✓</span> revisado, o <span lang="he" dir="rtl">⚠</span>️ conviene verificarlo con el profesor.</p></details>
+  <details><summary>¿Cuánto tarda en llegar la solución?</summary><p>Una pregunta larga tarda entre un minuto y varios minutos, porque se resuelve y luego se revisa. Conviene dejar la pantalla encendida.</p></details>
+  <details><summary>¿El resolutor es gratis?</summary><p>Sí, gratis y sin registro. Hay un cupo diario gratuito, y cuando se agota puede volver a intentar más tarde.</p></details>
+  <details><summary>¿Cuántas preguntas se pueden hacer por día?</summary><p>Hasta 12 preguntas por día en cada dispositivo, para que el servicio siga siendo gratis para todos.</p></details>
+  <details><summary>¿Se puede usar el resolutor durante el bagrut?</summary><p>No. En el bagrut el celular está prohibido, y solo se permite una calculadora científica no gráfica. El resolutor es para estudiar en casa.</p></details>
+  <details><summary>¿El resolutor sirve para 3, 4 y 5 unidades?</summary><p>Sí. Elija en la parte superior de la herramienta cuántas unidades estudia e ingrese la pregunta.</p></details>
+  <details><summary>¿Qué hago si mi respuesta es distinta de la del resolutor?</summary><p>Recorra el desarrollo completo y busque el paso donde los caminos se separan. Si la solución quedó marcada como "conviene verificarlo con el profesor", pregúntele al profesor.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

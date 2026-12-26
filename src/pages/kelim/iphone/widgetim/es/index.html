@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "iphone_widgetim_es",
+ "title": "Widgets iPhone: agréguelos a su pantalla",
+ "description": "Widgets iPhone explicados con franqueza: qué es un widget, cómo agregarlo a la pantalla de inicio y un creador de iconos. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#wg-cv{width:132px;height:132px;border-radius:30px;display:block;margin:.6rem auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se agrega un widget en iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mantenga pulsado un espacio vacío de la pantalla de inicio, 'Editar', 'Agregar widget', elija el widget y el tamaño, 'Agregar widget' y luego 'Listo'.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar un widget desde un sitio web, sin aplicación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. En iPhone un widget solo viene de una aplicación instalada. Desde un sitio web se puede agregar un icono a la pantalla de inicio, y eso es lo que hace este creador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay widgets gratis para iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Las aplicaciones de Apple tienen widgets integrados gratis: Reloj, Calendario, Clima, Recordatorios, Notas y más.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se cambia el icono de una aplicación en iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la aplicación Atajos cree un atajo que abra la aplicación y agréguelo a la pantalla de inicio con una imagen propia.\"}}, {\"@type\": \"Question\", \"name\": \"¿El icono que creé se guarda con ustedes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El icono se dibuja en el celular y no se envía a ningún lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se cancela la suscripción de una aplicación de widgets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Ajustes pulse su nombre, entre en 'Suscripciones', elija la aplicación y cancele.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro, sin anuncios y sin suscripción.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-es.js\" defer></script><script src=\"/assets/iphone-widget.js\" defer></script>",
+ "og_title": "Widgets iPhone: agréguelos a su pantalla",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para iPhone",
+   "/kelim/iphone/es/"
+  ],
+  [
+   "Widgets e iconos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Widgets iPhone: agréguelos y cree su propio icono</h1>
+  <p class="sub">Primero, la verdad: un widget real solo viene de una aplicación. Un sitio web no puede crear un widget. Lo que sí se puede, gratis y sin suscripción: un icono con su propio diseño en la pantalla de inicio, que abre una herramienta con un toque.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="wg-h">
+  <h2 id="wg-h">Creador de iconos para la pantalla de inicio</h2>
+  <div class="ip-field"><label for="wg-tool">¿Qué herramienta abrirá el icono?</label><select id="wg-tool"><option value="/kelim/iphone/" data-n="הכלים שלי" data-e="🧰">🧰 Mis herramientas</option><option value="/kelim/tamlul/" data-n="תמלול" data-e="🎙">🎙 Transcripción</option><option value="/kelim/iphone/sricat-mismachim/" data-n="סורק" data-e="📄">📄 Escáner</option><option value="/kelim/machshev/mi-mitkasher/" data-n="מי מתקשר" data-e="📞">📞 Quién llama</option><option value="/kelim/machshev/chatima/" data-n="חתימה" data-e="✍️">✍️ Firma</option><option value="/kelim/iphone/nikud/" data-n="ניקוד" data-e="אָ">אָ Nikud (vocales hebreas)</option><option value="/kelim/iphone/hakltat-sichot/" data-n="הקלטת שיחה" data-e="⏺">⏺ Grabar llamada</option><option value="/kelim/iphone/zman-masach/" data-n="זמן מסך" data-e="⏳">⏳ Tiempo de pantalla</option><option value="/kelim/iphone/hatraot-cherum/" data-n="התראות חירום" data-e="🚨">🚨 Alertas de emergencia</option><option value="/kelim/" data-n="כל הכלים" data-e="⭐">⭐ Todas las herramientas</option></select></div>
+  <canvas id="wg-cv" width="512" height="512" role="img" aria-label="Vista previa del icono"></canvas>
+  <div class="ip-field"><label for="wg-emo">El símbolo del centro (emoji o letra)</label><input id="wg-emo" type="text" maxlength="4" autocomplete="off"></div>
+  <div class="ip-field"><label for="wg-name">El nombre que aparecerá debajo del icono</label><input id="wg-name" type="text" maxlength="30" autocomplete="off"></div>
+  <p id="wg-col-l"><b>Color</b></p>
+  <div class="ip-chips" id="wg-color" role="group" aria-labelledby="wg-col-l"><button type="button" data-c="gold" aria-pressed="true">Dorado</button><button type="button" data-c="blue" aria-pressed="false">Azul</button><button type="button" data-c="green" aria-pressed="false">Verde</button><button type="button" data-c="red" aria-pressed="false">Rojo</button><button type="button" data-c="purple" aria-pressed="false">Morado</button><button type="button" data-c="dark" aria-pressed="false">Oscuro</button></div>
+  <div class="actions">
+    <button class="btn btn-gold btn-block" id="wg-apply" type="button">Crear icono para la pantalla de inicio</button>
+    <button class="btn btn-line" id="wg-save" type="button">🖼 Guardar el icono como imagen</button>
+  </div>
+  <div class="ip-out" id="wg-ready" hidden>
+    <h3>El icono "<span id="wg-ready-name"></span>" está listo. Ahora agréguelo</h3>
+    <ol class="ip-steps">
+      <li>Pulse el botón de compartir de Safari (sin pasar a otra página).</li>
+      <li>Elija <b>Agregar a pantalla de inicio</b>.</li>
+      <li>Pulse <b>Agregar</b>. El icono aparece en la pantalla de inicio y abre la herramienta que eligió.</li>
+    </ol>
+    <p class="ip-why">¿Salió un icono distinto del que vio? Guarde el icono como imagen y úsela en la aplicación Atajos: en los detalles del atajo elija agregarlo a la pantalla de inicio, y allí seleccione la imagen.</p>
+  </div>
+  <p class="ip-warn">🔒 El icono se dibuja en su celular. Ninguna imagen ni elección se envía a un servidor.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="wg-h2">
+  <h2 id="wg-h2">Cómo agregar un widget real en iPhone</h2>
+  <ol class="ip-steps">
+    <li>Mantenga pulsado un espacio vacío de la pantalla de inicio hasta que los iconos se muevan.</li>
+    <li>Pulse <b>Editar</b> y luego <b>Agregar widget</b>.</li>
+    <li>Elija un widget, deslice entre los tamaños y pulse <b>Agregar widget</b>.</li>
+    <li>Arrástrelo al lugar deseado y pulse <b>Listo</b>.</li>
+  </ol>
+  <p class="ip-why">Según la guía de Apple. Los nombres pueden variar un poco entre versiones.</p>
+</section>
+<p class="ip-test">Probado en una simulación de iPhone y de Android en el navegador, no en un iPhone real. ¿Encontró algo que no funciona? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Widgets para iPhone: qué conviene saber antes de descargar una aplicación</h2>
+  <p>Un widget es una ventanita en la pantalla de inicio que muestra información sin abrir una aplicación: el clima, el calendario, la batería. En iPhone, cada widget pertenece a una aplicación instalada en el dispositivo. No hay forma de agregar un widget desde un sitio web, y quien prometa lo contrario engaña. Por eso esta página separa dos cosas: los widgets reales, que vienen de aplicaciones, y los iconos de diseño propio, que se pueden crear aquí gratis.</p>
+  <h3>Qué widgets ya trae el iPhone</h3>
+  <p>Muchos más de lo que parece. Las aplicaciones de Apple tienen widgets integrados: Reloj, Calendario, Clima, Recordatorios, Notas, Fotos, Baterías y más. Antes de descargar una aplicación de widgets, vale la pena revisar la lista que se abre al pulsar "Agregar widget". La mayor parte de lo que la gente busca ya está ahí.</p>
+  <h3>Aplicaciones de widgets en la tienda: a qué prestar atención</h3>
+  <p>Muchas aplicaciones de temas y widgets ofrecen una prueba gratis corta y después una suscripción semanal que se renueva sola. Antes de confirmar, lea el precio y el periodo de cobro en la pantalla de confirmación de App Store. Una suscripción ya iniciada se cancela en Ajustes, pulsando su nombre y luego "Suscripciones".</p>
+  <h3>Cuál es la diferencia entre un widget y un icono</h3>
+  <p>Un widget muestra información que se actualiza. Un icono es un botón: se pulsa y abre algo. Quien quiere una pantalla de inicio diseñada, con iconos de un mismo color, en realidad necesita iconos y no widgets. Eso es lo que hace el creador de arriba.</p>
+  <h3>Cómo funciona el creador de iconos</h3>
+  <p>Elija herramienta, símbolo, nombre y color. Pulse "Crear icono para la pantalla de inicio" y luego, en el botón de compartir de Safari, elija "Agregar a pantalla de inicio". El icono creado abre la herramienta que eligió. El dibujo se hace en el propio celular, sin subirlo a un servidor y sin marca de agua.</p>
+  <h3>Cómo cambiar el icono de una aplicación existente</h3>
+  <p>Con la aplicación Atajos de Apple: cree un atajo que abra la aplicación y, en los detalles del atajo, elija agregarlo a la pantalla de inicio con una imagen propia. La imagen se puede preparar aquí, con el botón "Guardar el icono como imagen". Más sobre atajos: <a class="gold" href="/kelim/iphone/kizurei-derech/">atajos en iPhone</a>.</p>
+  <h3>Widgets en la pantalla bloqueada</h3>
+  <p>También en la pantalla bloqueada se pueden agregar widgets pequeños: mantenga pulsada la pantalla bloqueada y elija personalizarla. Allí también los widgets vienen solo de aplicaciones instaladas.</p>
+  <h3>¿Los widgets gastan la batería?</h3>
+  <p>Un widget que se actualiza con frecuencia, como el del clima o la ubicación, consume un poco de batería. Un icono agregado a la pantalla de inicio no consume nada: es solo un enlace. Es otra razón para preferir iconos cuando lo único que se quiere es acceso rápido.</p>
+  <h3>Ideas de iconos útiles</h3>
+  <p><a class="gold" href="/kelim/tamlul/">Transcripción de grabaciones</a> con un toque, <a class="gold" href="/kelim/iphone/sricat-mismachim/">escáner de documentos</a>, <a class="gold" href="/kelim/machshev/mi-mitkasher/">quién llama</a>, <a class="gold" href="/kelim/machshev/chatima/">firma en PDF</a> y <a class="gold" href="/kelim/iphone/nikud/">teclado de nikud</a>. Cada una puede estar en la pantalla de inicio como una aplicación.</p>
+  <h3>Cómo quitar un widget o un icono</h3>
+  <p>Mantenga pulsado el widget o el icono y elija quitarlo. Quitar un icono agregado desde Safari no borra nada del celular: es solo un enlace, y se puede volver a agregar cuando quiera. Quitar un widget no borra su aplicación.</p>
+  <h3>Pila de widgets: varios widgets en un mismo lugar</h3>
+  <p>Para ahorrar espacio, arrastre un widget encima de otro del mismo tamaño. Se crea una pila, y se desliza hacia arriba y abajo para pasar de un widget a otro. Así una sola pantalla de inicio reúne calendario, clima y recordatorios sin llenarse.</p>
+  <h3>Y todas las demás herramientas</h3>
+  <p>Todas las <a class="gold" href="/kelim/iphone/">herramientas para iPhone</a> están en una sola página. Gratis, sin registro, sin anuncios y sin suscripción.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se agrega un widget en iPhone?</summary><p>Mantenga pulsado un espacio vacío de la pantalla de inicio, 'Editar', 'Agregar widget', elija el widget y el tamaño, 'Agregar widget' y luego 'Listo'.</p></details>
+  <details><summary>¿Se puede agregar un widget desde un sitio web, sin aplicación?</summary><p>No. En iPhone un widget solo viene de una aplicación instalada. Desde un sitio web se puede agregar un icono a la pantalla de inicio, y eso es lo que hace este creador.</p></details>
+  <details><summary>¿Hay widgets gratis para iPhone?</summary><p>Sí. Las aplicaciones de Apple tienen widgets integrados gratis: Reloj, Calendario, Clima, Recordatorios, Notas y más.</p></details>
+  <details><summary>¿Cómo se cambia el icono de una aplicación en iPhone?</summary><p>En la aplicación Atajos cree un atajo que abra la aplicación y agréguelo a la pantalla de inicio con una imagen propia.</p></details>
+  <details><summary>¿El icono que creé se guarda con ustedes?</summary><p>No. El icono se dibuja en el celular y no se envía a ningún lado.</p></details>
+  <details><summary>¿Cómo se cancela la suscripción de una aplicación de widgets?</summary><p>En Ajustes pulse su nombre, entre en 'Suscripciones', elija la aplicación y cancele.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro, sin anuncios y sin suscripción.</p></details>
+</section>
+<!--/seo-txt-->

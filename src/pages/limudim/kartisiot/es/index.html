@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kartisiot_es",
+ "title": "Flashcards online gratis: cree y repase ya",
+ "description": "Flashcards online gratis sin registro: pegue una pregunta y su respuesta por línea, incluso desde Excel, y repase con repetición espaciada.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es la repetición espaciada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un método de estudio en el que la tarjeta que usted sabe vuelve después de un tiempo cada vez más largo, y la que no sabe vuelve pronto. Así practica sobre todo lo difícil.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo ingreso muchas palabras de una vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue una lista, una línea por tarjeta, con un separador entre la pregunta y la respuesta: guion, dos puntos, igual o tabulación de Excel. También puede elegir su propio separador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo compartir un mazo con amigos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. \\\"Compartir con un enlace\\\" crea un enlace, y quien lo abre recibe su propia copia de las tarjetas. Su progreso no se envía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guardan las tarjetas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en su celular o computadora. Puede guardar una copia de seguridad en un archivo y restaurarla desde él.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo al día hay que practicar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Diez minutos al día bastan para la mayoría de los alumnos. Es más importante practicar cada día que mucho de una vez.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo pasar una lista desde Excel o Google Sheets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Copie dos columnas, pregunta y respuesta, y pegue. El separador de tabulación se detecta solo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script>",
+ "og_title": "Flashcards online gratis: cree y repase ya",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Tarjetas de repaso",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Flashcards online para estudiar mejor</h1>
+  <p class="sub">Pegue preguntas y respuestas y practique unos minutos al día. Lo que ya sabe vuelve despacio, y lo difícil vuelve pronto.</p>
+</header>
+
+<div class="tool">
+  <div class="share-box" id="fc-incoming" hidden>
+    <b id="fc-in-t" style="color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <span class="note" id="fc-in-ex"></span>
+    <div class="btns"><button class="btn btn-gold" type="button" id="fc-in-add">Agregar a mis mazos</button><button class="btn btn-line btn-sm" type="button" id="fc-in-no">Ahora no</button></div>
+  </div>
+  <div id="fc-home">
+    <p class="hk-strip" data-hk="kartisiot" data-goal="5" data-tool="kartisiot" data-what="חזרה" hidden></p>
+    <div class="panel">
+      <div class="field"><label for="fc-deck">El mazo</label><select id="fc-deck"></select></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="fc-new">+ Mazo nuevo</button><button class="btn btn-line btn-sm" type="button" id="fc-ren">Cambiar el nombre</button><button class="linkish" type="button" id="fc-delete">Borrar el mazo</button></div>
+      <div class="stat3"><div><b id="fc-n-due">0</b><span>Para hoy</span></div><div><b id="fc-n-all">0</b><span>En el mazo</span></div><div><b id="fc-n-known">0</b><span>Ya las sabe</span></div></div>
+      <button class="btn btn-gold btn-block big" type="button" id="fc-start">Empezar el repaso</button>
+      <div class="btns c"><button class="btn btn-line btn-sm" type="button" id="fc-all">Practicar todo el mazo</button><button class="btn btn-line btn-sm" type="button" id="fc-share">🔗 Compartir con un enlace</button></div>
+      <div class="share-box" id="fc-share-box" hidden>
+        <b style="color:var(--cream)">El enlace al mazo está listo</b>
+        <span class="note" id="fc-share-n"></span>
+        <input type="text" id="fc-share-url" readonly aria-label="El enlace al mazo">
+        <div class="btns"><a class="btn btn-gold btn-sm" id="fc-share-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="fc-share-copy">Copiar el enlace</button></div>
+        <span class="note">Quien haga clic en el enlace recibe su propia copia de las tarjetas. Su progreso no se envía, y las tarjetas no pasan por ningún servidor: están dentro del propio enlace.</span>
+      </div>
+      <label class="checks"><span style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="fc-rev"> Invertir: mostrar la respuesta y preguntar cuál es la pregunta</span></label>
+    </div>
+
+    <div class="panel">
+      <h2>Agregar tarjetas</h2>
+      <div class="field"><label for="fc-text">Una línea por tarjeta: pregunta, separador, respuesta</label>
+        <textarea id="fc-text" placeholder="apple - manzana
+¿Qué es muktzé? - algo que no se puede mover en Shabat
+2+2 = 4"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="fc-sep">El separador</label><select id="fc-sep">
+          <option value="auto">Detectar automáticamente</option><option value="dash">Guion ( - )</option><option value="colon">Dos puntos ( : )</option><option value="eq">Igual ( = )</option><option value="tab">Tabulación (de Excel o Google Sheets)</option><option value="pipe">Barra ( | )</option><option value="semi">Punto y coma ( ; )</option><option value="custom">Otro…</option></select></div>
+        <div class="field" id="fc-sep-c-wrap" hidden><label for="fc-sep-c">Mi separador</label><input id="fc-sep-c" type="text" maxlength="5" placeholder="Por ejemplo: &gt;&gt;"></div>
+      </div>
+      <button class="btn btn-gold" type="button" id="fc-add">Agregar al mazo</button>
+      <p class="status" id="fc-add-st" role="status"></p>
+      <details><summary>Todas las tarjetas del mazo (<span id="fc-list-n">0</span>)</summary><ul class="clist" id="fc-list" style="margin-top:.6rem"></ul></details>
+    </div>
+
+    <details class="panel"><summary>¿Cómo funciona?</summary>
+      <p>Cada tarjeta está en una de seis "cajas". Cuando usted la sabe, sube de caja y el próximo repaso se aleja: mañana, en 3 días, una semana, dos semanas, un mes. Cuando no la sabe, vuelve al principio y aparece otra vez en la misma ronda. Así practica sobre todo lo difícil y recuerda por mucho tiempo. El método se llama "repetición espaciada".</p>
+      <p>Consejo: en inglés, el botón 🔊 lee la palabra en voz alta. En la computadora, la barra espaciadora muestra la respuesta, 1 = la sabía, 2 = no la sabía.</p>
+    </details>
+  </div>
+
+  <div id="fc-play" hidden>
+    <div id="fc-cardbox">
+      <div class="fmeta"><span id="fc-pos"></span><button class="say" type="button" id="fc-say" aria-label="Leer en voz alta">🔊</button></div>
+      <div class="fcard" style="margin-top:.5rem" aria-live="polite"><div><div class="q" id="fc-q"></div><div class="a" id="fc-a" hidden></div></div></div>
+      <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="fc-show">Mostrar la respuesta</button></div>
+      <div class="btns" id="fc-judge" hidden style="margin-top:1rem"><button class="btn btn-ok big" type="button" id="fc-yes">La sabía <span lang="he" dir="rtl">✓</span></button><button class="btn btn-no big" type="button" id="fc-no">No la sabía</button></div>
+      <p style="text-align:center;margin-top:1rem"><button class="linkish" type="button" id="fc-stop">Detener y volver a los mazos</button></p>
+    </div>
+    <div id="fc-end" class="sum-box" hidden style="text-align:center">
+      <div class="big-n" id="fc-end-t"></div>
+      <p id="fc-end-n"></p>
+      <div class="btns c" style="margin-top:1rem"><button class="btn btn-gold" type="button" id="fc-back">Volver a los mazos</button><button class="btn btn-line" type="button" id="fc-again">Otra ronda completa</button></div>
+      <div id="fc-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="local-note"><span>🔒</span><span>Las tarjetas se guardan solo en este celular. Nadie las ve, ni siquiera yo.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="fc-copy">Copiar el mazo como texto (para enviar a un amigo)</button><button class="linkish" type="button" id="fc-export">Guardar una copia de seguridad en un archivo</button><label class="linkish" style="cursor:pointer">Restaurar desde un archivo<input type="file" id="fc-import" accept=".json,application/json" hidden></label></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Tarjetas de repaso inteligentes gratis: pegue preguntas y respuestas y practique con repetición espaciada" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tarjetas de repaso que ayudan a recordar por mucho tiempo</h2>
+  <p>Las tarjetas sirven a todo el que tenga que memorizar mucho: palabras en inglés, conceptos de historia y biología, fórmulas, nombres y fechas. Son útiles para alumnos desde primaria hasta universitarios, y para padres que ayudan a su hijo a prepararse para un examen.</p>
+  <h3>Cómo se usa</h3>
+  <p>Cree un mazo y pegue una línea por tarjeta: pregunta, separador y respuesta, por ejemplo apple - manzana. El separador se detecta solo, y también funcionan las columnas copiadas de Excel o de Google Sheets. Después presione "Empezar el repaso". Verá la pregunta, piense y abra la respuesta. ¿La sabía? La tarjeta volverá en unos días. ¿No la sabía? Volverá en la misma ronda y otra vez mañana.</p>
+  <h3>Qué es la repetición espaciada</h3>
+  <p>Cada tarjeta está en una de seis cajas. Cada vez que la sabe, sube de caja y el próximo repaso se aleja: mañana, en tres días, una semana, dos semanas, un mes. Así practica sobre todo lo difícil, y unos minutos al día bastan para recordar por mucho tiempo. En inglés hay un botón que lee la palabra en voz alta, y en la computadora puede practicar con el teclado.</p>
+  <h3>Para padres y maestros</h3>
+  <p>Una maestra puede preparar un mazo de palabras para la clase y enviarlo con un enlace, y cada alumno recibe su propia copia. Los padres pueden preparar con el niño un mazo para el próximo examen y practicar con él cinco minutos cada noche. Puede abrir varios mazos, uno por materia, e invertir un mazo para ver la respuesta y preguntar cuál es la pregunta. Las tarjetas se guardan solo en el celular, y nadie las ve, ni siquiera yo. Puede guardar una copia de seguridad en un archivo. Todo gratis y sin registro.</p>
+  <h3>Cuántas tarjetas al día</h3>
+  <p>De diez a veinte nuevas al día, más los repasos que la herramienta programa. Es mejor diez minutos cada día que una hora antes del examen. Quien agrega cien tarjetas en un solo día recibirá unos días después una gran pila de repasos de golpe. Un ritmo pequeño y constante mantiene el repaso diario corto y agradable. Cuando falta una semana para el examen, puede presionar "Practicar todo el mazo" y repasar todo, incluso lo que aún no le toca.</p>
+  <h3>También para el inglés del bagrut</h3>
+  <p>Pegue la lista de palabras de su maestro: palabra en inglés, guion y traducción. El botón de lectura en voz alta pronuncia la palabra, así que también aprende cómo se dice. Conviene practicar también al revés: marque "Invertir", vea la traducción e intente recordar la palabra en inglés. Es más difícil, y justamente por eso fortalece. Cuando las palabras ya estén bien fijadas, puede practicarlas en un juego contra un amigo en <a class="gold" href="/limudim/krav-anglit/">Duelo de vocabulario en inglés</a>.</p>
+  <h3>Cómo escribir una buena tarjeta</h3>
+  <p>Una buena tarjeta pregunta una sola cosa. "¿Qué hizo Herzl en 1897?" es mejor que "Hable sobre el sionismo". Una respuesta corta es fácil de comprobar: la sabía o no la sabía. Divida un tema grande en varias tarjetas pequeñas, cada una con una pregunta clara. En las fórmulas, escriba en la pregunta cuándo se usa la fórmula y en la respuesta la fórmula misma. Y es importante ser honesto: si la respuesta le salió solo a medias, presione "No la sabía". La tarjeta volverá pronto, y eso es justo lo que hace falta.</p>
+  <h3>Tarjetas de memoria en línea o tarjetas de papel</h3>
+  <p>Las tarjetas de papel funcionan, pero hay que recordar por cuenta propia cuál repasar y cuándo. Aquí lo hace la herramienta: cada día muestra solo lo que toca y mantiene el orden. No hace falta registrarse y no hay anuncios, y las tarjetas no salen del dispositivo. Quien prepare un plan antes de un examen puede incluir el repaso diario en el <a class="gold" href="/limudim/mivchan/">Plan de estudio para un examen</a>.</p>
+  <p>Para repasar en clase: <a class="gold" href="/limudim/kahoot/">Kahoot en hebreo</a> <span lang="he" dir="rtl">–</span> un cuestionario listo por tema.</p>
+<p><a class="gold" href="/limudim/milim-be-ot/">Palabras por letra para primer grado</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es la repetición espaciada?</summary><p>Un método de estudio en el que la tarjeta que usted sabe vuelve después de un tiempo cada vez más largo, y la que no sabe vuelve pronto. Así practica sobre todo lo difícil.</p></details>
+  <details><summary>¿Cómo ingreso muchas palabras de una vez?</summary><p>Pegue una lista, una línea por tarjeta, con un separador entre la pregunta y la respuesta: guion, dos puntos, igual o tabulación de Excel. También puede elegir su propio separador.</p></details>
+  <details><summary>¿Puedo compartir un mazo con amigos?</summary><p>Sí. "Compartir con un enlace" crea un enlace, y quien lo abre recibe su propia copia de las tarjetas. Su progreso no se envía.</p></details>
+  <details><summary>¿Dónde se guardan las tarjetas?</summary><p>Solo en su celular o computadora. Puede guardar una copia de seguridad en un archivo y restaurarla desde él.</p></details>
+  <details><summary>¿Cuánto tiempo al día hay que practicar?</summary><p>Diez minutos al día bastan para la mayoría de los alumnos. Es más importante practicar cada día que mucho de una vez.</p></details>
+  <details><summary>¿Puedo pasar una lista desde Excel o Google Sheets?</summary><p>Sí. Copie dos columnas, pregunta y respuesta, y pegue. El separador de tabulación se detecta solo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

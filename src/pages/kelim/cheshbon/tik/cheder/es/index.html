@@ -1,0 +1,242 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_tik_cheder_es",
+ "title": "Portal de clientes para contadores: créelo gratis",
+ "description": "Portal de clientes para contadores y asesores fiscales, gratis: un enlace por cliente para que fotografíe sus recibos, el formulario 106 y donaciones.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-tik.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-hatzaa.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. Sin suscripción y sin límite de clientes. Los archivos se guardan en el Google Drive del estudio, y toda cuenta de Google incluye 15GB gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guardan los documentos de los clientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en el Google Drive del estudio, en la carpeta «Tik mismajim lalekojot» (expediente de documentos de clientes, con el nombre en hebreo), por año, cliente y carpeta. El código que recibe los archivos se ejecuta en la cuenta de Google del estudio, y el sitio de herramientas no guarda ningún archivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El cliente tiene que descargar una aplicación o registrarse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Abre su enlace personal en el celular, elige una carpeta y fotografía. No hay contraseña ni registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué Google dice que la aplicación no está verificada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque es un código que usted mismo creó en su cuenta, y no una aplicación publicada en la tienda de Google. El permiso se concede solo a su propio código, y puede leerlo entero antes de aprobar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no se identifica con el documento de identidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque un número de identidad es fácil de adivinar o de averiguar. Cada cliente recibe un enlace con un código aleatorio largo, y se puede cerrar con un clic.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se recibe con la sociedad en el proyecto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El sistema completo es gratuito para todo estudio, sin límite. La sociedad en el proyecto es una sociedad en un proyecto de jésed, no una inversión ni una suscripción, y cada nivel se ajusta personalmente con Gilad Rachamim según lo que el estudio necesite. Los niveles son múltiplos de Jai, por año: 180 ₪ agregan logo y color del estudio, lectura automática de recibos, recordatorios por correo, carpetas personales, expediente completo con un clic, importación desde Excel y documentos para firmar; 360 ₪ agregan la instalación junto con Gilad Rachamim y soporte directo por WhatsApp en la temporada de declaraciones; 900 ₪ son la sociedad fundadora, con el nombre del estudio en la página, adaptación al estudio, prioridad en los pedidos de mejora y presupuestos diseñados para clientes (qué reciben, cuánto cuesta, y aprobación con un clic que queda registrada en la hoja); y 1.800 ₪ son la sociedad VIP, con video de demostración, folleto y mensajes listos con la marca del estudio para difundir a los clientes, y para el estudio sin logo también la creación de un logo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-tik-es.js\" defer></script><script src=\"/assets/cheshbon-maam-es.js\" defer></script><script src=\"/assets/cheshbon-tik-maam-es.js\" defer></script><script src=\"/assets/cheshbon-tik-cheder-es.js\" defer></script><script src=\"/assets/cheshbon-hatzaa-es.js\" defer></script>",
+ "og_title": "Portal de clientes para contadores: créelo gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Documentos para la declaración anual",
+   "/kelim/cheshbon/tik/es/"
+  ],
+  [
+   "Sala del contador",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Portal de clientes para contadores: créelo gratis</h1>
+  <p class="sub">Cada cliente recibe un enlace personal, fotografía recibos y documentos durante el año, y todo entra en su Google Drive ordenado por año, cliente y carpeta. A fin de año la planilla ya está lista, sin que el cliente tenga que ir a la oficina.</p>
+</header>
+
+<div class="tool ch" id="cheder">
+  <p class="msg" id="cd-msg" aria-live="polite"></p>
+
+  <!-- לפני החיבור: התקנה -->
+  <div id="cd-setup">
+    <form class="k-form" id="cd-install" novalidate onsubmit="return false">
+      <h2>Instalación, una sola vez, unos 5 minutos</h2>
+      <p class="hint">El código se ejecuta en la cuenta de Google del estudio y los archivos se guardan solo en su Drive. El sitio de herramientas solo entrega las páginas.</p>
+      <ol class="cd-steps">
+        <li>Entre en <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> con la cuenta de Google del estudio. Se abre un <b>proyecto nuevo</b>.</li>
+        <li>Haga clic en <button class="btn btn-gold btn-sm" type="button" id="cd-copy-code">Copiar el código</button>, borre lo que haya escrito en el editor y pegue. Guarde (Ctrl+S).
+          <span class="msg" id="cd-code-msg"></span><textarea id="cd-code" readonly hidden aria-label="Código para copiar"></textarea>
+          <span class="hint">¿Quiere leerlo antes? <a class="gold" href="/assets/cheshbon-tik-script.txt" target="_blank" rel="noopener">El código completo</a>, unas 200 líneas con explicaciones (en hebreo).</span></li>
+        <li>Arriba elija la función <code>setup</code> y haga clic en <b>Ejecutar</b> (Run). Google pedirá permiso: <b>Revisar permisos</b> <span lang="he" dir="rtl">→</span> elija la cuenta <span lang="he" dir="rtl">→</span> «Google no ha verificado esta aplicación» <span lang="he" dir="rtl">→</span> <b>Configuración avanzada</b> <span lang="he" dir="rtl">←</span> <b>Ir al proyecto</b> <span lang="he" dir="rtl">→</span> marque <b>«Seleccionar todo»</b> <span lang="he" dir="rtl">←</span> <b>Continuar</b>. Es importante marcar todo: sin eso los correos (recordatorios y «Terminé de subir») no salen. Esto ocurre porque es su propio código, no una aplicación de la tienda. Los permisos: el Drive y la hoja de cálculo, el envío de correo desde su cuenta (para los recordatorios y para «Terminé de subir») y la programación.</li>
+        <li><b>Implementar</b> (Deploy) <span lang="he" dir="rtl">←</span> <b>Nueva implementación</b> <span lang="he" dir="rtl">→</span> Tipo: <b>Aplicación web</b> (Web app). «Ejecutar como»: <b>Yo</b>. «Quién tiene acceso»: <b>Cualquier usuario</b> (Anyone). Haga clic en <b>Implementar</b>. Google volverá a pedir <b>Autorizar acceso</b>: apruebe exactamente igual que en el paso 3. Al final haga clic en <b>Copiar</b> junto a la dirección que termina en<code>/exec</code>.</li>
+        <li>Péguela aquí, escriba el nombre del estudio y listo.</li>
+      </ol>
+    </form>
+    <form class="k-form" id="cd-connect" novalidate>
+      <div class="field"><label for="cd-url">Dirección de la Web app (termina en /exec)</label><input id="cd-url" type="url" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="row2">
+        <div class="field"><label for="cd-oname">Nombre del estudio, tal como lo verán los clientes</label><input id="cd-oname" type="text" maxlength="80" autocomplete="organization"></div>
+        <div class="field"><label for="cd-key">Clave del estudio (solo al conectar otro dispositivo)</label><input id="cd-key" type="text" dir="ltr" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <button class="btn btn-gold" type="submit">Abrir la sala</button>
+      <p class="msg" id="cd-cmsg" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- אחרי החיבור: החדר -->
+  <div id="cd-room" hidden>
+    <div class="tk-who"><b id="cd-office"></b> · La sala está abierta. <span id="cd-links"></span></div>
+    <form class="k-form" id="cd-add" novalidate>
+      <h2>Cliente nuevo</h2>
+      <div class="row2">
+        <div class="field"><label for="cd-name">Nombre del cliente</label><input id="cd-name" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="cd-type">Tipo</label><select id="cd-type"><option value="sachir">Empleado / particular (106, donaciones, jubilación...)</option><option value="osek">Independiente (además facturas, banco y vehículo por mes)</option></select></div>
+      </div>
+      <button class="btn btn-gold" type="submit">+ Abrir carpeta y obtener enlace</button>
+    </form>
+    <div class="k-form cd-adv" id="cd-office-adv" hidden>
+      <h2>Herramientas del estudio para socios del proyecto</h2>
+      <p class="hint" id="cd-upgrade" hidden><span lang="he" dir="rtl">⬆</span> Hay una versión nueva del código (6): carpeta de declaración de IVA <span lang="he" dir="rtl">–</span> «Terminé» en cada período y ZIP solo de ese período (además de presupuestos con aprobación del cliente, desde la versión 5). Vuelva a copiar el código de arriba, péguelo en lugar del anterior, guarde y luego <b>Implementar <span lang="he" dir="rtl">→</span> Gestionar implementaciones <span lang="he" dir="rtl">→</span> Editar <span lang="he" dir="rtl">→</span> Versión nueva <span lang="he" dir="rtl">→</span> Implementar</b>. Google pedirá una aprobación de permisos adicional (para correo y programación). La dirección sigue siendo la misma.</p>
+      <div class="chips"><label><input type="checkbox" id="cd-remind"> Recordatorio automático por correo el día 1 de cada mes a cada cliente al que todavía le falta algo</label></div>
+      <div class="field"><label for="cd-paste">Abrir muchos clientes a la vez: pegue desde Excel una línea por cliente (nombre y, si tiene, también correo y «independiente»)</label><textarea id="cd-paste" spellcheck="false"></textarea></div>
+      <button class="btn btn-line btn-sm" type="button" id="cd-import">Abrir carpetas para toda la lista</button>
+      <p class="msg" id="cd-om" aria-live="polite"></p>
+    </div>
+    <h2 class="cd-title">Los clientes</h2>
+    <div class="seg" id="cd-year" role="group" aria-label="Año fiscal"></div>
+    <div id="cd-table"></div>
+    <div class="btns no-print">
+      <button class="btn btn-line btn-sm" type="button" id="cd-csv">Descargar todos los documentos a Excel</button>
+      <button class="btn btn-line btn-sm" type="button" id="cd-showkey">Clave del estudio (para otra computadora)</button>
+      <button class="btn btn-line btn-sm" type="button" id="cd-logout">Desconectar este navegador</button>
+    </div>
+    <section class="k-form tk-vat" id="cd-vat" aria-labelledby="cd-vat-h" hidden></section>
+    <div class="cd-keybox" id="cd-keybox" hidden>Clave del estudio: <span class="cd-key" id="cd-keyval"></span><br><span class="hint">Guárdela en un lugar seguro. Con ella se conecta a la sala desde otra computadora o celular. Quien tiene la clave ve a todos los clientes.</span></div>
+  </div>
+
+  <section class="k-form hz-build" id="hz-build" aria-labelledby="hz-h">
+    <h2 id="hz-h">Presupuesto para el cliente</h2>
+    <div class="hz-teaser" id="hz-teaser">
+      <p class="no-app"><b>📄 Presupuesto diseñado, con sociedad fundadora (900 <span lang="he" dir="rtl">₪</span>) o VIP en el proyecto.</b> Defina una sola vez los precios del estudio (acompañamiento a un contribuyente registrado en IVA o exento, declaración anual, declaración patrimonial, sueldos y más), elija qué recibe cada cliente, y él recibe por WhatsApp una página ordenada con el logo de usted: qué incluye, cuánto cuesta, la explicación del portal de documentos y un botón «Apruebo». La aprobación queda registrada en su hoja de cálculo.</p>
+      <a class="btn btn-line btn-sm" href="/kelim/cheshbon/hatzaa/#demo" target="_blank" rel="noopener">Ver un ejemplo de presupuesto</a>
+    </div>
+    <div id="hz-tool" hidden>
+      <p class="hint" id="hz-mode"></p>
+      <details class="cd-adv"><summary><b>Datos del estudio en el presupuesto</b> (una sola vez)</summary>
+        <div class="row2">
+          <div class="field"><label for="hz-o">Nombre del estudio</label><input id="hz-o" type="text" maxlength="80"></div>
+          <div class="field"><label for="hz-sig">Firma (por ejemplo: Yaakov Cohen, asesor fiscal)</label><input id="hz-sig" type="text" maxlength="80"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="hz-ph">Teléfono del estudio (para aprobar y consultar por WhatsApp)</label><input id="hz-ph" type="tel" dir="ltr" maxlength="20"></div>
+          <div class="field"><label for="hz-em">Correo del estudio</label><input id="hz-em" type="email" dir="ltr" maxlength="80"></div>
+        </div>
+        <div class="field"><label for="hz-intro">Introducción</label><textarea id="hz-intro" rows="2"></textarea></div>
+        <div class="field"><label for="hz-terms">Condiciones, una línea por condición (pago, duración, qué no incluye)</label><textarea id="hz-terms" rows="4"></textarea></div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="hz-cl">Nombre del cliente</label><input id="hz-cl" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="hz-no">Número de presupuesto</label><input id="hz-no" type="text" dir="ltr" maxlength="20" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="hz-vat">IVA</label><select id="hz-vat"><option value="inc">Los precios incluyen IVA</option><option value="plus">Los precios no incluyen IVA</option><option value="none">No indicar (exento de IVA)</option></select></div>
+        <div class="field"><label for="hz-vd">Validez (días)</label><input id="hz-vd" type="number" min="0" max="365" inputmode="numeric"></div>
+      </div>
+      <p class="hint">Marque qué recibe el cliente y a qué precio. El precio 0 aparece como «incluido», por ejemplo una declaración anual incluida en el acompañamiento. «Qué incluye» se abre para editar. Los precios se guardan para la próxima vez.</p>
+      <div id="hz-cat"></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="hz-addrow">+ Otro servicio</button><button class="btn btn-line btn-sm" type="button" id="hz-reset">Restaurar la lista original</button></div>
+      <div class="chips"><label><input type="checkbox" id="hz-portal"> Explicarle al cliente el portal personal de documentos (incluido en el acompañamiento)</label></div>
+      <p class="hz-sumline">Total: <b id="hz-sum"></b></p>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" id="hz-wa"><svg class="ic"><use href="#wa"/></svg> Enviar al cliente por WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="hz-copy">Copiar mensaje con enlace</button>
+        <button class="btn btn-line btn-sm" type="button" id="hz-pdf">PDF para imprimir</button>
+      </div>
+      <p class="msg" id="hz-smsg" aria-live="polite"></p>
+      <h3>Así verá el cliente el presupuesto</h3>
+      <div class="hz-prev" id="hz-prev"></div>
+      <div id="hz-list"></div>
+    </div>
+  </section>
+
+  <section class="k-sec partner" aria-labelledby="cd-partner-h" style="margin-top:1.6rem">
+    <h2 id="cd-partner-h">Sociedad en el proyecto</h2>
+    <div class="cd-value">
+      <p><b>Gratis y completo, para todo estudio:</b> Todo lo de arriba, sin límite de clientes, sin suscripción y sin anuncios. Hoy y siempre. Incluye el botón «Terminé de subir», que el cliente pulsa y usted recibe un correo, y la detección de un archivo subido dos veces.</p>
+      <p>El sistema se construyó con decenas de horas de desarrollo y pruebas, y se probó de punta a punta en una cuenta real de Google. Los portales de clientes pagos cuestan de cientos a miles de shékels al año. Aquí es gratuito gracias a los socios del proyecto, y cada shékel se destina a seguir haciendo herramientas gratuitas en el sitio.</p>
+    </div>
+    <p class="lead2">Si el sistema le ahorra horas al estudio en la temporada de declaraciones, me alegraría que sean socios del proyecto. Los niveles son múltiplos de Jai (18), y lo que se recibe en ellos es un agregado, como agradecimiento:</p>
+    <div class="cd-tiers">
+      <div class="cd-tier">
+        <div class="cd-t-h"><span>Jai por 10</span><b>180 <span lang="he" dir="rtl">₪</span></b><small>al año, por estudio</small></div>
+        <ul class="perks">
+          <li><b>El logo y el color del estudio</b> en la página que ven los clientes.</li>
+          <li><b>Lectura automática de recibos:</b> el cliente fotografía y el monto, la fecha y el nombre del comercio se completan solos.</li>
+          <li><b>Recordatorios automáticos por correo</b> el día 1 de cada mes a cada cliente al que todavía le falta algo.</li>
+          <li><b>Carpetas personales para cada cliente</b> y pedidos especiales («constancia del segundo empleador»).</li>
+          <li><b>Expediente completo con un clic</b> (ZIP ordenado), <b>importación de clientes desde Excel</b> y<b>documentos para firmar</b>.</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20180%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Elegir 180 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="cd-tier cd-tier-on">
+        <div class="cd-t-tag">El más adecuado para la mayoría de los estudios</div>
+        <div class="cd-t-h"><span>Jai por 20</span><b>360 <span lang="he" dir="rtl">₪</span></b><small>al año, por estudio</small></div>
+        <ul class="perks">
+          <li><b>Todo lo de 180 <span lang="he" dir="rtl">₪</span></b>, y además:</li>
+          <li><b>Instalación junto conmigo</b> por teléfono o Zoom, hasta que el primer cliente suba un archivo.</li>
+          <li><b>Soporte directo por WhatsApp</b> durante toda la temporada de declaraciones.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20360%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Elegir 360 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="cd-tier">
+        <div class="cd-t-h"><span>Jai por 50</span><b>900 <span lang="he" dir="rtl">₪</span></b><small>al año, sociedad fundadora</small></div>
+        <ul class="perks">
+          <li><b>Todo lo de 360 <span lang="he" dir="rtl">₪</span></b>, y además:</li>
+          <li><b>El nombre del estudio y un enlace a su sitio</b> en la lista de estudios fundadores de esta página.</li>
+          <li><b>Adaptación al estudio:</b> una carpeta o un campo que necesiten, se crea para ustedes.</li>
+          <li><b>Primera prioridad</b> en los pedidos de mejoras.</li>
+          <li><b>Presupuestos diseñados para clientes</b> con el logo del estudio: elija qué recibe el cliente, él recibe una página ordenada con el precio y aprueba con un clic. La aprobación queda registrada en la hoja de cálculo y le llega a usted por correo. <a class="gold" href="/kelim/cheshbon/hatzaa/#demo" target="_blank" rel="noopener">Ver un ejemplo</a></li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%9E%D7%99%D7%99%D7%A1%D7%93%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%2C%20900%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Elegir 900 <span lang="he" dir="rtl">₪</span></a>
+      </div>
+      <div class="cd-tier cd-tier-vip">
+        <div class="cd-t-tag">VIP</div>
+        <div class="cd-t-h"><span>Jai por 100</span><b>1,800 <span lang="he" dir="rtl">₪</span></b><small>al año, sociedad VIP en el proyecto</small></div>
+        <ul class="perks">
+          <li><b>Todo lo de 900 <span lang="he" dir="rtl">₪</span></b>, y además un paquete de difusión para el estudio:</li>
+          <li><b>Un video de demostración de gran calidad</b> con el nombre y el logo del estudio, que muestra a los clientes cómo enviar documentos. Para difundir por WhatsApp y redes.</li>
+          <li><b>Un folleto diseñado</b> del estudio, para imprimir y enviar a los clientes.</li>
+          <li><b>Mensajes listos para los clientes</b>: invitación a sumarse, recordatorio antes de la temporada de declaraciones y una publicación para redes.</li>
+          <li><b>¿El estudio no tiene logo?</b> Prepararemos un logo con cariño, como parte del paquete.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20VIP%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%2C%201%2C800%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Elegir VIP</a>
+      </div>
+    </div>
+    <div class="cd-value cd-chesed">
+      <p><b>Adaptado a cada estudio:</b> En cada nivel estoy aquí para ver con ustedes qué sería perfecto para su estudio. Escríbanme lo que necesitan y lo ajustamos juntos.</p>
+      <p><b>Es un proyecto de jésed:</b> La sociedad en el proyecto no es una inversión, ni una compra, ni una suscripción. Es una sociedad en un proyecto de jésed, que sostiene todas las herramientas gratuitas del sitio para todo quien las necesite.</p>
+    </div>
+    <p class="hint">¿No está seguro de qué nivel? Escríbame y lo decidimos juntos. Y si por ahora no le conviene, está perfecto: el sistema sigue siendo suyo gratis, y basta con que le cuente a otro contador. Gilad Rachamim</p>
+    <details class="cd-partner" id="cd-partner"><summary>Tengo un código de sociedad en el proyecto</summary>
+      <div class="field"><label for="cd-pcode">El código de sociedad que recibió de mí</label><input id="cd-pcode" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
+      <div id="cd-brand" hidden>
+        <p class="hint">Gracias por ser socios del proyecto <span lang="he" dir="rtl">❤</span> Aquí puede subir un logo y elegir un color. Los clientes los verán en la página de carga.</p>
+        <label class="btn btn-line btn-sm tk-file">Elegir logo<input type="file" accept="image/png,image/jpeg,image/webp" id="cd-logo"></label>
+        <img class="tk-logo" id="cd-logo-prev" alt="Logo del estudio" hidden>
+        <div class="cd-colors" id="cd-colors" role="group" aria-label="Color del estudio"></div>
+        <button class="btn btn-gold btn-sm" type="button" id="cd-brand-save">Guardar la imagen de marca</button>
+        <p class="msg" id="cd-bmsg" aria-live="polite"></p>
+        <div class="cd-ai" id="cd-ai">
+          <h3>Lectura del monto del recibo</h3>
+          <p class="hint">Cuando un cliente fotografía un recibo, la página le pregunta si quiere que se lea de él el monto, la fecha y el nombre del comercio. Solo si lo aprueba, la imagen se envía a lectura automática (Workers AI de Cloudflare) y no se guarda allí. El cliente revisa lo leído y lo corrige antes de subirlo, y el archivo llega a su Drive como siempre.</p>
+          <button class="btn btn-gold btn-sm" type="button" id="cd-ai-on">Activar para mis clientes</button>
+          <button class="btn btn-line btn-sm" type="button" id="cd-ai-off" hidden>Desactivar</button>
+          <p class="msg" id="cd-aimsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </details>
+    <div class="actions"><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Hablar sobre la sociedad en el proyecto</a><a class="btn btn-line" href="/kelim/bakasha/">Idea de mejora</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Portal de clientes gratis para contadores: un enlace personal para cada cliente, y los recibos entran directamente al Google Drive del despacho:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Contarle a un contador</a></div>
+    <div class="founders" id="cd-founders"><b>Estudios fundadores, socios del proyecto:</b> Los primeros lugares todavía están libres. El estudio que se sume con sociedad fundadora aparecerá aquí, con un enlace a su sitio.</div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Portal de clientes para estudios contables, sin suscripción</h2>
+  <p>En la temporada de declaraciones anuales la mayor parte del tiempo del estudio se va en reunir papeles: pedirle al cliente el formulario 106, esperar los recibos de donaciones, recibir una foto borrosa por WhatsApp y guardarla en la carpeta correcta. Un portal de clientes resuelve esto, pero los sistemas conocidos cuestan de cientos a miles de shékels al año y a veces obligan al cliente a pagar por su propio programa. Aquí es gratis.</p>
+  <h3>Cómo funciona</h3>
+  <p>Se abre la sala una sola vez: un código corto que se ejecuta en la cuenta de Google del estudio crea una carpeta y una hoja de cálculo. Para cada cliente se abre un expediente y se le envía un enlace personal por WhatsApp. El cliente ve sus carpetas: 106, donaciones, jubilación y seguros, 867, Seguro Nacional y puntos de crédito fiscal, y si es independiente también facturas, extractos bancarios y vehículo por mes. Fotografía, y el archivo entra en su carpeta en su Drive, con una línea en la hoja. Usted ve de cada cliente qué llegó y qué falta, envía un recordatorio con un clic y descarga todo a Excel.</p>
+  <h3>Seguridad de la información y privacidad</h3>
+  <p>Los documentos financieros y los números de identidad son información sensible. Por eso el sistema está armado para que no pasen por ningún tercero: los archivos van directo del celular del cliente al Google Drive del estudio, donde usted ya guarda los expedientes. No se ingresa con número de identidad; cada cliente recibe un enlace con un código aleatorio largo, y usted puede cerrarlo en cualquier momento. El celular comprime las fotos antes de enviarlas, así que incluso los 15GB gratuitos de Google alcanzan para muchos clientes.</p>
+  <p>La herramienta ayuda a reunir documentos y no reemplaza el criterio profesional ni los procedimientos de seguridad de la información del estudio. Más herramientas para el estudio: <a class="gold" href="/kelim/cheshbon/moadim/">plazos de presentación</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">verificador de número de asignación</a>, <a class="gold" href="/kelim/cheshbon/osek/">consulta de empresas (número de registro)</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">anticipos y declaración de IVA</a>.</p>
+  <h3>Menos tiempo persiguiendo documentos</h3>
+  <p>En lugar de pedirle a cada cliente una y otra vez por WhatsApp, envíele un solo enlace con la lista de documentos que faltan, y él los sube desde el celular. El contador ve qué llegó y qué falta todavía.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Sin suscripción y sin límite de clientes. Los archivos se guardan en el Google Drive del estudio, y toda cuenta de Google incluye 15GB gratis.</p></details>
+  <details><summary>¿Dónde se guardan los documentos de los clientes?</summary><p>Solo en el Google Drive del estudio, en la carpeta «Tik mismajim lalekojot» (expediente de documentos de clientes, con el nombre en hebreo), por año, cliente y carpeta. El código que recibe los archivos se ejecuta en la cuenta de Google del estudio, y el sitio de herramientas no guarda ningún archivo.</p></details>
+  <details><summary>¿El cliente tiene que descargar una aplicación o registrarse?</summary><p>No. Abre su enlace personal en el celular, elige una carpeta y fotografía. No hay contraseña ni registro.</p></details>
+  <details><summary>¿Por qué Google dice que la aplicación no está verificada?</summary><p>Porque es un código que usted mismo creó en su cuenta, y no una aplicación publicada en la tienda de Google. El permiso se concede solo a su propio código, y puede leerlo entero antes de aprobar.</p></details>
+  <details><summary>¿Por qué no se identifica con el documento de identidad?</summary><p>Porque un número de identidad es fácil de adivinar o de averiguar. Cada cliente recibe un enlace con un código aleatorio largo, y se puede cerrar con un clic.</p></details>
+  <details class="no-app"><summary>¿Qué se recibe con la sociedad en el proyecto?</summary><p>El sistema completo es gratuito para todo estudio, sin límite. La sociedad en el proyecto es una sociedad en un proyecto de jésed, no una inversión ni una suscripción, y cada nivel se ajusta personalmente con Gilad Rachamim según lo que el estudio necesite. Los niveles son múltiplos de Jai, por año: 180 <span lang="he" dir="rtl">₪</span> agregan logo y color del estudio, lectura automática de recibos, recordatorios por correo, carpetas personales, expediente completo con un clic, importación desde Excel y documentos para firmar; 360 <span lang="he" dir="rtl">₪</span> agregan la instalación junto con Gilad Rachamim y soporte directo por WhatsApp en la temporada de declaraciones; 900 <span lang="he" dir="rtl">₪</span> son la sociedad fundadora, con el nombre del estudio en la página, adaptación al estudio, prioridad en los pedidos de mejora y presupuestos diseñados para clientes (qué reciben, cuánto cuesta, y aprobación con un clic que queda registrada en la hoja); y 1.800 <span lang="he" dir="rtl">₪</span> son la sociedad VIP, con video de demostración, folleto y mensajes listos con la marca del estudio para difundir a los clientes, y para el estudio sin logo también la creación de un logo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

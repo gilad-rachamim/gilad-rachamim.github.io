@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_galgal_shemot_es",
+ "title": "Ruleta de nombres: gire y haga su sorteo",
+ "description": "Ruleta de nombres online gratis: pegue la lista de la clase o del grupo, gire la rueda y vea quién sale sorteado. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se cargan los nombres de la clase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue la lista en el cuadro, un nombre por línea. Puede copiarla de Word, de Excel o del grupo de WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se asegura que cada alumno salga solo una vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Deje marcada la opción «Quitar de la ruleta a quien salga». Después de cada giro el nombre se retira, hasta que hayan salido todos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los nombres?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La lista se guarda solo en su dispositivo y no se envía a ningún lugar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede mostrar la ruleta en un proyector?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Pantalla completa» muestra solo la ruleta y a quien le tocó, en grande.\"}}, {\"@type\": \"Question\", \"name\": \"¿La elección es justa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada nombre tiene la misma probabilidad en cada giro y la elección es totalmente al azar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-es.js\" defer></script>",
+ "og_title": "Ruleta de nombres: gire y haga su sorteo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Ruleta de nombres",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ruleta de nombres</h1>
+  <p class="sub">Pegue la lista de nombres, gire y vea a quién le toca. El que sale se retira de la ruleta, y así a todos les llega su turno.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="names">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Ruleta"></canvas><button class="gr-hub" type="button" id="gr-spin">Girar</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Girar la ruleta</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">¿Qué hay en la ruleta? <span class="opt">(una línea por nombre u opción)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mezclar</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Vaciar</button></div>
+    <div class="field"><label for="gr-title">Nombre de la ruleta <span class="opt">(opcional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ruletas listas</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="names">Nombres de ejemplo</button><button type="button" data-preset="nums">Números del 1 al 10</button><button type="button" data-preset="yesno">Sí o no</button><button type="button" data-preset="chores">Tareas de la casa</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Quitar de la ruleta a quien salga</label><label><input type="checkbox" id="gr-sound"> Sonidos</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>A quiénes les tocó</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar los resultados</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copiar</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Borrar</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la ruleta</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copiar enlace de la ruleta</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Pantalla completa</button></div>
+  <p class="gr-fair gr-hide">La elección es totalmente al azar y se hace en su dispositivo. No se envía nada a ningún lugar, y no tenemos forma de influir en el resultado.</p>
+  <nav class="gr-links gr-hide" aria-label="Más formas de sortear"><a href="/kelim/chashiva/galgal/">🎡 Rueda de la fortuna</a><a href="/kelim/chashiva/galgal-shemot/" aria-current="page">👥 Ruleta de nombres</a><a href="/kelim/chashiva/hagrala/">🎟 Sorteo</a><a href="/kelim/chashiva/kubiya/">🎲 Lanzar un dado</a><a href="/kelim/chashiva/matbea/">🌳 Lanzar una moneda</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Ruleta de nombres gratis: pegue una lista, gírela y vea quién sale sorteado:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ruleta de nombres para la clase, el grupo y la familia</h2>
+  <p>La ruleta de nombres elige a alguien de la lista, al azar y sin discusiones. Una maestra la usa para elegir quién responde, quién lee y quién está de turno. Un guía elige quién empieza el juego. En la familia se sortea quién elige la película, y en el trabajo quién trae la torta el viernes.</p>
+  <h3>Cómo se usa</h3>
+  <p>Pegue la lista de nombres, uno por línea, y haga clic en «Girar». El nombre que sale se muestra en grande. Por defecto se retira de la ruleta, así que en el siguiente giro sale otra persona, hasta que todos hayan salido. «Devolver a todos» recupera la lista completa. ¿Quiere que los nombres se queden? Desmarque «Quitar de la ruleta a quien salga».</p>
+  <h3>Lista de resultados</h3>
+  <p>Debajo de la ruleta queda el orden: quién salió primero, segundo y tercero. Así puede fijar el orden de las exposiciones, de los turnos o de los asientos y enviar la lista por WhatsApp. La lista se guarda en el dispositivo aunque cierre la página, por lo que puede continuar con la misma clase mañana.</p>
+  <h3>Para proyector y aula</h3>
+  <p>«Pantalla completa» muestra solo la ruleta, en grande. Puede enviar la ruleta por enlace a otra maestra o a los padres, y recibirán la misma lista. Los nombres se quedan en el dispositivo y no se envían a ningún lado. ¿Necesita varios ganadores a la vez? Hay un <a href="/kelim/chashiva/hagrala/">sorteo de nombres</a>. ¿Quiere una ruleta con otras opciones? Está la <a href="/kelim/chashiva/galgal/">rueda de la fortuna</a>. Y para maestros también hay <a href="/kelim/chashiva/kita/">la clase juega</a>.</p>
+  <h3>Sin ofender a nadie</h3>
+  <p>Cuando se elige con la ruleta, nadie siente que el maestro o el padre lo eligió a propósito, y nadie queda afuera. Con «quitar a quien salga», cada nombre sale una vez, hasta que todos participen: en clase, en los turnos o al repartir tareas en casa. La lista de nombres se pega una sola vez y queda guardada en el celular para la próxima.</p>
+  <h3>Ideas para usarla en clase</h3>
+  <p>Los maestros usan la ruleta de nombres para elegir quién responde una pregunta, quién lee en voz alta, quién expone primero y quién está de turno hoy. Si deja marcada la opción de quitar de la ruleta a quien salga, cada alumno sale una vez hasta que termine la lista, y así nadie siente que lo saltearon o que lo eligieron una y otra vez. También puede dividir la clase en grupos: gire, y cada nombre que sale pasa al grupo siguiente.</p>
+  <h3>En casa y en familia</h3>
+  <p>La ruleta de nombres ayuda a cerrar pequeñas discusiones: quién lava los platos, quién elige la película, quién se sienta junto a la ventana en el viaje. Entre las ruletas listas hay una de tareas de la casa, y puede adaptarla a su familia. Los niños aceptan la decisión de la ruleta mucho más fácil que la de un padre.</p>
+  <h3>En el grupo, el taller y el movimiento juvenil</h3>
+  <p>Guías y entrenadores eligen con la ruleta quién empieza, quién dirige el próximo juego y quién recibe el premio. En un sorteo al final de una fiesta o una noche de clase, se muestra la ruleta en pantalla completa y todos ven que la elección se hizo delante de sus ojos.</p>
+  <h3>Guardar la ruleta para la próxima</h3>
+  <p>Después de cargar los nombres, puede copiar el enlace de la ruleta y guardarlo, o enviarlo a otra maestra o a un padre. Quien abre el enlace recibe la misma lista, lista para girar, sin tener que escribirlo todo de nuevo.</p>
+  <h3>Consejos para una lista prolija</h3>
+  <p>Un nombre por línea, sin números ni puntos delante. Si hay dos alumnos con el mismo nombre, agregue una letra del apellido para que quede claro quién salió. El botón de mezclar ordena los nombres en la ruleta de otra manera, y el de vaciar borra la lista cuando empieza un grupo nuevo.</p>
+  <h3>Por qué una ruleta y no papelitos en un sombrero</h3><p>Los papelitos hay que cortarlos, escribirlos, doblarlos y juntarlos de nuevo cada vez. La ruleta está lista en un segundo, la lista se guarda para la próxima y todos ven el giro en la pantalla, así nadie sospecha que alguien espió. El giro mismo también crea un pequeño momento de suspenso y diversión que a los niños les encanta.</p><h3>Ruleta de nombres en una clase a distancia</h3><p>También en una clase por Zoom o una videollamada puede usar la ruleta: comparta la pantalla, pase a pantalla completa y gire. Todos los alumnos ven girar la ruleta y el nombre que sale, igual que en el aula. Así también a distancia queda claro que la elección no estaba decidida de antemano.</p>
+  <h3>Después de que sale el nombre</h3><p>Puede decidir de antemano qué pasa con el nombre que sale: dejarlo en la ruleta, para que cualquiera pueda volver a salir, o quitarlo, para que cada uno sea elegido una sola vez hasta que termine la lista. Conviene decir la regla antes del primer giro, para que todos sepan que el juego es justo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se cargan los nombres de la clase?</summary><p>Pegue la lista en el cuadro, un nombre por línea. Puede copiarla de Word, de Excel o del grupo de WhatsApp.</p></details>
+  <details><summary>¿Cómo se asegura que cada alumno salga solo una vez?</summary><p>Deje marcada la opción «Quitar de la ruleta a quien salga». Después de cada giro el nombre se retira, hasta que hayan salido todos.</p></details>
+  <details><summary>¿Ustedes guardan los nombres?</summary><p>No. La lista se guarda solo en su dispositivo y no se envía a ningún lugar.</p></details>
+  <details><summary>¿Se puede mostrar la ruleta en un proyector?</summary><p>Sí. «Pantalla completa» muestra solo la ruleta y a quien le tocó, en grande.</p></details>
+  <details><summary>¿La elección es justa?</summary><p>Sí. Cada nombre tiene la misma probabilidad en cada giro y la elección es totalmente al azar.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Cómo se juega a la rueda de la fortuna con nombres?</summary><p>Pegue un nombre por línea y gire. A quien le toca recibe el turno, la tarea o el premio, y puede quitarlo de la ruleta para que cada uno salga una vez.</p></details>
+</section>
+<!--/seo-txt-->

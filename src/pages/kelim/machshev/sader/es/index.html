@@ -1,0 +1,140 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "sader_es",
+ "title": "Organizar archivos y carpetas: ordene ahora",
+ "description": "Organizar archivos: elija una carpeta desordenada y la herramienta ordena una copia (documentos, fotos por fecha, videos, facturas). No borra nada.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sader.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo ordeno fotos por fecha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija la carpeta y la herramienta ordena una copia de las fotos por año y mes, según la fecha que la cámara guardó en el archivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta borra archivos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo copia a una carpeta nueva, y el original queda como está.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encontrar archivos duplicados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta identifica los archivos totalmente idénticos y los pone en la carpeta \\\"Duplicados – revisar\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En el celular se eligen archivos, y el resultado sale como un archivo ZIP ordenado.\"}}, {\"@type\": \"Question\", \"name\": \"¿El organizador de carpetas borra algo de la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo lee la carpeta y copia a una carpeta nueva o a un ZIP. El original queda como está.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sader-es.js\" defer></script>",
+ "og_title": "Organizar archivos y carpetas: ordene ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Organizador de carpetas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero" id="sd-top">
+  <h1>Organizador de carpetas</h1>
+  <p class="sub">Elija una carpeta desordenada y reciba una copia ordenada: documentos, fotos por año y mes, videos, grabaciones, recibos y facturas. Lo que no esté claro queda para que usted decida.</p>
+</header>
+<div class="tool">
+  <section id="sd-pick">
+    <p class="sd-safe"><b>Ningún archivo se borra ni se mueve.</b> La herramienta solo lee su carpeta y copia a una carpeta nueva llamada "<span lang="he" dir="rtl">… –</span> ordenada" (o a un ZIP). El original queda exactamente como está.<br><b>Los archivos no se suben a ningún lado.</b> Todo ocurre dentro del navegador, en su computadora o en su celular.</p>
+    <ol class="sd-steps">
+      <li>Elija una carpeta (o algunos archivos).</li>
+      <li>Vea cómo quedaría ordenada y mueva lo que quiera.</li>
+      <li>Pulse "Copiar" y recibirá una carpeta nueva y un informe: qué se movió y adónde.</li>
+    </ol>
+    <div class="sd-pickrow">
+      <button class="btn btn-gold" type="button" id="sd-pick-dir" hidden>📂 Elegir carpeta en la computadora</button>
+      <label class="btn btn-gold" hidden>📂 Elegir carpeta<input type="file" id="sd-dir-in" webkitdirectory multiple></label>
+      <label class="btn btn-line">🗂 Elegir archivos<input type="file" id="sd-files-in" multiple></label>
+    </div>
+    <p class="k-next no-print">📲 <b>En el celular:</b> Después de instalar "Las herramientas" en la pantalla de inicio, puede elegir fotos en la galería, pulsar "Compartir" y elegir "Las herramientas". Llegan directo aquí.</p>
+    <div id="sd-drop"><b>O arrastre aquí una carpeta o archivos</b>desde el explorador de archivos de la computadora</div>
+    <p class="disclaimer">En la computadora, en Chrome o Edge, la herramienta crea la carpeta ordenada directamente en la computadora. En el celular y en otros navegadores se eligen archivos, y el resultado sale como un solo archivo ZIP ordenado.</p>
+  </section>
+
+  <section id="sd-work" hidden aria-live="polite">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem">Trabajando en ello<span lang="he" dir="rtl">…</span></h2>
+    <div class="sd-barw"><div id="sd-bar"></div></div>
+    <p id="sd-prog-l" class="note">Comenzando</p>
+    <p class="disclaimer">Con una carpeta grande puede tardar unos minutos. No cierre la página.</p>
+  </section>
+
+  <section id="sd-preview" hidden>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.25rem">Así quedará ordenada</h2>
+    <p id="sd-sum"></p>
+    <p class="sd-newname">La carpeta nueva: <b id="sd-newname"></b></p>
+    <div class="sd-opts">
+      <b class="sd-opts-h">Cómo ordenar</b>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-keep"> <span><b>Conservar los nombres de las carpetas</b> <span lang="he" dir="rtl">–</span> una carpeta como "Viaje a Eilat" se mantiene entera dentro de su año (los nombres genéricos como DCIM o "Descargas" no se conservan)</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ev"> <span><b>Eventos</b> <span lang="he" dir="rtl">–</span> un día con muchas fotos tiene su propia carpeta, y en una festividad también lleva el nombre de la festividad</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-sim"> <span><b>Fotos parecidas</b> <span lang="he" dir="rtl">–</span> las ráfagas o las fotos editadas pasan a "Parecidas <span lang="he" dir="rtl">–</span> revisar" <small id="sd-o-sim-note"></small></span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ren"> <span><b>Fecha al inicio del nombre</b> <span lang="he" dir="rtl">– "</span>2023-05-12 <span lang="he" dir="rtl">–</span> IMG_1234.jpg", para que los archivos se ordenen en secuencia. El nombre original queda al final</span></label>
+      <details class="sd-rules-box"><summary><b>Mis reglas</b> <span lang="he" dir="rtl">–</span> palabra en el nombre del archivo <span lang="he" dir="rtl">→</span> carpeta</summary>
+        <p class="disclaimer">Una línea por regla. Por ejemplo:<br><code>cuota del edificio = casa/cuota del edificio</code><br><code>auto, revisión, seguro del auto = auto</code><br>Las reglas tienen prioridad sobre todo lo demás y se guardan en este navegador para la próxima vez.</p>
+        <textarea id="sd-rules" rows="4" aria-label="Mis reglas" placeholder="cuota del edificio = casa/cuota del edificio"></textarea>
+        <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="sd-rules-apply">Aplicar las reglas</button> <span class="note" id="sd-rules-n"></span></div>
+      </details>
+    </div>
+    <div id="sd-events" class="sd-events" hidden>
+      <b>Eventos que encontré</b> <span class="note"><span lang="he" dir="rtl">–</span> puede ponerle nombre a cada uno. La carpeta se llamará así.</span>
+      <ul id="sd-ev-list"></ul>
+    </div>
+    <p class="disclaimer">Abra una carpeta para ver qué hay dentro. Puede mover una carpeta entera a otra, o elegir "no copiar". En "Para clasificar", "Duplicados" y "Parecidas" puede decidir archivo por archivo.</p>
+    <div id="sd-tree"></div>
+    <details class="sd-big"><summary><b>Lo que más espacio ocupa</b> <span class="note" id="sd-big-sum"></span></summary><ol id="sd-big-list" class="sd-files"></ol></details>
+    <div class="share-row">
+      <button class="btn btn-gold" type="button" id="sd-to-folder" hidden>📂 Copiar a una carpeta nueva en la computadora</button>
+      <button class="btn btn-gold" type="button" id="sd-to-zip"><span lang="he" dir="rtl">⬇</span> Descargar ordenado como ZIP</button>
+      <button class="btn btn-line" type="button" id="sd-to-add" hidden><span lang="he" dir="rtl">➕</span> Agregar a una carpeta ordenada que ya tengo</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-back">Elegir otra cosa</button>
+    </div>
+    <p class="disclaimer">En "Copiar a una carpeta" usted elige dónde crear la carpeta nueva, por ejemplo "Documentos" o el escritorio. Se necesita suficiente espacio libre, porque es una copia. En "Agregar a una carpeta ordenada" se elige una carpeta "<span lang="he" dir="rtl">… –</span> ordenada" de una vez anterior: los archivos que ya están en ella no se vuelven a copiar.</p>
+  </section>
+
+  <section id="sd-done" hidden>
+    <div class="sd-donebox">
+      <h2 id="sd-done-h">Todo ordenado</h2>
+      <p id="sd-done-p"></p>
+      <div id="sd-zips"></div>
+    </div>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">El informe: cuántos archivos hay en cada carpeta</h2>
+    <div id="sd-rep"></div>
+    <p class="note">Ahora conviene revisar "Para clasificar <span lang="he" dir="rtl">–</span> decidir" y "Duplicados <span lang="he" dir="rtl">–</span> revisar". Cuando todo se vea bien, usted decide qué hacer con la carpeta antigua.</p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="sd-rep-dl"><span lang="he" dir="rtl">⬇</span> Guardar el informe completo</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-again">Ordenar otra carpeta</button>
+    </div>
+  </section>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.6rem">Cómo decide la herramienta</h2>
+  <ul class="sd-how">
+    <li><b>Documentos personales</b> y<b>Recibos y facturas</b>: según palabras en el nombre del archivo o de la carpeta (certificado, pasaporte, recibo, factura, nómina<span lang="he" dir="rtl">…).</span></li>
+    <li><b>Clases y Torá</b>: audios, documentos y videos con palabras como clase, halajá, Guemará, derashá. Cuando el nombre indica una parashá ("parashá Nóaj") o un tratado ("tratado Berajot"), cada uno recibe su propia carpeta, en orden.</li>
+    <li><b>Fotos y videos</b> : por año y mes: según la fecha que la cámara guardó dentro del archivo (también en iPhone y en videos), según el nombre del archivo o la fecha de modificación.</li>
+    <li><b>Eventos</b>: un día con muchas fotos tiene su propia carpeta. Si es una festividad, lleva el nombre de la festividad.</li>
+    <li><b>Duplicados</b>: solo un archivo totalmente idéntico (mismo tamaño y misma "huella digital" del contenido). Una copia va a su lugar y las demás quedan aparte para revisar.</li>
+    <li><b>Parecidas</b>: fotos que se ven casi iguales. La más grande queda en su lugar y las demás aparte para revisar.</li>
+    <li><b>En el celular</b>: después de agregar "Las herramientas" a la pantalla de inicio, puede elegir fotos en la galería, pulsar "Compartir" y elegir "Las herramientas".</li>
+    <li><b>Para clasificar <span lang="he" dir="rtl">–</span> decidir</b>: archivos sin extensión, tipos desconocidos y archivos temporales del sistema. La herramienta no adivina por usted.</li>
+  </ul>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Organizador de carpetas gratis: ordena todos los archivos en carpetas, sin borrar nada y sin subir nada a ningún lado:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ordene todos los archivos de la computadora sin borrar nada</h2>
+  <p>La carpeta de descargas con miles de archivos, una galería de diez años sin orden. Elija una carpeta desordenada y la herramienta ordena una copia: documentos, fotos por año y mes, videos, grabaciones, recibos y facturas.</p>
+  <h3>No se borra nada</h3>
+  <p>La herramienta solo lee la carpeta y copia a una carpeta nueva o a un archivo ZIP. El original queda exactamente como está, y los archivos no se suben a ningún lado.</p>
+  <h3>Inteligente, pero no adivina</h3>
+  <p>Las fotos se ordenan según la fecha que guardó la cámara. Un día con muchas fotos tiene su propia carpeta, y en una festividad también el nombre de la festividad. Los duplicados idénticos y las fotos parecidas pasan a revisión, y los archivos dudosos quedan en "Para clasificar", para que usted decida. También puede agregar sus propias reglas.</p>
+  <p>Vea de antemano cómo quedará, mueva lo que quiera y al final recibirá un informe de qué se movió y adónde. Más: <a class="gold" href="/kelim/machshev/gibui/">Lista de respaldo para el celular</a>.</p>
+  <h3>Cómo funciona</h3>
+  <p>Elija una carpeta en la computadora o en el celular, o archivos. La herramienta los lee y propone un orden: documentos, fotos por año y mes, videos, grabaciones, y recibos y facturas. Puede conservar los nombres de las carpetas existentes, agrupar por eventos, encontrar fotos parecidas y agregar la fecha al inicio del nombre.</p>
+  <h3>Qué ocupa espacio</h3>
+  <p>"Lo que más espacio ocupa" muestra los archivos grandes, para que usted decida qué borrar. La herramienta no borra nada.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed: sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar puede enviar la página a un amigo a quien le sirva. ¿Le falta alguna herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <h3>Cada cuánto ordenar</h3>
+  <p>Una vez al mes basta para la carpeta de descargas.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo ordeno fotos por fecha?</summary><p>Elija la carpeta y la herramienta ordena una copia de las fotos por año y mes, según la fecha que la cámara guardó en el archivo.</p></details>
+  <details><summary>¿La herramienta borra archivos?</summary><p>No. Solo copia a una carpeta nueva, y el original queda como está.</p></details>
+  <details><summary>¿Cómo encontrar archivos duplicados?</summary><p>La herramienta identifica los archivos totalmente idénticos y los pone en la carpeta "Duplicados <span lang="he" dir="rtl">–</span> revisar".</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. En el celular se eligen archivos, y el resultado sale como un archivo ZIP ordenado.</p></details>
+  <details><summary>¿El organizador de carpetas borra algo de la computadora?</summary><p>No. Solo lee la carpeta y copia a una carpeta nueva o a un ZIP. El original queda como está.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
