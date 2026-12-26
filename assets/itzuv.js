@@ -65,3 +65,63 @@
     if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('hk-rise'); io.observe(s); }
   });
 })();
+
+/* כלי פסקים (26.12.2026): תיבת שאלה בראש הדף כשהכלי נמצא עמוק, ו"שאלו רב" מקושר לוואטסאפ של הרב. */
+(function () {
+  'use strict';
+  var d = document;
+  if ((d.documentElement.lang || 'he').slice(0, 2) !== 'he') return;
+  var q = d.querySelector('[data-pk="q"],[data-g54-q],[data-bs="q"],[data-to="q"],[data-hk="q"],[data-tv="q"],[data-tm="q"]');
+  if (!q) return;
+  var card = q.closest('.g49-card,.g54-card') || q.parentNode;
+  function wa(text) { return 'https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, ' + (text || 'יש לי שאלה') + ' - ' + d.title.split(/[,–|-]/)[0].trim()); }
+  function link(node) {
+    var parts = node.nodeValue.split('שאלו רב'), f = d.createDocumentFragment();
+    parts.forEach(function (p, i) {
+      if (i) {
+        var a = d.createElement('a');
+        a.className = 'hk-ask'; a.href = wa(q.value.trim()); a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'שאלו רב'; f.appendChild(a);
+      }
+      f.appendChild(d.createTextNode(p));
+    });
+    node.parentNode.replaceChild(f, node);
+  }
+  function scan(root) {
+    var w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, found = [];
+    while ((n = w.nextNode())) {
+      if (n.nodeValue.indexOf('שאלו רב') > -1 && !n.parentNode.closest('a,button,script,style,option,summary,h1,h2,label')) found.push(n);
+    }
+    found.forEach(link);
+  }
+  var main = d.querySelector('main') || d.body;
+  scan(main);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'characterData') { if (m.target.parentNode) scan(m.target.parentNode); return; }
+      [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) scan(x); else if (x.nodeType === 3 && x.parentNode) scan(x.parentNode); });
+    });
+  }).observe(card.parentNode, { childList: true, subtree: true, characterData: true });
+
+  var head = d.querySelector('main h1');
+  if (!head || card.getBoundingClientRect().top + scrollY < innerHeight * 1.5) return;
+  var box = d.createElement('form');
+  box.className = 'hk-top no-print';
+  box.innerHTML = '<label for="hk-top-q">קרה משהו? כתבו וקבלו תשובה</label>' +
+    '<div><input id="hk-top-q" type="search" autocomplete="off"><button type="submit">קבלו תשובה</button></div>' +
+    '<a target="_blank" rel="noopener">לא מצאתם? שאלו את הרב שאול עזריאל בוואטסאפ</a>';
+  var inp = box.querySelector('input'), ask = box.querySelector('a');
+  inp.placeholder = q.placeholder || '';
+  if (q.getAttribute('list')) inp.setAttribute('list', q.getAttribute('list'));
+  ask.href = wa('');
+  inp.addEventListener('input', function () { ask.href = wa(inp.value.trim()); });
+  box.addEventListener('submit', function (e) {
+    e.preventDefault();
+    q.value = inp.value;
+    q.dispatchEvent(new Event('input', { bubbles: true }));
+    card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!inp.value.trim()) q.focus({ preventScroll: true });
+    if (window.gtag) window.gtag('event', 'psak_top_search');
+  });
+  head.after(box);
+})();
