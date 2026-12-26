@@ -30,6 +30,7 @@ GROUPS = [
 CALM = re.compile(r"^/(nefesh|horim|mohel)/|^/kelim/(shiduchim|briut|shikum|herayon|tipul-post-trauma)|^/kodesh/tahara/|azkara|avel|shiva|levaya|kadish|rega|tmicha|nefesh|post-trauma|halom-krav")
 # דפים של אנשים ועסקים (kelim/b, demo) ודפי עזר פנימיים נשארים כמו שהם
 SKIP = re.compile(r"^/(kelim/b|demo|go|k|s|my-status|tzav)/")
+HOME = re.compile(r"^(/kelim|/mohel)?(/(en|fr|ru|es))?/$")
 LANG = re.compile(r"/(en|fr|ru|es)/")
 
 
@@ -55,7 +56,9 @@ def apply(url_path, html, meta):
     attrs = m[1]
     attrs = re.sub(r'\sclass="([^"]*)"', lambda c: f' class="{c[1]} {cls}"', attrs, count=1) if ' class="' in attrs else f'{attrs} class="{cls}"'
     html = html[:m.start()] + f"<body{attrs}>" + html[m.end():]
-    if not url_path.startswith("/matana/"):  # בדפי הרשמה האיור היה מוריד את הטופס
+    # בדפי הרשמה האיור היה מוריד את הטופס; בדפי הבית ובפתיח עם תמונה משלו הוא מיותר
+    own = re.search(r'<header\b[^>]*\bclass="[^"]*hero[^"]*"[^>]*>(?:(?!</header>).)*?(?:<img\b|<picture\b|<video\b|<canvas\b|role="img")', html, re.S)
+    if not (own or HOME.search(url_path) or url_path.startswith("/matana/")):
         hero = re.search(r'<header\b[^>]*\bclass="(?:[^"]*\s)?(?:k-)?hero(?:\s[^"]*)?"[^>]*>', html)
         if hero:
             at = hero.end()
