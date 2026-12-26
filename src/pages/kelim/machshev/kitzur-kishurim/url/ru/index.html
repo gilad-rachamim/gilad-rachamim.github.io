@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_kitzur_url_ru",
+ "title": "Сокращение URL адреса бесплатно за секунду",
+ "description": "Сокращение URL адреса бесплатно: длинный адрес превращается в короткий со своим именем, QR и подсчётом кликов. Без регистрации и рекламы, не истекает.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Чем отличаются адрес, ссылка и URL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На практике это одно и то же. URL — адрес страницы в интернете, а ссылка — адрес, на который можно нажать.\"}}, {\"@type\": \"Question\", \"name\": \"Как сократить интернет-адрес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте его в поле вверху страницы и нажмите «Сократить». Вы получите короткий адрес, чтобы скопировать и отправить.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли увидеть, куда ведёт короткий адрес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Добавьте + в конец короткого адреса и увидите страницу предварительного просмотра с полным адресом.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли ограничение на длину адреса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, до 2000 символов. Более длинный адрес не принимается.\"}}, {\"@type\": \"Question\", \"name\": \"Какие адреса не принимаются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"IP-адреса, локальный сервер, уже сокращённые ссылки, исполняемые файлы и сайты, отмеченные как вредоносные.\"}}, {\"@type\": \"Question\", \"name\": \"Истекает ли срок короткого адреса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он работает, пока вы его не удалите.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сократить несколько адресов сразу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, до 20, на вкладке «Несколько ссылок».\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли регистрироваться?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Инструмент бесплатный, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-ru.js\" defer></script>",
+ "og_title": "Сокращение URL адреса бесплатно",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Сократить ссылку",
+   "/kelim/machshev/kitzur-kishurim/ru/"
+  ],
+  [
+   "сокращение адреса",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сокращение URL адреса бесплатно, без регистрации</h1>
+  <p class="sub">Вставьте длинный адрес и получите короткий: его можно отправить, напечатать и проверить, куда он ведёт, до перехода.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Бесплатно, без регистрации, без рекламы и без ограничений. Короткая ссылка не истекает, и видно, сколько людей на неё нажали.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Одна ссылка</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Несколько ссылок</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Вставьте сюда длинную ссылку</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Вставить</button></div>
+      <label for="kz-alias">Своё имя для ссылки (необязательно)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Сократить ссылку</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">По одной ссылке в строке (до 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Сократить все</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Номер телефона в WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Готовое сообщение (необязательно)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Здравствуйте, хочу узнать подробности о..."></textarea>
+      <label for="kz-wa-alias">Своё имя для ссылки (необязательно)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Создать короткую ссылку на WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Мои ссылки</h2>
+    <p class="kz-hint">Список хранится только в этом браузере. Чтобы управлять с другого устройства, используйте «ссылку управления» на каждой карточке.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Сообщить об опасной или обманной короткой ссылке</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Короткая ссылка, о которой хотите сообщить</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Отправить жалобу</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/ru/">Нужен QR-код с цветами и логотипом? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Что такое сокращение адреса и как это делается</h2>
+  <p>Интернет-адрес, или URL, — это то, что отображается в адресной строке браузера. Адреса статей, товаров и постов часто превращаются в длинные строки со значками и кодами. Сокращение создаёт короткий адрес, который ведёт на ту же страницу, поэтому его легко отправить, продиктовать и напечатать. Вставьте длинный адрес в поле вверху страницы, нажмите «Сократить» и получите адрес вида s.hakelim.com/код. Бесплатно, без регистрации и без рекламы.</p>
+  <h3>Из чего состоит интернет-адрес</h3>
+  <p>Адрес состоит из нескольких частей: протокол, например https; имя сайта, например hakelim.com; путь к странице; и иногда после знака вопроса параметры, такие как источник перехода. Адреса из рекламных кампаний обычно длинные из-за параметров. Короткий адрес сохраняет их все, и при нажатии браузер получает полный адрес.</p>
+  <h3>Когда стоит сокращать адрес</h3>
+  <p>Когда адрес будет напечатан: на визитке, вывеске или листовке. Когда его будут произносить вслух на уроке или лекции. Когда есть ограничение по числу символов. И всякий раз, когда хочется посчитать клики. Не стоит сокращать и без того короткий адрес или адрес, ведущий в чувствительное место.</p>
+  <h3>Как проверить, куда ведёт короткий адрес</h3>
+  <p>Проблема коротких адресов в том, что не видно, куда они ведут. У нас добавьте + в конец короткого адреса, например s.hakelim.com/имя+, и увидите страницу предварительного просмотра с полным адресом, не переходя по нему. Этим стоит пользоваться и для ссылок из сообщений от незнакомых людей.</p>
+  <h3>Какие адреса сократить нельзя</h3>
+  <p>Не принимаются IP-адреса, локальные серверы, адреса с логином и паролем внутри, ссылки, уже сокращённые другим сервисом, и исполняемые файлы. Сайты, отмеченные сервисом фильтрации как вредоносные, не сокращаются. Адрес должен начинаться с http или https и быть не длиннее 2000 символов.</p>
+  <h3>Сокращение сразу нескольких адресов</h3>
+  <p>На вкладке «Несколько ссылок» можно вставить до 20 адресов, по одному в строке. Вы получите таблицу с исходными и короткими адресами и сможете скопировать их все вместе. Это удобно, когда вы готовите список источников, отчёт или рассылку.</p>
+  <h3>Изменение адреса после сокращения</h3>
+  <p>Короткий адрес не привязан к цели навсегда. Если вы перенесли страницу по другому адресу, «Изменить адрес назначения» обновит цель, а короткий адрес, уже напечатанный или отправленный, продолжит работать. Нужна только «ссылка управления», сохранённая в вашем списке.</p>
+  <h3>Что сохраняется при сокращении адреса</h3>
+  <p>Сохраняются адрес, код и подсчёт кликов по дням. IP-адрес хранится не как есть, а только в зашифрованном виде для ограничения частоты запросов. Подробнее об этом в <a href="/kelim/pratiut/">политике конфиденциальности (на иврите)</a>.</p>
+  <p>Полный инструмент находится в <a href="/kelim/machshev/kitzur-kishurim/ru/">сокращение ссылок</a>. Для соцсетей есть <a href="/kelim/machshev/kitzur-kishurim/link/ru/">сокращение линка</a>, а для WhatsApp есть <a href="/kelim/machshev/kitzur-kishurim/whatsapp/ru/">сокращение ссылки для WhatsApp</a>. Для QR-кода адреса: <a href="/esek/qr/ru/">создание QR</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Чем отличаются адрес, ссылка и URL?</summary><p>На практике это одно и то же. URL — адрес страницы в интернете, а ссылка — адрес, на который можно нажать.</p></details>
+  <details><summary>Как сократить интернет-адрес?</summary><p>Вставьте его в поле вверху страницы и нажмите «Сократить». Вы получите короткий адрес, чтобы скопировать и отправить.</p></details>
+  <details><summary>Можно ли увидеть, куда ведёт короткий адрес?</summary><p>Да. Добавьте + в конец короткого адреса и увидите страницу предварительного просмотра с полным адресом.</p></details>
+  <details><summary>Есть ли ограничение на длину адреса?</summary><p>Да, до 2000 символов. Более длинный адрес не принимается.</p></details>
+  <details><summary>Какие адреса не принимаются?</summary><p>IP-адреса, локальный сервер, уже сокращённые ссылки, исполняемые файлы и сайты, отмеченные как вредоносные.</p></details>
+  <details><summary>Истекает ли срок короткого адреса?</summary><p>Нет. Он работает, пока вы его не удалите.</p></details>
+  <details><summary>Можно сократить несколько адресов сразу?</summary><p>Да, до 20, на вкладке «Несколько ссылок».</p></details>
+  <details><summary>Нужно ли регистрироваться?</summary><p>Нет. Инструмент бесплатный, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

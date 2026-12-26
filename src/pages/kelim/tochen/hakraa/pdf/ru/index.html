@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_hakraa_pdf_ru",
+ "title": "Озвучить PDF на иврите: голос и MP3 бесплатно",
+ "description": "Озвучить PDF на иврите человеческим голосом: загрузите PDF или Word и слушайте мужским или женским голосом, скачайте MP3. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как озвучить PDF на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Загрузить PDF или Word», выберите документ, затем «Преобразовать в аудиофайл». Первый отрывок зазвучит через несколько секунд.\"}}, {\"@type\": \"Question\", \"name\": \"Почему в моём PDF не нашлось текста?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Почти всегда потому, что это скан. Попробуйте выделить слово мышью: если не получается, это картинка.\"}}, {\"@type\": \"Question\", \"name\": \"Можно превратить PDF в файл MP3?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После преобразования нажмите «Скачать файл MP3» и перенесите на телефон или в машину.\"}}, {\"@type\": \"Question\", \"name\": \"Иврит выходит задом наперёд, что делать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Некоторые старые файлы хранят буквы в визуальном порядке. Попробуйте заново экспортировать документ из источника или скопировать в Word и проверить, что предложения в порядке.\"}}, {\"@type\": \"Question\", \"name\": \"Можно озвучить только несколько страниц?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да: скопируйте их и вставьте в текстовое поле или воспользуйтесь списком глав.\"}}, {\"@type\": \"Question\", \"name\": \"Откроется ли файл с паролем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Сначала сохраните копию без защиты, если вам это разрешено.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько стоит озвучить документ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ничего. Без регистрации и без рекламы, есть только общий дневной лимит озвучивания.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-ru.js\" defer></script>",
+ "og_title": "Озвучить PDF на иврите – бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Озвучка текста на иврите",
+   "/kelim/tochen/hakraa/ru/"
+  ],
+  [
+   "Озвучка PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Озвучить <bdi>PDF</bdi> на иврите – из файла в голос</h1>
+  <p class="sub">Загрузите файл <bdi>PDF</bdi> или <bdi>Word</bdi>, нажмите «Преобразовать в аудиофайл» и слушайте документ человеческим голосом. Можно скачать файл <bdi>MP3</bdi> и слушать в дороге.</p>
+  <p class="hk-free">Бесплатно · без регистрации · без рекламы · доступно для экранного диктора и клавиатуры</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Текст для озвучивания</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Загрузить файл или фото</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Сфотографировать страницу</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (в том числе скан), Word, текст или фото страниц из галереи. Сканы и фото распознаются на вашем устройстве.</p>
+    <label for="hk-src">Или вставьте текст сюда:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Кто читает</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Мужской голос</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Женский голос</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Что читать</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Полное чтение, слово в слово</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Краткий аудиообзор документа</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Преобразовать в аудиофайл</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Остановить преобразование</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Прочитать голосом устройства</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Ход преобразования"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Плеер</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Играть</button>
+      <button type="button" class="btn btn-line" id="hk-back">На 15 секунд назад</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">На 15 секунд вперёд</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Предыдущая глава</button>
+      <button type="button" class="btn btn-line" id="hk-next">Следующая глава</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Скорость чтения</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Медленно, ×0,75</option>
+        <option value="1" selected>Обычная, ×1</option>
+        <option value="1.25">×1,25</option>
+        <option value="1.5">×1,5</option>
+        <option value="2">×2</option>
+        <option value="2.5">×2,5</option>
+        <option value="3">×3</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Скачать файл MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Главы</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Показать читаемый текст</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Читаемый текст"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Мои озвучки</h2>
+    <p class="note">Сохраняются только на этом устройстве. Открывайте и слушайте с того места, где остановились.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Встроить инструмент на свой сайт (для НКО, библиотек и учреждений)</summary>
+    <p class="note">Скопируйте эту строку на страницу своего сайта, и инструмент появится в нём как есть: бесплатно, без регистрации и без рекламы.</p>
+    <label for="hk-embed-code" class="sr">Строка для встраивания</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Скопировать строку</button>
+  </details>
+  <p class="hk-by">Инструмент <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/ru/" target="_blank" rel="noopener">проекта инструментов Гилада Рахамима</a> – бесплатно, для всех.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Озвучить PDF: слушать документ вместо чтения</h2>
+  <p>PDF удобен для печати и неудобен для чтения на телефоне, где приходится увеличивать и двигать каждую строку. Программы просмотра показывают страницу и в лучшем случае читают её металлическим голосом. Здесь документ превращается в аудио с человеческим голосом, которое можно взять с собой в дорогу.</p>
+  <h3>Какой PDF можно озвучить</h3>
+  <p>Любой файл, в котором можно выделить слова мышью: статью, брошюру, циркуляр из офиса, устав, электронную книгу. Инструмент склеивает разорванные строки в предложения, чтобы голос не останавливался в конце каждой. Скан или фото – это только изображение, читать в нём нечего: сначала распознайте текст в другой программе или вставьте его из цифрового источника.</p>
+  <h3>Озвучить документ Word</h3>
+  <p>Docx тоже читается напрямую. Файл в старом формате doc откройте в Word и сохраните заново как docx. Документ на английском можно сначала пропустить через <a class="gold" href="/kelim/tochen/tirgum/mismachim/en/">Перевод документов (на иврите) (на английском)</a> и слушать на иврите.</p>
+  <h3>Таблицы, сноски и две колонки</h3>
+  <p>Здесь PDF мешает любому чтецу: номера страниц, колонтитулы и сноски могут вклиниться в середину предложения, а таблица звучит как список чисел. На странице в две колонки стоит проверить порядок отрывков в окне читаемого текста. Если что-то перемешалось, скопируйте только нужные абзацы в поле.</p>
+  <h3>Сразу к нужному разделу</h3>
+  <p>Заголовки вроде «Введение», «Глава вторая» или «Выводы» превращаются в кликабельный список, так что в брошюре на сорок страниц можно перейти к интересующей части. Процент показывает, сколько осталось, а при возвращении на страницу файл ждёт в разделе «Мои озвучки» в месте, где вы остановились.</p>
+  <h3>Аудиосводка PDF перед решением</h3>
+  <p>Документ длинный и непонятно, нужен ли он? Выберите «Краткий аудиообзор» и за минуту-две узнайте, что это, о чём главное и какой вывод. Автоматическая сводка может упустить деталь, поэтому в договоре, официальном решении или медицинском документе слушайте полный текст.</p>
+  <h3>Ваш файл не загружается на сервер</h3>
+  <p>PDF разбирает браузер на вашем устройстве. Только слова, порция за порцией, уходят в службу синтеза речи Google, и в проекте не сохраняется никакая копия. Прежде чем загружать расчётный лист или медицинские документы с идентифицирующими данными, хорошо всё взвесьте.</p>
+  <p>По теме документов: <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/ru/">чтение любого текста вслух</a>, <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/ru/">целая книга в аудио</a>, <a class="gold" href="/kelim/tochen/hakraa/ru/">главная страница озвучивания</a>, <a class="gold" href="/kelim/negishut/">Доступность (на иврите)</a>, <a class="gold" href="/kelim/tochen/ru/">Другие инструменты для текста</a>. <a class="gold" href="/kelim/pratiut/">Как хранятся данные (на иврите)</a> · <a class="gold" href="/kelim/">Все инструменты (на иврите)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как озвучить PDF на иврите?</summary><p>Нажмите «Загрузить PDF или Word», выберите документ, затем «Преобразовать в аудиофайл». Первый отрывок зазвучит через несколько секунд.</p></details>
+  <details><summary>Почему в моём PDF не нашлось текста?</summary><p>Почти всегда потому, что это скан. Попробуйте выделить слово мышью: если не получается, это картинка.</p></details>
+  <details><summary>Можно превратить PDF в файл MP3?</summary><p>Да. После преобразования нажмите «Скачать файл MP3» и перенесите на телефон или в машину.</p></details>
+  <details><summary>Иврит выходит задом наперёд, что делать?</summary><p>Некоторые старые файлы хранят буквы в визуальном порядке. Попробуйте заново экспортировать документ из источника или скопировать в Word и проверить, что предложения в порядке.</p></details>
+  <details><summary>Можно озвучить только несколько страниц?</summary><p>Да: скопируйте их и вставьте в текстовое поле или воспользуйтесь списком глав.</p></details>
+  <details><summary>Откроется ли файл с паролем?</summary><p>Нет. Сначала сохраните копию без защиты, если вам это разрешено.</p></details>
+  <details><summary>Сколько стоит озвучить документ?</summary><p>Ничего. Без регистрации и без рекламы, есть только общий дневной лимит озвучивания.</p></details>
+</section>
