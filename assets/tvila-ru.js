@@ -67,7 +67,7 @@
       c.appendChild(h);
     }
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[4], 'Полный ответ рава (на иврите)', 'gold'));
+    p.appendChild(el('strong', '', 'По раву Шаулю Азриэлю')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'Ответ рава об этом (на иврите)', 'gold'));
     c.appendChild(p);
     return c;
   }

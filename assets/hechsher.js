@@ -73,6 +73,8 @@
       c.appendChild(el('p', 'g49-out hk-q', 'שאלו רב'));
       c.appendChild(el('p', 'g49-note', 'לא מצאנו תשובה ברורה של הרב על "' + q + '". נסו שם קצר יותר, או שאלו את הרב.'));
       var p = el('p', 'g49-note');
+      p.appendChild(doc.createTextNode(' · '));
+      p.appendChild(doc.createTextNode(' · '));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, איך מכשירים ' + q + '?'), 'שאלה לרב בוואטסאפ', 'g49-b g49-main'));
       c.appendChild(p);
       res.appendChild(c);
@@ -82,11 +84,11 @@
       c.appendChild(el('p', 'hk-name', it[0]));
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
-      pnBlock(c, it[5]);
-      var p = el('p', 'g49-note');
-      p.appendChild(link(it[4], 'לתשובת הרב המלאה', 'gold'));
+        var p = el('p', 'g49-note');
+      p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, שאלה על הכשרת ' + it[0] + ': '), 'שאלה לרב', 'gold'));
       c.appendChild(p);
+    pnBlock(c, it[5]);
       res.appendChild(c);
     });
     var first = list[0];

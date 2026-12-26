@@ -65,10 +65,10 @@
     c.appendChild(el('p', 'bs-name', it[0]));
     c.appendChild(el('p', 'g49-out bs-' + it[3], CODES[it[3]]));
     c.appendChild(el('p', 'g49-note', it[4]));
-    pnBlock(c, it[7]);
     var p = el('p', 'g49-note');
-    p.appendChild(link(it[5], 'לתשובת הרב המלאה', 'gold'));
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[5], 'לתשובת הרב על זה', 'gold'));
     c.appendChild(p);
+    pnBlock(c, it[7]);
     return c;
   }
 
