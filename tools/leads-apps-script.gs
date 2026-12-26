@@ -255,8 +255,15 @@ var SUBJECTS = {
 };
 function REVIEW_URL() { return PropertiesService.getScriptProperties().getProperty('REVIEW_URL') || ''; }
 
+// הצעת ערכת הפרשה בכל מייל מתנה (26.12.2026, גילעד). לא מוצגת בערכה עצמה.
+function parashaInvite_(code) {
+  return '<div style="margin-top:18px;padding:14px;background:#001a5c;border:3px solid #ffc21a;border-radius:12px;color:#fff;text-align:center">' +
+    '<div style="font-size:19px;font-weight:bold">🕯️ קבלו ערכה לשולחן השבת, בכל יום חמישי</div>' +
+    '<div style="margin:6px 0 10px">10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה. בחינם.</div>' +
+    '<a href="' + CFG.SITE + '/matana/parasha/?utm_source=email&utm_medium=nurture&utm_campaign=erka-invite&utm_content=' + code + '" style="display:inline-block;background:#ffc21a;color:#14202b;text-decoration:none;font-weight:bold;border-radius:10px;padding:12px 22px">שלחו לי את הערכה</a></div>';
+}
 function wrapHtml(inner, unsubUrl) {
-  return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+  return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) + parashaInvite_('tips') +
     '<div style="margin-top:18px;padding:12px 14px;background:#f3faf6;border:1px solid #cfe9da;border-radius:10px"><div style="font-size:14px;margin-bottom:8px">כדי שהמיילים ממני יגיעו לתיבה הראשית ולא לספאם: ⭐ סמנו את המייל הזה בכוכב, או שמרו אותי באנשי קשר בלחיצה אחת.</div><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר והמייל שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + SIG + '</div>' +
     (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a>, או השיבו למייל במילה "הסר" – ואני עדיין כאן לכל שאלה.</div>' : '') +
@@ -865,7 +872,7 @@ function gBtn(url, label, green) {
 }
 function gWa(slug, text, label) { return gBtn('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent(text), label || 'שאלה? כתבו לי בווטסאפ', true); }
 function wrapGift(inner, unsub, slug, pre) {
-  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) + (slug === PARASHA_SLUG ? '' : parashaInvite_(slug)) +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + LOGO_MAIL + '<span style="display:inline-block;vertical-align:middle">גילעד רחמים אביעד · מיזם הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com<br>עקבו: <a href="https://www.instagram.com/hakelim.gilad/">אינסטגרם</a> · <a href="https://www.facebook.com/1394494510419888">פייסבוק</a></span></div>' +
     (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>, או השיבו למייל במילה "הסר".</div>' : '') +
