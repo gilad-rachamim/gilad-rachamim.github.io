@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "limudim_bagrut_es",
+ "title": "Calculadora de promedio de bagrut ponderado con bono",
+ "description": "Calcule su promedio de bagrut (bachillerato israelí): escriba calificaciones y unidades y vea el promedio ponderado, también con bono. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-bagrut.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-klasi.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el promedio de bagrut ponderado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se multiplica cada calificación por su número de unidades, se suma y se divide entre el total de unidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto bono se recibe por 5 unidades?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general 25 puntos, y en matemáticas de 5 unidades suele ser 35. Cada institución decide.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay bono para una calificación baja?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general el bono se da solo sobre calificaciones de 60 o más.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas unidades se necesitan para el certificado de bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Al menos 21 unidades, incluidas las materias obligatorias y al menos una materia de 5 unidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en su dispositivo, para que no tenga que escribirlos de nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el promedio de bagrut para la universidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada universidad calcula un poco distinto: qué materias se cuentan y cuánto bono dan. Esta calculadora muestra el promedio normal y el promedio con los bonos habituales; el cálculo final se comprueba en el sitio de la institución.\"}}, {\"@type\": \"Question\", \"name\": \"¿El promedio de bagrut puede superar 100?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Con los bonos de las materias de 4 y 5 unidades, el promedio de admisión puede pasar de 100.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede mejorar una calificación de bagrut después de la secundaria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede volver a presentar el examen como candidato externo y luego actualizar la calificación en la calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué materias entran en el promedio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el promedio normal entran todas las materias del certificado. Para la admisión, cada institución fija su propia lista.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, gratis y sin registro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-bagrut-es.js\" defer></script>",
+ "og_title": "¿Cuál es su promedio de bagrut?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Promedio de bagrut",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de promedio de bagrut</h1>
+  <p class="sub">Materia, unidades y calificación, y el promedio ponderado se actualiza mientras escribe. Sin bono y con el bono habitual.</p>
+</header>
+
+<div class="tool" id="bagrut">
+<div class="bg-head" aria-hidden="true"><span>Materia</span><span>Unidades</span><span>Calificación</span><span></span></div>
+  <div id="bg-rows"></div>
+  <div class="bg-btns"><button class="btn btn-line btn-sm" type="button" id="bg-add">+ Materia</button><button class="btn btn-line btn-sm" type="button" id="bg-reset">Volver a la lista habitual</button></div>
+  <div class="res" id="bg-res" aria-live="polite" hidden></div>
+  <p class="bg-bonus">El bono habitual: 4 unidades +12.5, 5 unidades +25, y 5 unidades de matemáticas +35. Solo para calificaciones de 60 o más.</p>
+  <nav class="gr-links" aria-label="Más herramientas de estudio"><a href="/limudim/teoria/">🚗 Examen teórico de manejo (en hebreo)</a> · <a href="/limudim/haklada/"><span lang="he" dir="rtl">⌨</span>️ Mecanografía al tacto (en hebreo)</a> · <a href="/limudim/memutza-bagrut/">🎓 Promedio de bagrut</a> · <a href="/limudim/">Todas las herramientas de estudio</a> · <a href="/mapa/">Mapa del sitio (en hebreo)</a></nav>
+  <p class="disclaimer"><span lang="he" dir="rtl">⚠</span>️ Solo una estimación. Cada institución calcula el promedio y los bonos según sus propias reglas, así que consulte siempre los requisitos de admisión de la institución.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de promedio de bagrut:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cómo se calcula el promedio de bagrut</h2>
+  <p>El promedio de bagrut es un promedio ponderado: cada calificación cuenta según el número de unidades de estudio. Se multiplica cada calificación por sus unidades, se suma todo y se divide entre el total de unidades. Así, una materia de 5 unidades pesa cinco veces más que una de 1 unidad. La calculadora lo hace mientras usted escribe.</p>
+  <h3>Ejemplo</h3>
+  <p>Matemáticas de 4 unidades con 90 e inglés de 5 unidades con 80: 90 por 4 son 360, y 80 por 5 son 400. En total 760, dividido entre 9 unidades, da un promedio de 84.44.</p>
+  <h3>Bonos</h3>
+  <p>La mayoría de las universidades agrega un bono a las materias de nivel avanzado: por lo general 25 puntos en 5 unidades, 12.5 en 4 unidades, y en matemáticas de 5 unidades suele ser 35. El bono se da solo sobre calificaciones de 60 o más. Pero cada institución fija sus reglas, a veces también qué materias entran en el cálculo y cuál es el máximo, por eso la calculadora muestra los dos promedios, y conviene consultar siempre los requisitos de admisión de la institución.</p>
+  <h3>Cuántas unidades se necesitan para el bagrut completo</h3>
+  <p>Para el certificado de bagrut completo se necesitan al menos 21 unidades de estudio, incluidas las materias obligatorias y al menos una materia de nivel avanzado de 5 unidades. Si tiene menos, la calculadora se lo recordará.</p>
+  <h3>Ejemplo con bono</h3>
+  <p>Tomemos un ejemplo parecido, pero esta vez en nivel avanzado: matemáticas de 5 unidades con 85 e inglés de 5 unidades con 80. Con el bono habitual, matemáticas cuenta como 120 (85 más 35) e inglés como 105 (80 más 25). 120 por 5 son 600, y 105 por 5 son 525. En total 1,125, dividido entre 10 unidades, da un promedio de 112.5. Sin bono el promedio sería 82.5. Por eso el promedio de bagrut para la admisión puede superar 100.</p>
+  <h3>Las materias obligatorias</h3>
+  <p>En las escuelas estatales se rinden normalmente exámenes de Tanaj, literatura, hebreo (gramática), historia, educación cívica, matemáticas e inglés, y al menos otra materia avanzada a elección. En la educación estatal religiosa, en la educación árabe y en las orientaciones tecnológicas la lista es un poco distinta. En la calculadora puede agregar cualquier materia, cambiar su nombre y borrar las filas que no le correspondan.</p>
+  <h3>Qué promedio calculan las universidades</h3>
+  <p>Cada institución calcula el promedio a su manera. Algunas cuentan todas las materias y otras solo las obligatorias más sus mejores materias. Algunas dan bono solo a ciertas materias. La mayoría de las grandes instituciones tiene su propia calculadora oficial en su sitio, donde también se ve la "calificación de sejem", que combina el bagrut con el examen psicométrico. Esta calculadora le da una imagen rápida y clara; el número final para la admisión se comprueba en la institución donde se inscriba.</p>
+  <h3>Cómo mejorar el promedio</h3>
+  <p>Una materia con muchas unidades es la que más influye, así que ahí conviene esforzarse. Mejorar 10 puntos en una materia de 5 unidades vale lo mismo que mejorar 50 puntos en una de 1 unidad. Se puede volver a presentar el examen en otra convocatoria para subir la calificación, también después de la secundaria, como candidato externo. En la calculadora es fácil probar "qué pasaría si": cambie una calificación y vea de inmediato cómo se mueve el promedio.</p>
+  <h3>Calificación anual y calificación del examen</h3>
+  <p>La calificación final de cada materia se compone de la calificación que dio la escuela y de la del examen externo, según las ponderaciones que fija el Ministerio de Educación. Para calcular el promedio escriba la calificación final, la que aparece en el certificado de bagrut o en la boleta. La calculadora es totalmente gratis, sin registro y sin anuncios, y puede usarla cuantas veces quiera.</p>
+  <h3>Preguntas que conviene aclarar antes de inscribirse</h3>
+  <p>¿La institución calcula todas las materias o solo algunas? ¿Hay bono también para materias de 4 unidades? ¿Se exige una calificación mínima en matemáticas o inglés sin importar el promedio? ¿Y cuál es este año el umbral de admisión de la carrera que le interesa? Las respuestas están en el catálogo de la institución o en su oficina de inscripción. Cuando las conozca, es fácil usar la calculadora para ver qué tan lejos está del umbral y qué calificación conviene más mejorar.</p>
+  <h3>Un promedio para cada meta</h3>
+  <p>Para el certificado de bagrut en sí no se necesita un promedio determinado, solo aprobar todas las materias requeridas. El promedio importa sobre todo para la admisión a estudios superiores, para becas y, a veces, para procesos de selección en el ejército y en el trabajo. Por eso conviene conocerlo ya en undécimo grado, cuando todavía se puede influir en él.</p>
+  <h3>Más herramientas</h3>
+  <p>¿Se está preparando para el bagrut? Hay un <a href="/limudim/mivchan/">planificador de estudio para exámenes</a>, <a href="/limudim/machshevon/">una calculadora para el bagrut</a> y <a href="/limudim/krav/">un duelo de matemáticas para el bagrut (en hebreo)</a>. Y también <a href="/limudim/teoria/">un examen teórico de práctica (en hebreo)</a> y <a href="/limudim/haklada/">mecanografía al tacto (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se calcula el promedio de bagrut ponderado?</summary><p>Se multiplica cada calificación por su número de unidades, se suma y se divide entre el total de unidades.</p></details>
+  <details><summary>¿Cuánto bono se recibe por 5 unidades?</summary><p>Por lo general 25 puntos, y en matemáticas de 5 unidades suele ser 35. Cada institución decide.</p></details>
+  <details><summary>¿Hay bono para una calificación baja?</summary><p>Por lo general el bono se da solo sobre calificaciones de 60 o más.</p></details>
+  <details><summary>¿Cuántas unidades se necesitan para el certificado de bagrut?</summary><p>Al menos 21 unidades, incluidas las materias obligatorias y al menos una materia de 5 unidades.</p></details>
+  <details><summary>¿Se guardan los datos?</summary><p>Solo en su dispositivo, para que no tenga que escribirlos de nuevo.</p></details>
+  <details><summary>¿Cómo se calcula el promedio de bagrut para la universidad?</summary><p>Cada universidad calcula un poco distinto: qué materias se cuentan y cuánto bono dan. Esta calculadora muestra el promedio normal y el promedio con los bonos habituales; el cálculo final se comprueba en el sitio de la institución.</p></details>
+  <details><summary>¿El promedio de bagrut puede superar 100?</summary><p>Sí. Con los bonos de las materias de 4 y 5 unidades, el promedio de admisión puede pasar de 100.</p></details>
+  <details><summary>¿Se puede mejorar una calificación de bagrut después de la secundaria?</summary><p>Sí. Puede volver a presentar el examen como candidato externo y luego actualizar la calificación en la calculadora.</p></details>
+  <details><summary>¿Qué materias entran en el promedio?</summary><p>En el promedio normal entran todas las materias del certificado. Para la admisión, cada institución fija su propia lista.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, gratis y sin registro.</p></details>
+</section>
+<!--/seo-txt-->

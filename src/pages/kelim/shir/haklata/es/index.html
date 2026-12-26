@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shir_haklata_es",
+ "title": "Grabe su canción: karaoke, afinación y MP3 gratis",
+ "description": "Cante la canción que usted escribió y compuso, con acompañamiento y letra en pantalla. Grabe por partes; la herramienta limpia y afina su voz a la melodía.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede corregir la afinación en la grabación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La herramienta ajusta la voz a la melodía. No hace falta cantar perfecto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito audífonos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se recomiendan, para que el acompañamiento no entre en la grabación. También se puede sin ellos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Recibo un archivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, un MP3 de su canto.\"}}, {\"@type\": \"Question\", \"name\": \"¿La grabación se sube a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito un micrófono especial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El micrófono del celular es suficiente. Con audífonos el resultado es más limpio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-core-es.js\" defer></script><script src=\"/assets/shir-music-es.js\" defer></script><script src=\"/assets/shir-haklata-es.js\" defer></script>",
+ "og_title": "Grabe y cante su propia canción",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "Grabar y cantar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Grabe y cante su canción: karaoke y corrección de afinación</h1>
+  <p class="sub">Cante con acompañamiento mientras la letra avanza en la pantalla. La herramienta limpia la voz y la ajusta a la melodía. No hace falta cantar perfecto.</p>
+</header>
+<div class="tool">
+  <nav class="shr-steps" aria-label="Pasos de la canción"><a href="/kelim/shir/milim/"><b>1</b>Letra</a><a href="/kelim/shir/lachan/"><b>2</b>Melodía</a><a class="on" href="/kelim/shir/haklata/"><b>3</b>Grabación</a><a href="/kelim/shir/clip/"><b>4</b>Videoclip</a></nav>
+  <div class="shr-top"><select id="sh-songs" aria-label="Mis canciones"></select><a class="shr-mini" href="/kelim/shir/lachan/">Cambiar la melodía</a></div>
+  <div class="shr-demo" id="sh-demo" hidden><span>Esta es la canción de ejemplo. Puede cantarla, o escribir y componer su propia canción.</span><a class="btn btn-gold btn-sm" href="/kelim/shir/milim/">Escribir mi canción</a></div>
+
+  <div class="shr-kar" id="sh-kar" aria-live="polite"><div><div class="cur" id="sh-cur">Toque <span lang="he" dir="rtl">“</span>Grabar<span lang="he" dir="rtl">”</span> junto a la parte que quiera cantar</div><div class="nx" id="sh-nx"></div></div><div class="cnt" id="sh-cnt" hidden>3</div></div>
+  <div class="shr-meter" aria-hidden="true"><i id="sh-lvl"></i></div>
+
+  <div class="shr-chips" id="sh-phones"><button type="button" data-v="1">🎧 Tengo audífonos (recomendado)</button><button type="button" data-v="0">Sin audífonos</button></div>
+  <label class="shr-mini" style="display:inline-flex;margin-top:.5rem"><input type="checkbox" id="sh-guide" checked> Melodía guía mientras canta</label>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);margin:1.2rem 0 .3rem;font-size:1.3rem">Las partes</h2>
+  <p class="hint">Cante cada parte por separado. ¿No salió? <span lang="he" dir="rtl">“</span>Otra vez<span lang="he" dir="rtl">”.</span> El estribillo se graba una vez y se repite solo.</p>
+  <div class="shr-parts" id="sh-parts"></div>
+
+  <div class="k-form" style="margin-top:1rem">
+    <div class="field"><span class="label">Corrección de afinación</span><div class="shr-chips" id="sh-str"><button type="button" data-v="0">Ninguna</button><button type="button" data-v="0.4">Suave</button><button type="button" data-v="0.7">Media</button><button type="button" data-v="1">Fuerte</button></div></div>
+    <div class="field"><span class="label">¿La voz va adelantada o atrasada respecto del acompañamiento?</span>
+      <div class="shr-range"><span>Adelantada</span><input type="range" id="sh-off" min="-250" max="250" step="10" value="0" aria-label="Sincronización de la voz"><span>Atrasada</span></div>
+      <p class="hint" id="sh-offv">0 milisegundos. Escuche y mueva hasta que la voz quede sobre el acompañamiento.</p></div>
+  </div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="sh-ab"><span lang="he" dir="rtl">▶</span> Antes / después</button>
+    <button class="btn btn-gold btn-sm" type="button" id="sh-listen"><span lang="he" dir="rtl">▶</span> Escuchar la canción</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-stop" hidden><span lang="he" dir="rtl">■</span> Detener</button>
+  </div>
+  <p class="shr-msg" id="sh-msg" aria-live="polite"></p>
+
+  <div class="shr-yt" id="sh-out">
+    <b style="color:var(--cream)">El archivo de la canción</b>
+    <p class="hint" id="sh-outhint">Si no quiere cantar, está la <span lang="he" dir="rtl">“</span>voz de muestra<span lang="he" dir="rtl">”:</span> la herramienta toca la melodía, con acompañamiento. <br><b style="color:var(--gold)">🎙️ En desarrollo: una voz de inteligencia artificial que canta en hebreo su canción, con su melodía. ¡Muy pronto!</b></p>
+    <div class="share-row" style="justify-content:flex-start">
+      <button class="btn btn-gold btn-sm" type="button" id="sh-mp3">Preparar MP3 de mi canto</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-demo-mp3">MP3 con voz de muestra</button>
+    </div>
+    <div class="shr-prog" hidden id="sh-prog"><i></i></div>
+    <div id="sh-file"></div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:1rem">¿Quiere cantar toda la canción de corrido, o sobre música de un archivo? <a class="gold" href="/kelim/shir/ulpan/">Ir al estudio de grabación <span lang="he" dir="rtl">→</span></a></p>
+  <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/clip/" id="sh-go">Siguiente paso: videoclip <span lang="he" dir="rtl">→</span></a></div>
+  <p class="disclaimer">La grabación se guarda solo en este celular y no se sube a ningún servidor. El micrófono funciona solo cuando toca <span lang="he" dir="rtl">“</span>Grabar<span lang="he" dir="rtl">”.</span> La voz sale limpia y afinada, no <span lang="he" dir="rtl">“</span>perfecta<span lang="he" dir="rtl">”</span>, y así es mejor: es su voz.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Herramienta gratis para grabar su propia canción con acompañamiento y corrección de afinación:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Clases de desarrollo vocal en Jerusalén y alrededores</h2>
+  <p class="lead2"><b>Mike Peri</b>, profesor de desarrollo vocal con más de 20 años de experiencia y un método de aprendizaje único. El método facilita el canto: sin esfuerzo y sin forzar, y por lo tanto sin quedarse ronco.</p>
+  <p class="lead2"><span lang="he" dir="rtl">“</span>Mike es mi profesor, mi maestro<span lang="he" dir="rtl">” –</span> Gilad Rachamim</p>
+  <p class="lead2"><b>Beneficio para quienes llegan del proyecto de herramientas (un proyecto de jésed):</b> clase de prueba a mitad de precio, y al inscribirse por un mes (4 clases), una clase gratis.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Escribir a Mike por WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Grabe su canción, con acompañamiento y corrección de afinación</h2>
+  <p>Cante con acompañamiento mientras la letra avanza en la pantalla como en un karaoke. Grabe cada parte por separado, y si no salió toque <span lang="he" dir="rtl">“</span>Otra vez<span lang="he" dir="rtl">”.</span> El estribillo se graba una vez y se repite solo.</p>
+  <h3>Voz limpia y afinada</h3>
+  <p>La herramienta limpia la voz y la ajusta a la melodía. Puede mover la voz si va adelantada o atrasada respecto del acompañamiento, escuchar el antes y el después y preparar un MP3. Quien no quiera cantar puede preparar un MP3 con voz de muestra.</p>
+  <p>La grabación se guarda solo en el celular, y el micrófono funciona solo cuando se toca <span lang="he" dir="rtl">“</span>Grabar<span lang="he" dir="rtl">”.</span> Se recomienda usar audífonos. El siguiente paso: <a class="gold" href="/kelim/shir/clip/">videoclip para la canción</a>.</p>
+  <h3>Con audífonos o sin ellos</h3>
+  <p>Con audífonos, el acompañamiento no entra en el micrófono y la voz sale más limpia. Sin audífonos también se puede, pero conviene bajar el acompañamiento. Puede agregar una melodía guía mientras canta, suave, media o fuerte, para no perder la melodía.</p>
+  <h3>Limpieza y afinación de la voz</h3>
+  <p>Después de grabar, la herramienta limpia y afina la voz. <span lang="he" dir="rtl">“</span>Antes<span lang="he" dir="rtl">”</span> y <span lang="he" dir="rtl">“</span>después<span lang="he" dir="rtl">”</span> dejan oír la diferencia. Si la voz va adelantada o atrasada respecto del acompañamiento, muévala.</p>
+  <h3>Un archivo para guardar y enviar</h3>
+  <p><span lang="he" dir="rtl">“</span>Preparar MP3 de mi canto<span lang="he" dir="rtl">”</span> le da un archivo para guardar y enviar. <span lang="he" dir="rtl">“</span>MP3 con voz de muestra<span lang="he" dir="rtl">”</span> le da una versión que puede enviar a quien vaya a aprender la canción. Desde aquí se sigue al videoclip.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El sitio se creó como jésed (bondad), sin anuncios y sin recopilar datos, y no hace falta registrarse. Si la herramienta le ayudó, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos qué herramienta construir</a>.</p>
+  <h3>Corrección suave de afinación</h3>
+  <p>El ajuste acerca la voz a la nota correcta sin volverla robótica. Quien quiera grabar en varias partes, con correcciones: <a class="gold" href="/kelim/shir/ulpan/">estudio de grabación online</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Se puede corregir la afinación en la grabación?</summary><p>Sí. La herramienta ajusta la voz a la melodía. No hace falta cantar perfecto.</p></details>
+  <details><summary>¿Necesito audífonos?</summary><p>Se recomiendan, para que el acompañamiento no entre en la grabación. También se puede sin ellos.</p></details>
+  <details><summary>¿Recibo un archivo?</summary><p>Sí, un MP3 de su canto.</p></details>
+  <details><summary>¿La grabación se sube a un servidor?</summary><p>No. Se guarda solo en el celular.</p></details>
+  <details><summary>¿Necesito un micrófono especial?</summary><p>No. El micrófono del celular es suficiente. Con audífonos el resultado es más limpio.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_video_es",
+ "title": "Comprimir video gratis: reduzca el peso sin subirlo",
+ "description": "Comprimir video gratis: elija el tamaño o un límite de 10, 25 o 50 MB y reduzca su archivo en el navegador, sin subirlo a ningún sitio y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.pd-box{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:1rem;color:var(--parchment)}.pd-box .nm{color:var(--muted);font-size:.92rem;word-break:break-all}.pd-big{font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin:.3rem 0}.pd-big s{color:var(--muted);font-size:1.05rem}.pd-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0}.pd-bar i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.pd-err{color:#e8833a}.pd-ok{color:var(--gold)}.pd-note{border-inline-start:3px solid var(--gold);padding:.2rem .8rem;margin:1rem 0;color:var(--parchment)}.vd-est{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.7rem 0}.vd-est div{border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;text-align:center}.vd-est span{display:block;color:var(--muted);font-size:.9rem}.vd-est b{font-family:var(--serif);color:var(--cream);font-size:1.2rem}#vd-cv{display:block;max-width:100%;max-height:260px;margin:.6rem auto 0;border-radius:10px;background:#000}.vd-no{border:1px solid #e8833a;border-radius:12px;padding:.8rem 1rem;color:var(--parchment);margin-bottom:1rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Mi video se sube a Internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La reducción se hace en su computadora o celular, y el video no se envía a ningún servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tarda en comprimirse un video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Más o menos lo que dura el video. Tres minutos de video toman unos tres minutos, y hay que dejar la página abierta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en las versiones recientes, y no siempre. Lo mejor es una computadora (Chrome o Edge) o Android. Si no funciona, la página se lo indicará.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo envío por correo un video demasiado pesado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija el límite «25 MB (Gmail)» y la herramienta calcula una calidad que quepa en él.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es más lento en el celular que en la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de la duración y del equipo: un video de un minuto suele tardar menos de un minuto en una computadora. En el celular es más lento, porque todo se hace en el propio aparato.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro ni anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hace falta comprimir un video antes de enviarlo por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cuando usted envía un video de forma normal (no como «documento»), WhatsApp lo comprime solo. El video original queda con usted, sin cambios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-video.js\" defer></script>",
+ "og_title": "¿Un video de 200 MB? Comprímalo sin subirlo a ningún sitio",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Comprimir video",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comprimir video</h1>
+  <p class="sub">Un video de celular puede pesar cientos de megabytes, y el correo o el formulario lo rechazan. Aquí queda liviano, sin subirlo a ningún sitio.</p>
+</header>
+<div class="tool">
+  <p class="vd-no" id="vd-no" hidden></p>
+  <p class="tm-safe">🔒 Su video no se envía a ninguna parte: la compresión se hace en su computadora o celular.</p>
+  <label class="tm-pick" for="vd-file"><b>🎬 Elija un video</b>Desde el celular o la computadora<input id="vd-file" type="file" accept="video/*" hidden></label>
+  <div class="field" style="margin-top:1.1rem"><label>Tamaño</label>
+    <div class="tabs" id="vd-size" role="tablist">
+      <button type="button" role="tab" data-h="480">Pequeño</button>
+      <button type="button" role="tab" data-h="720">Estándar</button>
+    </div>
+    <p class="note" id="vd-snote"></p>
+  </div>
+  <div class="field"><label>El sitio o el correo acepta hasta</label>
+    <div class="tabs" id="vd-lim" role="tablist">
+      <button type="button" role="tab" data-l="10">10 MB</button>
+      <button type="button" role="tab" data-l="25">25 MB (Gmail)</button>
+      <button type="button" role="tab" data-l="50">50 MB</button>
+      <button type="button" role="tab" data-l="0">Sin límite</button>
+    </div>
+    <p class="note">Elija un límite y la herramienta calcula de antemano una calidad que quepa. Un video largo con un límite pequeño se verá más borroso.</p>
+  </div>
+  <div class="pd-box" id="vd-box" hidden aria-live="polite">
+    <span class="nm" id="vd-name"></span>
+    <div class="pd-big" id="vd-now"></div>
+    <div class="vd-est"><div><span>Duración estimada</span><b id="vd-time">–</b></div><div><span>Peso estimado</span><b id="vd-sz">–</b></div></div>
+    <div class="actions"><button class="btn btn-gold" type="button" id="vd-go">Comprimir</button><button class="btn btn-line" type="button" id="vd-stop" hidden>Detener</button></div>
+    <div class="pd-bar" id="vd-barw" hidden><i id="vd-bar"></i></div>
+    <p id="vd-msg"></p>
+    <canvas id="vd-cv" hidden></canvas>
+    <div class="share-row" id="vd-out" hidden>
+      <a class="btn btn-gold btn-sm" id="vd-dl" href="#" download>Descargar el video reducido</a>
+      <button class="btn btn-line btn-sm" type="button" id="vd-share" hidden>Enviar (WhatsApp, correo…)</button>
+    </div>
+  </div>
+  <p class="pd-note"><b>Cómo funciona y por qué toma tiempo:</b> La página lee el video sin sonido, de principio a fin, y lo vuelve a grabar en un tamaño menor. Por eso tarda más o menos lo que dura el video: 3 minutos de video, unos 3 minutos. Mientras tanto, deje la página abierta y la pantalla encendida.</p>
+  <p class="disclaimer"><b>Dónde funciona:</b> Funciona mejor en computadora (Chrome o Edge) y en Android. En iPhone solo funciona en las versiones recientes, y no siempre: no pude probarlo en un iPhone real. Si en su equipo no funciona, la página se lo indicará. Un consejo para todos: para WhatsApp no hace falta reducir el video, porque al enviar un video de forma normal (no como «documento»), WhatsApp lo comprime solo. El video original queda con usted, sin cambios.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Comprima un video demasiado pesado antes de enviarlo por correo o subirlo a un formulario, sin dejarlo en ningún sitio. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe la herramienta a un amigo</a></div>
+</div>
+
+<p class="sub" style="text-align:center">¿Quiere solo el sonido del video? <a href="/kelim/shir/mp4-mp3/">Convierta MP4 a MP3 (en hebreo)</a> · Para grabar su pantalla: <a href="/kelim/machshev/haklatat-masach/">Grabador de pantalla (en hebreo)</a></p>
+<p class="sub" style="text-align:center">¿Necesita solo un fragmento del video? <a href="/kelim/machshev/chituch-video/">Recorte un video (en hebreo)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo comprimir un video demasiado pesado</h2>
+  <p>Un video grabado con el celular puede pesar cientos de megabytes, y el correo o el formulario en línea lo rechazan. La herramienta lo reduce sin subirlo a ningún sitio. Es útil si usted envía un video por correo, lo carga en un formulario o quiere liberar espacio.</p>
+  <h3>Cómo usarla</h3>
+  <p>Elija un video de su celular o computadora. Escoja el tamaño, Pequeño o Estándar, o el límite del destinatario: 10 MB, 25 MB (el límite de Gmail) o 50 MB. La herramienta calcula de antemano una calidad que quepa en el límite e indica la duración y el peso aproximados. Pulse «Comprimir» y después descargue o envíe el resultado.</p>
+  <h3>Por qué toma tiempo</h3>
+  <p>La página lee el video sin sonido, de principio a fin, y lo vuelve a grabar en un tamaño menor. La compresión dura, por lo tanto, casi lo mismo que el video: tres minutos de video, unos tres minutos. Mientras tanto, deje la página abierta y la pantalla encendida. Un video largo con un límite pequeño se verá más borroso.</p>
+  <h3>Dónde funciona</h3>
+  <p>Funciona mejor en computadora, con Chrome o Edge, y en Android. En iPhone solo funciona en las versiones recientes, y no siempre. Si en su equipo no funciona, la página se lo indicará. Un consejo: para WhatsApp no hace falta reducir el video, porque WhatsApp comprime solo un video enviado de forma normal. El video original queda con usted, sin cambios, y todo es gratis y sin registro.</p>
+  <h3>¿Cuánto se reducirá el video?</h3>
+  <p>Un video de celular grabado en alta calidad puede bajar a una quinta parte de su tamaño, o incluso menos, al reducir la resolución a 720p y la tasa de bits. Para WhatsApp es más que suficiente. Un video largo requiere más tiempo, porque la compresión se hace en su equipo y no en un servidor, y eso es también lo que protege su privacidad.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-plus">
+  <h2 id="seo-plus">Comprimir video MP4: ¿qué formato se obtiene?</h2>
+  <p>El formato del resultado depende de su navegador. Cuando este puede grabar en MP4, usted obtiene un archivo MP4, que se reproduce casi en todas partes. Si no, la herramienta genera un archivo WebM y se lo avisa: se abre en computadora y en Android, pero un iPhone antiguo no siempre lo abre. El video original nunca se modifica; el resultado es un archivo nuevo, con «-reducido» al final del nombre.</p>
+  <h3>Pequeño o Estándar: ¿cuál elegir?</h3>
+  <p>El tamaño Pequeño deja el lado menor de la imagen en 480 píxeles como máximo. Basta para verlo en un celular o para un formulario que limita el peso. El tamaño Estándar conserva hasta 720 píxeles: la imagen se mantiene nítida en una pantalla de computadora, con aproximadamente el doble de peso. Un video que ya es más pequeño que el tamaño elegido no se agranda. Su elección se recuerda para la próxima visita.</p>
+  <h3>Comprimir un video para enviarlo por correo</h3>
+  <p>Los servicios de correo limitan el tamaño de los archivos adjuntos. Seleccione el límite de 10, 25 o 50 MB antes de iniciar la compresión: la herramienta reparte entonces la tasa de bits entre la imagen y el sonido, con un margen de seguridad. Si el límite es ajustado, también baja la resolución. Cuando el video es demasiado largo para el límite, aparece una advertencia: elija un límite mayor o envíe el video en varias partes.</p>
+  <h3>Revise las estimaciones antes de empezar</h3>
+  <p>Al elegir el video, la página muestra su duración y sus dimensiones, y después la duración probable de la compresión y el peso esperado. Son estimaciones: una escena con mucho movimiento suele pesar más que una toma fija. Si el video ya es liviano, la página le avisa que quizá no haya ninguna ganancia. Al final compara el peso anterior con el nuevo e indica el porcentaje ahorrado.</p>
+  <h3>Durante la compresión</h3>
+  <p>No cambie de aplicación ni bloquee el celular. Si la página pasa a segundo plano, la compresión se pausa y continúa cuando usted regresa. El botón «Detener» cancela la operación sin modificar nada. El video se lee sin que el sonido salga por los altavoces. Para un video de más de un cuarto de hora, use de preferencia una computadora conectada a la corriente.</p>
+  <h3>Envíe el resultado</h3>
+  <p>Use «Descargar el video reducido» para guardarlo en el equipo, o el botón de envío cuando su navegador permita compartir archivos. Mire unos segundos del resultado antes de enviarlo, sobre todo si el texto en pantalla debe seguir siendo legible.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Mi video se sube a Internet?</summary><p>No. La reducción se hace en su computadora o celular, y el video no se envía a ningún servidor.</p></details>
+  <details><summary>¿Cuánto tarda en comprimirse un video?</summary><p>Más o menos lo que dura el video. Tres minutos de video toman unos tres minutos, y hay que dejar la página abierta.</p></details>
+  <details><summary>¿Funciona en iPhone?</summary><p>Solo en las versiones recientes, y no siempre. Lo mejor es una computadora (Chrome o Edge) o Android. Si no funciona, la página se lo indicará.</p></details>
+  <details><summary>¿Cómo envío por correo un video demasiado pesado?</summary><p>Elija el límite «25 MB (Gmail)» y la herramienta calcula una calidad que quepa en él.</p></details>
+  <details><summary>¿Es más lento en el celular que en la computadora?</summary><p>Depende de la duración y del equipo: un video de un minuto suele tardar menos de un minuto en una computadora. En el celular es más lento, porque todo se hace en el propio aparato.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro ni anuncios.</p></details>
+  <details><summary>¿Hace falta comprimir un video antes de enviarlo por WhatsApp?</summary><p>No. Cuando usted envía un video de forma normal (no como «documento»), WhatsApp lo comprime solo. El video original queda con usted, sin cambios.</p></details>
+</section>
+<!--/seo-txt-->

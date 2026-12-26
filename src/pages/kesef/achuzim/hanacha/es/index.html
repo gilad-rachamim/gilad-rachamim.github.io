@@ -1,0 +1,138 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "achuzim_hanacha_es",
+ "title": "Calculadora de descuentos: precio final y precio original",
+ "description": "Calcule el precio con descuento, cuánto ahorró, el precio original y las ofertas 1+1. Escriba el precio y vea el resultado. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-tbl.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#achuzim [hidden]{display:none!important} .az-nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.2rem} .az-nav a{padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line);color:var(--parchment);text-decoration:none;font-size:.95rem} .az-nav a:hover{border-color:var(--gold);color:var(--cream)} #achuzim .box{scroll-margin-top:4.5rem} .az-q{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .5rem;margin-top:.7rem;font-size:1.12rem;color:var(--cream);line-height:1.5} .az-q input{width:6.6rem;min-width:0;flex:0 1 6.6rem;padding:.6rem .55rem;font-size:1.15rem} .az-q .w{white-space:nowrap} .az-res{margin-top:.85rem;padding:.8rem .9rem;border-radius:16px;border:1px solid var(--gold-soft);background:linear-gradient(170deg,rgba(220,183,99,.14),rgba(220,183,99,.02) 70%);text-align:center} .az-res .lbl{color:var(--gold);font-weight:700;font-size:.95rem} .az-res .big{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(1.8rem,9vw,2.4rem);line-height:1.2;direction:ltr;overflow-wrap:anywhere} .az-res .big.up{color:var(--good)} .az-res .big.down{color:var(--bad)} .az-res .more{color:var(--parchment);margin-top:.15rem} .az-res .more b{color:var(--cream)} .az-res.empty .big{color:var(--muted);font-size:1.2rem;font-family:var(--sans);font-weight:500;direction:rtl} .az-way{margin-top:.55rem;color:var(--body);font-size:.98rem;line-height:1.6;overflow-wrap:anywhere} .az-way .t{color:var(--muted);font-size:.9rem} .az-way .ex{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:1.02rem} .az-acts{display:flex;gap:.5rem;margin-top:.7rem} .az-acts>*{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:.4rem .6rem;border-radius:14px;font:700 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream)} .az-acts a{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold)} .az-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem} .az-chips button{font:inherit;font-size:.95rem;padding:.4rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer} .az-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(220,183,99,.14)} @media (max-width:380px){.az-q{font-size:1.05rem}.az-q input{width:5.8rem;flex-basis:5.8rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el precio con descuento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se multiplica el precio por (100 menos el porcentaje de descuento) y se divide por 100. Por ejemplo, 250 ₪ con 20% de descuento: 250 × 0.8 = 200 ₪. La calculadora lo hace sola y muestra además cuánto ahorró.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber el precio antes del descuento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se divide el precio con descuento por (1 menos el porcentaje de descuento). 200 ₪ después de un 20% de descuento: 200 ÷ 0.8 = 250 ₪. La página tiene una parte especial para esto.\"}}, {\"@type\": \"Question\", \"name\": \"¿20% más otro 10% de descuento son 30%?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El segundo descuento se aplica al precio ya rebajado, así que juntos son 28%: 100 × 0.8 × 0.9 = 72.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué porcentaje de descuento es un 1+1?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"50% en cada producto, si los dos cuestan lo mismo. \\\"El segundo a mitad de precio\\\" equivale a un 25% de descuento en cada uno.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora guarda lo que escribí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en su celular, para que la próxima vez siga desde el mismo punto. Nada se envía al servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-achuzim-es.js\" defer></script>",
+ "og_title": "Calculadora de descuentos: precio con descuento",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Calculadora de porcentajes",
+   "/kesef/achuzim/es/"
+  ],
+  [
+   "Calculadora de descuentos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de descuentos</h1>
+  <p class="sub">Cuánto cuesta el producto con descuento, cuánto ahorró y cuál era el precio antes del descuento. Escriba los datos y el resultado aparece al instante.</p>
+  <nav class="az-nav" aria-label="Tipos de cálculo">
+    <a href="#az-1">Porcentaje de una cantidad</a>
+    <a href="#az-2">Qué porcentaje es</a>
+    <a href="#az-3">Cambio porcentual</a>
+    <a href="#az-4">Descuento o IVA</a>
+    <a href="#az-5">Precio antes del descuento</a>
+  </nav>
+</header>
+
+<div class="tool" id="achuzim" data-a4d="sub">
+  <section class="box" id="az-1" aria-labelledby="az-1-h">
+    <h2 id="az-1-h">Cuánto es el porcentaje de una cantidad</h2>
+    <div class="az-q">
+      <span class="w">Cuánto es</span>
+      <input id="a1-p" class="num-in" type="text" inputmode="decimal" placeholder="12" aria-label="Porcentaje">
+      <span class="w">% de</span>
+      <input id="a1-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="Cantidad">
+      <span class="w">?</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a1-r"></div><div class="more" id="a1-m"></div></div>
+    <p class="az-way" id="a1-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="1">📋 Copiar</button><a href="#" data-az-wa="1" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Por WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-2" aria-labelledby="az-2-h">
+    <h2 id="az-2-h">Qué porcentaje es una cantidad de otra</h2>
+    <div class="az-q">
+      <input id="a2-x" class="num-in" type="text" inputmode="decimal" placeholder="30" aria-label="La parte">
+      <span class="w">es qué porcentaje de</span>
+      <input id="a2-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="El total">
+      <span class="w">?</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a2-r"></div><div class="more" id="a2-m"></div></div>
+    <p class="az-way" id="a2-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="2">📋 Copiar</button><a href="#" data-az-wa="2" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Por WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-3" aria-labelledby="az-3-h">
+    <h2 id="az-3-h">Cambio porcentual: aumento o disminución</h2>
+    <div class="az-q">
+      <span class="w">De</span>
+      <input id="a3-a" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="El valor anterior">
+      <span class="w">a</span>
+      <input id="a3-b" class="num-in" type="text" inputmode="decimal" placeholder="280" aria-label="El valor nuevo">
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a3-r"></div><div class="more" id="a3-m"></div></div>
+    <p class="az-way" id="a3-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="3">📋 Copiar</button><a href="#" data-az-wa="3" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Por WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-4" aria-labelledby="az-4-h">
+    <h2 id="az-4-h">Sumar o restar porcentajes (IVA, descuento)</h2>
+    <div class="seg" id="a4-d" role="group" aria-label="Sumar o restar">
+      <button type="button" data-v="add" aria-pressed="true"><span lang="he" dir="rtl">➕</span> Sumar (IVA)</button>
+      <button type="button" data-v="sub" aria-pressed="false"><span lang="he" dir="rtl">➖</span> Restar (descuento)</button>
+    </div>
+    <div class="az-q">
+      <input id="a4-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="El número o el precio">
+      <span class="w" id="a4-sign">más</span>
+      <input id="a4-p" class="num-in" type="text" inputmode="decimal" placeholder="18" aria-label="Porcentaje">
+      <span class="w">%</span>
+    </div>
+    <div class="az-chips" id="a4-chips" aria-label="Porcentajes comunes">
+      <button type="button" data-p="10">10%</button><button type="button" data-p="15">15%</button><button type="button" data-p="17">17%</button><button type="button" data-p="18">18% IVA</button><button type="button" data-p="20">20%</button><button type="button" data-p="25">25%</button><button type="button" data-p="30">30%</button><button type="button" data-p="50">50%</button>
+    </div>
+    <p class="az-way"><span class="t">¿Solo IVA? Hay una <a href="/kesef/maam/">calculadora de IVA</a> que suma y quita el IVA.</span></p>
+    <div class="az-res" aria-live="polite"><div class="lbl" id="a4-l"></div><div class="big" id="a4-r"></div><div class="more" id="a4-m"></div></div>
+    <p class="az-way" id="a4-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="4">📋 Copiar</button><a href="#" data-az-wa="4" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Por WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-5" aria-labelledby="az-5-h">
+    <h2 id="az-5-h">Cuál era el precio antes del descuento</h2>
+    <div class="az-q">
+      <span class="w">Pagué</span>
+      <input id="a5-f" class="num-in" type="text" inputmode="decimal" placeholder="280" aria-label="El precio con descuento">
+      <span class="w">después de un descuento de</span>
+      <input id="a5-p" class="num-in" type="text" inputmode="decimal" placeholder="20" aria-label="Porcentaje de descuento">
+      <span class="w">%</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="lbl">El precio original</div><div class="big" id="a5-r"></div><div class="more" id="a5-m"></div></div>
+    <p class="az-way" id="a5-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="5">📋 Copiar</button><a href="#" data-az-wa="5" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Por WhatsApp</a></div>
+  </section>
+
+  <div class="local-note"><span class="ic2"><span lang="he" dir="rtl">ℹ</span>️</span><span>Todo se calcula en su celular y ningún número se envía a ninguna parte. Puede escribir también números decimales (12.5) y negativos. Como es habitual en los celulares, una coma de millares (1,250) se lee como 1250.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="az-reset">Volver al ejemplo</button><button class="linkish" type="button" data-wipe="achuzim">Borrar</button></div>
+</div>
+
+<p class="not-advice"><b>Es una calculadora, no una asesoría.</b> Hace cuentas según los números que usted ingresa. En precios, IVA e impuestos conviene comprobar con la factura o con un profesional.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo calcular un descuento en porcentaje</h2>
+  <p>Para calcular un precio con descuento, se resta al precio el porcentaje de descuento: un precio de 250 <span lang="he" dir="rtl">₪</span> con 20% de descuento es 250 por 0.8, es decir 200 <span lang="he" dir="rtl">₪</span>, y usted ahorra 50 <span lang="he" dir="rtl">₪.</span> En la calculadora de esta página escriba el precio y el porcentaje de descuento en la parte "Descuento o IVA", elija "Restar" y obtendrá el precio nuevo y lo que ahorró, junto con el procedimiento. Al entrar a esta página, la calculadora ya está lista para restar.</p>
+  <h3>¿Cuál era el precio antes del descuento?</h3>
+  <p>¿Vio un precio ya rebajado y quiere saber el original? En la parte "Precio antes del descuento" escriba el precio final y el porcentaje de descuento. El cálculo correcto es dividir, no sumar: 200 <span lang="he" dir="rtl">₪</span> después de un 20% de descuento era 200 dividido por 0.8, es decir 250 <span lang="he" dir="rtl">₪</span>, y no 240 <span lang="he" dir="rtl">₪.</span> Es el error más común al calcular descuentos.</p>
+  <h3>¿Qué porcentaje de descuento me hicieron?</h3>
+  <p>¿Tiene el precio de antes y el de después? En la parte "Cambio porcentual" escriba los dos y verá en qué porcentaje bajó el precio. Así puede comprobar si una "oferta" de verdad conviene y comparar entre tiendas.</p>
+  <h3>Ofertas, descuento doble e IVA</h3>
+  <p>1+1 gratis es en realidad un 50% de descuento en cada producto, y "el segundo a mitad de precio" es un 25% de descuento en cada uno. Dos descuentos seguidos no se suman: 20% y luego 10% son un 28% de descuento, no 30%. Para calcularlo, reste el primer descuento y vuelva a ingresar el resultado con el segundo. Para el IVA hay una <a class="gold" href="/kesef/maam/">calculadora de IVA</a>, y para todos los demás cálculos: <a class="gold" href="/kesef/achuzim/">calculadora de porcentajes</a>. Y para comparar precios entre cadenas: <a class="gold" href="/kesef/mechir/">comparación de precios del supermercado (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula el precio con descuento?</summary><p>Se multiplica el precio por (100 menos el porcentaje de descuento) y se divide por 100. Por ejemplo, 250 <span lang="he" dir="rtl">₪</span> con 20% de descuento: 250 × 0.8 = 200 <span lang="he" dir="rtl">₪.</span> La calculadora lo hace sola y muestra además cuánto ahorró.</p></details>
+  <details><summary>¿Cómo saber el precio antes del descuento?</summary><p>Se divide el precio con descuento por (1 menos el porcentaje de descuento). 200 <span lang="he" dir="rtl">₪</span> después de un 20% de descuento: 200 ÷ 0.8 = 250 <span lang="he" dir="rtl">₪.</span> La página tiene una parte especial para esto.</p></details>
+  <details><summary>¿20% más otro 10% de descuento son 30%?</summary><p>No. El segundo descuento se aplica al precio ya rebajado, así que juntos son 28%: 100 × 0.8 × 0.9 = 72.</p></details>
+  <details><summary>¿Qué porcentaje de descuento es un 1+1?</summary><p>50% en cada producto, si los dos cuestan lo mismo. "El segundo a mitad de precio" equivale a un 25% de descuento en cada uno.</p></details>
+  <details><summary>¿La calculadora guarda lo que escribí?</summary><p>Solo en su celular, para que la próxima vez siga desde el mismo punto. Nada se envía al servidor.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Calculadora de porcentajes gratis: porcentaje de una cantidad, cambio porcentual, descuento e IVA. Sin registro}}

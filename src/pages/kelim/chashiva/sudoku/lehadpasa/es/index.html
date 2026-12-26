@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_sudoku_lehadpasa_es",
+ "title": "Sudoku para imprimir gratis: fácil a muy difícil en PDF",
+ "description": "Imprima sudokus gratis o guárdelos en PDF: elija el nivel, de 1 a 6 tableros por hoja y hasta 5 hojas, con soluciones. También 4×4 y 6×6 para niños.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede descargar sudoku gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija el nivel y cuántos tableros, pulse \\\"Imprimir\\\" y, en la ventana de impresión, elija \\\"Guardar como PDF\\\". Obtendrá un archivo de sudoku para descargar, con hoja de soluciones, que puede guardar en el celular o la computadora e imprimir cuando quiera. Sin registro y sin instalar ninguna aplicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se imprime sudoku gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija el nivel y cuántos tableros por hoja, y pulse \\\"Imprimir o guardar en PDF\\\". Los tableros son nuevos cada vez, y hay una hoja de soluciones al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden guardar los tableros como archivo PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la ventana de impresión elija \\\"Guardar como PDF\\\" en lugar de una impresora, y envíe el archivo por correo o WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los tableros tienen soluciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cuando la casilla \\\"Hoja de soluciones al final\\\" está marcada, se imprime una hoja adicional con la solución de cada tablero según su número.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos tableros se pueden imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 6 tableros por hoja y hasta 5 hojas en cada impresión, es decir, 30 tableros. Después pulse \\\"Tableros nuevos\\\" e imprima de nuevo, sin límite.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay sudoku para niños para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija 4×4 o 6×6, y puede cambiar los números por dibujos de frutas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los tableros sirven para adultos mayores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija \\\"Un tablero grande\\\" y el nivel fácil, y los números se imprimen grandes y claros.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir sudoku muy difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija el nivel muy difícil, y puede añadir una hoja de soluciones al final. Los tableros se resuelven con lógica, sin adivinar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-sudoku-es.js\" defer></script><script src=\"/assets/chashiva-sudoku-kids-es.js\" defer></script><script src=\"/assets/chashiva-sudoku-print-es.js\" defer></script>",
+ "og_title": "Sudoku para imprimir: tableros nuevos con cada clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/es/"
+  ],
+  [
+   "Para imprimir",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku para imprimir y descargar</h1>
+  <p class="sub">Elija el nivel y cuántos tableros quiere por hoja, e imprima. Cada clic crea tableros nuevos, y cada uno tiene una sola solución.</p>
+</header>
+<div class="tool">
+  <div class="pr-ctl">
+    <span class="lbl" id="pr-size-l">Tamaño del tablero</span><div class="ch-chips" id="pr-size" role="group" aria-labelledby="pr-size-l"></div>
+    <span class="lbl" id="pr-lv-l">Nivel</span><div class="ch-chips" id="pr-lv" role="group" aria-labelledby="pr-lv-l"></div>
+    <span class="lbl" id="pr-per-l">Tableros por hoja</span><div class="ch-chips" id="pr-per" role="group" aria-labelledby="pr-per-l"></div>
+    <span class="lbl" id="pr-pages-l">Cantidad de hojas</span><div class="ch-chips" id="pr-pages" role="group" aria-labelledby="pr-pages-l"></div>
+  </div>
+  <div class="pr-checks"><label><input type="checkbox" id="pr-sol" checked> Hoja de soluciones al final</label><label id="pr-pics-row" hidden><input type="checkbox" id="pr-pics"> Dibujos en lugar de números</label></div>
+  <div class="pr-btns"><button class="btn btn-gold" type="button" id="pr-print">🖨 Imprimir o guardar en PDF</button><button class="btn btn-line" type="button" id="pr-make">🎲 Tableros nuevos</button></div>
+  <p class="pr-status" id="pr-status" role="status"></p>
+  <div id="pr-sheets" aria-label="Vista previa de las hojas"></div>
+  <p class="ch-hint">Para guardar en PDF: pulse "Imprimir" y, en la ventana de impresión, elija "Guardar como PDF" como impresora. En el celular: "Compartir" y luego "Imprimir".</p>
+</div>
+<nav class="gr-links sd-links" aria-label="Más tipos de sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diario</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Medio</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil y muy difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/" aria-current="page">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para niños</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Resolver sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku para imprimir: tableros nuevos cada vez, con soluciones</h2>
+  <p>La mayoría de los sitios ofrecen unas pocas decenas de tableros fijos para imprimir. Aquí la computadora genera tableros nuevos con cada clic, así que nunca se "terminan". Cada tablero se revisa antes de mostrarse: tiene una sola solución, y en los niveles fácil e medio se resuelve con lógica, sin adivinar. Elija el nivel, cuántos tableros por hoja y cuántas hojas, y reciba una hoja de soluciones al final.</p>
+  <h3>Cómo imprimir o guardar en PDF</h3>
+  <p>Pulse "Imprimir o guardar en PDF". En la computadora se abre la ventana de impresión: elija una impresora, o "Guardar como PDF" para conservar el archivo y enviarlo. En un celular Android, elija "Guardar como PDF" en la parte superior de la ventana de impresión; en iPhone, pulse "Imprimir" y luego podrá compartir el archivo. La hoja se imprime limpia, sin menús ni anuncios, y cada tablero lleva un número para encontrar fácilmente su solución.</p>
+  <h3>Cuántos tableros por hoja elegir</h3>
+  <p><b>Un tablero grande</b> es ideal para personas con baja visión, para adultos mayores y para quien gusta de anotar pequeñas notas en cada casilla. <b>2 por hoja</b> es el tamaño de los de periódico. <b>4 por hoja</b> es la opción más común para un cuadernillo de viaje o de vacaciones. <b>6 por hoja</b> ahorra papel y sirve para hojas de trabajo en clase. Puede elegir hasta 5 hojas a la vez, es decir, hasta 30 tableros en una sola impresión.</p>
+  <h3>Los niveles</h3>
+  <p><b>Fácil</b>: unos 40 números dados, se resuelve con pasos sencillos. <b>Medio</b>: unos 32 números, todavía sin adivinar. <b>Difícil</b>: unos 27 números, requiere anotaciones a lápiz. <b>Muy difícil</b>: unos 22 números, para expertos. Un tablero muy difícil tarda un poco más en prepararse, porque la computadora comprueba que de verdad sea difícil y que siga teniendo una sola solución.</p>
+  <h3>Sudoku para niños para imprimir</h3>
+  <p>Al elegir "4×4 para pequeños" o "6×6 para niños" se obtienen tableros pequeños, y puede marcar "Dibujos en lugar de números": manzana, banana, uvas y fresa en lugar del 1 al 4. Es adecuado para el jardín de infantes y para primer y segundo grado, antes de que los niños conozcan todos los números. Para los tableros infantiles también hay una <a href="/kelim/chashiva/sudoku/yeladim/">página para jugar en el celular</a>.</p>
+  <h3>Para educadoras, maestros y hogares de ancianos</h3>
+  <p>Los maestros imprimen una hoja de 6 tableros como actividad de inicio o como tarea para quien termina antes. En hogares de ancianos y centros de día se imprime un tablero grande por hoja, de nivel fácil, como actividad tranquila de concentración. Todo es gratis y sin registro, y puede imprimir cuanto quiera.</p>
+  <h3>Cuadernillo de sudoku para vacaciones, viajes y Shabat</h3>
+  <p>Antes de unas vacaciones o de un viaje largo puede preparar un cuadernillo completo: elija el nivel, cuántos tableros por hoja y hasta 5 hojas. Marque la hoja de soluciones al final, imprima y engrape. En Shabat, cuando no se usa el celular, un cuadernillo impreso es una manera cómoda de seguir resolviendo. Quien quiera guardarlo para otra ocasión puede guardarlo en PDF e imprimirlo cuando lo necesite.</p>
+  <h3>Cuántos tableros por hoja según quién resuelve</h3>
+  <p>Un tablero por hoja da casillas grandes y es adecuado para niños, adultos mayores y quienes tienen dificultad para leer números pequeños. Cuatro tableros por hoja son un buen equilibrio para la mayoría. Seis tableros por hoja ahorran papel y convienen a quien resuelve rápido y no necesita mucho espacio para escribir.</p>
+  <h3>Consejos para una impresión nítida</h3>
+  <p>En la ventana de impresión, conviene revisar que el tamaño sea A4 y que se imprima a tamaño completo, sin reducir. Si los tableros salen demasiado pequeños, elija menos tableros por hoja. Es buena idea imprimir aparte la hoja de soluciones y que la guarde el adulto, para que nadie espíe a mitad del juego.</p>
+  <h3>Tableros nuevos cada vez</h3>
+  <p>Cada clic en tableros nuevos crea un conjunto distinto, así que puede imprimir un cuadernillo nuevo cada semana sin repetir los mismos tableros.</p>
+  <h3>Cómo usar la hoja de soluciones</h3><p>La hoja de soluciones se imprime al final y cada tablero tiene un número, así que es fácil encontrar la solución correspondiente. Los maestros pueden separarla antes de repartir las hojas y guardarla para revisar. En casa puede usarla para consultar una sola casilla cuando se atasque, sin descubrir todo el tablero.</p><h3>Consejos para imprimir ahorrando</h3><p>Con 6 tableros por hoja se ahorra al máximo papel y tinta. Si imprime para toda una clase, conviene imprimir una hoja y fotocopiarla, porque cada clic genera tableros nuevos y distintos. Y quien guarde en PDF puede enviar el archivo a la familia o a un grupo de WhatsApp, y cada uno lo imprime en su casa.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Se puede descargar sudoku gratis?</summary><p>Sí. Elija el nivel y cuántos tableros, pulse "Imprimir" y, en la ventana de impresión, elija "Guardar como PDF". Obtendrá un archivo de sudoku para descargar, con hoja de soluciones, que puede guardar en el celular o la computadora e imprimir cuando quiera. Sin registro y sin instalar ninguna aplicación.</p></details>
+  <details><summary>¿Cómo se imprime sudoku gratis?</summary><p>Elija el nivel y cuántos tableros por hoja, y pulse "Imprimir o guardar en PDF". Los tableros son nuevos cada vez, y hay una hoja de soluciones al final.</p></details>
+  <details><summary>¿Se pueden guardar los tableros como archivo PDF?</summary><p>Sí. En la ventana de impresión elija "Guardar como PDF" en lugar de una impresora, y envíe el archivo por correo o WhatsApp.</p></details>
+  <details><summary>¿Los tableros tienen soluciones?</summary><p>Sí. Cuando la casilla "Hoja de soluciones al final" está marcada, se imprime una hoja adicional con la solución de cada tablero según su número.</p></details>
+  <details><summary>¿Cuántos tableros se pueden imprimir?</summary><p>Hasta 6 tableros por hoja y hasta 5 hojas en cada impresión, es decir, 30 tableros. Después pulse "Tableros nuevos" e imprima de nuevo, sin límite.</p></details>
+  <details><summary>¿Hay sudoku para niños para imprimir?</summary><p>Sí. Elija 4×4 o 6×6, y puede cambiar los números por dibujos de frutas.</p></details>
+  <details><summary>¿Los tableros sirven para adultos mayores?</summary><p>Sí. Elija "Un tablero grande" y el nivel fácil, y los números se imprimen grandes y claros.</p></details>
+  <details><summary>¿Se puede imprimir sudoku muy difícil?</summary><p>Sí. Elija el nivel muy difícil, y puede añadir una hoja de soluciones al final. Los tableros se resuelven con lógica, sin adivinar.</p></details>
+</section>
+<!--/seo-txt-->

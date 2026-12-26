@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "claude_kod_es",
+ "title": "Claude Code para principiantes: instalación paso a paso",
+ "description": "Claude Code para principiantes: instalación en Windows, Mac y Linux, comandos, CLAUDE.md y primera tarea, con casillas que se guardan. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-os{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.ms-os.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.ms-oss{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.ms-barw{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:.4rem 0 1rem}#ms-bar{height:100%;width:0;background:var(--cta,var(--gold));transition:width .25s}.ms-step{padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:.7rem}.ms-step.ok{border-color:var(--gold-soft);background:rgba(216,179,95,.06)}.ms-step label{display:flex;gap:.6rem;align-items:flex-start;color:var(--cream);font-weight:700;font-size:1.05rem;cursor:pointer}.ms-step input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none}.ms-step p{color:var(--parchment);line-height:1.7;margin:.4rem 0 0}.ms-cmd{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;padding:.7rem .85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-word;margin:.5rem 0;unicode-bidi:plaintext}.sk-grid{display:grid;gap:.8rem}@media(min-width:760px){.sk-grid{grid-template-columns:1fr 1fr}}.sk-card{padding:1rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.sk-card h3{color:var(--cream);margin-bottom:.3rem}.sk-card p{color:var(--parchment);line-height:1.65;margin:.3rem 0}.sk-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sk-pre{direction:rtl;white-space:pre-wrap;word-break:break-word;max-height:20rem;overflow:auto;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;font-size:.85rem;line-height:1.6;margin-top:.5rem}.mc-tabs{display:flex;gap:.45rem;margin-bottom:1rem}.mc-tab{min-height:44px;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.mc-tab.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.mc-grid{display:grid;gap:1rem}@media(min-width:860px){.mc-grid{grid-template-columns:1fr 1fr}}.mc-grid textarea,.mc-grid input{width:100%;box-sizing:border-box}#mc-out{direction:rtl;white-space:pre-wrap;word-break:break-word;padding:.85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.65;min-height:14rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta Claude Code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Esta guía es gratis. Claude Code en sí requiere una suscripción de pago o una conexión por API, y los precios cambian, así que revíselos en el sitio de Anthropic.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar Claude Code con la cuenta gratuita?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La cuenta gratuita de claude.ai no incluye Claude Code. Se necesita un plan que lo incluya, o una cuenta de Console.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que saber programar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No para empezar. Describa en español lo que quiere, y Claude propone y ejecuta. Con el tiempo conviene aprender a leer código para revisar el resultado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se instala en Windows?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra PowerShell y ejecute el comando del paso 3 del recorrido. Conviene instalar antes Git for Windows.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es una terminal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una ventana donde se escriben comandos. En Windows es PowerShell, en Mac es Terminal.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hace el comando /init ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Explora el proyecto y escribe un archivo CLAUDE.md con un resumen y las reglas. Puede editarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Claude Code cambiará mis archivos sin preguntar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De forma predeterminada pide aprobación antes de escribir y de ejecutar comandos. Puede cambiar los permisos, pero conviene empezar con la configuración predeterminada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede continuar conversaciones desde el sitio y la aplicación, según su plan. La instalación en sí es en la computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda mi avance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, solo en su navegador, sin registro. En otro navegador o en modo privado no aparecerá.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta guía es oficial de Anthropic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es un sitio independiente y gratuito, creado como un proyecto de jésed. Conviene leer directamente la documentación completa de Anthropic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/claude-core-es.js\" defer></script><script src=\"/assets/claude-maslul.js\" defer></script>",
+ "og_title": "Claude Code para principiantes: guía paso a paso",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Claude Code",
+   "/kelim/claude/es/"
+  ],
+  [
+   "Claude Code para principiantes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Claude Code para principiantes: guía de instalación paso a paso</h1>
+  <p class="sub">Diez pasos desde la primera terminal hasta la primera tarea. Copie el comando de su sistema, marque la casilla y el avance queda guardado. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool">
+  <p><b id="ms-prog">0 de 10 pasos</b> · El avance se guarda solo en su navegador</p>
+  <div class="ms-barw"><div id="ms-bar"></div></div>
+    <div class="ms-step"><label for="s1"><input type="checkbox" id="s1"> <span>Prepare una cuenta adecuada</span></label><p>Claude Code no está incluido en la cuenta gratuita de claude.ai. Se necesita una suscripción de pago (Pro, Max, Team o Enterprise), una cuenta de Console o la conexión a un proveedor de nube compatible. Revise en el sitio de Anthropic qué incluye su plan. Esta guía es gratis, pero Claude Code en sí requiere acceso.</p></div>
+    <div class="ms-step"><label for="s2"><input type="checkbox" id="s2"> <span>Abra una terminal</span></label><p>En Windows: escriba PowerShell en el menú Inicio y ábralo. En Mac: Cmd+espacio y luego Terminal. En Linux: Ctrl+Alt+T. La terminal es una ventana donde se escriben comandos en lugar de pulsar botones.</p></div>
+    <div class="ms-step"><label for="s3"><input type="checkbox" id="s3"> <span>Instale Claude Code</span></label><p>Elija arriba su sistema operativo, copie el comando y péguelo en la terminal. La instalación tarda menos de un minuto. En Windows también debe tener instalado Git for Windows.</p><div class="ms-oss" role="group" aria-label="Sistema operativo"><button class="ms-os" type="button" data-os="win">Windows</button><button class="ms-os" type="button" data-os="mac">Mac</button><button class="ms-os" type="button" data-os="linux">Linux / WSL</button></div><p>Sistema: <b id="ms-osname"></b></p><pre class="ms-cmd" id="ms-cmd"></pre><button class="btn btn-gold btn-sm" type="button" data-copy="install">Copiar el comando</button><p id="ms-winnote" hidden>En Windows también puede usar WSL, y en ese caso se usa el comando de Linux.</p></div>
+    <div class="ms-step"><label for="s4"><input type="checkbox" id="s4"> <span>Compruebe que la instalación funcionó</span></label><p>Escriba claude --version y verá un número de versión. Si aparece "no se reconoce", cierre la terminal, abra una nueva e intente otra vez. claude doctor detecta problemas comunes.</p><pre class="ms-cmd">claude --version</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude --version">Copiar</button></div>
+    <div class="ms-step"><label for="s5"><input type="checkbox" id="s5"> <span>Entre en la carpeta del proyecto e inicie sesión</span></label><p>Con cd entre en la carpeta donde quiere trabajar, escriba claude, y la primera vez se abre un navegador para iniciar sesión en la cuenta. Autorice y vuelva a la terminal.</p><pre class="ms-cmd">cd my-project
+claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude">Copiar</button></div>
+    <div class="ms-step"><label for="s6"><input type="checkbox" id="s6"> <span>Ejecute <bdi dir="ltr">/init</bdi></span></label><p>El comando <bdi dir="ltr">/init</bdi> hace que Claude explore la carpeta y escriba un archivo CLAUDE.md: un resumen del proyecto y las reglas para trabajar en él. Puede editarlo después, o crear uno desde cero en el <a class="gold" href="/kelim/claude/mecholel/">generador de CLAUDE.md (en hebreo)</a>.</p><pre class="ms-cmd">/init</pre><button class="btn btn-line btn-sm" type="button" data-copy="/init">Copiar</button></div>
+    <div class="ms-step"><label for="s7"><input type="checkbox" id="s7"> <span>Dé una primera tarea</span></label><p>Empiece con algo pequeño y claro: "explíqueme qué hace este proyecto" o "agregue un botón de imprimir a la página principal". Claude muestra lo que piensa cambiar y pide aprobación antes de escribir en los archivos.</p></div>
+    <div class="ms-step"><label for="s8"><input type="checkbox" id="s8"> <span>Pruebe el modo de planificación</span></label><p>Pulse Shift+Tab hasta que aparezca el modo de planificación. Claude escribirá un plan sin cambiar archivos, y usted lo aprueba o corrige antes de que empiece. Excelente para tareas grandes.</p></div>
+    <div class="ms-step"><label for="s9"><input type="checkbox" id="s9"> <span>Conecte el celular</span></label><p>También puede usar Claude Code desde el sitio de Claude y la aplicación del celular, y continuar una conversación de la computadora. Revise en la aplicación si la opción está disponible en su plan.</p></div>
+    <div class="ms-step"><label for="s10"><input type="checkbox" id="s10"> <span>Agregue su primera skill</span></label><p>Descargue una skill de la <a class="gold" href="/kelim/claude/skilim/">biblioteca de skills</a>, póngala en la carpeta <bdi dir="ltr">~/.claude/skills</bdi> y compruebe que Claude la reconozca. Así le enseña a hacer las cosas exactamente como usted quiere.</p></div>
+  <div class="tn-btns"><button class="btn btn-line btn-sm" type="button" id="ms-reset">Empezar de nuevo</button> <a class="btn btn-line btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+  <p class="disclaimer">Sitio independiente, no es un sitio oficial de Anthropic. Claude es el nombre de un producto de Anthropic. Los comandos de instalación se toman de la documentación de Anthropic y pueden cambiar; si un comando no funciona, revise allí.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Claude Code para principiantes en español: la explicación completa</h2>
+  <h3>Qué es Claude Code, en dos líneas</h3>
+  <p>Claude Code es un asistente de programación de Anthropic que funciona en la terminal, dentro de la carpeta de su proyecto. Lee archivos, ejecuta comandos y escribe código según lo que usted pida en español, y pide aprobación antes de cada cambio. Para esta guía no se necesitan conocimientos previos de programación: solo una computadora, una cuenta adecuada y una tarea pequeña.</p>
+  <h3>Qué se necesita antes de empezar</h3>
+  <p>Tres cosas. Una computadora con Windows, Mac o Linux. Una cuenta de Claude con un plan que incluya Claude Code, porque la cuenta gratuita de claude.ai no lo incluye. Y una carpeta con un proyecto, o una carpeta vacía para probar. En Windows se recomienda instalar también Git for Windows antes de la instalación. <a class="gold" href="/kelim/tichnut/git/">Los comandos de Git (en hebreo)</a> le ayudarán cuando llegue a guardar cambios.</p>
+  <h3>Cómo se instala en cada sistema operativo</h3>
+  <p>En el paso 3 del recorrido de arriba elija su sistema y obtendrá un comando para copiar. En Windows se ejecuta en PowerShell, y en Mac y Linux en la terminal. No hace falta instalar Node.js: el instalador actual funciona sin él. Quien prefiera npm puede usar la instalación por npm de la documentación de Anthropic.</p>
+  <h3>El primer inicio</h3>
+  <p>Entre en la carpeta del proyecto con cd, escriba claude, y la primera vez se abre un navegador para iniciar sesión. Después de autorizar, vuelva a la terminal y verá un cuadro de texto. Desde ahí se habla con Claude como con un empleado nuevo: escriba lo que quiere y él propone los pasos.</p>
+  <h3>Los comandos que conviene conocer</h3>
+  <ul>
+  <li><code dir="ltr">/help</code> Muestra todos los comandos.</li>
+  <li><code dir="ltr">/init</code> Crea un archivo CLAUDE.md para el proyecto.</li>
+  <li><code dir="ltr">/clear</code> Limpia la conversación y empieza un tema nuevo, y así ahorra límite de uso.</li>
+  <li><code dir="ltr">/model</code> Cambia de modelo.</li>
+  <li><code dir="ltr">claude -c</code> Continúa la última conversación.</li>
+  <li><code dir="ltr">claude doctor</code> Revisa la instalación.</li>
+  </ul>
+  <h3>La primera tarea: cómo redactarla</h3>
+  <p>Una buena petición dice qué quiere, dónde y qué se considera terminado. En lugar de "mejore el sitio", escriba: "en el archivo index.html agregue un botón que imprima la página y compruebe que se vea bien en el celular". Cuanto más precisa la petición, menos rondas de correcciones. Si no está seguro, pídale a Claude que primero le haga preguntas.</p>
+  <h3>Aprobaciones y permisos: qué no hace Claude por su cuenta</h3>
+  <p>De forma predeterminada, Claude pregunta antes de escribir en un archivo o ejecutar un comando. Puede aprobar una vez, o aprobar un tipo de acción para toda la conversación. No apruebe borrados ni comandos que no entienda. Se pueden definir reglas en el archivo de configuración; mientras tanto, lea cada propuesta antes de aprobarla.</p>
+  <h3>Modo de planificación: pensar antes de escribir</h3>
+  <p>Con Shift+Tab se cambia de modo. En el modo de planificación Claude lee y planea sin cambiar nada, y muestra un plan. Es lo más útil para una tarea de más de unas pocas líneas: corrija el plan en español y solo entonces apruebe la ejecución.</p>
+  <h3>CLAUDE.md: la memoria del proyecto</h3>
+  <p>Claude Code lee el archivo CLAUDE.md al comienzo de cada conversación en la carpeta. Allí se escriben los comandos de compilación y prueba, las reglas de trabajo y lo prohibido. Puede crearlo con <bdi dir="ltr">/init</bdi> o en el <a class="gold" href="/kelim/claude/mecholel/">generador de CLAUDE.md y skills (en hebreo)</a>, que lo construye a partir de respuestas a unas preguntas y permite descargarlo.</p>
+  <h3>Skills: se enseña una vez y se repite</h3>
+  <p>Una skill es un archivo SKILL.md en una carpeta que le enseña a Claude una tarea repetida: resumir una reunión, revisar código, redactar un mensaje. Se carga solo cuando es pertinente, así que no ocupa espacio. <a class="gold" href="/kelim/claude/skilim/">12 skills en hebreo</a> listas para descargar, y puede editar cualquiera.</p>
+  <h3>Continuar desde el celular</h3>
+  <p>Puede abrir una conversación de Claude Code también desde el sitio y la aplicación, y continuarla en la computadora. Así puede encargar una tarea en el camino y encontrarla terminada en casa. La disponibilidad de la función depende del plan y la versión, por eso revise en la aplicación.</p>
+  <h3>Diez errores que cometen los principiantes</h3>
+  <ul>
+  <li>Pedir todo de una vez en lugar de un paso.</li>
+  <li>No indicar en qué archivo trabajar.</li>
+  <li>Aprobar comandos sin leerlos.</li>
+  <li>Trabajar sin copia de seguridad o Git.</li>
+  <li>Dejar una sola conversación larga para todas las tareas; es mejor usar <bdi dir="ltr">/clear</bdi> entre un tema y otro.</li>
+  <li>No escribir CLAUDE.md, y por eso repetir las mismas explicaciones.</li>
+  <li>Pedir "arréglelo" sin pegar el error; el <a class="gold" href="/kelim/tichnut/shgiot/">explicador de errores (en hebreo)</a> ayuda a entenderlo.</li>
+  <li>Guardar contraseñas y archivos env en la carpeta del proyecto sin protegerlos.</li>
+  <li>Esperar que el resultado sea perfecto en el primer intento.</li>
+  <li>Olvidar revisar el resultado uno mismo.</li>
+  </ul>
+  <h3>Qué sigue</h3>
+  <p>Cuando termine los diez pasos, pase por la <a class="gold" href="/kelim/claude/">página de Claude Code</a>, y empiece a crear sus propias skills. Quien quiera seguir con otras herramientas de desarrollo las encontrará en <a class="gold" href="/kelim/tichnut/">herramientas para programadores (en hebreo)</a>.</p>
+  <p class="note">Sitio independiente, no es un sitio oficial de Anthropic. Claude es el nombre de un producto de Anthropic.</p>
+</section>
+<section class="k-sec" aria-labelledby="kv-h">
+  <h2 id="kv-h">¿Quiere crear usted herramientas como estas?</h2>
+  <p class="no-app">Las herramientas y skills de aquí son gratis y seguirán siéndolo. Para quien quiera acompañamiento abrí un grupo cerrado de WhatsApp (en hebreo) para principiantes y avanzados: allí me preguntan por escrito, yo respondo, y cada participante recibe un kit de 30 peticiones listas. 18 <span lang="he" dir="rtl">₪</span> en un solo pago, con reembolso completo en 14 días. Independiente, no es de Anthropic.</p>
+  <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/">Detalles del grupo</a></p>
+  <p class="no-app">¿Quiere aprender a crear herramientas como estas? <a class="gold" href="/kelim/claude/kurs/" data-kurs="claude_domain">El curso completo (en hebreo): la herramienta que crea todas las herramientas</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto cuesta Claude Code?</summary><p>Esta guía es gratis. Claude Code en sí requiere una suscripción de pago o una conexión por API, y los precios cambian, así que revíselos en el sitio de Anthropic.</p></details>
+  <details><summary>¿Se puede usar Claude Code con la cuenta gratuita?</summary><p>No. La cuenta gratuita de claude.ai no incluye Claude Code. Se necesita un plan que lo incluya, o una cuenta de Console.</p></details>
+  <details><summary>¿Hay que saber programar?</summary><p>No para empezar. Describa en español lo que quiere, y Claude propone y ejecuta. Con el tiempo conviene aprender a leer código para revisar el resultado.</p></details>
+  <details><summary>¿Cómo se instala en Windows?</summary><p>Abra PowerShell y ejecute el comando del paso 3 del recorrido. Conviene instalar antes Git for Windows.</p></details>
+  <details><summary>¿Qué es una terminal?</summary><p>Una ventana donde se escriben comandos. En Windows es PowerShell, en Mac es Terminal.</p></details>
+  <details><summary>¿Qué hace el comando <bdi dir="ltr">/init</bdi>?</summary><p>Explora el proyecto y escribe un archivo CLAUDE.md con un resumen y las reglas. Puede editarlo.</p></details>
+  <details><summary>¿Claude Code cambiará mis archivos sin preguntar?</summary><p>De forma predeterminada pide aprobación antes de escribir y de ejecutar comandos. Puede cambiar los permisos, pero conviene empezar con la configuración predeterminada.</p></details>
+  <details><summary>¿Se puede usar en el celular?</summary><p>Puede continuar conversaciones desde el sitio y la aplicación, según su plan. La instalación en sí es en la computadora.</p></details>
+  <details><summary>¿Se guarda mi avance?</summary><p>Sí, solo en su navegador, sin registro. En otro navegador o en modo privado no aparecerá.</p></details>
+  <details><summary>¿Esta guía es oficial de Anthropic?</summary><p>No. Es un sitio independiente y gratuito, creado como un proyecto de jésed. Conviene leer directamente la documentación completa de Anthropic.</p></details>
+</section>
+<!--/seo-txt-->

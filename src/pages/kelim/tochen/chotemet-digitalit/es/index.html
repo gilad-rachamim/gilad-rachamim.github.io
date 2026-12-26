@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_chotemet_es",
+ "title": "Sello digital gratis para su negocio, en PNG transparente",
+ "description": "Cree su sello digital gratis: escriba nombre y número del negocio, elija redondo o rectangular y descargue un PNG transparente. Sin registro ni anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ct-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.ct-grid{grid-template-columns:1fr 1fr}}.ct-f label{display:block;font-weight:700;margin:8px 0 3px}.ct-f input[type=text],.ct-f select{width:100%;padding:10px;border:1px solid #c9c9c9;border-radius:10px;font:inherit;background:#fff;color:#111}.ct-cv{display:block;max-width:100%;height:auto;margin:0 auto;border:1px dashed #bbb;border-radius:12px;background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 0 0/20px 20px}.ct-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero,.seo-txt,.seo-faq,.ct-f{display:none!important}.ct-cv{border:0;background:none;margin:0}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se crea un sello digital para un negocio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el nombre del negocio, el número y la línea de detalles, elija redondo o rectangular y el color, y haga clic en descargar. Obtendrá un archivo PNG con fondo transparente que puede pegar en un documento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Este sello vale como un sello oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El sello es una imagen diseñada como un sello de goma. Sirve para facturas, cotizaciones y documentos internos, pero un organismo oficial puede exigir un sello físico o una firma electrónica certificada, y en ese caso pregúntele qué se requiere.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se inserta el sello en Word o en PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Word: Insertar → Imagen, y luego ajuste de texto “Delante del texto” para arrastrarlo sobre la firma. En PDF: puede pegar la imagen en el editor de archivos que use, o imprimir, sellar y escanear.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué el fondo es transparente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que el sello se vea como una estampa sobre la página y no como una etiqueta blanca. El fondo transparente funciona sobre cualquier color de página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Guardan los datos que escribí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se hace en su navegador, y el texto se guarda solo en este dispositivo para que lo encuentre la próxima vez. Puede vaciar los campos en cualquier momento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Gratis, sin registro, sin límite y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-chotemet-es.js\" defer></script>",
+ "og_title": "Sello digital gratis: cree el sello de su negocio",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Sello digital",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sello digital: cree gratis un sello para su negocio</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed (bondad): gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Escriba el nombre del negocio y el número de contribuyente, elija forma y color, y descargue un sello con fondo transparente, listo para pegar en una factura o una cotización.</p>
+</header>
+<div class="tool" id="ct-app">
+  <div class="ct-grid">
+    <div class="ct-f">
+      <label for="ct-shape">Forma del sello</label>
+      <select id="ct-shape"><option value="round">Redondo</option><option value="rect">Rectangular</option></select>
+      <label for="ct-l1">Línea superior (nombre del negocio)</label>
+      <input type="text" id="ct-l1" dir="auto" maxlength="40" value="סטודיו לדוגמה">
+      <label for="ct-l2">Línea central grande</label>
+      <input type="text" id="ct-l2" dir="auto" maxlength="30" value="ישראל ישראלי">
+      <label for="ct-l3">Línea pequeña en el centro (osek murshé, teléfono)</label>
+      <input type="text" id="ct-l3" dir="auto" maxlength="30" value="עוסק מורשה 123456789">
+      <label for="ct-l4">Línea inferior (ciudad o dirección)</label>
+      <input type="text" id="ct-l4" dir="auto" maxlength="40" value="ירושלים">
+      <label for="ct-color">Color</label>
+      <select id="ct-color"><option value="blue">Azul</option><option value="red">Rojo</option><option value="black">Negro</option></select>
+      <label for="ct-ring">Borde</label>
+      <select id="ct-ring"><option value="double">Doble</option><option value="single">Simple</option></select>
+      <label class="ct-chk"><input type="checkbox" id="ct-star" checked> Estrellas a los lados (en el sello redondo)</label>
+    </div>
+    <div>
+      <canvas class="ct-cv" id="ct-cv" width="600" height="600" role="img" aria-label="Vista previa del sello"></canvas>
+      <div class="ct-row no-print">
+        <a class="btn btn-gold" href="#" id="ct-dl" download><span lang="he" dir="rtl">⬇</span> Descargar sello (PNG transparente)</a>
+        <button class="btn btn-line" type="button" id="ct-print">🖨 Imprimir</button>
+      </div>
+      <p class="tm-safe no-print">🔒 El sello se crea dentro del navegador. Nada se envía al servidor.</p>
+    </div>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="¿Necesita un sello para su negocio? Cree un sello digital gratis, con fondo transparente, sin registro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sello digital para negocios: qué es y por qué conviene usarlo</h2>
+  <p>Un sello digital es una imagen que parece un sello de goma, con el nombre del negocio, el número de contribuyente y la ciudad, que se estampa en un documento en la computadora en lugar de estamparlo con tinta. Un osek patur (exento de IVA) que emite recibos, un freelancer que envía cotizaciones y una asociación civil que emite constancias suelen necesitar lo mismo: una marca profesional al pie de la página, sin comprar un sello ni esperar a que llegue por correo.</p>
+  <h3>Cómo crear un sello digital en tres minutos</h3>
+  <p>Complete en los campos de arriba la línea superior, la línea central y los datos pequeños, y elija entre un sello redondo y uno rectangular. El sello redondo escribe el nombre del negocio en arco a lo largo del anillo superior y la ciudad en el arco inferior, y el rectangular ordena todo en líneas rectas. La vista previa se actualiza mientras escribe. Cuando se vea bien, haga clic en descargar y recibirá un archivo PNG con fondo transparente.</p>
+  <h3>Dónde pegar el sello</h3>
+  <p>En Word y en Google Docs inserte la imagen como siempre y configure el ajuste de texto para poder arrastrarla sobre la firma. En archivos PDF puede usarla en cualquier programa que permita agregar imágenes, o imprimir la página, firmar y sellar a mano. Si solo necesita firmar, no hace falta ningún sello: <a class="gold" href="/kelim/machshev/chatima-pdf/">Firma en PDF</a> lo hace con un clic, y <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/">Firma digital gratis</a> crea un archivo de firma transparente.</p>
+  <h3>Qué no hace el sello</h3>
+  <p>Es un diseño de sello y no una prueba de identidad. No reemplaza una firma electrónica certificada por una empresa autorizada, y si una autoridad o un banco exigen un sello original o una firma certificada, el sello digital no será aceptado. Úselo para documentos en los que basta una apariencia ordenada: facturas, cotizaciones, cartas de recomendación y documentos internos. Y no cree un sello a nombre de otra entidad o persona.</p>
+  <h3>Qué color y forma elegir</h3>
+  <p>El azul es el color habitual en los sellos comerciales y también se ve bien impreso en blanco y negro. El rojo conviene para sellos que quiere que destaquen, como <span lang="he" dir="rtl">“</span>Pagado<span lang="he" dir="rtl">”</span> o <span lang="he" dir="rtl">“</span>Aprobado<span lang="he" dir="rtl">”.</span> El negro es la opción limpia para documentos formales. Un sello redondo sirve para un nombre de negocio corto, y el rectangular es mejor cuando los nombres son largos o quiere tres líneas.</p>
+  <h3>Más herramientas para el pequeño negocio</h3>
+  <p>Prepare una firma para sus correos en <a class="gold" href="/kelim/tochen/chatimat-mail/">Firma de correo</a>, complete formularios en <a class="gold" href="/kelim/machshev/milui-tofes-pdf/">Llenar formulario PDF</a> y reduzca un archivo pesado con Reducir PDF. Para crear una firma manuscrita, está <a class="gold" href="/kelim/tochen/ktav-yad/">Crear firma manuscrita</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se crea un sello digital para un negocio?</summary><p>Escriba el nombre del negocio, el número y la línea de detalles, elija redondo o rectangular y el color, y haga clic en descargar. Obtendrá un archivo PNG con fondo transparente que puede pegar en un documento.</p></details>
+  <details><summary>¿Este sello vale como un sello oficial?</summary><p>El sello es una imagen diseñada como un sello de goma. Sirve para facturas, cotizaciones y documentos internos, pero un organismo oficial puede exigir un sello físico o una firma electrónica certificada, y en ese caso pregúntele qué se requiere.</p></details>
+  <details><summary>¿Cómo se inserta el sello en Word o en PDF?</summary><p>En Word: Insertar <span lang="he" dir="rtl">→</span> Imagen, y luego ajuste de texto <span lang="he" dir="rtl">“</span>Delante del texto<span lang="he" dir="rtl">”</span> para arrastrarlo sobre la firma. En PDF: puede pegar la imagen en el editor de archivos que use, o imprimir, sellar y escanear.</p></details>
+  <details><summary>¿Por qué el fondo es transparente?</summary><p>Para que el sello se vea como una estampa sobre la página y no como una etiqueta blanca. El fondo transparente funciona sobre cualquier color de página.</p></details>
+  <details><summary>¿Guardan los datos que escribí?</summary><p>No. Todo se hace en su navegador, y el texto se guarda solo en este dispositivo para que lo encuentre la próxima vez. Puede vaciar los campos en cualquier momento.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. Gratis, sin registro, sin límite y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
