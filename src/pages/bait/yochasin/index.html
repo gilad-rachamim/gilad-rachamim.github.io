@@ -1,0 +1,134 @@
+<!--meta {
+ "site": "bait",
+ "nav": "tchumim",
+ "tool": "bait_yochasin",
+ "title": "אילן יוחסין בחינם: עץ משפחה בלי הגבלת אנשים | כלים למשפחה ולבית",
+ "description": "אילן יוחסין ועץ משפחה בעברית: תאריכים עבריים, תזכורת אזכרות והדפסה. בנו עץ.",
+ "og_title": "אילן יוחסין: עץ משפחה בעברית עם אזכרות, בחינם",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "אילן יוחסין",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/yochasin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"האם העץ באמת בחינם וללא הגבלה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אין תקרה למספר האנשים, אין הרשמה, אין פרסומות ואין מסלול בתשלום. הכלי הוא חלק ממיזם חסד.\"}}, {\"@type\": \"Question\", \"name\": \"איפה נשמר אילן היוחסין שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"רק בדפדפן שבמכשיר שלכם. שום שם ושום תאריך לא נשלחים לשרת. לכן חשוב להוריד מדי פעם קובץ גיבוי: מחיקת נתוני הדפדפן מוחקת גם את העץ.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להעביר לכאן עץ מתוכנה אחרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. רוב תוכנות ואתרי הגנאלוגיה מאפשרים לייצא קובץ GEDCOM (סיומת ged). טוענים אותו כאן בכפתור טעינת קובץ. שימו לב שתמונות ומסמכים לא עוברים בקובץ כזה.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחושב תאריך האזכרה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לפי הלוח העברי, מתאריך הפטירה שהזנתם. אם הפטירה הייתה אחרי השקיעה, סמנו זאת, כי היום העברי כבר התחלף. בחודש אדר, ובימי ל' בחשוון ובכסלו, יש מנהגים שונים: בוחרים מנהג, ומה שהותאם מוסבר ליד התאריך. בספק שאלו רב.\"}}, {\"@type\": \"Question\", \"name\": \"איך מדפיסים את העץ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים על האדם שממנו רוצים להציג, בוחרים כמה דורות, ולוחצים הדפסה. ההדפסה לרוחב, ואפשר לשמור כ-PDF מחלון ההדפסה.\"}}, {\"@type\": \"Question\", \"name\": \"זה מתאים לעבודת שורשים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אפשר לבנות את העץ, לכתוב הערות על כל אדם, לראות תאריכים עבריים ולהדפיס. את הסיפורים עצמם אוספים מהסבים והסבתות.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לעבוד על העץ עם בני משפחה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כל אחד עובד במכשיר שלו. שולחים את קובץ הגיבוי בווטסאפ, ומי שמקבל טוען אותו. הטעינה מחליפה את העץ שאצלו, ולכן עורכים בכל פעם רק אצל אדם אחד.\"}}]}</script>",
+ "foot": "<script src=\"/assets/yochasin-luach.js\" defer></script><script src=\"/assets/yochasin-gedcom.js\" defer></script><script src=\"/assets/yochasin.js\" defer></script>"
+}
+-->
+<header class="k-hero">
+  <h1>אילן יוחסין בחינם: עץ משפחה בעברית</h1>
+  <p class="sub">מוסיפים את עצמכם, אבא, אמא וכל השאר, והעץ מצטייר לבד. תאריכים עבריים, תזכורת לאזכרות ולימי הולדת, הדפסה וקובץ GEDCOM. בלי הגבלה ובלי הרשמה, והנתונים נשארים אצלכם.</p>
+</header>
+<div class="tool">
+  <div id="yo-empty">
+    <div class="tools">
+      <button class="btn btn-gold" type="button" id="yo-start">להתחיל את העץ שלי</button>
+      <button class="btn btn-line" type="button" id="yo-sample">לראות משפחה לדוגמה</button>
+      <label class="btn btn-line yo-file-b">טעינת קובץ (GEDCOM או גיבוי)<input type="file" class="yo-file" accept=".ged,.json"></label>
+    </div>
+  </div>
+  <div class="mv-banner" id="yo-demo" hidden><p>זו משפחה לדוגמה. שום דבר ממנה לא נשמר.</p><button class="btn btn-gold btn-sm" type="button" id="yo-demo-end">לצאת מהדוגמה</button></div>
+  <p id="yo-status" role="status" aria-live="polite"></p>
+  <div id="yo-app" hidden>
+    <div class="row">
+      <label class="no-flex" for="yo-depth">כמה דורות להציג</label>
+      <select id="yo-depth" style="flex:0 0 6rem"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="12">הכול</option></select>
+      <button class="btn btn-line btn-sm" type="button" id="yo-print">הדפסה / PDF</button>
+    </div>
+    <div id="yo-tree"></div>
+    <p class="muted">לוחצים על אדם כדי להעמיד אותו במרכז ולהוסיף לו קרובים.</p>
+    <div id="yo-card"></div>
+    <h2>חיפוש בעץ</h2>
+    <input id="yo-q" type="search" placeholder="שם..." aria-label="חיפוש לפי שם" autocomplete="off">
+    <p id="yo-count" class="muted"></p>
+    <div class="chips" id="yo-list"></div>
+    <h2>אזכרות וימי הולדת קרובים</h2>
+    <div class="row">
+      <label class="no-flex" for="yo-days">טווח</label>
+      <select id="yo-days" style="flex:0 0 9rem"><option value="30">30 יום</option><option value="90" selected>90 יום</option><option value="365">שנה</option></select>
+      <label class="no-flex" for="yo-minhag">מנהג</label>
+      <select id="yo-minhag" style="flex:0 0 9rem"><option value="sefaradi">ספרדי</option><option value="ashkenazi">אשכנזי</option></select>
+    </div>
+    <ul id="yo-up"></ul>
+    <div class="tools">
+      <button class="btn btn-line btn-sm" type="button" id="yo-ics">להוסיף ליומן (10 שנים)</button>
+    </div>
+    <h2>גיבוי והעברה</h2>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="yo-json">להוריד קובץ גיבוי</button>
+      <button class="btn btn-line btn-sm" type="button" id="yo-ged">להוריד GEDCOM</button>
+      <label class="btn btn-line btn-sm yo-file-b">טעינת קובץ<input type="file" class="yo-file" accept=".ged,.json"></label>
+    </div>
+    <p class="disclaimer">העץ נשמר רק בדפדפן הזה. הורידו גיבוי אחרי כל ערב של עבודה.</p>
+  </div>
+  <dialog id="yo-dlg" aria-labelledby="yo-form-h">
+    <form id="yo-form">
+      <h2 id="yo-form-h">אדם בעץ</h2>
+      <label>שם פרטי <input type="text" name="first" required maxlength="60" autocomplete="off"></label>
+      <label>שם משפחה <input type="text" name="last" maxlength="60" autocomplete="off"></label>
+      <label>שם משפחה בלידה <input type="text" name="maiden" maxlength="60" autocomplete="off"></label>
+      <label>מין <select name="sex"><option value="">לא ידוע</option><option value="m">זכר</option><option value="f">נקבה</option></select></label>
+      <label>תאריך לידה <input type="date" name="birth" min="1600-01-01"></label>
+    <label>לא יודעים תאריך מלא? רק שנה <input type="text" name="birthyear" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+    <label class="yo-check"><input type="checkbox" name="birthsun"> אחרי השקיעה</label>
+    <label>מקום <input type="text" name="birthplace" maxlength="80" autocomplete="off"></label>
+      <label class="yo-check"><input type="checkbox" name="dead"> נפטר/ה</label>
+      <fieldset id="yo-death" hidden><label>תאריך פטירה <input type="date" name="death" min="1600-01-01"></label>
+    <label>לא יודעים תאריך מלא? רק שנה <input type="text" name="deathyear" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+    <label class="yo-check"><input type="checkbox" name="deathsun"> אחרי השקיעה</label>
+    <label>מקום <input type="text" name="deathplace" maxlength="80" autocomplete="off"></label></fieldset>
+      <label>סיפורים והערות <textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+      <div class="tools">
+        <button class="btn btn-gold" type="submit">שמירה</button>
+        <button class="btn btn-line" type="button" id="yo-cancel">ביטול</button>
+        <button class="btn btn-line" type="button" id="yo-del">מחיקה</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<section class="k-sec seo-txt" aria-labelledby="yo-s1">
+  <h2 id="yo-s1">איך בונים עץ משפחה: ארבעה צעדים</h2>
+  <h3>מתחילים מעצמכם</h3>
+  <p>לוחצים על "להתחיל את העץ שלי" וכותבים את השם ואת תאריך הלידה. זה האדם הראשון, וממנו הכול מתפשט. לא חייבים למלא הכול: שם פרטי מספיק, והשאר אפשר להשלים אחר כך.</p>
+  <h3>מוסיפים דור אחרי דור</h3>
+  <p>לוחצים על אדם בעץ, ואז על "+ אבא", "+ אמא", "+ בן/בת זוג", "+ ילד/ה" או "+ אח/ות". שם המשפחה מועתק לבד כשזה מתאים. העץ מצטייר מחדש בכל הוספה, מימין לשמאל, והבכור בצד ימין.</p>
+  <h3>שואלים את הסבים והסבתות</h3>
+  <p>זה החלק שאי אפשר להשלים אחר כך. שאלו איפה נולדו, איך קראו להורים שלהם, מה עבדו, על שם מי נקראו, איך הגיעו לארץ. כתבו את הסיפורים בשדה ההערות של כל אדם, במילים שלהם. כדאי גם להקליט את השיחה בטלפון, ברשותם.</p>
+  <h3>מדפיסים ושומרים</h3>
+  <p>בוחרים את האדם שבמרכז ואת מספר הדורות, ומדפיסים או שומרים כ-PDF. ואז מורידים קובץ גיבוי ושולחים אותו לעצמכם.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s2">
+  <h2 id="yo-s2">אילן יוחסין עם תאריך עברי ואזכרות</h2>
+  <p>ברוב כלי הגנאלוגיה התאריכים לועזיים בלבד. כאן כל תאריך מלא מוצג גם בעברית. מי שנפטר, מקבל תזכורת לאזכרה לפי היום העברי, וברשימת האזכרות הקרובות רואים מי ומתי. בלחיצה אחת מורידים קובץ ליומן של הטלפון, עם אזכרות וימי הולדת לעשר השנים הבאות.</p>
+  <p>יש מקרים שבהם המנהגים חלוקים: פטירה בחודש אדר, בל' בחשוון או בל' בכסלו. בוחרים מנהג ספרדי או אשכנזי, וההתאמה מוסברת ליד התאריך. זה כלי עזר ולא פסק הלכה. להודעת אזכרה מעוצבת לשיתוף יש <a class="gold" href="/kodesh/azkara/">מודעת אזכרה ושלושים</a>, ולבדיקת תאריך בודד יש <a class="gold" href="/kodesh/taarichim/">המרת תאריך עברי ולועזי</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s6">
+  <h2 id="yo-s6">עץ משפחה להדפסה</h2>
+  <p>בוחרים את האדם שבמרכז וכמה דורות להציג, ולוחצים "הדפסה / PDF". העץ מודפס לרוחב ומתכווץ לדף אחד. עץ גדול מאוד יצא באותיות קטנות, ולכן כדאי להדפיס כל ענף בנפרד: פעם עם הסבא מצד אבא במרכז ופעם עם הסבא מצד אמא. לתלייה על הקיר אפשר לשמור כ-PDF ולהדפיס בבית דפוס בגיליון גדול.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s3">
+  <h2 id="yo-s3">עבודת שורשים</h2>
+  <p>לעבודת שורשים צריך בדרך כלל עץ של שלושה או ארבעה דורות, ראיון עם בני משפחה מבוגרים, סיפור על ארץ המוצא והעלייה, ותמונות או חפץ משפחתי. את העץ והתאריכים מכינים כאן, מדפיסים לרוחב ומצרפים לעבודה. את הדרישות המדויקות קבע בית הספר, ולכן כדאי לקרוא קודם את ההנחיות שקיבלתם.</p>
+  <p>כדאי להתחיל מוקדם: יש בני משפחה שצריך לתאם איתם, ותמונות ישנות שצריך לחפש.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s4">
+  <h2 id="yo-s4">פרטיות: מה נשמר ואיפה</h2>
+  <p>אילן יוחסין מלא בפרטים אישיים, גם של אנשים שלא ביקשו להופיע בשום אתר. לכן הכלי לא שולח כלום: הנתונים נשמרים בדפדפן שלכם בלבד. זה גם אומר שאין מי שישחזר אותם אם המכשיר אובד או שנתוני הדפדפן נמחקים, ולכן הגיבוי חשוב.</p>
+  <p>לפני ששולחים את הקובץ למישהו, זכרו שהוא כולל תאריכי לידה ושמות משפחה קודמים. שלחו רק לבני משפחה, ואל תפרסמו אותו ברשתות.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s5">
+  <h2 id="yo-s5">העברה מתוכנה אחרת וחזרה</h2>
+  <p>הקובץ המקובל לגנאלוגיה נקרא GEDCOM. אם יש לכם עץ באתר או בתוכנה אחרת, חפשו שם "ייצוא" או "Export", הורידו את הקובץ וטענו אותו כאן. שדות שהכלי לא מציג נשמרים ויוצאים איתו בייצוא הבא. גם בכיוון ההפוך: אפשר להוריד GEDCOM מכאן ולטעון אותו בכל מקום שתומך בו, כך שאתם לא כבולים לאף אחד.</p>
+  <p>עוד כלים למשפחה: <a class="gold" href="/nefesh/mishpacha/">כלים למשפחה</a>, <a class="gold" href="/bait/shabat/">מתכנן שבת ואורחים</a> וכל <a class="gold" href="/bait/">הכלים לבית ולמשפחה</a>. חסר לכם משהו? <a class="gold" href="/kelim/bakasha/">בקשו כלי</a>, או <a class="gold" href="/kelim/#litmoch">תמכו במיזם</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>האם העץ באמת בחינם וללא הגבלה?</summary><p>כן. אין תקרה למספר האנשים, אין הרשמה, אין פרסומות ואין מסלול בתשלום. הכלי הוא חלק ממיזם חסד.</p></details>
+  <details><summary>איפה נשמר אילן היוחסין שלי?</summary><p>רק בדפדפן שבמכשיר שלכם. שום שם ושום תאריך לא נשלחים לשרת. לכן חשוב להוריד מדי פעם קובץ גיבוי: מחיקת נתוני הדפדפן מוחקת גם את העץ.</p></details>
+  <details><summary>אפשר להעביר לכאן עץ מתוכנה אחרת?</summary><p>כן. רוב תוכנות ואתרי הגנאלוגיה מאפשרים לייצא קובץ GEDCOM (סיומת ged). טוענים אותו כאן בכפתור טעינת קובץ. שימו לב שתמונות ומסמכים לא עוברים בקובץ כזה.</p></details>
+  <details><summary>איך מחושב תאריך האזכרה?</summary><p>לפי הלוח העברי, מתאריך הפטירה שהזנתם. אם הפטירה הייתה אחרי השקיעה, סמנו זאת, כי היום העברי כבר התחלף. בחודש אדר, ובימי ל' בחשוון ובכסלו, יש מנהגים שונים: בוחרים מנהג, ומה שהותאם מוסבר ליד התאריך. בספק שאלו רב.</p></details>
+  <details><summary>איך מדפיסים את העץ?</summary><p>לוחצים על האדם שממנו רוצים להציג, בוחרים כמה דורות, ולוחצים הדפסה. ההדפסה לרוחב, ואפשר לשמור כ-PDF מחלון ההדפסה.</p></details>
+  <details><summary>זה מתאים לעבודת שורשים?</summary><p>כן. אפשר לבנות את העץ, לכתוב הערות על כל אדם, לראות תאריכים עבריים ולהדפיס. את הסיפורים עצמם אוספים מהסבים והסבתות.</p></details>
+  <details><summary>אפשר לעבוד על העץ עם בני משפחה?</summary><p>כל אחד עובד במכשיר שלו. שולחים את קובץ הגיבוי בווטסאפ, ומי שמקבל טוען אותו. הטעינה מחליפה את העץ שאצלו, ולכן עורכים בכל פעם רק אצל אדם אחד.</p></details>
+</section>
