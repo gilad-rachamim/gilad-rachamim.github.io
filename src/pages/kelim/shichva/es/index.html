@@ -1,0 +1,139 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shichva_es",
+ "title": "Ideas para la coronación de Adar y portal de promoción",
+ "description": "Ideas para la coronación y portal gratis: comisiones con aprobación, tareas con cuenta regresiva, memes, tráiler y video. Sin registro ni anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shichva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuándo es la coronación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la mayoría de las yeshivot y ulpanot la coronación del último año se hace cerca de Purim, en el mes de Adar. En el portal se fija la fecha, y todas las tareas reciben plazos hacia atrás desde ella.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace en la coronación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general una obra que escribe la promoción, un video de apertura y un tráiler, una presentación de fotos de 9.º a 12.º, un videoclip parodia, la canción de la generación, premios humorísticos para el personal y una parte seria de agradecimiento al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se prepara un video de coronación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija fotos, escriba con sus palabras cómo debe verse el video, y el editor arma un guion de edición y compone el video en el navegador. Las fotos no salen del celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo reírse del personal sin herir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se ríe de las situaciones y no de las personas: nada de apariencia, familia, discapacidad ni dinero. Ante la duda, no. Cada texto del portal recibe un semáforo de respeto, y un meme sobre un miembro del personal pasa automáticamente a la aprobación del acompañante.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se reparten las comisiones de la coronación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El coordinador abre comisiones (guion, videos, memes, escenario, finanzas, patrocinadores y más), nombra un responsable para cada una y envía a cada comisión un enlace de ingreso por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis? ¿Y la privacidad de las fotos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Totalmente gratis, sin anuncios y sin registro con correo. Se entra con nombre y código de promoción, el espacio no aparece en Google y las fotos no se envían a ningún servicio externo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shichva-open-es.js\" defer></script>",
+ "og_title": "Ideas para la coronación y el portal que la prepara entera",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Coronación y portal de promoción",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ideas para la coronación de Adar y un portal de la promoción que la prepara entera</h1>
+  <p class="sub">Comisiones con proceso de aprobación, tareas con cuenta regresiva, memes, un tráiler a partir de una canción existente y un video hecho con fotos. Todo en un solo lugar, cerrado con código, gratis.</p>
+  <div class="actions"><button class="btn btn-gold" type="button" data-demo="rakaz">Pruebe la demostración</button> <a class="btn btn-line" href="#pticha">Abrir una promoción</a></div>
+</header>
+
+<div class="tool sh-open">
+  <div class="sh-back" id="shBack" hidden><a class="btn btn-gold btn-block" href="/kelim/shichva/merchav/">Volver a mi espacio de promoción</a></div>
+
+  <section class="sh-card" id="knisa">
+    <h2>Entre con un código</h2>
+    <p class="msg">¿Recibió un código del coordinador? Nombre y clase, y listo. Sin correo y sin contraseña.</p>
+    <form class="k-form" id="fJoin" autocomplete="off">
+      <label class="field">Código de la promoción<input name="code" inputmode="numeric" required maxlength="10" placeholder="6 dígitos"></label>
+      <label class="field">Su nombre<input name="name" required maxlength="30"></label>
+      <label class="field">Clase (opcional)<input name="klass" maxlength="10" placeholder="12-2"></label>
+      <input type="hidden" name="committee">
+      <p class="msg" id="joinV" hidden></p>
+      <button class="btn btn-gold btn-block">Entrar</button>
+      <p class="msg sh-err" id="joinErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card" id="pticha">
+    <h2>Abrir una nueva promoción</h2>
+    <p class="msg">Quien la abre es el coordinador. Después de abrirla se reciben tres códigos: para los alumnos, para el coordinador y para el miembro del personal que acompaña.</p>
+    <form class="k-form" id="fNew" autocomplete="off">
+      <label class="field">Nombre de la generación o promoción<input name="name" required maxlength="40" placeholder="Promoción 25"></label>
+      <label class="field">Su nombre<input name="rakaz_name" required maxlength="30"></label>
+      <label class="field">Clase (opcional)<input name="klass" maxlength="10"></label>
+      <label class="field">Fecha de la coronación<input name="hachtara" type="date" required></label>
+      <label class="field">Miembro del personal acompañante (quien aprueba los productos)<input name="melave_name" maxlength="40" placeholder="Rosh yeshivá"></label>
+      <button class="btn btn-gold btn-block">Abrir la promoción</button>
+      <p class="msg sh-err" id="newErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card">
+    <h2>Demostración sin código</h2>
+    <p class="msg">Una promoción inventada con comisiones, memes y tareas. Se reinicia cada noche. Elija desde qué lado mirar:</p>
+    <div class="sh-row">
+      <button class="btn btn-line" type="button" data-demo="rakaz">Como coordinador de la promoción</button>
+      <button class="btn btn-line" type="button" data-demo="chaver">Como alumno de una comisión</button>
+      <button class="btn btn-line" type="button" data-demo="melave">Como miembro del personal acompañante</button>
+    </div>
+    <p class="msg">Código de la demostración: <b>Demo</b></p>
+  </section>
+</div>
+
+<section class="k-sec seo-txt">
+  <h2>Qué hay en el portal de la promoción</h2>
+  <p>La coronación (hajtará) es la gran noche del último año: una obra que escribe la promoción, videos, memes, la canción de la generación y el agradecimiento al personal. Por lo general todo ocurre en las últimas dos semanas, en un solo grupo de WhatsApp saturado, y siempre algo se pierde. El portal lo ordena desde ahora:</p>
+  <ul>
+    <li><b>Comisiones con proceso de aprobación.</b> Cada producto nace en una comisión, pasa por una votación, llega al responsable principal y solo después al miembro del personal acompañante.</li>
+    <li><b>Tablero de tareas para la coronación.</b> 14 tareas listas con plazos calculados hacia atrás desde la fecha de la coronación: salón, sonido, firmas, ensayos y más. Marca, responsable y cuenta regresiva.</li>
+    <li><b>Generador de memes.</b> Una imagen, una línea arriba y otra abajo, pegatinas de Adar y exportación para historia o cuadrado.</li>
+    <li><b>Tráiler a partir de una canción existente.</b> Pegue la letra de la canción, escriba sobre qué quieren reírse y reciba una letra nueva, verso por verso.</li>
+    <li><b>Editor de video con fotos.</b> Escriba con sus palabras cómo debe verse el video, y el editor lo arma en el celular.</li>
+    <li><b>El Gabái.</b> Un personaje que aconseja sobre sketches, parodias y premios para el personal, y le da a cada texto un semáforo de respeto.</li>
+    <li><b>Quiosco y dinero.</b> Caja, inventario y lista de compras, libro de cuentas con foto del recibo cuando haga falta, informe mensual, cobro a toda la promoción mediante un grupo en Bit (el sitio no guarda dinero) y hasta 20 patrocinadores con carta personal y anuncio diseñado. Cada envío lo hace usted con un toque, sin envío automático.</li>
+    <li><b>Shabat Zajor y Purim Torá.</b> Un tablero de tareas aparte para Shabat (rezos, comidas, óneg, contenido, decoración y comida), un ayudante para un discurso de Torá humorístico con pregunta, respuesta y gematría, una hoja de Guemará con la forma de una página real con Rashi y Tosafot para imprimir en A4, y un cancionero con letras nuevas. Todo es broma sobre situaciones y sin nombres sagrados.</li>
+  </ul>
+
+  <h2>Ideas para la coronación: qué entra en la noche</h2>
+  <p>En casi todas las yeshivot y ulpanot la noche se compone de algunas partes fijas. Estas son las ideas que más se repiten, y cada una se puede asignar a una comisión:</p>
+  <ul>
+    <li><b>Nombre de la generación y eslogan.</b> Una frase corta que acompaña toda la noche, las camisetas y el cuadernillo.</li>
+    <li><b>Obra o teatro.</b> Una trama que recorre todos los años de estudio, con personajes de la promoción y de la vida escolar.</li>
+    <li><b>Video de apertura.</b> Un tráiler corto que presenta la noche, por lo general inspirado en una película o serie conocida.</li>
+    <li><b>Presentación de fotos de 9.º a 12.º.</b> El momento que todos esperan. Conviene juntar fotos desde ahora y no en la última semana.</li>
+    <li><b>Videoclip parodia.</b> Una canción conocida con letra nueva sobre la promoción, levantarse para Shajarit y las excursiones.</li>
+    <li><b>Canción de la generación.</b> Una canción original o renovada que la promoción canta junta al final.</li>
+    <li><b>Premios humorísticos para el personal.</b> "Premio cinco minutos más", "premio al reloj adelantado". Bromas sobre situaciones, con cariño.</li>
+    <li><b>Parte seria de agradecimiento.</b> El final que todos recuerdan: una palabra cálida a todos los que acompañaron a la promoción.</li>
+  </ul>
+
+  <h2>Ideas para la obra de la coronación</h2>
+  <p>Una buena obra se basa en una historia sencilla que toda la promoción conoce. Algunas ideas que funcionan: un viaje en el tiempo desde 9.º hasta hoy, un programa de telerrealidad donde el personal es el jurado, un noticiero sobre "los hechos de la semana" en la escuela, o una película conocida cuyos personajes son los alumnos de la promoción. Conviene escribirla en una comisión de guion, leerla en voz alta antes de presentarla y guardar un lugar para todo el que quiera participar.</p>
+
+  <h2>Video de la coronación: cómo prepararlo sin estrés</h2>
+  <p>El video más fuerte es aquel en el que aparece toda la promoción. Por eso el editor tiene un contador de "quién todavía no aparece": se marca quién está en cada foto y se ve claramente a quién falta agregar. Elija una plantilla (tráiler, "de 9.º a 12.º", clip de rostros de toda la promoción, agradecimiento al personal), escriba con sus palabras qué quiere, y el editor arma un guion: qué foto, qué texto, cuántos segundos y qué transición. Después el video se construye en el celular y se descarga como archivo. El recorte alrededor de los rostros se hace solo en el navegador, y las fotos no se envían a ninguna parte.</p>
+
+  <h2>Tráiler a partir de una canción: cambiar la letra</h2>
+  <p>El tráiler más querido usa una canción que todos conocen, con letra de la promoción. Pegue la letra de la canción original, escriba de qué quieren reírse, y el Gabái propone una letra nueva para cada verso con la misma cantidad de sílabas y la misma rima. ¿No le gustó un verso? "Otra versión". Después suba una pista o una grabación propia, toque al ritmo de la reproducción para sincronizar los versos, y el editor arma un clip con subtítulos. Atención: la canción original está protegida por derechos de autor. El uso es interno, solo para la noche de la coronación, y antes de subirla a internet hay que revisar los derechos.</p>
+
+  <h2>Memes para la coronación y el mes de Adar</h2>
+  <p>Ya desde Rosh Jódesh Adar se empieza: cada día un meme sobre las mañanas, los exámenes, la cocina y los Shabatot. En el generador se escribe una breve descripción de la imagen, y el Gabái propone cinco textos. La imagen en sí no se envía a la inteligencia artificial, solo la descripción en palabras. Un meme marcado como "sobre un miembro del personal" pasa automáticamente a la aprobación del acompañante antes de que alguien lo vea. En el portal también hay un tablero de "meme del día" desde Rosh Jódesh Adar hasta Purim.</p>
+
+  <h2>Cómo reírse del personal sin herir</h2>
+  <p>Hubo coronaciones interrumpidas a la mitad por una imitación que pasó el límite. Las reglas son simples: se ríe de las situaciones y no de las personas. Nada de apariencia, familia, discapacidad ni dinero. Ante la duda, no. Y ningún remate vale una sola lágrima. Cada texto del portal recibe un semáforo de respeto: verde, amarillo o rojo, con una breve explicación de por qué. Y todo buen número termina con una frase de respeto, porque al final nadie hizo nada por odio, y uno se ríe junto con el personal de todos los años.</p>
+
+  <h2>Comisiones y aprobación: así nada sorprende</h2>
+  <p>En las yeshivot donde el personal participa desde el principio, la coronación transcurre en paz. Por eso el proceso está armado así: borrador en la comisión, votación de sus miembros (mayoría simple o el responsable de la comisión), el responsable principal de la promoción decide si elevarlo al miembro del personal o devolverlo para correcciones con una nota, y el miembro del personal acompañante marca "aprobado" o "cambiar". El personal ve solo lo que se le elevó, no los borradores. De cada producto se guarda el historial de notas.</p>
+
+  <h2>Todo por WhatsApp, sin bot</h2>
+  <p>Cada comisión tiene su propio enlace de ingreso: se envía al grupo, el alumno escribe su nombre y entra directamente a la comisión. Junto a cada producto hay botones "Enviar a la comisión" y "Enviar al responsable principal" que abren WhatsApp con un mensaje listo y un enlace directo. El portal se abre como una aplicación: se agrega a la pantalla de inicio con un toque.</p>
+
+  <h2>Privacidad: un espacio cerrado para la promoción</h2>
+  <p>Se entra solo con código. Se guardan únicamente el nombre y la clase, sin correo, teléfono ni foto de perfil. El espacio de la promoción no aparece en Google. A la inteligencia artificial se envía solo texto, nunca fotos ni rostros. Todo es gratis, sin anuncios y sin registro. Un proyecto de jésed, sin fines de lucro.</p>
+
+  <h2>Más herramientas que ayudan con la coronación</h2>
+  <ul>
+    <li><a href="/kelim/shir/milim/">Escribir letras de canciones</a>, para la canción de la generación.</li>
+    <li><a href="/kelim/shir/karaoke/">Karaoke</a>, para ensayar la canción.</li>
+    <li><a href="/kelim/shir/clip/">Videoclip para una canción</a>.</li>
+    <li><a href="/kelim/tochen/matzeget/">Presentación</a>, para las fotos de 9.º a 12.º.</li>
+    <li><a href="/kelim/eruim/hazmana/">Invitación al evento</a>, para los padres y el personal.</li>
+    <li><a href="/kelim/tochen/studio/">Estudio de fotos</a>.</li>
+  </ul>
+</section>
+
+<section class="k-sec seo-faq">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuándo es la coronación?</summary><p>En la mayoría de las yeshivot y ulpanot la coronación del último año se hace cerca de Purim, en el mes de Adar. En el portal se fija la fecha, y todas las tareas reciben plazos hacia atrás desde ella.</p></details>
+  <details><summary>¿Qué se hace en la coronación?</summary><p>Por lo general una obra que escribe la promoción, un video de apertura y un tráiler, una presentación de fotos de 9.º a 12.º, un videoclip parodia, la canción de la generación, premios humorísticos para el personal y una parte seria de agradecimiento al final.</p></details>
+  <details><summary>¿Cómo se prepara un video de coronación?</summary><p>Elija fotos, escriba con sus palabras cómo debe verse el video, y el editor arma un guion de edición y compone el video en el navegador. Las fotos no salen del celular.</p></details>
+  <details><summary>¿Cómo reírse del personal sin herir?</summary><p>Se ríe de las situaciones y no de las personas: nada de apariencia, familia, discapacidad ni dinero. Ante la duda, no. Cada texto del portal recibe un semáforo de respeto, y un meme sobre un miembro del personal pasa automáticamente a la aprobación del acompañante.</p></details>
+  <details><summary>¿Cómo se reparten las comisiones de la coronación?</summary><p>El coordinador abre comisiones (guion, videos, memes, escenario, finanzas, patrocinadores y más), nombra un responsable para cada una y envía a cada comisión un enlace de ingreso por WhatsApp.</p></details>
+  <details><summary>¿Es gratis? ¿Y la privacidad de las fotos?</summary><p>Totalmente gratis, sin anuncios y sin registro con correo. Se entra con nombre y código de promoción, el espacio no aparece en Google y las fotos no se envían a ningún servicio externo.</p></details>
+</section>

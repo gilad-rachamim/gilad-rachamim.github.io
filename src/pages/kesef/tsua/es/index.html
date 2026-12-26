@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_tsua_es",
+ "title": "Calculadora de rendimiento: anual, real y neto",
+ "description": "¿Cuánto ganó de verdad? Escriba el monto inicial, el final y los años, y vea el rendimiento anual, real y después de impuestos. Calcúlelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-tsua.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el rendimiento anual promedio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se divide el monto final entre el inicial, se eleva a la potencia de 1 dividido por la cantidad de años y se resta 1. Por ejemplo, 100,000 ₪ que se convirtieron en 200,000 ₪ en 10 años dan 7.18% por año.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre el rendimiento total y el anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El rendimiento total es la ganancia de todo el período en porcentaje. El rendimiento anual es el promedio compuesto de un año, y solo él permite comparar inversiones que duraron tiempos distintos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el rendimiento real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es el rendimiento después de la inflación. Si el rendimiento nominal es 7% y la inflación 2.5%, el rendimiento real es de aproximadamente 4.4%, porque los precios también subieron.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto impuesto se paga por la ganancia de una inversión?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la mayoría de las inversiones en valores, 25% sobre la ganancia real, es decir, sobre lo que supera la inflación. En un fondo de estudios, bajo ciertas condiciones, no hay impuesto. La calculadora permite cambiar el porcentaje del impuesto.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora sirve para una inversión con depósitos mensuales?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Calcula una inversión única: monto inicial y monto final. Para depósitos mensuales se necesita el rendimiento ponderado en el tiempo, y la calculadora dará una estimación inexacta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver un rendimiento negativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Si el monto final es menor que el inicial, el rendimiento anual será negativo y no se pagará impuesto.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-tsua.js\" defer></script>",
+ "og_title": "¿Cuál es su rendimiento anual?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de rendimiento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de rendimiento</h1>
+  <p class="sub">Escriba el monto inicial, el monto final y los años, y vea el rendimiento anual promedio, real y después de impuestos.</p>
+</header>
+
+<div class="tool" id="ts-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-start">Monto inicial (₪)</label><input id="ts-start" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+    <div class="field"><label for="ts-end">Monto final (₪)</label><input id="ts-end" type="text" inputmode="decimal" autocomplete="off" value="180000" dir="ltr"></div>
+  </div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-years">Cuántos años (también puede ser 2.5)</label><input id="ts-years" type="text" inputmode="decimal" autocomplete="off" value="8" dir="ltr"></div>
+    <div class="field"><label for="ts-infl">Inflación anual promedio (%)</label><input id="ts-infl" type="text" inputmode="decimal" autocomplete="off" value="2.5" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ts-tax">Impuesto a las ganancias de capital (%)</label><input id="ts-tax" type="text" inputmode="decimal" autocomplete="off" value="25" dir="ltr" aria-describedby="ts-tax-h"><small id="ts-tax-h">25% sobre la ganancia real en la mayoría de las inversiones en valores. En un fondo de estudios (keren hishtalmut) o un ahorro exento: escriba 0.</small></div>
+  <p id="ts-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ts-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Rendimiento anual promedio:</span><br><b class="ns-big" id="ts-cagr"></b><br><span>antes de inflación y de impuestos</span></div>
+    <div class="ts-kpi"><div><span>Rendimiento total</span><b id="ts-total"></b></div><div><span>Rendimiento real por año</span><b id="ts-real"></b></div><div><span>Anual después de impuestos</span><b id="ts-net"></b></div><div><span>Ganancia nominal</span><b id="ts-gain"></b></div></div>
+    <p class="ts-actions">Impuesto estimado: <b id="ts-taxamt"></b>, y en mano después de impuestos: <b id="ts-endnet"></b></p>
+    <p class="ts-actions"><button type="button" class="btn btn-line btn-sm" id="ts-copy">Copiar el resultado</button> <span id="ts-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación general, no es asesoría de inversión ni fiscal. El cálculo supone una inflación constante y sin depósitos ni retiros durante el período.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de rendimiento:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/ribit-dribit/">📈 Interés compuesto</a> · <a href="/kesef/hatzmada/">📊 Indexación al índice</a> · <a href="/kesef/kranot/">🏦 Fondos</a> · <a href="/kesef/yeladim/">👶 Ahorro por hijo</a> · <a href="/kesef/taktziv/">Presupuesto</a> · <a href="/kesef/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de rendimiento: cuánto ganó de verdad por año</h2>
+  <p>La calculadora de rendimiento de arriba responde una pregunta: si empezó con cierto monto y, después de algunos años, llegó a otro, cuál fue el rendimiento anual promedio. Escriba el monto inicial, el monto final y la cantidad de años, y obtenga un porcentaje que permite comparar inversiones, fondos y planes de ahorro. La calculadora es gratis, sin registro y sin anuncios, y todo el cálculo se hace en su navegador.</p>
+  <h2>Cómo se calcula el rendimiento anual promedio</h2>
+  <p>El rendimiento anual promedio también se llama CAGR, tasa de crecimiento anual compuesta. La fórmula es: se divide el monto final entre el inicial, se eleva a la potencia de 1 dividido por la cantidad de años y se resta 1. Si 100,000 ₪ se convirtieron en 180,000 ₪ en 8 años, el rendimiento anual es de aproximadamente 7.6%, y no 10% como resulta de dividir simplemente 80% entre 8 años. La diferencia es el interés compuesto: la ganancia de cada año se suma al monto y genera ganancias por sí misma. Si quiere hacer el cálculo inverso, cuánto tendrá dentro de algunos años con un rendimiento dado, está la calculadora de <a href="/kesef/ribit-dribit/">interés compuesto</a>.</p>
+  <h2>Rendimiento total frente a rendimiento anual</h2>
+  <p>El rendimiento total es la ganancia de todo el período, en porcentaje: monto final dividido por el inicial, menos 1. El rendimiento anual es el promedio compuesto de un año. El primero dice cuánto ganó en total, y el segundo permite comparar una inversión de 3 años con una de 12 años. Compare siempre rendimientos anuales, no totales.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Inicio</th><th scope="col">Final</th><th scope="col">Años</th><th scope="col">Rendimiento anual</th></tr></thead><tbody><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>5</td><td>14.87%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>10</td><td>7.18%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>20</td><td>3.53%</td></tr><tr><td>100,000 ₪</td><td>150,000 ₪</td><td>5</td><td>8.45%</td></tr><tr><td>100,000 ₪</td><td>300,000 ₪</td><td>15</td><td>7.60%</td></tr></tbody></table>
+  <p>La misma duplicación del dinero se ve muy distinta según el tiempo: en cinco años es un rendimiento excelente, y en veinte años es un rendimiento modesto.</p>
+  <h2>Rendimiento real: después de la inflación</h2>
+  <p>Los precios suben, y por eso 180,000 ₪ dentro de ocho años valen menos que 180,000 ₪ hoy. El rendimiento real descuenta la inflación: se divide 1 más el rendimiento nominal entre 1 más la inflación, y se resta 1. En la herramienta puede escribir una inflación anual estimada y ver enseguida cuánto queda del rendimiento después de que subieron los precios. Para indexar un monto al índice real, según los datos de la Oficina Central de Estadística, está la calculadora de <a href="/kesef/hatzmada/">indexación al índice</a>.</p>
+  <h2>Rendimiento después del impuesto a las ganancias de capital</h2>
+  <p>En la mayoría de las inversiones en valores se paga un impuesto del 25% sobre la ganancia real, es decir, sobre la parte de la ganancia que supera la inflación. La calculadora indexa el monto inicial a la inflación que usted escribió, calcula la ganancia real y muestra el impuesto estimado, el monto neto y el rendimiento anual después de impuestos. Si la inversión está en un fondo de estudios, en un ahorro exento o en otro plan sin impuestos, escriba 0 en el campo del impuesto. El cálculo es una estimación que supone una inflación constante durante todos los años. El impuesto real se determina al retirar el dinero y hay casos en que es distinto: un accionista sustancial paga más, y la compensación de pérdidas cambia el panorama.</p>
+  <h2>Lo que el rendimiento no dice</h2>
+  <p>El rendimiento pasado no es una promesa para el futuro. La calculadora no tiene en cuenta depósitos ni retiros durante el período, por lo que sirve para una inversión única. Si agregó dinero cada mes, el rendimiento real es menor o mayor que el calculado, y la forma correcta de calcularlo es el rendimiento ponderado en el tiempo. Conviene revisar también las comisiones de administración: se descuentan del rendimiento cada año, y al comparar <a href="/kesef/kranot/">fondos de estudios, de previsión (gemel) y de pensión</a> son la diferencia principal. Para planificar un ahorro para un hijo puede usar la <a href="/kesef/yeladim/">calculadora de ahorro por hijo</a>, y para ajustar los resultados al presupuesto mensual, la <a href="/kesef/taktziv/">calculadora de presupuesto</a>.</p>
+  <h2>Para qué se usa una calculadora de rendimiento</h2>
+  <p>Puede comparar un fondo mutuo con un depósito, revisar cuánto rindió un departamento comprado hace años (teniendo en cuenta el impuesto sobre la plusvalía inmobiliaria y los costos), evaluar una cartera de inversión frente a un índice o entender si un plan de ahorro que le ofrecieron realmente conviene. Conviene usar siempre el mismo método: monto inicial, monto final y años, y luego comparar el rendimiento anual.</p>
+  <p>La calculadora forma parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro. Ofrece una estimación general y no es asesoría de inversión ni fiscal.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula el rendimiento anual promedio?</summary><p>Se divide el monto final entre el inicial, se eleva a la potencia de 1 dividido por la cantidad de años y se resta 1. Por ejemplo, 100,000 ₪ que se convirtieron en 200,000 ₪ en 10 años dan 7.18% por año.</p></details>
+  <details><summary>¿Cuál es la diferencia entre el rendimiento total y el anual?</summary><p>El rendimiento total es la ganancia de todo el período en porcentaje. El rendimiento anual es el promedio compuesto de un año, y solo él permite comparar inversiones que duraron tiempos distintos.</p></details>
+  <details><summary>¿Qué es el rendimiento real?</summary><p>Es el rendimiento después de la inflación. Si el rendimiento nominal es 7% y la inflación 2.5%, el rendimiento real es de aproximadamente 4.4%, porque los precios también subieron.</p></details>
+  <details><summary>¿Cuánto impuesto se paga por la ganancia de una inversión?</summary><p>En la mayoría de las inversiones en valores, 25% sobre la ganancia real, es decir, sobre lo que supera la inflación. En un fondo de estudios, bajo ciertas condiciones, no hay impuesto. La calculadora permite cambiar el porcentaje del impuesto.</p></details>
+  <details><summary>¿La calculadora sirve para una inversión con depósitos mensuales?</summary><p>No. Calcula una inversión única: monto inicial y monto final. Para depósitos mensuales se necesita el rendimiento ponderado en el tiempo, y la calculadora dará una estimación inexacta.</p></details>
+  <details><summary>¿Se puede ver un rendimiento negativo?</summary><p>Sí. Si el monto final es menor que el inicial, el rendimiento anual será negativo y no se pagará impuesto.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

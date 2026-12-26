@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_dmey_avtala_es",
+ "title": "Seguro de desempleo en Israel 2026: calculadora",
+ "description": "¿Cuánto seguro de desempleo recibirá en Israel en 2026 y por cuántos días? Calcúlelo según su sueldo, edad y personas a cargo. Pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-dmey-avtala.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto seguro de desempleo se recibe en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por día: el 80% del sueldo diario hasta la mitad del monto básico (207.5 ₪), y 50%, 45% y 30% en los tramos superiores, para mayores de 28 años. El tope diario es de 550.76 ₪ los primeros 125 días y 367.17 ₪ después.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el sueldo diario para el desempleo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sume el sueldo bruto de los 6 meses completos anteriores a la inscripción en el Servicio de Empleo y divida entre 150. También puede tomar el promedio mensual y dividir entre 25: el resultado es igual.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos días de desempleo me corresponden?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según la edad y las personas a cargo. De 28 a 35 años, con hasta 2 a cargo, se reciben 100 días; mayores de 45, 175. Con 3 o más a cargo: 138 días hasta los 35 años y 175 después.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo hay que trabajar para recibir el seguro de desempleo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Al menos 12 meses de los 18 anteriores a la inscripción en el Servicio de Empleo. No tienen que ser seguidos ni con un solo empleador.\"}}, {\"@type\": \"Question\", \"name\": \"¿El monto de la calculadora es neto o bruto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bruto, antes de descuentos. Del seguro de desempleo se descuentan el impuesto a las ganancias en la fuente (salvo exención), Bituaj Leumí y el seguro de salud, por eso lo que llega a la cuenta es menor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un período de espera antes de empezar a cobrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La calculadora no calcula el período de espera, y en las páginas que revisamos no aparece. La fecha de pago la fija Bituaj Leumí después de presentar la solicitud.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y el sueldo que escribió no se envía a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-dmey-avtala-es.js\" defer></script>",
+ "og_title": "¿Cuánto seguro de desempleo le corresponde?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de desempleo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Seguro de desempleo en Israel 2026: calculadora</h1>
+  <p class="sub">Escriba su sueldo mensual y su edad y vea cuánto seguro de desempleo recibe por día, por cuántos días y cuánto en total. Bruto, antes de descuentos.</p>
+</header>
+
+<div class="tool" id="av-tool">
+  <div class="field"><label for="av-monthly">Sueldo bruto mensual promedio de los últimos 6 meses (₪)</label><input id="av-monthly" type="text" inputmode="decimal" autocomplete="off" value="12000" dir="ltr" aria-describedby="av-monthly-h"><small id="av-monthly-h">El promedio de los 6 meses completos anteriores a la inscripción en el Servicio de Empleo, tal como figura en los recibos de sueldo.</small></div>
+  <div class="ns-chips" id="av-quick" role="group" aria-label="Sueldos de ejemplo"><button type="button" data-v="6000">6,000</button><button type="button" data-v="9000">9,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="av-age">Su edad</label><input id="av-age" type="text" inputmode="numeric" autocomplete="off" value="35" dir="ltr"></div>
+    <div class="field"><label for="av-months">Meses trabajados en los últimos 18 meses</label><input id="av-months" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr"></div>
+  </div>
+  <div class="ns-chips" id="av-deps" role="group" aria-label="Cantidad de personas a cargo"><button type="button" data-d="2" aria-pressed="true">Hasta 2 personas a cargo</button><button type="button" data-d="3" aria-pressed="false">3 o más personas a cargo</button></div>
+  <p id="av-warn" class="ma-note" role="alert" hidden></p>
+  <div id="av-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Seguro de desempleo por día, bruto:</span><br><b class="ns-big" id="av-day"></b><br><span id="av-day-sub"></span></div>
+    <div class="av-kpi"><div><span>Sueldo diario</span><b id="av-wage"></b></div><div><span>Días con derecho</span><b id="av-days"></b></div><div><span>Total hasta</span><b id="av-total"></b></div></div>
+    <p class="av-month">Aproximadamente <b id="av-month"></b> por mes, según 25 días. Antes de descontar impuesto a las ganancias, Bituaj Leumí y seguro de salud.</p>
+    <p class="ma-note" id="av-late" hidden></p>
+    <p class="av-actions"><button type="button" class="btn btn-line btn-sm" id="av-copy">Copiar el resultado</button> <span id="av-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación, en bruto antes de descuentos, según el sitio del Instituto de Seguro Nacional (Bituaj Leumí). El monto real lo determina Bituaj Leumí. Esto no es asesoría legal.</p>
+  <p class="disclaimer">Actualizado a 2026. Actualizaremos los datos de 2027 cuando se publiquen oficialmente.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de seguro de desempleo en Israel 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/bruto-neto/">💼 Bruto a neto</a> · <a href="/kesef/pitzuyim-pitorin/">📄 Indemnización por despido</a> · <a href="/kesef/hodaa-mukdemet/">⏳ Preaviso</a> · <a href="/kesef/pidyon-chufsha/">🌴 Pago de vacaciones no gozadas</a> · <a href="/kesef/nekudot-zikui/">Puntos de crédito fiscal</a> · <a href="/kesef/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de desempleo en Israel 2026: cuánto se recibe y por cuánto tiempo</h2>
+  <p>Quien fue despedido o dejó su trabajo en Israel y está inscrito en el Servicio de Empleo puede recibir seguro de desempleo del Instituto de Seguro Nacional (Bituaj Leumí). El monto depende del sueldo de los últimos 6 meses, de la edad y de la cantidad de personas a cargo. La calculadora de arriba calcula la asignación diaria y la cantidad de días según las reglas de 2026, y también muestra cuánto recibirá en total.</p>
+  <p>El monto que se muestra es <b>bruto</b>, antes de descuentos. Es solo una estimación: el monto que realmente se paga lo determina Bituaj Leumí después de que usted presente la solicitud.</p>
+  <h2>Quién tiene derecho al seguro de desempleo</h2>
+  <p>El derecho empieza a los 20 años y termina antes de los 67. Hay que inscribirse en el Servicio de Empleo y demostrar un período de cotización: haber trabajado al menos 12 meses de los 18 anteriores a la inscripción. No tienen que ser seguidos ni con un solo empleador. Una parte de un mes cuenta como mes completo. Si trabajó menos de 12 meses, la calculadora mostrará una explicación y los montos serán solo de ejemplo.</p>
+  <h3>El monto diario básico en 2026</h3>
+  <p>Desde el 1 de enero de 2026, el monto diario básico es de 415 ₪ (antes, 406 ₪). Según él se fijan los tramos y el tope de la asignación.</p>
+  <h2>Cómo se calcula el seguro de desempleo por día</h2>
+  <p>Primero se calcula el sueldo diario: el total del sueldo bruto de los últimos 6 meses dividido entre 150, es decir, el promedio mensual dividido entre 25. Luego se divide en tramos, y en cada tramo se toma un porcentaje distinto:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Parte del sueldo diario</th><th scope="col">28 años o más</th><th scope="col">Menos de 28 años</th></tr></thead><tbody><tr><td>Hasta 207.5 ₪ (la mitad de la base)</td><td>80%</td><td>60%</td></tr><tr><td>De 207.5 a 311.25 ₪</td><td>50%</td><td>40%</td></tr><tr><td>De 311.25 a 415 ₪</td><td>45%</td><td>35%</td></tr><tr><td>De 415 a 2,075 ₪ (5 veces la base)</td><td>30%</td><td>25%</td></tr></tbody></table>
+  <p>Ejemplo del sitio de Bituaj Leumí: sueldo diario de 450 ₪ y 28 años o más. 166.00 + 51.87 + 46.68 + 10.50, en total 275.05 ₪ por día.</p>
+  <h2>Tope del seguro de desempleo</h2>
+  <p>La asignación diaria no supera un tope: 550.76 ₪ los primeros 125 días y 367.17 ₪ desde el día 126. En la mayoría de los sueldos altos manda el tope. El sueldo diario que supera 5 veces el monto básico (2,075 ₪) no cuenta en la fórmula, y de todos modos el tope diario es menor que lo que daría la fórmula para un sueldo así.</p>
+  <h2>Cuántos días se reciben: tabla del período de derecho</h2>
+  <p>La cantidad de días según la edad y la cantidad de personas a cargo:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Edad</th><th scope="col">Hasta 2 a cargo</th><th scope="col">3 o más a cargo</th></tr></thead><tbody><tr><td>Menos de 25</td><td>50</td><td>138</td></tr><tr><td>De 25 a menos de 28</td><td>67</td><td>138</td></tr><tr><td>De 28 a menos de 35</td><td>100</td><td>138</td></tr><tr><td>De 35 a menos de 45</td><td>138</td><td>175</td></tr><tr><td>45 o más</td><td>175</td><td>175</td></tr></tbody></table>
+  <p>Los días se usan dentro de los 12 meses desde el comienzo del mes en que se inscribió. Las mujeres de 57 a 67 años nacidas desde el 1.1.1960 tienen derecho a más días, hasta 300. La calculadora no contempla ese caso, por eso deben consultar a Bituaj Leumí.</p>
+  <h2>Ejemplos según el sueldo</h2>
+  <p>Persona de 35 años con hasta 2 personas a cargo, 138 días de derecho:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Sueldo mensual promedio</th><th scope="col">Desempleo por día</th><th scope="col">Por mes (25 días)</th><th scope="col">Total</th></tr></thead><tbody><tr><td>6,000 ₪</td><td>182.25 ₪</td><td>4,556 ₪</td><td>25,151 ₪</td></tr><tr><td>9,000 ₪</td><td>239.81 ₪</td><td>5,995 ₪</td><td>33,094 ₪</td></tr><tr><td>12,000 ₪</td><td>284.06 ₪</td><td>7,102 ₪</td><td>39,201 ₪</td></tr><tr><td>15,000 ₪</td><td>320.06 ₪</td><td>8,002 ₪</td><td>44,169 ₪</td></tr><tr><td>20,000 ₪</td><td>380.06 ₪</td><td>9,502 ₪</td><td>52,281 ₪</td></tr></tbody></table>
+  <h2>Qué se descuenta del seguro de desempleo</h2>
+  <p>El monto que calculamos es bruto. Del seguro de desempleo se descuentan en la fuente el impuesto a las ganancias (salvo que haya exención o coordinación fiscal), los aportes de Bituaj Leumí y el seguro de salud. El ingreso por trabajo durante el desempleo reduce la asignación. Las tasas de descuento dependen de su situación, por eso la calculadora no las calcula. Para estimar cuánto entrará en su cuenta, puede compararlo con la calculadora <a href="/kesef/bruto-neto/">Bruto a neto</a>.</p>
+  <h2>Cuándo no se recibe: rechazar una oferta de trabajo y más</h2>
+  <p>Quien rechaza una oferta de trabajo adecuada o no coopera con el Servicio de Empleo puede verse perjudicado: la asignación se reduce en 30 días y el derecho se bloquea por 90 días. Quien tiene menos de 40 años y presentó varias solicitudes en cuatro años tiene un límite en el total de días. Las condiciones completas están en las páginas de Bituaj Leumí, y las reglas de despido e indemnización también se ven en la <a href="/kesef/pitzuyim-pitorin/">calculadora de indemnización por despido</a> y en la <a href="/kesef/hodaa-mukdemet/">calculadora de preaviso</a>.</p>
+  <h3>Qué no incluye la calculadora</h3>
+  <p>La calculadora no incluye el período de espera, los descuentos, el ingreso de trabajadores independientes y reservistas, las mujeres de 57 a 67 años, los casos de varias solicitudes en cuatro años ni las reducciones por rechazo. Quien esté en alguno de estos casos debe consultar al Instituto de Seguro Nacional.</p>
+  <h3>Cómo presentar la solicitud</h3>
+  <p>Primero inscríbase en el Servicio de Empleo y luego presente la solicitud en el sitio del Instituto de Seguro Nacional, con los recibos de sueldo de los últimos 6 meses. Al terminar el trabajo, revise también cuánto le corresponde por <a href="/kesef/pidyon-chufsha/">pago de vacaciones no gozadas</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos provienen del sitio del <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/hisuv.aspx" rel="noopener" target="_blank">Instituto de Seguro Nacional: cálculo del seguro de desempleo (en hebreo)</a>, la página <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx" rel="noopener" target="_blank">período de derecho (en hebreo)</a>, la página <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx" rel="noopener" target="_blank">condiciones de derecho (en hebreo)</a> y la circular de asignaciones de 2026. Se revisaron el 2 de diciembre de 2026. Si los montos cambian durante el año, use los del sitio de Bituaj Leumí.</p>
+  <p>La calculadora es gratis, sin límites, sin registro y sin anuncios, y el cálculo se hace en su navegador. Es parte del proyecto de herramientas de Gilad Rachamim, un proyecto solidario sin fines de lucro.</p>
+<p><a class="gold" href="/kesef/siyua-schar-dira/">Ayuda para el alquiler: verifique las condiciones</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto seguro de desempleo se recibe en 2026?</summary><p>Por día: el 80% del sueldo diario hasta la mitad del monto básico (207.5 ₪), y 50%, 45% y 30% en los tramos superiores, para mayores de 28 años. El tope diario es de 550.76 ₪ los primeros 125 días y 367.17 ₪ después.</p></details>
+  <details><summary>¿Cómo se calcula el sueldo diario para el desempleo?</summary><p>Sume el sueldo bruto de los 6 meses completos anteriores a la inscripción en el Servicio de Empleo y divida entre 150. También puede tomar el promedio mensual y dividir entre 25: el resultado es igual.</p></details>
+  <details><summary>¿Cuántos días de desempleo me corresponden?</summary><p>Según la edad y las personas a cargo. De 28 a 35 años, con hasta 2 a cargo, se reciben 100 días; mayores de 45, 175. Con 3 o más a cargo: 138 días hasta los 35 años y 175 después.</p></details>
+  <details><summary>¿Cuánto tiempo hay que trabajar para recibir el seguro de desempleo?</summary><p>Al menos 12 meses de los 18 anteriores a la inscripción en el Servicio de Empleo. No tienen que ser seguidos ni con un solo empleador.</p></details>
+  <details><summary>¿El monto de la calculadora es neto o bruto?</summary><p>Bruto, antes de descuentos. Del seguro de desempleo se descuentan el impuesto a las ganancias en la fuente (salvo exención), Bituaj Leumí y el seguro de salud, por eso lo que llega a la cuenta es menor.</p></details>
+  <details><summary>¿Hay un período de espera antes de empezar a cobrar?</summary><p>La calculadora no calcula el período de espera, y en las páginas que revisamos no aparece. La fecha de pago la fija Bituaj Leumí después de presentar la solicitud.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y el sueldo que escribió no se envía a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->
