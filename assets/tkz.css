@@ -133,6 +133,28 @@ html[data-theme="dark"] .tkz,html[data-theme="dark"] #tkz-dlg{--tkz-good:#7fcf9f
 #tkz-toast button{min-height:40px;border:1.5px solid #f2c879;border-radius:10px;background:transparent;color:#f2c879;font:inherit;font-weight:900;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.tkz-bar i,#tkz-toast{transition:none}}
 #tkz-print{display:none}
+/* טקסט מוגדל 200% במסך צר: הכול נשבר לשורות, בלי גלילה לצדדים */
+.tkz .btn,#tkz-dlg .btn{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.tkz,#tkz-dlg{overflow-wrap:anywhere}
+.tkz-demo>span{min-width:0}
+.tkz-month strong{min-width:0;flex:0 1 9.5em}
+.tkz-month strong small{display:block;font-size:.75rem;font-weight:600}
+.tkz-month button{flex:none}
+.tkz-tabs{grid-template-columns:repeat(auto-fit,minmax(min(4.2em,45%),1fr));border-radius:24px}
+.tkz-cols{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
+.tkz-row{grid-template-columns:minmax(0,1fr) minmax(0,7.2em) 40px}
+.tkz-cat{grid-template-columns:38px minmax(0,1fr) minmax(0,6.4em) 36px}
+.tkz-tx{flex-wrap:wrap}
+.tkz-months em{max-width:100%}
+.tkz-chips button{max-width:100%}
+.tkz-cat label.tkz-check{grid-column:2/-1;margin:0;font-weight:600;font-size:.92rem}
+.tkz .tkz-check input{width:22px;min-height:22px;flex:none}
+.tkz-kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--parchment)}
+.tkz-scroll{max-height:340px;overflow:auto}
+.tkz svg.tkz-chart{width:100%;height:auto;display:block}
+.tkz.hide-money bdi,.tkz.hide-money input.tkz-num,.tkz.hide-money .tkz-d1,.tkz.hide-money .tkz-d2{filter:blur(8px)}
+.tkz-env{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+
 @media print{
   body.tkz-printing>*:not(#tkz-print){display:none!important}
   body.tkz-printing,body.tkz-printing.site-kesef{background:#fff!important;color:#000!important}
@@ -151,3 +173,4 @@ html[data-theme="dark"] .tkz,html[data-theme="dark"] #tkz-dlg{--tkz-good:#7fcf9f
   #tkz-print .tkz-donut i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #tkz-print .pr-foot{margin-top:10pt;font-size:8.5pt;color:#555;text-align:center}
 }
+@media print{#tkz-print .tkz-env div{border:2px dashed #000;border-radius:10pt;padding:10pt;text-align:center;break-inside:avoid}#tkz-print .tkz-env svg{width:90pt;height:90pt}}
