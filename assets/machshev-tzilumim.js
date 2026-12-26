@@ -17,7 +17,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var items = [], busy = false, run = 0, url = null, result = null, seq = 0;
 
-  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + L10N({ he: ' מ״ב', fr: ' Mo' }) : Math.max(1, Math.round(b / 1024)) + L10N({ he: ' ק״ב', fr: ' Ko' }); }
+  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + L10N({ he: ' מ״ב', fr: ' Mo', es: " MB" }) : Math.max(1, Math.round(b / 1024)) + L10N({ he: ' ק״ב', fr: ' Ko', es: " KB" }); }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function msg(t, cls) { var m = $('tz-msg'); m.textContent = t; m.className = cls || ''; }
   function bar(p) { $('tz-barw').hidden = p < 0; $('tz-bar').style.width = Math.max(0, p) + '%'; }
@@ -69,7 +69,7 @@
         if (my !== run) throw new Error('stop');
         if (i >= items.length) return;
         var it = items[i];
-        msg((tryNo > 1 ? L10N({ he: 'מקטין עוד כדי להיכנס במגבלה (ניסיון ', fr: 'Réduction supplémentaire pour respecter la limite (essai ' }) + tryNo + ') – ' : '') + L10N({ he: 'עמוד ', fr: 'page ' }) + (i + 1) + L10N({ he: ' מתוך ', fr: ' sur ' }) + items.length + '…');
+        msg((tryNo > 1 ? L10N({ he: 'מקטין עוד כדי להיכנס במגבלה (ניסיון ', fr: 'Réduction supplémentaire pour respecter la limite (essai ', es: "Reduciendo más para cumplir el límite (intento " }) + tryNo + ') – ' : '') + L10N({ he: 'עמוד ', fr: 'page ', es: "página " }) + (i + 1) + L10N({ he: ' מתוך ', fr: ' sur ', es: " de " }) + items.length + '…');
         return jpeg(it, side, q).then(function (r) {
           return readBuf(r.b).then(function (buf) { return doc.embedJpg(buf); }).then(function (img) {
             var land = r.w > r.h, pw = land ? A4[1] : A4[0], ph = land ? A4[0] : A4[1];
@@ -86,7 +86,7 @@
     busy = true; var my = ++run; result = null;
     if (url) { URL.revokeObjectURL(url); url = null; }
     $('tz-box').hidden = false; $('tz-out').hidden = true; $('tz-size').textContent = '';
-    drawUI(); bar(0); msg(L10N({ he: 'מכין…', fr: 'Préparation…' }));
+    drawUI(); bar(0); msg(L10N({ he: 'מכין…', fr: 'Préparation…', es: "Preparando…" }));
     var lim = st.l ? st.l * 1048576 * 0.97 : 0, lv = st.q, tryNo = 0, bytes;
     script(LIB).then(function attempt() {
       tryNo++;
@@ -108,33 +108,33 @@
       $('tz-dl').href = url; $('tz-dl').setAttribute('download', name);
       $('tz-share').hidden = !canShare([result.file]);
       $('tz-out').hidden = false; bar(-1);
-      $('tz-size').textContent = items.length + L10N({ he: ' עמודים · ', fr: ' pages · ' }) + mb(blob.size);
-      if (lim && blob.size > lim) msg(L10N({ he: 'גם בגודל הכי קטן הקובץ יצא ', fr: 'Même à la plus petite taille, le fichier fait ' }) + mb(blob.size) + L10N({ he: '. אפשר לשלוח בשני חלקים: חצי מהעמודים בכל קובץ.', fr: '. Vous pouvez l’envoyer en deux parties : la moitié des pages dans chaque fichier.' }), 'pd-err');
-      else msg((lim ? L10N({ he: 'נכנס במגבלה של ', fr: 'Le fichier respecte la limite de ' }) + st.l + L10N({ he: ' מ״ב. ', fr: ' Mo. ' }) : '') + L10N({ he: 'מוכן לשליחה.', fr: 'Prêt à envoyer.' }) + (lv > st.q ? L10N({ he: ' (הכלי הוריד קצת חדות כדי להיכנס.)', fr: ' (L’outil a un peu réduit la netteté pour respecter la limite.)' }) : ''), 'pd-ok');
+      $('tz-size').textContent = items.length + L10N({ he: ' עמודים · ', fr: ' pages · ', es: " páginas · " }) + mb(blob.size);
+      if (lim && blob.size > lim) msg(L10N({ he: 'גם בגודל הכי קטן הקובץ יצא ', fr: 'Même à la plus petite taille, le fichier fait ', es: "Incluso en el tamaño más pequeño, el archivo pesa " }) + mb(blob.size) + L10N({ he: '. אפשר לשלוח בשני חלקים: חצי מהעמודים בכל קובץ.', fr: '. Vous pouvez l’envoyer en deux parties : la moitié des pages dans chaque fichier.', es: ". Puede enviarlo en dos partes: la mitad de las páginas en cada archivo." }), 'pd-err');
+      else msg((lim ? L10N({ he: 'נכנס במגבלה של ', fr: 'Le fichier respecte la limite de ', es: "El archivo cumple el límite de " }) + st.l + L10N({ he: ' מ״ב. ', fr: ' Mo. ', es: " MB. " }) : '') + L10N({ he: 'מוכן לשליחה.', fr: 'Prêt à envoyer.', es: "Listo para enviar." }) + (lv > st.q ? L10N({ he: ' (הכלי הוריד קצת חדות כדי להיכנס.)', fr: ' (L’outil a un peu réduit la netteté pour respecter la limite.)', es: " (La herramienta redujo un poco la nitidez para cumplir el límite.)" }) : ''), 'pd-ok');
       if (window.toolUsed) window.toolUsed('machshev_tzilumim', { how: 'build', pages: items.length, l: st.l, lv: lv, tries: tryNo });
     }).catch(function (e) {
       if (my !== run) return;
       bar(-1);
-      if (/load/.test(e && e.message)) msg(L10N({ he: 'לא הצלחתי לטעון את הכלי. לבדוק שיש אינטרנט ולנסות שוב.', fr: 'Impossible de charger l’outil. Vérifiez votre connexion internet et réessayez.' }), 'pd-err');
-      else if (/decode/.test(e && e.message)) msg(L10N({ he: 'אחת התמונות לא נפתחה. אם זו תמונת HEIC מאייפון – לבחור אותה דרך "ספריית התמונות".', fr: 'Une des photos n’a pas pu s’ouvrir. S’il s’agit d’une photo HEIC d’iPhone, choisissez-la via « Photothèque ».' }), 'pd-err');
-      else msg(L10N({ he: 'משהו נתקע באמצע (אולי יותר מדי תמונות לטלפון). לנסות עם פחות עמודים, או במחשב.', fr: 'Quelque chose s’est bloqué en cours de route (peut-être trop de photos pour le téléphone). Essayez avec moins de pages, ou sur ordinateur.' }), 'pd-err');
+      if (/load/.test(e && e.message)) msg(L10N({ he: 'לא הצלחתי לטעון את הכלי. לבדוק שיש אינטרנט ולנסות שוב.', fr: 'Impossible de charger l’outil. Vérifiez votre connexion internet et réessayez.', es: "No fue posible cargar la herramienta. Revise su conexión a internet y vuelva a intentarlo." }), 'pd-err');
+      else if (/decode/.test(e && e.message)) msg(L10N({ he: 'אחת התמונות לא נפתחה. אם זו תמונת HEIC מאייפון – לבחור אותה דרך "ספריית התמונות".', fr: 'Une des photos n’a pas pu s’ouvrir. S’il s’agit d’une photo HEIC d’iPhone, choisissez-la via « Photothèque ».', es: "Una de las fotos no se pudo abrir. Si es una foto HEIC de iPhone, elíjala desde «Fototeca»." }), 'pd-err');
+      else msg(L10N({ he: 'משהו נתקע באמצע (אולי יותר מדי תמונות לטלפון). לנסות עם פחות עמודים, או במחשב.', fr: 'Quelque chose s’est bloqué en cours de route (peut-être trop de photos pour le téléphone). Essayez avec moins de pages, ou sur ordinateur.', es: "Algo se trabó a mitad de camino (quizá demasiadas fotos para el celular). Intente con menos páginas, o en la computadora." }), 'pd-err');
     }).then(function () { if (my === run) { busy = false; drawUI(); } });
   }
   function canShare(fl) { try { return !!(navigator.canShare && navigator.canShare({ files: fl })); } catch (e) { return false; } }
-  function stale() { if (result || busy) { run++; busy = false; result = null; $('tz-out').hidden = true; $('tz-size').textContent = ''; msg(L10N({ he: 'שיניתם משהו – ללחוץ שוב על "ליצור PDF אחד".', fr: 'Vous avez modifié quelque chose : cliquez de nouveau sur « Créer un seul PDF ».' })); } }
+  function stale() { if (result || busy) { run++; busy = false; result = null; $('tz-out').hidden = true; $('tz-size').textContent = ''; msg(L10N({ he: 'שיניתם משהו – ללחוץ שוב על "ליצור PDF אחד".', fr: 'Vous avez modifié quelque chose : cliquez de nouveau sur « Créer un seul PDF ».', es: "Usted cambió algo: vuelva a tocar «Crear un solo PDF»." })); } }
 
   function drawUI() {
     [].forEach.call($('tz-lim').children, function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-l') === st.l)); });
     [].forEach.call($('tz-q').children, function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-q') === st.q)); });
     $('tz-go').disabled = !items.length || busy;
-    $('tz-go').textContent = busy ? L10N({ he: 'יוצר…', fr: 'Création…' }) : (items.length ? L10N({ he: 'ליצור PDF אחד (', fr: 'Créer un seul PDF (' }) + items.length + L10N({ he: ' עמודים)', fr: ' pages)' }) : L10N({ he: 'ליצור PDF אחד', fr: 'Créer un seul PDF' }));
+    $('tz-go').textContent = busy ? L10N({ he: 'יוצר…', fr: 'Création…', es: "Creando…" }) : (items.length ? L10N({ he: 'ליצור PDF אחד (', fr: 'Créer un seul PDF (', es: "Crear un solo PDF (" }) + items.length + L10N({ he: ' עמודים)', fr: ' pages)', es: " páginas)" }) : L10N({ he: 'ליצור PDF אחד', fr: 'Créer un seul PDF', es: "Crear un solo PDF" }));
     var n = items.length;
     $('tz-list').innerHTML = items.map(function (it, i) {
-      return '<li><span class="tz-th"><img src="' + it.u + '" alt="" style="transform:rotate(' + it.rot + L10N({ he: 'deg)"></span><span><span class="pg">עמוד ', fr: 'deg)"></span><span><span class="pg">page ' }) + (i + 1) + '</span><span class="nm">' + esc(it.f.name) + '</span>' +
-        '<span class="tz-bt"><button type="button" data-a="up" data-i="' + i + L10N({ he: '" aria-label="להזיז למעלה"', fr: '" aria-label="Monter"' }) + (i ? '' : ' disabled') + '>▲</button>' +
-        '<button type="button" data-a="down" data-i="' + i + L10N({ he: '" aria-label="להזיז למטה"', fr: '" aria-label="Descendre"' }) + (i < n - 1 ? '' : ' disabled') + '>▼</button>' +
-        '<button type="button" data-a="rot" data-i="' + i + L10N({ he: '" aria-label="לסובב">⟳ לסובב</button>', fr: '" aria-label="Pivoter">⟳ Pivoter</button>' }) +
-        '<button type="button" data-a="del" data-i="' + i + L10N({ he: '" aria-label="להוריד">✕</button></span></span></li>', fr: '" aria-label="Supprimer">✕</button></span></span></li>' });
+      return '<li><span class="tz-th"><img src="' + it.u + '" alt="" style="transform:rotate(' + it.rot + L10N({ he: 'deg)"></span><span><span class="pg">עמוד ', fr: 'deg)"></span><span><span class="pg">page ', es: "deg)\"></span><span><span class=\"pg\">página " }) + (i + 1) + '</span><span class="nm">' + esc(it.f.name) + '</span>' +
+        '<span class="tz-bt"><button type="button" data-a="up" data-i="' + i + L10N({ he: '" aria-label="להזיז למעלה"', fr: '" aria-label="Monter"', es: "\" aria-label=\"Subir\"" }) + (i ? '' : ' disabled') + '>▲</button>' +
+        '<button type="button" data-a="down" data-i="' + i + L10N({ he: '" aria-label="להזיז למטה"', fr: '" aria-label="Descendre"', es: "\" aria-label=\"Bajar\"" }) + (i < n - 1 ? '' : ' disabled') + '>▼</button>' +
+        '<button type="button" data-a="rot" data-i="' + i + L10N({ he: '" aria-label="לסובב">⟳ לסובב</button>', fr: '" aria-label="Pivoter">⟳ Pivoter</button>', es: "\" aria-label=\"Girar\">⟳ Girar</button>" }) +
+        '<button type="button" data-a="del" data-i="' + i + L10N({ he: '" aria-label="להוריד">✕</button></span></span></li>', fr: '" aria-label="Supprimer">✕</button></span></span></li>', es: "\" aria-label=\"Quitar\">✕</button></span></span></li>" });
     }).join('');
   }
   function add(list) {

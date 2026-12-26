@@ -624,23 +624,23 @@
   // =====================================================================
   (function () {
     if (!$('shana')) return;
-    var MON = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
-    var SH = ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יוני', 'יולי', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ'];
-    var FREQ = [['m', 'כל חודש'], ['2', 'כל חודשיים'], ['q', 'כל 3 חודשים'], ['y', 'פעם בשנה'], ['o', 'פעם אחת']];
+    var MON = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] });
+    var SH = T({ he: ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יוני', 'יולי', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ'], es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] });
+    var FREQ = T({ he: [['m', 'כל חודש'], ['2', 'כל חודשיים'], ['q', 'כל 3 חודשים'], ['y', 'פעם בשנה'], ['o', 'פעם אחת']], es: [['m', 'Cada mes'], ['2', 'Cada 2 meses'], ['q', 'Cada 3 meses'], ['y', 'Una vez al año'], ['o', 'Una sola vez']] });
     var now = new Date(), cur = now.getMonth() + 1;
     var st = load('shana', null) || { list: [] };
     var box = $('s-list');
     function store() { save('shana', st); }
     function rowS(r) {
-      return '<div class="sub-item"><div class="lrow yr"><input type="text" data-k="n" maxlength="40" aria-label="שם ההוצאה" placeholder="שם ההוצאה" value="' + esc(r.n) + '">' +
-        '<button class="del" type="button" data-del aria-label="למחוק">×</button>' +
+      return '<div class="sub-item"><div class="lrow yr"><input type="text" data-k="n" maxlength="40" aria-label="' + T({ he: 'שם ההוצאה', es: 'Nombre del gasto' }) + '" placeholder="' + T({ he: 'שם ההוצאה', es: 'Nombre del gasto' }) + '" value="' + esc(r.n) + '">' +
+        '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק', es: 'Eliminar' }) + '">×</button>' +
         '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', es: 'Monto en shekels', fr: 'Montant en shekels' }) + '" placeholder="₪" value="' + esc(r.a) + '">' +
-        '<select data-k="f" aria-label="כל כמה זמן">' + FREQ.map(function (f) { return '<option value="' + f[0] + '"' + (r.f === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') + '</select>' +
-        '<select data-k="mo" aria-label="באיזה חודש"' + (r.f === 'm' ? ' hidden' : '') + '>' + MON.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (+r.mo === i + 1 ? ' selected' : '') + '>' + (r.f === 'm' ? 'כל חודש' : (r.f === 'y' || r.f === 'o' ? 'ב' : 'החל מ') + m) + '</option>'; }).join('') + '</select>' +
+        '<select data-k="f" aria-label="' + T({ he: 'כל כמה זמן', es: 'Con qué frecuencia' }) + '">' + FREQ.map(function (f) { return '<option value="' + f[0] + '"' + (r.f === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') + '</select>' +
+        '<select data-k="mo" aria-label="' + T({ he: 'באיזה חודש', es: 'En qué mes' }) + '"' + (r.f === 'm' ? ' hidden' : '') + '>' + MON.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (+r.mo === i + 1 ? ' selected' : '') + '>' + (r.f === 'm' ? T({ he: 'כל חודש', es: 'Cada mes' }) : (r.f === 'y' || r.f === 'o' ? T({ he: 'ב', es: 'En ' }) : T({ he: 'החל מ', es: 'Desde ' })) + m) + '</option>'; }).join('') + '</select>' +
         '</div></div>';
     }
     function draw() {
-      box.innerHTML = st.list.map(rowS).join('') || '<p class="note" style="text-align:center">עוד אין הוצאות. לוחצים על שם למעלה, או על "הוצאה אחרת".</p>';
+      box.innerHTML = st.list.map(rowS).join('') || T({ he: '<p class="note" style="text-align:center">עוד אין הוצאות. לוחצים על שם למעלה, או על "הוצאה אחרת".</p>', es: '<p class="note" style="text-align:center">Todavía no hay gastos. Toque un nombre arriba, o «Otro gasto».</p>' });
       var mi = load('minuyim', null);
       $('s-import').hidden = !(mi && mi.list && mi.list.some(function (x) { return num(x.p); }));
       var as = load('ashrai', null);
@@ -665,8 +665,8 @@
       var ms = months(), year = ms.reduce(function (s, v) { return s + v; }, 0), avg = year / 12;
       var mx = Math.max.apply(null, ms), mk = ms.indexOf(mx);
       $('s-now').textContent = ils(ms[0]);
-      $('s-lbl').textContent = 'ב' + MON[cur - 1] + ' יורד לך';
-      $('s-sub').textContent = year ? 'ובחודש הבא, ' + MON[cur % 12] + ': ' + ils(ms[1]) : 'מוסיפים הוצאות למטה, והלוח יתמלא';
+      $('s-lbl').textContent = T({ he: 'ב' + MON[cur - 1] + ' יורד לך', es: 'En ' + MON[cur - 1] + ' se le cobra' });
+      $('s-sub').textContent = year ? T({ he: 'ובחודש הבא, ', es: 'Y el mes siguiente, ' }) + MON[cur % 12] + ': ' + ils(ms[1]) : T({ he: 'מוסיפים הוצאות למטה, והלוח יתמלא', es: 'Agregue gastos abajo y la tabla se llenará' });
       $('s-year').textContent = ils(year); $('s-avg').textContent = ils(avg);
       $('s-max').textContent = year ? MON[(cur - 1 + mk) % 12] : '-';
       $('s-chart').innerHTML = ms.map(function (v, k) {
@@ -676,10 +676,10 @@
       // חיובים לא חודשיים בחודשיים הקרובים
       var soon = [];
       [0, 1].forEach(function (k) {
-        st.list.forEach(function (r) { if (r.f !== 'm' && charge(r, k) && num(r.a) >= 200) soon.push((k ? 'בחודש הבא' : 'החודש') + ' (' + MON[(cur - 1 + k) % 12] + '): <b>' + esc(r.n || 'הוצאה') + '</b> ' + ils(num(r.a))); });
+        st.list.forEach(function (r) { if (r.f !== 'm' && charge(r, k) && num(r.a) >= 200) soon.push((k ? T({ he: 'בחודש הבא', es: 'El próximo mes' }) : T({ he: 'החודש', es: 'Este mes' })) + ' (' + MON[(cur - 1 + k) % 12] + '): <b>' + esc(r.n || T({ he: 'הוצאה', es: 'Gasto' })) + '</b> ' + ils(num(r.a))); });
       });
-      var heavy = year && mx > avg * 1.25 ? '<p style="margin-top:.5rem">החודש הכי כבד: <b>' + MON[(cur - 1 + mk) % 12] + '</b>, ' + ils(mx) + '. זה ' + ils(mx - avg) + ' מעל הממוצע. אם שמים בצד ' + ils(avg) + ' כל חודש, הוא לא יפתיע.</p>' : '';
-      $('s-soon').innerHTML = (soon.length ? '<p><b>⏰ חיובים גדולים שמגיעים:</b></p><ul>' + soon.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '') + heavy;
+      var heavy = year && mx > avg * 1.25 ? '<p style="margin-top:.5rem">' + T({ he: 'החודש הכי כבד', es: 'El mes más pesado' }) + ': <b>' + MON[(cur - 1 + mk) % 12] + '</b>, ' + ils(mx) + T({ he: '. זה ' + ils(mx - avg) + ' מעל הממוצע. אם שמים בצד ' + ils(avg) + ' כל חודש, הוא לא יפתיע.', es: '. Son ' + ils(mx - avg) + ' más que el promedio. Si aparta ' + ils(avg) + ' cada mes, no lo tomará por sorpresa.' }) + '</p>' : '';
+      $('s-soon').innerHTML = (soon.length ? '<p><b>⏰ ' + T({ he: 'חיובים גדולים שמגיעים', es: 'Cargos grandes que se acercan' }) + ':</b></p><ul>' + soon.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '') + heavy;
       $('s-soon').hidden = !(soon.length || heavy);
       if (year) used('calc');
     }
@@ -709,7 +709,7 @@
         if (x.per === 'y') add(x.n, 'y', x.p); else if (x.per === 'w') add(x.n, 'm', String(Math.round(num(x.p) * 52 / 12))); else add(x.n, 'm', x.p);
         c++;
       });
-      store(); draw(); calc(); flash($('s-saved'), c ? 'נוספו ' + c + ' מנויים' : 'כל המנויים כבר כאן'); used('import');
+      store(); draw(); calc(); flash($('s-saved'), c ? T({ he: 'נוספו ' + c + ' מנויים', es: 'Suscripciones agregadas: ' + c }) : T({ he: 'כל המנויים כבר כאן', es: 'Todas las suscripciones ya están aquí' })); used('import');
     });
     $('s-import2').addEventListener('click', function () {
       var as = load('ashrai', { recs: [] }), have = st.list.map(function (r) { return key(r.n); }), c = 0;
@@ -717,17 +717,17 @@
         if (!(x.a > 0) || have.indexOf(key(x.n)) > -1) return;
         add(x.n, 'm', String(Math.round(x.a * 100) / 100)); have.push(key(x.n)); c++;
       });
-      store(); draw(); calc(); flash($('s-saved'), c ? 'נוספו ' + c + ' חיובים חוזרים מהאשראי' : 'כל החיובים החוזרים כבר כאן'); used('import_ashrai');
+      store(); draw(); calc(); flash($('s-saved'), c ? T({ he: 'נוספו ' + c + ' חיובים חוזרים מהאשראי', es: 'Cargos recurrentes de la tarjeta agregados: ' + c }) : T({ he: 'כל החיובים החוזרים כבר כאן', es: 'Todos los cargos recurrentes ya están aquí' })); used('import_ashrai');
     });
     $('s-csv').addEventListener('click', function () {
-      var hdr = ['הוצאה', 'סכום (₪)', 'כל כמה'], fq = {};
+      var hdr = T({ he: ['הוצאה', 'סכום (₪)', 'כל כמה'], es: ['Gasto', 'Monto (₪)', 'Frecuencia'] }), fq = {};
       FREQ.forEach(function (f) { fq[f[0]] = f[1]; });
       for (var k = 0; k < 12; k++) hdr.push(MON[(cur - 1 + k) % 12]);
       var rows = [hdr];
       st.list.forEach(function (r) { var row = [r.n, num(r.a), fq[r.f] || '']; for (var k = 0; k < 12; k++) row.push(Math.round(charge(r, k))); rows.push(row); });
-      var tot = ['סך הכול', '', '']; months().forEach(function (v) { tot.push(Math.round(v)); }); rows.push([], tot);
-      csvDownload('הוצאות לאורך השנה', rows);
-      flash($('s-saved'), 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.'); used('csv');
+      var tot = [T({ he: 'סך הכול', es: 'Total' }), '', '']; months().forEach(function (v) { tot.push(Math.round(v)); }); rows.push([], tot);
+      csvDownload(T({ he: 'הוצאות לאורך השנה', es: 'Gastos del año' }), rows);
+      flash($('s-saved'), T({ he: 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.', es: 'Archivo guardado. Puede abrirlo en Excel o Google Sheets.' })); used('csv');
     });
     draw(); calc();
   })();

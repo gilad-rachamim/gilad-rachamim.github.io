@@ -18,8 +18,8 @@
   function today() { return ymd(new Date()); }
   var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'שבת'];
   var MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
-  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), FOREIGN = LANG === 'en' || LANG === 'fr';
-  function dayLabel(s) { var d = parse(s); var w = d.getDay(); if (FOREIGN) return d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
+  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), FOREIGN = LANG === 'en' || LANG === 'fr' || LANG === 'es';
+  function dayLabel(s) { var d = parse(s); var w = d.getDay(); if (FOREIGN) return d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : LANG === 'es' ? 'es-419' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
   function longDate(s) { var d = parse(s); return d.getDate() + ' ב' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
@@ -69,13 +69,13 @@
   // 1. כרטיסיות חזרה (חזרה מרווחת בשיטת הקופסאות)
   // =====================================================================
   function flashcards() {
-    var KEY = 'limudim-cards' + L10N({ he: '', fr: '-fr', en: '-en' });
+    var KEY = 'limudim-cards' + L10N({ he: '', fr: '-fr', es: '-es', en: '-en' });
     var INT = [0, 1, 3, 7, 14, 30]; // כמה ימים עד החזרה הבאה בכל קופסה
     var st = load(KEY, null);
     if (!st || !st.decks) {
-      st = { decks: [{ id: 'd1', name: L10N({ he: 'דוגמה: מילים באנגלית', fr: 'Exemple : mots anglais', en: 'Sample: Hebrew words' }), cards: L10N({
+      st = { decks: [{ id: 'd1', name: L10N({ he: 'דוגמה: מילים באנגלית', fr: 'Exemple : mots anglais', es: 'Ejemplo: palabras en inglés', en: 'Sample: Hebrew words' }), cards: L10N({
         he: [['apple', 'תפוח'], ['to borrow', 'לשאול (חפץ), ללוות'], ['although', 'למרות ש...'], ['improve', 'לשפר'], ['knowledge', 'ידע']],
-        fr: [['apple', 'pomme'], ['to borrow', 'emprunter'], ['although', 'bien que'], ['improve', 'améliorer'], ['knowledge', 'connaissance, savoir']], en: [['תפוח', 'apple'], ['לשאול', 'to borrow'], ['למרות ש...', 'although'], ['לשפר', 'to improve'], ['ידע', 'knowledge']] }).map(function (p) { return { q: p[0], a: p[1], b: 0, due: today() }; }) }], cur: 'd1' };
+        fr: [['apple', 'pomme'], ['to borrow', 'emprunter'], ['although', 'bien que'], ['improve', 'améliorer'], ['knowledge', 'connaissance, savoir']], es: [['apple', 'manzana'], ['to borrow', 'pedir prestado'], ['although', 'aunque'], ['improve', 'mejorar'], ['knowledge', 'conocimiento, saber']], en: [['תפוח', 'apple'], ['לשאול', 'to borrow'], ['למרות ש...', 'although'], ['לשפר', 'to improve'], ['ידע', 'knowledge']] }).map(function (p) { return { q: p[0], a: p[1], b: 0, due: today() }; }) }], cur: 'd1' };
     }
     function persist() { save(KEY, st); }
     function deck() { var d = st.decks.filter(function (x) { return x.id === st.cur; })[0]; if (!d && st.decks.length) { d = st.decks[0]; st.cur = d.id; } return d; }
@@ -83,32 +83,32 @@
 
     var sel = $('fc-deck'), play = $('fc-play'), home = $('fc-home');
     function renderDecks() {
-      sel.innerHTML = st.decks.map(function (d) { return '<option value="' + d.id + '"' + (d.id === st.cur ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.cards.length + ')</option>'; }).join('') || '<option value="">' + L10N({ he: 'אין עדיין חפיסות', fr: 'Aucun paquet pour le moment', en: 'No decks yet' }) + '</option>';
+      sel.innerHTML = st.decks.map(function (d) { return '<option value="' + d.id + '"' + (d.id === st.cur ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.cards.length + ')</option>'; }).join('') || '<option value="">' + L10N({ he: 'אין עדיין חפיסות', fr: 'Aucun paquet pour le moment', es: 'Todavía no hay mazos', en: 'No decks yet' }) + '</option>';
       var d = deck();
       var due = d ? dueCards(d).length : 0, total = d ? d.cards.length : 0, known = d ? d.cards.filter(function (c) { return c.b >= 3; }).length : 0;
       $('fc-n-due').textContent = due; $('fc-n-all').textContent = total; $('fc-n-known').textContent = known;
-      $('fc-start').textContent = due ? L10N({ he: 'להתחיל חזרה (' + due + ' להיום)', fr: 'Commencer la révision (' + due + ' aujourd\'hui)', en: 'Start reviewing (' + due + ' due today)' }) : L10N({ he: 'אין כרטיסים להיום ✓', fr: 'Aucune carte pour aujourd\'hui ✓', en: 'No cards due today ✓' });
+      $('fc-start').textContent = due ? L10N({ he: 'להתחיל חזרה (' + due + ' להיום)', fr: 'Commencer la révision (' + due + ' aujourd\'hui)', es: 'Empezar el repaso (' + due + ' para hoy)', en: 'Start reviewing (' + due + ' due today)' }) : L10N({ he: 'אין כרטיסים להיום ✓', fr: 'Aucune carte pour aujourd\'hui ✓', es: 'No hay tarjetas para hoy ✓', en: 'No cards due today ✓' });
       $('fc-start').disabled = !due;
       $('fc-all').disabled = !total;
       var list = $('fc-list');
       $('fc-list-n').textContent = total;
       list.innerHTML = d ? d.cards.map(function (c, i) {
-        return '<li><span>' + esc(c.q) + L10N({ he: ' ← ', fr: ' → ', en: ' → ' }) + esc(c.a) + '</span><small>' + (c.b >= 3 ? L10N({ he: 'יודע', fr: 'acquise', en: 'known' }) : c.due <= today() ? L10N({ he: 'להיום', fr: 'aujourd\'hui', en: 'due today' }) : L10N({ he: longDate(c.due).replace(/ \d{4}$/, ''), fr: parse(c.due).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }), en: parse(c.due).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) })) + '</small><button type="button" data-del="' + i + '" aria-label="' + L10N({ he: 'למחוק', fr: 'Supprimer', en: 'Delete' }) + '">×</button></li>';
+        return '<li><span>' + esc(c.q) + L10N({ he: ' ← ', fr: ' → ', es: ' → ', en: ' → ' }) + esc(c.a) + '</span><small>' + (c.b >= 3 ? L10N({ he: 'יודע', fr: 'acquise', es: 'aprendida', en: 'known' }) : c.due <= today() ? L10N({ he: 'להיום', fr: 'aujourd\'hui', es: 'para hoy', en: 'due today' }) : L10N({ he: longDate(c.due).replace(/ \d{4}$/, ''), fr: parse(c.due).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }), es: parse(c.due).toLocaleDateString('es-419', { day: 'numeric', month: 'long' }), en: parse(c.due).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) })) + '</small><button type="button" data-del="' + i + '" aria-label="' + L10N({ he: 'למחוק', fr: 'Supprimer', es: 'Eliminar', en: 'Delete' }) + '">×</button></li>';
       }).join('') : '';
     }
     sel.addEventListener('change', function () { st.cur = sel.value; persist(); renderDecks(); });
     $('fc-new').addEventListener('click', function () {
-      var n = prompt(L10N({ he: 'שם החפיסה החדשה (למשל: אנגלית יחידה 3, הלכות שבת)', fr: 'Nom du nouveau paquet (par exemple : anglais unité 3, lois du Chabbat)', en: 'Name of the new deck (for example: English unit 3, laws of Shabbat)' }));
+      var n = prompt(L10N({ he: 'שם החפיסה החדשה (למשל: אנגלית יחידה 3, הלכות שבת)', fr: 'Nom du nouveau paquet (par exemple : anglais unité 3, lois du Chabbat)', es: 'Nombre del nuevo mazo (por ejemplo: inglés unidad 3, leyes de Shabat)', en: 'Name of the new deck (for example: English unit 3, laws of Shabbat)' }));
       if (!n || !n.trim()) return;
       var id = 'd' + Date.now(); st.decks.push({ id: id, name: n.trim().slice(0, 50), cards: [] }); st.cur = id; persist(); renderDecks();
       $('fc-text').focus();
     });
     $('fc-ren').addEventListener('click', function () {
-      var d = deck(); if (!d) return; var n = prompt(L10N({ he: 'שם חדש לחפיסה', fr: 'Nouveau nom du paquet', en: 'New name for the deck' }), d.name); if (!n || !n.trim()) return; d.name = n.trim().slice(0, 50); persist(); renderDecks();
+      var d = deck(); if (!d) return; var n = prompt(L10N({ he: 'שם חדש לחפיסה', fr: 'Nouveau nom du paquet', es: 'Nuevo nombre del mazo', en: 'New name for the deck' }), d.name); if (!n || !n.trim()) return; d.name = n.trim().slice(0, 50); persist(); renderDecks();
     });
     $('fc-delete').addEventListener('click', function () {
       var d = deck(); if (!d) return;
-      if (!confirm(L10N({ he: 'למחוק את החפיסה "' + d.name + '" עם ' + d.cards.length + ' כרטיסים? אי אפשר לבטל.', fr: 'Supprimer le paquet « ' + d.name + ' » avec ' + d.cards.length + ' cartes ? Cette action est irréversible.', en: 'Delete the deck “' + d.name + '” with ' + d.cards.length + ' cards? This can’t be undone.' }))) return;
+      if (!confirm(L10N({ he: 'למחוק את החפיסה "' + d.name + '" עם ' + d.cards.length + ' כרטיסים? אי אפשר לבטל.', fr: 'Supprimer le paquet « ' + d.name + ' » avec ' + d.cards.length + ' cartes ? Cette action est irréversible.', es: '¿Eliminar el mazo «' + d.name + '» con ' + d.cards.length + ' tarjetas? No se puede deshacer.', en: 'Delete the deck “' + d.name + '” with ' + d.cards.length + ' cards? This can’t be undone.' }))) return;
       st.decks = st.decks.filter(function (x) { return x !== d; }); st.cur = st.decks[0] ? st.decks[0].id : ''; persist(); renderDecks();
     });
     $('fc-list').addEventListener('click', function (e) {
@@ -130,9 +130,9 @@
     $('fc-sep').addEventListener('change', function () { $('fc-sep-c-wrap').hidden = $('fc-sep').value !== 'custom'; });
     $('fc-add').addEventListener('click', function () {
       var lines = $('fc-text').value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-      if (!lines.length) { $('fc-add-st').textContent = L10N({ he: 'צריך להדביק לפחות שורה אחת: שאלה, מפריד, תשובה.', fr: 'Collez au moins une ligne : question, séparateur, réponse.', en: 'Paste at least one line: question, separator, answer.' }); return; }
+      if (!lines.length) { $('fc-add-st').textContent = L10N({ he: 'צריך להדביק לפחות שורה אחת: שאלה, מפריד, תשובה.', fr: 'Collez au moins une ligne : question, séparateur, réponse.', es: 'Pegue al menos una línea: pregunta, separador, respuesta.', en: 'Paste at least one line: question, separator, answer.' }); return; }
       var d = deck();
-      if (!d) { d = { id: 'd' + Date.now(), name: L10N({ he: 'החפיסה שלי', fr: 'Mon paquet', en: 'My deck' }), cards: [] }; st.decks.push(d); st.cur = d.id; }
+      if (!d) { d = { id: 'd' + Date.now(), name: L10N({ he: 'החפיסה שלי', fr: 'Mon paquet', es: 'Mi mazo', en: 'My deck' }), cards: [] }; st.decks.push(d); st.cur = d.id; }
       var how = $('fc-sep').value, ok = 0, bad = [];
       lines.forEach(function (l) {
         var p = splitLine(l, how);
@@ -140,7 +140,7 @@
         d.cards.push({ q: p[0].trim().slice(0, 400), a: p[1].trim().slice(0, 600), b: 0, due: today() }); ok++;
       });
       persist(); renderDecks();
-      $('fc-add-st').textContent = L10N({ he: 'נוספו ' + ok + ' כרטיסים לחפיסה "' + d.name + '".', fr: ok + ' cartes ajoutées au paquet « ' + d.name + ' ».', en: ok + ' cards added to the deck “' + d.name + '”.' }) + (bad.length === 1 ? L10N({ he: ' שורה אחת בלי מפריד נשארה בתיבה, לתקן ולהוסיף שוב.', fr: ' Une ligne sans séparateur est restée dans la zone de texte : corrigez-la et ajoutez-la à nouveau.', en: ' One line without a separator stayed in the text box: fix it and add it again.' }) : bad.length ? L10N({ he: ' ' + bad.length + ' שורות בלי מפריד נשארו בתיבה, לתקן ולהוסיף שוב.', fr: ' ' + bad.length + ' lignes sans séparateur sont restées dans la zone de texte : corrigez-les et ajoutez-les à nouveau.', en: ' ' + bad.length + ' lines without a separator stayed in the text box: fix them and add them again.' }) : '');
+      $('fc-add-st').textContent = L10N({ he: 'נוספו ' + ok + ' כרטיסים לחפיסה "' + d.name + '".', fr: ok + ' cartes ajoutées au paquet « ' + d.name + ' ».', es: ok + ' tarjetas agregadas al mazo «' + d.name + '».', en: ok + ' cards added to the deck “' + d.name + '”.' }) + (bad.length === 1 ? L10N({ he: ' שורה אחת בלי מפריד נשארה בתיבה, לתקן ולהוסיף שוב.', fr: ' Une ligne sans séparateur est restée dans la zone de texte : corrigez-la et ajoutez-la à nouveau.', es: ' Una línea sin separador quedó en el cuadro de texto: corríjala y agréguela de nuevo.', en: ' One line without a separator stayed in the text box: fix it and add it again.' }) : bad.length ? L10N({ he: ' ' + bad.length + ' שורות בלי מפריד נשארו בתיבה, לתקן ולהוסיף שוב.', fr: ' ' + bad.length + ' lignes sans séparateur sont restées dans la zone de texte : corrigez-les et ajoutez-les à nouveau.', es: ' ' + bad.length + ' líneas sin separador quedaron en el cuadro de texto: corríjalas y agréguelas de nuevo.', en: ' ' + bad.length + ' lines without a separator stayed in the text box: fix them and add them again.' }) : '');
       $('fc-text').value = bad.join('\n');
       if (ok) used('kartisiot', { action: 'add', n: ok });
     });
@@ -169,7 +169,7 @@
       $('fc-q').textContent = reversed ? cur.a : cur.q;
       $('fc-a').textContent = reversed ? cur.q : cur.a;
       $('fc-a').hidden = true; $('fc-show').hidden = false; $('fc-judge').hidden = true;
-      $('fc-pos').textContent = L10N({ he: 'כרטיס ' + (pos + 1) + ' מתוך ' + queue.length, fr: 'Carte ' + (pos + 1) + ' sur ' + queue.length, en: 'Card ' + (pos + 1) + ' of ' + queue.length });
+      $('fc-pos').textContent = L10N({ he: 'כרטיס ' + (pos + 1) + ' מתוך ' + queue.length, fr: 'Carte ' + (pos + 1) + ' sur ' + queue.length, es: 'Tarjeta ' + (pos + 1) + ' de ' + queue.length, en: 'Card ' + (pos + 1) + ' of ' + queue.length });
       $('fc-say').hidden = !speakable(cur.q);
     }
     function reveal() { $('fc-a').hidden = false; $('fc-show').hidden = true; $('fc-judge').hidden = false; $('fc-yes').focus(); }
@@ -190,11 +190,11 @@
       $('fc-cardbox').hidden = true; $('fc-end').hidden = false;
       var d = deck(), tm = ymd(addDays(new Date(), 1));
       var next = d.cards.filter(function (c) { return c.due <= tm; }).length;
-      $('fc-end-t').textContent = L10N({ he: 'סיימת את הסבב! ', fr: 'Série terminée ! ', en: 'Round complete! ' }) + (right + wrong ? L10N({ he: 'ידעת ' + right + ' מתוך ' + (right + wrong) + ' כבר בפעם הראשונה.', fr: 'Vous en saviez ' + right + ' sur ' + (right + wrong) + ' du premier coup.', en: 'You knew ' + right + ' of ' + (right + wrong) + ' on the first try.' }) : '');
-      $('fc-end-n').textContent = next ? L10N({ he: 'מחר מחכים לך ' + next + ' כרטיסים לחזרה.', fr: 'Demain, ' + next + ' cartes à réviser vous attendent.', en: 'Tomorrow you have ' + next + ' cards to review.' }) : L10N({ he: 'מחר אין כרטיסים לחזרה. כל הכבוד.', fr: 'Aucune carte à réviser demain. Bravo.', en: 'No cards to review tomorrow. Well done.' });
+      $('fc-end-t').textContent = L10N({ he: 'סיימת את הסבב! ', fr: 'Série terminée ! ', es: '¡Ronda terminada! ', en: 'Round complete! ' }) + (right + wrong ? L10N({ he: 'ידעת ' + right + ' מתוך ' + (right + wrong) + ' כבר בפעם הראשונה.', fr: 'Vous en saviez ' + right + ' sur ' + (right + wrong) + ' du premier coup.', es: 'Usted sabía ' + right + ' de ' + (right + wrong) + ' al primer intento.', en: 'You knew ' + right + ' of ' + (right + wrong) + ' on the first try.' }) : '');
+      $('fc-end-n').textContent = next ? L10N({ he: 'מחר מחכים לך ' + next + ' כרטיסים לחזרה.', fr: 'Demain, ' + next + ' cartes à réviser vous attendent.', es: 'Mañana le esperan ' + next + ' tarjetas para repasar.', en: 'Tomorrow you have ' + next + ' cards to review.' }) : L10N({ he: 'מחר אין כרטיסים לחזרה. כל הכבוד.', fr: 'Aucune carte à réviser demain. Bravo.', es: 'Mañana no hay tarjetas para repasar. Muy bien.', en: 'No cards to review tomorrow. Well done.' });
       used('kartisiot', { action: 'done', right: right, wrong: wrong });
       // התקדמות יומית: סבב שהסתיים = יום של חזרה (assets/hitkadmut.js)
-      if (window.HK && right + wrong) HK.done('kartisiot', { el: $('fc-hk'), title: L10N({ he: 'עוד יום של חזרה ✓', fr: 'Encore un jour de révision ✓', en: 'Another day of review ✓' }), help: L10N({ he: 'הכרטיסיות כאן בחינם ובלי פרסומות', fr: 'Les cartes sont gratuites et sans publicité', en: 'The flashcards here are free and ad-free' }), share: L10N({ he: 'סיימתי היום סבב חזרה בכרטיסיות החכמות, בחינם. מתרגלים כמה דקות ביום וזוכרים לאורך זמן:', fr: 'J\'ai terminé aujourd\'hui une série de révision avec les cartes mémoire, gratuitement. Quelques minutes par jour et on retient durablement :', en: 'I finished a review round today with these free flashcards. A few minutes a day and it really sticks:' }) });
+      if (window.HK && right + wrong) HK.done('kartisiot', { el: $('fc-hk'), title: L10N({ he: 'עוד יום של חזרה ✓', fr: 'Encore un jour de révision ✓', es: 'Un día más de repaso ✓', en: 'Another day of review ✓' }), help: L10N({ he: 'הכרטיסיות כאן בחינם ובלי פרסומות', fr: 'Les cartes sont gratuites et sans publicité', es: 'Las tarjetas son gratis y sin publicidad', en: 'The flashcards here are free and ad-free' }), share: L10N({ he: 'סיימתי היום סבב חזרה בכרטיסיות החכמות, בחינם. מתרגלים כמה דקות ביום וזוכרים לאורך זמן:', fr: 'J\'ai terminé aujourd\'hui une série de révision avec les cartes mémoire, gratuitement. Quelques minutes par jour et on retient durablement :', es: 'Hoy terminé una ronda de repaso con las tarjetas, gratis. Unos minutos al día y se recuerda por mucho tiempo:', en: 'I finished a review round today with these free flashcards. A few minutes a day and it really sticks:' }) });
       renderDecks();
     }
     function back() { play.hidden = true; home.hidden = false; renderDecks(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -222,15 +222,15 @@
         try {
           var x = JSON.parse(r.result); if (!x.decks) throw 0;
           x.decks.forEach(function (d) { d.id = 'd' + Date.now() + Math.random().toString(36).slice(2, 5); st.decks.push(d); });
-          persist(); renderDecks(); $('fc-add-st').textContent = L10N({ he: 'נוספו ' + x.decks.length + ' חפיסות מהקובץ.', fr: x.decks.length + ' paquets ajoutés depuis le fichier.', en: x.decks.length + ' decks added from the file.' });
-        } catch (e) { $('fc-add-st').textContent = L10N({ he: 'הקובץ לא נראה כמו גיבוי של הכרטיסיות.', fr: 'Ce fichier ne ressemble pas à une sauvegarde des cartes.', en: 'This file doesn’t look like a flashcard backup.' }); }
+          persist(); renderDecks(); $('fc-add-st').textContent = L10N({ he: 'נוספו ' + x.decks.length + ' חפיסות מהקובץ.', fr: x.decks.length + ' paquets ajoutés depuis le fichier.', es: x.decks.length + ' mazos agregados desde el archivo.', en: x.decks.length + ' decks added from the file.' });
+        } catch (e) { $('fc-add-st').textContent = L10N({ he: 'הקובץ לא נראה כמו גיבוי של הכרטיסיות.', fr: 'Ce fichier ne ressemble pas à une sauvegarde des cartes.', es: 'Este archivo no parece una copia de seguridad de las tarjetas.', en: 'This file doesn’t look like a flashcard backup.' }); }
       };
       r.readAsText(f);
     });
     $('fc-copy').addEventListener('click', function () {
       var d = deck(); if (!d) return; var t = d.cards.map(function (c) { return c.q + ' - ' + c.a; }).join('\n');
       var btn = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = L10N({ he: 'הועתק ✓ אפשר להדביק לחבר בווטסאפ', fr: 'Copié ✓ Vous pouvez le coller à un ami sur WhatsApp', en: 'Copied ✓ You can paste it to a friend on WhatsApp' }); }).catch(function () { $('fc-text').value = t; btn.textContent = L10N({ he: 'הטקסט בתיבה למעלה, להעתיק משם', fr: 'Le texte est dans la zone ci-dessus, copiez-le de là', en: 'The text is in the box above, copy it from there' }); });
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = L10N({ he: 'הועתק ✓ אפשר להדביק לחבר בווטסאפ', fr: 'Copié ✓ Vous pouvez le coller à un ami sur WhatsApp', es: 'Copiado ✓ Puede pegarlo a un amigo en WhatsApp', en: 'Copied ✓ You can paste it to a friend on WhatsApp' }); }).catch(function () { $('fc-text').value = t; btn.textContent = L10N({ he: 'הטקסט בתיבה למעלה, להעתיק משם', fr: 'Le texte est dans la zone ci-dessus, copiez-le de là', es: 'El texto está en el cuadro de arriba, cópielo desde allí', en: 'The text is in the box above, copy it from there' }); });
     });
     // ---------- שיתוף חפיסה בקישור (הכרטיסים בתוך הקישור עצמו, בלי שרת) ----------
     function b64u(bytes) { var bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -247,29 +247,29 @@
       return p.then(function (u) { var x = JSON.parse(new TextDecoder().decode(u)); if (!x.n || !Array.isArray(x.c)) throw 0; return x; });
     }
     $('fc-share').addEventListener('click', function () {
-      var d = deck(); if (!d || !d.cards.length) { $('fc-add-st').textContent = L10N({ he: 'אין עדיין כרטיסים בחפיסה לשתף.', fr: 'Ce paquet ne contient pas encore de cartes à partager.', en: 'There are no cards in this deck to share yet.' }); return; }
+      var d = deck(); if (!d || !d.cards.length) { $('fc-add-st').textContent = L10N({ he: 'אין עדיין כרטיסים בחפיסה לשתף.', fr: 'Ce paquet ne contient pas encore de cartes à partager.', es: 'Este mazo todavía no tiene tarjetas para compartir.', en: 'There are no cards in this deck to share yet.' }); return; }
       encodeDeck(d).then(function (code) {
         var url = location.origin + '/limudim/kartisiot/' + (document.documentElement.lang === 'fr' ? 'fr/' : '') + '#d=' + code;
         var box = $('fc-share-box'); box.hidden = false;
         $('fc-share-url').value = url;
-        $('fc-share-n').textContent = d.cards.length + L10N({ he: ' כרטיסים', fr: ' cartes', en: ' cards' }) + (url.length > 6000 ? L10N({ he: '. החפיסה גדולה, ואם הקישור לא נפתח, עדיף לשלוח גיבוי בקובץ', fr: '. Le paquet est volumineux ; si le lien ne s\'ouvre pas, mieux vaut envoyer un fichier de sauvegarde', en: '. The deck is large; if the link doesn’t open, it’s better to send a backup file' }) : '');
-        $('fc-share-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(L10N({ he: 'חפיסת כרטיסיות לחזרה: ' + d.name + ' (' + d.cards.length + ' כרטיסים). לוחצים על הקישור, והיא נכנסת לטלפון:\n', fr: 'Paquet de cartes à réviser : ' + d.name + ' (' + d.cards.length + ' cartes). Touchez le lien pour l\'ajouter à votre téléphone :\n', en: 'Flashcard deck to review: ' + d.name + ' (' + d.cards.length + ' cards). Tap the link to add it to your phone:\n' }) + url);
+        $('fc-share-n').textContent = d.cards.length + L10N({ he: ' כרטיסים', fr: ' cartes', es: ' tarjetas', en: ' cards' }) + (url.length > 6000 ? L10N({ he: '. החפיסה גדולה, ואם הקישור לא נפתח, עדיף לשלוח גיבוי בקובץ', fr: '. Le paquet est volumineux ; si le lien ne s\'ouvre pas, mieux vaut envoyer un fichier de sauvegarde', es: '. El mazo es grande; si el enlace no se abre, es mejor enviar un archivo de respaldo', en: '. The deck is large; if the link doesn’t open, it’s better to send a backup file' }) : '');
+        $('fc-share-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(L10N({ he: 'חפיסת כרטיסיות לחזרה: ' + d.name + ' (' + d.cards.length + ' כרטיסים). לוחצים על הקישור, והיא נכנסת לטלפון:\n', fr: 'Paquet de cartes à réviser : ' + d.name + ' (' + d.cards.length + ' cartes). Touchez le lien pour l\'ajouter à votre téléphone :\n', es: 'Mazo de tarjetas para repasar: ' + d.name + ' (' + d.cards.length + ' tarjetas). Toque el enlace para agregarlo a su celular:\n', en: 'Flashcard deck to review: ' + d.name + ' (' + d.cards.length + ' cards). Tap the link to add it to your phone:\n' }) + url);
         box.scrollIntoView({ behavior: 'smooth', block: 'center' });
         used('kartisiot', { action: 'share_link', n: d.cards.length });
       });
     });
     $('fc-share-copy').addEventListener('click', function () {
       var b = this, v = $('fc-share-url').value;
-      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓', en: 'Copied ✓' }); }).catch(function () { $('fc-share-url').select(); b.textContent = L10N({ he: 'לסמן ולהעתיק', fr: 'Sélectionnez et copiez', en: 'Select and copy' }); });
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓', es: 'Copiado ✓', en: 'Copied ✓' }); }).catch(function () { $('fc-share-url').select(); b.textContent = L10N({ he: 'לסמן ולהעתיק', fr: 'Sélectionnez et copiez', es: 'Seleccione y copie', en: 'Select and copy' }); });
     });
     var incoming = null;
     if (/^#d=/.test(location.hash)) {
       decodeDeck(location.hash.slice(3)).then(function (x) {
         incoming = x;
-        $('fc-in-t').textContent = L10N({ he: 'קיבלת חפיסה: "' + x.n + '", ' + x.c.length + ' כרטיסים', fr: 'Vous avez reçu un paquet : « ' + x.n + ' », ' + x.c.length + ' cartes', en: 'You’ve received a deck: “' + x.n + '”, ' + x.c.length + ' cards' });
-        $('fc-in-ex').textContent = x.c.slice(0, 3).map(function (c) { return c[0] + L10N({ he: ' ← ', fr: ' → ', en: ' → ' }) + c[1]; }).join(' · ');
+        $('fc-in-t').textContent = L10N({ he: 'קיבלת חפיסה: "' + x.n + '", ' + x.c.length + ' כרטיסים', fr: 'Vous avez reçu un paquet : « ' + x.n + ' », ' + x.c.length + ' cartes', es: 'Usted recibió un mazo: «' + x.n + '», ' + x.c.length + ' tarjetas', en: 'You’ve received a deck: “' + x.n + '”, ' + x.c.length + ' cards' });
+        $('fc-in-ex').textContent = x.c.slice(0, 3).map(function (c) { return c[0] + L10N({ he: ' ← ', fr: ' → ', es: ' → ', en: ' → ' }) + c[1]; }).join(' · ');
         $('fc-incoming').hidden = false;
-      }).catch(function () { $('fc-add-st').textContent = L10N({ he: 'הקישור נקטע או לא תקין. אפשר לבקש מהשולח לשלוח שוב.', fr: 'Le lien est tronqué ou invalide. Demandez à l\'expéditeur de le renvoyer.', en: 'The link is cut off or invalid. Ask the sender to send it again.' }); });
+      }).catch(function () { $('fc-add-st').textContent = L10N({ he: 'הקישור נקטע או לא תקין. אפשר לבקש מהשולח לשלוח שוב.', fr: 'Le lien est tronqué ou invalide. Demandez à l\'expéditeur de le renvoyer.', es: 'El enlace está cortado o no es válido. Pida al remitente que lo envíe de nuevo.', en: 'The link is cut off or invalid. Ask the sender to send it again.' }); });
     }
     $('fc-in-add').addEventListener('click', function () {
       if (!incoming) return;
@@ -277,7 +277,7 @@
       st.decks.push({ id: id, name: String(incoming.n).slice(0, 50), cards: incoming.c.filter(function (c) { return c && c[0] && c[1]; }).map(function (c) { return { q: String(c[0]).slice(0, 400), a: String(c[1]).slice(0, 600), b: 0, due: today() }; }) });
       st.cur = id; persist(); renderDecks();
       $('fc-incoming').hidden = true; history.replaceState(null, '', location.pathname);
-      $('fc-add-st').textContent = L10N({ he: 'החפיסה נוספה ✓ אפשר להתחיל חזרה.', fr: 'Paquet ajouté ✓ Vous pouvez commencer à réviser.', en: 'Deck added ✓ You can start reviewing.' });
+      $('fc-add-st').textContent = L10N({ he: 'החפיסה נוספה ✓ אפשר להתחיל חזרה.', fr: 'Paquet ajouté ✓ Vous pouvez commencer à réviser.', es: 'Mazo agregado ✓ Puede empezar a repasar.', en: 'Deck added ✓ You can start reviewing.' });
       used('kartisiot', { action: 'import_link', n: incoming.c.length });
     });
     $('fc-in-no').addEventListener('click', function () { $('fc-incoming').hidden = true; history.replaceState(null, '', location.pathname); });
@@ -415,15 +415,15 @@
     function paint() {
       var ms = remaining(), brk = run.phase !== 'focus';
       $('tm-t').textContent = fmt(ms);
-      $('tm-lbl').textContent = brk ? (run.phase === 'long' ? L10N({ he: 'הפסקה ארוכה. לקום, לשתות, לזוז', en: 'Long break. Stand up, drink, move', fr: 'Longue pause. Levez-vous, buvez, bougez', ru: 'Длинный перерыв. Встаньте, попейте, подвигайтесь' }) : L10N({ he: 'הפסקה. לקום מהכיסא, לנשום', en: 'Break. Get up from your chair and breathe', fr: 'Pause. Levez-vous de la chaise, respirez', ru: 'Перерыв. Встаньте со стула, подышите' })) : L10N({ he: 'זמן לימוד', en: 'Study time', fr: 'Temps d\'étude', ru: 'Время учёбы' });
+      $('tm-lbl').textContent = brk ? (run.phase === 'long' ? L10N({ he: 'הפסקה ארוכה. לקום, לשתות, לזוז', en: 'Long break. Stand up, drink, move', fr: 'Longue pause. Levez-vous, buvez, bougez', es: 'Descanso largo. Levántese, tome agua, muévase', ru: 'Длинный перерыв. Встаньте, попейте, подвигайтесь' }) : L10N({ he: 'הפסקה. לקום מהכיסא, לנשום', en: 'Break. Get up from your chair and breathe', fr: 'Pause. Levez-vous de la chaise, respirez', es: 'Descanso. Levántese de la silla y respire', ru: 'Перерыв. Встаньте со стула, подышите' })) : L10N({ he: 'זמן לימוד', en: 'Study time', fr: 'Temps d\'étude', es: 'Tiempo de estudio', ru: 'Время учёбы' });
       $('tm-whyshow').textContent = brk ? '' : (cfg.why ? '"' + cfg.why + '"' : '');
       clock.classList.toggle('brk', brk);
       $('tm-ring').style.width = (100 - ms * 100 / phaseLen(run.phase)) + '%';
-      $('tm-go').textContent = run.running ? L10N({ he: 'הפסקה רגעית ⏸', en: 'Quick pause ⏸', fr: 'Petite pause ⏸', ru: 'Короткая пауза ⏸' }) : (ms < phaseLen(run.phase) ? L10N({ he: 'להמשיך ▶', en: 'Resume ▶', fr: 'Reprendre ▶', ru: 'Продолжить ▶' }) : brk ? L10N({ he: 'להתחיל הפסקה ▶', en: 'Start break ▶', fr: 'Commencer la pause ▶', ru: 'Начать перерыв ▶' }) : L10N({ he: 'להתחיל ללמוד ▶', en: 'Start studying ▶', fr: 'Commencer à étudier ▶', ru: 'Начать учиться ▶' }));
+      $('tm-go').textContent = run.running ? L10N({ he: 'הפסקה רגעית ⏸', en: 'Quick pause ⏸', fr: 'Petite pause ⏸', es: 'Pausa corta ⏸', ru: 'Короткая пауза ⏸' }) : (ms < phaseLen(run.phase) ? L10N({ he: 'להמשיך ▶', en: 'Resume ▶', fr: 'Reprendre ▶', es: 'Continuar ▶', ru: 'Продолжить ▶' }) : brk ? L10N({ he: 'להתחיל הפסקה ▶', en: 'Start break ▶', fr: 'Commencer la pause ▶', es: 'Empezar el descanso ▶', ru: 'Начать перерыв ▶' }) : L10N({ he: 'להתחיל ללמוד ▶', en: 'Start studying ▶', fr: 'Commencer à étudier ▶', es: 'Empezar a estudiar ▶', ru: 'Начать учиться ▶' }));
       var dots = '', r = run.round % 4; for (var i = 0; i < 4; i++) dots += '<i class="' + (i < r ? 'on' : '') + '"></i>';
       $('tm-dots').innerHTML = dots;
       // הכותרת של הדף (מה שגוגל רואה) נשארת כמו שהיא; רק בזמן שהטיימר רץ מוצג בה הזמן
-      if (run.running) { document.title = fmt(ms) + L10N({ he: ' · טיימר למידה', en: ' · study timer', fr: ' · minuteur d\'étude', ru: ' · таймер учёбы' }); titled = true; } else if (titled) { document.title = baseTitle; titled = false; }
+      if (run.running) { document.title = fmt(ms) + L10N({ he: ' · טיימר למידה', en: ' · study timer', fr: ' · minuteur d\'étude', es: ' · temporizador de estudio', ru: ' · таймер учёбы' }); titled = true; } else if (titled) { document.title = baseTitle; titled = false; }
     }
     function logStats() {
       var lg = load(LOG, {}), t = today(), tt = lg[t] || { m: 0, n: 0 }, wk = 0;
@@ -445,8 +445,8 @@
       if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       var opt = { body: text, icon: '/assets/icon-limudim-192.png', tag: 'limudim-timer', renotify: true, vibrate: [300, 150, 300] };
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', ru: 'Таймер учёбы' }), opt); else new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', ru: 'Таймер учёбы' }), opt); }).catch(function () {});
-      else try { new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', ru: 'Таймер учёбы' }), opt); } catch (e) {}
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', es: 'Temporizador de estudio', ru: 'Таймер учёбы' }), opt); else new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', es: 'Temporizador de estudio', ru: 'Таймер учёбы' }), opt); }).catch(function () {});
+      else try { new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude', es: 'Temporizador de estudio', ru: 'Таймер учёбы' }), opt); } catch (e) {}
     }
     function setWake(on) {
       if (on && cfg.wake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
@@ -474,12 +474,12 @@
         var lg = load(LOG, {}), t = today(); lg[t] = lg[t] || { m: 0, n: 0 }; lg[t].m += Math.round(phaseLen('focus') / 60000); lg[t].n++; save(LOG, lg);
         used('timer', { action: 'focus_done', mins: Math.round(phaseLen('focus') / 60000) });
         // התקדמות יומית: סבב לימוד שהסתיים = יום של לימוד (assets/hitkadmut.js)
-        if (window.HK) HK.done('timer', { el: $('tm-hk'), title: L10N({ he: 'עוד סבב לימוד ✓ כל הכבוד!', en: 'One more study round ✓ Well done!', fr: 'Un cycle d\'étude de plus ✓ Bravo !', ru: 'Ещё один круг учёбы ✓ Молодец!' }), help: L10N({ he: 'טיימר הלימוד כאן בחינם ובלי פרסומות', en: 'The study timer is here, free and without ads', fr: 'Le minuteur d\'étude est ici gratuit et sans publicité', ru: 'Таймер учёбы здесь бесплатный и без рекламы' }), share: L10N({ he: 'למדתי היום עם טיימר הלימוד: 25 דקות ריכוז והפסקה קטנה. בחינם:', en: 'I studied today with the study timer: 25 minutes of focus and a short break. Free:', fr: 'J\'ai étudié aujourd\'hui avec le minuteur d\'étude : 25 minutes de concentration et une petite pause. Gratuit :', ru: 'Сегодня я занимался с таймером учёбы: 25 минут концентрации и короткий перерыв. Бесплатно:' }) });
+        if (window.HK) HK.done('timer', { el: $('tm-hk'), title: L10N({ he: 'עוד סבב לימוד ✓ כל הכבוד!', en: 'One more study round ✓ Well done!', fr: 'Un cycle d\'étude de plus ✓ Bravo !', es: 'Un ciclo de estudio más ✓ ¡Muy bien!', ru: 'Ещё один круг учёбы ✓ Молодец!' }), help: L10N({ he: 'טיימר הלימוד כאן בחינם ובלי פרסומות', en: 'The study timer is here, free and without ads', fr: 'Le minuteur d\'étude est ici gratuit et sans publicité', es: 'El temporizador de estudio está aquí gratis y sin publicidad', ru: 'Таймер учёбы здесь бесплатный и без рекламы' }), share: L10N({ he: 'למדתי היום עם טיימר הלימוד: 25 דקות ריכוז והפסקה קטנה. בחינם:', en: 'I studied today with the study timer: 25 minutes of focus and a short break. Free:', fr: 'J\'ai étudié aujourd\'hui avec le minuteur d\'étude : 25 minutes de concentration et une petite pause. Gratuit :', es: 'Hoy estudié con el temporizador de estudio: 25 minutos de concentración y un descanso corto. Gratis:', ru: 'Сегодня я занимался с таймером учёбы: 25 минут концентрации и короткий перерыв. Бесплатно:' }) });
         run.phase = run.round % 4 === 0 ? 'long' : 'break';
       } else run.phase = 'focus';
       run.left = phaseLen(run.phase);
       chime();
-      notify(was === 'focus' ? L10N({ he: 'כל הכבוד! עכשיו הפסקה של ', en: 'Well done! Now a break of ', fr: 'Bravo ! Maintenant, une pause de ', ru: 'Отлично! Теперь перерыв ' }) + Math.round(run.left / 60000) + L10N({ he: ' דקות.', en: ' minutes.', fr: ' minutes.', ru: ' мин.' }) : L10N({ he: 'ההפסקה נגמרה. חוזרים ללמוד', en: 'Break is over. Back to studying', fr: 'La pause est finie. On reprend l\'étude', ru: 'Перерыв окончен. Возвращаемся к учёбе' }) + (cfg.why ? ': ' + cfg.why : '.'));
+      notify(was === 'focus' ? L10N({ he: 'כל הכבוד! עכשיו הפסקה של ', en: 'Well done! Now a break of ', fr: 'Bravo ! Maintenant, une pause de ', es: '¡Muy bien! Ahora un descanso de ', ru: 'Отлично! Теперь перерыв ' }) + Math.round(run.left / 60000) + L10N({ he: ' דקות.', en: ' minutes.', fr: ' minutes.', es: ' minutos.', ru: ' мин.' }) : L10N({ he: 'ההפסקה נגמרה. חוזרים ללמוד', en: 'Break is over. Back to studying', fr: 'La pause est finie. On reprend l\'étude', es: 'Terminó el descanso. Volvemos a estudiar', ru: 'Перерыв окончен. Возвращаемся к учёбе' }) + (cfg.why ? ': ' + cfg.why : '.'));
       var autoGo = cfg.auto || was === 'focus';
       run.running = false;
       if (autoGo) startRun(); else { setNoise(false); setWake(false); }
@@ -502,7 +502,7 @@
     });
     $('tm-reset').addEventListener('click', function () { setNoise(false); setWake(false); run = fresh(); persist(); paint(); });
     $('tm-skip').addEventListener('click', function () {
-      if (run.phase === 'focus' && !confirm(L10N({ he: 'לדלג להפסקה עכשיו? הסבב לא ייספר.', en: 'Skip to the break now? This round will not be counted.', fr: 'Passer à la pause maintenant ? Le cycle ne sera pas compté.', ru: 'Перейти к перерыву сейчас? Этот круг не засчитается.' }))) return;
+      if (run.phase === 'focus' && !confirm(L10N({ he: 'לדלג להפסקה עכשיו? הסבב לא ייספר.', en: 'Skip to the break now? This round will not be counted.', fr: 'Passer à la pause maintenant ? Le cycle ne sera pas compté.', es: '¿Pasar ahora al descanso? El ciclo no se contará.', ru: 'Перейти к перерыву сейчас? Этот круг не засчитается.' }))) return;
       run.phase = run.phase === 'focus' ? 'break' : 'focus'; run.left = phaseLen(run.phase); var r = run.running; run.running = false; if (r) startRun(); else { setNoise(false); } persist(); paint();
     });
     document.querySelectorAll('[data-mode]').forEach(function (b) {
@@ -526,14 +526,14 @@
     $('tm-noise').addEventListener('change', function () { cfg.noise = this.checked; saveCfg(); setNoise(run.running && run.phase === 'focus'); });
     $('tm-notif').addEventListener('click', function () {
       var b = this;
-      if (!('Notification' in window)) { b.textContent = L10N({ he: 'הדפדפן הזה לא תומך בהתראות', en: 'This browser does not support notifications', fr: 'Ce navigateur ne gère pas les notifications', ru: 'Этот браузер не поддерживает уведомления' }); return; }
-      Notification.requestPermission().then(function (p) { b.textContent = p === 'granted' ? L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓', ru: 'Уведомления включены ✓' }) : L10N({ he: 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן', en: 'Notifications are blocked. You can allow them in the browser settings', fr: 'Notifications bloquées. Autorisez-les dans les réglages du navigateur', ru: 'Уведомления заблокированы. Разрешите их в настройках браузера' }); });
+      if (!('Notification' in window)) { b.textContent = L10N({ he: 'הדפדפן הזה לא תומך בהתראות', en: 'This browser does not support notifications', fr: 'Ce navigateur ne gère pas les notifications', es: 'Este navegador no admite notificaciones', ru: 'Этот браузер не поддерживает уведомления' }); return; }
+      Notification.requestPermission().then(function (p) { b.textContent = p === 'granted' ? L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓', es: 'Notificaciones activadas ✓', ru: 'Уведомления включены ✓' }) : L10N({ he: 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן', en: 'Notifications are blocked. You can allow them in the browser settings', fr: 'Notifications bloquées. Autorisez-les dans les réglages du navigateur', es: 'Las notificaciones están bloqueadas. Autorícelas en los ajustes del navegador', ru: 'Уведомления заблокированы. Разрешите их в настройках браузера' }); });
     });
-    if ('Notification' in window && Notification.permission === 'granted') $('tm-notif').textContent = L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓', ru: 'Уведомления включены ✓' });
+    if ('Notification' in window && Notification.permission === 'granted') $('tm-notif').textContent = L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓', es: 'Notificaciones activadas ✓', ru: 'Уведомления включены ✓' });
     $('tm-full').addEventListener('click', function () {
       document.body.classList.toggle('focus-mode');
       var on = document.body.classList.contains('focus-mode');
-      this.textContent = on ? L10N({ he: 'לצאת ממסך הריכוז', en: 'Leave focus screen', fr: 'Quitter l\'écran de concentration', ru: 'Выйти из режима концентрации' }) : L10N({ he: 'מסך ריכוז (בלי כל השאר)', en: 'Focus screen (hides everything else)', fr: 'Écran de concentration (sans le reste)', ru: 'Экран концентрации (без остального)' });
+      this.textContent = on ? L10N({ he: 'לצאת ממסך הריכוז', en: 'Leave focus screen', fr: 'Quitter l\'écran de concentration', es: 'Salir de la pantalla de concentración', ru: 'Выйти из режима концентрации' }) : L10N({ he: 'מסך ריכוז (בלי כל השאר)', en: 'Focus screen (hides everything else)', fr: 'Écran de concentration (sans le reste)', es: 'Pantalla de concentración (sin lo demás)', ru: 'Экран концентрации (без остального)' });
       if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
       else if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
       window.scrollTo(0, 0);
@@ -886,6 +886,43 @@
         evFresh: function (c, what) { return '🌱 ' + c.fresh + ' in ' + c.name + ': ' + what; },
         calFresh: 'Fresh starts', calDaily: 'My daily learning'
       },
+      es: {
+        cyc: {
+          dafyomi: ['Daf Yomi', 'Talmud de Babilonia, una página al día', 'Nuevo tratado'],
+          rambam3: ['Rambam diario, 3 capítulos', 'El Mishné Torá en un año', 'Nuevo libro'],
+          rambam1: ['Rambam diario, 1 capítulo', 'El Mishné Torá en tres años', 'Nuevo libro'],
+          mishnayomi: ['Mishná Yomit', 'Dos mishnayot al día', 'Nuevo tratado'],
+          perekyomi: ['Un capítulo de Mishná al día', 'Un capítulo por día', 'Nuevo tratado'],
+          '929': ['La Biblia juntos (929)', 'Un capítulo de la Biblia al día', 'Nuevo libro'],
+          nachyomi: ['Naj Yomi', 'Un capítulo de Profetas y Escritos al día', 'Nuevo libro'],
+          'yerushalmi-vilna': ['Yerushalmi Yomi', 'Una página al día', 'Nuevo tratado'],
+          psalms: ['Tehilim según el día del mes', 'Todos los Salmos cada mes', 'Nuevo mes'],
+          chofetzchaim: ['Jafetz Jaim diario', 'Las leyes del habla', 'Nuevo capítulo']
+        },
+        sefer: { madda: 'Sefer HaMadá', ahavah: 'Sefer Ahavá', zemanim: 'Sefer Zemanim', nashim: 'Sefer Nashim', kedushah: 'Sefer Kedushá', haflaah: 'Sefer Haflaá', zeraim: 'Sefer Zeraim', avodah: 'Sefer Avodá', korbanot: 'Sefer Korbanot', taharah: 'Sefer Tahará', nezikim: 'Sefer Nezikín', kinyan: 'Sefer Kinián', mishpatim: 'Sefer Mishpatim', shoftim: 'Sefer Shoftim' },
+        newRambam: 'Un nuevo ciclo del Rambam',
+        loading: 'Cargando el calendario mundial de estudio…',
+        loadFail: 'No fue posible cargar el calendario. La primera vez se necesita conexión a internet. Vuelva a intentarlo en un momento.',
+        inDays: function (k) { return k === 0 ? 'hoy' : k === 1 ? 'mañana' : 'en ' + k + ' días'; },
+        today: function (h, d) { return 'Hoy: ' + h + ' · ' + d; },
+        freshTitle: function (now, c) { return (now ? 'Hoy' : 'Mañana') + ' comienza un ' + c.fresh.toLowerCase() + ' (' + c.name + ')'; },
+        freshText: 'No importa lo que haya pasado hasta ahora: es el momento de volver a empezar junto con todos.',
+        cleanFrom: function (now) { return 'Empezar de cero desde ' + (now ? 'hoy' : 'mañana'); },
+        learned: 'Hoy estudié ✓', textHere: '📜 El texto aquí', sefaria: 'En Sefaria', read: 'Leer',
+        streak: function (n) { return '🔥 Racha: ' + n + (n === 1 ? ' día' : ' días') + ' · '; },
+        next: function (c, when, date, what) { return c.fresh + ' ' + when + ' (' + date + '): ' + what; },
+        behind: function (n, c, when) { return (n === 1 ? 'Hay un día sin marcar. ' : 'Hay ' + n + ' días sin marcar. ') + 'No hace falta recuperarlo todo para continuar. ' + (when ? 'En el próximo ' + c.fresh.toLowerCase() + ' (' + when + ') podrá retomar sin atraso, ' : '') + 'o ahora mismo:'; },
+        resetNow: 'Empezar desde hoy, sin el atraso',
+        none: 'Elija abajo lo que quiere estudiar.',
+        pickHead: '¿Qué estudiar?', pickNote: 'Puede elegir varios. Cada ciclo se cuenta desde el día en que lo eligió.',
+        upHead: '🌱 Los próximos nuevos comienzos', upNote: 'Cada nuevo tratado y cada nuevo libro permiten sumarse sin atraso.',
+        remHead: 'Recordatorios en el calendario', time: '¿A qué hora?', icsFresh: '🌱 Un recordatorio en cada nuevo comienzo (durante un año)', icsDaily: 'Un recordatorio diario con el estudio del día (durante un mes)',
+        icsNote: 'El recordatorio de un nuevo comienzo llega también la noche anterior, para estar listo.',
+        icsTip: 'El archivo se descargó. Ábralo y el calendario le propondrá agregar los eventos. En Google Calendar en la computadora: Configuración y luego Importar.',
+        textLoading: 'Cargando desde Sefaria…', textFail: 'No fue posible cargar el texto. Puede abrirlo en Sefaria.', side: ['Lado a', 'Lado b'], textCredit: 'Texto de Sefaria (sefaria.org), con licencia abierta.',
+        evFresh: function (c, what) { return '🌱 ' + c.fresh + ' en ' + c.name + ': ' + what; },
+        calFresh: 'Nuevos comienzos', calDaily: 'Mi estudio diario'
+      },
       fr: {
         cyc: {
           dafyomi: ['Daf Yomi', 'Talmud de Babylone, une page par jour', 'Nouveau traité'],
@@ -924,7 +961,7 @@
         calFresh: 'Nouveaux départs', calDaily: 'Mon étude quotidienne'
       }
     });
-    var PAGE = 'https://hakelim.com/limudim/olami/' + (LANG === 'en' ? 'en/' : '');
+    var PAGE = 'https://hakelim.com/limudim/olami/' + (LANG === 'en' ? 'en/' : LANG === 'es' ? 'es/' : '');
     var CYC = [
       { id: 'dafyomi', key: function (e) { return e.daf.name; } },
       { id: 'rambam3', key: function (e) { return sefer(e.readings[e.readings.length - 1].name); }, pre: function (e) { return seferName(e.readings[e.readings.length - 1].name); } },

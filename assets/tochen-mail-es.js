@@ -58,7 +58,7 @@
     });
     $('ml-subs').innerHTML = sh;
     if (!edited) $('ml-body').value = r.body;
-    $('ml-body').dir = st.lang === 'en' ? 'ltr' : 'rtl';
+    $('ml-body').dir = st.lang === 'en' ? 'ltr' : 'rtl';$('ml-body').lang = st.lang;
     $('ml-reset').hidden = !edited;
     $('ml-title').textContent = t.i + ' ' + t.n;
     $('ml-empty').hidden = !/\[[^\]\n]{2,40}\]/.test($('ml-body').value + r.subjects[st.sub]);
