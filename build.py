@@ -2507,6 +2507,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     out.parent.mkdir(parents=True, exist_ok=True)
     html = html.replace("%APPS_MIN%", str(APPS_MIN)).replace("%APPS_LIVE%", str(APPS_LIVE))
     html = maamarim.inject(html)  # פניות שפורסמו: בסוף, כדי שטקסט של קורא לא יעבור עיבוד תבנית
+    # נגישות (WCAG 2.5.3): השם שקורא המסך שומע חייב להכיל את הטקסט שרואים בלוגו
+    html = re.sub(r'(<a class="brand" href="[^"]*" aria-label=")([^"]*)("[^>]*>(?:<img[^>]*>)?<b>)([^<]*)(</b>)',
+                  lambda m: m.group(1) + (m.group(2) if m.group(4) in m.group(2) else m.group(4) + " – " + m.group(2)) + m.group(3) + m.group(4) + m.group(5), html)
     out.write_text(html, encoding="utf-8")
     OUTPUTS.append(out)
     if not meta.get("no_precache") and site:
