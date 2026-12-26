@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "bruto_neto_es",
+ "title": "Sueldo bruto a neto en Israel: calcúlelo aquí",
+ "description": "Sueldo bruto a neto en Israel 2026: escriba su salario mensual en shékels y vea cuánto queda y qué se descuenta. Gratis y sin registro. Calcule ya.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿El dinero de la pensión se pierde?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es un ahorro a su nombre, y es estupendo: a usted se le descuenta al menos el 6% del salario asegurado, y el empleador agrega de lo suyo al menos 6.5% para el fondo de jubilación y 6% para indemnización. El dinero está destinado a la jubilación, una parte se usa para comisiones de administración y seguro (invalidez y sobrevivientes), y retirarlo antes de jubilarse suele implicar impuestos. La keren hishtalmut, si el empleador aporta a ella, también está a su nombre: por lo general se puede retirar libre de impuestos después de 6 años, o después de 3 años para estudios o al llegar a la edad de jubilación, sobre aportes hasta el tope.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el sueldo neto a partir del bruto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se descuentan del bruto el impuesto a la renta (después de los puntos de crédito), el Bituaj Leumí, el impuesto de salud y el aporte a la pensión. La calculadora lo hace sola y muestra cada línea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto neto son 10,000 ₪ brutos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para un hombre con 2.25 puntos de crédito y pensión del 6 por ciento, aproximadamente 8,426 ₪. Para una mujer con 2.75 puntos, aproximadamente 8,547 ₪. Es una estimación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto vale un punto de crédito en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"242 ₪ por mes, que son 2,904 ₪ al año.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto Bituaj Leumí paga un empleado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 7,703 ₪ por mes: 4.27 por ciento, junto con el impuesto de salud. Por encima de eso y hasta 51,910 ₪: 12.17 por ciento.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es exacta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Da una buena estimación para un empleado con un solo trabajo. El monto exacto es el del recibo, porque tiene datos personales que la calculadora no conoce.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora sirve para trabajadores independientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El independiente tiene otras tasas de Bituaj Leumí y gastos deducibles. La calculadora está pensada para empleados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límites, sin registro y sin anuncios, y sus números no se envían a ninguna parte.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-bruto-neto.js\" defer></script>",
+ "og_title": "Sueldo bruto a neto en Israel: calcúlelo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Bruto a neto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sueldo bruto a neto en Israel</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Escriba su sueldo bruto mensual y vea cuánto neto le queda y adónde fue cada shékel. Actualizado a 2026.</p>
+</header>
+
+<div class="tool" id="bn-tool">
+<div id="bn">
+    <div class="field"><label for="bn-g">Sueldo bruto mensual (<span lang="he" dir="rtl">₪</span>)</label><input id="bn-g" type="text" inputmode="decimal" autocomplete="off" placeholder="12000" dir="ltr"></div>
+    <div class="ns-chips" id="bn-quick" role="group" aria-label="Sueldos de ejemplo"><button type="button" data-v="6444">Salario mínimo</button><button type="button" data-v="8000">8,000</button><button type="button" data-v="10000">10,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button><button type="button" data-v="30000">30,000</button></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="bn-p">Puntos de crédito fiscal</label><input id="bn-p" type="text" inputmode="decimal" value="2.25" dir="ltr">
+        <div class="ns-chips" id="bn-pts" role="group" aria-label="Puntos de crédito frecuentes"><button type="button" data-v="2.25">Hombre: 2.25</button><button type="button" data-v="2.75">Mujer: 2.75</button></div></div>
+      <div class="field"><label for="bn-pen">Aporte a la pensión, parte del trabajador (%)</label><input id="bn-pen" type="text" inputmode="decimal" value="6" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="bn-ks">Keren hishtalmut (fondo de capacitación), parte del trabajador (%)</label><input id="bn-ks" type="text" inputmode="decimal" value="0" dir="ltr" aria-describedby="bn-ks-h"><small id="bn-ks-h">Si no tiene keren hishtalmut, deje 0. Por lo general es 2.5%.</small></div>
+    <div id="bn-out" hidden aria-live="polite">
+      <div class="ns-res"><span>El sueldo neto, aproximadamente:</span><br><b class="ns-big" id="bn-net"></b><br><span id="bn-pct"></span><br><span id="bn-savel"></span></div>
+      <table class="ns-tbl"><thead><tr><th>Adónde fue el dinero</th><th>Por mes</th></tr></thead><tbody>
+        <tr><th colspan="2">Impuestos y Bituaj Leumí</th></tr>
+        <tr><td>Impuesto a la renta</td><td id="bn-t"></td></tr>
+        <tr><td>Bituaj Leumí (seguro nacional)</td><td id="bn-bl"></td></tr>
+        <tr><td>Impuesto de salud</td><td id="bn-he"></td></tr>
+        <tr><td><b>Total de impuestos y Bituaj Leumí</b></td><td><b id="bn-taxs"></b></td></tr>
+        <tr><th colspan="2">Ahorro a su nombre (no es un gasto)</th></tr>
+        <tr><td>Pensión</td><td id="bn-penv"></td></tr>
+        <tr><td>Keren hishtalmut</td><td id="bn-ksv"></td></tr>
+        <tr><td><b>Descontado de su sueldo para ahorro</b></td><td><b id="bn-saves"></b></td></tr>
+        <tr><td>El empleador agrega para pensión e indemnización (6.5% + 6%)</td><td id="bn-emp"></td></tr>
+        <tr><td><b>En total a su nombre</b></td><td><b id="bn-all"></b></td></tr>
+        <tr><th colspan="2">Y en total</th></tr>
+        <tr><td><b>Neto al año</b></td><td id="bn-year"></td></tr>
+      </tbody></table>
+      <p>La parte del empleador se suma aparte del bruto, y aquí se calcula con los porcentajes mínimos: en la práctica depende del salario asegurado y del contrato de trabajo. Una parte del dinero de la pensión se destina a comisiones de administración y a seguro.</p>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/bruto-neto/">💼 Bruto a neto</a> · <a href="/kesef/shaot-avoda/"><span lang="he" dir="rtl">⏱</span>️ Horas de trabajo</a> · <a href="/kesef/gil/">🎂 Calculadora de edad</a> · <a href="/kesef/tlush/">🧾 Revisar el recibo</a> · <a href="/kesef/tlush/ru/" lang="ru">🇷🇺 Тлуш на русском</a> · <a href="/kesef/achuzim/">％ Porcentajes</a> · <a href="/kesef/taktziv/">Presupuesto</a> · <a href="/mapa/">Mapa del sitio</a></nav>
+  <p class="disclaimer">Es solo una estimación, para un empleado con un solo trabajo. El monto exacto es el del recibo de sueldo. Esto no es asesoría fiscal.</p>
+  <p class="disclaimer">Actualizado a 2026. Actualizaremos los datos de 2027 cuando se publiquen oficialmente.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון שכר ברוטו נטו:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Calculadora de bruto a neto: aplicación para Android, descarga gratis</h2>
+  <div class="ap-card ap-one" style="--ap:#0f766e">
+    <img src="/assets/apps/icon-brutoneto-96.webp" srcset="/assets/apps/icon-brutoneto-96.webp 1x, /assets/apps/icon-brutoneto-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícono de la aplicación Calculadora de bruto a neto">
+    <p>Sueldo neto, interés compuesto, préstamos y pensión. Solo como estimación</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.brutoneto&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dbrutoneto_app" target="_blank" rel="noopener" data-app-dl="brutoneto" data-mv="app_brutoneto_tool" aria-label="Descargar de Google Play: Calculadora de bruto a neto"><span aria-hidden="true"><span lang="he" dir="rtl">▶</span></span> Descargar de Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-brutoneto">Acerca de la aplicación</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Más aplicaciones"><a href="/kelim/apps/#app-eretzir" data-mv="apps_prev"><span lang="he" dir="rtl">←</span> Tutti frutti (país, ciudad)</a><a href="/kelim/apps/" data-mv="apps_all">Todas las aplicaciones</a><a href="/kelim/apps/#app-tefillin" data-mv="apps_next">Recordatorio de tefilín <span lang="he" dir="rtl">→</span></a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de sueldo bruto a neto: cómo se calcula</h2>
+  <p>El sueldo bruto es el salario que se acordó con usted, antes de todos los descuentos. El sueldo neto es lo que realmente entra en su cuenta bancaria. En el camino del bruto al neto se descuentan cuatro cosas principales: el impuesto a la renta, el Bituaj Leumí (seguro nacional), el impuesto de salud y su aporte a la pensión. La calculadora de arriba hace toda la cuenta con los datos de 2026 y muestra cada descuento en una línea aparte, para que entienda adónde fue cada shékel.</p>
+  <h3>Cuál es la diferencia entre bruto y neto</h3>
+  <p>El bruto es el número que figura en el contrato de trabajo y en la parte superior del recibo de sueldo. El neto es lo que queda después de los descuentos obligatorios. Cuanto más alto es el sueldo, mayor es la parte que se descuenta: con el salario mínimo queda alrededor del 90 por ciento del bruto, y con un sueldo de 20,000 <span lang="he" dir="rtl">₪</span>, alrededor del 73 por ciento.</p>
+  <h3>Tramos del impuesto a la renta en Israel 2026</h3>
+  <p>El impuesto a la renta se calcula por tramos: por cada parte del sueldo se paga un porcentaje distinto. No todo el sueldo se grava con el tramo más alto, sino solo la parte que entra en él.</p>
+  <table class="ns-tbl"><thead><tr><th>Parte del sueldo mensual</th><th>Tasa del impuesto</th></tr></thead><tbody>
+  <tr><td>Hasta 7,010 <span lang="he" dir="rtl">₪</span></td><td>10%</td></tr><tr><td>De 7,011 a 10,060 <span lang="he" dir="rtl">₪</span></td><td>14%</td></tr><tr><td>De 10,061 a 19,000 <span lang="he" dir="rtl">₪</span></td><td>20%</td></tr>
+  <tr><td>De 19,001 a 25,100 <span lang="he" dir="rtl">₪</span></td><td>31%</td></tr><tr><td>De 25,101 a 46,690 <span lang="he" dir="rtl">₪</span></td><td>35%</td></tr><tr><td>De 46,691 a 60,130 <span lang="he" dir="rtl">₪</span></td><td>47%</td></tr><tr><td>Más de 60,130 <span lang="he" dir="rtl">₪</span></td><td>50%</td></tr></tbody></table>
+  <h3>Puntos de crédito fiscal</h3>
+  <p>Un punto de crédito fiscal (nekudat zikui) es un descuento en el impuesto. En 2026 cada punto vale 242 <span lang="he" dir="rtl">₪</span> por mes y se resta directamente del impuesto que resultó del cálculo. Un residente de Israel recibe 2.25 puntos, y una mujer recibe medio punto adicional, es decir, 2.75. Hay más puntos para padres con hijos, soldados licenciados, olim jadashim (nuevos inmigrantes), graduados universitarios y otros. Puede ver su número en el recibo de sueldo, y es el que se escribe en la calculadora.</p>
+  <h3>Bituaj Leumí e impuesto de salud</h3>
+  <p>Según el Instituto del Seguro Nacional, hasta un sueldo de 7,703 <span lang="he" dir="rtl">₪</span> por mes el trabajador paga una tasa reducida: 1.04 por ciento de Bituaj Leumí y 3.23 por ciento de impuesto de salud. Por la parte que supera los 7,703 <span lang="he" dir="rtl">₪</span> y hasta 51,910 <span lang="he" dir="rtl">₪</span> se paga la tasa completa: 7 por ciento de Bituaj Leumí y 5.17 por ciento de impuesto de salud. Por el sueldo que supera el tope no se paga.</p>
+  <h3>Pensión y keren hishtalmut</h3>
+  <p>El aporte a la pensión es obligatorio, y la parte del trabajador es de al menos el 6 por ciento del sueldo. Ese dinero se descuenta del neto, pero sigue siendo suyo, como ahorro. Por el aporte se recibe además un crédito fiscal del 35 por ciento, hasta un tope, y la calculadora lo tiene en cuenta. La keren hishtalmut no es obligatoria, y quien la tiene suele aportar el 2.5 por ciento.</p>
+  <p>¿Quiere ver <a href="/kesef/ribit-dribit/">cómo crece un aporte mensual a lo largo de los años</a>? En la calculadora de interés compuesto puede ingresar el monto, las comisiones de administración y un rendimiento supuesto.</p>
+  <h3>Ejemplo: cuánto neto sale de 12,000 <span lang="he" dir="rtl">₪</span> brutos</h3>
+  <p>Hombre con 2.25 puntos de crédito y pensión del 6 por ciento: impuesto a la renta aproximadamente 734 <span lang="he" dir="rtl">₪</span>, Bituaj Leumí aproximadamente 381 <span lang="he" dir="rtl">₪</span>, impuesto de salud aproximadamente 471 <span lang="he" dir="rtl">₪</span> y pensión 720 <span lang="he" dir="rtl">₪.</span> Quedan aproximadamente 9,694 <span lang="he" dir="rtl">₪</span> netos. Pulse el botón "12,000" de arriba para ver el cálculo completo.</p>
+  <h3>Por qué el resultado es distinto de mi recibo</h3>
+  <p>La calculadora da una estimación para un empleado con un solo trabajo. En un recibo real influyen otras cosas: el valor imponible del automóvil o las comidas, las horas extra, los días de enfermedad, el aporte al seguro de incapacidad laboral, puntos de crédito especiales, la coordinación de impuestos (teum mas) para quien tiene dos trabajos y beneficios fiscales para ciertas localidades. Por eso el monto exacto es siempre el del recibo.</p>
+  <h3>Salario mínimo en Israel 2026</h3>
+  <p>El salario mínimo desde el 1 de abril de 2026 es de 6,443.85 <span lang="he" dir="rtl">₪</span> por mes a tiempo completo, y de 35.40 <span lang="he" dir="rtl">₪</span> por hora. Con ese sueldo casi no se paga impuesto a la renta, gracias a los puntos de crédito.</p>
+  <h3>Cómo aumentar el neto</h3>
+  <p>Verifique que recibió todos los puntos de crédito que le corresponden: por hijos, por título universitario, por servicio militar o nacional y por vivir en una localidad con beneficio. Quien trabajó solo parte del año o cambió de empleo puede pedir una devolución de impuestos. Y quien trabaja en dos lugares debe hacer la coordinación de impuestos; si no, en el segundo trabajo le descontarán el impuesto máximo.</p>
+  <h3>Más herramientas de sueldo y dinero</h3>
+  <p>¿Recibió su recibo y quiere asegurarse de que está correcto? Hay <a href="/kesef/tlush/">una revisión del recibo de sueldo</a>. Los independientes encontrarán <a href="/kesef/mas-atzmai/">la calculadora de impuestos para independientes</a>. Los independientes encontrarán <a href="/kesef/mas-atzmai/">la calculadora de impuestos para independientes</a>. ¿Trabaja por horas? Hay <a href="/kesef/shaot-avoda/">una calculadora de horas trabajadas</a>. Y para administrar el dinero en casa: <a href="/kesef/taktziv/">presupuesto familiar</a>, <a href="/kesef/halvaa/">calculadora de hipoteca y préstamos</a>, <a href="/kesef/achuzim/">calculadora de porcentajes</a> y las demás herramientas de <a href="/kesef/">Mi dinero</a>.</p>
+  <h3>Gratis, sin registro y sin anuncios</h3>
+  <p>La calculadora es gratis, sin límites, sin registro y sin anuncios. Todo se calcula en su navegador y ningún número se envía a ningún servidor. Forma parte de un proyecto de jésed (bondad) de herramientas gratuitas en hebreo.</p>
+  <p>Para quienes hablan ruso: <a href="/kesef/tlush/ru/" hreflang="ru" lang="ru">тлуш маскорет на русском</a> <span lang="he" dir="rtl">–</span> recibo de ejemplo, calculadora y glosario de líneas.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿El dinero de la pensión se pierde?</summary><p>No. Es un ahorro a su nombre, y es estupendo: a usted se le descuenta al menos el 6% del salario asegurado, y el empleador agrega de lo suyo al menos 6.5% para el fondo de jubilación y 6% para indemnización. El dinero está destinado a la jubilación, una parte se usa para comisiones de administración y seguro (invalidez y sobrevivientes), y retirarlo antes de jubilarse suele implicar impuestos. La keren hishtalmut, si el empleador aporta a ella, también está a su nombre: por lo general se puede retirar libre de impuestos después de 6 años, o después de 3 años para estudios o al llegar a la edad de jubilación, sobre aportes hasta el tope.</p></details>
+  <details><summary>¿Cómo se calcula el sueldo neto a partir del bruto?</summary><p>Se descuentan del bruto el impuesto a la renta (después de los puntos de crédito), el Bituaj Leumí, el impuesto de salud y el aporte a la pensión. La calculadora lo hace sola y muestra cada línea.</p></details>
+  <details><summary>¿Cuánto neto son 10,000 <span lang="he" dir="rtl">₪</span> brutos?</summary><p>Para un hombre con 2.25 puntos de crédito y pensión del 6 por ciento, aproximadamente 8,426 <span lang="he" dir="rtl">₪.</span> Para una mujer con 2.75 puntos, aproximadamente 8,547 <span lang="he" dir="rtl">₪.</span> Es una estimación.</p></details>
+  <details><summary>¿Cuánto vale un punto de crédito en 2026?</summary><p>242 <span lang="he" dir="rtl">₪</span> por mes, que son 2,904 <span lang="he" dir="rtl">₪</span> al año.</p></details>
+  <details><summary>¿Cuánto Bituaj Leumí paga un empleado?</summary><p>Hasta 7,703 <span lang="he" dir="rtl">₪</span> por mes: 4.27 por ciento, junto con el impuesto de salud. Por encima de eso y hasta 51,910 <span lang="he" dir="rtl">₪:</span> 12.17 por ciento.</p></details>
+  <details><summary>¿La calculadora es exacta?</summary><p>Da una buena estimación para un empleado con un solo trabajo. El monto exacto es el del recibo, porque tiene datos personales que la calculadora no conoce.</p></details>
+  <details><summary>¿La calculadora sirve para trabajadores independientes?</summary><p>No. El independiente tiene otras tasas de Bituaj Leumí y gastos deducibles. La calculadora está pensada para empleados.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin límites, sin registro y sin anuncios, y sus números no se envían a ninguna parte.</p></details>
+</section>
+<!--/seo-txt-->

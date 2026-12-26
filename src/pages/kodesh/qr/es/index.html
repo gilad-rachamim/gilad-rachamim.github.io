@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "qr_shelet_es",
+ "title": "Código QR WhatsApp para su sinagoga: créelo",
+ "description": "Código QR WhatsApp, para un enlace o un teléfono: agregue un título e imprima el cartel para la sinagoga. Gratis y sin registro. Créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#qr-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace un QR para un grupo de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija \\\"Grupo de WhatsApp\\\", pegue el enlace de invitación al grupo, agregue un título e imprima.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede hacer un QR con el teléfono del gabai?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija \\\"Llamada telefónica\\\" o \\\"WhatsApp personal\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿El código funcionará siempre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, mientras el enlace mismo funcione. El código no depende de nuestro sitio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se crea un QR para un grupo de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Copie el enlace de invitación al grupo desde WhatsApp, elija \\\"Grupo de WhatsApp\\\", péguelo e imprima el cartel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/qr-shelet-es.js\" defer></script>",
+ "og_title": "Código QR WhatsApp para su sinagoga: créelo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Cartel QR para la sinagoga",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Código QR WhatsApp para la sinagoga</h1>
+  <p class="sub">Grupo de WhatsApp, horarios de tefilá, donaciones, grabaciones de shiurim o el teléfono del gabai. Escriba un enlace, agregue un título e imprima un cartel para colgar.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <div class="qr-row">
+      <div class="field"><label for="qr-type">¿Adónde lleva el código?</label><select id="qr-type" name="type"><option value="group">Grupo de WhatsApp</option><option value="link">Enlace a un sitio o página</option><option value="wa">WhatsApp personal</option><option value="phone">Llamada telefónica</option></select></div>
+      <div class="field"><label for="qr-val" id="qr-val-l">Enlace de invitación al grupo</label><input id="qr-val" name="val" type="text" maxlength="300" dir="ltr" style="text-align:right" placeholder="https://chat.whatsapp.com/..."></div>
+    </div>
+    <div class="field"><label for="qr-title">Título del cartel</label><input id="qr-title" name="title" type="text" maxlength="50" placeholder="Únase al grupo de la sinagoga"></div>
+    <div class="field"><label for="qr-sub">Línea explicativa <span class="opt">(opcional)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Horarios, shiurim y avisos, directo a su celular"></div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-cta">Debajo del código <span class="opt">(opcional)</span></label><input id="qr-cta" name="cta" type="text" maxlength="40" placeholder="Escanee y únase al grupo"></div>
+      <div class="field"><label for="qr-org">Sinagoga <span class="opt">(opcional)</span></label><input id="qr-org" name="org" type="text" maxlength="40" placeholder="Sinagoga Ohel Itzjak"></div>
+    </div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-theme">Diseño</label><select id="qr-theme" name="theme"><option value="night">Azul y dorado</option><option value="paper">Blanco limpio (ahorra tinta)</option><option value="parch">Pergamino</option><option value="black">Negro y dorado</option><option value="sky">Celeste</option></select></div>
+      <div class="field"><label for="qr-size">Tamaño</label><select id="qr-size" name="size"><option value="a5">Hoja A5</option><option value="square">Cuadrado (para WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="qr-canvas" width="1240" height="1754" role="img" aria-label="Vista previa del cartel"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">Imprimir cartel</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Compartir como imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Guardar la imagen</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>La imagen se guardó en su celular.</p>
+  <p class="disclaimer">Antes de colgarlo, escanee el cartel con el celular y compruebe que lleva al lugar correcto. El enlace queda en su celular y no se guarda en nuestros servidores.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Una página completa para la sinagoga con QR: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cartel con código QR para el grupo de WhatsApp de la sinagoga</h2>
+  <p>En lugar de anotar números en una hoja junto a la entrada, cuelgue un cartel con código QR. Quien lo escanea se une al grupo de WhatsApp de la sinagoga, ve los horarios de tefilá, dona, escucha grabaciones de shiurim o llama al gabai.</p>
+  <h3>Adónde lleva el código</h3>
+  <p>Grupo de WhatsApp, enlace a un sitio o página, WhatsApp personal o llamada telefónica. Agregue un título, una línea explicativa y el nombre de la sinagoga.</p>
+  <h3>Diseño e impresión</h3>
+  <p>Azul y dorado, blanco limpio que ahorra tinta, pergamino, negro y dorado o celeste. Hoja A5 para colgar, o un cuadrado para enviar por WhatsApp. Antes de colgarlo, escanee y verifique que el código lleva al lugar correcto.</p>
+  <p>Una página completa para la sinagoga con horarios y QR: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga</a>.</p>
+  <h3>Cómo obtener el enlace del grupo</h3>
+  <p>En WhatsApp, entre al grupo, toque el nombre del grupo y elija "Invitar al grupo mediante enlace". Copie el enlace y péguelo en el campo. Para ver esta opción hay que ser administrador del grupo.</p>
+  <h3>Dónde colgarlo</h3>
+  <p>En la entrada de la sinagoga, junto al tablero de anuncios, sobre la mesa del shiur o en la sección de mujeres. Un cartel A5 es lo bastante pequeño para no estorbar y lo bastante grande para escanearlo a un metro de distancia. El cuadrado sirve para enviar por WhatsApp y subir a los estados.</p>
+  <h3>Escanear con el celular</h3>
+  <p>En la mayoría de los celulares basta con abrir la cámara y apuntar al código, y aparece un enlace para tocar. No se necesita ninguna aplicación especial. Conviene escribir con palabras debajo del código lo que va a pasar, por ejemplo "Únase al grupo de la sinagoga".</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta está hecha como un jésed, sin anuncios y sin recopilar datos. Puede usarla todo lo que quiera y enviarla al gabai, al rabino o a sus amigos.</p>
+  <h3>Tamaño de impresión</h3>
+  <p>Un cartel A5 se escanea fácilmente desde uno o dos metros.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace un QR para un grupo de WhatsApp?</summary><p>Elija "Grupo de WhatsApp", pegue el enlace de invitación al grupo, agregue un título e imprima.</p></details>
+  <details><summary>¿Se puede hacer un QR con el teléfono del gabai?</summary><p>Sí. Elija "Llamada telefónica" o "WhatsApp personal".</p></details>
+  <details><summary>¿El código funcionará siempre?</summary><p>Sí, mientras el enlace mismo funcione. El código no depende de nuestro sitio.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro.</p></details>
+  <details><summary>¿Cómo se crea un QR para un grupo de WhatsApp?</summary><p>Copie el enlace de invitación al grupo desde WhatsApp, elija "Grupo de WhatsApp", péguelo e imprima el cartel.</p></details>
+</section>
+<!--/seo-txt-->

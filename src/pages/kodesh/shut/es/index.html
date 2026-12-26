@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "shut_es",
+ "title": "Imagen de pregunta y respuesta rabínica: créela",
+ "description": "Imagen de pregunta y respuesta para su grupo, estado o folleto: pegue el texto, firme y descargue un diseño. Gratis y sin registro. Créela ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#sh-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.sh-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea{min-height:5.5rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se publica un shut en un grupo de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue una pregunta y su respuesta, elija diseño y tamaño, y comparta la imagen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden numerar las preguntas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay un campo de número, para publicar una serie.\"}}, {\"@type\": \"Question\", \"name\": \"¿Quién es responsable del contenido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quien lo firma. La herramienta solo lo diseña.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar para un boletín?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija el tamaño \\\"Horizontal\\\", guarde la imagen e insértela en el boletín.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shut-es.js\" defer></script>",
+ "og_title": "Imagen de pregunta y respuesta rabínica: créela",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Shut para publicar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Imagen de pregunta y respuesta para publicar</h1>
+  <p class="sub">Pegue una pregunta y su respuesta y reciba una imagen diseñada para el grupo, el estado o el boletín. Numerada y con su firma.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="sh-form" novalidate>
+    <div class="field"><label for="sh-q">La pregunta</label><textarea id="sh-q" name="q" required maxlength="700" placeholder="¿Se puede decir la bendición sobre las velas después de la puesta del sol?"></textarea></div>
+    <div class="field"><label for="sh-a">La respuesta</label><textarea id="sh-a" name="a" required maxlength="1400" placeholder="Escriba aquí la respuesta, con sus propias palabras."></textarea></div>
+    <div class="sh-row">
+      <div class="field"><label for="sh-head">Título</label><input id="sh-head" name="head" type="text" maxlength="30" placeholder="Pregunta y respuesta"></div>
+      <div class="field"><label for="sh-num">Número <span class="opt">(opcional)</span></label><input id="sh-num" name="num" type="text" maxlength="8" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="sh-sig">Firma <span class="opt">(nombre del rabino o de la comunidad)</span></label><input id="sh-sig" name="sig" type="text" maxlength="50" placeholder="Rabino Moshé Cohen · Comunidad Ohel Itzjak"></div>
+    <div class="sh-row">
+      <div class="field"><label for="sh-theme">Diseño</label><select id="sh-theme" name="theme"><option value="night">Azul y dorado</option><option value="parch">Pergamino</option><option value="black">Negro y dorado</option></select></div>
+      <div class="field"><label for="sh-size">Tamaño</label><select id="sh-size" name="size"><option value="square">Cuadrado (grupo)</option><option value="story">Vertical (estado)</option><option value="wide">Horizontal (boletín)</option></select></div>
+    </div>
+    <div class="field"><label for="sh-foot">Línea pequeña abajo <span class="opt">(opcional)</span></label><input id="sh-foot" name="foot" type="text" maxlength="60" placeholder="Para unirse al grupo: 050-0000000"></div>
+  </form>
+  <canvas id="sh-canvas" width="1080" height="1080" role="img" aria-label="Vista previa de la tarjeta de pregunta y respuesta"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-share"><svg class="ic"><use href="#wa"/></svg> Compartir la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-dl">Guardar la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-text">Copiar como texto</button>
+  </div>
+  <p class="ios-tip" id="sh-tip" hidden>La imagen se guardó en el celular. Ahora abra WhatsApp y adjúntela desde la galería.</p>
+  <p class="disclaimer">El contenido halájico es responsabilidad de quien lo firma. La imagen se crea en su celular y no se guarda en nuestros servidores.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas sagradas</a>. ¿Quiere otro diseño? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pregunta y respuesta como imagen diseñada para el grupo</h2>
+  <p>Pegue una pregunta y su respuesta, agregue título, número y firma, y reciba una imagen diseñada para el grupo de WhatsApp, el estado o el boletín. Tres diseños: azul y dorado, pergamino, y negro y dorado.</p>
+  <h3>En cualquier tamaño</h3>
+  <p>Cuadrado para el grupo, vertical para el estado u horizontal para el boletín. Puede compartir directamente, guardar la imagen o copiar como texto.</p>
+  <p>El contenido halájico es responsabilidad de quien lo firma, y ante cualquier pregunta práctica consulte al rabino. La imagen se crea en el celular y no se guarda en nuestros servidores. Más: <a class="gold" href="/kodesh/dvar-torah/">Dvar Torá diseñado</a> y <a class="gold" href="/kodesh/psak/">De la fuente al psak</a>.</p>
+  <h3>Para la pregunta de la semana</h3>
+  <p>Muchos rabinos responden en el grupo de la comunidad una pregunta por semana. Un número en el campo "Número" lo convierte en una serie, "Pregunta 12", para que la comunidad espere la siguiente. La firma al pie muestra quién respondió.</p>
+  <h3>Escribir breve</h3>
+  <p>En una imagen, una respuesta de pocas líneas se lee hasta el final. Si la respuesta es larga, puede enviar una imagen con la respuesta resumida y después el texto completo, con el botón "Copiar como texto".</p>
+  <h3>Tres tamaños</h3>
+  <p>Cuadrado para el grupo de WhatsApp, vertical para el estado y horizontal para el boletín impreso. El mismo shut se puede guardar en todos los tamaños. Así, también quien no preguntó aprende algo, y las buenas preguntas llegan a todos.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las Herramientas sagradas se crean como jésed, para rabinos, gabaim, sinagogas y toda la familia: sin pago, sin anuncios y sin registro. Quien quiera ayudar, envíe la página a quien pueda servirle.</p>
+  <h3>Preguntas y respuestas que llegan lejos</h3>
+  <p>Una imagen con una sola pregunta y una respuesta breve se reenvía en los grupos mucho más que un enlace a una clase larga. Conviene elegir una pregunta práctica de la semana, algo que la gente realmente pregunta, y responder en tres o cuatro líneas, con la referencia de la fuente al final. Y para un resumen completo de un tema: <a class="gold" href="/kodesh/psak/">De la fuente al psak</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se publica un shut en un grupo de WhatsApp?</summary><p>Pegue una pregunta y su respuesta, elija diseño y tamaño, y comparta la imagen.</p></details>
+  <details><summary>¿Se pueden numerar las preguntas?</summary><p>Sí. Hay un campo de número, para publicar una serie.</p></details>
+  <details><summary>¿Quién es responsable del contenido?</summary><p>Quien lo firma. La herramienta solo lo diseña.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. Es gratis y sin registro.</p></details>
+  <details><summary>¿Se puede usar para un boletín?</summary><p>Sí. Elija el tamaño "Horizontal", guarde la imagen e insértela en el boletín.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "yeladim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "yeladim_es",
+ "title": "Calculadora de ahorro para hijos: calcule aquí",
+ "description": "Calculadora de ahorro para cada hijo: indique el aporte mensual en shékels y vea cuánto podría tener al crecer. Gratis y sin registro. Calcule ya.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula cuánto tendrá el niño a los 18?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote la edad del niño, cuánto le aporta cada mes, cuánto ya tiene ahorrado y qué rendimiento supone. La calculadora muestra la suma a los 18, 21 o 25 años.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué rendimiento debo escribir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El rendimiento es solo una suposición, y nadie lo sabe de antemano. 0% es como una alcancía en casa. Conviene probar varias opciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora recomienda dónde ahorrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una calculadora y no una asesoría. Dónde ahorrar y en qué plan, conviene consultarlo con el banco o con un asesor autorizado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan los números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es \\\"Ahorro para cada niño\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un programa del Seguro Nacional de Israel que deposita una cantidad mensual en un ahorro para cada niño hasta los 18 años. Los padres pueden añadir un depósito tomado de la asignación por hijos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué rendimiento poner en la calculadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hay rendimiento garantizado. Puede probar varios escenarios, por ejemplo 2%, 4% y 6%, y ver el rango.\"}}]}</script>",
+ "og_title": "Calculadora de ahorro para hijos: calcule aquí",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Ahorro para los hijos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de ahorro para cada hijo</h1>
+  <p class="sub">Cuánto apartar al mes para cada hijo y cuánto tendrá cuando crezca. Una cantidad pequeña a lo largo de los años se vuelve grande.</p>
+</header>
+
+<div class="tool" id="yeladim">
+  <section class="box">
+    <h2>Cuánto se aporta</h2>
+    <div class="field" style="margin-top:.6rem"><span class="label">Cómo se reparte</span>
+      <div class="seg" id="y-mode" role="group" aria-label="Cómo se reparte">
+        <button type="button" data-m="each" aria-pressed="true">Una cantidad por hijo</button>
+        <button type="button" data-m="split" aria-pressed="false">Una sola cantidad, reparto igual</button>
+      </div>
+    </div>
+    <div class="field" id="y-total-wrap" style="margin-top:.7rem" hidden><label for="y-total">Cuánto se aporta al mes para todos juntos (<span lang="he" dir="rtl">₪</span>)</label><input id="y-total" class="num-in" type="text" inputmode="decimal" placeholder="300"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="y-rate">Rendimiento anual (%)</label><input id="y-rate" class="num-in" type="text" inputmode="decimal" placeholder="4"></div>
+      <div class="field"><label for="y-age">Hasta los</label><select id="y-age"><option>18</option><option>21</option><option>25</option></select></div>
+    </div>
+    <p class="note" style="margin-top:.4rem">El rendimiento es solo una suposición. 0% = alcancía en casa. Nadie sabe de antemano cuál será el rendimiento real.</p>
+  </section>
+
+  <section class="box">
+    <h2>Los hijos <small id="y-month-sum"></small></h2>
+    <p class="note">Nombre, edad actual, cuánto ya tiene ahorrado y cuánto le aporta al mes.</p>
+    <div class="lrows" id="y-kids"></div>
+    <button class="add" type="button" id="y-add">+ Otro hijo</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="y-lbl">Todos juntos, cuando lleguen a los 18</div>
+    <div class="big" id="y-big"><span lang="he" dir="rtl">₪</span>0</div>
+    <div class="sub2" id="y-sub"></div>
+    <div class="ykids" id="y-res"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2"><span lang="he" dir="rtl">ℹ</span>️</span><span>El Estado de Israel deposita cada mes una pequeña cantidad por cada niño en el programa "Ahorro para cada niño" (Jisajón lekol yeled) del Seguro Nacional (Bituaj Leumí), y se puede aportar más. No hace falta incluir ese dinero aquí, salvo que quiera ver el panorama completo.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="yeladim">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no una asesoría.</b>  Dónde ahorrar y en qué plan, conviene consultarlo con el banco o con un asesor autorizado.</p>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Ahorro para los hijos: aplicación Android para descargar gratis</h2>
+  <div class="ap-card ap-one" style="--ap:#c2410c">
+    <img src="/assets/apps/icon-yeladim-96.webp" srcset="/assets/apps/icon-yeladim-96.webp 1x, /assets/apps/icon-yeladim-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícono de la aplicación Ahorro para los hijos">
+    <p>Mesada semanal, metas e interés compuesto</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.yeladim&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dyeladim_app" target="_blank" rel="noopener" data-app-dl="yeladim" data-mv="app_yeladim_tool" aria-label="Descargar en Google Play: Ahorro para los hijos"><span aria-hidden="true"><span lang="he" dir="rtl">▶</span></span> Descargar en Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-yeladim">Sobre la aplicación</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Más aplicaciones"><a href="/kelim/apps/#app-sipur" data-mv="apps_prev"><span lang="he" dir="rtl">←</span> Cuentos antes de dormir</a><a href="/kelim/apps/" data-mv="apps_all">Todas las aplicaciones</a><a href="/kelim/apps/#app-eretzir" data-mv="apps_next">Basta (tutti frutti) <span lang="he" dir="rtl">→</span></a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cuánto conviene ahorrar para los hijos cada mes</h2>
+  <p>Una cantidad pequeña a lo largo de los años se vuelve grande. La calculadora sirve a padres de niños pequeños que quieren saber cuánto tendrá el hijo cuando crezca, a abuelos que quieren abrir un ahorro para sus nietos y a quien ya ahorra y quiere ver el panorama.</p>
+  <h3>Cómo se usa</h3>
+  <p>Elija cómo repartir: una cantidad aparte para cada hijo, o una sola cantidad para todos que se divide en partes iguales. Escriba cuánto aporta al mes y qué rendimiento anual supone. Para cada hijo anote el nombre, la edad actual, cuánto ya tiene ahorrado y cuánto le aporta al mes. Elija hasta qué edad se ahorra: 18, 21 o 25. La calculadora muestra cuánto tendrá cada hijo y cuánto todos juntos.</p>
+  <h3>Sobre el rendimiento</h3>
+  <p>El rendimiento es solo una suposición. Nadie sabe de antemano cuál será el rendimiento real. Cero por ciento es como una alcancía en casa: lo que se pone es lo que habrá. Conviene probar varios números y ver qué grande es la diferencia a lo largo de los años.</p>
+  <h3>El ahorro para cada niño del Estado</h3>
+  <p>El Estado de Israel deposita cada mes una pequeña cantidad por cada niño en el programa "Ahorro para cada niño" del Seguro Nacional (Bituaj Leumí), y se puede aportar más. No es obligatorio incluir ese dinero en la calculadora, salvo que quiera ver el panorama completo.</p>
+  <p>Esto es una calculadora y no una asesoría. Dónde ahorrar y en qué plan conviene consultarlo con el banco o con un asesor autorizado. Los números se guardan solo en su celular, y la calculadora es gratis y sin registro. ¿Quiere ahorrar junto con los hijos para una meta común? También está "la campaña familiar".</p>
+  <h3>Qué hace el interés compuesto en el ahorro de un niño</h3>
+  <p>Cuando se ahorra desde temprano, el tiempo hace la mayor parte del trabajo: las ganancias de cada año se suman al capital y al año siguiente generan ganancias por sí mismas. Por eso la misma cantidad mensual que empieza al nacer acumula mucho más que la que empieza a los diez años. En Israel existe además el programa "Ahorro para cada niño" del Seguro Nacional, y se le puede añadir un depósito tomado de la asignación por hijos. La herramienta es una calculadora, no una asesoría: el rendimiento real varía.</p>
+  <h3>Por qué empezar temprano</h3>
+  <p>En el ahorro para los hijos el tiempo hace la mayor parte del trabajo. Una cantidad depositada cuando el niño tiene un año trabaja diecisiete años hasta los 18, y una depositada a los 15 trabaja solo tres. Por eso un depósito pequeño que empieza temprano puede llegar a una suma parecida a la de un depósito grande que empieza tarde. En la calculadora se puede ver: ingrese la misma cantidad mensual para un niño pequeño y para uno mayor, y vea la diferencia.</p>
+  <h3>El mismo depósito, una suma distinta para cada hijo</h3>
+  <p>Una familia que pone la misma cantidad cada mes para cada hijo verá que el menor llega a una suma más alta que su hermano mayor, simplemente porque tiene más años de ahorro. Quien quiera que todos los hijos lleguen a una suma parecida puede probar en la calculadora un depósito más alto para el hijo mayor y ver el resultado al instante.</p>
+  <h3>Lo que la calculadora no hace</h3>
+  <p>La calculadora no recomienda un fondo, un plan ni una casa de inversión, y no es asesoría de inversiones. El rendimiento que escribe en ella es su propia suposición; en la práctica cambia de un año a otro y también puede ser negativo. Tiene un solo objetivo: dar una idea sencilla de las magnitudes para decidir cuánto apartar cada mes. Todo es gratis, sin registro y sin anuncios.</p>
+  <h3>Consejo: actualice una vez al año</h3>
+  <p>Una vez al año, por ejemplo en el cumpleaños de cada hijo, conviene abrir la calculadora y actualizar lo que ya se acumuló y el depósito mensual. Así verá si va camino a la meta que se fijó, y si hace falta aportar un poco más o se puede seguir como siempre. Incluso un pequeño cambio en el depósito, hecho temprano, suma una cantidad importante para cuando el niño crezca.</p>
+  <p>Para leer:  <a class="gold" href="/kelim/eich-lachsoch-kesef/">Cómo ahorrar dinero, y en qué no se ahorra</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula cuánto tendrá el niño a los 18?</summary><p>Anote la edad del niño, cuánto le aporta cada mes, cuánto ya tiene ahorrado y qué rendimiento supone. La calculadora muestra la suma a los 18, 21 o 25 años.</p></details>
+  <details><summary>¿Qué rendimiento debo escribir?</summary><p>El rendimiento es solo una suposición, y nadie lo sabe de antemano. 0% es como una alcancía en casa. Conviene probar varias opciones.</p></details>
+  <details><summary>¿La calculadora recomienda dónde ahorrar?</summary><p>No. Es una calculadora y no una asesoría. Dónde ahorrar y en qué plan, conviene consultarlo con el banco o con un asesor autorizado.</p></details>
+  <details><summary>¿Ustedes guardan los números?</summary><p>No. Se guardan solo en su celular.</p></details>
+  <details><summary>¿Qué es "Ahorro para cada niño"?</summary><p>Un programa del Seguro Nacional de Israel que deposita una cantidad mensual en un ahorro para cada niño hasta los 18 años. Los padres pueden añadir un depósito tomado de la asignación por hijos.</p></details>
+  <details><summary>¿Qué rendimiento poner en la calculadora?</summary><p>No hay rendimiento garantizado. Puede probar varios escenarios, por ejemplo 2%, 4% y 6%, y ver el rango.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">"Gastar el dinero de buen corazón, y no para presumir"</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Avishai Alenkri, tío del autor · jefe de un equipo de desarrollo en Bituaj Yashir</p><a href="/kesef/sefer-kesef/" data-kurs="sefer_kesef_tzitut_yeladim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">El libro: Cómo vivir como multimillonarios desde joven <span lang="he" dir="rtl">–</span> 18 <span lang="he" dir="rtl">₪</span> (en hebreo)</a></aside>
+{{K:foot:Ahorro para los hijos: cuánto apartar al mes para cada hijo y cuánto tendrá a los 18. Herramienta gratuita}}

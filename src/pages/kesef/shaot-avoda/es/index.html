@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shaot_avoda_es",
+ "title": "Calculadora de horas trabajadas: calcule aquí",
+ "description": "Calculadora de horas trabajadas: anote entrada, salida y descanso y vea total, horas extra y pago estimado. Gratis y sin registro. Calcule su semana.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>#sa-rows{min-height:560px}.sa-row{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)}.sa-row label{display:block;font-size:.8rem}.sa-row input{width:100%;min-width:0;padding:8px 4px;font-size:1rem;box-sizing:border-box}.sa-row .sa-h{grid-column:1/-1;font-weight:700;font-size:.92rem}@media(min-width:620px){.sa-row{grid-template-columns:72px 1fr 1fr 1fr 110px}.sa-row .sa-h{grid-column:auto}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calculan las horas trabajadas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se resta la hora de entrada a la hora de salida y se descuenta el descanso. La calculadora lo hace para cada día y suma el total semanal.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto son 8 horas y 30 minutos en decimal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"8.5 horas. Se dividen los minutos entre 60.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calculan las horas extra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las dos primeras horas que pasan de la jornada normal se pagan al 125 por ciento, y las horas siguientes al 150 por ciento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas horas tiene una jornada completa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"42 horas a la semana, que son 182 horas al mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora calcula turnos de noche?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Si la hora de salida es anterior a la de entrada, entiende que el turno terminó al día siguiente.\"}}, {\"@type\": \"Question\", \"name\": \"¿El descanso cuenta como hora de trabajo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general no, salvo que le hayan exigido permanecer en el lugar de trabajo durante el descanso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límites, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-shaot-avoda-es.js\" defer></script>",
+ "og_title": "Calculadora de horas trabajadas: calcule aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Horas de trabajo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de horas trabajadas</h1>
+  <p class="sub">Escriba la hora de entrada, la de salida y el descanso de cada día, y vea cuántas horas trabajó, cuántas de ellas son extra y cuánto salario le corresponde en Israel.</p>
+</header>
+
+<div class="tool" id="sa-t">
+<div id="sa">
+    <div id="sa-rows"></div>
+    <div class="ns-grid2" style="margin-top:14px">
+      <div class="field"><label for="sa-std">Horas normales por día</label><input id="sa-std" type="number" inputmode="decimal" step="0.1" min="1" value="8.6" dir="ltr" aria-describedby="sa-std-h"><small id="sa-std-h">Lo que pase de ese número se cuenta como horas extra.</small></div>
+      <div class="field"><label for="sa-w">Salario por hora (<span lang="he" dir="rtl">₪</span>, opcional)</label><input id="sa-w" type="number" inputmode="decimal" step="0.1" min="0" placeholder="35.40" dir="ltr"></div>
+    </div>
+    <div class="ns-res" aria-live="polite"><span>Total de la semana:</span><br><b class="ns-big"><span id="sa-tot">0:00</span> horas</b><br><span>(<span id="sa-dec">0</span> en decimal, <span id="sa-days">0</span> días de trabajo)</span></div>
+    <table class="ns-tbl"><tbody>
+      <tr><td>Horas normales</td><td id="sa-reg">0:00</td></tr>
+      <tr><td>Horas extra al 125%</td><td id="sa-125">0:00</td></tr>
+      <tr><td>Horas extra al 150%</td><td id="sa-150">0:00</td></tr>
+      <tr id="sa-payrow" hidden><td><b>Salario bruto semanal</b></td><td id="sa-pay"></td></tr>
+    </tbody></table>
+    <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="sa-clear">Borrar todo</button></div>
+  </div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/bruto-neto/">💼 Bruto a neto</a> · <a href="/kesef/shaot-avoda/"><span lang="he" dir="rtl">⏱</span>️ Horas de trabajo</a> · <a href="/kesef/gil/">🎂 Calculadora de edad</a> · <a href="/kesef/tlush/">🧾 Revisar el recibo</a> · <a href="/kesef/achuzim/">％ Porcentajes</a> · <a href="/kesef/taktziv/">Presupuesto</a> · <a href="/mapa/">Mapa del sitio</a></nav>
+  <p class="disclaimer">Es solo una estimación. El cálculo vinculante de horas extra y salario es el que surge de su recibo de sueldo, su contrato y el convenio que le corresponde.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון שעות עבודה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Registro de turnos y horas: aplicación para Android, descarga gratis</h2>
+  <div class="ap-card ap-one" style="--ap:#075985">
+    <img src="/assets/apps/icon-shaot-96.webp" srcset="/assets/apps/icon-shaot-96.webp 1x, /assets/apps/icon-shaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícono de la aplicación de registro de turnos y horas">
+    <p>Entrada y salida con un toque, horas extra e informe para el empleador</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.shaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dshaot_app" target="_blank" rel="noopener" data-app-dl="shaot" data-mv="app_shaot_tool" aria-label="Descargar de Google Play: registro de turnos y horas"><span aria-hidden="true"><span lang="he" dir="rtl">▶</span></span> Descargar de Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-shaot">Acerca de la aplicación</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Más aplicaciones"><a href="/kelim/apps/#app-tahara" data-mv="apps_prev"><span lang="he" dir="rtl">←</span> Calendario de pureza familiar</a><a href="/kelim/apps/" data-mv="apps_all">Todas las aplicaciones</a><a href="/kelim/apps/#app-kivun" data-mv="apps_next">Dirección a Jerusalén <span lang="he" dir="rtl">→</span></a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de horas trabajadas: cómo se calcula</h2>
+  <p>Para saber cuántas horas trabajó en un día, reste la hora de entrada a la hora de salida y descuente el tiempo de descanso. Quien entró a las 8:00, salió a las 17:00 y tomó media hora de descanso trabajó 8 horas y media. La calculadora de arriba hace esta cuenta para todos los días de la semana, suma todo y separa las horas normales de las horas extra. También sabe calcular un turno de noche que empieza un día y termina al día siguiente.</p>
+  <h3>Horas y minutos frente a horas decimales</h3>
+  <p>Es un error común: 8 horas y 30 minutos son 8.5 horas, no 8.30. Para pasar los minutos a decimal se dividen entre 60, así que 45 minutos son 0.75 de hora y 20 minutos son 0.33 de hora. Al multiplicar las horas por el salario por hora hay que usar el número decimal. La calculadora muestra las dos formas.</p>
+  <h3>Cuántas horas tiene una semana de trabajo</h3>
+  <p>La semana laboral completa en Israel es de 42 horas, que son 182 horas al mes. Quien trabaja cinco días a la semana suele hacer cuatro días de 8.6 horas y un día de 7.6 horas. Quien trabaja seis días hace hasta 8 horas por día. Si su jornada es distinta, cambie el número en el campo "Horas normales por día".</p>
+  <h3>Horas extra: 125% y 150%</h3>
+  <p>Según la ley israelí de horas de trabajo y descanso, por cada una de las dos primeras horas extra del día corresponde un pago del 125 por ciento, y por cada hora extra posterior, del 150 por ciento. La calculadora reparte las horas según esta regla para cada día por separado. No calcula el adicional por trabajo en Shabat, en fiestas o de noche, ni las horas extra que se generan a nivel semanal.</p>
+  <h3>Descansos: qué corresponde</h3>
+  <p>En una jornada de seis horas o más corresponde un descanso de al menos 45 minutos, de los cuales media hora debe ser continua. Por lo general, el descanso no se considera parte de las horas de trabajo y no se paga, salvo que se exija al trabajador permanecer en el lugar de trabajo. Por eso la calculadora resta el descanso del total.</p>
+  <h3>Calcular el salario por horas</h3>
+  <p>Escriba el salario por hora y la calculadora multiplica: las horas normales a salario completo y las horas extra al 125 o al 150 por ciento. El salario mínimo por hora en Israel desde el 1 de abril de 2026 es de 35.40 <span lang="he" dir="rtl">₪.</span> El resultado es el salario bruto. Para saber cuánto queda neto, pase a la <a href="/kesef/bruto-neto/">calculadora de sueldo bruto a neto</a>.</p>
+  <h3>Más herramientas sobre salarios</h3>
+  <p>¿Recibió su recibo de sueldo? En <a href="/kesef/tlush/">la revisión del recibo de sueldo</a> puede comprobar que esté correcto. También hay <a href="/kesef/achuzim/">una calculadora de porcentajes</a>, <a href="/kesef/taktziv/">presupuesto familiar</a>, <a href="/kesef/gil/">calculadora de edad</a> y las demás herramientas de <a href="/kesef/">Mi dinero</a>.</p>
+  <h3>Gratis, sin registro y sin anuncios</h3>
+  <p>La calculadora es gratis, sin límites, sin registro y sin anuncios. Todo se calcula en su navegador y ningún número se envía a ningún servidor. Forma parte de un proyecto de jésed (bondad) de herramientas gratuitas en hebreo.</p>
+</section>
+<section class="k-sec">
+  <p>Para anotar las horas durante todo el mes, y no solo hacer un cálculo puntual, existe el <a class="gold" href="/kelim/asakim/shaon-nochechut/">reloj de asistencia en línea</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calculan las horas trabajadas?</summary><p>Se resta la hora de entrada a la hora de salida y se descuenta el descanso. La calculadora lo hace para cada día y suma el total semanal.</p></details>
+  <details><summary>¿Cuánto son 8 horas y 30 minutos en decimal?</summary><p>8.5 horas. Se dividen los minutos entre 60.</p></details>
+  <details><summary>¿Cómo se calculan las horas extra?</summary><p>Las dos primeras horas que pasan de la jornada normal se pagan al 125 por ciento, y las horas siguientes al 150 por ciento.</p></details>
+  <details><summary>¿Cuántas horas tiene una jornada completa?</summary><p>42 horas a la semana, que son 182 horas al mes.</p></details>
+  <details><summary>¿La calculadora calcula turnos de noche?</summary><p>Sí. Si la hora de salida es anterior a la de entrada, entiende que el turno terminó al día siguiente.</p></details>
+  <details><summary>¿El descanso cuenta como hora de trabajo?</summary><p>Por lo general no, salvo que le hayan exigido permanecer en el lugar de trabajo durante el descanso.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin límites, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

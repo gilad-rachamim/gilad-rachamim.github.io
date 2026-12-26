@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "luach_shana_es",
+ "title": "Calendario hebreo para imprimir: obtenga el suyo",
+ "description": "Calendario hebreo para imprimir con parashiot, fiestas, ayunos, Rosh Jódesh y horarios de Shabat de su ciudad. Gratis y sin registro. Imprímalo ya.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ls-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.ls-checks{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .8rem}.ls-checks label{display:flex;gap:.4rem;align-items:center}#ls-count{color:var(--gold);margin:.5rem 0 0}.ls-sheet{background:#fdfaf2;color:#1b1b1b;border-radius:14px;padding:1.3rem 1.1rem;margin:1.2rem auto 0;max-width:52rem;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:.92rem}.ls-head{text-align:center;border-bottom:2px solid #8a6d2b;padding-bottom:.5rem;position:relative}.ls-head .bsd{position:absolute;top:0;right:0;font-size:.8rem;color:#555}.ls-head h2{margin:.1rem 0;color:#1b1b1b;font-family:'Frank Ruhl Libre','David',serif;font-size:1.6rem}.ls-head p{margin:0;color:#444}.ls-m{margin:1rem 0 .3rem;color:#5a4410;font-size:1.08rem;border-bottom:1px solid #d8c99b;padding-bottom:.15rem;break-after:avoid}.ls-m small{color:#7a6a40;font-weight:400}.ls-t{width:100%;border-collapse:collapse;break-inside:auto}.ls-t td{padding:.22rem .35rem;border-bottom:1px solid #eee3c4;vertical-align:top}.ls-t tr{break-inside:avoid}.ls-t tr.sh{background:#f4ecd4}.ls-d{white-space:nowrap;width:4.6rem;font-weight:600}.ls-h{white-space:nowrap;width:5.5rem;color:#555}.ls-tm{white-space:nowrap;color:#3b4a6b;font-size:.85rem;text-align:left}.k-parsha{font-weight:700}.k-chag{font-weight:700;color:#7a1f1f}.k-fast{color:#5a2d82}.k-rc{color:#2e5e3a}.k-modern{color:#1f4d7a}.ls-foot{text-align:center;font-size:.72rem;color:#5c5c5c;margin:1rem 0 0}@media(max-width:560px){.ls-sheet{padding:1rem .5rem;font-size:.8rem}.ls-t{table-layout:fixed}.ls-t td{padding:.22rem .2rem;overflow-wrap:anywhere}.ls-d{width:3.3rem;white-space:normal}.ls-h{width:3.9rem;white-space:normal}.ls-tm{width:5.2rem;white-space:normal;text-align:right;font-size:.74rem}}@media print{@page{size:A4;margin:10mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#ls-out,#ls-out *{visibility:visible}#ls-out{position:absolute;top:0;right:0;left:0;margin:0;max-width:none;box-shadow:none;border-radius:0;padding:0;background:#fff;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se agrega el calendario hebreo a Google Calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione \\\"Agregar al calendario\\\", abra el archivo descargado y el calendario le ofrecerá agregar todos los días. En la computadora: Configuración y luego Importar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, o guardarlo como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué días aparecen en el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parashiot y Shabatot especiales, fiestas, ayunos, Rosh Jódesh, días de recordación e independencia y horarios de Shabat. Usted elige qué mostrar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay horarios de Shabat según la ciudad en el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija una ciudad, y junto a cada Shabat y fiesta aparecen el encendido de velas y la salida de Shabat. El encendido es según la costumbre del lugar, y puede cambiarlo a 18, 20, 30 o 40 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede preparar un calendario solo para unos meses?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija los próximos tres, seis o doce meses, o el año hebreo actual o el próximo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/luach-shana-es.js\" defer></script>",
+ "og_title": "Calendario hebreo para imprimir: obtenga el suyo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Calendario del rabino",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Calendario hebreo para imprimir</h1>
+  <p class="sub">Parashiot, fiestas, ayunos, Rosh Jódesh y horarios de Shabat según su ciudad, para todo el año. Imprímalo, o agréguelo al calendario del celular con un solo clic.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="ls-form" novalidate>
+    <div class="ls-row">
+      <div class="field"><label for="ls-place">Ciudad</label><select id="ls-place" name="place"></select></div>
+      <div class="field"><label for="ls-range">¿Para qué período?</label><select id="ls-range" name="range">
+        <option value="year">El año hebreo actual</option><option value="next">El próximo año hebreo</option>
+        <option value="3">Los próximos 3 meses</option><option value="6">Los próximos 6 meses</option><option value="12">Los próximos 12 meses</option></select></div>
+    </div>
+    <div class="field"><span class="label">¿Qué aparecerá en el calendario?</span><div class="ls-checks">
+      <label><input type="checkbox" name="parsha"> Parashiot y Shabatot especiales</label>
+      <label><input type="checkbox" name="chag"> Fiestas y festividades</label>
+      <label><input type="checkbox" name="fast"> Ayunos</label>
+      <label><input type="checkbox" name="rc"> Rosh Jódesh</label>
+      <label><input type="checkbox" name="modern"> Días de recordación e independencia</label>
+      <label><input type="checkbox" name="times"> Encendido de velas y salida de Shabat</label>
+    </div></div>
+    <div class="ls-row">
+      <div class="field"><label for="ls-candle">Encendido de velas</label><select id="ls-candle" name="candle"><option value="auto">Según la ciudad (Jerusalén 40, Haifa 30, otras 20)</option><option value="18">18 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="40">40 minutos</option></select></div>
+      <div class="field"><label for="ls-title">Título</label><input id="ls-title" name="title" type="text" maxlength="60" placeholder="Calendario anual: Comunidad Ohel Itzjak"></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="ls-print">Imprimir / guardar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="ls-ics">Agregar al calendario (archivo ics)</button>
+  </div>
+  <p class="ios-tip" id="ls-tip" hidden>El archivo se descargó. Ábralo y el calendario (Google, Outlook o iPhone) le ofrecerá agregar todos los días. En Google Calendar en la computadora: Configuración <span lang="he" dir="rtl">→</span> Importar.</p>
+  <p id="ls-count" role="status"></p>
+</div>
+<div id="ls-out" class="ls-sheet" dir="rtl"><p>Calculando el calendario<span lang="he" dir="rtl">…</span></p></div>
+<div class="tool no-print">
+  <p class="disclaimer">Los horarios se calculan según el centro de la ciudad (puesta del sol al nivel del mar, salida de las estrellas a 8.5°). Para horarios exactos según la halajá, consulte un calendario local. La configuración se guarda en su celular.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas sagradas</a>. ¿Quiere también horarios fijos de rezo en el calendario? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calendario hebreo para imprimir y para su agenda</h2>
+  <p>Parashiot de la semana, fiestas, ayunos, Rosh Jódesh, días de recordación e independencia, y horarios de encendido de velas y salida de Shabat según su ciudad. Para el año hebreo actual, el próximo, o los próximos tres, seis o doce meses.</p>
+  <h3>Para imprimir y para su agenda</h3>
+  <p>Imprímalo o guárdelo como PDF para colgarlo en la sinagoga, o descargue un solo archivo que agrega todos los días a Google Calendar, Outlook o iPhone.</p>
+  <p>Los horarios se calculan según el centro de la ciudad. Para horarios exactos según la halajá, use un calendario local. Más: <a class="gold" href="/kodesh/zmanim/">Horarios del día según la ubicación</a> y <a class="gold" href="/kodesh/taarichim/">Calculadora de fechas</a>.</p>
+  <p>¿Busca un calendario mensual sencillo para toda la familia, con la fecha hebrea de cada día y las fiestas de Israel del próximo año? Existe el <a class="gold" href="/kodesh/luach-ivri/">calendario hebreo y gregoriano</a>, y para convertir una sola fecha: <a class="gold" href="/kodesh/taarich-ivri/">Fecha hebrea y conversión de fechas</a>.</p>
+  <h3>Calendario hebreo para la sinagoga: qué contiene</h3>
+  <p>El calendario está pensado para quien prepara un calendario para la pared de la sinagoga, para el gabai y para el rabino. En cada Shabat aparece el nombre de la parashá, y también los Shabatot especiales como Shabat Shekalim, Shabat Zajor y Shabat Shuvá. Junto a cada día aparecen la fecha hebrea y la fecha gregoriana. Usted elige qué mostrar: puede dejar solo parashiot y horarios de Shabat, o agregar fiestas, ayunos, Rosh Jódesh y días de recordación e independencia. En el campo "Título" escriba un nombre propio, por ejemplo el nombre de la sinagoga.</p>
+  <h3>Encendido de velas y salida de Shabat en el calendario, según la ciudad</h3>
+  <p>Elija una ciudad, y el calendario agregará a cada Shabat y fiesta el horario del encendido de velas y la salida de Shabat. El encendido es según la costumbre del lugar: en Jerusalén 40 minutos antes de la puesta del sol, en Haifa 30, y en las demás ciudades 20. Quien acostumbra otra cosa elige 18, 20, 30 o 40 minutos. Los horarios se calculan según el centro de la ciudad, por lo que en un calendario local puede haber diferencias de uno o dos minutos.</p>
+  <h3>Para un año entero o para unos meses</h3>
+  <p>Puede preparar el calendario para el año hebreo actual, para el próximo, o para los próximos tres, seis o doce meses. Un calendario de tres meses es cómodo para colgar junto a la cartelera y cambiarlo cada temporada. Después imprímalo, guárdelo como PDF para enviarlo a una imprenta, o descargue un solo archivo que agrega todos los días a su calendario.</p>
+  <p><p>En los días de la cuenta del Omer: <a class="gold" href="/kodesh/omer-avot/">Pirkei Avot para la cuenta del Omer, con la cuenta en el calendario</a>.</p></p>
+  <h3>Gratis, para beneficio de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le ayudó, compártala con su comunidad o su familia.</p>
+  <p>Para mostrar en una pantalla en la entrada: <a class="gold" href="/kodesh/beit-knesset/">Tablero digital para sinagoga</a> con un solo enlace y un cartel con código QR.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se agrega el calendario hebreo a Google Calendar?</summary><p>Presione "Agregar al calendario", abra el archivo descargado y el calendario le ofrecerá agregar todos los días. En la computadora: Configuración y luego Importar.</p></details>
+  <details><summary>¿Se puede imprimir el calendario?</summary><p>Sí, o guardarlo como PDF.</p></details>
+  <details><summary>¿Qué días aparecen en el calendario?</summary><p>Parashiot y Shabatot especiales, fiestas, ayunos, Rosh Jódesh, días de recordación e independencia y horarios de Shabat. Usted elige qué mostrar.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro.</p></details>
+  <details><summary>¿Hay horarios de Shabat según la ciudad en el calendario?</summary><p>Sí. Elija una ciudad, y junto a cada Shabat y fiesta aparecen el encendido de velas y la salida de Shabat. El encendido es según la costumbre del lugar, y puede cambiarlo a 18, 20, 30 o 40 minutos.</p></details>
+  <details><summary>¿Se puede preparar un calendario solo para unos meses?</summary><p>Sí. Elija los próximos tres, seis o doce meses, o el año hebreo actual o el próximo.</p></details>
+</section>
+<!--/seo-txt-->

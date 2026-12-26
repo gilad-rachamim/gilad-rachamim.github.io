@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "psak_es",
+ "title": "Psak halajá: resuma su sugyá, use la plantilla",
+ "description": "Psak halajá desde las fuentes: anote pregunta, fuentes, opiniones y conclusión y obtenga una hoja para imprimir o enviar. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se resume un tema de halajá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pregunta, fuentes, opiniones y conclusión práctica. La plantilla lo ordena en una hoja.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, imprimir o guardar en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta dictamina halajá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una plantilla para ordenar el estudio. En la práctica se pregunta al rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda el resumen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo resumir un tema halájico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba la pregunta, ordene las fuentes, detalle las opiniones y al final anote qué se hace en la práctica y qué queda abierto. La plantilla de la página lo convierte en una hoja diseñada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-es.js\" defer></script>",
+ "og_title": "Psak halajá: resuma su sugyá, use la plantilla",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "De la fuente al psak",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Psak halajá: de las fuentes a la conclusión</h1>
+  <p class="sub">Una plantilla ordenada para resumir un tema: la pregunta, las fuentes, las opiniones y la conclusión práctica. Complétela y reciba una hoja diseñada para un shiur, para repasar antes de un examen o para enviar.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-psak" novalidate>
+    <div class="field"><label for="ps-title">Tema</label><input id="ps-title" name="title" data-out="title" type="text" maxlength="80" placeholder="La bendición de las velas de Shabat: ¿antes o después de encenderlas?"></div>
+    <div class="field"><label for="ps-q">Pregunta</label><textarea id="ps-q" name="q" data-out="q" rows="2" placeholder="En todas las mitsvot se bendice antes de cumplirlas. Pero en las velas de Shabat, si se bendice antes de encender, ¿acaso ya recibió el Shabat?"></textarea></div>
+    <div class="field"><label for="ps-src">Fuentes, una línea por cada fuente</label><textarea id="ps-src" name="src" data-out="src" data-lines="list" rows="4" placeholder="Pesajim 7b – en todas las mitsvot se bendice antes de cumplirlas
+Remá, Óraj Jaím 263:5 – enciende, se cubre los ojos y bendice"></textarea>
+      <p class="mk-ex">¿Quiere el texto completo de las fuentes? <a class="gold" href="/kodesh/mekorot/">La hoja de fuentes para un shiur</a> lo trae de Sefaria.</p></div>
+    <div class="field"><label for="ps-shitot">Opiniones, una línea por cada opinión</label><textarea id="ps-shitot" name="shitot" data-out="shitot" data-lines="list" rows="4" placeholder="Opinión A: bendice y después enciende, porque encender no se considera recibir el Shabat
+Opinión B (el Remá): enciende, se cubre los ojos y bendice"></textarea></div>
+    <div class="field"><label for="ps-psak">En la práctica</label><textarea id="ps-psak" name="psak" data-out="psak" rows="3" placeholder="La costumbre extendida en Ashkenaz sigue al Remá. Entre los sefardíes muchos acostumbran bendecir antes de encender. Cada uno según la costumbre de sus padres."></textarea></div>
+    <div class="field"><label for="ps-notes">Notas y preguntas abiertas <span class="opt">(opcional)</span></label><textarea id="ps-notes" name="notes" data-out="notes" rows="2"></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="ps-sig">Firma <span class="opt">(opcional)</span></label><input id="ps-sig" name="sig" data-out="sig" type="text" maxlength="60" placeholder="Resumen: Moshé Cohen · kolel vespertino"></div>
+      <div class="field"><label for="ps-theme">Diseño</label><select id="ps-theme" name="theme"><option value="klaf">Pergamino y oro</option><option value="kachol">Azul</option><option value="zayit">Verde oliva</option><option value="lavan">Blanco (ahorra tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / guardar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span><p class="dp-kicker">De la fuente al psak</p><h2 data-in="title"></h2></div>
+  <div class="dp-sec"><h3>Pregunta</h3><p data-in="q"></p></div>
+  <div class="dp-sec"><h3>Fuentes</h3><div data-in="src"></div></div>
+  <div class="dp-sec"><h3>Opiniones</h3><div data-in="shitot"></div></div>
+  <div class="dp-sec dp-box"><h3>En la práctica</h3><p data-in="psak"></p></div>
+  <div class="dp-sec" data-opt><h3>Notas</h3><p data-in="notes"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">Esta es una plantilla para ordenar el estudio. La decisión halájica es de quien la firma, y en la práctica se pregunta al rabino.</p>
+  <p class="disclaimer">El resumen se guarda en su celular. Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. ¿Quiere otra plantilla? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plantilla para resumir un tema de halajá</h2>
+  <p>Complete el tema, la pregunta, las fuentes, las opiniones, la conclusión práctica y las notas, y reciba una hoja ordenada y diseñada: para un shiur, para repasar antes de un examen o para enviar a su compañero de estudio (javruta).</p>
+  <h3>Para imprimir y para WhatsApp</h3>
+  <p>Cuatro diseños, incluido uno blanco que ahorra tinta. Imprima o guarde en PDF, envíe por WhatsApp o copie como texto. ¿Quiere el texto completo de las fuentes? <a class="gold" href="/kodesh/mekorot/">La hoja de fuentes para un shiur</a> lo trae.</p>
+  <p>Esta es una plantilla para ordenar el estudio. La decisión es de quien la firma, y ante cualquier consulta práctica se pregunta al rabino. El resumen se guarda en su celular.</p>
+  <h3>Orden del resumen</h3>
+  <p>Una pregunta clara al principio de la hoja. Después las fuentes en orden, desde la Guemará, pasando por los Rishonim, hasta el Shulján Aruj. Luego las opiniones, una por línea, y al final «En la práctica». Lo que todavía no está claro va en «Notas y preguntas abiertas», para volver sobre ello.</p>
+  <h3>Para quién es</h3>
+  <p>Para avrejim y estudiantes de yeshivá que resumen un tema antes de un examen rabínico, para un rabino que prepara un shiur de halajá y para una javruta que quiere una hoja compartida. Cuando el resumen está en un formato fijo, es fácil comparar temas y repasarlos.</p>
+  <h3>Importante</h3>
+  <p>Esta es una plantilla para ordenar las ideas, no un dictamen halájico. Para la decisión práctica se pregunta al rabino. Para traer el texto completo de las fuentes, use la hoja de fuentes para un shiur.</p>
+  <h3>Gratis, para el mérito de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le ayudó, compártala con su comunidad o su familia.</p>
+  <h3>De la fuente a la conclusión, en un orden fijo</h3>
+  <p>El resumen se arma como se estudia: la pregunta, la fuente en la Guemará, los Rishonim, el Shulján Aruj y los Ajaronim, y al final la conclusión práctica tal como la escribe el rabino. Un orden fijo ayuda a repasar el tema antes de un examen y a enviarlo a su javruta. La herramienta no dictamina: ordena lo que escribió el rabino en una hoja lista para imprimir y en una imagen para WhatsApp.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se resume un tema de halajá?</summary><p>Pregunta, fuentes, opiniones y conclusión práctica. La plantilla lo ordena en una hoja.</p></details>
+  <details><summary>¿Se puede imprimir?</summary><p>Sí, imprimir o guardar en PDF.</p></details>
+  <details><summary>¿La herramienta dictamina halajá?</summary><p>No. Es una plantilla para ordenar el estudio. En la práctica se pregunta al rabino.</p></details>
+  <details><summary>¿Se guarda el resumen?</summary><p>Sí, en su celular.</p></details>
+  <details><summary>¿Cómo resumir un tema halájico?</summary><p>Escriba la pregunta, ordene las fuentes, detalle las opiniones y al final anote qué se hace en la práctica y qué queda abierto. La plantilla de la página lo convierte en una hoja diseñada.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

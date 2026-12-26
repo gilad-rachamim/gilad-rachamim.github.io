@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "omer-avot_es",
+ "title": "Pirkei Avot para el Ómer: estudie cada día",
+ "description": "Pirkei Avot en los 49 días del Ómer: un fragmento diario con comentario sencillo y recordatorio para contar. Gratis y sin registro. Empiece hoy.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/omer-avot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se reparte Pirkei Avot entre los días del Ómer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada capítulo se divide en siete días según su extensión, y en la séptima semana se estudia Derej Érets Zutá.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede recibir un recordatorio para la cuenta del Ómer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Se agrega al calendario del celular, y usted elige la cuenta, las mishnayot o ambas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay recordatorios en Shabat y Yom Tov?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede marcar que no, y entonces se adelantan a la víspera de Shabat al mediodía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Las mishnayot tienen nikud?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, según la edición «Torat Emet».\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo lleva el estudio de cada día?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Unos minutos. Cada día son una o dos mishnayot, con un breve comentario sencillo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script><script src=\"/assets/omer-avot-es.js\" defer></script>",
+ "og_title": "Pirkei Avot para el Ómer: estudie cada día",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Pirkei Avot para la cuenta del Ómer",
+   null
+  ]
+ ]
+} -->
+<div class="oa" id="oa" data-theme="gold">
+<header class="k-hero oa-hero">
+  <h1>Pirkei Avot para la cuenta del Ómer</h1>
+  <p class="sub">49 días, un texto breve cada día. Cada semana un capítulo, y en la séptima semana Derej Érets Zutá. Con un comentario sencillo y un recordatorio en el celular para contar el Ómer y decir las mishnayot del día.</p>
+</header>
+
+<p class="hk-strip" data-hk="omer" data-goal="5" data-tool="omer-avot" data-what="לימוד" hidden></p>
+<section class="oa-today" id="oa-today" aria-live="polite">
+  <p class="oa-loading">Cargando el día<span lang="he" dir="rtl">…</span></p>
+</section>
+<div id="oa-hk" hidden></div>
+
+<section class="oa-set" aria-label="Ajustes de visualización">
+  <div class="oa-themes" role="radiogroup" aria-label="Diseño">
+    <button type="button" data-t="gold" aria-pressed="true"><i style="background:#7a5c12"></i>Oro</button>
+    <button type="button" data-t="night" aria-pressed="false"><i style="background:#16213e"></i>Noche</button>
+    <button type="button" data-t="parch" aria-pressed="false"><i style="background:#d9c7a0"></i>Pergamino</button>
+    <button type="button" data-t="clean" aria-pressed="false"><i style="background:#2b6cb0"></i>Limpio</button>
+  </div>
+  <div class="oa-tg">
+    <button type="button" id="oa-fs-" aria-label="Letra más pequeña">A-</button>
+    <button type="button" id="oa-fs" aria-label="Letra más grande">A+</button>
+    <label><input type="checkbox" id="oa-pr" checked> Comentario sencillo</label>
+  </div>
+</section>
+
+<section class="oa-rem" id="tizkorot">
+  <h2>Recordatorio diario en el celular</h2>
+  <p>Dos recordatorios al día, directo al calendario del celular: por la noche, para contar el Ómer (con el texto de la cuenta), y a la hora que usted elija, para decir las mishnayot de ese día (el texto ya está dentro del recordatorio).</p>
+  <div class="oa-row">
+    <div class="field"><label for="oa-ts">Cuenta del Ómer por la noche</label><input id="oa-ts" type="time" value="20:15"></div>
+    <div class="field"><label for="oa-tl">Estudio de las mishnayot</label><input id="oa-tl" type="time" value="08:00"></div>
+  </div>
+  <div class="field"><label for="oa-what">Qué recordar</label>
+    <select id="oa-what"><option value="both">La cuenta y las mishnayot</option><option value="sefira">Solo la cuenta del Ómer</option><option value="limud">Solo las mishnayot</option></select></div>
+  <label class="oa-chk"><input type="checkbox" id="oa-shabat" checked> Sin recordatorios en Shabat ni en Yom Tov (se adelantan a la víspera de Shabat al mediodía)</label>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="oa-ics">Agregar al calendario del celular</button>
+    <a class="btn btn-line btn-sm" id="oa-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a amigos</a>
+  </div>
+  <p class="oa-small" id="oa-rem-note">En el celular: después de tocar, abra el archivo descargado y elija «Google Calendar» o «Calendario». Los 49 días se agregan de una sola vez.</p>
+</section>
+
+<section class="oa-all" id="oa-all" aria-label="Los 49 días"></section>
+
+<section class="oa-about">
+  <h2>Sobre la división</h2>
+  <p>Se acostumbra leer un capítulo de Pirkei Avot cada Shabat entre Pésaj y Shavuot. Aquí cada capítulo está dividido en siete días según su extensión, de modo que la lectura diaria queda breve y más o menos pareja, y no se corta a mitad de una mishná. Quien lee el capítulo en Shabat ya lo habrá estudiado despacio durante la semana. En los años con siete Shabatot hasta Shavuot, algunos acostumbran leer en el séptimo Shabat el primer capítulo del tratado Derej Érets Zutá, y por eso es aquí la séptima semana.</p>
+  <p class="oa-small">Texto de las mishnayot: con nikud, según la edición «Torat Emet» (Sefaria). Derej Érets Zutá: según la edición de Vilna, sin nikud. El comentario sencillo se escribió en el espíritu de Bartenura y Rabenu Yoná, y no es cita de ningún rabino en particular. La cuenta del Ómer sigue la costumbre de la Tierra de Israel.</p>
+</section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pirkei Avot en los días de la cuenta del Ómer, un texto breve cada día</h2>
+  <p>Se acostumbra leer un capítulo de Pirkei Avot cada Shabat entre Pésaj y Shavuot. Aquí cada capítulo está dividido en siete días, de modo que en cada uno de los 49 días se estudian una o dos mishnayot, y en la séptima semana Derej Érets Zutá. El día de hoy se abre solo.</p>
+  <h3>Comentario sencillo y recordatorio</h3>
+  <p>Junto a cada texto hay un comentario sencillo y una idea para el día. Puede agregar al calendario del celular dos recordatorios al día: por la noche para contar el Ómer con el texto de la cuenta, y a la hora que elija para estudiar las mishnayot. Los 49 días se agregan de una sola vez.</p>
+  <p>El texto de las mishnayot está con nikud, según la edición «Torat Emet» en Sefaria. Ante cualquier duda sobre las leyes de la cuenta, pregunte al rabino. Más: <a class="gold" href="/kodesh/luach-shana/">calendario hebreo</a>.</p>
+  <h3>La división en 49 días</h3>
+  <p>Seis capítulos de Pirkei Avot y un capítulo de Derej Érets Zutá en la séptima semana, cada uno dividido en siete días. La división es según la extensión, así que cada día queda un texto breve que se estudia en unos minutos. La página sabe qué día del Ómer es hoy y abre solo su texto. Puede pasar al día anterior y al siguiente. Las mishnayot están con nikud, y cada texto tiene un comentario sencillo y una idea breve para el día.</p>
+  <h3>La cuenta del Ómer en el calendario del celular</h3>
+  <p>El botón «Agregar al calendario del celular» descarga un solo archivo con los 49 días. Cada noche se agrega al calendario un evento para la cuenta del Ómer, con el texto de la cuenta de ese día, y a la hora que elija, un evento para estudiar. Quien no quiera eventos en Shabat y Yom Tov lo marca, y se adelantan a la víspera de Shabat al mediodía. Para el tamaño de la letra están los botones A+ y A-.</p>
+  <h3>Por qué se estudia Pirkei Avot entre Pésaj y Shavuot</h3>
+  <p>Se acostumbra estudiar Pirkei Avot los Shabatot entre Pésaj y Shavuot, y algunos continúan hasta Rosh Hashaná. Pirkei Avot trata de las cualidades del carácter y del buen trato, algo apropiado para los días de preparación para recibir la Torá. En esta página el estudio se reparte entre todos los días del Ómer, no solo los Shabatot.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta se hizo como obra de jésed, sin anuncios y sin recopilar datos. Puede usarla cuanto quiera y enviarla al gabai, al rabino o a sus amigos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se reparte Pirkei Avot entre los días del Ómer?</summary><p>Cada capítulo se divide en siete días según su extensión, y en la séptima semana se estudia Derej Érets Zutá.</p></details>
+  <details><summary>¿Se puede recibir un recordatorio para la cuenta del Ómer?</summary><p>Sí. Se agrega al calendario del celular, y usted elige la cuenta, las mishnayot o ambas.</p></details>
+  <details><summary>¿Hay recordatorios en Shabat y Yom Tov?</summary><p>Puede marcar que no, y entonces se adelantan a la víspera de Shabat al mediodía.</p></details>
+  <details><summary>¿Las mishnayot tienen nikud?</summary><p>Sí, según la edición «Torat Emet».</p></details>
+  <details><summary>¿Cuánto tiempo lleva el estudio de cada día?</summary><p>Unos minutos. Cada día son una o dos mishnayot, con un breve comentario sencillo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

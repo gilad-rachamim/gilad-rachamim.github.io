@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "masach_es",
+ "title": "Pantalla para sinagoga: ábrala en su televisor",
+ "description": "Pantalla para sinagoga con reloj, fecha hebrea, zmanim, horarios de rezo y avisos que se actualizan solos. Gratis y sin registro. Configúrela hoy.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea{min-height:7rem;line-height:1.7}#ms-link{direction:ltr;text-align:left;font-size:.85rem}#ms-screen{position:fixed;inset:0;z-index:9999;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:1.2vh;padding:2.5vh 3vw;background:linear-gradient(135deg,#0e1628,#1b2a4a);color:#eef0f6;font-family:var(--sans);direction:rtl;overflow:hidden}#ms-screen[hidden]{display:none}#ms-screen[data-theme=light]{background:linear-gradient(135deg,#fbfaf7,#efe9da);color:#1d1a15}#ms-screen header{display:flex;justify-content:space-between;align-items:baseline;gap:2vw}#ms-shul{font:700 4.6vmin var(--serif);color:#e6c57e}#ms-screen[data-theme=light] #ms-shul,#ms-screen[data-theme=light] h3,#ms-screen[data-theme=light] #ms-shabbat b{color:#6b4f1a}#ms-date{font-size:3.2vmin;opacity:.9}#ms-clock{text-align:center;font:700 13vmin/1 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums}.ms-cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw;min-height:0;overflow:hidden}.ms-cols h3{font:700 3vmin var(--serif);color:#e6c57e;margin:0 0 1vh;border-bottom:2px solid rgba(212,176,98,.5);padding-bottom:.6vh}.ms-list div{display:flex;justify-content:space-between;font-size:2.8vmin;line-height:1.35;padding:.3vh 0;border-bottom:1px solid rgba(255,255,255,.08)}#ms-screen[data-theme=light] .ms-list div{border-color:rgba(0,0,0,.08)}.ms-list b{font-variant-numeric:tabular-nums}#ms-shabbat{display:flex;flex-wrap:wrap;justify-content:center;gap:1vh 4vw;font-size:3.6vmin;padding:1.2vh;border:2px solid rgba(212,176,98,.6);border-radius:1.5vmin}#ms-shabbat b{color:#e6c57e}#ms-ann{text-align:center;font:600 3.8vmin var(--sans);background:rgba(212,176,98,.15);border-radius:1.5vmin;padding:1.2vh 2vw}#ms-foot{text-align:center;font-size:1.8vmin;opacity:.6}#ms-close{position:absolute;top:1vh;left:1vw;background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:.3rem .7rem;opacity:.35;cursor:pointer}#ms-close:hover{opacity:1}body.ms-on{overflow:hidden}@media (orientation:portrait){.ms-cols{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se muestran los horarios de rezo en un televisor en la sinagoga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra el enlace en el navegador del televisor y presione \\\"Ver en pantalla completa\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Los horarios se actualizan solos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, cada día según la ciudad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden agregar avisos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, una línea por cada aviso, y van rotando.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se necesita una computadora especial para la pantalla de la sinagoga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Basta un televisor inteligente con navegador, o una computadora sencilla conectada al televisor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/masach-es.js\" defer></script>",
+ "og_title": "Pantalla para sinagoga: ábrala en su televisor",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Pantalla para sinagoga",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Pantalla para sinagoga</h1>
+  <p class="sub">Reloj grande, fecha hebrea, zmanim (horarios halájicos) del día, horarios de rezo, Shabat y avisos rotativos. Ábrala en el televisor o la computadora de la sinagoga, y se actualiza sola cada día.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="ms-form" novalidate onsubmit="return false">
+    <div class="ms-row">
+      <div class="field"><label for="ms-shul-in">Nombre de la sinagoga</label><input id="ms-shul-in" name="shul" type="text" maxlength="40" placeholder="Sinagoga Ohel Itzjak"></div>
+      <div class="field"><label for="ms-place">Ciudad (para los zmanim)</label><select id="ms-place" name="place"></select></div>
+    </div>
+    <div class="field"><label for="ms-tef-in">Horarios de rezo: una línea por cada rezo</label><textarea id="ms-tef-in" name="tef" maxlength="600" placeholder="Shajarit 6:30
+Minjá 15 minutos antes de la puesta del sol
+Arvit a la salida de las estrellas
+Clase de Daf Yomí 20:30"></textarea></div>
+    <div class="field"><label for="ms-ann-in">Avisos rotativos <span class="opt">(una línea por aviso, opcional)</span></label><textarea id="ms-ann-in" name="ann" maxlength="800" placeholder="¡Mazal tov a la familia Cohen por el nacimiento de su hija!
+Esta semana: clase especial a la salida de Shabat
+Por favor, apaguen los celulares durante el rezo"></textarea></div>
+    <div class="ms-row">
+      <div class="field"><label for="ms-theme">Fondo</label><select id="ms-theme" name="theme"><option value="dark">Oscuro</option><option value="light">Claro</option></select></div>
+      <div class="field"><label for="ms-mins">Encendido de velas, minutos antes de la puesta del sol</label><select id="ms-mins" name="mins"><option value="">Según la costumbre de la ciudad</option><option value="18">18</option><option value="20">20</option><option value="30">30</option><option value="40">40</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="ms-full">Ver en pantalla completa</button>
+    <button class="btn btn-line btn-sm" type="button" id="ms-open">Vista previa</button>
+  </div>
+  <div class="field" style="margin-top:1rem"><label for="ms-link">Enlace para el televisor de la sinagoga (se abre directo en la pantalla, con sus ajustes)</label><input id="ms-link" type="text" readonly></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="ms-copy">Copiar el enlace</button></div>
+  <p class="disclaimer">Cómo mostrarlo en el televisor: abra el enlace en el navegador del televisor inteligente o de la computadora conectada a él y presione "Ver en pantalla completa". Para cambiar horarios o avisos, modifíquelos aquí y envíe un enlace nuevo. Los zmanim se calculan según la ciudad; para un caso práctico, consulte al rabino.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh, herramientas sagradas (en hebreo)</a>. Una página para el celular con horarios de rezo y navegación: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga (en hebreo)</a>.</p>
+</div>
+<div id="ms-screen" hidden data-theme="dark">
+  <button id="ms-close" type="button">Cerrar</button>
+  <header><div id="ms-shul"></div><div id="ms-date"></div></header>
+  <div id="ms-clock">00:00:00</div>
+  <div class="ms-cols">
+    <section><h3>Horarios de rezo</h3><div class="ms-list" id="ms-tef"></div></section>
+    <section><h3>Zmanim del día</h3><div class="ms-list" id="ms-zmanim"></div></section>
+  </div>
+  <div id="ms-shabbat"></div>
+  <div id="ms-ann" hidden></div>
+  <div id="ms-foot"></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pantalla de zmanim para sinagoga, en el televisor</h2>
+  <p>Reloj grande, fecha hebrea, zmanim del día según la ciudad, horarios de rezo, encendido de velas y salida de Shabat, y avisos rotativos. Se configura una vez y se actualiza sola cada día.</p>
+  <h3>Cómo mostrarla</h3>
+  <p>Copie el enlace, ábralo en el navegador del televisor inteligente o de la computadora conectada a él y presione "Ver en pantalla completa". Fondo oscuro o claro.</p>
+  <p>Gratis, sin suscripción y sin aparato especial. Una página para el celular con horarios de rezo y navegación: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga (en hebreo)</a>. Y un calendario para colgar: <a class="gold" href="/kodesh/luach/">El calendario semanal</a>.</p>
+  <h3>Qué se ve en la pantalla</h3>
+  <p>Un reloj grande, la fecha hebrea y la civil, los zmanim del día de la ciudad, los horarios de rezo que usted escribió, el encendido de velas y la salida de Shabat, y avisos que rotan solos. Todo grande y claro, para que se vea también desde el fondo de la sinagoga.</p>
+  <h3>Ponerla en el televisor</h3>
+  <p>Complete los datos y use el "Enlace para el televisor de la sinagoga". Abra el enlace en el navegador del televisor inteligente, o en una computadora pequeña conectada a él, y presione "Ver en pantalla completa". Desde ese momento la pantalla se actualiza sola cada día.</p>
+  <h3>Cambiar los avisos</h3>
+  <p>¿Quiere agregar un aviso, por ejemplo una clase especial? Cámbielo en la página, copie el nuevo enlace y ábralo en el televisor. No hay suscripción ni aparato especial.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Klei Kodesh se crean como jésed (un favor desinteresado), para rabinos, gabaim, sinagogas y toda la familia: sin pago, sin anuncios y sin registro. Quien quiera ayudar, envíe la página a alguien a quien pueda servirle.</p>
+  <h3>Qué se necesita</h3>
+  <p>Un televisor con navegador, o una computadora vieja y una pantalla: eso es todo. Abra el enlace en pantalla completa, y el reloj, los zmanim, los horarios de rezo y los avisos se actualizan solos, cada día. Cambie un aviso desde el celular y aparecerá en la pantalla. Y un calendario de horarios para imprimir: <a class="gold" href="/kodesh/luach/">El calendario semanal</a>.</p>
+  <p>La parashá de la semana: <a href="/kodesh/parasha/">Palabras de Torá sobre la parashá, la haftará de la semana y las aliyot (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se muestran los horarios de rezo en un televisor en la sinagoga?</summary><p>Abra el enlace en el navegador del televisor y presione "Ver en pantalla completa".</p></details>
+  <details><summary>¿Los horarios se actualizan solos?</summary><p>Sí, cada día según la ciudad.</p></details>
+  <details><summary>¿Se pueden agregar avisos?</summary><p>Sí, una línea por cada aviso, y van rotando.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. Es gratis.</p></details>
+  <details><summary>¿Se necesita una computadora especial para la pantalla de la sinagoga?</summary><p>No. Basta un televisor inteligente con navegador, o una computadora sencilla conectada al televisor.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+</section>
+<!--/seo-txt-->
