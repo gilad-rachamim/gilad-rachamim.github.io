@@ -1729,10 +1729,44 @@ def video_data(v):
 WATCH = {m[1]: f"/kelim/madrichim/{p.parent.name}/" for p in sorted((SRC / "kelim" / "madrichim").glob("*/index.html"))
          if (m := re.search(r"<!--watch:([\w-]{11})-->", p.read_text(encoding="utf-8")))}
 
-def watch_block(content):
+# כותרות ופרקי הסרטונים ברוסית (גל תרגום 98). הסרטונים עצמם בעברית.
+VIDEOS_RU_FILE = ROOT / "tools" / "videos_ru.json"
+VIDEOS_RU = json.loads(VIDEOS_RU_FILE.read_text(encoding="utf-8")) if VIDEOS_RU_FILE.exists() else {}
+
+def ru_page(u):
+    """הגרסה הרוסית של דף, ואם אין – הדף העברי."""
+    return I18N.versions(u).get("ru") or u
+
+def watch_block_ru(content, m):
+    v = next(x for x in VIDEOS if x["id"] == m[1])
+    r = VIDEOS_RU[m[1]]
+    e = html_lib.escape
+    rv = {**v, "transcript": [], "chapters": [[c[0], n] for c, n in zip(v.get("chapters") or [], r.get("chapters") or [])]}
+    blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="Видео"><div class="yte" data-id="{v["id"]}" data-title="{e(r["title"])}">'
+           f'<iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0&amp;hl=ru" title="{e(r["title"])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+           f'<p class="yte-cta"><a class="btn btn-gold" href="{ru_page(v["pages"][0])}" data-watch-cta>Открыть инструмент и попробовать самим ←</a></p>'
+           f'<p class="yte-more">Видео озвучено на иврите.</p>'
+           f'<h2>Главы видео ({mdr_time(v["duration"])} мин)</h2>{video_text(rv)}'
+           '<p class="yte-more"><a href="/kelim/madrichim/ru/">Все видеоинструкции</a></p></section>')
+    return content.replace(m[0], blk, 1), "", YTE_ASSETS
+
+def watch_block_en(content, m):
+    """דף צפייה באנגלית: בלי פרקים וכותרת בעברית (אין להם תרגום); הסרטון עצמו בעברית."""
+    v = next(x for x in VIDEOS if x["id"] == m[1])
+    blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="Video"><div class="yte" data-id="{v["id"]}" data-title="Video guide (in Hebrew)">'
+           f'<iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0&amp;hl=en" title="Video guide (in Hebrew)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+           f'<p class="yte-cta"><a class="btn btn-gold" href="{I18N.versions(v["pages"][0]).get("en") or v["pages"][0]}" data-watch-cta>Open the tool and try it yourself →</a></p>'
+           f'<p class="yte-more">The video is narrated in Hebrew ({mdr_time(v["duration"])} min).</p></section>')
+    return content.replace(m[0], blk, 1), "", YTE_ASSETS
+
+def watch_block(content, meta=None):
     m = re.search(r"<!--watch:([\w-]{11})-->", content)
     if not m:
         return content, "", ""
+    if (meta or {}).get("lang") == "ru" and m[1] in VIDEOS_RU:
+        return watch_block_ru(content, m)
+    if (meta or {}).get("lang") == "en":
+        return watch_block_en(content, m)
     v = next(x for x in VIDEOS if x["id"] == m[1])
     e = html_lib.escape
     blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="הסרטון"><div class="yte" data-id="{v["id"]}" data-title="{e(v["title"])}">'
@@ -1882,14 +1916,20 @@ def insert_madrich(content, blk):
 HUB_GROUPS = (("kodesh", "קודש: שבת, תפילות ולוח עברי"), ("phone", "טלפון: הקלטות, תמלול וקודים"), ("computer", "מחשב: תרגום, פקס ותמונות"),
               ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("horut", "הורות: תקשורת מקרבת"), ("kurs", "קורס Claude Code בעברית"))
 
-def madrich_hub(content):
+HUB_GROUPS_RU = {"kodesh": "Иудаизм: Шаббат, молитвы и еврейский календарь", "phone": "Телефон: запись разговоров, расшифровка и коды",
+                 "computer": "Компьютер: перевод, факс и фото", "money": "Деньги, работа, бизнес и дом", "study": "Учёба и игры",
+                 "horut": "Родительство: сближающее общение", "kurs": "Курс по Claude Code на иврите"}
+
+def madrich_hub(content, meta=None):
     if "<!--madrich-hub-->" not in content:
         return content, ""
     e = html_lib.escape
+    ru = (meta or {}).get("lang") == "ru"
     guided = {m["youtube"] for m in MADRICHIM.values() if m.get("youtube")}
-    out = '<nav class="yte-jump" aria-label="תחומים">' + "".join(f'<a href="#g-{g}">{e(t.split(":")[0])}</a>' for g, t in HUB_GROUPS) + "</nav>"
+    groups = [(g, HUB_GROUPS_RU[g]) for g, _ in HUB_GROUPS] if ru else HUB_GROUPS
+    out = f'<nav class="yte-jump" aria-label="{"Разделы" if ru else "תחומים"}">' + "".join(f'<a href="#g-{g}">{e(t.split(":")[0])}</a>' for g, t in groups) + "</nav>"
     items, n = [], 0
-    for g, title in HUB_GROUPS:
+    for g, title in groups:
         vids = sorted((v for v in VIDEOS if v["group"] == g), key=lambda v: v.get("lesson", 0))
         if not vids:
             continue
@@ -1900,6 +1940,13 @@ def madrich_hub(content):
                 target = v["pages"][0]
             target = WATCH.get(v["id"], target)
             n += 1
+            if ru:  # כרטיס ברוסית: הדף הרוסי אם יש, וכותרת מתורגמת. בלי ItemList – הסרטונים נספרים בדף העברי
+                base, _, anchor = target.partition("#")
+                rt = VIDEOS_RU.get(v["id"], {}).get("title") or v["title"]
+                href = ru_page(base) if ru_page(base) != base else target
+                cards += (f'<li><a class="mdr-card" href="{href}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="Кадр из видео: {e(rt)}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
+                          f'<span class="mdr-dur">{mdr_time(v["duration"])}</span></span><b>{e(rt)}</b><span class="mdr-card-more">Смотреть и открыть инструмент ←</span></a></li>')
+                continue
             cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
                       f'<span class="mdr-dur">{mdr_time(v["duration"])}</span></span><b>{e(v["title"])}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>')
             vo = video_data(v)
@@ -1909,6 +1956,8 @@ def madrich_hub(content):
         out += f'<h2 id="g-{g}">{e(title)}</h2><ul class="mdr-hub">{cards}</ul>'
     ld = ld_script({"@type": "ItemList", "name": "מדריכי וידאו",
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": vo} for i, vo in enumerate(items)]})
+    if ru:
+        ld = ""
     return content.replace("<!--madrich-hub-->", out, 1), ld
 
 # ---------- הקטלוג המאוחד (assets/catalog.json): מזין חיפוש, "עוד כלים", דף הבית והעונות ----------
@@ -2330,8 +2379,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     content = insert_demo(content, dv_blk)
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
     content = insert_madrich(content, mdr_blk)
-    content, mdr_list = madrich_hub(content)
-    content, watch_ld, watch_head = watch_block(content)
+    content, mdr_list = madrich_hub(content, meta)
+    content, watch_ld, watch_head = watch_block(content, meta)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
     content += "" if (meta.get("guest") or meta.get("neutral")) else tik_line(url) + related_block(meta, url)
