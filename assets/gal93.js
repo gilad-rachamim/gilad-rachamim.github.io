@@ -74,7 +74,7 @@
     on('find', 'input', function () {
       var q = el('find').value.trim(), n = 0;
       $$('[data-gal93-card]').forEach(function (c) { var ok = c.getAttribute('data-gal93-card').indexOf(q) > -1; c.hidden = !ok; if (ok) n++; });
-      say(n + ' מדינות', 'count');
+      say(n === 1 ? 'מדינה אחת' : n + ' מדינות', 'count');
     });
   }
 
