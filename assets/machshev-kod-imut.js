@@ -4,16 +4,20 @@
   'use strict';
   var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
   var T = function (d) { return d[LANG] || d.he; };
-  // צרפתית: קוד שנאמר במילים ("quatre sept un neuf") הופך לספרות לפני הזיהוי
+  // צרפתית וספרדית: קוד שנאמר במילים ("quatre sept un neuf") הופך לספרות לפני הזיהוי
   var FR = { 'zéro': 0, zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9 };
   var FR_W = '(?:zéro|zero|une|un|deux|trois|quatre|cinq|six|sept|huit|neuf|[0-9])';
   var FR_RUN = new RegExp('(^|[^A-Za-zÀ-ÿ0-9])(' + FR_W + '(?:[ ,.\\-]+' + FR_W + '){3,7})(?![A-Za-zÀ-ÿ0-9])', 'gi');
+  var ES = { cero: 0, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9 };
+  var ES_W = '(?:cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|[0-9])';
+  var ES_RUN = new RegExp('(^|[^A-Za-zÀ-ÿ0-9])(' + ES_W + '(?:[ ,.\\-]+' + ES_W + '){3,7})(?![A-Za-zÀ-ÿ0-9])', 'gi');
   function prep(s) {
-    if (LANG !== 'fr') return s;
-    return s.replace(FR_RUN, function (m, p, run) {
+    if (LANG !== 'fr' && LANG !== 'es') return s;
+    var map = LANG === 'es' ? ES : FR;
+    return s.replace(LANG === 'es' ? ES_RUN : FR_RUN, function (m, p, run) {
       var ws = run.split(/[ ,.\-]+/);
       if (!ws.some(function (w) { return w.length > 1; })) return m;
-      return p + ws.map(function (w) { var k = w.toLowerCase(); return k in FR ? FR[k] : w; }).join('');
+      return p + ws.map(function (w) { var k = w.toLowerCase(); return k in map ? map[k] : w; }).join('');
     });
   }
   var $ = function (id) { return document.getElementById(id); };
@@ -33,7 +37,7 @@
   function copy(code, auto) {
     if (!code) return;
     var done = function (ok) {
-      copied.textContent = ok ? T({ he: '✓ הקוד ', fr: '✓ Le code ' }) + code + T({ he: ' הועתק – מדביקים אותו בשדה', fr: ' est copié – collez-le dans le champ' }) : T({ he: 'לוחצים "להעתיק את הקוד"', fr: 'Appuyez sur « Copier le code »' });
+      copied.textContent = ok ? T({ he: '✓ הקוד ', fr: '✓ Le code ', es: '✓ El código ' }) + code + T({ he: ' הועתק – מדביקים אותו בשדה', fr: ' est copié – collez-le dans le champ', es: ' se copió: péguelo en el campo' }) : T({ he: 'לוחצים "להעתיק את הקוד"', fr: 'Appuyez sur « Copier le code »', es: 'Toque «Copiar el código»' });
     };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -56,20 +60,20 @@
     current = r && r.code ? r.code : null;
     copied.textContent = '';
     if (r && r.code) {
-      label.textContent = r.confidence === 'high' ? T({ he: 'הקוד שלכם:', fr: 'Votre code :' }) : T({ he: 'נראה שזה הקוד:', fr: 'Voici sans doute le code :' });
+      label.textContent = r.confidence === 'high' ? T({ he: 'הקוד שלכם:', fr: 'Votre code :', es: 'Su código:' }) : T({ he: 'נראה שזה הקוד:', fr: 'Voici sans doute le code :', es: 'Parece que este es el código:' });
       codeEl.textContent = r.code; codeEl.className = 'ki-code';
-      from.textContent = r.sender ? T({ he: 'מאת ', fr: 'De ' }) + r.sender : '';
+      from.textContent = r.sender ? T({ he: 'מאת ', fr: 'De ', es: 'De ' }) + r.sender : '';
       copyBtn.hidden = false;
     } else if (r && r.link) {
-      label.textContent = T({ he: 'בהודעה יש קישור אימות:', fr: 'Le message contient un lien de vérification :' });
-      codeEl.textContent = T({ he: 'אין קוד – יש קישור', fr: 'Pas de code – un lien' }); codeEl.className = 'ki-code none';
-      from.textContent = T({ he: 'בודקים שהקישור באמת מהאתר שביקשתם ממנו, ורק אז פותחים.', fr: 'Vérifiez que le lien vient bien du site auquel vous avez fait la demande, puis ouvrez-le.' });
+      label.textContent = T({ he: 'בהודעה יש קישור אימות:', fr: 'Le message contient un lien de vérification :', es: 'El mensaje contiene un enlace de verificación:' });
+      codeEl.textContent = T({ he: 'אין קוד – יש קישור', fr: 'Pas de code – un lien', es: 'Sin código, hay un enlace' }); codeEl.className = 'ki-code none';
+      from.textContent = T({ he: 'בודקים שהקישור באמת מהאתר שביקשתם ממנו, ורק אז פותחים.', fr: 'Vérifiez que le lien vient bien du site auquel vous avez fait la demande, puis ouvrez-le.', es: 'Compruebe que el enlace sea del sitio donde hizo la solicitud y solo entonces ábralo.' });
       copyBtn.hidden = true;
     } else {
       label.textContent = '';
-      codeEl.textContent = src.trim() ? T({ he: 'לא מצאתי קוד בהודעה הזאת', fr: 'Je n’ai pas trouvé de code dans ce message' }) : T({ he: 'מחכה להודעה', fr: 'En attente du message' });
+      codeEl.textContent = src.trim() ? T({ he: 'לא מצאתי קוד בהודעה הזאת', fr: 'Je n’ai pas trouvé de code dans ce message', es: 'No encontré un código en este mensaje' }) : T({ he: 'מחכה להודעה', fr: 'En attente du message', es: 'Esperando el mensaje' });
       codeEl.className = 'ki-code none';
-      from.textContent = src.trim() ? T({ he: 'אפשר להדביק את כל ההודעה, או להקליד רק את הקוד.', fr: 'Vous pouvez coller tout le message, ou taper seulement le code.' }) : '';
+      from.textContent = src.trim() ? T({ he: 'אפשר להדביק את כל ההודעה, או להקליד רק את הקוד.', fr: 'Vous pouvez coller tout le message, ou taper seulement le code.', es: 'Puede pegar todo el mensaje o escribir solo el código.' }) : '';
       copyBtn.hidden = true;
     }
     if (r && r.link) { linkA.href = r.link; linkA.hidden = false; } else { linkA.hidden = true; linkA.href = '#'; }
@@ -80,11 +84,11 @@
 
   // הדבקה בלחיצה
   $('ki-paste').addEventListener('click', function () {
-    if (!navigator.clipboard || !navigator.clipboard.readText) { text.focus(); copied.textContent = T({ he: 'לוחצים לחיצה ארוכה בתיבה ← "הדבק"', fr: 'Appui long dans la case → « Coller »' }); return; }
+    if (!navigator.clipboard || !navigator.clipboard.readText) { text.focus(); copied.textContent = T({ he: 'לוחצים לחיצה ארוכה בתיבה ← "הדבק"', fr: 'Appui long dans la case → « Coller »', es: 'Mantenga presionado el cuadro → «Pegar»' }); return; }
     navigator.clipboard.readText().then(function (t) {
-      if (!t || !t.trim()) { copied.textContent = T({ he: 'הלוח ריק. מעתיקים קודם את ההודעה עם הקוד.', fr: 'Le presse-papiers est vide. Copiez d’abord le message qui contient le code.' }); return; }
+      if (!t || !t.trim()) { copied.textContent = T({ he: 'הלוח ריק. מעתיקים קודם את ההודעה עם הקוד.', fr: 'Le presse-papiers est vide. Copiez d’abord le message qui contient le code.', es: 'El portapapeles está vacío. Primero copie el mensaje que contiene el código.' }); return; }
       text.value = t; show(t, 'paste', true);
-    }, function () { text.focus(); copied.textContent = T({ he: 'הדפדפן לא נתן לקרוא את הלוח. לחיצה ארוכה בתיבה ← "הדבק".', fr: 'Le navigateur n’a pas autorisé la lecture du presse-papiers. Appui long dans la case → « Coller ».' }); });
+    }, function () { text.focus(); copied.textContent = T({ he: 'הדפדפן לא נתן לקרוא את הלוח. לחיצה ארוכה בתיבה ← "הדבק".', fr: 'Le navigateur n’a pas autorisé la lecture du presse-papiers. Appui long dans la case → « Coller ».', es: 'El navegador no permitió leer el portapapeles. Mantenga presionado el cuadro → «Pegar».' }); });
   });
 
   var typing;
@@ -107,10 +111,10 @@
       if (rec) { rec.stop(); return; }
       heard = '';
       rec = new SR();
-      rec.lang = LANG === 'fr' ? 'fr-FR' : /^en/i.test(navigator.language || '') ? 'en-US' : 'he-IL';
+      rec.lang = LANG === 'fr' ? 'fr-FR' : LANG === 'es' ? 'es-US' : /^en/i.test(navigator.language || '') ? 'en-US' : 'he-IL';
       rec.continuous = true; rec.interimResults = true;
-      mic.classList.add('on'); mic.textContent = T({ he: '⏹ להפסיק להקשיב', fr: '⏹ Arrêter l’écoute' });
-      micNote.hidden = false; micNote.textContent = T({ he: 'מקשיב… שימו את השיחה על רמקול, קרוב לטלפון.', fr: 'J’écoute… Mettez l’appel sur haut-parleur, près du téléphone.' });
+      mic.classList.add('on'); mic.textContent = T({ he: '⏹ להפסיק להקשיב', fr: '⏹ Arrêter l’écoute', es: '⏹ Dejar de escuchar' });
+      micNote.hidden = false; micNote.textContent = T({ he: 'מקשיב… שימו את השיחה על רמקול, קרוב לטלפון.', fr: 'J’écoute… Mettez l’appel sur haut-parleur, près du téléphone.', es: 'Escuchando… Ponga la llamada en altavoz, cerca del teléfono.' });
       rec.onresult = function (e) {
         var all = '';
         for (var i = 0; i < e.results.length; i++) all += e.results[i][0].transcript + ' ';
@@ -119,25 +123,25 @@
         if (r && r.code) { text.value = all.trim(); show(all, 'mic', true); try { rec.stop(); } catch (x) {} }
       };
       rec.onerror = function (e) {
-        micNote.textContent = e.error === 'not-allowed' ? T({ he: 'צריך לאשר גישה למיקרופון (בסמל המנעול ליד הכתובת).', fr: 'Autorisez l’accès au micro (icône du cadenas à côté de l’adresse).' }) : T({ he: 'לא הצלחתי לשמוע. נסו שוב, קרוב יותר לרמקול.', fr: 'Je n’ai rien entendu. Réessayez, plus près du haut-parleur.' });
+        micNote.textContent = e.error === 'not-allowed' ? T({ he: 'צריך לאשר גישה למיקרופון (בסמל המנעול ליד הכתובת).', fr: 'Autorisez l’accès au micro (icône du cadenas à côté de l’adresse).', es: 'Permita el acceso al micrófono (icono del candado junto a la dirección).' }) : T({ he: 'לא הצלחתי לשמוע. נסו שוב, קרוב יותר לרמקול.', fr: 'Je n’ai rien entendu. Réessayez, plus près du haut-parleur.', es: 'No pude escuchar. Intente de nuevo, más cerca del altavoz.' });
       };
       rec.onend = function () {
-        rec = null; mic.classList.remove('on'); mic.textContent = T({ he: '🎤 להקשיב לקוד', fr: '🎤 Écouter le code' });
+        rec = null; mic.classList.remove('on'); mic.textContent = T({ he: '🎤 להקשיב לקוד', fr: '🎤 Écouter le code', es: '🎤 Escuchar el código' });
         if (!current && heard.trim()) { text.value = heard.trim(); show(heard, null, false); }
-        if (current) micNote.textContent = T({ he: 'שמעתי את הקוד. הקול לא נשמר.', fr: 'J’ai entendu le code. Le son n’est pas enregistré.' });
+        if (current) micNote.textContent = T({ he: 'שמעתי את הקוד. הקול לא נשמר.', fr: 'J’ai entendu le code. Le son n’est pas enregistré.', es: 'Escuché el código. El audio no se guarda.' });
       };
-      try { rec.start(); } catch (x) { micNote.textContent = T({ he: 'המיקרופון לא זמין כרגע.', fr: 'Le micro n’est pas disponible pour le moment.' }); }
+      try { rec.start(); } catch (x) { micNote.textContent = T({ he: 'המיקרופון לא זמין כרגע.', fr: 'Le micro n’est pas disponible pour le moment.', es: 'El micrófono no está disponible en este momento.' }); }
     });
   } else {
     micNote.hidden = false;
-    micNote.textContent = T({ he: 'הקשבה לקוד קולי עובדת בכרום ובספארי. בדפדפן הזה – מקלידים את הקוד או מדביקים.', fr: 'L’écoute d’un code vocal fonctionne dans Chrome et Safari. Dans ce navigateur, tapez ou collez le code.' });
+    micNote.textContent = T({ he: 'הקשבה לקוד קולי עובדת בכרום ובספארי. בדפדפן הזה – מקלידים את הקוד או מדביקים.', fr: 'L’écoute d’un code vocal fonctionne dans Chrome et Safari. Dans ce navigateur, tapez ou collez le code.', es: 'La escucha de un código por voz funciona en Chrome y Safari. En este navegador, escriba o pegue el código.' });
   }
 
   // קוד לבוני אתרים
   var dev = $('ki-dev-copy');
   if (dev) dev.addEventListener('click', function () {
     var t = $('ki-dev-1').textContent;
-    try { navigator.clipboard.writeText(t); dev.textContent = T({ he: '✓ הועתק', fr: '✓ Copié' }); } catch (e) {}
+    try { navigator.clipboard.writeText(t); dev.textContent = T({ he: '✓ הועתק', fr: '✓ Copié', es: '✓ Copiado' }); } catch (e) {}
   });
 
   // הגיע משיתוף: מה-service worker (POST) או מכתובת ?text= (נשמר ב-sessionStorage ונמחק מהכתובת עוד לפני המעקב)
