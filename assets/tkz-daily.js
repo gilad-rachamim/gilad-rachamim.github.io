@@ -97,6 +97,7 @@
     var S = T.S();
     return num(w.start) + sum(S.tx, function (t) { return t.w !== w.id ? 0 : t.t === 'in' ? num(t.a) : -num(t.a); }) + sum(S.moves, function (v) { return v.kind !== 'w' ? 0 : (v.to === w.id ? v.a : 0) - (v.from === w.id ? v.a : 0); });
   }
+  H.balance = balance;
   H.protos.wallets = function () { return { n: '', start: '' }; };
   H.views.push({
     tab: 'budget', order: 20, mod: 'wallets', html: function () {

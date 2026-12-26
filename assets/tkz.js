@@ -91,7 +91,7 @@
     s.inc = [{ id: 'i1', n: 'משכורת', a: '11500' }, { id: 'i2', n: 'משכורת בן/בת הזוג', a: '8200' }, { id: 'i3', n: 'קצבת ילדים', a: '460' }];
     s.fix = [{ id: 'f1', n: 'שכירות', a: '5200' }, { id: 'f2', n: 'ארנונה, חשמל ומים', a: '980' }, { id: 'f3', n: 'ביטוחים', a: '420' }, { id: 'f4', n: 'גן וצהרון', a: '2300' }, { id: 'f5', n: 'טלפון ואינטרנט', a: '190' }];
     s.save = '800';
-    var bud = { food: 3600, car: 1400, kids: 900, home: 600, health: 400, subs: 150, fun: 700, clothes: 500, gifts: 300, tzedaka: 600, other: 300 };
+    var bud = { food: 2700, car: 900, kids: 500, home: 300, health: 250, subs: 100, fun: 350, clothes: 300, gifts: 400, tzedaka: 500, other: 100 };
     s.cats.forEach(function (c) { c.b = String(bud[c.id] || ''); });
     var list = [['food', 'שופרסל', 640], ['car', 'דלק', 320], ['food', 'ירקן', 145], ['fun', 'פיצה', 118], ['health', 'בית מרקחת', 86], ['food', 'רמי לוי', 872], ['kids', 'ציוד לחוג', 160], ['subs', 'נטפליקס', 55], ['fun', 'ארומה', 46], ['car', 'חניון', 32], ['gifts', 'מתנה לחתונה', 360], ['food', 'מכולת', 74], ['tzedaka', 'צדקה', 180], ['clothes', 'נעליים לילדים', 229]];
     [-3, -2, -1, 0].forEach(function (k) {
@@ -103,7 +103,7 @@
     });
     s.goals = [{ id: 'g1', n: 'חופשה משפחתית', target: '9000', have: '3400', monthly: '500' }, { id: 'g2', n: 'קרן חירום', target: '30000', have: '12500', monthly: '300' }];
     s.debts = [{ id: 'h1', n: 'הלוואה לרכב', bal: '22000', rate: '6.5', pay: '850' }];
-    s.annual = [{ id: 'a1', n: 'ביטוח רכב וטסט', a: '4200', mo: 3 }, { id: 'a2', n: 'חגים', a: '5000', mo: 9 }, { id: 'a3', n: 'קייטנה', a: '3200', mo: 7 }];
+    s.annual = [{ id: 'a1', n: 'ביטוח רכב וטסט', a: '2200', mo: 3 }, { id: 'a2', n: 'חגים', a: '2200', mo: 9 }, { id: 'a3', n: 'קייטנה', a: '1800', mo: 7 }];
     return s;
   }
 
@@ -434,6 +434,8 @@
   dlg.addEventListener('close', function () { if (!dlg.open && (document.activeElement === document.body || !document.activeElement)) refocus(opener || { sel: '#tkz-t-' + tab }); });
 
   // ---------- הוספה ועריכה ----------
+  // הפריסה שנוצרה מהרכישה עצמה (הסכום הוא כל העסקה). בייבוא כל רשומה היא תשלום אחד, ואז לא נוגעים בפריסה.
+  function planOf(t) { return t.inst ? S.inst.filter(function (p) { return p.id === t.inst && Math.abs(num(p.total) - num(t.a)) < 0.01; })[0] : null; }
   function lastCat() { var t = S.tx[S.tx.length - 1]; return t ? t.c : 'food'; }
   function addForm(id) {
     var t = id ? S.tx.filter(function (x) { return x.id === id; })[0] : null;
@@ -460,6 +462,12 @@
       var rec = { id: t ? t.id : uid(), d: f.d.value || today, a: a, c: f.querySelector('input[name=c]:checked').value, n: f.n.value.trim(), t: f.querySelector('input[name=t]:checked').value };
       if (t) ['inst', 'fixed', 'skip', 'u'].forEach(function (k) { if (t[k]) rec[k] = t[k]; });
       for (var x = 0; x < H.form.length; x++) { var bad = H.form[x].save && H.form[x].save(rec, f, t); if (bad) { f.querySelector('.tkz-err').textContent = bad; return; } }
+      var plan = t ? planOf(t) : null;
+      if (plan && (rec.a !== num(t.a) || rec.d !== t.d || rec.n !== t.n)) {
+        if (rec.a !== num(t.a)) plan.total = String(rec.a);
+        if (rec.d !== t.d) { plan.first = per(rec.d); plan.day = String(+rec.d.slice(8)); }
+        if (rec.n !== t.n && rec.n) plan.n = rec.n;
+      }
       if (t) { S.tx[S.tx.indexOf(t)] = rec; } else { S.tx.push(rec); S.since++; }
       if (rec.n && picked) S.map[nameKey(rec.n)] = rec.c;
       month = per(rec.d); save(); used('add'); draw();
@@ -472,8 +480,10 @@
     var m = f.querySelector('[data-d=more]'); if (m) m.addEventListener('click', function () { submit(true); });
     var del = f.querySelector('[data-d=deltx]');
     if (del) del.addEventListener('click', function () {
-      var i = S.tx.indexOf(t); S.tx.splice(i, 1); save(); closeDlg(); draw();
-      toast('נמחק', function () { S.tx.splice(i, 0, t); save(); draw(); });
+      var i = S.tx.indexOf(t), plan = planOf(t), j = S.inst.indexOf(plan);
+      // רכישה בתשלומים שנרשמה כאן: גם הפריסה נמחקת, אחרת היא ממשיכה לרדת כל חודש
+      S.tx.splice(i, 1); if (plan) S.inst.splice(j, 1); save(); closeDlg(); draw();
+      toast(plan ? 'נמחק, כולל התשלומים' : 'נמחק', function () { S.tx.splice(i, 0, t); if (plan) S.inst.splice(j, 0, plan); save(); draw(); });
     });
   }
   function backupNudge() {
@@ -561,6 +571,25 @@
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
+  // כל הרשימות שאינן הוצאות או תקציב חודשי: לאקסל ולדוח. כל שורה: שם, סכום, פרטים.
+  function lists() {
+    var dmy = function (d) { return d ? d.slice(8) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
+    var join = function () { return Array.prototype.filter.call(arguments, Boolean).join(', '); };
+    var defs = [
+      ['תשלומים בפריסה', 'inst', function (p) { var n = Math.round(num(p.count)); return [p.n, n > 0 ? r2(num(p.total) / n) : 0, join('סך הכול ' + ilsT(num(p.total)) + ' ב-' + n + ' תשלומים', p.first ? 'מ' + mName(p.first) + (n > 0 ? ' עד ' + mName(addM(p.first, n - 1)) : '') : '')]; }],
+      ['גמ"ח והלוואות', 'loans', function (l) { return [l.who, num(l.a), join(l.dir === 'lent' ? 'הלוויתי' : 'לוויתי', l.due ? 'להחזיר עד ' + dmy(l.due) : '', l.paid ? 'הוחזר' : 'פתוח')]; }],
+      ['חובות והלוואות', 'debts', function (d) { return [d.n, num(d.bal), join('החזר בחודש ' + ilsT(num(d.pay)), num(d.rate) ? 'ריבית ' + num(d.rate) + '%' : '')]; }],
+      ['הוצאות שנתיות', 'annual', function (a) { return [a.n, num(a.a), 'ב' + (MON[num(a.mo) - 1] || '')]; }],
+      ['יעדי חיסכון', 'goals', function (g) { return [g.n, num(g.target), join('כבר יש ' + ilsT(num(g.have)), 'בחודש ' + ilsT(num(g.monthly)))]; }],
+      ['הכנסות עונתיות', 'seasonal', function (r) { return [r.n, num(r.a), 'ב' + (MON[num(r.mo) - 1] || '')]; }],
+      ['שמחות ומתנות', 'gifts', function (g) { return [g.who, num(g.a), join(g.dir === 'got' ? 'קיבלנו' : 'נתנו', g.ev, dmy(g.d))]; }],
+      ['כסף שמחכים לו', 'refunds', function (r) { return [r.n, num(r.a), r.due ? 'צפוי עד ' + dmy(r.due) : '']; }],
+      ['ארנקים', 'wallets', function (w) { return [w.n, r2(H.balance ? H.balance(w) : num(w.start)), 'יתרה עכשיו']; }],
+      ['תקציב אירועים', 'events', function (e) { return [e.n, num(e.cap), 'הוצאנו ' + ilsT(sum(S.tx, function (t) { return e.n && t.tag === e.n && t.t !== 'in' ? t.a : 0; }))]; }],
+      ['נכסים', 'assets', function (a) { return [a.n, num(a.a), '']; }]
+    ];
+    return defs.map(function (d) { return { title: d[0], rows: S[d[1]].map(d[2]).filter(function (r) { return r[0] || r[1]; }) }; }).filter(function (l) { return l.rows.length; });
+  }
   function csv() {
     var rowsOut = [['תאריך', 'סוג', 'קטגוריה', 'תיאור', 'סכום']];
     S.tx.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).forEach(function (t) { rowsOut.push([t.d.slice(8) + '/' + t.d.slice(5, 7) + '/' + t.d.slice(0, 4), t.t === 'in' ? 'הכנסה' : 'הוצאה', catById(t.c).n, t.n, num(t.a)]); });
@@ -568,6 +597,8 @@
     S.inc.forEach(function (r) { rowsOut.push(['', 'תקציב חודשי', 'הכנסה קבועה', r.n, num(r.a)]); });
     S.fix.forEach(function (r) { rowsOut.push(['', 'תקציב חודשי', 'הוצאה קבועה', r.n, num(r.a)]); });
     S.cats.forEach(function (k) { if (num(k.b)) rowsOut.push(['', 'תקציב חודשי', 'קטגוריה', k.n, num(k.b)]); });
+    // הסימון "תקציב חודשי" בכל שורה: כך ייבוא של הקובץ לא קורא אותן כהוצאות
+    lists().forEach(function (l) { l.rows.forEach(function (r) { rowsOut.push(['', 'תקציב חודשי', l.title, r[0], r[1], r[2]]); }); });
     var body = rowsOut.map(function (r) {
       return r.map(function (c) { c = String(c == null ? '' : c); if (/^[=+@]/.test(c) || /^-\D/.test(c)) c = "'" + c; return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',');
     }).join('\r\n');
@@ -774,7 +805,7 @@
     if (c.spent > 0) h += donut(c.cats, c.spent);
     h += '<h2>תקציב מול בפועל</h2>' + table(['קטגוריה', 'תקציב', 'בפועל', 'הפרש'], S.cats.filter(function (k) { return num(k.b) || c.cats[k.id]; }).map(function (k) { var v = c.cats[k.id] || 0; return [esc(k.n), num(k.b) ? ils(num(k.b)) : '', ils(v), num(k.b) ? ils(num(k.b) - v) : '']; }));
     if (S.fix.length) h += '<h2>הוצאות קבועות</h2>' + table(['שם', 'בחודש'], S.fix.map(function (r) { return [esc(r.n), ils(num(r.a))]; }));
-    if (S.goals.length) h += '<h2>יעדים</h2>' + table(['יעד', 'יש', 'צריך'], S.goals.map(function (g) { return [esc(g.n), ils(num(g.have)), ils(num(g.target))]; }));
+    lists().forEach(function (l) { h += '<h2>' + esc(l.title) + '</h2>' + table(['שם', 'סכום', 'פרטים'], l.rows.map(function (r) { return [esc(r[0]), ils(r[1], true), esc(r[2])]; })); });
     if (c.tx.length) h += '<h2>פירוט</h2>' + table(['תאריך', 'תיאור', 'קטגוריה', 'סכום'], c.tx.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).map(function (t) { return ['<bdi dir="ltr">' + t.d.slice(8) + '.' + t.d.slice(5, 7) + '</bdi>', esc(t.n), esc(catById(t.c).n), (t.t === 'in' ? '+' : '') + ils(num(t.a), true)]; }));
     h += '<p class="pr-foot">נבנה בחינם ב-hakelim.com/kesef/taktziv · מיזם הכלים של גילעד רחמים</p>';
     used('print'); printHtml(h);
