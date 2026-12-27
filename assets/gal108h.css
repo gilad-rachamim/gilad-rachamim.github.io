@@ -1,0 +1,12 @@
+.g108h-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g108h-row button,.g108h-print-btn{min-height:44px;min-width:44px}
+.g108h-row button[aria-pressed=true]{outline:3px solid #c9a227}
+.g108h-list{list-style:none;padding:0}
+.g108h-list label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.g108h-list input{width:22px;height:22px;flex:none}
+@media print{
+body.g108h-printing *{visibility:hidden}
+body.g108h-printing [data-g108h],body.g108h-printing [data-g108h] *{visibility:visible;color:#000}
+body.g108h-printing [data-g108h]{position:absolute;inset:0 0 auto 0;background:#fff;direction:rtl}
+body.g108h-printing [data-g108h] button,body.g108h-printing [data-g108h] .g73-status{display:none}
+}
