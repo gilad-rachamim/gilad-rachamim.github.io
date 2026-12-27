@@ -1,0 +1,107 @@
+{
+ "page": "/kelim/tamlul/nahalat-avot/",
+ "steps": [
+  {
+   "fill": "#yt-url",
+   "value": "https://nahalat-avot.com/lesson/abc123"
+  },
+  {
+   "click": "#yt-go"
+  }
+ ],
+ "expect": {
+  "selector": "#yt-r-title",
+  "contains": "שיעור לדוגמה"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*yt.hakelim.com/submit",
+   "json": {
+    "ok": true,
+    "id": "0123456789abcdef",
+    "status": "queued",
+    "kind": "yt"
+   }
+  },
+  {
+   "url": "*yt.hakelim.com/status/*",
+   "json": {
+    "ok": true,
+    "id": "0123456789abcdef",
+    "status": "done",
+    "kind": "yt",
+    "title": "שיעור לדוגמה",
+    "txt": "/x.txt",
+    "pdf": "/x.pdf",
+    "docx": "/x.docx"
+   }
+  },
+  {
+   "url": "*yt.hakelim.com/x.txt",
+   "body": "שלום לכולם",
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "*kelim-yutub.gilad4049.workers.dev/submit",
+   "json": {
+    "ok": true,
+    "id": "0123456789abcdef",
+    "status": "queued",
+    "kind": "yt"
+   }
+  },
+  {
+   "url": "*kelim-yutub.gilad4049.workers.dev/status/*",
+   "json": {
+    "ok": true,
+    "id": "0123456789abcdef",
+    "status": "done",
+    "kind": "yt",
+    "title": "שיעור לדוגמה",
+    "txt": "/x.txt",
+    "pdf": "/x.pdf",
+    "docx": "/x.docx"
+   }
+  },
+  {
+   "url": "*kelim-yutub.gilad4049.workers.dev/x.txt",
+   "body": "שלום לכולם",
+   "content_type": "text/plain; charset=utf-8"
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*/submit",
+   "error": {
+    "selector": "#yt-err",
+    "matches": "לא הצלחנו להגיע לשרת",
+    "matches_en": "couldn.t reach the transcription server",
+    "matches_ru": "Не удалось связаться с сервером"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/status/*",
+   "error": {
+    "selector": "#yt-err",
+    "matches": "לא מצליחים לקבל תשובה",
+    "matches_en": "can.t get an answer",
+    "matches_ru": "не отвечает"
+   },
+   "within": 150
+  }
+ ]
+}

@@ -126,25 +126,43 @@
   fileIn.addEventListener('click', warm);   // גם לחיצה על התווית "לבחור קובץ" מגיעה לכאן
 
   // ---------- שליחה לענן ----------
+  // שומר זמן (27.12.2026): שרת או סינון שלא עונים לא ישאירו את הדף ב"מתמלל" לנצח
+  var moved = 0;
+  function upload(body) {   // XHR ולא fetch: רואים שההעלאה מתקדמת, וכך קובץ גדול ברשת איטית לא נקטע
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest(), t0 = Date.now();
+      var iv = setInterval(function () { if (Date.now() - Math.max(t0, moved) > 60000) { clearInterval(iv); rej(new Error('net')); x.abort(); } }, 2000);
+      x.open('POST', API + '/run'); x.setRequestHeader('Content-Type', 'application/json');
+      x.upload.onprogress = x.onprogress = function () { moved = Date.now(); };
+      x.onload = function () { clearInterval(iv); if (x.status === 429) return rej(new Error('limit')); try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('net')); } };
+      x.onerror = function () { clearInterval(iv); rej(new Error('net')); };
+      x.send(body);
+    });
+  }
+  function askStatus(token) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 20000);
+    return fetch(API + '/status/' + token, ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
   function run(blob, lang, words, sec) {   // sec: אורך קובץ שנשלח כמו שהוא, לחשבון 5 השעות בשרת
     return b64(blob).then(function (data) {
-      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: lang, words: words || undefined, sec: sec > 0 && isFinite(sec) ? Math.round(sec) : undefined }) });
-    }).then(function (r) {
-      if (r.status === 429) throw new Error('limit');
-      return r.json();
+      return upload(JSON.stringify({ b64: data, lang: lang, words: words || undefined, sec: sec > 0 && isFinite(sec) ? Math.round(sec) : undefined }));
     }).then(function (j) { if (!j.token) throw new Error(j.error || 'run'); return j.token; });
   }
   function poll(token, onState) {
-    var t0 = Date.now();
+    var t0 = Date.now(), heard = t0, misses = 0;
     return new Promise(function (res, rej) {
       (function tick() {
-        fetch(API + '/status/' + token).then(function (r) { return r.json(); }).then(function (j) {
+        askStatus(token).then(function (j) {
+          heard = Date.now(); misses = 0;
           if (j.status === 'COMPLETED') return res(j.segments || []);
           if (j.status === 'FAILED' || j.status === 'CANCELLED' || j.error) return rej(new Error('failed'));
           onState(j.status);
           if (Date.now() - t0 > 20 * 60e3) return rej(new Error('timeout'));
           setTimeout(tick, Date.now() - t0 < 120e3 ? 1500 : 3000);   // בהתחלה בודקים כל שנייה וחצי: תמלול קצר חוזר תוך שניות
-        }).catch(function () { if (Date.now() - t0 > 20 * 60e3) rej(new Error('net')); else setTimeout(tick, 5000); });
+        }).catch(function () {   // דקה וחצי בלי תשובה: מפסיקים ומציגים שגיאה
+          if (Date.now() - t0 > 20 * 60e3 || (++misses >= 3 && Date.now() - heard > 90e3)) rej(new Error('net')); else setTimeout(tick, 5000);
+        });
       })();
     });
   }
@@ -181,7 +199,7 @@
   function spkStop() { if (spkWorker) spkWorker.terminate(); spkWorker = null; spkSay(''); }
   function spkStart() {   // מתחילים להוריד את המודל כבר בזמן התמלול
     try {
-      spkWorker = new Worker('/assets/tamlul-dovrim.js?v=1', { type: 'module' });
+      spkWorker = new Worker('/assets/tamlul-dovrim.js?v=2', { type: 'module' });
       spkWorker.onerror = function () { this.broken = true; };
       spkWorker.postMessage({ type: 'load' });
     } catch (e) { spkWorker = null; }
@@ -191,8 +209,10 @@
     spkN.disabled = !spkBox.checked;
   }
   function speakers(pcmReady, segs) {
-    var w = spkWorker, k = Number(spkN && spkN.value) || 2;
+    var w = spkWorker, k = Number(spkN && spkN.value) || 2, quiet = null;
+    var alive = function () { clearTimeout(quiet); quiet = setTimeout(function () { failed('stall'); }, 150000); };
     var failed = function (why) {
+      clearTimeout(quiet);
       if (w !== spkWorker) return;
       spkStop();
       spkSay('⚠️ Не удалось разделить по говорящим на этом устройстве, поэтому показана обычная расшифровка. Попробуйте ещё раз с компьютера или с файлом покороче.');
@@ -201,13 +221,15 @@
     if (!w || w.broken) return failed('worker');
     spkSay('Готовлю разделение по говорящим (в первый раз скачивается около 40 МБ)…', true);
     w.onerror = function () { failed('load'); };
+    alive();
     w.onmessage = function (ev) {
       var m = ev.data || {};
-      if (w !== spkWorker) return;
+      if (w !== spkWorker) return clearTimeout(quiet);
+      alive();
       if (m.type === 'progress') {
         spkSay('Разделяю по говорящим на вашем устройстве: ' + Math.round(m.p * 100) + '%. Для длинной записи это может занять много минут. Расшифровка уже готова ниже, не закрывайте страницу.', true);
       } else if (m.type === 'done') {
-        w.terminate(); spkWorker = null;
+        clearTimeout(quiet); w.terminate(); spkWorker = null;
         if (!m.turns || !m.turns.length) return spkSay('⚠️ Не удалось разделить по говорящим, поэтому показана обычная расшифровка.');
         if (m.voices < 2) spkSay('В записи распознан только один голос, поэтому разделения по говорящим нет.');
         else {
@@ -229,7 +251,7 @@
     if (window.kelimEv) window.kelimEv('tamlul_file', { kb: Math.round(blob.size / 1024), type: blob.type || '' });
     var lang = $('tl-lang').value;
     fileIn.disabled = true; recBtn.disabled = true; outBox.hidden = true;
-    var spk = spkOn();
+    var spk = spkOn(), dead = false;   // dead: אחרי שגיאה, חלקים אחרים שעוד רצים לא ידרסו את ההודעה
     spkStop();
     say('Проверяю запись…', true);
     duration(blob).then(function (sec) {
@@ -253,7 +275,7 @@
         return Promise.all(list.map(function (p) {
           return run(p.blob, lang, spk, p.sec).then(function (tok) {
             return poll(tok, function (st) {
-              say((st === 'IN_QUEUE' ? 'В очереди в облаке. В первый раз запуск может занять одну-две минуты…' : 'Расшифровываю…') + (list.length > 1 ? ' (' + done + ' из ' + list.length + ' частей готово)' : ''), true);
+              if (!dead) say((st === 'IN_QUEUE' ? 'В очереди в облаке. В первый раз запуск может занять одну-две минуты…' : 'Расшифровываю…') + (list.length > 1 ? ' (' + done + ' из ' + list.length + ' частей готово)' : ''), true);
             });
           }).then(function (segs) {
             done++;
@@ -279,8 +301,9 @@
       });
     }).catch(function (e) {
       var m = String(e && e.message || e);
-      spkStop();
+      spkStop(); dead = true;
       fail(m === 'limit' ? LIMIT_MSG
+        : m === 'net' ? 'Не удалось связаться с сервером расшифровки, или он не ответил вовремя. Попробуйте ещё раз чуть позже. Если это повторяется, вероятно, ваш интернет-фильтр блокирует расшифровку.'
         : /decode|EncodingError|Unable/i.test(m) ? 'Не получилось открыть файл на телефоне. Попробуйте другой аудиофайл (mp3, m4a, ogg).'
         : 'Что-то пошло не так по дороге в облако. Попробуйте ещё раз через минуту. Если повторится, напишите мне в WhatsApp.');
     });
@@ -313,17 +336,17 @@
       var small = blob.size <= RAW_MAX && (!isFinite(sec) || sec <= 40 * 60);
       var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : decodeOne(blob).then(pieces);
       return prep.then(function (list) {
-        var done = 0, all = [];
+        var done = 0, all = [], dead = false;
         rowSay(r, 'Отправляю в облако…', true);
         return Promise.all(list.map(function (p) {
           return run(p.blob, lang, false, p.sec).then(function (tok) {
             return poll(tok, function (st) {
-              rowSay(r, (st === 'IN_QUEUE' ? 'В очереди в облаке…' : 'Расшифровываю…') + (list.length > 1 ? ' (' + done + ' из ' + list.length + ' частей готово)' : ''), true);
+              if (!dead) rowSay(r, (st === 'IN_QUEUE' ? 'В очереди в облаке…' : 'Расшифровываю…') + (list.length > 1 ? ' (' + done + ' из ' + list.length + ' частей готово)' : ''), true);
             });
           }).then(function (segs) {
             done++;
             segs.forEach(function (s) { all.push({ start: s.start + p.off, end: s.end + p.off, text: s.text }); });
-          });
+          }).catch(function (e) { dead = true; throw e; });
         })).then(function () {
           all.sort(function (a, b) { return a.start - b.start; });
           r.segs = all.filter(function (s) { return s.text; });
@@ -340,6 +363,7 @@
       if (window.kelimEv) window.kelimEv('tamlul_fail', { why: m.slice(0, 80) });
       r.retry.hidden = false;
       rowSay(r, m === 'limit' ? '⚠️ ' + LIMIT_MSG
+        : m === 'net' ? '⚠️ Не удалось связаться с сервером расшифровки, или он не ответил вовремя. Попробуйте ещё раз чуть позже. Если это повторяется, вероятно, ваш интернет-фильтр блокирует расшифровку.'
         : /decode|EncodingError|Unable/i.test(m) ? '⚠️ Не получилось открыть файл. Попробуйте другой аудиофайл (mp3, m4a, ogg).'
         : '⚠️ Что-то пошло не так по дороге в облако. Попробуйте ещё раз.');
     });

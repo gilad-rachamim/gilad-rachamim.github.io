@@ -1,0 +1,91 @@
+{
+ "page": "/kelim/tamlul/haalaa/",
+ "steps": [
+  {
+   "upload": "#ha-file",
+   "file": "fixtures/tamlul-speech.wav"
+  },
+  {
+   "click": "#ha-go"
+  }
+ ],
+ "expect": {
+  "selector": "#ha-status",
+  "contains": "ההקלטה הועלתה"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*/kelim/tamlul/haalaa/",
+   "content_type": "text/html; charset=utf-8",
+   "body": "<!doctype html><meta http-equiv=\"refresh\" content=\"0;url=?t=0123456789abcdef01234567\">"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*/tb/up/*",
+   "json": {
+    "ok": true,
+    "bot": "x",
+    "maxMB": 500,
+    "maxMin": 300
+   }
+  },
+  {
+   "url": "*/tb/up/0123456789abcdef01234567/start",
+   "json": {
+    "ok": true,
+    "parts": 1,
+    "part": 1500000
+   }
+  },
+  {
+   "url": "*/tb/up/0123456789abcdef01234567/part/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*/tb/up/0123456789abcdef01234567/done",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*/tb/up/0123456789abcdef01234567/start",
+   "error": {
+    "selector": "#ha-status",
+    "matches": "ההעלאה נעצרה|משהו לא עבד"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/tb/up/0123456789abcdef01234567/part/*",
+   "error": {
+    "selector": "#ha-status",
+    "matches": "ההעלאה נעצרה"
+   },
+   "within": 150
+  },
+  {
+   "block": "*/tb/up/0123456789abcdef01234567/done",
+   "error": {
+    "selector": "#ha-status",
+    "matches": "ההעלאה נעצרה|לא קיבל"
+   },
+   "within": 100
+  }
+ ]
+}
