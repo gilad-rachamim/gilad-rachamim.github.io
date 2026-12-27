@@ -1,0 +1,1 @@
+{"page":"/kelim/tochen/biografia/","steps":[{"fill":"#g104-name","value":"Dana"},{"fill":"#g104-born","value":"1987"},{"click":"[data-make]"}],"expect":{"selector":"[data-doc]","matches":"1987"}}

@@ -1,0 +1,13 @@
+{
+ "page": "/bait/chayot/arnav-nanasi/",
+ "steps": [
+  {
+   "click": "[data-g107] input[type=checkbox]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g107] [data-status]",
+  "contains": "מוכנים 1 מתוך 14"
+ },
+ "timeout": 30
+}

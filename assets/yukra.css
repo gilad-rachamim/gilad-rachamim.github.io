@@ -1,22 +1,27 @@
-/* עיצוב יוקרתי (27.12.2026): 8 דפי כלי (tool-v2) ודף הבית (home-v2). נטען רק בהם. */
-body.tool-v2[data-site] main header.k-hero{background:#0e3b43!important;color:#f6f1e7;max-width:1160px!important;margin:8px auto 0!important;padding:clamp(32px,5vw,64px) clamp(20px,5vw,64px)!important;border-radius:28px!important;text-align:start!important}
-body.tool-v2[data-site] main header.k-hero h1{color:#f6f1e7!important;-webkit-text-fill-color:#f6f1e7;background:none!important;font-size:clamp(2.2rem,6vw,4.8rem)!important;line-height:1.05!important;letter-spacing:-.02em;text-align:start!important;margin:0 0 .35em!important}
-body.tool-v2[data-site] main header.k-hero :is(p,p.sub,.muted){color:#f6f1e7!important;text-align:start!important;margin-inline:0!important}
+/* העיצוב האחיד של כל האתר. נטען דרך tools/yukra.py (tool-v2 = דפי כלים, yk-page = מוהל ומתנה, home-v2 = דף הבית).
+   לשנות צבע/פינות/רוחב/גופן: רק במשתנים --yk-* כאן למטה. לכבות בכל האתר: ENABLED = False ב-tools/yukra.py.
+   להחריג דף: EXCLUDE ב-tools/yukra.py, או "no_yukra": true ב-meta של הדף. אחרי שינוי: python tools/yukra_gate.py.
+   להשאיר !important (גובר על קובצי ה-CSS של התחומים); בלי @layer. צבע טקסט על --yk-bg חייב ניגודיות 4.5 לפחות.
+   ההעלאה: PR עם מקור בלבד, CI בונה. */
+:root{--yk-bg:#0e3b43;--yk-bg-dark:#12454f;--yk-ink:#f6f1e7;--yk-link:#ffd9a8;--yk-warm:#f3c98b;--yk-accent:#f08a5d;--yk-accent-ink:#1d0c03;--yk-focus:#c9a46a;--yk-shadow:rgba(14,59,67,.22);--yk-radius:24px;--yk-radius-sm:20px;--yk-radius-btn:16px;--yk-width:960px;--yk-wide:1160px;--yk-font:var(--serif,Georgia,serif)}
+body.tool-v2[data-site] main header.k-hero{background:var(--yk-bg)!important;color:var(--yk-ink);max-width:var(--yk-wide)!important;margin:8px auto 0!important;padding:clamp(32px,5vw,64px) clamp(20px,5vw,64px)!important;border-radius:var(--yk-radius)!important;text-align:start!important}
+body.tool-v2[data-site] main header.k-hero h1{color:var(--yk-ink)!important;-webkit-text-fill-color:var(--yk-ink);background:none!important;font-size:clamp(2.2rem,6vw,4.8rem)!important;line-height:1.05!important;letter-spacing:-.02em;text-align:start!important;margin:0 0 .35em!important}
+body.tool-v2[data-site] main header.k-hero :is(p,p.sub,.muted){color:var(--yk-ink)!important;text-align:start!important;margin-inline:0!important}
 body.tool-v2[data-site] main header.k-hero :is(.hk-art,.k-perks .k-tag,.k-perks .k-pk){display:none}
-body.tool-v2[data-site] main header.k-hero .hk-new{background:rgba(255,255,255,.1);border:0;color:#f6f1e7;box-shadow:none;text-align:start}
-body.tool-v2[data-site] main header.k-hero .hk-new :is(p,b){color:#f6f1e7!important}
-body.tool-v2[data-site] main header.k-hero :is(a:not(.btn,.sh-go-a),.k-perks button){color:#ffd9a8}
+body.tool-v2[data-site] main header.k-hero .hk-new{background:rgba(255,255,255,.1);border:0;color:var(--yk-ink);box-shadow:none;text-align:start}
+body.tool-v2[data-site] main header.k-hero .hk-new :is(p,b){color:var(--yk-ink)!important}
+body.tool-v2[data-site] main header.k-hero :is(a:not(.btn,.sh-go-a),.k-perks button){color:var(--yk-link)}
 body.tool-v2[data-site] main header.k-hero .k-perks{justify-content:flex-start;margin:.4em 0}
 body.tool-v2[data-site] main header.k-hero .k-perks button{background:none;border:1px solid rgba(246,241,231,.45);min-height:40px}
-body.tool-v2[data-site] main header.k-hero .honest{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.7rem);color:#f3c98b!important}
-body.tool-v2[data-site] main .tool{margin-top:16px;border-radius:24px}
-body.tool-v2[data-site] main .tool .btn-gold,body.tool-v2[data-site] main .tool .ch-pick{background:#f08a5d;color:#1d0c03;border:0;border-radius:16px;min-height:52px}
-body.tool-v2[data-site] main .tool .ch-pick b{color:#1d0c03}
+body.tool-v2[data-site] main header.k-hero .honest{font-family:var(--yk-font);font-size:clamp(1.15rem,2.4vw,1.7rem);color:var(--yk-warm)!important}
+body.tool-v2[data-site] main .tool{margin-top:16px;border-radius:var(--yk-radius)}
+body.tool-v2[data-site] main .tool .btn-gold,body.tool-v2[data-site] main .tool .ch-pick{background:var(--yk-accent);color:var(--yk-accent-ink);border:0;border-radius:var(--yk-radius-btn);min-height:52px}
+body.tool-v2[data-site] main .tool .ch-pick b{color:var(--yk-accent-ink)}
 body.tool-v2 main #ch-app .one{display:none}
-html.dark body.tool-v2[data-site] main header.k-hero,html[data-theme=dark] body.tool-v2[data-site] main header.k-hero{background:#12454f!important}
+html.dark body.tool-v2[data-site] main header.k-hero,html[data-theme=dark] body.tool-v2[data-site] main header.k-hero{background:var(--yk-bg-dark)!important}
 @media(max-width:600px){
 body.tool-v2[data-site="kelim"] .topbar .topnav>*:not([href="/kelim/chanut/"]):not([href="/kelim/shutafim/"]):not([href="/kelim/#mi"]),body.tool-v2[data-site] .crumbs{display:none!important}
-body.tool-v2[data-site] main header.k-hero{margin:10px 12px 0!important;padding:20px 18px!important;border-radius:20px!important}
+body.tool-v2[data-site] main header.k-hero{margin:10px 12px 0!important;padding:20px 18px!important;border-radius:var(--yk-radius-sm)!important}
 body.tool-v2[data-site] main header.k-hero h1{font-size:clamp(1.75rem,8.4vw,2.2rem)!important;margin-bottom:.2em!important}
 body.tool-v2[data-site] main header.k-hero .sub:not(:has(a,button)){display:none}
 body.tool-v2[data-site] main .tool{margin:12px 12px 24px;padding:14px}
@@ -37,7 +42,7 @@ body.home-v2 main header.k-hero h1{order:1;margin:0!important}
 body.home-v2 main header.k-hero .daf-box{order:2;zoom:.55;margin:0 auto!important}
 body.home-v2 main header.k-hero .h-big{order:3;margin:4px 0 12px!important}
 body.home-v2 main header.k-hero .h-cta{order:4;margin:0 0 14px!important}
-body.home-v2 main header.k-hero .h-go{background:#f08a5d!important;color:#1d0c03!important;font-size:1.3rem;min-height:56px}
+body.home-v2 main header.k-hero .h-go{background:var(--yk-accent)!important;color:var(--yk-accent-ink)!important;font-size:1.3rem;min-height:56px}
 body.home-v2 main header.k-hero .h-nums{order:5;margin:0 0 10px!important}
 body.home-v2 main header.k-hero .h-chesed{order:6}
 body.home-v2 main header.k-hero .sub{order:7}
@@ -45,21 +50,21 @@ body.home-v2 main header.k-hero [data-install-wrap]{order:8}
 }
 /* רוחב אחיד לכותרת ולכלי, קשת, ומעבר משותף בין מסכים */
 @media(min-width:601px){
-body.tool-v2[data-site] main header.k-hero,body.tool-v2[data-site] main>.tool{max-width:960px!important;margin-inline:auto!important}
-body.tool-v2[data-site] main header.k-hero{border-radius:50% 50% 28px 28px/90px 90px 28px 28px!important;padding-top:clamp(64px,7vw,96px)!important;text-align:center!important}
+body.tool-v2[data-site] main header.k-hero,body.tool-v2[data-site] main>.tool{max-width:var(--yk-width)!important;margin-inline:auto!important}
+body.tool-v2[data-site] main header.k-hero{border-radius:50% 50% var(--yk-radius) var(--yk-radius)/90px 90px var(--yk-radius) var(--yk-radius)!important;padding-top:clamp(64px,7vw,96px)!important;text-align:center!important}
 body.tool-v2[data-site] main header.k-hero :is(h1,p,p.sub,.hk-new){text-align:center!important;margin-inline:auto!important}
 body.tool-v2[data-site] main header.k-hero .k-perks{justify-content:center}
 body.tool-v2[data-site] main>.tool{padding:clamp(20px,3vw,40px)}
 }
-@media(max-width:600px){body.tool-v2[data-site] main header.k-hero{border-radius:50% 50% 20px 20px/34px 34px 20px 20px!important;padding-top:28px!important}}
+@media(max-width:600px){body.tool-v2[data-site] main header.k-hero{border-radius:50% 50% var(--yk-radius-sm) var(--yk-radius-sm)/34px 34px var(--yk-radius-sm) var(--yk-radius-sm)!important;padding-top:28px!important}}
 body.tool-v2 main header.k-hero h1,body.home-v2 main header.k-hero h1{text-wrap:balance}
 body.tool-v2 main header.k-hero{view-transition-name:yk-hero}
 body.tool-v2 main>.tool:first-of-type{view-transition-name:yk-tool}
 ::view-transition-group(yk-hero),::view-transition-group(yk-tool){animation-duration:.28s}
 body.tool-v2[data-site] main :is(.btn,.ch-pick){transition:transform .15s,box-shadow .15s}
 body.tool-v2[data-site] main :is(.btn,.ch-pick):active{transform:scale(.98)}
-@media(hover:hover){body.tool-v2[data-site] main :is(.btn-gold,.ch-pick):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(14,59,67,.22)}}
-body:is(.tool-v2,.home-v2) main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #c9a46a;outline-offset:3px}
+@media(hover:hover){body.tool-v2[data-site] main :is(.btn-gold,.ch-pick):hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--yk-shadow)}}
+body:is(.tool-v2,.home-v2) main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--yk-focus);outline-offset:3px}
 html.a-rm body:is(.tool-v2,.home-v2) *{transition:none!important}
 html.a-rm body.tool-v2 main :is(header.k-hero,.tool){view-transition-name:none}
 @media(prefers-reduced-motion:reduce){body:is(.tool-v2,.home-v2) *{transition:none!important}body.tool-v2 main :is(header.k-hero,.tool){view-transition-name:none}}
@@ -69,14 +74,13 @@ body.tool-v2 main p.one{display:none}
 @media(max-width:600px){body.tool-v2 main #ch-app p.one{display:block}}
 /* מחשב: כותרת נמוכה יותר, כדי שהכלי יתחיל במסך הראשון */
 @media(min-width:601px){
-body.tool-v2[data-site] main header.k-hero{padding:40px clamp(20px,5vw,64px) 24px!important;border-radius:50% 50% 24px 24px/52px 52px 24px 24px!important}
+body.tool-v2[data-site] main header.k-hero{padding:40px clamp(20px,5vw,64px) 24px!important;border-radius:50% 50% var(--yk-radius) var(--yk-radius)/52px 52px var(--yk-radius) var(--yk-radius)!important}
 body.tool-v2[data-site] main header.k-hero h1{font-size:clamp(2rem,3.6vw,2.9rem)!important;margin-bottom:.2em!important}
 body.tool-v2[data-site] main header.k-hero .sub{margin-block:.2em!important}
 body.tool-v2[data-site] main header.k-hero .honest{margin-block:.1em!important}
 body.tool-v2[data-site] main>.tool{margin-top:12px!important}
 }
 body.tool-v2[data-site] main .ch-pn{color:#3d4a4e;opacity:1}
-html[data-theme=dark] body.home-v2 main header.k-hero :is(h1,h1 *,.h-big,.h-big *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 /* BMI: שומרים מקום לתוצאה לפני שהיא נטענת, בלי קפיצה */
 body.tool-v2 main #bmi-res[hidden]{display:block!important;visibility:hidden;min-height:325px}
 body.tool-v2 main #bmi-res{min-height:325px}
@@ -84,3 +88,64 @@ body.tool-v2 main #bmi-res{min-height:325px}
 body.tool-v2[data-site] main header.k-hero .k-favtop{top:44px!important;left:22px!important}
 @media(max-width:600px){body.tool-v2[data-site] main header.k-hero .k-favtop{top:30px!important;left:12px!important}
 body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:center;gap:8px;flex-wrap:wrap}}
+/* למילים בגמרא: שומרים מקום לכלי לפני שנטען, בלי קפיצה */
+body.tool-v2 main #gm-app{min-height:100vh}
+/* מוהל ומתנה (yk-page): אותו צבע, פינות וכפתור ראשי, בלי לשנות את מבנה הדף */
+@media screen{
+body.yk-page header.hero{background:var(--yk-bg)!important;color:var(--yk-ink);max-width:var(--yk-width)!important;margin:8px auto 16px!important;border-radius:var(--yk-radius)}
+body.yk-page header.hero::before{display:none}
+body.yk-page header.hero :is(h1,.sub){color:var(--yk-ink)!important}
+body.yk-page header.hero .slogan{color:var(--yk-warm)!important}
+body.yk-page header.hero .btn-gold{background:var(--yk-accent);color:var(--yk-accent-ink);border-color:transparent}
+body.yk-page .mt-hero{background:var(--yk-bg);color:var(--yk-ink);border-radius:var(--yk-radius-sm)}
+body.yk-page :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--yk-focus);outline-offset:3px}
+}
+@media screen and (max-width:600px){body.yk-page header.hero{margin:10px 12px 14px!important;border-radius:var(--yk-radius-sm)}}
+/* בלי קפיצות: כלים שנבנים ב-JS שומרים מקום מראש (הכותרת קצרה, אז הם כבר במסך הראשון). נמצא קפיצה? yukra_gate.py --cls */
+@media(max-width:600px){
+body.tool-v2 main :is(#ch-app,#kh-app,#bg-app,#ish,#cm-gallery,.oa-today,#lv-card){min-height:100vh}
+body.tool-v2 main #tr-today{min-height:375px}
+body.tool-v2 main #ch-weekline{min-height:51px}
+body.tool-v2 main #nn-board{min-height:306px}
+body.tool-v2 main #gx-breath{min-height:487px}
+body.tool-v2 main #tz-code{min-height:271px}
+body.tool-v2 main #cs-head{min-height:96px}
+body.tool-v2 main #cs-dots{min-height:94px}
+body.tool-v2 main #lv-stages{min-height:150px}
+body.tool-v2 main :is(#kr-wake,#bk-wake)[hidden]{display:block!important;visibility:hidden;min-height:44px}
+body.tool-v2 main #ms-demo[hidden]{display:block!important;visibility:hidden;min-height:170px}
+body.tool-v2 main #tz-view[hidden]{display:block!important;visibility:hidden;min-height:636px}
+}
+/* תיבת "קרה משהו?" (itzuv.js) נדחפת לתוך הכותרת אחרי הטעינה: נמוכה, כדי שתקפוץ פחות */
+@media(max-width:600px){
+body.tool-v2[data-site] main header.k-hero .hk-top{margin:.3rem 0;padding:.4rem}
+body.tool-v2[data-site] main header.k-hero .hk-top label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.tool-v2[data-site] main header.k-hero .hk-top div{flex-wrap:nowrap}
+body.tool-v2[data-site] main header.k-hero .hk-top input{min-width:0;flex:1}
+body.tool-v2[data-site] main header.k-hero .hk-top a{display:block;font-size:.8rem;margin-top:.2rem}
+}
+body.tool-v2[data-site] main header.k-hero .hk-top a{color:#0b6b3a}
+
+/* דפי הבית בשפות הזרות (yk-hub): אותה כותרת פטרול עם קשת וכפתור קורל של דף הבית בעברית */
+body.yk-hub main#main{display:flex;flex-direction:column}
+body.yk-hub main#main>*{width:100%;box-sizing:border-box}
+body.yk-hub main#main>header.k-hero{order:-1;background:var(--yk-bg)!important;color:var(--yk-ink)!important;max-width:var(--yk-width)!important;margin:8px auto 12px!important;padding:56px clamp(20px,5vw,64px) 28px!important;border-radius:50% 50% var(--yk-radius) var(--yk-radius)/70px 70px var(--yk-radius) var(--yk-radius)!important;box-shadow:none;text-align:center}
+body.yk-hub main header.k-hero h1{color:var(--yk-ink)!important;-webkit-text-fill-color:var(--yk-ink);background:none!important;font-size:clamp(1.9rem,4.4vw,3.2rem)!important;line-height:1.1!important;margin:0 0 .3em;text-wrap:balance;overflow-wrap:anywhere}
+body.yk-hub main header.k-hero .sub{color:var(--yk-ink)!important;margin:0 auto!important;max-width:36em}
+body.yk-hub main header.k-hero .actions{display:flex;justify-content:center;margin:18px 0 0}
+body.yk-hub main header.k-hero .actions .btn-gold{background:var(--yk-accent)!important;color:var(--yk-accent-ink)!important;border:0;border-radius:var(--yk-radius-btn);min-height:56px;box-shadow:none;font-size:1.2rem;display:inline-flex;align-items:center}
+body.yk-hub main header.k-hero .k-favtop{top:36px!important;left:18px!important}
+body.yk-hub main :is(a,button,input,summary):focus-visible{outline:3px solid var(--yk-focus);outline-offset:3px}
+body.yk-hub #yk-tools{scroll-margin-top:70px}
+html[data-theme=dark] body.yk-hub main#main>header.k-hero{background:var(--yk-bg-dark)!important}
+/* מאות כרטיסים: מה שמחוץ למסך לא מחושב עד שמגיעים אליו */
+html:not(.cv-off) body.yk-hub main .dom:not(.hk-car)>*{content-visibility:auto;contain-intrinsic-size:auto 120px}
+html:not(.cv-off) body.yk-hub main>section.k-sec~section.k-sec~section.k-sec{content-visibility:auto;contain-intrinsic-size:auto 2000px}
+@media(max-width:360px){body.yk-hub .hk-lang{flex-wrap:wrap}}
+@media(max-width:600px){
+body.yk-hub main#main>header.k-hero{width:calc(100% - 24px);margin:8px auto 10px!important;padding:30px 16px 20px!important;border-radius:50% 50% var(--yk-radius-sm) var(--yk-radius-sm)/34px 34px var(--yk-radius-sm) var(--yk-radius-sm)!important}
+body.yk-hub main header.k-hero h1{font-size:clamp(1.6rem,7.6vw,2.2rem)!important}
+body.yk-hub .topbar .in{flex-wrap:wrap}
+body.yk-hub .topbar .topnav{flex-wrap:wrap;justify-content:center;gap:4px 10px;min-width:0}
+}
+@media print{body.yk-hub main header.k-hero{display:none!important}}

@@ -25,6 +25,17 @@ def page_file(url):
     return PAGES / url.strip("/") / "index.html"
 
 
+def slim(idx):
+    """אותו חיפוש בקובץ קטן יותר (שער הכלים: עד 300KB): פריט שמילותיו כלולות בפריט אחר של אותו כלי נשמט."""
+    out = {}
+    for url, (main_text, items) in idx.items():
+        sets = [set(o.split()) for o in items]
+        keep = [o for i, o in enumerate(items)
+                if not any(sets[i] < sets[j] or (sets[i] == sets[j] and j < i) for j in range(len(items)) if j != i)]
+        out[url] = [main_text, "|".join(o.replace("|", " ") for o in keep)]
+    return out
+
+
 def write(p, t):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(t, encoding="utf-8", newline="\n")
@@ -154,7 +165,7 @@ def script(data, gates):
       var a = li.firstChild, e = IDX[a.getAttribute('data-hh')], main = norm(e[0]), best = '', score = 0;
       ws.forEach(function (w) { if (has(main, w)) score += 10; });
       var opt = 0;
-      e[1].forEach(function (o) {
+      (e[1] ? e[1].split('|') : []).forEach(function (o) {
         var h = norm(o), c = 0;
         ws.forEach(function (w) { if (has(h, w)) c++; });
         if (c > opt) { opt = c; best = o; }
@@ -175,7 +186,7 @@ def script(data, gates):
   q.addEventListener('input', run);
   if (q.value) run();
 })();
-""" % json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
+""" % json.dumps(slim(idx), ensure_ascii=False, separators=(",", ":"))
     write(ROOT / "assets" / "halacha-hub.js", js)
 
 

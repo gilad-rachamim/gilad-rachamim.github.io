@@ -1,0 +1,18 @@
+{
+ "page": "/bait/chayot/dag-zahav/",
+ "steps": [
+  {
+   "fill": "[data-len]",
+   "value": "20"
+  },
+  {
+   "fill": "[data-num]",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "contains": "לפחות 384 ליטר"
+ },
+ "timeout": 30
+}

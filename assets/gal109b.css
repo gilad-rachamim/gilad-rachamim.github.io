@@ -1,0 +1,9 @@
+.g109b-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:flex-end}
+.g109b-row label{display:flex;flex-direction:column;gap:2px;font-weight:700;flex:1 1 130px}
+.g109b-row select,.g109b-row input,.g109b-row button{min-height:44px;font-size:1.05rem;max-width:100%;width:100%}
+.g109b-row button{flex:1 1 130px;width:auto}
+.g109b-out{margin:8px 0;padding-inline-start:20px;font-size:1.1rem}
+.g109b-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g109b-q button{margin:4px 2px;min-height:44px;min-width:44px}
+.g109b-q button.ok{background:#16794a;color:#fff}
+.g109b-q button.no{background:#b42318;color:#fff}

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/halacha/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hh-q",
+   "value": "мукце"
+  }
+ ],
+ "expect": {
+  "selector": "#hh-results",
+  "contains": "Мукце"
+ },
+ "timeout": 30
+}

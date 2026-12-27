@@ -111,13 +111,19 @@
       msg('מקודדים ל-MP3…', ''); p.hidden = false; p.value = 0;
       if (!worker) worker = new Worker('/assets/shir-chituch-enc.js');
       return new Promise(function (ok, bad) {
+        // 60 שניות בלי שום הודעה מהמקודד = הקובץ שלו חסום או תקוע
+        var t = null;
+        function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; bad({ he: 'לא הצלחנו לטעון את המקודד. בודקים חיבור לאינטרנט ומנסים שוב.' }); }
+        function kick() { clearTimeout(t); t = setTimeout(lost, 60000); }
+        kick();
         worker.onmessage = function (e) {
           var d = e.data;
+          kick();
           if (d.p != null) p.value = d.p;
-          if (d.error) bad({ he: 'לא הצלחנו להכין את הקובץ. נסו קטע קצר יותר או רענון של הדף.' });
-          else if (d.blob) ok(d.blob);
+          if (d.error) { clearTimeout(t); bad({ he: 'לא הצלחנו להכין את הקובץ. נסו קטע קצר יותר או רענון של הדף.' }); }
+          else if (d.blob) { clearTimeout(t); ok(d.blob); }
         };
-        worker.onerror = function () { worker = null; bad({ he: 'לא הצלחנו לטעון את המקודד. בודקים חיבור לאינטרנט ומנסים שוב.' }); };
+        worker.onerror = lost;
         var tr = [s.l.buffer]; if (s.r) tr.push(s.r.buffer);
         worker.postMessage({ l: s.l.buffer, r: s.r ? s.r.buffer : null, sr: s.sr, kbps: kbps }, tr);
       });

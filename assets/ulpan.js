@@ -39,11 +39,27 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden && !rec) dropMic(); });
   }
   function dropMic() { Object.keys(kept).forEach(function (k) { kept[k].getTracks().forEach(function (t) { t.stop(); }); }); kept = {}; }
+  // הורדה/שליחה עם שומר: נכשלת אחרי ms בלי שום התקדמות (שרת חסום לא משאיר את "טוען…" לנצח)
+  function net(url, o, ms, read) {
+    var ac = window.AbortController ? new AbortController() : null; if (ac) o.signal = ac.signal;
+    return new Promise(function (ok, bad) {
+      var t = null;
+      function kick() { clearTimeout(t); t = setTimeout(function () { bad(new Error('timeout')); if (ac) ac.abort(); }, ms); }
+      kick();
+      fetch(url, o).then(function (r) { kick(); return read(r, kick); }).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); bad(e); });
+    });
+  }
+  function blobOf(r, kick) {
+    if (!r.ok) throw new Error(r.status);
+    if (!r.body || !r.body.getReader) return r.blob();
+    var rd = r.body.getReader(), chunks = [];
+    return rd.read().then(function step(x) { if (x.done) return new Blob(chunks); chunks.push(x.value); kick(); return rd.read().then(step); });
+  }
   function loadBot() {
     var name = (hparam('n') || 'שיר מבוט הקריוקי').slice(0, 60);
     document.documentElement.classList.add('ul-frombot');
     $('ul-mname').textContent = 'טוען את השיר…'; msg('טוען את השיר מבוט הקריוקי…'); busy = true;
-    return fetch(HUB + '/kf/wa/' + SONG).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+    return net(HUB + '/kf/wa/' + SONG, {}, 30000, blobOf).then(function (b) {
       busy = false; st.words = ''; st.wordsOf = null; $('ul-words').value = '';
       return loadFile(new File([b], name + '.mp4', { type: 'video/mp4' })).then(function () {
         if (!music) throw new Error('decode');
@@ -64,8 +80,8 @@
     function sendTg(b, clip) {
       b.disabled = true; b.textContent = 'שולח…'; used(clip ? 'tg_send_clip' : 'tg_send');
       var h = { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }; if (clip) h['X-Clip'] = '1';
-      fetch(HUB + '/kf/studio-send', { method: 'POST', headers: h, body: blob })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.');
+      net(HUB + '/kf/studio-send', { method: 'POST', headers: h, body: blob }, 180000, function (r) { if (!r.ok) throw new Error(r.status); }) // בהעלאה אין אחוזים, לכן זמן ארוך
+        .then(function () { b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.');
           // נסגרים לבד, כדי שרואים מיד את השיר בצ'אט בלי ללחוץ על X
           setTimeout(function () { var w = window.Telegram && window.Telegram.WebApp; if (w && w.close) w.close(); }, 900); })
         .catch(function () { b.disabled = false; b.textContent = '📩 לנסות לשלוח שוב'; msg('השליחה לא הצליחה. בודקים אינטרנט ומנסים שוב.'); });
