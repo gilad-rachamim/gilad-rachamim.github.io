@@ -81,7 +81,6 @@ body.tool-v2[data-site] main header.k-hero .honest{margin-block:.1em!important}
 body.tool-v2[data-site] main>.tool{margin-top:12px!important}
 }
 body.tool-v2[data-site] main .ch-pn{color:#3d4a4e;opacity:1}
-html[data-theme=dark] body.home-v2 main header.k-hero :is(h1,h1 *,.h-big,.h-big *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 /* BMI: שומרים מקום לתוצאה לפני שהיא נטענת, בלי קפיצה */
 body.tool-v2 main #bmi-res[hidden]{display:block!important;visibility:hidden;min-height:325px}
 body.tool-v2 main #bmi-res{min-height:325px}
@@ -126,3 +125,27 @@ body.tool-v2[data-site] main header.k-hero .hk-top input{min-width:0;flex:1}
 body.tool-v2[data-site] main header.k-hero .hk-top a{display:block;font-size:.8rem;margin-top:.2rem}
 }
 body.tool-v2[data-site] main header.k-hero .hk-top a{color:#0b6b3a}
+
+/* דפי הבית בשפות הזרות (yk-hub): אותה כותרת פטרול עם קשת וכפתור קורל של דף הבית בעברית */
+body.yk-hub main#main{display:flex;flex-direction:column}
+body.yk-hub main#main>*{width:100%;box-sizing:border-box}
+body.yk-hub main#main>header.k-hero{order:-1;background:var(--yk-bg)!important;color:var(--yk-ink)!important;max-width:var(--yk-width)!important;margin:8px auto 12px!important;padding:56px clamp(20px,5vw,64px) 28px!important;border-radius:50% 50% var(--yk-radius) var(--yk-radius)/70px 70px var(--yk-radius) var(--yk-radius)!important;box-shadow:none;text-align:center}
+body.yk-hub main header.k-hero h1{color:var(--yk-ink)!important;-webkit-text-fill-color:var(--yk-ink);background:none!important;font-size:clamp(1.9rem,4.4vw,3.2rem)!important;line-height:1.1!important;margin:0 0 .3em;text-wrap:balance;overflow-wrap:anywhere}
+body.yk-hub main header.k-hero .sub{color:var(--yk-ink)!important;margin:0 auto!important;max-width:36em}
+body.yk-hub main header.k-hero .actions{display:flex;justify-content:center;margin:18px 0 0}
+body.yk-hub main header.k-hero .actions .btn-gold{background:var(--yk-accent)!important;color:var(--yk-accent-ink)!important;border:0;border-radius:var(--yk-radius-btn);min-height:56px;box-shadow:none;font-size:1.2rem;display:inline-flex;align-items:center}
+body.yk-hub main header.k-hero .k-favtop{top:36px!important;left:18px!important}
+body.yk-hub main :is(a,button,input,summary):focus-visible{outline:3px solid var(--yk-focus);outline-offset:3px}
+body.yk-hub #yk-tools{scroll-margin-top:70px}
+html[data-theme=dark] body.yk-hub main#main>header.k-hero{background:var(--yk-bg-dark)!important}
+/* מאות כרטיסים: מה שמחוץ למסך לא מחושב עד שמגיעים אליו */
+html:not(.cv-off) body.yk-hub main .dom:not(.hk-car)>*{content-visibility:auto;contain-intrinsic-size:auto 120px}
+html:not(.cv-off) body.yk-hub main>section.k-sec~section.k-sec~section.k-sec{content-visibility:auto;contain-intrinsic-size:auto 2000px}
+@media(max-width:360px){body.yk-hub .hk-lang{flex-wrap:wrap}}
+@media(max-width:600px){
+body.yk-hub main#main>header.k-hero{width:calc(100% - 24px);margin:8px auto 10px!important;padding:30px 16px 20px!important;border-radius:50% 50% var(--yk-radius-sm) var(--yk-radius-sm)/34px 34px var(--yk-radius-sm) var(--yk-radius-sm)!important}
+body.yk-hub main header.k-hero h1{font-size:clamp(1.6rem,7.6vw,2.2rem)!important}
+body.yk-hub .topbar .in{flex-wrap:wrap}
+body.yk-hub .topbar .topnav{flex-wrap:wrap;justify-content:center;gap:4px 10px;min-width:0}
+}
+@media print{body.yk-hub main header.k-hero{display:none!important}}

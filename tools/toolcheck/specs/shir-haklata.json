@@ -1,0 +1,40 @@
+{
+ "page": "/kelim/shir/haklata/",
+ "steps": [
+  {
+   "click": "#sh-demo-mp3"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-msg",
+  "matches": "מוכן|Ready!|¡Listo!|Prêt !"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*shir-dsp-worker.js*",
+   "error": {
+    "selector": "#sh-msg",
+    "matches": "לא הצלחנו לטעון את המקודד",
+    "matches_en": "(couldn.t|could not) load the encoder",
+    "matches_es": "No se pudo cargar el codificador",
+    "matches_fr": "Impossible de charger l.encodeur"
+   },
+   "within": 200
+  },
+  {
+   "block": "*/vendor/lamejs/*",
+   "error": {
+    "selector": "#sh-msg",
+    "matches": "לא הצלחנו לטעון את המקודד",
+    "matches_en": "(couldn.t|could not) load the encoder",
+    "matches_es": "No se pudo cargar el codificador",
+    "matches_fr": "Impossible de charger l.encodeur"
+   },
+   "within": 200
+  }
+ ],
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/"
+ ]
+}

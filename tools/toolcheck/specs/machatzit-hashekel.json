@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/machatzit-hashekel/",
+ "steps": [
+  {
+   "fill": "#g109c-ppl",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "[data-calc=\"half\"] .g109c-out",
+  "contains": "בני בית: 7. מטבעות של חצי שקל: 21. סך הכ"
+ },
+ "timeout": 30
+}

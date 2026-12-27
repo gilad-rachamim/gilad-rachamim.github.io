@@ -1,0 +1,1 @@
+{"page":"/kesef/mechir-monit/","steps":[{"fill":"#g104-km","value":"8"},{"fill":"#g104-min","value":"18"}],"expect":{"selector":"[data-total]","matches":"53[.,]46"}}

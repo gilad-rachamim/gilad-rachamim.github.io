@@ -1,0 +1,9 @@
+{
+ "page": "/kesef/kupat-gemel-lehashkaa/",
+ "steps": [
+  {"fill": "[data-g108a-month]", "value": "1000"},
+  {"fill": "[data-g108a-years]", "value": "20"}
+ ],
+ "expect": {"selector": "[data-g108a-total]", "matches": "[1-9][0-9,]+ ₪"},
+ "timeout": 30
+}

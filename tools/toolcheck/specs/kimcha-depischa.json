@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/kimcha-depischa/",
+ "steps": [
+  {
+   "fill": "#g109c-meal",
+   "value": "50"
+  },
+  {
+   "fill": "#g109c-kppl",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": "[data-calc=\"kim\"] .g109c-out",
+  "contains": "נפשות: 6, סעודות: 1, תוספת: 0.00 ₪. סך ה"
+ },
+ "timeout": 30
+}
