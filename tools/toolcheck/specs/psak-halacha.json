@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/halacha/",
+ "steps": [
+  {
+   "fill": "#hh-q",
+   "value": "ערלה"
+  }
+ ],
+ "expect": {
+  "selector": "#hh-results",
+  "contains": "ערלה"
+ },
+ "timeout": 30
+}

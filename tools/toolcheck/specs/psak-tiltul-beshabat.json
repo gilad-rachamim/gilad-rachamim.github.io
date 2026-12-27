@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tiltul-beshabat/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "מפתח"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "אסור"
+ },
+ "timeout": 30
+}
