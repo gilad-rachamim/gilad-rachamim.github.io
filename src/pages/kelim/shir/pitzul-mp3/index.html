@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "shir_pitzul",
+ "title": "פיצול קובץ MP3 לחלקים – MP3 Splitter בלחיצה | הכלים של גילעד רחמים",
+ "description": "פצלו קובץ MP3 ארוך לחלקים לפי דקות או גודל, והורידו את כולם",
+ "og_title": "פיצול קובץ MP3 – מחלקים שיעור ארוך לחלקים",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "השיר שלי",
+   "/kelim/shir/"
+  ],
+  [
+   "פיצול MP3",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.6rem 0;min-height:1.3em}.kd-plan.warn{color:#f0a868}.kd-plan.ok{color:var(--gold)}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}#pz-audio{display:block;width:100%;margin:.5rem 0}#pz-audio[hidden]{display:none}.pz-prog{width:100%;height:10px;margin:.4rem 0}.pz-list{list-style:none;padding:0;margin:0}.pz-part{border-bottom:1px solid var(--line);padding:.7rem 0}.pz-part input{width:100%;box-sizing:border-box;text-align:center}.pz-meta{display:block;color:var(--muted);font-size:.92rem;margin-top:.3rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מפצלים קובץ MP3 ארוך לכמה קבצים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בוחרים את הקובץ, מסמנים איך לחלק – כל כמה דקות, לפי גודל, למספר חלקים או לפי זמנים – וכל החלקים מופיעים מיד. מורידים אותם אחד אחד או את כולם יחד בקובץ ZIP.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לפצל שיעור של שעתיים ויותר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אין מגבלת אורך. הכלי קורא את הקובץ בחתיכות קטנות ולא טוען את כולו לזיכרון, ולכן גם הקלטה ארוכה מאוד נפתחת. בקובץ גדול הקריאה נמשכת כמה שניות.\"}}, {\"@type\": \"Question\", \"name\": \"הפיצול פוגע באיכות השמע?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. ההקלטה לא מקודדת מחדש: כל חלק הוא העתק של הנתונים המקוריים, ולכן האיכות זהה לקובץ המקור.\"}}, {\"@type\": \"Question\", \"name\": \"הקובץ עולה לשרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. כל העבודה נעשית בתוך הדפדפן שלכם, וההקלטה לא נשלחת לשום מקום. זה גם חוסך את זמן ההעלאה של קובץ גדול.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחלקים קובץ שמע כך שיעבור בוואטסאפ או במייל?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מסמנים \\\"לפי גודל\\\" וכותבים כמה מגה-בייט לכל היותר בכל חלק, למשל 16. ב-Gmail אפשר לצרף עד 25 מגה-בייט להודעה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לפצל לפי דקות מדויקות ולתת שם לכל חלק?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בוחרים \\\"לפי זמנים\\\", כותבים מתי מתחיל כל חלק, ומשנים את השם בשדה שמעל כל חלק. החיתוך נעשה בסטייה של כמה מאיות שנייה.\"}}, {\"@type\": \"Question\", \"name\": \"זה עובד בטלפון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בדפדפן של אנדרואיד ושל אייפון, בלי להתקין אפליקציה. הקבצים נשמרים בתיקיית ההורדות או באפליקציית הקבצים.\"}}, {\"@type\": \"Question\", \"name\": \"מה ההבדל בין פיצול לחיתוך קובץ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בפיצול כל ההקלטה נשמרת ומתחלקת לכמה קבצים. בחיתוך שומרים קטע אחד ומוותרים על השאר. כאן אפשר את שניהם, ולשיר עם כניסה ויציאה הדרגתית מתאים יותר כלי חיתוך השיר.\"}}, {\"@type\": \"Question\", \"name\": \"זה באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. זה חלק ממיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-mp3-frames.js\" defer></script><script src=\"/assets/shir-pitzul-mp3.js\" defer></script>"
+} -->
+
+<header class="k-hero">
+  <h1>פיצול קובץ MP3 – מחלקים שיעור ארוך לכמה חלקים</h1>
+  <p class="sub">בחרו קובץ, בחרו איך לפצל, והורידו כל חלק בנפרד או את כולם ב-ZIP. הקובץ נשאר אצלכם והאיכות לא משתנה.</p>
+</header>
+
+<div class="tool" id="pz-tool">
+  <p class="kd-safe">🔒 הקובץ לא עולה לשום מקום: החיתוך נעשה בתוך הטלפון או המחשב שלכם, בלי קידוד מחדש.</p>
+  <label class="kd-drop" id="pz-drop" for="pz-file"><b>🎧 לבחור קובץ MP3</b>שיעור, הרצאה או שיר. במחשב אפשר גם לגרור לכאן.<input id="pz-file" type="file" accept="audio/*,.mp3" hidden></label>
+  <p class="kd-info" id="pz-name" aria-live="polite">טוענים הקלטה לדוגמה…</p>
+  <audio id="pz-audio" controls preload="metadata" hidden></audio>
+  <progress id="pz-prog" class="pz-prog" max="1" value="0" hidden aria-label="התקדמות"></progress>
+  <fieldset class="kd-modes"><legend>איך לחלק?</legend>
+    <label><input type="radio" name="pz-mode" value="min" checked>כל כמה דקות</label>
+    <label><input type="radio" name="pz-mode" value="size">לפי גודל</label>
+    <label><input type="radio" name="pz-mode" value="parts">למספר חלקים</label>
+    <label><input type="radio" name="pz-mode" value="times">לפי זמנים</label>
+    <label><input type="radio" name="pz-mode" value="one">קטע אחד</label>
+  </fieldset>
+  <div class="field" data-pz="min"><label for="pz-min">דקות בכל חלק</label><input id="pz-min" type="number" inputmode="decimal" min="0.1" step="any" value="30"></div>
+  <div class="field" data-pz="size" hidden><label for="pz-mb">גודל מרבי לכל חלק (מ״ב)</label><input id="pz-mb" type="number" inputmode="decimal" min="0.05" step="any" value="16"></div>
+  <div class="field" data-pz="parts" hidden><label for="pz-n">מספר החלקים</label><input id="pz-n" type="number" inputmode="numeric" min="2" max="200" value="3"></div>
+  <div data-pz="times" hidden>
+    <div class="field"><label for="pz-times">מתי מתחיל כל חלק (מופרד בפסיקים)</label><textarea id="pz-times" rows="2" dir="ltr" placeholder="0:00, 25:00, 51:30"></textarea></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark">📍 לסמן את הרגע הנוכחי בנגן</button></div>
+  </div>
+  <div data-pz="one" hidden>
+    <div class="field"><label for="pz-from">התחלה (דקות:שניות)</label><input id="pz-from" type="text" dir="ltr" autocomplete="off" value="0:00"></div>
+    <div class="field"><label for="pz-to">סוף (דקות:שניות)</label><input id="pz-to" type="text" dir="ltr" autocomplete="off" value="1:00"></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark-a">📍 להתחיל מהרגע בנגן</button> <button type="button" class="btn btn-line btn-sm" id="pz-mark-b">📍 לסיים ברגע בנגן</button></div>
+  </div>
+  <div class="field"><label for="pz-base">שם לקבצים</label><input id="pz-base" type="text" autocomplete="off"></div>
+  <p class="kd-plan" id="pz-msg" aria-live="polite"></p>
+  <div class="kd-box" id="pz-box" hidden>
+    <ol class="pz-list" id="pz-list"></ol>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="pz-zip">⬇️ להוריד את כולם ב-ZIP</button></div>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="חיתוך ופיצול MP3 ארוך לחלקים בחינם, בלי להעלות את הקובץ: https://hakelim.com/kelim/shir/pitzul-mp3/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+  <nav class="gr-links" aria-label="כלים קרובים"><a href="/kelim/shir/chituch/">✂️ חיתוך שיר לרינגטון</a> · <a href="/kelim/shir/mp4-mp3/">ממיר ל-MP3</a> · <a href="/kelim/tamlul/">תמלול</a> · <a href="/kelim/shir/">כל כלי השיר</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">פיצול קובץ שמע לחלקים, בלי להעלות אותו</h2>
+  <p>הקלטה של שיעור, הרצאה או ישיבה יוצאת לא פעם כקובץ אחד של שעה ויותר. קשה לשלוח אותו, קשה למצוא בו את המקום שבו הפסקתם, ונגן פשוט או רדיו ברכב לא תמיד זוכרים איפה עמדתם. כאן מחלקים אותו לקבצים קצרים בתוך הדפדפן: בוחרים את הקובץ, קובעים איך לחלק, ומקבלים מיד רשימה של חלקים, ולכל אחד שם, זמנים, אורך וגודל. בכניסה לדף כבר מחכה הקלטה קצרה לדוגמה, מחולקת לשלושה חלקים, כדי שתוכלו להשמיע ולהוריד עוד לפני שתבחרו קובץ משלכם.</p>
+  <p>אתרים רבים לחיתוך שמע מבקשים קודם להעלות את הקובץ לשרת, לחכות, ואז להוריד אותו בחזרה. בקובץ של שיעור שלם, בחיבור איטי, זו המתנה ארוכה, וההקלטה נשמרת אצל מישהו אחר. כאן שום דבר לא עולה: הטלפון או המחשב שלכם עושים את כל העבודה.</p>
+  <h2>איך לפצל קובץ MP3, צעד אחרי צעד</h2>
+  <ol>
+    <li><b>לוחצים "לבחור קובץ MP3"</b> ובוחרים את ההקלטה. במחשב אפשר גם לגרור את הקובץ אל המסגרת.</li>
+    <li><b>ממתינים כמה שניות</b> בזמן שהכלי עובר על הקובץ. פס ההתקדמות מראה כמה נשאר, ואחריו מופיעים שם הקובץ, אורכו וגודלו.</li>
+    <li><b>בוחרים איך לחלק</b> ומשנים את המספר או את הזמנים. רשימת החלקים מתעדכנת אחרי כל שינוי.</li>
+    <li><b>נותנים שמות</b>: כותבים שם כללי לקבצים, ואם רוצים משנים גם את השם של חלק מסוים.</li>
+    <li><b>בודקים בלחיצה על "להשמיע"</b> שכל חלק מתחיל ונגמר במקום הנכון, ואז מורידים אחד אחד או את כולם ב-ZIP.</li>
+  </ol>
+  <h2>MP3 Splitter אונליין – Audio Splitter בעברית</h2>
+  <p>מי שמחפש MP3 Splitter או Audio Splitter מוצא בדרך כלל דפים באנגלית, עם הרשמה, פרסומות או מגבלה על אורך הקובץ. כאן הכול כתוב בעברית, מימין לשמאל, עם שמות קבצים בעברית, בלי חשבון ובלי התקנה. הכלי מיועד לקובצי MP3 בלבד, ודווקא בזכות זה הוא יכול לחתוך אותם בלי לפתוח ולדחוס מחדש את השמע.</p>
+  <h2>פיצול לפי דקות, לפי מספר חלקים או לפי גודל</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">מה בוחרים</th><th scope="col">מתי זה מתאים</th></tr></thead><tbody>
+    <tr><td>כל כמה דקות</td><td>חלוקה לשיעורים קצרים להאזנה בדרך, למשל כל 30 דקות. זנב של כמה שניות בסוף מצטרף לחלק שלפניו</td></tr>
+    <tr><td>לפי גודל</td><td>כשיש תקרה לגודל קובץ מצורף. כותבים כמה מגה-בייט לכל היותר בכל חלק</td></tr>
+    <tr><td>למספר חלקים</td><td>כשרוצים בדיוק שניים, שלושה או חמישה חלקים שווים</td></tr>
+    <tr><td>לפי זמנים</td><td>כשיודעים איפה מתחיל כל נושא, למשל <span dir="ltr">0:00, 25:00, 51:30</span></td></tr>
+    <tr><td>קטע אחד</td><td>כשצריך רק חלק אחד מתוך ההקלטה, מזמן התחלה עד זמן סוף</td></tr>
+  </tbody></table>
+  <p>את הזמנים כותבים כדקות ושניות, ובהקלטה ארוכה אפשר גם עם שעות, כמו <span dir="ltr">1:05:00</span>. מספר בלי נקודתיים נחשב דקות.</p>
+  <h2>לפצל הקלטה של שיעור או הרצאה ארוכה</h2>
+  <p>כדאי לחלק במקום שבו מתחיל נושא חדש, ולא רק לפי השעון. מנגנים את ההקלטה בנגן שבדף, עוצרים כשמגיעים לסוגיה הבאה ולוחצים "לסמן את הרגע הנוכחי". כך נבנית רשימת הזמנים בלי להקליד. אחר כך משנים את שם כל חלק, למשל "הלכות ברכות – פתיחה" ו"הלכות ברכות – ברכת המזון", וכך מי שמקבל את הקבצים יודע מה יש בכל אחד. אם שכחתם היכן התחיל נושא מסוים, אפשר קודם להפוך את ההקלטה לטקסט בכלי ה<a href="/kelim/tamlul/">תמלול</a> ולחפש שם את המילים.</p>
+  <h2>חיתוך קובץ שמע לחלקים שווים</h2>
+  <p>בחירה ב"למספר חלקים" מחלקת את אורך ההקלטה שווה בשווה. שיעור של תשעים דקות בשלושה חלקים ייתן שלושה קבצים של שלושים דקות. בקובץ שנשמר בקצב משתנה הגדלים של החלקים עשויים להיות שונים זה מזה, כי קטע עם הרבה שתיקות תופס פחות מקום, אבל האורך שלהם זהה.</p>
+  <h2>לחלק קובץ MP3 כדי לשלוח בוואטסאפ ובמייל</h2>
+  <p>בקצב של 128 קילובִּיט, שכל דקה בו תופסת קצת פחות ממגה-בייט, שעה של הקלטה היא בערך 55 מגה-בייט. זה יותר ממה ש-Gmail מצרף להודעה אחת. בוחרים "לפי גודל", כותבים 16 או 20, ומקבלים חלקים שעוברים בנוחות. גם כששירות כלשהו מאפשר קובץ גדול, חלקים קטנים נוחים יותר למי שמוריד בטלפון עם חיבור חלש, ואפשר להמשיך להוריד מהמקום שבו נעצרו.</p>
+  <h2>פיצול בלי לאבד איכות (בלי קידוד מחדש)</h2>
+  <p>קובץ MP3 בנוי משורה ארוכה של מסגרות קטנות, כל אחת באורך של כמה מאיות שנייה. הכלי מוצא את המסגרות וחותך ביניהן. ההקלטה עצמה לא נפתחת ולא נדחסת שוב, ולכן אין איבוד איכות, והטלפון לא צריך להחזיק את כל השיעור בזיכרון. לכל חלק נכתבת כותרת חדשה עם האורך שלו, כדי שהנגן יציג את הזמן הנכון גם בקבצים עם קצב משתנה (VBR). חלקים סמוכים נפגשים בדיוק באותה מסגרת, כך ששום שנייה לא הולכת לאיבוד ולא חוזרת פעמיים. בתחילת חלק ייתכן לפעמים קליק קצרצר.</p>
+  <h2>פיצול MP3 בטלפון – אנדרואיד ואייפון</h2>
+  <p>הדף עובד בדפדפן של הטלפון ולא צריך אפליקציה. בוחרים את הקובץ מההורדות או ממנהל הקבצים. אם ההקלטה נמצאת בדרייב או בוואטסאפ, שומרים אותה קודם במכשיר. באנדרואיד החלקים מגיעים לתיקיית ההורדות, ובאייפון לאפליקציית הקבצים. כשיש הרבה חלקים, נוח להוריד ZIP אחד ולפתוח אותו שם.</p>
+  <h2>רוצים רק קטע אחד? וגם המרה ל-MP3</h2>
+  <p>לשיר קצר, שבו רוצים לראות את צורת הגל ולהוסיף כניסה ויציאה הדרגתית לרינגטון, מתאים יותר <a href="/kelim/shir/chituch/">חיתוך שיר</a>. מקליטי טלפון רבים שומרים קובצי M4A, ויש גם שיעורים שנמצאים בתוך סרטון. במקרים כאלה ממירים קודם ב<a href="/kelim/shir/mp4-mp3/">ממיר MP4 ל-MP3</a> וחוזרים לכאן. כשההקלטה ארוכה מאוד, ההמרה דורשת הרבה זיכרון ועדיף לעשות אותה במחשב. רוצים להקליט בעצמכם? יש <a href="/kelim/shir/haklata/">הקלטת שיר</a>, ושאר הכלים לשמע נמצאים ב<a href="/kelim/shir/">השיר שלי</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך מפצלים קובץ MP3 ארוך לכמה קבצים?</summary><p>בוחרים את הקובץ, מסמנים איך לחלק – כל כמה דקות, לפי גודל, למספר חלקים או לפי זמנים – וכל החלקים מופיעים מיד. מורידים אותם אחד אחד או את כולם יחד בקובץ ZIP.</p></details>
+  <details><summary>אפשר לפצל שיעור של שעתיים ויותר?</summary><p>כן. אין מגבלת אורך. הכלי קורא את הקובץ בחתיכות קטנות ולא טוען את כולו לזיכרון, ולכן גם הקלטה ארוכה מאוד נפתחת. בקובץ גדול הקריאה נמשכת כמה שניות.</p></details>
+  <details><summary>הפיצול פוגע באיכות השמע?</summary><p>לא. ההקלטה לא מקודדת מחדש: כל חלק הוא העתק של הנתונים המקוריים, ולכן האיכות זהה לקובץ המקור.</p></details>
+  <details><summary>הקובץ עולה לשרת?</summary><p>לא. כל העבודה נעשית בתוך הדפדפן שלכם, וההקלטה לא נשלחת לשום מקום. זה גם חוסך את זמן ההעלאה של קובץ גדול.</p></details>
+  <details><summary>איך מחלקים קובץ שמע כך שיעבור בוואטסאפ או במייל?</summary><p>מסמנים "לפי גודל" וכותבים כמה מגה-בייט לכל היותר בכל חלק, למשל 16. ב-Gmail אפשר לצרף עד 25 מגה-בייט להודעה.</p></details>
+  <details><summary>אפשר לפצל לפי דקות מדויקות ולתת שם לכל חלק?</summary><p>כן. בוחרים "לפי זמנים", כותבים מתי מתחיל כל חלק, ומשנים את השם בשדה שמעל כל חלק. החיתוך נעשה בסטייה של כמה מאיות שנייה.</p></details>
+  <details><summary>זה עובד בטלפון?</summary><p>כן, בדפדפן של אנדרואיד ושל אייפון, בלי להתקין אפליקציה. הקבצים נשמרים בתיקיית ההורדות או באפליקציית הקבצים.</p></details>
+  <details><summary>מה ההבדל בין פיצול לחיתוך קובץ?</summary><p>בפיצול כל ההקלטה נשמרת ומתחלקת לכמה קבצים. בחיתוך שומרים קטע אחד ומוותרים על השאר. כאן אפשר את שניהם, ולשיר עם כניסה ויציאה הדרגתית מתאים יותר כלי חיתוך השיר.</p></details>
+  <details><summary>זה באמת בחינם?</summary><p>כן. בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. זה חלק ממיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח.</p></details>
+</section>
+<!--/seo-txt-->
