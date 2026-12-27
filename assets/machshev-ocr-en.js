@@ -82,7 +82,7 @@
     msg(isSample ? 'Recognising the sample image…' : 'Recognising…', '');
     plan('The first time, the recognition component is downloaded (a few MB) – after that it is faster.', '');
     var t0 = Date.now(), stage = '';
-    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' seconds)'; }, 1000);
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; }, 1000);
     p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
@@ -113,7 +113,7 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'We couldn’t load the recognition component – a file didn’t download or stopped half way. If your internet is filtered, the filter may be blocking hakelim.com/assets/vendor/tesseract. Please try again.' :
+      msg(e && e.message === 'load' ? 'We couldn’t load the recognition component – a file didn’t download or stopped half way. If your internet is filtered, the filter may be blocking hakelim.com/assets/vendor/tesseract. Ask your filter provider to allow it, then try again.' :
         e && e.message === 'stall' ? 'Recognition stopped making progress. Reload the page and try a smaller image, or use a computer.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'The image is too large for your device’s memory. Try a smaller image, or use a computer.' :
         'We couldn’t read the image. Try saving it again as JPG or PNG.', 'warn');

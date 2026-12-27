@@ -82,7 +82,7 @@
     msg(isSample ? 'Reconnaissance de l\'image d\'exemple…' : 'Reconnaissance…', '');
     plan('La première fois, le module de reconnaissance se charge (quelques mégaoctets) ; ensuite, c\'est plus rapide.', '');
     var t0 = Date.now(), stage = '';
-    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' secondes)'; }, 1000);
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; }, 1000);
     p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
@@ -113,7 +113,7 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'Impossible de charger le module de reconnaissance : un fichier ne s’est pas téléchargé ou s’est arrêté en route. Si votre internet est filtré, le filtre bloque peut-être hakelim.com/assets/vendor/tesseract. Réessayez.' :
+      msg(e && e.message === 'load' ? 'Impossible de charger le module de reconnaissance : un fichier ne s’est pas téléchargé ou s’est arrêté en route. Si votre connexion Internet est filtrée, le filtre bloque peut-être hakelim.com/assets/vendor/tesseract. Demandez à votre service de filtrage de l’autoriser, puis réessayez.' :
         e && e.message === 'stall' ? 'La reconnaissance n’avance plus. Rechargez la page et essayez une image plus petite, ou sur un ordinateur.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'L\'image est trop grande pour la mémoire de l\'appareil. Essayez une image plus petite, ou sur un ordinateur.' :
         'Impossible de lire l\'image. Essayez de l\'enregistrer à nouveau en JPG ou PNG.', 'warn');

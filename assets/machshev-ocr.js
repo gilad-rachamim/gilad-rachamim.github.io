@@ -65,7 +65,7 @@
       if (cut) plan('ב-PDF יש ' + cut + ' עמודים – מזהים את ' + PDFMAX + ' הראשונים.', 'warn');
     }, function (e) {
       busy = false; $('oc-go').disabled = false;
-      msg(e && e.name === 'PasswordException' ? 'ה-PDF נעול בסיסמה. שומרים עותק בלי סיסמה ומנסים שוב.' : e && (e.message === 'stall' || e.message === 'load') ? 'קריאת ה-PDF נתקעה. רעננו את הדף ונסו שוב; אם האינטרנט מסונן, ייתכן שהוא חוסם את hakelim.com/assets/vendor/pdfjs.' : 'לא הצלחנו לקרוא את ה-PDF. בודקים שהקובץ תקין ומנסים שוב.', 'warn');
+      msg(e && e.name === 'PasswordException' ? 'ה-PDF נעול בסיסמה. שומרים עותק בלי סיסמה ומנסים שוב.' : e && (e.message === 'stall' || e.message === 'load') ? 'קריאת ה-PDF נתקעה. מרעננים את הדף ומנסים שוב; אם האינטרנט מסונן, ייתכן שהוא חוסם את hakelim.com/assets/vendor/pdfjs.' : 'לא הצלחנו לקרוא את ה-PDF. בודקים שהקובץ תקין ומנסים שוב.', 'warn');
     });
   }
   function useFiles(list, how) {
@@ -133,7 +133,7 @@
     msg(isSample ? 'מזהים את תמונת הדוגמה…' : 'מזהים…', '');
     plan('בפעם הראשונה נטען רכיב הזיהוי (כמה מגה-בייט) – אחר כך זה מהיר יותר.', '');
     var t0 = Date.now(), stage = '';
-    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' שניות)'; }, 1000);
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' שנ׳)'; }, 1000);
     p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
@@ -164,8 +164,8 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'לא הצלחנו לטעון את רכיב הזיהוי – אחד הקבצים לא ירד או נעצר באמצע. אם יש לכם אינטרנט מסונן (כמו נטפרי או רימון), ייתכן שהסינון חוסם אותו: בקשו ממנו לאשר את hakelim.com/assets/vendor/tesseract ונסו שוב.' :
-        e && e.message === 'stall' ? 'הזיהוי נעצר ולא התקדם. רעננו את הדף ונסו שוב, עם פחות עמודים או תמונה קטנה יותר, או במחשב.' :
+      msg(e && e.message === 'load' ? 'לא הצלחנו לטעון את רכיב הזיהוי – אחד הקבצים לא ירד או נעצר באמצע. אם יש לכם אינטרנט מסונן (כמו נטפרי או רימון), ייתכן שהסינון חוסם אותו: מבקשים מספק הסינון לאשר את hakelim.com/assets/vendor/tesseract ומנסים שוב.' :
+        e && e.message === 'stall' ? 'הזיהוי נעצר ולא התקדם. מרעננים את הדף ומנסים שוב, עם פחות עמודים או תמונה קטנה יותר, או במחשב.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'התמונה גדולה מדי לזיכרון של המכשיר. נסו תמונה קטנה יותר, או במחשב.' :
         'לא הצלחנו לקרוא את התמונה. נסו לשמור אותה מחדש כ-JPG או PNG.', 'warn');
     }).then(function () { clearInterval(tick); busy = false; $('oc-go').disabled = false; p.hidden = true; });

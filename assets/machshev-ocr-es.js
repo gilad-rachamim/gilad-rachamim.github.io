@@ -82,7 +82,7 @@
     msg(isSample ? 'Reconociendo la imagen de ejemplo…' : 'Reconociendo…', '');
     plan('La primera vez se carga el módulo de reconocimiento (unos megabytes); después es más rápido.', '');
     var t0 = Date.now(), stage = '';
-    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' segundos)'; }, 1000);
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; }, 1000);
     p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
@@ -113,7 +113,7 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'No pudimos cargar el componente de reconocimiento: un archivo no se descargó o se quedó a medias. Si su internet está filtrada, puede que el filtro bloquee hakelim.com/assets/vendor/tesseract. Inténtelo de nuevo.' :
+      msg(e && e.message === 'load' ? 'No pudimos cargar el módulo de reconocimiento: un archivo no se descargó o se quedó a medias. Si su conexión a Internet está filtrada, puede que el filtro bloquee hakelim.com/assets/vendor/tesseract. Pida a su proveedor de filtrado que la permita e inténtelo de nuevo.' :
         e && e.message === 'stall' ? 'El reconocimiento dejó de avanzar. Recargue la página y pruebe con una imagen más pequeña o en una computadora.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'La imagen es demasiado grande para la memoria del dispositivo. Pruebe con una más pequeña o en una computadora.' :
         'No se pudo leer la imagen. Intente guardarla de nuevo como JPG o PNG.', 'warn');
