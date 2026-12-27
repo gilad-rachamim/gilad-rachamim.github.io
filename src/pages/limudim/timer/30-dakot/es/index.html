@@ -1,0 +1,165 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "timer_es",
+ "title": "Temporizador 30 minutos con alarma: inícielo ya",
+ "description": "Temporizador de 30 minutos (media hora): pulse una vez y al terminar suena la alarma. Úselo gratis, sin límites y sin anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuántos segundos tiene media hora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"1800 segundos: 30 minutos por 60.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo repartir media hora de estudio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 minutos de estudio y 5 de descanso, o dos partes de un cuarto de hora con una pausa corta entre ellas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo poner un temporizador de media hora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El temporizador de esta página ya está en 30 minutos. Pulse \\\"Empezar\\\" y al final sonará una alarma.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve para practicar la redacción del examen psicométrico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La tarea de escritura suele durar cerca de media hora; verifique el tiempo exacto en las instrucciones actuales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo ayudar a un niño a concentrarse en la tarea?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Acuerden de antemano media hora con un final claro, active el temporizador delante de él y dele un descanso al terminar.\"}}, {\"@type\": \"Question\", \"name\": \"¿El temporizador sigue con la pantalla apagada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El tiempo se mide con el reloj del dispositivo, así que aunque se apague la pantalla o cambie de aplicación, la cuenta es correcta. Para oír la alarma con la pantalla apagada, active las \\\"notificaciones\\\" en los ajustes.\"}}, {\"@type\": \"Question\", \"name\": \"¿El temporizador es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios. Abra la página en el celular o en la computadora y empiece.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede cambiar el tiempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Con los botones de tiempo de arriba, \\\"+ 1 min\\\", o los campos de horas, minutos y segundos en los ajustes.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script><script src=\"/assets/limudim-shaon-es.js\" defer></script>",
+ "og_title": "Temporizador 30 minutos con alarma: inícielo ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Temporizador",
+   "/limudim/timer/es/"
+  ],
+  [
+   "Temporizador 30 minutos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Temporizador de media hora (30 minutos)</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Media hora, ya lista. Pulse "Empezar" y escuchará una alarma al final.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Qué reloj">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Temporizador</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Cronómetro</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro para estudiar</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Temporizador">
+    <div class="modes hide-focus" role="group" aria-label="Cuánto tiempo">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">1 hora</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="1800" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Temporizador</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Empezar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Pantalla completa</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Horas</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutos</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Segundos</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">¿Para qué es el temporizador? <span class="opt">(opcional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Por ejemplo: el pastel en el horno"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Alarma cuando termine el tiempo</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Activar notificaciones (también con la pantalla apagada)</button>
+      <p class="note">El temporizador calcula según el reloj, así que el tiempo es correcto aunque cierre la página y vuelva. Para oír la alarma a tiempo, lo más seguro es dejar la pantalla encendida. Mientras el temporizador corre, la página pide que la pantalla no se apague.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Cronómetro" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Cronómetro</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Empezar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Vuelta</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Pantalla completa</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar resultados</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copiar</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Vuelta" guarda un tiempo intermedio sin detener el reloj. El cronómetro sigue corriendo aunque cierre la página y vuelva.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro para estudiar" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">¿Para qué estudio? <span class="opt">(una frase suya, que tendrá a la vista)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Por ejemplo: para aprobar el examen y ayudar a la gente"></div>
+      <div class="modes" role="group" aria-label="Duración de la ronda">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (día difícil)</button><button type="button" data-mode="custom">Otra</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutos de estudio</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutos de descanso</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Tiempo de estudio</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Rondas"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Empezar a estudiar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Saltar ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Empezar de nuevo</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Pantalla de concentración (sin nada más)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Ajustes</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Alarma al final de cada etapa</label>
+        <label><input type="checkbox" id="tm-wake"> Mantener la pantalla encendida mientras estudia</label>
+        <label><input type="checkbox" id="tm-noise"> Ruido de fondo suave para concentrarse</label>
+        <label><input type="checkbox" id="tm-auto"> Después del descanso, empezar a estudiar automáticamente</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Activar notificaciones (también con la pantalla apagada)</button>
+      <p class="note">Cuando la pantalla está apagada, el celular a veces "duerme" la página. El temporizador calcula según el reloj, así que al volver el tiempo siempre es correcto. Para oír la alarma también con la pantalla apagada: active las notificaciones; en Android el ruido de fondo también ayuda a que la página siga despierta. Lo más seguro: dejar la pantalla encendida.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Cuánto ha estudiado</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="לימוד" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>minutos hoy</span></div><div><b id="tm-s-n">0</b><span>rondas hoy</span></div><div><b id="tm-s-week">0</b><span>minutos esta semana</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Todo se guarda solo en este dispositivo.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Temporizador online gratis: temporizador de cualquier duración, cronómetro y Pomodoro para estudiar" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Más temporizadores"><a href="/limudim/timer/">⏲ Temporizador de cualquier duración</a><a href="/limudim/timer/daka/">Temporizador de 1 minuto</a><a href="/limudim/timer/2-dakot/">Temporizador de 2 minutos</a><a href="/limudim/timer/3-dakot/">Temporizador de 3 minutos</a><a href="/limudim/timer/5-dakot/">Temporizador de 5 minutos</a><a href="/limudim/timer/10-dakot/">Temporizador de 10 minutos</a><a href="/limudim/timer/15-dakot/">Temporizador de 15 minutos</a><a href="/limudim/timer/20-dakot/">Temporizador de 20 minutos</a><a href="/limudim/timer/30-dakot/" aria-current="page">Temporizador de 30 minutos</a><a href="/limudim/shaon-etzer/">⏱ Cronómetro</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Temporizador de 30 minutos: media hora de concentración</h2>
+  <p>Media hora es el tiempo del "ahora lo hacemos": tareas escolares, un examen de práctica, ejercicio o limpieza. El temporizador de esta página está en 30:00 y empieza con un solo clic. El círculo muestra cuánto ha pasado y al final suena una alarma. El tiempo es exacto aunque la pantalla esté apagada.</p>
+  <h3>Cómo repartir media hora</h3>
+  <p>Media hora son 30 minutos, es decir 1800 segundos. Puede correrla de corrido o dividirla según la tarea:</p>
+  <ul>
+    <li><b>25 más 5</b> : una ronda Pomodoro, 25 minutos de estudio y 5 de descanso. Da exactamente media hora.</li>
+    <li><b>Dos veces 15</b> : un cuarto de hora para cada uno, por ejemplo cuando dos niños comparten un juego o la computadora.</li>
+    <li><b>Tres veces 10</b> : tres materias cortas o tres habitaciones por ordenar.</li>
+    <li><b>5, 20 y 5</b> : calentamiento, parte principal del entrenamiento y vuelta a la calma.</li>
+  </ul>
+  <p>A mitad de camino, cuando el reloj marca 15:00, el círculo está lleno hasta la mitad. Es un buen momento para ver si el ritmo es adecuado o si hay que dejar parte de la tarea.</p>
+  <h3>Tareas escolares sin discusiones</h3>
+  <p>Los niños se concentran más cuando hay un final claro. Acuerden de antemano: media hora de trabajo y luego descanso. Active el temporizador delante de ellos y no mire el celular mientras tanto. A quien le cuesta concentrarse media hora seguida, <a href="/limudim/timer/">el temporizador Pomodoro</a> le divide el tiempo en rondas cortas con descansos.</p>
+  <h3>Práctica de escritura y exámenes</h3>
+  <p>Muchos exámenes tienen una tarea de escritura cronometrada, y en el examen psicométrico (de ingreso universitario en Israel) la redacción suele durar cerca de media hora (verifíquelo en las instrucciones actuales del Centro Nacional de Exámenes y Evaluación). Escriba con un temporizador real y aprenda cuánto tiempo planear, cuánto escribir y cuánto revisar.</p>
+  <h3>Media hora de movimiento</h3>
+  <p>Muchas recomendaciones de salud hablan de cerca de media hora diaria de actividad física moderada, por ejemplo caminar a paso rápido. Active el temporizador y salga: 15 minutos de ida y 15 de vuelta. Es una recomendación general; quien tenga una limitación médica, que consulte al médico.</p>
+  <h3>En la cocina y en casa</h3>
+  <p>Media hora es más o menos el tiempo para hornear un bizcocho en molde bajo, cocinar una sopa de verduras o asar una pechuga de pollo al horno. También es buen tiempo para ordenar a fondo una habitación. Para otras duraciones están el <a href="/limudim/timer/20-dakot/">temporizador de 20 minutos</a> y el <a href="/limudim/timer/">temporizador de cualquier duración</a>, hasta 99 horas.</p>
+  <h3>Media hora sin pantallas</h3>
+  <p>Muchas familias fijan media hora al día sin pantallas para todos, también para los padres. El temporizador en la pantalla es lo último que se ve antes de dejar los celulares en la canasta, y la alarma es la señal de que se puede volver. En ese rato se lee, se juega un juego de mesa o simplemente se conversa.</p>
+  <h3>Media hora para una comida tranquila</h3>
+  <p>Comer rápido frente a una pantalla es un hábito común. Reservar media hora para la comida, sin levantarse a la mitad, ayuda a comer despacio y disfrutar. Es una sugerencia general, no un consejo nutricional.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuántos segundos tiene media hora?</summary><p>1800 segundos: 30 minutos por 60.</p></details>
+  <details><summary>¿Cómo repartir media hora de estudio?</summary><p>25 minutos de estudio y 5 de descanso, o dos partes de un cuarto de hora con una pausa corta entre ellas.</p></details>
+  <details><summary>¿Cómo poner un temporizador de media hora?</summary><p>El temporizador de esta página ya está en 30 minutos. Pulse "Empezar" y al final sonará una alarma.</p></details>
+  <details><summary>¿Sirve para practicar la redacción del examen psicométrico?</summary><p>Sí. La tarea de escritura suele durar cerca de media hora; verifique el tiempo exacto en las instrucciones actuales.</p></details>
+  <details><summary>¿Cómo ayudar a un niño a concentrarse en la tarea?</summary><p>Acuerden de antemano media hora con un final claro, active el temporizador delante de él y dele un descanso al terminar.</p></details>
+  <details><summary>¿El temporizador sigue con la pantalla apagada?</summary><p>Sí. El tiempo se mide con el reloj del dispositivo, así que aunque se apague la pantalla o cambie de aplicación, la cuenta es correcta. Para oír la alarma con la pantalla apagada, active las "notificaciones" en los ajustes.</p></details>
+  <details><summary>¿El temporizador es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios. Abra la página en el celular o en la computadora y empiece.</p></details>
+  <details><summary>¿Se puede cambiar el tiempo?</summary><p>Sí. Con los botones de tiempo de arriba, "+ 1 min", o los campos de horas, minutos y segundos en los ajustes.</p></details>
+</section>
+<!--/seo-txt-->
