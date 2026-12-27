@@ -8,13 +8,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $('kr-form'), view = $('kr-card'), builder = $('kr-build');
   if (!form) return;
-  var F = ['name', 'role', 'org', 'phone', 'email', 'addr', 'site', 'times', 'note'];
+  var F = ['name', 'role', 'org', 'phone', 'email', 'addr', 'site', 'services', 'times', 'note', 'look'];
 
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(s)))); }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function intl(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (p.indexOf('+') === 0) return p.slice(1); if (p.indexOf('0') === 0) return '972' + p.slice(1); return p; }
-  function read() { var o = {}; F.forEach(function (k) { var el = form.querySelector('[name=' + k + ']'); if (el && el.value.trim()) o[k] = el.value.trim(); }); return o; }
+  function read() { var o = {}; F.forEach(function (k) { var el = form.querySelector('[name=' + k + ']' + (k === 'look' ? ':checked' : '')); if (el && el.value.trim()) o[k] = el.value.trim(); }); return o; }
   function link(o) { return location.origin + '/kodesh/kartis/' + (KL === 'he' ? '' : KL + '/') + '#d=' + enc(o); }
   var API = 'https://kartis.gilad4049.workers.dev';
   try { API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kartis-api'):null) || API; } catch (e) {}
@@ -46,15 +46,17 @@
   }
 
   function render(o, preview) {
-    var h = '<div class="kr"><div class="kr-top"><span class="bsd">בס"ד</span><h2>' + esc(o.name) + '</h2>' +
-      (o.role ? '<p class="kr-role">' + esc(o.role) + '</p>' : '') + (o.org ? '<p class="kr-org">' + esc(o.org) + '</p>' : '') + '</div><div class="kr-btns">';
-    if (o.phone) h += '<a class="btn btn-gold" href="tel:+' + intl(o.phone) + '">' + tt({ he: '📞 להתקשר', fr: '📞 Appeler' }) + '</a><a class="btn btn-gold" href="https://wa.me/' + intl(o.phone) + '">' + tt({ he: '💬 ווטסאפ', fr: '💬 WhatsApp' }) + '</a>';
+    var look = /^(zait|shahor)$/.test(o.look) ? o.look : '';
+    var h = '<div class="kr' + (look ? ' kr-' + look : '') + '"><div class="kr-top"><span class="bsd">בס"ד</span>' +
+      (look ? '<div class="kr-mono" aria-hidden="true"><span>' + esc(o.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join(' ')) + '</span></div>' : '') + '<h2>' + esc(o.name) + '</h2>' +
+      (o.role ? '<p class="kr-role">' + esc(o.role) + '</p>' : '') + (o.org ? '<p class="kr-org">' + esc(o.org) + '</p>' : '') + (o.services ? '<ul class="kr-chips">' + String(o.services).split(/[,·\n]/).filter(function (x) { return x.trim(); }).map(function (x) { return '<li>' + esc(x.trim()) + '</li>'; }).join('') + '</ul>' : '') + '</div><div class="kr-btns">';
+    if (o.phone) h += '<a class="btn btn-gold" href="tel:+' + intl(o.phone) + '">' + tt({ he: '📞 להתקשר', fr: '📞 Appeler' }) + '</a><a class="btn btn-gold kr-wapp" href="https://wa.me/' + intl(o.phone) + '">' + tt({ he: '💬 ווטסאפ', fr: '💬 WhatsApp' }) + '</a>';
     if (o.addr) h += '<a class="btn btn-line" href="https://waze.com/ul?q=' + encodeURIComponent(o.addr) + '&navigate=yes">' + tt({ he: '🧭 ניווט בוויז', fr: '🧭 Itinéraire Waze' }) + '</a><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.addr) + '">' + tt({ he: '🗺️ גוגל מפות', fr: '🗺️ Google Maps' }) + '</a>';
     if (o.email) h += '<a class="btn btn-line" href="mailto:' + esc(o.email) + '">' + tt({ he: '✉️ מייל', fr: '✉️ E-mail' }) + '</a>';
     if (o.site) h += '<a class="btn btn-line" href="' + esc(/^https?:/.test(o.site) ? o.site : 'https://' + o.site) + '" rel="noopener">' + tt({ he: '🌐 אתר', fr: '🌐 Site web' }) + '</a>';
     h += '<button class="btn btn-line" type="button" data-kr="vcf">' + tt({ he: '👤 לשמור איש קשר', fr: '👤 Enregistrer le contact' }) + '</button><button class="btn btn-line" type="button" data-kr="share">' + tt({ he: '↗️ לשתף את הכרטיס', fr: '↗️ Partager la carte' }) + '</button></div>';
     if (o.addr) h += '<p class="kr-addr">📍 ' + esc(o.addr) + '</p>';
-    if (o.times) h += '<div class="kr-times"><h3>' + tt({ he: 'זמני תפילות ושיעורים', fr: 'Horaires des offices et des cours' }) + '</h3><ul>' + o.times.split('\n').filter(Boolean).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+    if (o.times) h += '<div class="kr-times"><h3>' + tt({ he: /שחרית|מנחה|ערבית|שיעור|תפיל|שבת:/.test(o.times) ? 'זמני תפילות ושיעורים' : 'שעות פעילות', fr: 'Horaires des offices et des cours' }) + '</h3><ul>' + o.times.split('\n').filter(Boolean).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
     if (o.note) h += '<p class="kr-note">' + esc(o.note).replace(/\n/g, '<br>') + '</p>';
     h += (KL === 'fr' ? '<p class="kr-credit">Carte gratuite des <a href="/kodesh/kartis/fr/">outils de Guilad Rahamim</a> · Vous en voulez une ? Elle se crée en une minute</p></div>' : '<p class="kr-credit">כרטיס חינמי מ<a href="/kodesh/kartis/">כלי קודש</a> · רוצים כזה? בונים תוך דקה</p></div>');
     view.innerHTML = h;
@@ -86,7 +88,9 @@
     builder.hidden = true;
     document.title = o.name + (o.org ? ' · ' + o.org : '') + tt({ he: ' – כרטיס ביקור', fr: ' – carte de visite' });
     $('kr-mine').hidden = false;
+    if ($('kr-offer')) $('kr-offer').hidden = true;
   }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-offer]') && window.kelimEv) window.kelimEv('brand_page_offer', { tool: 'kartis_rav' }); });
   var m = location.hash.match(/#d=([\w-]+)/);
   if (m) {
     try { showCard(dec(m[1])); return; } catch (e) { /* קישור פגום – ממשיכים לבנייה */ }
@@ -106,13 +110,17 @@
   }
 
   // מצב בנייה: מה שמקלידים נשמר בטלפון, והתצוגה מתעדכנת
-  try { var saved = JSON.parse(localStorage.getItem('kodesh-kartis') || '{}'); F.forEach(function (k) { var el = form.querySelector('[name=' + k + ']'); if (el && saved[k]) el.value = saved[k]; }); } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem('kodesh-kartis') || '{}'); F.forEach(function (k) { var el = form.querySelector('[name=' + k + ']' + (k === 'look' && saved[k] ? '[value="' + saved[k] + '"]' : '')); if (!el || !saved[k]) return; if (k === 'look') el.checked = true; else el.value = saved[k]; }); } catch (e) {}
   function upd() {
     var o = read();
     try { localStorage.setItem('kodesh-kartis', JSON.stringify(o)); } catch (e) {}
-    if (o.name) render(o, true); else view.hidden = true;
+    if (o.name) render(o, true);
+    else if (KL === 'he' && form.querySelector('[name=look]')) { render({ name: 'נועה ברק', role: 'עיצוב שיער לאירועים', org: 'סטודיו נועה', phone: '050-0000000', addr: 'רחוב האלון 3, מודיעין', services: 'תסרוקות כלה, איפור ערב, החלקות', times: 'א׳-ה׳ 9:00-18:00\nשישי 9:00-13:00', look: o.look }); view.classList.add('kr-demo'); return; }
+    else view.hidden = true;
+    view.classList.remove('kr-demo');
   }
   form.addEventListener('input', upd);
+  form.addEventListener('change', upd);
   upd();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
