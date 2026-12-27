@@ -42,6 +42,7 @@
     "/kodesh/birkat-habayit/",
     "/kodesh/zemirot/",
     "/kodesh/megilat-eicha/",
+    "/kodesh/neviim/",
     "/kodesh/kohelet/",
     "/kodesh/tefilot/ashrei/",
     "/kodesh/tefilot/ayin-hara/",
@@ -120,6 +121,9 @@
    "prefix": [
     "/kodesh/tikun-korim/",
     "/kodesh/sukkot/chidot/",
+    "/kodesh/hilulot/",
+    "/kodesh/kimcha-depischa/",
+    "/kodesh/machatzit-hashekel/",
     "/kodesh/purim-halacha/",
     "/kodesh/purim/chidon/",
     "/kodesh/beit-kevarot/",

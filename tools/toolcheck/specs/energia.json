@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/energia/",
+ "steps": [
+  {
+   "fill": "#g109b-m",
+   "value": "2"
+  },
+  {
+   "fill": "#g109b-v",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "#g109b-ek",
+  "contains": "אנרגיה קינטית: 9 ג'ול (½ × 2 × 3²)"
+ },
+ "timeout": 30
+}
