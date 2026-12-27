@@ -21,7 +21,7 @@ _ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.env
 LANG = _ap.parse_known_args()[0].lang
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash, itzuv, ext_tip, yukra
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash, itzuv, ext_tip, yukra, tool_first
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 
@@ -2609,6 +2609,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     elif url_path.startswith("/kodesh/giur/") and '<section class="fb no-print"' in html:
         html = html.replace('<section class="fb no-print"', giur_cta("he", url_path) + '<section class="fb no-print"', 1)
     html = tool_perks(html, url_path, meta, meta.get("site"))
+    html = tool_first.apply(url_path, html, meta)  # הכלי ראשון ומועדפים בכל דף: tools/tool_first.py
     if url_path == "/kelim/":
         html = dom_counts(html)
     if "<!--KATALOG-" in html:

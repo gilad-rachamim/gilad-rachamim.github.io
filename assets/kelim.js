@@ -382,7 +382,8 @@
       var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
       favBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+        var t = { fr: ['★ Dans les favoris', '☆ Ajouter aux favoris'], ru: ['★ В избранном', '☆ В избранное'], es: ['★ En favoritos', '☆ Guardar en favoritos'], en: ['★ Saved to favorites', '☆ Save to favorites'] }[(document.documentElement.lang || 'he').slice(0, 2)] || ['★ שמור במועדפים', '☆ לשמור במועדפים'];
+        b.textContent = on ? t[0] : t[1];
       });
     };
     paintFav();
