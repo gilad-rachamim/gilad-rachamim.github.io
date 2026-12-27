@@ -1156,6 +1156,9 @@ _DANGLING = {"the", "a", "an", "and", "or", "your", "with", "for", "to", "of", "
              "и", "или", "в", "на", "с", "для", "по", "а", "из", "от", "до", "к", "ובאות", "של", "את", "עם", "על", "או", "גם", "כל", "לפי", "בין", "עד", "אם", "כדי", "אבל", "וגם", "ואת", "ועם", "ועוד", "כמו", "אל", "מן", "זה", "אחד", "לא", "בלי"}
 
 
+_HARD_CUTS = []  # (המשפט המלא, התוצאה) לכל חיתוך באמצע משפט; _desc_whole מתקן אותם
+
+
 def _desc_cut(s, limit, least, log=None):
     """מקצר משפט לעד limit תווים (כולל הנקודה): בגבול פסוקית, ואם אין – בגבול מילה."""
     if len(s) <= limit:
@@ -1172,7 +1175,10 @@ def _desc_cut(s, limit, least, log=None):
     words = body.rstrip(" ,;:·–-").split()
     while not ends and len(words) > 3 and words[-1] in _DANGLING:
         words.pop()
-    return " ".join(words).rstrip(" ,;:·–-") + "."
+    out = " ".join(words).rstrip(" ,;:·–-") + "."
+    if not ends:
+        _HARD_CUTS.append((s, out))
+    return out
 
 
 def _lang_desc(meta, desc):
@@ -1325,7 +1331,7 @@ _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_
 
 
 # בספרדית הציווי מגיע עם כינוי ("súbala", "léalo"), לא רק הנוסחים שב-CTA_WORDS
-_HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|juegue|elija|vea|cree|convierta|arme|revise|practique|traduzca|grabe|conozca|mida|aprenda|prepare|busque|hable|cante|reduzca|ordene|estudie|planifique|pida|sortee|resuelva|genere|salude|llame|cuente|organice|respire|haga|compare|analice|complete|proponga|anote|lleve|adivine|gire|ejercite|trace|lance|acepte|rellene|descubra|invierta|junte|borre|frene|llene|entrene|sume|apele|ajuste|diseñe|firme|controle|sepa|kasherice|envíele|una varias|obtenga|resuma|agregue|quite|marque|separe|encienda|cocine|avise|dedique|rete|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
+_HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|juegue|elija|vea|cree|convierta|arme|revise|practique|traduzca|grabe|conozca|mida|aprenda|prepare|busque|hable|cante|reduzca|ordene|estudie|planifique|pida|sortee|resuelva|genere|salude|llame|cuente|organice|respire|haga|compare|analice|complete|proponga|anote|lleve|adivine|gire|ejercite|trace|lance|acepte|rellene|descubra|invierta|junte|borre|frene|llene|entrene|sume|apele|ajuste|diseñe|firme|controle|sepa|kasherice|envíele|una varias|obtenga|resuma|agregue|quite|marque|separe|encienda|cocine|avise|dedique|rete|\w*[áéíóú]\w*(?:lo|la|los|las|se))\b")
 
 
 def _has_cta(meta, text):
@@ -1368,6 +1374,55 @@ def add_cta(p, meta, title, desc):
             break
         out += " " + s
     return out
+
+
+# 27.12.2026: בלי תיאור קטוע באמצע משפט. כשאין פסיק לחתוך בו: משפט שלם עם הבטחה קצרה, אחר כך עם המלאה,
+# ורק אז חיתוך לפני מילת חיבור (נבדק עם פייבל).
+_PROMISE_SHORT = {  # (רגיל, דף עם כניסת גוגל)
+    "he": ("בחינם, בלי הרשמה ובלי פרסומות.", "בחינם ובלי פרסומות."),
+    "en": ("Free, no sign-up, no ads.", "Free, no ads."),
+    "fr": ("Gratuit, sans inscription ni pub.", "Gratuit et sans pub."),
+    "ru": ("Бесплатно, без регистрации и рекламы.", "Бесплатно и без рекламы."),
+    "es": ("Gratis, sin registro ni anuncios.", "Gratis y sin anuncios."),
+}
+_JOIN = re.compile(r" (?=(?:and|or|y|e|o|et|ou|и|или) |ו)")
+
+
+def _desc_whole(p, meta, title, desc):
+    """תיאור שנחתך באמצע משפט (desc) מורכב מחדש סביב המשפט השלם."""
+    lang = meta.get("lang") or "he"
+    hit = next((o[:-1] for _, o in reversed(_HARD_CUTS) if o in desc), None)
+    if hit is None or lang not in _LANGS:
+        return desc
+    head = max((s for s, _ in _HARD_CUTS if " ".join(s.split()).startswith(hit)), key=len).strip()  # split: רווח קשיח בצרפתית
+    if not head.endswith((".", "!", "?", "…")):
+        head = head.rstrip(" ,;:·–-") + "."
+    full = [x for x in _PROMISE_LANG.get(lang, ()) if x in desc]
+    full += [x for x in ("מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות.", "מיזם חסד: בחינם ובלי פרסומות.") if x in desc]
+    login = bool(full) and "registr" not in full[0] and "sign-up" not in full[0] and "inscription" not in full[0] \
+        and "регистрац" not in full[0] and "הרשמה" not in full[0]
+    promises = [_PROMISE_SHORT[lang][login], full[0]] if full else [""]
+    cta = "" if _has_cta(meta, head) else CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, head, lang)
+    for promise in promises:
+        out = " ".join(x for x in (head, cta, promise) if x)
+        if len(out) <= DESC_W:
+            return out
+    room = DESC_W - len(cta) - len(promises[0]) - 2
+    for m in reversed([m for m in _JOIN.finditer(head[:room]) if m.start() >= 45]):
+        words = head[:m.start()].rstrip(" ,;:·–-").split()
+        if words[-1].lower() not in _DANGLING and words.count("(") == 0:
+            body = " ".join(words)
+            if body.count("(") == body.count(")"):
+                c = "" if _has_cta(meta, body) else cta or cta_word(p, title, body, lang)
+                return " ".join(x for x in (body + ".", c, promises[0]) if x)
+    return desc
+
+
+def page_desc(p, meta, title, raw_desc):
+    """התיאור הסופי של הדף: הבטחה, קריאה לפעולה, ובלי משפט קטוע כשאפשר."""
+    _HARD_CUTS.clear()
+    desc = add_cta(p, meta, title, chesed_desc(p, meta, raw_desc))
+    return _desc_whole(p, meta, title, desc)
 
 
 def cta_title(p, meta, title):
@@ -2474,7 +2529,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     rep = {
         "title": cta_title(url_path, meta, free_title(url_path, meta, short_title(meta["title"]))),
         "og_description": og_desc,
-        "description": add_cta(url_path, meta, meta["title"], chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"])),
+        "description": page_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["title"], meta["description"]),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
