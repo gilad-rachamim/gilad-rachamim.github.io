@@ -28,17 +28,17 @@
   <h2 id="kartis-h">Su tarjeta de la tarea</h2>
   <p class="lead2">Llene cuatro líneas y envíeselas a usted mismo por WhatsApp. El ejemplo ya está completo; cámbielo por el suyo. Lo que escriba aquí no se guarda ni se me envía.</p>
   <form class="k-form" id="km" onsubmit="return false">
-    <div class="field"><label for="km-m">Mi tarea (una sola)</label><input id="km-m" type="text" maxlength="90" value="ללכת רבע שעה"></div>
-    <div class="field"><label for="km-t">Cuándo y dónde</label><input id="km-t" type="text" maxlength="90" value="אחרי ארוחת הערב, בשכונה"></div>
-    <div class="field"><label for="km-w">Por qué es importante para mí</label><input id="km-w" type="text" maxlength="140" value="כדי שיהיה לי כוח להיות עם הילדים"></div>
-    <div class="field"><label for="km-k">La versión pequeña para un día difícil</label><input id="km-k" type="text" maxlength="90" value="חמש דקות ליד הבית"></div>
+    <div class="field"><label for="km-m">Mi tarea (una sola)</label><input id="km-m" type="text" maxlength="90" value="Caminar un cuarto de hora"></div>
+    <div class="field"><label for="km-t">Cuándo y dónde</label><input id="km-t" type="text" maxlength="90" value="Después de la cena, en el barrio"></div>
+    <div class="field"><label for="km-w">Por qué es importante para mí</label><input id="km-w" type="text" maxlength="140" value="Para tener fuerzas para estar con los chicos"></div>
+    <div class="field"><label for="km-k">La versión pequeña para un día difícil</label><input id="km-k" type="text" maxlength="90" value="Cinco minutos cerca de casa"></div>
     <a class="btn btn-gold btn-block" id="km-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviármelo por WhatsApp</a>
   </form>
 </section>
 <script>(function(){
   var f=document.getElementById('km'),a=document.getElementById('km-wa');
   function v(i){return document.getElementById(i).value.trim()}
-  function u(){a.href='https://wa.me/?text='+encodeURIComponent('כרטיס המשימה שלי\nהמשימה: '+v('km-m')+'\nמתי ואיפה: '+v('km-t')+'\nלמה: '+v('km-w')+'\nביום קשה: '+v('km-k')+'\n'+'https://hakelim.com/kelim/hatmada/')}
+  function u(){a.href='https://wa.me/?text='+encodeURIComponent('Mi tarjeta de la tarea\nLa tarea: '+v('km-m')+'\nCuándo y dónde: '+v('km-t')+'\nPor qué: '+v('km-w')+'\nEn un día difícil: '+v('km-k')+'\n'+'https://hakelim.com/kelim/hatmada/')}
   f.addEventListener('input',u);u();
 })();</script>
 <article class="k-sec">

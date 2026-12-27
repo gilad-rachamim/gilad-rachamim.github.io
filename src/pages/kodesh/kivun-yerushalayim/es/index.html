@@ -124,8 +124,8 @@
 (function(){
 var JER=[31.7780,35.2354];
 var CITIES=[
-["ירושלים – מרכז",31.7683,35.2137],["בית שמש",31.7305,34.9886],["תל אביב",32.0853,34.7818],["חיפה",32.7940,34.9896],["באר שבע",31.2530,34.7915],["אילת",29.5577,34.9519],["טבריה",32.7959,35.5311],["צפת",32.9646,35.4960],["אשדוד",31.8044,34.6553],["נתניה",32.3215,34.8532],["פתח תקווה",32.0840,34.8878],["בני ברק",32.0840,34.8338],["מודיעין עילית",31.9333,35.0436],["אריאל",32.1060,35.1690],["קרית שמונה",33.2075,35.5696],
-["ניו יורק",40.7128,-74.0060],["לוס אנג'לס",34.0522,-118.2437],["מיאמי",25.7617,-80.1918],["טורונטו",43.6532,-79.3832],["לונדון",51.5072,-0.1276],["פריז",48.8566,2.3522],["מוסקווה",55.7558,37.6173],["ברלין",52.5200,13.4050],["בואנוס איירס",-34.6037,-58.3816],["סידני",-33.8688,151.2093],["יוהנסבורג",-26.2041,28.0473],["מלבורן",-37.8136,144.9631],["קזבלנקה",33.5731,-7.5898],["אמסטרדם",52.3676,4.9041],["ציריך",47.3769,8.5417]];
+["Jerusalén – centro",31.7683,35.2137],["Beit Shemesh",31.7305,34.9886],["Tel Aviv",32.0853,34.7818],["Haifa",32.7940,34.9896],["Beerseba",31.2530,34.7915],["Eilat",29.5577,34.9519],["Tiberíades",32.7959,35.5311],["Safed",32.9646,35.4960],["Ashdod",31.8044,34.6553],["Netanya",32.3215,34.8532],["Petaj Tikva",32.0840,34.8878],["Bnei Brak",32.0840,34.8338],["Modiín Ilit",31.9333,35.0436],["Ariel",32.1060,35.1690],["Kiryat Shmona",33.2075,35.5696],
+["Nueva York",40.7128,-74.0060],["Los Ángeles",34.0522,-118.2437],["Miami",25.7617,-80.1918],["Toronto",43.6532,-79.3832],["Londres",51.5072,-0.1276],["París",48.8566,2.3522],["Moscú",55.7558,37.6173],["Berlín",52.5200,13.4050],["Buenos Aires",-34.6037,-58.3816],["Sídney",-33.8688,151.2093],["Johannesburgo",-26.2041,28.0473],["Melbourne",-37.8136,144.9631],["Casablanca",33.5731,-7.5898],["Ámsterdam",52.3676,4.9041],["Zúrich",47.3769,8.5417]];
 var S={city:0,lat:null,lon:null};
 try{var t=JSON.parse(localStorage.getItem("kivun-web-v1"));if(t)S=t}catch(e){}
 function save(){try{localStorage.setItem("kivun-web-v1",JSON.stringify(S))}catch(e){}}
@@ -136,19 +136,19 @@ function dist(la,lo){var p1=la*rad,p2=JER[0]*rad,dp=p2-p1,dl=(JER[1]-lo)*rad;var
 var tk="";for(var i=0;i<72;i++){var a=i*5,l=a%90===0?12:a%30===0?8:4;tk+='<line x1="0" y1="-92" x2="0" y2="'+(-92+l)+'" stroke="#A9BBDA" stroke-width="'+(a%30===0?1.6:.8)+'" transform="rotate('+a+')"/>'}
 $("#kv-ticks").innerHTML=tk;
 var sel=$("#kv-city");
-sel.innerHTML='<option value="gps" hidden>המיקום שנמצא</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
-function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"המיקום שלי"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
+sel.innerHTML='<option value="gps" hidden>Ubicación encontrada</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
+function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"Mi ubicación"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
 var brg=0,head=0,hasSensor=false,aligned=false,lastHead=null;
 function refresh(){var p=pos();brg=bearing(p[0],p[1]);var d=dist(p[0],p[1]);sel.value=String(S.city);
-$("#kv-where").textContent=p[2]+" · "+(d<1?"פחות מק״מ":Math.round(d).toLocaleString("he-IL")+" ק״מ מירושלים");
+$("#kv-where").textContent=p[2]+" · "+(d<1?"menos de 1 km":Math.round(d).toLocaleString("es-MX")+" km de Jerusalén");
 $("#kv-tgt").setAttribute("transform","rotate("+brg.toFixed(1)+")");draw();if(map)drawMap()}
 function draw(){$("#kv-rot").setAttribute("transform","rotate("+(-head).toFixed(1)+")");
 var diff=((brg-head+540)%360)-180,ad=Math.abs(diff);
-$("#kv-deg").textContent=Math.round(brg)+"° מצפון";
+$("#kv-deg").textContent=Math.round(brg)+"° desde el norte";
 var m=$("#kv-msg");
-if(!hasSensor&&lastHead===null){m.textContent="סובבו את החוגה עם האצבע או הפעילו את חיישן המצפן";m.className="";return}
-if(ad<=5){m.textContent="✓ מכוונים לירושלים";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
-else{aligned=false;m.className="";m.textContent=(diff>0?"פנו ימינה ":"פנו שמאלה ")+Math.round(ad)+"°"}}
+if(!hasSensor&&lastHead===null){m.textContent="Gire el dial con el dedo o active el sensor de brújula";m.className="";return}
+if(ad<=5){m.textContent="✓ Orientado hacia Jerusalén";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
+else{aligned=false;m.className="";m.textContent=(diff>0?"Gire a la derecha ":"Gire a la izquierda ")+Math.round(ad)+"°"}}
 function onOri(e){var az=null;
 if(typeof e.webkitCompassHeading==="number")az=e.webkitCompassHeading;
 else if(e.absolute&&typeof e.alpha==="number")az=(360-e.alpha)%360;
@@ -156,14 +156,14 @@ if(az===null)return;hasSensor=true;lastHead=az;
 var d=((az-head+540)%360)-180;head=(head+d*0.35+360)%360;draw()}
 function startSensor(){
 var D=window.DeviceOrientationEvent;
-if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="אין הרשאת חיישן – גררו את החוגה באצבע."}).catch(function(){$("#kv-smsg").textContent="החיישן לא זמין – גררו את החוגה באצבע."})}
+if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="Sin permiso para el sensor: arrastre el dial con el dedo."}).catch(function(){$("#kv-smsg").textContent="El sensor no está disponible: arrastre el dial con el dedo."})}
 else if(D){window.addEventListener("deviceorientationabsolute",onOri,true);window.addEventListener("deviceorientation",onOri,true);
-setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="לא זוהה חיישן מצפן – גררו את החוגה באצבע."},2500)}
-else $("#kv-smsg").textContent="אין חיישן מצפן – גררו את החוגה באצבע."}
+setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="No se detectó una brújula: arrastre el dial con el dedo."},2500)}
+else $("#kv-smsg").textContent="No hay sensor de brújula: arrastre el dial con el dedo."}
 sel.onchange=function(){if(sel.value==="gps")return;S.city=+sel.value;save();refresh()};
-$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="מחפש…";
-if(!navigator.geolocation){g.textContent="לא זמין כאן – בחרו עיר מהרשימה.";return}
-navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="המיקום נמצא ✓";refresh()},function(er){g.textContent=er.code===1?"אין הרשאת מיקום – בחרו עיר מהרשימה.":"לא נמצא מיקום – בחרו עיר מהרשימה."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
+$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="Buscando…";
+if(!navigator.geolocation){g.textContent="No disponible aquí: elija una ciudad de la lista.";return}
+navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="Ubicación encontrada ✓";refresh()},function(er){g.textContent=er.code===1?"Sin permiso de ubicación: elija una ciudad de la lista.":"No se encontró la ubicación: elija una ciudad de la lista."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
 $("#kv-sensor").onclick=startSensor;
 var drag=null,dw=$("#kv-wrap");
 function ang(e){var r=dw.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))/rad}
@@ -180,15 +180,15 @@ var lon=Math.atan2(y,x)/rad;if(pts.length){var prev=pts[pts.length-1][1];while(l
 pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))/rad,lon])}
 var end=pts[pts.length-1];
 line=L.polyline(pts,{color:"#d97706",weight:4}).addTo(map);
-marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("אתם כאן"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("הר הבית")]).addTo(map);
+marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("Usted está aquí"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("Monte del Templo")]).addTo(map);
 map.fitBounds(line.getBounds(),{padding:[30,30],maxZoom:15,animate:false})}
 function showMap(){var box=$("#kv-map"),m=$("#kv-mmsg");box.hidden=false;map=window.L.map(box,{scrollWheelZoom:false});
 window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);m.textContent="";drawMap()}
 $("#kv-mapbtn").onclick=function(){var b=this,m=$("#kv-mmsg");if(map){drawMap();return}
-b.disabled=true;m.textContent="טוען מפה…";
+b.disabled=true;m.textContent="Cargando el mapa…";
 var c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 var j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-function fail(){b.disabled=false;m.textContent="המפה לא נטענה. בדקו את החיבור ונסו שוב.";j.remove();c.remove()}
+function fail(){b.disabled=false;m.textContent="No se cargó el mapa. Revise la conexión e inténtelo de nuevo.";j.remove();c.remove()}
 c.onload=function(){document.body.appendChild(j)};c.onerror=fail;j.onload=function(){b.disabled=false;showMap()};j.onerror=fail;
 document.head.appendChild(c)};
 refresh();
