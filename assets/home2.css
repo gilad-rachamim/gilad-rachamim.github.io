@@ -149,4 +149,7 @@ body[data-tool=kelim_home] .h-erka .he-links a{display:inline-flex;align-items:c
 .he-kids{margin-top:.8rem;border-top:1px solid rgba(255,255,255,.35);padding-top:.7rem}
 .he-kids p{margin:0 0 .5rem}
 body[data-tool=kelim_home] .h-erka .he-kids a{display:inline-flex;align-items:center;min-height:48px;padding:.2rem 1.4rem;border:2px solid #fff;border-radius:14px;color:#fff;font-weight:900;text-decoration:none}
-
+/* תוסף הכרום (27.12.2026): רשימת השימושים במקטע */
+.h-xlist{list-style:none;margin:.8rem 0;padding:0;text-align:start;display:grid;gap:.45rem}
+body[data-tool=kelim_home] .h-ext :is(.h-xlist li,.h-xfine,.h-xfine a){color:#fff}
+.h-xfine{font-size:.92rem}
