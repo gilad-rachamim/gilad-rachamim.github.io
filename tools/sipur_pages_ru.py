@@ -8,7 +8,6 @@
 import json
 import math
 import sys
-from urllib.parse import quote as quote_url
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,7 +129,7 @@ def faq_html(faq):
             + "</section>")
 
 
-def meta_for(title, desc, og, crumbs, faq, tool_js=True, extra_head="", priority="0.6", extra_foot=""):
+def meta_for(title, desc, og, crumbs, faq, tool_js=True, extra_head="", priority="0.6"):
     foot = ""
     if tool_js:
         if tool_js == "laila":
@@ -142,7 +141,7 @@ def meta_for(title, desc, og, crumbs, faq, tool_js=True, extra_head="", priority
             "crumbs": crumbs,
             "head": '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/sipur-lila.css">'
                     + (faq_ld(faq) if faq else "") + extra_head,
-            "foot": foot + extra_foot}
+            "foot": foot}
 
 
 def fit(*options, limit):
@@ -191,23 +190,6 @@ def story_page(st, pool):
                                       [["Сказки на ночь", URL], [t["title"], None]], faq, extra_head=work), body)
 
 
-# סרטון פרשה שיש לו נוסח רוסי בדף (כרגע רק מקץ): key -> (שם הפרשה ברוסית)
-VIDEO = {"miketz": "Микец"}
-
-
-def video_block(key, name):
-    mp4 = "/assets/sipurim/sipur-%s-hakelim.mp4?v=3" % key
-    share = "%s%sparasha/%s/?utm_source=share&utm_medium=whatsapp&utm_campaign=%s" % (BASE.rstrip("/"), URL, key, key)
-    text = "Мультфильм для детей о недельной главе %s и ещё 6 бесплатных историй: %s" % (name, share)
-    return ('<div class="tool st-video" data-video="%s"><h2>Видео для детей о главе %s</h2>'
-            '<video controls playsinline preload="none" width="1280" height="720" poster="/assets/sipurim/sipur-%s.jpg?v=3" '
-            'aria-label="Мультфильм для детей о недельной главе %s, с субтитрами"><source src="%s" type="video/mp4"></video>'
-            '<p class="st-vbtn"><a class="btn btn-gold" data-send="%s" href="https://wa.me/?text=%s">Отправить видео в WhatsApp</a>'
-            '<a class="btn btn-line" href="%s" download="sipur-%s-hakelim.mp4">Скачать на телефон</a></p>'
-            '<p>Можно и нужно пересылать дальше: в родительскую группу, воспитательнице и бабушке с дедушкой.</p></div>'
-            % (mp4, name, key, name, mp4, esc(text), quote_url(text), mp4, key))
-
-
 def parasha_page(key, stories, keys):
     p = RU["_parasha"][key]
     name = p["name"]
@@ -219,7 +201,6 @@ def parasha_page(key, stories, keys):
     qs = "".join("<li>%s</li>" % esc(tr(s)["question"]) for s in stories)
     body = (he.hero("Глава «%s» для детей – 7 историй, по одной на каждый вечер" % name,
                     "Недельная глава «%s» (%s) в семи коротких историях для чтения перед сном. Бесплатно, без регистрации и без рекламы." % (name, p["range"]))
-            + (video_block(key, VIDEO[key]) if key in VIDEO else "")
             + '<div class="tool">' + links(items, "st-list st-week") + '</div>'
             + '<section class="k-sec seo-txt"><h2>Глава «%s» кратко для детей</h2>%s' % (esc(name), "".join("<p>%s</p>" % esc(x) for x in p["intro"]))
             + '<h2>Вопросы детям по главе «%s»</h2><ul>%s</ul>' % (esc(name), qs)
@@ -228,8 +209,7 @@ def parasha_page(key, stories, keys):
     write("parasha/" + key, meta_for("Глава «%s» для детей – 7 сказок на неделю" % name, desc,
                                      "Глава «%s» для детей" % name,
                                      [["Сказки на ночь", URL], ["По главам", URL + "parasha/"], [name, None]],
-                                     p["faq"], tool_js=False, priority="0.7",
-                                     extra_foot='<script src="/assets/sipur-video-ru.js" defer></script>' if key in VIDEO else ""), body)
+                                     p["faq"], tool_js=False, priority="0.7"), body)
 
 
 def parasha_index(parashot):
