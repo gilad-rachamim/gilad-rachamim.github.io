@@ -1622,6 +1622,8 @@ def demo_block(meta, url):
         + '</div>')
     if tool in WATCH_DEMO and not meta.get("lang"):
         video += f'<p class="dv-help"><a href="{WATCH_DEMO[tool]}">🎬 לצפייה בדף הסרטון עם ההסבר המלא</a></p>'
+    if not old and tool in WATCH_DEMO and not meta.get("lang"):  # בדף רץ סרטון יוטיוב משותף: ההדגמה עצמה בדף הצפייה
+        help_row = f'<p class="dv-help"><a href="{WATCH_DEMO[tool]}">🎬 לצפייה בסרטון ההדגמה הקצר של הכלי</a></p>' + help_row
     blk = (
         '<style>.dv-sec .dv-video{display:block;width:100%;max-width:20rem;aspect-ratio:9/16;height:auto;margin:.6rem auto 0;border-radius:1.2rem;background:#0e1628;box-shadow:0 8px 30px rgba(0,0,0,.35)}'
         '.dv-sec .dv-video.dv-wide{max-width:100%;aspect-ratio:16/9;border-radius:.8rem}'
@@ -1880,7 +1882,7 @@ def video_block(meta, url, content, shown):
                 f'<nav class="yte-jump" aria-label="בחירת שיעור">{jump}</nav>')
         for i, v in enumerate(lessons + extra):
             nxt = (f'<p class="yte-next"><a href="#v-{lessons[i + 1]["id"]}" data-yt-next>לשיעור הבא: שיעור {lessons[i + 1]["lesson"]} ←</a></p>' if i + 1 < len(lessons) else "")
-            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{nxt}</article>'
+            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{f'<p class="yte-more"><a href="{WATCH[v["id"]]}">🎬 לצפייה במדריך הווידאו המלא</a></p>' if v["id"] in WATCH else ""}{nxt}</article>'
             ld += ld_script(video_data(v))
     else:
         main = next((v for v in vids if v["id"] in shown), None)
