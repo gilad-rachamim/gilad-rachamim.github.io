@@ -66,6 +66,40 @@
     if (!f) return;
     if (!/^audio\/|^video\//i.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|3gp|amr|wma)$/i.test(f.name)) { msg('בוחרים קובץ שמע, למשל MP3 או M4A.', 'warn'); return; }
     msg('קוראים את השיר…', ''); used('file');
+    isLongMp3(f).then(function (long) { if (long) toLong(f); else decode(f); });
+  }
+  // MP3 ארוך (שיעור שלם) לא נכנס ל-decodeAudioData – הוא מפוצץ את הזיכרון בטלפון. עוברים לחיתוך לפי פריימים.
+  function isLongMp3(f) {
+    if (!/\.mp3$/i.test(f.name) && f.type !== 'audio/mpeg') return Promise.resolve(false);
+    if (f.size > 30 * 1048576) return Promise.resolve(true);
+    return new Promise(function (ok) {
+      var au = new Audio(), u = URL.createObjectURL(f), t = setTimeout(function () { end(false); }, 4000);
+      function end(v) { clearTimeout(t); au.onloadedmetadata = au.onerror = null; au.removeAttribute('src'); URL.revokeObjectURL(u); ok(v); }
+      au.preload = 'metadata'; au.onloadedmetadata = function () { end(au.duration > 900); }; au.onerror = function () { end(false); }; au.src = u;
+    });
+  }
+  function toLong(f) {
+    stop(); reset(); msg('זו הקלטה ארוכה. חותכים אותה בכלי לקבצים ארוכים, בלי קידוד מחדש ובלי לטעון את כולה לזיכרון. ', 'warn');
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = '✂️ להמשיך עם הקובץ הזה';
+    btn.addEventListener('click', function () {
+      used('long');
+      var go = function (hash) { location.href = '/kelim/shir/pitzul-mp3/' + hash; };
+      try {
+        var rq = indexedDB.open('kelim-handoff', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('f'); };
+        rq.onerror = function () { go(''); };
+        rq.onsuccess = function () {
+          var db = rq.result, tx = db.transaction('f', 'readwrite');
+          tx.objectStore('f').put(f, 'mp3');
+          tx.oncomplete = function () { db.close(); go('#cut'); };
+          tx.onerror = tx.onabort = function () { go(''); };
+        };
+      } catch (e) { go(''); }
+    });
+    $('ch-msg').appendChild(btn);
+  }
+  function decode(f) {
     f.arrayBuffer().then(function (ab) {
       var c = ctx || (ctx = new AC());
       return new Promise(function (ok, bad) { var p = c.decodeAudioData(ab, ok, bad); if (p && p.catch) p.catch(bad); });
