@@ -257,6 +257,17 @@ __PNJS__  function ask(q, found) {
   function draw() {
     var q = norm(input.value), list = q ? find(q) : [];
     res.textContent = ''; msg.textContent = ''; text = '';
+    /* תיבה אחת: אם יש פסק מדויק בכלי השני, מציגים אותו; אחרת הכלי הזה */
+    var nb = doc.querySelector('[data-psak]');
+    if (nb) {
+      var ni = nb.querySelector('[data-pk="q"]');
+      nb.querySelectorAll('.g49-fields, .g49-btns:not([data-pk])').forEach(function (x) { x.style.display = 'none'; });
+      ni.value = q.length > 2 ? input.value : '';
+      ni.dispatchEvent(new root.Event('input'));
+      var hit = !!nb.querySelector('[data-pk="res"] .tv-name');
+      nb.hidden = !hit && !(!q && /[?&]m=/.test(root.location.search));
+      if (hit) { $('btns').hidden = true; return; }
+    }
     if (q.length > 2) {
       list.forEach(function (it) { res.appendChild(card(it)); });
       res.appendChild(ask(input.value.trim(), list.length));
