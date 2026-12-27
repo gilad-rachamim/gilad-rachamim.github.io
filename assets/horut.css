@@ -55,3 +55,12 @@
 #hr-tool{min-height:100vh} /* 5.12.2026: המחולל נטען בדפדפן (כ-3,300px בטלפון) – שומרים מקום כדי שהטקסט מתחת לא יקפוץ (CLS) */
 .hr-part{margin:1rem 0 .3rem;font-size:1.1rem;color:var(--ink)}
 html[data-theme="dark"] .hr-chazal,html[data-theme="dark"] .hr-chazal :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+/* מצב כהה: הרקעים הלבנים הקבועים למעלה הופכים כהים */
+html[data-theme="dark"] body[data-site] :is(.hr-tool,.hr-dlg,.hr-lessons,.hr-chazal,.hr-cards,.hr-steps5){--ink:#f6f1e7}
+html[data-theme="dark"] body[data-site] :is(.hr-tabs button,.hr-f input,.hr-f select,.hr-out,.hr-step q,.hr-chips button,.hr-card,.hr-card .act button,.hr-steps5 li,.hr-chazal,.hr-lessons a,.hr-dlg){background:#143138;color:#e8e0cf}
+html[data-theme="dark"] body[data-site] .hr-tabs button[aria-selected=true]{background:#9fdcd2;color:#0b1f23}
+html[data-theme="dark"] body[data-site] .hr-step .n,html[data-theme="dark"] body[data-site] .hr-steps5 li::before{color:#0b1f23}
+html[data-theme="dark"] body[data-site] .hr-chips button[aria-pressed=true]{background:#1f4a52}
+html[data-theme="dark"] body[data-site] .hr-card .act button[aria-pressed=true]{background:#5a4510}
+html[data-theme="dark"] body[data-site] .hr-chazal *{color:#e8e0cf!important}
+html[data-theme="dark"] body[data-site] main div.hr-chazal{color:#e8e0cf!important}
