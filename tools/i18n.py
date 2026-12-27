@@ -99,7 +99,9 @@ class Site:
                 if hu in self.pages:
                     continue
                 label = g["domains"].get(dom, dom)
-                body = (f'<section class="k-sec"><h1>{g["hub_h1"].format(domain=label)}</h1><p class="lead">{g["hub_intro"]}</p>'
+                head = (_hero(lang, g["hub_h1"].format(domain=label), g["hub_intro"]) + '<section class="k-sec" id="yk-tools">'
+                        if dom == "kelim" else f'<section class="k-sec"><h1>{g["hub_h1"].format(domain=label)}</h1><p class="lead">{g["hub_intro"]}</p>')
+                body = (head +
                         f'{_cards([r for r in rows if r[0] != hu])}<p class="rel-all"><a class="gold" href="/{lang}/">{g["all_home"]} →</a></p></section>')
                 meta = {"lang": lang, "site": "kelim" if dom in ("mohel", "matana", "mapa", "horim") else dom,
                         "tool": f"i18n_hub_{dom}_{lang}", "title": g["hub_title"].format(domain=label),
@@ -112,7 +114,7 @@ class Site:
                     label = g["domains"].get(dom, dom)
                     head = f'<a href="{hubs[dom]}">{label}</a>' if dom in hubs else label
                     parts.append(f'<section class="k-sec"><h2>{head}</h2>{_cards(rows)}</section>')
-                body = (f'<section class="k-sec"><h1>{g["home_h1"]}</h1><p class="lead">{g["home_intro"]}</p></section>'
+                body = (_hero(lang, g["home_h1"], g["home_intro"]) + '<div id="yk-tools"></div>'
                         + "".join(parts)
                         + f'<section class="k-sec"><p><a class="gold" href="/kelim/" hreflang="he">{g["more_hebrew"]} →</a></p></section>')
                 if not real:  # עוד אין דפים בשפה (צרפתית): לא דף ריק אלא הדפים באנגלית, מסומנים
@@ -185,6 +187,15 @@ class Site:
         out = "".join(f'<link rel="alternate" hreflang="{l}" href="{base}{vers[l]}">' for l in LANGS if l in vers)
         x = vers.get("en") or vers.get("he")
         return out + (f'<link rel="alternate" hreflang="x-default" href="{base}{x}">' if x else "")
+
+
+GO = {"en": "Browse the tools", "fr": "Voir les outils", "ru": "Смотреть инструменты", "es": "Ver las herramientas"}
+
+
+def _hero(lang, h1, intro):
+    """כותרת דף הבית בשפה זרה, בעיצוב של דף הבית בעברית (yk-hub ב-assets/yukra.css)."""
+    return (f'<header class="k-hero"><h1>{h1}</h1><p class="sub">{intro}</p>'
+            f'<p class="actions"><a class="btn btn-gold" href="#yk-tools">{GO.get(lang, GO["en"])} ↓</a></p></header>')
 
 
 def _cards(rows):

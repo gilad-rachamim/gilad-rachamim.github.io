@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/mezuza/",
+ "steps": [
+  {
+   "fill": "[data-g49-door]",
+   "value": "300"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-height]",
+  "contains": "292"
+ },
+ "timeout": 30
+}

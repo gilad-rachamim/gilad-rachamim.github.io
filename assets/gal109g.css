@@ -1,0 +1,9 @@
+[data-g109g] button{min-height:44px;min-width:44px;margin:4px 2px}
+[data-g109g] button[aria-pressed=true]{outline:3px solid #c9a227}
+[data-g109g] [hidden]{display:none!important}
+.g109g-row{display:flex;flex-wrap:wrap;gap:4px}
+.g109g-list li{margin:6px 0}
+.g109g-cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.g109g-cards li,.g109g-q,.g109g-res{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g109g-q button.ok{background:#16794a;color:#fff}
+.g109g-q button.no{background:#b42318;color:#fff}

@@ -1,0 +1,25 @@
+.g109e-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g109e-row button,.g109e-next,.g109e-print-btn,.g109e-copy,.g109e-q button{min-height:44px;min-width:44px}
+.g109e-row button[aria-pressed=true]{outline:3px solid #c9a227}
+.g109e-flow{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.g109e-flow li{display:flex;gap:10px;align-items:center;border:2px solid #8885;border-radius:12px;padding:6px 10px}
+.g109e-flow li.hi{border-color:#c9a227;background:#c9a22733}
+.g109e-flow span{font-size:1.6rem}
+.g109e-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g109e-q button{margin:4px 2px}
+.g109e-q button.ok{background:#16794a;color:#fff}
+.g109e-q button.no{background:#b42318;color:#fff}
+.g109e-l{display:block;margin:8px 0}
+.g109e-l select,.g109e-l input{display:block;width:100%;max-width:320px;min-height:44px;font-size:1.05rem}
+.g109e-c{display:flex;gap:8px;align-items:center;min-height:44px}
+.g109e-c input{width:24px;height:24px}
+.g109e-svg{display:block;width:100%;max-width:360px;margin:8px auto;height:auto}
+.g109e-svg .sel{fill:#0a5cff55;stroke:#0a5cff;stroke-width:3}
+.g109e-svg .ref{fill:none;stroke:#c9a227;stroke-width:3;stroke-dasharray:8 6}
+.g109e-leg{text-align:center}
+.g109e-print{display:none}
+@media print{
+body.g109e-printing *{visibility:hidden}
+body.g109e-printing .g109e-print,body.g109e-printing .g109e-print *{visibility:visible}
+body.g109e-printing .g109e-print{display:block;position:absolute;inset:0 0 auto 0;background:#fff;color:#000;text-align:center;direction:rtl}
+}

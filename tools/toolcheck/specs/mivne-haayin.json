@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haayin/",
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "עדשה:"
+ },
+ "timeout": 30
+}

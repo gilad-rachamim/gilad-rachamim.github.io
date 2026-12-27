@@ -1,0 +1,1 @@
+{"page":"/kelim/palettat-tzvaim/","steps":[{"select":"#g101i-mode","value":"comp"},{"fill":"#g101i-hex","value":"#ff0000"}],"expect":{"selector":"[data-gal101i-sw]","matches":"#00FFFF"}}

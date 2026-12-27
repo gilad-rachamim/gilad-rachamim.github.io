@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/midot-niyar/",
+ "steps": [
+  {
+   "select": "#g109e-size",
+   "value": "A3"
+  }
+ ],
+ "expect": {
+  "selector": ".g109e-out",
+  "contains": "A3: 297 × 420 מ״מ, שהם 29.7 × 42 ס״מ, 11"
+ },
+ "timeout": 30
+}

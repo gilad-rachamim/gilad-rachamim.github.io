@@ -1,0 +1,11 @@
+.g107a-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g107a-row button,.g107a-line button{min-height:44px}
+.g107a-row button[aria-pressed=true],.g107a-line button[aria-pressed=true]{outline:3px solid #c9a227}
+.g107a-line{display:flex;flex-direction:column;gap:6px;border-inline-start:4px solid #c9a227;padding-inline-start:10px}
+.g107a-line button{text-align:start}
+.g107a-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g107a-q button{margin:4px 2px;min-height:44px}
+.g107a-q button.ok{background:#16794a;color:#fff}
+.g107a-q button.no{background:#b42318;color:#fff}
+.g107a-sheet{border:2px solid #c9a227;border-radius:12px;padding:10px 14px;margin:10px 0;line-height:1.7}
+@media print{body.g107a-print *{visibility:hidden}body.g107a-print .g107a-sheet,body.g107a-print .g107a-sheet *{visibility:visible}body.g107a-print .g107a-sheet{position:absolute;inset:0 0 auto 0;border:0}}
