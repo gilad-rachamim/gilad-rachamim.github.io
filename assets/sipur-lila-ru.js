@@ -33,7 +33,7 @@
   var SY = window.speechSynthesis, voice = null, talking = false, say = $('st-say');
   function stopTalk() { if (SY && talking) SY.cancel(); talking = false; say.textContent = '🔊 Прочитать мне'; }
   function pickVoice() {
-    voice = SY.getVoices().filter(function (v) { return /^(he|iw)(-|_|$)/i.test(v.lang); })[0] || null;
+    voice = SY.getVoices().filter(function (v) { return /^ru(-|_|$)/i.test(v.lang); })[0] || null;
     say.hidden = !voice;
   }
   if (SY) { pickVoice(); if (SY.addEventListener) SY.addEventListener('voiceschanged', pickVoice); }
@@ -41,7 +41,7 @@
     if (!voice) return;
     if (talking) { stopTalk(); return; }
     var parts = [].map.call(box.querySelectorAll('.st-t, .st-body p, .st-more h3, .st-more p'), function (el) {
-      return el.textContent.replace(/ה'(?![א-ת])/g, 'Ашем');
+      return el.textContent;
     });
     SY.cancel(); talking = true; say.textContent = '⏹ Остановить';
     parts.forEach(function (t, i) {
@@ -86,7 +86,7 @@
     var s = streak(), el = $('st-streak');
     var alive = s.d === dayKey(night()) || s.d === dayKey(add(night(), -1));
     el.hidden = !(alive && s.n > 1);
-    el.textContent = '🌟 ' + s.n + ' -й вечер подряд';
+    el.textContent = '🌟 ' + s.n + '-й вечер подряд';
   }
   function done() {
     if (finished[slug()]) return;
@@ -140,7 +140,7 @@
   }
   function swap(s) {
     if (!s || s === slug()) { ready(); return; }
-    fetch('/kodesh/sipurim/s/' + s + '/').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) {
+    fetch('/kodesh/sipurim/ru/s/' + s + '/').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) {
       var next = new DOMParser().parseFromString(h, 'text/html').getElementById('st');
       if (!next) throw new Error('empty');
       stopTalk();
