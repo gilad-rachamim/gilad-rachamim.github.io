@@ -3,6 +3,7 @@
   if (window.__watPage) return;
   window.__watPage = true;
   const byShort = new Map();
+  let built = 0;
 
   function collection() { return window.require('WAWebCollections').Msg; }
 
@@ -11,7 +12,7 @@
     let m = null;
     try { m = Msg.get(id); } catch (e) {}
     if (m) return m;
-    if (byShort.has(id)) return byShort.get(id);
+    if (byShort.has(id)) return byShort.get(id); if (Date.now() - built < 2000) return null; built = Date.now();
     const all = Msg.getModelsArray ? Msg.getModelsArray() : Msg.models;
     for (const x of all) if (x.id && x.id.id) byShort.set(x.id.id, x);
     return byShort.get(id) || null;
@@ -37,7 +38,7 @@
     const qpl = { addAnnotations() { return this; }, addPoint() { return this; } };
     const data = await window.require('WAWebDownloadManager').downloadManager.downloadAndMaybeDecrypt({
       directPath: m.directPath, encFilehash: m.encFilehash, filehash: m.filehash,
-      mediaKey: m.mediaKey, mediaKeyTimestamp: m.mediaKeyTimestamp, type: m.type,
+      mediaKey: m.mediaKey, mediaKeyTimestamp: m.mediaKeyTimestamp, type: m.type, mimetype: m.mimetype,
       signal: new AbortController().signal, downloadQpl: qpl
     });
     return { b64: b64(data), sec: Number(m.duration) || 0 };
