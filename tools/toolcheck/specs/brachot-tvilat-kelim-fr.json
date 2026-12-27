@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/tvilat-kelim/fr/",
+ "steps": [
+  {
+   "fill": "[data-g49-count]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-bless]",
+  "contains": "טְבִילַת כֵּלִים"
+ },
+ "timeout": 30
+}
