@@ -13,9 +13,9 @@
     return (window.pdfjsLib ? Promise.resolve() : script(V + 'pdfjs/pdf.min.js')).then(function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js'; return window.pdfjsLib; });
   }
   function ocrWorker(onp) {
-    var T = V + 'tesseract/';
-    return (window.Tesseract ? Promise.resolve() : script(T + 'tesseract.min.js')).then(function () {
-      return window.Tesseract.createWorker('heb+eng', 1, { workerPath: T + 'worker.min.js', corePath: T + 'core/', langPath: T + 'lang', gzip: true, logger: function (m) { if (m && m.status === 'recognizing text') onp('Распознаём буквы… ' + Math.round(m.progress * 100) + ' из 100'); } });
+    var show = function (st, v) { onp(st === 'recognizing text' ? 'Распознаём буквы… ' + Math.round(v * 100) + ' из 100' : 'Загружаем модуль распознавания…'); };
+    return window.kelimOcr.worker('heb+eng', show).then(function (w) {
+      return { recognize: function (img) { return window.kelimOcr.recognize(w, img, show); }, terminate: function () { return w.terminate(); } };
     });
   }
   TR.ocrWorker = ocrWorker;

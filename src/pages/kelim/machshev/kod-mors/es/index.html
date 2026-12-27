@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kod_mors_es",
+ "title": "Código Morse: traductor hebreo e inglés, con sonido",
+ "description": "Traductor de código Morse: escriba en hebreo o inglés y obtenga puntos y rayas, con sonido y tabla de letras. Pruébelo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se escribe en código Morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada letra se convierte en una secuencia de puntos y rayas; el espacio separa las letras y la barra diagonal, las palabras. El traductor de la página lo hace automáticamente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Existe el código Morse en hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada letra hebrea tiene su propio código y la tabla aparece en la página. Las letras finales usan el mismo código que la letra normal.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se descifra el código Morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija la dirección de Morse a hebreo o a inglés y escriba los signos: puntos, rayas, un espacio entre letras y una barra diagonal entre palabras.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede escuchar el código?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón Escuchar reproduce sonidos cortos y largos, y puede cambiar la velocidad entre cinco y cuarenta palabras por minuto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el código de SOS?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tres puntos, tres rayas y tres puntos: ... --- ... Es la señal internacional de socorro, y en realidad no es la abreviatura de unas palabras.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se escriben los números en morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada dígito son cinco signos. El uno es un punto seguido de cuatro rayas, el dos son dos puntos y tres rayas, y así sucesivamente. La tabla completa está en la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué una letra aparece como signo de interrogación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque la secuencia no está en la tabla. Por lo general falta un espacio entre dos letras o sobra algún signo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro, sin instalación y sin anuncios, como parte de un proyecto de jésed (ayuda desinteresada).\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-es.js\" defer></script>",
+ "og_title": "Código Morse: traductor hebreo e inglés, con sonido",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Código Morse",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Código Morse: traductor con sonido</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed: gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Escriba un texto y obtenga puntos y rayas, o al revés. Por ejemplo: “<span lang="he" dir="rtl">שלום עולם</span>” se convierte en ... .-.. . -- y más.</p>
+</header>
+
+<section class="k-sec g15" data-g15="morse">
+  <div class="g15-f"><label>Dirección <select data-mode><option value="to">Texto → Morse</option><option value="fromheb">Morse → hebreo</option><option value="fromlat">Morse → inglés</option></select></label><button type="button" data-ex>Ejemplo: <span lang="he" dir="rtl">שלום עולם</span></button></div>
+  <label for="ms">Entrada</label>
+  <textarea id="ms" data-src placeholder="Escriba aquí un texto, o puntos y rayas"></textarea>
+  <label for="mr">Resultado</label>
+  <textarea id="mr" class="g15-code" data-res readonly></textarea>
+  <div class="g15-f"><button type="button" class="g15-main" data-play>▶ Escuchar</button><button type="button" data-stop>⏹ Detener</button><label>Velocidad (palabras por minuto) <input type="number" min="5" max="40" value="15" inputmode="numeric" data-wpm></label><button type="button" data-copy>Copiar</button><button type="button" data-swap>⇄ Invertir</button></div>
+  <p data-msg aria-live="polite"></p>
+  <h2>Tabla de las letras hebreas</h2>
+  <ul class="g15-tbl" data-table></ul>
+  <h2>Letras en inglés y números</h2>
+  <ul class="g15-tbl" data-table-lat></ul>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Cómo usar el traductor</h2>
+  <p>Escriba un texto en hebreo o en inglés en el campo de arriba y abajo aparecen al instante los puntos y las rayas. Entre letra y letra hay un espacio, y entre palabra y palabra, una barra diagonal. Para descifrar Morse, elija “Morse → hebreo” o “Morse → inglés” y escriba los signos: punto para el sonido corto y raya para el largo. También puede pegar puntos y guiones de un documento o un mensaje.</p>
+<h2>Qué es el código Morse</h2>
+  <p>El código Morse es un método para transmitir mensajes mediante una secuencia de sonidos cortos y largos. Cada letra es una combinación única de puntos y rayas, y se desarrolló en la década de 1840 para el telégrafo. En la versión internacional que se usa hoy, la letra más común del inglés, la E, tiene el código más corto: un solo punto.</p>
+<h2>El código Morse en hebreo</h2>
+  <p>Las letras hebreas tienen su propia tabla, basada en letras de sonido parecido en inglés o en la estructura del alfabeto. Las letras finales reciben el mismo código que las letras normales, y al descifrar la página devuelve la forma final al terminar la palabra. La tabla aparece en la página, y quien quiera aprenderla de memoria puede volver a ella.</p>
+<h2>Cómo se enseña y se aprende</h2>
+  <p>Los niños de los scouts y de los movimientos juveniles aprenden Morse como un juego: envían un mensaje con la luz de una linterna o con golpecitos. Para aprender, se empieza con las ocho letras más cortas y luego se agregan poco a poco. El sonido de la página permite entrenar el oído: ajuste la velocidad a diez o quince palabras por minuto, escuche e intente descifrar, y al final compare con el resultado.</p>
+<h2>Usos modernos</h2>
+  <p>Los radioaficionados siguen usando Morse porque atraviesa el ruido en el que la voz no se entiende. También sirve para la accesibilidad: personas con discapacidad motriz se comunican con el celular mediante golpes en Morse, y hay teclados que lo admiten. Y también hay un uso creativo: pulseras, joyas y tatuajes que esconden un nombre o una frase en código.</p>
+<h2>El sonido y la velocidad</h2>
+  <p>Al presionar Escuchar suena un tono constante. Un punto dura una unidad, una raya dura tres, el espacio entre letras es de tres unidades y entre palabras de siete. Así se mantiene el ritmo internacional. Puede ir más despacio para aprender o más rápido para practicar. En el celular a veces hace falta presionar una vez más antes de escuchar, porque los navegadores exigen la aprobación del usuario antes de emitir sonido.</p>
+<h2>Consejos para descifrar</h2>
+  <p>Al pegar Morse de otro lugar, conviene comprobar que haya un espacio entre las letras y una barra diagonal entre las palabras. Si aparece un signo de interrogación en el resultado, significa que la secuencia no está en la tabla, y casi siempre es por un espacio olvidado o un punto de más. Los caracteres no admitidos, como las vocales hebreas (nikud), se omiten.</p>
+<h2>Más herramientas</h2>
+  <p><a class="gold" href="/kelim/machshev/">Todas las herramientas de computadora</a> · <a class="gold" href="/kelim/machshev/mone-lechitzot/">Contador de clics</a> · <a class="gold" href="/kelim/machshev/maklit-kol/">Grabadora de voz</a> · <a class="gold" href="/kelim/machshev/sorek-qr/">Lector de código QR</a> · <a class="gold" href="/kelim/machshev/masach-shachor/">Pantalla negra</a> · <a class="gold" href="/limudim/timer/">Temporizador</a> · <a class="gold" href="/kelim/bakasha/">Pedir una herramienta</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se escribe en código Morse?</summary><p>Cada letra se convierte en una secuencia de puntos y rayas; el espacio separa las letras y la barra diagonal, las palabras. El traductor de la página lo hace automáticamente.</p></details>
+  <details><summary>¿Existe el código Morse en hebreo?</summary><p>Sí. Cada letra hebrea tiene su propio código y la tabla aparece en la página. Las letras finales usan el mismo código que la letra normal.</p></details>
+  <details><summary>¿Cómo se descifra el código Morse?</summary><p>Elija la dirección de Morse a hebreo o a inglés y escriba los signos: puntos, rayas, un espacio entre letras y una barra diagonal entre palabras.</p></details>
+  <details><summary>¿Se puede escuchar el código?</summary><p>Sí. El botón Escuchar reproduce sonidos cortos y largos, y puede cambiar la velocidad entre cinco y cuarenta palabras por minuto.</p></details>
+  <details><summary>¿Cuál es el código de SOS?</summary><p>Tres puntos, tres rayas y tres puntos: ... --- ... Es la señal internacional de socorro, y en realidad no es la abreviatura de unas palabras.</p></details>
+  <details><summary>¿Cómo se escriben los números en morse?</summary><p>Cada dígito son cinco signos. El uno es un punto seguido de cuatro rayas, el dos son dos puntos y tres rayas, y así sucesivamente. La tabla completa está en la página.</p></details>
+  <details><summary>¿Por qué una letra aparece como signo de interrogación?</summary><p>Porque la secuencia no está en la tabla. Por lo general falta un espacio entre dos letras o sobra algún signo.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro, sin instalación y sin anuncios, como parte de un proyecto de jésed (ayuda desinteresada).</p></details>
+</section>
+<!--/seo-txt-->

@@ -23,3 +23,5 @@ so a tool that needs a CDN would silently break. Files are unmodified; SHA-512 m
 - mediapipe/blaze_face_short_range.tflite BlazeFace short-range face detector, Apache-2.0, from storage.googleapis.com/mediapipe-models. For /kelim/machshev/tishtush/ (face blur, 03.12.2026).
 - zxing/ (zxing-reader-3.1.8.js + zxing_reader.wasm)  zxing-wasm 3.1.8 MIT https://github.com/Sec-ant/zxing-wasm (ZXing-C++ in WebAssembly, reader only). For /kelim/machshev/sorek-qr/ (QR and barcode scanner, in the browser, 03.12.2026). Not cached by sw.js.
 - cf-speedtest/speedtest-1.17.0.mjs        @cloudflare/speedtest 1.17.0 MIT https://github.com/cloudflare/speedtest (unmodified ES module). For /kelim/machshev/mehirut-internet/; measures against speed.cloudflare.com, results are not logged (logAimApiUrl: null) (03.12.2026).
+  tesseract/worker.min.js has ONE local fix (27.12.2026): in 'initialize', a language given as {code,data} was joined by t.data instead of t.code. Keep it when upgrading (and bump ?v= in assets/ocr-engine.js).
+  tesseract/lang/*.traineddata.js = base64 copy of the .gz, used by assets/ocr-engine.js when the .gz download is blocked.
