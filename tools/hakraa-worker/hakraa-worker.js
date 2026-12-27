@@ -24,6 +24,10 @@ const SK_PER = 30, SK_CAP = 1500;      // סקירות
 const MAX_TTS = 1600, MAX_SKIRA = 120000;
 const TEXT = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];   // 3.1 עמוס (503) – ירד לסוף (24.11.2026)
 const VOICES = { m: 'Orus', f: 'Kore' };
+// גיבוי (27.12.2026): כשמכסת Chirp נגמרת עוברים לקולות WaveNet – מכסה חינמית נפרדת של 4 מיליון תווים בחודש
+// (אולי משותפת עם Standard, שלא בשימוש). מעבר לה יש חיוב, ולכן התקרה 3.5 מיליון עם מרווח. לא להעלות.
+const WN_VOICES = { m: 'Wavenet-B', f: 'Wavenet-A' };
+const WN_MONTH = 3500000, WN_PER = 30000, WN_DAY = 150000, WN_DAF_PER = 6000, WN_DAF_DAY = 40000;
 const MAX_SENT = 200;   // Chirp דוחה משפט ארוך מדי (400), למשל טקסט בלי נקודות
 
 function cors(origin) {
@@ -53,12 +57,13 @@ async function take(env, request, kind, per, cap) {
 }
 
 // מונה תווים לקול: יומי לכתובת, יומי לאתר וחודשי לאתר. תקלה במונה = לא מקריאים.
-async function takeChars(env, request, n, daf) {
+async function takeChars(env, request, n, daf, wn) {
   try {
     const who = await sha((request.headers.get('cf-connecting-ip') || '?') + '|' + pday());
-    const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
+    const stub = env.QUOTA.get(env.QUOTA.idFromName(wn ? 'wn' : 'gc'));
     const r = await stub.fetch('https://q/chars', { method: 'POST', body: JSON.stringify({ day: pday(), who, n, daf,
-      per: TTS_PER, cap: TTS_DAY, dper: DAF_PER, dcap: DAF_DAY, mcap: monthCap(env) }) });
+      ...(wn ? { per: WN_PER, cap: WN_DAY, dper: WN_DAF_PER, dcap: WN_DAF_DAY, mcap: WN_MONTH }
+        : { per: TTS_PER, cap: TTS_DAY, dper: DAF_PER, dcap: DAF_DAY, mcap: monthCap(env) }) }) });
     return await r.json();
   } catch (_) { return { ok: false }; }
 }
@@ -91,43 +96,51 @@ function clean(t) {
 
 async function ttsRoute(request, env, h, ctx) {
   let b; try { b = await request.json(); } catch (_) { return json({ error: 'bad_json' }, 400, h); }
-  const text = clean(b.text), voice = VOICES[b.voice] || VOICES.m;
+  const text = clean(b.text), g = b.voice === 'f' ? 'f' : 'm';
   if (!text) return json({ error: 'empty' }, 400, h);
   if (text.length > MAX_TTS) return json({ error: 'too_long' }, 413, h);
   const key = String(env.GOOGLE_TTS_KEY || '').trim();
   if (!key) return json({ error: 'no_key' }, 200, h);
-  const daf = b.src === 'daf';
-  let ckey = null;
-  if (daf && b.pub) {
-    try {
-      ckey = new Request(new URL('/c2/' + await shaFull(voice + '|' + text), request.url).toString());
-      const hit = await caches.default.match(ckey);
-      if (hit) return new Response(hit.body, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-cache': 'hit', ...h } });
-    } catch (_) { ckey = null; }
-  }
   const spoken = forSpeech(text);
   if (!spoken) return json({ error: 'empty' }, 400, h);
-  const quota = await takeChars(env, request, spoken.length, daf);   // גוגל מחייבת לפי מה שנשלח בפועל
-  if (!quota.ok) return json({ error: quota.month ? 'month' : 'quota' }, 200, h);
-  let r;
-  try {
-    r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
-      method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ input: { text: spoken }, voice: { languageCode: 'he-IL', name: 'he-IL-Chirp3-HD-' + voice },
-        audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } })
-    });
-  } catch (e) { return json({ error: 'busy', why: 'gcloud ' + String(e && e.message || e).slice(0, 60) }, 200, h); }
-  if (!r.ok) {
-    await r.body?.cancel();
-    return json({ error: r.status === 401 || r.status === 403 ? 'paused' : 'busy', why: 'gcloud ' + r.status }, 200, h);
+  const daf = b.src === 'daf';
+  let fail = { error: 'quota' };
+  // שרשרת: Chirp 3 HD, ואם אין (מכסה או תקלה) – WaveNet. אחרי שניהם הדף עובר לקול המכשיר.
+  for (const e of [{ wn: false, name: 'Chirp3-HD-' + VOICES[g], tag: VOICES[g] },
+                   { wn: true, name: WN_VOICES[g], tag: WN_VOICES[g] }]) {
+    const model = e.name.toLowerCase();
+    let ckey = null;
+    if (daf && b.pub) {
+      try {
+        ckey = new Request(new URL('/c2/' + await shaFull(e.tag + '|' + text), request.url).toString());
+        const hit = await caches.default.match(ckey);
+        if (hit) return new Response(hit.body, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-cache': 'hit', 'x-model': model, ...h } });
+      } catch (_) { ckey = null; }
+    }
+    const quota = await takeChars(env, request, spoken.length, daf, e.wn);   // גוגל מחייבת לפי מה שנשלח בפועל
+    if (!quota.ok) { fail = { error: quota.month ? 'month' : 'quota' }; continue; }
+    let r;
+    try {
+      r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+        method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ input: { text: spoken }, voice: { languageCode: 'he-IL', name: 'he-IL-' + e.name },
+          audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } })
+      });
+    } catch (x) { fail = { error: 'busy', why: 'gcloud ' + String(x && x.message || x).slice(0, 60) }; continue; }
+    if (!r.ok) {
+      await r.body?.cancel();
+      fail = { error: r.status === 401 || r.status === 403 ? 'paused' : 'busy', why: 'gcloud ' + r.status };
+      continue;
+    }
+    const head = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-left': String(quota.left), 'x-model': model, ...h };
+    if (ckey && ctx) {
+      const [a, c] = r.body.tee();
+      ctx.waitUntil(caches.default.put(ckey, new Response(c, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + CACHE_DAYS * 86400 } })).catch(() => {}));
+      return new Response(a, { status: 200, headers: { ...head, 'x-cache': 'miss' } });
+    }
+    return new Response(r.body, { status: 200, headers: head });
   }
-  const head = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-left': String(quota.left), 'x-model': 'chirp3-hd-' + voice, ...h };
-  if (ckey && ctx) {
-    const [a, c] = r.body.tee();
-    ctx.waitUntil(caches.default.put(ckey, new Response(c, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + CACHE_DAYS * 86400 } })).catch(() => {}));
-    return new Response(a, { status: 200, headers: { ...head, 'x-cache': 'miss' } });
-  }
-  return new Response(r.body, { status: 200, headers: head });
+  return json(fail, 200, h);
 }
 
 function skiraRules() {
@@ -171,10 +184,10 @@ export default {
     if (request.method === 'OPTIONS') return h ? new Response('', { headers: h }) : new Response('', { status: 403 });
     if (url.pathname === '/ping') return json({ ok: true, gemini: geminiKeys(env).length, voice: env.GOOGLE_TTS_KEY ? 1 : 0 }, 200, h || {});
     if (url.pathname === '/quota') {   // מספרים בלבד, לבדיקה היומית (.github/workflows/orus-quota.yml)
-      const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
-      const r = await stub.fetch('https://q/read', { method: 'POST', body: JSON.stringify({ day: pday() }) });
-      const d = await r.json();
-      return json({ month: d.month, used: d.used, cap: monthCap(env), blocked: d.blocked, lastBlocked: d.lastBlocked }, 200, h || {});
+      const read = async name => (await env.QUOTA.get(env.QUOTA.idFromName(name)).fetch('https://q/read', { method: 'POST', body: JSON.stringify({ day: pday() }) })).json();
+      const d = await read('gc'), w = await read('wn');
+      return json({ month: d.month, used: d.used, cap: monthCap(env), blocked: d.blocked, lastBlocked: d.lastBlocked,
+        wn: { used: w.used, cap: WN_MONTH, blocked: w.blocked, lastBlocked: w.lastBlocked } }, 200, h || {});
     }
     if (request.method === 'POST' && (url.pathname === '/tts' || url.pathname === '/skira')) {
       if (!h) return json({ error: 'origin' }, 403);
