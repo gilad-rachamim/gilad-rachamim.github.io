@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/chelkei-hadibur/",
+ "steps": [
+  {
+   "click": "button[data-part=\"noun\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "שם עצם: מילה שמצביעה על אדם, חפץ, מקום א"
+ },
+ "timeout": 30
+}
