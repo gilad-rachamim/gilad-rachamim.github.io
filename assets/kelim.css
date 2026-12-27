@@ -549,6 +549,7 @@ body.is-hub .k-hero .bsd{color:#fff!important}
 body[data-site] #tz-txt{color:#fde68a!important}
 body[data-site] #mb-deg>span{color:#0f172a!important}
 body[data-site] aside.help-strip .in>a{color:#0f172a!important}
+html[data-theme="dark"] body[data-site] aside.help-strip .in>a,html.dark body[data-site] aside.help-strip .in>a{color:#f6f1e7!important}
 body[data-site] :is(.ms-ex pre,#wg-tool){background:#0f172a!important;color:#e9f5e1!important}
 body[data-site] #wg-tool{background:#fff!important;color:#0f172a!important}
 body[data-site] .ts-wd.off input[type=time]{opacity:1;color:#475569}
