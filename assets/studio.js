@@ -740,16 +740,22 @@
   // ---------- הסרת רקע (כולה במכשיר) ----------
   let bgw = null, bgBusy = false;
   const bgWaiters = {};
+  let bgTimer = null;
+  const bgFail = msg => { clearTimeout(bgTimer); Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error(msg)); delete bgWaiters[k]; }); };
+  // שומר: אם עבר זמן בלי שום התקדמות (הורדה תקועה) – עוצרים. בזמן הזיהוי עצמו נותנים יותר, למכשיר איטי.
+  function bgKick(ms) { clearTimeout(bgTimer); bgTimer = setTimeout(() => { if (bgw) bgw.terminate(); bgw = null; bgFail('load'); }, ms || 60000); }
   function bgWorker() {
     if (bgw) return bgw;
     bgw = new Worker('/assets/studio-bg-worker.js', { type: 'module' });
     bgw.onmessage = ev => {
       const m = ev.data || {};
+      if (m.type === 'progress' || m.type === 'alive') bgKick(m.stage ? 240000 : 0); // בשלבי ההכנה והזיהוי נותנים יותר זמן
+      else clearTimeout(bgTimer);
       if (m.type === 'progress') { if (m.stage === 'run') status('מזהה מה ברקע ומה בתמונה… (כמה שניות)', true); else if (!m.cached) status('מוריד את הכלי להסרת רקע (רק בפעם הראשונה): ' + Math.round(m.p * 100) + '%', true); }
       else if (m.type === 'mask' && bgWaiters[m.id]) { bgWaiters[m.id].res(m.mask); delete bgWaiters[m.id]; }
       else if (m.type === 'error') { Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error(m.msg)); delete bgWaiters[k]; }); }
     };
-    bgw.onerror = () => { Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error('worker')); delete bgWaiters[k]; }); bgw = null; };
+    bgw.onerror = () => { bgFail('load'); bgw = null; };
     return bgw;
   }
   async function removeBg(e) {
@@ -765,7 +771,7 @@
       const px = x.getImageData(0, 0, N, N).data, input = new Float32Array(3 * N * N);
       for (let i = 0, j = 0; i < N * N; i++, j += 4) { input[i] = px[j] / 255 - 0.5; input[N * N + i] = px[j + 1] / 255 - 0.5; input[2 * N * N + i] = px[j + 2] / 255 - 0.5; }
       const id = uid();
-      const mask = await new Promise((res, rej) => { bgWaiters[id] = { res, rej }; bgWorker().postMessage({ type: 'run', id, input }, [input.buffer]); });
+      const mask = await new Promise((res, rej) => { bgWaiters[id] = { res, rej }; bgWorker().postMessage({ type: 'run', id, input }, [input.buffer]); bgKick(); });
       // המסכה (1024×1024) הופכת לשקיפות בגודל המקורי
       const mc = document.createElement('canvas'); mc.width = N; mc.height = N;
       const mx = mc.getContext('2d'), md = mx.createImageData(N, N);
@@ -795,7 +801,7 @@
       status('✓ הרקע הוסר. התמונה החדשה (שקופה) נשמרה גם ב"התמונות שלי". לא אהבתם? "בטל" מחזיר.');
       used('bg_remove');
     } catch (err) {
-      status(/empty/.test(err && err.message) ? 'לא מצאתי בתמונה הזו דמות או חפץ ברורים. נסו תמונה שבה הנושא בולט מהרקע.' : 'הסרת הרקע לא הצליחה במכשיר הזה. נסו שוב, או בדפדפן Chrome מעודכן.');
+      status(/empty/.test(err && err.message) ? 'לא מצאתי בתמונה הזו דמות או חפץ ברורים. נסו תמונה שבה הנושא בולט מהרקע.' : /^(load|model|wasm)|fetch|network|dynamically imported/i.test(err && err.message) ? 'לא הצלחנו להוריד את הכלי להסרת רקע. בדקו את החיבור לאינטרנט (ייתכן שהסינון חוסם אותו) ונסו שוב.' : 'הסרת הרקע לא הצליחה במכשיר הזה. נסו שוב, או בדפדפן Chrome מעודכן.');
     }
     bgBusy = false;
   }
@@ -838,12 +844,23 @@
     addEl(e);
   }
   // מסמך PDF: כל עמוד נהיה עמוד בעיצוב, עם המסמך כרקע – ואפשר לכתוב עליו
-  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  // קובץ שלא מגיע (חיבור תקוע או סינון אינטרנט) נגמר בשגיאת 'load' ולא בהמתנה בלי סוף
+  function limit(p, ms) { let t; return Promise.race([p, new Promise((_, bad) => { t = setTimeout(() => bad(new Error('load')), ms); })]).finally(() => clearTimeout(t)); }
+  function loadScript(src) {
+    const s = document.createElement('script');
+    return limit(new Promise((res, rej) => { s.src = src; s.onload = res; s.onerror = () => rej(new Error('load')); document.head.appendChild(s); }), 45000)
+      .catch(e => { s.remove(); throw e; });
+  }
   async function openPdf(f) {
     status('פותח את המסמך…');
     try {
-      if (!window.pdfjsLib) { await loadScript('/assets/vendor/pdfjs/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js'; }
-      const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise;
+      if (!window.pdfjsLib) await loadScript('/assets/vendor/pdfjs/pdf.min.js');
+      if (!window.pdfjsLib) throw new Error('load'); // חזר דף חסימה במקום הקובץ
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
+      const task = window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false });
+      let doc;
+      try { doc = await limit(task.promise, 60000); }
+      catch (e) { if (/load|worker/i.test(e.message)) { task.destroy().catch(() => {}); throw new Error('load'); } throw e; }
       const n = Math.min(doc.numPages, 30);
       snap();
       const pages = [];
@@ -864,7 +881,7 @@
       P.w = W; P.h = H; P.pages = pages; P.cur = 0; sel = null;
       full(); status('המסמך נפתח (' + n + ' עמודים). עכשיו מוסיפים טקסט, חתימה או תמונה מעליו.' + (doc.numPages > 30 ? ' נפתחו 30 העמודים הראשונים.' : ''));
       used('pdf', { pages: n });
-    } catch (e) { status('לא הצלחתי לפתוח את המסמך. מסמך וורד – שומרים קודם כ-PDF.'); }
+    } catch (e) { status(e && e.message === 'load' ? 'לא הצלחנו לטעון את קורא ה-PDF. בדקו את החיבור לאינטרנט (ייתכן שהסינון חוסם אותו) ונסו שוב.' : 'לא הצלחתי לפתוח את המסמך. מסמך וורד – שומרים קודם כ-PDF.'); }
   }
 
   // ---------- עמודים ----------

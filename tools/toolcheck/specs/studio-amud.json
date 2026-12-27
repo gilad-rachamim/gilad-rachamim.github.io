@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/tochen/studio/",
+ "steps": [
+  {
+   "click": "[data-pg=\"add\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sd-pages span",
+  "matches": "2\\D+2"
+ },
+ "timeout": 30,
+ "unused_vendor": [
+  "assets/vendor/pdfjs/",
+  "assets/vendor/onnxruntime-web/",
+  "assets/vendor/qrcodejs/",
+  "assets/vendor/html-to-image/"
+ ]
+}

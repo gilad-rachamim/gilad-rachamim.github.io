@@ -562,8 +562,16 @@
 
   // ---------- תרגום מסמכים: PDF, Word, TXT (נקרא בדפדפן, בלי להעלות את הקובץ) ----------
   var MAX_DOC = 60000;
+  // קובץ שלא מגיע (חיבור תקוע או סינון אינטרנט) לא משאיר את הדף ממתין לנצח
+  function limit(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (ok, bad) { t = setTimeout(function () { bad(new Error('load')); }, ms); })])
+      .finally(function () { clearTimeout(t); });
+  }
   function loadScript(u) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    var s = document.createElement('script');
+    return limit(new Promise(function (ok, bad) { s.src = u; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); }), 45000)
+      .catch(function (e) { s.remove(); throw e; });
   }
   // ב-PDF כל שורה מודפסת נשברת באמצע משפט; מחברים שורות של אותה פסקה כדי שהתרגום יקבל משפט שלם
   function reflow(t) {
@@ -580,8 +588,11 @@
   }
   async function pdfText(buf) {
     if (!window.pdfjsLib) await loadScript('/assets/vendor/pdfjs/pdf.min.js');
+    if (!window.pdfjsLib) throw new Error('load'); // חזר דף חסימה במקום הקובץ
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
-    var doc = await window.pdfjsLib.getDocument({ data: buf }).promise, pages = [];
+    var task = window.pdfjsLib.getDocument({ data: buf }), pages = [], doc;
+    try { doc = await limit(task.promise, 60000); }
+    catch (e) { if (e.message === 'load' || /worker/i.test(e.message)) { task.destroy().catch(function () {}); throw new Error('load'); } throw e; }
     for (var i = 1; i <= doc.numPages; i++) {
       var tc = await (await doc.getPage(i)).getTextContent();
       pages.push(reflow(tc.items.map(function (it) { return (it.str || '') + (it.hasEOL ? '\n' : ''); }).join('').replace(/[ \t]+\n/g, '\n').trim()));
@@ -637,7 +648,10 @@
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { setStatus('No se admiten los archivos Word antiguos (.doc). Guárdelo como docx en Word e intente de nuevo.', true); return; }
       else { setStatus('Puede traducir un archivo PDF, Word (docx) o TXT.', true); return; }
-    } catch (e) { setStatus('No se pudo leer el archivo. Si está protegido con contraseña, ábralo y guarde una copia sin contraseña.', true); return; }
+    } catch (e) {
+      setStatus(e && e.message === 'load' ? 'No pudimos cargar el lector de PDF. Revise la conexión a Internet (puede que su filtro lo esté bloqueando) e intente de nuevo.'
+        : 'No se pudo leer el archivo. Si está protegido con contraseña, ábralo y guarde una copia sin contraseña.', true); return;
+    }
     finally { $('tg-docfile').value = ''; }
     text = text.replace(/\r/g, '').trim();
     if (text.replace(/\s/g, '').length < 15) { setStatus('No se encontró texto en el documento; probablemente sea un escaneo. Fotografíe la página y tradúzcala con 📷 Foto.', true); return; }
@@ -701,6 +715,16 @@
   function blob64(blob) {
     return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = bad; r.readAsDataURL(blob); });
   }
+  // בקשה לשרת התמלול עם זמן קצוב (גם לקריאת התשובה)
+  async function askTamlul(path, opts, ms) {
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, ms);
+    try {
+      var r = await fetch(TAMLUL + path, Object.assign({ signal: ctl.signal }, opts));
+      if (r.status === 429) throw new Error('limit');
+      return await r.json();
+    } catch (e) { throw e.message === 'limit' ? e : new Error('net'); }
+    finally { clearTimeout(timer); }
+  }
   async function fromVoice(file) {
     if (!file) return;
     if (file.size > 5e6) { setStatus('La grabación es demasiado larga para esta herramienta (unos 5 minutos como máximo). Para una grabación larga en hebreo, use la herramienta de audio a texto (/kelim/tamlul/es/) y luego pegue el texto.', true); return; }
@@ -712,13 +736,12 @@
         // עברית: התמלול של כלי התמלול (מודל ivrit.ai), ואז תרגום
         setStatus('Enviando la grabación para transcribirla…');
         fetch(TAMLUL + '/warm', { method: 'POST' }).catch(function () {});
-        var r = await fetch(TAMLUL + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: 'he' }) });
-        if (r.status === 429) throw new Error('limit');
-        var j = await r.json(); if (!j.token) throw new Error(j.error || 'run');
+        var j = await askTamlul('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: 'he' }) }, 90000);
+        if (!j.token) throw new Error(j.error || 'run');
         var t0 = Date.now(), segs = null;
         while (!segs) {
           await new Promise(function (ok) { setTimeout(ok, Date.now() - t0 < 120e3 ? 1500 : 3000); });
-          var s2 = await (await fetch(TAMLUL + '/status/' + j.token)).json();
+          var s2 = await askTamlul('/status/' + j.token, {}, 30000);
           if (s2.status === 'COMPLETED') segs = s2.segments || [];
           else if (s2.status === 'FAILED' || s2.status === 'CANCELLED' || s2.error) throw new Error('failed');
           else setStatus(s2.status === 'IN_QUEUE' ? 'En la fila para transcribir. La primera vez puede tardar un minuto…' : 'Transcribiendo la grabación…');
@@ -745,7 +768,7 @@
       setStatus('✓ Grabación traducida' + (d.from && NAME[d.from] ? ' (' + NAME[d.from] + ' ← ' + NAME[to] + ')' : ''));
       remember(d.src, d.t, d.from || 'auto', to);
     } catch (e) {
-      setStatus(e && e.message === 'limit' ? 'Llegó al límite de transcripciones de hoy. Puede intentar de nuevo mañana.' : 'No se pudo traducir la grabación. Intente de nuevo o pruebe otro archivo de audio (ogg, mp3, m4a).', true);
+      setStatus(e && e.message === 'limit' ? 'Llegó al límite de transcripciones de hoy. Puede intentar de nuevo mañana.' : e && e.message === 'net' ? 'El servidor de transcripción no responde. Revise la conexión a Internet (puede que su filtro lo esté bloqueando) e intente de nuevo.' : 'No se pudo traducir la grabación. Intente de nuevo o pruebe otro archivo de audio (ogg, mp3, m4a).', true);
     } finally { $('tg-voice').disabled = false; $('tg-voicefile').value = ''; }
   }
   $('tg-voice').addEventListener('click', function () { $('tg-voicefile').click(); });

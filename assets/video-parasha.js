@@ -190,7 +190,10 @@
       .replace(/(^|[\s(])([והבלמכש]{0,2})אלה(ים|יך|יכם|ינו|יו|יה|יהם|י)(?=[\s׃,.;:)]|$)/g, '$1$2אלוק$3');
   }
   function getJson(u, tries) {
-    return fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function (err) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 15000);
+    return fetch(u, ac ? { signal: ac.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { clearTimeout(t); return d; }, function (err) {
+      clearTimeout(t);
+      if (err && err.name === 'AbortError') throw err; // תקוע: לא מחכים לעוד ניסיונות
       if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return getJson(u, tries - 1); });
       throw err;
     });
