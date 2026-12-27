@@ -753,7 +753,7 @@
       else clearTimeout(bgTimer);
       if (m.type === 'progress') { if (m.stage === 'run') status('Détection de l’arrière-plan et du sujet… (quelques secondes)', true); else if (!m.cached) status('Téléchargement de l’outil de suppression d’arrière-plan (première fois seulement) : ' + Math.round(m.p * 100) + '%', true); }
       else if (m.type === 'mask' && bgWaiters[m.id]) { bgWaiters[m.id].res(m.mask); delete bgWaiters[m.id]; }
-      else if (m.type === 'error') { Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error(m.msg)); delete bgWaiters[k]; }); }
+      else if (m.type === 'error') { bgw.terminate(); bgw = null; bgFail(m.msg); } // עוצרים גם את ההורדה, שלא תדרוס את ההודעה
     };
     bgw.onerror = () => { bgFail('load'); bgw = null; };
     return bgw;

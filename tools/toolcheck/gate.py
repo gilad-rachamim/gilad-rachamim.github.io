@@ -369,7 +369,8 @@ def check(browser, base, url, spec, seen, tested=()):
     r.close()
 
     # 3. קובץ כבד חסום / תקוע / דף חסימה: חייבת להופיע הודעת שגיאה, לא המתנה בלי סוף
-    cases = [(h, m, n) for h in heavy for m, n in (("abort", "חסום"), ("blockpage", "מוחזר דף חסימה"), ("hang", "תקוע"))]
+    # המקרים ה"תקועים" קודם ויחד: הם מחכים לזמן הקצוב של הכלי, וכך לא כל מנה משלמת את ההמתנה הזו
+    cases = [(h, m, n) for m, n in (("hang", "תקוע"), ("abort", "חסום"), ("blockpage", "מוחזר דף חסימה")) for h in heavy]
     for i in range(0, len(cases), PARALLEL):     # ממתינים לכולם יחד, כדי שהזמנים לא יצטברו
         waiting = []
         for h, mode, name in cases[i:i + PARALLEL]:

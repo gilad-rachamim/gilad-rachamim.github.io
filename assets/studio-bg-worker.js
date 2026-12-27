@@ -13,6 +13,12 @@ ort.env.wasm.numThreads = 1;
 
 let sessionP = null;
 
+// קובץ ה-mjs של המנוע נטען מראש עם זמן קצוב: כשהוא תקוע, היצירה של ה-session הייתה מחכה לנצח
+const engineJs = () => new Promise((ok, bad) => {
+  const t = setTimeout(() => bad(new Error('load engine')), 45000);
+  import('/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.mjs').then(() => { clearTimeout(t); ok(); }, e => { clearTimeout(t); bad(e); });
+});
+
 // עותק שמור מהכתובת הישנה (לפני המעבר) עדיין תקף
 const cached = async (c, url) => await c.match(url) || await c.match(url.slice(url.indexOf('/assets/')));
 
@@ -59,7 +65,7 @@ async function modelBytes() {
 }
 
 function session() {
-  if (!sessionP) sessionP = Promise.all([modelBytes(), wasmBytes()]).then(([b, w]) => (ort.env.wasm.wasmBinary = w, postMessage({ type: 'alive', stage: 'init' }), b)).then(b => ort.InferenceSession.create(b, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }))
+  if (!sessionP) sessionP = Promise.all([modelBytes(), wasmBytes(), engineJs()]).then(([b, w]) => (ort.env.wasm.wasmBinary = w, postMessage({ type: 'alive', stage: 'init' }), b)).then(b => ort.InferenceSession.create(b, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }))
     .catch(e => { sessionP = null; throw e; });
   return sessionP;
 }

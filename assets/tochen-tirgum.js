@@ -755,6 +755,7 @@
   }
   async function fromVoice(file) {
     if (!file) return;
+    clearTimeout(tmr); // תרגום מושהה של התיבה לא ידרוס את הודעות ההקלטה
     if (file.size > 5e6) { setStatus('ההקלטה ארוכה מדי לכאן (עד כ-5 דקות). הקלטה ארוכה בעברית – בכלי התמלול (/kelim/tamlul/), ואז מדביקים את הטקסט.', true); return; }
     $('tg-voice').disabled = true;
     track('voice');

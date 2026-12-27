@@ -755,6 +755,7 @@
   }
   async function fromVoice(file) {
     if (!file) return;
+    clearTimeout(tmr); // תרגום מושהה של התיבה לא ידרוס את הודעות ההקלטה
     if (file.size > 5e6) { setStatus('Запись слишком длинная для этой страницы (до 5 минут). Длинную запись на иврите расшифруйте инструментом расшифровки (/kelim/tamlul/), а затем вставьте текст.', true); return; }
     $('tg-voice').disabled = true;
     track('voice');

@@ -15,5 +15,12 @@
   "assets/vendor/onnxruntime-web/",
   "assets/vendor/qrcodejs/",
   "assets/vendor/html-to-image/"
+ ],
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  }
  ]
 }

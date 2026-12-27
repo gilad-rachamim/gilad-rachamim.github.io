@@ -755,6 +755,7 @@
   }
   async function fromVoice(file) {
     if (!file) return;
+    clearTimeout(tmr); // תרגום מושהה של התיבה לא ידרוס את הודעות ההקלטה
     if (file.size > 5e6) { setStatus('L’enregistrement est trop long pour cet outil (environ 5 minutes maximum). Pour un long enregistrement en hébreu, utilisez l’outil de transcription (/kelim/tamlul/), puis collez le texte.', true); return; }
     $('tg-voice').disabled = true;
     track('voice');
