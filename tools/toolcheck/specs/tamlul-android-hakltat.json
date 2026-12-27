@@ -12,7 +12,8 @@
  },
  "timeout": 60,
  "unused_vendor": [
-  "assets/vendor/onnxruntime-web/"
+  "assets/vendor/onnxruntime-web/",
+  "assets/vendor/speaker/"
  ],
  "mock": [
   {

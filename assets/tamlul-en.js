@@ -1,4 +1,4 @@
-// English transcription tool (hakelim.com/kelim/tamlul/en/ and its sub-pages). The Hebrew tool is assets/tamlul.js.
+// English transcription tool (hakelim.com/kelim/tamlul/en/ and its sub-pages). The Hebrew tool is tamlul.js.
 // The browser converts the file to 16 kHz mono WAV, cuts it into 150 s pieces and sends them one after another
 // to the /tamlul-intl route of the gilad-hub Worker. Server contract and limits: the Worker enforces them.
 // All interface text is in T, so another language only needs another T.
