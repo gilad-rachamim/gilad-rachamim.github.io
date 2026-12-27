@@ -1,0 +1,41 @@
+{
+ "page": "/kelim/shir/mp4-mp3/",
+ "steps": [
+  {
+   "upload": "#mm-file",
+   "file": "fixtures/tone.wav"
+  },
+  {
+   "click": "#mm-go"
+  }
+ ],
+ "expect": {
+  "selector": "#mm-msg",
+  "matches": "מוכן|Done!|¡Listo!|C.est prêt !"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*shir-chituch-enc.js*",
+   "error": {
+    "selector": "#mm-msg",
+    "matches": "לא הצלחנו לטעון את המקודד",
+    "matches_en": "(couldn.t|could not) load the encoder",
+    "matches_es": "No se pudo cargar el codificador",
+    "matches_fr": "Impossible de charger l.encodeur"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/lamejs/*",
+   "error": {
+    "selector": "#mm-msg",
+    "matches": "לא הצלחנו לטעון את המקודד",
+    "matches_en": "(couldn.t|could not) load the encoder",
+    "matches_es": "No se pudo cargar el codificador",
+    "matches_fr": "Impossible de charger l.encodeur"
+   },
+   "within": 120
+  }
+ ]
+}

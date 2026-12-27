@@ -24,12 +24,20 @@
   function busyRecording() { var u = window.__ulpan; return !u || document.body.classList.contains('ul-recording') || (u.st.takes || []).length > 0 || u.takes().length > 0; }
 
   // ---------- שרת ----------
+  // בקשה לשרת עם מגבלת זמן: בלי זה שרת חסום (סינון אינטרנט) משאיר את המסך תקוע לנצח
+  function net(url, o, ms, read) {
+    var ac = window.AbortController ? new AbortController() : null; if (ac) o.signal = ac.signal;
+    return new Promise(function (ok, bad) {
+      var t = setTimeout(function () { bad(new Error('timeout')); if (ac) ac.abort(); }, ms);
+      window.fetch(url, o).then(read).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); bad(e); });
+    });
+  }
   function api(path, body, headers) {
     var h = headers || {}; if (store.id) h['X-Web'] = store.id + '.' + store.sig;
     var o = { headers: h };
     if (body !== undefined) { o.method = 'POST'; if (body instanceof Blob) o.body = body; else { h['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); } }
-    return window.fetch(HUB + path, o).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
+    return net(HUB + path, o, body instanceof Blob ? 180000 : 30000, function (r) { // העלאת השיר לקליפ: זמן ארוך
+      return r.json().then(function (j) { // תשובה שאינה JSON (דף חסימה) = אין שרת
         if (r.status === 403 && j.why === 'auth') { delete store.id; delete store.sig; store.base = 0; events = []; seq = 0; save(); }
         j.status = r.status; return j;
       });
@@ -303,7 +311,7 @@
     if (name.length < 2) { say('כותבים שם של שיר, ועדיף גם את שם הזמר.'); return; }
     if (/^https?:\/\//i.test(name)) { missing(name, 'קיבלנו קישור. מכינים ממנו קריוקי?'); return; }
     btn.disabled = true; say('מחפש…'); track('ulpan_find');
-    window.fetch(HUB + '/kf/web/find?q=' + encodeURIComponent(name.slice(0, 80))).then(function (r) {
+    net(HUB + '/kf/web/find?q=' + encodeURIComponent(name.slice(0, 80)), {}, 30000, function (r) {
       if (r.status === 429) throw new Error('limit');
       if (!r.ok) throw new Error(r.status);
       return r.json();
