@@ -576,6 +576,8 @@ body[data-site] .zm-past>th,body[data-site] .zm-past>th>span{color:#4b5563!impor
 body[data-site] span.bad,body[data-site] .mi-lvl.bad{color:#991b1b!important}
 body[data-site] .em-kind.tauto,body[data-site] b.p{color:#166534!important}
 body[data-site] a[data-line]>b{color:#991b1b!important}
+/* מצב כהה: מספרי חירום (a[data-line]) מקבלים את צבע הטקסט של המקום שבו הם יושבים */
+html[data-theme="dark"] body[data-site] a[data-line],html[data-theme="dark"] body[data-site] a[data-line]>b{color:inherit!important}
 body[data-site] :is(div[title]>:is(b,small),button.chip[data-dish],button[data-madd],#mi-list .due,#mi-wait .due,.closed>.top>span,.st.no,.zm-past>*,.zm-past>*>*){opacity:1!important}
 body[data-site] .zm-past{opacity:1!important}
 body[data-site] div[title]>:is(b,small){color:#374151!important}
