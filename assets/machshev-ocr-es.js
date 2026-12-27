@@ -113,8 +113,8 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'No pudimos cargar el componente de reconocimiento: un archivo no se descargó o se quedó a medias. Si tu internet está filtrado, puede que el filtro bloquee hakelim.com/assets/vendor/tesseract. Inténtalo de nuevo.' :
-        e && e.message === 'stall' ? 'El reconocimiento dejó de avanzar. Recarga la página y prueba con una imagen más pequeña o en un ordenador.' :
+      msg(e && e.message === 'load' ? 'No pudimos cargar el componente de reconocimiento: un archivo no se descargó o se quedó a medias. Si su internet está filtrada, puede que el filtro bloquee hakelim.com/assets/vendor/tesseract. Inténtelo de nuevo.' :
+        e && e.message === 'stall' ? 'El reconocimiento dejó de avanzar. Recargue la página y pruebe con una imagen más pequeña o en una computadora.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'La imagen es demasiado grande para la memoria del dispositivo. Pruebe con una más pequeña o en una computadora.' :
         'No se pudo leer la imagen. Intente guardarla de nuevo como JPG o PNG.', 'warn');
     }).then(function () { clearInterval(tick); busy = false; $('oc-go').disabled = false; p.hidden = true; });
