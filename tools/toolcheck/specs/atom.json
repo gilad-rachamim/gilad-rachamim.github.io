@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/atom/",
+ "steps": [
+  {
+   "select": "#g108e-el",
+   "value": "8"
+  }
+ ],
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "מספר אטומי 8,"
+ },
+ "timeout": 30
+}
