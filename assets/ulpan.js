@@ -542,19 +542,17 @@
 
   // ---------- מילים בתוך ה-MP3 (Musicolet ודומיו) ----------
   // סדר העדיפות: LRC שהודבק בתיבה, זמני "השיר שלי", המילים המתוזמנות של שיר הקריוקי מהשרת, ואחרון טקסט בלי תזמון
-  function webId() {
-    try { var o = JSON.parse(localStorage.getItem('ulWeb') || '{}'); if (o.id && o.sig) return Promise.resolve(o); } catch (e) {}
-    return fetch(HUB + '/kf/web/hello', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function (r) { return r.json(); });
-  }
   function lyrics() {
     var m = music, typed = window.Mp3Milim.parse(st.words), plain = (st.words || '').trim();
     var none = function () { return plain ? { text: plain } : null; };
     if (typed.length) return Promise.resolve({ lines: typed });
     if (m && m.lyr && m.lyr.length) return Promise.resolve({ lines: m.lyr });
     if (!m || m.kind !== 'file' || !st.bot) return Promise.resolve(none());
-    return webId().then(function (w) {
-      return fetch(HUB + '/kf/web/lrc', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Web': w.id + '.' + w.sig }, body: JSON.stringify({ token: st.bot }) });
-    }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) return none(); m.lyr = j.lines; return { lines: j.lines }; }, none);
+    // שם השיר נשלח כדי שגם שיר ותיק במאגר יאותר; הרשמה (X-Web) רק אם כבר יש
+    var h = { 'Content-Type': 'application/json' };
+    try { var w = JSON.parse(localStorage.getItem('ulWeb') || '{}'); if (w.id && w.sig) h['X-Web'] = w.id + '.' + w.sig; } catch (e) {}
+    return fetch(HUB + '/kf/web/lrc', { method: 'POST', headers: h, body: JSON.stringify({ token: st.bot, name: m.name }) }
+    ).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) return none(); m.lyr = j.lines; return { lines: j.lines }; }, none);
   }
   // המילים והשם נקבעים ברגע הלחיצה: אם המוזיקה מתחלפת בזמן ההכנה, לקובץ לא נדבקות מילים של שיר אחר
   function tagger() {
