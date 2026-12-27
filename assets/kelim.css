@@ -823,3 +823,13 @@ body[data-site] main .ch-felt .rv-hand .rv-cat small{color:#e8d6ae}
 .kurs-pop button.kurs-pop-yes{width:100%}
 .kurs-pop .erka-form{margin-top:.2rem}
 .hk-aa::before{content:"Aא"}
+html[data-theme="dark"] body .badge:not(.soon),html[data-theme="dark"] body .dom span.badge:not(.soon){background:#f0dcae!important;color:#1c1500!important}
+html[data-theme="dark"] body[data-site] .kv-ver-tag{color:#7fd8c9!important}
+html[data-theme="dark"] body fieldset>legend,html[data-theme="dark"] body fieldset>legend .opt{color:#f6f1e7!important}
+main input[type=checkbox],main input[type=radio]{min-width:24px;min-height:24px}
+html:not([data-theme="dark"]) a.gold[href$="bakasha/"]{color:#8a4f30!important}
+html[data-theme="dark"] body .vb-chip[aria-pressed="true"]{color:#06302a!important}
+html[data-theme="dark"] body #vb-logo-st{color:#c3bda9!important}
+html[data-theme="dark"] body .vb-redt{color:#ff9b91!important}
+html[data-theme="dark"] body .vb-note{color:#c3bda9!important}
+html[data-theme="light"] body main a.gold[href$="bakasha/"]{color:#7d452a!important}

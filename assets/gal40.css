@@ -55,3 +55,4 @@
   .g40-printarea .per-1 span{font-size:520pt;width:100%;line-height:1}
   .g40-printarea .per-1 span.two{font-size:420pt}
 }
+html[data-theme="dark"] .g40-name,html[data-theme="dark"] .g40-name :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

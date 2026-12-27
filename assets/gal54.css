@@ -38,3 +38,6 @@
 .g54-ans{font-size:1.25rem;font-weight:800;text-align:center;background:#eef3ff;color:#0b1330!important;border-radius:12px;padding:12px 8px;margin:8px 0}
 .g54-br{display:block;font-family:'Frank Ruhl Libre','David Libre',David,serif;font-weight:500;font-size:1.35rem;line-height:1.7;margin-top:6px}
 .g54-card td{text-align:center}
+html[data-theme="dark"] .g54-out,html[data-theme="dark"] .g54-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g54-cal .g54-shabat,html[data-theme="dark"] .g54-cal .g54-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g54-ans,html[data-theme="dark"] .g54-ans :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

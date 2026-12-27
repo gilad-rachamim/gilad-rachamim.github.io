@@ -325,7 +325,7 @@
   // =====================================================================
   function coin() {
     var st = load({ a: 'Орёл', b: 'Решка', ca: 0, cb: 0, sound: true, last: '' }), busy = false, rot = 0;
-    var el = $('gr-coin');
+    var el = $('gr-coin'); if (!el.dataset.nm) { el.dataset.nm = 1; el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim() + ' – ' + el.getAttribute('aria-label')); }
     function labels() {
       $('gr-fa').textContent = st.a || 'Орёл'; $('gr-fb').textContent = st.b || 'Решка';
       $('gr-stats').innerHTML = '<span><b>' + st.ca + '</b> ' + esc(st.a || 'Орёл') + '</span><span><b>' + st.cb + '</b> ' + esc(st.b || 'Решка') + '</span><span>' + (st.ca + st.cb === 1 ? '<b>Один</b> бросок' : '<b>' + (st.ca + st.cb) + '</b> бросков') + '</span>';

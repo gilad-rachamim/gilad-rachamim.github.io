@@ -23,3 +23,5 @@
 
 .g47-card h2{color:#14213d;font-size:1.15rem}
 .g47-card a:not(.g47-b){display:inline-block;min-height:24px}
+html[data-theme="dark"] .g47-out,html[data-theme="dark"] .g47-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g47-cal .g47-shabat,html[data-theme="dark"] .g47-cal .g47-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

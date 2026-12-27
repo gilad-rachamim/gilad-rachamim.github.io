@@ -37,3 +37,5 @@ h2.hn-h{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
 .hn-res p{margin:0 0 .4rem}.hn-res ul{list-style:disc;padding-inline-start:1.2rem;margin:0}
 .hn-yel{background:#fff6d6}.hn-red{background:#fde8e8}
 .rel-all a.gold{display:inline-block;min-height:24px;padding:.2rem 0;line-height:1.5}
+html[data-theme="dark"] .hg-book,html[data-theme="dark"] .hg-book :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .hn-flags,html[data-theme="dark"] .hn-flags :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
