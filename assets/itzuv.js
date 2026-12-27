@@ -58,12 +58,14 @@
       e.target.classList.remove('hk-wait', 'hk-rise');
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px' });
+  }, { rootMargin: '0px 0px -5% 0px' });
   var stage = d.querySelector('.hk-stage');
   if (stage) { stage.classList.add('hk-wait'); io.observe(stage); }
-  d.querySelectorAll('main .k-sec, main > section').forEach(function (s) {
-    if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('hk-rise'); io.observe(s); }
-  });
+  // מקטע ארוך לא מוסתר: ההטיה (rotateX) על אלפי פיקסלים זורקת אותו אל מחוץ לתצוגה, ה-observer לא רואה אותו והוא נשאר לבן.
+  var max = innerHeight * 1.5;
+  [].filter.call(d.querySelectorAll('main .k-sec, main > section'), function (s) {
+    return s.offsetHeight < max && s.getBoundingClientRect().top > innerHeight;
+  }).forEach(function (s) { s.classList.add('hk-rise'); io.observe(s); });
 })();
 
 /* כלי פסקים (26.12.2026): תיבת שאלה בראש הדף כשהכלי נמצא עמוק, ו"שאלו רב" מקושר לוואטסאפ של הרב. */
