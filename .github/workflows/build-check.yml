@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +37,12 @@ jobs:
           if [ -n "$(git diff --name-only --diff-filter=MD "origin/${{ github.base_ref }}...HEAD" -- tools/hagaha/certified)" ]; then echo "lock records changed without the label hagaha"; exit 1; fi
       - name: new pages must have their own text (docs/index-gate.md)
         run: python tools/ci/index_gate.py "origin/${{ github.base_ref }}"
+      # שער כלים (27.12.2026): כלי שנוסף או השתנה חייב להוכיח שהוא עובד, גם כשקובץ שלו חסום. tools/toolcheck/README.md
+      - name: which tools did this PR change
+        env: { PYTHONUTF8: "1" }
+        run: |
+          python tools/toolcheck/gate.py --base "origin/${{ github.base_ref }}" --list | tee "$RUNNER_TEMP/tools.txt"
+          if grep -q '^/' "$RUNNER_TEMP/tools.txt" || [ -n "$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- tools/toolcheck .github/workflows/build-check.yml)" ]; then echo "TOOLCHECK=1" >> "$GITHUB_ENV"; fi
       - name: full build
         run: python build.py > "$RUNNER_TEMP/build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/build.log"; exit 1; }
       - name: build is deterministic for this PR (no timestamps in output)
@@ -45,6 +51,17 @@ jobs:
         env:
           SITE_SIZE_WORKTREE: "1"
         run: python tools/site_size.py --check
+      - name: browser for the tool gate
+        if: env.TOOLCHECK == '1'
+        run: |
+          pip install -q playwright==1.64.1
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: the tool gate catches broken tools
+        if: env.TOOLCHECK == '1'
+        run: python tools/toolcheck/selftest.py
+      - name: every changed tool works (tools/toolcheck/gate.py)
+        if: env.TOOLCHECK == '1'
+        run: python tools/toolcheck/gate.py --from-list "$RUNNER_TEMP/tools.txt"
       - name: tail of build log
         if: always()
         run: tail -15 "$RUNNER_TEMP/build.log" || true
