@@ -1115,6 +1115,9 @@ CHESED_SUB = "הרבה כלים כאלה ברשת מוגבלים ומלאים ב
 def chesed_band(p, meta):
     if meta.get("noindex") or meta.get("no_chesed") or p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP:
         return ""
+    if meta.get("_account"):  # התמלול/העיבוד בחשבון חיצוני של המשתמש: לא "בלי הרשמה" ולא "ללא הגבלה"
+        return ('<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ בחינם</b><b>✓ בלי פרסומות</b></p>'
+                '<p class="chesed-s">הדף הזה נבנה מתוך רצון לעשות חסד. העיבוד עצמו נעשה בחשבון שלכם, לפי התנאים והמגבלות שם.</p></div>')
     nop = lambda c: any(c.startswith(l) for l in CHESED_NO_PATH)
     below = [c for c in INDEX if c != p and c.startswith(p)]
     if nop(p) or (below and 2 * sum(map(nop, below)) >= len(below)):  # מכסה בלי מסלול שותפות, או מרכז שרוב הכלים בו כאלה
@@ -2223,7 +2226,7 @@ def tool_perks(html, url_path, meta, site):
     j = html.find("</h1>", i)
     if j < 0:
         return html
-    login = "gsi/client" in html or "accounts.google.com" in html
+    login = "gsi/client" in html or "accounts.google.com" in html or "data-needs-account" in html
     perks = "בחינם · בלי פרסומות" + ("" if login else " · בלי הרשמה")
     tag = SITES[site].get("short") or SITES[site]["name"]
     bar = ('<p class="k-perks no-print"><a class="k-tag" href="%s">%s</a><span class="k-pk">✓ %s</span>'
@@ -2514,8 +2517,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     og_desc = meta["description"]
     if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         # תמלול: תקרה של 5 שעות ביום (14.12.2026), לכן בלי "בלי הגבלה" בשיתוף.
-        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in (*CHESED_PARTNER, *CHESED_NO_PATH))
-        login = "gsi/client" in raw or "accounts.google.com" in raw
+        limited = "data-needs-account" in raw or url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in (*CHESED_PARTNER, *CHESED_NO_PATH))
+        login = "gsi/client" in raw or "accounts.google.com" in raw or "data-needs-account" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
@@ -2530,7 +2533,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     rep = {
         "title": cta_title(url_path, meta, free_title(url_path, meta, short_title(meta["title"]))),
         "og_description": og_desc,
-        "description": page_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["title"], meta["description"]),
+        "description": page_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw or "data-needs-account" in raw), meta["title"], meta["description"]),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
@@ -2564,7 +2567,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "nav": "".join(f'<a href="{h}"' + (' aria-current="page"' if meta.get("nav") == k else "") + f'>{l}</a>' for k, h, l in site["nav"]),
             "tool": meta.get("tool", ""),
             "shipurim": shipurim_line(meta.get("tool", "")),
-            "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
+            "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _account="data-needs-account" in raw, _login="gsi/client" in raw or "accounts.google.com" in raw or "data-needs-account" in raw)),
             "kurs": "" if meta.get("guest") else kurs_band(url_path, meta),
             "founder": kesher_band(url_path, meta) + founder_block(url_path, meta),
             "fb_note": fb_note(meta.get("tool", "")),
