@@ -21,17 +21,35 @@
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
-    var FORMS = [['стакан', 'стак.'], ['ст. л.', 'ст. л.'], ['ч. л.', 'ч. л.']];
-    var unitFor = function (v, unit) {
-      var f = FORMS.filter(function (x) { return x.indexOf(unit) > -1; })[0];
-      return f ? f[Math.round(v * 4) / 4 > 1 ? 1 : 0] : unit;
+    var WORDS = {
+      'стакан': 'стакан|стакана|стаканов|стакана',
+      'ломтики': 'ломтик|ломтика|ломтиков|ломтика',
+      'ломтика': 'ломтик|ломтика|ломтиков|ломтика',
+      'листьев': 'лист|листа|листьев|листа',
+      'стебля': 'стебель|стебля|стеблей|стебля',
+      'щепотка': 'щепотка|щепотки|щепоток|щепотки',
+      'упаковка': 'упаковка|упаковки|упаковок|упаковки',
+      'банки': 'банка|банки|банок|банки'
+    };
+    WORDS['стак.'] = WORDS['стакана'] = WORDS['стакан'];
+    var round = function (v) { return Math.max(1, Math.round(v * 4)) / 4; };
+    // forms: 1 | 2-4 | 5+ | after a fraction
+    var plural = function (v, forms) {
+      var f = forms.split('|');
+      if (f.length < 4) return forms;
+      var q = round(v), d = q % 10, h = q % 100;
+      if (q !== Math.floor(q)) return f[3];
+      if (d === 1 && h !== 11) return f[0];
+      if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return f[1];
+      return f[2];
     };
     var draw = function () {
       var k = Math.min(200, Math.max(1, +n.value || R.base)) / R.base;
       list.textContent = '';
       lines = [];
       R.items.forEach(function (x) {
-        var text = [amount(x[0] * k, x[1]), unitFor(x[0] * k, x[1]), x[2]].filter(Boolean).join(' ');
+        var v = x[0] * k, unit = Object.prototype.hasOwnProperty.call(WORDS, x[1]) ? plural(v, WORDS[x[1]]) : x[1];
+        var text = [amount(v, x[1]), unit, plural(v, x[2])].filter(Boolean).join(' ');
         lines.push(text);
         var li = document.createElement('li'), lab = document.createElement('label'), c = document.createElement('input'), s = document.createElement('span');
         c.type = 'checkbox';
