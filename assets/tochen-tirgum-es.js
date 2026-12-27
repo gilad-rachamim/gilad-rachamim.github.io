@@ -268,7 +268,7 @@
   }
 
   function showEngine() {
-    if (engineStuck && (usedEngine === 'server' || usedEngine === 'mm')) { engineEl.textContent = 'El traductor del navegador no respondió, así que tradujo un servidor. El texto se envió solo para traducirlo (nuestro servidor o, si está ocupado, MyMemory).'; return; }
+    if (engineStuck && (usedEngine === 'server' || usedEngine === 'mm')) { engineEl.textContent = 'El traductor del navegador no respondió, así que tradujo un servidor. El texto se envió solo para traducirlo (a nuestro servidor o, si está ocupado, a MyMemory).'; return; }
     if (usedEngine === 'chrome') engineEl.textContent = '🔒 Traducido en su computadora con la traducción integrada del navegador. El texto no se envía a ningún lado.';
     else if (usedEngine === 'server') engineEl.textContent = 'Traducido en el servidor de traducción del proyecto de herramientas. El texto se envía solo para traducirlo y no lo guardamos. En Chrome de computadora, la traducción se hace en la computadora.';
     else if (usedEngine === 'image') engineEl.textContent = 'El texto se leyó de la imagen y se tradujo en un servidor del proyecto de herramientas. La imagen no se guarda.';
