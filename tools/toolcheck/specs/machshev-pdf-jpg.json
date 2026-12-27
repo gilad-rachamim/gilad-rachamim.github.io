@@ -1,0 +1,40 @@
+{
+ "page": "/kelim/machshev/pdf-jpg/",
+ "steps": [
+  {
+   "upload": "#pj-file",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "#pj-plan",
+  "matches": "תתקבל תמונת|יתקבלו [0-57-9]|You.ll get|Obtendrá|Vous obtiendrez|Получится картин"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#pj-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "#pj-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить"
+   },
+   "within": 120
+  }
+ ]
+}

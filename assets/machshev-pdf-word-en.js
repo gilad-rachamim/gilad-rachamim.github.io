@@ -103,11 +103,24 @@
   function used(a) { if (done[a]) return; done[a] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_pdf_word', { action: a }); }
   function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function msg(t, c) { var m = $('pw-msg'); m.textContent = t; m.className = c || ''; }
-  function script(src) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); });
+  function script(src, name) {
+    return new Promise(function (ok, bad) {
+      var s = document.createElement('script'), t = setTimeout(fail, 60000);
+      function fail() { clearTimeout(t); s.remove(); bad(new Error('load')); }
+      s.src = src; s.onload = function () { clearTimeout(t); if (window[name]) ok(); else fail(); }; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  // worker של PDF.js שלא נטען (סינון אינטרנט) לא מחזיר תשובה אף פעם, לכן יש מגבלת זמן לפתיחה
+  function openPdf(data) {
+    var task = window.pdfjsLib.getDocument({ data: data, isEvalSupported: false });
+    return new Promise(function (ok, bad) {
+      var t = setTimeout(function () { bad(new Error('load')); task.destroy(); }, 60000);
+      task.promise.then(function (d) { clearTimeout(t); ok(d); }, function (e) { clearTimeout(t); bad(/worker/i.test(e && e.message) ? new Error('load') : e); });
+    });
   }
   function load() {
-    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js'), window.kelimDocx ? 0 : script('/assets/docx.js')]).then(function () {
+    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js', 'pdfjsLib'), window.kelimDocx ? 0 : script('/assets/docx.js', 'kelimDocx')]).then(function () {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
     }).catch(function (e) { libs = null; throw e; });
     return libs;
@@ -134,7 +147,7 @@
     var getBuf = isSample ? fetch(SAMPLE.url).then(function (r) { if (!r.ok) throw new Error('load'); return r.arrayBuffer(); }) : file.arrayBuffer();
     var nPages = 0;
     Promise.all([load(), getBuf]).then(function (r) {
-      return window.pdfjsLib.getDocument({ data: new Uint8Array(r[1]), isEvalSupported: false }).promise;
+      return openPdf(new Uint8Array(r[1]));
     }).then(function (doc) {
       nPages = doc.numPages;
       var pages = [], chain = Promise.resolve();

@@ -30,6 +30,54 @@
     "matches": "לא הצלחנו|נתקעה|נעצר"
    },
    "within": 120
+  },
+  {
+   "block": "*/vendor/tesseract/lang/*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו לטעון|נעצר ולא התקדם|נתקעה",
+    "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
+    "matches_es": "No pudimos cargar|dejó de avanzar",
+    "matches_fr": "Impossible de charger|n.avance plus",
+    "matches_ru": "Не удалось загрузить|остановилось"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/tesseract/core/*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו לטעון|נעצר ולא התקדם|נתקעה",
+    "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
+    "matches_es": "No pudimos cargar|dejó de avanzar",
+    "matches_fr": "Impossible de charger|n.avance plus",
+    "matches_ru": "Не удалось загрузить|остановилось"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/tesseract/worker.min.js*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו לטעון|נעצר ולא התקדם|נתקעה",
+    "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
+    "matches_es": "No pudimos cargar|dejó de avanzar",
+    "matches_fr": "Impossible de charger|n.avance plus",
+    "matches_ru": "Не удалось загрузить|остановилось"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/tesseract/tesseract.min.js*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו לטעון|נעצר ולא התקדם|נתקעה",
+    "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
+    "matches_es": "No pudimos cargar|dejó de avanzar",
+    "matches_fr": "Impossible de charger|n.avance plus",
+    "matches_ru": "Не удалось загрузить|остановилось"
+   },
+   "within": 120
   }
  ],
  "inherit": false
