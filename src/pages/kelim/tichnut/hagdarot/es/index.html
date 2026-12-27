@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_hagdarot_es",
+ "title": "Ollama, vLLM y llama.cpp: configure su modelo de IA",
+ "description": "Elija modelo, tarjeta NVIDIA y usuarios, y obtenga la configuración lista para Ollama, vLLM y llama.cpp, con cada decisión explicada. Pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.hg-eng{display:flex;gap:.35rem;margin:1rem 0 .6rem}.hg-eng button{flex:1;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.hg-eng button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.hg-why{list-style:none;display:grid;gap:.4rem;margin-top:.4rem}.hg-why li{padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:6px;color:var(--parchment);line-height:1.6}.hg-why b{color:var(--cream)}.hg-blk{margin-top:.8rem}.hg-bh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.hg-bh b{color:var(--cream)}.hg-blk pre{margin-top:.4rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.55;padding:.8rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all}.tn-h{margin-top:1.2rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se ejecuta un modelo de lenguaje en una computadora en casa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La forma sencilla es Ollama. Elija un modelo y una tarjeta en la herramienta y obtendrá un Modelfile y los comandos listos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre Ollama y vLLM?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ollama es sencillo y cómodo para un usuario. vLLM está hecho para atender muchas solicitudes a la vez y es más rápido con carga, pero requiere Linux.\"}}, {\"@type\": \"Question\", \"name\": \"El modelo no cabe en la tarjeta. ¿Qué hago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta baja sola la precisión o la longitud de contexto. Si aun así no cabe, llama.cpp puede pasar parte del modelo al procesador, más lento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La herramienta es gratis, y Ollama, vLLM y llama.cpp también son programas gratuitos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo me conecto al modelo desde otro programa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los tres programas abren un servidor local con una interfaz compatible con OpenAI. En Ollama la dirección es localhost:11434, en vLLM normalmente localhost:8000, y en llama-server normalmente localhost:8080.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es GGUF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un formato de archivo de llama.cpp en el que el modelo se guarda ya comprimido, por ejemplo a 4 u 8 bits. Ollama también lo usa por detrás.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-hagdarot-es.js\" defer></script>",
+ "og_title": "Ejecute un modelo de IA en su tarjeta: configuración lista",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Configuración de modelos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ejecutar un modelo de IA en su equipo: configuración para Ollama, vLLM y llama.cpp</h1>
+  <p class="sub">Elija un modelo y una tarjeta, y la herramienta decide qué cabe en la memoria y le da la configuración lista para copiar en Ollama, vLLM o llama.cpp.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hg-form" novalidate>
+    <div class="field"><label for="hg-model">Modelo</label><select id="hg-model"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="hg-gpu">Tarjeta</label><select id="hg-gpu"></select></div>
+      <div class="field"><label for="hg-n">Cantidad de tarjetas</label><input id="hg-n" type="number" min="1" max="8" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="hg-u">Quién lo usará</label><select id="hg-u"><option value="1">Solo yo</option><option value="4">Algunas personas (hasta 4 a la vez)</option><option value="16">Servidor para un equipo (16 a la vez)</option></select></div>
+  </form>
+  <h2 class="tn-h">Qué elegí y por qué</h2>
+  <ul class="hg-why" id="hg-why"></ul>
+  <div class="hg-eng" id="hg-eng" role="group" aria-label="Programa">
+    <button type="button" data-e="ollama">Ollama</button>
+    <button type="button" data-e="vllm">vLLM</button>
+    <button type="button" data-e="llamacpp">llama.cpp</button>
+  </div>
+  <p class="note">Ollama: el más sencillo para empezar. vLLM: el más rápido para un servidor con muchos usuarios (Linux). llama.cpp: liviano, funciona incluso cuando parte del modelo está en el procesador.</p>
+  <div id="hg-out"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme la configuración</a>
+  </div>
+  <p class="disclaimer">Cálculo: pesos + KV cache en FP16 por cada usuario + 1 GB de sobrecarga, con 10% de margen. Los nombres de las etiquetas y los modelos cambian de vez en cuando: si un comando no funciona, revise el nombre en la página del modelo, o pegue el error en el <a class="gold" href="/kelim/tichnut/shgiot/">explicador de errores</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="¿Quiere ejecutar un modelo de IA en su tarjeta? Una herramienta que elige qué cabe en la memoria y entrega la configuración lista para Ollama y vLLM. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ejecutar un modelo de IA en su computadora: configuración lista</h2>
+  <p>Elija un modelo, una tarjeta NVIDIA, cuántas tarjetas y quién lo usará: solo usted, algunas personas o un servidor para un equipo. La herramienta decide qué precisión y qué longitud de contexto caben en la memoria, y explica cada decisión.</p>
+  <h3>Ollama, vLLM o llama.cpp</h3>
+  <p>Obtiene la configuración lista para copiar para los tres. Ollama es el más sencillo para empezar. vLLM es el más rápido para un servidor con muchos usuarios, en Linux. llama.cpp es liviano y funciona incluso cuando parte del modelo queda en el procesador.</p>
+  <p>El cálculo: pesos, KV cache en FP16 por cada usuario y 1 GB de sobrecarga con 10% de margen. Los nombres de los modelos cambian de vez en cuando. Además: <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM</a> y <a class="gold" href="/kelim/tichnut/pkudot/">generador de comandos para GPU</a>.</p>
+  <h3>Precisión y longitud de contexto</h3>
+  <p>Una precisión más baja, de 8 o 4 bits, reduce el espacio que ocupa el modelo en memoria a cambio de una pequeña pérdida de calidad. La longitud de contexto determina cuánto texto recuerda el modelo en una conversación, y cada usuario adicional necesita su propia KV cache. Por eso un servidor para un equipo necesita mucha más memoria que usarlo solo.</p>
+  <h3>Qué elegir</h3>
+  <p>¿Está empezando? Ollama: una instalación y un comando. ¿Necesita un servidor rápido para varios usuarios en Linux? vLLM. ¿Una tarjeta pequeña donde no cabe todo el modelo? llama.cpp, que sabe pasar parte del modelo al procesador.</p>
+  <h3>Qué obtiene</h3>
+  <p>Comandos y configuración listos para copiar para cada uno de los tres programas, y una breve explicación de por qué se eligió esa precisión y esa longitud de contexto. La herramienta elige sola una precisión y un contexto que caben en la memoria de la tarjeta que usted eligió, y explica cada decisión con palabras sencillas, para que también entienda qué cambiar por su cuenta.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El sitio se creó como un acto de jésed (bondad), sin anuncios y sin recopilar datos, y no hace falta registrarse. Si la herramienta le ayudó, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos qué herramienta crear</a>.</p>
+  <h3>Antes de instalar</h3>
+  <p>Revise cuánta memoria tiene la tarjeta: <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM</a>.</p>
+  <h3>Ollama en tres comandos</h3>
+  <p>Después de instalarlo: <code>ollama pull llama3.1:8b</code> descarga el modelo, <code>ollama run llama3.1:8b</code> abre una conversación en la terminal, y<code>ollama ps</code> muestra qué modelo está cargado ahora y cuánto de él está en la tarjeta. Si allí dice que parte del modelo está en el procesador, es demasiado grande para la memoria y las respuestas serán lentas. Es el momento de elegir una precisión más baja o un contexto más corto, y eso es justamente lo que la herramienta calcula por usted. Para cambiar la longitud de contexto de forma permanente, escriba <code>PARAMETER num_ctx 8192</code> en un archivo Modelfile y cree a partir de él su propio modelo con <code>ollama create</code>. Y todos los modelos que ya descargó, con el tamaño de cada uno, se ven con<code>ollama list</code>.</p>
+  <h3>vLLM: un servidor para varios usuarios</h3>
+  <p>vLLM se ejecuta como servidor: <code>vllm serve Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90</code>. Tres opciones importantes:</p>
+  <ul>
+  <li><code>--max-model-len</code>: la longitud máxima de contexto. Cuanto más larga, menos espacio queda para usuarios simultáneos.</li>
+  <li><code>--gpu-memory-utilization</code>: qué parte de la memoria reserva vLLM de antemano. 0.90 deja un poco de margen para el sistema.</li>
+  <li><code>--tensor-parallel-size 2</code>: divide el modelo entre dos tarjetas cuando no cabe en una.</li>
+  </ul>
+  <h3>llama.cpp: cuando la tarjeta es pequeña</h3>
+  <p>En llama.cpp se ejecuta <code>llama-server -m model.gguf -c 8192 -ngl 99</code>. La opción <code>-c</code> es la longitud de contexto, y<code>-ngl</code> define cuántas capas del modelo se cargan en la tarjeta. 99 significa "todas". Si no hay memoria suficiente, baje el número, y las demás capas se ejecutan en el procesador. Es más lento, pero funciona incluso en una tarjeta de 8 GB con un modelo que de otro modo no habría cabido.</p>
+  <h3>Errores comunes en la primera ejecución</h3>
+  <ul>
+  <li>Configurar un contexto muy largo "por las dudas". La KV cache crece con la longitud y a veces ocupa más que el propio modelo.</li>
+  <li>Descargar un modelo en precisión completa cuando la tarjeta de casa no puede con él. La versión de 4 bits de un modelo grande suele rendir más que un modelo pequeño en precisión completa.</li>
+  <li>Ejecutar dos programas a la vez en la misma tarjeta y obtener un error de memoria que parece una falla.</li>
+  <li>Abrir el servidor a toda la red sin contraseña. El servidor local está pensado para su computadora; si lo abre a otros, ponga una protección delante.</li>
+  </ul>
+  <p>Si todavía duda qué tarjeta comprar, empiece por la <a class="gold" href="/kelim/tichnut/gpu/">comparación de tarjetas NVIDIA</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se ejecuta un modelo de lenguaje en una computadora en casa?</summary><p>La forma sencilla es Ollama. Elija un modelo y una tarjeta en la herramienta y obtendrá un Modelfile y los comandos listos.</p></details>
+  <details><summary>¿Qué diferencia hay entre Ollama y vLLM?</summary><p>Ollama es sencillo y cómodo para un usuario. vLLM está hecho para atender muchas solicitudes a la vez y es más rápido con carga, pero requiere Linux.</p></details>
+  <details><summary>El modelo no cabe en la tarjeta. ¿Qué hago?</summary><p>La herramienta baja sola la precisión o la longitud de contexto. Si aun así no cabe, llama.cpp puede pasar parte del modelo al procesador, más lento.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. La herramienta es gratis, y Ollama, vLLM y llama.cpp también son programas gratuitos.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+  <details><summary>¿Cómo me conecto al modelo desde otro programa?</summary><p>Los tres programas abren un servidor local con una interfaz compatible con OpenAI. En Ollama la dirección es localhost:11434, en vLLM normalmente localhost:8000, y en llama-server normalmente localhost:8080.</p></details>
+  <details><summary>¿Qué es GGUF?</summary><p>Un formato de archivo de llama.cpp en el que el modelo se guarda ya comprimido, por ejemplo a 4 u 8 bits. Ollama también lo usa por detrás.</p></details>
+</section>
+<!--/seo-txt-->

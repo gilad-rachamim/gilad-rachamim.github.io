@@ -1,4 +1,4 @@
-/* "התוצאה שלי" – שכבה משותפת לכלים: שמירה בטלפון והמשך, שיתוף, הדפסה. he / en / fr / ru לפי <html lang>.
+/* "התוצאה שלי" – שכבה משותפת לכלים: שמירה בטלפון והמשך, שיתוף, הדפסה. he / en / es / fr / ru לפי <html lang>.
    פועלת רק בכלי שקורא לה (אין שמירה אוטומטית של שדות). הכול בדפדפן, שום דבר לא נשלח לשרת.
    HKResult.bar(el, {id, tool, title, text: fn->string, sheet: fn->Node|html, save: fn->נתון, sensitive})
    HKResult.save(id, נתון) / load(id) -> {d, at} | null / remove(id)
@@ -12,6 +12,7 @@
     he: { save: '💾 לשמור בטלפון', saved: 'נשמר ✓', share: '📤 לשתף', print: '🖨️ להדפיס', copied: 'הועתק ✓', note: 'נשמר רק בטלפון שלכם.', loc: 'he-IL' },
     en: { save: '💾 Save on this phone', saved: 'Saved ✓', share: '📤 Share', print: '🖨️ Print', copied: 'Copied ✓', note: 'Saved only on your phone.', loc: 'en-GB' },
     fr: { save: '💾 Garder sur ce téléphone', saved: 'Enregistré ✓', share: '📤 Partager', print: '🖨️ Imprimer', copied: 'Copié ✓', note: 'Enregistré uniquement sur votre téléphone.', loc: 'fr-FR' },
+    es: { save: '💾 Guardar en este celular', saved: 'Guardado ✓', share: '📤 Compartir', print: '🖨️ Imprimir', copied: 'Copiado ✓', note: 'Se guarda solo en su celular.', loc: 'es-419' },
     ru: { save: '💾 Сохранить в телефоне', saved: 'Сохранено ✓', share: '📤 Поделиться', print: '🖨️ Печать', copied: 'Скопировано ✓', note: 'Хранится только в вашем телефоне.', loc: 'ru-RU' }
   };
   var t = T[lang] || T.he, PRE = 'hkr1:';
