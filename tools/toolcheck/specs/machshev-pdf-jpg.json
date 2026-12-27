@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#pj-plan",
-  "matches": "תתקבל תמונת|יתקבלו [0-57-9]|You.ll get|Obtendrá|Vous obtiendrez|Получится картин"
+  "matches": "תתקבל תמונת|יתקבלו [0-57-9]|You.ll get (one|[0-57-9])|Obtendrá|Vous obtiendrez (une|[0-57-9])|Получится картин"
  },
  "timeout": 90,
  "heavy": [
