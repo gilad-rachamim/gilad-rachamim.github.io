@@ -1880,7 +1880,7 @@ def video_block(meta, url, content, shown):
                 f'<nav class="yte-jump" aria-label="בחירת שיעור">{jump}</nav>')
         for i, v in enumerate(lessons + extra):
             nxt = (f'<p class="yte-next"><a href="#v-{lessons[i + 1]["id"]}" data-yt-next>לשיעור הבא: שיעור {lessons[i + 1]["lesson"]} ←</a></p>' if i + 1 < len(lessons) else "")
-            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{nxt}</article>'
+            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{f'<p class="yte-more"><a href="{WATCH[v["id"]]}">🎬 לצפייה במדריך הווידאו המלא</a></p>' if v["id"] in WATCH else ""}{nxt}</article>'
             ld += ld_script(video_data(v))
     else:
         main = next((v for v in vids if v["id"] in shown), None)
