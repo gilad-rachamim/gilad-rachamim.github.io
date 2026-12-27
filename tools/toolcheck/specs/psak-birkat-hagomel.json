@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilat-haderech/birkat-hagomel/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "ניתוח"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "ניתוח"
+ },
+ "timeout": 30
+}
