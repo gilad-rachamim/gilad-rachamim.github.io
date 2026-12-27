@@ -1790,6 +1790,14 @@ def watch_block_demo(content, m, meta):
     e = html_lib.escape
     w, h = (1280, 720) if spec.get("wide") else (720, 1280)
     size = "max-width:100%;aspect-ratio:16/9" if spec.get("wide") else "max-width:22rem;aspect-ratio:9/16"
+    if (meta or {}).get("lang") == "ru":  # הסרטון עצמו בעברית; הטקסט סביבו ברוסית
+        href = I18N.versions(spec["page"]).get("ru") or spec["page"]
+        blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="Видео"><video controls playsinline preload="metadata" poster="/assets/demo/{tool}.jpg" width="{w}" height="{h}" aria-label="Видеоинструкция (на иврите)" '
+               f'style="display:block;width:100%;{size};height:auto;margin:0 auto;border-radius:1rem;background:#0e1628">'
+               f'<source src="/assets/demo/{tool}.mp4" type="video/mp4"></video>'
+               f'<p class="yte-cta"><a class="btn btn-gold" href="{href}">Откройте инструмент и попробуйте сами →</a></p>'
+               '<p class="yte-more">Видео на иврите. <a href="/kelim/madrichim/">Все видеоинструкции (на иврите)</a></p></section>')
+        return content.replace(m[0], blk, 1), "", YTE_ASSETS
     blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="הסרטון">'
            f'<video data-watch data-dv-play="{tool}" controls playsinline preload="metadata" poster="/assets/demo/{tool}.jpg" width="{w}" height="{h}" aria-label="{e(spec["name"])}" '
            f'style="display:block;width:100%;{size};height:auto;margin:0 auto;border-radius:1rem;background:#0e1628">'
