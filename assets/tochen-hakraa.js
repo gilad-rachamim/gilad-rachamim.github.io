@@ -154,6 +154,50 @@
     go.focus();
   }
 
+  // ---------- קישור מגוגל דרייב (דף הקראת PDF) ----------
+  var driveIn = $('hk-drive'), driveGo = $('hk-drive-go');
+  var DRIVE_ERR = {
+    bad: 'זה לא נראה כמו קישור לקובץ בגוגל דרייב. בדרייב לוחצים "שיתוף" ואז "העתקת קישור".',
+    private: 'הקובץ לא משותף. בדרייב לוחצים "שיתוף", בוחרים "כל מי שיש לו הקישור", ומעתיקים שוב.',
+    too_big: 'הקובץ גדול מ-20 מגה. מורידים אותו ומעלים כאן, או מפצלים אותו.',
+    quota: 'נגמרה מכסת הקבצים מדרייב להיום. אפשר להוריד את הקובץ ולהעלות כאן.',
+    busy: 'גוגל דרייב לא ענה. נסו שוב עוד דקה, או הורידו את הקובץ והעלו אותו כאן.'
+  };
+  function driveLink(s) {
+    var u; try { u = new URL(String(s).trim()); } catch (e) { return null; }
+    if (u.hostname !== 'drive.google.com' && u.hostname !== 'docs.google.com') return null;
+    var m = /\/(document|presentation|file)\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(u.pathname);
+    var id = m ? m[2] : u.searchParams.get('id');
+    if (!id || !/^[\w-]{20,100}$/.test(id)) return null;
+    return { id: id, kind: m ? m[1] : 'file', rk: u.searchParams.get('resourcekey') || '' };
+  }
+  async function fromDrive() {
+    var l = driveLink(driveIn.value);
+    if (!l) { say(DRIVE_ERR.bad, true); return; }
+    if (running) { say('קודם עוצרים את ההמרה שרצה עכשיו.', true); return; }
+    driveGo.disabled = true; say('מביא את הקובץ מדרייב…');
+    var file;
+    try {
+      var r = await fetch(API + '/drive?id=' + l.id + '&kind=' + l.kind + (l.rk ? '&rk=' + encodeURIComponent(l.rk) : ''));
+      if (/json/.test(r.headers.get('content-type') || '')) { say(DRIVE_ERR[(await r.json()).error] || DRIVE_ERR.busy, true); return; }
+      if (!r.ok) throw new Error(r.status);
+      var buf = await r.arrayBuffer(), head = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+      var name = ''; try { name = decodeURIComponent(r.headers.get('x-name') || ''); } catch (e) {}
+      // סוג הקובץ לפי הבתים הראשונים, לא לפי השם
+      var ext = head[0] === 0x25 && head[1] === 0x50 ? 'pdf' : head[0] === 0x50 && head[1] === 0x4b ? 'docx' : head[0] === 0xd0 && head[1] === 0xcf ? 'doc'
+        : (head[0] === 0xff && head[1] === 0xd8) || (head[0] === 0x89 && head[1] === 0x50) ? 'jpg' : 'txt';
+      file = new File([buf], (name.replace(/\.[a-z0-9]+$/i, '') || 'מסמך מדרייב') + '.' + ext,
+        { type: { pdf: 'application/pdf', jpg: 'image/jpeg', txt: 'text/plain' }[ext] || '' });
+    } catch (e) { say(DRIVE_ERR.busy, true); return; }
+    finally { driveGo.disabled = false; }
+    track('drive');
+    fromFiles([file]);
+  }
+  if (driveIn && driveGo) {
+    driveGo.addEventListener('click', function () { wake(); fromDrive(); });
+    driveIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); wake(); fromDrive(); } });
+  }
+
   // ---------- סדר התמונות לפני שמתחילים ----------
   var orderBox = document.createElement('div'), picked = [], thumbs = [];
   orderBox.className = 'hk-order'; orderBox.hidden = true;
