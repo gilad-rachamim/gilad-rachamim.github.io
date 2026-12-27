@@ -457,7 +457,8 @@ def main():
         urls |= set(specs)
     # כל שפה של כלי עם מפרט שנבחר נבדקת יחד איתו
     every = {url_of(p) for p in pages()}
-    urls |= {u + l + "/" for u in list(urls) if u in specs for l in LANGS if u + l + "/" in every}
+    # ("inherit": false = המפרט לעברית בלבד: דף שפה בלי מפרט משלו לא נגרר לבדיקה. אם הלוגיקה שלו עצמה השתנתה, select כבר בחר אותו)
+    urls |= {v for u in list(urls) if u in specs for l in LANGS for v in [u + l + "/"] if v in every and find_specs(v, specs)}
     if a.list:
         print("\n".join(sorted(urls)))
         return 0
