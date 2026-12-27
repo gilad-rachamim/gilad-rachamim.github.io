@@ -5512,7 +5512,7 @@
 "title": "תמלול הקלטות בעברית בחינם: העלו וקבלו טקסט"
 },
 "kelim/tamlul/en": {
-"description": "Transcribe audio to text from MP3, M4A, OGG, WAV, video or a recording. Copy the text or download TXT and SRT, with daily limits.",
+"description": "Transcribe audio to text from MP3, M4A, OGG, WAV, video or a recording. Copy the text or download TXT and SRT, free.",
 "title": "Transcribe Audio to Text Free Online: TXT and SRT Download"
 },
 "kelim/tamlul/en/ogg-to-text": {
@@ -5578,12 +5578,12 @@
 "title": "בוט תמלול בטלגרם בעברית, בחינם: תמלול תוך דקות"
 },
 "kelim/tamlul/telegram/en": {
-"description": "Telegram voice to text in Hebrew: send a message and get it typed up. Audio and video work too, up to 5 hours a day.",
+"description": "Telegram voice to text in Hebrew: send a message and get it typed up. Audio and video work too. Send one and try it, free.",
 "title": "Telegram Voice to Text in Hebrew: Typed Up in Minutes"
 },
 "kelim/tamlul/telegram/fr": {
-"description": "Bot Telegram de transcription adapté à l’hébreu : vocal, audio ou vidéo. Envoyez-le et recevez le texte, jusqu’à 5 h par jour.",
-"title": "Bot Telegram de transcription en hébreu : 5 h par jour"
+"description": "Bot Telegram de transcription adapté à l’hébreu : vocal, audio ou vidéo. Envoyez-le et recevez le texte gratuitement.",
+"title": "Bot Telegram de transcription en hébreu : envoyez un vocal"
 },
 "kelim/tamlul/whatsapp": {
 "description": "תמלול הודעות קוליות בוואטסאפ: מעבירים הודעה ומקבלים טקסט. דרך בוט התמלול בטלגרם או הכלי שבאתר, גם בעברית."
