@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/tefilat-haderech/birkat-hagomel/",
+ "steps": [
+  {
+   "click": "#kr-bar button[data-set-n=\"sef\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#kr-bar button[data-set-n=\"sef\"][aria-pressed=\"true\"]",
+  "matches": "^(Sefarad|Sefard|Sephard|Сфарад|ספרד)$"
+ },
+ "timeout": 30
+}

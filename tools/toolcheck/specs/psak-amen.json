@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/amen/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "אמן יתומה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "אמן"
+ },
+ "timeout": 30
+}

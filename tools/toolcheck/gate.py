@@ -6,6 +6,7 @@ usage (אחרי python build.py):
   python tools/toolcheck/gate.py --all               כל המפרטים
   python tools/toolcheck/gate.py --list              רק מה ייבדק, בלי דפדפן
   python tools/toolcheck/gate.py --from-list FILE    מריץ את מה ש---list כתב
+  --shard 2/6   רק המנה ה-2 מתוך 6 (ב-CI: כמה ריצות מקבילות)
   --base REF   --base-url https://hakelim.com  (בדיקה על האתר החי)
 """
 import argparse, concurrent.futures, contextlib, functools, http.server, json, os, pathlib, re, subprocess, sys, threading, time, urllib.parse
@@ -460,6 +461,14 @@ def run(urls, specs, root, base_url=None):
     return results
 
 
+def shard(urls, part):
+    """מנה i מתוך n. כל המנות יחד = כל הדפים, בלי כפילויות; שפות של אותו כלי מתפזרות."""
+    i, n = map(int, part.split("/"))
+    if not 1 <= i <= n:
+        sys.exit(f"שער כלים: מנה לא חוקית {part}")
+    return set(sorted(urls)[i - 1::n])
+
+
 def main():
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8", errors="replace")
@@ -470,6 +479,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--from-list", help="קובץ עם הפלט של --list (ב-CI: נבחר לפני הבנייה, שמשנה קבצים)")
     ap.add_argument("--base-url")
+    ap.add_argument("--shard")
     a = ap.parse_args()
     specs = load_specs()
     if a.from_list:
@@ -489,6 +499,10 @@ def main():
     if not urls:
         print("שער כלים: לא נגעו בלוגיקה של אף כלי")
         return 0
+    if a.shard:   # רק אחרי הוספת השפות, אחרת הן חוזרות לכל מנה
+        urls = shard(urls, a.shard)
+        if not urls:
+            return 0
     bad = {u: f for u, f in run(urls, specs, ROOT, a.base_url).items() if f}
     print(f"\nשער כלים: {len(urls) - len(bad)} עברו, {len(bad)} נכשלו")
     return 1 if bad else 0

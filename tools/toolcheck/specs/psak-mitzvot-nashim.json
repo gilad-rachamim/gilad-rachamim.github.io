@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/mitzvot-nashim/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "קריאת מגילה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "קריאת"
+ },
+ "timeout": 30
+}
