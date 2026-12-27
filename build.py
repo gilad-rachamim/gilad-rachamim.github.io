@@ -254,7 +254,7 @@ def guest_clean(h):
 
 # 8.12.2026: בתוך אפליקציות Google Play (גשר HakelimApp או כניסה עם utm_source=play_) לא טוענים GA4 ופיקסל,
 # כדי שהצהרת אבטחת הנתונים בחנות תהיה נכונה. בדפדפן רגיל אין שום שינוי. באפליקציה מוסתרים גם הדירוג וטופס ההצעות לשיפור.
-APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
+APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app')||sessionStorage.getItem('kelim-in-app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
 """.replace("__GA__", GA_ID)
 # 10.12.2026: הסכמה למדידה ופרסום. 'optout' = נמדד עד שמסרבים; 'optin' = שום דבר עד שמאשרים. הבחירה ב-localStorage 'hk-consent'.
 # 13.12.2026: בועה קטנה בפינה השמאלית, רק בדף הראשון; אירופה (לפי אזור זמן) – לא נמדד עד שמאשרים. אושר על ידי גילעד
@@ -1071,7 +1071,9 @@ CHESED_PARTNER = {
     "/limudim/machberet/": "limudim-poter; x-kelim-partner",
     "/kelim/miluim/gibush/": "7 ימים בחינם; קוד שותף (18 ₪) פותח את כל המסלול, הספר וההקלטה – Worker kelim-gibush",
 }
-CHESED_NO_PATH = {}  # כרגע ריק: לכל הכלים עם מכסה יש קוד שותף (11.11.2026)
+CHESED_NO_PATH = {
+    "/kelim/shir/akordim/miyoutube/": "3 זיהויי אקורדים חדשים ביום; אין עדיין קוד שותף (27.12.2026)",
+}
 CHESED_SKIP = SEO_SKIP | {"404"}
 # קוד שותף אחד לכל הכלים עם מכסה: נשמר ב-localStorage 'kelim-partner' (kelim.js), הכלים שולחים אותו בכותרת x-kelim-partner
 # פס "החדשות ב-3 דקות" (18.11.2026, תוכנית העצמת החדשות): בדף הבית של הכלים ובדפים הנצפים ביותר לפי GA4 (21.10–18.11).
@@ -1549,7 +1551,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"].replace("בלי הגבלה, ", "") if p in CHESED_NO_PATH else t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
@@ -1774,13 +1776,30 @@ def watch_block_en(content, m):
            f'<p class="yte-more">The video is narrated in Hebrew ({mdr_time(v["duration"])} min).</p></section>')
     return content.replace(m[0], blk, 1), "", YTE_ASSETS
 
+def demo_page(tool):
+    """כתובת דף הכלי להדגמה שאין לה מפרט (כלי הכסף, 27.12.2026)."""
+    for p in sorted(SRC.rglob("index.html")):
+        if "madrichim" not in p.parts and re.search(rf'"tool":\s*"{tool}"', p.read_text(encoding="utf-8")[:3000]):
+            return "/" + p.parent.relative_to(SRC).as_posix() + "/"
+    raise ValueError(f"watch-demo: no page for {tool}")
+
 def watch_block_demo(content, m, meta):
     """דף צפייה לסרטון הדגמה: הסרטון ראשון, ואחריו כפתור לכלי."""
     tool = m[1]
     spec = demo_spec(tool)
+    if not spec.get("page"):
+        spec.update(page=demo_page(tool), name=meta["title"])
     e = html_lib.escape
     w, h = (1280, 720) if spec.get("wide") else (720, 1280)
     size = "max-width:100%;aspect-ratio:16/9" if spec.get("wide") else "max-width:22rem;aspect-ratio:9/16"
+    if (meta or {}).get("lang") == "ru":  # הסרטון עצמו בעברית; הטקסט סביבו ברוסית
+        href = I18N.versions(spec["page"]).get("ru") or spec["page"]
+        blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="Видео"><video controls playsinline preload="metadata" poster="/assets/demo/{tool}.jpg" width="{w}" height="{h}" aria-label="Видеоинструкция (на иврите)" '
+               f'style="display:block;width:100%;{size};height:auto;margin:0 auto;border-radius:1rem;background:#0e1628">'
+               f'<source src="/assets/demo/{tool}.mp4" type="video/mp4"></video>'
+               f'<p class="yte-cta"><a class="btn btn-gold" href="{href}">Откройте инструмент и попробуйте сами →</a></p>'
+               '<p class="yte-more">Видео на иврите. <a href="/kelim/madrichim/">Все видеоинструкции (на иврите)</a></p></section>')
+        return content.replace(m[0], blk, 1), "", YTE_ASSETS
     blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="הסרטון">'
            f'<video data-watch data-dv-play="{tool}" controls playsinline preload="metadata" poster="/assets/demo/{tool}.jpg" width="{w}" height="{h}" aria-label="{e(spec["name"])}" '
            f'style="display:block;width:100%;{size};height:auto;margin:0 auto;border-radius:1rem;background:#0e1628">'
@@ -2436,7 +2455,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     og_desc = meta["description"]
     if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         # תמלול: תקרה של 5 שעות ביום (14.12.2026), לכן בלי "בלי הגבלה" בשיתוף.
-        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in CHESED_PARTNER)
+        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in (*CHESED_PARTNER, *CHESED_NO_PATH))
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "

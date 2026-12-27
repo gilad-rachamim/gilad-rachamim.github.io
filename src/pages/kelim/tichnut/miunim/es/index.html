@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_miunim_es",
+ "title": "Ordenamiento burbuja y más, animados paso a paso",
+ "description": "Vea cómo funcionan Bubble, Insertion, Selection, Merge y Quick sort: qué comparan, qué intercambian y cuánto trabajo hacen. Pruébelo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mu-bars{display:flex;align-items:flex-end;gap:2px;height:240px;padding:.5rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);direction:ltr;margin-top:.8rem}.mu-bars i{flex:1;background:var(--gold-soft);border-radius:3px 3px 0 0;transition:height .05s}.mu-bars i.cm{background:#78b4f0}.mu-bars i.sw{background:#f0a39b}.mu-bars i.dn{background:#9fd39b}.mu-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem;font-size:.85rem;color:var(--muted)}.mu-leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-left:.25rem}.mu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.mu-stats div{padding:.6rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mu-stats b{display:block;font-size:1.4rem;color:var(--cream);direction:ltr}.mu-stats span{color:var(--muted);font-size:.85rem}.mu-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.mu-info{margin-top:1rem;padding:.8rem .95rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:8px}.mu-info h2{color:var(--cream);font-size:1.15rem;direction:ltr;text-align:right}.mu-info p{color:var(--parchment);line-height:1.7;margin-top:.25rem}.mu-info small{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es el ordenamiento más rápido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el caso promedio, Merge sort y Quick sort son O(n log n). Con un arreglo casi ordenado, Insertion sort es muy rápido. En la herramienta se ve en los números.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede avanzar de a un paso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay un botón \\\"Un paso\\\", y también se puede cambiar la velocidad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos elementos se pueden usar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre 5 y 60 elementos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre comparar e intercambiar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una comparación revisa cuál es mayor. Un intercambio o una escritura mueve un elemento. Cada uno se marca con un color distinto y se cuenta por separado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo funciona el ordenamiento burbuja?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se recorre el arreglo una y otra vez, comparando cada par de elementos vecinos e intercambiándolos si no están en orden. En cada pasada el elemento más grande \\\"flota\\\" hasta el final. La complejidad en el peor caso es O(n²). En la herramienta elija Bubble sort y véalo en acción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué se considera lento el ordenamiento burbuja?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque en el peor caso compara casi todos los pares de elementos: n(n-1)/2 comparaciones. Para 1,000 elementos son casi medio millón, frente a unas 10,000 con el ordenamiento por mezcla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un ordenamiento estable?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es el que conserva el orden original de los elementos iguales. Burbuja, inserción y mezcla son estables. Selección y ordenamiento rápido, en su implementación habitual, no lo son.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-miunim-es.js\" defer></script>",
+ "og_title": "Vea cómo se ordena: 5 algoritmos animados",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Ordenamientos animados",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ordenamiento burbuja y otros algoritmos, animados</h1>
+  <p class="sub">Vea cómo funciona de verdad cada ordenamiento: qué compara, qué intercambia y cuánto trabajo le cuesta. Pruebe el mismo arreglo con distintos algoritmos.</p>
+</header>
+<div class="tool">
+  <div class="tn-row">
+    <div class="field"><label for="mu-alg">Algoritmo</label><select id="mu-alg"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></div>
+    <div class="field"><label for="mu-start">Arreglo inicial</label><select id="mu-start"><option value="random">Aleatorio</option><option value="nearly">Casi ordenado</option><option value="reversed">Invertido</option><option value="sorted">Ya ordenado</option></select></div>
+  </div>
+  <div class="tn-row">
+    <div class="field"><label for="mu-n">Cantidad de elementos (5–60)</label><input id="mu-n" type="number" min="5" max="60" style="direction:ltr;text-align:left"></div>
+    <div class="field"><label for="mu-speed">Velocidad</label><input id="mu-speed" type="range" min="0" max="100"></div>
+  </div>
+  <div class="mu-bars" id="mu-bars" aria-hidden="true"></div>
+  <div class="mu-leg"><span><b style="background:#78b4f0"></b>Comparando</span><span><b style="background:#f0a39b"></b>Intercambiando / escribiendo</span><span><b style="background:#9fd39b"></b>En su posición final</span></div>
+  <div class="mu-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mu-play">▶ Iniciar</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-next">Un paso →</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-new">Nuevo arreglo</button>
+  </div>
+  <div class="mu-stats">
+    <div><b id="mu-cmp">0</b><span>Comparaciones</span></div>
+    <div><b id="mu-sw">0</b><span>Intercambios / escrituras</span></div>
+    <div><b id="mu-step">0</b><span>Paso</span></div>
+  </div>
+  <div class="mu-info"><h2 id="mu-name"></h2><p id="mu-desc"></p><small>Complejidad: <span id="mu-big" dir="ltr"></span></small></div>
+  <p class="note">Pruebe: Insertion sort con "Casi ordenado" frente a "Invertido": el mismo algoritmo, una diferencia enorme. Y la tabla con todas las complejidades está en la <a class="gold" href="/kelim/tichnut/sibuchiyut/">calculadora de Big-O</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Vea los ordenamientos en acción: Bubble, Insertion, Merge y Quick sort paso a paso. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un compañero de estudios</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Algoritmos de ordenamiento animados, paso a paso</h2>
+  <p>Elija un algoritmo: ordenamiento burbuja (Bubble sort), por inserción (Insertion), por selección (Selection), por mezcla (Merge sort) o rápido (Quick sort). Elija un arreglo aleatorio, invertido, casi ordenado o ya ordenado, y vea en cada paso qué se compara y qué se intercambia, con un contador de comparaciones e intercambios.</p>
+  <h3>Entender la diferencia</h3>
+  <p>Pruebe Insertion sort con un arreglo casi ordenado y luego con uno invertido. El mismo algoritmo, y una diferencia enorme en la cantidad de trabajo. Así la complejidad deja de ser una fórmula y se convierte en algo que se ve.</p>
+  <p>Para el curso de Estructuras de Datos y Algoritmos y para prepararse para una entrevista. Gratis. La tabla completa está en la <a class="gold" href="/kelim/tichnut/sibuchiyut/">calculadora de Big-O</a>, y para ver su propio código en ejecución: <a class="gold" href="/kelim/tichnut/tzaad/">ejecutor paso a paso</a>.</p>
+  <h2>Ordenamiento burbuja (Bubble sort): cómo funciona</h2>
+  <p>El ordenamiento burbuja recorre el arreglo una y otra vez. En cada pasada compara cada par de elementos vecinos y los intercambia si no están en el orden correcto. Después de la primera pasada el elemento más grande queda al final, después de la segunda también el siguiente, y así sucesivamente. Es el algoritmo más fácil de entender, y también es lento: en el peor caso la cantidad de comparaciones crece como n al cuadrado.</p>
+  <h3>Inserción, selección, mezcla y ordenamiento rápido</h3>
+  <p>El ordenamiento por inserción construye la parte ordenada elemento por elemento, como cuando se acomodan las cartas en la mano. El de selección busca cada vez el elemento más pequeño y lo pone en su lugar. El de mezcla divide el arreglo en mitades, ordena cada una y las combina. El ordenamiento rápido elige un pivote y coloca los menores a un lado y los mayores al otro.</p>
+  <h3>Por qué verlo y no solo leerlo</h3>
+  <p>En un libro se ven pseudocódigo y una fórmula. Aquí se ven los elementos moverse y el contador de comparaciones subir. Ejecute el mismo arreglo con dos algoritmos y entenderá de inmediato por qué uno es más rápido que el otro. Gratis, en español, sin registro y sin anuncios.</p>
+<h3>Ordenamiento burbuja en código</h3>
+  <p>Así se ve el ordenamiento burbuja en Python, con una pequeña mejora que conviene conocer: si en una pasada completa no hubo ningún intercambio, el arreglo ya está ordenado y se puede detener.</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+  <p>El ciclo interno llega hasta <code>n - 1 - i</code>, porque después de cada pasada un elemento más ya está en su posición final al final del arreglo. Gracias a la bandera <code>swapped</code>, con un arreglo ya ordenado basta una sola pasada, y la complejidad en el mejor caso baja a O(n).</p>
+  <h3>Cuántas comparaciones son en realidad</h3>
+  <p>En el peor caso el ordenamiento burbuja hace n(n-1)/2 comparaciones. Para 10 elementos son 45 comparaciones; para 1,000 elementos ya son casi medio millón. El ordenamiento por mezcla con 1,000 elementos necesita solo unas 10,000 comparaciones. Esa es la diferencia entre O(n²) y O(n log n), y cuando usted amplía el arreglo de la herramienta a 60 elementos, la ve en el contador.</p>
+  <h3>Errores comunes al escribir un ordenamiento por cuenta propia</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Un ciclo interno que llega hasta <code>n</code> en lugar de hasta <code>n - 1</code>, y entonces <code>a[j + 1]</code> se sale de los límites del arreglo.</li>
+    <li>Olvidar reiniciar la bandera <code>swapped</code> al comienzo de cada pasada, con lo cual el ciclo nunca se detiene antes.</li>
+    <li>En el ordenamiento rápido: elegir el primer elemento como pivote. Con un arreglo ya ordenado eso convierte el algoritmo en O(n²). Elegir un pivote aleatorio o el del medio resuelve casi todo el problema.</li>
+    <li>En el ordenamiento por mezcla: usar<code>&lt;</code> en lugar de <code>&lt;=</code> en la etapa de combinación, lo que destruye la estabilidad del ordenamiento.</li>
+  </ul>
+  <h3>Ordenamiento estable e inestable</h3>
+  <p>Un ordenamiento estable conserva el orden original de los elementos iguales. Si se ordena una lista de alumnos por calificación, los que tienen la misma calificación quedan en el orden en que estaban. Burbuja, inserción y mezcla son estables. Selección y ordenamiento rápido, en su implementación habitual, no lo son.</p>
+  <h3>Qué usan en la práctica los lenguajes de programación</h3>
+  <p>Ningún lenguaje usa el ordenamiento burbuja. En Python la función <code>sorted</code> usa Timsort, que combina el ordenamiento por mezcla con el de inserción para trozos pequeños. También <code>Array.prototype.sort</code> en el motor V8 de JavaScript pasó a Timsort. En C++ la función <code>std::sort</code> suele usar Introsort, que empieza como ordenamiento rápido y pasa a heapsort si la recursión se vuelve demasiado profunda. Aun así se enseña el ordenamiento burbuja, porque es la forma más sencilla de entender qué es una comparación, qué es un intercambio y por qué importa la complejidad. Para prepararse para una entrevista también está el <a class="gold" href="/kelim/tichnut/simulator/">simulador de entrevista técnica</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cuál es el ordenamiento más rápido?</summary><p>En el caso promedio, Merge sort y Quick sort son O(n log n). Con un arreglo casi ordenado, Insertion sort es muy rápido. En la herramienta se ve en los números.</p></details>
+  <details><summary>¿Se puede avanzar de a un paso?</summary><p>Sí. Hay un botón "Un paso", y también se puede cambiar la velocidad.</p></details>
+  <details><summary>¿Cuántos elementos se pueden usar?</summary><p>Entre 5 y 60 elementos.</p></details>
+  <details><summary>¿Qué diferencia hay entre comparar e intercambiar?</summary><p>Una comparación revisa cuál es mayor. Un intercambio o una escritura mueve un elemento. Cada uno se marca con un color distinto y se cuenta por separado.</p></details>
+  <details><summary>¿Cómo funciona el ordenamiento burbuja?</summary><p>Se recorre el arreglo una y otra vez, comparando cada par de elementos vecinos e intercambiándolos si no están en orden. En cada pasada el elemento más grande "flota" hasta el final. La complejidad en el peor caso es O(n²). En la herramienta elija Bubble sort y véalo en acción.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Por qué se considera lento el ordenamiento burbuja?</summary><p>Porque en el peor caso compara casi todos los pares de elementos: n(n-1)/2 comparaciones. Para 1,000 elementos son casi medio millón, frente a unas 10,000 con el ordenamiento por mezcla.</p></details>
+  <details><summary>¿Qué es un ordenamiento estable?</summary><p>Es el que conserva el orden original de los elementos iguales. Burbuja, inserción y mezcla son estables. Selección y ordenamiento rápido, en su implementación habitual, no lo son.</p></details>
+</section>
+<!--/seo-txt-->
