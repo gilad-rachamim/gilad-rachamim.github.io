@@ -10,5 +10,6 @@
   "selector": "#hh-results",
   "contains": "ערלה"
  },
- "timeout": 30
+ "timeout": 30,
+ "inherit": false
 }
