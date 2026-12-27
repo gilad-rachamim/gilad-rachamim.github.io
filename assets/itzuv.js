@@ -63,9 +63,27 @@
   if (stage) { stage.classList.add('hk-wait'); io.observe(stage); }
   // מקטע ארוך לא מוסתר: ההטיה (rotateX) על אלפי פיקסלים זורקת אותו אל מחוץ לתצוגה, ה-observer לא רואה אותו והוא נשאר לבן.
   var max = innerHeight * 1.5;
-  [].filter.call(d.querySelectorAll('main .k-sec, main > section'), function (s) {
+  var wait = [].filter.call(d.querySelectorAll('main .k-sec, main > section'), function (s) {
     return s.offsetHeight < max && s.getBoundingClientRect().top > innerHeight;
-  }).forEach(function (s) { s.classList.add('hk-rise'); io.observe(s); });
+  });
+  wait.forEach(function (s) { s.classList.add('hk-rise'); });
+  // לפי המקום בפריסה ולא לפי IntersectionObserver: ההטיה מזיזה את התיבה המוקרנת, ומקטע שגדל אחרי הטעינה היה נשאר שקוף.
+  var queued = 0;
+  function rise() {
+    queued = 0;
+    wait = wait.filter(function (s) {
+      var y = 0, n = s;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      if (y > pageYOffset + innerHeight * .95) return true;
+      s.classList.add('hk-rise-go');
+      s.classList.remove('hk-rise');
+      return false;
+    });
+    if (!wait.length) removeEventListener('scroll', soon);
+  }
+  function soon() { if (!queued) queued = requestAnimationFrame(rise); }
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('load', soon);
 })();
 
 /* כלי פסקים (26.12.2026): תיבת שאלה בראש הדף כשהכלי נמצא עמוק, ו"שאלו רב" מקושר לוואטסאפ של הרב. */
