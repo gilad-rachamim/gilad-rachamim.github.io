@@ -1,0 +1,1 @@
+{"page":"/kelim/herayon/tizmun-tzirim/","steps":[{"click":"#tz-example"}],"expect":{"selector":"#tz-n","matches":"^12$"}}
