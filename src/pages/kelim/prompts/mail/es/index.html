@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "prompts_mail_es",
+ "title": "Escribir correos con IA: genere su prompt gratis",
+ "description": "Escribir correos con inteligencia artificial: complete destinatario, objetivo y tono y reciba un prompt preciso para ChatGPT o Claude. Gratis, pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede escribir un correo en español con ChatGPT y con Claude?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Las dos herramientas escriben bien en español. El prompt de aquí está armado para que el resultado suene natural y no traducido.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo lograr que un correo suene humano?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pida un tono determinado, prohíba las frases hechas y dé datos reales. El prompt de la página hace las tres cosas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué no conviene compartir con la IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Números de identidad, datos de tarjetas, contraseñas y secretos comerciales. En su lugar escriba [Nombre] o [monto] y complételo después.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué el prompt pide dos versiones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que tenga con qué comparar. A veces la versión corta es una buena base y media oración de la versión cálida la mejora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios, y el texto que escribe queda en el navegador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve el prompt también para correos en inglés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Agregue al prompt la línea “escriba el correo en inglés de negocios” o pida dos versiones, en español y en inglés.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-es.js\" defer></script>",
+ "og_title": "Escribir correos con IA: genere su prompt gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Generador de prompts",
+   "/kelim/prompts/es/"
+  ],
+  [
+   "Prompt para correo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Escribir correos con inteligencia artificial</h1><p class="sub">Un buen correo empieza con un buen prompt. Indique a quién, sobre qué y qué quiere que pase, y reciba un prompt que saque de la IA un correo corto, humano y listo para enviar.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Este es un ejemplo completo para que vea lo que va a recibir. Cambie los campos y el prompt se actualiza al instante.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-to">¿Para quién es el correo?</label><input id="pg-to" name="to" type="text" maxlength="200" value="מנהלת משאבי אנוש בחברת הייטק שראיינה אותי לפני שבוע"></div><div class="field"><label for="pg-topic">¿Por qué concepto?</label><input id="pg-topic" name="topic" type="text" maxlength="200" value="מעקב אחרי תוצאות הראיון למשרת מנהל פרויקטים"></div><div class="field"><label for="pg-want">¿Qué quiero que pase?</label><input id="pg-want" name="want" type="text" maxlength="200" value="לקבל עדכון על מועד ההחלטה, בלי ללחוץ"></div><div class="field"><label for="pg-facts">Datos que deben aparecer</label><textarea id="pg-facts" name="facts" rows="3" maxlength="800">La entrevista fue el domingo pasado y quedamos en que ella me respondería en una semana</textarea></div><div class="field"><label for="pg-tone">Tono</label><select id="pg-tone" name="tone"><option selected>Cortés, cálido y directo</option><option>Muy formal</option><option>Ligero y amable</option><option>Firme y delicado</option><option>De disculpa</option></select></div><div class="field"><label for="pg-len">Duración</label><select id="pg-len" name="len"><option>Hasta 50 palabras</option><option selected>Hasta 80 palabras</option><option>Hasta 150 palabras</option></select></div></form>
+<h2 class="pg-h">El prompt listo</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">Usted es un asistente que escribe correos en español natural, como una persona de verdad y no como una plantilla. Escriba un correo para: la gerente de recursos humanos de una empresa de tecnología que me entrevistó hace una semana. Tema: seguimiento del resultado de la entrevista para el puesto de gerente de proyectos. Qué quiero que pase tras el correo: recibir una novedad sobre la fecha de la decisión, sin presionar. Datos que deben aparecer: la entrevista fue el domingo pasado y quedamos en que ella me respondería en una semana. Tono: cortés, cálido y directo. Extensión: hasta 80 palabras. Estructura: una línea de asunto corta, un saludo personal, el cuerpo del correo, una frase final con el siguiente paso y la firma. Sin frases hechas como “espero que se encuentre bien”. No invente datos que yo no haya dado. Si falta un nombre, deje [Nombre]. Deme dos versiones: una más corta y otra más cálida.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copiar el prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir en ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir en Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme por WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_mail", "tpl": "Usted es un asistente que escribe correos en español natural, como una persona real y no como una plantilla.\nEscriba un correo para: {{to}}.\nAsunto: {{topic}}.\nLo que quiero lograr con este correo: {{want}}.\nDatos que deben aparecer: {{facts}}.\nTono: {{tone}}. Extensión: {{len}}.\nEstructura: una línea de asunto breve, un saludo personal, el cuerpo del correo, una frase de cierre con el siguiente paso y la firma.\nSin clichés como \"Espero que se encuentre muy bien\". No invente datos que yo no haya dado. Si falta un nombre, deje [Nombre].\nDeme dos versiones: una más corta y otra más cálida.", "fields": ["to", "topic", "want", "facts", "tone", "len"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Generador de prompt para correo: escriba correos con inteligencia artificial en español natural. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cómo escribir un correo con inteligencia artificial</h2>
+<p>Escribir correos con inteligencia artificial ahorra tiempo, pero solo si se pide bien. Quien escribe “escríbame un correo para el jefe” recibe un texto genérico y algo rebuscado que parece una plantilla. El prompt que arma el generador le da a la IA lo que necesita: a quién se escribe, cuál es el objetivo, qué hechos deben aparecer, con qué tono y de qué extensión. El resultado suena a una persona y por lo general solo pide un pequeño retoque, no una reescritura completa.</p>
+<h3>Cómo se usa</h3>
+<p>En el ejemplo de entrada se escribe un correo de seguimiento después de una entrevista de trabajo. Borre y ponga lo suyo: el destinatario, el tema, qué quiere que pase y los hechos que deben aparecer, como una fecha, un monto o un número de pedido. Después elija tono y extensión y copie. El prompt pide dos versiones, una corta y otra cálida, para que pueda elegir o combinarlas.</p>
+<h3>Qué conviene revisar antes de enviar</h3>
+<p>Lea siempre el correo en voz alta antes de enviarlo. Revise nombres, fechas y montos, porque la IA puede cambiar datos. Si suena traducido, pida: “Redacte en un español más natural, sin estructuras del inglés”. No pegue en una herramienta de IA información sensible como números de identidad, datos de tarjetas o secretos comerciales, y si usa una versión conectada a los servidores de una empresa, revise la política de la organización.</p>
+<p>¿Busca un modelo para un tipo de correo en particular? En <a class="gold" href="/kelim/prompts/muchanim/">los prompts listos</a> hay un correo profesional breve, un recordatorio amable de pago, una carta de renuncia y más. Y si está buscando trabajo, puede continuar con <a class="gold" href="/kelim/prompts/korot-chaim/">Prompt para currículum</a> y a la <a class="gold" href="/kelim/avoda/reayon/">Preparación para la entrevista</a>.</p>
+<h3>Tipos de correo para los que sirve el prompt</h3>
+<p>Seguimiento de una entrevista, pedido de presupuesto, recordatorio de pago, aplazamiento de una reunión, queja cortés, agradecimiento a un cliente y pedido de recomendación. En cada uno cambie los campos y conserve la estructura del prompt. En correos delicados, como una queja o un rechazo, elija el tono “Firme y delicado” o “De disculpa”.</p>
+<h3>Correo en español y en inglés</h3>
+<p>Puede agregar al prompt la línea “escriba también una versión en inglés”. Verifique que la versión en inglés suene como un correo de negocios y no como una traducción literal, y que el nombre de la empresa y el cargo estén bien escritos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<details><summary>¿Se puede escribir un correo en español con ChatGPT y con Claude?</summary><p>Sí. Las dos herramientas escriben bien en español. El prompt de aquí está armado para que el resultado suene natural y no traducido.</p></details>
+<details><summary>¿Cómo lograr que un correo suene humano?</summary><p>Pida un tono determinado, prohíba las frases hechas y dé datos reales. El prompt de la página hace las tres cosas.</p></details>
+<details><summary>¿Qué no conviene compartir con la IA?</summary><p>Números de identidad, datos de tarjetas, contraseñas y secretos comerciales. En su lugar escriba [Nombre] o [monto] y complételo después.</p></details>
+<details><summary>¿Por qué el prompt pide dos versiones?</summary><p>Para que tenga con qué comparar. A veces la versión corta es una buena base y media oración de la versión cálida la mejora.</p></details>
+<details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios, y el texto que escribe queda en el navegador.</p></details>
+<details><summary>¿Sirve el prompt también para correos en inglés?</summary><p>Sí. Agregue al prompt la línea “escriba el correo en inglés de negocios” o pida dos versiones, en español y en inglés.</p></details>
+</section>
+<!--/seo-txt-->

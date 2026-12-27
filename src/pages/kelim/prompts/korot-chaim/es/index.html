@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "prompts_korot_es",
+ "title": "Currículum con ChatGPT: genere su prompt gratis",
+ "description": "Currículum con ChatGPT o Claude: ingrese experiencia y logros y reciba un prompt que lo mejora sin inventar hechos. Gratis y sin registro. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Se puede escribir un currículum con ChatGPT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, siempre que le dé los hechos y le prohíba inventar. El prompt de la página está armado así y además pide marcar los datos faltantes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los empleadores detectan un currículum escrito con IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A veces la redacción genérica lo delata. Por eso es importante incluir logros reales con números y leer el texto en voz alta para que suene a usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué no conviene compartir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El número de identidad, la dirección completa y los datos de las referencias sin su permiso. Puede completarlos a mano al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas páginas debe tener un currículum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una página para la mayoría de los puestos y hasta dos para quien tiene mucha experiencia. Lo que importa que se vea está en la mitad superior de la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se convierte en un archivo para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el texto en el creador de currículums del sitio, que lo ordena en una página limpia y permite imprimirlo o guardarlo como PDF. Gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se adapta el currículum a cada puesto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue la descripción del puesto y pida destacar las habilidades que figuran en ella a partir de lo que usted ya escribió, sin agregar habilidades que no tiene.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-es.js\" defer></script>",
+ "og_title": "Currículum con ChatGPT: genere el prompt",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Generador de prompts",
+   "/kelim/prompts/es/"
+  ],
+  [
+   "Prompt para currículum",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Currículum con ChatGPT</h1><p class="sub">La IA puede mejorar la redacción, pero no debe inventar experiencia. El prompt de aquí le pide trabajar solo con sus datos y destacar logros con números.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Este es un ejemplo completo para que vea lo que va a recibir. Cambie los campos y el prompt se actualiza al instante.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-job">El puesto al que se postula</label><input id="pg-job" name="job" type="text" maxlength="200" value="מנהל/ת תפעול בחברת לוגיסטיקה"></div><div class="field"><label for="pg-exp">Mi experiencia (en breve)</label><textarea id="pg-exp" name="exp" rows="3" maxlength="800">Seis años como coordinador de un depósito central, a cargo de un equipo de 8 empleados, con mejora del proceso de recepción de mercadería</textarea></div><div class="field"><label for="pg-wins">Logros con números</label><textarea id="pg-wins" name="wins" rows="3" maxlength="800">Reduje el tiempo de recepción en un 30 por ciento y bajé los errores de envío del 4 por ciento al 1.5 por ciento</textarea></div><div class="field"><label for="pg-skills">Habilidades</label><input id="pg-skills" name="skills" type="text" maxlength="200" value="אקסל מתקדם, מערכות ERP, ניהול צוות, עבודה תחת לחץ"></div><div class="field"><label for="pg-pages">Duración</label><select id="pg-pages" name="pages"><option selected>Una página</option><option>Hasta dos páginas</option></select></div><div class="field"><label for="pg-style">Estilo</label><select id="pg-style" name="style"><option selected>Directo y breve</option><option>Más cálido y personal</option><option>Muy formal</option></select></div></form>
+<h2 class="pg-h">El prompt listo</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">Usted es un asesor de carrera y editor de currículums en Israel. Me postulo al puesto de gerente de operaciones en una empresa de logística. Mi experiencia: seis años como coordinador de un depósito central, a cargo de un equipo de 8 empleados, con mejora del proceso de recepción de mercadería. Logros: reduje el tiempo de recepción en un 30 por ciento y bajé los errores de envío del 4 por ciento al 1.5 por ciento. Habilidades: Excel avanzado, sistemas ERP, gestión de equipos, trabajo bajo presión. Escríbame un currículum en español de una página, en un estilo directo y breve. Estructura: una presentación de tres líneas, experiencia laboral de la más reciente a la más antigua con tres puntos por puesto, habilidades y estudios. Reglas: use solo los hechos que le di. No invente títulos, lugares de trabajo ni números. Si falta un dato, deje [falta el dato]. Destaque logros y no descripciones de funciones. Al final, deme tres sugerencias de mejora y pregunte qué datos convendría agregar.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copiar el prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir en ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir en Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme por WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_korot", "tpl": "Usted es un asesor de carrera y editor de currículums en Israel.\nMe postulo para el puesto: {{job}}.\nMi experiencia: {{exp}}.\nLogros: {{wins}}.\nHabilidades: {{skills}}.\nRedácteme un currículum en español (extensión: {{pages}}), con un estilo {{style}}.\nEstructura: una presentación inicial de tres líneas, la experiencia laboral de la más reciente a la más antigua con tres puntos por puesto, habilidades y formación.\nReglas: use solo los datos que le di. No invente títulos, empleadores ni cifras. Si falta un dato, escriba [dato faltante]. Destaque los logros y no las descripciones de puesto.\nAl final, deme tres sugerencias de mejora y pregunte qué datos convendría agregar.", "fields": ["job", "exp", "wins", "skills", "pages", "style"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Currículum con ChatGPT: un prompt que mejora su currículum sin inventar hechos. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cómo escribir un currículum con inteligencia artificial</h2>
+<p>Hacer el currículum con ChatGPT, Claude o Gemini puede ahorrar horas, pero hay un riesgo: una IA que no recibió suficiente información rellena los huecos por su cuenta. Puede inventar puestos, títulos o números, y quien lo presenta arriesga una entrevista difícil. El prompt que arma el generador está pensado para evitar justamente eso. Le entrega a la IA los hechos, le prohíbe agregar y le pide marcar [falta el dato] en lugar de inventar.</p>
+<h3>Cómo se usa</h3>
+<p>En el ejemplo: un candidato a gerente de operaciones en logística. Borre y reemplace con sus datos: el puesto, la experiencia y sobre todo los logros. Un buen logro incluye un número: “Reduje el tiempo de recepción en un 30 por ciento” es mucho más fuerte que “responsable de la recepción de mercadería”. Si no tiene números exactos, dé una estimación honesta. Después de pegarlo, la respuesta incluirá también tres sugerencias de mejora y preguntas sobre datos faltantes; conviene responderlas y pedir una versión corregida.</p>
+<h3>Qué revisar al final</h3>
+<p>Lea cada línea y pregúntese: ¿es verdad? ¿Puedo hablar de esto en una entrevista? Borre toda expresión inflada. Mantenga la coherencia de las fechas. Y antes de enviar, adapte el texto al puesto específico, porque un mismo currículum para todos los puestos es menos efectivo que uno adaptado. No pegue en la herramienta de IA su número de identidad, su domicilio completo ni el teléfono de referencias que no lo autorizaron.</p>
+<p>Cuando el texto esté listo, <a class="gold" href="/kelim/avoda/korot/">el creador de currículums</a> lo ordena en una página limpia para imprimir o guardar en PDF, en tres estilos. Para prepararse para la entrevista: <a class="gold" href="/kelim/avoda/reayon/">hoja de preparación para la entrevista</a>, y para la frase de cierre <a class="gold" href="/kelim/prompts/mail/">Prompt para correo</a> de la carta de presentación. Y los prompts generales en <a class="gold" href="/kelim/prompts/">el generador de prompts</a>.</p>
+<h3>Adaptación a un puesto específico</h3>
+<p>Pegue en la conversación también la descripción del puesto y pida: “Adapte el currículum a este puesto y destaque las habilidades que aparecen en la descripción, sin agregar habilidades que no tengo”. Así pasa mejor el filtro inicial de los sistemas de selección de currículums.</p>
+<h3>Qué no incluir en el currículum</h3>
+<p>Foto personal (salvo que la pidan), edad, estado civil y salario anterior no son obligatorios. Un empleo que no sea relevante ni aporte una habilidad puede resumirse en una línea.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<details><summary>¿Se puede escribir un currículum con ChatGPT?</summary><p>Sí, siempre que le dé los hechos y le prohíba inventar. El prompt de la página está armado así y además pide marcar los datos faltantes.</p></details>
+<details><summary>¿Los empleadores detectan un currículum escrito con IA?</summary><p>A veces la redacción genérica lo delata. Por eso es importante incluir logros reales con números y leer el texto en voz alta para que suene a usted.</p></details>
+<details><summary>¿Qué no conviene compartir?</summary><p>El número de identidad, la dirección completa y los datos de las referencias sin su permiso. Puede completarlos a mano al final.</p></details>
+<details><summary>¿Cuántas páginas debe tener un currículum?</summary><p>Una página para la mayoría de los puestos y hasta dos para quien tiene mucha experiencia. Lo que importa que se vea está en la mitad superior de la página.</p></details>
+<details><summary>¿Cómo se convierte en un archivo para imprimir?</summary><p>Pegue el texto en el creador de currículums del sitio, que lo ordena en una página limpia y permite imprimirlo o guardarlo como PDF. Gratis y sin registro.</p></details>
+<details><summary>¿Cómo se adapta el currículum a cada puesto?</summary><p>Pegue la descripción del puesto y pida destacar las habilidades que figuran en ella a partir de lo que usted ya escribió, sin agregar habilidades que no tiene.</p></details>
+</section>
+<!--/seo-txt-->

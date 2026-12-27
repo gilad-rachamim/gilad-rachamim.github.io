@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "prompts_ech_kotvim_es",
+ "title": "Cómo escribir un prompt: guía gratis, léala",
+ "description": "Cómo escribir un prompt bueno para la IA: ocho elementos, antes y después y un revisor de lo que le falta. Guía gratis y sin registro. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo escribir un prompt bueno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Defina un rol, un solo objetivo, contexto, público, formato, extensión y tono, y pida a la IA que pregunte si falta información. El revisor de la página muestra qué elementos faltan en su prompt.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tan largo debe ser un prompt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hay una extensión correcta. Un prompt debe ser lo bastante largo para incluir el contexto y los requisitos, y no más. Por lo general bastan de tres a diez líneas.\"}}, {\"@type\": \"Question\", \"name\": \"¿El revisor envía mi prompt a algún lado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La revisión se hace solo en su navegador y ningún texto se envía a un servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué un prompt en español a veces da una respuesta peor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los modelos se entrenaron con muchísimo más texto en inglés, pero las principales herramientas escriben bien en español. Ayuda pedir “español correcto y natural”, indicar el público y pedir que corrija la redacción si la respuesta suena a traducción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que escribir “por favor” a la IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No cambia el resultado de forma significativa. Lo que importa es la claridad: qué hacer, para quién y en qué formato.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un ingeniero de prompts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es el rol de quien se especializa en redactar instrucciones para modelos de lenguaje y revisar los resultados. Para el uso diario no hace falta formación: los ocho elementos de la página bastan para empezar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-es.js\" defer></script>",
+ "og_title": "Cómo escribir un prompt: guía gratis, léala",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Generador de prompts",
+   "/kelim/prompts/es/"
+  ],
+  [
+   "Cómo escribir un prompt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Cómo escribir un prompt</h1><p class="sub">Pegue un prompt que haya escrito y el revisor marcará cuáles de los ocho elementos buenos ya tiene y cuáles faltan. Abajo, una guía breve con un antes y un después.</p></header>
+<div class="tool pg-tool">
+<div class="field"><label for="pg-in">Pegue aquí un prompt para revisar</label><textarea id="pg-in" rows="7" maxlength="4000">Escríbeme un correo para mi jefe</textarea></div>
+<button class="btn btn-gold" type="button" id="pg-go">Revisar el prompt</button>
+<ul class="pg-checks" id="pg-res"><li data-k="role"><b>Cargo</b> – ¿Definió como quién debe actuar la IA (maestro, abogado, contratista, editor)?</li><li data-k="goal"><b>Objetivo claro</b> – ¿Hay un verbo que diga qué hacer (escriba, resuma, planifique, explique, compare)?</li><li data-k="context"><b>Fondo</b> – ¿Contó la situación: quién, dónde, qué ya intentó, cuáles son los límites?</li><li data-k="audience"><b>Público</b> – ¿Indicó quién leerá el resultado?</li><li data-k="format"><b>Formato</b> – ¿Pidió una forma: lista, tabla, correo, pasos, títulos?</li><li data-k="length"><b>Duración</b> – ¿Limitó la extensión (hasta 100 palabras, media página, tres líneas)?</li><li data-k="tone"><b>Tono</b> – ¿Indicó un estilo: formal, cálido, directo, ligero?</li><li data-k="guard"><b>Protección contra invenciones</b> – ¿Pidió que no invente y que pregunte cuando falte información?</li></ul>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_ech_kotvim", "checks": [["role", "Rol", "([Uu]sted es|[Ee]res|[Aa]ct[úu][ea]|[Cc]ompórt|[Cc]omo si fuera|[Ee]n el papel|[Ee]n calidad de|[Cc]omo un)"], ["goal", "Objetivo claro", "([Ee]scrib|[Rr]edact|[Rr]esum|[Pp]lanifi|[Ee]xpli|[Cc]ompar|[Cc]onstru|[Pp]ropon|[Pp]roponga|[Ff]ormul|[Tt]raduz|[Tt]raduc|[Mm]ejor|[Cc]ree |[Cc]rea )"], ["context", "Contexto", "([Cc]ontexto|[Ss]ituación|[Ss]oy |[Tt]engo|[Ee]stamos|[Ee]stoy|[Ee]l cliente|[Aa] causa|[Pp]orque|[Dd]ado que)"], ["audience", "Público", "([Pp]úblico|[Ll]ector|leerá|cliente|niño|padres|alumnos|estudiantes|jefe|[Dd]irector|[Dd]irigido)"], ["format", "Formato", "([Ll]ista|[Tt]abla|[Vv]iñetas|[Pp]untos|[Pp]asos|[Tt]ítulos|[Pp]árrafos|[Cc]orreo|[Nn]umerad|[Ff]ormato)"], ["length", "Extensión", "(\\d+\\s*(palabras|líneas|páginas?|puntos|viñetas|párrafos)|[Cc]orto|[Bb]reve|[Cc]onciso|máximo \\d+|hasta \\d+)"], ["tone", "Tono", "([Tt]ono|[Ee]stilo|[Ff]ormal|[Cc]álido|[Ii]nformal|[Cc]ercano|[Pp]rofesional|[Aa]mable|[Dd]irecto)"], ["guard", "Contra los inventos", "([Nn]o invent|[Nn]o adivin|[Pp]regúnt|[Mm]arque|[Ss]eñale|[Ss]i falta|entre corchetes)"]]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Cómo escribir un prompt: un revisor que muestra lo que le falta a su prompt, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cómo escribir un prompt que funcione</h2>
+<p>Cuando la gente pregunta cómo escribir un prompt, suele buscar una fórmula. No hay una sola, pero sí ocho elementos que se repiten en todo buen prompt, y el revisor de arriba ayuda a detectar cuál falta. Funciona según palabras y patrones comunes en español, así que es solo una estimación aproximada: un prompt puede obtener una puntuación baja y aun así ser excelente para una tarea simple. Una puntuación alta tampoco garantiza una buena respuesta. Lo que da el revisor es una breve lista de control antes de enviar.</p>
+<h3>Los ocho elementos</h3>
+<p><b>Función:</b> “Usted es un maestro de matemáticas con experiencia” cambia el nivel y el estilo de la respuesta. <b>Objetivo:</b> Un solo verbo claro, como escriba, resuma o planifique. <b>Fondo:</b> Cuál es su situación y qué ya intentó. <b>Congregación:</b> Quién lo leerá. <b>Formato:</b> Lista, tabla, correo o pasos. <b>Extensión:</b> Cantidad de palabras o líneas. <b>Tono:</b> Formal, cálido o directo. <b>Protección contra invenciones:</b> Pedir que no invente y que pregunte cuando falte información.</p>
+<h3>Antes y después</h3>
+<p>Antes: “Escríbeme un correo para mi jefe”. Después: “Usted es un asistente personal que escribe correos profesionales. Escriba un correo breve a mi jefe directo pidiendo posponer la reunión del martes para las 14:00 por un tratamiento médico de un hijo. Tono cortés y directo, hasta 70 palabras, con la línea de asunto al principio, y no invente datos que yo no haya dado.” La diferencia no está en la extensión sino en la información: en la segunda versión la IA sabe a quién, por qué, cuándo y cómo.</p>
+<h3>Errores frecuentes</h3>
+<p>El error más común es pedir muchas cosas a la vez. Un prompt que pide juntos un correo, una publicación y un plan de marketing dará tres cosas mediocres. Un pedido por prompt y después se sigue conversando. El segundo error es ocultar contexto importante suponiendo que la IA “entenderá”. No sabe lo que usted no le contó. Y el tercero es tomar la primera respuesta como definitiva: es un primer borrador, y una conversación de tres mensajes casi siempre es mejor que un solo mensaje.</p>
+<p>Quien no quiera escribir desde cero, <a class="gold" href="/kelim/prompts/">el generador de prompts</a> arma todos los elementos a partir de campos cortos, y <a class="gold" href="/kelim/prompts/muchanim/">los prompts listos</a> dan un punto de partida en treinta temas. Y todo gratis, sin registro y sin anuncios.</p>
+<h3>Cómo mejorar un prompt que ya escribió</h3>
+<p>Cuando el revisor marque lo que falta, agregue solo uno o dos elementos y revise de nuevo. No hace falta que los ocho aparezcan en cada prompt: una tarea simple como traducir una oración solo necesita objetivo y público. Una tarea compleja como un plan de negocios los necesita todos.</p>
+<h3>Una conversación en lugar de un solo prompt</h3>
+<p>El primer prompt es el comienzo. Después de la respuesta, siga con pedidos cortos: “más corto”, “dé tres ejemplos”, “cambie el tono a menos formal”. Así se llega a un buen resultado sin redactar todo de nuevo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<details><summary>¿Cómo escribir un prompt bueno?</summary><p>Defina un rol, un solo objetivo, contexto, público, formato, extensión y tono, y pida a la IA que pregunte si falta información. El revisor de la página muestra qué elementos faltan en su prompt.</p></details>
+<details><summary>¿Qué tan largo debe ser un prompt?</summary><p>No hay una extensión correcta. Un prompt debe ser lo bastante largo para incluir el contexto y los requisitos, y no más. Por lo general bastan de tres a diez líneas.</p></details>
+<details><summary>¿El revisor envía mi prompt a algún lado?</summary><p>No. La revisión se hace solo en su navegador y ningún texto se envía a un servidor.</p></details>
+<details><summary>¿Por qué un prompt en español a veces da una respuesta peor?</summary><p>Los modelos se entrenaron con muchísimo más texto en inglés, pero las principales herramientas escriben bien en español. Ayuda pedir “español correcto y natural”, indicar el público y pedir que corrija la redacción si la respuesta suena a traducción.</p></details>
+<details><summary>¿Hay que escribir “por favor” a la IA?</summary><p>No cambia el resultado de forma significativa. Lo que importa es la claridad: qué hacer, para quién y en qué formato.</p></details>
+<details><summary>¿Qué es un ingeniero de prompts?</summary><p>Es el rol de quien se especializa en redactar instrucciones para modelos de lenguaje y revisar los resultados. Para el uso diario no hace falta formación: los ocho elementos de la página bastan para empezar.</p></details>
+</section>
+<!--/seo-txt-->
