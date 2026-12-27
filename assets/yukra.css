@@ -5,7 +5,7 @@ body.tool-v2[data-site] main header.k-hero :is(p,p.sub,.muted){color:#f6f1e7!imp
 body.tool-v2[data-site] main header.k-hero :is(.hk-art,.k-perks .k-tag,.k-perks .k-pk){display:none}
 body.tool-v2[data-site] main header.k-hero .hk-new{background:rgba(255,255,255,.1);border:0;color:#f6f1e7;box-shadow:none;text-align:start}
 body.tool-v2[data-site] main header.k-hero .hk-new :is(p,b){color:#f6f1e7!important}
-body.tool-v2[data-site] main header.k-hero :is(a:not(.btn),.k-perks button){color:#ffd9a8}
+body.tool-v2[data-site] main header.k-hero :is(a:not(.btn,.sh-go-a),.k-perks button){color:#ffd9a8}
 body.tool-v2[data-site] main header.k-hero .k-perks{justify-content:flex-start;margin:.4em 0}
 body.tool-v2[data-site] main header.k-hero .k-perks button{background:none;border:1px solid rgba(246,241,231,.45);min-height:40px}
 body.tool-v2[data-site] main header.k-hero .honest{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.7rem);color:#f3c98b!important}
@@ -15,10 +15,10 @@ body.tool-v2[data-site] main .tool .ch-pick b{color:#1d0c03}
 body.tool-v2 main #ch-app .one{display:none}
 html.dark body.tool-v2[data-site] main header.k-hero,html[data-theme=dark] body.tool-v2[data-site] main header.k-hero{background:#12454f!important}
 @media(max-width:600px){
-body.tool-v2[data-site] .topbar .topnav>*:not([href="/kelim/chanut/"]):not([href="/kelim/shutafim/"]):not([href="/kelim/#mi"]),body.tool-v2[data-site] .crumbs{display:none!important}
+body.tool-v2[data-site="kelim"] .topbar .topnav>*:not([href="/kelim/chanut/"]):not([href="/kelim/shutafim/"]):not([href="/kelim/#mi"]),body.tool-v2[data-site] .crumbs{display:none!important}
 body.tool-v2[data-site] main header.k-hero{margin:10px 12px 0!important;padding:20px 18px!important;border-radius:20px!important}
 body.tool-v2[data-site] main header.k-hero h1{font-size:clamp(1.75rem,8.4vw,2.2rem)!important;margin-bottom:.2em!important}
-body.tool-v2[data-site] main header.k-hero .sub{display:none}
+body.tool-v2[data-site] main header.k-hero .sub:not(:has(a,button)){display:none}
 body.tool-v2[data-site] main .tool{margin:12px 12px 24px;padding:14px}
 body.tool-v2[data-site] main #ch-app{display:flex;flex-direction:column}
 body.tool-v2[data-site] main #ch-app .ch-pick{order:-2}
