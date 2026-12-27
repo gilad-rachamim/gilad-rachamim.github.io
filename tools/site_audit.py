@@ -160,7 +160,7 @@ async def check(page, url, errors):
     if light:
         res["contrast_light"] = light
     await page.evaluate("document.documentElement.setAttribute('data-theme','dark')")
-    await page.wait_for_timeout(80)
+    await page.wait_for_timeout(700)   # רשת הביטחון של המצב הכהה מחכה 250ms
     dark = await page.evaluate(JS_CONTRAST)
     if dark:
         res["contrast_dark"] = dark
