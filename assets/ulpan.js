@@ -47,7 +47,7 @@
       busy = false; st.words = ''; st.wordsOf = null; $('ul-words').value = '';
       return loadFile(new File([b], name + '.mp4', { type: 'video/mp4' })).then(function () {
         if (!music) throw new Error('decode');
-        st.bot = SONG; save(); used('music_bot');
+        st.bot = SONG; save(); used('music_bot'); lyrRow();
         msg('השיר מוכן. שמים אוזניות ולוחצים ⏺ להקליט.');
         try { $('ul-s2').scrollIntoView({ block: 'start' }); } catch (e) {}
       });
@@ -132,7 +132,7 @@
     $('ul-mname').textContent = kind === 'none' ? '✓ בלי מוזיקה: רק הקול שלכם. לוחצים למטה על ⏺ ושרים.' : (kind === 'song' ? 'השיר: ' : 'הקובץ: ') + name + ' · ' + fmt(music.dur);
     [].forEach.call($('ul-src').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === kind); });
     $('ul-songs').hidden = kind !== 'song';
-    draw(); drawTakes(); save();
+    draw(); drawTakes(); save(); lyrRow();
     music.mel = !!(mel && mel.length); music.cho = cho && cho.length ? cho : null; chips(); // cho = איפה הפזמון בשיר (שניות): [התחלה, סוף, ...]
     return work({ cmd: 'ref', x: mono, sr: sr, pcs: pcs || null, mel: mel || null }, [mono.buffer]).then(function (r) { if (music) music.key = r.key; });
   }
@@ -168,6 +168,7 @@
       var types = {}, cho = []; (song.parts || []).forEach(function (p) { types[p.id] = p.type; });
       tl.lines.forEach(function (ln) { if (types[ln.part] !== 'chorus') return; var a = ln.tb != null ? ln.tb : ln.t0; if (cho.length && a - cho[cho.length - 1] < 0.05) cho[cho.length - 1] = ln.t1; else cho.push(a, ln.t1); });
       vidSet(null); var done = setMusic(buf, song.title || song.topic || 'שיר בלי שם', 'song', song.id, pcs, mel, cho); music.range = [lo, hi]; music.trans = tr;
+      music.lyr = tl.lines.map(function (ln) { return [ln.tb != null ? ln.tb : ln.t0, ln.text]; }).filter(function (x) { return x[1]; }); lyrRow();
       if (tr) $('ul-mname').textContent += ' · הטון שלי: ' + (tr > 0 ? '+' : '−') + Math.abs(tr);
       return done;
     }).then(function () { busy = false; msg(''); }, function (e) { busy = false; msg('לא הצלחתי להכין את המוזיקה. (' + (e && e.message || '') + ')'); });
@@ -539,6 +540,56 @@
     }, function () { busy = false; msg('אין גישה למיקרופון.'); });
   }
 
+  // ---------- מילים בתוך ה-MP3 (Musicolet ודומיו) ----------
+  // סדר העדיפות: LRC שהודבק בתיבה, זמני "השיר שלי", המילים המתוזמנות של שיר הקריוקי מהשרת, ואחרון טקסט בלי תזמון
+  function webId() {
+    try { var o = JSON.parse(localStorage.getItem('ulWeb') || '{}'); if (o.id && o.sig) return Promise.resolve(o); } catch (e) {}
+    return fetch(HUB + '/kf/web/hello', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function (r) { return r.json(); });
+  }
+  function lyrics() {
+    var m = music, typed = window.Mp3Milim.parse(st.words), plain = (st.words || '').trim();
+    var none = function () { return plain ? { text: plain } : null; };
+    if (typed.length) return Promise.resolve({ lines: typed });
+    if (m && m.lyr && m.lyr.length) return Promise.resolve({ lines: m.lyr });
+    if (!m || m.kind !== 'file' || !st.bot) return Promise.resolve(none());
+    return webId().then(function (w) {
+      return fetch(HUB + '/kf/web/lrc', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Web': w.id + '.' + w.sig }, body: JSON.stringify({ token: st.bot }) });
+    }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) return none(); m.lyr = j.lines; return { lines: j.lines }; }, none);
+  }
+  // המילים והשם נקבעים ברגע הלחיצה: אם המוזיקה מתחלפת בזמן ההכנה, לקובץ לא נדבקות מילים של שיר אחר
+  function tagger() {
+    var title = music && music.name || '', words = lyrics().catch(function () { return null; });
+    return function (blob) {
+      return words.then(function (l) {
+        return l ? { blob: window.Mp3Milim.tag(blob, { title: title, lines: l.lines, text: l.text }), l: l, title: title } : { blob: blob, l: null };
+      });
+    };
+  }
+  function lyrNote(out, l, lrcName, title) {
+    if (!l) return;
+    var h = l.lines
+      ? '<div class="share-row" style="justify-content:flex-start"><a class="btn btn-line btn-sm" id="ul-lrc" href="' + URL.createObjectURL(window.Mp3Milim.lrcBlob(l.lines, title)) + '" download="' + esc(lrcName) + '">⬇ קובץ מילים (LRC)</a></div><p class="hint">המילים והתזמון כבר בתוך ה-MP3, ונגן כמו Musicolet מציג אותן בזמן השירה. לנגן שלא קורא מילים מתוך הקובץ: שומרים את קובץ ה-LRC באותה תיקייה ובאותו שם.</p>'
+      : '<p class="hint">המילים נשמרו בתוך ה-MP3, בלי תזמון.</p>';
+    out.insertAdjacentHTML('beforeend', h);
+  }
+  function lyrRow() {
+    var row = $('ul-lyr-row'); if (!row) return;
+    $('ul-lyr-out').innerHTML = '';
+    row.hidden = TG || !music || music.kind === 'none' || !((music.lyr && music.lyr.length) || (music.kind === 'file' && st.bot) || window.Mp3Milim.parse(st.words).length);
+  }
+  // MP3 של המוזיקה עם המילים, בלי להקליט
+  function lyrMp3() {
+    if (busy || !music) return; stopAll(); busy = true; msg('מכין MP3 עם המילים…'); prog(0.05); used('mp3_milim');
+    var tag = tagger(), lrcName = fileName('עם מילים', 'lrc'), name = fileName('עם מילים', 'mp3'), b = music.buf, ch = [], i; for (i = 0; i < b.numberOfChannels; i++) ch.push(new Float32Array(b.getChannelData(i)));
+    work({ cmd: 'mp3', chans: ch, sr: b.sampleRate, kbps: 160 }, ch.map(function (c) { return c.buffer; }), function (p) { prog(0.05 + 0.95 * p); })
+      .then(function (d) { return tag(d.blob); }).then(function (r) {
+        busy = false; prog(null); msg('');
+        var out = $('ul-lyr-out');
+        out.innerHTML = '<div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" id="ul-lyr-dl" href="' + URL.createObjectURL(r.blob) + '" download="' + esc(name) + '">⬇ להוריד MP3' + (r.l ? ' עם המילים' : '') + '</a></div>';
+        if (r.l) lyrNote(out, r.l, lrcName, r.title); else out.insertAdjacentHTML('beforeend', '<p class="hint">לשיר הזה לא נמצאו מילים, לכן הקובץ בלי מילים.</p>');
+      }, function () { busy = false; prog(null); msg('לא הצלחתי להכין את הקובץ. מנסים שוב.'); });
+  }
+
   // ---------- 4. השיר המוכן ----------
   function render(mode) {
     return (mode === 'final' ? prepBack() : Promise.resolve()).then(function () {
@@ -553,12 +604,12 @@
   function fileName(suf, ext) { return (music.name || 'השיר שלי').replace(/[\\/:*?"<>|]/g, '').slice(0, 60) + (suf ? ' - ' + suf : '') + '.' + ext; }
   function makeMp3() {
     if (busy || !music) return; if (!takes.some(function (t) { return t.on && t.a != null; })) { msg('עוד אין הקלטה. קודם שרים.'); return; }
-    stopAll(); busy = true; msg(solo() ? 'מכין את הקובץ…' : 'מערבב את הקול עם המוזיקה ומכין קובץ…'); prog(0.05); used('mp3');
+    stopAll(); busy = true; var tag = tagger(), mp3Name = fileName('', 'mp3'), lrcName = fileName('', 'lrc'); msg(solo() ? 'מכין את הקובץ…' : 'מערבב את הקול עם המוזיקה ומכין קובץ…'); prog(0.05); used('mp3');
     render('final').then(function (ab) {
       var ch = [new Float32Array(ab.getChannelData(0)), new Float32Array(ab.getChannelData(1))];
       return work({ cmd: 'mp3', chans: ch, sr: ab.sampleRate, kbps: 160 }, [ch[0].buffer, ch[1].buffer], function (p) { prog(0.1 + 0.9 * p); }).then(function (d) { return { blob: d.blob, dur: ab.duration }; });
-    }).then(function (r) {
-      busy = false; prog(null); msg('השיר מוכן! אפשר להוריד ולשתף.'); offer(r.blob, fileName('', 'mp3')); invite();
+    }).then(function (r) { return tag(r.blob).then(function (t) { r.blob = t.blob; r.l = t.l; r.title = t.title; return r; }); }).then(function (r) {
+      busy = false; prog(null); msg('השיר מוכן! אפשר להוריד ולשתף.'); offer(r.blob, mp3Name); if (!TG) lyrNote($('ul-file-out'), r.l, lrcName, r.title); invite();
       if (music.kind === 'song' && music.songId) saveForClip(music.songId, r.blob, r.dur);
     }, function (e) { busy = false; prog(null); msg('משהו נכשל בהכנת הקובץ. מנסים שוב. (' + (e && e.message || '') + ')'); });
   }
@@ -640,7 +691,7 @@
     $('ul-play').onclick = function () { if (player) stopAll(); else play('none'); };
     $('ul-rw').onclick = function () { var was = player && player.mode; stopAll(); head = 0; draw(); if (was) play(was); };
     $('ul-rec').onclick = function () { record(false); }; $('ul-add').onclick = function () { record(true); }; $('ul-stop').onclick = function () { if (rec && rec.finish) rec.finish(); };
-    $('ul-words').oninput = function () { st.words = this.value; st.wordsOf = st.src && st.src.id; showWords(); save(); };
+    $('ul-words').oninput = function () { st.words = this.value; st.wordsOf = st.src && st.src.id; showWords(); save(); lyrRow(); };
     $('ul-takes').onclick = function (e) {
       var b = e.target.closest('[data-act]'), row = e.target.closest('[data-id]'); if (!b || !row || busy || rec) return;
       var id = row.getAttribute('data-id'), t = takes.filter(function (x) { return x.id === id; })[0]; if (!t) return;
@@ -659,6 +710,7 @@
     $('ul-cal').onclick = calibrate; $('ul-cal2').onclick = calibrate; $('ul-cal3').onclick = calibrate;
     $('ul-mic').onchange = function () { st.set.mic = this.value; bt.avoid = []; save(); refreshMics(); };
     $('ul-mp3').onclick = makeMp3;
+    $('ul-lyr-mp3').onclick = lyrMp3;
     $('ul-wav').onclick = function () { if (!takes.length || busy) return; used('wav'); dl(wav(composite('final').v), fileName('הקול בלבד', 'wav')); };
     $('ul-rawdl').onclick = function () { if (!takes.length || busy) return; used('raw'); dl(wav(composite('raw').v), fileName('ההקלטה המקורית', 'wav')); };
     window.addEventListener('resize', draw);
