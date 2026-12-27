@@ -46,7 +46,7 @@
   addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   // מקלדת: הפוקוס לעולם לא נשאר מתחת לדף אחר
   addEventListener('focusin', e => {
-    const s = e.target.closest('.sheet'), i = sheets.indexOf(s), nx = sheets[i + 1];
+    const s = e.target.closest('.sheet'), i = sheets.indexOf(s), nx = i < 0 ? null : sheets[i + 1];
     if (nx && nx.getBoundingClientRect().top < innerHeight * .5 && e.target.matches(':focus-visible') && e.target.id) jump(e.target.id);
     else if (nx && nx.getBoundingClientRect().top < innerHeight * .5 && e.target.matches(':focus-visible')) go(y(i));
   });

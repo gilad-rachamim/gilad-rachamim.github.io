@@ -489,3 +489,5 @@
     for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { addAlts2(); break; }
   }).observe(document.body, { childList: true, subtree: true });
 })();
+(function(){function f(){[].forEach.call(document.querySelectorAll('pre,.seo-tbl-wrap,[class$="-scroll"]'),function(e){if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)e.setAttribute('tabindex','0')})}
+addEventListener('load',function(){setTimeout(f,400)})})();

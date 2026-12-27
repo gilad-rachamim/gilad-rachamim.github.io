@@ -49,3 +49,7 @@ a.hh-card:active,a.hh-gate:active{transform:scale(.97)}
 .hh-search input{border-radius:30px;min-height:60px;box-shadow:0 6px 20px rgba(29,78,216,.18)}
 .hh-chips{background:rgba(244,248,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (prefers-reduced-motion:reduce){.hh-card,.hh-gate{transition:none}}
+html[data-theme="dark"] .hh-wrap>p,html[data-theme="dark"] .hh-wrap h2{color:var(--body)}
+html[data-theme="dark"] .hh-wrap .hh-note{color:#1e293b!important}
+html[data-theme="dark"] p.hh-note{color:#1e293b!important}
+html[data-theme="dark"] body[data-site] main p.hh-note{color:#1e293b!important}

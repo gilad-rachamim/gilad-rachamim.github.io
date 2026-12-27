@@ -16,3 +16,8 @@
 .hs-no ul{margin:.3rem 0 0;padding-inline-start:1.2rem}
 .hs-no li{color:var(--bad);line-height:1.6}
 @media print{.hs-tool .hr-f,.hs-yesod{display:none!important}.hs-need{border:0}.hs-need:not([open]) summary{display:block}}
+html[data-theme="dark"] .hs-yesod,html[data-theme="dark"] .hs-yesod :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] #hs-out :is(h3,.hr-step,.hr-step *){color:#0b1330!important}
+html[data-theme="dark"] .hs-no :is(li,h4,p,b){color:#8a1c0c!important}
+html[data-theme="dark"] .hr-chazal cite{color:#6b4d00!important}
+html[data-theme="dark"] body main #hs-out a{color:#0b4a8f!important}

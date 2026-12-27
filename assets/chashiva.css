@@ -1,6 +1,6 @@
 /* משחקי חשיבה (/kelim/chashiva/): שחור ופתור, תשחצים, סודוקו. לוחות בהירים על הרקע הכהה של האתר. */
 .ch-tabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:1rem 0 .6rem}
-.ch-tabs button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--parchment);border-radius:999px;padding:.45rem .95rem;font:inherit;font-size:1rem;cursor:pointer}
+.ch-tabs button{min-height:2.75rem;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--parchment);border-radius:999px;padding:.45rem .95rem;font:inherit;font-size:1rem;cursor:pointer}
 .ch-tabs button[aria-selected=true]{background:rgba(216,179,95,.2);border-color:var(--gold);color:var(--cream);font-weight:700}
 .ch-chips{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.4rem 0}
 .ch-chips button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--parchment);border-radius:10px;padding:.35rem .7rem;font:inherit;font-size:.95rem;cursor:pointer;min-width:2.6rem}
@@ -365,3 +365,4 @@
 .sb-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
 @media (prefers-reduced-motion:reduce){#sb-roll,.sb-dice .die.roll,.sb-board .pt.to::after,.sb-board .ck{animation:none!important}}
 @media (max-width:600px){body:has(#sb-board) .k-hero{padding-block:.6rem}body:has(#sb-board) .k-hero .sub{display:none}body:has(#sb-board) .ch-weekline{font-size:.8rem;margin:.2rem 0}}
+html[data-theme="dark"] .av-t,html[data-theme="dark"] .av-t :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

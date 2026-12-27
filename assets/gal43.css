@@ -20,3 +20,6 @@
 .g43-cal .g43-today{background:#ffe9a8}
 .g43-cal .g43-shabat{background:#eef3ff}
 @media print{.g43-btns{display:none!important}}
+html[data-theme="dark"] .g43-out,html[data-theme="dark"] .g43-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g43-cal .g43-shabat,html[data-theme="dark"] .g43-cal .g43-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g43-card .g43-b:not(.g43-main):not([aria-pressed="true"]){color:#0b1330!important}

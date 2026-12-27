@@ -35,3 +35,5 @@
 .g53-set legend{font-weight:800;color:#0a3fb5;padding:0 6px}
 .g53-wide{width:14em}
 .g53-note label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+html[data-theme="dark"] .g53-out,html[data-theme="dark"] .g53-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g53-cal .g53-shabat,html[data-theme="dark"] .g53-cal .g53-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

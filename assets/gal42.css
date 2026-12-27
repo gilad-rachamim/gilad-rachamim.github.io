@@ -38,3 +38,4 @@
 .g42-board{font-family:Consolas,monospace;font-size:1.3rem;text-align:left;width:max-content;max-width:100%;overflow-x:auto;margin:10px auto;background:#f4f7ff;color:#0b1330;padding:10px 16px;border-radius:10px}
 .g42-steps,.g42-log{max-width:560px;margin:8px auto;line-height:1.8}
 .g42-jokes li{margin:6px 0}
+html[data-theme="dark"] .g42-out,html[data-theme="dark"] .g42-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

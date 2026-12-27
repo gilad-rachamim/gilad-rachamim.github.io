@@ -30,3 +30,4 @@
 .g41-file{position:absolute;width:1px;height:1px;opacity:0}
 .g41-b:focus-within{outline:3px solid #ff7a00}
 .g41-card table{width:100%}
+html[data-theme="dark"] .g41-out,html[data-theme="dark"] .g41-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

@@ -20,3 +20,5 @@
 .g49-cal .g49-today{background:#ffe9a8}
 .g49-cal .g49-shabat{background:#eef3ff}
 @media print{.g49-btns{display:none!important}}
+html[data-theme="dark"] .g49-out,html[data-theme="dark"] .g49-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g49-cal .g49-shabat,html[data-theme="dark"] .g49-cal .g49-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

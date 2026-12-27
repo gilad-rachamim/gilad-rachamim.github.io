@@ -325,7 +325,7 @@
   // =====================================================================
   function coin() {
     var st = load({ a: 'Pile', b: 'Face', ca: 0, cb: 0, sound: true, last: '' }), busy = false, rot = 0;
-    var el = $('gr-coin');
+    var el = $('gr-coin'); if (!el.dataset.nm) { el.dataset.nm = 1; el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim() + ' – ' + el.getAttribute('aria-label')); }
     function labels() {
       $('gr-fa').textContent = st.a || 'Pile'; $('gr-fb').textContent = st.b || 'Face';
       $('gr-stats').innerHTML = '<span><b>' + st.ca + '</b> ' + esc(st.a || 'Pile') + '</span><span><b>' + st.cb + '</b> ' + esc(st.b || 'Face') + '</span><span>' + (st.ca + st.cb === 1 ? '<b>1</b> lancer' : '<b>' + (st.ca + st.cb) + '</b> lancers') + '</span>';

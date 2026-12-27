@@ -37,3 +37,5 @@
   .g24-break{break-before:page}
   .g17-out{border:0;padding:0}
 }
+html[data-theme="dark"] .g24-left,html[data-theme="dark"] .g24-left :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g24-hide .g24-card,html[data-theme="dark"] .g24-hide .g24-card :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}

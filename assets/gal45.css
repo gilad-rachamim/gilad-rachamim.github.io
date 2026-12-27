@@ -20,3 +20,5 @@
 .g45-cal .g45-today{background:#ffe9a8}
 .g45-cal .g45-shabat{background:#eef3ff}
 @media print{.g45-btns{display:none!important}}
+html[data-theme="dark"] .g45-out,html[data-theme="dark"] .g45-out :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
+html[data-theme="dark"] .g45-cal .g45-shabat,html[data-theme="dark"] .g45-cal .g45-shabat :is(p,h2,h3,h4,b,strong,span,small,li){color:#0b1330!important}
