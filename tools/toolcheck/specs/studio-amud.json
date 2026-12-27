@@ -1,0 +1,26 @@
+{
+ "page": "/kelim/tochen/studio/",
+ "steps": [
+  {
+   "click": "[data-pg=\"add\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sd-pages span",
+  "matches": "2\\D+2"
+ },
+ "timeout": 30,
+ "unused_vendor": [
+  "assets/vendor/pdfjs/",
+  "assets/vendor/onnxruntime-web/",
+  "assets/vendor/qrcodejs/",
+  "assets/vendor/html-to-image/"
+ ],
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  }
+ ]
+}

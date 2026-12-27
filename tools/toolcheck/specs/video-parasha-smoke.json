@@ -1,0 +1,29 @@
+{
+ "page": "/kodesh/video-parasha/",
+ "steps": [
+  {
+   "fill": "#vp-body",
+   "value": "דבר תורה קצר לבדיקה."
+  }
+ ],
+ "expect": {
+  "selector": "#vp-pasuk",
+  "contains": "פסוק לבדיקה"
+ },
+ "timeout": 40,
+ "mock": [
+  {
+   "url": "*www.sefaria.org/*",
+   "json": {
+    "heRef": "בראשית א, א",
+    "versions": [
+     {
+      "text": [
+       "פסוק לבדיקה"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

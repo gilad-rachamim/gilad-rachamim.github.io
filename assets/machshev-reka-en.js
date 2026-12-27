@@ -21,19 +21,29 @@
   function say(t, cls) { msg.textContent = t || ''; msg.className = 'rk-msg' + (cls ? ' ' + cls : ''); }
 
   // ---------- worker ----------
-  var worker = null, waiters = {};
+  var worker = null, waiters = {}, timer = null;
+  // שגיאה או הורדה תקועה: עוצרים את ה-worker ומשחררים את כל מי שמחכה
+  function fail(msg) {
+    clearTimeout(timer);
+    if (worker) worker.terminate();
+    worker = null;
+    Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error(msg)); delete waiters[k]; });
+  }
+  function kick(ms) { clearTimeout(timer); timer = setTimeout(function () { fail('load'); }, ms || 60000); }
   function getWorker() {
     if (worker) return worker;
     worker = new Worker('/assets/studio-bg-worker.js', { type: 'module' });
     worker.onmessage = function (ev) {
       var m = ev.data || {};
+      if (m.type === 'progress' || m.type === 'alive') kick(m.stage ? 240000 : 0); // בשלבי ההכנה והזיהוי נותנים יותר זמן
+      else clearTimeout(timer);
       if (m.type === 'progress') {
         if (m.stage === 'run') { say(L10N({ he: 'Identifying what is background and what is the photo… (a few seconds)', fr: 'Détection de l\'arrière-plan et du sujet… (quelques secondes)' })); prog.hidden = true; }
         else if (!m.cached) { prog.hidden = false; bar.style.width = Math.round(m.p * 100) + '%'; say(L10N({ he: 'Downloading the background-removal tool, first time only: ', fr: 'Téléchargement de l\'outil de suppression d\'arrière-plan, seulement la première fois : ' }) + Math.round(m.p * 100) + '%'); }
       } else if (m.type === 'mask' && waiters[m.id]) { waiters[m.id].res(m.mask); delete waiters[m.id]; }
-      else if (m.type === 'error') { Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error(m.msg)); delete waiters[k]; }); }
+      else if (m.type === 'error') fail(m.msg);
     };
-    worker.onerror = function () { Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error('worker')); delete waiters[k]; }); worker = null; };
+    worker.onerror = function () { fail('load'); };
     return worker;
   }
 
@@ -54,7 +64,7 @@
     var px = x.getImageData(0, 0, N, N).data, input = new Float32Array(3 * N * N);
     for (var i = 0, j = 0; i < N * N; i++, j += 4) { input[i] = px[j] / 255 - 0.5; input[N * N + i] = px[j + 1] / 255 - 0.5; input[2 * N * N + i] = px[j + 2] / 255 - 0.5; }
     var id = 'r' + (nextId++);
-    var mask = await new Promise(function (res, rej) { waiters[id] = { res: res, rej: rej }; getWorker().postMessage({ type: 'run', id: id, input: input }, [input.buffer]); });
+    var mask = await new Promise(function (res, rej) { waiters[id] = { res: res, rej: rej }; getWorker().postMessage({ type: 'run', id: id, input: input }, [input.buffer]); kick(); });
     var mc = mk(N, N), mx = mc.getContext('2d'), md = mx.createImageData(N, N);
     for (var k = 0; k < N * N; k++) { var a = Math.min(1, Math.max(0, (mask[k] - 0.08) / 0.84)); md.data[k * 4 + 3] = Math.round(a * 255); }
     mx.putImageData(md, 0, 0);
@@ -152,7 +162,7 @@
       try { it.cut = await cutout(it); it.state = 'done'; it.box = null; say(L10N({ he: '✓ Background removed. You can fix it with the brush, choose a background, and download.', fr: '✓ Arrière-plan supprimé. Vous pouvez retoucher au pinceau, choisir un fond et télécharger.' }), 'ok'); }
       catch (e) {
         it.state = 'err';
-        say(/empty/.test(e && e.message) ? L10N({ he: 'I couldn\'t find a clear person or object in this image. Try an image where the subject stands out from the background.', fr: 'Je n\'ai trouvé aucun sujet net dans cette image. Essayez une image où le sujet ressort bien du fond.' }) : L10N({ he: 'Background removal didn\'t work on this device (out of memory?). Try a smaller image.', fr: 'La suppression de l\'arrière-plan a échoué sur cet appareil (manque de mémoire ?). Essayez une image plus petite.' }), 'warn');
+        say(/^(load|model|wasm)|fetch|network|dynamically imported/i.test(e && e.message) ? L10N({ he: 'We could not download the background removal tool. Check your internet connection (your filter may be blocking it) and try again.', fr: 'Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan. Vérifiez la connexion Internet (votre filtre le bloque peut-être) et réessayez.' }) : /empty/.test(e && e.message) ? L10N({ he: 'I couldn\'t find a clear person or object in this image. Try an image where the subject stands out from the background.', fr: 'Je n\'ai trouvé aucun sujet net dans cette image. Essayez une image où le sujet ressort bien du fond.' }) : L10N({ he: 'Background removal didn\'t work on this device (out of memory?). Try a smaller image.', fr: 'La suppression de l\'arrière-plan a échoué sur cet appareil (manque de mémoire ?). Essayez une image plus petite.' }), 'warn');
       }
       prog.hidden = true; renderList(); if (items[cur] === it || !items[cur] || !items[cur].cut) { if (items[cur] !== it && it.state === 'done') cur = items.indexOf(it); } draw(); ui();
     }
