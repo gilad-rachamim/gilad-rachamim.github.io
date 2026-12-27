@@ -837,3 +837,16 @@ html[data-theme="dark"] body #vb-logo-st{color:#c3bda9!important}
 html[data-theme="dark"] body .vb-redt{color:#ff9b91!important}
 html[data-theme="dark"] body .vb-note{color:#c3bda9!important}
 html[data-theme="light"] body main a.gold[href$="bakasha/"]{color:#7d452a!important}
+
+/* 28.12.2026: ניגודיות במצב בהיר שעלתה בבדיקת כל הדפים (לוחות משחק כהים, כפתורים מלאים) */
+body[data-site] main :is(.pk2-inf,.pk2-eq,.rv-cat,.yn-top) small{color:#e8d6ae!important}
+body[data-site] main .sb-board .pt small{color:#fff!important}
+body[data-site] main .sb-offb small{color:#dbe6ff!important}
+body[data-site] main .bg-board i{color:#0f1a10!important}
+body[data-site] main .ch-tools button:not([id$="-new"],[id$="-resign"],[class*="btn"]){color:#fff!important}
+body[data-site] main .pk2-acts .bc small{color:#fff!important}
+body[data-site] main p>a.bp-cta{color:#0b1f4a!important}
+body[data-site] main .g4-f button[aria-pressed="true"]{color:#fff!important}
+body[data-site] main .kt-nums :is(li,span){color:#fff!important}
+body[data-tool="apps_home"] main p.no-print>a.gold{color:#ffd23f!important}
+body[data-site] main .bk-top .bk-st.s-done{color:#0b5c45!important}
