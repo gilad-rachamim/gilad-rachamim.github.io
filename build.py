@@ -254,7 +254,7 @@ def guest_clean(h):
 
 # 8.12.2026: בתוך אפליקציות Google Play (גשר HakelimApp או כניסה עם utm_source=play_) לא טוענים GA4 ופיקסל,
 # כדי שהצהרת אבטחת הנתונים בחנות תהיה נכונה. בדפדפן רגיל אין שום שינוי. באפליקציה מוסתרים גם הדירוג וטופס ההצעות לשיפור.
-APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
+APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app')||sessionStorage.getItem('kelim-in-app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
 """.replace("__GA__", GA_ID)
 # 10.12.2026: הסכמה למדידה ופרסום. 'optout' = נמדד עד שמסרבים; 'optin' = שום דבר עד שמאשרים. הבחירה ב-localStorage 'hk-consent'.
 # 13.12.2026: בועה קטנה בפינה השמאלית, רק בדף הראשון; אירופה (לפי אזור זמן) – לא נמדד עד שמאשרים. אושר על ידי גילעד

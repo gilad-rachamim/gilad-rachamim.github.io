@@ -1,0 +1,11 @@
+.g105c-row{display:flex;flex-wrap:wrap;gap:8px}
+.g105c-row>label{flex:1 1 130px}
+.g105c-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g105c-q button{margin:4px 2px}
+.g105c-q button.ok{background:#16794a;color:#fff}
+.g105c-q button.no{background:#b42318;color:#fff}
+.g105c-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.g105c-list label{display:flex;gap:8px;align-items:center}
+#g36-print .g105c-sheet{padding:24px;font-size:18px;line-height:2;color:#000}
+@media print{.g105c-sheet li{break-inside:avoid}}
+[data-g105c] input[type=range]{min-height:44px}
