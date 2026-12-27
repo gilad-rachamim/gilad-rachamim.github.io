@@ -37,9 +37,10 @@
   function verdict(st, now) {
     var x = stats(st, now), last = st.list[st.list.length - 1];
     if (last && now - last.e < 30 * MIN && last.e - last.s >= 120000) return { cls: '', text: 'הציר האחרון נמשך שתי דקות או יותר. התקשרו עכשיו לחדר הלידה או ל-101.' };
-    if (x.n >= 4 && x.gap <= 2 * MIN && last && now - last.s < 10 * MIN) return { cls: '', text: 'הצירים צפופים מאוד, כל שתי דקות או פחות. צאו עכשיו או התקשרו ל-101.' };
-    if (x.n >= 3 && x.gap <= st.gap * MIN + 15000 && x.dur >= st.dur * 900 && x.span >= (60 - st.gap - 5) * MIN) return { cls: '', text: 'הגעתם לסף שבחרתם: צירים כל ' + st.gap + ' דקות או פחות כבר כשעה. זה הזמן להתקשר לחדר הלידה.' };
-    if (x.n >= 3 && x.gap <= st.gap * MIN + 15000 && x.dur >= st.dur * 900) return { cls: 'calm', text: 'המרווח כבר בסף שבחרתם. ממשיכים לתזמן כדי לראות שזה נשמר, ומכינים את התיק.' };
+    if (x.n >= 4 && x.gap <= 2 * MIN && last && now - last.s < 10 * MIN) return { cls: '', text: 'הצירים צפופים מאוד, כל שתי דקות או פחות. התקשרו עכשיו לחדר הלידה או ל-101.' };
+    var near = last && now - last.s < 20 * MIN && x.n >= 3 && x.gap <= st.gap * MIN + 15000 && x.dur >= st.dur * 900;
+    if (near && x.span >= (60 - st.gap - 5) * MIN) return { cls: '', text: 'הגעתם לסף שבחרתם: צירים כל ' + st.gap + ' דקות או פחות כבר כשעה. זה הזמן להתקשר לחדר הלידה.' };
+    if (near) return { cls: 'calm', text: 'המרווח כבר בסף שבחרתם. ממשיכים לתזמן כדי לראות שזה נשמר, ומכינים את התיק.' };
     return null;
   }
 
