@@ -22,7 +22,7 @@ var L10N = function (d) { return d[(document.documentElement.getAttribute('lang'
 
   var sel = $('vr-model');
   M.forEach(function (m, i) { var o = document.createElement('option'); o.value = i; o.textContent = m[0] + ' (' + m[1] + 'B)'; sel.appendChild(o); });
-  var oc = document.createElement('option'); oc.value = 'c'; oc.textContent = L10N({ he: 'מודל אחר – אמלא בעצמי', fr: 'Autre modèle : je saisis les valeurs' }); sel.appendChild(oc);
+  var oc = document.createElement('option'); oc.value = 'c'; oc.textContent = L10N({ he: 'מודל אחר – אמלא בעצמי', fr: 'Autre modèle : je saisis les valeurs', es: 'Otro modelo: ingresar los valores' }); sel.appendChild(oc);
 
   function fill() {
     sel.value = String(st.m); $('vr-prec').value = String(st.p); $('vr-kv').value = String(st.kv);
@@ -45,46 +45,46 @@ var L10N = function (d) { return d[(document.documentElement.getAttribute('lang'
     var P = st.P * 1e9, parts = [];
     var wBytes = st.mode === 'full' ? 2 : st.p;
     var w = P * wBytes / GB;
-    parts.push([L10N({ he: 'משקלות המודל', fr: 'Poids du modèle' }), w]);
+    parts.push([L10N({ he: 'משקלות המודל', fr: 'Poids du modèle', es: 'Pesos del modelo' }), w]);
     if (st.mode === 'inf') {
       var kv = 2 * st.L * st.kvh * st.hd * st.ctx * st.batch * st.kv / GB;
-      parts.push([L10N({ he: 'KV cache (זיכרון ההקשר)', fr: 'KV cache (mémoire du contexte)' }), kv]);
-      parts.push([L10N({ he: 'הפעלות זמניות', fr: 'Activations temporaires' }), st.ctx * st.batch * st.hid * 2 * 4 / GB]);
+      parts.push([L10N({ he: 'KV cache (זיכרון ההקשר)', fr: 'KV cache (mémoire du contexte)', es: 'KV cache (memoria del contexto)' }), kv]);
+      parts.push([L10N({ he: 'הפעלות זמניות', fr: 'Activations temporaires', es: 'Activaciones temporales' }), st.ctx * st.batch * st.hid * 2 * 4 / GB]);
     } else {
       var act = st.ctx * st.batch * st.hid * (2 * st.L + 34) / GB;
-      if (st.mode === 'lora') parts.push([L10N({ he: 'מתאמי LoRA + אופטימייזר', fr: 'Adaptateurs LoRA + optimiseur' }), P * 0.01 * 16 / GB]);
-      else parts.push([L10N({ he: 'גרדיאנטים + Adam (FP32)', fr: 'Gradients + Adam (FP32)' }), P * 14 / GB]);
-      parts.push([L10N({ he: 'הפעלות (עם gradient checkpointing)', fr: 'Activations (avec gradient checkpointing)' }), act]);
+      if (st.mode === 'lora') parts.push([L10N({ he: 'מתאמי LoRA + אופטימייזר', fr: 'Adaptateurs LoRA + optimiseur', es: 'Adaptadores LoRA + optimizador' }), P * 0.01 * 16 / GB]);
+      else parts.push([L10N({ he: 'גרדיאנטים + Adam (FP32)', fr: 'Gradients + Adam (FP32)', es: 'Gradientes + Adam (FP32)' }), P * 14 / GB]);
+      parts.push([L10N({ he: 'הפעלות (עם gradient checkpointing)', fr: 'Activations (avec gradient checkpointing)', es: 'Activaciones (con gradient checkpointing)' }), act]);
     }
     var sub = parts.reduce(function (a, b) { return a + b[1]; }, 0);
-    parts.push([L10N({ he: 'תקורה של CUDA וספריות', fr: 'Surcoût de CUDA et des bibliothèques' }), 0.8 + sub * 0.05]);
+    parts.push([L10N({ he: 'תקורה של CUDA וספריות', fr: 'Surcoût de CUDA et des bibliothèques', es: 'Sobrecarga de CUDA y bibliotecas' }), 0.8 + sub * 0.05]);
     var tot = parts.reduce(function (a, b) { return a + b[1]; }, 0);
     return { parts: parts, tot: tot };
   }
 
   function render() {
-    var r = calc(), name = st.m === 'c' ? L10N({ he: 'מודל ', fr: 'Modèle ' }) + st.P + 'B' : M[st.m][0];
-    $('vr-total').textContent = f(r.tot) + L10N({ he: ' GB', fr: ' Go' });
-    var mode = { inf: L10N({ he: 'הרצה (inference)', fr: 'Inférence' }), lora: L10N({ he: 'אימון LoRA / QLoRA', fr: 'Entraînement LoRA / QLoRA' }), full: L10N({ he: 'אימון מלא', fr: 'Entraînement complet' }) }[st.mode];
-    $('vr-what').textContent = name + ' · ' + mode + L10N({ he: ' · הקשר ', fr: ' · contexte ' }) + st.ctx.toLocaleString('he-IL') + L10N({ he: ' טוקנים', fr: ' tokens' });
+    var r = calc(), name = st.m === 'c' ? L10N({ he: 'מודל ', fr: 'Modèle ', es: 'Modelo ' }) + st.P + 'B' : M[st.m][0];
+    $('vr-total').textContent = f(r.tot) + L10N({ he: ' GB', fr: ' Go', es: ' GB' });
+    var mode = { inf: L10N({ he: 'הרצה (inference)', fr: 'Inférence', es: 'Inferencia' }), lora: L10N({ he: 'אימון LoRA / QLoRA', fr: 'Entraînement LoRA / QLoRA', es: 'Entrenamiento LoRA / QLoRA' }), full: L10N({ he: 'אימון מלא', fr: 'Entraînement complet', es: 'Entrenamiento completo' }) }[st.mode];
+    $('vr-what').textContent = name + ' · ' + mode + L10N({ he: ' · הקשר ', fr: ' · contexte ', es: ' · contexto ' }) + st.ctx.toLocaleString('he-IL') + L10N({ he: ' טוקנים', fr: ' tokens', es: ' tokens' });
     $('vr-bars').innerHTML = r.parts.map(function (p) {
-      return '<li><span>' + p[0] + '</span><b>' + f(p[1]) + L10N({ he: ' GB', fr: ' Go' }) + '</b><i style="width:' + Math.max(2, p[1] / r.tot * 100).toFixed(1) + '%"></i></li>';
+      return '<li><span>' + p[0] + '</span><b>' + f(p[1]) + L10N({ he: ' GB', fr: ' Go', es: ' GB' }) + '</b><i style="width:' + Math.max(2, p[1] / r.tot * 100).toFixed(1) + '%"></i></li>';
     }).join('');
     var fit = T.gpus.filter(function (g) { return g.vram >= r.tot; }).sort(function (a, b) { return a.vram - b.vram || a.w - b.w; });
     var html = fit.slice(0, 8).map(function (g) {
-      return '<li><b>' + g.name + '</b><span><bdi>' + g.vram + L10N({ he: ' GB', fr: ' Go' }) + '</bdi> · ' + T.fam[g.fam] + '</span></li>';
+      return '<li><b>' + g.name + '</b><span><bdi>' + g.vram + L10N({ he: ' GB', fr: ' Go', es: ' GB' }) + '</bdi> · ' + T.fam[g.fam] + '</span></li>';
     }).join('');
     if (!fit.length) {
       var big = T.gpus.filter(function (g) { return g.fam === 'dc'; }).sort(function (a, b) { return b.vram - a.vram; }).slice(0, 3);
       html = big.map(function (g) {
-        return '<li><b>' + Math.ceil(r.tot / (g.vram * 0.9)) + ' × ' + g.name + '</b><span><bdi>' + g.vram + L10N({ he: ' GB</bdi> כל אחד, מחולק בין כמה כרטיסים</span></li>', fr: ' Go</bdi> chacune, réparti entre plusieurs cartes</span></li>' });
+        return '<li><b>' + Math.ceil(r.tot / (g.vram * 0.9)) + ' × ' + g.name + '</b><span><bdi>' + g.vram + L10N({ he: ' GB</bdi> כל אחד, מחולק בין כמה כרטיסים</span></li>', fr: ' Go</bdi> chacune, réparti entre plusieurs cartes</span></li>', es: ' GB</bdi> cada una, repartido entre varias tarjetas</span></li>' });
       }).join('');
-      $('vr-fit-h').textContent = L10N({ he: 'אין כרטיס יחיד שמספיק. צריך כמה:', fr: 'Aucune carte seule ne suffit. Il en faut plusieurs :' });
-    } else $('vr-fit-h').textContent = L10N({ he: 'כרטיסים שמספיקים (הקטן ביותר ראשון):', fr: 'Cartes suffisantes (la plus petite d\'abord) :' });
+      $('vr-fit-h').textContent = L10N({ he: 'אין כרטיס יחיד שמספיק. צריך כמה:', fr: 'Aucune carte seule ne suffit. Il en faut plusieurs :', es: 'Ninguna tarjeta por sí sola alcanza. Se necesitan varias:' });
+    } else $('vr-fit-h').textContent = L10N({ he: 'כרטיסים שמספיקים (הקטן ביותר ראשון):', fr: 'Cartes suffisantes (la plus petite d\'abord) :', es: 'Tarjetas suficientes (la más pequeña primero):' });
     $('vr-fit').innerHTML = html;
-    T.wa($('vr-wa'), L10N({ he: 'מחשבון VRAM: ', fr: 'Calculateur VRAM : ' }) + name + ', ' + mode + L10N({ he: ' – צריך בערך ', fr: ' : il faut environ ' }) + f(r.tot) + L10N({ he: ' GB זיכרון בכרטיס מסך.\n', fr: ' Go de mémoire graphique.\\n' }) +
-      (fit.length ? L10N({ he: 'מספיק למשל: ', fr: 'Par exemple, suffisant : ' }) + fit.slice(0, 3).map(function (g) { return g.name; }).join(', ') + '\n' : '') +
-      L10N({ he: 'חישבתי כאן: https://hakelim.com/kelim/tichnut/vram/', fr: 'Calculé ici : https://hakelim.com/kelim/tichnut/vram/fr/' }));
+    T.wa($('vr-wa'), L10N({ he: 'מחשבון VRAM: ', fr: 'Calculateur VRAM : ', es: 'Calculadora de VRAM: ' }) + name + ', ' + mode + L10N({ he: ' – צריך בערך ', fr: ' : il faut environ ', es: ': se necesitan aproximadamente ' }) + f(r.tot) + L10N({ he: ' GB זיכרון בכרטיס מסך.\n', fr: ' Go de mémoire graphique.\\n', es: ' GB de memoria gráfica.\n' }) +
+      (fit.length ? L10N({ he: 'מספיק למשל: ', fr: 'Par exemple, suffisant : ', es: 'Por ejemplo, alcanza con: ' }) + fit.slice(0, 3).map(function (g) { return g.name; }).join(', ') + '\n' : '') +
+      L10N({ he: 'חישבתי כאן: https://hakelim.com/kelim/tichnut/vram/', fr: 'Calculé ici : https://hakelim.com/kelim/tichnut/vram/fr/', es: 'Calculado aquí: https://hakelim.com/kelim/tichnut/vram/es/' }));
     T.save(KEY, st);
   }
 
