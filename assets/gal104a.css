@@ -25,3 +25,5 @@ body:has([data-g104m]) .k-hero,body:has([data-g104m]) .seo-txt,body:has([data-g1
 .g104-blank{display:block;border-bottom:1px solid #000;height:28px}
 .g104-ans.on{display:block;break-before:page}
 }
+.g104-opt-key{display:flex;align-items:center;gap:8px;min-height:44px}
+.g104-opt-key input{width:24px;height:24px;flex:none}
