@@ -410,7 +410,7 @@
         '<textarea id="' + id + '-x" rows="10" spellcheck="false" dir="auto"></textarea>' +
         '<label class="ak-mir"><input type="checkbox" data-a="mirror"> האקורדים יצאו הפוך? להפוך את כיוון שורת האקורדים</label>' +
         '<div class="ak-row"><button type="button" class="btn btn-gold btn-sm" data-a="save">💾 לשמור בשירים שלי</button><button type="button" class="btn btn-line btn-sm" data-a="new">שיר חדש</button><button type="button" class="btn btn-line btn-sm" data-a="copy">📋 להעתיק עם האקורדים שמוצגים</button></div>' +
-        '<div class="ak-mine" aria-live="polite"></div><p class="ak-note">הטקסט נשאר רק בדפדפן שלכם. שום דבר לא נשלח לשרת.</p>');
+        '<div class="ak-mine" aria-live="polite"></div><p class="ak-note">' + esc(el.getAttribute('data-note') || 'הטקסט נשאר רק בדפדפן שלכם. שום דבר לא נשלח לשרת.') + '</p>');
       el.appendChild(ed);
     }
     function save() { LS.set('ak-st:' + id, { shift: S.shift, capo: S.capo, easy: S.easy, mirror: S.mirror }); if (editable) LS.set('ak-cur', { title: S.title, text: S.text }); }

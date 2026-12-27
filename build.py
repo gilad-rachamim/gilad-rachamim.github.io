@@ -1071,7 +1071,9 @@ CHESED_PARTNER = {
     "/limudim/machberet/": "limudim-poter; x-kelim-partner",
     "/kelim/miluim/gibush/": "7 ימים בחינם; קוד שותף (18 ₪) פותח את כל המסלול, הספר וההקלטה – Worker kelim-gibush",
 }
-CHESED_NO_PATH = {}  # כרגע ריק: לכל הכלים עם מכסה יש קוד שותף (11.11.2026)
+CHESED_NO_PATH = {
+    "/kelim/shir/akordim/miyoutube/": "3 זיהויי אקורדים חדשים ביום; אין עדיין קוד שותף (27.12.2026)",
+}
 CHESED_SKIP = SEO_SKIP | {"404"}
 # קוד שותף אחד לכל הכלים עם מכסה: נשמר ב-localStorage 'kelim-partner' (kelim.js), הכלים שולחים אותו בכותרת x-kelim-partner
 # פס "החדשות ב-3 דקות" (18.11.2026, תוכנית העצמת החדשות): בדף הבית של הכלים ובדפים הנצפים ביותר לפי GA4 (21.10–18.11).
@@ -1549,7 +1551,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"].replace("בלי הגבלה, ", "") if p in CHESED_NO_PATH else t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
@@ -2453,7 +2455,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     og_desc = meta["description"]
     if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         # תמלול: תקרה של 5 שעות ביום (14.12.2026), לכן בלי "בלי הגבלה" בשיתוף.
-        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in CHESED_PARTNER)
+        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in (*CHESED_PARTNER, *CHESED_NO_PATH))
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
