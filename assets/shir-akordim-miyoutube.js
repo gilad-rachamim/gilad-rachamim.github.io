@@ -5,7 +5,7 @@
   var box = document.getElementById('yt-result'), edEl = document.getElementById('yt-ed');
   if (!form || !out || !box || !edEl) return;
   var HUB = 'https://gilad-hub.gilad4049.workers.dev', LS = 'ulWeb', PEND = 'akYt';
-  var POLL = 5000, BUILD_LIMIT = 20 * 60000, CHORDS_LIMIT = 3 * 60000;
+  var POLL = 5000, BUILD_LIMIT = 20 * 60000, CHORDS_LIMIT = 7 * 60000;
   var run = 0, timer = 0, events = [], seq = 0, srv = { building: false, waiting: false }, from = 0, since = 0, lastChange = 0, shownKey = '';
 
   var BUILDQUOTA = 'הגענו למכסה היומית להכנת שירים חדשים. מחר אפשר לבקש שוב. שיר שכבר נמצא במאגר אפשר לזהות גם היום.';
@@ -211,7 +211,7 @@
   function chords(token, name) {
     var me = stop(), t0 = Date.now();
     write(PEND, { token: token, name: name, t: Date.now() });
-    message('מזהים את האקורדים' + (name ? ' של ' + name : '') + '… זה לוקח עד בערך שתי דקות.');
+    message('מזהים את האקורדים' + (name ? ' של ' + name : '') + '… זה לוקח בדרך כלל 2 עד 4 דקות.');
     function again() { return button('לנסות שוב', function () { chords(token, name); }, true); }
     function failed(why) { write(PEND, null); track('akordim_yt_fail'); message(ERR[why] || ERR.fail, /^(fail|auth)$/.test(why) || !ERR[why] ? [again()] : []); }
     function retry() {
