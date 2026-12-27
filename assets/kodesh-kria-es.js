@@ -48,7 +48,7 @@
   segBtns.forEach(function (b) {
     b.addEventListener("click", function () { st.n = b.getAttribute("data-set-n"); apply(); save(); ev("kria_nusach", { nusach: st.n }); });
   });
-  var plus = document.getElementById("kr-plus"), minus = document.getElementById("kr-minus"); [plus, minus].forEach(function (b) { if (b) b.setAttribute('aria-label', b.textContent.trim() + ' ' + b.getAttribute('aria-label')); });
+  var plus = document.getElementById("kr-plus"), minus = document.getElementById("kr-minus");
   if (plus) plus.addEventListener("click", function () { fs = Math.min(2.4, +(fs + 0.15).toFixed(2)); apply(); save(); });
   if (minus) minus.addEventListener("click", function () { fs = Math.max(1, +(fs - 0.15).toFixed(2)); apply(); save(); });
   if (darkBtn) darkBtn.addEventListener("click", function () { st.dark = !st.dark; apply(); save(); });
