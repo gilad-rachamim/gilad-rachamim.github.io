@@ -1,0 +1,1 @@
+{"page":"/kelim/chashiva/hevdelim/","steps":[{"select":"#g101i-level","value":"7"},{"click":"[data-gal101i-new]"}],"expect":{"selector":"[data-gal101i-left]","matches":"\\b0\\D+7\\b"}}
