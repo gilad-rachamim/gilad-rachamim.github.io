@@ -23,9 +23,23 @@
 
   // ---------- Worker ----------
   var W = null, wid = 0, wcb = {};
+  // המנוע או המקודד חסומים/תקועים: 60 שניות בלי תשובה ובלי התקדמות = כשל, ומתחילים worker חדש בפעם הבאה
+  var wt = null;
+  function dead() {
+    clearTimeout(wt); if (W) W.terminate(); W = null;
+    var all = wcb; wcb = {}; Object.keys(all).forEach(function (k) { all[k]({ error: 'load' }); });
+  }
+  function watch() { clearTimeout(wt); if (Object.keys(wcb).length) wt = setTimeout(dead, 60000); }
   function work(msgObj, transfer, onProgress) {
-    if (!W) { W = new Worker('/assets/shir-dsp-worker.js'); W.onmessage = function (e) { var d = e.data; if (d.progress != null) { if (W._p) W._p(d.progress); return; } var cb = wcb[d.id]; delete wcb[d.id]; if (cb) cb(d); }; }
-    return new Promise(function (res, rej) { msgObj.id = ++wid; W._p = onProgress; wcb[msgObj.id] = function (d) { d.error ? rej(new Error(d.error)) : res(d); }; W.postMessage(msgObj, transfer || []); });
+    if (!W) {
+      W = new Worker('/assets/shir-dsp-worker.js'); W.onerror = dead;
+      W.onmessage = function (e) { var d = e.data; if (d.progress != null) { watch(); if (W._p) W._p(d.progress); return; } var cb = wcb[d.id]; delete wcb[d.id]; watch(); if (cb) cb(d); };
+    }
+    return new Promise(function (res, rej) { msgObj.id = ++wid; W._p = onProgress; wcb[msgObj.id] = function (d) { d.error ? rej(new Error(d.error)) : res(d); }; watch(); W.postMessage(msgObj, transfer || []); });
+  }
+  // כשל טעינה (כולל importScripts של lamejs) מקבל הסבר בעברית
+  function why(err, other) {
+    return /^load$|importScripts|NetworkError/.test(err && err.message || '') ? 'לא הצלחנו לטעון את המקודד. בודקים חיבור לאינטרנט (או סינון) ומנסים שוב.' : other + ' (' + (err && err.message || '') + ')';
   }
 
   // ---------- חלקים ומופעים ----------
@@ -209,7 +223,7 @@
   $('sh-listen').onclick = function () {
     used('listen');
     if (!anyRec()) { stopAll(); var p = M.play(tl, { lead: true }, karaoke, stopAll); player = p; $('sh-stop').hidden = false; msg('עוד אין הקלטה – מנגן עם קול מדגים.'); return; }
-    msg('מכין…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'מנגן את השיר עם הקול שלך.'); });
+    msg('מכין…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'מנגן את השיר עם הקול שלך.'); }, function (err) { msg(why(err, 'משהו נכשל. מנסים שוב.')); });
   };
   $('sh-stop').onclick = function () { stopAll(); if (mic) { mic.getTracks().forEach(function (t) { t.stop(); }); mic = null; busy = false; } msg(''); };
   $('sh-mp3').onclick = function () {
@@ -218,11 +232,11 @@
     var sr = recs[Object.keys(recs)[0]].sr;
     voicesAll(st().strength).then(function (v) {
       var oc = new OfflineAudioContext(2, Math.ceil((tl.total + 0.5) * sr), sr); buildMix(oc, oc.destination, 0, v, sr, {}); return oc.startRendering();
-    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('מוכן! אפשר להוריד, לשתף, או לעבור לקליפ.'); }, function (err) { busy = false; msg('משהו נכשל בהכנת הקובץ. מנסים שוב. (' + (err && err.message || '') + ')'); });
+    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('מוכן! אפשר להוריד, לשתף, או לעבור לקליפ.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'משהו נכשל בהכנת הקובץ. מנסים שוב.')); });
   };
   $('sh-demo-mp3').onclick = function () {
     if (busy) return; busy = true; msg('מכין MP3 עם קול מדגים…'); used('mp3_demo');
-    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('מוכן! הקובץ עם קול מדגים.'); }, function (err) { busy = false; msg('משהו נכשל. מנסים שוב. (' + (err && err.message || '') + ')'); });
+    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('מוכן! הקובץ עם קול מדגים.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'משהו נכשל. מנסים שוב.')); });
   };
   $('sh-songs').onchange = function () { stopAll(); S.select(this.value); used('switch'); load(); };
   var go = $('sh-go'); if (go && go.tagName === 'A') go.addEventListener('click', function () { used('next'); });
