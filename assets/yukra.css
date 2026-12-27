@@ -81,7 +81,6 @@ body.tool-v2[data-site] main header.k-hero .honest{margin-block:.1em!important}
 body.tool-v2[data-site] main>.tool{margin-top:12px!important}
 }
 body.tool-v2[data-site] main .ch-pn{color:#3d4a4e;opacity:1}
-html[data-theme=dark] body.home-v2 main header.k-hero :is(h1,h1 *,.h-big,.h-big *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 /* BMI: שומרים מקום לתוצאה לפני שהיא נטענת, בלי קפיצה */
 body.tool-v2 main #bmi-res[hidden]{display:block!important;visibility:hidden;min-height:325px}
 body.tool-v2 main #bmi-res{min-height:325px}
