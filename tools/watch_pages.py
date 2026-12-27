@@ -57,7 +57,8 @@ def page_meta(url):
 def spec_of(tool):
     d = ROOT / "tools" / "demo_video" / "specs"
     p = d / f"{tool}.json"
-    return jload(p if p.exists() else d / "auto" / f"{tool}.json")
+    p = p if p.exists() else d / "auto" / f"{tool}.json"
+    return jload(p) if p.exists() else {}  # הדגמה בלי מפרט: החומר מגיע מדף הכלי
 
 
 def demo_items(imp, top):
