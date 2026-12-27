@@ -73,7 +73,8 @@ def quote(x):
 
 
 def surl(st):
-    return URL + "s/" + st["slug"] + "/"
+    # הסיפור שמוצג בדף המרכז: בלי דף נפרד (היה כפול של המרכז)
+    return URL if st["slug"] == he.GOLDEN else URL + "s/" + st["slug"] + "/"
 
 
 def pname(key):
@@ -293,13 +294,14 @@ def main():
     golden = next(s for s in allst if s["slug"] == he.GOLDEN)
     for series, pool in groups.items():
         for st in pool:
-            story_page(st, parashot[st["parasha"]] if series == "parasha" else pool)
+            if st["slug"] != he.GOLDEN:
+                story_page(st, parashot[st["parasha"]] if series == "parasha" else pool)
     for key, stories in parashot.items():
         parasha_page(key, stories, list(parashot))
     parasha_index(parashot)
     midot_page(allst)
     laila_page(golden)
-    print("✅ %d דפי סיפור, %d דפי פרשה + פרשות, לילה, מידות" % (len(allst), len(parashot)))
+    print("✅ %d דפי סיפור, %d דפי פרשה + פרשות, לילה, מידות" % (len(allst) - 1, len(parashot)))
 
 
 if __name__ == "__main__":
