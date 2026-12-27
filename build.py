@@ -1620,6 +1620,8 @@ def demo_block(meta, url):
         + '</div>')
     if tool in WATCH_DEMO and not meta.get("lang"):
         video += f'<p class="dv-help"><a href="{WATCH_DEMO[tool]}">🎬 לצפייה בדף הסרטון עם ההסבר המלא</a></p>'
+    if not old and tool in WATCH_DEMO and not meta.get("lang"):  # בדף רץ סרטון יוטיוב משותף: ההדגמה עצמה בדף הצפייה
+        help_row = f'<p class="dv-help"><a href="{WATCH_DEMO[tool]}">🎬 לצפייה בסרטון ההדגמה הקצר של הכלי</a></p>' + help_row
     blk = (
         '<style>.dv-sec .dv-video{display:block;width:100%;max-width:20rem;aspect-ratio:9/16;height:auto;margin:.6rem auto 0;border-radius:1.2rem;background:#0e1628;box-shadow:0 8px 30px rgba(0,0,0,.35)}'
         '.dv-sec .dv-video.dv-wide{max-width:100%;aspect-ratio:16/9;border-radius:.8rem}'

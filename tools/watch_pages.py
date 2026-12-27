@@ -63,7 +63,7 @@ def spec_of(tool):
 
 def demo_items(imp, top):
     have = done()[1]
-    with_yt = {pg for v in videos() for pg in v["pages"]}
+    with_yt = {v["pages"][0] for v in videos()}  # סרטון משותף מדף אחר לא מונע דף צפייה להדגמה
     mdr = jload(ROOT / "tools" / "madrichim.json")
     out = []
     for imps, clicks, tool, url in imp:
