@@ -50,6 +50,13 @@ a.hh-card:active,a.hh-gate:active{transform:scale(.97)}
 .hh-chips{background:rgba(244,248,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (prefers-reduced-motion:reduce){.hh-card,.hh-gate{transition:none}}
 html[data-theme="dark"] .hh-wrap>p,html[data-theme="dark"] .hh-wrap h2{color:var(--body)}
-html[data-theme="dark"] .hh-wrap .hh-note{color:#1e293b!important}
-html[data-theme="dark"] p.hh-note{color:#1e293b!important}
-html[data-theme="dark"] body[data-site] main p.hh-note{color:#1e293b!important}
+html[data-theme="dark"] body[data-site] main .hh-note{background:#143138!important;color:#e8e0cf!important}
+html[data-theme="dark"] body[data-site] .hh-card{background:#143138}
+html[data-theme="dark"] body[data-site] .hh-card b{color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .hh-card>span:not(.hh-tag){color:#e8e0cf}
+html[data-theme="dark"] body[data-site] .hh-gate small{background:#0b1f23;color:#f6f1e7!important}
+html[data-theme="dark"] body[data-site] .hh-search label{color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .hh-chips{background:rgba(11,31,35,.92)}
+html[data-theme="dark"] body[data-site] .hh-chips a:not([aria-current=page]){background:#143138;color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .hh-back{background:#143138}
+html[data-theme="dark"] body[data-site] .hh-back li a,html[data-theme="dark"] body[data-site] .hh-more{color:#e8e0cf}

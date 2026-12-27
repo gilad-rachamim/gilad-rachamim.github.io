@@ -3,7 +3,8 @@
 .g105-f label{display:block;font-weight:700;margin-bottom:4px}
 .g105-f .g73-in{width:100%;box-sizing:border-box;min-height:44px}
 .g105-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.g105-tabs [aria-pressed="true"]{background:#0a5cff!important;color:#fff!important}
+html body[data-site] main .g105-tabs button[aria-pressed="false"]{background:#fff!important;color:#0e3b43!important;border:2px solid #0e3b43!important}
+html body[data-site] main .g105-tabs button[aria-pressed="true"]{background:#0a4fd6!important;color:#fff!important;border:2px solid #0a4fd6!important}
 .g105-res{text-align:center;font-size:1.9rem;font-weight:800;margin:6px 0}
 .g105-cap{text-align:center;font-weight:700;margin:12px 0 0}
 .g105-t{width:100%;border-collapse:collapse;margin:8px 0}
