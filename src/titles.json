@@ -5508,8 +5508,8 @@
 "description": "תקנון ותנאי שימוש באתר הכלים של גילעד רחמים. מי מפעיל, שימוש בכלים, רכישות, ביטול, דיוור ופניות."
 },
 "kelim/tamlul": {
-"description": "תמלול הקלטות בעברית: מעלים הקלטה או הודעה קולית ומקבלים טקסט. שומרים לוורד או ל-PDF, עד 5 שעות ביום.",
-"title": "תמלול הקלטות בעברית בחינם: עד 5 שעות ביום"
+"description": "תמלול הקלטות בעברית: מעלים הקלטה או הודעה קולית ומקבלים טקסט. שמרו לוורד או ל-PDF, בחינם.",
+"title": "תמלול הקלטות בעברית בחינם: העלו וקבלו טקסט"
 },
 "kelim/tamlul/en": {
 "description": "Transcribe audio to text from MP3, M4A, OGG, WAV, video or a recording. Copy the text or download TXT and SRT, with daily limits.",
@@ -5574,7 +5574,7 @@
 "title": "Transcrire une vidéo en texte gratuit depuis le téléphone"
 },
 "kelim/tamlul/telegram": {
-"description": "שולחים הקלטה לבוט תמלול בטלגרם ומקבלים טקסט תוך דקות. הודעה קולית, שמע או סרטון, עד 5 שעות ביום.",
+"description": "שולחים הקלטה לבוט תמלול בטלגרם ומקבלים טקסט תוך דקות. שלחו הודעה קולית, שמע או סרטון, בחינם.",
 "title": "בוט תמלול בטלגרם בעברית, בחינם: תמלול תוך דקות"
 },
 "kelim/tamlul/telegram/en": {
