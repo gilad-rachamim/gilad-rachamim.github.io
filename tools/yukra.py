@@ -1,27 +1,32 @@
 # -*- coding: utf-8 -*-
-"""העיצוב היוקרתי (assets/yukra.css) בגלים, מתוך רשימה. רץ מ-build.py.
+"""העיצוב האחיד (assets/yukra.css) לכל האתר. רץ מ-build.py, דף אחר דף.
 
-גל 1 (27.12.2026): 50 דפי הכלים הנצפים ביותר ב-GA4 (30 יום) שיש להם כותרת k-hero. בלי דפי מוהל ומתנה.
-תשעת הדפים הראשונים מסומנים ב-meta של הדף עצמו. גל 2: אחרי 3–4 ימי מדידה נקייה.
+כיבוי בכל האתר: ENABLED = False. החרגת דף: להוסיף את תחילת הכתובת ל-EXCLUDE,
+או "no_yukra": true בבלוק ה-meta של הדף. שינוי צבעים/פינות/רוחב: המשתנים בראש yukra.css.
+מה שלא מקבל עיצוב: דפים בלי כותרת k-hero / hero / mt-hero (הזמנות לאורחים, תודה, תרגול
+נשימה ורגע קשה, הדפסה, הפניות /go/), ודפים ניטרליים בלי מותג (neutral).
 """
-
-WAVE1 = """
-kelim/tamlul kelim/shir/karaoke kodesh/tehillim kelim/eruim/ishurim kelim/machshev/chadashot kodesh/tefillin
-kelim/tochen/hakraa kelim/shir/ulpan kelim/sheli kelim/shiduchim kelim/shiduchim/kartis kodesh/parasha
-kelim/rechev/bdika-lefi-mispar kelim/tamlul/shiur kodesh/tehillim/shem kelim/eruim/hazmana/bar-mitzva
-kodesh/chanuka/mischakim kelim/chashiva kelim/tochen/hakraa/kraynut bait/hodaa-ladayarim kelim/tochen/chaye
-kelim/machshev/fax kelim/tochen/tirgum kelim/shir/milim kelim/chashiva/chidon kodesh/chanuka/sipurim
-kelim/tamlul/whatsapp kodesh/chanuka/nerot kodesh/shabat kelim/kehila/kvutzot-whatsapp kelim/chashiva/shachmat
-kodesh/parasha/hakdasha kelim/machshev/mi-mitkasher kelim/shiduchim/maagar kodesh/chanuka/chidon
-kodesh/chanuka/tashbetz kelim/tochen/mail kesef/zchuyot-pitorin kelim/shir/karaoke/shirim limudim/gemara/milim
-kelim/tamlul/yutub kelim/android/maklit-sichot kelim/shir/akordim/maoz-tzur kelim/machshev/sader
-kodesh/birkat-hamazon/edot-hamizrach kesef/bruto-neto kesef/hechzer kesef/tlush kelim/shir/haklata kodesh/alon
-""".split()
-PAGES = {"/%s/" % p for p in WAVE1}
+ENABLED = True
+EXCLUDE = (
+    "/kelim/claude/kurs/",  # דף מכירה של הקורס, עם עיצוב משלו
+)
 CSS = '<link rel="stylesheet" href="/assets/yukra.css">'
 
 
-def apply(url_path, meta):
-    if url_path not in PAGES or "tool-v2" in meta.get("body_class", ""):
+def apply(url_path, meta, content):
+    classes = meta.get("body_class", "").split()
+    marked = "tool-v2" in classes or "home-v2" in classes  # דפים שמסומנים ב-meta של עצמם
+    if not ENABLED or meta.get("no_yukra") or meta.get("neutral") or url_path.startswith(EXCLUDE):
+        if not marked:
+            return meta
+        return dict(meta, body_class=" ".join(c for c in classes if c not in ("tool-v2", "home-v2")),
+                    head=meta.get("head", "").replace(CSS, ""))
+    if marked:
         return meta
-    return dict(meta, body_class=(meta.get("body_class", "") + " tool-v2").strip(), head=meta.get("head", "") + CSS)
+    if meta.get("site") and '<header class="k-hero' in content:
+        cls = "tool-v2"  # דפי הכלים (כל השפות)
+    elif (not meta.get("site") and '<header class="hero"' in content) or 'class="mt-hero"' in content:
+        cls = "yk-page"  # דפי המוהל ודפי המתנה: רק כותרת וכפתור ראשי
+    else:
+        return meta
+    return dict(meta, body_class=" ".join(classes + [cls]), head=meta.get("head", "") + CSS)
