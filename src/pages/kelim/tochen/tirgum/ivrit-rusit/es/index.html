@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_tirgum_he_ru_es",
+ "title": "Traductor hebreo ruso: hable o escriba y escuche",
+ "description": "Traductor de hebreo a ruso gratis: escriba o hable y reciba ruso claro para padres y amigos. Con audio y envío por WhatsApp. Traduzca ya.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo traducir de hebreo a ruso gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba o diga la frase en hebreo y la traducción al ruso aparece de inmediato. Sin registro y sin pago. Puede copiarla, enviarla por WhatsApp o escucharla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber si la traducción al ruso es correcta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque ⇄: el ruso se traduce de regreso al hebreo. Si el sentido se mantuvo, la traducción es buena.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede escuchar la traducción en ruso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con el botón 🔊, a la velocidad que elija. Si el dispositivo no tiene voz en ruso, aparece un aviso, y puede agregar una voz en los ajustes de idioma del celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo hablar en hebreo y recibir ruso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque el micrófono y hable en hebreo. El texto se escribe y se traduce al ruso.\"}}, {\"@type\": \"Question\", \"name\": \"¿La traducción sirve para una carta formal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es buena para mensajes, correos y cartas sencillas. En un documento legal o médico conviene mostrar la traducción a un hablante de ruso antes de enviarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor de hebreo a ruso es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El traductor es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página funciona en el navegador del celular y de la computadora, y no hace falta instalar una aplicación. También puede hablar al micrófono y fotografiar texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mis traducciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El historial de traducciones se guarda solo en su dispositivo. En Chrome de computadora la traducción misma también se hace dentro del equipo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo confiar en la traducción para un documento oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traducción es buena para entender y escribirse. Para un documento legal, médico u oficial que se presenta o se firma se necesita un traductor profesional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-es.js\" defer></script>",
+ "og_title": "Traductor hebreo ruso: hable o escriba y escuche",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Traductor de inglés a hebreo",
+   "/kelim/tochen/tirgum/es/"
+  ],
+  [
+   "Traducción de hebreo a ruso",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traductor de hebreo a ruso: escriba, envíe y escuche</h1>
+  <p class="sub">Escriba o diga algo en hebreo y reciba el ruso listo para enviar por WhatsApp o reproducir en voz alta. Sirve para un mensaje a la abuela, a un empleado, a un vecino o a un cliente.</p>
+  <p class="tg-free">🔒 Gratis · sin registro · en Chrome de computadora la traducción se queda en su equipo</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="he" data-to="ru" data-ex-src="שלום, התור שלך במרפאה נקבע ליום שני בשעה 8:30. נא להביא תעודת זהות." data-ex-out="Здравствуйте, ваша запись в поликлинику назначена на понедельник в 8:30. Пожалуйста, возьмите с собой удостоверение личности.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traducir de</span><select id="tg-from" aria-label="Idioma de origen"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Intercambiar los idiomas" title="Intercambiar los idiomas">⇄</button>
+    <label class="tg-l"><span class="sr">Traducir a</span><select id="tg-to" aria-label="Idioma de la traducción"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Escriba o pegue aquí un texto, toque el micrófono y hable, o fotografíe un letrero o una carta con 📷" aria-label="El texto a traducir"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Hablar en lugar de escribir">🎙️<span>Hablar</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traducir desde una imagen o una foto">📷<span>Imagen</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traducir un documento: PDF, Word o TXT">📄<span>Documento</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traducir un mensaje de voz o una grabación">🎧<span>Grabación</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Escuchar el original">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Borrar">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="La traducción"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Escuchar la traducción">🔊<span>Escuchar</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Velocidad de lectura"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.25">Rápida</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copiar">📋<span>Copiar</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Descargar la traducción como archivo de Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Enviar por WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traducir</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Para traducir dentro de su computadora, Chrome descarga una sola vez el modelo de traducción de estos idiomas. Después es rápido y funciona también sin internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Modo conversación</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Diccionario personal</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historial</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Letra grande</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Modo conversación">
+    <p class="note">Dos personas, dos idiomas, un celular. Cada quien toca su botón y habla, y la traducción se lee en voz alta para la otra persona.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hebreo</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Diccionario personal">
+    <p class="note">Una palabra o expresión que a usted le importa que siempre se traduzca igual: el nombre de una empresa, un término profesional, un apodo. El traductor usará su traducción cada vez.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="En el original (por ejemplo: Board)" aria-label="La palabra en el original" required>
+      <input id="tg-gl-b" placeholder="Mi traducción (por ejemplo: junta directiva)" aria-label="La traducción preferida" required>
+      <button class="btn btn-gold btn-sm" type="submit">Agregar</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historial">
+    <p class="note">Las últimas traducciones, guardadas solo en este dispositivo. Con un toque, una traducción vuelve a la pantalla.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Borrar el historial</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">De hebreo a ruso, incluso sin leer ruso</h2>
+  <p>Traducir del hebreo al ruso es una de las cosas que más familias necesitan en Israel: escribir al abuelo y a la abuela, explicarle a un empleado qué hacer, responder a un vecino o a un cliente. Escriba en hebreo como habla y el traductor devuelve un ruso natural y cortés, traduciendo oraciones completas y no palabra por palabra.</p>
+  <h3>Compruebe sin saber ruso</h3>
+  <p>¿Cómo saber si la traducción es correcta cuando no se lee el cirílico? Toque ⇄ y el ruso se traduce de regreso al hebreo. Si el sentido se mantuvo, envíelo. También puede tocar 🔊 para escuchar la frase en voz alta, o reproducirla directamente para quien está frente a usted.</p>
+  <h3>Una conversación entre generaciones</h3>
+  <p>En el «Modo conversación» cada quien toca su botón y habla en su idioma: el nieto en hebreo, la abuela en ruso, y cada lado escucha la traducción. Así se puede tener una conversación completa en un solo celular, sin esperar a que alguien traduzca.</p>
+  <h3>Mensajes frecuentes en el diccionario personal</h3>
+  <p>Los nombres de lugares, medicamentos o personas que se repiten en sus mensajes guárdelos en el diccionario personal, y el traductor los usará cada vez. Así «<span lang="he" dir="rtl">קופת חולים</span>» o el nombre de una calle no saldrán unas veces de una forma y otras de otra.</p>
+  <h3>También en sentido contrario</h3>
+  <p>¿Recibió una respuesta en ruso? Péguela, o toque ⇄, y se traduce al hebreo. También hay una página especial para traducir de ruso a hebreo, con foto de cartas y grabación.</p>
+  <h3>Cómo usarlo: traducir de hebreo a ruso en tres pasos</h3>
+  <p>Escriba, pegue, dicte o fotografíe el texto en el cuadro de arriba. Revise que el idioma de origen y el de destino sean correctos; en esta página ya vienen configurados. La traducción aparece en el segundo cuadro, y desde allí puede copiarla, escucharla o enviarla por WhatsApp. Si algo no salió bien, corrija el original y vuelva a traducir.</p>
+  <h3>Todas las herramientas del traductor en una página</h3>
+  <p>Junto al cuadro de texto hay un micrófono para dictar y un botón 📷 para traducir desde una imagen o una foto. Junto a la traducción puede escucharla, copiarla y enviarla por WhatsApp. En el «Modo conversación» dos personas hablan, cada una en su idioma, y escuchan la traducción. En el «Diccionario personal» se guardan los términos y nombres que usted repite, para que siempre se traduzcan igual. Y el historial guarda las últimas traducciones solo en su dispositivo.</p>
+  <h3>Consejos para una traducción más precisa</h3>
+  <p>Escriba oraciones completas y cortas, con punto al final de cada una. Evite abreviaturas y jerga que solo entiende quien lo conoce. Conviene guardar en el diccionario personal los nombres de personas, empresas y lugares. Un texto largo es mejor traducirlo párrafo por párrafo, así es más fácil revisar cada parte. Y en un documento importante (un contrato, un documento médico u oficial), esta traducción ayuda a entender, pero para firmarlo o presentarlo se necesita un traductor profesional.</p>
+  <h3>Para quién es este traductor de hebreo a ruso</h3>
+  <p>Para alumnos y universitarios, para nuevos inmigrantes (olim) y sus familias, para dueños de negocios que escriben a clientes y proveedores, para viajeros y para cualquiera que recibió un mensaje o documento en un idioma que no lee. Los botones, las explicaciones y los ejemplos de aquí están en español, así que no necesita saber inglés para usar el traductor.</p>
+  <h3>Privacidad, precio y límites</h3>
+  <p>El traductor es gratis, sin registro y sin anuncios. En Chrome de computadora la traducción se hace dentro del equipo y el texto no sale de él. En el celular hay una cuota diaria generosa. No hace falta instalar una aplicación: la página funciona en el navegador del celular y de la computadora, y puede guardarla en favoritos y volver a ella cada vez que la necesite.</p>
+  <h3>Más páginas de traducción</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/">Traducción de inglés a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traducción de hebreo a inglés</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Traducción de árabe a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Traducción de hebreo a árabe</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traducción de ruso a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/">Traductor con cámara</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">Traducción de francés a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Traducción de español a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Traducción de amárico a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/">Traductor de voz</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Traducción de documentos</a>. Y para transcribir una grabación antes de traducirla: <a class="gold" href="/kelim/tamlul/">herramienta de transcripción</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo traducir de hebreo a ruso gratis?</summary><p>Escriba o diga la frase en hebreo y la traducción al ruso aparece de inmediato. Sin registro y sin pago. Puede copiarla, enviarla por WhatsApp o escucharla.</p></details>
+  <details><summary>¿Cómo saber si la traducción al ruso es correcta?</summary><p>Toque ⇄: el ruso se traduce de regreso al hebreo. Si el sentido se mantuvo, la traducción es buena.</p></details>
+  <details><summary>¿Se puede escuchar la traducción en ruso?</summary><p>Sí, con el botón 🔊, a la velocidad que elija. Si el dispositivo no tiene voz en ruso, aparece un aviso, y puede agregar una voz en los ajustes de idioma del celular.</p></details>
+  <details><summary>¿Puedo hablar en hebreo y recibir ruso?</summary><p>Sí. Toque el micrófono y hable en hebreo. El texto se escribe y se traduce al ruso.</p></details>
+  <details><summary>¿La traducción sirve para una carta formal?</summary><p>Es buena para mensajes, correos y cartas sencillas. En un documento legal o médico conviene mostrar la traducción a un hablante de ruso antes de enviarlo.</p></details>
+  <details><summary>¿El traductor de hebreo a ruso es realmente gratis?</summary><p>Sí. El traductor es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿El traductor funciona también en el celular?</summary><p>Sí. La página funciona en el navegador del celular y de la computadora, y no hace falta instalar una aplicación. También puede hablar al micrófono y fotografiar texto.</p></details>
+  <details><summary>¿Ustedes guardan mis traducciones?</summary><p>El historial de traducciones se guarda solo en su dispositivo. En Chrome de computadora la traducción misma también se hace dentro del equipo.</p></details>
+  <details><summary>¿Puedo confiar en la traducción para un documento oficial?</summary><p>La traducción es buena para entender y escribirse. Para un documento legal, médico u oficial que se presenta o se firma se necesita un traductor profesional.</p></details>
+  <details><summary>¿Cómo escribir en ruso lo que está en hebreo sin teclado ruso?</summary><p>No necesita teclado ruso: escriba o hable en hebreo y la traducción sale en letras rusas, lista para copiar.</p></details>
+  <details><summary>¿Se puede usar como intérprete de hebreo a ruso en una conversación?</summary><p>Sí. En el modo conversación cada lado habla en su idioma y la traducción se muestra y se lee en voz alta. Para un documento oficial o médico importante conviene un intérprete humano.</p></details>
+</section>
+<!--/seo-txt-->

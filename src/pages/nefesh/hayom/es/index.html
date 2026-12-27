@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "hayom",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "hayom_es",
+ "title": "Lo más importante de hoy: escríbalo y empiece",
+ "description": "Lo más importante de hoy y un primer paso pequeño: escríbalo sin listas largas ni culpa, con recordatorio opcional. Gratis, se guarda en su celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Por qué solo una cosa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque cuando la cabeza está saturada, una lista larga pesa. Una sola cosa se puede empezar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo recibir un recordatorio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, un recordatorio en el calendario, a la hora que usted elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿Y si no alcancé a hacerlo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Está bien. Al día siguiente puede seguir con lo mismo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Alguien ve lo que escribo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago cuando hay demasiadas cosas en la cabeza?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija solo una cosa para hoy y escriba el paso más pequeño para comenzarla. Todo lo demás puede esperar hasta mañana.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve también en días especialmente difíciles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En un día difícil, lo importante puede ser muy pequeño, como salir cinco minutos a tomar aire. Si los días difíciles continúan, conviene hablar con un profesional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script>",
+ "og_title": "Lo más importante de hoy: escríbalo y empiece",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Lo más importante de hoy",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lo más importante de hoy</h1>
+  <p class="sub">Una cosa. No diez. Cuando la cabeza está saturada, basta saber qué es lo más importante y cuál es el primer paso pequeño.</p>
+</header>
+
+<div class="tool" id="focus">
+  <p class="hk-strip" data-hk="hayom" data-gentle="1" data-tool="hayom" hidden></p>
+  <div class="tip" id="f-yesterday" hidden style="margin-bottom:1rem">
+    <p>Ayer lo importante era: <b id="f-yesterday-what"></b>. Está bien que todavía no haya ocurrido.</p>
+    <button class="btn btn-line btn-sm" type="button" id="f-carry" style="margin-top:.5rem">Seguir con ello hoy</button>
+  </div>
+
+  <form id="focus-form" class="lead-form panel">
+    <div class="field"><label for="f-in">¿Cuál es la única cosa más importante hoy?</label>
+      <input id="f-in" type="text" maxlength="90" required placeholder="Por ejemplo: llamar al seguro médico"></div>
+    <div class="field"><label for="f-step">¿Cuál es el paso más pequeño para empezar? <span class="opt">(opcional)</span></label>
+      <input id="f-step" type="text" maxlength="90" placeholder="Por ejemplo: buscar el número y dejar el celular cerca"></div>
+    <button class="big-btn" type="submit">Esto es lo de hoy</button>
+    <p class="note">Solo una cosa. Todo lo demás puede esperar, y está bien.</p>
+  </form>
+
+  <div class="focus-card" id="focus-card" hidden aria-live="polite">
+    <div class="lbl">🎯 Lo más importante de hoy</div>
+    <div class="what" id="f-what"></div>
+    <div class="next" id="f-next"></div>
+    <div class="btn-row two">
+      <button class="big-btn calm" type="button" id="f-done">Lo hice ✓</button>
+      <button class="big-btn soft" type="button" id="f-change">Cambiar</button>
+    </div>
+    <button class="linkish" type="button" id="f-undo" hidden style="margin-top:.8rem">Todavía no, volver atrás</button>
+  </div>
+  <div id="f-hk" hidden></div>
+
+  <div id="f-remind-wrap" class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Un recordatorio suave, una sola vez</p>
+    <p class="note">Elija una hora y se agregará a su calendario con un aviso.</p>
+    <div class="field" style="margin-top:.5rem"><label for="f-time">¿A qué hora le recordamos?</label><input id="f-time" type="time" value="18:00"></div>
+    <div class="btn-row two">
+      <a class="btn btn-gold" href="#" id="f-gcal" target="_blank" rel="noopener">A Google Calendar</a>
+      <button class="btn btn-line" type="button" id="f-ics">Al calendario del celular (iPhone y cualquier calendario)</button>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem;text-align:center">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem">Su semana</h2>
+    <p class="note">✓ en los días en que lo importante ocurrió. No es una competencia. Solo para ver que también los días difíciles pasan.</p>
+    <div class="week" id="f-week"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular. Nadie lo ve, ni siquiera yo.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="focus,focus-log" data-name="הדבר החשוב">Guardar una copia en un archivo</button><button class="linkish" type="button" data-wipe="focus,focus-log">Borrar del celular</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Derechos de los discapacitados del ejército de Israel (Tzáhal): <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">en Shikum App (en hebreo)</a>, el sitio de nuestro socio.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Una cosa importante hoy y un primer paso pequeño</h2>
+  <p>Cuando la cabeza está saturada, basta saber qué es lo más importante hoy. Escriba una sola cosa y, si quiere, también el paso más pequeño para empezar. Se queda arriba. Todo lo demás puede esperar, y está bien.</p>
+  <h3>Un recordatorio suave</h3>
+  <p>Elija una hora y reciba un solo recordatorio en Google Calendar o en el calendario del celular. Si lo de ayer todavía no ocurrió, puede seguir con ello hoy. En la semana verá una marca en cada día en que lo importante ocurrió. No es una competencia.</p>
+  <p>Se guarda solo en el celular. Nadie lo ve. Más: <a class="gold" href="/nefesh/koach/">medidor de energía</a> y <a class="gold" href="/nefesh/yoman/">diario de voz</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Por qué solo una cosa?</summary><p>Porque cuando la cabeza está saturada, una lista larga pesa. Una sola cosa se puede empezar.</p></details>
+  <details><summary>¿Puedo recibir un recordatorio?</summary><p>Sí, un recordatorio en el calendario, a la hora que usted elija.</p></details>
+  <details><summary>¿Y si no alcancé a hacerlo?</summary><p>Está bien. Al día siguiente puede seguir con lo mismo.</p></details>
+  <details><summary>¿Alguien ve lo que escribo?</summary><p>No. Todo se guarda solo en su celular.</p></details>
+  <details><summary>¿Qué hago cuando hay demasiadas cosas en la cabeza?</summary><p>Elija solo una cosa para hoy y escriba el paso más pequeño para comenzarla. Todo lo demás puede esperar hasta mañana.</p></details>
+  <details><summary>¿Sirve también en días especialmente difíciles?</summary><p>Sí. En un día difícil, lo importante puede ser muy pequeño, como salir cinco minutos a tomar aire. Si los días difíciles continúan, conviene hablar con un profesional.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Lo más importante de hoy: una sola cosa, sin listas largas, con un primer paso pequeño. Herramienta gratuita}}
+{{N:join}}

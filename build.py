@@ -1323,7 +1323,7 @@ _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_
 
 
 # בספרדית הציווי מגיע עם כינוי ("súbala", "léalo"), לא רק הנוסחים שב-CTA_WORDS
-_HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
+_HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|juegue|elija|vea|cree|convierta|arme|revise|practique|traduzca|grabe|conozca|mida|aprenda|prepare|busque|hable|cante|reduzca|ordene|estudie|planifique|pida|sortee|resuelva|genere|salude|llame|cuente|organice|respire|haga|compare|analice|complete|proponga|anote|lleve|adivine|gire|ejercite|trace|lance|acepte|rellene|descubra|invierta|junte|borre|frene|llene|entrene|sume|apele|ajuste|diseñe|firme|controle|sepa|kasherice|envíele|una varias|obtenga|resuma|agregue|quite|marque|separe|encienda|cocine|avise|dedique|rete|\w*[áéíóú]\w*(?:lo|la|los|las))\b")
 
 
 def _has_cta(meta, text):

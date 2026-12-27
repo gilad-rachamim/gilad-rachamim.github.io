@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "herayon_es",
+ "title": "Calcular embarazo y fecha de parto: calcule gratis",
+ "description": "Calcular embarazo: sepa en qué semana está, la fecha probable de parto y qué estudios hacer, también en fecha hebrea. Calcule ya gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la fecha probable de parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Desde el primer día de la última menstruación se suman 280 días (40 semanas). Con un ciclo más largo o más corto que 28 días se ajusta según la diferencia.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué semana de embarazo estoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se cuenta desde el primer día de la última menstruación. En la calculadora se ingresa la fecha y se obtiene la semana, los días y el trimestre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tan precisa es la fecha probable de parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una estimación. La mayoría de los partos ocurren entre la semana 37 y la 42, y la fecha exacta la determina el médico, por lo general según la ecografía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede calcular la fecha de parto tras una fertilización in vitro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija \\\"Tras transferencia de embrión\\\" e ingrese la fecha de la transferencia y el día del embrión (3 o 5).\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay fecha hebrea?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Junto a la fecha probable de parto aparece también la fecha hebrea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden poner todos los estudios en el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Después del cálculo pulse \\\"Agregar recordatorios al calendario\\\": todos los estudios y preparativos entran en el calendario, y tres semanas antes de cada estudio llega un recordatorio para pedir la orden y pedir cita.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hay que comprar obligatoriamente antes del parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ante todo, una silla de seguridad para el bebé (huevito): el hospital no entrega al bebé sin silla, y un bebé de hasta un año viaja mirando hacia atrás. Conviene instalarla en el auto con anticipación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Guardan ustedes mis fechas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guardan solo en su celular y no se envían a ningún lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puede mi parto caer en una festividad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un parto a término es entre la semana 37 y la 42, así que a veces cae en ese rango una festividad o un ayuno. Después del cálculo, la sección \\\"Sus festividades\\\" muestra cuáles, y en qué semana estará en cada uno. Solo es información; sobre ayunar o dar a luz en una festividad, consulte a un médico y a un rabino.\"}}]}</script>",
+ "foot": "<script src=\"/assets/herayon-es.js\" defer></script><script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/herayon-chagim.js\" defer></script>",
+ "og_title": "Calcular embarazo y fecha de parto: calcule gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Embarazo y parto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcular embarazo y fecha probable de parto</h1>
+  <p class="sub">Ingrese el primer día de su última menstruación y obtenga la fecha probable de parto, también en fecha hebrea, en qué semana está y qué le espera esta semana. Sin anuncios, y las fechas quedan solo en su celular.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hr-form" novalidate>
+    <div class="tabs" id="hr-mode" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-m="lmp">Según la última menstruación</button>
+      <button type="button" role="tab" aria-selected="false" data-m="edd">Tengo una fecha del médico</button>
+      <button type="button" role="tab" aria-selected="false" data-m="ivf">Tras transferencia de embrión</button>
+    </div>
+    <div class="field"><label for="hr-date" id="hr-date-l">El primer día de la última menstruación</label><input id="hr-date" type="date" required></div>
+    <div class="field" data-for="lmp"><label for="hr-cycle">Duración del ciclo (en días)</label><input id="hr-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">¿No está segura? Deje 28.</span></div>
+    <div class="field" data-for="ivf" hidden><label for="hr-emb">Edad del embrión en la transferencia</label><select id="hr-emb"><option value="5">Embrión de día 5 (blastocisto)</option><option value="3">Embrión de día 3</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calcular</button>
+    <p class="note" id="hr-err" aria-live="polite"></p>
+  </form>
+  <div id="hr-res" hidden aria-live="polite"></div>
+  <template id="hr-mohel-tpl"><aside class="hr-mohel"><b>En buena hora – si es varón</b><p>Gilad Rachamim, mohel certificado, con gusto los acompañará en el brit milá con todo el corazón y el alma. <a class="gold" href="/mohel/">Conocer al mohel</a> · <a class="gold" href="/mohel/hachana/">Cómo prepararse para el brit</a> · <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">058-404-9049 (WhatsApp)</a></p></aside></template>
+  <p class="hr-safe">🔒 Las fechas se guardan solo en su celular y no se envían a ningún lado.</p>
+  <p class="disclaimer">La información es general y no reemplaza a un médico ni a un rabino. La fecha es una estimación; la mayoría de los partos ocurren entre la semana 37 y la 42, y la fecha exacta la determina el médico.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de embarazo en hebreo: fecha probable de parto también en fecha hebrea, en qué semana está, y una página para cada semana. Sin anuncios:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a una amiga</a></div>
+</div>
+<section class="k-sec" aria-labelledby="hr-ch-h">
+  <h2 id="hr-ch-h">Sus festividades: ¿en qué semana estará en Pésaj y en Yom Kipur?</h2>
+  <p>Después del cálculo de arriba aparecen aquí las festividades y ayunos que aún le faltan, con la semana de embarazo en cada uno, y cuáles caen en el rango del parto (semana 37 a 42). Solo es información: sobre ayunar o dar a luz en una festividad, consulte a un médico y a un rabino.</p>
+  <button type="button" class="btn btn-line" id="hr-ch-ex" style="min-height:44px">Ver un ejemplo</button>
+  <div id="hr-ch-out" aria-live="polite"></div>
+</section>
+<section class="k-sec" aria-labelledby="prep-h">
+  <h2 id="prep-h">Lista de preparativos: desde el inicio del embarazo hasta el parto</h2>
+  <p>Una buena preparación baja la tensión y deja lugar para la alegría. Después del cálculo de arriba puede pulsar "Agregar recordatorios al calendario", y todos estos puntos entrarán en su calendario en el momento adecuado.</p>
+  <div class="hr-prep">
+    <div class="hr-part"><h3>Qué pedir al médico en la primera visita</h3><span class="when">En las primeras semanas</span><ul>
+      <li>Las órdenes para los estudios del primer trimestre, y preguntar cuándo pedir las siguientes.</li>
+      <li>Preguntar sobre suplementos: el Ministerio de Salud de Israel recomienda en el embarazo ácido fólico, hierro, vitamina D y yodo. La cantidad y lo adecuado para usted lo determina el médico.</li>
+      <li>Revisar juntos todo medicamento fijo. No suspenda un medicamento por su cuenta: el médico le dirá qué continuar y qué cambiar.</li>
+      <li>Preguntar qué se puede tomar para el dolor de cabeza o la fiebre, para tenerlo en casa antes de necesitarlo.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Órdenes y citas, en el lugar y horario que le convengan</h3><span class="when">Unas tres semanas antes de cada estudio</span><ul>
+      <li>Pida la orden con anticipación y no a último momento: en los estudios muy solicitados las citas se agotan.</li>
+      <li>Pregunte en su seguro médico (kupat jolim) dónde puede hacerse el estudio, y elija un lugar cercano a su casa o trabajo y un horario que le convenga.</li>
+      <li>Guarde todos los resultados en una carpeta: tendrá que llevarla al parto.</li>
+    </ul></div>
+    <div class="hr-part"><h3>El hospital para el parto</h3><span class="when">Alrededor de las semanas 26 a 30</span><ul>
+      <li>Elija hospital con tiempo: vea cuánto tarda el viaje y lea en su sitio lo que conviene saber.</li>
+      <li>Inscríbase en una visita a la sala de partos. En algunos hospitales piden inscribirse unas 6 a 8 semanas antes del parto, y las visitas suelen ser gratis.</li>
+      <li>Los gastos de hospitalización del parto los paga el Seguro Nacional (Bituaj Leumí) directamente al hospital, y el subsidio por parto se paga por lo general automáticamente.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Compras imprescindibles antes del parto</h3><span class="when">Hasta la semana 32 aproximadamente</span><ul>
+      <li><b>Huevito (silla de seguridad para el bebé en el auto)</b> – Un bebé de hasta un año viaja solo en una silla orientada hacia atrás, y el hospital no entrega al bebé sin una silla de seguridad. Conviene comprar una con sello de norma, instalarla en el auto con anticipación según las instrucciones del fabricante y practicar una vez.</li>
+      <li>Ropa para el bebé para salir a casa, una mantita y pañales para los primeros días.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Bolso para el parto</h3><span class="when">Unas semanas antes, para que esté listo junto a la puerta</span><ul>
+      <li>Documentos de identidad de ambos y la tarjeta del seguro médico.</li>
+      <li>El carnet de control del embarazo y la carpeta de estudios.</li>
+      <li>Objetos personales para unos días y lo que el bebé necesita para salir a casa.</li>
+    </ul></div>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="all-h">
+  <h2 id="all-h">El embarazo semana a semana</h2>
+  <p>Cada semana tiene su propia página: qué pasa con el bebé y de qué tamaño es, qué puede sentir usted, un pequeño consejo, una palabra buena, un punto de Torá y cuándo acudir al médico.</p>
+  <p class="hr-tri">Primer trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-4/">4</a><a href="/kelim/herayon/shavua-5/">5</a><a href="/kelim/herayon/shavua-6/">6</a><a href="/kelim/herayon/shavua-7/">7</a><a href="/kelim/herayon/shavua-8/">8</a><a href="/kelim/herayon/shavua-9/">9</a><a href="/kelim/herayon/shavua-10/">10</a><a href="/kelim/herayon/shavua-11/">11</a><a href="/kelim/herayon/shavua-12/">12</a></div><p class="hr-tri">Segundo trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-13/">13</a><a href="/kelim/herayon/shavua-14/">14</a><a href="/kelim/herayon/shavua-15/">15</a><a href="/kelim/herayon/shavua-16/">16</a><a href="/kelim/herayon/shavua-17/">17</a><a href="/kelim/herayon/shavua-18/">18</a><a href="/kelim/herayon/shavua-19/">19</a><a href="/kelim/herayon/shavua-20/">20</a><a href="/kelim/herayon/shavua-21/">21</a><a href="/kelim/herayon/shavua-22/">22</a><a href="/kelim/herayon/shavua-23/">23</a><a href="/kelim/herayon/shavua-24/">24</a><a href="/kelim/herayon/shavua-25/">25</a><a href="/kelim/herayon/shavua-26/">26</a><a href="/kelim/herayon/shavua-27/">27</a></div><p class="hr-tri">Tercer trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-28/">28</a><a href="/kelim/herayon/shavua-29/">29</a><a href="/kelim/herayon/shavua-30/">30</a><a href="/kelim/herayon/shavua-31/">31</a><a href="/kelim/herayon/shavua-32/">32</a><a href="/kelim/herayon/shavua-33/">33</a><a href="/kelim/herayon/shavua-34/">34</a><a href="/kelim/herayon/shavua-35/">35</a><a href="/kelim/herayon/shavua-36/">36</a><a href="/kelim/herayon/shavua-37/">37</a><a href="/kelim/herayon/shavua-38/">38</a><a href="/kelim/herayon/shavua-39/">39</a><a href="/kelim/herayon/shavua-40/">40</a><a href="/kelim/herayon/shavua-41/">41</a><a href="/kelim/herayon/shavua-42/">42</a></div>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">Más en esta área</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/machzor/"><span class="badge">Nuevo</span><b>Calculadora menstrual</b><span>Cuándo es la próxima menstruación, y una tabla de seis meses.</span></a>
+    <a href="/kelim/herayon/tziud-latinok/"><span class="badge">Nuevo</span><b>Lista de cosas para el bebé 🍼</b><span>Marque lo que ya tiene e imprima para las compras.</span></a>
+    <a href="/kelim/herayon/biyutz/"><span class="badge">Nuevo</span><b>Calculadora de ovulación</b><span>Días fértiles, cuándo hacer un test de ovulación y un calendario mensual con fecha hebrea. Además, una explicación sencilla de cómo funcionan los tests de ovulación.</span></a>
+    <a href="/mohel/hachana/"><span class="badge">Abierto</span><b>Preparación para el brit milá</b><span>Qué hay que preparar, los honores, el Shalom Zajar y el Pidión Habén, todo en un solo lugar.</span></a>
+    <a href="/kelim/briut/"><span class="badge">Abierto</span><b>Herramientas de salud</b><span>Preparación para la consulta médica, registro de mediciones y recordatorio de medicamentos.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Fuentes</h2><ul><li><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG: métodos para calcular la fecha probable de parto (en inglés)</a></li><li><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS: calculadora de fecha de parto y explicación (en inglés)</a></li><li><a href="https://www.acog.org/clinical/guidance/committee-opinion/2013/11/definition-of-term-pregnancy" target="_blank" rel="noopener">ACOG: definición de parto a término (en inglés)</a></li><li><a href="https://www.acog.org/womens-health/faqs/when-pregnancy-goes-past-your-due-date" target="_blank" rel="noopener">ACOG: embarazo que pasa la fecha (en inglés)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/pregnancy-monitoring/tests-during/screening/" target="_blank" rel="noopener">Ministerio de Salud de Israel: estudios de tamizaje en el embarazo (en hebreo)</a></li><li><a href="https://www.leumit.co.il/pregnancy/during-your-pregnancy/the-tests-are-recommended-during-pregnancy/" target="_blank" rel="noopener">Leumit: estudios recomendados en el embarazo (en hebreo)</a></li><li><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/" target="_blank" rel="noopener">NHS: guía del embarazo semana a semana (en inglés)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/supplements/" target="_blank" rel="noopener">Ministerio de Salud de Israel: suplementos en el embarazo (en hebreo)</a></li><li><a href="https://www.clalit.co.il/he/pregnancy_and_birth/pregnacy/Pages/pregnancy_meds.aspx" target="_blank" rel="noopener">Clalit: medicamentos en el embarazo (en hebreo)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/preparing-for-labor/labor-bag/" target="_blank" rel="noopener">Ministerio de Salud de Israel: preparar el bolso de parto (en hebreo)</a></li><li><a href="https://hospitals.clalit.co.il/carmel/he/Departments-and-Outpatient-Clinics-main/Clinical-departments-and-clinics/Obstetrics-and-Gynecology/Pregnancy-and-Birth/Birth/Pages/delivery-room-tour.aspx" target="_blank" rel="noopener">Hospital Carmel: visita a la sala de partos (en hebreo)</a></li><li><a href="https://www.oryarok.org.il/faq" target="_blank" rel="noopener">Or Yarok: silla de seguridad para el bebé (en hebreo)</a></li><li><a href="https://www.sii.org.il/he/safetychair" target="_blank" rel="noopener">Instituto de Normas de Israel: sillas de seguridad (en hebreo)</a></li><li><a href="https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx" target="_blank" rel="noopener">Seguro Nacional (Bituaj Leumí): subsidio por parto (en hebreo)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo se calcula la fecha probable de parto</h2>
+  <p>La fecha probable de parto se calcula desde el primer día de la última menstruación: se suman 280 días, que son 40 semanas. Es la forma aceptada por los médicos en todo el mundo. Si su ciclo es más largo o más corto que 28 días, la calculadora mueve la fecha en consecuencia; por ejemplo, con un ciclo de 32 días la fecha se corre cuatro días hacia adelante. En la primera ecografía el médico revisa el tamaño del embrión, y a veces actualiza la fecha según ella.</p>
+  <h3>Calcular la semana de embarazo: ¿en qué semana estoy?</h3>
+  <p>Las semanas de embarazo se cuentan desde el primer día de la última menstruación, y no desde el día de la concepción. Por eso, cuando se dice "semana 6", pasaron unas cuatro semanas desde la concepción. La calculadora muestra la semana y los días (por ejemplo 12+3: doce semanas y tres días), en qué trimestre está, cuánto falta y un enlace a la página de su semana.</p>
+  <h3>Ya tengo una fecha del médico</h3>
+  <p>Si recibió una fecha probable de parto del médico o de la ecografía, elija "Tengo una fecha del médico" y la calculadora cuenta hacia atrás desde ella. Así todas las fechas, semanas y estudios se ordenan según la fecha actualizada.</p>
+  <h3>Embarazo tras transferencia de embrión</h3>
+  <p>Después de una fertilización in vitro la fecha es más precisa, porque se sabe exactamente cuándo se transfirió el embrión. Según ACOG, tras una transferencia de embrión de día 5 se suman 261 días, y con un embrión de día 3, 263 días.</p>
+  <h3>Calculadora de fecha de parto hebrea</h3>
+  <p>Junto a cada fecha gregoriana aparece también la fecha hebrea, así que puede saber de antemano aproximadamente en qué mes hebreo se espera el parto.</p>
+  <h3>Por qué la mayoría de los bebés no nace justo en la fecha</h3>
+  <p>La fecha probable es el centro del rango, no un plazo fijo. Un parto entre la semana 37 y la 42 se considera a término, y solo una pequeña parte de los bebés nace el mismo día. Las fechas de los estudios y las decisiones se fijan con el médico o la enfermera.</p>
+  <h3>Sin anuncios, con delicadeza y respeto</h3>
+  <p>La calculadora y las páginas semanales se crearon para el público religioso y para toda mujer: sin anuncios, con un lenguaje amable y alentador y un pequeño punto de Torá para cada semana. Las fechas se guardan solo en su celular. La herramienta es parte del proyecto de herramientas de Gilad Rachamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula la fecha probable de parto?</summary><p>Desde el primer día de la última menstruación se suman 280 días (40 semanas). Con un ciclo más largo o más corto que 28 días se ajusta según la diferencia.</p></details>
+  <details><summary>¿En qué semana de embarazo estoy?</summary><p>Se cuenta desde el primer día de la última menstruación. En la calculadora se ingresa la fecha y se obtiene la semana, los días y el trimestre.</p></details>
+  <details><summary>¿Qué tan precisa es la fecha probable de parto?</summary><p>Es una estimación. La mayoría de los partos ocurren entre la semana 37 y la 42, y la fecha exacta la determina el médico, por lo general según la ecografía.</p></details>
+  <details><summary>¿Se puede calcular la fecha de parto tras una fertilización in vitro?</summary><p>Sí. Elija "Tras transferencia de embrión" e ingrese la fecha de la transferencia y el día del embrión (3 o 5).</p></details>
+  <details><summary>¿Hay fecha hebrea?</summary><p>Sí. Junto a la fecha probable de parto aparece también la fecha hebrea.</p></details>
+  <details><summary>¿Se pueden poner todos los estudios en el calendario?</summary><p>Sí. Después del cálculo pulse "Agregar recordatorios al calendario": todos los estudios y preparativos entran en el calendario, y tres semanas antes de cada estudio llega un recordatorio para pedir la orden y pedir cita.</p></details>
+  <details><summary>¿Qué hay que comprar obligatoriamente antes del parto?</summary><p>Ante todo, una silla de seguridad para el bebé (huevito): el hospital no entrega al bebé sin silla, y un bebé de hasta un año viaja mirando hacia atrás. Conviene instalarla en el auto con anticipación.</p></details>
+  <details><summary>¿Guardan ustedes mis fechas?</summary><p>No. Se guardan solo en su celular y no se envían a ningún lado.</p></details>
+  <details><summary>¿Puede mi parto caer en una festividad?</summary><p>Un parto a término es entre la semana 37 y la 42, así que a veces cae en ese rango una festividad o un ayuno. Después del cálculo, la sección "Sus festividades" muestra cuáles, y en qué semana estará en cada uno. Solo es información; sobre ayunar o dar a luz en una festividad, consulte a un médico y a un rabino.</p></details>
+</section>
+<!--/seo-txt-->

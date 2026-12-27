@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_tirgum_ar_he_es",
+ "title": "Traductor árabe hebreo: hable, pegue o fotografíe",
+ "description": "Traductor de árabe a hebreo: pegue el mensaje, díctelo o fotografíe un letrero o carta y obtenga hebreo claro. Úselo gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo traducir de árabe a hebreo sin teclado en árabe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el texto que recibió, deje que quien habla árabe hable al micrófono, o fotografíe el texto con 📷. De cualquier manera la traducción al hebreo aparece enseguida.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede traducir de árabe a hebreo desde una foto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque 📷, tome o elija una foto, y el texto en árabe se lee y se traduce. En la computadora también puede pegar una captura de pantalla.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor entiende el árabe hablado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la mayoría de los casos sí, sobre todo si está escrito con letras árabes. La jerga muy local o el árabe con letras latinas a veces salen menos precisos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo converso con alguien que solo habla árabe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra «Modo conversación». Cada parte toca su botón y habla en su idioma, y la traducción se lee en voz alta para la otra.\"}}, {\"@type\": \"Question\", \"name\": \"¿La traducción es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro y sin pago. En Chrome en computadora la traducción se hace dentro del equipo, y en el celular en el servidor del proyecto de herramientas, que no guarda el texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿La traducción de árabe a hebreo aquí es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El traductor es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página funciona en el navegador del celular y de la computadora, y no hay que instalar ninguna aplicación. También puede hablar al micrófono y fotografiar texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Guardan ustedes mis traducciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El historial de traducciones se guarda solo en su equipo. En Chrome en computadora, además, la traducción misma se hace dentro del equipo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo confiar en la traducción para un documento oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traducción sirve para entender y para escribirse mensajes. Para un documento legal, médico u oficial que se presenta o se firma hace falta un traductor profesional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-es.js\" defer></script>",
+ "og_title": "Traductor árabe hebreo: hable, pegue o fotografíe",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Traductor de inglés a hebreo",
+   "/kelim/tochen/tirgum/es/"
+  ],
+  [
+   "Traducir de árabe a hebreo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traductor árabe a hebreo: grabando, fotografiando o pegando</h1>
+  <p class="sub">No necesita teclado en árabe: pegue un mensaje, deje que la otra persona hable al micrófono, o fotografíe un letrero o una carta, y la traducción al hebreo aparece enseguida.</p>
+  <p class="tg-free">🔒 Gratis · sin registro · en Chrome en computadora la traducción se queda en su equipo</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="ar" data-to="he" data-ex-src="مرحبا، أنا جارك من الطابق الثاني. هل يمكنك أن تخفض صوت الموسيقى بعد الساعة العاشرة؟ شكرا جزيلا." data-ex-out="שלום, אני השכן שלך מהקומה השנייה. אפשר להנמיך את המוזיקה אחרי השעה עשר? תודה רבה.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traducir de</span><select id="tg-from" aria-label="Idioma de origen"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Intercambiar los idiomas" title="Intercambiar los idiomas">⇄</button>
+    <label class="tg-l"><span class="sr">Traducir a</span><select id="tg-to" aria-label="Idioma de destino"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Escriba o pegue aquí un texto, toque el micrófono y hable, o fotografíe un letrero o una carta con 📷" aria-label="Texto para traducir"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Hablar en vez de escribir">🎙️<span>Hablar</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traducir desde una imagen o una foto">📷<span>Foto</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traducir un documento: PDF, Word o TXT">📄<span>Documento</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traducir un mensaje de voz o una grabación">🎧<span>Grabación</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Leer en voz alta el original">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Borrar">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Traducción"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Leer en voz alta la traducción">🔊<span>Escuchar</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Velocidad de lectura"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.25">Rápida</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copiar">📋<span>Copiar</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Descargar la traducción como archivo de Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Enviar por WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traducir</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Para traducir dentro de la computadora, Chrome descarga una sola vez el modelo de traducción de estos idiomas. Después es rápido y funciona incluso sin internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Modo conversación</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Diccionario personal</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historial</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Letra grande</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Modo conversación">
+    <p class="note">Dos personas, dos idiomas, un celular. Cada una toca su botón y habla, y la traducción se lee en voz alta para la otra.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hebreo</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Diccionario personal">
+    <p class="note">Una palabra o expresión que quiere que se traduzca siempre igual: el nombre de una empresa, un término profesional, un apodo. El traductor usará su traducción cada vez.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="En el original (por ejemplo: Board)" aria-label="La palabra en el original" required>
+      <input id="tg-gl-b" placeholder="Mi traducción (por ejemplo: vaad menahel)" aria-label="La traducción preferida" required>
+      <button class="btn btn-gold btn-sm" type="submit">Agregar</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historial">
+    <p class="note">Las últimas traducciones, guardadas solo en este equipo. Al tocar una, vuelve a la pantalla.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Borrar el historial</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Traducir de árabe a hebreo, aun sin saber escribir en árabe</h2>
+  <p>El primer problema al traducir del árabe es ingresar el texto: casi nunca hay teclado árabe y las letras no se conocen. Por eso aquí hay tres maneras que no exigen escribir: pegar un mensaje que recibió por WhatsApp, dejar que quien habla árabe hable directo al micrófono, o fotografiar el texto.</p>
+  <h3>Fotografíe y traduzca</h3>
+  <p>Un letrero, un formulario, una carta de la municipalidad, las instrucciones de un producto o una captura de pantalla de un mensaje: toque 📷, tome la foto, y el texto en árabe se lee de la imagen y se traduce al hebreo. El texto original aparece arriba, así puede revisarlo y corregirlo.</p>
+  <h3>Conversación con quien habla árabe</h3>
+  <p>En «Modo conversación» una persona toca su botón y habla hebreo, la otra toca el suyo y habla árabe, y cada parte escucha la traducción en voz alta. Sirve para trabajar con un empleado, con un vecino, con un chofer y en la clínica.</p>
+  <h3>Árabe estándar y árabe hablado</h3>
+  <p>El traductor entiende bien el árabe escrito (fusha) y la mayor parte del árabe hablado que se escribe en los mensajes. Expresiones muy locales, sobre todo escritas con letras latinas (arabizi), pueden salir menos precisas; en ese caso conviene pedir a la otra persona que lo diga al micrófono.</p>
+  <h3>Para lo que realmente le llega</h3>
+  <p>El mensaje de un empleado que explica por qué llegó tarde, una carta del consejo local en árabe, la etiqueta de un producto del almacén, un mensaje en el grupo del edificio o un letrero en el camino. En cualquiera de estos casos pegue o fotografíe y entienda en un segundo. El historial guarda las traducciones solo en su equipo, así puede volver al mensaje que tradujo ayer. ¿Quiere responder? Toque ⇄, escriba en hebreo, y reciba la respuesta en árabe lista para enviar por WhatsApp.</p>
+  <h3>Árabe hablado y estándar</h3>
+  <p>La traducción entiende tanto el árabe estándar como mucho árabe hablado.</p>
+  <h3>Cómo usarlo: traducir de árabe a hebreo en tres pasos</h3>
+  <p>Escriba, pegue, dicte o fotografíe el texto en el cuadro de arriba. Verifique que el idioma de origen y el de destino sean correctos; en esta página ya vienen configurados. La traducción aparece en el segundo cuadro, y desde ahí puede copiarla, escucharla en voz alta o enviarla por WhatsApp. Si algo no salió bien, corrija el original y traduzca de nuevo.</p>
+  <h3>Todas las funciones del traductor en una sola página</h3>
+  <p>Junto al cuadro de texto hay un micrófono para dictar y un botón 📷 para traducir desde una imagen o una foto. Junto a la traducción puede escuchar la lectura, copiar y enviar por WhatsApp. En «Modo conversación» hablan dos personas, cada una en su idioma, y escuchan la traducción. En «Diccionario personal» se guardan los términos y nombres que usted repite, para que se traduzcan siempre igual. Y el historial guarda las últimas traducciones solo en su equipo.</p>
+  <h3>Consejos para una traducción más precisa</h3>
+  <p>Escriba oraciones completas y cortas, con punto al final de cada una. Evite las abreviaturas y la jerga que solo entiende quien lo conoce. Conviene guardar en el diccionario personal los nombres de personas, empresas y lugares. Un texto largo es mejor traducirlo párrafo por párrafo, así es más fácil revisar cada parte. Y en un documento importante (contrato, documento médico o oficial), esta traducción ayuda a entender, pero para firmar o presentar hace falta un traductor profesional.</p>
+  <h3>Para quién es la traducción de árabe a hebreo</h3>
+  <p>Para alumnos y estudiantes, nuevos inmigrantes y sus familias, dueños de negocios que escriben a clientes y proveedores, viajeros, y cualquiera que haya recibido un mensaje o documento en un idioma que no lee. Los botones, las explicaciones y los ejemplos aquí están en español, así que no hace falta saber inglés para usar el traductor.</p>
+  <h3>Privacidad, precio y límites</h3>
+  <p>El traductor es gratis, sin registro y sin anuncios. En Chrome en computadora la traducción se hace dentro del equipo, y el texto no sale de él. En el celular hay una cuota diaria generosa. No hace falta instalar ninguna aplicación: la página funciona en el navegador del celular y de la computadora, y puede guardarla en favoritos y volver cada vez que la necesite.</p>
+  <h3>Más páginas de traducción</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/">Traducir de inglés a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traducir de hebreo a inglés</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Traducir de hebreo a árabe</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traducir de ruso a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/">Traductor con cámara</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Traducir de hebreo a ruso</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">Traducir de francés a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Traducir de español a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Traducir de amárico a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/">Traductor de voz</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Traducir documentos</a>. Y para transcribir una grabación antes de traducirla: <a class="gold" href="/kelim/tamlul/">herramienta de transcripción</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo traducir de árabe a hebreo sin teclado en árabe?</summary><p>Pegue el texto que recibió, deje que quien habla árabe hable al micrófono, o fotografíe el texto con 📷. De cualquier manera la traducción al hebreo aparece enseguida.</p></details>
+  <details><summary>¿Se puede traducir de árabe a hebreo desde una foto?</summary><p>Sí. Toque 📷, tome o elija una foto, y el texto en árabe se lee y se traduce. En la computadora también puede pegar una captura de pantalla.</p></details>
+  <details><summary>¿El traductor entiende el árabe hablado?</summary><p>En la mayoría de los casos sí, sobre todo si está escrito con letras árabes. La jerga muy local o el árabe con letras latinas a veces salen menos precisos.</p></details>
+  <details><summary>¿Cómo converso con alguien que solo habla árabe?</summary><p>Abra «Modo conversación». Cada parte toca su botón y habla en su idioma, y la traducción se lee en voz alta para la otra.</p></details>
+  <details><summary>¿La traducción es gratis?</summary><p>Sí, sin registro y sin pago. En Chrome en computadora la traducción se hace dentro del equipo, y en el celular en el servidor del proyecto de herramientas, que no guarda el texto.</p></details>
+  <details><summary>¿La traducción de árabe a hebreo aquí es realmente gratis?</summary><p>Sí. El traductor es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿El traductor funciona también en el celular?</summary><p>Sí. La página funciona en el navegador del celular y de la computadora, y no hay que instalar ninguna aplicación. También puede hablar al micrófono y fotografiar texto.</p></details>
+  <details><summary>¿Guardan ustedes mis traducciones?</summary><p>El historial de traducciones se guarda solo en su equipo. En Chrome en computadora, además, la traducción misma se hace dentro del equipo.</p></details>
+  <details><summary>¿Puedo confiar en la traducción para un documento oficial?</summary><p>La traducción sirve para entender y para escribirse mensajes. Para un documento legal, médico u oficial que se presenta o se firma hace falta un traductor profesional.</p></details>
+</section>
+<!--/seo-txt-->
