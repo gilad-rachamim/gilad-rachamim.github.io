@@ -142,7 +142,11 @@
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { say('Старый файл Word (doc) не поддерживается. Сохраните его в Word как docx и попробуйте снова.', true); return; }
       else { say('Можно загрузить файл PDF, Word (docx), TXT или фото страниц.', true); return; }
-    } catch (e) { say('Не удалось прочитать файл. Попробуйте другой или вставьте текст в поле.', true); return; }
+    } catch (e) {
+      say(e && e.message === 'load' ? 'Не удалось загрузить компонент, который читает PDF-файлы. Возможно, его блокирует интернет-фильтр или соединение медленное. Попробуйте ещё раз или вставьте текст в поле.'
+        : 'Не удалось прочитать файл. Попробуйте другой или вставьте текст в поле.', true);
+      return;
+    }
     text = text.trim();
     if (text.length < 20) { say('В файле не найден текст. Можно сфотографировать страницы и загрузить их картинками.', true); return; }
     docName = name.replace(/\.[a-z0-9]+$/i, '');
@@ -253,7 +257,7 @@
       var r;
       try { r = await HKScan.readPage(j.pages[i], j.state); }
       catch (e) {
-        if (e && e.message === 'load') { say('Нет подключения к интернету, поэтому нельзя начать читать страницы. Повторим, когда связь вернётся.', true); failed = true; break; }
+        if (e && e.message === 'load') { say('Не удалось загрузить компонент, который читает страницы. Возможно, его блокирует интернет-фильтр или нет соединения. Можно попробовать ещё раз через минуту.', true); failed = true; break; }
         r = { text: '' };
       }
       if (j.dead) return;
@@ -339,14 +343,19 @@
   // ---------- פענוח הקול מהשרת והמרה ל-MP3 ----------
   var enc = null, waiting = {}, encN = 0;
   function encode(pcm, sr) {
-    return new Promise(function (ok, bad) {
+    var id = ++encN;
+    // אם המקודד לא נטען ולא עונה (סינון אינטרנט) – לא מחכים לנצח
+    return window.kelimOcr.guard(60000, function (ok, bad) {
       if (!enc) {
         enc = new Worker('/assets/tochen-hakraa-enc.js?v=1');
         enc.onmessage = function (e) { var w = waiting[e.data.id]; delete waiting[e.data.id]; if (!w) return; e.data.error ? w[1](new Error(e.data.error)) : w[0](e.data); };
         enc.onerror = function () { Object.keys(waiting).forEach(function (k) { waiting[k][1](new Error('enc')); delete waiting[k]; }); enc = null; };
       }
-      var id = ++encN; waiting[id] = [ok, bad];
+      waiting[id] = [ok, bad];
       enc.postMessage({ id: id, pcm: pcm.buffer, sr: sr }, [pcm.buffer]);
+    }).catch(function (e) {
+      if (e && e.message === 'stall') { delete waiting[id]; if (enc) enc.terminate(); enc = null; throw new Error('enc'); }
+      throw e;
     });
   }
   function b64(s) {
@@ -372,13 +381,23 @@
     return { pcm: pcm, sr: sr };
   }
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // בקשה לשרת הקול עם הגבלת זמן: בלי תשובה נזרקת שגיאה 'stall'
+  function api(path, body, ms) {
+    var ac = window.AbortController ? new AbortController() : null;
+    return window.kelimOcr.guard(ms, function (ok, bad) {
+      fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+        .then(function (r) { return r.json(); }).then(ok, bad);
+    }).catch(function (e) { if (ac) ac.abort(); throw e; });
+  }
   async function tts(text, v) {
     for (var tries = 0; tries < 4; tries++) {
       var j = null;
       try {
-        var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text, voice: v }) });
-        j = await r.json();
-      } catch (e) { j = { error: 'net' }; }
+        j = await api('/tts', { text: text, voice: v }, 60000);
+      } catch (e) {
+        if (e && e.message === 'stall') { if (!tries) continue; throw new Error('slow'); }
+        j = { error: 'net' };
+      }
       if (j && j.error) {
         if (/ 402$/.test(j.why || '')) throw new Error('paused');   // הקרדיט של הקול האנושי נגמר – אין טעם לנסות שוב
         if (j.error === 'busy' || j.error === 'net') { if (tries < 3) { await wait(8000 * (tries + 1)); continue; } }
@@ -409,10 +428,13 @@
     paused: '«Человеческий» голос сейчас отключён. Нажмите «Читать голосом устройства» и услышите сразу.',
     no_key: '«Человеческий» голос ещё не подключён. Пока можно слушать текст голосом устройства.',
     busy: 'Голосовой сервер сейчас перегружен. Преобразованное сохранено. Попробуйте продолжить через несколько минут или слушайте голосом устройства.',
-    net: 'Нет подключения к интернету. Преобразованное сохранено, и можно продолжить, когда связь вернётся.',
+    net: 'Нет соединения с голосовым сервером. Возможно, его блокирует интернет-фильтр или нет интернета. Преобразованное сохранено, и можно продолжить, когда связь восстановится.',
+    slow: 'Голосовой сервер не отвечает. Возможно, его блокирует интернет-фильтр или соединение медленное. Преобразованное сохранено, и можно попробовать ещё раз.',
+    enc: 'Не удалось загрузить компонент, который создаёт аудиофайл (MP3). Возможно, его блокирует интернет-фильтр. Преобразованное сохранено, и можно попробовать ещё раз.',
     origin: 'Этой странице не разрешено обращаться к голосовому серверу.',
     too_long: 'Слишком длинный фрагмент. Попробуйте снова.', empty: 'Голос с сервера не получен. Попробуйте чуть позже.'
   };
+  var skiraNote = '';
   async function convert() {
     if (running || !cur) return;
     running = true; halt = false; lastTen = Math.floor(pct() / 10);
@@ -433,15 +455,17 @@
         if (wantNext === i) { wantNext = -1; load(i, 0, true); }
       }
       if (cur.done >= cur.segs.length) {
-        say('Преобразование завершено. Можно слушать, ускорять голос и скачать файл MP3. Озвучка сохранена на устройстве.');
+        say('Преобразование завершено. Можно слушать, ускорять голос и скачать файл MP3. Озвучка сохранена на устройстве.' + skiraNote);
         bDl.textContent = 'Скачать файл MP3'; track('done');
       } else if (halt) say('Преобразование остановлено. ' + pct() + ' процентов готовы и сохранены. Можно продолжить в любой момент.');
     } catch (e) {
       say(MSG[e.message] || 'Что-то пошло не так при преобразовании. Преобразованное сохранено; нажмите ещё раз и продолжите.', true);
       bDevice.hidden = false;
       track('err_' + e.message);
-      if (!cur.done) autoDevice(0);
-      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx);
+      // בתקלת טעינה או רשת ההסבר נשאר על המסך גם כשקול המכשיר נכנס
+      var why = /^(net|slow|enc)$/.test(e.message) ? MSG[e.message] + ' А пока текст читается голосом устройства, бесплатно.' : '';
+      if (!cur.done) autoDevice(0, why);
+      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx, why);
     }
     running = false; stop.hidden = true; go.hidden = false;
     go.textContent = cur && cur.done < cur.segs.length && cur.done ? 'Продолжить преобразование' : 'Преобразовать в аудиофайл';
@@ -451,6 +475,7 @@
   async function start() {
     var text = clean(src.value);
     if (text.length < 2) { say('Сначала загрузите файл или вставьте текст.', true); src.focus(); return; }
+    skiraNote = '';
     if (cur && cur.text === text && cur.voice === voice() && cur.mode === mode() && cur.done < cur.segs.length) { convert(); return; }
     pause(); stopDevice();
     var m = mode(), body = text, name = docName || text.slice(0, 40).replace(/\s+/g, ' ');
@@ -458,11 +483,10 @@
       if (text.length < 200) { say('Аудиообзор подходит для документа хотя бы из нескольких абзацев. Для короткого текста выберите «Полное чтение».', true); return; }
       say('Готовлю краткий обзор документа…'); go.disabled = true;
       try {
-        var r = await fetch(API + '/skira', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text.slice(0, 120000) }) });
-        var j = await r.json();
+        var j = await api('/skira', { text: text.slice(0, 120000) }, 60000);
         if (j.error || !j.t) throw new Error(j.error || 'empty');
         body = j.t; name = 'Обзор: ' + name;
-      } catch (e) { m = 'full'; body = text; say('Обзор сейчас недоступен, поэтому читаем весь текст.'); }
+      } catch (e) { m = 'full'; body = text; skiraNote = ' Обзор сейчас недоступен (возможно, его блокирует интернет-фильтр), поэтому преобразован весь текст.'; say('Обзор сейчас недоступен, поэтому читаем весь текст.'); }
       go.disabled = false;
     }
     var sp = split(body);
