@@ -15,12 +15,12 @@
   }
   var workerP = null;
   function worker() {
-    if (!workerP) {
-      workerP = (window.Tesseract ? Promise.resolve() : script(V + 'tesseract.min.js')).then(function () {
-        return window.Tesseract.createWorker('heb', 1, { workerPath: V + 'worker.min.js', corePath: V + 'core/', langPath: V + 'lang', gzip: true });
-      }).catch(function () { workerP = null; throw new Error('load'); });
-    }
+    if (!workerP) workerP = window.kelimOcr.worker('heb').catch(function () { workerP = null; throw new Error('load'); });
     return workerP;
+  }
+  // זיהוי שנתקע לא נשאר תלוי: עוצרים, ובפעם הבאה נפתח worker חדש
+  function recognize(w, img) {
+    return window.kelimOcr.recognize(w, img).catch(function (e) { if (e && e.message === 'stall') { workerP = null; throw new Error('load'); } throw e; });
   }
 
   // ---------- האם שכבת הטקסט של הקובץ אמיתית ----------
@@ -60,7 +60,7 @@
   function score(w, c) {
     
     var part = crop(c, c.width * 0.08, c.height * 0.22, c.width * 0.84, c.height * 0.45);
-    return w.recognize(part).then(function (r) { return String(r.data.text || '').replace(/[^א-ת]/g, '').length < 15 ? r.data.confidence / 2 : r.data.confidence; });
+    return recognize(w, part).then(function (r) { return String(r.data.text || '').replace(/[^א-ת]/g, '').length < 15 ? r.data.confidence / 2 : r.data.confidence; });
   }
   // מנסים את הכיוונים לפי הסדר, ועוצרים בראשון שנקרא טוב
   function orient(w, src, state) {
@@ -129,7 +129,7 @@
       return orient(w, src, state).then(function (deg) {
         var texts = [], confs = [];
         return spread(rotate(src, deg)).reduce(function (chain, part) {
-          return chain.then(function () { return w.recognize(part); }).then(function (r) {
+          return chain.then(function () { return recognize(w, part); }).then(function (r) {
             var t = tidy(r.data, state.heads || (state.heads = {}));
             if (r.data.confidence >= 40 && t.length >= 10) { texts.push(t); confs.push(r.data.confidence); }
           });

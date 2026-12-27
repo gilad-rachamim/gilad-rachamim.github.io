@@ -266,7 +266,7 @@ def main():
             "head": '<link rel="stylesheet" href="/assets/tochen-hakraa.css"><link rel="stylesheet" href="/assets/seo-txt.css">'
                     '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'
                     % (json.dumps(ld, ensure_ascii=False), json.dumps(app, ensure_ascii=False)),
-            "foot": '<script src="/assets/hakraa-ocr.js" defer></script><script src="/assets/tochen-hakraa.js" defer></script>',
+            "foot": '<script src="/assets/ocr-engine.js" defer></script><script src="/assets/hakraa-ocr.js" defer></script><script src="/assets/tochen-hakraa.js" defer></script>',
         }
         h = ["<!--meta " + json.dumps(meta, ensure_ascii=False, indent=2) + " -->"]
         h.append('<header class="k-hero">\n  <h1>%s</h1>\n  <p class="sub">%s</p>\n  <p class="hk-free">חינם · בלי הרשמה · בלי פרסומות · נגיש לקורא מסך ולמקלדת</p>\n</header>' % (p["h1"], p["sub"]))
