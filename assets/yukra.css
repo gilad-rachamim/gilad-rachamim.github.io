@@ -84,3 +84,5 @@ body.tool-v2 main #bmi-res{min-height:325px}
 body.tool-v2[data-site] main header.k-hero .k-favtop{top:44px!important;left:22px!important}
 @media(max-width:600px){body.tool-v2[data-site] main header.k-hero .k-favtop{top:30px!important;left:12px!important}
 body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:center;gap:8px;flex-wrap:wrap}}
+/* למילים בגמרא: שומרים מקום לכלי לפני שנטען, בלי קפיצה */
+body.tool-v2 main #gm-app{min-height:100vh}
