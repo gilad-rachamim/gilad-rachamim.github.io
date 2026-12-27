@@ -51,6 +51,7 @@ def sample(n=60):
         layout = "matana" if meta.get("bare") else "kelim" if meta.get("site") else "mohel"
         groups.setdefault((layout, meta.get("site", ""), foreign, hub, dyn), []).append(path)
     out = [p for p in MUST if (SRC / p.strip("/") / "index.html").exists()]
+    out += ["/kelim/fr/", "/ru/"]  # דפי בית זרים, נוצרים ב-build.py
     i = 0
     while len(out) < n and i < 20:
         for g in groups.values():
@@ -66,7 +67,7 @@ def variants(path, html):
     """(בלי העיצוב, עם העיצוב) מתוך ה-HTML החי."""
     m = re.search(r'<body class="([^"]*)"', html)
     live = m.group(1).split() if m else []
-    base = [c for c in live if c not in ("tool-v2", "yk-page", "home-v2")]
+    base = [c for c in live if c not in ("tool-v2", "yk-page", "home-v2", "yk-hub")]
     bare = html.replace(yukra.CSS, "")
 
     def with_body(h, classes):
@@ -75,6 +76,9 @@ def variants(path, html):
     meta, _ = meta_of(path)
     meta = dict(meta, body_class=" ".join(c for c in ("home-v2",) if c in live), head=yukra.CSS if "home-v2" in live else "")
     meta.setdefault("site", "")
+    dt = re.search(r'<body[^>]*data-tool="([^"]+)"', html)
+    if dt and dt[1].startswith(yukra.HUBS):  # דפי בית זרים: אין להם קובץ מקור
+        meta.update(tool=dt[1], body_class="")
     if "tool-v2" in meta_of(path)[0].get("body_class", ""):
         meta.update(body_class="tool-v2", head=yukra.CSS)
     res = yukra.apply(path, meta, bare)
