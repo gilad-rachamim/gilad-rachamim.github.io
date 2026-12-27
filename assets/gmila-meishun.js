@@ -107,6 +107,47 @@
     stepClock();
   }
 
+  /* קלפי חיזוק */
+  var ART = {
+    wave: '<path d="M6 40c9-12 17-12 26 0s17 12 26 0"/><path d="M6 52c9-12 17-12 26 0s17 12 26 0"/><circle cx="46" cy="16" r="7"/>',
+    clock: '<circle cx="32" cy="32" r="24"/><path d="M32 18v15l10 7"/>',
+    heart: '<path d="M32 54S8 41 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 30-24 30z"/>',
+    sprout: '<path d="M32 56V30"/><path d="M32 34C16 34 12 22 12 14c14 0 20 8 20 20zM32 30c0-14 8-20 20-20 0 12-6 20-20 20z"/><path d="M18 56h28"/>',
+    mountain: '<path d="M4 54 24 20l10 17 7-10 19 27z"/><path d="M24 20V6h12l-4 4 4 4H24"/>',
+    gift: '<path d="M10 28h44v28H10zM6 18h52v10H6zM32 18v38"/><path d="M32 18c-18 0-14-18 0 0 14-18 18 0 0 0z"/>',
+    friend: '<circle cx="21" cy="20" r="9"/><circle cx="45" cy="24" r="7"/><path d="M5 54c0-24 32-24 32 0M38 40c10-7 21 0 21 14"/>',
+    drop: '<path d="M32 6S14 28 14 39a18 18 0 0 0 36 0C50 28 32 6 32 6z"/><path d="M23 40a9 9 0 0 0 8 9"/>',
+    sun: '<circle cx="32" cy="32" r="12"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7"/>',
+    star: '<path d="m32 6 8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 25l18-2z"/>'
+  };
+  var CARDS = [
+    ['wave', 'הדחף הוא גל. הוא עולה, מגיע לשיא ויורד.'],
+    ['clock', 'לא צריך לנצח לתמיד. רק את חמש הדקות האלה.'],
+    ['mountain', 'את הצעד הקשה כבר עשיתם: החלטתם.'],
+    ['sun', 'יום אחד בכל פעם. היום הזה מספיק.'],
+    ['heart', 'כל סיגריה שלא עישנתם היא מתנה ללב שלכם.'],
+    ['sprout', 'מעידה היא לא כישלון. ממשיכים לצמוח מכאן.'],
+    ['drop', 'כוס מים, נשימה עמוקה, וממשיכים.'],
+    ['gift', 'הכסף שנשאר בכיס מחכה לדבר שאתם באמת רוצים.'],
+    ['friend', 'אתם לא לבד. תתקשרו עכשיו לחבר.'],
+    ['star', 'אתם בוחרים, לא ההרגל.']
+  ];
+  var deckAt = Math.floor(Date.now() / D) % CARDS.length;
+  function drawCard(box, card, i) {
+    box.setAttribute('data-c', i % 6);
+    // הציורים קבועים בקוד; הטקסט נכנס רק כ-textContent
+    box.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true">' + ART[card[0]] + '</svg>';
+    if (card[2]) box.appendChild(el('small', card[2]));
+    box.appendChild(el('p', card[1]));
+    box.classList.remove('gm-flip'); void box.offsetWidth; box.classList.add('gm-flip');
+  }
+  function showDeck() {
+    var all = S.msg ? [['heart', S.msg, 'הסיבה שלי']].concat(CARDS) : CARDS;
+    var i = deckAt % all.length;
+    drawCard($('gm-kc'), all[i], i);
+  }
+  $('gm-kc-next').addEventListener('click', function () { deckAt++; showDeck(); used('card_draw'); });
+
   var HEALTH = [
     [20 * 60000, '20 דקות', 'הדופק ולחץ הדם יורדים'],
     [12 * H, '12 שעות', 'רמת הפחמן החד-חמצני בדם חוזרת לנורמה'],
@@ -118,13 +159,14 @@
     [15 * 365 * D, '15 שנים', 'הסיכון למחלת לב כלילית כמו של מי שלא מעשן']
   ];
 
+  var HEALTH_ICON = ['💓', '🌬️', '🫁', '😮‍💨', '❤️', '🧠', '🎗️', '🏆'];
   function renderHealth() {
     var s = S.mode === 'step' ? (S.sh.run ? Date.now() - S.sh.run : 0) : calc().streak, next = true;
-    fill($('gm-health'), HEALTH.map(function (h) {
+    fill($('gm-health'), HEALTH.map(function (h, i) {
       var done = s >= h[0], li = el('li'), mark = done ? '✅ הגעתם' : next ? '⏳ הבא בתור' : '○ בהמשך';
+      li.setAttribute('data-state', done ? 'done' : next ? 'next' : 'later'); li.setAttribute('data-c', i % 6);
       if (!done) next = false;
-      var span = el('span'); span.appendChild(el('b', h[1] + ': ')); span.appendChild(document.createTextNode(h[2]));
-      li.appendChild(span); li.appendChild(el('small', mark));
+      li.appendChild(el('i', HEALTH_ICON[i])); li.appendChild(el('b', h[1])); li.appendChild(el('span', h[2])); li.appendChild(el('small', mark));
       return li;
     }));
   }
@@ -137,8 +179,9 @@
       ['100 ₪ בכיס', c.money >= 100], ['1,000 ₪ בכיס', c.money >= 1000], ['100 שלא עישנתם', c.units >= 100],
       ['דחף ראשון שעבר', res >= 1], ['10 דחפים שעברו', res >= 10], ['50 דחפים שעברו', res >= 50]
     ];
-    fill($('gm-awards'), list.map(function (a) {
-      var li = el('li'); li.appendChild(el('span', a[0])); li.appendChild(el('small', a[1] ? '🏆 הושג' : 'עוד לא'));
+    fill($('gm-awards'), list.map(function (a, i) {
+      var li = el('li'); li.setAttribute('data-state', a[1] ? 'done' : 'later'); li.setAttribute('data-c', i % 6);
+      li.appendChild(el('i', a[1] ? '🏆' : '🔒')); li.appendChild(el('b', a[0])); li.appendChild(el('small', a[1] ? 'הושג' : 'עוד לא'));
       return li;
     }));
   }
@@ -203,7 +246,7 @@
   function render() {
     $('gm-demo').hidden = !S.demo;
     $('gm-step-card').hidden = S.mode !== 'step';
-    tick(); renderHealth(); renderAwards(); renderGoal(); renderLog(); renderSheet();
+    tick(); showDeck(); renderHealth(); renderAwards(); renderGoal(); renderLog(); renderSheet();
   }
 
   /* טופס הפרטים */
@@ -264,6 +307,7 @@
     $('gm-urge').hidden = false; began = Date.now(); end = began + 5 * 60000;
     $('gm-mine').textContent = $('gm-mymsg').value || 'הדחף הוא גל: הוא עולה, מגיע לשיא ויורד. חכו לו.';
     clearInterval(timer); urgeTick(); timer = setInterval(urgeTick, 500);
+    var k = Math.floor(Math.random() * CARDS.length); drawCard($('gm-kc-urge'), CARDS[k], k);
     $('gm-urge-h').focus(); used('urge_start');
   });
   function closeUrge() { clearInterval(timer); $('gm-urge').hidden = true; $('gm-urge-btn').focus(); }
