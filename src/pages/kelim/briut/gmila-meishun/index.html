@@ -48,9 +48,16 @@
   <p id="gm-msg" role="status" aria-live="polite"></p>
 </section>
 
+<section class="gm-card no-print" aria-labelledby="gm-deck-h">
+  <h2 id="gm-deck-h">קלפי חיזוק</h2>
+  <div class="gm-deck"><div class="gm-kc" id="gm-kc" aria-live="polite"></div></div>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-kc-next">🃏 לשלוף קלף</button></div>
+</section>
+
 <section class="gm-card gm-urge no-print" id="gm-urge" aria-labelledby="gm-urge-h" hidden>
   <h2 id="gm-urge-h" tabindex="-1">חמש דקות, והדחף נחלש</h2>
   <p class="gm-mine" id="gm-mine"></p>
+  <div class="gm-kc gm-kc-small" id="gm-kc-urge"></div>
   <p class="gm-clock" id="gm-count" role="timer">5:00</p>
   <div class="gm-circle" id="gm-circle" aria-hidden="true"></div>
   <p id="gm-breath" aria-live="polite"></p>
@@ -92,13 +99,13 @@
 
 <section class="gm-card no-print" aria-labelledby="gm-health-h">
   <h2 id="gm-health-h">ציר הבריאות אחרי ההפסקה</h2>
-  <ul class="gm-list" id="gm-health"></ul>
+  <ul class="gm-cards gm-cards-wide" id="gm-health"></ul>
   <p class="gm-note">מקור: <a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">ארגון הבריאות העולמי</a> (דף מ-25.2.2020, נבדק ב-26.12.2026). אלה נתונים כלליים, לא מדידה של הגוף שלכם. הסימון לפי הרצף הנוכחי.</p>
 </section>
 
 <section class="gm-card no-print" aria-labelledby="gm-aw-h">
   <h2 id="gm-aw-h">ההישגים שלי</h2>
-  <ul class="gm-list" id="gm-awards"></ul>
+  <ul class="gm-cards" id="gm-awards"></ul>
   <div class="gm-row"><button type="button" class="btn btn-line" id="gm-card-btn">🖼️ ליצור כרטיס לשיתוף</button><button type="button" class="btn btn-gold" id="gm-share" hidden>לשתף או להוריד</button></div>
   <canvas id="gm-canvas" width="1080" height="1350" role="img" aria-label="כרטיס שיתוף" hidden></canvas>
 </section>
@@ -147,7 +154,7 @@
 <h2>עזרה בחינם בישראל</h2>
 <p>לפי אתר gov.il, סדנאות וליווי אישי לגמילה ניתנים ללא עלות דרך קופות החולים. אפשר לבחור בייעוץ טלפוני אישי או בסדנה קבוצתית, פנים אל פנים או מקוונת. הסדנאות הקבוצתיות מגיל 18, וצעירים יותר מופנים לייעוץ אישי. על תרופות ותחליפי ניקוטין יש הנחה בליווי רופא המשפחה. דף הסיכום שלמעלה אוסף את מה שכדאי להביא לפגישה הראשונה, עם מספרי הטלפון.</p>
 <h2>מה יש בכלי ומה אין בו</h2>
-<p>יש בו שעון זמן נקי, חישוב חיסכון, ציר בריאות, הישגים, כפתור דחף עם נשימה, יומן ושעות מסוכנות, קובץ תזכורות, יעד חיסכון, דף להדפסה, כרטיס לשיתוף וגיבוי. אין בו קהילה, צ׳אט או מאמן, והוא לא מחליף אותם. הוא גם לא ייעוץ רפואי: בהריון, במחלות לב וריאה, או כשלוקחים תרופות קבועות, מדברים עם הרופא על דרך הגמילה.</p>
+<p>יש בו שעון זמן נקי, חישוב חיסכון, ציר בריאות, הישגים, כפתור דחף עם נשימה, קלפי חיזוק, יומן ושעות מסוכנות, קובץ תזכורות, יעד חיסכון, דף להדפסה, כרטיס לשיתוף וגיבוי. אין בו קהילה, צ׳אט או מאמן, והוא לא מחליף אותם. הוא גם לא ייעוץ רפואי: בהריון, במחלות לב וריאה, או כשלוקחים תרופות קבועות, מדברים עם הרופא על דרך הגמילה.</p>
 <h2>עוד כלים שיעזרו</h2>
 <ul><li><a class="gold" href="/kelim/briut/madadim/">יומן מדדים</a> למעקב לחץ דם ודופק אחרי ההפסקה.</li><li><a class="gold" href="/kelim/briut/trufot/">תזכורת תרופות</a> למי שקיבל טיפול תרופתי.</li><li><a class="gold" href="/kelim/briut/shena/">מחשבון שינה</a> לשבועות שבהם השינה משתבשת.</li><li><a class="gold" href="/kelim/briut/mayim/">מחשבון מים</a>: כוס מים היא עזרה ראשונה לדחף.</li><li><a class="gold" href="/kelim/briut/kaloriot/">מחשבון קלוריות</a> למי שחושש מעלייה במשקל.</li><li><a class="gold" href="/kelim/briut/">כל הכלים לבריאות</a>.</li></ul>
 </section>
