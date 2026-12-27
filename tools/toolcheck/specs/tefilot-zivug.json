@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/zivug/",
+ "steps": [
+  {
+   "fill": "[data-g48-name]",
+   "value": "אלעזר"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g48-text]",
+  "contains": "אלעזר"
+ },
+ "timeout": 30
+}

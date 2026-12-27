@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/brachot/keshet/",
+ "steps": [
+  {
+   "click": "[data-g48-nusach=\"marokko\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g48-bless]",
+  "contains": "בָּרוּךְ זוֹכֵר הַבְּרִית"
+ },
+ "timeout": 30
+}

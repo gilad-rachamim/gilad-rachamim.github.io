@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/seder-peulot-heshbon/",
+ "steps": [
+  {
+   "fill": "#g108a-ex",
+   "value": "7+3*9"
+  },
+  {
+   "click": "#g108a-solve"
+  }
+ ],
+ "expect": {
+  "selector": "#g108a-sres",
+  "contains": "34"
+ },
+ "timeout": 30
+}

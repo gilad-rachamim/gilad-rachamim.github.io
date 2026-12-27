@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/reidat-adama/",
+ "steps": [
+  {
+   "fill": "#g109a-m1",
+   "value": "8"
+  },
+  {
+   "fill": "#g109a-m2",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": ".g109a-mag",
+  "contains": "רעידה 8 לעומת 5: התנודה גדולה פי 1,000, "
+ },
+ "timeout": 30
+}

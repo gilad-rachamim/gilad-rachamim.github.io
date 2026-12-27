@@ -41,12 +41,20 @@
   function later(fn) { clearTimeout(timer); timer = setTimeout(fn, document.hidden ? 20000 : POLL); }
 
   // ---------- שרת ----------
+  // בקשה לשרת עם מגבלת זמן: בלי זה שרת חסום (סינון אינטרנט) משאיר את המסך תקוע לנצח
+  function net(url, o, ms, read) {
+    var ac = window.AbortController ? new AbortController() : null; if (ac) o.signal = ac.signal;
+    return new Promise(function (ok, bad) {
+      var t = setTimeout(function () { bad(new Error('timeout')); if (ac) ac.abort(); }, ms);
+      window.fetch(url, o).then(read).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); bad(e); });
+    });
+  }
   function api(path, body, retried) {
     var h = {}, o = { headers: h };
     if (store.id) h['X-Web'] = store.id + '.' + store.sig;
     if (body !== undefined) { o.method = 'POST'; h['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
-    return window.fetch(HUB + path, o).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
+    return net(HUB + path, o, 30000, function (r) {
+      return r.json().then(function (j) { // תשובה שאינה JSON (דף חסימה) = אין שרת
         j.status = r.status;
         if (r.status === 403 && j.why === 'auth' && path !== '/kf/web/hello') {
           delete store.id; delete store.sig; store.base = 0; events = []; seq = 0; from = 0; saveStore();
@@ -79,7 +87,7 @@
     write(PEND, null); box.hidden = true; track('akordim_yt_start');
     if (/^(https?:\/\/|(www\.|m\.)?youtu)/i.test(name)) { make(name); return; }
     message('מחפשים את השיר…');
-    window.fetch(HUB + '/kf/web/find?q=' + encodeURIComponent(name.slice(0, 80))).then(function (r) {
+    net(HUB + '/kf/web/find?q=' + encodeURIComponent(name.slice(0, 80)), {}, 30000, function (r) {
       if (r.status === 429) return { limited: true };
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -209,7 +217,7 @@
 
   // ---------- אקורדים ----------
   function chords(token, name) {
-    var me = stop(), t0 = Date.now();
+    var me = stop(), t0 = Date.now(), misses = 0;
     write(PEND, { token: token, name: name, t: Date.now() });
     message('מזהים את האקורדים' + (name ? ' של ' + name : '') + '… זה לוקח בדרך כלל 2 עד 4 דקות.');
     function again() { return button('לנסות שוב', function () { chords(token, name); }, true); }
@@ -221,13 +229,16 @@
     function ask() {
       ensureId().then(function () { return api('/kf/web/chords', { token: token }); }).then(function (j) {
         if (me !== run) return;
+        misses = 0;
         // j.status הוא קוד ה-HTTP (api), לכן "מוכן" מזוהה לפי הטקסט
         if (j.ok && j.text) { ready(j.text, j.title || name || ''); return; }
         if (j.ok) { retry(); return; }
         failed(j.why);
       }).catch(function (err) {
         if (me !== run) return;
-        if (err && err.why) failed('auth'); else retry();
+        if (err && err.why) failed('auth');
+        else if (++misses >= 3) { stop(); message(NONET, [again()]); } // שלוש פעמים בלי תשובה: אומרים, ולא ממתינים 7 דקות
+        else retry();
       });
     }
     ask();

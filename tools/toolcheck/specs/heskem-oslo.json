@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/heskem-oslo/",
+ "steps": [
+  {
+   "click": ".g109a-tl button >> nth=1"
+  }
+ ],
+ "expect": {
+  "selector": ".g109a-info",
+  "contains": "1991: ועידת מדריד. ועידת מדריד כינסה נצי"
+ },
+ "timeout": 30
+}

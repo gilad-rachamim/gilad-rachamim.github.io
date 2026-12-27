@@ -1,0 +1,9 @@
+.g107e-f{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-weight:600}
+.g107e-f input,.g107e-f select{min-height:44px;font-size:1rem;padding:6px 10px;width:100%;box-sizing:border-box}
+.g107e-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g107e-row button{min-height:48px;flex:1 1 140px}
+.g107e-row button:disabled{opacity:.5}
+.g107e-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0}
+.g107e-q button{margin:4px 2px;min-height:44px}
+.g107e-q button.ok{background:#16794a;color:#fff}
+.g107e-q button.no{background:#b42318;color:#fff}

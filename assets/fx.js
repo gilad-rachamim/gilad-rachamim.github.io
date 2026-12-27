@@ -13,10 +13,10 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("fx-show"); e.target.classList.remove("fx-wait"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -5% 0px" });
   var els = document.querySelectorAll("main :is(.bk, .biz li, .o-card, .h-cat, .sh-card, .dom>*, .card)");
-  for (var j = 0; j < els.length; j++) {
-    if (els[j].getBoundingClientRect().top < innerHeight || els[j].classList.contains("rv")) continue;
-    els[j].classList.add("fx-wait"); io.observe(els[j]);
-  }
+  if (els.length > 150) return; // דפי בית עם מאות כרטיסים: בלי אנימציית העלייה (חוסמת את הטלפון)
+  // קודם כל המדידות ורק אז השינויים: מדידה אחרי כל שינוי מחשבת את הפריסה מחדש (18 שניות בדפי הבית בשפות עם מאות כרטיסים)
+  var below = [].filter.call(els, function (el) { return !el.classList.contains("rv") && el.getBoundingClientRect().top >= innerHeight; });
+  below.forEach(function (el) { el.classList.add("fx-wait"); io.observe(el); });
 })();
 
 /* הטיה תלת-ממדית עדינה (6 מעלות) לפי מקום האצבע או העכבר, ופתיחת כריכה כשהספר במרכז המסך */

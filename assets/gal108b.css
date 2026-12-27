@@ -1,0 +1,9 @@
+.g108b-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+.g108b-row button{min-height:44px;min-width:96px}
+.g108b-row button[aria-pressed=true]{outline:3px solid #c9a227}
+.g108b-row button.up{background:#c9a227;color:#111}
+.g108b-svg{display:block;width:160px;max-width:100%;margin:4px auto;height:auto}
+.g108b-q{border:1px solid #8885;border-radius:12px;padding:8px 10px;margin:8px 0;text-align:center}
+.g108b-q button{margin:4px 2px;min-height:44px}
+.g108b-q button.ok{background:#16794a;color:#fff}
+.g108b-q button.no{background:#b42318;color:#fff}

@@ -1,0 +1,35 @@
+{
+ "page": "/kelim/shir/akordim/miyoutube/",
+ "steps": [
+  {
+   "fill": "#yt-q",
+   "value": "שיר לדוגמה"
+  },
+  {
+   "click": "#yt-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#yt-status",
+  "matches": "עוד לא במאגר"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*workers.dev/kf/web/find*",
+   "error": {
+    "selector": "#yt-status",
+    "matches": "אין תשובה מהשרת"
+   },
+   "within": 120
+  }
+ ],
+ "mock": [
+  {
+   "url": "*workers.dev/kf/web/find*",
+   "json": {
+    "found": false
+   }
+  }
+ ]
+}

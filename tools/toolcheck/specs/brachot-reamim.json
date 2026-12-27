@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/brachot/reamim/",
+ "steps": [
+  {
+   "click": "[data-g49-nusach=\"marokko\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-bless]",
+  "contains": "בָּרוּךְ עוֹשֶׂה"
+ },
+ "timeout": 30
+}

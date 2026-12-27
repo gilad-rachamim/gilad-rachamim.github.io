@@ -54,6 +54,14 @@
   var HAS_D = typeof self !== 'undefined' && 'LanguageDetector' in self;
   var detector = null, detectorTried = false, lastForeign = 'en';
 
+  // כרום לפעמים לא מחזיר שום תשובה (דפדפן מוטמע, מודל שלא ירד) – לכל קריאה למנוע המובנה יש זמן קצוב
+  var engineStuck = false;
+  function limit(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (_, bad) { t = setTimeout(function () { bad(new Error('stuck')); }, ms); })])
+      .finally(function () { clearTimeout(t); });
+  }
+
   function scriptGuess(t) {
     var c = function (re) { var m = t.match(re); return m ? m.length : 0; };
     var counts = {
@@ -76,11 +84,11 @@
       try {
         if (!detector && !detectorTried) {
           detectorTried = true;
-          var av = await LanguageDetector.availability();
-          if (av === 'available') detector = await LanguageDetector.create();
+          var av = await limit(LanguageDetector.availability(), 4000);
+          if (av === 'available') detector = await limit(LanguageDetector.create(), 8000);
         }
         if (detector) {
-          var r = await detector.detect(t.slice(0, 600));
+          var r = await limit(detector.detect(t.slice(0, 600)), 5000);
           if (r && r[0] && r[0].confidence > 0.5) {
             var code = String(r[0].detectedLanguage).split('-')[0];
             if (code === 'iw') code = 'he';
@@ -100,8 +108,9 @@
     if (!HAS_T) return 'no';
     var k = pk(a, b);
     if (pairState[k] === 'available') return 'available';
-    try { pairState[k] = await Translator.availability({ sourceLanguage: a, targetLanguage: b }); }
-    catch (e) { pairState[k] = 'no'; }
+    if (engineStuck) return 'no';
+    try { pairState[k] = await limit(Translator.availability({ sourceLanguage: a, targetLanguage: b }), 5000); }
+    catch (e) { if (e && e.message === 'stuck') engineStuck = true; pairState[k] = 'no'; }
     return pairState[k];
   }
 
@@ -112,10 +121,15 @@
     dlBox.hidden = false; prog.style.width = '3%';
     $('tg-dl-t').textContent = 'Chrome descarga una sola vez el modelo de traducción: ' + NAME[a] + ' ↔ ' + NAME[b] + '. Después es rápido y funciona incluso sin conexión.';
     try {
-      var tr = await Translator.create({
+      var timer, arm;
+      var stall = new Promise(function (_, bad) { arm = function (ms) { clearTimeout(timer); timer = setTimeout(function () { bad(new Error('stuck')); }, ms); }; });
+      arm(20000);
+      var making = Translator.create({
         sourceLanguage: a, targetLanguage: b,
-        monitor: function (m) { m.addEventListener('downloadprogress', function (e) { prog.style.width = Math.max(3, Math.round(e.loaded * 100)) + '%'; setStatus('Descargando el modelo de traducción… ' + Math.round(e.loaded * 100) + '%'); }); }
+        monitor: function (m) { m.addEventListener('downloadprogress', function (e) { arm(e.loaded >= 1 ? 90000 : 30000); prog.style.width = Math.max(3, Math.round(e.loaded * 100)) + '%'; setStatus('Descargando el modelo de traducción… ' + Math.round(e.loaded * 100) + '%'); }); }
       });
+      var tr;
+      try { tr = await Promise.race([making, stall]); } finally { clearTimeout(timer); }
       translators[k] = tr; pairState[k] = 'available';
       track('download');
       return tr;
@@ -181,28 +195,41 @@
     if (a === b) return text;
     var av = await chromeAvail(a, b);
     var tr = null;
-    if (av === 'available') tr = await chromeCreate(a, b);
-    else if ((av === 'downloadable' || av === 'downloading') && fromClick) tr = await chromeCreate(a, b);
+    if (av === 'available' || ((av === 'downloadable' || av === 'downloading') && fromClick)) {
+      try { tr = await chromeCreate(a, b); }
+      catch (err) {
+        if (err && err.name === 'NotAllowedError') { err.needClick = true; throw err; }
+        if (err && err.message === 'stuck') engineStuck = true;
+      }
+    }
     else if (av === 'downloadable' || av === 'downloading') {
       var e = new Error('need-click'); e.needClick = true; throw e;
     }
     var g = applyGlossary(text);
     var joined = null;
-    if (!tr) {
-      // השרת של מיזם הכלים (Gemini / Llama), ואם הוא עמוס או שנגמרה המכסה – MyMemory
-      try { joined = await serverTranslate(g.text, a, b); usedEngine = 'server'; }
-      catch (e) { if (e && e.message === 'too_long') throw e; joined = null; }
-    }
-    if (joined == null) {
+    async function byLines(one) {
       var lines = g.text.split('\n'), res = [];
       for (var i = 0; i < lines.length; i++) {
         var ln = lines[i];
         if (!ln.trim()) { res.push(ln); continue; }
         if (lines.length > 40 && i % 15 === 0) setStatus('Traduciendo… ' + Math.round(i * 100 / lines.length) + '%');
-        if (tr) { res.push(await tr.translate(ln)); usedEngine = 'chrome'; }
-        else { res.push(await fallbackTranslate(ln, a, b)); usedEngine = 'mm'; }
+        res.push(await one(ln));
       }
-      joined = res.join('\n');
+      return res.join('\n');
+    }
+    if (tr) {
+      try { joined = await byLines(function (ln) { return limit(tr.translate(ln), 30000); }); usedEngine = 'chrome'; }
+      catch (err) { engineStuck = true; delete translators[pk(a, b)]; delete pairState[pk(a, b)]; }
+    }
+    if (joined == null) {
+      if (engineStuck) setStatus('El traductor del navegador no responde; pasamos al servidor de traducción…');
+      // השרת של מיזם הכלים (Gemini / Llama), ואם הוא עמוס או שנגמרה המכסה – MyMemory
+      try { joined = await serverTranslate(g.text, a, b); usedEngine = 'server'; }
+      catch (e) { if (e && e.message === 'too_long') throw e; joined = null; }
+    }
+    if (joined == null) {
+      joined = await byLines(function (ln) { return fallbackTranslate(ln, a, b); });
+      usedEngine = 'mm';
     }
     var outT = restoreGlossary(joined, g.map);
     if (b === 'he') outT = stripNiqqud(outT);
@@ -241,6 +268,7 @@
   }
 
   function showEngine() {
+    if (engineStuck && (usedEngine === 'server' || usedEngine === 'mm')) { engineEl.textContent = 'El traductor del navegador no respondió, así que tradujo un servidor. El texto se envió solo para traducirlo (a nuestro servidor o, si está ocupado, a MyMemory).'; return; }
     if (usedEngine === 'chrome') engineEl.textContent = '🔒 Traducido en su computadora con la traducción integrada del navegador. El texto no se envía a ningún lado.';
     else if (usedEngine === 'server') engineEl.textContent = 'Traducido en el servidor de traducción del proyecto de herramientas. El texto se envía solo para traducirlo y no lo guardamos. En Chrome de computadora, la traducción se hace en la computadora.';
     else if (usedEngine === 'image') engineEl.textContent = 'El texto se leyó de la imagen y se tradujo en un servidor del proyecto de herramientas. La imagen no se guarda.';

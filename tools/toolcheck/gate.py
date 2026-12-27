@@ -6,15 +6,17 @@ usage (אחרי python build.py):
   python tools/toolcheck/gate.py --all               כל המפרטים
   python tools/toolcheck/gate.py --list              רק מה ייבדק, בלי דפדפן
   python tools/toolcheck/gate.py --from-list FILE    מריץ את מה ש---list כתב
+  --shard 2/6   רק המנה ה-2 מתוך 6 (ב-CI: כמה ריצות מקבילות)
   --base REF   --base-url https://hakelim.com  (בדיקה על האתר החי)
 """
-import argparse, contextlib, functools, http.server, json, pathlib, re, subprocess, sys, threading, time, urllib.parse
+import argparse, concurrent.futures, contextlib, functools, http.server, json, os, pathlib, re, subprocess, sys, threading, time, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPECS = pathlib.Path(__file__).resolve().parent / "specs"
 LANGS = {"en", "es", "fr", "ru", "ar", "am"}
 SHARED_OVER = 30          # קובץ שיותר מ-30 כלים טוענים: לא דורשים מפרט לכולם, מריצים את כל הקיימים
 PARALLEL = 6
+JOBS = int(os.environ.get("TOOLCHECK_JOBS", 4))   # דפים שנבדקים במקביל (רוב הזמן הוא המתנה)
 BIG = 300_000             # תשובה גדולה מזה היא "קובץ כבד" שחייבים להצהיר עליו
 PHONE = {"width": 390, "height": 844}
 ANALYTICS = re.compile(r"googletagmanager|google-analytics|facebook\.(net|com)|clarity\.ms|doubleclick|googleadservices|googlesyndication")
@@ -404,35 +406,66 @@ def check(browser, base, url, spec, seen, tested=()):
     return fails
 
 
+def page_fails(browser, base, url, specs, root, base_url):
+    found = find_specs(url, specs)
+    if not found:
+        return ["אין מפרט בדיקה. להוסיף tools/toolcheck/specs/<שם>.json (ראו tools/toolcheck/README.md)"]
+    if not base_url and not (pathlib.Path(root) / url.strip("/") / "index.html").is_file():
+        return ["הדף לא בנוי (להריץ קודם python build.py)"]
+    seen, fails = set(), []
+    tested = [h["block"] for spec in found for h in spec.get("heavy", [])]   # חסימה נבדקת פעם אחת לדף
+    for spec in found:
+        fails += check(browser, base, url, spec, seen, tested)
+    if not fails:   # ספרייה שהדף טוען ואף תרחיש לא הפעיל אותה = חלק בכלי שלא נבדק
+        skip = {v for spec in found for v in spec.get("unused_vendor", [])}
+        for v in sorted(d for d in deps("src/pages" + url + "index.html") if d.startswith("assets/vendor/") and d.endswith("/")):
+            if v not in skip and not any(v in q for q in seen):
+                fails.append(f"אף תרחיש לא הפעיל את {v}: להוסיף מפרט שמפעיל את החלק הזה")
+    return list(dict.fromkeys(fails))
+
+
 def run(urls, specs, root, base_url=None):
     from playwright.sync_api import sync_playwright
-    results = {}
+    results, todo, lock = {}, sorted(urls), threading.Lock()
     ctx = contextlib.nullcontext(base_url.rstrip("/")) if base_url else serve(root)
-    with ctx as base, sync_playwright() as p:
-        browser = p.chromium.launch()
-        for url in sorted(urls):
-            t = time.time()
-            found = find_specs(url, specs)
-            if not found:
-                results[url] = ["אין מפרט בדיקה. להוסיף tools/toolcheck/specs/<שם>.json (ראו tools/toolcheck/README.md)"]
-            elif not base_url and not (pathlib.Path(root) / url.strip("/") / "index.html").is_file():
-                results[url] = ["הדף לא בנוי (להריץ קודם python build.py)"]
-            else:
-                seen, fails = set(), []
-                tested = [h["block"] for spec in found for h in spec.get("heavy", [])]   # חסימה נבדקת פעם אחת לדף
-                for spec in found:
-                    fails += check(browser, base, url, spec, seen, tested)
-                if not fails:   # ספרייה שהדף טוען ואף תרחיש לא הפעיל אותה = חלק בכלי שלא נבדק
-                    skip = {v for spec in found for v in spec.get("unused_vendor", [])}
-                    for v in sorted(d for d in deps("src/pages" + url + "index.html") if d.startswith("assets/vendor/") and d.endswith("/")):
-                        if v not in skip and not any(v in q for q in seen):
-                            fails.append(f"אף תרחיש לא הפעיל את {v}: להוסיף מפרט שמפעיל את החלק הזה")
-                results[url] = list(dict.fromkeys(fails))
-            print(("✅ " if not results[url] else "❌ ") + url + f"  ({time.time() - t:.0f} שניות)", flush=True)
-            for f in results[url]:
-                print("     - " + f, flush=True)
-        browser.close()
+
+    def worker(base):
+        # ה-API הסינכרוני של playwright אינו בטוח בין תהליכונים: לכל אחד מופע ודפדפן משלו
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            while True:
+                with lock:
+                    if not todo:
+                        break
+                    url = todo.pop(0)
+                t = time.time()
+                try:
+                    fails = page_fails(browser, base, url, specs, root, base_url)
+                except Exception as e:
+                    fails = ["הבדיקה קרסה: " + str(e).split("\n")[0][:200]]
+                with lock:
+                    results[url] = fails
+                    print(("✅ " if not fails else "❌ ") + url + f"  ({time.time() - t:.0f} שניות)", flush=True)
+                    for f in fails:
+                        print("     - " + f, flush=True)
+            browser.close()
+
+    with ctx as base:
+        n = max(1, min(JOBS, len(todo)))
+        with concurrent.futures.ThreadPoolExecutor(n) as pool:
+            for f in [pool.submit(worker, base) for _ in range(n)]:
+                f.result()
+    for url in set(urls) - set(results):
+        results[url] = ["הדף לא נבדק"]
     return results
+
+
+def shard(urls, part):
+    """מנה i מתוך n. כל המנות יחד = כל הדפים, בלי כפילויות; שפות של אותו כלי מתפזרות."""
+    i, n = map(int, part.split("/"))
+    if not 1 <= i <= n:
+        sys.exit(f"שער כלים: מנה לא חוקית {part}")
+    return set(sorted(urls)[i - 1::n])
 
 
 def main():
@@ -445,6 +478,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--from-list", help="קובץ עם הפלט של --list (ב-CI: נבחר לפני הבנייה, שמשנה קבצים)")
     ap.add_argument("--base-url")
+    ap.add_argument("--shard")
     a = ap.parse_args()
     specs = load_specs()
     if a.from_list:
@@ -465,6 +499,10 @@ def main():
     if not urls:
         print("שער כלים: לא נגעו בלוגיקה של אף כלי")
         return 0
+    if a.shard:   # רק אחרי הוספת השפות, אחרת הן חוזרות לכל מנה
+        urls = shard(urls, a.shard)
+        if not urls:
+            return 0
     bad = {u: f for u, f in run(urls, specs, ROOT, a.base_url).items() if f}
     print(f"\nשער כלים: {len(urls) - len(bad)} עברו, {len(bad)} נכשלו")
     return 1 if bad else 0

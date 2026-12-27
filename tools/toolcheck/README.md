@@ -1,6 +1,6 @@
 # שער כלים
 
-כלי לאתר לא מתמזג בלי הוכחה שהוא עובד. רץ בכל PR בתוך `build-check`, ולכן גם `automerge` מחכה לו.
+כלי לאתר לא מתמזג בלי הוכחה שהוא עובד. רץ בכל PR בתוך `build-check`, ולכן גם `automerge` מחכה לו. ב-CI הדפים מתחלקים לכמה ריצות מקבילות (`toolcheck`, כ-8 דפים לריצה, עד 12), כדי ש-PR גדול לא יחרוג מהזמן.
 
 ## מה נבדק, לכל כלי שהלוגיקה שלו נוספה או השתנתה
 - טעינה ברוחב טלפון (390): בלי שגיאות קונסול, בלי קבצים חסרים, בלי גלילה לצדדים.
@@ -40,6 +40,7 @@ python tools/toolcheck/gate.py                       # מה שהענף שינה
 python tools/toolcheck/gate.py --only /kelim/x/y/    # כלי אחד (ב-Git Bash: MSYS_NO_PATHCONV=1)
 python tools/toolcheck/gate.py --only /kelim/x/y/ --base-url https://hakelim.com   # באתר החי
 python tools/toolcheck/selftest.py                   # שהשער עצמו תופס כלי שבור
+# 4 דפים נבדקים במקביל; TOOLCHECK_JOBS=1 לדיבוג
 ```
 צריך `pip install playwright` ו-`python -m playwright install chromium`.
 

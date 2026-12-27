@@ -113,11 +113,11 @@
     draw();
   }
   function storms(el) {
-    var what = 'barak', late = $(el, 'late'), again = $(el, 'again'), cleared = $(el, 'cleared'), cur = '';
+    var what = 'barak', nusach = 'with', late = $(el, 'late'), again = $(el, 'again'), cleared = $(el, 'cleared'), cur = '';
     var btns = el.querySelectorAll('[data-g49-what]');
     function draw() {
       var r = storm(what, late.checked, again.checked, cleared.checked);
-      cur = r.blessing;
+      cur = nusach === 'marokko' ? r.blessing.replace(OPEN, 'בָּרוּךְ ') : r.blessing;
       $(el, 'verdict').textContent = r.text;
       $(el, 'bless').textContent = cur || 'אין ברכה כעת.';
     }
@@ -125,6 +125,14 @@
       b.addEventListener('click', function () {
         what = b.getAttribute('data-g49-what');
         btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        draw();
+      });
+    });
+    var nb = el.querySelectorAll('[data-g49-nusach]');
+    nb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        nusach = b.getAttribute('data-g49-nusach');
+        nb.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         draw();
       });
     });

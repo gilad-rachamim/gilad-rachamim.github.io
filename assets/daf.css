@@ -72,6 +72,12 @@ html[data-theme="dark"] body[data-tool=kelim_home] main .btn-line{color:#0e3b43;
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(.dom>a,.mv-stats li){background:#fffdf8;color:#122a2f}
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(.badge,.badge.soon){background:#f0dcae;color:#1c1500}
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(h1,h2,h3){color:#0e3b43}
+/* גובר על מסגרת הכחול-סגול של kelim.css, ומשאיר לבן בקטעים הכהים */
+html[data-theme="dark"] body[data-tool=kelim_home] main .k-hero{background:transparent;box-shadow:none}
+html[data-theme="dark"] body[data-tool=kelim_home] main .k-hero h1{color:#0e3b43}
+html[data-theme="dark"] body[data-tool=kelim_home] main .k-hero :is(.sub,p){color:#2c464c}
+html[data-theme="dark"] body[data-tool=kelim_home] main :is(.h-erka,.h-offer) h2{color:#fff}
+html[data-theme="dark"] body[data-tool=kelim_home] main .h-video h2{color:#8ff5c8}
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(section.h-end,.h-ext,.ap-strip,.ap-free,.h-kurs) :is(h2,p),html[data-theme="dark"] body[data-tool=kelim_home] main section.h-end h2{color:#fff}
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(.o-card,.o-body,.o-why){background:#fffdf8!important;color:#122a2f!important}
 html[data-theme="dark"] body[data-tool=kelim_home] main :is(.o-card,.o-why) :is(p,b,h3,span:not(.o-tag)){color:#122a2f!important}
