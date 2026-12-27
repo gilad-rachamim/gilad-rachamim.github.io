@@ -1,0 +1,36 @@
+{
+ "page": "/kelim/machshev/ocr/",
+ "steps": [
+  {
+   "upload": "#oc-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "#oc-go"
+  }
+ ],
+ "expect": {
+  "selector": "#oc-text",
+  "matches": "שלום"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו|נתקעה|נעצר"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "#oc-msg",
+    "matches": "לא הצלחנו|נתקעה|נעצר"
+   },
+   "within": 120
+  }
+ ],
+ "inherit": false
+}
