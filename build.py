@@ -2586,20 +2586,34 @@ for _src, _dst in (("tochen-mail.json", "mail-nusach.json"), ("tochen-mail-fill.
 today = datetime.date.today().isoformat()
 # lastmod אמיתי: התאריך של הקומיט האחרון שנגע בקובץ המקור של הדף (קובץ ששונה ועוד לא נשמר = היום).
 # כשכל הדפים מסומנים "עודכנו היום" גוגל מפסיק לסמוך על התאריך; ככה הוא יודע אילו דפים באמת השתנו.
+BULK_EDIT = 150
 def _git_dates():
     import subprocess
     run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
     try:
-        out = run("-c", "core.quotepath=off", "log", "--format=@%cs", "--name-only", "--", "src/pages")
+        out = run("-c", "core.quotepath=off", "log", "--format=@%cs", "--name-status", "--", "src/pages")
         dirty = run("-c", "core.quotepath=off", "status", "--porcelain", "--untracked-files=all", "--", "src/pages")
     except Exception:
         return {}, set()
-    dates, cur = {}, today
+    # קומיט שמשנה מאות דפים בבת אחת (שם בכל האתר, פירורי לחם) לא מחשב כעדכון תוכן: lastmod של אלפי דפים
+    # ביום אחד מלמד את גוגל להתעלם מהשדה (אבחון "נסרק ולא אונדקס", 27.12.2026). דף חדש תמיד מקבל תאריך.
+    commits = []
     for line in out.splitlines():
         if line.startswith("@"):
-            cur = line[1:]
+            commits.append((line[1:], []))
         elif line.strip():
-            dates.setdefault(line.strip(), cur)
+            parts = line.split("\t")
+            commits[-1][1].append((parts[0][0], parts[-1].strip()))
+    dates, older = {}, {}
+    for cur, files in commits:
+        bulk = sum(1 for st, _ in files if st != "A") > BULK_EDIT
+        for st, f in files:
+            if bulk and st != "A":
+                older.setdefault(f, cur)
+            else:
+                dates.setdefault(f, cur)
+    for f, d in older.items():  # היסטוריה קצרה בלי קומיט ההוספה
+        dates.setdefault(f, d)
     return dates, {l[3:].strip() for l in dirty.splitlines() if l.strip()}
 GIT_DATES, GIT_DIRTY = _git_dates()
 def lastmod(path):
