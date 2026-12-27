@@ -127,3 +127,55 @@
   });
   head.after(box);
 })();
+
+/* מצב כהה: רשת ביטחון לניגודיות. טקסט שיצא כמעט בצבע הרקע (כרטיס שנשאר בהיר, לוח משחק) מקבל צבע קריא. רץ רק במצב כהה. */
+(function () {
+  'use strict';
+  var r = document.documentElement, t = 0, mo = null;
+  function rgb(s) { var m = s && s.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+  function mix(f, b) { return [0, 1, 2].map(function (i) { return f[i] * f[3] + b[i] * (1 - f[3]); }).concat(1); }
+  function lum(c) { var v = [0, 1, 2].map(function (i) { var x = c[i] / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
+  function bgOf(el, seen) {
+    if (!el) return [255, 255, 255, 1];
+    if (seen.has(el)) return seen.get(el);
+    var s = getComputedStyle(el), c = rgb(s.backgroundColor), img = s.backgroundImage, res, p;
+    if (/url\(/.test(img)) res = null;
+    else if (/gradient/.test(img) && (p = (img.match(/rgba?\([^)]+\)/g) || []).map(rgb).filter(function (x) { return x[3] > .5; })).length) {
+      res = [0, 1, 2].map(function (i) { return p.reduce(function (a, x) { return a + x[i]; }, 0) / p.length; }).concat(1);
+    } else if (c && c[3] >= .99) res = c;
+    else { p = bgOf(el.parentElement, seen); res = p && c && c[3] > 0 ? mix(c, p) : p; }
+    seen.set(el, res);
+    return res;
+  }
+  function undo() {
+    document.querySelectorAll('[data-cfix]').forEach(function (e) { e.style.removeProperty('color'); e.style.removeProperty('-webkit-text-fill-color'); e.removeAttribute('data-cfix'); });
+  }
+  function fix() {
+    if (r.getAttribute('data-theme') !== 'dark') return;
+    undo();
+    var seen = new Map(), done = new Set(), list = [], n, el, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while ((n = w.nextNode()) && done.size < 2500) {
+      el = n.parentElement;
+      if (!el || done.has(el) || !n.nodeValue.trim()) continue;
+      done.add(el);
+      if (el.closest('script,style,svg,select,:disabled,[aria-hidden=true]')) continue;
+      var s = getComputedStyle(el), bg, fg;
+      if (s.visibility === 'hidden' || s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text' || s.textShadow !== 'none') continue;
+      bg = bgOf(el, seen); fg = rgb(s.webkitTextFillColor) || rgb(s.color);
+      if (!bg || !fg) continue;
+      var a = lum(mix(fg, bg)), b = lum(bg);
+      if ((Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 3) list.push([el, b > .2 ? '#0b1f23' : '#f6f1e7']);
+    }
+    // קודם כל המדידות ורק אז השינויים
+    list.forEach(function (x) { x[0].style.setProperty('color', x[1], 'important'); x[0].style.setProperty('-webkit-text-fill-color', x[1], 'important'); x[0].setAttribute('data-cfix', ''); });
+  }
+  function later() { if (!t) t = setTimeout(function () { t = 0; fix(); }, 400); }
+  function sync() {
+    if (r.getAttribute('data-theme') === 'dark') {
+      if (!mo && 'MutationObserver' in window) { mo = new MutationObserver(later); mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'aria-pressed'] }); }
+      later();
+    } else { if (mo) { mo.disconnect(); mo = null; } clearTimeout(t); t = 0; undo(); }
+  }
+  if ('MutationObserver' in window) new MutationObserver(sync).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.readyState === 'complete') sync(); else addEventListener('load', sync);
+})();
