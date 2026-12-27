@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shikum_yoman_es",
+ "title": "Registro de gestiones: fecha, contacto y próximo paso",
+ "description": "Anote gestiones con Rehabilitación, Bituaj Leumí, kupat jolim o la reserva: fecha, contacto, respuesta y próximo paso. Gratis, queda en su celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Por qué anotar cada llamada con Rehabilitación o Bituaj Leumí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para recordar con quién habló, qué dijo y cuál es el próximo paso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay recordatorio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba \\\"para cuándo\\\", y el registro muestra qué le toca hacer.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué no escribir en el registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El número de identidad y contraseñas.\"}}, {\"@type\": \"Question\", \"name\": \"¿El registro se envía a algún lugar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Queda en el celular hasta que usted lo envíe.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué conviene llevar un registro de gestiones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para recordar quién dijo qué y cuándo, no tener que explicar todo de nuevo en cada llamada y saber cuándo revisar otra vez.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se anota después de hablar con un empleado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fecha y hora, nombre del empleado, qué se dijo o prometió, número de gestión, y cuál es el próximo paso y cuándo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué ayuda en una apelación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque hay una anotación ordenada de cada gestión y respuesta, con fechas. Eso muestra qué se hizo y cuándo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-yoman-es.js\" defer></script>",
+ "og_title": "Registro de gestiones: no pierda ninguna llamada",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Derechos y rehabilitación",
+   "/kelim/shikum/es/"
+  ],
+  [
+   "Registro de gestiones",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Registro de gestiones: quién dijo qué y cuál es el próximo paso</h1>
+  <p class="sub">"¿Con quién hablé allí? ¿Qué me dijo?" Después de cada llamada o carta, anote aquí dos líneas. Cuando vuelva a llamar, lo tendrá todo a la vista.</p>
+</header>
+<div class="tool">
+  <div class="sk-note" id="yo-demo" hidden><span>Esto es un ejemplo, para que se vea cómo queda. Cuando agregue su primera gestión, el ejemplo se borrará.</span><button class="btn btn-line btn-sm" type="button" id="yo-demo-x">Borrar el ejemplo</button></div>
+  <form class="k-form" id="yo-form" novalidate>
+    <div class="sk-two">
+      <div class="field"><label for="yo-date">¿Cuándo?</label><input id="yo-date" type="date"></div>
+      <div class="field"><label for="yo-how">¿Cómo?</label><select id="yo-how"><option>Teléfono</option><option>Correo electrónico</option><option>Reunión</option><option>Carta</option><option>En el sitio o la aplicación</option><option>WhatsApp</option></select></div>
+    </div>
+    <div class="field"><label for="yo-to">¿A quién me dirigí?</label><input id="yo-to" type="text" maxlength="60" placeholder="Rehabilitación / Bituaj Leumí / kupat jolim…">
+      <div class="sk-chips" id="yo-chips"><button type="button">Rehabilitación</button><button type="button">Bituaj Leumí</button><button type="button">Seguro de salud</button><button type="button">El médico</button><button type="button">Trabajadora social</button><button type="button">La reserva militar</button></div></div>
+    <div class="field"><label for="yo-who">¿Con quién hablé? <span class="opt">(opcional)</span></label><input id="yo-who" type="text" maxlength="60" placeholder="Dana, centro telefónico"></div>
+    <div class="field"><label for="yo-what">¿Qué se dijo?</label><textarea id="yo-what" maxlength="600" placeholder="Dijeron que se recibió el formulario y que habrá respuesta por correo"></textarea></div>
+    <div class="field"><label for="yo-ref">Número de gestión <span class="opt">(opcional, no el número de identidad)</span></label><input id="yo-ref" type="text" maxlength="40" placeholder="Figura en la carta o se dijo en la llamada"></div>
+    <div class="sk-two">
+      <div class="field"><label for="yo-next">El próximo paso <span class="opt">(opcional)</span></label><input id="yo-next" type="text" maxlength="120" placeholder="Revisar si llegó la carta"></div>
+      <div class="field"><label for="yo-due">¿Para cuándo? <span class="opt">(opcional)</span></label><input id="yo-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Guardar en el registro</button>
+    <p class="res" id="yo-msg" aria-live="polite"></p>
+  </form>
+  <section class="sk-wait" id="yo-wait-s"><h2>Me toca a mí</h2><div id="yo-wait"></div></section>
+  <section class="sk-log"><h2>Todas las gestiones</h2><div id="yo-list"></div></section>
+  <div class="sk-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="yo-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar todo el registro</a>
+    <button class="btn btn-line btn-sm" type="button" id="yo-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">El registro ayuda a recordar y organizarse. Qué le corresponde y cuál es el paso correcto, pregúntelo a quien lo atiende. No anote aquí el número de identidad ni contraseñas. Todo se guarda solo en este celular.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 Los derechos en sí: en Shikum App</b><br>¿En qué punto del proceso está? <a class="gold" href="https://shikum.app/journey/stages" target="_blank" rel="noopener">Las etapas del recorrido ante el Departamento de Rehabilitación (en hebreo)</a> se explican en Shikum App, el sitio de nuestro socio (en hebreo). Y si recibió una decisión que no le conviene: <a class="gold" href="https://shikum.app/appeal" target="_blank" rel="noopener">Carta de apelación (en hebreo)</a>.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Registro de gestiones: cuándo me dirigí, a quién, qué dijeron y cuál es el próximo paso. Gratis, queda en el celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Registro de gestiones: quién dijo qué y cuál es el próximo paso</h2>
+  <p>Después de cada llamada o carta anote dos líneas: cuándo, cómo (teléfono, correo, reunión, carta, sitio web o WhatsApp), a quién se dirigió, con quién habló, qué se dijo, y cuál es el próximo paso y para cuándo.</p>
+  <h3>Me toca a mí</h3>
+  <p>El registro muestra qué le toca hacer y cuándo, con recordatorio en el calendario. Cuando vuelva a llamar, lo tendrá todo a la vista. Puede enviar todo el registro por WhatsApp.</p>
+  <p>No anote en el registro el número de identidad ni contraseñas. Qué le corresponde y cuál es el paso correcto, pregúntelo a quien lo atiende. Además: <a class="gold" href="/kelim/shikum/tik/">Carpeta de documentos</a> y <a class="gold" href="/kelim/shikum/vaada/">Preparación para la comisión</a>.</p>
+  <h3>Llamada tras llamada, todo queda escrito</h3>
+  <p>En las gestiones ante organismos grandes uno habla cada vez con otra persona. Cuando está anotado cuándo habló, con quién y qué se dijo, es fácil decir "el 3 del mes me dijeron que...". Eso ahorra volver a explicar todo y ayuda cuando hay que apelar o presentar un reclamo.</p>
+  <h3>Qué se anota</h3>
+  <p>Cuándo, cómo (teléfono, correo, reunión, carta, sitio web o WhatsApp), a quién se dirigió, con quién habló, qué se dijo, el número de gestión si lo hay y el próximo paso con fecha. No se anota el número de identidad.</p>
+  <h3>Qué me toca a mí</h3>
+  <p>El registro muestra qué está pendiente y para cuándo, y puede agregar un recordatorio en el calendario del celular. Así no se le pasa la fecha para volver a llamar y sabe cuándo revisar de nuevo.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Quien quiera ayudar puede enviar la página a un amigo al que le sirva. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <h3>Por qué documentar cada gestión</h3>
+  <p>Cuando se tramitan derechos ante el Departamento de Rehabilitación, Bituaj Leumí o la kupat jolim, hay muchas llamadas, muchos empleados y muchos "lo llamaremos". Una anotación breve después de cada gestión, con fecha, nombre del empleado, qué se dijo y número de gestión, evita empezar de cero en cada llamada y ayuda mucho si hay que apelar o demostrar que hizo el trámite. Agregue a cada gestión el próximo paso y un recordatorio en el calendario. Para ordenar todos los documentos está <a class="gold" href="/kelim/shikum/tik/">Mi carpeta</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Por qué anotar cada llamada con Rehabilitación o Bituaj Leumí?</summary><p>Para recordar con quién habló, qué dijo y cuál es el próximo paso.</p></details>
+  <details><summary>¿Hay recordatorio?</summary><p>Sí. Escriba "para cuándo", y el registro muestra qué le toca hacer.</p></details>
+  <details><summary>¿Qué no escribir en el registro?</summary><p>El número de identidad y contraseñas.</p></details>
+  <details><summary>¿El registro se envía a algún lugar?</summary><p>No. Queda en el celular hasta que usted lo envíe.</p></details>
+  <details><summary>¿Por qué conviene llevar un registro de gestiones?</summary><p>Para recordar quién dijo qué y cuándo, no tener que explicar todo de nuevo en cada llamada y saber cuándo revisar otra vez.</p></details>
+  <details><summary>¿Qué se anota después de hablar con un empleado?</summary><p>Fecha y hora, nombre del empleado, qué se dijo o prometió, número de gestión, y cuál es el próximo paso y cuándo.</p></details>
+  <details><summary>¿Por qué ayuda en una apelación?</summary><p>Porque hay una anotación ordenada de cada gestión y respuesta, con fechas. Eso muestra qué se hizo y cuándo.</p></details>
+</section>
+<!--/seo-txt-->

@@ -46,10 +46,13 @@ ISO = re.compile(r'((?:<lastmod>|<video:publication_date>|<news:publication_date
                  r'property="article:(?:published|modified)_time" content="))(\d{4}-\d{2}-\d{2})')
 DMY = re.compile(r'((?:עדכון אחרון|עודכן לאחרונה|עודכן ב)\s*[:\-–]?\s*(?:ב-?)?)(\d{1,2})\.(\d{1,2})\.(20\d\d)')
 RFC = re.compile(r'(<(?:pubDate|lastBuildDate)>)([^<]+)')
+# גוגל דורשת שעה ואזור זמן ב-uploadDate של VideoObject (Search Console)
+NOTIME = re.compile(r'("uploadDate"\s*:\s*"\d{4}-\d{2}-\d{2})(?=")')
 
 
 def fix(text):
-    return RFC.sub(_rfc, DMY.sub(_dmy, ISO.sub(_iso, text)))
+    text = NOTIME.sub(r'\1T12:00:00+02:00', ISO.sub(_iso, text))
+    return RFC.sub(_rfc, DMY.sub(_dmy, text))
 
 
 def write(root):

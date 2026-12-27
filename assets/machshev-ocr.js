@@ -23,14 +23,62 @@
     dl.hidden = !t;
     $('oc-share').hidden = !(t && navigator.share);
   }
+  // PDF: כל עמוד הופך לתמונה בדפדפן (pdf.js מתוך assets/vendor) ונכנס לאותו זיהוי
+  var PDFMAX = 50;
+  function isPdf(f) { return f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '')); }
+  function pdfPages(f) {
+    var P = location.origin + '/assets/vendor/pdfjs/';
+    var lib = window.pdfjsLib ? Promise.resolve() : script(P + 'pdf.min.js');
+    return lib.then(function () {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = P + 'pdf.worker.min.js';
+      return f.arrayBuffer();
+    }).then(function (buf) {
+      return window.pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    }).then(function (doc) {
+      var out = [], n = Math.min(doc.numPages, PDFMAX), i = 1;
+      function next() {
+        if (i > n) { var all = doc.numPages; doc.destroy(); return { pages: out, cut: all > PDFMAX ? all : 0 }; }
+        msg('קוראים את ה-PDF – עמוד ' + i + ' מתוך ' + n + '…', '');
+        return doc.getPage(i).then(function (pg) {
+          var v = pg.getViewport({ scale: 1 }), v2 = pg.getViewport({ scale: 2000 / Math.max(v.width, v.height) });
+          var c = document.createElement('canvas'); c.width = Math.round(v2.width); c.height = Math.round(v2.height);
+          return pg.render({ canvasContext: c.getContext('2d'), viewport: v2 }).promise.then(function () {
+            return new Promise(function (ok, bad) { c.toBlob(function (b) { if (b) ok(b); else bad(new Error('blob')); }, 'image/jpeg', 0.92); });
+          });
+        }).then(function (b) { out.push(new File([b], 'עמוד ' + i + '.jpg', { type: 'image/jpeg' })); i++; return next(); });
+      }
+      return next();
+    });
+  }
+  function isPg(f) { return !!f && /^עמוד \d+\.jpg$/.test(f.name || ''); }
+  function usePdf(all) {
+    var out = [], cut = 0, i = 0;
+    busy = true; $('oc-go').disabled = true; used('pdf'); setText(''); plan(''); msg('קוראים את ה-PDF…', '');
+    function next() {
+      if (i >= all.length) return Promise.resolve();
+      var f = all[i++];
+      if (!isPdf(f)) { out.push(f); return next(); }
+      return pdfPages(f).then(function (r) { out = out.concat(r.pages); cut = cut || r.cut; return next(); });
+    }
+    next().then(function () {
+      busy = false; $('oc-go').disabled = false;
+      useFiles(out, 'file');
+      if (cut) plan('ב-PDF יש ' + cut + ' עמודים – מזהים את ' + PDFMAX + ' הראשונים.', 'warn');
+    }, function (e) {
+      busy = false; $('oc-go').disabled = false;
+      msg(e && e.name === 'PasswordException' ? 'ה-PDF נעול בסיסמה. שומרים עותק בלי סיסמה ומנסים שוב.' : 'לא הצלחנו לקרוא את ה-PDF. בודקים שהקובץ תקין ומנסים שוב.', 'warn');
+    });
+  }
   function useFiles(list, how) {
+    if (busy) return;
+    if ([].some.call(list || [], isPdf)) { usePdf([].slice.call(list)); return; }
     var arr = [].slice.call(list || []).filter(function (f) { return f && f.size && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|bmp|gif|tiff?)$/i.test(f.name || '')); });
-    if (!arr.length) { msg(/heic|heif/i.test(list && list[0] ? list[0].name + list[0].type : '') ? 'תמונת HEIC מהאייפון – קודם ממירים אותה ל-JPG בכלי HEIC ל-JPG שלנו, ואז מזהים כאן.' : 'בוחרים תמונה – JPG, PNG או WEBP.', 'warn'); return; }
+    if (!arr.length) { msg(/heic|heif/i.test(list && list[0] ? list[0].name + list[0].type : '') ? 'תמונת HEIC מהאייפון – קודם ממירים אותה ל-JPG בכלי HEIC ל-JPG שלנו, ואז מזהים כאן.' : 'בוחרים תמונה או PDF – JPG, PNG, WEBP או PDF.', 'warn'); return; }
     files = arr; used(how || 'file');
     if (prevUrl) URL.revokeObjectURL(prevUrl);
     prevUrl = URL.createObjectURL(arr[0]);
     var im = $('oc-img'); im.src = prevUrl; im.alt = 'התמונה שנבחרה';
-    $('oc-info').textContent = arr.length === 1 ? (arr[0].name || 'צילום מסך מודבק') : arr.length + ' תמונות – הטקסט של כולן יופיע ברצף, לפי הסדר';
+    $('oc-info').textContent = arr.length === 1 ? (arr[0].name || 'צילום מסך מודבק') : arr.length + (isPg(arr[0]) ? ' עמודים' : ' תמונות') + ' – הטקסט של כולן יופיע ברצף, לפי הסדר';
     setText(''); msg('לוחצים "לזהות את הטקסט".', ''); plan('');
   }
   $('oc-file').addEventListener('change', function () { useFiles(this.files); this.value = ''; });
@@ -102,7 +150,7 @@
         return loadImg(u).then(function (im) { if (f) URL.revokeObjectURL(u); return w.recognize(prep(im)); });
       }).then(function (r) {
         var t = (r.data.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-        parts.push(list.length > 1 ? '— תמונה ' + (i + 1) + ' —\n' + (t || '(לא נמצא טקסט)') : t);
+        parts.push(list.length > 1 ? (isPg(f) ? '— עמוד ' : '— תמונה ') + (i + 1) + ' —\n' + (t || '(לא נמצא טקסט)') : t);
         if (t) confs.push(r.data.confidence || 0);
       }, function (e) {
         if (e && e.message === 'load') throw e;
