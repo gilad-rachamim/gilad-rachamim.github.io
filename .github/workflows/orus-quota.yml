@@ -1,6 +1,6 @@
 name: orus-quota
-# בדיקה שעתית של מכסת הקול Orus בהקראת האתר. ב-90% וב-100%, וכשגולש נתקע (לכל היותר פעם ביום), נפתחת פנייה
-# שמשויכת לגילעד (ומגיעה אליו במייל).
+# בדיקה שעתית של מכסת הגיבוי (WaveNet) בהקראת האתר. כשמכסת Orus נגמרת השרת עובר לבד ל-WaveNet, ולכן מתריעים
+# רק על הגיבוי: ב-90% וב-100%, וכשגולש נתקע (לכל היותר פעם ביום). הפנייה משויכת לגילעד ומגיעה אליו במייל.
 on:
   schedule:
     - cron: '23 * * * *'
@@ -25,14 +25,14 @@ jobs:
         run: |
           set -euo pipefail
           q=$(curl -fsS -m 30 https://kelim-hakraa.gilad4049.workers.dev/quota)
-          used=$(echo "$q" | jq -r .used); cap=$(echo "$q" | jq -r .cap); month=$(echo "$q" | jq -r .month)
+          used=$(echo "$q" | jq -r .wn.used); cap=$(echo "$q" | jq -r .wn.cap); month=$(echo "$q" | jq -r .month)
           pct=$(( used * 100 / cap ))
           echo "used=$used cap=$cap pct=$pct"
-          blocked=$(echo "$q" | jq -r '.blocked // 0'); last=$(echo "$q" | jq -r '.lastBlocked // ""')
+          blocked=$(echo "$q" | jq -r '.wn.blocked // 0'); last=$(echo "$q" | jq -r '.wn.lastBlocked // ""')
           if [ -n "$last" ]; then
             t="גולש נתקע בלי קול אנושי ($last)"
             if ! gh issue list --state all --limit 200 --json title -q '.[].title' | grep -qxF "$t"; then
-              gh issue create --title "$t" --assignee gilad-rachamim --body "המכסה החינמית נגמרה. החודש נחסמו עד עכשיו $blocked בקשות להקראה, והגולשים מקבלים את קול המכשיר. כדי לפתוח בתשלום (כ-1 ש\"ח ל-10 אלף תווים) כתבו ל-Claude: תמשיך עם אורוס באתר."
+              gh issue create --title "$t" --assignee gilad-rachamim --body "שתי המכסות החינמיות נגמרו. החודש נחסמו עד עכשיו $blocked בקשות להקראה, והגולשים מקבלים את קול המכשיר. כתבו ל-Claude: אין קול אנושי באתר."
             fi
           fi
           level=""
@@ -40,7 +40,7 @@ jobs:
           if [ "$pct" -ge 99 ]; then level="נגמרה"; fi
           if [ "${TEST:-false}" = "true" ]; then level="בדיקה"; fi
           [ -z "$level" ] && exit 0
-          title="מכסת Orus באתר: $level ($month)"
+          title="מכסת קול הגיבוי באתר: $level ($month)"
           if gh issue list --state all --limit 100 --json title -q '.[].title' | grep -qxF "$title"; then exit 0; fi
-          body="נוצלו $used תווים מתוך $cap החודש בהקראת האתר. כשהמכסה נגמרת האתר עובר לקול המכשיר. כדי להמשיך ב-Orus בתשלום (כ-1 ש\"ח ל-10 אלף תווים) כתבו ל-Claude: תמשיך עם אורוס באתר."
+          body="נוצלו $used תווים מתוך $cap החודש בקול הגיבוי (WaveNet) בהקראת האתר. כשהמכסה נגמרת האתר עובר לקול המכשיר."
           gh issue create --title "$title" --body "$body" --assignee gilad-rachamim
