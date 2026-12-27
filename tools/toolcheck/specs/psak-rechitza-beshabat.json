@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/rechitza-beshabat/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "צחצוח שיניים"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "מותר"
+ },
+ "timeout": 30
+}
