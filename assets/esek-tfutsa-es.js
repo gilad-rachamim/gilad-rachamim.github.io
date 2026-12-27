@@ -14,19 +14,19 @@
   var RM_DEF = '¿No desea recibir más nuestros mensajes? Responda «BAJA» y lo quitamos de la lista.';
   var TPLS = [
     { id: 'upgrade', name: 'Novedad', ad: false, subj: 'Novedad: ahora todo desde el celular',
-      body: 'Hola {שם פרטי} 👋\n*¡Tenemos una novedad!* ✨\n\nAhora puede enviarnos sus documentos *directamente desde su celular*, sin escanear ni venir a la oficina.\n\nEste es su enlace personal:\n{קישור}\n\nÁbralo, elija lo que va a enviar y tome la foto: todo llega directo a su carpeta con nosotros.\n¿Tiene preguntas? Aquí estamos.\n\n{עסק}' },
+      body: 'Hola {nombre de pila} 👋\n*¡Tenemos una novedad!* ✨\n\nAhora puede enviarnos sus documentos *directamente desde su celular*, sin escanear ni venir a la oficina.\n\nEste es su enlace personal:\n{enlace}\n\nÁbralo, elija lo que va a enviar y tome la foto: todo llega directo a su carpeta con nosotros.\n¿Tiene preguntas? Aquí estamos.\n\n{negocio}' },
     { id: 'sale', name: 'Oferta', ad: true, subj: 'Oferta para nuestros clientes: 20 % de descuento hasta el jueves',
-      body: 'Hola {שם פרטי},\nSolo para nuestros clientes: *20 % de descuento* en todos los servicios, hasta el jueves.\n\nPara pedir o preguntar, simplemente responda a este mensaje.\n\n{עסק}' },
+      body: 'Hola {nombre de pila},\nSolo para nuestros clientes: *20 % de descuento* en todos los servicios, hasta el jueves.\n\nPara pedir o preguntar, simplemente responda a este mensaje.\n\n{negocio}' },
     { id: 'remind', name: 'Recordatorio', ad: false, subj: 'Un breve recordatorio',
-      body: 'Hola {שם פרטי},\nUn breve recordatorio: {הערה}\n\nSi hay que cambiar algo, responda a este mensaje y nos encargamos.\nGracias,\n{עסק}' },
+      body: 'Hola {nombre de pila},\nUn breve recordatorio: {nota}\n\nSi hay que cambiar algo, responda a este mensaje y nos encargamos.\nGracias,\n{negocio}' },
     { id: 'invite', name: 'Invitación', ad: true, subj: 'Invitación: noche de puertas abiertas',
-      body: 'Hola {שם פרטי},\nNos encantaría contar con su presencia en nuestra noche de puertas abiertas, el martes a las 19:00.\n\nPara confirmar su asistencia:\n{קישור}\n\n¡Esperamos contar con usted!\n{עסק}' },
+      body: 'Hola {nombre de pila},\nNos encantaría contar con su presencia en nuestra noche de puertas abiertas, el martes a las 19:00.\n\nPara confirmar su asistencia:\n{enlace}\n\n¡Esperamos contar con usted!\n{negocio}' },
     { id: 'prices', name: 'Nuevos precios', ad: false, subj: 'Nuevos precios a partir del 1.º del mes',
-      body: 'Hola {שם פרטי},\nQueremos avisarle que a partir del 1.º del mes cambian nuestros precios.\nLos pedidos hechos antes de esa fecha mantienen el precio actual.\n\nGracias por su preferencia,\n{עסק}' },
+      body: 'Hola {nombre de pila},\nQueremos avisarle que a partir del 1.º del mes cambian nuestros precios.\nLos pedidos hechos antes de esa fecha mantienen el precio actual.\n\nGracias por su preferencia,\n{negocio}' },
     { id: 'vacation', name: 'Cierre por vacaciones', ad: false, subj: 'Cerramos por unas breves vacaciones',
-      body: 'Hola {שם פרטי},\nLe informamos que el negocio estará cerrado por vacaciones de domingo a miércoles.\nVolvemos el jueves y responderemos todos los mensajes en orden.\n\n{עסק}' },
+      body: 'Hola {nombre de pila},\nLe informamos que el negocio estará cerrado por vacaciones de domingo a miércoles.\nVolvemos el jueves y responderemos todos los mensajes en orden.\n\n{negocio}' },
     { id: 'chag', name: 'Saludo de fiesta', ad: false, subj: '¡Felices fiestas!',
-      body: 'Hola {שם פרטי},\nAnte la cercanía de la fiesta, le agradecemos su preferencia 🙏\n¡Le deseamos una fiesta alegre y luminosa a usted y a toda su familia!\n\n{עסק}' }
+      body: 'Hola {nombre de pila},\nAnte la cercanía de la fiesta, le agradecemos su preferencia 🙏\n¡Le deseamos una fiesta alegre y luminosa a usted y a toda su familia!\n\n{negocio}' }
   ];
   var EXAMPLE = [
     { name: 'Moisés Cohen', phone: '972500000001', email: 'moshe@example.com', link: 'https://example.com/tik/moshe', note: 'Cita el lunes a las 10:00' },
@@ -208,11 +208,12 @@
   });
 
   // ---------- ההודעה ----------
+  var OLD = { 'שם פרטי': 'nombre de pila', 'שם': 'nombre', 'קישור': 'enlace', 'הערה': 'nota', 'עסק': 'negocio', 'טלפון': 'teléfono', 'מייל': 'correo' };   // mensajes guardados con las variables antiguas
   function fill(t, p, generic) {
     var biz = st.biz.trim();
-    var v = { 'שם': generic ? '' : (p.name || ''), 'שם פרטי': generic ? '' : firstName(p.name), 'קישור': generic ? '' : (p.link || ''), 'הערה': generic ? '' : (p.note || ''),
-      'עסק': biz, 'טלפון': generic ? '' : showPhone(p.phone), 'מייל': generic ? '' : (p.email || '') };
-    var s = String(t || '').replace(/\{(שם פרטי|שם|קישור|הערה|עסק|טלפון|מייל)\}/g, function (m, k) { return v[k]; });
+    var v = { 'nombre': generic ? '' : (p.name || ''), 'nombre de pila': generic ? '' : firstName(p.name), 'enlace': generic ? '' : (p.link || ''), 'nota': generic ? '' : (p.note || ''),
+      'negocio': biz, 'teléfono': generic ? '' : showPhone(p.phone), 'correo': generic ? '' : (p.email || '') };
+    var s = String(t || '').replace(/\{(שם פרטי|שם|קישור|הערה|עסק|טלפון|מייל)\}/g, function (m, k) { return '{' + OLD[k] + '}'; }).replace(/\{(nombre de pila|nombre|enlace|nota|negocio|teléfono|correo)\}/g, function (m, k) { return v[k]; });
     return s.replace(/[ \t]+([,.!?])/g, '$1').replace(/^(Hola|Buenos días|Buenas tardes|שלום|היי|הי)\s*,?\s*(👋)?\s*$/gm, function (m, a, w) { return a + (w ? ' ' + w : ','); })
       .replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   }
@@ -253,10 +254,10 @@
     $('tp-pv-subj').innerHTML = '<span>Asunto del correo:</span> ' + esc(msgSubj(p));
     $('tp-pv-body').innerHTML = esc(msgBody(p)).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
     var w = [];
-    if (/\{קישור\}/.test(st.body + st.subj) && L.some(function (x) { return !x.link; })) w.push('Personas sin enlace: ' + L.filter(function (x) { return !x.link; }).length + '. Para ellas, {קישור} quedará vacío.');
-    if (/\{הערה\}/.test(st.body + st.subj) && L.some(function (x) { return !x.note; })) w.push('Personas sin nota: ' + L.filter(function (x) { return !x.note; }).length + '. Para ellas, {הערה} quedará vacío.');
-    if (/\{עסק\}/.test(st.body + st.subj) && !st.biz.trim()) w.push('Escriba arriba el nombre del negocio para que la firma no quede vacía.');
-    if (/\{[^}]{1,12}\}/.test(st.body.replace(/\{(שם פרטי|שם|קישור|הערה|עסק|טלפון|מייל)\}/g, ''))) w.push('El mensaje contiene una variable que la herramienta no reconoce (entre llaves). Las variables: {שם}, {שם פרטי}, {קישור}, {הערה}, {עסק}, {טלפון}, {מייל}.');
+    if (/\{(enlace|קישור)\}/.test(st.body + st.subj) && L.some(function (x) { return !x.link; })) w.push('Personas sin enlace: ' + L.filter(function (x) { return !x.link; }).length + '. Para ellas, {enlace} quedará vacío.');
+    if (/\{(nota|הערה)\}/.test(st.body + st.subj) && L.some(function (x) { return !x.note; })) w.push('Personas sin nota: ' + L.filter(function (x) { return !x.note; }).length + '. Para ellas, {nota} quedará vacío.');
+    if (/\{(negocio|עסק)\}/.test(st.body + st.subj) && !st.biz.trim()) w.push('Escriba arriba el nombre del negocio para que la firma no quede vacía.');
+    if (/\{[^}]{1,20}\}/.test(st.body.replace(/\{(nombre de pila|nombre|enlace|nota|negocio|teléfono|correo|שם פרטי|שם|קישור|הערה|עסק|טלפון|מייל)\}/g, ''))) w.push('El mensaje contiene una variable que la herramienta no reconoce (entre llaves). Las variables: {nombre}, {nombre de pila}, {enlace}, {nota}, {negocio}, {teléfono}, {correo}.');
     $('tp-pv-warn').hidden = !w.length; $('tp-pv-warn').textContent = w.join(' ');
   }
   $('tp-pv-prev').addEventListener('click', function () { var n = active().length; if (n) { st.pv = (st.pv - 1 + n) % n; renderMsg(); } });
@@ -332,8 +333,8 @@
   function renderBcc() {
     var Q = queue('em'), n = +st.grp || 100, groups = [];
     for (var i = 0; i < Q.length; i += n) groups.push(Q.slice(i, i + n));
-    var generic = /\{(שם|שם פרטי|קישור|הערה|טלפון|מייל)\}/.test(st.body + st.subj);
-    $('tp-groups').innerHTML = (generic ? '<p class="tp-warn">El mensaje contiene variables personales. En un correo para todos quedan vacías, y «Hola {שם פרטי}» se convierte en «Hola,».</p>' : '') +
+    var generic = /\{(nombre|nombre de pila|enlace|nota|teléfono|correo|שם|שם פרטי|קישור|הערה|טלפון|מייל)\}/.test(st.body + st.subj);
+    $('tp-groups').innerHTML = (generic ? '<p class="tp-warn">El mensaje contiene variables personales. En un correo para todos quedan vacías, y «Hola {nombre de pila}» se convierte en «Hola,».</p>' : '') +
       (groups.length ? groups.map(function (g, gi) {
         var done = st.bccDone[gi];
         return '<div class="tp-grp' + (done ? ' is-done' : '') + '"><p><b>Grupo ' + (gi + 1) + '</b> · ' + g.length + ' destinatarios' + (done ? ' · ✓ abierto' : '') + '</p><div class="tp-row">' +

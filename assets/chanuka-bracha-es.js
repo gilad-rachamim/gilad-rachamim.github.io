@@ -71,7 +71,7 @@
     g.direction = 'ltr'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.fillStyle = T.ink; g.font = '600 34px ' + sans; g.fillText('בס"ד', W - 110, 96);
     if (st.art === 'candles') candles(g, T, W / 2, 170); else if (st.art === 'sevivon') sevivon(g, T, W / 2, 170); else chanukiya(g, T, W / 2, 230);
-    g.fillStyle = T.acc; g.font = 'bold 128px ' + serif; g.fillText(st.greet, W / 2, 820);
+    g.fillStyle = T.acc; g.font = 'bold 128px ' + serif; g.fillText(st.greet, W / 2, 820, W - 120);
     g.fillStyle = T.ink; g.font = '48px ' + serif;
     var lines = wrapLines(g, st.line, W - 220).slice(0, 3), y = 920;
     lines.forEach(function (l) { g.fillText(l, W / 2, y); y += 66; });

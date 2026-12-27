@@ -19,7 +19,7 @@
 } -->
 <header class="k-hero">
   <h1>Mensajes masivos WhatsApp personalizados desde Excel</h1>
-  <p class="sub">Pegue desde Excel su lista de clientes y contactos interesados, escriba un solo mensaje con <b>{שם}</b> y<b>{קישור}</b>, y cada uno recibe un mensaje personal: por WhatsApp, aunque no haya guardado su número, y por correo. Gratis, sin registro, y la lista queda solo con usted.</p>
+  <p class="sub">Pegue desde Excel su lista de clientes y contactos interesados, escriba un solo mensaje con <b>{nombre}</b> y<b>{enlace}</b>, y cada uno recibe un mensaje personal: por WhatsApp, aunque no haya guardado su número, y por correo. Gratis, sin registro, y la lista queda solo con usted.</p>
 </header>
 
 <div class="tool tp">
@@ -73,14 +73,14 @@ Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
 
   <section class="tp-box" aria-labelledby="tp-msg-h">
     <h2 id="tp-msg-h">2. El mensaje</h2>
-    <div class="field"><label for="tp-biz">Nombre del negocio (aparece en lugar de {עסק} y en la firma)</label><input id="tp-biz" type="text" maxlength="60" placeholder="Estudio Jacobo Zaui · Asesoría fiscal"></div>
+    <div class="field"><label for="tp-biz">Nombre del negocio (aparece en lugar de {negocio} y en la firma)</label><input id="tp-biz" type="text" maxlength="60" placeholder="Estudio Jacobo Zaui · Asesoría fiscal"></div>
     <p class="tp-lbl">Plantillas listas</p>
     <div class="es-tabs" id="tp-tpls" role="group" aria-label="Plantillas listas"></div>
     <div class="field"><label for="tp-subj">Asunto del correo</label><input id="tp-subj" type="text" maxlength="200"></div>
     <div class="field"><label for="tp-body">El mensaje</label><textarea id="tp-body" rows="10" dir="auto"></textarea></div>
     <p class="tp-lbl">Insertar donde está el cursor:</p>
     <div class="tp-chips" id="tp-chips" role="group" aria-label="Variables">
-      <button type="button" data-v="{שם}">{שם}</button><button type="button" data-v="{שם פרטי}">{שם פרטי}</button><button type="button" data-v="{קישור}">{קישור}</button><button type="button" data-v="{הערה}">{הערה}</button><button type="button" data-v="{עסק}">{עסק}</button><button type="button" data-v="{טלפון}">{טלפון}</button>
+      <button type="button" data-v="{nombre}">{nombre}</button><button type="button" data-v="{nombre de pila}">{nombre de pila}</button><button type="button" data-v="{enlace}">{enlace}</button><button type="button" data-v="{nota}">{nota}</button><button type="button" data-v="{negocio}">{negocio}</button><button type="button" data-v="{teléfono}">{teléfono}</button>
     </div>
     <label class="tp-check"><input type="checkbox" id="tp-ad"> <span><b>Este es un mensaje publicitario</b> (oferta, descuento, producto nuevo). Agrega <span lang="he" dir="rtl">“</span>Publicidad<span lang="he" dir="rtl">”</span> al principio del mensaje y del asunto, y una línea de baja al final, como exige la ley.</span></label>
     <div class="field" id="tp-rm-wrap"><label for="tp-rm">Línea de baja</label><input id="tp-rm" type="text" maxlength="160"></div>
@@ -122,7 +122,7 @@ Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
     </div>
 
     <div class="tp-mode" data-mode="bcc" hidden>
-      <p class="tp-note">📌 Un solo correo, con todos los destinatarios en<b>copia oculta (CCO)</b>: nadie ve las direcciones de los demás. Aquí no hay nombre personal, por eso {שם}, {קישור} y {הערה} salen vacíos. ¿Quiere un nombre personal? Use <span lang="he" dir="rtl">“</span>Correo personal<span lang="he" dir="rtl">”.</span></p>
+      <p class="tp-note">📌 Un solo correo, con todos los destinatarios en<b>copia oculta (CCO)</b>: nadie ve las direcciones de los demás. Aquí no hay nombre personal, por eso {nombre}, {enlace} y {nota} salen vacíos. ¿Quiere un nombre personal? Use <span lang="he" dir="rtl">“</span>Correo personal<span lang="he" dir="rtl">”.</span></p>
       <div class="es-row">
         <div class="field"><label for="tp-me">Su correo (en el campo <span lang="he" dir="rtl">“</span>Para<span lang="he" dir="rtl">”</span>)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
         <div class="field"><label for="tp-grp">Cuántos en cada correo</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
