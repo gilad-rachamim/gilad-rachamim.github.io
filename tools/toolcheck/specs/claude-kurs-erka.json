@@ -1,0 +1,5 @@
+{
+ "page": "/kelim/claude/shutafim/erka/",
+ "steps": [{"fill": "#ek-url", "value": "https://payhip.com/b/TEST123"}],
+ "expect": {"selector": "#ek-g pre", "contains": "https://payhip.com/b/TEST123"}
+}
