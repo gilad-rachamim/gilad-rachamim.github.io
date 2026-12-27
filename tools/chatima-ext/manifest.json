@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "הכלים של גילעד רחמים – חתימה על PDF בג׳ימייל, תיקון הקלדה ועוד בעברית",
   "short_name": "הכלים",
-"version": "3.16.0",
+"version": "3.16.1",
   "description": "כפתור ״למלא ולחתום״ על PDF בג׳ימייל, תמלול הודעות קוליות בווטסאפ ווב, תיקון עברית-אנגלית ולוח עברי. בחינם, בלי פרסומות.",
   "homepage_url": "https://hakelim.com/kelim/machshev/chatima/tosaf/",
   "icons": {
