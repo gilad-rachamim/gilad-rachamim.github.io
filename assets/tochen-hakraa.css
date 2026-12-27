@@ -72,3 +72,4 @@ html.tz-only .tz-full{display:inline-block;margin-top:18px}
 .hk-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #888}
 .hk-thumbs span{flex:1}
 .hk-thumbs button{min-width:48px;min-height:48px}
+.hk-drive{flex:1 1 16rem;min-width:0;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream)}

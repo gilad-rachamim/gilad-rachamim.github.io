@@ -3,6 +3,8 @@
 //               {src:'daf', pub:1}    -> הקראת דף באתר (כפתור "הקראה" בכל דף, assets/hakraa-daf.js): מכסה קטנה משלה בתוך התקרה,
 //                                        וטקסט ציבורי של האתר (pub) נשמר במטמון, כך שדף שכבר הוקרא לא נספר שוב
 //   POST /skira {text}                 -> {t}   סקירה קצרה בעברית מדוברת, להקראה
+//   GET  /drive?id=&kind=file|document|presentation  -> הקובץ ששותף בגוגל דרייב "לכל מי שיש לו הקישור" (בדרייב אין CORS)
+//               לא נשמר ולא נרשם; הפענוח כולו בדפדפן
 //   GET  /ping
 // למה מעבירים את התשובה כמו שהיא: קטע קול הוא כמה מגה; פענוח בשרת היה שורף זמן מעבד. כך השרת רק שומר על המפתח ועל המכסה.
 // פרטיות: לא שומרים טקסטים ולא קול של גולשים. נשמר רק מונה יומי (כתובת מגובבת, מתאפס כל יום).
@@ -21,6 +23,7 @@ const TTS_PER = 15000, TTS_DAY = 30000;        // תווים לכתובת ביו
 const DAF_PER = 3000, DAF_DAY = 6000;          // הקראת דפים: חלק קטן מתוך זה (לא בנוסף), כדי שהכלי עצמו יישאר עם הרוב
 const CACHE_DAYS = 30;
 const SK_PER = 30, SK_CAP = 1500;      // סקירות
+const DRIVE_PER = 40, DRIVE_CAP = 1500, DRIVE_MAX = 20 * 1024 * 1024;   // קבצים מדרייב: לכתובת ביום / לכל האתר / בתים לקובץ
 const MAX_TTS = 1600, MAX_SKIRA = 120000;
 const TEXT = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];   // 3.1 עמוס (503) – ירד לסוף (24.11.2026)
 const VOICES = { m: 'Orus', f: 'Kore' };
@@ -32,8 +35,8 @@ const MAX_SENT = 200;   // Chirp דוחה משפט ארוך מדי (400), למש
 
 function cors(origin) {
   const ok = ALLOWED.includes(origin) || LOCAL.test(origin || '');
-  return ok ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST, OPTIONS',
-    'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'x-left, x-model, x-cache', vary: 'origin' } : null;
+  return ok ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'x-left, x-model, x-cache, x-name', vary: 'origin' } : null;
 }
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...(h || {}) } });
 function geminiKeys(env) { return String(env.GEMINI_KEYS || env.GEMINI_KEY || '').split(/[,\s]+/).filter(Boolean); }
@@ -143,6 +146,59 @@ async function ttsRoute(request, env, h, ctx) {
   return json(fail, 200, h);
 }
 
+// כתובות דרייב נבנות כאן מהמזהה בלבד (לא פרוקסי פתוח), והפניות מותרות רק לדומיינים של גוגל
+function driveUrl(id, kind, rk) {
+  const k = rk ? '&resourcekey=' + rk : '';
+  if (kind === 'document') return `https://docs.google.com/document/d/${id}/export?format=txt${k}`;
+  if (kind === 'presentation') return `https://docs.google.com/presentation/d/${id}/export/txt?${k.slice(1)}`;
+  return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t${k}`;
+}
+async function driveFetch(start) {
+  let u = start;
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(30000) });
+    if (r.status >= 300 && r.status < 400) {
+      const n = new URL(r.headers.get('location') || '', u);
+      await r.body?.cancel();
+      if (n.hostname === 'accounts.google.com') return { error: 'private' };
+      if (n.protocol !== 'https:' || !/\.(google|googleusercontent)\.com$/.test(n.hostname)) return { error: 'busy' };
+      u = n.href; continue;
+    }
+    if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '')) return { r };
+    await r.body?.cancel();
+    return { error: r.status === 429 || r.status >= 500 ? 'busy' : 'private' };
+  }
+  return { error: 'busy' };
+}
+function driveName(cd) {
+  const m = /filename\*=UTF-8''([^;]+)/i.exec(cd || '');
+  if (m) return m[1];
+  const p = /filename="([^"]*)"/i.exec(cd || '');
+  if (!p) return '';
+  let s = p[1];   // לפעמים הכותרת מגיעה כבתים (Latin-1) ולפעמים כבר מפוענחת
+  if (![...s].some(c => c.charCodeAt(0) > 255)) { try { s = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, c => c.charCodeAt(0))); } catch (_) {} }
+  return encodeURIComponent(s);
+}
+async function driveRoute(request, env, url, h) {
+  const id = url.searchParams.get('id') || '', rk = url.searchParams.get('rk') || '', kind = url.searchParams.get('kind') || 'file';
+  if (!/^[\w-]{20,100}$/.test(id) || !/^[\w-]{0,100}$/.test(rk) || !['file', 'document', 'presentation'].includes(kind)) return json({ error: 'bad' }, 400, h);
+  const quota = await take(env, request, 'drv', DRIVE_PER, DRIVE_CAP);
+  if (!quota.ok) return json({ error: 'quota' }, 200, h);
+  let got;
+  try {
+    got = await driveFetch(driveUrl(id, kind, rk));
+    // קישור כללי (open?id=) יכול להוביל למסמך Google, שאין לו הורדה ישירה
+    if (got.error === 'private' && kind === 'file') got = await driveFetch(driveUrl(id, 'document', rk));
+  } catch (_) { got = { error: 'busy' }; }
+  if (got.error) return json({ error: got.error }, 200, h);
+  const r = got.r;
+  if (Number(r.headers.get('content-length')) > DRIVE_MAX) { await r.body?.cancel(); return json({ error: 'too_big' }, 200, h); }
+  let n = 0;   // content-length לא תמיד קיים, ולכן סופרים גם בזרם
+  const limit = new TransformStream({ transform(c, out) { n += c.byteLength; if (n > DRIVE_MAX) out.error(new Error('too_big')); else out.enqueue(c); } });
+  return new Response(r.body.pipeThrough(limit), { status: 200, headers: { 'content-type': 'application/octet-stream', 'x-content-type-options': 'nosniff',
+    'cache-control': 'no-store', 'x-name': driveName(r.headers.get('content-disposition')), ...h } });
+}
+
 function skiraRules() {
   return 'אתה מכין "סקירה קולית" קצרה למסמך, למי שלא רואה ורוצה לדעת מה יש בו לפני שהוא מקשיב לכולו. ' +
     'כתוב בעברית פשוטה ומדוברת, בלי ניקוד, בלי כותרות, בלי רשימות ובלי סימנים מיוחדים – רק משפטים שלמים שנעים לשמוע. ' +
@@ -189,6 +245,7 @@ export default {
       return json({ month: d.month, used: d.used, cap: monthCap(env), blocked: d.blocked, lastBlocked: d.lastBlocked,
         wn: { used: w.used, cap: WN_MONTH, blocked: w.blocked, lastBlocked: w.lastBlocked } }, 200, h || {});
     }
+    if (request.method === 'GET' && url.pathname === '/drive') return h ? driveRoute(request, env, url, h) : json({ error: 'origin' }, 403);
     if (request.method === 'POST' && (url.pathname === '/tts' || url.pathname === '/skira')) {
       if (!h) return json({ error: 'origin' }, 403);
       return url.pathname === '/tts' ? ttsRoute(request, env, h, ctx) : skiraRoute(request, env, h);
