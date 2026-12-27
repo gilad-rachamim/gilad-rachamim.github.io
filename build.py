@@ -563,7 +563,7 @@ def lazy_posters(html):
     parts = re.split(r"(<script\b.*?</script>)", html, flags=re.S)
     found = 0
     for i in range(0, len(parts), 2):
-        parts[i], n = re.subn(r"(<video\b[^>]*?\s)poster=", r"\1data-poster=", parts[i])
+        parts[i], n = re.subn(r"(<video\b(?![^>]*\sdata-watch)[^>]*?\s)poster=", r"\1data-poster=", parts[i])  # דף צפייה: התמונה נטענת מיד
         found += n
     if not found:
         return html
@@ -1561,17 +1561,35 @@ DEMO_SPECS = ROOT / "tools" / "demo_video" / "specs"
 
 NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/", "/kelim/katalog/"}
 
-def demo_block(meta, url):
-    tool = meta.get("tool", "")
-    if not tool or not media.exists(f"/assets/demo/{tool}.mp4"):  # קיים כאן או במאגר המדיה (tools/media.py)
-        return "", ""
+# דפי צפייה לסרטוני ההדגמה (27.12.2026): <!--watch-demo:TOOL--> ב-src/pages/kelim/madrichim/<slug>/ (tools/watch_pages.py).
+# ה-VideoObject עובר לדף הצפייה; בדף הכלי ובתרגומים נשאר הנגן.
+WATCH_DEMO = {m[1]: f"/kelim/madrichim/{p.parent.name}/" for p in sorted((SRC / "kelim" / "madrichim").glob("*/index.html"))
+              if (m := re.search(r"<!--watch-demo:([\w-]+)-->", p.read_text(encoding="utf-8")))}
+
+def demo_spec(tool):
     sp = DEMO_SPECS / f"{tool}.json"
     if not sp.exists():
         sp = DEMO_SPECS / "auto" / f"{tool}.json"  # מפרט שנוצר אוטומטית מתוכן הדף (autospec.py)
     spec = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-    dur = spec.get("duration") or sum(s.get("dur", 0) for s in spec.get("scenes", [])) or 45
+    spec["duration"] = round(spec.get("duration") or sum(s.get("dur", 0) for s in spec.get("scenes", [])) or 45)
+    spec.setdefault("upload", "2026-11-14T12:00:00+02:00")
+    spec.setdefault("name", "ככה זה עובד")
+    return spec
+
+def demo_ld(tool, spec, description):
+    return {"@type": "VideoObject", "name": spec["name"], "description": description,
+            "thumbnailUrl": [f"{BASE}/assets/demo/{tool}.jpg"], "contentUrl": f"{BASE}/assets/demo/{tool}.mp4",
+            "uploadDate": spec["upload"], "duration": f'PT{spec["duration"]}S', "inLanguage": "he",
+            "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"},
+            **({"sameAs": spec["youtube"]} if spec.get("youtube") else {})}
+
+def demo_block(meta, url):
+    tool = meta.get("tool", "")
+    if not tool or not media.exists(f"/assets/demo/{tool}.mp4"):  # קיים כאן או במאגר המדיה (tools/media.py)
+        return "", ""
+    spec = demo_spec(tool)
     wide = spec.get("wide")  # סרטון הדרכה לרוחב (16:9), למשל צילומי מסך של מחשב
-    name = spec.get("name", "ככה זה עובד")
+    name = spec["name"]
     yt = spec.get("youtube", "")  # קישור לסרטון ביוטיוב (Shorts) – כפתור צפייה + sameAs ב-VideoObject
     v, poster = f"/assets/demo/{tool}.mp4", f"/assets/demo/{tool}.jpg"
     post, status = f"/assets/demo/{tool}-post.png", f"/assets/demo/{tool}-status.png"
@@ -1600,6 +1618,8 @@ def demo_block(meta, url):
         f'<a class="btn btn-line" href="{v}" download data-dv-dl="video">⬇️ להורדת הסרטון</a>'
         + (f'<a class="btn btn-line" href="{html_lib.escape(yt)}" target="_blank" rel="noopener" data-dv-dl="youtube">▶️ לצפייה ביוטיוב</a>' if yt else '')
         + '</div>')
+    if tool in WATCH_DEMO and not meta.get("lang"):
+        video += f'<p class="dv-help"><a href="{WATCH_DEMO[tool]}">🎬 לצפייה בדף הסרטון עם ההסבר המלא</a></p>'
     blk = (
         '<style>.dv-sec .dv-video{display:block;width:100%;max-width:20rem;aspect-ratio:9/16;height:auto;margin:.6rem auto 0;border-radius:1.2rem;background:#0e1628;box-shadow:0 8px 30px rgba(0,0,0,.35)}'
         '.dv-sec .dv-video.dv-wide{max-width:100%;aspect-ratio:16/9;border-radius:.8rem}'
@@ -1611,13 +1631,8 @@ def demo_block(meta, url):
         f'{video if old else ""}{fl}{help_row}'
         f'<script>window.DV_SHARE={json.dumps({"tool": tool, "text": share_txt, "url": url}, ensure_ascii=False)}</script>'
         '<script src="/assets/demo-share.js" defer></script></section>')
-    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": name,
-                     "description": spec.get("description", meta["description"]),
-                     "thumbnailUrl": [BASE + poster], "contentUrl": BASE + v,
-                     "uploadDate": spec.get("upload", "2026-11-14T12:00:00+02:00"), "duration": f"PT{round(dur)}S",
-                     "inLanguage": "he", "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"},
-                     **({"sameAs": yt} if yt else {})}, ensure_ascii=False)
-    return blk, f'<script type="application/ld+json">{ld}</script>' if old else ""
+    ld = "" if not old or tool in WATCH_DEMO else ld_script(demo_ld(tool, spec, spec.get("description", meta["description"])))
+    return blk, ld
 
 def insert_demo(content, blk):
     if not blk:
@@ -1759,7 +1774,26 @@ def watch_block_en(content, m):
            f'<p class="yte-more">The video is narrated in Hebrew ({mdr_time(v["duration"])} min).</p></section>')
     return content.replace(m[0], blk, 1), "", YTE_ASSETS
 
+def watch_block_demo(content, m, meta):
+    """דף צפייה לסרטון הדגמה: הסרטון ראשון, ואחריו כפתור לכלי."""
+    tool = m[1]
+    spec = demo_spec(tool)
+    e = html_lib.escape
+    w, h = (1280, 720) if spec.get("wide") else (720, 1280)
+    size = "max-width:100%;aspect-ratio:16/9" if spec.get("wide") else "max-width:22rem;aspect-ratio:9/16"
+    blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="הסרטון">'
+           f'<video data-watch data-dv-play="{tool}" controls playsinline preload="metadata" poster="/assets/demo/{tool}.jpg" width="{w}" height="{h}" aria-label="{e(spec["name"])}" '
+           f'style="display:block;width:100%;{size};height:auto;margin:0 auto;border-radius:1rem;background:#0e1628">'
+           f'<source src="/assets/demo/{tool}.mp4" type="video/mp4"></video>'
+           f'<p class="yte-cta"><a class="btn btn-gold" href="{spec["page"]}" data-watch-cta>לפתוח את הכלי ולנסות בעצמכם ←</a></p>'
+           '<p class="yte-more"><a href="/kelim/madrichim/">לכל מדריכי הווידאו</a></p></section>'
+           f'<script>window.DV_SHARE={json.dumps({"tool": tool})}</script><script src="/assets/demo-share.js" defer></script>')
+    return content.replace(m[0], blk, 1), ld_script(demo_ld(tool, spec, meta["description"])), YTE_ASSETS
+
 def watch_block(content, meta=None):
+    d = re.search(r"<!--watch-demo:([\w-]+)-->", content)
+    if d:
+        return watch_block_demo(content, d, meta)
     m = re.search(r"<!--watch:([\w-]{11})-->", content)
     if not m:
         return content, "", ""
@@ -1954,6 +1988,14 @@ def madrich_hub(content, meta=None):
             vo["url"] = BASE + target
             items.append(vo)
         out += f'<h2 id="g-{g}">{e(title)}</h2><ul class="mdr-hub">{cards}</ul>'
+    if WATCH_DEMO and not ru:
+        cards = ""
+        for t, pg in sorted(WATCH_DEMO.items()):
+            sp = demo_spec(t)
+            title = sp["name"].split(" – ")[0]
+            cards += (f'<li><a class="mdr-card" href="{pg}"><span class="mdr-card-img"><img src="/assets/demo/{t}.jpg" alt="תמונה מתוך הסרטון: {e(title)}" width="320" height="180" style="object-fit:cover" loading="lazy" decoding="async">'
+                      f'<span class="mdr-dur">{mdr_time(sp["duration"])}</span></span><b>{e(title)}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>')
+        out += f'<h2 id="g-demo">הדגמות קצרות של הכלים</h2><ul class="mdr-hub">{cards}</ul>'
     ld = ld_script({"@type": "ItemList", "name": "מדריכי וידאו",
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": vo} for i, vo in enumerate(items)]})
     if ru:
@@ -2629,8 +2671,19 @@ sm.append("</urlset>")
 # מפת וידאו: רק דפים שבמפת האתר (בלי noindex), לכל דף הסרטונים שמוטמעים בו
 _vsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
 _watch_vids = {pg: [v for v in VIDEOS if v["id"] == i] for i, pg in WATCH.items()}
+_demo_pages = {pg: t for t, pg in WATCH_DEMO.items()}
 for url, pr, path in pages:
     _u = url.replace(BASE, "")
+    if _u in _demo_pages:
+        _t = _demo_pages[_u]
+        _sp = demo_spec(_t)
+        _abs = lambda x: (lambda u: u if u.startswith("http") else BASE + u)(media.url(x))
+        _meta = json.loads(re.search(r"<!--meta\s*(\{.*?\})\s*-->", path.read_text(encoding="utf-8"), re.S)[1])
+        _vsm.append(f"  <url><loc>{url}</loc><video:video><video:thumbnail_loc>{_abs(f'/assets/demo/{_t}.jpg')}</video:thumbnail_loc>"
+                    f'<video:title>{html_lib.escape(_meta["og_title"][:100])}</video:title><video:description>{html_lib.escape(_meta["description"])}</video:description>'
+                    f"<video:content_loc>{_abs(f'/assets/demo/{_t}.mp4')}</video:content_loc><video:duration>{_sp['duration']}</video:duration>"
+                    f"<video:publication_date>{_sp['upload']}</video:publication_date></video:video></url>")
+        continue
     _vids = _watch_vids.get(_u) or [v for v in VIDEOS_BY_PAGE.get(_u, []) if v["id"] not in WATCH]
     if not _vids:
         continue
