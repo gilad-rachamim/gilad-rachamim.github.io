@@ -1,1 +1,1 @@
-{"page":"/kelim/chashiva/tifzoret/","steps":[{"click":"#tz-make"}],"expect":{"selector":"#tz-sum","matches":"\\d+\\D+\\d+×\\d+"}}
+{"page":"/kelim/chashiva/tifzoret/","steps":[{"click":"#tz-make"}],"expect":{"selector":"#tz-sum","matches":"\\d+\\D+\\d+×\\d+"},"mock":[{"url":"*i.ytimg.com/*","json":{}}]}
