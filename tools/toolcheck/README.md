@@ -40,6 +40,7 @@ python tools/toolcheck/gate.py                       # מה שהענף שינה
 python tools/toolcheck/gate.py --only /kelim/x/y/    # כלי אחד (ב-Git Bash: MSYS_NO_PATHCONV=1)
 python tools/toolcheck/gate.py --only /kelim/x/y/ --base-url https://hakelim.com   # באתר החי
 python tools/toolcheck/selftest.py                   # שהשער עצמו תופס כלי שבור
+# 4 דפים נבדקים במקביל; TOOLCHECK_JOBS=1 לדיבוג
 ```
 צריך `pip install playwright` ו-`python -m playwright install chromium`.
 
