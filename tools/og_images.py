@@ -37,7 +37,8 @@ SITES = {
 }
 # כלים עם מכסה בחינם: נקראים מ-CHESED_PARTNER ב-build.py, כדי שלא נכתוב עליהם "בלי הגבלה"
 _bp = (ROOT / "build.py").read_text(encoding="utf-8")
-LIMITED = re.findall(r'^\s*"(/[^"]+/)":', _bp.split("CHESED_PARTNER = {", 1)[1].split("}", 1)[0], re.M)
+LIMITED = [u for d in ("CHESED_PARTNER", "CHESED_NO_PATH")
+           for u in re.findall(r'^\s*"(/[^"]+/)":', _bp.split(d + " = {", 1)[1].split("}", 1)[0], re.M)]
 # מערכת העיצוב של האתר (assets/kelim.css, body[data-site]): כפתור כתום #f97316 עם טקסט #1a0d00, דיו #0f172a, כחול #1d4ed8
 WHITE, INK, CTA, ON_CTA, BLUE, SLATE = "#ffffff", "#0b1330", "#ffd400", "#14100a", "#001a5c", "#334155"
 FONT_BOLD = [r"C:\Windows\Fonts\arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
