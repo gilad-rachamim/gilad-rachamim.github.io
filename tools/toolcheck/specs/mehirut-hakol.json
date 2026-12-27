@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/mehirut-hakol/",
+ "steps": [
+  {
+   "fill": "[data-sec]",
+   "value": "15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-dist]",
+  "contains": "5.2 ק\"מ"
+ },
+ "timeout": 30
+}
