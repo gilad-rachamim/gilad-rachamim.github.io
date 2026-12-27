@@ -52,6 +52,9 @@ def main():
         (root / "nospec" / "index.html").write_text(PAGE % ("", GOOD), encoding="utf-8")
         results = gate.run([f"/{c[0]}/" for c in CASES] + ["/nospec/"], specs, root)
     bad = []
+    every = [f"/{n}/" for n in range(23)]
+    if sorted(u for i in range(1, 6) for u in gate.shard(every, f"{i}/5")) != sorted(every):
+        bad.append("shard: איחוד המנות שונה מהרשימה המלאה")
     for name, _, _, _, want in CASES + [("nospec", 0, 0, 0, "אין מפרט")]:
         fails = results[f"/{name}/"]
         if (want is None and fails) or (want and not any(want in f for f in fails)):

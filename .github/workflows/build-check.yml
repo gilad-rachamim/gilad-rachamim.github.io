@@ -13,6 +13,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      tools: ${{ steps.tools.outputs.count }}
+      shards: ${{ steps.tools.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,10 +42,16 @@ jobs:
         run: python tools/ci/index_gate.py "origin/${{ github.base_ref }}"
       # שער כלים (27.12.2026): כלי שנוסף או השתנה חייב להוכיח שהוא עובד, גם כשקובץ שלו חסום. tools/toolcheck/README.md
       - name: which tools did this PR change
+        id: tools
         env: { PYTHONUTF8: "1" }
         run: |
           python tools/toolcheck/gate.py --base "origin/${{ github.base_ref }}" --list | tee "$RUNNER_TEMP/tools.txt"
-          if grep -q '^/' "$RUNNER_TEMP/tools.txt" || [ -n "$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- tools/toolcheck .github/workflows/build-check.yml)" ]; then echo "TOOLCHECK=1" >> "$GITHUB_ENV"; fi
+          # כ-8 דפים לכל ריצה מקבילה, עד 12 ריצות
+          n=$(grep -c '^/' "$RUNNER_TEMP/tools.txt" || true)
+          k=$(( (n + 7) / 8 )); [ "$k" -gt 12 ] && k=12
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          echo "shards=[$(seq -s, 1 "$k")]" >> "$GITHUB_OUTPUT"
+          if [ "$n" -gt 0 ] || [ -n "$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- tools/toolcheck .github/workflows/build-check.yml)" ]; then echo "TOOLCHECK=1" >> "$GITHUB_ENV"; fi
       # בדיקת הדטרמיניזם בונה פעמיים בעצמה, ולכן היא גם הבנייה המלאה (אין צורך בבנייה שלישית לפניה)
       - name: full build, twice, and the output must be identical (no timestamps)
         run: python tools/ci/ci_build.py determinism > "$RUNNER_TEMP/build.log" 2>&1 || { tail -60 "$RUNNER_TEMP/build.log"; exit 1; }
@@ -58,18 +67,52 @@ jobs:
       - name: the tool gate catches broken tools
         if: env.TOOLCHECK == '1'
         run: python tools/toolcheck/selftest.py
-      - name: every changed tool works (tools/toolcheck/gate.py)
-        if: env.TOOLCHECK == '1'
-        run: python tools/toolcheck/gate.py --from-list "$RUNNER_TEMP/tools.txt"
+      # הבדיקות עצמן רצות ב-job toolcheck, על אותו אתר בנוי: נארזים רק הקבצים שהבנייה שינתה או יצרה
+      - name: pack the built files for the tool gate
+        if: steps.tools.outputs.count != '0'
+        run: |
+          cp "$RUNNER_TEMP/tools.txt" toolcheck-tools.txt
+          git ls-files -z -m -o | tar --null -T - -czf "$RUNNER_TEMP/built.tgz"
+          ls -lh "$RUNNER_TEMP/built.tgz"
+      - uses: actions/upload-artifact@v4
+        if: steps.tools.outputs.count != '0'
+        with: { name: built, path: "${{ runner.temp }}/built.tgz", retention-days: 1, compression-level: 0 }
       - name: tail of build log
         if: always()
         run: tail -15 "$RUNNER_TEMP/build.log" || true
+  toolcheck:
+    needs: build
+    if: needs.build.outputs.tools != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.build.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: "${{ runner.temp }}" }
+      - run: tar -xzf "$RUNNER_TEMP/built.tgz"
+      - name: browser for the tool gate
+        run: |
+          pip install -q playwright==1.64.1
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: every changed tool works (tools/toolcheck/gate.py)
+        env: { PYTHONUTF8: "1" }
+        run: python tools/toolcheck/gate.py --from-list toolcheck-tools.txt --shard ${{ matrix.shard }}/${{ strategy.job-total }}
   # מיזוג אוטומטי אחרי בנייה ירוקה, רק ל-PR שסומן בתווית automerge (gh pr edit N --add-label automerge).
   # אין הגנת ענף על main (בוטים דוחפים אליו ישר), ולכן המיזוג נעשה כאן ולא ב-auto-merge של GitHub.
   # מיזוג ע"י GITHUB_TOKEN לא מפעיל workflows אחרים, ולכן מפעילים את ה-mirror ידנית.
   automerge:
-    needs: build
-    if: github.event.pull_request.draft == false && contains(github.event.pull_request.labels.*.name, 'automerge')
+    needs: [build, toolcheck]
+    # toolcheck מדולג כשאין כלים לבדוק; מדולג בגלל בנייה שנפלה לא נחשב הצלחה
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      (needs.toolcheck.result == 'success' || (needs.toolcheck.result == 'skipped' && needs.build.outputs.tools == '0')) &&
+      github.event.pull_request.draft == false && contains(github.event.pull_request.labels.*.name, 'automerge')
     runs-on: ubuntu-latest
     permissions:
       contents: write
