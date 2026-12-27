@@ -8,7 +8,7 @@
 //   GET  /mailcheck?no&kind&h           -> {ok, what, url}   רק לסקריפט המיילים: מאשר שהכתובת היא זו שנשמרה, פעם אחת
 // ניהול (כותרת X-Admin-Key):
 //   GET  /admin/list                    -> הכול, כולל "למי", האם יש מייל, מוסתרות
-//   POST /admin/set   {no, st?, url?, hid?}
+//   POST /admin/set   {no, st?, url?, hid?, quiet?}
 //   POST /admin/add   {what, dom?}      בקשה שהגיעה בווטסאפ
 //   POST /admin/digest {force?}         לשלוח עכשיו את הסיכום לבוט הפרטי (בדיקה)
 // cron יומי 07:00 UTC: ניסיון חוזר למיילים שמחכים, ניקוי מונים; ביום ראשון – סיכום שבועי לגילעד (רק אם יש חדש).
@@ -131,6 +131,8 @@ export class Board {
     if (b.st !== undefined) { if (!STATUS.includes(b.st)) return json({ error: 'bad status' }, 400); r.st = b.st; }
     if (b.url !== undefined) r.url = safeUrl(b.url);
     if (b.hid !== undefined) r.hid = !!b.hid;
+    // quiet: המבקש כבר קיבל מגילעד תשובה מלאה - לא לשלוח לו גם את מייל ה"הכלי מוכן" (מכל מקום שיסמנו ממנו)
+    if (b.quiet) r.m_done = r.m_done === 'sent' ? 'sent' : 'skip';
     if (r.st === 'done' && r.email && !r.m_done) r.m_done = 'wait';
     await this.s.put('r:' + pad(no), r);
     if (r.m_done === 'wait') this.ctx.waitUntil(this.mail(r, 'done'));
