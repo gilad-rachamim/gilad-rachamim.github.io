@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/giur/en/",
+ "steps": [
+  {
+   "click": "input[data-k=\"s1\"]"
+  },
+  {
+   "click": "input[data-k=\"s2\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#gr-pc",
+  "contains": "2 of 7 (29%)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "page": "/kesef/delek/es/",
+ "steps": [
+  {
+   "fill": "#dk-km",
+   "value": "100"
+  },
+  {
+   "fill": "#dk-cons",
+   "value": "12.5"
+  },
+  {
+   "fill": "#dk-price",
+   "value": "8"
+  },
+  {
+   "click": "#dk-rt"
+  }
+ ],
+ "expect": {
+  "selector": "#dk-cost",
+  "matches": "^128 ₪$"
+ }
+}

@@ -14,7 +14,7 @@
 
   function ensureModels() {
     if (mpP) return mpP;
-    mpP = import(MP + 'vision_bundle.mjs').then(function (m) {
+    var loading = import(MP + 'vision_bundle.mjs').then(function (m) {
       return m.FilesetResolver.forVisionTasks(MP + 'wasm').then(function (fs) {
         function make(Cls, file, extra) {
           var o = { baseOptions: { modelAssetPath: MP + file, delegate: 'CPU' }, runningMode: 'IMAGE' };
@@ -27,6 +27,7 @@
         });
       });
     });
+    mpP = Promise.race([loading, new Promise(function (ok, no) { setTimeout(no, 60000); })]);
     mpP.catch(function () { mpP = null; });
     return mpP;
   }
@@ -154,7 +155,7 @@
     var k = Math.min(1, 800 / out.height), c = mk(Math.round(out.width * k), Math.round(out.height * k));
     c.getContext('2d').drawImage(out, 0, 0, c.width, c.height);
     try { localStorage.setItem('sh-photo', c.toDataURL('image/jpeg', 0.88)); } catch (e) { say('No queda espacio para guardar en el navegador. Descargue la foto y adjúntela a la ficha.', true); return; }
-    used('to_card'); location.href = '/kelim/shiduchim/kartis/';
+    used('to_card'); location.href = '/kelim/shiduchim/kartis/es/';
   };
 
   // ---------- דוגמה מצוירת: לפני / אחרי ----------

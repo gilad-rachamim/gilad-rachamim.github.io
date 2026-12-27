@@ -1,0 +1,38 @@
+{
+ "page": "/kelim/shiduchim/es/",
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "exists": true
+   }
+  }
+ ],
+ "steps": [
+  {
+   "click": "#sh-join button[value=\"m\"]"
+  },
+  {
+   "fill": "#sh-join [name=\"age\"]",
+   "value": "30"
+  },
+  {
+   "select": "#sh-join [name=\"area\"]",
+   "value": "צפון"
+  },
+  {
+   "click": "#sh-join [name=\"agree\"]"
+  },
+  {
+   "fill": "#sh-join [name=\"email\"]",
+   "value": "prueba@example.com"
+  },
+  {
+   "click": "#sh-join [type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-join-msg",
+  "contains": "Este correo ya está en la lista"
+ }
+}

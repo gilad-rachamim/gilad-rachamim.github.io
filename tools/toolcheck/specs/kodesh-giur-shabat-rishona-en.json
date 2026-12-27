@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/giur/shabat-rishona/en/",
+ "steps": [
+  {
+   "click": "input[data-k=\"b1\"]"
+  },
+  {
+   "click": "input[data-k=\"b2\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sr-pc",
+  "contains": "2 of 15 (13%)"
+ }
+}

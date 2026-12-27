@@ -28,16 +28,16 @@
   <h2 id="kartis-h">Mi primera versión</h2>
   <p class="lead2">Cuatro líneas que descomponen fracaso: qué intenté, qué no salió, qué sí y cuál es el siguiente paso. El ejemplo ya está completo; cámbielo por el suyo. Lo que escriba aquí no se guarda ni se nos envía.</p>
   <form class="k-form" id="km" onsubmit="return false">
-    <div class="field"><label for="km-0">Qué intenté</label><input id="km-0" type="text" maxlength="160" value="להתכונן למבחן במשך שבוע"></div>
-    <div class="field"><label for="km-1">Qué no salió</label><input id="km-1" type="text" maxlength="160" value="לא הספקתי חצי מהחומר"></div>
-    <div class="field"><label for="km-2">Qué sí salió y qué aprendí</label><input id="km-2" type="text" maxlength="160" value="ניגשתי, ולמדתי איך להתכונן אחרת"></div>
-    <div class="field"><label for="km-3">El siguiente paso pequeño</label><input id="km-3" type="text" maxlength="160" value="שעה אחת ביום, באותה שעה"></div>
+    <div class="field"><label for="km-0">Qué intenté</label><input id="km-0" type="text" maxlength="160" value="Preparar un examen durante una semana"></div>
+    <div class="field"><label for="km-1">Qué no salió</label><input id="km-1" type="text" maxlength="160" value="No alcancé a ver la mitad del material"></div>
+    <div class="field"><label for="km-2">Qué sí salió y qué aprendí</label><input id="km-2" type="text" maxlength="160" value="Me presenté y aprendí a prepararme de otra manera"></div>
+    <div class="field"><label for="km-3">El siguiente paso pequeño</label><input id="km-3" type="text" maxlength="160" value="Una hora al día, a la misma hora"></div>
     <a class="btn btn-gold btn-block" id="km-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviarme por WhatsApp</a>
   </form>
 </section>
 <script>(function(){
-  var f=document.getElementById('km'),a=document.getElementById('km-wa'),K=["מה ניסיתי", "מה לא הלך", "מה כן הלך", "הצעד הבא"];
-  function u(){var s="הגרסה הראשונה שלי";K.forEach(function(k,i){s+='\n'+k+': '+document.getElementById('km-'+i).value.trim()});a.href='https://wa.me/?text='+encodeURIComponent(s)}
+  var f=document.getElementById('km'),a=document.getElementById('km-wa'),K=["Qué intenté", "Qué no salió", "Qué sí salió", "El siguiente paso"];
+  function u(){var s="Mi primera versión";K.forEach(function(k,i){s+='\n'+k+': '+document.getElementById('km-'+i).value.trim()});a.href='https://wa.me/?text='+encodeURIComponent(s)}
   f.addEventListener('input',u);u();
 })();</script>
 <article class="k-sec">

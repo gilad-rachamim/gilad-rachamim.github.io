@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/shiduchim/hakdasha/es/",
+ "steps": [
+  {
+   "fill": "#hk-form [name=\"name\"]",
+   "value": "Moshé ben Lea"
+  },
+  {
+   "click": "#hk-kind [value=\"refua\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-preview",
+  "matches": "Hoy el sitio está dedicado a la salud de Moshé ben Lea"
+ }
+}

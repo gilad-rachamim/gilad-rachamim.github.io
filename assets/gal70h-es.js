@@ -191,7 +191,7 @@
     var V = '/assets/vendor/', file, btn2 = $('[data-g70-compress]'), input = $('[data-g70-file]'), drop = $('[data-drop]');
     var load = function (src) {
       return new Promise(function (ok, no) {
-        var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+        var s = document.createElement('script'), t = setTimeout(no, 45000); s.src = src; s.onload = function () { clearTimeout(t); ok(); }; s.onerror = function () { clearTimeout(t); no(); }; document.head.appendChild(s);
       });
     };
     var mb = function (n) { return (n / 1048576).toFixed(2) + ' MB'; };
@@ -211,7 +211,8 @@
         await libs;
         pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
         var lv = { light: [2, 0.8], mid: [1.5, 0.65], strong: [1.1, 0.5] }[$('[data-g70-level]').value];
-        var src = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        var doc = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        var src = await Promise.race([doc, new Promise(function (ok, no) { setTimeout(no, 60000); })]);
         var out = await PDFLib.PDFDocument.create();
         for (var i = 1; i <= src.numPages; i++) {
           status('Página ' + i + ' de ' + src.numPages);

@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/batumi/es/",
+ "steps": [
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Batumi:\\ 2\\ horas\\ y\\ 35\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*13:05 \\(hora local: Batumi\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Batumi\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 2\\ horas"
+ }
+}

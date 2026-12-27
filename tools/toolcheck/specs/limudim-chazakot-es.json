@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/chazakot/es/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "3"
+  },
+  {
+   "fill": "[data-n]",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "= 2187"
+ }
+}

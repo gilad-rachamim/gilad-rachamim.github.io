@@ -28,16 +28,16 @@
   <h2 id="kartis-h">Cómo hablarme en un momento difícil</h2>
   <p class="lead2">Llénenlo juntos y envíelo a su pareja. Cuando está escrito, no hace falta explicar en medio de la tormenta. El ejemplo ya está completo: cámbielo por el suyo. Lo que se escribe aquí no se guarda ni se nos envía.</p>
   <form class="k-form" id="km" onsubmit="return false">
-    <div class="field"><label for="km-0">Cuando comparto algo, primero necesito</label><input id="km-0" type="text" maxlength="160" value="שתקשיבו, בלי פתרונות"></div>
-    <div class="field"><label for="km-1">Cuando me derrumbo, ayúdenme así</label><input id="km-1" type="text" maxlength="160" value="משפט ברור וקצר, ולתת לי את הקצב שלי"></div>
-    <div class="field"><label for="km-2">Recordarme cosas</label><input id="km-2" type="text" maxlength="160" value="בצורה נעימה, בלי "איפה היית""></div>
-    <div class="field"><label for="km-3">Y lo que yo puedo darles</label><input id="km-3" type="text" maxlength="160" value="כמה דקות שלמות, בלי טלפון"></div>
+    <div class="field"><label for="km-0">Cuando comparto algo, primero necesito</label><input id="km-0" type="text" maxlength="160" value="Que escuchen, sin dar soluciones"></div>
+    <div class="field"><label for="km-1">Cuando me derrumbo, ayúdenme así</label><input id="km-1" type="text" maxlength="160" value="Una frase clara y corta, y dejarme ir a mi ritmo"></div>
+    <div class="field"><label for="km-2">Recordarme cosas</label><input id="km-2" type="text" maxlength="160" value="Con suavidad, sin «¿dónde estabas?»"></div>
+    <div class="field"><label for="km-3">Y lo que yo puedo darles</label><input id="km-3" type="text" maxlength="160" value="Unos minutos completos, sin teléfono"></div>
     <a class="btn btn-gold btn-block" id="km-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
   </form>
 </section>
 <script>(function(){
-  var f=document.getElementById('km'),a=document.getElementById('km-wa'),K=["כשאני משתף", "כשאני קורס", "תזכורות", "מה אני נותן"];
-  function u(){var s="איך לדבר איתי ברגע קשה";K.forEach(function(k,i){s+='\n'+k+': '+document.getElementById('km-'+i).value.trim()});a.href='https://wa.me/?text='+encodeURIComponent(s)}
+  var f=document.getElementById('km'),a=document.getElementById('km-wa'),K=["Cuando comparto", "Cuando me derrumbo", "Recordatorios", "Lo que puedo dar"];
+  function u(){var s="Cómo hablarme en un momento difícil";K.forEach(function(k,i){s+='\n'+k+': '+document.getElementById('km-'+i).value.trim()});a.href='https://wa.me/?text='+encodeURIComponent(s)}
   f.addEventListener('input',u);u();
 })();</script>
 <article class="k-sec">

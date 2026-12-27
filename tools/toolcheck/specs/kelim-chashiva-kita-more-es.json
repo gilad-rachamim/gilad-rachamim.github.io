@@ -1,0 +1,77 @@
+{
+ "page": "/kelim/chashiva/kita/more/es/",
+ "steps": [
+  {
+   "click": "#kt-nokey a"
+  },
+  {
+   "fill": "#kt-new-name",
+   "value": "8.º B"
+  },
+  {
+   "click": "#kt-new [type=submit]"
+  },
+  {
+   "click": "#kt-t-tabs [data-tab=gifts]"
+  },
+  {
+   "click": "#kt-t-tabs [data-tab=board]"
+  }
+ ],
+ "expect": {
+  "selector": "#kt-t-count",
+  "contains": "3 alumnos en la clase"
+ },
+ "mock": [
+  {
+   "url": "*/ping",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*/create",
+   "json": {
+    "ok": true,
+    "code": "111222",
+    "key": "clave"
+   }
+  },
+  {
+   "url": "*/c/111222/admin",
+   "json": {
+    "ok": true,
+    "name": "8.º B",
+    "teacher": "",
+    "p": "week",
+    "rows": [
+     {
+      "sid": "abc1231",
+      "nick": "Noa",
+      "pts": 10,
+      "place": 1,
+      "games": {},
+      "dd": 1
+     },
+     {
+      "sid": "abc1232",
+      "nick": "Dani",
+      "pts": 20,
+      "place": 2,
+      "games": {},
+      "dd": 1
+     },
+     {
+      "sid": "abc1233",
+      "nick": "Eli",
+      "pts": 30,
+      "place": 3,
+      "games": {},
+      "dd": 1
+     }
+    ],
+    "gifts": []
+   }
+  }
+ ]
+}

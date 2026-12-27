@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/machshevon-leorech-din/es/",
+ "steps": [
+  {
+   "click": "input[value=\"פדיון חופשה\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-o-sum]",
+  "matches": "Este plan incluye como máximo tres herramientas"
+ }
+}

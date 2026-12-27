@@ -609,7 +609,7 @@
   $('vp-gps').addEventListener('click', function () {
     var s = $('vp-gps-st');
     if (!navigator.geolocation) { s.textContent = 'El celular no proporciona la ubicación. Elija en la lista.'; return; }
-    s.textContent = 'Localisation…';
+    s.textContent = 'Localizando…';
     navigator.geolocation.getCurrentPosition(function (p) {
       gps = [+p.coords.latitude.toFixed(4), +p.coords.longitude.toFixed(4)];
       var o = field('place').querySelector('option[value=gps]'); o.hidden = false; field('place').value = 'gps';

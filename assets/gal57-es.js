@@ -48,7 +48,7 @@
       lines.push('Llegada estimada: ' + fmt(to, arr, { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' (hora local: ' + (back ? 'Israel' : name) + ')');
       var diff = Math.round((offset(tz, dep) - offset(IL, dep)) / 60000);
       var gap = dur(Math.abs(diff));
-      lines.push(diff === 0 ? 'No hay diferencia horaria con Israel' : 'Diferencia horaria: la hora en ' + name + (diff > 0 ? ' está adelantada respecto de Israel en ' : ' está atrasada respecto de Israel en ') + (/^\d/.test(gap) ? '-' : '') + gap);
+      lines.push(diff === 0 ? 'No hay diferencia horaria con Israel' : 'Diferencia horaria: la hora en ' + name + (diff > 0 ? ' está adelantada respecto de Israel en ' : ' está atrasada respecto de Israel en ') + gap);
       if (nearShabbat(from, dep) || nearShabbat(to, arr)) warn = 'Atención: el vuelo es cercano a Shabat. Verifique los horarios de entrada y salida de Shabat antes de reservar.';
     }
     out.textContent = lines.join('\n');

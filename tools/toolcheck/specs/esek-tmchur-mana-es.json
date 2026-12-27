@@ -1,0 +1,15 @@
+{
+ "page": "/esek/tmchur-mana/es/",
+ "steps": [
+  {
+   "click": "#tm-sample"
+  },
+  {
+   "click": "#tm-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#tm-res",
+  "contains": "Precio recomendado en el menú: 111 ₪"
+ }
+}

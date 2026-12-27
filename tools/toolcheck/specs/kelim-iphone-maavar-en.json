@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/iphone/maavar/en/",
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "steps": [
+  {
+   "click": "#mv-a1"
+  },
+  {
+   "click": "#mv-a2"
+  }
+ ],
+ "expect": {
+  "selector": "#ipc-pct",
+  "contains": "You have checked 2 of 20 (10%)"
+ }
+}

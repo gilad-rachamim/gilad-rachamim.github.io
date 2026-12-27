@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/hadpasa/luach-shana-lehadpasa/es/",
+ "steps": [
+  {
+   "fill": "[data-year]",
+   "value": "2027"
+  },
+  {
+   "select": "[data-scope]",
+   "value": "month"
+  },
+  {
+   "select": "[data-month]",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "[data-cal]",
+  "matches": "(?is)marzo 2027.*Adar I · Adar II.*23\\s*י״ד\\s*Purim"
+ }
+}
