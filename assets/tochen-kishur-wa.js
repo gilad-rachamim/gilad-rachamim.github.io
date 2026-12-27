@@ -14,20 +14,20 @@
     return d.replace(/\D/g, '');
   }
   function build() {
-    var n = norm(), t = msg.value.trim();
+    var n = norm(), m = msg.value.trim();
     if (!tel.value.trim()) { out.hidden = true; err.textContent = ''; return ''; }
-    if (n.length < 9 || n.length > 15) { out.hidden = true; err.textContent = t({ he: 'המספר נראה קצר או ארוך מדי. בודקים שכתבתם את כל הספרות.', fr: 'Le numéro semble trop court ou trop long. Vérifiez que vous avez saisi tous les chiffres.' }); return ''; }
+    if (n.length < 9 || n.length > 15) { out.hidden = true; err.textContent = t({ he: 'המספר נראה קצר או ארוך מדי. בודקים שכתבתם את כל הספרות.', fr: 'Le numéro semble trop court ou trop long. Vérifiez que vous avez saisi tous les chiffres.', es: 'El número parece demasiado corto o demasiado largo. Revise que haya escrito todas las cifras.' }); return ''; }
     err.textContent = '';
-    var u = 'https://wa.me/' + n + (t ? '?text=' + encodeURIComponent(t) : '');
+    var u = 'https://wa.me/' + n + (m ? '?text=' + encodeURIComponent(m) : '');
     link.textContent = u; link.href = u; out.hidden = false; bOpen.href = u;
     return u;
   }
   function flash(b, txt) { var o = b.textContent; b.textContent = txt; setTimeout(function () { b.textContent = o; }, 1500); }
   [tel, msg, cc].forEach(function (e) { e.addEventListener('input', build); });
-  bCopy.addEventListener('click', function () { var u = build(); if (u && navigator.clipboard) navigator.clipboard.writeText(u).then(function () { flash(bCopy, t({ he: '✓ הקישור הועתק', fr: '✓ Lien copié' })); }); });
+  bCopy.addEventListener('click', function () { var u = build(); if (u && navigator.clipboard) navigator.clipboard.writeText(u).then(function () { flash(bCopy, t({ he: '✓ הקישור הועתק', fr: '✓ Lien copié', es: '✓ Enlace copiado' })); }); });
   bHtml.addEventListener('click', function () {
     var u = build(); if (!u || !navigator.clipboard) return;
-    navigator.clipboard.writeText('<a href="' + u.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener">' + t({ he: 'שלחו לנו הודעה בוואטסאפ', fr: 'Écrivez-nous sur WhatsApp' }) + '</a>').then(function () { flash(bHtml, t({ he: '✓ הקוד הועתק', fr: '✓ Code copié' })); });
+    navigator.clipboard.writeText('<a href="' + u.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener">' + t({ he: 'שלחו לנו הודעה בוואטסאפ', fr: 'Écrivez-nous sur WhatsApp', es: 'Escríbanos por WhatsApp' }) + '</a>').then(function () { flash(bHtml, t({ he: '✓ הקוד הועתק', fr: '✓ Code copié', es: '✓ Código copiado' })); });
   });
   [].forEach.call(document.querySelectorAll('#kw-quick button'), function (q) {
     q.addEventListener('click', function () { msg.value = q.dataset.t; build(); msg.focus(); });

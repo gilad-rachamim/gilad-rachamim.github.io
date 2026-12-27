@@ -6,10 +6,9 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   if (!$('oc-file')) return;
-  var V = location.origin + '/assets/vendor/tesseract/';
   var SAMPLE = '/assets/demo/ocr-dugma.jpg';
   var KEY = 'kelim-machshev-ocr';
-  var files = null, busy = false, done = {}, worker = null, wLang = '', libP = null, prevUrl = null, txtUrl = null;
+  var files = null, busy = false, done = {}, worker = null, wLang = '', prevUrl = null, txtUrl = null;
   function used(x) { if (done[x]) return; done[x] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_ocr', { action: x }); }
   function msg(t, cls) { var m = $('oc-msg'); m.textContent = t; m.className = cls || ''; }
   function lang() { var r = document.querySelector('input[name=oc-lang]:checked'); return r ? r.value : 'heb'; }
@@ -48,20 +47,12 @@
   });
   [].forEach.call(document.querySelectorAll('input[name=oc-lang]'), function (r) { r.addEventListener('change', function () { try { localStorage.setItem(KEY, JSON.stringify({ l: lang() })); } catch (e) {} }); });
 
-  function script(src) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); });
-  }
+  // הטעינה עצמה, זמני התקיעה וההודעות על כשל – ב-assets/ocr-engine.js
   function getWorker(l, onp) {
     if (worker && wLang === l) return Promise.resolve(worker);
-    if (!libP) { libP = window.Tesseract ? Promise.resolve() : script(V + 'tesseract.min.js'); libP.catch(function () { libP = null; }); }
-    return libP.then(function () {
-      var old = worker; worker = null; wLang = '';
-      if (old) old.terminate();
-      return window.Tesseract.createWorker(l, 1, {
-        workerPath: V + 'worker.min.js', corePath: V + 'core/', langPath: V + 'lang', gzip: true,
-        logger: function (m) { if (m && typeof m.progress === 'number') onp(m.status, m.progress); }
-      });
-    }).then(function (w) { worker = w; wLang = l; return w; }, function (e) { throw (e && e.message === 'load') ? e : new Error('load'); });
+    if (worker) worker.terminate();
+    worker = null; wLang = '';
+    return window.kelimOcr.worker(l, onp).then(function (w) { worker = w; wLang = l; return w; });
   }
   function loadImg(src) {
     return new Promise(function (ok, bad) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { bad(new Error('img')); }; im.src = src; });
@@ -90,22 +81,25 @@
     p.hidden = false; p.value = 0; setText('');
     msg(isSample ? 'Reconociendo la imagen de ejemplo…' : 'Reconociendo…', '');
     plan('La primera vez se carga el módulo de reconocimiento (unos megabytes); después es más rápido.', '');
+    var t0 = Date.now(), stage = '';
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; }, 1000);
+    p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
-      p.value = st === 'recognizing text' ? base + part * v : Math.min(base + part * 0.05, base + 0.02);
-      var t = STAT[st]; if (t) plan(t + (list.length > 1 && st === 'recognizing text' ? ' – imagen ' + (i + 1) + ' de ' + list.length : '') + '…', '');
+      if (st === 'recognizing text') p.value = base + part * v; else if (st === 'loading language traineddata' && v > 0 && v < 1) p.value = v; else p.removeAttribute('value');
+      var t = STAT[st]; if (t) { stage = t + (list.length > 1 && st === 'recognizing text' ? ' – imagen ' + (i + 1) + ' de ' + list.length : '') + '…' + (st === 'loading language traineddata' && v > 0 && v < 1 ? ' ' + Math.round(v * 100) + '%' : ''); plan(stage, ''); }
     };
     function next() {
       if (i >= list.length) return Promise.resolve();
       var f = list[i], u = f ? URL.createObjectURL(f) : SAMPLE;
       return getWorker(l, onp).then(function (w) {
-        return loadImg(u).then(function (im) { if (f) URL.revokeObjectURL(u); return w.recognize(prep(im)); });
+        return loadImg(u).then(function (im) { if (f) URL.revokeObjectURL(u); return window.kelimOcr.recognize(w, prep(im), onp); });
       }).then(function (r) {
         var t = (r.data.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
         parts.push(list.length > 1 ? '— imagen ' + (i + 1) + ' —\n' + (t || '(no se encontró texto)') : t);
         if (t) confs.push(r.data.confidence || 0);
       }, function (e) {
-        if (e && e.message === 'load') throw e;
+        if (e && (e.message === 'load' || e.message === 'stall')) { if (e.message === 'stall') { worker = null; wLang = ''; } throw e; }
         if (list.length === 1) throw e;
         parts.push('— imagen ' + (i + 1) + ' —\n(no se pudo abrir la imagen)');
       }).then(function () { i++; p.value = i / list.length; return next(); });
@@ -119,10 +113,11 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'No se pudo cargar el módulo de reconocimiento. Revise la conexión a Internet e inténtelo de nuevo.' :
+      msg(e && e.message === 'load' ? 'No pudimos cargar el módulo de reconocimiento: un archivo no se descargó o se quedó a medias. Si su conexión a Internet está filtrada, puede que el filtro bloquee hakelim.com/assets/vendor/tesseract. Pida a su proveedor de filtrado que la permita e inténtelo de nuevo.' :
+        e && e.message === 'stall' ? 'El reconocimiento dejó de avanzar. Recargue la página y pruebe con una imagen más pequeña o en una computadora.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'La imagen es demasiado grande para la memoria del dispositivo. Pruebe con una más pequeña o en una computadora.' :
         'No se pudo leer la imagen. Intente guardarla de nuevo como JPG o PNG.', 'warn');
-    }).then(function () { busy = false; $('oc-go').disabled = false; p.hidden = true; });
+    }).then(function () { clearInterval(tick); busy = false; $('oc-go').disabled = false; p.hidden = true; });
   });
   $('oc-text').addEventListener('input', function () { var t = this.value; $('oc-copy').disabled = !t; });
   $('oc-copy').addEventListener('click', function () {

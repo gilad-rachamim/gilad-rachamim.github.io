@@ -44,6 +44,25 @@
       linkBad: 'Le lien est incomplet. Vous pouvez copier les informations du message et les ajouter à la main.', noDate: 'Le lien ne contient pas la date de la brit. Ajoutez-la à la main.', already: 'Cette brit est déjà dans le carnet.',
       addQ: 'Ajouter cette brit au carnet ?\n\n', noname: 'Sans nom'
     },
+    es: {
+      days: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+      months: { tishri: 'de Tishre', tishrei: 'de Tishre', heshvan: 'de Jeshván', cheshvan: 'de Jeshván', kislev: 'de Kislev', tevet: 'de Tevet', shevat: 'de Shevat', 'adar i': 'de Adar I', 'adar ii': 'de Adar II', adar: 'de Adar', nisan: 'de Nisan', iyar: 'de Iyar', sivan: 'de Sivan', tamuz: 'de Tamuz', av: 'de Av', elul: 'de Elul' },
+      today: 'hoy', tomorrow: 'mañana', yesterday: 'ayer', inN: function (n) { return 'en ' + n + ' días'; }, agoN: function (n) { return 'hace ' + n + ' días'; },
+      saveFail: 'No se pudo guardar en el celular. Conviene hacer ahora una copia de seguridad en un archivo.',
+      newBrit: 'Nuevo brit', editBrit: 'Editar brit', needName: 'Escriba al menos el nombre de los padres o el del bebé.',
+      sBrit: 'Brit: ', sDate: 'Fecha: ', sPlace: 'Lugar: ', sSandak: 'Sandak: ', sPhone: 'Teléfono: ', sSaw: 'Vi al bebé: ', sBand: 'Quité el vendaje al día siguiente: ', yes: 'sí', notyet: 'todavía no', sPid: 'Pidyón habén: ', sNotes: 'Notas: ',
+      calBand: 'Quitar el vendaje – ', calPid: 'Pidyón habén – ',
+      tBand: 'Quitar el vendaje', tSaw: 'Ver al bebé', tPid: 'Pidyón habén', done: '✓ Hecho',
+      stM: 'este mes', stY: 'este año', stAll: 'en el diario',
+      hiHello: 'Hola', hiMid: function (n) { return ', ¿cómo está ' + n + '? Quería saber cómo se siente después del brit.'; }, baby: 'el bebé',
+      chipSaw: 'Vi al bebé', chipBand: 'Quité el vendaje', toParents: 'A los padres', call: '📞 Llamar', summary: 'Resumen', remind: '📅 Recordatorio', remPid: '📅 Pidyón habén', edit: 'Editar', del: 'Borrar',
+      none: 'No se encontró nada. Pruebe con otra palabra.', delQ: function (n) { return '¿Borrar el brit de ' + n + '? Solo se puede recuperar desde una copia de seguridad.'; },
+      cDate: 'Fecha (civil)', cHeb: 'Fecha (hebrea)', cTime: 'Hora', cBaby: 'Nombre del bebé', cPar: 'Padres', cPhone: 'Teléfono', cPlace: 'Lugar', cSan: 'Sandak', cSaw: 'Vi al bebé', cBand: 'Quité el vendaje al día siguiente', cPid: 'Pidyón habén', cNotes: 'Notas', no: 'no',
+      fnCsv: 'brit-', fnBak: 'copia-brit-', title: 'Mi diario de brit milá',
+      added: function (n) { return 'Registros agregados desde la copia: ' + n + '.'; }, badFile: 'El archivo no parece una copia de seguridad del diario.',
+      linkBad: 'El enlace está incompleto. Puede copiar los datos del mensaje y agregarlos a mano.', noDate: 'El enlace no tiene la fecha del brit. Agregue el brit a mano.', already: 'Este brit ya está en el diario.',
+      addQ: '¿Agregar este brit al diario?\n\n', noname: 'Sin nombre'
+    },
     en: {
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       months: { tishri: 'Tishrei', tishrei: 'Tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tammuz', av: 'Av', elul: 'Elul' },
@@ -87,7 +106,7 @@
     if (S) return (+o.day) + ' ' + (S.months[m] || m) + ' ' + o.year;
     return gem(+o.day) + ' ב' + (MON[m] || m) + ' ' + gem(+o.year % 1000);
   }
-  function g(d) { return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function g(d) { var sp = L === 'es' ? '/' : '.'; return d.getDate() + sp + (d.getMonth() + 1) + sp + d.getFullYear(); }
   function add(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
   function diff(a, b) { return Math.round((a - b) / 864e5); }
