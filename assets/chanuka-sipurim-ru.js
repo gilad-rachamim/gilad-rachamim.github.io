@@ -265,7 +265,7 @@ window.CHANUKA_SIPURIM = [
     var diff = Math.round((noon(ref) - first) / 864e5);
     if (diff < 0) state = 'before'; else if (diff === 8) { state = 'last'; tonight = 8; } else if (diff > 8) state = 'after'; else { state = 'during'; tonight = diff + 1; }
     var dots = '';
-    for (var i = 1; i <= 8; i++) dots += '<button type="button" data-n="' + i + '" aria-label="свеча ' + NUM[i] + '">' + i + '</button>';
+    for (var i = 1; i <= 8; i++) dots += '<button type="button" data-n="' + i + '" aria-label="' + i + ' – свеча ' + NUM[i] + '">' + i + '</button>';
     $('cs-dots').innerHTML = dots;
     [].forEach.call(document.querySelectorAll('#cs-dots button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-n'), 'open'); }; });
     // כל הסיפורים, להדפסה לפני שבת
