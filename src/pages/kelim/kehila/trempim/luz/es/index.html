@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kehila_trempim_luz_es",
+ "title": "Horario semanal fijo: al calendario, Waze y aventones",
+ "description": "Horario semanal fijo: escriba una vez sus viajes (trabajo, kolel, kínder, shiur) y pasan al calendario, a Waze y a aventones. Úselo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se ponen los viajes fijos en el calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anótelos una sola vez y presione “Todo al calendario”. Recibirá un archivo con todos los eventos repetidos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo sabe Waze cuándo salir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conecte el calendario en Waze y él revisa el tráfico antes de cada evento con dirección.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es obligatorio publicar en Aventones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo si usted quiere.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan las direcciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La lista se guarda solo en el dispositivo. Las direcciones pasan al mapa abierto para calcular el tiempo de viaje.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se ponen los viajes fijos en Waze?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Póngalos en el calendario con el botón “Todo al calendario” y conecte una sola vez el calendario a Waze. Desde entonces Waze ve los eventos y avisa cuándo salir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-luz-es.js\" defer></script>",
+ "og_title": "Mi horario fijo: al calendario, a Waze y a los aventones",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Herramientas para la comunidad y la sinagoga",
+   "/kelim/kehila/es/"
+  ],
+  [
+   "Aventones",
+   "/kelim/kehila/trempim/es/"
+  ],
+  [
+   "Mi horario fijo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horario semanal fijo: mi horario en el calendario y en Waze</h1>
+  <p class="sub">¿El calendario no está ordenado? No hace falta. Escriba una sola vez a dónde va cada semana y la herramienta lo pone en el calendario con dirección. Desde ese momento Waze planifica el viaje y le recuerda cuándo salir, y con un toque es también un viaje fijo en Aventones.</p>
+</header>
+
+<div class="tool">
+  <div class="tp-how">
+    <div><b>1</b><span><strong>Escriba la semana</strong> Una sola vez: a dónde, qué días y a qué hora debe llegar.</span></div>
+    <div><b>2</b><span><strong>Al calendario, y de allí a Waze.</strong> Cada viaje entra como un evento repetido con dirección, y Waze le dice cuándo salir.</span></div>
+    <div><b>3</b><span><strong>A los aventones.</strong> Quien esté en el camino puede unirse, gratis o con participación en la gasolina.</span></div>
+  </div>
+
+  <!-- נקודת מוצא -->
+  <div class="k-form">
+    <div class="field tp-ac"><label for="lz-home">¿Desde dónde sale? <span class="opt">(La casa)</span></label>
+      <div class="tp-row"><input id="lz-home" type="text" autocomplete="off" placeholder="Calle y número, ciudad"><button class="btn btn-line btn-sm" type="button" id="lz-here">Mi ubicación</button></div></div>
+    <div class="field"><span class="label">¿Cuánto margen antes de llegar?</span>
+      <div class="kh-chips" id="lz-margin"><button type="button" data-m="5">5 min</button><button type="button" data-m="10">10 min</button><button type="button" data-m="15">15 min</button><button type="button" data-m="20">20 min</button></div></div>
+    <p class="res" id="lz-home-msg" aria-live="polite"></p>
+  </div>
+
+  <!-- הרשימה -->
+  <div class="kh-sec">
+    <h2>Mis viajes fijos</h2>
+    <p class="kh-note lz-sample" id="lz-sample" hidden><span>Este es un ejemplo, para ver cómo queda. Puede editarlo, borrarlo o agregar los suyos.</span><button class="btn btn-line btn-sm" type="button" id="lz-clear">Borrar el ejemplo</button></p>
+    <div id="lz-list"></div>
+    <button class="btn btn-gold" type="button" id="lz-add">＋ Agregar un viaje fijo</button>
+  </div>
+
+  <!-- הוספה / עריכה -->
+  <form class="k-form" id="lz-form" novalidate hidden>
+    <b class="tp-title" id="lz-form-t">Nuevo viaje fijo</b>
+    <div class="field"><label for="lz-name">¿Qué es?</label>
+      <input id="lz-name" type="text" maxlength="40" placeholder="Trabajo, kolel, kínder, shiur...">
+      <div class="kh-chips" id="lz-names"><button type="button">Trabajo</button><button type="button">Kolel</button><button type="button">Kínder</button><button type="button">Escuela</button><button type="button">Shiur</button><button type="button">Estudios</button></div></div>
+    <div class="field tp-ac"><label for="lz-place">Dirección</label><input id="lz-place" type="text" autocomplete="off" placeholder="Calle y número, ciudad o nombre del lugar"></div>
+    <div class="field"><span class="label">¿Qué días?</span>
+      <div class="kh-chips" id="lz-days"><button type="button" data-d="0">Dom</button><button type="button" data-d="1">Lun</button><button type="button" data-d="2">Mar</button><button type="button" data-d="3">Mié</button><button type="button" data-d="4">Jue</button><button type="button" data-d="5">Vie</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="lz-arrive">Debe llegar a las</label><input id="lz-arrive" type="time" value="08:00"></div>
+      <div class="field"><label for="lz-back">Regresa a las <span class="opt">(opcional)</span></label><input id="lz-back" type="time"></div>
+    </div>
+    <div class="lz-formacts"><button class="btn btn-gold" type="submit">Guardar</button><button class="btn btn-line" type="button" id="lz-cancel">Cancelar</button></div>
+    <p class="res" id="lz-form-msg" aria-live="polite"></p>
+  </form>
+
+  <!-- הכול ליומן -->
+  <div class="k-form">
+    <b class="tp-title">Todo al calendario de una vez</b>
+    <p class="kh-hint">Un solo archivo con todos los viajes como eventos repetidos, con recordatorio a la hora de salir. Funciona en iPhone, Android, Google Calendar y Outlook: abra el archivo y confirme “Agregar”.</p>
+    <button class="btn btn-gold" type="button" id="lz-ics">📅 Todo al calendario</button>
+    <p class="res" id="lz-ics-msg" aria-live="polite"></p>
+    <details class="tp-rules"><summary>¿Cómo llega a Waze?</summary>
+      <ul>
+        <li>En Waze conecte una sola vez el calendario (en Configuración, en “Calendario” o “Viajes planificados”). Desde entonces Waze ve todo evento que tenga dirección.</li>
+        <li>Antes de cada evento, Waze revisa el tráfico y envía una notificación de cuándo salir.</li>
+        <li>El botón “Al calendario” junto a cada viaje abre Google Calendar con un evento repetido listo. Presione “Guardar” y listo.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- לטרמפים -->
+  <div class="k-form">
+    <b class="tp-title">Publicar en Aventones</b>
+    <p class="kh-hint">Cada viaje se publica como viaje fijo por ocho semanas: ida desde casa y, si escribió una hora de regreso, también vuelta. Quien esté en el camino envía una solicitud y usted decide.</p>
+    <div class="kh-two">
+      <div class="field"><span class="label">Participación en la gasolina</span>
+        <div class="kh-chips" id="lz-rate"><button type="button" data-r="1">1 shekel por km</button><button type="button" data-r="0">Gratis, como mitzvá</button></div></div>
+      <div class="field"><label for="lz-seats">Lugares libres</label><select id="lz-seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div id="lz-acc" class="lz-acc"></div>
+    <div id="lz-gbtn" class="tp-gbtn" hidden></div>
+    <p class="res" id="lz-acc-msg" aria-live="polite"></p>
+  </div>
+
+  <p class="disclaimer">La lista se guarda solo en su navegador, en este dispositivo. Las direcciones pasan al mapa abierto (OpenStreetMap) para calcular el tiempo de viaje. El tiempo se calcula sin tráfico, por eso hay un margen, y Waze lo actualiza según el estado de la vía. <a href="/kelim/kehila/trempim/pratiut/">Privacidad y condiciones de uso</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/">← A la página de Aventones</a><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Herramienta gratuita: escriba una sola vez los viajes fijos de la semana y ella los pone en el calendario para que Waze le recuerde cuándo salir. Y con un toque también ofrece aventón a quien está en el camino:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Viajes fijos en el calendario, en Waze y en Aventones</h2>
+  <p>Escriba una sola vez a dónde va cada semana: trabajo, kolel, kínder, shiur. Qué días y a qué hora debe llegar. La herramienta lo pone todo en el calendario como eventos repetidos con dirección y recordatorio a la hora de salir.</p>
+  <h3>De allí a Waze</h3>
+  <p>Conecte una sola vez el calendario a Waze y desde entonces ve cada evento con dirección, revisa el tráfico y avisa cuándo salir. Funciona en iPhone, Android, Google Calendar y Outlook.</p>
+  <p>¿Quiere llevar gente en el camino? Cada viaje se publica en <a class="gold" href="/kelim/kehila/trempim/">Aventones</a> como viaje fijo por ocho semanas, gratis o con participación en la gasolina. La lista se guarda solo en su dispositivo.</p>
+  <h3>Cómo configurarlo</h3>
+  <p>Escriba desde dónde sale y agregue cada viaje fijo: qué es (trabajo, kolel, kínder, shiur), la dirección, qué días y a qué hora debe llegar. También puede agregar la hora de regreso. Elija cuántos minutos antes de salir quiere el recordatorio.</p>
+  <h3>Al calendario y a Waze</h3>
+  <p>“Todo al calendario” descarga un archivo que agrega los viajes como eventos repetidos con dirección. Cuando el calendario está conectado a Waze, este ve los eventos, revisa el tráfico y avisa cuándo salir. En la página se explica cómo conectarlo.</p>
+  <h3>Un lugar libre en el auto</h3>
+  <p>Si tiene lugar libre en el auto, marque cuántos lugares y elija: participación en la gasolina según el tarifario, o gratis como mitzvá. Los viajes fijos se publican en el tablero de Aventones, y quien vive en el camino puede pedir unirse.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se hacen como un jésed: sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar, envíe la página a un amigo a quien pueda servirle. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <h3>Una sola vez, y de ahí funciona solo</h3>
+  <p>Configure una sola vez los viajes fijos de la semana. Desde ese momento el calendario recuerda, Waze dice cuándo salir y quien vive en el camino puede pedir unirse. Cuando algo cambie, por ejemplo un nuevo horario en el trabajo o un kínder nuevo, abra la página, corrija el viaje y presione otra vez “Todo al calendario”.</p>
+  <h3>Horario fijo para toda la familia</h3>
+  <p>Puede armar un horario fijo para cada persona de la casa: el traslado al kínder en la mañana, una actividad por la tarde, un shiur por la noche. Cada viaje entra al calendario con su dirección y cada uno recibe un recordatorio antes de salir. Envíe el archivo también a su pareja y todos verán el mismo horario.</p>
+  <h3>Qué más hay en Aventones</h3>
+  <p>En la página <a class="gold" href="/kelim/kehila/trempim/">de Aventones</a> se puede ver quién viaja pronto sin registro, pedir unirse y recibir una notificación en el celular cuando alguien viaja por el camino que usted buscó. Qué se guarda y quién ve qué está escrito en <a class="gold" href="/kelim/kehila/trempim/pratiut/">las reglas de seguridad y privacidad</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se ponen los viajes fijos en el calendario?</summary><p>Anótelos una sola vez y presione “Todo al calendario”. Recibirá un archivo con todos los eventos repetidos.</p></details>
+  <details><summary>¿Cómo sabe Waze cuándo salir?</summary><p>Conecte el calendario en Waze y él revisa el tráfico antes de cada evento con dirección.</p></details>
+  <details><summary>¿Es obligatorio publicar en Aventones?</summary><p>No. Solo si usted quiere.</p></details>
+  <details><summary>¿Ustedes guardan las direcciones?</summary><p>La lista se guarda solo en el dispositivo. Las direcciones pasan al mapa abierto para calcular el tiempo de viaje.</p></details>
+  <details><summary>¿Cómo se ponen los viajes fijos en Waze?</summary><p>Póngalos en el calendario con el botón “Todo al calendario” y conecte una sola vez el calendario a Waze. Desde entonces Waze ve los eventos y avisa cuándo salir.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kehila_trumot_es",
+ "title": "Lista de promesas y donativos para la sinagoga",
+ "description": "Lista de promesas y donativos, gratis para gabai y tesorero: anote cada una (quién, concepto, cuánto), marque los pagos y vea quién falta. Úsela hoy.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo lleva un gabai el control de las promesas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada promesa en la lista, márquela cuando paguen y vea quién falta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar un recordatorio de pago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, un recordatorio amable por WhatsApp con los datos de pago de la sinagoga.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta emite recibos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El recibo se pide al tesorero.\"}}, {\"@type\": \"Question\", \"name\": \"¿La lista se guarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en el celular del gabai.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se recuerda a la gente que pague una promesa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Junto a cada promesa sin pagar hay un botón que abre un recordatorio cortés en WhatsApp, con la cantidad y cómo pagar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo recordar que paguen una promesa sin avergonzar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envíe desde la herramienta un mensaje personal y amable por WhatsApp a cada uno, con la cantidad y el motivo, sin publicarlo en el grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta calcula el beneficio fiscal de los donativos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo lleva el control de promesas y pagos. Para temas de impuestos consulte al tesorero o al contador de la asociación.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-trumot-es.js\" defer></script>",
+ "og_title": "Promesas y donativos: el gabai no tiene que recordar todo de memoria",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para la comunidad y la sinagoga",
+   "/kelim/kehila/es/"
+  ],
+  [
+   "Promesas y donativos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Lista de promesas y donativos para la sinagoga</h1>
+  <p class="sub">Quién donó en una aliyá, quién se comprometió para el edificio y qué ya se pagó. Anótelo en dos líneas, márquelo cuando paguen y envíe un recordatorio amable a quien todavía no ha podido pagar. Sin tener que recordar todo y sin avergonzar a nadie.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="tr-demo" hidden><span>Este es un ejemplo con nombres inventados. Cuando agregue su primera promesa, el ejemplo se borrará.</span><button class="btn btn-line btn-sm" type="button" id="tr-demo-x">Borrar el ejemplo</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Datos de la sinagoga (para el recordatorio)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="tr-shul">La sinagoga</label><input id="tr-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="tr-sig">Firma</label><input id="tr-sig" type="text" maxlength="60" placeholder="El gabai, Yosi"></div>
+    </div>
+    <div class="field"><label for="tr-how">¿Cómo se paga? <span class="opt">(se incluye en el recordatorio)</span></label><input id="tr-how" type="text" maxlength="120" placeholder="Efectivo al gabai, o Bit al 050-0000000"></div>
+  </details>
+  <form class="k-form" id="tr-form" novalidate>
+    <div class="kh-two">
+      <div class="field"><label for="tr-name">¿Quién?</label><input id="tr-name" type="text" maxlength="60" list="tr-names" placeholder="Nombre del fiel"><datalist id="tr-names"></datalist></div>
+      <div class="field"><label for="tr-phone">Teléfono <span class="opt">(para el recordatorio, opcional)</span></label><input id="tr-phone" type="tel" maxlength="20" inputmode="tel" placeholder="050-0000000"></div>
+    </div>
+    <div class="field"><label for="tr-what">¿Por qué concepto?</label><input id="tr-what" type="text" maxlength="80" placeholder="Aliyá a la Torá en Shabat">
+      <div class="kh-chips" id="tr-chips"><button type="button">Aliyá a la Torá</button><button type="button">Maftir</button><button type="button">Abrir el Hejal</button><button type="button">Kidush</button><button type="button">Fondo del edificio</button><button type="button">Libros para la sinagoga</button><button type="button">Yortzait</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="tr-sum">¿Cuánto? <span class="opt">(₪)</span></label><input id="tr-sum" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="tr-date">¿Cuándo?</label><input id="tr-date" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Agregar a la lista</button>
+    <p class="res" id="tr-msg" aria-live="polite"></p>
+  </form>
+  <div class="kh-sum" id="tr-sum-row"></div>
+  <div class="kh-chips" id="tr-filter" style="justify-content:center"><button type="button" data-f="open" class="on">Quién falta</button><button type="button" data-f="all">Toda la lista</button></div>
+  <section class="kh-sec"><div id="tr-list"></div></section>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">Imprimir la lista</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-copy">Copiar</button>
+  </div>
+</div>
+<div id="tr-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La lista ayuda al gabai a recordar. No calcula impuestos, no emite recibos ni da asesoría. El recibo de un donativo (también para beneficio fiscal) se pide al tesorero o a la asociación de la sinagoga. El recordatorio se envía solo cuando usted presiona y solo desde su WhatsApp. Todo se guarda solo en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lista de promesas y donativos para la sinagoga: quién se comprometió, qué se pagó y un recordatorio amable por WhatsApp. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta al gabai</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lista de promesas y donativos para gabai y tesorero</h2>
+  <p>Quién donó en una aliyá, quién se comprometió para el edificio y qué ya se pagó. Anote cada promesa o donativo en dos líneas: quién, por qué concepto (aliyá a la Torá, abrir el Hejal, fondo del edificio, libros) y cuánto. Márquelo cuando paguen y vea quién falta.</p>
+  <h3>Un recordatorio amable</h3>
+  <p>Escriba una sola vez el nombre de la sinagoga y cómo se paga, y envíe por WhatsApp un recordatorio cortés a quien aún no ha pagado. Puede imprimir toda la lista.</p>
+  <p>La lista ayuda al gabai a recordar. No emite recibos ni da asesoría. El recibo de un donativo, también para beneficio fiscal, se pide al tesorero. Más para el gabai: <a class="gold" href="/kelim/kehila/aliyot/">Tabla de aliyot</a> y <a class="gold" href="/kelim/kehila/azkarot/">Yortzait de la comunidad</a>.</p>
+  <h3>Cómo funciona</h3>
+  <p>En cada promesa anote quién, el concepto, cuánto y cuándo. Conceptos: aliyá a la Torá, maftir, abrir el Hejal, kidush, fondo del edificio, libros o yortzait. Cuando paguen, márquelo. “Quién falta” muestra solo a quienes aún deben.</p>
+  <h3>Recordar sin avergonzar</h3>
+  <p>Escriba una sola vez el nombre de la sinagoga, la firma y cómo se paga, por ejemplo Bit o transferencia. Junto a cada persona que aún no ha pagado hay un botón que abre en WhatsApp un recordatorio cortés, con la cantidad y la forma de pago.</p>
+  <h3>Resumen para el tesorero y la directiva</h3>
+  <p>“Imprimir la lista” y “Copiar” dan un resumen ordenado para el tesorero o la directiva. La lista se guarda en el celular del gabai, no en el sitio.</p>
+  <h3>Gratis y sin registro</h3>
+  <p>Aquí no hay suscripción, ni versión premium, ni anuncios. La herramienta está hecha como un jésed, para todo el que la necesite, y funciona en su navegador. La mejor forma de ayudar es enviar el enlace a quien pueda ahorrarle tiempo, o <a class="gold" href="/kelim/bakasha/">contarnos qué más falta</a>.</p>
+  <h3>Cómo llevar las promesas en la sinagoga</h3>
+  <p>Después de una aliyá a la Torá se hacen promesas a la sinagoga, y en las fiestas y días especiales se junta una suma considerable. El gabai o el tesorero necesitan saber quién prometió cuánto, por qué concepto, y quién ya pagó. En lugar de usar un cuaderno, anote aquí cada promesa en segundos, marque el pago y vea en todo momento qué falta. Antes de una fiesta envíe a cada uno un recordatorio personal y amable por WhatsApp. Para la tabla de aliyot de Shabat está <a class="gold" href="/kelim/kehila/aliyot/">la tabla de aliyot y turnos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo lleva un gabai el control de las promesas?</summary><p>Anote cada promesa en la lista, márquela cuando paguen y vea quién falta.</p></details>
+  <details><summary>¿Se puede enviar un recordatorio de pago?</summary><p>Sí, un recordatorio amable por WhatsApp con los datos de pago de la sinagoga.</p></details>
+  <details><summary>¿La herramienta emite recibos?</summary><p>No. El recibo se pide al tesorero.</p></details>
+  <details><summary>¿La lista se guarda?</summary><p>Sí, en el celular del gabai.</p></details>
+  <details><summary>¿Cómo se recuerda a la gente que pague una promesa?</summary><p>Junto a cada promesa sin pagar hay un botón que abre un recordatorio cortés en WhatsApp, con la cantidad y cómo pagar.</p></details>
+  <details><summary>¿Cómo recordar que paguen una promesa sin avergonzar?</summary><p>Envíe desde la herramienta un mensaje personal y amable por WhatsApp a cada uno, con la cantidad y el motivo, sin publicarlo en el grupo.</p></details>
+  <details><summary>¿La herramienta calcula el beneficio fiscal de los donativos?</summary><p>No. Solo lleva el control de promesas y pagos. Para temas de impuestos consulte al tesorero o al contador de la asociación.</p></details>
+</section>
+<!--/seo-txt-->
