@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machol_bingo_kids_ru",
+ "title": "Бинго для детей распечатать: карточки с картинками",
+ "description": "Бинго для детей распечатать бесплатно: создайте карточки 3×3 с картинками для детсада, слова и числа для класса. Каждому ребёнку своя.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как играть в бинго с маленькими детьми?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Для малышей выберите поле 3×3 со свободной клеткой в центре и слова с маленькой картинкой у каждого – тогда и ребёнок, который ещё не читает, узнает клетку. Взрослый тянет и называет, а дети отмечают. Кто закрыл линию, кричит «Бинго!».\"}}, {\"@type\": \"Question\", \"name\": \"С какого возраста можно играть в бинго?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Примерно с 3–4 лет, на поле 3×3 с картинками. С 6 лет можно поле 4×4 и словесное бинго для тренировки чтения, а со 2–3 класса – числовое бинго и таблицу умножения.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли бинго на Хануку и праздники для детей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нажмите на готовую тему – Ханука, Пурим, Песах, Суккот, Ту би-Шват, Шавуот и День независимости – и получите слова и картинки к празднику. Перед печатью слова можно менять и добавлять.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько карточек нужно на класс или группу детсада?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По одной на каждого ребёнка. По умолчанию создаётся 30 разных карточек, а можно выбрать до 200. Печатайте по 2, 4 или 6 карточек на листе, чтобы экономить бумагу.\"}}, {\"@type\": \"Question\", \"name\": \"Можно играть в детское бинго без печати?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отправьте ссылку в группу родителей, и каждый ребёнок получит свою карточку в телефоне или планшете и будет отмечать касанием. Подходит и для дня рождения, и для семьи, живущей в разных домах.\"}}, {\"@type\": \"Question\", \"name\": \"Бинго для детей бесплатное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, бесплатно, без регистрации и без рекламы. Можно печатать и раздавать в детсаду, в классе, в молодёжном движении и дома сколько угодно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-ru.js\" defer></script><script src=\"/assets/machol-core-ru.js\" defer></script><script src=\"/assets/machol-bingo-ru.js\" defer></script>",
+ "og_title": "Бинго для детей – карточки с картинками, бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Логические игры",
+   "/kelim/chashiva/ru/"
+  ],
+  [
+   "Генератор бинго",
+   "/kelim/chashiva/bingo/ru/"
+  ],
+  [
+   "Бинго для детей",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Бинго для детей распечатать – карточки с картинками</h1>
+  <p class="sub">Игра бинго для детсада, класса и дня рождения: поле 3×3 с картинкой у каждого слова, готовые темы к любому празднику и своя карточка для каждого ребёнка. Распечатайте, или пусть каждый играет в телефоне. Бесплатно.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w" data-example="chayot" data-z="3" data-wkey="-kids">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 Вас пригласили играть в бинго</span><b id="bg-from-t">Бинго</b>
+    <p class="note">Это ваша карточка. Нажимайте на слово, когда ведущий его называет. Полная линия – по вертикали, горизонтали или диагонали – это бинго!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Убрать отметки</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Другая карточка</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Создать своё бинго</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Что будет на карточках?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Вид бинго">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Бинго со словами</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Бинго с числами</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">С числа</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">До числа</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Классическое бинго: столбцы Б-И-Н-Г-О, у каждого столбца свой диапазон чисел</label></div>
+      <p class="note">Классика: от 1 до 75 на поле 5×5. Для малышей: от 1 до 20 на поле 3×3. Для таблицы умножения: в режиме слов пишите «6×7» и тому подобное.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> Карточки</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Размер поля</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · для малышей</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · классика</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Сколько карточек</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Карточек на странице</label><select id="bg-per"><option value="1">1 – крупная</option><option value="2">2</option><option value="4">4</option><option value="6">6 – маленьких</option></select></div>
+        <div class="field"><label for="bg-title">Заголовок <span class="opt">(необязательно)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Бинго на Хануку, 3 класс"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Свободная клетка в центре</label><input id="bg-ft" type="text" maxlength="14" placeholder="Бонус ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Свободная клетка в центре (на поле 3×3 и 5×5)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Маленькая картинка рядом со словом (для малышей)</label>
+        <label><input type="checkbox" id="bg-name"> Строка для имени</label>
+        <label><input type="checkbox" id="bg-callp"> Лист ведущего со всеми пунктами</label>
+        <label><input type="checkbox" id="bg-slips"> Бумажки для розыгрыша (вырезать)</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Создать карточки бинго</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> Карточки готовы</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="Предыдущая карточка">›</button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="Следующая карточка">‹</button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Распечатать</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 Файл PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Каждому в свой телефон</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Скопировать ссылку</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Другие карточки</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Режим ведущего: тянем и называем</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Разыграть</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 Ещё раз</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo">↩ Отменить</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">Новая игра</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Читать вслух</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="Что уже выпало"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">Кто-то крикнул «Бинго»? Номер карточки:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk">✓ Проверить карточку</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> Так это будет выглядеть на странице</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Другие генераторы: <a class="gold" href="/kelim/chashiva/tashbetz/en/">Генератор кроссвордов (на английском)</a> · <a class="gold" href="/kelim/chashiva/tifzoret/en/">Генератор филвордов (на английском)</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/ru/">Раскраска по номерам</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный генератор бинго: своя карточка каждому ребёнку – слова, числа или тема. Распечатать или играть в телефоне:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Игра бинго для детей: простая, тихая и полезная</h2>
+  <p>Бинго – игра, которую дети понимают за минуту: у каждого карточка, кто-то называет, а все ищут. По дороге они тренируют внимание, узнавание слов и чисел и умение ждать своей очереди – и это совсем не похоже на урок. Генератор готовит каждому ребёнку свою карточку, поэтому двое не соберут бинго в один и тот же момент и никто не списывает у соседа.</p>
+  <h3>Бинго с картинками для детсада и малышей</h3>
+  <p>Для детей, которые ещё не читают, выбирают поле <b>3×3</b> со свободной клеткой в центре. Рядом с каждым словом печатается маленькая картинка – лев, яблоко, дрейдл – и ребёнок узнаёт клетку по картинке. Получается 8 клеток, которые нужно закрыть, – короткая игра на несколько минут, как раз по вниманию ребёнка 3–5 лет. На странице уже заранее выбрана тема «Животные»; нажмите другую тему, и слова сразу сменятся.</p>
+  <p>После игры можно продолжить раскрашивать: <a class="gold" href="/kelim/hadpasa/dapei-tzvia/ru/">раскраски для печати</a>.</p>
+  <h3>Бинго для 1–6 классов</h3>
+  <p>С первого класса переходят на поле <b>4×4</b> и на словесное бинго для тренировки чтения: впишите слова с урока или выберите готовую тему. В старших классах подойдут числовое бинго, бинго по таблице умножения (на карточке пишут «6×7», а называют «42») и бинго на английском для запоминания слов. Учителя получают также лист ведущего со всеми пунктами и бумажки, которые вырезают и тянут из шапки.</p>
+  <h3>Бинго на Хануку и все праздники</h3>
+  <p>Есть готовые темы на Хануку, Пурим, Песах, Рош ха-Шана, Суккот, Ту би-Шват, Шавуот и День независимости – каждая со своими словами и картинками. Бинго на Хануку с дрейдлами и суфганиет – отличное занятие для ханукального праздника в детсаду или семейной встречи у свечей.</p>
+  <h3>На дне рождения и без принтера</h3>
+  <p>Для дня рождения выберите тему «День рождения и праздник», можно добавить и имена приглашённых детей. Нет принтера? Отправьте ссылку в группу родителей, и каждый ребёнок получит карточку в телефоне. Нужны другие варианты, например числовое бинго 1–75 для взрослых? Всё это есть в<a class="gold" href="/kelim/chashiva/bingo/ru/">полном генераторе бинго</a> . Другие занятия для детей: <a class="gold" href="/kelim/chashiva/sudoku/yeladim/ru/">судоку для детей</a> с картинками, <a class="gold" href="/kelim/chashiva/tifzoret/en/">филворд для печати (на английском)</a> и<a class="gold" href="/kelim/chashiva/galgal/ru/">колесо удачи</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как играть в бинго с маленькими детьми?</summary><p>Для малышей выберите поле 3×3 со свободной клеткой в центре и слова с маленькой картинкой у каждого – тогда и ребёнок, который ещё не читает, узнает клетку. Взрослый тянет и называет, а дети отмечают. Кто закрыл линию, кричит «Бинго!».</p></details>
+  <details><summary>С какого возраста можно играть в бинго?</summary><p>Примерно с 3–4 лет, на поле 3×3 с картинками. С 6 лет можно поле 4×4 и словесное бинго для тренировки чтения, а со 2–3 класса – числовое бинго и таблицу умножения.</p></details>
+  <details><summary>Есть ли бинго на Хануку и праздники для детей?</summary><p>Да. Нажмите на готовую тему – Ханука, Пурим, Песах, Суккот, Ту би-Шват, Шавуот и День независимости – и получите слова и картинки к празднику. Перед печатью слова можно менять и добавлять.</p></details>
+  <details><summary>Сколько карточек нужно на класс или группу детсада?</summary><p>По одной на каждого ребёнка. По умолчанию создаётся 30 разных карточек, а можно выбрать до 200. Печатайте по 2, 4 или 6 карточек на листе, чтобы экономить бумагу.</p></details>
+  <details><summary>Можно играть в детское бинго без печати?</summary><p>Да. Отправьте ссылку в группу родителей, и каждый ребёнок получит свою карточку в телефоне или планшете и будет отмечать касанием. Подходит и для дня рождения, и для семьи, живущей в разных домах.</p></details>
+  <details><summary>Бинго для детей бесплатное?</summary><p>Да, бесплатно, без регистрации и без рекламы. Можно печатать и раздавать в детсаду, в классе, в молодёжном движении и дома сколько угодно.</p></details>
+</section>
+<!--/seo-txt-->

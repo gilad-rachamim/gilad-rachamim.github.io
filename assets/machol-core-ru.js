@@ -23,11 +23,11 @@
   var FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }, TOFIN = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
   MC.norm = function (ch) { return FIN[ch] || ch; };
   MC.fin = function (ch) { return TOFIN[ch] || ch; };
-  MC.isEn = function (w) { return /[A-Za-z]/.test(w) && !/[א-ת]/.test(w); };
+  MC.isEn = function (w) { return /[A-Za-z]/.test(w) && !/[א-תА-Яа-яЁё]/.test(w); };
   // רק האותיות (בלי ניקוד, רווחים, גרש ומקף). אנגלית – באותיות גדולות.
   MC.letters = function (w) {
     w = String(w || '').replace(/[֑-ׇ]/g, '');
-    return MC.isEn(w) ? w.toUpperCase().replace(/[^A-Z]/g, '') : w.replace(/[^א-ת]/g, '');
+    return MC.isEn(w) ? w.toUpperCase().replace(/[^A-Z]/g, '') : w.toUpperCase().replace(/Ё/g, 'Е').replace(/[^א-תА-Я0-9]/g, '');
   };
   MC.key = function (w) { return MC.letters(w).split('').map(MC.norm).join(''); };
   MC.clean = function (s, n) { return String(s || '').replace(/[֑-ׇ]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 40); };
