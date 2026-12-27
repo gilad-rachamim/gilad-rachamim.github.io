@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "avoda_misrot_es",
+ "title": "Seguimiento de empleos: dónde envié mi currículum",
+ "description": "Seguimiento de empleos: anote dónde envió su currículum, la fecha, el estado y el próximo paso. Gratis, sin registro y guardado en su celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/avoda.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo llevo el seguimiento de los currículums que envié?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada empleo con la fecha, el puesto y el estado, y actualícelo cuando lo contacten. Con esta herramienta toma medio minuto por empleo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo recibir un recordatorio para volver a un empleo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Escriba un próximo paso y una fecha, y agregue un recordatorio en Google Calendar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo enviar la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, por WhatsApp o copiándola, por ejemplo a un orientador laboral.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se guarda solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo no olvidar adónde envié mi currículum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada empleo con la fecha, el estado y el próximo paso. La lista muestra qué espera respuesta y qué hay que hacer.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-misrot-es.js\" defer></script>",
+ "og_title": "Seguimiento de empleos: no pierda ninguna postulación",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Trabajo y empleo",
+   "/kelim/avoda/"
+  ],
+  [
+   "Seguimiento de empleos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Seguimiento de empleos: dónde envié mi currículum</h1>
+  <p class="sub">"¿Lo envié ahí? ¿Cuándo? ¿Quién habló conmigo?" Cada puesto al que se postula se anota aquí en dos líneas, con el estado y el próximo paso. Cuando lo llamen, lo tendrá todo a la vista.</p>
+</header>
+<div class="tool">
+  <div class="av-note" id="mi-demo" hidden><span>Esto es un ejemplo, para que se vea cómo queda. Cuando agregue su primer empleo, el ejemplo se borrará.</span><button class="btn btn-line btn-sm" type="button" id="mi-demo-x">Borrar el ejemplo</button></div>
+  <form class="k-form" id="mi-form" novalidate>
+    <div class="av-two">
+      <div class="field"><label for="mi-at">¿Dónde? <span class="opt">(la empresa o el lugar)</span></label><input id="mi-at" type="text" maxlength="60" placeholder="Fábrica, tienda, oficina…"></div>
+      <div class="field"><label for="mi-role">¿Qué puesto?</label><input id="mi-role" type="text" maxlength="60" placeholder="Encargado de depósito"></div>
+    </div>
+    <div class="av-two">
+      <div class="field"><label for="mi-date">¿Cuándo lo envié?</label><input id="mi-date" type="date"></div>
+      <div class="field"><label for="mi-st">¿En qué estado está?</label><select id="mi-st"></select></div>
+    </div>
+    <div class="field"><label for="mi-src">¿Cómo me enteré del empleo? <span class="opt">(opcional)</span></label><input id="mi-src" type="text" maxlength="60">
+      <div class="av-chips" id="mi-chips"><button type="button">Sitio de empleos</button><button type="button">Me lo recomendó un amigo</button><button type="button">Grupo de WhatsApp</button><button type="button">Servicio de empleo</button><button type="button">Cartel o aviso</button><button type="button">Me presenté directamente</button></div></div>
+    <div class="field"><label for="mi-who">Contacto <span class="opt">(opcional)</span></label><input id="mi-who" type="text" maxlength="60" placeholder="Sarit, recursos humanos, 08-0000000"></div>
+    <div class="field"><label for="mi-note">Notas <span class="opt">(opcional)</span></label><textarea id="mi-note" maxlength="500" placeholder="Pidieron que lleve una recomendación del trabajo anterior"></textarea></div>
+    <div class="av-two">
+      <div class="field"><label for="mi-next">El próximo paso <span class="opt">(opcional)</span></label><input id="mi-next" type="text" maxlength="120" placeholder="Llamar para preguntar si lo recibieron"></div>
+      <div class="field"><label for="mi-due">¿Para cuándo? <span class="opt">(opcional)</span></label><input id="mi-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Agregar a la lista</button>
+    <p class="res" id="mi-msg" aria-live="polite"></p>
+  </form>
+  <div class="av-sum" id="mi-sum"></div>
+  <section class="av-sec" id="mi-wait-s"><h2>Me toca a mí</h2><div id="mi-wait"></div></section>
+  <section class="av-sec"><h2>Todos los empleos</h2><div id="mi-list"></div></section>
+  <div class="av-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="mi-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar toda la lista</a>
+    <button class="btn btn-line btn-sm" type="button" id="mi-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">La lista ayuda a recordar y organizarse. No da asesoría sobre sueldos ni sobre derechos laborales. Si está en rehabilitación laboral, consulte con quien lo acompaña. Todo se guarda solo en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Seguimiento de empleos: dónde envié mi currículum, cuándo, en qué estado está y cuál es el próximo paso. Gratis, se guarda en el celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tabla de seguimiento de los currículums que envié</h2>
+  <p>Quien busca trabajo envía decenas de currículums, y después de una semana ya no recuerda adónde. Llaman de algún lugar y no tiene idea de qué puesto hablan. Aquí cada empleo se anota en dos líneas, con el estado y el próximo paso.</p>
+  <h3>Qué se anota</h3>
+  <p>Dónde, qué puesto, cuándo lo envié y cómo me enteré del empleo (sitio de empleos, un amigo, grupo de WhatsApp, servicio de empleo). Después se actualiza el estado: enviado, me contactaron, entrevista, esperando respuesta, me contrataron.</p>
+  <h3>Me toca a mí</h3>
+  <p>Los empleos con un próximo paso y fecha límite aparecen arriba, en "Me toca a mí", y puede agregar un recordatorio en Google Calendar. Cuando lo llamen, lo tendrá todo a la vista.</p>
+  <p>Más para la búsqueda de empleo: <a class="gold" href="/kelim/avoda/korot/">Currículum vitae gratis</a>. La lista no da asesoría sobre sueldos ni sobre derechos laborales, y se guarda solo en el celular.</p>
+  <h3>Cómo se usa</h3>
+  <p>Para cada empleo anote dónde, qué puesto, cuándo lo envió, en qué estado está y cómo se enteró. Puede agregar un contacto, notas y el próximo paso con fecha límite, por ejemplo "Llamar para preguntar" antes del jueves. La lista se guarda en el celular.</p>
+  <h3>Cuando lo llamen</h3>
+  <p>Una reclutadora llama y pregunta: "¿Usted nos envió su currículum para el puesto de...?". Abra la lista, busque la empresa y verá enseguida qué puesto era, cuándo lo envió y qué anotó en las notas. La conversación empieza con el pie derecho.</p>
+  <h3>Consejos para buscar trabajo</h3>
+  <p>Si se postuló a un empleo y no le han respondido, conviene dar seguimiento entre una semana y diez días después. Guarde una copia del currículum enviado a cada empleo. Y fíjese de dónde llegan las respuestas: si las recomendaciones de amigos traen más entrevistas que los sitios de empleo, vale la pena invertir ahí.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Quien quiera ayudar puede enviar la página a un amigo al que le sirva. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo llevo el seguimiento de los currículums que envié?</summary><p>Anote cada empleo con la fecha, el puesto y el estado, y actualícelo cuando lo contacten. Con esta herramienta toma medio minuto por empleo.</p></details>
+  <details><summary>¿Puedo recibir un recordatorio para volver a un empleo?</summary><p>Sí. Escriba un próximo paso y una fecha, y agregue un recordatorio en Google Calendar.</p></details>
+  <details><summary>¿Puedo enviar la lista?</summary><p>Sí, por WhatsApp o copiándola, por ejemplo a un orientador laboral.</p></details>
+  <details><summary>¿Ustedes guardan la lista?</summary><p>No. Se guarda solo en su celular.</p></details>
+  <details><summary>¿Cómo no olvidar adónde envié mi currículum?</summary><p>Anote cada empleo con la fecha, el estado y el próximo paso. La lista muestra qué espera respuesta y qué hay que hacer.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
