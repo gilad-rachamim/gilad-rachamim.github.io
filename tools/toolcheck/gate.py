@@ -255,10 +255,25 @@ class Run:
         self.page.goto(self.base + url, wait_until="load", timeout=60_000)
         self.page.wait_for_timeout(500)
 
-    def steps(self, timeout=20_000):
+    def ready(self, selector, seconds, stop):
+        """ממתין שאפשר ללחוץ. False = הודעת השגיאה כבר על המסך, ולא ממשיכים (לחיצה הייתה דורסת אותה)."""
+        end = time.time() + seconds
+        while time.time() < end:
+            self.page.wait_for_timeout(500)
+            if stop():
+                return False
+            if self.page.is_enabled(selector):
+                return True
+        return False
+
+    def steps(self, timeout=20_000, stop=None, within=0):
         self.downloads = []
         self.page.on("download", lambda d: self.downloads.append(d))
         for st in self.spec["steps"]:
+            if stop and "upload" not in st:
+                target = st.get("click") or st.get("fill") or st.get("select") or st.get("press")
+                if not self.ready(target, within, stop):
+                    return
             if "upload" in st:
                 self.page.set_input_files(st["upload"], str(SPECS.parent / st["file"]), timeout=timeout)
             elif "fill" in st:
@@ -304,7 +319,7 @@ class Run:
         self.ctx.close()
 
 
-def check(browser, base, url, spec, seen):
+def check(browser, base, url, spec, seen, tested=()):
     """מחזיר רשימת כשלים. ריקה = הכלי הוכח כעובד. seen אוסף את הקבצים שנטענו בריצה תקינה."""
     fails = lint(spec, url)
     if fails:
@@ -326,7 +341,7 @@ def check(browser, base, url, spec, seen):
             rx = h["error"].get("matches_" + lang) if lang in LANGS else h["error"]["matches"]
             if re.search(rx, r.text(h["error"]["selector"])):
                 fails.append("הודעת השגיאה מופיעה גם בריצה תקינה, ולכן לא מוכיחה כלום")
-        covered = [glob_rx(h["block"]) for h in heavy] + [glob_rx(m["url"]) for m in spec.get("mock", [])]
+        covered = [glob_rx(h["block"]) for h in heavy] + [glob_rx(b) for b in tested] + [glob_rx(m["url"]) for m in spec.get("mock", [])]
         for q in dict.fromkeys(r.requests):
             big, q = q.startswith("BIG "), q.removeprefix("BIG ")
             external = q.startswith("http") and not q.startswith(base) and not ANALYTICS.search(q)
@@ -362,9 +377,11 @@ def check(browser, base, url, spec, seen):
             try:
                 r.page.goto(base + url, wait_until="domcontentloaded", timeout=60_000)
                 r.page.wait_for_timeout(500)
-                r.steps()
                 rx = h["error"].get("matches_" + lang) if lang in LANGS else h["error"]["matches"]
-                waiting.append((r, h, rx, label, time.time() + h.get("within", 120)))
+                sec = h.get("within", 120)
+                deadline = time.time() + sec
+                r.steps(stop=lambda: bool(re.search(rx, r.text(h["error"]["selector"]))), within=sec)
+                waiting.append((r, h, rx, label, deadline))
             except Exception as e:
                 fails.append(f"{label}: הריצה נפלה: {str(e).split(chr(10))[0][:200]}")
                 r.close()
@@ -402,8 +419,9 @@ def run(urls, specs, root, base_url=None):
                 results[url] = ["הדף לא בנוי (להריץ קודם python build.py)"]
             else:
                 seen, fails = set(), []
+                tested = [h["block"] for spec in found for h in spec.get("heavy", [])]   # חסימה נבדקת פעם אחת לדף
                 for spec in found:
-                    fails += check(browser, base, url, spec, seen)
+                    fails += check(browser, base, url, spec, seen, tested)
                 if not fails:   # ספרייה שהדף טוען ואף תרחיש לא הפעיל אותה = חלק בכלי שלא נבדק
                     skip = {v for spec in found for v in spec.get("unused_vendor", [])}
                     for v in sorted(d for d in deps("src/pages" + url + "index.html") if d.startswith("assets/vendor/") and d.endswith("/")):
