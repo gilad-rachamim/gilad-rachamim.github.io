@@ -203,6 +203,12 @@ thanks = f"""
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
+<section class="pr-card" aria-labelledby="bn-h" style="background:#ffc400;border:5px solid #08672f;text-align:center">
+<p style="margin:0;font-size:2.6rem;line-height:1">🎁</p>
+<h2 id="bn-h" style="font-size:1.75rem;margin:.2rem 0">מתנה קטנה לשולחן השבת שלכם</h2>
+<p style="font-weight:700;color:#001a5c">20 שאלות שפותחות שיחה ומחברות את כל המשפחה, ישר לווטסאפ</p>
+<a class="mt-btn mt-green" data-wa="bonus" style="font-size:1.3rem" href="{wa('שלום גילעד רחמים, נרשמתי לערכת שולחן השבת. אשמח לקבל את 20 השאלות לשולחן שבת 🎁')}" rel="noopener">שלחו לי את השאלות בווטסאפ</a>
+</section>
 <section class="pr-card" aria-labelledby="in-box">
 <h2 id="in-box">📬 שהמייל יגיע תמיד לתיבה</h2>
 <p>קיבלתם את המייל? לוחצים, שולחים, וזהו. תשובה מכם עוזרת לו להגיע לתיבה גם בפעם הבאה.</p>
