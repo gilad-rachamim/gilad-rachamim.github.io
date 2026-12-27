@@ -1774,10 +1774,19 @@ def watch_block_en(content, m):
            f'<p class="yte-more">The video is narrated in Hebrew ({mdr_time(v["duration"])} min).</p></section>')
     return content.replace(m[0], blk, 1), "", YTE_ASSETS
 
+def demo_page(tool):
+    """כתובת דף הכלי להדגמה שאין לה מפרט (כלי הכסף, 27.12.2026)."""
+    for p in sorted(SRC.rglob("index.html")):
+        if "madrichim" not in p.parts and re.search(rf'"tool":\s*"{tool}"', p.read_text(encoding="utf-8")[:3000]):
+            return "/" + p.parent.relative_to(SRC).as_posix() + "/"
+    raise ValueError(f"watch-demo: no page for {tool}")
+
 def watch_block_demo(content, m, meta):
     """דף צפייה לסרטון הדגמה: הסרטון ראשון, ואחריו כפתור לכלי."""
     tool = m[1]
     spec = demo_spec(tool)
+    if not spec.get("page"):
+        spec.update(page=demo_page(tool), name=meta["title"])
     e = html_lib.escape
     w, h = (1280, 720) if spec.get("wide") else (720, 1280)
     size = "max-width:100%;aspect-ratio:16/9" if spec.get("wide") else "max-width:22rem;aspect-ratio:9/16"
