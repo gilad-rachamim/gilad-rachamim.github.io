@@ -372,6 +372,7 @@ body[data-site] .newsbar .nb-bell{border-color:var(--brand);color:var(--brand)}
 body[data-site] .install-bar{background:#fff;color:var(--ink);border-top:2px solid var(--brand);box-shadow:0 -6px 20px rgba(15,23,42,.12)}
 body[data-site] .fb-more summary,body[data-site] .shp-line .by{color:var(--brand)}
 body[data-site] .shp-line-h{color:var(--ink)}
+html[data-theme="dark"] body[data-site] .shp-line-h{color:#f6f1e7}
 /* מספרים אמיתיים בלבד */
 body[data-site] .mv-stats li{border-top:4px solid var(--brand);background:#fff}
 body[data-site] .mv-stats li:nth-child(2){border-top-color:#f59e0b}body[data-site] .mv-stats li:nth-child(3){border-top-color:#db2777}body[data-site] .mv-stats li:nth-child(4){border-top-color:#7c3aed}

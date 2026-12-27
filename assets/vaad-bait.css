@@ -127,3 +127,5 @@ html[data-theme="dark"] body[data-site] .vb-hint{color:#c3bda9}
 html[data-theme="dark"] body[data-site] .vb-rel .bcards a{background:#0b1f23;color:#e8e0cf}
 html[data-theme="dark"] body[data-site] .vb-rel .bcards .d{color:#c3bda9}
 html[data-theme="dark"] body[data-site] .vb-rel .bcards .em{background:#1f4a52}
+/* מצב כהה באתר: התצוגה המקדימה היא דף לבן, אז הכותרות נשארות בצבע שלה */
+html[data-theme="dark"] body[data-site][data-tool] main .vp :is(.vp-t,h2){color:var(--acc)}
