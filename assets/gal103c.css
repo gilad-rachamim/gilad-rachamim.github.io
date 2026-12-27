@@ -1,0 +1,5 @@
+.g103c-res,.g103c-steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+.g103c-res li[hidden]{display:none}
+.g103c-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.g103c-fig{margin:0;border:1px solid #8885;border-radius:12px;padding:8px;text-align:center}
+.g103c-fig svg{width:100%;max-width:150px;height:auto;background:#fff;border-radius:8px}
