@@ -87,7 +87,7 @@
     }).then(function () {
       msg(sample ? '' : tr({ he: 'הקובץ פתוח. ', en: 'The file is open. ', fr: 'Le fichier est ouvert. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
-      if (sample && !ls('chatima-seen' + SFX)) { demo(); ls('chatima-seen' + SFX, '1'); }
+      if (sample && !ls('chatima-seen' + SFX)) { ls('chatima-seen' + SFX, '1'); try { demo(); } catch (e) {} }
     }).catch(function (e) {
       var pw = e && e.name === 'PasswordException';
       msg(pw ? tr({ he: 'הקובץ מוגן בסיסמה. פתחו אותו קודם עם הסיסמה ושמרו עותק בלי סיסמה.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', fr: 'Le fichier est protégé par un mot de passe. Ouvrez-le d’abord avec le mot de passe et enregistrez une copie sans mot de passe.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', fr: 'Impossible d’ouvrir le fichier. Il est peut-être endommagé, ou ce n’est pas un PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
@@ -244,7 +244,12 @@
   function onLayerClick(P, e) {
     if (e.target !== P.layer) return;
     var r = P.layer.getBoundingClientRect(), x = (e.clientX - r.left) / P.k, y = (e.clientY - r.top) / P.k, pw = P.vp.width;
-    if (S.sel) { select(null); return; }
+    var was = S.sel;
+    if (was) {
+      select(null);
+      if (was.type !== 'text' || (S.mode !== 'text' && S.mode !== 'date')) return;
+      if (!(was.text || '').trim()) remove(was);
+    }
     if (S.mode === 'sig') return askSig({ page: P.num - 1, x: x - 60, y: y - 25, w: 120, h: 50 });
     if (S.mode === 'check') return add({ page: P.num - 1, type: 'check', x: x - 7, y: y - 7, w: 14, h: 14 });
     if (S.mode === 'white') return add({ page: P.num - 1, type: 'white', x: x - 40, y: y - 8, w: 80, h: 16 });
@@ -375,22 +380,27 @@
     padSize(); pg.clearRect(0, 0, pad.width, pad.height);
   }
   function closeSig() { var d = $('ch-sigdlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
-  function useSig(s) {
-    var w = S.pending; closeSig(); if (!w) return;
+  function sigItem(w, s) {
     var W = w.w, H = W * s.ratio;
     if (w.fit) { H = Math.min(w.h * 1.6, 60); W = H / s.ratio; if (W > w.w) { W = w.w; H = W * s.ratio; } }
     var x = w.fit ? (RTL ? w.x + w.w - W - 4 : w.x + 4) : w.x + (w.w - W) / 2, y = w.fit ? w.y + w.h - H + H * 0.18 : w.y + (w.h - H) / 2;
     add({ page: w.page, type: 'sig', x: x, y: y, w: W, h: H, img: s.url, blank: w.blank });
     if (w.blank) { w.blank.taken = 1; syncBlanks(); }
+  }
+  function useSig(s) {
+    var w = S.pending; closeSig(); if (!w) return;
+    sigItem(w, s);
     used('sign'); S.pending = null;
+  }
+  function typedSig(t) {
+    var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 900; c.height = 220;
+    g.font = 'italic 600 110px "Frank Ruhl Libre", serif'; g.fillStyle = pen; g.direction = isHeb(t) ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(t, 450, 115); return trimmed(c);
   }
   $('ch-sig-ok').addEventListener('click', function () {
     var typed = $('ch-typed').value.trim(), s;
-    if (typed) {
-      var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 900; c.height = 220;
-      g.font = 'italic 600 110px "Frank Ruhl Libre", serif'; g.fillStyle = pen; g.direction = isHeb(typed) ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(typed, 450, 115); s = trimmed(c);
-    } else s = inked ? trimmed(pad) : null;
+    if (typed) s = typedSig(typed);
+    else s = inked ? trimmed(pad) : null;
     if (!s) { $('ch-sig-msg').textContent = tr({ he: 'חתמו באצבע או בעכבר בתוך המסגרת, או כתבו את השם.', en: 'Sign inside the box with your finger or mouse, or type your name.', fr: 'Signez dans le cadre avec le doigt ou la souris, ou écrivez votre nom.', ru: 'Распишитесь в рамке пальцем или мышью или напишите своё имя.' }); return; }
     $('ch-sig-msg').textContent = '';
     if ($('ch-keep').checked) { var l = savedSigs(); l.unshift(s); ls('chatima-sigs', JSON.stringify(l.slice(0, 3))); }
@@ -521,9 +531,17 @@
     var P = S.pages[0]; if (!P || !P.blanks) return;
     var lines = P.blanks.filter(function (b) { return b.type === 'ln'; }).sort(function (a, b) { return a.y - b.y || (RTL ? b.x - a.x : a.x - b.x); });
     var cbs = P.blanks.filter(function (b) { return b.type === 'cb'; });
-    if (lines[0]) { onBlank(P, lines[0]); var it = S.items[S.items.length - 1]; it.text = tr({ he: 'ישראל ישראלי', en: 'John Smith', fr: 'Jean Dupont', ru: 'Иван Иванов' }); fitText(it); drawItem(it); }
-    if (cbs[0]) onBlank(P, cbs[0]);
+    var mode = S.mode, name = tr({ he: 'ישראל ישראלי', en: 'John Smith', fr: 'Jean Dupont', ru: 'Иван Иванов' });
+    // הדוגמה ממלאת במצב "טקסט" גם בדף שנפתח במצב "חתימה", אחרת חלון החתימה קופץ מעצמו
+    S.mode = 'text';
+    try {
+      if (lines[0]) { onBlank(P, lines[0]); var it = S.items[S.items.length - 1]; it.text = name; fitText(it); drawItem(it); }
+      if (cbs[0]) onBlank(P, cbs[0]);
+    } finally { S.mode = mode; }
+    var last = lines[lines.length - 1], sg = mode === 'sig' && lines.length > 1 && typedSig(name);
+    if (sg) sigItem({ page: 0, x: last.x, y: last.y, w: last.w, h: last.h, blank: last, fit: true }, sg);
     select(null); S.dirty = false;
+    var ae = document.activeElement; if (ae && ae.closest && ae.closest('.ch-it')) ae.blur();
   }
 
   // ---------- מאיפה מגיע קובץ ----------
