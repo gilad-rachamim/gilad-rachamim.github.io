@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/shabat/yerushalaim/es/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "30"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t(?:16:04|16:05)\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t(?:20:31|20:32)\\t)"
+ },
+ "timeout": 30
+}

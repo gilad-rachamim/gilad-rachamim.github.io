@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/prompts/es/",
+ "steps": [
+  {
+   "fill": "#pg-goal",
+   "value": "planificar un curso de cocina"
+  },
+  {
+   "fill": "#pg-context",
+   "value": ""
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "^(?![\\s\\S]*Contexto:)[\\s\\S]*Mi tarea: planificar un curso de cocina\\."
+ }
+}

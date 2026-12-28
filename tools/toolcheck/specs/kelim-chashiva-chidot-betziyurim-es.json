@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/chashiva/chidot/betziyurim/es/",
+ "steps": [
+  {
+   "fill": "[data-g47-guess]",
+   "value": "escuela"
+  },
+  {
+   "click": "[data-g47-form] button[type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-msg]",
+  "contains": "¡Excelente! escuela"
+ }
+}

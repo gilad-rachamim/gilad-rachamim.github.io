@@ -1,0 +1,30 @@
+{
+ "page": "/kodesh/video-parasha/es/",
+ "steps": [
+  {
+   "select": "#vp-par",
+   "value": "p:1"
+  },
+  {
+   "fill": "#vp-body",
+   "value": "Noé caminaba con Dios en todos sus días y en toda su generación. El arca fue construida con paciencia durante muchos largos años de trabajo."
+  }
+ ],
+ "expect": {
+  "selector": "#vd-info",
+  "matches": "^5 diapositivas"
+ },
+ "mock": [
+  {
+   "url": "*www.sefaria.org/*",
+   "json": {
+    "heRef": "בראשית ו׳:ט׳",
+    "versions": [
+     {
+      "text": "אלה תולדות נח"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/nefach-piramida/es/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "9"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "Volumen de la pirámide: 189 cm³"
+ }
+}

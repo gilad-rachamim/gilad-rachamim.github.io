@@ -1,0 +1,69 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "limudim_shetach_trapez_es",
+ "title": "Área del trapecio: calculadora, calcúlela ya",
+ "description": "Área del trapecio por dos bases y altura o por los cuatro lados, con fórmula, dibujo y pasos. Calcule también la altura gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es la fórmula de área de un trapecio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Área de un trapecio = ((base a + base b) × altura) ÷ 2. Las bases son los lados paralelos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un trapecio sin la altura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se calcula la altura con un triángulo auxiliar cuyos lados son la diferencia de las bases y los dos lados no paralelos, y luego se sustituye en la fórmula. La calculadora lo hace al elegir cuatro lados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un trapecio cuando es isósceles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se halla la altura con Pitágoras: la altura al cuadrado es el lado al cuadrado menos la mitad de la diferencia de las bases al cuadrado. Luego se sustituye en la fórmula.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un trapecio con las diagonales?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si se conocen las diagonales y el ángulo entre ellas, el área es la mitad del producto de las diagonales por el seno del ángulo. La página calcula con bases y altura o con los lados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la altura cuando se conoce el área?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Altura = (2 × área) ÷ (a + b). Elija en la página la opción de altura a partir del área.\"}}, {\"@type\": \"Question\", \"name\": \"¿En un trapecio todos los lados deben ser distintos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Basta con un par de lados paralelos. Si los lados no paralelos son iguales, el trapecio es isósceles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro, sin anuncios y sin límites.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-es.js\" defer></script>",
+ "og_title": "Área del trapecio: calculadora, calcúlela ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas de estudio online: úselas gratis",
+   "/limudim/es/"
+  ],
+  [
+   "Área de un trapecio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Área del trapecio: calculadora y fórmula</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Escriba las bases y la altura y obtenga el área y el dibujo. Por ejemplo: bases 10 y 6 y altura 4 dan un área de 32.</p>
+</header>
+
+<section class="k-sec g15" data-g15="trapezoid">
+  <div class="g15-f"><label>Qué datos tengo <select data-mode><option value="abh">Dos bases y altura</option><option value="legs">Cuatro lados (sin altura)</option><option value="h">Área y dos bases: buscar la altura</option></select></label></div>
+  <div class="g15-f" data-pane="abh"><label>Base mayor <input type="number" step="any" min="0" inputmode="decimal" data-a value="10" ></label><label>Base menor <input type="number" step="any" min="0" inputmode="decimal" data-b value="6" ></label><label>Alto <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label></div>
+  <div class="g15-f" data-pane="legs" hidden><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-la value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-lb value="6" ></label><label>Lado no paralelo derecho <input type="number" step="any" min="0" inputmode="decimal" data-lc value="5" ></label><label>Lado no paralelo izquierdo <input type="number" step="any" min="0" inputmode="decimal" data-ld value="5" ></label></div>
+  <div class="g15-f" data-pane="h" hidden><label>Área <input type="number" step="any" min="0" inputmode="decimal" data-area value="32" ></label><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="6" ></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La fórmula</h2>
+  <p>Área de un trapecio es igual a la suma de las bases por la altura, dividido entre dos: área = ((a + b) × h) ÷ 2. Las bases son los dos lados paralelos y la altura es la distancia perpendicular entre ellos. La expresión (a + b) ÷ 2 es la línea media del trapecio, es decir, el promedio de las bases, y el área es simplemente la línea media por la altura.</p>
+<h2>Cómo funciona la demostración</h2>
+  <p>Se copia el trapecio, se gira media vuelta y se une por uno de los lados no paralelos. Se forma un paralelogramo con base a + b y altura h, cuya área es (a + b) × h. El trapecio original es la mitad, y así se obtiene la fórmula. De este modo puede recordarla sin memorizarla.</p>
+<h2>Qué es una base y qué es un lado no paralelo</h2>
+  <p>En el trapecio solo un par de lados es paralelo: son las bases. Los otros dos son los lados no paralelos, que no tienen que ser iguales ni paralelos. En el trapecio isósceles esos dos lados son iguales, y en el trapecio rectángulo uno de ellos es perpendicular a las bases, así que él mismo es la altura.</p>
+<h2>Cuando no hay altura</h2>
+  <p>A veces solo se dan los cuatro lados. La altura se halla así: la diferencia de las bases se toma como lado de un triángulo auxiliar, cuyos otros dos lados son los lados no paralelos. El área del triángulo auxiliar, calculada con la fórmula de Herón, da la altura: altura = 2 × área del triángulo ÷ diferencia de las bases. Luego se sustituye en la fórmula habitual. La calculadora de la página lo hace al elegir «cuatro lados».</p>
+<h2>Calcular la altura a partir del área</h2>
+  <p>Si se conoce el área y se quiere la altura, se despeja la fórmula: altura = (2 × área) ÷ (a + b). Es útil en problemas verbales, como un terreno en forma de trapecio con área conocida y las longitudes de sus dos lados paralelos, donde se pregunta su ancho. La página lo calcula al elegir «área y dos bases».</p>
+<h2>Trapecio isósceles y trapecio rectángulo</h2>
+  <p>En el trapecio isósceles la altura se obtiene con el teorema de Pitágoras: altura² = lado² − ((a − b) ÷ 2)². En el trapecio rectángulo la altura es el lado perpendicular y no hace falta otro cálculo. En ambos casos se usa después la misma fórmula del área, y el dibujo de la página muestra la altura con una línea punteada.</p>
+<h2>Errores comunes</h2>
+  <p>Es muy común confundir la altura con un lado inclinado: el lado es más largo que la altura, salvo que el trapecio sea rectángulo. También conviene verificar que use las dos bases paralelas y no una de ellas con un lado inclinado. Por último, no olvide dividir entre dos. Si las dos bases son iguales, la figura es un paralelogramo y el área es base por altura.</p>
+<h2>Usos</h2>
+  <p>El área de un techo, un terreno en forma de trapecio, el corte de un canal, una mesa o un molde de repostería. Y en la escuela: en secundaria y en niveles más altos, en el bachillerato y en los exámenes de admisión. Puede imprimir el resultado o hacer una captura de pantalla y adjuntarla a la tarea.</p>
+<h2>Más herramientas</h2>
+  <p><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · <a class="gold" href="/limudim/shetach-meshulash/">Área del triángulo (en hebreo)</a> · <a class="gold" href="/limudim/pitagoras/">Teorema de Pitágoras (en hebreo)</a> · <a class="gold" href="/limudim/hekef-maagal/">Perímetro del círculo (en hebreo)</a> · <a class="gold" href="/limudim/shvarim/">Calculadora de fracciones (en hebreo)</a> · <a class="gold" href="/limudim/machshevon/">Calculadora</a> · <a class="gold" href="/limudim/matematika/">Matemáticas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es la fórmula de área de un trapecio?</summary><p>Área de un trapecio = ((base a + base b) × altura) ÷ 2. Las bases son los lados paralelos.</p></details>
+  <details><summary>¿Cómo se calcula área de un trapecio sin la altura?</summary><p>Se calcula la altura con un triángulo auxiliar cuyos lados son la diferencia de las bases y los dos lados no paralelos, y luego se sustituye en la fórmula. La calculadora lo hace al elegir cuatro lados.</p></details>
+  <details><summary>¿Cómo se calcula área de un trapecio cuando es isósceles?</summary><p>Se halla la altura con Pitágoras: la altura al cuadrado es el lado al cuadrado menos la mitad de la diferencia de las bases al cuadrado. Luego se sustituye en la fórmula.</p></details>
+  <details><summary>¿Cómo se calcula área de un trapecio con las diagonales?</summary><p>Si se conocen las diagonales y el ángulo entre ellas, el área es la mitad del producto de las diagonales por el seno del ángulo. La página calcula con bases y altura o con los lados.</p></details>
+  <details><summary>¿Cómo se calcula la altura cuando se conoce el área?</summary><p>Altura = (2 × área) ÷ (a + b). Elija en la página la opción de altura a partir del área.</p></details>
+  <details><summary>¿En un trapecio todos los lados deben ser distintos?</summary><p>No. Basta con un par de lados paralelos. Si los lados no paralelos son iguales, el trapecio es isósceles.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro, sin anuncios y sin límites.</p></details>
+</section>
+<!--/seo-txt-->

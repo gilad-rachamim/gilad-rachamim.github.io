@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tiyulim/maslul/es/",
+ "steps": [
+  {
+   "fill": "#ms-title",
+   "value": "Viaje de prueba al Golán"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-card",
+  "contains": "Viaje de prueba al Golán"
+ }
+}

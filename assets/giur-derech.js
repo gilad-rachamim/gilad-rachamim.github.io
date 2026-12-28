@@ -5,7 +5,8 @@
   var names = { s1: 'בירור ראשוני', s2: 'פתיחת בקשה ומציאת כיתה או רב מלווה', s3: 'לימוד, התנסות וקהילה', s4: 'המפגשים עם בית הדין', s5: 'קבלת מצוות בבית הדין', s6: 'ברית מילה (לגברים) וטבילה', s7: 'תעודה, חיים בקהילה ושמחה' };
   var T = G.t({ he: { a: 'שלום, זה מצב התקדמות שלי בדרך לגיור (', b: ' שלבים):', f: 'מפת דרך בחינם: ', r: 'לאפס את כל הסימונים במפה?' },
     en: { a: 'Hello, this is my progress on the way to conversion (', b: ' steps):', f: 'Free roadmap: ', r: 'Reset all the marks on the map?' },
-    ru: { a: 'Здравствуйте, вот мой прогресс на пути гиюра (', b: ' этапов):', f: 'Бесплатная карта пути: ', r: 'Сбросить все отметки на карте?' } });
+    ru: { a: 'Здравствуйте, вот мой прогресс на пути гиюра (', b: ' этапов):', f: 'Бесплатная карта пути: ', r: 'Сбросить все отметки на карте?' },
+    es: { a: 'Shalom, este es mi avance en el camino de la conversión (', b: ' etapas):', f: 'Hoja de ruta gratis: ', r: '¿Borrar todas las marcas de la hoja de ruta?' } });
   var done = 0, total = 0;
   G.checklist(box, 'derech', function (boxes) {
     total = boxes.length; done = boxes.filter(function (c) { return c.checked; }).length;

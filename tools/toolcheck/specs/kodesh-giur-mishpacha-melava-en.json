@@ -1,0 +1,43 @@
+{
+ "page": "/kodesh/giur/mishpacha-melava/en/",
+ "steps": [
+  {
+   "fill": "[data-mm-form] [name=\"fam\"]",
+   "value": "Test"
+  },
+  {
+   "select": "[data-mm-cities]",
+   "value": "Jerusalem"
+  },
+  {
+   "fill": "[data-mm-form] [name=\"phone\"]",
+   "value": "050-0000000"
+  },
+  {
+   "click": "[data-mm-form] [name=\"consent\"]"
+  },
+  {
+   "click": ".mm-send"
+  }
+ ],
+ "expect": {
+  "selector": "[data-mm-no]",
+  "matches": "\\D7(\\D|$)"
+ },
+ "mock": [
+  {
+   "url": "*giur-mishpacha.gilad4049.workers.dev/*",
+   "json": {
+    "total": 3,
+    "cities": [
+     [
+      "Jerusalem",
+      3
+     ]
+    ],
+    "no": 7,
+    "tok": "x"
+   }
+  }
+ ]
+}

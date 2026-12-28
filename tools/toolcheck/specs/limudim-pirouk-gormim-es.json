@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/pirouk-gormim/es/",
+ "steps": [
+  {
+   "fill": "[data-n]",
+   "value": "1764"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "1764 = 2² × 3² × 7²"
+ }
+}

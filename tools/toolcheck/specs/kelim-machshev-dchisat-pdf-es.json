@@ -1,0 +1,46 @@
+{
+ "page": "/kelim/machshev/dchisat-pdf/es/",
+ "steps": [
+  {
+   "upload": "[data-g70-file]",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "[data-g70-compress]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "matches": "Reducido de .* MB a .* MB|ya es liviano"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "[data-status]",
+    "matches": "No se pudo abrir",
+    "matches_es": "No se pudo abrir"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "[data-status]",
+    "matches": "No se pudo abrir",
+    "matches_es": "No se pudo abrir"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "[data-status]",
+    "matches": "No se pudo abrir",
+    "matches_es": "No se pudo abrir"
+   },
+   "within": 120
+  }
+ ]
+}

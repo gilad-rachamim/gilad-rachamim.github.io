@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/bniyat-machshevon/es/",
+ "steps": [
+  {
+   "upload": "#bp-logo",
+   "file": "fixtures/rojo.png"
+  }
+ ],
+ "expect": {
+  "selector": "[data-bp-color]",
+  "matches": "#d03030"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "page": "/kesef/chashmal/es/",
+ "steps": [
+  {
+   "fill": "#ch-w",
+   "value": "2000"
+  },
+  {
+   "fill": "#ch-h",
+   "value": "3"
+  },
+  {
+   "fill": "#ch-d",
+   "value": "10"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-out",
+  "contains": "60 kWh"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/tiyulim/tziyud/es/",
+ "steps": [
+  {
+   "fill": "#ty-new",
+   "value": "Linterna de prueba"
+  },
+  {
+   "click": "#ty-add button[type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#ty-txt",
+  "contains": "de 32"
+ }
+}

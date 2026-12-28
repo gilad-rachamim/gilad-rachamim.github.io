@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/tochen/bio-instagram/es/",
+ "steps": [
+  {
+   "fill": "[data-name]",
+   "value": "Ximena"
+  },
+  {
+   "click": "[data-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "contains": "Ximena"
+ }
+}

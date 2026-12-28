@@ -178,7 +178,7 @@
     var mine = lsGet('kita-teach', []);
     if (mine.length) {
       $('kt-my-classes').hidden = false;
-      $('kt-my-classes').innerHTML = '<b>Mis clases</b>' + mine.map(function (c) { return '<a href="/kelim/chashiva/kita/more/#c=' + c.code + '&k=' + c.key + '">' + esc(c.name) + ' ←<span>' + c.code + '</span></a>'; }).join('');
+      $('kt-my-classes').innerHTML = '<b>Mis clases</b>' + mine.map(function (c) { return '<a href="/kelim/chashiva/kita/more/es/#c=' + c.code + '&k=' + c.key + '">' + esc(c.name) + ' ←<span>' + c.code + '</span></a>'; }).join('');
     }
     $('kt-new').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -190,7 +190,7 @@
         var L = lsGet('kita-teach', []).filter(function (c) { return c.code !== d.code; });
         L.unshift({ code: d.code, key: d.key, name: name }); lsSet('kita-teach', L);
         used('chashiva_kita', 'create');
-        location.href = '/kelim/chashiva/kita/more/#c=' + d.code + '&k=' + d.key + '&new=1';
+        location.href = '/kelim/chashiva/kita/more/es/#c=' + d.code + '&k=' + d.key + '&new=1';
       });
     });
     showMine();

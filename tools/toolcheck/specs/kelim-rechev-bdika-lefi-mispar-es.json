@@ -1,0 +1,47 @@
+{
+ "page": "/kelim/rechev/bdika-lefi-mispar/es/",
+ "steps": [
+  {
+   "fill": "[data-g43-plate]",
+   "value": "12-345-67"
+  },
+  {
+   "click": "[data-g43-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g43-result]",
+  "matches": "(?s)n\\.º 1234567.*válida hasta el 15/08/2099.*Marca Prueba.*4/2019"
+ },
+ "mock": [
+  {
+   "url": "*data.gov.il/*",
+   "json": {
+    "success": true,
+    "result": {
+     "records": [
+      {
+       "mispar_rechev": 1234567,
+       "tozeret_nm": "Marca Prueba",
+       "kinuy_mishari": "Modelo Z",
+       "shnat_yitzur": 2019,
+       "moed_aliya_lakvish": "2019-4",
+       "tokef_dt": "2099-08-15T00:00:00"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*data.gov.il/*",
+   "error": {
+    "selector": "[data-g43-result]",
+    "matches": "No se pudo conectar con el registro",
+    "matches_es": "No se pudo conectar con el registro"
+   },
+   "within": 40
+  }
+ ]
+}

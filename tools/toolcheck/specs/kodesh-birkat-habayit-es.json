@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/birkat-habayit/es/",
+ "steps": [
+  {
+   "click": "[data-g52-nikud]"
+  }
+ ],
+ "expect": {
+  "selector": ".g52-text",
+  "matches": "בזה השער לא יבוא צער,"
+ }
+}
