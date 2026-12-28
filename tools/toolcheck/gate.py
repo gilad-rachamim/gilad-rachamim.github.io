@@ -13,7 +13,7 @@ import argparse, concurrent.futures, contextlib, functools, http.server, json, o
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPECS = pathlib.Path(__file__).resolve().parent / "specs"
-LANGS = {"en", "es", "fr", "ru", "ar", "am"}
+LANGS = {"en", "es", "fr", "pt", "ru", "ar", "am"}
 SHARED_OVER = 30          # קובץ שיותר מ-30 כלים טוענים: לא דורשים מפרט לכולם, מריצים את כל הקיימים
 PARALLEL = 6
 JOBS = int(os.environ.get("TOOLCHECK_JOBS", 4))   # דפים שנבדקים במקביל (רוב הזמן הוא המתנה)

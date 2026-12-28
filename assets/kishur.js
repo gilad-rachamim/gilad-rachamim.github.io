@@ -29,7 +29,7 @@
     } catch (e) { return u; }
   }
   function tail(c) { return c.slice(HOST.length); }
-  var PRIVATE = /^(\/(en|fr|ru))?\/(kodesh\/tahara|nefesh|kelim\/briut\/tik-refui|kelim\/shikum|kelim\/shiduchim|kelim\/g)([\/?#]|$)/;
+  var PRIVATE = /^(\/(en|fr|ru|es|pt))?\/(kodesh\/tahara|nefesh|kelim\/briut\/tik-refui|kelim\/shikum|kelim\/shiduchim|kelim\/g)([\/?#]|$)/;
   var subtle = window.crypto && window.crypto.subtle;
   function hasHash(c) { return c.indexOf('#') >= 0; }
   function needs(c) {

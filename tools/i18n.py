@@ -1,6 +1,6 @@
-"""חמש שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית; ספרדית מ-25.12.2026.
+"""שש שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית; ספרדית מ-25.12.2026, פורטוגזית (ברזיל) מ-28.12.2026.
 
-ספרדית מופיעה במחליף השפה ובקישורי hreflang רק בדפים שיש להם גרסה ספרדית.
+ספרדית ופורטוגזית מופיעות במחליף השפה ובקישורי hreflang רק בדפים שיש להם גרסה בשפה.
 
 - גרסאות של דף מתגלות לבד: דף שפה יושב ב-<תחום>/<lang>/<slug>/ והמקור העברי ב-<תחום>/<slug>/.
   "alt" ידני ב-meta של דף ממשיך לעבוד וגובר.
@@ -15,12 +15,12 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
-FOREIGN = ("en", "fr", "ru", "es")
-ONLY_REAL = ("es",)  # שפה בהתחלה: בלי כפתור בדפים שאין להם גרסה, ובלי בית שפה ריק
+FOREIGN = ("en", "fr", "ru", "es", "pt")
+ONLY_REAL = ("es", "pt")  # שפה בהתחלה: בלי כפתור בדפים שאין להם גרסה, ובלי בית שפה ריק
 LANGS = ("he",) + FOREIGN
-NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский", "es": "Español"}
+NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский", "es": "Español", "pt": "Português"}
 T = {l: json.loads((ROOT / "src" / "i18n" / f"{l}.json").read_text(encoding="utf-8")) for l in FOREIGN}
-SEG = re.compile(r"/(en|fr|ru|es)(?=/)")
+SEG = re.compile(r"/(en|fr|ru|es|pt)(?=/)")
 HOME = "@home"
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 
@@ -189,7 +189,7 @@ class Site:
         return out + (f'<link rel="alternate" hreflang="x-default" href="{base}{x}">' if x else "")
 
 
-GO = {"en": "Browse the tools", "fr": "Voir les outils", "ru": "Смотреть инструменты", "es": "Ver las herramientas"}
+GO = {"en": "Browse the tools", "fr": "Voir les outils", "ru": "Смотреть инструменты", "es": "Ver las herramientas", "pt": "Ver as ferramentas"}
 
 
 def _hero(lang, h1, intro):

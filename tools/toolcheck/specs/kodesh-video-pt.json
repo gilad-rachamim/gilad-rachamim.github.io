@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/video/pt/",
+ "steps": [
+  {
+   "fill": "#vd-body",
+   "value": "Primeira frase do texto. Segunda frase. Terceira frase. Quarta frase. Quinta frase. Sexta frase."
+  },
+  {
+   "click": "#vd-play"
+  }
+ ],
+ "expect": {
+  "selector": "#vd-info",
+  "matches": "[1-9]\\d* slides"
+ }
+}

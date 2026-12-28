@@ -7,7 +7,7 @@
   // מחוון גלילה: עיגול צף עם טבעת ואחוזים; לחיצה מחזירה לראש הדף
   var up = d.createElement('button'), pct;
   up.type = 'button'; up.className = 'hk-up no-print';
-  up.setAttribute('aria-label', ({ en: 'Back to top', fr: 'Retour en haut', ru: 'Наверх', es: 'Volver arriba' })[(d.documentElement.lang || '').slice(0, 2)] || 'חזרה לראש הדף');
+  up.setAttribute('aria-label', ({ en: 'Back to top', fr: 'Retour en haut', ru: 'Наверх', es: 'Volver arriba', pt: 'Voltar ao topo' })[(d.documentElement.lang || '').slice(0, 2)] || 'חזרה לראש הדף');
   up.innerHTML = '<span aria-hidden="true">▲<b>0%</b></span>';
   pct = up.querySelector('b'); d.body.appendChild(up);
   up.addEventListener('click', function () { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); });

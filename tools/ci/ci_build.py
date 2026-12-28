@@ -108,12 +108,12 @@ def determinism():
 
 
 def hebrew_crumbs(paths):
-    """דפים בשפה זרה (src/pages/**/{en,fr,ru}/) שפירורי הניווט שלהם, שגם גוגל קורא, נשארו בעברית."""
+    """דפים בשפה זרה (src/pages/**/{en,fr,ru,pt}/) שפירורי הניווט שלהם, שגם גוגל קורא, נשארו בעברית."""
     out = []
     for p in paths:
         f = ROOT / p
         parts = p.split("/")
-        if not (p.startswith("src/pages/") and p.endswith(".html") and {"en", "fr", "ru"} & set(parts) and f.is_file()):
+        if not (p.startswith("src/pages/") and p.endswith(".html") and {"en", "fr", "ru", "pt"} & set(parts) and f.is_file()):
             continue
         t = f.read_text(encoding="utf-8")
         blocks = re.findall(r'"crumbs"\s*:\s*\[.*?\]\s*\]|"crumb_root"\s*:\s*"[^"]*"', t, re.S)

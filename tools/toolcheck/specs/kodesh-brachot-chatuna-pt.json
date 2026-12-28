@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/brachot/chatuna/pt/",
+ "steps": [
+  {
+   "fill": "#br-name",
+   "value": "Noa e Itai"
+  }
+ ],
+ "expect": {
+  "selector": "#zug-tsair-2 pre",
+  "contains": "Queridos Noa e Itai"
+ }
+}
