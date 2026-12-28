@@ -1,5 +1,6 @@
 {
  "page": "/kodesh/sheva-brachot/",
+ "inherit": false,
  "steps": [
   {
    "fill": "input[data-pk=q]",
