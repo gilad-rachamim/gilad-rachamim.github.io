@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/london/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Hora en Israel: 00:15\\. Hora allí: (?:21:15\\ \\(el\\ día\\ anterior\\)\\.|22:15\\ \\(el\\ día\\ anterior\\)\\.|23:15\\ \\(el\\ día\\ anterior\\)\\.)"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/brazil/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^Hora en Israel: 00:15\\. Hora allí: (?:18:15\\ \\(el\\ día\\ anterior\\)\\.|19:15\\ \\(el\\ día\\ anterior\\)\\.)\\n+(?:6\\ horas\\ de\\ atraso|5\\ horas\\ de\\ atraso)\\n+(?:7\\ horas\\ de\\ atraso|6\\ horas\\ de\\ atraso)\\n+(?:8\\ horas\\ de\\ atraso|7\\ horas\\ de\\ atraso)\\n+(?:5\\ horas\\ de\\ atraso|4\\ horas\\ de\\ atraso)$"
+ },
+ "inherit": false
+}

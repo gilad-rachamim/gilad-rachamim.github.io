@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shetach-ribua/pt/",
+ "steps": [
+  {
+   "fill": "[data-v]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "\\b81\\b"
+ },
+ "inherit": false
+}

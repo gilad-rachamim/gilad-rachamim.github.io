@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tiyulim_maslul_pt",
+ "title": "Planejar uma viagem: monte o roteiro dia a dia",
+ "description": "Planejar uma viagem grátis: paradas, horários, motorista e o que levar, dia a dia. Imprima em branco, verde-oliva ou pergaminho. Planeje já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como planejar um roteiro para uma viagem em família?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Adicione dias e, para cada um, paradas com horários, quem dirige e o que levar. Com crianças, planeje menos paradas e deixe um intervalo entre uma parada e outra.\"}}, {\"@type\": \"Question\", \"name\": \"As paradas se ordenam sozinhas por horário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Adicione uma parada com horário e ela entra no lugar certo do dia.\"}}, {\"@type\": \"Question\", \"name\": \"Como enviar o roteiro para todos os participantes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque em «Enviar aos participantes» e o roteiro sai como uma mensagem organizada pelo WhatsApp. Você também pode copiá-lo como texto.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para imprimir o roteiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, em três estilos: branco, que economiza tinta, verde-oliva e pergaminho.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta consulta o clima ou os horários de funcionamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Antes de sair, consulte você mesmo o clima, os horários de funcionamento e as orientações, e no inverno também os alertas de enchente.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas paradas convém planejar por dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende das distâncias e dos participantes. Em uma viagem em família, uma trilha e duas ou três paradas curtas a mais costumam ser um dia completo.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para planejar uma viagem de vários dias?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Adicione quantos dias precisar; cada dia tem seu motorista, equipamento e paradas. Convém que o primeiro e o último sejam mais leves, por causa do trajeto e da saída da hospedagem.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta custa dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A ferramenta é grátis, sem cadastro e sem anúncios, e funciona no celular e no computador sem instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"O roteiro fica salvo se eu fechar a página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo fica salvo neste celular, e você pode voltar, alterá-lo e enviá-lo de novo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-maslul-pt.js\" defer></script>",
+ "og_title": "Roteiro diário da viagem: todos sabem o que acontece",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para passeios e viagens",
+   "/kelim/tiyulim/pt/"
+  ],
+  [
+   "Roteiro diário",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Planejar uma viagem: roteiro dia a dia</h1>
+  <p class="sub">Quando saem, onde param, quem dirige e o que levar. Quando todos têm a mesma página, ninguém pergunta a cada meia hora «quando vamos?».</p>
+</header>
+<div class="tool no-print">
+  <div class="ty-note" id="ms-demo" hidden><span>Este é um exemplo com nomes inventados: uma viagem familiar de dois dias. Troque pela sua viagem, ou apague tudo e comece.</span><button class="btn btn-line btn-sm" type="button" id="ms-demo-x">Apagar e começar</button></div>
+  <form class="k-form" id="ms-form" novalidate>
+    <div class="field"><label for="ms-title">Nome da viagem</label><input id="ms-title" type="text" maxlength="60" placeholder="Viagem em família à Galileia"></div>
+  </form>
+  <section class="ty-sec"><h2>Os dias</h2>
+    <p class="ty-hint">Para cada dia: quem dirige, o que levar e paradas com horário. As paradas se organizam sozinhas por horário.</p>
+    <div id="ms-days"></div>
+    <div class="ty-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="ms-dadd">+ Adicionar um dia</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Estilo da folha para imprimir</label>
+    <div class="ty-chips" id="ms-theme"><button type="button" data-t="lavan">Branco (economiza tinta)</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergaminho</button></div></div>
+  <div class="ty-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="ms-print">Imprimir</button>
+    <a class="btn btn-line btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar aos participantes</a>
+    <button class="btn btn-line btn-sm" type="button" id="ms-copy">Copiar</button>
+  </div>
+</div>
+<div id="ms-card" class="ty-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Antes de uma trilha ao ar livre, veja o clima, os horários de funcionamento e as orientações. Tudo fica salvo só neste celular e não é enviado para lugar nenhum até você tocar em WhatsApp.</p>
+  <p class="k-next no-print">Mais para a viagem: 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/">Lista de equipamento (em hebraico)</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/">Divisão de gastos</a> · 🎶 <a class="gold" href="/kelim/tochen/shiron/">cancioneiro</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Roteiro diário da viagem: paradas e horários, quem dirige e o que levar, uma página para imprimir. De graça:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Planejar uma viagem em uma página: dias, paradas e horários</h2>
+  <p>Uma boa viagem começa com um plano simples: quando saem, onde param, quem dirige e o que levar. A ferramenta monta isso para você, dia a dia, e gera uma página que todos os participantes veem. É de graça, sem cadastro e sem anúncios, e funciona no navegador do celular.</p>
+  <h3>Como montar um roteiro</h3>
+  <p>Coloque um nome na viagem e adicione dias. Em cada dia digite quem dirige e o que levar, e adicione paradas com horário: saída de casa, início da trilha, almoço, local de hospedagem. Em cada parada você pode adicionar uma nota curta, como «umas 3 horas, adequado para crianças». As paradas se organizam por horário, mesmo que você as tenha adicionado em outra ordem.</p>
+  <h3>Exemplo de um dia de viagem organizado</h3>
+  <ul>
+    <li>07:00 Saída de casa. Dirigem: Moshe e Dana.</li>
+    <li>08:30 Parada para um café e Tefilat HaDérej.</li>
+    <li>09:30 Chegada ao estacionamento e início da trilha.</li>
+    <li>13:00 Almoço à beira da água.</li>
+    <li>15:30 Viagem até a hospedagem, entrada na cabana.</li>
+    <li>19:00 Churrasco e noite de canto.</li>
+  </ul>
+  <p>Veja nos intervalos: entre uma parada e outra há tempo para estacionar, ir ao banheiro e para a criança que perdeu um sapato. Um plano apertado demais termina em correria e nervosismo.</p>
+  <h3>Regras práticas para planejar um dia ao ar livre</h3>
+  <ul>
+    <li>No verão, saia cedo e faça a caminhada pela manhã. Deixe as horas de calor para o deslocamento, para a água ou para descansar à sombra.</li>
+    <li>Veja que horas o sol se põe e termine a caminhada antes, com folga.</li>
+    <li>Veja no site da reserva ou do local os horários de funcionamento e o horário da última entrada, que às vezes é anterior ao fechamento.</li>
+    <li>No inverno, antes de uma trilha por riachos ou pelo deserto, veja a previsão e os alertas de enchente. Se houver alerta, mude de rota.</li>
+    <li>Na sexta-feira, planeje a volta com bastante tempo antes da entrada do Shabat e veja a que horas fecham as lojas e os restaurantes do caminho.</li>
+  </ul>
+  <h3>Viagem em família e viagem em grupo</h3>
+  <p>Em uma viagem de várias famílias, uma página organizada economiza muitas mensagens. Cada família sabe quando sai, onde se encontra e quem leva o quê. Com crianças pequenas, vale planejar menos paradas por dia e uma trilha curta com um objetivo claro: uma nascente, um mirante ou um lugar para brincar. Em uma viagem de grupo ou de sinagoga, imprima a página e distribua em cada veículo.</p>
+  <h3>Viagem de vários dias</h3>
+  <p>Em uma viagem de vários dias, cada dia tem sua parte, com o motorista, o equipamento e as paradas daquele dia. Convém que o primeiro dia seja leve, porque você chega cansado da viagem, e que o último tenha uma parada a menos, porque é preciso desocupar a cabana e chegar em casa. Se o plano mudar no meio do caminho, corrija no celular e envie de novo.</p>
+  <h3>Quem dirige e o que levar</h3>
+  <p>Ao lado de cada dia há um campo «Quem dirige». Em uma viagem longa, convém anotar dois motoristas e revezar no meio do caminho, por exemplo na parada do café. No campo «O que levar», escreva só o especial daquele dia: traje de banho para um dia de água, roupa discreta para a Cidade Velha, moedas para estacionar ou para a entrada. O equipamento fixo para a viagem toda, deixe para a lista de equipamentos, para que o roteiro fique curto e legível.</p>
+  <h3>Erros comuns ao planejar uma viagem</h3>
+  <ul>
+    <li>Planejar demais. É melhor ter menos paradas e aproveitar cada uma do que correr entre cinco.</li>
+    <li>Esquecer o tempo de trajeto entre as paradas, e sobretudo os engarrafamentos ao sair da cidade e ao voltar no Motzaei Shabat ou no fim de uma festividade.</li>
+    <li>Não anotar onde vão se encontrar. «Nos vemos lá» não é um lugar. Escreva o nome de um estacionamento ou de um cruzamento.</li>
+    <li>Não ter um plano para a chuva. Convém anotar uma parada alternativa coberta, como um museu ou um centro de visitantes.</li>
+  </ul>
+  <h3>Para imprimir e para o grupo do WhatsApp</h3>
+  <p>Pode-se imprimir em três estilos: branco, que economiza tinta, verde-oliva e pergaminho. «Enviar aos participantes» envia o roteiro inteiro como uma mensagem organizada pelo WhatsApp, e «Copiar» o copia como texto para colar onde quiser. Quando todos têm a mesma página, ninguém pergunta a cada meia hora «quando saímos?».</p>
+  <h3>O que mais é preciso para a viagem</h3>
+  <p>Com o roteiro pronto, falta arrumar a mala, planejar a alimentação e fechar as contas. Para isso está <a class="gold" href="/kelim/tiyulim/tziyud/">Lista de equipamentos para viagem</a>, <a class="gold" href="/kelim/tiyulim/ochel/">Cardápio e lista de compras</a> e <a class="gold" href="/kelim/tiyulim/hotzaot/">Divisão de despesas entre amigos</a>. Para o trajeto em si também há <a class="gold" href="/kodesh/tefilat-haderech/">Tefilat HaDérej</a>. Falta algo? Você pode <a class="gold" href="/kelim/bakasha/">nos contar o que mais falta</a>.</p>
+<p>Veja também: <a class="gold" href="/kelim/tiyulim/gan-leumi-caesarea/">Parque Nacional de Cesareia</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como planejar um roteiro para uma viagem em família?</summary><p>Adicione dias e, para cada um, paradas com horários, quem dirige e o que levar. Com crianças, planeje menos paradas e deixe um intervalo entre uma parada e outra.</p></details>
+  <details><summary>As paradas se ordenam sozinhas por horário?</summary><p>Sim. Adicione uma parada com horário e ela entra no lugar certo do dia.</p></details>
+  <details><summary>Como enviar o roteiro para todos os participantes?</summary><p>Toque em «Enviar aos participantes» e o roteiro sai como uma mensagem organizada pelo WhatsApp. Você também pode copiá-lo como texto.</p></details>
+  <details><summary>Dá para imprimir o roteiro?</summary><p>Sim, em três estilos: branco, que economiza tinta, verde-oliva e pergaminho.</p></details>
+  <details><summary>A ferramenta consulta o clima ou os horários de funcionamento?</summary><p>Não. Antes de sair, consulte você mesmo o clima, os horários de funcionamento e as orientações, e no inverno também os alertas de enchente.</p></details>
+  <details><summary>Quantas paradas convém planejar por dia?</summary><p>Depende das distâncias e dos participantes. Em uma viagem em família, uma trilha e duas ou três paradas curtas a mais costumam ser um dia completo.</p></details>
+  <details><summary>Dá para planejar uma viagem de vários dias?</summary><p>Sim. Adicione quantos dias precisar; cada dia tem seu motorista, equipamento e paradas. Convém que o primeiro e o último sejam mais leves, por causa do trajeto e da saída da hospedagem.</p></details>
+  <details><summary>A ferramenta custa dinheiro?</summary><p>Não. A ferramenta é grátis, sem cadastro e sem anúncios, e funciona no celular e no computador sem instalar nada.</p></details>
+  <details><summary>O roteiro fica salvo se eu fechar a página?</summary><p>Sim. Tudo fica salvo neste celular, e você pode voltar, alterá-lo e enviá-lo de novo.</p></details>
+</section>
+<!--/seo-txt-->

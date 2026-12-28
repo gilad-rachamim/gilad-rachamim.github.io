@@ -1,0 +1,40 @@
+{
+ "page": "/kelim/machshev/pdf-word/pt/",
+ "steps": [
+  {
+   "click": "#pw-go"
+  }
+ ],
+ "expect": {
+  "selector": "#pw-msg",
+  "matches": "מוכן|Done!|¡Listo!|C.est prêt !|Готово!"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#pw-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "#pw-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить"
+   },
+   "within": 120
+  }
+ ],
+ "inherit": false
+}

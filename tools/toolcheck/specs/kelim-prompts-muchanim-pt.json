@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/muchanim/pt/",
+ "steps": [
+  {
+   "fill": "#pg-q",
+   "value": "renuncia"
+  }
+ ],
+ "expect": {
+  "selector": ".pg-item",
+  "matches": "^(?![\\s\\S]*Menú semanal)[\\s\\S]*[Cc]arta de renuncia"
+ },
+ "inherit": false
+}

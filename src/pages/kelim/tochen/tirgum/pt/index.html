@@ -1,0 +1,135 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tochen_tirgum_pt",
+ "title": "Tradutor inglês-hebraico com voz: fale e ouça",
+ "description": "Tradutor inglês-hebraico com voz, grátis e sem cadastro: fale em vez de digitar, ouça a tradução e use o modo conversa. Mais 20 idiomas. Experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O tradutor é realmente grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Sem cadastro, sem anúncios e sem assinatura. No Chrome de computador também não há limite para a quantidade de texto, porque a tradução é feita dentro do seu computador. No celular e em outros navegadores, a tradução passa pelo servidor de tradução do projeto de ferramentas, de graça, com uma cota diária generosa para cada pessoa.\"}}, {\"@type\": \"Question\", \"name\": \"Como traduzir por voz, sem digitar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque no microfone, autorize o navegador a usá-lo e fale. O texto é escrito enquanto você fala, e a tradução aparece na hora. O botão de alto-falante ao lado da tradução a lê em voz alta, na velocidade que você escolher.\"}}, {\"@type\": \"Question\", \"name\": \"A tradução é precisa também em frases completas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O motor traduz cada frase no seu contexto, e não palavra por palavra, então frases e parágrafos saem em hebraico natural. Para termos que você quer que sempre sejam traduzidos do mesmo jeito (nome de empresa, termo profissional) existe um dicionário pessoal, e o tradutor o usará em todas as traduções.\"}}, {\"@type\": \"Question\", \"name\": \"Meu texto é enviado ao servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No Chrome de computador, não. A tradução é feita no modelo que o navegador baixa uma vez, e o texto não sai do computador. No celular e em outros navegadores, o texto é enviado ao servidor de tradução do projeto de ferramentas somente para traduzi-lo, e não fica guardado lá. A imagem que você traduz é enviada ao servidor para ler o texto, e também não fica guardada. O histórico e o dicionário pessoal ficam salvos somente no seu dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença para o Google Tradutor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No Chrome de computador, a tradução é privada e fica com você. Há um dicionário pessoal, que o site do Google Tradutor não permite; um histórico guardado somente com você; o modo conversa, em que cada lado fala o próprio idioma e ouve a tradução; leitura em voz alta na velocidade que você escolher; envio para o WhatsApp com um clique; e fonte grande para quem tem dificuldade de ler.\"}}, {\"@type\": \"Question\", \"name\": \"Quais idiomas existem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hebraico, inglês, árabe, russo, francês, espanhol, amárico, ucraniano, alemão, italiano, português, turco, romeno, polonês, holandês, húngaro, persa, grego, hindi, tigrínia, chinês, japonês, coreano e tailandês. É possível traduzir entre quaisquer dois deles, e o tradutor identifica sozinho em qual idioma você escreveu.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-pt.js\" defer></script>",
+ "og_title": "Tradutor do inglês para o hebraico – grátis, com voz",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "Tradução do inglês para o hebraico",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tradutor inglês-hebraico e vice-versa, grátis com voz</h1>
+  <p class="sub">Escreva, cole, fale ou fotografe – e receba a tradução de frases e parágrafos inteiros, do inglês para o hebraico, do hebraico para o inglês e de mais 20 idiomas. Ouça a tradução em voz alta, envie pelo WhatsApp e salve um dicionário pessoal.</p>
+  <p class="tg-free">🔒 Sem cadastro · No Chrome, no computador, a tradução fica no seu computador</p>
+</header>
+<div class="tool tg" id="tg-app">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traduzir de</span><select id="tg-from" aria-label="Idioma de origem"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Trocar os idiomas" title="Trocar os idiomas">⇄</button>
+    <label class="tg-l"><span class="sr">Traduzir para</span><select id="tg-to" aria-label="Idioma da tradução"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Escreva ou cole aqui um texto, toque no microfone e fale, ou fotografe uma placa ou uma carta com 📷" aria-label="O texto a traduzir"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Falar em vez de escrever">🎙️<span>Falar</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traduzir a partir de uma imagem ou foto">📷<span>Imagem</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traduzir um documento: PDF, Word ou TXT">📄<span>Documento</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traduzir uma mensagem de voz ou gravação">🎧<span>Gravação</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Ouvir o original">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Apagar">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="A tradução"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Ouvir a tradução">🔊<span>Ouvir</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Velocidade de leitura"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.25">Rápida</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copiar">📋<span>Copiar</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Baixar a tradução como arquivo do Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Enviar pelo WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traduzir</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Para traduzir dentro do seu computador, o Chrome baixa uma única vez o modelo de tradução desses idiomas. Depois fica rápido e funciona também sem internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Modo conversa</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Dicionário pessoal</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Histórico</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Letra grande</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Modo conversa">
+    <p class="note">Duas pessoas, dois idiomas, um celular. Cada uma toca no seu botão e fala, e a tradução é lida em voz alta para a outra pessoa.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hebraico</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Dicionário pessoal">
+    <p class="note">Uma palavra ou expressão que é importante para você que seja sempre traduzida igual: o nome de uma empresa, um termo profissional, um apelido. O tradutor usará a sua tradução toda vez.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="No original (por exemplo: Board)" aria-label="A palavra no original" required>
+      <input id="tg-gl-b" placeholder="Minha tradução (por exemplo: conselho diretor)" aria-label="A tradução preferida" required>
+      <button class="btn btn-gold btn-sm" type="submit">Adicionar</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Histórico">
+    <p class="note">As últimas traduções, salvas só neste dispositivo. Com um toque, uma tradução volta para a tela.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Apagar o histórico</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tradução inglês-hebraico de frases inteiras, grátis</h2>
+  <p>Este tradutor foi feito para o que a maioria das pessoas precisa no dia a dia: um e-mail em inglês de uma empresa, instruções de um produto, uma mensagem de um amigo no exterior ou um texto de estudo. Cole o texto e a tradução para o hebraico aparece em um segundo – não palavra por palavra, mas uma frase inteira em hebraico natural. Ao contrário: tradução do hebraico para o inglês de um e-mail, currículo ou mensagem para um cliente.</p>
+  <h3>Tradutor de voz: fale e ouça</h3>
+  <p>Não precisa digitar. Clique no microfone e fale, em hebraico ou em outro idioma, e o texto é escrito sozinho. O botão de leitura toca a tradução em voz alta, devagar ou rápido, para você ouvir como se fala corretamente. No "modo conversa", duas pessoas que falam idiomas diferentes passam um telefone entre elas: cada uma aperta o próprio botão, fala, e o outro lado ouve a tradução. Serve para médico, funcionário, trabalhador ou vizinho que ainda não fala hebraico.</p>
+  <h3>Tradução pela câmera: fotografe placa, cardápio ou carta</h3>
+  <p>Clique em 📷, fotografe ou escolha uma imagem, e o texto da foto é lido e traduzido: placa na rua no exterior, cardápio de restaurante, instruções na embalagem, carta do banco ou print de uma mensagem. No computador você também pode colar um print (Ctrl+V) ou arrastar uma imagem para a caixa de texto. O texto original aparece em cima, para você corrigir e traduzir de novo.</p>
+  <h3>Tradução do árabe, do russo, do francês e de mais 20 idiomas</h3>
+  <p>Além do inglês há árabe, russo, francês, espanhol, amárico, ucraniano e outros. Você não precisa escolher o idioma de origem: o tradutor identifica sozinho em que idioma você escreveu. Se escreveu em hebraico, ele traduz para o inglês; se escreveu em outro idioma, traduz para o hebraico. O botão ⇄ troca o sentido com um clique.</p>
+  <h3>Alternativa privada ao Google Tradutor</h3>
+  <p>No Chrome, no computador, a tradução é feita por um modelo que o Chrome baixa uma vez para o seu computador. O texto não é enviado a nenhum servidor, então você pode traduzir até um documento pessoal, um laudo médico ou um contrato sem preocupação. Depois do primeiro download a tradução fica muito rápida e funciona até sem internet. No celular e em outros navegadores, a tradução passa pelo servidor de tradução do projeto de ferramentas, que não guarda o texto.</p>
+  <h3>Tradução de documentos e mensagens de voz</h3>
+  <p>Clique em 📄 Documento e escolha um arquivo PDF, Word ou TXT: o texto é lido no navegador e traduzido, e ao clicar em ⬇️ Word você recebe a tradução como arquivo, organizado da direita para a esquerda. Recebeu uma mensagem de voz em idioma estrangeiro? Salve como arquivo, clique em 🎧 Gravação, e a gravação é transcrita na nuvem e traduzida. Também é possível arrastar um documento ou uma gravação direto para a caixa de texto.</p>
+  <h3>Tradução por idioma</h3>
+  <p>Para cada direção comum há uma página própria, com a direção já pronta e uma explicação adaptada: <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Tradução do hebraico para o inglês</a> Para e-mails e currículos, <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Tradução do árabe para o hebraico</a> e <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Do hebraico para o árabe</a>, <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Tradução do russo para o hebraico</a>, <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Do hebraico para o russo</a>, <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">Do francês para o hebraico</a>, <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Do espanhol para o hebraico</a>, <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Do amárico para o hebraico</a>, <a class="gold" href="/kelim/tochen/tirgum/mitzlema/">Tradutor com câmera</a> Para placas, cardápios e cartas, <a class="gold" href="/kelim/tochen/tirgum/koli/">Tradução de voz</a> e <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Tradução de documentos</a> (PDF e Word). E no computador, com a extensão do Chrome: <a class="gold" href="/kelim/tochen/tirgum/atar/">Traduzir um site para o hebraico</a> sem que o site trave, e <a class="gold" href="/kelim/tochen/tirgum/youtube/">Traduzir vídeos do YouTube para o hebraico</a> dentro do player.</p>
+  <h3>Dicionário pessoal, histórico e fonte grande</h3>
+  <p>No dicionário pessoal você define como serão traduzidos os termos que se repetem para você, e o tradutor mantém esses termos em todos os textos. O histórico guarda as últimas traduções somente no seu dispositivo. "Fonte grande" aumenta o texto para quem tem dificuldade de leitura. Para transcrever uma gravação longa antes de traduzir, há o <a class="gold" href="/kelim/tamlul/">ferramenta de transcrição</a>, para formatar a mensagem antes de enviar há o <a class="gold" href="/kelim/tochen/wa/">editor de mensagens para WhatsApp</a>, e para praticar inglês para o vestibular há o <a class="gold" href="/limudim/krav-anglit/">Duelo de inglês</a>. Com a <a class="gold" href="/kelim/machshev/chatima/tosaf/">extensão do Chrome do projeto de ferramentas</a> dá para selecionar um texto em qualquer site, clicar com o botão direito e enviá-lo para cá para tradução. Depois da tradução, você pode transformar o texto em anúncio ou apresentação com <a class="gold" href="/kelim/tochen/">as outras ferramentas de criação de conteúdo</a>.</p>
+</section>
+<section class="k-sec">
+  <p>A tradução saiu ao contrário? <a class="gold" href="/kelim/tochen/milim-nirdafot/">Sinônimos em hebraico</a> ajudam a variar a redação. Antes de traduzir, vale escrever as abreviaturas por extenso com <a class="gold" href="/kelim/tochen/rashei-tevot/">Abreviaturas hebraicas e seu significado</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O tradutor é realmente grátis?</summary><p>Sim. Sem cadastro, sem anúncios e sem assinatura. No Chrome de computador também não há limite para a quantidade de texto, porque a tradução é feita dentro do seu computador. No celular e em outros navegadores, a tradução passa pelo servidor de tradução do projeto de ferramentas, de graça, com uma cota diária generosa para cada pessoa.</p></details>
+  <details><summary>Como traduzir por voz, sem digitar?</summary><p>Toque no microfone, autorize o navegador a usá-lo e fale. O texto é escrito enquanto você fala, e a tradução aparece na hora. O botão de alto-falante ao lado da tradução a lê em voz alta, na velocidade que você escolher.</p></details>
+  <details><summary>A tradução é precisa também em frases completas?</summary><p>Sim. O motor traduz cada frase no seu contexto, e não palavra por palavra, então frases e parágrafos saem em hebraico natural. Para termos que você quer que sempre sejam traduzidos do mesmo jeito (nome de empresa, termo profissional) existe um dicionário pessoal, e o tradutor o usará em todas as traduções.</p></details>
+  <details><summary>Meu texto é enviado ao servidor?</summary><p>No Chrome de computador, não. A tradução é feita no modelo que o navegador baixa uma vez, e o texto não sai do computador. No celular e em outros navegadores, o texto é enviado ao servidor de tradução do projeto de ferramentas somente para traduzi-lo, e não fica guardado lá. A imagem que você traduz é enviada ao servidor para ler o texto, e também não fica guardada. O histórico e o dicionário pessoal ficam salvos somente no seu dispositivo.</p></details>
+  <details><summary>Qual é a diferença para o Google Tradutor?</summary><p>No Chrome de computador, a tradução é privada e fica com você. Há um dicionário pessoal, que o site do Google Tradutor não permite; um histórico guardado somente com você; o modo conversa, em que cada lado fala o próprio idioma e ouve a tradução; leitura em voz alta na velocidade que você escolher; envio para o WhatsApp com um clique; e fonte grande para quem tem dificuldade de ler.</p></details>
+  <details><summary>Quais idiomas existem?</summary><p>Hebraico, inglês, árabe, russo, francês, espanhol, amárico, ucraniano, alemão, italiano, português, turco, romeno, polonês, holandês, húngaro, persa, grego, hindi, tigrínia, chinês, japonês, coreano e tailandês. É possível traduzir entre quaisquer dois deles, e o tradutor identifica sozinho em qual idioma você escreveu.</p></details>
+</section>
+<!--/seo-txt-->

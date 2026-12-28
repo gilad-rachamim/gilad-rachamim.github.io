@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/hatmaat-machshevon/pt/",
+ "steps": [
+  {
+   "select": "#em-sel",
+   "value": "w-shabat"
+  },
+  {
+   "select": "#em-city",
+   "value": "haifa"
+  }
+ ],
+ "expect": {
+  "selector": "#em-code",
+  "matches": "src=\"https://hakelim\\.com/kelim/widget/luach/\\?w=shabat&city=haifa&emb=1\" data-hk-embed title=\"Horarios de entrada y salida de Shabat – Haifa\""
+ },
+ "inherit": false
+}

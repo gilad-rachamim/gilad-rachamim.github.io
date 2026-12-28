@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/cyprus/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Hora en Israel: 00:15\\. Hora allí: (?:23:15\\ \\(el\\ día\\ anterior\\)\\.|00:15\\.|01:15\\.)"
+ },
+ "inherit": false
+}

@@ -1,0 +1,26 @@
+{
+ "page": "/limudim/shetach-makbilit/pt/",
+ "steps": [
+  {
+   "select": "[data-mode]",
+   "value": "sa"
+  },
+  {
+   "fill": "[data-p]",
+   "value": "10"
+  },
+  {
+   "fill": "[data-q]",
+   "value": "8"
+  },
+  {
+   "fill": "[data-g]",
+   "value": "30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "Área del paralelogramo: 40 \\(unidades cuadradas\\)"
+ },
+ "inherit": false
+}

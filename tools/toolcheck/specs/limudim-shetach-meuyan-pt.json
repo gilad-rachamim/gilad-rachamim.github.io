@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/shetach-meuyan/pt/",
+ "steps": [
+  {
+   "select": "[data-mode]",
+   "value": "bh"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "12"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "Área del rombo: 60 \\(unidades cuadradas\\)[\\s\\S]*4 × 12 = 48"
+ },
+ "inherit": false
+}

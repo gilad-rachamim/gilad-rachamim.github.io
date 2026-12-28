@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "reka_pt",
+ "title": "Trocar o fundo do vídeo sem tela verde: grave",
+ "description": "Troque o fundo do vídeo enquanto grava: desfoque o que está atrás ou coloque uma imagem; tudo fica no seu celular. Grátis e sem cadastro. Grave agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#rk-wrap{position:relative;margin:1rem auto 0;max-width:520px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#rk-view{display:block;width:100%;height:auto}#rk-out{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rk-title{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}.rk-title input{width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}#rk-fps{position:absolute;top:.5rem;inset-inline-start:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:.15rem .5rem;border-radius:8px}#rk-recdot{position:absolute;top:.5rem;inset-inline-end:.5rem;background:#c33;color:#fff;font-size:.85rem;padding:.15rem .55rem;border-radius:8px}.rk-modes{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}.rk-modes button[aria-pressed=true]{background:var(--gold,#e6c57e);color:#111}#rk-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.45rem;margin-top:.8rem}#rk-gal button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;aspect-ratio:3/4;cursor:pointer}#rk-gal button[aria-pressed=true]{border-color:var(--gold,#e6c57e)}#rk-gal img{width:100%;height:100%;object-fit:cover;display:block}#rk-gal label{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;aspect-ratio:3/4;font-size:.8rem;text-align:center;cursor:pointer;padding:.3rem}.rk-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem;align-items:center}#rk-state{text-align:center;margin:.7rem 0 0;min-height:1.4em}#rk-result video{width:100%;max-width:520px;display:block;margin:.8rem auto 0;border-radius:12px}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como desfocar o fundo de um vídeo no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra a câmera, escolha \\\"Desfocar\\\" e o quanto desfocar, e grave. Sem aplicativo e sem tela verde.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para colocar um fundo de Jerusalém?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há imagens de Jerusalém, o Kotel, livros e velas, e também uma cor lisa à sua escolha.\"}}, {\"@type\": \"Question\", \"name\": \"O vídeo é enviado para a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O vídeo e as imagens ficam no celular.\"}}, {\"@type\": \"Question\", \"name\": \"É preciso uma tela verde?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O celular reconhece sozinho a pessoa e a separa do fundo. Na primeira vez carrega-se um modelo de cerca de 6 MB, que depois fica salvo.\"}}, {\"@type\": \"Question\", \"name\": \"O que dá o melhor resultado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Luz de frente, uma parede tranquila atrás e não se sentar encostado na parede. Uma gravação de teste curta mostra se as bordas ficam limpas.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para acrescentar um nome ao vídeo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escreva um nome e uma segunda linha, e eles aparecerão na parte inferior do vídeo.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-reka-pt.js\" defer></script>",
+ "og_title": "Trocar o fundo do vídeo sem tela verde: grave",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Estúdio para rabinos",
+   "/kodesh/olpan/pt/"
+  ],
+  [
+   "Fundo no bolso",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Trocar o fundo do vídeo ao gravar, sem tela verde</h1>
+  <p class="sub">Grave um shiur com o celular e o fundo atrás de você fica desfocado ou é trocado por uma imagem, sem tela verde. A cozinha, a roupa e as crianças ficam fora do quadro.</p>
+</header>
+<div class="tool">
+  <div class="rk-row" id="rk-pre"><button class="btn btn-gold" type="button" id="rk-start">Abrir a câmera</button>
+    <select id="rk-face" aria-label="Qual câmera" class="btn btn-line btn-sm"><option value="user">Câmera frontal</option><option value="environment">Câmera traseira</option></select>
+    <select id="rk-shape" aria-label="Formato do vídeo" class="btn btn-line btn-sm"><option value="v">Vertical (status)</option><option value="h">Horizontal (YouTube)</option></select></div>
+  <p id="rk-state" aria-live="polite"></p>
+  <div id="rk-wrap" hidden>
+    <canvas id="rk-view" width="540" height="720" aria-label="Visualização da gravação"></canvas>
+    <canvas id="rk-out" width="540" height="720" aria-hidden="true"></canvas>
+    <span id="rk-fps"></span><span id="rk-recdot" hidden>● Gravando</span>
+  </div>
+  <video id="rk-cam" playsinline muted hidden></video>
+  <div id="rk-panel" hidden>
+    <div class="rk-modes" role="group" aria-label="Tipo de fundo">
+      <button class="btn btn-line btn-sm" type="button" data-mode="blur" aria-pressed="true">Desfoque</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="img" aria-pressed="false">Imagem</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="color" aria-pressed="false">Cor lisa</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="none" aria-pressed="false">Sem alterações</button>
+    </div>
+    <div class="rk-row" id="rk-blurrow"><label for="rk-blur">Nível de desfoque</label><input type="range" id="rk-blur" min="4" max="30" value="14"></div>
+    <div class="rk-row" id="rk-colorrow" hidden><label for="rk-color">Cor</label><input type="color" id="rk-color" value="#1d2b45"></div>
+    <div class="rk-title"><input id="rk-name" maxlength="40" placeholder="Nome (opcional)" aria-label="Nome na legenda inferior"><input id="rk-sub" maxlength="50" placeholder="Segunda linha, por exemplo: shiur sobre a parashá da semana" aria-label="Segunda linha da legenda"></div>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-rec">● Gravar</button><button class="btn btn-line btn-sm" type="button" id="rk-snap">📷 Foto</button><button class="btn btn-line btn-sm" type="button" id="rk-stop">Fechar</button></div>
+    <div id="rk-gal" hidden></div>
+  </div>
+  <div id="rk-result" hidden>
+    <video id="rk-video" controls playsinline></video>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-share">Compartilhar pelo WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="rk-dl">Baixar</button></div>
+  </div>
+  <p class="disclaimer">Tudo acontece no seu celular: o vídeo e as imagens não são enviados para lugar nenhum. Na primeira vez, baixa-se um modelo de cerca de 6 MB (uma única vez; depois fica salvo). O ideal é luz de frente e uma parede sem muitas coisas atrás. Antes de gravar há uma contagem regressiva de 3 segundos. Cabelo e movimentos rápidos podem aparecer um pouco suaves nas bordas.</p>
+  <p class="disclaimer">As imagens: Wikimedia Commons, com licença CC0 (livres para qualquer uso). Parte de <a class="gold" href="/kodesh/olpan/">Estúdio para o rabino</a>. Quer o texto diante dos seus olhos? <a class="gold" href="/kodesh/olpan/prompter/">Ir para o teleprompter</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Fundo no bolso: fundo desfocado ou trocado, sem tela verde</h2>
+  <p>Grave um shiur ou algumas palavras de Torá com o celular e o fundo atrás de você fica desfocado, é trocado por uma imagem de Jerusalém, o Kotel, livros ou velas, ou por uma cor lisa. A cozinha, a roupa e as crianças ficam fora do quadro. Grátis, sem cadastro, sem anúncios e sem baixar nenhum aplicativo.</p>
+  <h3>Como funciona sem tela verde</h3>
+  <p>Na primeira vez, carrega-se no celular um modelo pequeno de cerca de 6 MB, que depois fica salvo. O modelo reconhece a cada momento onde está a pessoa e onde está o fundo, e substitui apenas o fundo. Tudo acontece dentro do celular: o vídeo e as imagens não são enviados para lugar nenhum.</p>
+  <h3>Quatro opções e quando escolher cada uma</h3>
+  <ul>
+    <li><b>Desfocar:</b> É o mais natural. Mostra que você está em casa, mas não o que há dentro da casa. Escolha na barra o quanto desfocar.</li>
+    <li><b>Imagem:</b> Jerusalém, o Kotel, livros ou velas. Ideal para breves palavras de Torá para os status.</li>
+    <li><b>Cor lisa:</b> Limpo e tranquilo, e deixa espaço para a legenda. Bom para um shiur longo.</li>
+    <li><b>Sem alterações:</b> Quando o fundo já é bonito, por exemplo uma biblioteca organizada.</li>
+  </ul>
+  <h3>Legenda com seu nome</h3>
+  <p>Você pode acrescentar embaixo um nome e uma segunda linha, por exemplo "Shiur sobre a parashá da semana". Ajuda quem recebe o vídeo encaminhado e não sabe quem está falando. É opcional.</p>
+  <h3>Como obter um bom resultado</h3>
+  <p>Sente-se com boa luz no rosto e não encostado na parede. Uma parede tranquila atrás facilita a separação. Cabelo e movimentos rápidos das mãos podem aparecer um pouco suaves nas bordas, e um livro que você segure na mão às vezes pode ficar borrado, então convém testar com uma gravação curta. Antes de cada gravação há uma contagem regressiva de 3 segundos, para se acomodar e começar com calma. Para checar a luz e o som antes de gravar, existe <a class="gold" href="/kodesh/olpan/mara/">o espelho inteligente</a>.</p>
+  <h3>Vertical ou horizontal</h3>
+  <p>O formato vertical é ideal para os status do WhatsApp e para Shorts. O horizontal é ideal para o YouTube e o computador. Escolha antes de gravar, porque o enquadramento é fixado conforme o formato. Grave um vídeo com o botão "Gravar" ou tire uma foto com o botão "Foto", e depois compartilhe pelo WhatsApp ou baixe. Vai ler um texto? Há um <a class="gold" href="/kodesh/olpan/prompter/">teleprompter</a>.</p>
+  <h3>Para quem é</h3>
+  <p>Para o rabino que grava algumas palavras de Torá da sala antes de Shabat, para a professora que grava uma aula para alunos doentes, para o gabai que envia uma mensagem em vídeo à comunidade, e para quem não quer mostrar a casa nos status. Também antes de uma videochamada com a família você pode gravar um trecho curto com um fundo organizado e enviá-lo como vídeo. Não é preciso equipamento, um cômodo especial nem saber editar: um celular, boa luz e um minuto de prática.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas do Klei Kodesh são criadas como um chéssed, para rabinos, gabaim, sinagogas e toda a família. As imagens são do Wikimedia Commons, com licença livre para qualquer uso. Quem quiser ajudar pode enviar a página a um rabino ou a uma professora que gravem de casa.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como desfocar o fundo de um vídeo no celular?</summary><p>Abra a câmera, escolha "Desfocar" e o quanto desfocar, e grave. Sem aplicativo e sem tela verde.</p></details>
+  <details><summary>Dá para colocar um fundo de Jerusalém?</summary><p>Sim. Há imagens de Jerusalém, o Kotel, livros e velas, e também uma cor lisa à sua escolha.</p></details>
+  <details><summary>O vídeo é enviado para a internet?</summary><p>Não. O vídeo e as imagens ficam no celular.</p></details>
+  <details><summary>É preciso uma tela verde?</summary><p>Não. O celular reconhece sozinho a pessoa e a separa do fundo. Na primeira vez carrega-se um modelo de cerca de 6 MB, que depois fica salvo.</p></details>
+  <details><summary>O que dá o melhor resultado?</summary><p>Luz de frente, uma parede tranquila atrás e não se sentar encostado na parede. Uma gravação de teste curta mostra se as bordas ficam limpas.</p></details>
+  <details><summary>Dá para acrescentar um nome ao vídeo?</summary><p>Sim. Escreva um nome e uma segunda linha, e eles aparecerão na parte inferior do vídeo.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

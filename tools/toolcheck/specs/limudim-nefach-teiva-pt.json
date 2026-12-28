@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/nefach-teiva/pt/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "12"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "7"
+  },
+  {
+   "fill": "[data-c]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "Volumen del prisma rectangular: 420 cm³"
+ },
+ "inherit": false
+}

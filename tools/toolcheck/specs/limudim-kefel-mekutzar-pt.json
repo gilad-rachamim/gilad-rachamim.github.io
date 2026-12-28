@@ -1,0 +1,25 @@
+{
+ "page": "/limudim/kefel-mekutzar/pt/",
+ "steps": [
+  {
+   "select": "[data-g43-f=\"op\"]",
+   "value": "sq-"
+  },
+  {
+   "fill": "[data-g43-f=\"a\"]",
+   "value": "5"
+  },
+  {
+   "fill": "[data-g43-f=\"b\"]",
+   "value": "4"
+  },
+  {
+   "click": "[data-g43-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g43-out]",
+  "matches": "\\(5x − 4\\)² = 25x² − 40x \\+ 16"
+ },
+ "inherit": false
+}

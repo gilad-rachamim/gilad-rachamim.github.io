@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/cyprus/pt/",
+ "steps": [
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Lárnaca:\\ 1\\ hora\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*09:30 \\(hora local: Lárnaca\\)\\nNo hay diferencia horaria con Israel"
+ },
+ "inherit": false
+}

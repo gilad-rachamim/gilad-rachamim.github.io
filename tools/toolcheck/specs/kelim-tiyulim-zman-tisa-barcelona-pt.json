@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/barcelona/pt/",
+ "steps": [
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Barcelona:\\ 4\\ horas\\ y\\ 45\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*12:15 \\(hora local: Barcelona\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Barcelona\\ está\\ atrasada\\ respecto\\ de\\ Israel\\ en\\ 1\\ hora"
+ },
+ "inherit": false
+}

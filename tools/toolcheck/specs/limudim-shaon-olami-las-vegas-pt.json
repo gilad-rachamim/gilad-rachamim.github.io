@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/las-vegas/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Hora en Israel: 00:15\\. Hora allí: (?:14:15\\ \\(el\\ día\\ anterior\\)\\.|15:15\\ \\(el\\ día\\ anterior\\)\\.)"
+ },
+ "inherit": false
+}

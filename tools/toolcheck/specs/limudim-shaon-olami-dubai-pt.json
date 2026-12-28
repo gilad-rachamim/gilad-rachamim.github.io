@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/dubai/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Hora en Israel: 23:45\\. Hora allí: (?:00:45\\ \\(el\\ día\\ siguiente\\)\\.|01:45\\ \\(el\\ día\\ siguiente\\)\\.)"
+ },
+ "inherit": false
+}
