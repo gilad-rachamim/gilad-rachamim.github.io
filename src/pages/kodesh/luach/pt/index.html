@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "luach_pt",
+ "title": "Calendário semanal para sinagoga: crie aqui",
+ "description": "Calendário semanal para sinagoga ou unidade, com zmanim, parashá, Shabat e avisos, pronto para pendurar. Grátis. Preencha aqui.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/luach.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer um mural semanal para sinagoga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha o local e os dados, escolha as colunas e imprima ou envie como imagem.\"}}, {\"@type\": \"Question\", \"name\": \"Os horários se atualizam sozinhos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, conforme a localização e a semana que você escolher.\"}}, {\"@type\": \"Question\", \"name\": \"Como é definido o acendimento das velas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conforme o local (Jerusalém 40, Haifa 30, outros 20) ou conforme o número de minutos que você escolher.\"}}, {\"@type\": \"Question\", \"name\": \"O mural fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, no celular, e na semana seguinte ele estará esperando.\"}}, {\"@type\": \"Question\", \"name\": \"Como passar o mural para a próxima semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha \\\"Para a próxima semana\\\". Os horários e a parashá se atualizam, e você pode apagar o conteúdo semanal e manter os horários das rezas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/luach-pt.js\" defer></script>",
+ "og_title": "Calendário semanal para sinagoga: crie aqui",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "O mural semanal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Calendário semanal para sinagoga: o mural da semana</h1>
+  <p class="sub">Um mural com design bonito para pendurar na sinagoga da unidade, renovado toda semana: horários do dia, parashá, Shabat e o que você quiser escrever para os soldados. Você preenche uma vez e, na semana seguinte, só atualiza.</p>
+</header>
+<div class="tool lv-tool no-print">
+  <form class="k-form lead-form" id="lv-form" novalidate>
+    <details open><summary>Dados e semana</summary>
+      <div class="field"><label for="lv-title">Título</label><input id="lv-title" name="title" type="text" maxlength="40"></div>
+      <div class="field"><label for="lv-unit">A unidade ou sinagoga</label><input id="lv-unit" name="unit" type="text" maxlength="60" placeholder="Sinagoga do batalhão 51"></div>
+      <div class="field"><label for="lv-week">Qual semana?</label><input id="lv-week" name="week" type="date">
+        <div class="lv-row"><button class="btn btn-line btn-sm" type="button" id="lv-this">Esta semana</button><button class="btn btn-gold btn-sm" type="button" id="lv-next">Para a próxima semana →</button></div>
+        <label class="check"><input type="checkbox" id="lv-clear" checked> <span>Ao passar para a próxima semana: apagar o dvar Torá, a mensagem de incentivo, o musar, a Mishná e a halachá (os horários das rezas e os avisos permanecem)</span></label></div>
+      <div class="field"><label for="lv-sig">Assinatura</label><input id="lv-sig" name="sig" type="text" maxlength="60" placeholder="Rabino da unidade"></div>
+    </details>
+    <details open><summary>Local e horários</summary>
+      <div class="field"><label for="lv-place">Onde fica a unidade?</label><select id="lv-place"></select></div>
+      <div class="field" id="lv-coords-row" hidden><label for="lv-coords">Coordenadas (latitude,longitude)</label><input id="lv-coords" type="text" dir="ltr" placeholder="31.5,34.6"></div>
+      <div class="field"><span class="label">Quais horários entram na tabela?</span><div class="lv-checks" id="lv-zm"></div></div>
+      <div class="field"><label for="lv-candle">Acendimento das velas</label><select id="lv-candle" name="candle"><option value="auto">Conforme o local (Jerusalém 40, Haifa 30, outros 20)</option><option value="20">20 minutos antes do pôr do sol</option><option value="30">30 minutos</option><option value="40">40 minutos</option></select></div>
+    </details>
+    <details open><summary>As colunas do mural</summary>
+      <p class="note">Marque o que vai aparecer e escreva. Você pode mudar o título de cada coluna.</p>
+      <div id="lv-cols"></div>
+      <div class="field"><label for="lv-pasuk">Versículo de incentivo no rodapé <span class="opt">(vazio = um versículo diferente a cada semana, entre 12)</span></label><input id="lv-pasuk" name="pasuk" type="text" maxlength="140"></div>
+    </details>
+    <details open><summary>Design</summary>
+      <div class="field"><div class="radios lv-themes">
+        <label><input type="radio" name="theme" value="zayit"> Verde-oliva</label>
+        <label><input type="radio" name="theme" value="kachol"> Azul e dourado</label>
+        <label><input type="radio" name="theme" value="klaf"> Pergaminho</label>
+        <label><input type="radio" name="theme" value="lavan"> Branco (economiza tinta)</label>
+        <label><input type="radio" name="theme" value="layla"> Noturno (para imagem)</label>
+      </div></div>
+    </details>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="lv-print">Imprimir / salvar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="lv-img"><svg class="ic"><use href="#wa"/></svg> Enviar como imagem</button>
+  </div>
+  <h2 class="lv-h">Assim ficará o mural</h2>
+</div>
+<div id="lv-wrap"><div id="lv-board" class="lv-board"></div></div>
+<div class="tool no-print">
+  <p class="disclaimer">Os horários são calculados conforme a localização (pôr do sol ao nível do mar, aparecimento das estrelas a 8,5°). Para horários exatos segundo a halachá em um local específico, consulte um calendário local. O conteúdo haláchico do mural é responsabilidade do rabino que o assina.</p>
+  <p class="disclaimer">Tudo fica salvo no seu celular e, na semana seguinte, o mural estará esperando. Quer outra coluna ou outro estilo? <a class="gold" href="/kelim/bakasha/">Conte para mim</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mural semanal para a sinagoga da unidade</h2>
+  <p>Um mural com design bonito para pendurar, renovado toda semana: horários do dia conforme a localização, a parashá, o acendimento das velas e a saída do Shabat. Você acrescenta as colunas que quiser: dvar Torá, mensagem de incentivo, musar, Mishná, halachá, horários das rezas e avisos.</p>
+  <h3>Uma vez, e depois toda semana</h3>
+  <p>Você preenche uma única vez. Ao passar para a próxima semana, pode apagar o conteúdo semanal e manter os horários das rezas e os avisos. Cinco designs, para imprimir ou enviar como imagem.</p>
+  <p>Os horários são calculados conforme a localização. Para horários exatos segundo a halachá em um local específico, consulte um calendário local e, em qualquer dúvida, pergunte ao rabino. Mais: <a class="gold" href="/kodesh/zmanim/">Horários do dia por cidade ou pela sua localização</a>.</p>
+  <p><p>Para o calendário de um ano inteiro, com parashiyot, festas e horários do Shabat por cidade: <a class="gold" href="/kodesh/luach-shana/">Calendário hebraico para imprimir</a>.</p></p>
+  <h3>De novo a cada semana</h3>
+  <p>Na primeira vez, você preenche o título, o nome da unidade ou sinagoga, a localização e a assinatura. Nas semanas seguintes, escolha "Para a próxima semana", e os horários e a parashá se atualizam sozinhos. Você pode apagar o dvar Torá, a mensagem de incentivo, o musar, a Mishná e a halachá e manter os horários das rezas e os avisos.</p>
+  <h3>Horários conforme a localização</h3>
+  <p>Os horários do dia, o acendimento das velas e a saída do Shabat são calculados conforme o local da unidade. Em uma base sem nome de localidade, digite as coordenadas. O acendimento segue o costume do local ou o que você escolher: 20, 30 ou 40 minutos.</p>
+  <h3>Design e impressão</h3>
+  <p>Escolha quais colunas vão aparecer e um dos cinco designs. Imprima para pendurar na sinagoga ou no refeitório, ou salve como imagem para o grupo.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. A ferramenta foi feita como chéssed, sem anúncios e sem coleta de dados. Use o quanto quiser e envie ao gabai, ao rabino ou aos amigos.</p>
+  <h3>Para pendurar e enviar</h3>
+  <p>O mesmo mural em PDF para a parede e como imagem para o grupo.</p>
+  <h3>Conforme a sua cidade</h3>
+  <p>Os horários são calculados conforme a localização da sinagoga.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer um mural semanal para sinagoga?</summary><p>Preencha o local e os dados, escolha as colunas e imprima ou envie como imagem.</p></details>
+  <details><summary>Os horários se atualizam sozinhos?</summary><p>Sim, conforme a localização e a semana que você escolher.</p></details>
+  <details><summary>Como é definido o acendimento das velas?</summary><p>Conforme o local (Jerusalém 40, Haifa 30, outros 20) ou conforme o número de minutos que você escolher.</p></details>
+  <details><summary>O mural fica salvo?</summary><p>Sim, no celular, e na semana seguinte ele estará esperando.</p></details>
+  <details><summary>Como passar o mural para a próxima semana?</summary><p>Escolha "Para a próxima semana". Os horários e a parashá se atualizam, e você pode apagar o conteúdo semanal e manter os horários das rezas.</p></details>
+</section>
+<!--/seo-txt-->
