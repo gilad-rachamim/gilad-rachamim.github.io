@@ -89,7 +89,7 @@
       txt = s[0] + ' de ' + game.list.length;
       msg = s[0] >= 9 ? 'Campeões de Chanucá! 🕎' : (s[0] >= 6 ? 'Muito bem! 🕎' : 'Cada vela soma luz. Jogamos de novo? 🕎');
     }
-    var share = 'Jogamos um quiz de Chanucá (' + LV[game.lv] + '): ' + txt + '. Quem vai se sair melhor? 🕎\n' + location.origin + '/kodesh/chanuka/chidon/';
+    var share = 'Jogamos um quiz de Chanucá (' + LV[game.lv] + '): ' + txt + '. Quem vai se sair melhor? 🕎\n' + location.origin + '/kodesh/chanuka/chidon/pt/';
     $('cd-app').innerHTML = '<p class="cd-k">' + LV[game.lv] + '</p><h2 class="cd-q">' + msg + '</h2><p class="cd-score">' + txt + '</p>' +
       '<div class="actions"><button type="button" class="btn btn-gold" id="cd-again">Jogar de novo</button>' +
       '<button type="button" class="btn btn-line" id="cd-lv">Mudar de nível</button>' +

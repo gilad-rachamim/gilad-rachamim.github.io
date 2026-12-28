@@ -20,12 +20,12 @@
     var r = new H.Sedra(sat.getFullYear(), true).lookup(sat);
     var he = function (s) { return H.Locale.gettext(s, 'he').replace(/[֑-ׇ]/g, ''); };
     var names = r.parsha.join(' ו');
-    var label = r.chag ? 'Shabat ' + names : 'a parashá ' + names.replace(/ ו/g, '-');
+    var label = r.chag ? 'Shabat ' + names : 'parashá ' + names.replace(/ ו/g, '-');
     var n = (br && br.value.trim()) || (boy ? 'Querido bar mitzvá' : 'Querida bat mitzvá');
-    var text = n + ',\nenquanto' + ' sob o jugo das mitzvot na semana de ' + label + '.\n' +
+    var text = n + ',\nvocê entra sob o jugo das mitzvot na semana ' + (r.chag ? 'de ' : 'da ') + label + '.\n' +
       'Que você encontre na Torá um caminho de vida, que cresça no amor ao povo de Israel e nas boas qualidades, e que nos dê muitas alegrias e motivos de orgulho.\nMazal tov!';
     out.textContent = '';
-    var p = el('p'); p.appendChild(el('b', (boy ? 'Bar' : 'Bat') + ' mitzvá: ' + day.render('en') + ' (' + day.greg().toLocaleDateString('es-419') + '). ' + label + '.'));
+    var p = el('p'); p.appendChild(el('b', (boy ? 'Bar' : 'Bat') + ' mitzvá: ' + day.getDate() + ' de ' + day.getMonthName() + ' de ' + day.getFullYear() + ' (' + day.greg().toLocaleDateString('pt-BR') + '). ' + label.charAt(0).toUpperCase() + label.slice(1) + '.'));
     out.appendChild(p);
     var card = el('div', '', 'nusach'); card.id = 'pr-card';
     card.appendChild(el('pre', text));
