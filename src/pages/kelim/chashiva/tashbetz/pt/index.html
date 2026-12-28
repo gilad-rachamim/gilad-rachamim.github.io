@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machol_tashbetz_pt",
+ "title": "Criar palavra cruzada online grátis: monte a sua",
+ "description": "Criar palavra cruzada em hebraico ou inglês: você escreve palavras e definições ou escolhe um tema e a grade se monta sozinha. Grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como faço uma palavra cruzada por conta própria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva em cada linha uma palavra, um traço e a dica, ou escolha um tema pronto, e toque em \\\"Montar a palavra cruzada\\\". As palavras se ajeitam sozinhas para se cruzar, com números e dicas horizontais e verticais. Você pode resolver na tela, imprimir ou salvar em PDF.\"}}, {\"@type\": \"Question\", \"name\": \"E se uma palavra não entrar na palavra cruzada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma palavra só entra se compartilhar uma letra com outra palavra. Toque em \\\"Outra disposição\\\", escolha um tabuleiro maior ou acrescente mais palavras do tema. As palavras que não entraram aparecem em um aviso sobre a palavra cruzada.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para fazer palavra cruzada em inglês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escreva as palavras em inglês e as dicas em hebraico (ou em inglês), e a palavra cruzada se monta da esquerda para a direita. Nos temas prontos há listas de palavras em inglês para crianças, com a tradução como dica.\"}}, {\"@type\": \"Question\", \"name\": \"Como envio a palavra cruzada para os meus alunos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque em \\\"Enviar para resolver no celular\\\" e mande o link pelo WhatsApp ou por e-mail. Cada aluno o abre e resolve no celular dele, com conferência e dica, sem cadastro. A palavra cruzada inteira fica guardada dentro do link.\"}}, {\"@type\": \"Question\", \"name\": \"Há folha de soluções?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Ao imprimir e no PDF é acrescentada uma folha de soluções com o tabuleiro completo e a lista de respostas por número. Você pode desativá-la nas configurações. Na tela estão \\\"Conferir\\\", \\\"Uma letra\\\" e \\\"Revelar tudo\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre palavra cruzada e palavra cruzada críptica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em uma palavra cruzada, a dica descreve a palavra diretamente. Em uma palavra cruzada críptica (tashjetz) cada dica é um enigma com trocadilho. Aqui você prepara uma palavra cruzada normal, própria, e no site também há uma palavra cruzada críptica diária em hebraico com a explicação de cada dica.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-pt.js\" defer></script><script src=\"/assets/machol-core-pt.js\" defer></script><script src=\"/assets/machol-tashbetz-pt.js\" defer></script>",
+ "og_title": "Criar palavra cruzada grátis: monte e imprima",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Gerador de palavras cruzadas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Criar palavra cruzada para imprimir</h1>
+  <p class="sub">Suas palavras e dicas, um tema pronto ou uma mistura dos dois. A palavra cruzada se monta sozinha, com numeração e folha de soluções. Resolva no celular, imprima ou envie para a sua turma. Grátis, sem cadastro.</p>
+</header>
+<div class="tool" id="tb-app">
+  <div class="mc-from mc-sonly" id="tb-from" hidden>
+    <span>🧩 Você recebeu uma palavra cruzada</span><b id="tb-from-t">Palavras cruzadas</b>
+    <p class="note">Toque em um quadradinho e digite. Um segundo toque no mesmo quadradinho alterna entre horizontal e vertical. Tudo fica salvo no celular.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tb-own">🧩 Criar minha própria palavra cruzada</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> As palavras e as dicas</h2>
+    <div class="mc-box-ui"><div id="tb-words"></div></div>
+    <h2 class="mc-step"><b>2</b> Como a palavra cruzada vai ficar</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tb-size">Tamanho máximo</label><select id="tb-size"><option value="11">Pequeno: até 11 quadradinhos</option><option value="14">Normal: até 14</option><option value="18">Grande: até 18</option></select></div>
+        <div class="field"><label for="tb-title">Título <span class="opt">(opcional)</span></label><input id="tb-title" type="text" maxlength="50" placeholder="Palavra cruzada de Chanucá para o 4.º ano"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="tb-bankon"> Banco de palavras embaixo da palavra cruzada (para os pequenos)</label>
+        <label><input type="checkbox" id="tb-ans"> Folha de soluções na impressão</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tb-make">🧩 Montar a palavra cruzada</button>
+  </div>
+
+  <div id="tb-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> A palavra cruzada está pronta</h2>
+    <p class="mc-sum" id="tb-sum"></p>
+    <div class="mc-warn" id="tb-miss" hidden></div>
+    <div class="tb-now" id="tb-now" aria-live="polite"></div>
+    <div class="tb-grid" id="tb-grid" role="group"></div>
+    <p class="mc-msg" id="tb-msg" aria-live="polite"></p>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tb-check">✓ Conferir</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-hint">💡 Uma letra</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-reveal">Revelar tudo</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-clear">Apagar</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-new">🔀 Outra disposição</button>
+    </div>
+    <div class="tb-clues" id="tb-clues"></div>
+    <div class="tb-bank" id="tb-bank" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tb-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-pdf">📄 Arquivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-send"><svg class="ic"><use href="#wa"/></svg> Enviar para resolver no celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-copy">🔗 Copiar link</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Assim vai aparecer na folha</h2>
+      <div class="mc-prev" id="tb-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🎯 Mais geradores: <a class="gold" href="/kelim/chashiva/tifzoret/">Gerador de caça-palavras</a> · <a class="gold" href="/kelim/chashiva/bingo/">Gerador de bingo (em hebraico)</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorir por números</a>. Gosta de desafios? <a class="gold" href="/kelim/chashiva/tashchetz/">Palavra cruzada diária</a>.</p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gerador de palavras cruzadas grátis: você digita palavras ou escolhe um tema, e a cruzadinha é montada sozinha, para imprimir ou resolver no celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como criar a sua própria palavra cruzada em poucos minutos</h2>
+  <p>Montar uma palavra cruzada à mão é um trabalho de uma hora: encaixar as palavras para que se cruzem, contar os quadradinhos, numerar, escrever as dicas e preparar a folha de soluções. O gerador de palavras cruzadas faz toda a parte técnica sozinho. Você só decide as palavras e as dicas, e ele as organiza no tabuleiro para que compartilhem letras, acrescenta números de acordo com a ordem de leitura e separa as dicas em horizontais e verticais. Não gostou da disposição? "Outra disposição" monta a palavra cruzada de novo com as mesmas palavras.</p>
+  <h3>Palavras e dicas: três maneiras</h3>
+  <p><b>Eu escrevo:</b> Em cada linha, uma palavra, um traço e a dica; por exemplo "<span lang="he" dir="rtl">אריה - מלך החיות"</span> (leão: o rei dos animais). <b>Por tema:</b> Escolha um tema pronto (festas, animais, o corpo humano, o espaço, personagens do Tanach, profissões, inglês e mais) e receba palavras com dicas escritas para crianças, que você pode editar. <b>As duas coisas:</b> Escreva algumas palavras próprias, mesmo sem dica, e o gerador completa com palavras do tema e acrescenta dicas às palavras que conhece.</p>
+  <h3>Palavra cruzada infantil para imprimir, com banco de palavras</h3>
+  <p>Para crianças pequenas convém acrescentar um "banco de palavras": a lista de todas as respostas embaixo da palavra cruzada. Assim elas praticam leitura e escrita mesmo sem saber todas as respostas de cor. Ao imprimir sai uma folha A4 limpa: título, uma linha para o nome e a data, o tabuleiro, as dicas em duas colunas e, em uma folha à parte, a solução para o professor ou os pais. Também é possível salvar um arquivo PDF e enviá-lo pelo WhatsApp.</p>
+  <h3>Palavra cruzada para a turma: um link que cada aluno resolve no celular</h3>
+  <p>O botão "Enviar para resolver no celular" cria um link que contém toda a palavra cruzada. O aluno que o abre vê só a palavra cruzada, resolve tocando, confere as respostas e recebe uma dica de uma letra quando trava. Não é preciso conta nem aplicativo, e o que ele escreve fica salvo no aparelho dele. Funciona muito bem para tarefas, para revisar antes de uma prova e para uma atividade em festa.</p>
+  <h3>Como escrever boas dicas</h3>
+  <p>Uma boa dica é curta, clara e leva a uma só resposta. Para os pequenos são melhores as dicas do dia a dia ("faz miau") ou completar uma frase ("Um grande milagre aconteceu ___"). Para os maiores você pode usar dicas que exijam o que foi aprendido na aula. Não escreva a palavra da resposta dentro da dica e preste atenção ao número de letras: ele aparece entre parênteses junto a cada dica. Uma palavra não conseguiu entrar no tabuleiro? Em geral ela não compartilha letras com as demais. Acrescente mais palavras ou escolha um tabuleiro maior.</p>
+  <h3>Palavra cruzada em inglês</h3>
+  <p>Palavras em inglês com a dica em hebraico são uma excelente forma de praticar vocabulário: a palavra cruzada se monta da esquerda para a direita, e no tema "Inglês" há listas prontas de cores, membros da família, escola e animais. Com as mesmas palavras também é possível preparar uma <a class="gold" href="/kelim/chashiva/tifzoret/">Caça-palavras</a> ou <a class="gold" href="/kelim/chashiva/bingo/">bingo</a>. E para quem adora palavras cruzadas de lógica, há uma <a class="gold" href="/kelim/chashiva/tashchetz/">Palavra cruzada diária</a> e <a class="gold" href="/kodesh/chanuka/tashbetz/">palavra cruzada de Chanucá</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como faço uma palavra cruzada por conta própria?</summary><p>Escreva em cada linha uma palavra, um traço e a dica, ou escolha um tema pronto, e toque em "Montar a palavra cruzada". As palavras se ajeitam sozinhas para se cruzar, com números e dicas horizontais e verticais. Você pode resolver na tela, imprimir ou salvar em PDF.</p></details>
+  <details><summary>E se uma palavra não entrar na palavra cruzada?</summary><p>Uma palavra só entra se compartilhar uma letra com outra palavra. Toque em "Outra disposição", escolha um tabuleiro maior ou acrescente mais palavras do tema. As palavras que não entraram aparecem em um aviso sobre a palavra cruzada.</p></details>
+  <details><summary>Dá para fazer palavra cruzada em inglês?</summary><p>Sim. Escreva as palavras em inglês e as dicas em hebraico (ou em inglês), e a palavra cruzada se monta da esquerda para a direita. Nos temas prontos há listas de palavras em inglês para crianças, com a tradução como dica.</p></details>
+  <details><summary>Como envio a palavra cruzada para os meus alunos?</summary><p>Toque em "Enviar para resolver no celular" e mande o link pelo WhatsApp ou por e-mail. Cada aluno o abre e resolve no celular dele, com conferência e dica, sem cadastro. A palavra cruzada inteira fica guardada dentro do link.</p></details>
+  <details><summary>Há folha de soluções?</summary><p>Sim. Ao imprimir e no PDF é acrescentada uma folha de soluções com o tabuleiro completo e a lista de respostas por número. Você pode desativá-la nas configurações. Na tela estão "Conferir", "Uma letra" e "Revelar tudo".</p></details>
+  <details><summary>Qual é a diferença entre palavra cruzada e palavra cruzada críptica?</summary><p>Em uma palavra cruzada, a dica descreve a palavra diretamente. Em uma palavra cruzada críptica (tashjetz) cada dica é um enigma com trocadilho. Aqui você prepara uma palavra cruzada normal, própria, e no site também há uma palavra cruzada críptica diária em hebraico com a explicação de cada dica.</p></details>
+</section>
+<!--/seo-txt-->

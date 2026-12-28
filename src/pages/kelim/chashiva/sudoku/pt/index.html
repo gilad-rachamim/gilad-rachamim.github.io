@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_sudoku_pt",
+ "title": "Sudoku online grátis: jogue o desafio do dia",
+ "description": "Sudoku online grátis, sem publicidade e sem cadastro: quatro níveis, solução única, anotações a lápis e dicas. Jogue você o desafio do dia agora mesmo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/yukra.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Há sudoku para imprimir e para crianças?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Em sudoku para imprimir (em hebraico) escolha o nível e até 6 tabuleiros por folha, com soluções. Em Sudoku para crianças (em hebraico) há tabuleiros de 4×4 e 6×6 com desenhos.\"}}, {\"@type\": \"Question\", \"name\": \"Quais são as regras do sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Complete o tabuleiro de modo que, em cada linha, cada coluna e cada quadrado de 3×3, apareçam os dígitos de 1 a 9, cada um exatamente uma vez.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre os níveis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No fácil e no médio há mais dígitos no início e o tabuleiro se resolve sem chutar. No difícil e no especialista há menos dígitos, e é preciso pensar vários passos à frente.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o desafio diário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um tabuleiro novo a cada dia, igual para todos que jogam. Resolva, mantenha uma sequência de dias e compare com amigos.\"}}, {\"@type\": \"Question\", \"name\": \"O tabuleiro fica salvo se eu fechar a página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O tabuleiro fica salvo no celular e você pode voltar quando quiser.\"}}, {\"@type\": \"Question\", \"name\": \"Como resolver um sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use as anotações a lápis: anote em cada quadradinho os números possíveis e depois procure pares fechados, apontamento e X-Wing. A explicação completa está mais acima na página.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos números há no início de um tabuleiro de sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em um tabuleiro fácil costuma haver de 36 a 45 números dados, e em um difícil, menos. O mínimo que garante uma solução única é 17.\"}}, {\"@type\": \"Question\", \"name\": \"É preciso chutar no sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Cada tabuleiro da ferramenta tem uma solução única e sempre dá para chegar a ela só com lógica.\"}}, {\"@type\": \"Question\", \"name\": \"O sudoku é bom para a memória?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O sudoku treina a concentração e o pensamento lógico, e muitos o jogam como hábito diário para se manterem ágeis. Ele não substitui a consulta médica.\"}}, {\"@type\": \"Question\", \"name\": \"Quem inventou o sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O enigma foi publicado pela primeira vez nos Estados Unidos em 1979 e recebeu seu nome no Japão em 1984.\"}}, {\"@type\": \"Question\", \"name\": \"Qual método é necessário em cada nível?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No nível fácil basta procurar o único número de um quadradinho. No médio também é preciso o único lugar para um número. No difícil e no especialista são necessárias anotações a lápis e métodos como o par fechado e o X-Wing.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-pt.js\" defer></script>",
+ "og_title": "Sudoku online grátis: jogue agora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Sudoku",
+   null
+  ]
+ ],
+ "body_class": "tool-v2"
+} -->
+<header class="k-hero">
+  <h1>Sudoku online grátis</h1>
+  <p class="sub">Em cada linha, cada coluna e cada quadrado de 3×3: os dígitos de 1 a 9, cada um uma única vez. Cada tabuleiro aqui tem uma única solução.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatro níveis</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" dir="ltr" aria-label="Tabuleiro de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Lápis</button><button type="button" id="sd-erase">⌫ Apagar</button><button type="button" id="sd-undo">↶ Desfazer</button><button type="button" id="sd-hint">💡 Dica</button><button type="button" id="sd-check">✓ Conferir</button><button type="button" id="sd-new" hidden>🎲 Tabuleiro novo</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Como se joga?</summary><ul>
+    <li>Toque em um quadradinho vazio e depois em um dígito embaixo. O número pequeno sob cada dígito indica quantas vezes ainda falta colocá-lo.</li>
+    <li>"Lápis": anote em letra pequena várias possibilidades em um quadradinho. Ao colocar um dígito, ele some sozinho das anotações dos quadradinhos relacionados.</li>
+    <li>Um dígito repetido na mesma linha, coluna ou quadrado fica marcado em vermelho.</li>
+    <li>Os níveis fácil e médio se resolvem sem chutar. No difícil e no especialista há menos dígitos, e é preciso pensar vários passos à frente.</li>
+    <li>O tabuleiro fica salvo no seu celular. Você pode fechar e voltar quando quiser.</li>
+  </ul></details>
+</div>
+
+<nav class="gr-links sd-links" aria-label="Mais tipos de sudoku"><a href="/kelim/chashiva/sudoku/" aria-current="page">🔢 Sudoku diário</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Intermediário</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil e muito difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 Imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para crianças</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Resolver sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <p>Quer um desafio com somas? Experimente o <a class="gold" href="/kelim/chashiva/sudoku/killer/">sudoku killer com gaiolas de somas</a>.</p>
+  <p>Gosta de números? Também existe o <a class="gold" href="/kelim/chashiva/kakuro/">Kakuro, uma palavra cruzada de somas</a>.</p>
+    <h2 id="seo-h">Sudoku grátis: as regras, os níveis e algumas dicas</h2>
+  <p>O sudoku é para todas as idades: para crianças que aprendem a pensar com lógica e para adultos que querem alguns minutos de calma e concentração. O tabuleiro é grande e confortável também no celular, e não há cadastro.</p>
+  <h3>Regras do jogo</h3>
+  <p>O tabuleiro tem 9 linhas, 9 colunas e 9 quadrados de 3×3. É preciso preencher os quadradinhos vazios de modo que, em cada linha, cada coluna e cada quadrado, apareçam os dígitos de 1 a 9, cada um exatamente uma vez. Alguns dígitos já vêm escritos no início: são as dicas. Cada tabuleiro aqui tem uma única solução.</p>
+  <h3>Como se joga aqui</h3>
+  <p>Toque em um quadradinho vazio e depois em um dígito. No modo lápis, anotam-se em letra pequena várias opções, que somem sozinhas ao colocar um dígito na mesma linha, coluna ou quadrado. Um dígito repetido fica marcado em vermelho. Você pode desfazer, pedir uma dica e conferir. Escolha entre o desafio diário, igual para todos que jogam, ou os quatro níveis: fácil, médio, difícil e especialista.</p>
+  <h3>Dicas para iniciantes</h3>
+  <p>Comece pela linha, coluna ou quadrado em que faltam menos dígitos. Procure um dígito que só tenha um lugar possível dentro de um quadrado. Nos níveis fácil e médio não é preciso chutar, e no difícil e no especialista convém usar o lápis e pensar vários passos à frente.</p>
+  <h3>Por que o sudoku é bom para a mente</h3>
+  <p>O sudoku não exige contas, só lógica e paciência. Treina a concentração e o planejamento, e também serve como atividade de início de aula. Está começando? Escolha o nível fácil e suba de nível quando o tabuleiro já parecer simples. Um desafio diário já basta para criar um hábito.</p>
+  <h2>Como resolver um sudoku: métodos do fácil ao difícil</h2>
+  <p>A maioria dos sudokus se resolve com apenas quatro métodos. <b>Único número no quadradinho:</b> olhe um quadradinho e veja quais números já aparecem na sua linha, coluna e quadrado. Se restar um único número possível, essa é a resposta. <b>Único lugar para um número:</b> escolha um número, por exemplo o 7, e veja em um quadrado onde ele ainda pode ir. Se houver só um quadradinho, escreva ali. <b>Par fechado:</b> se em dois quadradinhos da mesma linha só couberem os mesmos dois números, dá para apagar esses dois números dos demais quadradinhos da linha. <b>Pares apontadores:</b> se dentro de um quadrado um número só puder aparecer em uma linha, dá para apagá-lo dessa mesma linha nos outros quadrados. As anotações a lápis da ferramenta servem justamente para isso: anote as opções em letra pequena no quadradinho e vá apagando-as conforme avança.</p>
+  <h3>Métodos para os níveis difícil e especialista</h3>
+  <p>Nos níveis altos há situações em que nenhum quadradinho se resolve de imediato. Aqui ajudam métodos como <b>trio fechado</b> (três quadradinhos que compartilham três números), <b>X-Wing</b> (um número que aparece exatamente em dois lugares de duas linhas, nas mesmas duas colunas, por isso pode ser apagado do resto dessas colunas) e<b>cadeia</b>: suponha um número em um quadradinho e veja aonde ele leva. Um bom sudoku sempre se resolve com lógica, sem chutar. Cada tabuleiro da ferramenta tem uma única solução.</p>
+  <h3>Um pouco de história: de onde vem o sudoku</h3>
+  <p>O enigma nasceu nos Estados Unidos em 1979 com o nome Number Place, e chegou ao Japão em 1984, onde recebeu o nome sudoku (em japonês: "os números devem ficar sozinhos"). Em 2004, os jornais do Reino Unido começaram a publicá-lo, e a partir daí se tornou o enigma mais difundido do mundo. Matemáticos demonstraram que um tabuleiro de sudoku precisa de pelo menos 17 números dados para ter uma solução única.</p>
+  <h3>Por que vale a pena jogar sudoku todo dia</h3>
+  <p>O sudoku treina a concentração, a memória de trabalho e o pensamento lógico, sem nenhuma conta: os números são apenas símbolos e poderiam ser trocados por letras. Dez minutos por dia são um bom hábito antes de dormir, em uma pausa do trabalho ou enquanto espera na fila. O desafio diário dá a todos o mesmo tabuleiro, então dá para comparar tempos com amigos e familiares.</p>
+  <h3>Sudoku online ou um aplicativo</h3>
+  <p>Muitos aplicativos de sudoku têm anúncios entre os tabuleiros, cadastro ou assinatura para os níveis difíceis. Aqui tudo está aberto no navegador, em português, sem anúncios e sem conta. Você pode adicionar a página à tela inicial do celular, e ela se abre como um aplicativo.</p>
+  <h3>Sudoku para crianças e iniciantes</h3>
+  <p>Quem joga pela primeira vez deve começar no nível fácil e procurar a cada vez um único número: por exemplo, onde faltam todos os 1 do tabuleiro. Crianças a partir de uns 7 anos conseguem resolver sozinhas um tabuleiro fácil, e isso ensina paciência e a conferir o próprio trabalho. Quando há um erro, a ferramenta o marca, e dá para tentar de novo sem começar do zero. Os pais podem sentar ao lado e perguntar "que número falta nesta linha?" em vez de dar a resposta.</p>
+  <p>Quer algo mais tranquilo? <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorir por números</a> a partir de qualquer imagem, online ou para imprimir.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Há sudoku para imprimir e para crianças?</summary><p>Sim. Em <a href="/kelim/chashiva/sudoku/lehadpasa/">sudoku para imprimir (em hebraico)</a> escolha o nível e até 6 tabuleiros por folha, com soluções. Em <a href="/kelim/chashiva/sudoku/yeladim/">Sudoku para crianças (em hebraico)</a> há tabuleiros de 4×4 e 6×6 com desenhos.</p></details>
+  <details><summary>Quais são as regras do sudoku?</summary><p>Complete o tabuleiro de modo que, em cada linha, cada coluna e cada quadrado de 3×3, apareçam os dígitos de 1 a 9, cada um exatamente uma vez.</p></details>
+  <details><summary>Qual é a diferença entre os níveis?</summary><p>No fácil e no médio há mais dígitos no início e o tabuleiro se resolve sem chutar. No difícil e no especialista há menos dígitos, e é preciso pensar vários passos à frente.</p></details>
+  <details><summary>O que é o desafio diário?</summary><p>Um tabuleiro novo a cada dia, igual para todos que jogam. Resolva, mantenha uma sequência de dias e compare com amigos.</p></details>
+  <details><summary>O tabuleiro fica salvo se eu fechar a página?</summary><p>Sim. O tabuleiro fica salvo no celular e você pode voltar quando quiser.</p></details>
+  <details><summary>Como resolver um sudoku difícil?</summary><p>Use as anotações a lápis: anote em cada quadradinho os números possíveis e depois procure pares fechados, apontamento e X-Wing. A explicação completa está mais acima na página.</p></details>
+  <details><summary>Quantos números há no início de um tabuleiro de sudoku?</summary><p>Em um tabuleiro fácil costuma haver de 36 a 45 números dados, e em um difícil, menos. O mínimo que garante uma solução única é 17.</p></details>
+  <details><summary>É preciso chutar no sudoku?</summary><p>Não. Cada tabuleiro da ferramenta tem uma solução única e sempre dá para chegar a ela só com lógica.</p></details>
+  <details><summary>O sudoku é bom para a memória?</summary><p>O sudoku treina a concentração e o pensamento lógico, e muitos o jogam como hábito diário para se manterem ágeis. Ele não substitui a consulta médica.</p></details>
+  <details><summary>Quem inventou o sudoku?</summary><p>O enigma foi publicado pela primeira vez nos Estados Unidos em 1979 e recebeu seu nome no Japão em 1984.</p></details>
+  <details><summary>Qual método é necessário em cada nível?</summary><p>No nível fácil basta procurar o único número de um quadradinho. No médio também é preciso o único lugar para um número. No difícil e no especialista são necessárias anotações a lápis e métodos como o par fechado e o X-Wing.</p></details>
+</section>
+<!--/seo-txt-->

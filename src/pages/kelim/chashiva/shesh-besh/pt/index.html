@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_shesh_pt",
+ "title": "Gamão online grátis: jogue sozinho ou com um amigo",
+ "description": "Gamão online grátis e sem anúncios: encare o desafio do dia, aprenda com o treinador e escolha entre três níveis. Você também pode jogar pelo WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é um mars no gamão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quando alguém tira todas as suas peças e o adversário ainda não tirou nenhuma. É uma vitória dupla.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece quando uma peça é atingida?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A peça vai para a barra. O jogador deve colocá-la de volta no tabuleiro antes de mover outra peça.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para jogar gamão com um amigo pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Jogue um turno, envie o link, e o amigo responde com o turno dele. Os dados são definidos de antemão, então não é possível jogar de novo.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o desafio diário do gamão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma partida por dia contra o computador, com os mesmos dados para todos os jogadores. A primeira tentativa é o resultado oficial, e você pode enviá-lo aos seus amigos pelo WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem anúncios e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para jogar gamão contra o computador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, em três níveis. Grátis, sem anúncios, sem limite de partidas e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"O que faço se errei em uma jogada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enquanto não tiver tocado em terminar o turno, toque em recomeçar o turno e jogue de novo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-shesh-coach-pt.js\" defer></script><script src=\"/assets/chashiva-shesh-pt.js\" defer></script>",
+ "og_title": "Gamão online grátis: jogue sozinho ou com um amigo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Gamão",
+   null
+  ]
+ ],
+ "og_image": "og/kelim-chashiva-shesh-besh-2.jpg"
+} -->
+<header class="k-hero">
+  <h1>Gamão online grátis</h1>
+  <p class="sub">Como na mesa de casa: contra o computador, contra um amigo pelo WhatsApp (cada um joga quando lhe convém), ou dois em um único celular.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sb-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="bot" aria-selected="false">🤖 Contra o computador</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Com um amigo pelo WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Dois em um celular</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sb-botopts"><div class="ch-chips" id="sb-levels"></div></div>
+  <div id="sb-fropts" hidden><p class="ch-hint">Cada turno é enviado ao amigo em um link. Os dados são definidos de antemão para cada turno, então ninguém pode «jogar os dados de novo».</p><div class="ch-chips"><button type="button" id="sb-fr-me">⚪ Começo eu (brancas)</button><button type="button" id="sb-fr-them">⚫ Que meu amigo comece</button></div></div>
+  <div id="sb-phopts" hidden><p class="ch-hint">Como vocês se sentam?</p><div class="ch-chips" id="sb-seats" role="group" aria-label="Como se sentar"><button type="button" data-s="face">🔃 Frente a frente (o tabuleiro gira)</button><button type="button" data-s="pass">📱 Passar de mão em mão</button><button type="button" data-s="same">👫 Lado a lado (tabuleiro fixo)</button></div></div>
+  <div id="sb-play">
+  <p class="sb-turnbar" id="sb-turnbar" hidden></p>
+  <div class="ch-bar"><span id="sb-status" aria-live="polite"></span></div>
+  <div class="sb-wrap">
+    <div class="sb-stage" data-theme="sea">
+      <div class="sb-board" id="sb-board" aria-label="Tabuleiro de gamão"></div>
+      <div class="sb-mid"><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div><button type="button" id="sb-roll">🎲 Jogar os dados</button><button type="button" id="sb-end" hidden>✓ Terminar o turno</button></div>
+    </div>
+    <div class="sb-side"><div id="sb-off"></div></div>
+    <p class="sb-pips" id="sb-pips"></p>
+  </div>
+  <div class="ch-tools"><button type="button" id="sb-reset" hidden>↶ Recomeçar o turno</button><button type="button" id="sb-coach" hidden>💡 O que diz o treinador?</button><button type="button" id="sb-new">🎲 Nova partida</button></div>
+  <p class="ch-msg" id="sb-msg" aria-live="polite"></p>
+  <div class="sb-tip" id="sb-tip" aria-live="polite" hidden></div>
+  </div>
+  <div class="ch-chips sb-look"><span id="sb-themes" role="group" aria-label="Cor do tabuleiro"></span><button type="button" id="sb-mute">🔊 Som ativado</button></div>
+  <div id="sb-send"></div>
+  <div id="sb-win"></div>
+  <details class="ch-how"><summary>Como se joga?</summary><ul>
+    <li>Jogue os dados, toque em um ponto onde haja uma peça sua e depois no ponto verde para onde ela vai. Sua casa fica embaixo, à direita.</li>
+    <li>Uma peça sozinha em um ponto («descoberta») pode ser atingida e vai para a barra. Quem tem uma peça na barra deve colocá-la de volta primeiro.</li>
+    <li>É preciso usar a maior quantidade possível dos dados. Se só der para usar um, joga-se o maior. Um duplo dá quatro movimentos.</li>
+    <li>Quando as 15 peças estão em casa, elas são tiradas (toque em «🏠 Tirar»). Quem tira todas primeiro vence. Se o adversário não tirou nenhuma, é mars: vitória dupla.</li>
+    <li><b>Desafio diário:</b> Os mesmos dados para todos, contra o mesmo computador. A primeira tentativa do dia é a oficial, e você pode compartilhá-la.</li>
+    <li><b>Dois em um celular:</b> Escolha «Frente a frente», e o tabuleiro e os botões giram sozinhos para quem tem a vez.</li>
+    <li>Errou no meio do turno? «Recomeçar o turno» devolve as peças, com os mesmos dados.</li>
+    <li><b>Com um amigo pelo WhatsApp:</b> Jogue um turno, envie o link, e o amigo responde com o turno dele. Uma vitória por dia conta para a sequência e para o desafio semanal.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Gamão grátis, como na mesa de casa</h2>
+  <p>O gamão (shesh besh) é um jogo de sorte e de muito raciocínio. Serve para o avô e o neto em um único celular, para amigos que jogam pelo WhatsApp turno a turno e para quem quer uma partida rápida contra o computador num intervalo.</p>
+  <h3>Desafio diário de gamão: os mesmos dados para todos</h3>
+  <p>Todo dia há um desafio novo. Quem entra recebe os mesmos dados e joga contra o mesmo adversário computadorizado, então dá para comparar resultados com amigos e família: quem venceu, por quantos pontos de diferença e em quantos turnos. Não elimina a sorte por completo, mas todos partem das mesmas jogadas dos dados. No fim da partida o treinador mostra até três turnos em que havia uma jogada melhor.</p>
+  <h3>Treinador de gamão que explica em português</h3>
+  <p>Ao jogar contra o computador, depois de mover e antes de tocar em terminar o turno, você pode tocar em «O que diz o treinador?». Ele só comenta quando há um motivo claro: uma peça exposta, uma chance de atingir o adversário que passou ou uma casa que podia ser construída. O treinador é um programa, não um campeão, e às vezes há mais de uma boa jogada.</p>
+  <h3>As regras do gamão em resumo</h3>
+  <p>Cada jogador tem 15 peças. O objetivo é levar todas para casa e depois tirá-las do tabuleiro antes do adversário. Em cada turno jogam-se dois dados e movem-se peças conforme os números. Um duplo, dois dados iguais, dá quatro movimentos. Uma peça sozinha em um ponto pode ser atingida e vai para a barra, e quem tem uma peça na barra deve primeiro devolvê-la ao jogo. É preciso usar a maior quantidade possível dos dados, e se só der para jogar um, joga-se o maior. Vence quem tira todas as peças primeiro. Se o adversário não tirou nenhuma, é mars: vitória dupla.</p>
+  <h3>Como se joga aqui</h3>
+  <p>Jogue os dados, toque em um ponto onde haja uma peça sua e depois no ponto verde para onde ela vai. Sua casa fica embaixo, à direita. Errou no meio do turno? «Recomeçar o turno» devolve as peças, com os mesmos dados. Contra o computador há três níveis. Com um amigo pelo WhatsApp, os dados são definidos de antemão para cada turno, então ninguém pode jogar os dados de novo.</p>
+  <p>Dica para iniciantes: convém não deixar peças sozinhas em pontos que o adversário possa alcançar, e construir pontos com duas peças ou mais, que não podem ser atingidos. Em um único celular, cada jogador vê o tabuleiro do seu lado. O jogo é grátis, sem anúncios e sem cadastro, e fica salvo no celular.</p>
+  <h3>Pequenas dicas para iniciantes</h3>
+  <p>Não deixe uma peça sozinha quando o adversário está perto, construa uma «casa» de pelo menos duas peças e avance logo as peças de trás. E sobre os duplos: um duplo se joga quatro vezes.</p>
+  <h3>Contra o computador: qual nível escolher</h3>
+  <p>Quem está aprendendo as regras começa no nível fácil, onde dá para ver com calma como as peças se movem e o que acontece quando uma é atingida. Quando você vencer o computador na maioria das partidas, passe para o nível seguinte. No nível alto o computador joga com mais força, por isso cada peça sozinha que você deixar exposta é mais perigosa.</p>
+  <h3>Com um amigo pelo WhatsApp, turno a turno</h3>
+  <p>Escolha «Com um amigo pelo WhatsApp», jogue um turno e envie. Seu amigo abre o link, vê o tabuleiro exatamente como você deixou, joga o turno dele e devolve. Não é preciso estar conectados ao mesmo tempo, então vocês podem jogar uma única partida ao longo do dia inteiro.</p>
+  <h3>Quando você se engana no meio do turno</h3>
+  <p>Enquanto não tiver tocado em terminar o turno, pode tocar em recomeçar o turno e jogá-lo de outra maneira. Em dois jogadores em um celular, escolhe-se como se sentar: frente a frente, com o tabuleiro girando; passar de mão em mão; ou tabuleiro fixo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é um mars no gamão?</summary><p>Quando alguém tira todas as suas peças e o adversário ainda não tirou nenhuma. É uma vitória dupla.</p></details>
+  <details><summary>O que acontece quando uma peça é atingida?</summary><p>A peça vai para a barra. O jogador deve colocá-la de volta no tabuleiro antes de mover outra peça.</p></details>
+  <details><summary>Dá para jogar gamão com um amigo pelo WhatsApp?</summary><p>Sim. Jogue um turno, envie o link, e o amigo responde com o turno dele. Os dados são definidos de antemão, então não é possível jogar de novo.</p></details>
+  <details><summary>O que é o desafio diário do gamão?</summary><p>Uma partida por dia contra o computador, com os mesmos dados para todos os jogadores. A primeira tentativa é o resultado oficial, e você pode enviá-lo aos seus amigos pelo WhatsApp.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem anúncios e sem cadastro.</p></details>
+  <details><summary>Dá para jogar gamão contra o computador?</summary><p>Sim, em três níveis. Grátis, sem anúncios, sem limite de partidas e sem cadastro.</p></details>
+  <details><summary>O que faço se errei em uma jogada?</summary><p>Enquanto não tiver tocado em terminar o turno, toque em recomeçar o turno e jogue de novo.</p></details>
+</section>
+<!--/seo-txt-->
