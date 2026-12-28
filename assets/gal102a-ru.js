@@ -4,6 +4,12 @@
   var kind = root.getAttribute('data-g102a');
   var $ = function (s) { return root.querySelector(s); };
   var on = function (s, ev, f) { var e = $(s); if (e) e.addEventListener(ev, f); };
+  /* a blocked or stalled server must end in an error message, not in an endless wait */
+  var timed = function (url) {
+    var c = window.AbortController ? new AbortController() : null;
+    if (c) setTimeout(function () { c.abort(); }, 20000);
+    return fetch(url, c ? { signal: c.signal } : {});
+  };
   var status = function (t) { var e = $('[data-status]'); if (e) e.textContent = t; };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
   on('[data-print]', 'click', function () { window.print(); });
@@ -66,7 +72,7 @@
     var load = function () {
       var p = cur(), ref = ali.value === 'all' ? p[1] : p[2][ali.value], my = ++req;
       status('Загружаем текст из Сефарии...');
-      fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(ref) + '?version=hebrew')
+      timed('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(ref) + '?version=hebrew')
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (d) {
           if (my !== req) return;
@@ -105,7 +111,7 @@
     var norm = function (s) { return s.toLowerCase().replace(/[^a-z]/g, ''); };
     on('[data-week]', 'click', function () {
       status('Определяем недельную главу...');
-      fetch('https://www.sefaria.org/api/calendars?diaspora=0').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      timed('https://www.sefaria.org/api/calendars?diaspora=0').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
         var item = d.calendar_items.filter(function (x) { return x.title.en === 'Parashat Hashavua'; })[0];
         var want = norm(item.displayValue.en.split('-')[0]), found = false;
         D.forEach(function (b, i) {
