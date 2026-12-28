@@ -1,0 +1,49 @@
+{
+ "page": "/kodesh/shemot-letefila/",
+ "steps": [
+  {
+   "fill": "#sh-title",
+   "value": "בדיקה"
+  },
+  {
+   "click": "#sh-create"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-h",
+  "matches": "בדיקה"
+ },
+ "timeout": 40,
+ "mock": [
+  {
+   "url": "*:8788/*",
+   "json": {
+    "id": "abcdefgh",
+    "a": "abcdefghjkmnpq",
+    "n": "בדיקה",
+    "sid": "",
+    "names": []
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "id": "abcdefgh",
+    "a": "abcdefghjkmnpq",
+    "n": "בדיקה",
+    "sid": "",
+    "names": []
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*:8788/*",
+   "error": {
+    "selector": "#sh-err",
+    "matches": "אין חיבור"
+   },
+   "within": 40
+  }
+ ]
+}

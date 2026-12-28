@@ -31,7 +31,10 @@ export default {
     try {
       const m = url.pathname.match(/^\/s(?:\/([a-z0-9]{6,12}))?(?:\/(take|done|free|chesed|admin))?\/?$/);
       const j = url.pathname.match(/^\/j\/([a-z0-9]{6,12})\/?$/);
-      if (url.pathname === '/' || url.pathname === '/ping') res = json({ ok: true, name: 'kodesh-tehillim', v: 2 });
+      const l = url.pathname.match(/^\/l(?:\/([a-z0-9]{8})(?:\/(add|renew|del|admin))?)?\/?$/);
+      const lj = url.pathname.match(/^\/lj\/([a-z0-9]{8})\/?$/);
+      if (l || lj) res = await list(req, env, url, l, lj);
+      else if (url.pathname === '/' || url.pathname === '/ping') res = json({ ok: true, name: 'kodesh-tehillim', v: 2 });
       else if (j && req.method === 'GET') {
         const r = await env.SIYUM.get(env.SIYUM.idFromName('s:' + j[1])).fetch('https://do/og');
         return new Response(r.body, r);
@@ -69,7 +72,8 @@ export class Siyum {
   async fetch(req) {
     const url = new URL(req.url);
     const op = url.pathname.slice(1);
-    if (op === 'rl') return this.rateLimit();
+    if (op === 'rl') return this.rateLimit(+url.searchParams.get('max') || 8);
+    if (op.startsWith('l-')) return this.list(op.slice(2), url, req);
     const body = req.method === 'POST' ? await readJson(req) : null;
     if (req.method === 'POST' && !body) return json({ error: 'בקשה לא תקינה' }, 400);
     if (op === 'create') return this.create(url.searchParams.get('id'), body);
@@ -84,14 +88,66 @@ export class Siyum {
     return json({ error: 'not found' }, 404);
   }
 
-  async rateLimit() {
+  async rateLimit(max = 8) {
     const now = Date.now();
     let r = (await this.ctx.storage.get('rl')) || { s: now, n: 0 };
     if (now - r.s > 3600e3) r = { s: now, n: 0 };
     r.n++;
     await this.ctx.storage.put('rl', r);
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(now + 2 * 3600e3);
-    return r.n > 8 ? json({ error: 'rate' }, 429) : json({ ok: true });
+    return r.n > max ? json({ error: 'rate' }, 429) : json({ ok: true });
+  }
+
+  // ---------- רשימת שמות לתפילה (קהילתית, בקישור) ----------
+  async list(op, url, req) {
+    if (op === 'create') {
+      const b = await readJson(req), n = clean(b && b.n, 40);
+      if (!n) return json({ error: 'כתבו את שם הרשימה' }, 400);
+      if (await this.ctx.storage.get('ls')) return json({ error: 'קיים' }, 409);
+      const id = url.searchParams.get('id'), a = shortId(14);
+      await this.saveList({ id, n, ah: await sha(a), at: Date.now(), k: 0, names: [], sid: '' });
+      return json({ id, a });
+    }
+    const ls = await this.ctx.storage.get('ls');
+    if (op === 'og') return listShare(ls);
+    if (!ls) return json({ error: 'הרשימה לא נמצאה. אולי הקישור לא שלם, או שהרשימה נמחקה.' }, 404);
+    if (op === 'get') return json(listView(ls, url.searchParams.get('t') || ''));
+    const b = await readJson(req);
+    if (!b) return json({ error: 'בקשה לא תקינה' }, 400);
+    const t = clean(b.t, 40), adm = b.a ? (await sha(clean(b.a, 40))) === ls.ah : false, now = Date.now();
+    ls.names = ls.names.filter(x => x.perm || now - x.ts < LDROP * 864e5);
+    const e = ls.names.find(x => x.k === parseInt(b.k, 10));
+    if (op === 'add') {
+      const n = clean(b.n, 30), par = clean(b.par, 30), c = LCATS.includes(b.c) ? b.c : 'refua';
+      if (!n) return json({ error: 'כתבו שם' }, 400);
+      if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
+      const same = ls.names.find(x => x.n === n && x.par === par && x.c === c);
+      if (same) same.ts = now;
+      else {
+        if (ls.names.length >= LMAX) return json({ error: 'הרשימה מלאה' }, 400);
+        ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts: now, perm: 0 });
+      }
+    } else if (op === 'renew') {
+      if (!e) return json({ error: 'השם לא נמצא' }, 404);
+      e.ts = now;
+    } else if (op === 'del') {
+      if (!e || (e.t !== t && !adm)) return json({ error: 'אין הרשאה' }, 403);
+      ls.names = ls.names.filter(x => x !== e);
+    } else if (op === 'admin') {
+      if (!adm) return json({ error: 'אין הרשאה' }, 403);
+      if (b.op === 'perm' && e) { e.perm = e.perm ? 0 : 1; e.ts = now; }
+      else if (b.op === 'siyum') ls.sid = clean(b.sid, 12).replace(/[^a-z0-9]/g, '');
+      else if (b.op === 'delete') { await this.ctx.storage.deleteAll(); return json({ ok: true, deleted: true }); }
+      else return json({ error: 'פעולה לא מוכרת' }, 400);
+    }
+    await this.saveList(ls);
+    return json({ ok: true, s: listView(ls, t) });
+  }
+
+  // רשימה שלא נגעו בה שנה נמחקת מעצמה
+  async saveList(ls) {
+    await this.ctx.storage.put('ls', ls);
+    await this.ctx.storage.setAlarm(Date.now() + 365 * 864e5);
   }
 
   async create(id, b) {
@@ -213,6 +269,49 @@ function sharePage(st) {
     '<script>location.replace(' + JSON.stringify(to) + ' + location.hash)</script>' +
     '<style>body{font-family:Arial,sans-serif;background:#0e1628;color:#eef0f6;text-align:center;padding:3rem 1rem}a{color:#d4b062}</style></head>' +
     '<body><p>' + h(title) + '</p><p><a href="' + h(to) + '">לחצו כאן לסיום</a></p></body></html>';
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+}
+
+// ---------- רשימות ----------
+const LCATS = ['refua', 'yoledet', 'zivug', 'niftar', 'hatzlacha'];
+const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" נשאר
+
+async function list(req, env, url, l, lj) {
+  const stub = id => env.SIYUM.get(env.SIYUM.idFromName('l:' + id));
+  if (lj) return stub(lj[1]).fetch('https://do/l-og');
+  const [, id, op] = l, post = req.method === 'POST';
+  if (post !== (!!op || !id)) return json({ error: 'not found' }, 404);
+  const body = post ? await req.text() : undefined;
+  if (!id || op === 'add') {
+    const key = (id ? 'rla:' : 'rl:') + (req.headers.get('CF-Connecting-IP') || 'x');
+    const r = await env.SIYUM.get(env.SIYUM.idFromName(key)).fetch('https://do/rl?max=' + (id ? 60 : 8), { method: 'POST' });
+    if (r.status === 429) return json({ error: 'יותר מדי פעולות ברצף. נסו שוב בעוד שעה.' }, 429);
+  }
+  if (!id) { const nid = shortId(8); return stub(nid).fetch('https://do/l-create?id=' + nid, { method: 'POST', body }); }
+  return stub(id).fetch('https://do/l-' + (op || 'get') + url.search, { method: req.method, body });
+}
+
+function listView(ls, t) {
+  const now = Date.now();
+  const names = ls.names.filter(x => x.perm || now - x.ts < LDROP * 864e5).map(x => ({
+    k: x.k, n: x.n, par: x.par, bb: x.bb, c: x.c, perm: x.perm,
+    old: x.perm || now - x.ts < LDAYS * 864e5 ? 0 : 1,
+    mine: t && x.t === t ? 1 : 0,
+  }));
+  return { id: ls.id, n: ls.n, sid: ls.sid, names };
+}
+
+function listShare(ls) {
+  const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const to = 'https://hakelim.com/kodesh/shemot-letefila/' + (ls ? '?l=' + ls.id : '');
+  const title = 'שמות לתפילה' + (ls ? ': ' + ls.n : '');
+  const desc = 'רשימה משותפת לרפואה, ליולדות, לזיווג ולעילוי נשמה. כנסו, התפללו והוסיפו שם.';
+  const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + h(title) + '</title><meta name="robots" content="noindex">' +
+    '<meta property="og:type" content="website"><meta property="og:title" content="' + h(title) + '"><meta property="og:description" content="' + h(desc) + '">' +
+    '<meta property="og:image" content="https://hakelim.com/assets/og-tehillim.jpg"><meta property="og:url" content="' + h(to) + '">' +
+    '<meta http-equiv="refresh" content="0;url=' + h(to) + '"><script>location.replace(' + JSON.stringify(to) + ' + location.hash)</script></head>' +
+    '<body><p><a href="' + h(to) + '">' + h(title) + '</a></p></body></html>';
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
 }
 

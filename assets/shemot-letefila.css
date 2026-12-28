@@ -1,0 +1,12 @@
+#sh-new[hidden],#sh-view[hidden]{display:none}
+.sh-row{display:grid;grid-template-columns:7rem 1fr;gap:.6rem}
+.sh-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.2rem 0 .6rem}
+.sh-bar select{padding:.4rem .6rem;border-radius:.5rem;font:inherit}
+.sh-ul{list-style:none;padding:0;margin:.3rem 0 1rem}
+.sh-ul li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;padding:.55rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.sh-name{font-size:1.15rem;font-weight:700;overflow-wrap:anywhere}
+.sh-mini{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid currentColor;border-radius:999px;padding:.25rem .7rem;margin-inline-start:.3rem;cursor:pointer;min-height:2rem}
+.sh-err{color:#c62828 !important;font-weight:700}
+.sh-demo{border:2px dashed #d4b062;border-radius:.8rem;padding:.8rem 1rem;margin-top:1rem;text-align:center}
+.sh-pray .sh-name{font-size:1.8rem;line-height:1.5}
+.sh-pray #sh-add,.sh-pray .sh-tools,.sh-pray .share-row,.sh-pray #sh-old,.sh-pray #sh-admin{display:none}
