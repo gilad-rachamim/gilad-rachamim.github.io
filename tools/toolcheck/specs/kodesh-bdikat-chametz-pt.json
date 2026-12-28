@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "[data-pk=\"res\"]",
-  "matches": "Hay que revisar[\\s\\S]*También hay que revisar en el auto"
+  "matches": "([Vv]erificar|[Rr]evistar|[Pp]rocurar|[Ee]xaminar|[Cc]hecar)[\\s\\S]*[Tt]ambém[\\s\\S]*(carro|auto)"
  },
  "inherit": false
 }

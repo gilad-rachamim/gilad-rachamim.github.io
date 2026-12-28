@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#mm-msg",
-  "matches": "מוכן|Done!|¡Listo!|C.est prêt\\s!"
+  "matches": "מוכן|Done!|¡Listo!|C.est prêt\\s!|Pronto"
  },
  "timeout": 90,
  "heavy": [
@@ -22,7 +22,8 @@
     "matches": "לא הצלחנו לטעון את המקודד",
     "matches_en": "(couldn.t|could not) load the encoder",
     "matches_es": "No se pudo cargar el codificador",
-    "matches_fr": "Impossible de charger l.encodeur"
+    "matches_fr": "Impossible de charger l.encodeur",
+    "matches_pt": "([Nn][ãa]o (foi poss[íi]vel|conseguimos)|[Ff]alha ao) carregar o (codificador|encoder)"
    },
    "within": 120
   },
@@ -33,7 +34,8 @@
     "matches": "לא הצלחנו לטעון את המקודד",
     "matches_en": "(couldn.t|could not) load the encoder",
     "matches_es": "No se pudo cargar el codificador",
-    "matches_fr": "Impossible de charger l.encodeur"
+    "matches_fr": "Impossible de charger l.encodeur",
+    "matches_pt": "([Nn][ãa]o (foi poss[íi]vel|conseguimos)|[Ff]alha ao) carregar o (codificador|encoder)"
    },
    "within": 120
   }

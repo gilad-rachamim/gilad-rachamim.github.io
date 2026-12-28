@@ -15,7 +15,7 @@
  ],
  "expect": {
   "selector": "#ms-out",
-  "contains": "Sesión 2 de 2"
+  "contains": "Sessão 2 de 2"
  },
  "inherit": false
 }

@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "[data-g48-ratio]",
-  "matches": "8\\.0 a 1\\. Suficiente para texto normal"
+  "matches": "8[.,]0\\s*(a|para|:)\\s*1\\b[^\\n]*(Suficiente|Adequado|Bom)[^\\n]*texto normal"
  },
  "inherit": false
 }

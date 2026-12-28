@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g45-out]",
-  "matches": "Área del deltoide: 63 unidades cuadradas"
+  "matches": "Área do deltoide: 63 unidades quadradas"
  },
  "inherit": false
 }

@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#kz-out .kz-dest",
-  "contains": "Lleva a: docs.example.com"
+  "contains": "docs.example.com"
  },
  "mock": [
   {

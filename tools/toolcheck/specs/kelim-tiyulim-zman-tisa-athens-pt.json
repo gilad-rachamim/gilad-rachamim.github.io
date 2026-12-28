@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Atenas:\\ 2\\ horas\\ y\\ 5\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*10:35 \\(hora local: Atenas\\)\\nNo hay diferencia horaria con Israel"
+  "matches": "Atenas[^\\n]*2 ?(horas?|h) e 5 ?(minutos|min)\\n[^\\n]*14/0?1[^\\d\\n]*10:35 \\([^\\n]*Atenas\\)\\n[^\\n]*([Nn][ãa]o há|[Ss]em)[^\\n]*(diferença|fuso)[^\\n]*Israel"
  },
  "inherit": false
 }

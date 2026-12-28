@@ -33,7 +33,7 @@
  ],
  "expect": {
   "selector": "#sh-join-msg",
-  "contains": "Este correo ya está en la lista"
+  "matches": "(Este|Esse) e-?mail já (está|se encontra|consta) na lista"
  },
  "inherit": false
 }

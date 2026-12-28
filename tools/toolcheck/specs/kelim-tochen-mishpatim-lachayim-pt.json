@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "[data-g46-src]",
-  "contains": "Frase original del sitio"
+  "matches": "[Ff]rase original do site"
  },
  "inherit": false
 }

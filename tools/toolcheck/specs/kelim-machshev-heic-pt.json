@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#hc-msg",
-  "matches": "מוכן|Done!|¡Listo!|Terminé !|Готово!"
+  "matches": "מוכן|Done!|¡Listo!|Terminé !|Готово!|Pronto!"
  },
  "timeout": 90,
  "heavy": [
@@ -19,7 +19,8 @@
     "matches_en": "couldn.t load",
     "matches_es": "No se pudo cargar",
     "matches_fr": "Impossible de charger",
-    "matches_ru": "Не удалось загрузить"
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
    },
    "within": 120
   },
@@ -31,7 +32,8 @@
     "matches_en": "couldn.t load",
     "matches_es": "No se pudo cargar",
     "matches_fr": "Impossible de charger",
-    "matches_ru": "Не удалось загрузить"
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
    },
    "within": 120
   }

@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Dubái:\\ 3\\ horas\\ y\\ 10\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*13:40 \\(hora local: Dubái\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Dubái\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 2\\ horas"
+  "matches": "Dura[^\\n]*Duba[ií][^\\n]*\\b3\\s*horas?\\s+e\\s+10\\s*min[^\\n]*\n[^\\n]*14/0?1[^\\d\\n]*13:40[^\\n]*Duba[ií][^\\n]*\n(?=[^\\n]*(adiantad|à frente))[^\\n]*Duba[ií][^\\n]*\\b2\\s*horas"
  },
  "inherit": false
 }

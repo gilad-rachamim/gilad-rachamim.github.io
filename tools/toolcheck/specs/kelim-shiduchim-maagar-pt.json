@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#ma-login-msg",
-  "matches": "Si este correo está registrado"
+  "matches": "Se (este|esse) e-?mail (estiver|está|for) (cadastrado|registrado)"
  },
  "mock": [
   {

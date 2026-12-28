@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#hk-status",
-  "matches": "כל הדפים נקראו|All pages were read|Se leyeron todas las páginas|Toutes les pages ont été lues|Все страницы прочитаны"
+  "matches": "כל הדפים נקראו|All pages were read|Todas as páginas foram lidas|Toutes les pages ont été lues|Все страницы прочитаны"
  },
  "timeout": 120,
  "heavy": [
@@ -20,7 +20,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o componente"
    },
    "within": 200
   },
@@ -32,7 +33,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o componente"
    },
    "within": 200
   },
@@ -44,7 +46,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o componente"
    },
    "within": 200
   },
@@ -56,7 +59,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o componente"
    },
    "within": 200
   }

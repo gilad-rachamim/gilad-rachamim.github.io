@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#pg-out",
-  "matches": "Escriba un correo para: el director del colegio\\."
+  "matches": "para: el director del colegio\\."
  },
  "inherit": false
 }

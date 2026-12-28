@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "[data-o-sum]",
-  "matches": "Este plan incluye como máximo tres herramientas"
+  "matches": "(no máximo|até) (três|3) ferramentas"
  },
  "inherit": false
 }

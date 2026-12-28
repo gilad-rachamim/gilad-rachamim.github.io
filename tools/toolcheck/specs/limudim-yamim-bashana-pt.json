@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-g49-hebout]",
-  "contains": "355 días"
+  "contains": "355 dias"
  },
  "inherit": false
 }

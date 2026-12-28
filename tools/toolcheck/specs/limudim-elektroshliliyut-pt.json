@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g45-out]",
-  "matches": "\\|0\\.82 − 3\\.98\\| = 3\\.16 · Enlace iónico"
+  "matches": "\\|0[.,]82 − 3[.,]98\\| = 3[.,]16 · [Ll]igação iônica"
  },
  "inherit": false
 }

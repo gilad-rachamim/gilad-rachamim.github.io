@@ -23,7 +23,7 @@
  ],
  "expect": {
   "selector": "[data-shaalot-done]",
-  "contains": "Su mensaje fue enviado"
+  "contains": "Sua mensagem foi enviada"
  },
  "inherit": false
 }

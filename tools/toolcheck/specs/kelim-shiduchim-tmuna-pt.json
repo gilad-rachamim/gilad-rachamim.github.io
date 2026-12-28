@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#st-msg",
-  "contains": "No se detectó ningún rostro"
+  "matches": "([Nn]enhum rosto (foi )?(detectado|encontrado|identificado)|[Nn][ãa]o (foi )?(detect|encontr|identific)[\\s\\S]*rosto)"
  },
  "timeout": 120,
  "heavy": [
@@ -17,7 +17,8 @@
    "error": {
     "selector": "#st-msg",
     "matches": "La detección automática no se cargó",
-    "matches_es": "La detección automática no se cargó"
+    "matches_es": "La detección automática no se cargó",
+    "matches_pt": "([Dd]etec[çc][ãa]o autom[áa]tica[\\s\\S]*n[ãa]o[\\s\\S]*carreg|[Nn][ãa]o (foi poss[íi]vel|conseguimos) carregar[\\s\\S]*detec)"
    },
    "within": 120
   }

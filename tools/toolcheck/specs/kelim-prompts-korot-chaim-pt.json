@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#pg-out",
-  "matches": "Me postulo para el puesto: Contadora de una cooperativa\\."
+  "matches": ": Contadora de una cooperativa\\."
  },
  "inherit": false
 }

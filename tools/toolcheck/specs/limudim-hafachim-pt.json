@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "[data-g47-res]",
-  "matches": "^El contrario de “קטן” es: .*גדול"
+  "matches": "^O contrário de “קטן” é: .*גדול"
  },
  "inherit": false
 }

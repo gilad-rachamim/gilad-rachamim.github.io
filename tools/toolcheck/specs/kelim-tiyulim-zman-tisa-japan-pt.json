@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Tokio:\\ 11\\ horas\\ y\\ 30\\ minutos\\nLlegada estimada: viernes,? 15/0?1[^\\d\\n]*03:00 \\(hora local: Tokio\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Tokio\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 7\\ horas"
+  "matches": "Dura[^\\n]*T[óo]quio[^\\n]*\\b11\\s*horas?\\s+e\\s+30\\s*min[^\\n]*\n[^\\n]*15/0?1[^\\d\\n]*03:00[^\\n]*T[óo]quio[^\\n]*\n(?=[^\\n]*(adiantad|à frente))[^\\n]*T[óo]quio[^\\n]*\\b7\\s*horas"
  },
  "inherit": false
 }

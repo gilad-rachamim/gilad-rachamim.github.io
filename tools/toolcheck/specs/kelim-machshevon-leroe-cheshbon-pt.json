@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "[data-o-sum]",
-  "matches": "Eligió 2 herramientas, vista de regalo\\."
+  "matches": "2 ferramentas, .*(presente|grátis|gratuit)"
  },
  "inherit": false
 }

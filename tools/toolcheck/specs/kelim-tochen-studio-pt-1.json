@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#sd-status",
-  "matches": "הרקע הוסר|לא מצאתי בתמונה|Background removed|Fondo eliminado|Arrière-plan supprimé|Фон удалён|I couldn't find a clear person or object in this image|No encontré una persona ni un objeto nítido en esta imagen|Je n’ai pas trouvé de personne ou d’objet net dans cette image|Не нашлось чёткой фигуры или предмета"
+  "matches": "הרקע הוסר|לא מצאתי בתמונה|Background removed|Fundo removido|Arrière-plan supprimé|Фон удалён|I couldn't find a clear person or object in this image|Não (encontrei|encontramos) .{0,20}(pessoa|objeto)|Je n’ai pas trouvé de personne ou d’objet net dans cette image|Не нашлось чёткой фигуры или предмета"
  },
  "timeout": 240,
  "heavy": [
@@ -23,7 +23,8 @@
     "matches_en": "We could not download the background removal tool",
     "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
     "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
-    "matches_ru": "Не удалось скачать инструмент удаления фона"
+    "matches_ru": "Не удалось скачать инструмент удаления фона",
+    "matches_pt": "Não (conseguimos|foi possível) baixar a ferramenta .{0,30}fundo"
    },
    "within": 130
   },
@@ -35,7 +36,8 @@
     "matches_en": "We could not download the background removal tool",
     "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
     "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
-    "matches_ru": "Не удалось скачать инструмент удаления фона"
+    "matches_ru": "Не удалось скачать инструмент удаления фона",
+    "matches_pt": "Não (conseguimos|foi possível) baixar a ferramenta .{0,30}fundo"
    },
    "within": 130
   },
@@ -47,7 +49,8 @@
     "matches_en": "We could not download the background removal tool",
     "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
     "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
-    "matches_ru": "Не удалось скачать инструмент удаления фона"
+    "matches_ru": "Не удалось скачать инструмент удаления фона",
+    "matches_pt": "Não (conseguimos|foi possível) baixar a ferramenta .{0,30}fundo"
    },
    "within": 130
   },
@@ -59,7 +62,8 @@
     "matches_en": "We could not download the background removal tool",
     "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
     "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
-    "matches_ru": "Не удалось скачать инструмент удаления фона"
+    "matches_ru": "Не удалось скачать инструмент удаления фона",
+    "matches_pt": "Não (conseguimos|foi possível) baixar a ferramenta .{0,30}fundo"
    },
    "within": 130
   },
@@ -71,7 +75,8 @@
     "matches_en": "We could not download the background removal tool",
     "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
     "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
-    "matches_ru": "Не удалось скачать инструмент удаления фона"
+    "matches_ru": "Не удалось скачать инструмент удаления фона",
+    "matches_pt": "Não (conseguimos|foi possível) baixar a ferramenta .{0,30}fundo"
    },
    "within": 130
   }

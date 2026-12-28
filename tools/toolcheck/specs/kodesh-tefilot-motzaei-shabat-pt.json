@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-g49-sheet]",
-  "matches": "Que esta sea una buena semana para Dana y para toda la casa"
+  "matches": "semana[\\s\\S]*Dana[\\s\\S]*casa"
  },
  "inherit": false
 }

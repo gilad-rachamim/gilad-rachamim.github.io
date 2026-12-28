@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": ".pg-item",
-  "matches": "^(?![\\s\\S]*Menú semanal)[\\s\\S]*[Cc]arta de renuncia"
+  "matches": "^(?![\\s\\S]*Cardápio semanal)[\\s\\S]*[Cc]arta de demissão"
  },
  "inherit": false
 }

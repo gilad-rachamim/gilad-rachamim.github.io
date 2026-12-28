@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#vs-status",
-  "matches": "התמלול מוכן|Transcript ready|Transcripción lista|Transcription prête|Расшифровка готова"
+  "matches": "Transcrição (está )?pronta"
  },
  "timeout": 60,
  "mock": [
@@ -99,7 +99,8 @@
     "matches_en": "reach the transcription server",
     "matches_es": "No pudimos conectar con el servidor de transcripción",
     "matches_fr": "pas pu joindre le serveur de transcription",
-    "matches_ru": "Не удалось связаться с сервером расшифровки"
+    "matches_ru": "Не удалось связаться с сервером расшифровки",
+    "matches_pt": "[Nn]ão (conseguimos|foi possível|pudemos)[^.]*servidor de transcrição"
    },
    "within": 90
   },
@@ -111,7 +112,8 @@
     "matches_en": "reach the transcription server",
     "matches_es": "No pudimos conectar con el servidor de transcripción",
     "matches_fr": "pas pu joindre le serveur de transcription",
-    "matches_ru": "Не удалось связаться с сервером расшифровки"
+    "matches_ru": "Не удалось связаться с сервером расшифровки",
+    "matches_pt": "[Nn]ão (conseguimos|foi possível|pudemos)[^.]*servidor de transcrição"
    },
    "within": 150
   }

@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "vehículo 1234567 figura[\\s\\S]*15\\.03\\.2024"
+  "matches": "1234567[\\s\\S]*15\\.03\\.2024"
  },
  "mock": [
   {
@@ -32,7 +32,8 @@
    "block": "*data.gov.il/*",
    "error": {
     "selector": "[data-out]",
-    "matches_es": "La base de datos del gobierno no responde"
+    "matches_es": "La base de datos del gobierno no responde",
+    "matches_pt": "([Bb]ase|[Bb]anco) de dados[\\s\\S]*n[ãa]o[\\s\\S]*respond"
    },
    "within": 30
   }

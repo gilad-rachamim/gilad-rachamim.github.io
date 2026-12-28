@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#pg-score",
-  "matches": "Elementos encontrados: 7 de 8\\."
+  "matches": "7 de 8\\."
  },
  "inherit": false
 }

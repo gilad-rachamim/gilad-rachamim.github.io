@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-ks=\"res\"]",
-  "contains": "Cómo kasherizar"
+  "contains": "Como kasherizar"
  },
  "inherit": false
 }

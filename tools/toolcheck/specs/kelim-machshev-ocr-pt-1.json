@@ -23,7 +23,8 @@
     "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
     "matches_es": "No pudimos cargar|dejó de avanzar",
     "matches_fr": "Impossible de charger|n.avance plus",
-    "matches_ru": "Не удалось загрузить|остановилось"
+    "matches_ru": "Не удалось загрузить|остановилось",
+    "matches_pt": "Não (conseguimos|foi possível) carregar|parou de avançar|travou"
    },
    "within": 120
   },
@@ -35,7 +36,8 @@
     "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
     "matches_es": "No pudimos cargar|dejó de avanzar",
     "matches_fr": "Impossible de charger|n.avance plus",
-    "matches_ru": "Не удалось загрузить|остановилось"
+    "matches_ru": "Не удалось загрузить|остановилось",
+    "matches_pt": "Não (conseguimos|foi possível) carregar|parou de avançar|travou"
    },
    "within": 120
   },
@@ -47,7 +49,8 @@
     "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
     "matches_es": "No pudimos cargar|dejó de avanzar",
     "matches_fr": "Impossible de charger|n.avance plus",
-    "matches_ru": "Не удалось загрузить|остановилось"
+    "matches_ru": "Не удалось загрузить|остановилось",
+    "matches_pt": "Não (conseguimos|foi possível) carregar|parou de avançar|travou"
    },
    "within": 120
   },
@@ -59,7 +62,8 @@
     "matches_en": "couldn.t load|stopped making progress|got stuck|could not load",
     "matches_es": "No pudimos cargar|dejó de avanzar",
     "matches_fr": "Impossible de charger|n.avance plus",
-    "matches_ru": "Не удалось загрузить|остановилось"
+    "matches_ru": "Не удалось загрузить|остановилось",
+    "matches_pt": "Não (conseguimos|foi possível) carregar|parou de avançar|travou"
    },
    "within": 120
   }

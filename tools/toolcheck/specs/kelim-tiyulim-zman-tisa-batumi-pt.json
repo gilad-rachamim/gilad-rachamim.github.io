@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Batumi:\\ 2\\ horas\\ y\\ 35\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*13:05 \\(hora local: Batumi\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Batumi\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 2\\ horas"
+  "matches": "Dura[^\\n]*Batumi[^\\n]*\\b2\\s*horas?\\s+e\\s+35\\s*min[^\\n]*\n[^\\n]*14/0?1[^\\d\\n]*13:05[^\\n]*Batumi[^\\n]*\n(?=[^\\n]*(adiantad|à frente))[^\\n]*Batumi[^\\n]*\\b2\\s*horas"
  },
  "inherit": false
 }

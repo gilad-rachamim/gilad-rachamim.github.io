@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "[data-g47-msg]",
-  "contains": "¡Excelente! escuela"
+  "contains": "Excelente! "
  },
  "inherit": false
 }

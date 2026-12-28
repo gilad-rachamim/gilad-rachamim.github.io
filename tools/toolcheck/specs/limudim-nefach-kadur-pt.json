@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "contains": "Volumen de la esfera: 904.779 cm3"
+  "matches": "Volume da esfera: 904[.,]779 cm(3|³)"
  },
  "inherit": false
 }

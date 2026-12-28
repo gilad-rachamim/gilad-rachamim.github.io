@@ -51,7 +51,8 @@
     "matches_en": "We could not load the PDF reader",
     "matches_es": "No pudimos cargar el lector de PDF",
     "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
-    "matches_ru": "Не удалось загрузить программу чтения PDF"
+    "matches_ru": "Не удалось загрузить программу чтения PDF",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o leitor (de )?PDF"
    },
    "within": 80
   },
@@ -63,7 +64,8 @@
     "matches_en": "We could not load the PDF reader",
     "matches_es": "No pudimos cargar el lector de PDF",
     "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
-    "matches_ru": "Не удалось загрузить программу чтения PDF"
+    "matches_ru": "Не удалось загрузить программу чтения PDF",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o leitor (de )?PDF"
    },
    "within": 100
   }

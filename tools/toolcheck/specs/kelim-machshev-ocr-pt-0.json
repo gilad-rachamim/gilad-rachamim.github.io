@@ -19,7 +19,8 @@
    "block": "*/vendor/pdfjs/pdf.min.js*",
    "error": {
     "selector": "#oc-msg",
-    "matches": "לא הצלחנו|נתקעה|נעצר"
+    "matches": "לא הצלחנו|נתקעה|נעצר",
+    "matches_pt": "Não (conseguimos|foi possível)|travou|parou|interromp"
    },
    "within": 120
   },
@@ -27,7 +28,8 @@
    "block": "*/vendor/pdfjs/pdf.worker*",
    "error": {
     "selector": "#oc-msg",
-    "matches": "לא הצלחנו|נתקעה|נעצר"
+    "matches": "לא הצלחנו|נתקעה|נעצר",
+    "matches_pt": "Não (conseguimos|foi possível)|travou|parou|interromp"
    },
    "within": 120
   }

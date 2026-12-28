@@ -56,7 +56,8 @@
     "matches_en": "did not work",
     "matches_es": "falló",
     "matches_fr": "échoué",
-    "matches_ru": "не получилось"
+    "matches_ru": "не получилось",
+    "matches_pt": "[Ff]alhou|[Nn]ão (deu certo|funcionou|foi possível|conseguimos)"
    },
    "within": 120
   },
@@ -68,7 +69,8 @@
     "matches_en": "did not work",
     "matches_es": "falló",
     "matches_fr": "échoué",
-    "matches_ru": "не получилось"
+    "matches_ru": "не получилось",
+    "matches_pt": "[Ff]alhou|[Nn]ão (deu certo|funcionou|foi possível|conseguimos)"
    },
    "within": 60
   }

@@ -91,7 +91,8 @@
     "matches_en": "couldn.t reach the transcription server",
     "matches_es": "No pudimos conectar con el servidor",
     "matches_fr": "pas pu joindre",
-    "matches_ru": "Не удалось связаться с сервером"
+    "matches_ru": "Не удалось связаться с сервером",
+    "matches_pt": "[Nn][ãa]o (foi poss[íi]vel|conseguimos)[\\s\\S]*(conectar|contatar|alcançar|acessar|comunicar)[\\s\\S]*servidor"
    },
    "within": 120
   },
@@ -103,7 +104,8 @@
     "matches_en": "can.t get an answer",
     "matches_es": "no responde",
     "matches_fr": "ne répond pas",
-    "matches_ru": "не отвечает"
+    "matches_ru": "не отвечает",
+    "matches_pt": "([Nn][ãa]o (está )?respond|[Nn][ãa]o (conseguimos|foi poss[íi]vel|estamos conseguindo) (obter|receber)[\\s\\S]*resposta|[Ss]em resposta)"
    },
    "within": 150
   }

@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-g50-out]",
-  "matches": "55 pulgadas: diagonal 140 cm, ancho de imagen 122 cm, alto 68 cm"
+  "matches": "55 polegadas[\\s\\S]*140 cm[\\s\\S]*122 cm[\\s\\S]*68 cm"
  },
  "inherit": false
 }

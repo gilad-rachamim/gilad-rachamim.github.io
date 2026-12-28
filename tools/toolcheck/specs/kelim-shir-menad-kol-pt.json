@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#kv-history",
-  "contains": "sus resultados aparecerán aquí"
+  "contains": "seus resultados aparecerão aqui"
  },
  "inherit": false
 }

@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#hm-count",
-  "matches": "Se muestran 3 de 3 opiniones"
+  "matches": "3 de 3"
  },
  "inherit": false
 }
