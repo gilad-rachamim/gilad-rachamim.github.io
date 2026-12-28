@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kol_menad_kol_pt",
+ "title": "Teste de registro vocal: descubra, experimente",
+ "description": "Teste de registro vocal grátis pelo celular: sua nota mais grave e mais aguda, quantas oitavas e que tipo de voz você tem. Faça agora, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\">",
+ "foot": "<script src=\"/assets/kol-engine-pt.js\" defer></script><script src=\"/assets/kol-pt.js\" defer></script>",
+ "og_title": "Teste de registro vocal",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Minha música",
+   "/kelim/shir/"
+  ],
+  [
+   "Registro vocal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Teste de registro vocal: que tipo de voz eu tenho?</h1>
+  <p class="sub">Cante no telefone e descubra sua nota mais grave e mais aguda, quantas oitavas você tem e se é barítono, tenor ou outra voz. A gravação não é salva nem enviada.</p>
+</header>
+
+<div class="tool" id="kv" data-start="range">
+  <div class="ns-chips" role="group" aria-label="O que fazer">
+    <button type="button" data-tab="range" aria-pressed="true">📏 Meu registro</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 Acertar a nota</button>
+    <button type="button" data-tab="free" aria-pressed="false">🎵 Que nota eu canto</button>
+    <button type="button" data-tab="history" aria-pressed="false">📈 Meu progresso</button>
+  </div>
+
+  <div data-pane="range">
+    <label for="kv-sex">Quem canta?</label>
+    <select id="kv-sex"><option value="m">Gever (גבר)</option><option value="f">Mulher</option><option value="child">Menino ou menina</option></select>
+    <p id="kv-step" aria-live="polite">Três minutos, em um cômodo silencioso. Não precisa saber música.</p>
+    <div id="kv-now" aria-live="off"></div>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-start">🎤 Começar o teste de registro</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-next" hidden>✓ Terminei esta etapa</button>
+    <div id="kv-result" hidden></div>
+  </div>
+
+  <div data-pane="game" hidden>
+    <label for="kv-ex">Exercício</label>
+    <select id="kv-ex"><option value="random">Notas aleatórias dentro do meu alcance</option><option value="scale">Escala dó ré mi</option></select>
+    <label for="kv-level-voice">Alcance do exercício (se ainda não fez seu teste de registro)</label>
+    <select id="kv-level-voice"><option value="m">Voz de homem</option><option value="f">Voz de mulher</option><option value="child">Voz de menino</option></select>
+    <label><input type="checkbox" id="kv-any" checked> Também conta uma oitava acima ou abaixo</label>
+    <p class="kv-sub" id="kv-count" dir="rtl"></p>
+    <div id="kv-target"></div>
+    <p id="kv-game-msg" aria-live="polite">Escute uma nota, cante-a e sustente por dois segundos.</p>
+    <p id="kv-live" aria-live="off"></p>
+    <p id="kv-res" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold btn-block" id="kv-game-start">▶ Começar exercício</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-next" hidden>Próxima nota ←</button>
+    <button type="button" class="btn btn-line btn-block" id="kv-again" hidden>🔁 Repetir a mesma nota</button>
+  </div>
+
+  <div data-pane="free" hidden>
+    <div class="kv-big" id="kv-note">–</div>
+    <span class="kv-sub" id="kv-sci"></span>
+    <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="kv-needle"></div></div>
+    <p class="ns-sub" id="kv-free-msg" aria-live="polite"></p>
+    <canvas id="kv-trail" width="300" height="180" role="img" aria-label="Linha de altura do canto"></canvas>
+    <button type="button" class="btn btn-gold btn-block" id="kv-free-btn">🎤 Começar a cantar</button>
+  </div>
+
+  <div data-pane="history" hidden><div id="kv-history"></div></div>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Teste de registro vocal e prática vocal, grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta para um amigo</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Aulas de desenvolvimento vocal em Jerusalém e arredores</h2>
+  <p class="lead2"><b>Mike Peri</b>, professor de desenvolvimento vocal com mais de 20 anos de experiência e um método de aprendizado único. O método facilita o canto: sem esforço e sem forçar, e por isso sem ficar rouco.</p>
+  <p class="lead2">“Mike é meu professor, meu mestre” – Gilad Rachamim</p>
+  <p class="lead2"><b>Benefício para quem vem do projeto de ferramentas (um projeto de chéssed):</b> aula experimental pela metade do preço, e ao se inscrever por um mês (4 aulas), uma aula grátis.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Escrever para o Mike pelo WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Registro vocal: o que é e como se mede</h2>
+<p>O registro vocal é o conjunto de sons que você consegue cantar, do mais grave ao mais agudo. Normalmente se mede em oitavas: uma oitava é a distância de um dó ao dó seguinte. Neste teste você canta no telefone, e a ferramenta reconhece as notas, as marca em um teclado de piano e diz quantas oitavas você tem e que tipo de voz provavelmente é.</p>
+<h2>Como fazer o teste de registro vocal no celular</h2>
+<p>O teste dura cerca de três minutos e tem três etapas. Primeiro, diga uma frase com voz normal, como numa conversa, para a ferramenta saber em que altura você fala. Depois, cante "a" e desça devagar, nota por nota, até o mais grave possível. Por último, cante "o" e suba devagar até o mais agudo possível, sem gritar. Uma nota só conta se você a sustentou meio segundo, para que um chiado ou uma tosse não inflem o resultado.</p>
+<h3>Como obter um resultado preciso</h3>
+<p>Sente-se em um cômodo silencioso, desligue a televisão e o ventilador, e segure o telefone a uma distância de uma mão da boca. Antes do teste, aqueça a voz por alguns minutos: zumbido com os lábios fechados ou um deslizamento suave de baixo para cima. De manhã o registro grave costuma ser maior, e à tarde é mais fácil chegar alto. Se estiver resfriado ou rouco, deixe o teste para outro dia.</p>
+<h2>Tipos de voz: onde você está</h2>
+<p>Estes são os alcances usuais no canto. Eles se sobrepõem, então uma mesma pessoa pode se encaixar em dois.</p>
+<h3>Baixo</h3>
+<p>A voz masculina mais grave, aproximadamente do mi da oitava grave (E2) até o mi acima do dó central (E4). O baixo soa profundo e cheio, e é a base do coro.</p>
+<h3>Barítono</h3>
+<p>O barítono é uma voz masculina média, aproximadamente do lá (A2) ao lá (A4). É a voz mais comum entre os homens. Quem tem esse alcance e canta confortavelmente no centro provavelmente é barítono. Num coro geralmente há quatro vozes, e o barítono canta com os baixos ou com os tenores, conforme a altura que lhe for confortável.</p>
+<h3>Tenor</h3>
+<p>O tenor é uma voz masculina aguda, aproximadamente do dó (C3) até o dó acima do dó central (C5). O tenor se sente à vontade nas notas altas e tem mais dificuldade para dar volume embaixo.</p>
+<h3>Contralto</h3>
+<p>A contralto é a voz feminina grave, aproximadamente do fá (F3) ao fá (F5). É quente e rica, e no coro canta a linha abaixo da soprano.</p>
+<h3>Mezzo-soprano</h3>
+<p>A voz feminina média, aproximadamente do lá (A3) ao lá (A5). Muitas mulheres estão aqui.</p>
+<h3>Soprano</h3>
+<p>A voz feminina aguda, aproximadamente do dó central (C4) até o dó duas oitavas acima (C6). A soprano geralmente canta a melodia principal no coro.</p>
+<h2>Quantas oitavas são muitas</h2>
+<p>Uma pessoa que não estudou canto costuma alcançar entre uma oitava e meia e duas oitavas. Duas oitavas e meia é um registro muito bom, e três ou mais geralmente se consegue com treino. Não menos importante é o registro confortável: a parte em que a voz soa limpa, estável e sem esforço. Uma boa canção para você fica dentro dessa parte, e não nos extremos.</p>
+<h2>Barítono 1, baixo 2: o que significa</h2>
+<p>No coro cada grupo se divide em primeira e segunda voz: tenor 1 e tenor 2, baixo 1 e baixo 2, e o mesmo com sopranos e contraltos. A primeira voz canta mais agudo. A ferramenta mostra o grupo correspondente ao registro medido e esclarece que é uma divisão só pelo registro. Um professor de canto também avalia o timbre, os pontos de passagem entre registros e a região onde a voz soa melhor, por isso o critério dele vale mais.</p>
+<h2>O que é a tessitura e por que importa</h2>
+<p>A tessitura é a região dentro do registro onde a voz soa melhor e se cansa mais devagar. Duas pessoas com exatamente o mesmo registro podem ter tipos de voz diferentes, porque uma se sente confortável embaixo e a outra em cima. Para descobrir, cante a mesma melodia curta várias vezes, cada vez meio tom mais alto, e observe onde a voz flui e onde ela aperta. Ali convém também escolher a altura das canções, tefilot ou nigunim que você dirige.</p>
+<h2>Voz de peito, voz de cabeça e falsete</h2>
+<p>Na voz de peito sente-se vibração no peito, e ela é usada normalmente para falar e para as notas graves e médias. Na voz de cabeça o som é mais leve e ressoa em cima. O falsete é uma voz fina e arejada nos homens, acima do alcance habitual. A ferramenta conta todo som estável que capta, inclusive o falsete. Se quiser saber seu registro só em voz de peito, pare na etapa de subida assim que a voz mudar.</p>
+<h2>Por que o resultado muda a cada vez</h2>
+<p>Uma diferença de uma ou duas notas entre testes é normal. A voz depende da hora, do cansaço, da hidratação, do aquecimento e do humor. O microfone e a distância também afetam os sons fracos dos extremos. Por isso convém fazer vários testes em dias diferentes e prestar atenção no que se repete. Nos adolescentes a voz muda rápido, e o resultado vale só por pouco tempo.</p>
+<h2>Como ampliar o registro</h2>
+<p>Pratique pouco e todos os dias; dez minutos valem mais que uma hora uma vez por semana. Suba e desça meio tom de cada vez, sem forçar. Trabalhe a respiração baixa, a partir do abdômen. Pare logo se doer ou se a voz ficar rouca. Você pode começar com a <a href="/kelim/shir/pituach-kol/">prática de técnica vocal</a>: a ferramenta toca uma nota, você a canta e recebe uma pontuação de quão perto ficou. Convém medir o registro de novo depois de um mês. Os resultados ficam salvos no celular e você vê o progresso.</p>
+<h2>Depois do teste: escolha uma canção para a sua voz</h2>
+<p>Quando você conhece seu registro, fica fácil escolher canções no <a href="/kelim/shir/karaoke/">Karaokê</a>, gravar no <a href="/kelim/shir/ulpan/">estúdio de gravação</a> e adaptar acordes à sua altura com a ajuda da <a href="/kelim/shir/kapo/">calculadora de capotraste</a> e <a href="/kelim/shir/akordim/">Acordes das músicas</a>.</p>
+<nav class="gr-links" aria-label="Mais ferramentas de música"><a href="/kelim/shir/ulpan/">🎙️ Estúdio de gravação</a> · <a href="/kelim/shir/karaoke/">🎤 Karaokê</a> · <a href="/kelim/shir/kivun-gitara/">🎸 Afinar violão</a> · <a href="/kelim/shir/metronom/">🥁 Metrônomo</a> · <a href="/kelim/shir/">criar canções</a></nav>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Perguntas e respostas</h2>
+<h3>Como sei qual é meu registro vocal?</h3><p>Cante da nota mais grave até a mais aguda diante do microfone. A ferramenta reconhece os dois extremos e calcula quantas oitavas há entre eles.</p><h3>Que tipo de voz eu tenho?</h3><p>Segundo o alcance: em homens, baixo, barítono ou tenor, e em mulheres, contralto, mezzo-soprano ou soprano. O resultado aqui é uma estimativa, porque o tipo de voz também depende do timbre e do conforto.</p><h3>Qual é a diferença entre barítono e tenor?</h3><p>O tenor é mais agudo. O barítono fica no meio, entre o baixo e o tenor, e se sente confortável nas notas médias.</p><h3>O que é uma oitava?</h3><p>A distância entre uma nota e a mesma nota na altura seguinte, por exemplo de dó a dó. A frequência do extremo superior é o dobro da do inferior.</p><h3>Quantas oitavas são um bom registro?</h3><p>Entre uma oitava e meia e duas oitavas é normal. Duas e meia ou mais é um registro amplo.</p><h3>Dá para ampliar o registro?</h3><p>Sim, com prática suave e constante. A maioria acrescenta algumas notas depois de algumas semanas. Se doer, pare.</p><h3>A gravação é salva?</h3><p>Não. A voz é analisada somente no seu telefone e não é enviada para lugar nenhum. Só o resultado fica salvo no seu aparelho.</p><h3>Custa dinheiro?</h3><p>Não. Grátis, sem limite, sem cadastro e sem anúncios. Uma obra de chéssed, sem fins lucrativos.</p>
+</section>

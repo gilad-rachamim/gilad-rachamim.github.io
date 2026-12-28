@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "pitzuyim_shaati_pt",
+ "title": "Indenização por demissão para horista: calcule grátis",
+ "description": "Calcule a indenização de um trabalhador por horas: salário por hora, horas por mês ou média de 12 meses, datas e aviso prévio. Grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.pz-f{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0}.pz-f label,.pz-1{display:block}.pz-f label{font-size:.9rem;color:var(--body)}.pz-f input,.pz-f select,.pz-1 select{width:100%;box-sizing:border-box;padding:.6rem .5rem;font:inherit;min-height:2.6rem}.pz-m12{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.6rem 0}.pz-m12 label{font-size:.8rem}.pz-m12 input{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}.pz-big{font-size:clamp(2.2rem,10vw,3.4rem);color:var(--cream);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}.pz-strong td{font-weight:700}.pz-steps{text-align:right;margin:.8rem 0}.pz-steps ol{padding-inline-start:1.3rem;line-height:1.8}.pz-hint{color:var(--muted);font-size:.9rem;margin:.6rem 0 0}.pz-chk{display:flex;gap:.5rem;align-items:center;margin:.7rem 0}.pz-chk input{width:auto;min-height:0}@media(max-width:26rem){.pz-f{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Indenização por demissão de um trabalhador por horas: como é calculada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calcula-se um salário mensal médio: salário por hora multiplicado pela média de horas por mês. O resultado é multiplicado pelos anos trabalhados, e um ano parcial é contado proporcionalmente.\"}}, {\"@type\": \"Question\", \"name\": \"Qual salário é considerado quando as horas mudam?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A média dos últimos 12 meses. Ao escolher \\\"salário variável\\\" na calculadora, informe o salário de cada mês e ela calcula a média.\"}}, {\"@type\": \"Question\", \"name\": \"Um trabalhador por horas tem direito à indenização por demissão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, nas mesmas condições de um mensalista: um ano seguido de trabalho com o mesmo empregador. A forma de pagamento não muda o direito.\"}}, {\"@type\": \"Question\", \"name\": \"As horas extras entram no cálculo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As horas extras pagas de forma fixa e regular são incluídas no salário médio. Um pagamento único excepcional normalmente não.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto de aviso prévio cabe a um trabalhador por horas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até um ano, um dia por mês; no segundo ano, 14 dias mais um dia a cada dois meses; no terceiro ano, 21 dias mais um dia a cada dois meses; e a partir de três anos, 30 dias.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se trabalhei com jornada variável?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Marque que a jornada mudou e informe a jornada média e a do último mês. A calculadora pondera o salário conforme todo o período.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o artigo 14 e como ele influencia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se o empregador contribui com 8,33% para a previdência em conta da indenização desde o primeiro dia, as contribuições substituem a indenização. Com uma contribuição de 6%, recebe-se cerca de 72% dela e o restante é pago pelo empregador.\"}}, {\"@type\": \"Question\", \"name\": \"Quem pediu demissão tem direito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em um pedido de demissão comum, não. Em um pedido equiparado à demissão, como por piora substancial das condições ou motivos médicos, sim.\"}}, {\"@type\": \"Question\", \"name\": \"O resultado é vinculante?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É uma estimativa geral e não é consultoria jurídica. Um contrato individual ou uma convenção coletiva podem dar mais.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios. Tudo é calculado no seu navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-pitzuyim.js\" defer></script>",
+ "og_title": "Quanto de indenização cabe a um trabalhador por horas?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financeira: calcule na hora",
+   "/kesef/"
+  ],
+  [
+   "Indenização por demissão de um trabalhador por horas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de indenização para trabalhador por horas</h1>
+  <p class="sub">Digite o salário por hora, quantas horas por mês e as datas de trabalho, e obtenha a indenização e o aviso prévio com o detalhamento do cálculo. Serve também para horas variáveis.</p>
+</header>
+
+<div class="tool" id="pz-t">
+<div id="pz" data-type="hourly" data-key="kelim_pitzuyim_shaati">
+  <div class="pz-1"><label for="pz-reason">Como terminou o trabalho?</label>
+    <select id="pz-reason"><option value="fired">Fui demitido</option><option value="resign_equiv">Pedi demissão, mas é considerado demissão</option><option value="resign">Pedi demissão (demissão comum)</option></select></div>
+  <div class="pz-f">
+    <label>Data de início do trabalho<input type="date" id="pz-start" dir="ltr"></label>
+    <label>Último dia de trabalho (incluindo o aviso prévio, se houve)<input type="date" id="pz-end" dir="ltr"></label>
+  </div>
+  <div class="pz-1"><label for="pz-type">Como o salário é pago?</label>
+    <select id="pz-type"><option value="monthly">Salário mensal fixo</option><option value="hourly" selected>Por hora (salário por hora)</option><option value="variable">Salário variável (média de 12 meses)</option></select></div>
+  <div id="pz-w-monthly" class="pz-f" hidden><label>Último salário mensal bruto (₪)<input type="number" id="pz-salary" inputmode="decimal" min="0" step="1" dir="ltr" placeholder="10000"></label></div>
+  <div id="pz-w-hourly" class="pz-f">
+    <label>Salário bruto por hora (₪)<input type="number" id="pz-rate" inputmode="decimal" min="0" step="0.1" dir="ltr" placeholder="45"></label>
+    <label>Média de horas por mês<input type="number" id="pz-hours" inputmode="decimal" min="0" step="1" dir="ltr" placeholder="160"></label>
+  </div>
+  <div id="pz-w-var" hidden><p class="pz-hint">Salário bruto (incluindo comissões e bônus regulares) de cada um dos últimos 12 meses. Você pode deixar vazio um mês em que não trabalhou.</p><div class="pz-m12" id="pz-months"></div></div>
+  <label class="pz-chk"><input type="checkbox" id="pz-scope"> A jornada mudou durante o emprego</label>
+  <div id="pz-w-scope" class="pz-f" hidden>
+    <label>Jornada média de todo o período (%)<input type="number" id="pz-sa" inputmode="decimal" min="1" max="100" dir="ltr" placeholder="70"></label>
+    <label>Jornada do último mês (%)<input type="number" id="pz-sl" inputmode="decimal" min="1" max="100" dir="ltr" placeholder="100"></label>
+  </div>
+  <div class="pz-1"><label for="pz-s14">Contribuições para a previdência em conta da indenização (artigo 14)</label>
+    <select id="pz-s14"><option value="none">Sem acordo do artigo 14 (o empregador não contribui para a indenização)</option><option value="full">Artigo 14 completo: 8,33% para a indenização</option><option value="six">Contribuição de 6% para a indenização</option></select></div>
+  <div id="pz-w-s14" class="pz-f" hidden><label>Desde quando houve contribuições? (vazio = desde o início)<input type="date" id="pz-s14d" dir="ltr"></label></div>
+  <div class="pz-f"><label>Dias de aviso prévio que realmente foram dados<input type="number" id="pz-ng" inputmode="numeric" min="0" step="1" dir="ltr" placeholder="0"></label></div>
+  <div class="ns-res" id="pz-res" data-brand-result aria-live="polite"><p class="pz-hint">Preencha as datas e o salário para ver o resultado.</p></div>
+  <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="pz-clear">apagar tudo</button></div>
+</div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/tlush/">🧾 Revisar o contracheque</a> · <a href="/kesef/bruto-neto/">💼 Bruto e líquido</a> · <a href="/kesef/shaot-avoda/">⏱️ Horas de trabalho</a> · <a href="/kesef/">💰 Todas as ferramentas de dinheiro</a></nav>
+  <p class="disclaimer">O cálculo é uma estimativa geral e não é consultoria jurídica. Um contrato individual, uma convenção coletiva ou uma portaria de extensão podem mudar o resultado.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de indenização por demissão:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta para um amigo</a></div>
+</div>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Indenização por demissão de um trabalhador por horas: o que convém saber</h2>
+  <h3>Como é calculada: indenização por demissão de um trabalhador por horas</h3>
+  <p>A fórmula é a mesma de um trabalhador mensalista, mas antes é preciso ter um salário mensal. Multiplique o salário por hora pela média de horas por mês. Quem ganha ₪50 por hora e trabalha 160 horas por mês tem uma base de ₪8.000. A base é multiplicada pelos anos trabalhados: cinco anos dão ₪40.000.</p>
+  <h3>Horas variáveis: média de 12 meses</h3>
+  <p>Quando as horas mudam, não se usa apenas o último mês. Escolha "salário variável" e informe o salário bruto de cada um dos últimos 12 meses. A calculadora faz a média dos meses preenchidos.</p>
+  <h3>O que entra no salário médio</h3>
+  <p>O salário por hora, as horas extras fixas, as comissões e os bônus habituais são incluídos quando pagos de forma regular. Um pagamento único excepcional geralmente não é incluído. Em caso de dúvida, revise os contracheques do último ano.</p>
+  <h3>Direito do trabalhador por horas</h3>
+  <p>Quem trabalhou um ano seguido com o mesmo empregador tem direito à indenização se foi demitido, e também se pediu demissão em condições equiparadas à demissão. A forma de pagamento do salário não afeta o direito, apenas o valor e as regras do aviso prévio.</p>
+  <h3>Aviso prévio para um trabalhador por horas</h3>
+  <p>Um trabalhador pago por hora ou por dia tem escala própria: até um ano, um dia por mês; no segundo ano, 14 dias mais um dia a cada dois meses; no terceiro ano, 21 dias mais um dia a cada dois meses; e a partir de três anos, 30 dias. O resultado aparece na calculadora junto com a indenização.</p>
+  <h3>Artigo 14 e contribuições para a previdência</h3>
+  <p>Se o empregador contribui com 8,33% do salário para um fundo de previdência em conta da indenização, essas contribuições substituem a indenização. Com uma contribuição de 6%, recebe-se cerca de 72% da indenização e o empregador complementa o restante. A calculadora permite escolher o tipo e a data de início das contribuições.</p>
+  <h3>Pedido de demissão considerado como demissão</h3>
+  <p>O pedido de demissão por piora substancial das condições, problema médico ou cuidado de um filho nos nove meses após o nascimento pode ser considerado demissão, e então cabe a indenização completa. A decisão final é do tribunal trabalhista.</p>
+  <h3>Ferramentas relacionadas</h3>
+  <p>Depois do cálculo, convém revisar <a href="/kesef/pitzuyim-pitorin/">a calculadora geral de indenização por demissão</a>, o <a href="/kesef/hodaa-mukdemet/">a calculadora de aviso prévio</a>, o <a href="/kesef/tlush/">revisão do holerite</a>, o <a href="/kesef/bruto-neto/">Bruto a neto</a> e <a href="/kesef/shaot-avoda/">calculadora de horas de trabalho (em hebraico)</a>.</p>
+  <h3>Grátis, sem cadastro e sem anúncios</h3>
+  <p>A calculadora é grátis, sem limite, sem cadastro e sem anúncios, e o cálculo é feito no navegador. Faz parte de um projeto solidário de ferramentas gratuitas em hebraico, e há mais na página <a href="/kesef/">ferramentas de dinheiro</a>. O resultado é uma estimativa geral e não é consultoria jurídica.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Indenização por demissão de um trabalhador por horas: como é calculada?</summary><p>Calcula-se um salário mensal médio: salário por hora multiplicado pela média de horas por mês. O resultado é multiplicado pelos anos trabalhados, e um ano parcial é contado proporcionalmente.</p></details>
+  <details><summary>Qual salário é considerado quando as horas mudam?</summary><p>A média dos últimos 12 meses. Ao escolher "salário variável" na calculadora, informe o salário de cada mês e ela calcula a média.</p></details>
+  <details><summary>Um trabalhador por horas tem direito à indenização por demissão?</summary><p>Sim, nas mesmas condições de um mensalista: um ano seguido de trabalho com o mesmo empregador. A forma de pagamento não muda o direito.</p></details>
+  <details><summary>As horas extras entram no cálculo?</summary><p>As horas extras pagas de forma fixa e regular são incluídas no salário médio. Um pagamento único excepcional normalmente não.</p></details>
+  <details><summary>Quanto de aviso prévio cabe a um trabalhador por horas?</summary><p>Até um ano, um dia por mês; no segundo ano, 14 dias mais um dia a cada dois meses; no terceiro ano, 21 dias mais um dia a cada dois meses; e a partir de três anos, 30 dias.</p></details>
+  <details><summary>O que acontece se trabalhei com jornada variável?</summary><p>Marque que a jornada mudou e informe a jornada média e a do último mês. A calculadora pondera o salário conforme todo o período.</p></details>
+  <details><summary>O que é o artigo 14 e como ele influencia?</summary><p>Se o empregador contribui com 8,33% para a previdência em conta da indenização desde o primeiro dia, as contribuições substituem a indenização. Com uma contribuição de 6%, recebe-se cerca de 72% dela e o restante é pago pelo empregador.</p></details>
+  <details><summary>Quem pediu demissão tem direito?</summary><p>Em um pedido de demissão comum, não. Em um pedido equiparado à demissão, como por piora substancial das condições ou motivos médicos, sim.</p></details>
+  <details><summary>O resultado é vinculante?</summary><p>Não. É uma estimativa geral e não é consultoria jurídica. Um contrato individual ou uma convenção coletiva podem dar mais.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios. Tudo é calculado no seu navegador.</p></details>
+</section>
+<!--/seo-txt-->

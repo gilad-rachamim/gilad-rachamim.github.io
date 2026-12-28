@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/motzaei-shabat/pt/",
+ "steps": [
+  {
+   "fill": "[data-g49-name]",
+   "value": "Dana"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-sheet]",
+  "matches": "Que esta sea una buena semana para Dana y para toda la casa"
+ },
+ "inherit": false
+}

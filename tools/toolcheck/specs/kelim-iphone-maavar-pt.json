@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/iphone/maavar/pt/",
+ "steps": [
+  {
+   "click": "#mv-a1"
+  }
+ ],
+ "expect": {
+  "selector": "#ipc-pct",
+  "contains": "1 de 20"
+ },
+ "inherit": false
+}

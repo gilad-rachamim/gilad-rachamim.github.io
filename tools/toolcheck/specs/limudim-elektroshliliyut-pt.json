@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/elektroshliliyut/pt/",
+ "steps": [
+  {
+   "select": "[data-g45-a]",
+   "value": "K"
+  },
+  {
+   "select": "[data-g45-b]",
+   "value": "F"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g45-out]",
+  "matches": "\\|0\\.82 − 3\\.98\\| = 3\\.16 · Enlace iónico"
+ },
+ "inherit": false
+}

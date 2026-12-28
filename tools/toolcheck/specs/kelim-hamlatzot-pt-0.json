@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/hamlatzot/pt/",
+ "steps": [
+  {
+   "click": ".hm-chip[data-f=\"mohel\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#hm-count",
+  "matches": "Se muestran 3 de 3 opiniones"
+ },
+ "inherit": false
+}

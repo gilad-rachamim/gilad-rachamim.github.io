@@ -1,0 +1,14 @@
+{
+ "page": "/kesef/gil-prisha/pt/",
+ "steps": [
+  {
+   "fill": "[data-g45-birth]",
+   "value": "1963-05-10"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g45-out]",
+  "matches": "63 años y 3 meses · Fecha: 10\\.8\\.2026"
+ },
+ "inherit": false
+}

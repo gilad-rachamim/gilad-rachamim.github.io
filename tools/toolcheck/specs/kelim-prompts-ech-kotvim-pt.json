@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/prompts/ech-kotvim/pt/",
+ "steps": [
+  {
+   "fill": "#pg-in",
+   "value": "Usted es un abogado. Redacte un correo para el cliente, tono formal, máximo 100 palabras."
+  },
+  {
+   "click": "#pg-go"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-score",
+  "matches": "Elementos encontrados: 7 de 8\\."
+ },
+ "inherit": false
+}

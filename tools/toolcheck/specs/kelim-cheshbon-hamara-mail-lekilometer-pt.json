@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/hamara/mail-lekilometer/pt/",
+ "steps": [
+  {
+   "fill": "[data-mi]",
+   "value": "10"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "16[.,]093"
+ },
+ "inherit": false
+}

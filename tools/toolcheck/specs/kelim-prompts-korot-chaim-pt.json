@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/korot-chaim/pt/",
+ "steps": [
+  {
+   "fill": "#pg-job",
+   "value": "Contadora de una cooperativa"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "Me postulo para el puesto: Contadora de una cooperativa\\."
+ },
+ "inherit": false
+}

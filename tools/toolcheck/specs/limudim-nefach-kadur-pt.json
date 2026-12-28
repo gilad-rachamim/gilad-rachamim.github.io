@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/nefach-kadur/pt/",
+ "steps": [
+  {
+   "fill": "[data-v]",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "Volumen de la esfera: 904.779 cm3"
+ },
+ "inherit": false
+}

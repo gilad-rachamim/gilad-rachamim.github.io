@@ -1,0 +1,87 @@
+{
+ "page": "/kelim/tochen/studio/pt/",
+ "steps": [
+  {
+   "upload": "#sd-file-img",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "click": "[data-rmbg]"
+  }
+ ],
+ "expect": {
+  "selector": "#sd-status",
+  "matches": "הרקע הוסר|לא מצאתי בתמונה|Background removed|Fondo eliminado|Arrière-plan supprimé|Фон удалён|I couldn't find a clear person or object in this image|No encontré una persona ni un objeto nítido en esta imagen|Je n’ai pas trouvé de personne ou d’objet net dans cette image|Не нашлось чёткой фигуры или предмета"
+ },
+ "timeout": 240,
+ "heavy": [
+  {
+   "block": "*/assets/studio-bg-worker.js*",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו להוריד את הכלי להסרת רקע",
+    "matches_en": "We could not download the background removal tool",
+    "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
+    "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
+    "matches_ru": "Не удалось скачать инструмент удаления фона"
+   },
+   "within": 130
+  },
+  {
+   "block": "*isnet-general-use-q8.onnx",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו להוריד את הכלי להסרת רקע",
+    "matches_en": "We could not download the background removal tool",
+    "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
+    "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
+    "matches_ru": "Не удалось скачать инструмент удаления фона"
+   },
+   "within": 130
+  },
+  {
+   "block": "*ort-wasm-simd-threaded.wasm",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו להוריד את הכלי להסרת רקע",
+    "matches_en": "We could not download the background removal tool",
+    "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
+    "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
+    "matches_ru": "Не удалось скачать инструмент удаления фона"
+   },
+   "within": 130
+  },
+  {
+   "block": "*/vendor/onnxruntime-web/ort.wasm.min.mjs*",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו להוריד את הכלי להסרת רקע",
+    "matches_en": "We could not download the background removal tool",
+    "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
+    "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
+    "matches_ru": "Не удалось скачать инструмент удаления фона"
+   },
+   "within": 130
+  },
+  {
+   "block": "*/vendor/onnxruntime-web/ort-wasm-simd-threaded.mjs*",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו להוריד את הכלי להסרת רקע",
+    "matches_en": "We could not download the background removal tool",
+    "matches_es": "No pudimos descargar la herramienta para quitar el fondo",
+    "matches_fr": "Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan",
+    "matches_ru": "Не удалось скачать инструмент удаления фона"
+   },
+   "within": 130
+  }
+ ],
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  }
+ ],
+ "inherit": false
+}

@@ -1,0 +1,27 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/url/pt/",
+ "steps": [
+  {
+   "fill": "#kz-url",
+   "value": "https://docs.example.com/a/b?c=1"
+  },
+  {
+   "click": "#kz-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kz-out .kz-dest",
+  "contains": "Lleva a: docs.example.com"
+ },
+ "mock": [
+  {
+   "url": "*s.hakelim.com/*",
+   "json": {
+    "code": "doc-1",
+    "short": "https://s.hakelim.com/doc-1",
+    "key": "k"
+   }
+  }
+ ],
+ "inherit": false
+}

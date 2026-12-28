@@ -1,0 +1,48 @@
+{
+ "page": "/kelim/tochen/studio/pt/",
+ "steps": [
+  {
+   "upload": "#sd-file-pdf",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "#sd-status",
+  "matches": "המסמך נפתח|Document opened|El documento está abierto|Le document est ouvert|Документ открыт"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו לטעון את קורא ה-PDF",
+    "matches_en": "We could not load the PDF reader",
+    "matches_es": "No pudimos cargar el lector de PDF",
+    "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
+    "matches_ru": "Не удалось загрузить программу чтения PDF"
+   },
+   "within": 80
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker.min.js*",
+   "error": {
+    "selector": "#sd-status",
+    "matches": "לא הצלחנו לטעון את קורא ה-PDF",
+    "matches_en": "We could not load the PDF reader",
+    "matches_es": "No pudimos cargar el lector de PDF",
+    "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
+    "matches_ru": "Не удалось загрузить программу чтения PDF"
+   },
+   "within": 100
+  }
+ ],
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  }
+ ],
+ "inherit": false
+}

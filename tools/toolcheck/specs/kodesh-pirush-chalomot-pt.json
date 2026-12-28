@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pirush-chalomot/pt/",
+ "steps": [
+  {
+   "fill": "[data-g70-filter]",
+   "value": "Quien ve un"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "contains": "27 resultados"
+ },
+ "inherit": false
+}

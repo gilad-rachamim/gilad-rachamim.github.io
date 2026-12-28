@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/yamim-bashana/pt/",
+ "steps": [
+  {
+   "fill": "[data-g49-heb]",
+   "value": "5788"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-hebout]",
+  "contains": "355 días"
+ },
+ "inherit": false
+}

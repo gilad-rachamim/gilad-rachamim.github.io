@@ -1,0 +1,32 @@
+{
+ "page": "/limudim/siyum-masechet/pt/",
+ "steps": [
+  {
+   "select": "#sm-type",
+   "value": "o"
+  },
+  {
+   "fill": "#sm-oname",
+   "value": "Libro de prueba"
+  },
+  {
+   "fill": "#sm-ocount",
+   "value": "10"
+  },
+  {
+   "fill": "#sm-names",
+   "value": "Ana\nLuisa"
+  },
+  {
+   "click": "#sm-form button[type=\"submit\"]"
+  },
+  {
+   "click": "#sm-next"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-view",
+  "contains": "1 de 10 · 10%"
+ },
+ "inherit": false
+}

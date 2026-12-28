@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/mail/pt/",
+ "steps": [
+  {
+   "fill": "#pg-to",
+   "value": "el director del colegio"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "Escriba un correo para: el director del colegio\\."
+ },
+ "inherit": false
+}

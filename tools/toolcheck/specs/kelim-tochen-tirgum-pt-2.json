@@ -1,0 +1,99 @@
+{
+ "page": "/kelim/tochen/tirgum/pt/",
+ "steps": [
+  {
+   "select": "#tg-from",
+   "value": "he"
+  },
+  {
+   "upload": "#tg-voicefile",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "#tg-src",
+  "contains": "בדיקת הקלטה בעברית"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-tirgum.gilad4049.workers.dev/*",
+   "json": {
+    "t": "תרגום לדוגמה"
+   }
+  },
+  {
+   "url": "*api.mymemory.translated.net/*",
+   "json": {
+    "responseStatus": 200,
+    "responseData": {
+     "translatedText": "תרגום לדוגמה"
+    }
+   }
+  },
+  {
+   "url": "*/tamlul/warm",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*/tamlul/run",
+   "json": {
+    "token": "t1"
+   }
+  },
+  {
+   "url": "*/tamlul/status/*",
+   "json": {
+    "status": "COMPLETED",
+    "segments": [
+     {
+      "text": "בדיקת הקלטה בעברית"
+     }
+    ]
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*/assets/demo/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {}
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*/tamlul/run",
+   "error": {
+    "selector": "#tg-status",
+    "matches": "שרת התמלול לא עונה",
+    "matches_en": "The transcription server is not responding",
+    "matches_es": "El servidor de transcripción no responde",
+    "matches_fr": "Le serveur de transcription ne répond pas",
+    "matches_ru": "Сервер расшифровки не отвечает"
+   },
+   "within": 130
+  },
+  {
+   "block": "*/tamlul/status/*",
+   "error": {
+    "selector": "#tg-status",
+    "matches": "שרת התמלול לא עונה",
+    "matches_en": "The transcription server is not responding",
+    "matches_es": "El servidor de transcripción no responde",
+    "matches_fr": "Le serveur de transcription ne répond pas",
+    "matches_ru": "Сервер расшифровки не отвечает"
+   },
+   "within": 70
+  }
+ ],
+ "inherit": false
+}

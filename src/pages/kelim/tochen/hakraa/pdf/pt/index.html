@@ -1,0 +1,158 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tochen_hakraa_pdf_pt",
+ "title": "Ler PDF em voz alta em hebraico: faça grátis",
+ "description": "Ler PDF em voz alta em hebraico com voz humana: envie um PDF ou Word, escolha voz masculina ou feminina e baixe o MP3. Use grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se lê um PDF em hebraico em voz alta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique em \\\"Enviar arquivo ou imagens\\\", selecione o documento e depois em \\\"Converter em áudio\\\". O primeiro trecho toca em segundos.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para ler em voz alta um arquivo direto do Google Drive?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No Drive, clique em \\\"Compartilhar\\\", escolha \\\"Qualquer pessoa com o link\\\", cole o link na página e clique em \\\"Buscar do Drive\\\". São aceitos PDF, Word, arquivo de texto, documento do Google e apresentação do Google, de até 20 MB.\"}}, {\"@type\": \"Question\", \"name\": \"Por que não foi encontrado texto no meu PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quase sempre porque é uma digitalização. Tente selecionar uma palavra com o mouse: se não conseguir, é uma imagem.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para converter um PDF em MP3?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Depois da conversão, clique em \\\"Baixar como MP3\\\" e passe para o celular ou para o carro.\"}}, {\"@type\": \"Question\", \"name\": \"O hebraico sai invertido, o que faço?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alguns arquivos antigos guardam as letras em ordem visual. Tente exportar o documento de novo a partir do original, ou copie para o Word e confira se as frases estão corretas.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para ler apenas algumas páginas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim: copie-as e cole na caixa de texto, ou use a lista de capítulos.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona com arquivo protegido por senha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Primeiro salve uma cópia sem proteção, se você tiver permissão.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto custa para ler um documento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. Sem cadastro e sem anúncios; há apenas uma cota diária de voz compartilhada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ocr-engine.js\" defer></script><script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-pt.js\" defer></script>",
+ "og_title": "Ler PDF em voz alta em hebraico: faça grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "Texto para voz em hebraico",
+   "/kelim/tochen/hakraa/pt/"
+  ],
+  [
+   "Leitura de PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ler PDF em voz alta em hebraico <bdi>PDF</bdi> em hebraico: do arquivo à voz</h1>
+  <p class="sub">Envie um arquivo <bdi>PDF</bdi> ou <bdi>Word</bdi>, clique em "Converter para áudio" e ouça o documento com uma voz humana. Você pode baixá-lo como arquivo <bdi>MP3</bdi> e ouvi-lo no caminho.</p>
+  <p class="hk-free">Grátis · Sem cadastro · Sem anúncios · Acessível com leitor de tela e teclado</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. O texto para ler</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Enviar um arquivo ou imagens</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Fotografar uma página</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (também escaneado), Word, texto ou fotos de páginas da galeria. Os escaneamentos e as fotos são lidos no próprio dispositivo.</p>
+    <label for="hk-drive">ou cole um link do Google Drive (compartilhado com "qualquer pessoa com o link"):</label>
+    <div class="hk-row">
+      <input type="url" id="hk-drive" class="hk-drive" dir="ltr" inputmode="url" placeholder="https://drive.google.com/file/d/...">
+      <button type="button" class="btn btn-line" id="hk-drive-go">Importar do Drive</button>
+    </div>
+    <label for="hk-src">Ou cole aqui o texto:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Quem lê</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voz de homem</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voz de mulher</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. O que ler</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Leitura completa, palavra por palavra</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Resumo em áudio curto do documento</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Converter em arquivo de áudio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Interromper a conversão</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Ler com a voz do dispositivo</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progresso da conversão"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Reprodutor</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Reproduzir</button>
+      <button type="button" class="btn btn-line" id="hk-back">Voltar 15 segundos</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avançar 15 segundos</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Capítulo anterior</button>
+      <button type="button" class="btn btn-line" id="hk-next">Próximo capítulo</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Velocidade de leitura</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lenta, 0,75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1,25x</option>
+        <option value="1.5">1,5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2,5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Baixar como arquivo MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Capítulos</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Mostrar o texto que está sendo lido</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="O texto que está sendo lido"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Minhas leituras</h2>
+    <p class="note">Ficam salvas só neste dispositivo. Abra-as e continue ouvindo de onde parou.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Insira a ferramenta no seu site (organizações, bibliotecas e instituições)</summary>
+    <p class="note">Copie esta linha em uma página do seu site e a ferramenta aparecerá ali exatamente como é: grátis, sem cadastro e sem anúncios.</p>
+    <label for="hk-embed-code" class="sr">Linha para inserir</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copiar a linha</button>
+  </details>
+  <p class="hk-by">Uma ferramenta do <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">projeto de ferramentas de Gilad Rachamim</a> – grátis, para todos.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Leitura de PDF: ouça o documento em vez de lê-lo</h2>
+  <p>Um arquivo PDF é prático para imprimir, mas nem tanto para ler no celular, onde é preciso ampliar e arrastar cada linha. Os visualizadores mostram a página e, no máximo, a leem com uma voz metálica. Aqui o documento vira áudio com uma voz humana que você pode levar consigo.</p>
+  <h3>Quais PDFs podem ser lidos</h3>
+  <p>Qualquer arquivo em que seja possível selecionar palavras com o mouse: um artigo, um folheto, uma circular de um escritório, um regulamento, um livro digital. A ferramenta junta as linhas cortadas em frases, para que a voz não pare no fim de cada linha. Uma digitalização ou uma foto é apenas uma imagem, e não há nada para ler; passe antes um reconhecimento de caracteres em outro programa, ou cole o texto a partir de uma fonte digital.</p>
+  <h3>Leitura em voz alta de documento do Google Drive</h3>
+  <p>Não precisa baixar nem enviar. Cole o link do arquivo, e ele abre aqui como um arquivo que você enviou. O arquivo precisa estar compartilhado com "qualquer pessoa com o link". O texto inteiro entra na caixa, mas a voz humana tem uma cota diária, então um livro inteiro não será lido nela em um único dia.</p>
+  <h3>Leitura de documentos Word</h3>
+  <p>Os arquivos docx também são lidos diretamente. Um arquivo com a extensão antiga doc é aberto no Word e salvo novamente como docx. Um documento em inglês pode antes passar pelo <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Tradução de documentos</a> e ouvir em hebraico.</p>
+  <h3>Tabelas, notas de rodapé e duas colunas</h3>
+  <p>Aqui o PDF complica qualquer leitor: números de página, cabeçalhos e notas de rodapé podem se intrometer no meio de uma frase, e uma tabela soa como uma lista de números. Em uma página de duas colunas convém revisar a ordem dos trechos na janela do texto lido. Se algo se misturou, copie para a caixa apenas os parágrafos que quiser.</p>
+  <h3>Pule direto para a seção certa</h3>
+  <p>Títulos como "<span lang="he" dir="rtl">מבוא"</span> (introdução), "<span lang="he" dir="rtl">פרק שני"</span> (segundo capítulo) ou "<span lang="he" dir="rtl">סיכום"</span> (resumo) viram uma lista em que se pode clicar; assim, em um folheto de quarenta páginas, você pula para a parte que lhe interessa. A porcentagem de avanço mostra quanto falta, e ao voltar à página o arquivo espera você em "Minhas leituras" no ponto em que parou.</p>
+  <h3>Resumo falado de um PDF antes de decidir</h3>
+  <p>Um documento longo e não sabe se é do seu interesse? Escolha "Breve resumo falado" e em um ou dois minutos você saberá do que se trata, qual é o principal e qual é a conclusão. Um resumo automático pode deixar passar um detalhe, então, em um contrato, uma resolução oficial ou um documento médico, ouça o texto completo.</p>
+  <h3>Seu arquivo não é enviado a um servidor</h3>
+  <p>O PDF é decodificado pelo navegador no seu dispositivo. Um arquivo vindo de um link do Drive passa pelo servidor do site até chegar ao navegador, sem ser salvo. Somente as palavras, porção por porção, saem para o serviço de voz do Google, e nenhuma cópia é guardada no site. Holerite ou prontuário médico, que contêm dados identificadores, pense bem antes de enviar.</p>
+  <p>Relacionado a documentos: <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/">Leitor para qualquer texto</a>, <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/">Um livro inteiro em áudio</a>, <a class="gold" href="/kelim/tochen/hakraa/">Página principal de leitura</a>, <a class="gold" href="/kelim/negishut/">Acessibilidade</a>, <a class="gold" href="/kelim/tochen/">Mais ferramentas de texto</a>. <a class="gold" href="/kelim/pratiut/">Como as informações são guardadas</a> · <a class="gold" href="/kelim/">Todas as ferramentas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se lê um PDF em hebraico em voz alta?</summary><p>Clique em "Enviar arquivo ou imagens", selecione o documento e depois em "Converter em áudio". O primeiro trecho toca em segundos.</p></details>
+  <details><summary>Dá para ler em voz alta um arquivo direto do Google Drive?</summary><p>Sim. No Drive, clique em "Compartilhar", escolha "Qualquer pessoa com o link", cole o link na página e clique em "Buscar do Drive". São aceitos PDF, Word, arquivo de texto, documento do Google e apresentação do Google, de até 20 MB.</p></details>
+  <details><summary>Por que não foi encontrado texto no meu PDF?</summary><p>Quase sempre porque é uma digitalização. Tente selecionar uma palavra com o mouse: se não conseguir, é uma imagem.</p></details>
+  <details><summary>Dá para converter um PDF em MP3?</summary><p>Sim. Depois da conversão, clique em "Baixar como MP3" e passe para o celular ou para o carro.</p></details>
+  <details><summary>O hebraico sai invertido, o que faço?</summary><p>Alguns arquivos antigos guardam as letras em ordem visual. Tente exportar o documento de novo a partir do original, ou copie para o Word e confira se as frases estão corretas.</p></details>
+  <details><summary>Dá para ler apenas algumas páginas?</summary><p>Sim: copie-as e cole na caixa de texto, ou use a lista de capítulos.</p></details>
+  <details><summary>Funciona com arquivo protegido por senha?</summary><p>Não. Primeiro salve uma cópia sem proteção, se você tiver permissão.</p></details>
+  <details><summary>Quanto custa para ler um documento?</summary><p>Nada. Sem cadastro e sem anúncios; há apenas uma cota diária de voz compartilhada.</p></details>
+</section>

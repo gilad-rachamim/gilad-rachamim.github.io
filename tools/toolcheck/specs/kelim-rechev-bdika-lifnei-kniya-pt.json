@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/rechev/bdika-lifnei-kniya/pt/",
+ "steps": [
+  {
+   "fill": "#rb [data-id=\"car\"]",
+   "value": "Toyota Yaris 2021"
+  },
+  {
+   "fill": "#rb [data-id=\"km\"]",
+   "value": "42.500"
+  }
+ ],
+ "expect": {
+  "selector": "#rb-out",
+  "matches": "Marca, modelo y año: Toyota Yaris 2021\\n• Kilometraje: 42\\.500"
+ },
+ "inherit": false
+}
