@@ -23,7 +23,7 @@
     }
     q(r, '[data-make]').addEventListener('click', make);
     q(r, '[data-example]').addEventListener('click', function () { ids.forEach(function (i, n) { q(r, '#g112-' + i).value = EX[n]; }); make(); });
-    q(r, '[data-copy]').addEventListener('click', function () { if (out.value) copy(out.value, st); else st.textContent = 'קודם בנו שלד.'; });
+    q(r, '[data-g112-copy]').addEventListener('click', function () { if (out.value) copy(out.value, st); else st.textContent = 'קודם בנו שלד.'; });
   }
 
   var W = {
@@ -50,8 +50,8 @@
       last.forEach(function (w) { var li = document.createElement('li'); li.textContent = w; list.appendChild(li); });
       st.textContent = 'הוגרלו ' + last.length + ' מילים. נשארו ' + decks[c].length + ' בסבב הזה.';
     });
-    q(r, '[data-copy]').addEventListener('click', function () { copy([].map.call(list.children, function (li) { return li.textContent; }).join(', '), st); });
-    q(r, '[data-print]').addEventListener('click', function () { window.print(); });
+    q(r, '[data-g112-copy]').addEventListener('click', function () { copy([].map.call(list.children, function (li) { return li.textContent; }).join(', '), st); });
+    q(r, '[data-g112-print]').addEventListener('click', function () { window.print(); });
   }
 
   function eretz(r) {

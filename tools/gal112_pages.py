@@ -63,7 +63,7 @@ ref_widget = (
     + inp('g112-next', 'מה תעשו אחרת בפעם הבאה?', 'למשל: אכין שלוש שאלות אפשריות מראש')
     + '<div class="g73-btns"><button type="button" class="g73-b g73-main" data-make>בנו לי שלד</button>'
     '<button type="button" class="g73-b" data-example>דוגמה מלאה</button>'
-    '<button type="button" class="g73-b" data-copy>העתקה</button></div>'
+    '<button type="button" class="g73-b" data-g112-copy>העתקה</button></div>'
     '<textarea class="g73-in g112-out" data-out rows="12" aria-label="הרפלקציה שלכם"></textarea>'
     '<p class="g73-status" data-status role="status"></p></div>')
 
@@ -151,7 +151,7 @@ words_widget = (
     '<option value="tchuna">תכונות</option></select>'
     '<label class="g73-l" for="g112-n">כמה מילים</label><select class="g73-in" id="g112-n"><option>1</option><option>3</option><option selected>5</option><option>10</option><option>20</option></select>'
     '<div class="g73-btns"><button type="button" class="g73-b g73-main" data-gen>הגרילו מילים</button>'
-    '<button type="button" class="g73-b" data-copy>העתקה</button><button type="button" class="g73-b" data-print>הדפסה</button></div>'
+    '<button type="button" class="g73-b" data-g112-copy>העתקה</button><button type="button" class="g73-b" data-g112-print>הדפסה</button></div>'
     '<ul class="g112-words" data-list aria-live="polite"><li>כלב</li><li>מטריה</li><li>לרקוד</li><li>אופה</li><li>ים</li></ul>'
     '<p class="g73-status" data-status role="status"></p></div>')
 

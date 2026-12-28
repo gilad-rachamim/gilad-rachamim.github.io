@@ -118,14 +118,12 @@
         say('כותבים מילה באות ' + letter + ' בכל קטגוריה.');
       } else if (b.hasAttribute('data-stop')) { clearInterval(timer); say('עצרנו. משווים תשובות ומסמנים ניקוד.'); }
       else if (b.hasAttribute('data-share')) wa('משחקים ארץ עיר? האות שלי: ' + (letter || '?'));
-      else if (b.hasAttribute('data-print')) window.print();
     });
   }
 
   function letterList(r) {
     on(r, function (b) {
       if (b.hasAttribute('data-l')) { press(r, '[data-l]', b); $$(r, '[data-row]').forEach(function (x) { x.hidden = !!b.dataset.l && x.dataset.row !== b.dataset.l; }); }
-      else if (b.hasAttribute('data-print')) window.print();
     });
   }
 
