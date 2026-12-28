@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/ikar-vetafel/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "קרמבו"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "מברכים שהכל"
+ },
+ "timeout": 30
+}
