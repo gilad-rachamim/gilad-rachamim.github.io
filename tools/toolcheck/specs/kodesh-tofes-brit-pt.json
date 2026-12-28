@@ -1,0 +1,23 @@
+{
+ "page": "/kodesh/tofes-brit/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#tb-parents",
+   "value": "Família Teste"
+  },
+  {
+   "fill": "#tb-birth",
+   "value": "2027-01-05"
+  },
+  {
+   "fill": "#tb-btime",
+   "value": "10:00"
+  }
+ ],
+ "expect": {
+  "selector": "#tb-moed",
+  "contains": "Terça-feira"
+ },
+ "timeout": 60
+}

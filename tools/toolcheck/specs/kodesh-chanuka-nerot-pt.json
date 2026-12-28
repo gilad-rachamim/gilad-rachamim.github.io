@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/chanuka/nerot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#cn-place",
+   "value": "32.79,34.99"
+  }
+ ],
+ "expect": {
+  "selector": "#cn-where",
+  "contains": "Haifa"
+ },
+ "timeout": 60
+}
