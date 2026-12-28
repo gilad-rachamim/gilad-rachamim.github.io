@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_dmey_leida_es",
+ "title": "Subsidio por maternidad 2026: calcule el suyo",
+ "description": "Subsidio por maternidad 2026: según su salario y meses de trabajo, vea el monto diario, los días y el total de Bituaj Leumí. Calcule gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-dmey-leida.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto subsidio por maternidad se cobra por día en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El mayor entre el salario de los últimos 3 meses dividido por 90 y el de los últimos 6 meses dividido por 180, hasta un tope de 1,752.33 ₪ por día. Por ejemplo, un salario de 15,000 ₪ al mes da 500 ₪ por día.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas semanas se cobra el subsidio por maternidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"15 semanas (105 días) con derecho completo y 8 semanas (56 días) con derecho parcial. En un parto de mellizos se agregan 3 semanas por cada niño adicional con derecho completo y 2 con derecho parcial.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos meses de trabajo se necesitan para cobrar el subsidio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para el derecho completo: 10 de los 14 meses anteriores a dejar de trabajar, o 15 de 22. Para el derecho parcial: 6 de los 14 meses. No hace falta que sean consecutivos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el tope del subsidio por maternidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"1,752.33 ₪ por día, unos 52,570 ₪ al mes, en el monto vigente desde el 1 de enero de 2026. Quien tiene un salario mayor recibe el tope.\"}}, {\"@type\": \"Question\", \"name\": \"¿El subsidio por maternidad es bruto o neto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bruto. Del subsidio se descuentan el impuesto a la renta, el aporte a Bituaj Leumí y el seguro de salud, así que lo que entra en la cuenta es menor.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora sirve para trabajadoras independientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Para una independiente el monto se fija según los anticipos y la liquidación de impuestos, así que conviene usar el simulador de Bituaj Leumí.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-dmey-leida-es.js\" defer></script>",
+ "og_title": "Subsidio por maternidad 2026: calcule el suyo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de subsidio por maternidad",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Subsidio por maternidad 2026: calculadora</h1>
+  <p class="sub">Escriba su salario y sus meses de trabajo, y vea cuánto subsidio por maternidad recibe por día, cuántos días y cuánto en total. En bruto, antes de descuentos.</p>
+</header>
+
+<div class="tool" id="dl-tool">
+  <div class="field"><label for="dl-m3">Salario bruto mensual promedio de los últimos 3 meses completos (₪)</label><input id="dl-m3" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr" aria-describedby="dl-m3-h"><small id="dl-m3-h">Los 3 meses completos anteriores a dejar de trabajar, como en los recibos de sueldo.</small></div>
+  <div class="field"><label for="dl-m6">Salario bruto mensual promedio de los últimos 6 meses completos (₪)</label><input id="dl-m6" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr" aria-describedby="dl-m6-h"><small id="dl-m6-h">Bituaj Leumí (Seguro Nacional de Israel) paga según el mayor de los dos cálculos. Si el salario no cambió, escriba el mismo importe.</small></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="dl-m14">Meses de trabajo en los 14 meses anteriores a dejar de trabajar</label><input id="dl-m14" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr"></div>
+    <div class="field"><label for="dl-m22">Meses de trabajo en los 22 meses anteriores a dejar de trabajar</label><input id="dl-m22" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="dl-kids">Cuántos niños nacieron (mellizos: 2)</label><input id="dl-kids" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr"></div>
+  <p id="dl-warn" class="ma-note" role="alert" hidden></p>
+  <div id="dl-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Subsidio por maternidad por día, bruto:</span><br><b class="ns-big" id="dl-day"></b><br><span id="dl-daysub"></span></div>
+    <div class="dl-kpi"><div><span>Días con derecho</span><b id="dl-days"></b></div><div><span>Total</span><b id="dl-total"></b></div></div>
+    <p class="dl-actions">Aproximadamente <b id="dl-month"></b> al mes (30 días), antes de descontar el impuesto a la renta y los aportes.</p>
+    <p class="dl-actions"><button type="button" class="btn btn-line btn-sm" id="dl-copy">Copiar el resultado</button> <span id="dl-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación para empleadas asalariadas, en bruto antes de descuentos, según el sitio de Bituaj Leumí. El importe real lo determina Bituaj Leumí. Esto no es asesoría legal.</p>
+  <p class="disclaimer">Actualizado a 2026. Actualizaremos los datos de 2027 cuando se publiquen oficialmente.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de subsidio por maternidad 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/bruto-neto/">💼 Bruto y neto</a> · <a href="/kesef/nekudot-zikui/">puntos de crédito (en hebreo)</a> · <a href="/kesef/pitzuyim-pitorin/">📄 Indemnización por despido</a> · <a href="/kesef/yeladim/">👶 Ahorro por hijo</a> · <a href="/kesef/taktziv/">Presupuesto (en hebreo)</a> · <a href="/kesef/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de subsidio por maternidad 2026: cuánto se cobra y por cuánto tiempo</h2>
+  <p>Una mujer que da a luz y tiene derecho al subsidio por maternidad recibe de Bituaj Leumí un pago diario en lugar del salario, durante 15 semanas con derecho completo o 8 semanas con derecho parcial. La calculadora de arriba obtiene el monto diario, el número de días de derecho y el total según las reglas de 2026, sin registro y sin anuncios. El monto es bruto y el cálculo es para asalariadas. Las trabajadoras independientes se calculan de otra manera, y más abajo se explica cómo.</p>
+  <h2>Cuánto subsidio por maternidad se cobra por día</h2>
+  <p>El monto diario es el mayor de dos cálculos: el salario de los 3 meses completos y consecutivos anteriores a dejar de trabajar dividido por 90, o el salario de los 6 meses completos y consecutivos anteriores a dejar de trabajar dividido por 180. Un salario alto en los últimos tres meses, por ejemplo tras un aumento, favorece el primer cálculo, y un salario que bajó favorece el segundo. No se cuenta nada por encima del tope.</p>
+  <h3>El tope diario en 2026</h3>
+  <p>Desde el 1 de enero de 2026, el tope diario es de 1,752.33 ₪ por día, es decir, unos 52,570 ₪ en un mes de 30 días. Quien tiene un salario mensual más alto recibe el tope, y la diferencia no se paga.</p>
+  <h2>Cuántas semanas se cobran: 15 o 8</h2>
+  <p>Quien cumple todo el período de calificación tiene derecho a 15 semanas, que son 105 días de derecho. Quien cumple el período parcial tiene derecho a 8 semanas, que son 56 días de derecho. En un parto de mellizos o más se agregan, por cada niño adicional, 3 semanas con derecho completo y 2 semanas con derecho parcial. La hospitalización de la madre o del bebé puede extender el período, y en situaciones especiales (por ejemplo, un niño con una discapacidad compleja reconocida) hay un suplemento. La calculadora no calcula estas extensiones.</p>
+  <h2>Período de calificación: cuántos meses de trabajo se necesitan</h2>
+  <p>El derecho al subsidio por maternidad depende de los meses en que usted trabajó y por los que se pagaron aportes a Bituaj Leumí:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Derecho</th><th scope="col">Meses de trabajo necesarios</th><th scope="col">Shavuot</th></tr></thead><tbody><tr><td>Completo</td><td>10 de los 14 meses anteriores a dejar de trabajar, o 15 de 22</td><td>15</td></tr><tr><td>Parcial</td><td>6 de los 14 meses anteriores a dejar de trabajar</td><td>8</td></tr></tbody></table>
+  <p>No hace falta que sean consecutivos, y una parte de un mes cuenta como mes de trabajo. El trabajo en el extranjero, el servicio militar y el servicio nacional pueden contar en el período de calificación, según las reglas de Bituaj Leumí. La calculadora revisa la calificación según los meses que ingresó, y si no hay derecho mostrará una explicación e importes solo de ejemplo.</p>
+  <h2>Ejemplos según el sueldo</h2>
+  <p>Con salario fijo y derecho completo de 105 días:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Salario mensual</th><th scope="col">Subsidio por día</th><th scope="col">Al mes (30 días)</th><th scope="col">Total por 105 días</th></tr></thead><tbody><tr><td>8,000 ₪</td><td>266.67 ₪</td><td>8,000 ₪</td><td>28,000 ₪</td></tr><tr><td>12,000 ₪</td><td>400.00 ₪</td><td>12,000 ₪</td><td>42,000 ₪</td></tr><tr><td>15,000 ₪</td><td>500.00 ₪</td><td>15,000 ₪</td><td>52,500 ₪</td></tr><tr><td>20,000 ₪</td><td>666.67 ₪</td><td>20,000 ₪</td><td>70,000 ₪</td></tr><tr><td>30,000 ₪</td><td>1,000.00 ₪</td><td>30,000 ₪</td><td>105,000 ₪</td></tr><tr><td>60,000 ₪</td><td>1,752.33 ₪ (tope)</td><td>52,570 ₪</td><td>183,995 ₪</td></tr></tbody></table>
+  <p>Con un salario de hasta unos 52,000 ₪ al mes, el subsidio por maternidad es aproximadamente igual al salario bruto, así que la diferencia en la cuenta bancaria se debe sobre todo a los descuentos.</p>
+  <h2>Qué se descuenta del subsidio</h2>
+  <p>El subsidio por maternidad es un ingreso gravable. De él se descuentan el impuesto a la renta, los aportes a Bituaj Leumí y el seguro de salud. Por eso lo que entra en la cuenta es menor que lo que muestra la calculadora. Para estimar el neto puede comparar con la calculadora <a href="/kesef/bruto-neto/">Bruto a neto</a>, y revisar <a href="/kesef/nekudot-zikui/">puntos de crédito (en hebreo)</a> que le corresponden a la madre después del parto.</p>
+  <h2>Trabajadoras independientes: cómo se calcula</h2>
+  <p>Una trabajadora independiente tiene derecho si estaba registrada como tal en Bituaj Leumí y pagó los aportes hasta el día en que dejó de trabajar; además, cualquier deuda con Bituaj Leumí debe estar regularizada. El monto se fija según los anticipos pagados en los tres meses anteriores a dejar de trabajar, comparados con la liquidación del año anterior si la hay, y cuando llega la liquidación del año del parto se vuelve a calcular. Esta calculadora no calcula a independientes, así que conviene usar el simulador de Bituaj Leumí.</p>
+  <h2>Qué más conviene revisar después del parto</h2>
+  <p>Durante la licencia también se conservan derechos del empleador: acumulación de vacaciones e indemnización, y en algunos convenios también aportes a la pensión. Los derechos al terminar el empleo se pueden ver en <a href="/kesef/pitzuyim-pitorin/">la calculadora de indemnización por despido (en hebreo)</a>, y el costo del nuevo bebé en la planificación <a href="/kesef/taktziv/">Presupuesto (en hebreo)</a> familiar. Para ahorrar para el niño desde el primer día está <a href="/kesef/yeladim/">calculadora de ahorro por hijo</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos provienen del sitio del <a href="https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/ShiureyLeda.aspx" rel="noopener" target="_blank">Bituaj Leumí: monto del subsidio por maternidad</a> (monto vigente desde 1.1.2026), la página <a href="https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/default.aspx" rel="noopener" target="_blank">Subsidio por maternidad</a> y las páginas de condiciones de derecho y período de derecho. Se comprobaron el 3 de diciembre de 2026. Si los importes cambian durante el año, use los del sitio de Bituaj Leumí; también puede verificarlo en el simulador oficial.</p>
+  <p>La calculadora es gratis, sin límite, sin registro y sin anuncios, y el cálculo se hace en su navegador. Es parte del proyecto de herramientas de Gilad Rachamim, una obra de jésed (bondad) sin fines de lucro.</p>
+<p>Vea también: <a class="gold" href="/kesef/chufshat-leida-lagever/">Licencia de paternidad</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto subsidio por maternidad se cobra por día en 2026?</summary><p>El mayor entre el salario de los últimos 3 meses dividido por 90 y el de los últimos 6 meses dividido por 180, hasta un tope de 1,752.33 ₪ por día. Por ejemplo, un salario de 15,000 ₪ al mes da 500 ₪ por día.</p></details>
+  <details><summary>¿Cuántas semanas se cobra el subsidio por maternidad?</summary><p>15 semanas (105 días) con derecho completo y 8 semanas (56 días) con derecho parcial. En un parto de mellizos se agregan 3 semanas por cada niño adicional con derecho completo y 2 con derecho parcial.</p></details>
+  <details><summary>¿Cuántos meses de trabajo se necesitan para cobrar el subsidio?</summary><p>Para el derecho completo: 10 de los 14 meses anteriores a dejar de trabajar, o 15 de 22. Para el derecho parcial: 6 de los 14 meses. No hace falta que sean consecutivos.</p></details>
+  <details><summary>¿Cuál es el tope del subsidio por maternidad?</summary><p>1,752.33 ₪ por día, unos 52,570 ₪ al mes, en el monto vigente desde el 1 de enero de 2026. Quien tiene un salario mayor recibe el tope.</p></details>
+  <details><summary>¿El subsidio por maternidad es bruto o neto?</summary><p>Bruto. Del subsidio se descuentan el impuesto a la renta, el aporte a Bituaj Leumí y el seguro de salud, así que lo que entra en la cuenta es menor.</p></details>
+  <details><summary>¿La calculadora sirve para trabajadoras independientes?</summary><p>No. Para una independiente el monto se fija según los anticipos y la liquidación de impuestos, así que conviene usar el simulador de Bituaj Leumí.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

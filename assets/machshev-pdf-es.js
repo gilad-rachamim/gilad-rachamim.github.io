@@ -16,16 +16,25 @@
   var file = null, result = null, url = null, busy = false, run = 0;
 
   function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
-  function script(src) {
+  function script(src, name) {
     return new Promise(function (ok, bad) {
-      if (document.querySelector('script[src="' + src + '"]')) { ok(); return; }
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); };
+      var s = document.createElement('script'), t = setTimeout(fail, 60000);
+      function fail() { clearTimeout(t); s.remove(); bad(new Error('load')); }
+      s.src = src; s.onload = function () { clearTimeout(t); if (window[name]) ok(); else fail(); }; s.onerror = fail;
       document.head.appendChild(s);
+    });
+  }
+  // worker של PDF.js שלא נטען (סינון אינטרנט) לא מחזיר תשובה אף פעם, לכן יש מגבלת זמן לפתיחה
+  function openPdf(data) {
+    var task = window.pdfjsLib.getDocument({ data: data, isEvalSupported: false });
+    return new Promise(function (ok, bad) {
+      var t = setTimeout(function () { bad(new Error('load')); task.destroy(); }, 60000);
+      task.promise.then(function (d) { clearTimeout(t); ok(d); }, function (e) { clearTimeout(t); bad(/worker/i.test(e && e.message) ? new Error('load') : e); });
     });
   }
   var libs = null;
   function loadLibs() {
-    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js'), script(V + 'pdf-lib/pdf-lib.min.js')]).then(function () {
+    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js', 'pdfjsLib'), script(V + 'pdf-lib/pdf-lib.min.js', 'PDFLib')]).then(function () {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
     });
     libs.catch(function () { libs = null; });
@@ -91,7 +100,7 @@
     var limB = st.l ? st.l * 1048576 * 0.97 : 0;
     var steps = [[st.d, st.q]].concat(LADDER.filter(function (s) { return s[0] <= st.d && (s[0] < st.d || s[1] < st.q); }));
     loadLibs().then(function () { return readBuf(file); }).then(function (buf) {
-      return window.pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+      return openPdf(new Uint8Array(buf));
     }).then(function (doc) {
       src = doc; n = doc.numPages;
       return (function attempt() {

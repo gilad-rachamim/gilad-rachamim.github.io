@@ -1,4 +1,4 @@
-// English transcription tool (hakelim.com/kelim/tamlul/en/ and its sub-pages). The Hebrew tool is assets/tamlul.js.
+// English transcription tool (hakelim.com/kelim/tamlul/en/ and its sub-pages). The Hebrew tool is tamlul.js.
 // The browser converts the file to 16 kHz mono WAV, cuts it into 150 s pieces and sends them one after another
 // to the /tamlul-intl route of the gilad-hub Worker. Server contract and limits: the Worker enforces them.
 // All interface text is in T, so another language only needs another T.
@@ -269,12 +269,28 @@
     warmAt = Date.now();
     fetch(API + '/warm', { method: 'POST' }).catch(function () {});
   }
+  // time guard (27.12.2026): a server or filter that never answers must not leave the page transcribing forever
+  var moved = 0;
+  function upload(body) {   // XHR, not fetch: upload progress keeps a big file on a slow network alive
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest(), t0 = Date.now();
+      var iv = setInterval(function () { if (Date.now() - Math.max(t0, moved) > 60000) { clearInterval(iv); rej(new Error('network')); x.abort(); } }, 2000);
+      x.open('POST', API + '/run'); x.setRequestHeader('Content-Type', 'application/json');
+      x.upload.onprogress = x.onprogress = function () { moved = Date.now(); };
+      x.onload = function () { clearInterval(iv); try { res(JSON.parse(x.responseText)); } catch (e) { res({ error: 'unavailable' }); } };
+      x.onerror = function () { clearInterval(iv); rej(new Error('network')); };
+      x.send(body);
+    });
+  }
+  function askStatus(token) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 20000);
+    return fetch(API + '/status/' + token, ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
   function run(body, label) {
     var t0 = Date.now();
     return (function attempt() {
-      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
-        .then(function (r) { return r.json().catch(function () { return { error: 'unavailable' }; }); },
-          function () { throw new Error('network'); })
+      return upload(body)
         .then(function (j) {
           if (j.token) return j.token;
           if ((j.error === 'ip_busy' || j.error === 'server_busy') && Date.now() - t0 < 300000) {
@@ -286,16 +302,19 @@
     })();
   }
   function poll(token, label) {
-    var t0 = Date.now();
+    var t0 = Date.now(), heard = t0, misses = 0;
     return new Promise(function (res, rej) {
       (function tick() {
-        fetch(API + '/status/' + token).then(function (r) { return r.json(); }).then(function (j) {
+        askStatus(token).then(function (j) {
+          heard = Date.now(); misses = 0;
           if (j.status === 'COMPLETED') return res(j.segments || []);
           if (j.status === 'FAILED' || j.status === 'CANCELLED' || j.status === 'TIMED_OUT' || j.error) return rej(new Error('failed'));
           say(label + (j.status === 'IN_QUEUE' ? T.queued : T.working), true);
           if (Date.now() - t0 > 20 * 60e3) return rej(new Error('timeout'));
           setTimeout(tick, Date.now() - t0 < 120e3 ? 1500 : 3000);
-        }).catch(function () { if (Date.now() - t0 > 20 * 60e3) rej(new Error('timeout')); else setTimeout(tick, 5000); });
+        }).catch(function () {   // a minute and a half without an answer: stop and show an error
+          if (Date.now() - t0 > 20 * 60e3 || (++misses >= 3 && Date.now() - heard > 90e3)) rej(new Error('network')); else setTimeout(tick, 5000);
+        });
       })();
     });
   }

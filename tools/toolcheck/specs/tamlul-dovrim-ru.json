@@ -1,0 +1,114 @@
+{
+ "page": "/kelim/tamlul/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#tl-spk"
+  },
+  {
+   "upload": "#tl-file",
+   "file": "fixtures/tamlul-speech.wav"
+  }
+ ],
+ "expect": {
+  "selector": "#tl-spk-status",
+  "matches": "один голос|Разделение по говорящим готово|говорящих"
+ },
+ "timeout": 150,
+ "mock": [
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul/*",
+   "json": {
+    "token": "t"
+   }
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul/status/*",
+   "json": {
+    "status": "COMPLETED",
+    "segments": [
+     {
+      "start": 0,
+      "end": 2,
+      "text": "שלום לכולם",
+      "words": [
+       {
+        "w": "שלום",
+        "s": 0.1,
+        "e": 0.9
+       },
+       {
+        "w": "לכולם",
+        "s": 1.0,
+        "e": 1.9
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul-intl/*",
+   "json": {
+    "token": "t"
+   }
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul-intl/status/*",
+   "json": {
+    "status": "COMPLETED",
+    "segments": [
+     {
+      "start": 0,
+      "end": 2,
+      "text": "שלום לכולם",
+      "words": [
+       {
+        "w": "שלום",
+        "s": 0.1,
+        "e": 0.9
+       },
+       {
+        "w": "לכולם",
+        "s": 1.0,
+        "e": 1.9
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*hakelim-media-c/*.onnx",
+   "error": {
+    "selector": "#tl-spk-status",
+    "matches": "לא הצלחתי לחלק",
+    "matches_ru": "Не удалось разделить"
+   },
+   "within": 100
+  },
+  {
+   "block": "*hakelim-media-c/*.wasm",
+   "error": {
+    "selector": "#tl-spk-status",
+    "matches": "לא הצלחתי לחלק",
+    "matches_ru": "Не удалось разделить"
+   },
+   "within": 100
+  }
+ ]
+}

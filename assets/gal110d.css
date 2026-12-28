@@ -1,0 +1,16 @@
+.g110d-l{display:block;margin:10px 0;font-weight:700}
+.g110d-l input,.g110d-l select{display:block;width:100%;max-width:320px;min-height:44px;margin-top:4px;font-size:1.05rem;padding:6px 10px;box-sizing:border-box}
+[data-g110d] button{min-height:44px;min-width:44px}
+.g110d-moon{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#g110d-pic svg{width:160px;height:160px;display:block}
+.g110d-out{flex:1;min-width:220px}
+.g110d-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.g110d-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.g110d-cal .h{font-weight:700}
+.g110d-cal button{background:none;border:1px solid #8886;border-radius:8px;padding:2px 0;min-width:0;min-height:56px;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}
+.g110d-cal button.on{border:3px solid #0a5cff}
+.g110d-cal svg{width:26px;height:26px;display:block;margin:2px auto}
+.g110d-cal small{display:block;font-size:.65rem;line-height:1.1}
+.g110d-res{line-height:1.8}
+.g110d-fb{font-weight:700}
+@media print{body.g110d-printing *{visibility:hidden}body.g110d-printing .g110d-print,body.g110d-printing .g110d-print *{visibility:visible}body.g110d-printing .g110d-print{position:absolute;top:0;right:0;left:0;background:#fff;color:#000}}

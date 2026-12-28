@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/zmanim/yerushalaim/es/",
+ "steps": [
+  {
+   "fill": "#zm-date",
+   "value": "2027-03-12"
+  }
+ ],
+ "expect": {
+  "selector": "#zm-res",
+  "matches": "(?s)^(?=.*Viernes, 3 Adar II 5787)(?=.*Alba \\(alot hashájar\\)\\s+04:41)(?=.*Salida del sol \\(netz\\)\\s+05:53)(?=.*Fin del horario del Shemá\\s+Maguén Avraham: 08:15\\s+08:51)(?=.*Mediodía \\(jatzot\\)\\s+(?:11:48|11:49))(?=.*Puesta del sol\\s+17:44)(?=.*Salida de las estrellas\\s+(?:18:20|18:21))(?=.*Shabat Parashá Pekudei)(?=.*17:04\\s+Encendido de velas, viernes\\s+\\(40 min antes)(?=.*18:22\\s+Salida de Shabat)"
+ },
+ "timeout": 30
+}

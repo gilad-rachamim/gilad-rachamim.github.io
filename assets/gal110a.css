@@ -1,0 +1,10 @@
+.g110a-opts{display:flex;flex-direction:column;gap:8px}
+.g110a-opts button{text-align:start}
+.g110a-opts button.ok{border-color:#0a7d33;background:#0a7d33;color:#fff}
+.g110a-opts button.no{border-color:#b3261e;background:#b3261e;color:#fff}
+.g110a-c{display:flex;align-items:center;gap:8px;min-height:44px}
+.g110a-c input{width:22px;height:22px}
+.g110a-cv{width:100%;height:auto;border-radius:12px;border:1px solid #8885}
+.g110a-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.g110a-grid li{display:flex;flex-direction:column;align-items:center;border:1px solid #8885;border-radius:12px;padding:8px 4px}
+.g110a-grid b{font-size:1.3rem}

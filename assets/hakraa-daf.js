@@ -25,21 +25,21 @@
       dev: 'מקריא בקול של המכשיר.', devSel: 'מקריא את הטקסט שסימנתם, בקול של המכשיר.', prep: 'מכין קול אנושי, כמה שניות…', hum: 'מקריא בקול אנושי.',
       mid: ' מתחיל מהמקום שמופיע במסך.', paused: 'ההקראה מושהית.', done: 'ההקראה הסתיימה.', none: 'לא נמצא בדף טקסט להקראה.', tap: 'לחצו "נגן" כדי להתחיל.',
       fb: { quota: 'המכסה היומית של הקול האנושי נגמרה. ממשיך בקול של המכשיר.', busy: 'שרת הקול עמוס כרגע. ממשיך בקול של המכשיר.', net: 'אין חיבור לשרת הקול. ממשיך בקול של המכשיר.' },
-      nd: { quota: 'המכסה היומית של הקול האנושי נגמרה, ובמכשיר הזה לא מותקן קול בעברית. אפשר לנסות שוב מחר.', busy: 'שרת הקול עמוס כרגע, ובמכשיר הזה לא מותקן קול בעברית. נסו שוב בעוד כמה דקות.', net: 'אין חיבור לאינטרנט, ובמכשיר הזה לא מותקן קול בעברית.' },
+      nd: { quota: 'המכסה היומית של הקול האנושי נגמרה, ובמכשיר הזה לא מותקן קול בעברית. אפשר לנסות שוב מחר.', busy: 'שרת הקול עמוס כרגע, ובמכשיר הזה לא מותקן קול בעברית. נסו שוב בעוד כמה דקות.', net: 'אין חיבור לשרת הקול (ייתכן שסינון האינטרנט חוסם אותו), ובמכשיר הזה לא מותקן קול בעברית.' },
       rateSet: 'מהירות פי ' },
     en: { btn: 'Listen', btnL: 'Listen to this page, or to the text you selected', region: 'Page reader', play: '▶ Play', pause: '⏸ Pause', prev: 'Previous paragraph', next: 'Next paragraph',
       rate: 'Speed', x: '×', toH: '🎙 Human voice', toD: 'Device voice', close: 'Close the reader',
       dev: 'Reading with the device voice.', devSel: 'Reading your selection with the device voice.', prep: 'Preparing a human voice, a few seconds…', hum: 'Reading with a human voice.',
       mid: ' Starting from what is on screen.', paused: 'Paused.', done: 'Finished reading.', none: 'No text to read on this page.', tap: 'Press Play to start.',
       fb: { quota: 'The daily human-voice quota is used up. Continuing with the device voice.', busy: 'The voice server is busy. Continuing with the device voice.', net: 'No connection to the voice server. Continuing with the device voice.' },
-      nd: { quota: 'The daily human-voice quota is used up, and this device has no voice for this language. Please try again tomorrow.', busy: 'The voice server is busy, and this device has no voice for this language. Please try again in a few minutes.', net: 'No internet connection, and this device has no voice for this language.' },
+      nd: { quota: 'The daily human-voice quota is used up, and this device has no voice for this language. Please try again tomorrow.', busy: 'The voice server is busy, and this device has no voice for this language. Please try again in a few minutes.', net: 'No connection to the voice server (an internet filter may be blocking it), and this device has no voice for this language.' },
       rateSet: 'Speed ×' },
     ru: { btn: 'Слушать', btnL: 'Слушать страницу или выделенный текст', region: 'Чтение страницы вслух', play: '▶ Слушать', pause: '⏸ Пауза', prev: 'Предыдущий абзац', next: 'Следующий абзац',
       rate: 'Скорость', x: '×', toH: '🎙 Живой голос', toD: 'Голос устройства', close: 'Закрыть чтение',
       dev: 'Читает голос устройства.', devSel: 'Читаю выделенный текст голосом устройства.', prep: 'Готовлю живой голос, несколько секунд…', hum: 'Читает живой голос.',
       mid: ' Начинаю с того, что на экране.', paused: 'Пауза.', done: 'Чтение закончено.', none: 'На странице нет текста для чтения.', tap: 'Нажмите «Слушать», чтобы начать.',
       fb: { quota: 'Дневной лимит живого голоса исчерпан. Продолжаю голосом устройства.', busy: 'Сервер голоса занят. Продолжаю голосом устройства.', net: 'Нет связи с сервером голоса. Продолжаю голосом устройства.' },
-      nd: { quota: 'Дневной лимит живого голоса исчерпан, а на устройстве нет голоса для этого языка. Попробуйте завтра.', busy: 'Сервер голоса занят, а на устройстве нет голоса для этого языка. Попробуйте через несколько минут.', net: 'Нет интернета, а на устройстве нет голоса для этого языка.' },
+      nd: { quota: 'Дневной лимит живого голоса исчерпан, а на устройстве нет голоса для этого языка. Попробуйте завтра.', busy: 'Сервер голоса занят, а на устройстве нет голоса для этого языка. Попробуйте через несколько минут.', net: 'Нет связи с сервером голоса (возможно, его блокирует интернет-фильтр), а на устройстве нет голоса для этого языка.' },
       rateSet: 'Скорость ×' }
   };
   var T = TXT[lang] || TXT.he;
@@ -269,10 +269,15 @@
     if (sk) { pub = 1; for (var i = seg.from; i < seg.to; i++) if (sk.indexOf(key(ses.U[i].t)) < 0) { pub = 0; break; } }
     for (var tries = 0; tries < 2; tries++) {
       var j = null;
+      var ac = window.AbortController ? new AbortController() : null, late = false;
+      // בלי תשובה (סינון אינטרנט) עוברים אחרי 30 שניות לקול המכשיר
+      var tm = setTimeout(function () { late = true; if (ac) ac.abort(); }, 30000);
       try {
-        var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: seg.t, voice: 'm', src: 'daf', pub: pub }) });
+        var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: seg.t, voice: 'm', src: 'daf', pub: pub }), signal: ac ? ac.signal : undefined });
         j = await r.json();
       } catch (e) { j = { error: 'net' }; }
+      clearTimeout(tm);
+      if (late) throw new Error('net');
       if (j && j.error && / 402$/.test(j.why || '')) throw new Error('quota');   // נגמר הקרדיט – עוברים מיד לקול המכשיר
       if (j && j.error) { if ((j.error === 'busy' || j.error === 'net') && !tries) { await wait(4000); continue; } throw new Error(j.error); }
       var a = j && j.audioContent ? { data: j.audioContent } : null;

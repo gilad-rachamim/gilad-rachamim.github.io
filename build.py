@@ -21,7 +21,7 @@ _ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.env
 LANG = _ap.parse_known_args()[0].lang
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash, itzuv, ext_tip, yukra
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks, focus, chadash, itzuv, ext_tip, yukra, tool_first
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 
@@ -574,7 +574,7 @@ def lazy_posters(html):
 def media_pages(html):
     """כתובות מדיה שהועברה -> מאגר המדיה; ודף שמוריד ממנה (או מרכיב כתובת בדפדפן) מקבל את assets/media-split.js."""
     new = media.rewrite(html)
-    js = re.search(r'<script src="/assets/(?:sipurim|promo-video)\.js', new)
+    js = re.search(r'<script src="/assets/(?:sipurim|promo-video)(?:-[a-z]{2})?\.js', new)
     if not js and (new == html or not re.search(r"<a [^>]*\sdownload\b", new)):
         return new
     tag = version_assets('<script src="/assets/media-split.js" defer></script>')
@@ -689,12 +689,17 @@ def mohel_site_lang(html, meta, lang, url):
     html = re.sub(r'<nav class="dock" aria-label="[^"]*">.*?</nav>', lambda m: dock, html, count=1, flags=re.S)
     return html
 
+def giur_base(lang):
+    """בסיס הקישורים של מסגרת הגיור. שפה בלי מדור גיור משלה (ספרדית) מקושרת לאנגלית, לא לדפים שלא קיימים."""
+    return f"/kodesh/giur/{lang}/" if (SRC / "kodesh/giur" / lang).is_dir() else "/kodesh/giur/en/"
+
+
 def giur_cta(lang, url):
     """בלוק פנייה לגילעד לברית מילה למבוגרים בסוף כל דף גיור (עברית/אנגלית/רוסית), חוץ מדף הברית עצמו."""
     from urllib.parse import quote
     if "/brit-mila-lager/" in url or "/kodesh/giur/" not in url:
         return ""
-    base = "/kodesh/giur/" if lang == "he" else f"/kodesh/giur/{lang}/"
+    base = "/kodesh/giur/" if lang == "he" else giur_base(lang)
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     if lang == "he":
         h, pp, b1, b2 = ("צריכים ברית מילה למבוגרים או הטפת דם ברית?",
@@ -817,7 +822,7 @@ def lang_frame(html, meta, url):
     if not giur and not MOHEL_TOOLS.match(url.replace(BASE, "")):
         return generic_lang_page(html, lang, url)
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
-    base = f"/kodesh/giur/{lang}/" if giur else f"/kodesh/mohalim/{lang}/"
+    base = giur_base(lang) if giur else f"/kodesh/mohalim/{lang}/"
     if not giur:
         wa = "https://wa.me/972584049049?text=" + quote(MOHEL_FRAME[lang]["wa_text"])
     if giur:
@@ -2609,6 +2614,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     elif url_path.startswith("/kodesh/giur/") and '<section class="fb no-print"' in html:
         html = html.replace('<section class="fb no-print"', giur_cta("he", url_path) + '<section class="fb no-print"', 1)
     html = tool_perks(html, url_path, meta, meta.get("site"))
+    html = tool_first.apply(url_path, html, meta)  # הכלי ראשון ומועדפים בכל דף: tools/tool_first.py
     if url_path == "/kelim/":
         html = dom_counts(html)
     if "<!--KATALOG-" in html:

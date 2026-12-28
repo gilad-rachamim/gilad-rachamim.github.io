@@ -21,10 +21,12 @@
   function used(how, extra) { try { if (window.toolUsed) window.toolUsed('tamlul_haalaa', Object.assign({ how: how }, extra || {})); } catch (e) { /* בלי מעקב */ } }
   function botLink() { return info && info.bot ? 'https://t.me/' + encodeURIComponent(info.bot) : 'https://t.me/'; }
 
-  function call(path, init) {
-    return fetch(API + tok + path, init).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; });
-    });
+  // מגבלת זמן לכל פנייה (27.12.2026): שרת או סינון שלא עונים מסתיימים בהודעה, לא בהמתנה בלי סוף
+  function call(path, init, ms) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, ms || 20000);
+    return fetch(API + tok + path, ac ? Object.assign({}, init, { signal: ac.signal }) : init).then(function (r) {
+      return r.json().catch(function () { if (ac && ac.signal.aborted) throw new Error('timeout'); return {}; }).then(function (j) { clearTimeout(t); j._s = r.status; return j; });
+    }).catch(function (e) { clearTimeout(t); throw e; });
   }
 
   if (!/^[0-9a-f]{24}$/.test(tok)) {
@@ -46,7 +48,7 @@
     } else {
       say('משהו לא עבד. נסו לרענן את הדף.', 'ha-err');
     }
-  }).catch(function () { say('אין חיבור לשרת. בדקו את האינטרנט ורעננו את הדף.', 'ha-err'); });
+  }).catch(function () { say('אין חיבור לשרת. בדקו את האינטרנט ורעננו את הדף. אם זה חוזר, כנראה שסינון האינטרנט חוסם את ההעלאה.', 'ha-err'); });
 
   // אורך ההקלטה מהדפדפן (בשביל מכסת השעות). פורמט שהדפדפן לא מכיר = בלי אורך, והשרת בודק לבד.
   function probe(f) {
@@ -89,32 +91,46 @@
 
   window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = ''; } });
 
+  // XHR ולא fetch: כל עוד משהו עולה לא קוטעים, גם ברשת איטית. 45 שניות בלי שום תזוזה = תקוע
+  var moved = 0;
+  function put(url, body) {
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest(), t0 = Date.now();
+      var iv = setInterval(function () { if (Date.now() - Math.max(t0, moved) > 45000) { clearInterval(iv); rej(Object.assign(new Error('stall'), { stall: true })); x.abort(); } }, 2000);
+      x.open('PUT', url); x.setRequestHeader('Content-Type', 'application/octet-stream');
+      x.upload.onprogress = x.onprogress = function () { moved = Date.now(); };
+      x.onload = function () { clearInterval(iv); res({ status: x.status, ok: x.status >= 200 && x.status < 300 }); };
+      x.onerror = function () { clearInterval(iv); rej(new Error('net')); };
+      x.send(body);
+    });
+  }
+
   async function putPart(i, part) {
     var blob = file.slice(i * part, Math.min(file.size, (i + 1) * part));
-    for (var a = 0; a < 6; a++) {
+    for (var a = 0, stalls = 0; a < 6 && stalls < 2; a++) {
       try {
-        var r = await fetch(API + tok + '/part/' + i, { method: 'PUT', body: blob, headers: { 'Content-Type': 'application/octet-stream' } });
+        var r = await put(API + tok + '/part/' + i, blob);
         if (r.ok) return;
         if (r.status === 410 || r.status === 400) throw Object.assign(new Error('fatal ' + r.status), { fatal: true });
-      } catch (e) { if (e.fatal) throw e; }
+      } catch (e) { if (e.fatal) throw e; if (e.stall) stalls++; }
       await sleep(1500 * (a + 1));
     }
     throw new Error('part ' + i);
   }
 
   async function sendParts(list, part, total) {
-    var next = 0, done = total - list.length, t0 = Date.now();
+    var next = 0, done = total - list.length, t0 = Date.now(), bad = false;
     function show() {
       var p = Math.floor(done / total * 100);
       say('📤 מעלה… ' + p + '%<div class="ha-bar"><i style="width:' + p + '%"></i></div><small>לא לסגור את הדף עד שההעלאה נגמרת.</small>');
     }
     show();
     async function worker() {
-      while (next < list.length) {
+      while (!bad && next < list.length) {
         var i = list[next++];
-        await putPart(i, part);
+        try { await putPart(i, part); } catch (e) { bad = true; throw e; }
         done++;
-        show();
+        if (!bad) show();   // שלא ידרוס את הודעת השגיאה
       }
     }
     await Promise.all([worker(), worker(), worker()]);
@@ -129,7 +145,7 @@
     try { if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch (e) { lock = null; }
     try {
       say('⏳ מתחיל…');
-      var s = await call('/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: file.name, size: file.size, type: file.type, dur: dur ? Math.round(dur) : 0 }) });
+      var s = await call('/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: file.name, size: file.size, type: file.type, dur: dur ? Math.round(dur) : 0 }) }, 30000);
       if (!s.ok) {
         busy = false;
         $('ha-go').disabled = false;
@@ -142,10 +158,10 @@
       var all = [];
       for (var i = 0; i < s.parts; i++) all.push(i);
       var ms = await sendParts(all, s.part, s.parts);
-      var d = await call('/done', { method: 'POST' });
+      var d = await call('/done', { method: 'POST' }, 60000);
       if (d._s === 409 && d.missing && d.missing.length) {                 // חלק שהלך לאיבוד בדרך: שוב רק אותו
         await sendParts(d.missing, s.part, s.parts);
-        d = await call('/done', { method: 'POST' });
+        d = await call('/done', { method: 'POST' }, 60000);
       }
       busy = false;
       if (!d.ok) return say('ההעלאה הסתיימה, אבל שרת התמלול לא קיבל אותה. כתבו לבוט, ונבדוק מה קרה 🙏', 'ha-err');
@@ -161,7 +177,7 @@
       busy = false;
       $('ha-go').disabled = false;
       $('ha-file').disabled = false;
-      say('ההעלאה נעצרה (כנראה האינטרנט נפל). לוחצים שוב על "להעלות ולתמלל", וזה ממשיך.', 'ha-err');
+      say('ההעלאה נעצרה (האינטרנט נפל, או שסינון חוסם את השרת). לוחצים שוב על "להעלות ולתמלל", וזה ממשיך.', 'ha-err');
     } finally {
       try { if (lock) lock.release(); } catch (e) { /* כבר שוחרר */ }
     }

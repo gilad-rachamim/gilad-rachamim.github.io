@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "siyum-masechet",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "siyum_masechet_es",
+ "title": "Siyum masejet en javruta: marque cada daf y compártalo",
+ "description": "Siyum masejet compartido: elija un tratado, marque cada daf, vea el avance de cada uno y envíe el enlace por WhatsApp. Úselo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/seo-tbl.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-siyum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se termina un tratado junto con una javruta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elijan el tratado y escriban los nombres de quienes estudian. Cada uno marca los daf que estudió, y la tabla muestra cuánto estudió cada uno y cuántos daf estudiaron juntos. Envíe a la javruta el enlace actualizado; la otra persona lo abre, marca y lo devuelve.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos daf por día hacen falta para terminar un tratado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Agregue una fecha meta y la tabla lo calcula. Por ejemplo, en Sucá hay 55 daf (del daf 2 al 56): con un daf por día se termina en poco menos de dos meses, y con dos daf por día en cerca de un mes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se comparten las marcas sin registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toda la tabla está dentro del enlace, sin servidor y sin que guardemos nombres. Cuando abre un enlace de su javruta, las marcas de la otra persona se combinan con las suyas. Cada uno marca solo lo propio, así que no hay conflictos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede estudiar así también Mishná, Tanaj u otro libro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede elegir un tratado de Mishná, un libro del Tanaj, o escribir otro libro y su cantidad de capítulos o partes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se recibe un recordatorio diario para estudiar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pulse «Agregar recordatorio al calendario» y recibirá un evento diario hasta la fecha final, con el siguiente daf por estudiar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay certificado de siyum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Al terminar aparece un enlace para imprimir el certificado de siyum masejet.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si uno de los dos avanza más rápido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hay problema. La tabla muestra el avance de cada uno y, por separado, cuántos daf estudiaron ambos. Quien va adelante puede seguir avanzando y volver a los daf a los que la javruta todavía no llegó.\"}}, {\"@type\": \"Question\", \"name\": \"¿Pueden estudiar más de dos personas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hasta ocho personas en una tabla. Cada una marca lo suyo, y la tabla muestra cuántos daf estudiaron todas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Y si cambié de celular o borré los datos del navegador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La tabla queda en el último enlace que envió o recibió. Ábralo y el avance vuelve. Por eso conviene guardar el último mensaje de WhatsApp.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-es.js\"></script><script src=\"/assets/limudim-siyum-es.js\"></script>",
+ "og_title": "Siyum masejet en javruta: marque cada daf y compártalo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Siyum de un tratado en javrutá",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Siyum masejet: tabla compartida para la javruta</h1>
+  <p class="sub">Elija un tratado, marque daf por daf y vea cuánto estudió cada uno y cuánto falta para terminar. La javruta recibe un enlace y marca de su lado.</p>
+</header>
+
+<div class="tool">
+  <p class="status sm-note" id="sm-note" hidden aria-live="polite"></p>
+  <div id="sm-board" hidden>
+    <div class="panel" id="sm-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="sm-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a la javruta</a>
+        <button class="btn btn-line" type="button" id="sm-ics">Agregar recordatorio al calendario</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="sm-copy">Copiar enlace actualizado</button><button class="linkish" type="button" id="sm-again">Tablero nuevo</button></div>
+      <p class="status" id="sm-copy-st" aria-live="polite"></p>
+      <p class="note">Después de marcar, envíe el enlace actualizado a su javruta. Cuando lo abra, las marcas de usted se combinan con las suyas.</p>
+    </div>
+  </div>
+
+  <form class="panel no-print" id="sm-form" novalidate>
+    <div id="sm-new" style="display:grid;gap:.9rem">
+      <h2>Tablero nuevo</h2>
+      <div class="row2">
+        <div class="field"><label for="sm-type">Qué se estudia</label><select id="sm-type"><option value="g">Guemará (Bavlí)</option><option value="m">Mishná</option><option value="t">Tanaj</option><option value="o">Otro libro</option></select></div>
+        <div class="field" id="sm-book-w"><label for="sm-book">Qué tratado / libro</label><select id="sm-book"></select></div>
+      </div>
+      <div id="sm-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="sm-oname">Nombre del libro</label><input id="sm-oname" type="text" maxlength="40" placeholder="Por ejemplo: Rambam, Hiljot Shabat"></div>
+        <div class="row2">
+          <div class="field"><label for="sm-ocount">Cuánto tiene</label><input id="sm-ocount" type="number" min="1" max="2000" inputmode="numeric" placeholder="Por ejemplo, 30"></div>
+          <div class="field"><label for="sm-ounit">De qué</label><select id="sm-ounit"><option>Capítulos</option><option>Hojas (daf)</option><option>Simanim</option><option>Páginas</option></select></div>
+        </div>
+      </div>
+      <div class="field"><label for="sm-names">Nombres de quienes estudian, uno por línea</label><textarea id="sm-names" rows="3" placeholder="Hadar Shmuel"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="sm-goal">Terminar antes del <span class="opt">(opcional)</span></label><input id="sm-goal" type="date"></div>
+        <div class="field"><label for="sm-title">Nombre de la tabla <span class="opt">(opcional)</span></label><input id="sm-title" type="text" maxlength="50" placeholder="Siyum de Sucá en Gaza"></div>
+      </div>
+      <p class="status" id="sm-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Abrir tabla de seguimiento</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Sin registro y sin servidor. La tabla solo está en el enlace que usted envía.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Siyum de un tratado en javrutá: tabla compartida, marque daf por daf" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · El proyecto de herramientas de Gilad Rachamim · Gratis, sin límites, sin registro y sin anuncios</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Siyum de un tratado en javrutá: daf por daf hasta el final</h2>
+  <p>Quien empieza un tratado con una javruta conoce la situación: al principio se estudia con entusiasmo, y a la semana ya no está claro quién va dónde. Aquí hay una sola tabla que muestra justamente eso. Elija un tratado, por ejemplo Sucá, Berajot o Bava Metzía, escriba los nombres de quienes estudian, y cada uno marca los daf que estudió. La tabla muestra cuántos daf estudió cada uno, cuántos estudiaron juntos y cuánto falta para terminar.</p>
+  <h3>Cuántos daf tiene cada tratado</h3>
+  <p>La tabla conoce la cantidad de daf de cada tratado del Talmud Bavlí, desde el daf 2 hasta el último, y en el tratado Tamid desde el daf 26. En todo el Talmud hay unos 2,700 daf, y los tratados grandes como Bava Batra y Shabat tienen más de ciento cincuenta cada uno. A un daf por día, seis días a la semana, un tratado pequeño se termina en dos o tres semanas, y uno grande lleva medio año o más.</p>
+  <div class="seo-tbl-wrap"><table class="seo-tbl"><thead><tr><th>Tratado</th><th>Daf por estudiar</th><th>Semanas a un daf por día (seis días a la semana)</th></tr></thead><tbody><tr><td>Brajot</td><td>63</td><td>11</td></tr><tr><td>Shabat</td><td>156</td><td>26</td></tr><tr><td>Sucá</td><td>55</td><td>10</td></tr><tr><td>Rosh Hashaná</td><td>34</td><td>6</td></tr><tr><td>Meguilá</td><td>31</td><td>6</td></tr><tr><td>Bava Metzía</td><td>118</td><td>20</td></tr><tr><td>Bava Batra</td><td>175</td><td>30</td></tr><tr><td>Makot</td><td>23</td><td>4</td></tr><tr><td>Horayot</td><td>13</td><td>3</td></tr></tbody></table></div>
+  <h3>Cómo se calculan los daf por día</h3>
+  <p>Agregue una fecha meta, por ejemplo antes de una festividad o para una azkará, y verá cuántos daf por día hay que estudiar para llegar. Sin fecha meta, la tabla muestra una proyección según su ritmo hasta hoy: si estudió diez daf en dos semanas, le dirá cuándo terminará si sigue así. Quien pierde algunos días ve enseguida cómo cambia la fecha, y puede ponerse al día.</p>
+  <h3>Cómo marca la javruta sin registrarse</h3>
+  <p>Aquí no hay cuenta ni servidor. Toda la tabla está dentro del enlace. Después de marcar, pulse «Enviar a la javruta» y envíe por WhatsApp el enlace actualizado. Cuando la javruta lo abre, las marcas de usted se combinan con las suyas; cada uno marca solo lo propio, así que no hay conflictos. Los nombres quedan solo entre quienes estudian.</p>
+  <h3>Recordatorio diario con el siguiente daf</h3>
+  <p>Pulse «Agregar recordatorio al calendario» y recibirá un evento diario a las ocho de la mañana hasta la fecha final, con el nombre del tratado y el siguiente daf. Si quiere estudiar cada día a otra hora, puede cambiarla en el calendario. Junto a cada daf hay un enlace para abrirlo en Sefaria, así que desde el celular pasa directo de la tabla al estudio.</p>
+  <h3>También Mishná, Tanaj y otros libros</h3>
+  <p>La misma tabla sirve para un tratado de Mishná, un libro del Tanaj o cualquier libro del que escriba el nombre y la cantidad de capítulos. Al terminar hay un enlace para imprimir el <a class="gold" href="/kodesh/teuda/">certificado de siyum</a>.</p>
+  <h3>Consejos para que el estudio en javruta funcione</h3>
+  <p>Fijen una hora, aunque sea media hora. Decidan de antemano qué hacer cuando alguien pierde un día: recuperarlo en Shabat o seguir adelante. Resuman en pocas palabras cada daf que estudien. Y fijen una fecha de cierre y un pequeño encuentro para celebrarlo, porque una fecha meta es lo que sostiene el estudio en el tiempo.</p>
+  <h3>Qué se hace el día del siyum</h3>
+  <p>Se acostumbra hacer una pequeña seudat mitzvá con familia y amigos, decir palabras de Torá y concluir con el texto del Hadrán y el Kadish. Los textos del siyum varían entre comunidades, así que conviene preguntar al rabino o elegir el que se acostumbra entre ustedes. Para estudiar en un grupo grande que se reparte el material, está <a class="gold" href="/limudim/kvutza/">Estudio compartido en grupo (en hebreo)</a>, y para un ritmo diario según la fecha, está <a class="gold" href="/limudim/yomi/">Estudio diario</a>. Quien quiera estudiar con todo el mundo encontrará <a class="gold" href="/limudim/olami/">El Daf Yomí</a>, y para dedicar un estudio está <a class="gold" href="/limudim/ilui/">Estudio por la elevación del alma y por el mérito (en hebreo)</a>. El siyum grupal de Tehilim le espera en <a class="gold" href="/kodesh/tehillim/">Siyum de Tehilim con un enlace</a>.</p>
+  <h3>Un estudio que todos pueden hacer</h3>
+  <p>La tabla es sencilla a propósito: sin puntos, sin clasificaciones, sin competidores. Solo quién estudió qué y cuándo se termina. Sirve para dos amigos, para padre e hijo, para maestro y alumno y para un grupo pequeño en la sinagoga, en cualquier celular.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <p><strong>¿Estudian cada semana en un grupo fijo?</strong> En el <a href="/limudim/chaluka/">reparto de estudio en grupo</a>  se abre un tablero con un solo enlace, cada uno toma una parte y marca "Estudié", y el tablero se renueva cada semana.</p>
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se termina un tratado junto con una javruta?</summary><p>Elijan el tratado y escriban los nombres de quienes estudian. Cada uno marca los daf que estudió, y la tabla muestra cuánto estudió cada uno y cuántos daf estudiaron juntos. Envíe a la javruta el enlace actualizado; la otra persona lo abre, marca y lo devuelve.</p></details>
+  <details><summary>¿Cuántos daf por día hacen falta para terminar un tratado?</summary><p>Agregue una fecha meta y la tabla lo calcula. Por ejemplo, en Sucá hay 55 daf (del daf 2 al 56): con un daf por día se termina en poco menos de dos meses, y con dos daf por día en cerca de un mes.</p></details>
+  <details><summary>¿Cómo se comparten las marcas sin registro?</summary><p>Toda la tabla está dentro del enlace, sin servidor y sin que guardemos nombres. Cuando abre un enlace de su javruta, las marcas de la otra persona se combinan con las suyas. Cada uno marca solo lo propio, así que no hay conflictos.</p></details>
+  <details><summary>¿Se puede estudiar así también Mishná, Tanaj u otro libro?</summary><p>Sí. Puede elegir un tratado de Mishná, un libro del Tanaj, o escribir otro libro y su cantidad de capítulos o partes.</p></details>
+  <details><summary>¿Cómo se recibe un recordatorio diario para estudiar?</summary><p>Pulse «Agregar recordatorio al calendario» y recibirá un evento diario hasta la fecha final, con el siguiente daf por estudiar.</p></details>
+  <details><summary>¿Hay certificado de siyum?</summary><p>Sí. Al terminar aparece un enlace para imprimir el certificado de siyum masejet.</p></details>
+  <details><summary>¿Qué pasa si uno de los dos avanza más rápido?</summary><p>No hay problema. La tabla muestra el avance de cada uno y, por separado, cuántos daf estudiaron ambos. Quien va adelante puede seguir avanzando y volver a los daf a los que la javruta todavía no llegó.</p></details>
+  <details><summary>¿Pueden estudiar más de dos personas?</summary><p>Sí, hasta ocho personas en una tabla. Cada una marca lo suyo, y la tabla muestra cuántos daf estudiaron todas.</p></details>
+  <details><summary>¿Y si cambié de celular o borré los datos del navegador?</summary><p>La tabla queda en el último enlace que envió o recibió. Ábralo y el avance vuelve. Por eso conviene guardar el último mensaje de WhatsApp.</p></details>
+</section>
+<!--/seo-txt-->

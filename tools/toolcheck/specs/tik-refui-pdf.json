@@ -1,0 +1,43 @@
+{
+ "page": "/kelim/briut/tik-refui/",
+ "steps": [
+  {
+   "click": "[data-act=\"bayit_all\"]"
+  },
+  {
+   "click": "[data-act=\"tab\"][data-id=\"files\"]:visible"
+  },
+  {
+   "upload": "input[data-chg=\"file_add\"]",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "textarea",
+  "matches": "שלום"
+ },
+ "timeout": 60,
+ "unused_vendor": [
+  "assets/vendor/tesseract/"
+ ],
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": ".tr-warn",
+    "matches": "לא הצלחנו לטעון את רכיב הקריאה",
+    "matches_ru": "Не удалось загрузить модуль чтения"
+   },
+   "within": 80
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker.min.js*",
+   "error": {
+    "selector": ".tr-warn",
+    "matches": "לא הצלחנו לטעון את רכיב הקריאה",
+    "matches_ru": "Не удалось загрузить модуль чтения"
+   },
+   "within": 100
+  }
+ ]
+}

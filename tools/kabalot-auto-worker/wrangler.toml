@@ -11,6 +11,10 @@ main = "kabalot-auto-worker.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
 
+# ה-Web app של צינור הלידים (tools/leads-apps-script.gs): שם מסמנים את הקונה
+[vars]
+LEADS_URL = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"
+
 [[kv_namespaces]]
 binding = "KABALOT"
 id = "75124813bbb74757b9916b1ef0ead785"

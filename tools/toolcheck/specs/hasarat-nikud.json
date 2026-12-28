@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/hasarat-nikud/",
+ "steps": [
+  {
+   "click": "#g110b-clear"
+  }
+ ],
+ "expect": {
+  "selector": ".g110b-stat",
+  "contains": "הדביקו טקסט בתיבה העליונה."
+ },
+ "timeout": 30
+}

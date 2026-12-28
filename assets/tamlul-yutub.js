@@ -6,12 +6,18 @@
   // שתי כתובות לאותו שרת: סינון אינטרנט שחוסם אחת מהן לא עוצר את הכלי (23.11.2026)
   var APIS = ['https://yt.hakelim.com', 'https://kelim-yutub.gilad4049.workers.dev'];
   var API = APIS[0];
-  function call(path, opts, n) {
-    n = n || 0;
-    return fetch(API + path, opts).then(function (r) { return r.json(); }).catch(function (e) {
+  // fetch עם מגבלת זמן (27.12.2026): שרת שלא עונה נחשב כישלון, ולא ממתינים לו לנצח
+  function req(url, opts, ms, as) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, ms);
+    return fetch(url, ac ? Object.assign({}, opts, { signal: ac.signal }) : opts).then(function (r) { return r[as || 'json'](); })
+      .then(function (x) { clearTimeout(t); return x; }, function (e) { clearTimeout(t); throw e; });
+  }
+  function call(path, opts, n, ms) {
+    n = n || 0; ms = ms || 20000;
+    return req(API + path, opts, ms).catch(function (e) {
       if (n >= APIS.length * 2 - 1) throw e;
       API = APIS[(APIS.indexOf(API) + 1) % APIS.length];
-      return new Promise(function (ok) { setTimeout(ok, n < APIS.length - 1 ? 0 : 1500); }).then(function () { return call(path, opts, n + 1); });
+      return new Promise(function (ok) { setTimeout(ok, n < APIS.length - 1 ? 0 : 1500); }).then(function () { return call(path, opts, n + 1, ms); });
     });
   }
   // שפה (18.12.2026): עברית כברירת מחדל, צרפתית לפי <html lang>. הודעות שהשרת מחזיר בעברית לא מוצגות בשפה אחרת
@@ -26,7 +32,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $('yt-form'), inp = $('yt-url'), by = $('yt-by'), times = $('yt-times'), go = $('yt-go');
   var box = $('yt-status'), msg = $('yt-msg'), bar = $('yt-bar'), res = $('yt-result'), err = $('yt-err');
-  var timer = null, started = 0, lastStatus = '';
+  var timer = null, started = 0, lastStatus = '', heard = 0, misses = 0;
 
   function ev(name, extra) { try { if (window.kelimEv) window.kelimEv(name, extra || {}); } catch (e) { /* בלי מדידה */ } }
   function show(el, on) { if (el) el.hidden = !on; }
@@ -85,7 +91,7 @@
     show(res, true);
     var pre = $('yt-text');
     pre.textContent = T({ he: 'טוען את הטקסט…', fr: 'Chargement du texte…' });
-    fetch(API + j.txt).then(function (r) { return r.text(); }).then(function (t) {
+    req(API + j.txt, {}, 30000, 'text').then(function (t) {
       pre.textContent = '';
       t.split('\n').forEach(function (line) {            // כותרות מודגשות, השאר טקסט רגיל
         var m = /^(#{1,2}) (.*)$/.exec(line), el;
@@ -100,7 +106,8 @@
 
   function poll(id) {
     clearTimeout(timer);
-    call('/status/' + id).then(function (j) {
+    call('/status/' + id, {}, 0, 12000).then(function (j) {
+      heard = Date.now(); misses = 0;
       if (!j.ok) { fail(M(j.msg, T({ he: 'התמלול הזה כבר לא נמצא. אפשר להדביק את הקישור שוב.', fr: 'Cette transcription est introuvable. Vous pouvez coller le lien à nouveau.' }))); return; }
       if (j.status === 'done') {
         if (lastStatus && lastStatus !== 'done' && window.toolUsed) window.toolUsed(null, { kind: j.kind, dur_min: Math.round((j.dur || 0) / 60) });
@@ -109,7 +116,13 @@
       if (j.status === 'failed') { ev('yutub_fail', { kind: j.kind }); fail(M(j.msg, E_GEN)); return; }
       lastStatus = j.status; setProgress(j);
       timer = setTimeout(function () { poll(id); }, document.hidden ? 15000 : 5000);
-    }).catch(function () { timer = setTimeout(function () { poll(id); }, 10000); });
+    }).catch(function () {   // דקה וחצי בלי תשובה: מציגים הודעה ומחזירים את הטופס. מספר המשימה נשאר בכתובת
+      if (++misses >= 2 && Date.now() - heard > 90000) {
+        fail(T({ he: 'לא מצליחים לקבל תשובה משרת התמלול. אם התמלול כבר התחיל הוא ממשיך שם, ואפשר לרענן את הדף בעוד כמה דקות. אם זה חוזר, כנראה שסינון האינטרנט אצלכם חוסם את התמלול.', fr: 'Le serveur de transcription ne répond pas. Si la transcription a déjà commencé, elle continue : actualisez la page dans quelques minutes. Si cela se répète, c’est sans doute que le filtre internet de votre connexion la bloque.' }));
+        return;
+      }
+      timer = setTimeout(function () { poll(id); }, 10000);
+    });
   }
 
   function submit(url) {
@@ -126,7 +139,7 @@
         if (!j.ok) { fail(M(j.msg, E_GEN)); return; }
         ev('yutub_submit', { kind: j.kind, cached: j.status === 'done' ? 1 : 0 });
         try { history.replaceState(null, '', location.pathname + location.search + '#t=' + j.id); } catch (e) { location.hash = 't=' + j.id; }
-        poll(j.id);
+        heard = Date.now(); misses = 0; poll(j.id);
       })
       .catch(function () { fail(T({ he: 'לא הצלחנו להגיע לשרת התמלול. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כנראה שסינון האינטרנט אצלכם חוסם את ', fr: 'Nous n’avons pas pu joindre le serveur de transcription. Vous pouvez réessayer dans un instant. Si cela se répète, c’est sans doute que le filtre internet de votre connexion bloque ' }) + (NA ? T({ he: 'הכלי.', fr: 'cet outil.' }) : T({ he: 'התמלול מיוטיוב.', fr: 'la transcription YouTube.' })), true); });
   }
@@ -143,7 +156,7 @@
   // חזרה לדף עם #t=<משימה>, או כניסה מהאתר של הכולל עם ?s=<שם השיעור בכתובת>
   var m = location.hash.match(/t=([a-f0-9]{16})/);
   var q = new URLSearchParams(location.search);
-  if (m) { started = Date.now(); setProgress({ status: 'queued', pos: 1 }); poll(m[1]); }
+  if (m) { started = heard = Date.now(); setProgress({ status: 'queued', pos: 1 }); poll(m[1]); }
   else if (NA && /^[\w-]{3,120}$/.test(q.get('s') || '')) { inp.value = 'https://nahalat-avot.com/lesson/' + q.get('s'); submit(inp.value); }
   else if (!NA && q.get('u')) { inp.value = normalize(q.get('u')); }
 })();

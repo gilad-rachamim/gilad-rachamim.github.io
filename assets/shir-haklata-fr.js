@@ -23,9 +23,23 @@
 
   // ---------- Worker ----------
   var W = null, wid = 0, wcb = {};
+  // המנוע או המקודד חסומים/תקועים: 60 שניות בלי תשובה ובלי התקדמות = כשל, ומתחילים worker חדש בפעם הבאה
+  var wt = null;
+  function dead() {
+    clearTimeout(wt); if (W) W.terminate(); W = null;
+    var all = wcb; wcb = {}; Object.keys(all).forEach(function (k) { all[k]({ error: 'load' }); });
+  }
+  function watch() { clearTimeout(wt); if (Object.keys(wcb).length) wt = setTimeout(dead, 60000); }
   function work(msgObj, transfer, onProgress) {
-    if (!W) { W = new Worker('/assets/shir-dsp-worker.js'); W.onmessage = function (e) { var d = e.data; if (d.progress != null) { if (W._p) W._p(d.progress); return; } var cb = wcb[d.id]; delete wcb[d.id]; if (cb) cb(d); }; }
-    return new Promise(function (res, rej) { msgObj.id = ++wid; W._p = onProgress; wcb[msgObj.id] = function (d) { d.error ? rej(new Error(d.error)) : res(d); }; W.postMessage(msgObj, transfer || []); });
+    if (!W) {
+      W = new Worker('/assets/shir-dsp-worker.js'); W.onerror = dead;
+      W.onmessage = function (e) { var d = e.data; if (d.progress != null) { watch(); if (W._p) W._p(d.progress); return; } var cb = wcb[d.id]; delete wcb[d.id]; watch(); if (cb) cb(d); };
+    }
+    return new Promise(function (res, rej) { msgObj.id = ++wid; W._p = onProgress; wcb[msgObj.id] = function (d) { d.error ? rej(new Error(d.error)) : res(d); }; watch(); W.postMessage(msgObj, transfer || []); });
+  }
+  // כשל טעינה (כולל importScripts של lamejs) מקבל הסבר בשפת הדף
+  function why(err, other) {
+    return /^load$|importScripts|NetworkError/.test(err && err.message || '') ? 'Impossible de charger l’encodeur. Vérifiez la connexion Internet (ou le filtre) et réessayez.' : other + ' (' + (err && err.message || '') + ')';
   }
 
   // ---------- חלקים ומופעים ----------
@@ -209,7 +223,7 @@
   $('sh-listen').onclick = function () {
     used('listen');
     if (!anyRec()) { stopAll(); var p = M.play(tl, { lead: true }, karaoke, stopAll); player = p; $('sh-stop').hidden = false; msg('Pas encore d’enregistrement : lecture avec la voix témoin.'); return; }
-    msg('Préparation…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'Lecture de la chanson avec votre voix.'); });
+    msg('Préparation…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'Lecture de la chanson avec votre voix.'); }, function (err) { msg(why(err, 'Une erreur s’est produite. Réessayez.')); });
   };
   $('sh-stop').onclick = function () { stopAll(); if (mic) { mic.getTracks().forEach(function (t) { t.stop(); }); mic = null; busy = false; } msg(''); };
   $('sh-mp3').onclick = function () {
@@ -218,11 +232,11 @@
     var sr = recs[Object.keys(recs)[0]].sr;
     voicesAll(st().strength).then(function (v) {
       var oc = new OfflineAudioContext(2, Math.ceil((tl.total + 0.5) * sr), sr); buildMix(oc, oc.destination, 0, v, sr, {}); return oc.startRendering();
-    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('Prêt ! Téléchargez, partagez ou passez au clip.'); }, function (err) { busy = false; msg('La création du fichier a échoué. Réessayez. (' + (err && err.message || '') + ')'); });
+    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('Prêt ! Téléchargez, partagez ou passez au clip.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'La création du fichier a échoué. Réessayez.')); });
   };
   $('sh-demo-mp3').onclick = function () {
     if (busy) return; busy = true; msg('Création du MP3 avec voix témoin…'); used('mp3_demo');
-    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('Prêt ! Voici le fichier avec la voix témoin.'); }, function (err) { busy = false; msg('Une erreur s’est produite. Réessayez. (' + (err && err.message || '') + ')'); });
+    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('Prêt ! Voici le fichier avec la voix témoin.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'Une erreur s’est produite. Réessayez.')); });
   };
   $('sh-songs').onchange = function () { stopAll(); S.select(this.value); used('switch'); load(); };
   var go = $('sh-go'); if (go && go.tagName === 'A') go.addEventListener('click', function () { used('next'); });

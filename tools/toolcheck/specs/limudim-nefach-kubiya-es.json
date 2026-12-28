@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/nefach-kubiya/es/",
+ "steps": [
+  {
+   "fill": "[data-v]",
+   "value": "4"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "\\b64\\b"
+ }
+}

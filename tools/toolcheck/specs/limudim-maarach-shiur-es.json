@@ -1,0 +1,20 @@
+{
+ "page": "/limudim/maarach-shiur/es/",
+ "steps": [
+  {
+   "fill": "#ms-topic",
+   "value": "el ciclo del agua"
+  },
+  {
+   "select": "#ms-count",
+   "value": "2"
+  },
+  {
+   "click": "#ms-go"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-out",
+  "contains": "Sesión 2 de 2"
+ }
+}

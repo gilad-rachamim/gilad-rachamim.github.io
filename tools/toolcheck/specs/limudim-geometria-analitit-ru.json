@@ -1,0 +1,11 @@
+{
+ "page": "/limudim/geometria-analitit/ru/",
+ "inherit": false,
+ "steps": [
+  { "fill": "[data-x2]", "value": "7" },
+  { "fill": "[data-y2]", "value": "10" },
+  { "click": "[data-calc]" }
+ ],
+ "expect": { "selector": "[data-res]", "matches": "(^|\\D)10(\\D|$)" },
+ "timeout": 30
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/nefach-charut/es/",
+ "steps": [
+  {
+   "fill": "[data-r]",
+   "value": "5"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "12"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "314[.,]159"
+ }
+}

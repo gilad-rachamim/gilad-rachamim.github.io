@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/shabat/beit-shemesh/es/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "40"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t(?:15:55|15:56)\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t20:32\\t)"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/kesef/mas-hagralot/es/",
+ "steps": [
+  {
+   "fill": "[data-g45-win]",
+   "value": "60000"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g45-out]",
+  "matches": "Impuesto: 18,312 ₪ · Le queda: 41,688 ₪"
+ }
+}

@@ -15,8 +15,10 @@
   var els = document.querySelectorAll("main :is(.bk, .biz li, .o-card, .h-cat, .sh-card, .dom>*, .card)");
   if (els.length > 150) return; // דפי בית עם מאות כרטיסים: בלי אנימציית העלייה (חוסמת את הטלפון)
   // קודם כל המדידות ורק אז השינויים: מדידה אחרי כל שינוי מחשבת את הפריסה מחדש (18 שניות בדפי הבית בשפות עם מאות כרטיסים)
-  var below = [].filter.call(els, function (el) { return !el.classList.contains("rv") && el.getBoundingClientRect().top >= innerHeight; });
+  var below = [].filter.call(els, function (el) { var r = el.getBoundingClientRect(); return !el.classList.contains("rv") && r.top >= innerHeight && r.height < innerHeight; });
   below.forEach(function (el) { el.classList.add("fx-wait"); io.observe(el); });
+  // רשת ביטחון (reveal-net): אחרי כמה שניות שום דבר לא נשאר שקוף.
+  setTimeout(function () { below.forEach(function (el) { if (el.classList.contains("fx-wait")) { el.classList.add("fx-show"); el.classList.remove("fx-wait"); } }); }, 6000);
 })();
 
 /* הטיה תלת-ממדית עדינה (6 מעלות) לפי מקום האצבע או העכבר, ופתיחת כריכה כשהספר במרכז המסך */

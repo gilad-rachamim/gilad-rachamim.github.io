@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shaon-olami/new-zealand/es/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^Hora en Israel: 23:45\\. Hora allí: (?:08:45\\ \\(el\\ día\\ siguiente\\)\\.|09:45\\ \\(el\\ día\\ siguiente\\)\\.|10:45\\ \\(el\\ día\\ siguiente\\)\\.)\\n+(?:9\\ horas\\ de\\ adelanto|10\\ horas\\ de\\ adelanto|11\\ horas\\ de\\ adelanto)\\n+(?:9\\.75\\ horas\\ de\\ adelanto|10\\.75\\ horas\\ de\\ adelanto|11\\.75\\ horas\\ de\\ adelanto)$"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/giur/musagim/en/",
+ "steps": [
+  {
+   "fill": "#ms-q",
+   "value": "shabbat"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-c",
+  "matches": "^5 terms found$"
+ }
+}

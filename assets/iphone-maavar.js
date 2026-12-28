@@ -15,10 +15,10 @@ var L10N = function (d) { return d[(document.documentElement.getAttribute('lang'
     boxes.forEach(function (b) { b.checked = !!st[b.getAttribute('data-k')]; if (b.checked) done++; else if (!next) next = b; });
     var pct = boxes.length ? Math.round(done * 100 / boxes.length) : 0;
     var bar = $('ipc-bar'); if (bar) { bar.firstElementChild.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct); }
-    var p = $('ipc-pct'); if (p) p.textContent = done === boxes.length ? L10N({ he: 'סיימתם את כל הרשימה. מזל טוב על האייפון החדש 🎉', fr: 'Vous avez terminé toute la liste. Félicitations pour votre nouvel iPhone 🎉' }) : L10N({ he: 'סימנתם ', fr: 'Vous avez coché ' }) + done + L10N({ he: ' מתוך ', fr: ' sur ' }) + boxes.length + ' (' + pct + '%)';
+    var p = $('ipc-pct'); if (p) p.textContent = done === boxes.length ? L10N({ he: 'סיימתם את כל הרשימה. מזל טוב על האייפון החדש 🎉', fr: 'Vous avez terminé toute la liste. Félicitations pour votre nouvel iPhone 🎉', es: 'Ha completado toda la lista. Felicidades por su nuevo iPhone 🎉' }) : L10N({ he: 'סימנתם ', fr: 'Vous avez coché ', es: 'Ha marcado ' }) + done + L10N({ he: ' מתוך ', fr: ' sur ', es: ' de ' }) + boxes.length + ' (' + pct + '%)';
     var n = $('ipc-next');
     if (n) {
-      if (next) { var l = next.closest('li'); n.hidden = false; n.textContent = L10N({ he: 'הצעד הבא: ', fr: 'Prochaine étape : ' }) + (l.querySelector('b') || l).textContent.trim(); }
+      if (next) { var l = next.closest('li'); n.hidden = false; n.textContent = L10N({ he: 'הצעד הבא: ', fr: 'Prochaine étape : ', es: 'Siguiente paso: ' }) + (l.querySelector('b') || l).textContent.trim(); }
       else n.hidden = true;
     }
     return pct;

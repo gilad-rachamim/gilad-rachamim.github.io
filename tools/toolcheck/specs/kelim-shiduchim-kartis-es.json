@@ -1,0 +1,36 @@
+{
+ "page": "/kelim/shiduchim/kartis/es/",
+ "steps": [
+  {
+   "click": "#sk-q button:has-text('Mujer')"
+  },
+  {
+   "fill": "#sk-q input",
+   "value": "Noa"
+  },
+  {
+   "click": "#sk-next"
+  },
+  {
+   "fill": "#sk-q input",
+   "value": "17"
+  },
+  {
+   "click": "#sk-next"
+  }
+ ],
+ "expect": {
+  "selector": "#sk-msg",
+  "contains": "solo para mayores de 18 años"
+ },
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "n": 0,
+    "count": 0
+   }
+  }
+ ]
+}

@@ -36,7 +36,7 @@ def _date(iso):
 
 
 def decorate(arts, url_path, content):
-    if url_path == HUB:
+    if url_path == HUB or re.fullmatch(HUB + "[a-z]{2}/", url_path):   # דף המאמרים בשפה זרה: אותה רשימה
         lis = "".join(
             f'<li><h3><a class="gold" href="{u}">{html.escape(a["name"], quote=False)}</a></h3>'
             f'<p>{html.escape(a["blurb"], quote=False)}</p><p class="lead2">{_date(a["published"])}</p></li>'

@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shaon-olami/spain/es/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^Hora en Israel: 00:15\\. Hora allí: (?:22:15\\ \\(el\\ día\\ anterior\\)\\.|23:15\\ \\(el\\ día\\ anterior\\)\\.|00:15\\.)\\n+(?:2\\ horas\\ de\\ atraso|1\\ hora\\ de\\ atraso|Sin diferencia)\\n+(?:3\\ horas\\ de\\ atraso|2\\ horas\\ de\\ atraso|1\\ hora\\ de\\ atraso)$"
+ }
+}

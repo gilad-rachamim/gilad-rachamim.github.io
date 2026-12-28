@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/palindrom/es/",
+ "steps": [
+  {
+   "fill": "#pl-q",
+   "value": "Anita lava la tina"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "matches": "Es un palíndromo!.*anitalavalatina · Al revés: anitalavalatina"
+ }
+}

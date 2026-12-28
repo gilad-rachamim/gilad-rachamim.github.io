@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/brachot/reamim/es/",
+ "steps": [
+  {
+   "fill": "[data-g49-sec]",
+   "value": "30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-dist]",
+  "matches": "10[.,]3 km"
+ }
+}

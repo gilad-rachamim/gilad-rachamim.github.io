@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shetach-ribua/es/",
+ "steps": [
+  {
+   "fill": "[data-v]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "\\b81\\b"
+ }
+}

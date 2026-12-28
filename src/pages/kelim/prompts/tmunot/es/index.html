@@ -1,0 +1,63 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "prompts_tmunot_es",
+ "title": "Prompts para imágenes: genérelos gratis en línea",
+ "description": "Generador de prompts para imágenes con IA: elija tema, estilo, luz y formato y obtenga un prompt para Midjourney, DALL-E y Gemini. Úselo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Por qué el prompt para imagen está en inglés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las herramientas de imágenes fueron entrenadas sobre todo con descripciones en inglés y por eso lo entienden mejor. El tema también se puede escribir en español, pero el resultado suele ser más preciso en inglés.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es --ar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una notación de Midjourney y herramientas similares para la proporción de la imagen, por ejemplo 16:9 en horizontal o 9:16 para historias. En otras herramientas puede borrarla y escribir la proporción con palabras.\"}}, {\"@type\": \"Question\", \"name\": \"¿Con qué herramientas funciona el prompt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Midjourney, DALL-E en ChatGPT, Gemini, Leonardo, Ideogram y otras. Cada una interpreta un poco distinto, así que conviene ajustar después del primer intento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden usar las imágenes con fines comerciales?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de la herramienta y de su plan. Revise las condiciones de uso antes de publicar o vender.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El generador es gratis, sin registro. Las herramientas de creación de imágenes pueden requerir suscripción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre un prompt para imagen y uno para texto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El prompt para texto da instrucciones y el prompt para imagen describe una escena: tema, estilo, iluminación, ángulo y proporción. Por eso es más corto y se compone de frases sueltas, no de oraciones.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-es.js\" defer></script>",
+ "og_title": "Prompts para imágenes: use el generador gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Generador de prompts",
+   "/kelim/prompts/es/"
+  ],
+  [
+   "Prompts para imágenes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Prompts para crear imágenes</h1><p class="sub">Las herramientas de imágenes funcionan mejor en inglés. Escriba en español lo que quiere ver, elija estilo e iluminación y reciba un prompt en inglés listo para pegar.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Este es un ejemplo completo para que vea lo que va a recibir. Cambie los campos y el prompt se actualiza al instante.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-subject">¿Qué hay en la imagen? (en inglés o en español)</label><input id="pg-subject" name="subject" type="text" maxlength="200" value="a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window"></div><div class="field"><label for="pg-style">Estilo</label><select id="pg-style" name="style"><option selected>warm watercolor illustration</option><option>realistic photograph</option><option>flat vector illustration</option><option>3D render, soft clay</option><option>pencil sketch</option><option>cinematic film still</option><option>oil painting</option></select></div><div class="field"><label for="pg-light">Iluminación</label><select id="pg-light" name="light"><option selected>golden hour light</option><option>soft morning light</option><option>dramatic evening light</option><option>bright studio lighting</option><option>moody overcast light</option></select></div><div class="field"><label for="pg-mood">Ambiente</label><input id="pg-mood" name="mood" type="text" maxlength="200" value="cozy and nostalgic"></div><div class="field"><label for="pg-shot">Ángulo</label><select id="pg-shot" name="shot"><option selected>wide shot</option><option>close-up</option><option>eye-level medium shot</option><option>aerial view</option><option>low angle</option></select></div><div class="field"><label for="pg-ratio">Proporción de la imagen</label><select id="pg-ratio" name="ratio"><option>1:1</option><option selected>3:2</option><option>16:9</option><option>9:16</option><option>4:5</option></select></div><div class="field"><label for="pg-avoid">Qué no incluir</label><input id="pg-avoid" name="avoid" type="text" maxlength="200" value="text, watermark, extra fingers"></div></form>
+<h2 class="pg-h">El prompt listo</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window, warm watercolor illustration, golden hour light, cozy and nostalgic mood, wide shot, high detail, balanced composition --ar 3:2
+Avoid: text, watermark, extra fingers</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copiar el prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir en ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir en Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme por WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_tmunot", "tpl": "{{subject}}, {{style}}, {{light}}, {{mood}} mood, {{shot}}, high detail, balanced composition --ar {{ratio}}\nAvoid: {{avoid}}", "fields": ["subject", "style", "light", "mood", "shot", "ratio", "avoid"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Prompts para crear imágenes: elija estilo e iluminación y reciba un prompt listo, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cómo escribir un prompt para crear una imagen</h2>
+<p>Un prompt para imagen es distinto de un prompt para texto. En lugar de instrucciones, se describe una escena: qué se ve, en qué estilo, con qué luz y desde qué ángulo. Herramientas como Midjourney, DALL-E, Gemini y Leonardo fueron entrenadas sobre todo con descripciones en inglés, así que un prompt en inglés suele dar un resultado más cercano a lo que usted imaginó. El generador arma el prompt en el orden que funciona: tema, estilo, iluminación, ambiente, ángulo y proporción.</p>
+<h3>Cómo se usa</h3>
+<p>En el ejemplo inicial: una pequeña panadería en una calle tranquila de Jerusalén, en acuarela cálida y con la luz de la hora dorada. Cambie el tema por su descripción, elija estilo e iluminación en las listas y copie. En el campo «Qué no incluir» escriba cosas que las herramientas suelen agregar por error: texto deformado, marcas de agua o dedos de más. Algunas, como Midjourney, entienden la notación <span dir="ltr">--ar</span> para el tamaño de la imagen. En otras herramientas, quítela y escriba la proporción con palabras.</p>
+<h3>Consejos para una mejor imagen</h3>
+<p>Un solo tema claro es mejor que cinco. Una descripción precisa del estilo («acuarela cálida» y no «bonita») importa más que el largo del prompt. La luz marca una gran diferencia: la misma escena en la hora dorada y con luz fluorescente parece de dos mundos. Y si necesita una imagen para uso comercial, revise las condiciones de la herramienta y los derechos sobre el resultado antes de publicar.</p>
+<p>¿Le falta un prompt para texto y no para imagen? <a class="gold" href="/kelim/prompts/">El generador general de prompts</a>  y <a class="gold" href="/kelim/prompts/muchanim/">La biblioteca lista</a> cubren correos, clases, negocio y carrera. Y todas las herramientas son gratis, sin registro.</p>
+<h3>Cómo corregir una imagen que no salió bien</h3>
+<p>Cambie una sola cosa en cada intento: estilo, luz o ángulo. Si hay texto deformado, bórrelo del prompt y agréguelo a mano en un editor. Y si las figuras se ven raras, agregue «natural proportions» y acorte la descripción.</p>
+<h3>Uso de imágenes en un negocio</h3>
+<p>Antes de subir una imagen creada con IA a un sitio o a un anuncio, revise las condiciones de la licencia de la herramienta y considere indicar que la imagen se creó con inteligencia artificial. La imagen de una persona real o de una marca registrada exige un cuidado especial.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<details><summary>¿Por qué el prompt para imagen está en inglés?</summary><p>Las herramientas de imágenes fueron entrenadas sobre todo con descripciones en inglés y por eso lo entienden mejor. El tema también se puede escribir en español, pero el resultado suele ser más preciso en inglés.</p></details>
+<details><summary>¿Qué es --ar?</summary><p>Es una notación de Midjourney y herramientas similares para la proporción de la imagen, por ejemplo 16:9 en horizontal o 9:16 para historias. En otras herramientas puede borrarla y escribir la proporción con palabras.</p></details>
+<details><summary>¿Con qué herramientas funciona el prompt?</summary><p>Midjourney, DALL-E en ChatGPT, Gemini, Leonardo, Ideogram y otras. Cada una interpreta un poco distinto, así que conviene ajustar después del primer intento.</p></details>
+<details><summary>¿Se pueden usar las imágenes con fines comerciales?</summary><p>Depende de la herramienta y de su plan. Revise las condiciones de uso antes de publicar o vender.</p></details>
+<details><summary>¿Cuesta dinero?</summary><p>El generador es gratis, sin registro. Las herramientas de creación de imágenes pueden requerir suscripción.</p></details>
+<details><summary>¿Qué diferencia hay entre un prompt para imagen y uno para texto?</summary><p>El prompt para texto da instrucciones y el prompt para imagen describe una escena: tema, estilo, iluminación, ángulo y proporción. Por eso es más corto y se compone de frases sueltas, no de oraciones.</p></details>
+</section>
+<!--/seo-txt-->

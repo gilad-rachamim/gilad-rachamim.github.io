@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/emoji/es/",
+ "steps": [
+  {
+   "click": "[data-e=\"😀\"]"
+  },
+  {
+   "click": "[data-e=\"😂\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-msg]",
+  "matches": "😀\\s*😂"
+ }
+}

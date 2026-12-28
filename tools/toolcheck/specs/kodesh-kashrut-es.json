@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/kashrut/es/",
+ "steps": [
+  {
+   "fill": "[data-ks=\"q\"]",
+   "value": "kasherizar horno"
+  }
+ ],
+ "expect": {
+  "selector": "[data-ks=\"res\"]",
+  "contains": "Cómo kasherizar"
+ }
+}

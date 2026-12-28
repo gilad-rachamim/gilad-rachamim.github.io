@@ -1,0 +1,32 @@
+{
+ "page": "/kelim/tochen/mikledet-aravit/es/",
+ "steps": [
+  {
+   "click": "[data-g35] [data-clear]"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "l"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "v"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "p"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "f"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "h"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g35] [data-text]",
+  "matches": "^مرحبا$"
+ }
+}

@@ -1,0 +1,65 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "מחשבון הסתברות מותנית_es",
+ "title": "Probabilidad condicional: calcule con Bayes gratis",
+ "description": "Probabilidad condicional y teorema de Bayes: calculadora, fórmula y ejemplos resueltos. Ingrese los datos y obtenga una respuesta clara al instante.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal52.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es la fórmula de la probabilidad condicional?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"P(A|B) es igual a la probabilidad de A y B dividida entre la probabilidad de B.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre la probabilidad condicional y Bayes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bayes es una forma de calcular la probabilidad condicional inversa a partir de los datos disponibles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace cuando P(B) es igual a cero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La probabilidad condicional no está definida, porque no se puede suponer que ocurrió algo imposible.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber si dos sucesos son independientes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se comprueba si P(A|B) es igual a P(A), o si el producto es igual a la probabilidad de la intersección.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué una prueba precisa da muchos errores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando la enfermedad es rara, la mayoría de los positivos viene de los sanos, que son la gran mayoría.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora envía los números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se calcula en su navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal52-es.js\" defer></script>",
+ "og_title": "Probabilidad condicional: calcule con Bayes gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Estudios",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Probabilidad condicional – calculadora y explicación</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Fórmula, teorema de Bayes, tabla de doble entrada y ejemplos resueltos.</p>
+</header>
+
+<section class="k-sec g52" data-g52="box">
+<div class="g52-card"><h2 class="g52-sub">Probabilidad condicional</h2><div class="g52-fields"><label class="g52-f">P(A∩B)<input class="g52-in" inputmode="decimal" data-g52-in="ab" value="0.12"></label><label class="g52-f">P(B)<input class="g52-in" inputmode="decimal" data-g52-in="b" value="0.3"></label></div><p class="g52-out" data-g52-res="cond">P(A|B) = 0.4</p><h2 class="g52-sub">Teorema de Bayes</h2><div class="g52-fields"><label class="g52-f">P(A)<input class="g52-in" inputmode="decimal" data-g52-in="a" value="0.01"></label><label class="g52-f">P(B|A)<input class="g52-in" inputmode="decimal" data-g52-in="ba" value="0.99"></label><label class="g52-f">P(B|no A)<input class="g52-in" inputmode="decimal" data-g52-in="bn" value="0.05"></label></div><p class="g52-out" data-g52-res="bayes">P(B) = 0.0594 · P(A|B) = 0.1667</p><p class="g52-note">Ejemplo: una prueba para una enfermedad rara. Cambie los números y el resultado se actualiza.</p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qué es la probabilidad condicional</h2>
+  <p>La probabilidad condicional es la posibilidad de que ocurra el suceso A cuando ya se sabe que ocurrió el suceso B. Esa información reduce el espacio muestral: en lugar de revisar todos los resultados posibles, se revisan solo aquellos en que B se cumple y se pregunta qué parte de ellos cumple también A. Se escribe P(A|B) y se lee “la probabilidad de A dado B”.</p>
+<h2>La fórmula</h2>
+  <p><span class="g52-ltr">P(A|B) = P(A∩B) / P(B)</span>, con la condición de que<span class="g52-ltr">P(B) &gt; 0</span>. De aquí sale también la regla del producto: <span class="g52-ltr">P(A∩B) = P(B) · P(A|B)</span>. No confunda <span class="g52-ltr">P(A|B)</span> y <span class="g52-ltr">P(B|A)</span>; normalmente son números distintos.</p>
+<h2>Ejemplo resuelto: bolas en una urna</h2>
+  <p>En una urna hay 5 bolas rojas y 3 azules. Se sacan dos sin reposición. Se sabe que la primera es roja. ¿Qué probabilidad hay de que la segunda también lo sea? Tras la primera extracción quedan 7 bolas, de ellas 4 rojas, así que la respuesta es 4/7. Si se quiere la probabilidad de que ambas sean rojas, se multiplica: 5/8 · 4/7 = 5/14.</p>
+<h2>Ejemplo con tabla de doble entrada</h2>
+  <p>En una clase hay 30 alumnos: 18 chicas y 12 chicos. 9 chicas y 3 chicos estudian física. Se elige un alumno que estudia física. ¿Qué probabilidad hay de que sea chica? Se miran solo los 12 que estudian física: 9 de ellos son chicas, así que 9/12 = 0.75.</p><table class="g36-table"><tr><th scope="col"></th><th scope="col">Estudian física</th><th scope="col">No estudian</th><th scope="col">Total</th></tr><tr><td>Niñas</td><td>9</td><td>9</td><td>18</td></tr><tr><td>Niños</td><td>3</td><td>9</td><td>12</td></tr><tr><td>Total</td><td>12</td><td>18</td><td>30</td></tr></table>
+<h2>Teorema de Bayes</h2>
+  <p>Cuando se conoce <span class="g52-ltr">P(B|A)</span> y se quiere lo inverso, se usa el teorema de Bayes: <span class="g52-ltr">P(A|B) = P(B|A)·P(A) / P(B)</span>. El valor de <span class="g52-ltr">P(B)</span> se calcula con la fórmula de la probabilidad total: <span class="g52-ltr">P(B) = P(A)·P(B|A) + P(no A)·P(B|no A)</span>.</p>
+<h2>El ejemplo de la prueba médica</h2>
+  <p>Una enfermedad rara tiene una prevalencia del 1%. La prueba detecta al 99% de los enfermos, pero da un falso positivo en el 5% de los sanos. Una persona dio positivo. ¿Qué probabilidad hay de que esté enferma? Solo cerca del 16.7%. La razón: hay muchísimos más sanos que enfermos, así que incluso el 5% de ellos es un grupo grande. Este es el error más común: suponer que la probabilidad es del 99%.</p>
+<h2>Sucesos independientes</h2>
+  <p>Si <span class="g52-ltr">P(A|B) = P(A)</span>, saber que ocurrió B no cambia la probabilidad de A, y los sucesos son independientes. En ese caso <span class="g52-ltr">P(A∩B) = P(A)·P(B)</span>. Por ejemplo, dos lanzamientos de una moneda: el primer resultado no influye en el segundo. Atención: los sucesos excluyentes (no pueden ocurrir juntos) no son independientes.</p>
+<h2>Árbol de probabilidad</h2>
+  <p>En los exámenes de bachillerato (bagrut) y en el psicométrico conviene dibujar un árbol: en la primera rama, A y no A con sus probabilidades, y en cada una de ellas una rama de B y no B con la probabilidad condicional. A lo largo de un camino se multiplica, y entre caminos se suma. Es todo lo que hace falta para la mayoría de las preguntas.</p><p>Consejo para revisar su trabajo: la suma de las probabilidades de todas las ramas que salen de un mismo punto debe ser 1, y también la suma de todos los caminos del árbol completo. Si sale otro número, hay un error en alguna multiplicación o en la probabilidad condicional, y conviene retroceder un paso.</p>
+<h2>Errores comunes</h2>
+  <ul><li>Intercambiar <span class="g52-ltr">P(A|B)</span> en<span class="g52-ltr">P(B|A)</span></li><li>Olvidar reducir el espacio muestral al sacar sin reposición</li><li>Tratar sucesos excluyentes como si fueran independientes</li><li>Olvidar multiplicar por la prevalencia en el teorema de Bayes</li></ul>
+<h2>Practique usted mismo</h2>
+  <p>Lance dos dados: ¿cuál es la probabilidad de que la suma sea 8, sabiendo que en el primer dado salió 5? (Respuesta: 1/6, porque se necesita 3 en el segundo.) Pruebe resultados aleatorios con las herramientas de abajo.</p>
+<h2>Para seguir aprendiendo</h2>
+  <ul><li><a class="gold" href="/limudim/nuschat-bernoulli/">Fórmula de Bernoulli</a></li><li><a class="gold" href="/limudim/sdarot/">Sucesiones (en hebreo)</a></li><li><a class="gold" href="/limudim/matematika/">Matemáticas</a></li><li><a class="gold" href="/kelim/chashiva/matbea/">Lanzar una moneda</a></li><li><a class="gold" href="/kelim/madrichim/kubiya/">Dados</a></li></ul>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es la fórmula de la probabilidad condicional?</summary><p>P(A|B) es igual a la probabilidad de A y B dividida entre la probabilidad de B.</p></details>
+  <details><summary>¿Cuál es la diferencia entre la probabilidad condicional y Bayes?</summary><p>Bayes es una forma de calcular la probabilidad condicional inversa a partir de los datos disponibles.</p></details>
+  <details><summary>¿Qué se hace cuando P(B) es igual a cero?</summary><p>La probabilidad condicional no está definida, porque no se puede suponer que ocurrió algo imposible.</p></details>
+  <details><summary>¿Cómo saber si dos sucesos son independientes?</summary><p>Se comprueba si P(A|B) es igual a P(A), o si el producto es igual a la probabilidad de la intersección.</p></details>
+  <details><summary>¿Por qué una prueba precisa da muchos errores?</summary><p>Cuando la enfermedad es rara, la mayoría de los positivos viene de los sanos, que son la gran mayoría.</p></details>
+  <details><summary>¿La calculadora envía los números?</summary><p>No. Todo se calcula en su navegador.</p></details>
+  <p>Vea también: <a class="gold" href="/limudim/kombinatorika/">Calculadora de combinatoria</a></p>
+</section>
+<!--/seo-txt-->

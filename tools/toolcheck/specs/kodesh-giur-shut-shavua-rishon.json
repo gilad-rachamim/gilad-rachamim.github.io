@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/giur/shut/shavua-rishon/",
+ "steps": [
+  {
+   "click": "button[data-cat=\"תפילה\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-count",
+  "contains": "מוצגות 5 מתוך 30 שאלות"
+ }
+}

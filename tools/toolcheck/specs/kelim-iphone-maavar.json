@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/iphone/maavar/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "steps": [
+  {
+   "click": "#mv-a1"
+  },
+  {
+   "click": "#mv-a2"
+  }
+ ],
+ "expect": {
+  "selector": "#ipc-pct",
+  "contains": "2 מתוך 20"
+ }
+}

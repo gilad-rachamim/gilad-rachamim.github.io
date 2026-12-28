@@ -22,6 +22,7 @@ JS_STEP = r"""() => {
   for (const el of document.querySelectorAll('main :is(h1,h2,h3,p,li,a,button,summary,label)')) {
     const r = el.getBoundingClientRect();
     if (r.right <= 0 || r.left >= innerWidth || r.bottom < vh * .15 || r.top > vh * .75 || r.width < 2 || r.height < 2 || !el.textContent.trim()) continue;
+    if (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true })) continue;   // תוכן שהדפדפן עוד לא צייר: המלבן שלו לא אמיתי
     let e = el, why = null;
     for (; e && e !== document.body; e = e.parentElement) {
       if (+getComputedStyle(e).opacity < .1) { why = e.tagName.toLowerCase() + '.' + [...e.classList].slice(0, 3).join('.'); break; }
@@ -97,14 +98,34 @@ JS_STATIC = r"""() => {
   if (!h1.length) out.h1 = [{ k: 'no h1', t: document.title.slice(0, 50) }];
   const main = document.querySelector('main') || document.body;
   if (main.innerText.trim().length < 120) out.empty = [{ k: 'main', t: main.innerText.trim().slice(0, 80) }];
-  if (/^he/.test(document.documentElement.lang || 'he') && document.body.classList.contains('tool-v2') && !document.querySelector('[data-fav]')) out.fav = [{ k: 'missing', t: document.title.slice(0, 50) }];
+  // הכלי ראשון ומועדפים (tools/tool_first.py), בכל השפות
+  // דפי תוכן (כתבות, ספרי קריאה, תקנון): אין בהם "כלי" גם כשיש בהם כפתור
+  const article = /^\/(kelim\/(bniti-bli-lehiyot-metachnet|eich-lachsoch-kesef|halom-krav|zchuyot-nechei-tzahal|lama-livchor|sfarim|shiduchim\/takanon)|nefesh\/mishpacha|kodesh\/chanuka\/(mekabim|shirim))\//.test(location.pathname);
+  if (!article && document.body.classList.contains('tool-v2') && !/^\/(kelim\/|nefesh\/rega\/|kelim\/(pratiut|takanon|negishut).*)$/.test(location.pathname)
+      && !/noindex/.test((document.querySelector('meta[name=robots]') || {}).content || '')) {
+    const n = document.querySelectorAll('.k-favtop').length;
+    if (n !== 1) out.fav = [{ k: n ? 'more than one' : 'missing', t: document.title.slice(0, 50) }];
+    const vis = e => e.getBoundingClientRect().height > 1 && getComputedStyle(e).visibility !== 'hidden';
+    // דף כלי = יש פקד או כרטיס כלי מחוץ להסברים, לקשורים ולמאמר. בלי כזה זה דף תוכן ואין "כלי מתחת למסך".
+    const tool = [...document.querySelectorAll('main :is(.tool,input:not([type=hidden]),select,textarea,canvas,button:not(.k-favtop):not([data-share-tool]),.dom>a,a.card,.card a,.o-card,.sh-card,.h-cat a,.actions a,.bcards a,.ap-dl,[data-tool])')]
+      .find(e => vis(e) && !e.closest('.chesed,.dv-sec,.k-perks,.eh-about,.share-row,.rel,.al-more,.seo-txt,.seo-faq,.yte-sec,.founder-band,nav,article,div.ch,#shaala,#join'));
+    if (tool) {
+      // נמדד ראש המקטע של הכלי (כותרת והוראות הן חלק ממנו): כשהוא במסך הראשון אין כשל, גם אם כפתור ההדפסה עמוק
+      let box = tool; while (box.parentElement && box.parentElement !== main) box = box.parentElement;
+      const y = e => e.getBoundingClientRect().top + scrollY;
+      const top = y(box);
+      if (top > innerHeight - 60) out.fold = [{ k: 'tool below first screen', t: Math.round(y(tool)) + 'px' }];
+      const sh = [...document.querySelectorAll('main :is(.dv-sec,.share-row,[data-share-tool])')].find(e => vis(e) && !tool.contains(e) && y(e) < top);
+      if (sh) out.share_first = [{ k: 'share before tool', t: sh.className.slice(0, 40) }];
+    }
+  }
   out._links = [...new Set([...document.querySelectorAll('a[href]')].filter(a => a.host === location.host).map(a => a.pathname))];
   return out;
 }"""
 
 # לחיצה על "מועדפים" והחזרה למצב הקודם; רץ בדפדפן הבדיקה בלבד
 JS_FAV = r"""async () => {
-  const b = document.querySelector('[data-fav]'); if (!b) return null;
+  const b = document.querySelector('.k-favtop'); if (!b) return null;
   const st = () => b.getAttribute('aria-pressed') + '|' + b.textContent.trim();
   const tick = () => new Promise(r => setTimeout(r, 60));
   const a = st(); b.click(); await tick(); const c = st(); b.click(); await tick();

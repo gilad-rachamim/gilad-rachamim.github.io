@@ -44,6 +44,7 @@ function doPost(e) {
     // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
+    if (p._buy) return txt(buyMark_(p._buy));             // קנייה ב-Payhip: מאמתים מול שרת הקבלות ומסמנים "קנה"
     if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     if (p._sh) return txt(shaalaMail(p));                // שאלה/תגובה ממאמר: "יש פנייה חדשה" לגילעד בלבד
@@ -536,6 +537,7 @@ function dailyNurtureRun_(dryRun) {
     try { sesSync_(); } catch (eS) { log('sesSync: ' + eS); }
     try { ensureBounceTrigger_(); } catch (eT) { log('bounceTrigger: ' + eT); }
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
+    kabalotRetry_();
   }
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
   try { first_ = parashaWeekly_(dryRun); } catch (eP) { log('parashaWeekly: ' + eP); }
@@ -544,6 +546,7 @@ function dailyNurtureRun_(dryRun) {
   if (!dryRun) {
     try { first_ = first_.concat(catchUp_()); } catch (eU) { log('catchUp: ' + eU); }
     try { first_ = first_.concat(kursOnce_(false)); } catch (eK) { log('kursOnce: ' + eK); }
+    try { first_ = first_.concat(kursBonim_(false)); } catch (eK2) { log('kursBonim: ' + eK2); }
   }
   try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
   var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
@@ -814,22 +817,48 @@ function ensureStageCol_(sh) {
   if (sh.getRange(1, C['שלב'] + 1).getValue() !== 'שלב') sh.getRange(1, C['שלב'] + 1).setValue('שלב');
 }
 // מסמנים קונה: סטטוס "קנה" (מפסיק את סדרת הלידים), שלב "קנה קטן" או "קנה גדול". product = מזהה Payhip או מחיר
+function buyerRank_(stage) { return stage === 'קנה גדול' ? 2 : /^קנה/.test(String(stage)) ? 1 : 0; }
 function markBuyer(email, product) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   ensureStageCol_(sh);
   var val = PRODUCT_VALUE[product] || Number(product) || 0, stage = val >= 147 ? 'קנה גדול' : product === 'kNyeO' ? 'קנה קבוצה' : 'קנה קטן';
-  var data = sh.getDataRange().getValues(), n = 0;
+  var data = sh.getDataRange().getValues(), n = 0, rows = [];
   for (var i = 1; i < data.length; i++) {
-    if (String(data[i][C['מייל']]).toLowerCase() !== String(email).toLowerCase()) continue;
+    if (String(data[i][C['מייל']]).toLowerCase() !== String(email).trim().toLowerCase()) continue;
     if (isParasha_(data[i][C['מקור']])) continue;      // שורת הפרשה שומרת את הסימון השבועי שלה
+    rows.push(i);
+  }
+  // כבר מסומן באותה דרגה או גבוהה יותר (אותה קנייה שוב): לא נוגעים, כדי שהסדרה לא תתחיל מחדש
+  if (rows.some(function (i) { return data[i][C['סטטוס']] === 'קנה' && buyerRank_(data[i][C['שלב']]) >= buyerRank_(stage); })) return rows.length;
+  // סדרת הקונים יוצאת משורה אחת בלבד (עם הסכמה ודף מתנה מוכר); בשאר השורות היא מסומנת כגמורה
+  var lead = rows.filter(function (i) { return data[i][C['הסכמה לדיוור']] === 'כן' && (stage === 'קנה קבוצה' || BUYER_INFO[giftSlug_(data[i][C['מקור']])]); })[0];
+  var steps = BUYER_STEPS[stage], done = steps[steps.length - 1][0];
+  rows.forEach(function (i) {
     sh.getRange(i + 1, C['סטטוס'] + 1).setValue('קנה');
     sh.getRange(i + 1, C['שלב'] + 1).setValue(stage);
-    sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(new Date());
-    sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue('');
+    sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(i === lead ? new Date() : '');
+    sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(i === lead ? '' : done);
     n++;
-  }
+  });
   log('markBuyer ' + email + ' ' + product + ' -> ' + stage + ' (' + n + ' שורות)');
   return n;
+}
+// שרת הקבלות (tools/kabalot-auto-worker) שולח nonce חד-פעמי; את המייל והמוצר מקבלים ממנו, כך שאי אפשר לסמן מבחוץ
+var KABALOT_API = 'https://kelim-kabalot-auto.gilad4049.workers.dev';
+function buyMark_(n) {
+  if (!/^[0-9a-f]{32}$/.test(String(n))) return 'no';
+  var r = UrlFetchApp.fetch(KABALOT_API + '/buycheck?n=' + n, { muteHttpExceptions: true });
+  var j; try { j = JSON.parse(r.getContentText()); } catch (e) { return 'no'; }
+  if (!j || !j.ok || !j.email) return 'no';
+  var key = '';   // כמה מוצרים בעסקה: לפי היקר שבהם
+  (j.keys || []).forEach(function (k) { if (PRODUCT_VALUE.hasOwnProperty(k) && (!key || PRODUCT_VALUE[k] > PRODUCT_VALUE[key])) key = k; });
+  if (!key && !(Number(j.price) > 0)) return 'skip';   // מוצר חינמי: לא עוצר את סדרת הלידים
+  return 'marked:' + markBuyer(j.email, key || j.price);
+}
+// פעם ביום: קנייה שלא סומנה (וקבלה שנכשלה) מקבלת ניסיון נוסף
+function kabalotRetry_() {
+  try { UrlFetchApp.fetch(KABALOT_API + '/retry', { method: 'post', muteHttpExceptions: true }); }
+  catch (e) { log('kabalotRetry: ' + e); }
 }
 // דוח לרב צדוק: כמה לידים הגיעו לדף קורס המוהלים לפי מקור (utm), ושולח לגילעד. לא נשלח לאף אחד אחר
 function tzadokReport() {
@@ -1188,6 +1217,60 @@ function kursOnce_(dryRun) {
   return sent;
 }
 function kursOnceDry() { return kursOnce_(true); }
+// 28.12.2026: מייל חד-פעמי עם קופון BONIM30. גילעד אישר את הנוסח והשליחה ("כן, תשלח מחר"). רק ב-29.12.
+var KURS_BONIM_DAY = '2026-12-29';
+var KURS_BONIM_SINCE = '2026-12-14';
+function kursBonimMail_(name) {
+  var url = CFG.SITE + '/kelim/claude/kurs/?utm_source=mail&utm_medium=once&utm_campaign=kurs_bonim30';
+  var first = firstPlain_(name), BR = '<br><br>';
+  return ['פרסומת: ממשיכים לבנות עם Claude? 30% הנחה עד חמישי',
+    'שלום' + (first ? ' ' + first : '') + ',' + BR +
+    'קיבלתם ממני לאחרונה מתנה על Claude ועל בניית כלים. רוצים לבנות כלים משלכם?<br>' +
+    'הקורס הוא חלק ממיזם חסד, ולכן המחיר נמוך. בפנים: 29 שיעורים בעברית פשוטה, בלי לדעת לתכנת, 30 בקשות מוכנות וקבוצת ווטסאפ.' + BR +
+    '<b>ובמתנה לרוכשים:</b> קורס שיווק אורגני וממומן בפייסבוק, בגוגל וביוטיוב.' + BR +
+    'עד חמישי 31.12 ב-23:59: 102.90 ₪ במקום 147 ₪, בתשלום חד-פעמי.<br>' +
+    'קוד קופון: <b>BONIM30</b>' + BR +
+    gBtn(url, 'להצטרפות לקורס') + BR +
+    'יש 14 יום להחזר מלא. שאלות? השיבו למייל.<br>גילעד רחמים' + BR +
+    'להסרה מהרשימה השיבו "הסר".'];
+}
+// נמענים: מתנת claude/kelim מ-14.12, וקוני הקבוצה. מי שקנה את הקורס (או מוצר גדול) לא מקבל.
+function kursBonim_(dryRun) {
+  var now = new Date();
+  if (!dryRun && (today_() !== KURS_BONIM_DAY || isShabbatOrHoliday(now))) return [];
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, skip = {}, sent = [], group = 0;
+  // קונים שלא נרשמו בגיליון (ה-webhook של Payhip כבוי): הכתובות במאפייני הסקריפט בלבד, לא בקוד
+  var groupList = ',' + String(props.getProperty('kurs-bonim-group') || '').toLowerCase() + ',';
+  data.forEach(function (x) {
+    var st = String(x[C['סטטוס']]), stage = x[C['שלב']];
+    if (st === 'לא רלוונטי' || (/^קנה/.test(st) && stage !== 'קנה קטן' && stage !== 'קנה קבוצה')) skip[String(x[C['מייל']]).toLowerCase()] = 1;
+  });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!em || seen[em] || blocked[em] || skip[em] || r[C['הסכמה לדיוור']] !== 'כן') continue;
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    var isGroup = groupList.indexOf(',' + em + ',') > -1 || (r[C['סטטוס']] === 'קנה' && r[C['שלב']] === 'קנה קבוצה');
+    var when = r[C['תאריך']];
+    var isNew = isGift_(r[C['מקור']]) && /^(claude|kelim)$/.test(giftSlug_(r[C['מקור']])) &&
+      when instanceof Date && Utilities.formatDate(when, CFG.TZ, 'yyyy-MM-dd') >= KURS_BONIM_SINCE;
+    if (!isGroup && !isNew) continue;
+    seen[em] = 1;
+    if (props.getProperty('kurs-bonim:' + em)) continue;
+    if (dryRun) { sent.push(i + 1); if (isGroup) group++; continue; }
+    if (!takeSeries_()) break;
+    try {
+      var m = kursBonimMail_(r[C['שם']]);
+      giftSend(raw, m[0], wrapGift(m[1], unsubLink(r[C['טוקן']]), 'claude'), 'claude');
+      props.setProperty('kurs-bonim:' + em, '1');
+      sent.push(i + 1);
+    } catch (err) { log('kursBonim, שורה ' + (i + 1) + ': ' + err); }
+  }
+  log((dryRun ? 'dry ' : '') + 'kursBonim: ' + sent.length + (dryRun ? ' · קבוצה ' + group : ''));
+  return sent;
+}
+function kursBonimDry() { return kursBonim_(true); }
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
 var KURS_LAST_CAP = 470;

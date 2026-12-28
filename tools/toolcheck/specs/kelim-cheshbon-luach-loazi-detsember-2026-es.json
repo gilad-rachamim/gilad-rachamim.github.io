@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/detsember-2026/es/",
+ "steps": [
+  {
+   "click": "[data-g51-day=\"2026-12-10\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g51-out]",
+  "contains": "30 de Kislev de 5787"
+ }
+}

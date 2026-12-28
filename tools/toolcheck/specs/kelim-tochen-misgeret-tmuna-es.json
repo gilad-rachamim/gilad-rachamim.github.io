@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tochen/misgeret-tmuna/es/",
+ "steps": [
+  {
+   "upload": "[data-g71-file]",
+   "file": "fixtures/rojo.png"
+  },
+  {
+   "click": "[data-g71-save]"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 50,
+   "starts": "PNG"
+  }
+ }
+}

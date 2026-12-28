@@ -1,0 +1,25 @@
+{
+ "page": "/limudim/shetach-meshulash/es/",
+ "steps": [
+  {
+   "select": "[data-mode]",
+   "value": "sss"
+  },
+  {
+   "fill": "[data-sa]",
+   "value": "13"
+  },
+  {
+   "fill": "[data-sb]",
+   "value": "14"
+  },
+  {
+   "fill": "[data-sc]",
+   "value": "15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "Área del triángulo: 84 "
+ }
+}

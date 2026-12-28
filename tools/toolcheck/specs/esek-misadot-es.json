@@ -1,0 +1,28 @@
+{
+ "page": "/esek/misadot/es/",
+ "steps": [
+  {
+   "fill": "#hs-1",
+   "value": "30"
+  },
+  {
+   "fill": "#hs-2",
+   "value": "40"
+  },
+  {
+   "fill": "#hs-3",
+   "value": "50"
+  },
+  {
+   "fill": "#hs-4",
+   "value": "20"
+  },
+  {
+   "click": "#hs-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#hs-res",
+  "matches": "^Hoy paga 1\\.?680 ₪ al año\\.[\\s\\S]*primer año es de 1\\.?390 ₪"
+ }
+}

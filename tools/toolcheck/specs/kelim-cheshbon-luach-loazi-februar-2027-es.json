@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/februar-2027/es/",
+ "steps": [
+  {
+   "click": "[data-g51-day=\"2027-02-10\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g51-out]",
+  "contains": "3 de Adar I"
+ }
+}

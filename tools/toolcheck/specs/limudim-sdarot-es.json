@@ -1,0 +1,21 @@
+{
+ "page": "/limudim/sdarot/es/",
+ "steps": [
+  {
+   "fill": "[data-a1]",
+   "value": "5"
+  },
+  {
+   "fill": "[data-d]",
+   "value": "4"
+  },
+  {
+   "fill": "[data-n]",
+   "value": "20"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "a(20) = 81 , S(20) = 860"
+ }
+}

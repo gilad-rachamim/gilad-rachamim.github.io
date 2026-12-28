@@ -6,11 +6,13 @@
   var scripts = {};
   function script(src) {
     if (scripts[src]) return scripts[src];
-    scripts[src] = new Promise(function (ok, bad) {
-      var s = document.createElement('script'); s.src = src; s.onload = ok;
-      s.onerror = function () { delete scripts[src]; s.remove(); bad(new Error('load')); };
+    var s = document.createElement('script');
+    // בלי תשובה מהשרת (סינון אינטרנט) לא מחכים לנצח
+    scripts[src] = window.kelimOcr.guard(90000, function (ok, bad) {
+      s.src = src; s.onload = ok;
+      s.onerror = function () { bad(new Error('load')); };
       document.head.appendChild(s);
-    });
+    }).catch(function () { delete scripts[src]; s.remove(); throw new Error('load'); });
     return scripts[src];
   }
   var workerP = null;
@@ -164,6 +166,7 @@
   }
   function pdfLib() {
     return (window.pdfjsLib ? Promise.resolve() : script('/assets/vendor/pdfjs/pdf.min.js')).then(function () {
+      if (!window.pdfjsLib) { delete scripts['/assets/vendor/pdfjs/pdf.min.js']; throw new Error('load'); } // דף חסימה במקום הקובץ
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
       return window.pdfjsLib;
     });
@@ -177,7 +180,12 @@
   // מחזיר לכל עמוד: { text } אם יש טקסט אמיתי, או { scan: true } אם צריך לקרוא את התמונה
   function openPdf(buf, onProgress) {
     return pdfLib().then(function (lib) {
-      return lib.getDocument({ data: buf }).promise.then(function (doc) {
+      var task, kick;
+      return window.kelimOcr.guard(90000, function (ok, bad, k) { // 90 שניות בלי אף עמוד חדש = תקוע
+      kick = k;
+      task = lib.getDocument({ data: buf });
+      task.promise.then(function (doc) {
+        kick();
         var info = [], chain = Promise.resolve();
         function one(i) {
           return doc.getPage(i).then(function (page) {
@@ -186,7 +194,7 @@
               if (!looksFake(t)) { info.push({ text: t }); return; }
               return hasImage(lib, page).then(function (img) { info.push(img ? { scan: true, text: '' } : { text: t }); });
             });
-          }).then(function () { if (onProgress) onProgress(i, doc.numPages); });
+          }).then(function () { kick(); if (onProgress) onProgress(i, doc.numPages); });
         }
         for (var i = 1; i <= doc.numPages; i++) chain = chain.then(one.bind(null, i));
         return chain.then(function () {
@@ -205,6 +213,11 @@
             })
           };
         });
+      }).then(ok, bad);
+      }).catch(function (e) {
+        // תקוע, או שקובץ ה-worker חסום: זה כשל טעינה ולא קובץ פגום
+        if (e && /stall|worker/i.test(e.message)) { if (task) task.destroy().catch(function () {}); throw new Error('load'); }
+        throw e;
       });
     });
   }

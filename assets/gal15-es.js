@@ -17,7 +17,9 @@
       if (v.length < 5 || v.length > 8) { show("g15-bad", "Ingrese un número de vehículo de 5 a 8 dígitos."); return; }
       show("g15-wait", "Buscando en la base de datos del Ministerio de Transporte...");
       var q = encodeURIComponent(JSON.stringify({ "MISPAR RECHEV": Number(v) }));
-      fetch(API + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var ac = window.AbortController ? new AbortController() : null, timer = ac && setTimeout(function () { ac.abort(); }, 15000);
+      fetch(API + q, ac ? { signal: ac.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        clearTimeout(timer);
         var rows = (j && j.result && j.result.records) || [];
         track("tav_check");
         if (rows.length) {
@@ -26,7 +28,7 @@
         } else {
           show("g15-no", "<b>No encontrado:</b> el vehículo " + v + " no figura en la lista actual del Ministerio de Transporte. Si cambió de vehículo hace poco, es posible que la base de datos todavía no esté actualizada.");
         }
-      }).catch(function () { show("g15-bad", "La base de datos del gobierno no responde en este momento. Intente de nuevo en un minuto o consulte el sitio gov.il."); });
+      }).catch(function () { clearTimeout(timer); show("g15-bad", "La base de datos del gobierno no responde en este momento. Intente de nuevo en un minuto o consulte el sitio gov.il."); });
     }
     $("[data-go]", root).addEventListener("click", run);
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
