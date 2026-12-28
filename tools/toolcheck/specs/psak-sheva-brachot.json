@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/sheva-brachot/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "אין פנים חדשות"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הגפן"
+ },
+ "timeout": 30
+}
