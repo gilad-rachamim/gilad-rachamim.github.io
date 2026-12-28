@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/neviim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-per=\"a\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109f-count",
+  "matches": "Показано имён: (?!44\\b)\\d+"
+ },
+ "timeout": 30
+}

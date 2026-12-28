@@ -1,0 +1,15 @@
+{
+ "page": "/kesef/hanacha-bearnona/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g108b-inc",
+   "value": "9000"
+  }
+ ],
+ "expect": {
+  "selector": "div[aria-live]",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

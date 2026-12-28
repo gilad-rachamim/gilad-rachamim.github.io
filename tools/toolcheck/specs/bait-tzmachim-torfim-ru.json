@@ -1,0 +1,17 @@
+{
+ "page": "/bait/tzmachim-torfim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-place=\"warm\"]"
+  },
+  {
+   "click": "[data-exp=\"new\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g108h-pick",
+  "matches": "^\\s*(?!Выберите)[А-Яа-я]"
+ },
+ "timeout": 30
+}

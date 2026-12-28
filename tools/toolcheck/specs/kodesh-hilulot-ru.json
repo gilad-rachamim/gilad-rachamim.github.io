@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hilulot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#g109b-next"
+  }
+ ],
+ "expect": {
+  "selector": "#g109b-out",
+  "matches": "[А-Яа-я]"
+ },
+ "timeout": 30
+}

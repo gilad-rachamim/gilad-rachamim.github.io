@@ -1,0 +1,14 @@
+{
+ "page": "/bait/chayot/tuki-midbar/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-gear]"
+  }
+ ],
+ "expect": {
+  "selector": ".g108h-count",
+  "matches": "Отмечено: 1 из"
+ },
+ "timeout": 30
+}

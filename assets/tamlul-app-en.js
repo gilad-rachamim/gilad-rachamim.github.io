@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var API = 'https://gilad-hub.gilad4049.workers.dev/tamlul';
-  var LIMIT_MSG = 'You have reached today’s limit on this page: 5 hours of recording a day. You can continue now <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">in the Telegram bot</a>: 5 hours of recording a day, and no personal daily limit for project partners. Or try again tomorrow.';
+  var LIMIT_MSG = 'You have reached today’s limit on this page: 5 hours of recording a day. You can continue now <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">in the Telegram bot</a>, which also allows 5 hours of recording a day, with no personal daily limit for project partners. Or try again tomorrow.';
   var RAW_MAX = 6.8e6, PIECE = 150, FREE_SEC = 3600;
   var $ = function (id) { return document.getElementById(id); };
   var root = $('tamlul');
@@ -214,11 +214,11 @@
       clearTimeout(quiet);
       if (w !== spkWorker) return;
       spkStop();
-      spkSay('⚠️ I could not split by speakers on this device, so the regular transcript is shown. Try again on a computer, or with a shorter file.');
+      spkSay('⚠️ I could not separate the speakers on this device, so you see the regular transcript. Try again on a computer, or with a shorter file.');
       if (window.kelimEv) window.kelimEv('tamlul_speakers_fail', { why: String(why && why.message || why).slice(0, 80) });
     };
     if (!w || w.broken) return failed('worker');
-    spkSay('Preparing the speaker split (the first time downloads about 40MB)…', true);
+    spkSay('Getting speaker separation ready (the first time, this downloads about 40 MB)…', true);
     w.onerror = function () { failed('load'); };
     alive();
     w.onmessage = function (ev) {
@@ -226,14 +226,14 @@
       if (w !== spkWorker) return clearTimeout(quiet);
       alive();
       if (m.type === 'progress') {
-        spkSay('Splitting by speakers on your device: ' + Math.round(m.p * 100) + '%. A long recording can take many minutes. The transcript is already ready below; keep this page open.', true);
+        spkSay('Separating the speakers on your device: ' + Math.round(m.p * 100) + '%. A long recording can take many minutes. The transcript is already ready below; keep this page open.', true);
       } else if (m.type === 'done') {
         clearTimeout(quiet); w.terminate(); spkWorker = null;
-        if (!m.turns || !m.turns.length) return spkSay('⚠️ I could not split by speakers, so the regular transcript is shown.');
-        if (m.voices < 2) spkSay('Only one voice was detected in the recording, so there is no speaker split.');
+        if (!m.turns || !m.turns.length) return spkSay('⚠️ I could not separate the speakers, so you see the regular transcript.');
+        if (m.voices < 2) spkSay('Only one voice was detected in the recording, so there is no speaker separation.');
         else {
           last = m.turns; render();
-          spkSay('✓ The speaker split is ready (' + m.voices + ' speakers). It is automatic and may contain mistakes.');
+          spkSay('✓ Speaker separation is ready (' + m.voices + ' speakers). It is automatic and may contain mistakes.');
         }
         if (window.kelimEv) window.kelimEv('tamlul_speakers', { voices: m.voices, asked: k });
       } else if (m.type === 'error') failed(m.error);
@@ -302,9 +302,9 @@
       var m = String(e && e.message || e);
       spkStop(); dead = true;
       fail(m === 'limit' ? LIMIT_MSG
-        : m === 'net' ? 'We could not reach the transcription server, or it did not answer in time. Try again in a moment. If this keeps happening, your internet filter is probably blocking the transcription.'
+        : m === 'net' ? 'We could not reach the transcription server, or it did not respond in time. Try again in a moment. If this keeps happening, your internet filter is probably blocking the transcription.'
         : /decode|EncodingError|Unable/i.test(m) ? 'I could not open the file on this phone. Try another audio file (mp3, m4a, ogg).'
-        : 'Something went wrong on the way to the server. Try again in a moment. If this keeps happening, message me on WhatsApp.');
+        : 'Something went wrong while contacting the server. Try again in a moment. If this keeps happening, message me on WhatsApp.');
     });
   }
 
@@ -316,7 +316,7 @@
     return p;
   }
   function textOf(r) { return parasOf(r.segs, $('tl-stamps-m').checked).join('\n\n'); }
-  function footLine() { return 'Transcribed with the transcription tool of Gilad Rachamim’s tools · hakelim.com/kelim/tamlul/en/'; }
+  function footLine() { return 'Transcribed with Gilad Rachamim’s Tools · hakelim.com/kelim/tamlul/en/'; }
   function saveDoc(title, paras, how) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(docx(title, paras, footLine()));
@@ -362,9 +362,9 @@
       if (window.kelimEv) window.kelimEv('tamlul_fail', { why: m.slice(0, 80) });
       r.retry.hidden = false;
       rowSay(r, m === 'limit' ? '⚠️ ' + LIMIT_MSG
-        : m === 'net' ? '⚠️ We could not reach the transcription server, or it did not answer in time. Try again in a moment. If this keeps happening, your internet filter is probably blocking the transcription.'
+        : m === 'net' ? '⚠️ We could not reach the transcription server, or it did not respond in time. Try again in a moment. If this keeps happening, your internet filter is probably blocking the transcription.'
         : /decode|EncodingError|Unable/i.test(m) ? '⚠️ I could not open the file. Try another audio file (mp3, m4a, ogg).'
-        : '⚠️ Something went wrong on the way to the server. Try again.');
+        : '⚠️ Something went wrong while contacting the server. Try again.');
     });
   }
   var waiting = [], active = 0;
@@ -394,9 +394,9 @@
       navigator.clipboard.writeText(textOf(r)).then(function () { copy.textContent = 'Copied ✓'; setTimeout(function () { copy.textContent = 'Copy'; }, 2000); });
     });
     word.addEventListener('click', function () { saveDoc(r.name, textOf(r).split('\n\n')); });
-    r.retry.addEventListener('click', function () { rowSay(r, 'Waiting in line…'); r.retry.hidden = true; waiting.push(r); pump(); });
+    r.retry.addEventListener('click', function () { rowSay(r, 'Waiting in the queue…'); r.retry.hidden = true; waiting.push(r); pump(); });
     $('tl-rows').appendChild(box);
-    rowSay(r, 'Waiting in line…');
+    rowSay(r, 'Waiting in the queue…');
     return r;
   }
   function goMany(files) {
@@ -407,7 +407,7 @@
       if (!o.free && o.used + total > FREE_SEC) {
         pending = { many: files };
         $('tl-limit').hidden = false; $('tl-limit').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return fail('Together this is more than 60 minutes this month. Tap "Keep transcribing" and it will continue.');
+        return fail('Together, these files put you over 60 minutes this month. Tap "Keep transcribing" and it will continue.');
       }
       $('tl-rows').textContent = ''; multiBox.hidden = false;
       $('tl-spk-many').hidden = !spkOn();
@@ -543,7 +543,7 @@
     var title = $('tl-name').textContent;
     var paras = Array.prototype.map.call(textEl.querySelectorAll('p'), function (p) { return p.textContent; });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(docx(title, paras, 'Transcribed with the transcription tool of Gilad Rachamim’s tools · hakelim.com/kelim/tamlul/en/'));
+    a.href = URL.createObjectURL(docx(title, paras, 'Transcribed with Gilad Rachamim’s Tools · hakelim.com/kelim/tamlul/en/'));
     a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - transcript.docx';
     document.body.appendChild(a); a.click(); a.remove();
     if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });

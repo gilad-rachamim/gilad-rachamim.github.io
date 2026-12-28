@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/giur/brit-mila-lager/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-k=\"q1\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#bm-pc",
+  "matches": "(^|\\D)1(\\D|$)"
+ },
+ "timeout": 30
+}

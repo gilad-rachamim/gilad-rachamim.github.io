@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/tefillin/pt/",
+ "steps": [
+  {
+   "click": "[data-set-m=\"em\"]"
+  }
+ ],
+ "expect": {
+  "selector": "span[data-m=\"em\"]",
+  "contains": "da mão e a berachá, sentado"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/azkara/pt/",
+ "steps": [
+  {
+   "fill": "#az-name",
+   "value": "Yaakov ben Sara"
+  },
+  {
+   "click": "#az-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 20000,
+   "starts": "PNG"
+  }
+ }
+}

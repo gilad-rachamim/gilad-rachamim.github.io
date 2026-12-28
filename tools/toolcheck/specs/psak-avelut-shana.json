@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shloshim-veshana/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "חתונה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הרב"
+ },
+ "timeout": 30
+}
