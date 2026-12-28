@@ -13,7 +13,7 @@
     if (w.length > 4 && w.charAt(0) === 'מ' && w.charAt(1) === 'ה') f.push(w.slice(2));
     return f;
   }
-  function inList(w, list) { return forms(w).some(function (x) { return list.indexOf(x) >= 0; }); }
+  function inList(w, list) { return forms(w).some(function (x) { return list.join('\n').toLowerCase().split('\n').indexOf(x) >= 0; }); }
   function keysOf(it) { return norm(it[0] + ' ' + it[1]).split(' '); }
   function match(ws, it) {
     var keys = keysOf(it), need = C.need[it[0]];
@@ -27,6 +27,8 @@
     return s - name.split(' ').length;
   }
   function find(q) {
+    var same = ITEMS.filter(function (it) { return norm(it[0]) === norm(q); });
+    if (same.length) return same.slice(0, 1);
     var all = norm(q).split(' ').filter(function (w) { return w.length > 1; });
     var has = {}, quals = Object.keys(C.qualifiers), r = C.redirect;
     function any(list) { return all.some(function (w) { return inList(w, list); }); }
