@@ -1,0 +1,7 @@
+{
+ "page": "/limudim/chaluka/",
+ "inherit": false,
+ "steps": [{"click": "[data-demo] >> nth=0"}],
+ "expect": {"selector": "#ch-demomsg", "contains": "קיבלתם"},
+ "timeout": 30
+}
