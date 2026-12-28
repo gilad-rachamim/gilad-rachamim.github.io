@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/ktav-ivri-kadum/",
+ "steps": [
+  {
+   "fill": "#g110a-in",
+   "value": "abc"
+  }
+ ],
+ "expect": {
+  "selector": ".g110a-msg",
+  "contains": "כתבו אותיות בעברית."
+ },
+ "timeout": 30
+}

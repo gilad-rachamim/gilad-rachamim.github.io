@@ -1,0 +1,9 @@
+.g110b-l{display:block;margin:10px 0;font-weight:700}
+.g110b-l input,.g110b-l select,.g110b-l textarea{display:block;width:100%;min-height:44px;margin-top:4px;font-size:1.05rem;padding:8px 10px;box-sizing:border-box;font-weight:400}
+.g110b-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.g110b-row .g110b-l{flex:1 1 140px}
+.g110b-c{display:flex;align-items:center;gap:8px;min-height:44px}
+.g110b-c input{width:22px;height:22px}
+.g110b-b{min-height:44px}
+.g110b-scroll{max-height:420px;overflow:auto}
+.g110b-scroll tr[hidden]{display:none}
