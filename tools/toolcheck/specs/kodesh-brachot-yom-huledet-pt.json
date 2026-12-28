@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/brachot/yom-huledet/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#mk-name",
+   "value": "Noa"
+  }
+ ],
+ "expect": {
+  "selector": "#mk-res pre",
+  "contains": "Noa"
+ },
+ "timeout": 60
+}

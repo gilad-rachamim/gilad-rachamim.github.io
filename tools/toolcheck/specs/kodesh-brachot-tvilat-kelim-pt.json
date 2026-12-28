@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/brachot/tvilat-kelim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-tv=\"q\"]",
+   "value": "קומקום חשמלי"
+  }
+ ],
+ "expect": {
+  "selector": "[data-tv=\"res\"]",
+  "contains": "טובלים"
+ },
+ "timeout": 60
+}

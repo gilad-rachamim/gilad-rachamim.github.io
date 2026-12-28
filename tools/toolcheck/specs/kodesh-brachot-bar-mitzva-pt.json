@@ -1,0 +1,19 @@
+{
+ "page": "/kodesh/brachot/bar-mitzva/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#br-name",
+   "value": "Davi"
+  },
+  {
+   "fill": "#pr-date",
+   "value": "2014-01-01"
+  }
+ ],
+ "expect": {
+  "selector": "#pr-out",
+  "contains": "na semana da parashá וארא"
+ },
+ "timeout": 60
+}

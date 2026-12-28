@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/herayon/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hr-date",
+   "value": "2026-01-01"
+  },
+  {
+   "click": "#hr-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#hr-res .hr-big",
+  "contains": "08/10/2026"
+ },
+ "timeout": 60
+}

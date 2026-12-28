@@ -1,0 +1,34 @@
+{
+ "page": "/kodesh/tefillin/iphone/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#ti-start"
+  }
+ ],
+ "expect": {
+  "selector": "#ti-sign-txt",
+  "contains": "shalom"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*workers.dev*",
+   "json": {
+    "id": "x1",
+    "he": "shalom",
+    "exp": 4102444800000
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*workers.dev*",
+   "error": {
+    "selector": "#ti-msg",
+    "matches_pt": ".{8,}"
+   },
+   "within": 60
+  }
+ ]
+}

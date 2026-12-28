@@ -1,0 +1,25 @@
+{
+ "page": "/kodesh/britot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#bt-new"
+  },
+  {
+   "fill": "#bt-parents",
+   "value": "Família Teste"
+  },
+  {
+   "fill": "#bt-date",
+   "value": "2027-01-05"
+  },
+  {
+   "click": "#bt-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#bt-list",
+  "contains": "26 de Tevet 5787"
+ },
+ "timeout": 60
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/dapei-tefila/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#dt-mas",
+   "value": "Berachot"
+  }
+ ],
+ "expect": {
+  "selector": "#dt-h",
+  "contains": "Siyum Masejet Berachot"
+ },
+ "timeout": 60
+}

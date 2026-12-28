@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/alon/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#al-btitle",
+   "value": "Folha Teste da Paz"
+  }
+ ],
+ "expect": {
+  "selector": "#al-view",
+  "contains": "Folha Teste da Paz"
+ },
+ "timeout": 60
+}

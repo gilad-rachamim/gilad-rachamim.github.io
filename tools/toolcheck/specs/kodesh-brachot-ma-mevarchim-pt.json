@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/brachot/ma-mevarchim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g54-q]",
+   "value": "Bamba"
+  }
+ ],
+ "expect": {
+  "selector": "tr[data-g54-name]",
+  "matches": "^Bamba"
+ },
+ "timeout": 60
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chanuka/chidon/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-lv=\"ktanim\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#cd-app",
+  "contains": "Pergunta 1 de 10"
+ },
+ "timeout": 60
+}

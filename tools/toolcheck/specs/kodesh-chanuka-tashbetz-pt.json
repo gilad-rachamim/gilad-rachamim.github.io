@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chanuka/tashbetz/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#tb-show"
+  }
+ ],
+ "expect": {
+  "selector": "#tb-msg",
+  "contains": "Estas são as respostas"
+ },
+ "timeout": 60
+}

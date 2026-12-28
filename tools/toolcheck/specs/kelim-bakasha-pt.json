@@ -1,0 +1,37 @@
+{
+ "page": "/kelim/bakasha/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#b-what",
+   "value": "Uma calculadora de teste"
+  },
+  {
+   "click": "[data-bk-form] [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": ".bk-done",
+  "contains": "Seu pedido foi registrado"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-bakasha*",
+   "json": {
+    "no": 7,
+    "items": []
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*kelim-bakasha*",
+   "error": {
+    "selector": ".bk-empty, [data-bk-form] .bk-msg",
+    "matches_pt": "Não foi possível|não carrega"
+   },
+   "within": 60
+  }
+ ]
+}
