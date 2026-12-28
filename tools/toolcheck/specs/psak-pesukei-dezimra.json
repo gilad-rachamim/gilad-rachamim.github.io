@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pesukei-dezimra/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "איחרתי"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "ברוך שאמר"
+ },
+ "timeout": 30
+}
