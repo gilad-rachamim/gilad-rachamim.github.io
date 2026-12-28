@@ -100,7 +100,7 @@
     return li;
   }
   function draw() {
-    $('sh-h').textContent = S.n;
+    $('sh-h').textContent = ID === KLALI ? 'לוח התפילות הכללי' : S.n;
     var box = $('sh-names'); box.textContent = '';
     $('sh-count').hidden = false;
     $('sh-count-n').textContent = live('all').length;
@@ -146,6 +146,7 @@
   function initView() {
     if (!HOME) { noindex(); $('sh-new').hidden = true; }
     $('sh-view').hidden = false;
+    if (ID === KLALI) { $('sh-view').classList.add('sh-grand'); $('sh-verse').hidden = false; }
     document.querySelector('[data-newlist]').addEventListener('click', function (ev) {
       if (!HOME) { ev.preventDefault(); location.href = PAGE; }
     });
