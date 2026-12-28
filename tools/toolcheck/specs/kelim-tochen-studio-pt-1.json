@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#sd-status",
-  "matches": "הרקע הוסר|לא מצאתי בתמונה|Background removed|Fondo eliminado|Arrière-plan supprimé|Фон удалён|I couldn't find a clear person or object in this image|No encontré una persona ni un objeto nítido en esta imagen|Je n’ai pas trouvé de personne ou d’objet net dans cette image|Не нашлось чёткой фигуры или предмета"
+  "matches": "הרקע הוסר|לא מצאתי בתמונה|Background removed|Fundo removido|Arrière-plan supprimé|Фон удалён|I couldn't find a clear person or object in this image|N[ãa]o (encontrei|encontramos|foi possível encontrar).*(pessoa|objeto)|Je n’ai pas trouvé de personne ou d’objet net dans cette image|Не нашлось чёткой фигуры или предмета"
  },
  "timeout": 240,
  "heavy": [

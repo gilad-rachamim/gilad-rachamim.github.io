@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-res]",
-  "matches": "Es un palíndromo!.*anitalavalatina · Al revés: anitalavalatina"
+  "matches": "É um palíndromo!.*anitalavalatina · Ao contrário: anitalavalatina"
  },
  "inherit": false
 }

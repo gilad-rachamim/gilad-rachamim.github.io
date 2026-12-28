@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#hc-msg",
-  "matches": "מוכן|Done!|¡Listo!|Terminé !|Готово!"
+  "matches": "מוכן|Done!|Pronto!|Terminé !|Готово!"
  },
  "timeout": 90,
  "heavy": [

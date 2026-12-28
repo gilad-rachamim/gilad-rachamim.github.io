@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#rk-state",
-  "matches": "המצלמה לא נפתחה|camera did not open|cámara no se abrió|caméra ne s|Камера не открылась"
+  "matches": "המצלמה לא נפתחה|camera did not open|câmera não (se )?abriu|caméra ne s|Камера не открылась"
  },
  "timeout": 30,
  "mock": [

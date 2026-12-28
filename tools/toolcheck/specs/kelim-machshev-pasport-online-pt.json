@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#rk-msg",
-  "matches": "✓|לא מצאתי בתמונה|Je n\\W?ai |I couldn't find|No encontré|Не нашлось"
+  "matches": "✓|לא מצאתי בתמונה|Je n\\W?ai |I couldn't find|Não encontrei|Не нашлось"
  },
  "timeout": 240,
  "heavy": [

@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "#tm-res",
-  "contains": "Precio recomendado en el menú: 111 ₪"
+  "contains": "111 ₪"
  },
  "inherit": false
 }

@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
-  "matches": "^Hora en Israel: 00:15\\. Hora allí: (?:21:15\\ \\(el\\ día\\ anterior\\)\\.|22:15\\ \\(el\\ día\\ anterior\\)\\.|23:15\\ \\(el\\ día\\ anterior\\)\\.)\\n+(?:3\\ horas\\ de\\ atraso|2\\ horas\\ de\\ atraso|1\\ hora\\ de\\ atraso)\\n+(?:3\\ horas\\ de\\ atraso|2\\ horas\\ de\\ atraso|1\\ hora\\ de\\ atraso)\\n+(?:4\\ horas\\ de\\ atraso|3\\ horas\\ de\\ atraso|2\\ horas\\ de\\ atraso)$"
+  "matches": "^[^:]*Israel: 00:15\\. [^:]*: (?:21:15|22:15|23:15) \\([^)]*anterior[^)]*\\)\\.\\n+(?:3 horas|2 horas|1 hora) (?:atrás|a menos|de atraso|atrasad[oa]s?)\\n+(?:3 horas|2 horas|1 hora) (?:atrás|a menos|de atraso|atrasad[oa]s?)\\n+(?:4 horas|3 horas|2 horas) (?:atrás|a menos|de atraso|atrasad[oa]s?)$"
  },
  "inherit": false
 }

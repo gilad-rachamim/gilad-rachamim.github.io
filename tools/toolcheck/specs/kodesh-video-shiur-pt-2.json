@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#vs-status",
-  "matches": "התמלול מוכן|Transcript ready|Transcripción lista|Transcription prête|Расшифровка готова"
+  "matches": "התמלול מוכן|Transcript ready|Transcrição (pronta|concluída)|Transcription prête|Расшифровка готова"
  },
  "timeout": 60,
  "mock": [

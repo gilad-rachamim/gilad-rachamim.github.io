@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#sd-status",
-  "matches": "המסמך נפתח|Document opened|El documento está abierto|Le document est ouvert|Документ открыт"
+  "matches": "המסמך נפתח|Document opened|(O )?[Dd]ocumento (está |foi )?abert|Le document est ouvert|Документ открыт"
  },
  "timeout": 60,
  "heavy": [

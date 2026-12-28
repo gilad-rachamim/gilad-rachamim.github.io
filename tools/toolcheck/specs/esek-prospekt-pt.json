@@ -3,7 +3,7 @@
  "expect": {
   "download": {
    "min_bytes": 5000,
-   "starts": "PNG"
+   "starts": "PNG"
   }
  },
  "steps": [
