@@ -34,7 +34,7 @@
    "block": "*sefaria.org/*",
    "error": {
     "selector": "[data-status]",
-    "matches": "Не удалось"
+    "matches_ru": "Не удалось"
    },
    "within": 30
   }

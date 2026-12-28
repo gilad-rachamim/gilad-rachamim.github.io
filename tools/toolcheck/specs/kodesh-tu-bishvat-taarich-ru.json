@@ -4,7 +4,7 @@
  "steps": [
   {
    "select": "#g104-year",
-   "value": "5790"
+   "value": "2030-01-19"
   }
  ],
  "expect": {
