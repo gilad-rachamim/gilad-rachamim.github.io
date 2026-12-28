@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzedaka/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "כפרות"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "כפרות"
+ },
+ "timeout": 30
+}
