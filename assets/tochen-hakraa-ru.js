@@ -637,7 +637,7 @@
       if (!device || mine !== devToken) return;
       if (n >= bits.length) { speakFrom(i + 1); return; }
       var u = new SpeechSynthesisUtterance(bits[n++]);
-      u.lang = 'ru-RU'; if (vs[0]) u.voice = vs[0];
+      u.lang = 'he-IL'; if (vs[0]) u.voice = vs[0];
       u.rate = Math.min(+rate.value || 1, 3);
       u.onend = next;
       u.onerror = function () { if (mine === devToken) stopDevice(); };
