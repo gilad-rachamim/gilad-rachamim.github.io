@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/brachot/yom-huledet/avoda/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g104-name",
+   "value": "Давид"
+  },
+  {
+   "click": "[data-make]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-doc]",
+  "contains": "Давид"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/ester-hamalka/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#f-station",
+   "value": "sod"
+  }
+ ],
+ "expect": {
+  "selector": "[data-f-show=\"station:sod\"]:not([hidden])",
+  "matches": "[А-Яа-я]"
+ },
+ "timeout": 30
+}
