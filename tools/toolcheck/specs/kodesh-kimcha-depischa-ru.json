@@ -1,0 +1,19 @@
+{
+ "page": "/kodesh/kimcha-depischa/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g109c-meal",
+   "value": "50"
+  },
+  {
+   "fill": "#g109c-kppl",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": ".g109c-out",
+  "matches": "^\\s*(?!Введите)\\S[\\s\\S]*\\d"
+ },
+ "timeout": 30
+}
