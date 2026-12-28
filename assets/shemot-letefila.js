@@ -23,7 +23,9 @@
   var ADM = admins[ID] || '';
   var TOK = ls('shemot-tok');
   if (!TOK) { TOK = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); ls('shemot-tok', TOK); }
-  var S = null, CAT = 'all';
+  var S = null, CAT = 'all', KLALI = 'klali000';
+  // קישור של רשימה לא אמור להופיע בגוגל
+  function noindex() { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -87,6 +89,13 @@
     if (ADM || x.mine) tools.appendChild(small('להסיר', function () {
       if (confirm('להסיר את ' + full(x) + ' מהרשימה?')) act('del', { k: x.k }).catch(function () {});
     }));
+    if (ID === KLALI && !ADM && !x.mine) tools.appendChild(small('לדווח', function () {
+      if (confirm('לדווח שהשם ' + full(x) + ' לא במקום?')) act('report', { k: x.k }).then(function () { alert('תודה, הדיווח התקבל.'); }).catch(function () {});
+    }));
+    if (ADM && x.rep) {
+      name.appendChild(el('small', 'sh-err', ' · דווח ' + x.rep));
+      tools.appendChild(small('השם תקין', function () { act('admin', { op: 'restore', k: x.k }).catch(function () {}); }));
+    }
     li.appendChild(tools);
     return li;
   }
@@ -112,6 +121,8 @@
     $('sh-siyum-new').hidden = !ADM;
     $('sh-siyum-new').textContent = S.sid ? 'לפתוח סיום תהילים חדש לרשימה' : 'לפתוח סיום תהילים על כל הרשימה';
     $('sh-admin').hidden = !ADM;
+    $('sh-del').hidden = ID === KLALI;
+    $('sh-consent-w').hidden = ID !== KLALI;
   }
   function copy(text, btn) {
     var was = btn.textContent;
@@ -120,15 +131,16 @@
     else prompt('העתיקו:', text);
   }
   function load() {
-    return call('/l/' + ID + '?t=' + TOK).then(function (d) { S = d; err('sh-list-err'); draw(); })
+    return call('/l/' + ID + '?t=' + TOK + (ADM ? '&a=' + ADM : '')).then(function (d) { S = d; err('sh-list-err'); draw(); })
       .catch(function (e) { if (!S) $('sh-h').textContent = 'הרשימה לא נטענה'; err('sh-list-err', e.message); });
   }
   function initView() {
-    $('sh-new').hidden = true; $('sh-view').hidden = false;
+    noindex(); $('sh-new').hidden = true; $('sh-view').hidden = false;
     $('sh-add').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var n = $('sh-n').value.trim();
       if (!n) return err('sh-add-err', 'כתבו שם');
+      if (ID === KLALI && !$('sh-consent').checked) return err('sh-add-err', 'סמנו שקיבלתם רשות להוסיף את השם');
       err('sh-add-err'); $('sh-add-go').disabled = true;
       act('add', { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value }).then(function () {
         $('sh-n').value = ''; $('sh-par').value = '';

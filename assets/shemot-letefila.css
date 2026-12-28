@@ -10,3 +10,5 @@
 .sh-demo{border:2px dashed #d4b062;border-radius:.8rem;padding:.8rem 1rem;margin-top:1rem;text-align:center}
 .sh-pray .sh-name{font-size:1.8rem;line-height:1.5}
 .sh-pray #sh-add,.sh-pray .sh-tools,.sh-pray .share-row,.sh-pray #sh-old,.sh-pray #sh-admin{display:none}
+.sh-h2{margin:1.2rem 0 .4rem;text-align:center}
+#sh-consent-w[hidden],#sh-del[hidden]{display:none}
