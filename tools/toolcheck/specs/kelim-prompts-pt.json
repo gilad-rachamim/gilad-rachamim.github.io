@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "#pg-out",
-  "matches": "^(?![\\s\\S]*Contexto:)[\\s\\S]*Mi tarea: planificar un curso de cocina\\."
+  "matches": "^(?![\\s\\S]*Contexto:)[\\s\\S]*(Minha tarefa|Tarefa): planificar un curso de cocina\\."
  },
  "inherit": false
 }

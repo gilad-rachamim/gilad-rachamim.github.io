@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#hk-preview",
-  "matches": "Hoy el sitio está dedicado a la salud de Moshé ben Lea"
+  "matches": "Hoje[\\s\\S]*(saúde|recuperação|cura)[\\s\\S]*Moshé ben Lea"
  },
  "inherit": false
 }

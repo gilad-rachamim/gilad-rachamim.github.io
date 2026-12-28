@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#hk-status",
-  "matches": "כל הדפים נקראו|All pages were read|Se leyeron todas las páginas|Toutes les pages ont été lues|Все страницы прочитаны"
+  "matches": "כל הדפים נקראו|All pages were read|[Tt]odas as páginas foram lidas|Toutes les pages ont été lues|Все страницы прочитаны"
  },
  "timeout": 120,
  "heavy": [

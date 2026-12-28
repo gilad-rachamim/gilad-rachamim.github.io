@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "#rb-out",
-  "matches": "Marca, modelo y año: Toyota Yaris 2021\\n• Kilometraje: 42\\.500"
+  "matches": "Marca, modelo e ano: Toyota Yaris 2021\\n• (Quilometragem|Km): 42\\.500"
  },
  "inherit": false
 }

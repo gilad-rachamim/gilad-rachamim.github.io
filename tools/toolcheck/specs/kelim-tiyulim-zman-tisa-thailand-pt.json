@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Bangkok:\\ 11\\ horas\\nLlegada estimada: viernes,? 15/0?1[^\\d\\n]*00:30 \\(hora local: Bangkok\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Bangkok\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 5\\ horas"
+  "matches": "(Bangkok|Banguecoque)[^\\d\\n]*11 horas\\n[^\\n]*15/0?1[^\\d\\n]*00:30 \\([^\\n]*(Bangkok|Banguecoque)\\)\\n[^\\n]*(Bangkok|Banguecoque)[^\\n]*(adiantad|à frente)[^\\n]*5 horas"
  },
  "inherit": false
 }

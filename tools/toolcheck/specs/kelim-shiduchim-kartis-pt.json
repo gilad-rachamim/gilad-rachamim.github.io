@@ -2,7 +2,7 @@
  "page": "/kelim/shiduchim/kartis/pt/",
  "steps": [
   {
-   "click": "#sk-q button:has-text('Mujer')"
+   "click": "#sk-q button:has-text('Mulher')"
   },
   {
    "fill": "#sk-q input",
@@ -21,7 +21,7 @@
  ],
  "expect": {
   "selector": "#sk-msg",
-  "contains": "solo para mayores de 18 años"
+  "contains": "maiores de 18 anos"
  },
  "mock": [
   {

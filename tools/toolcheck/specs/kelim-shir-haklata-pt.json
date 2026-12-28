@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#sh-msg",
-  "matches": "מוכן|Ready!|¡Listo!|Prêt !"
+  "matches": "מוכן|Ready!|Pronto!|¡Listo!|Prêt !"
  },
  "timeout": 120,
  "heavy": [

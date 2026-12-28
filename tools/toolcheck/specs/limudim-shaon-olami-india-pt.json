@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-conv]",
-  "matches": "Hora en Israel: 23:45\\. Hora allí: (?:02:15\\ \\(el\\ día\\ siguiente\\)\\.|03:15\\ \\(el\\ día\\ siguiente\\)\\.)"
+  "matches": "Israel: 23:45\\. [^:]+: (?:02:15 \\([^)]*seguinte\\)\\.|03:15 \\([^)]*seguinte\\)\\.)"
  },
  "inherit": false
 }

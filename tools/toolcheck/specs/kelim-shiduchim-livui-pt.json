@@ -15,7 +15,7 @@
   },
   {
    "select": "#lv-form [name=\"how\"]",
-   "value": "No es para mí"
+   "value": "Não é para mim"
   },
   {
    "click": "#lv-form [type=\"submit\"]"
@@ -23,7 +23,7 @@
  ],
  "expect": {
   "selector": "#lv-list",
-  "contains": "2026-01-15 · No es para mí"
+  "contains": "2026-01-15 · Não é para mim"
  },
  "inherit": false
 }

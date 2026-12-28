@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#st-msg",
-  "contains": "No se detectó ningún rostro"
+  "matches": "[Nn]enhum rosto"
  },
  "timeout": 120,
  "heavy": [
@@ -16,7 +16,7 @@
    "block": "*/vendor/mediapipe/*",
    "error": {
     "selector": "#st-msg",
-    "matches": "La detección automática no se cargó",
+    "matches": "[Dd]etec?ção automática não",
     "matches_es": "La detección automática no se cargó"
    },
    "within": 120

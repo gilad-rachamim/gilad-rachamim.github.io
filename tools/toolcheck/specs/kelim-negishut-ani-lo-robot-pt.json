@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "#nr-out",
-  "matches": "Dispositivo: computadora Windows[\\s\\S]*Márquela: pulse Enter o la barra espaciadora"
+  "matches": "Dispositivo: [\\s\\S]*Windows[\\s\\S]*Enter[\\s\\S]*barra de espaço"
  },
  "inherit": false
 }

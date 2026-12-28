@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Lárnaca:\\ 1\\ hora\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*09:30 \\(hora local: Lárnaca\\)\\nNo hay diferencia horaria con Israel"
+  "matches": "Duração[^\n]*Israel[^\n]*L[áa]rnaca: 1 hora\n[^\n]*[Qq]uinta(-feira)?,? 14/0?1[^\\d\n]*09:30 \\([^\n]*local: L[áa]rnaca\\)\n[^\n]*(Não há|Sem) (diferença|fuso)[^\n]*Israel"
  },
  "inherit": false
 }

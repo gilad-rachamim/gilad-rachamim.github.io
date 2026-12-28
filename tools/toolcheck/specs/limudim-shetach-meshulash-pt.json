@@ -20,7 +20,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "Área del triángulo: 84 "
+  "matches": "Área do triângulo: 84 "
  },
  "inherit": false
 }

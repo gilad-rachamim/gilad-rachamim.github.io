@@ -16,7 +16,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "Área del trapecio: 50 "
+  "matches": "Área do trapézio: 50 "
  },
  "inherit": false
 }

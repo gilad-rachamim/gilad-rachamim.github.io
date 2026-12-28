@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Budapest:\\ 3\\ horas\\ y\\ 30\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*11:00 \\(hora local: Budapest\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Budapest\\ está\\ atrasada\\ respecto\\ de\\ Israel\\ en\\ 1\\ hora"
+  "matches": "Duração[^\n]*Israel[^\n]*Budapeste?: 3 horas e 30 minutos\n[^\n]*[Qq]uinta(-feira)?,? 14/0?1[^\\d\n]*11:00 \\([^\n]*local: Budapeste?\\)\n(?=[^\n]*(atrasad|atrás))[^\n]*Budapeste?[^\n]*1 hora"
  },
  "inherit": false
 }

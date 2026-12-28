@@ -3,7 +3,7 @@
  "steps": [
   {
    "select": "[data-g57-dest]",
-   "value": "Tokio"
+   "value": "Tóquio"
   },
   {
    "click": "[data-g57-dir=back]"
@@ -19,7 +19,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ desde\\ Tokio\\ hasta\\ Israel:\\ 12\\ horas\\ y\\ 40\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*14:10 \\(hora local: Israel\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Tokio\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 7\\ horas"
+  "matches": "T[oó]quio[^\\d\\n]*Israel[^\\d\\n]*12 horas e 40 minutos\\n[^\\n]*14/0?1[^\\d\\n]*14:10 \\([^\\n]*Israel\\)\\n[^\\n]*T[oó]quio[^\\n]*(adiantad|à frente)[^\\n]*7 horas"
  },
  "inherit": false
 }

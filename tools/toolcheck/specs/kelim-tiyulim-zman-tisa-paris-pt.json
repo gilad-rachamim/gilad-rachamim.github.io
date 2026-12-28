@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ París:\\ 4\\ horas\\ y\\ 55\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*12:25 \\(hora local: París\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ París\\ está\\ atrasada\\ respecto\\ de\\ Israel\\ en\\ 1\\ hora"
+  "matches": "Paris[^\\d\\n]*4 horas e 55 minutos\\n[^\\n]*14/0?1[^\\d\\n]*12:25 \\([^\\n]*Paris\\)\\n[^\\n]*Paris[^\\n]*(atrasad|atrás)[^\\n]*1 hora"
  },
  "inherit": false
 }

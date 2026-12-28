@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "Pésaj[\\s\\S]*?miércoles 21 abril 2027"
+  "matches": "Pessach[\\s\\S]*?[Qq]uarta(?:-feira)?,? 21 (?:de )?[Aa]bril (?:de )?2027"
  },
  "inherit": false
 }

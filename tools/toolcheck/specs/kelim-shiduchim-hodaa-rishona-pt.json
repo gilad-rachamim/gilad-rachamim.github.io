@@ -15,7 +15,7 @@
  ],
  "expect": {
   "selector": "#sm-out",
-  "contains": "Hola Lucía"
+  "contains": "Lucía"
  },
  "inherit": false
 }

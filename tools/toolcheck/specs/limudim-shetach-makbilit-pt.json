@@ -20,7 +20,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "Área del paralelogramo: 40 \\(unidades cuadradas\\)"
+  "matches": "Área do paralelogramo: 40 \\(unidades[^)]*\\)"
  },
  "inherit": false
 }

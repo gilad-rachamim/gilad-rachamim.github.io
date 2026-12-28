@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#ch-msg",
-  "matches": "מוכן|Done!|¡Listo!|Prêt !"
+  "matches": "מוכן|Done!|Pronto!|¡Listo!|Prêt !"
  },
  "timeout": 90,
  "heavy": [

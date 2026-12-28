@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-g57-out]",
-  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Zanzíbar:\\ 6\\ horas\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*15:30 \\(hora local: Zanzíbar\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Zanzíbar\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 1\\ hora"
+  "matches": "Zanz[ií]bar[^\\d\\n]*6 horas\\n[^\\n]*14/0?1[^\\d\\n]*15:30 \\([^\\n]*Zanz[ií]bar\\)\\n[^\\n]*Zanz[ií]bar[^\\n]*(adiantad|à frente)[^\\n]*1 hora"
  },
  "inherit": false
 }

@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#hk-status",
-  "matches": "הקובץ נקרא|File read|Archivo leído|Fichier lu|Файл прочитан"
+  "matches": "הקובץ נקרא|File read|Arquivo lido|Fichier lu|Файл прочитан"
  },
  "timeout": 60,
  "heavy": [

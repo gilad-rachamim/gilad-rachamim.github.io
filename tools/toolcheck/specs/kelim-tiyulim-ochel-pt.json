@@ -16,7 +16,7 @@
  ],
  "expect": {
   "selector": "#oc-list",
-  "matches": "Agua \\(3 litros por adulto y por día\\)\\s*45 litros"
+  "matches": "[ÁA]gua \\(3 litros por adulto (e )?por dia\\)\\s*45 litros"
  },
  "inherit": false
 }

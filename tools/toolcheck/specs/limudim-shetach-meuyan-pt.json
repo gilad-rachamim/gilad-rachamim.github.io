@@ -16,7 +16,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "matches": "Área del rombo: 60 \\(unidades cuadradas\\)[\\s\\S]*4 × 12 = 48"
+  "matches": "Área do losango: 60 \\(unidades[^)]*\\)[\\s\\S]*4 × 12 = 48"
  },
  "inherit": false
 }

@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#mm-msg",
-  "matches": "מוכן|Done!|¡Listo!|C.est prêt\\s!"
+  "matches": "מוכן|Done!|Pronto!|¡Listo!|C.est prêt\\s!"
  },
  "timeout": 90,
  "heavy": [

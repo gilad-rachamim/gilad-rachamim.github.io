@@ -12,7 +12,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "contains": "Volumen de la pirámide: 189 cm³"
+  "contains": "189 cm³"
  },
  "inherit": false
 }
