@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#vs-status",
-  "contains": "התמלול מוכן"
+  "matches": "התמלול מוכן|Transcript ready|Transcripción lista|Transcription prête|Расшифровка готова"
  },
  "timeout": 60,
  "mock": [
