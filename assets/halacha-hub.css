@@ -60,3 +60,41 @@ html[data-theme="dark"] body[data-site] .hh-chips{background:rgba(11,31,35,.92)}
 html[data-theme="dark"] body[data-site] .hh-chips a:not([aria-current=page]){background:#143138;color:#f6f1e7}
 html[data-theme="dark"] body[data-site] .hh-back{background:#143138}
 html[data-theme="dark"] body[data-site] .hh-back li a,html[data-theme="dark"] body[data-site] .hh-more{color:#e8e0cf}
+
+/* 29.12: חתימת התחום - שערים מקושתים, מסגרת פליז, כותרות קבוצה */
+.hh-crest{display:flex;align-items:center;justify-content:center;gap:12px;max-width:46rem;margin:.9rem auto .2rem;padding:0 1rem}
+.hh-crest::before,.hh-crest::after{content:"";flex:1;height:2px;background:linear-gradient(to var(--to,left),#c9a46a,rgba(201,164,106,0))}
+.hh-crest::after{--to:right}
+.hh-crest span{display:flex;align-items:center;justify-content:center;width:84px;height:96px;font-size:2.6rem;border-radius:44px 44px 14px 14px;background:var(--c);border:3px solid #c9a46a;box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 4px #e8d3a8,0 10px 24px rgba(14,59,67,.25)}
+.hh-main{max-width:70rem}
+.hh-main>.hh-cards,.hh-main>p,.hh-main>.hh-search,.hh-main>.hh-status{max-width:46rem;margin-inline:auto}
+.hh-main>.hh-cards{margin-bottom:12px}
+.hh-wrap h2:not(.hh-band)::after{content:"◆";display:block;font-size:.7rem;line-height:1;width:9rem;margin:.35rem auto 0;color:#a9854a;background:linear-gradient(#c9a46a,#c9a46a) left center/3.6rem 1px no-repeat,linear-gradient(#c9a46a,#c9a46a) right center/3.6rem 1px no-repeat}
+.hh-gates{grid-template-columns:1fr;gap:16px}
+@media (min-width:600px){.hh-gates{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.hh-gates{grid-template-columns:repeat(4,1fr)}}
+.hh-gate{position:relative;min-height:230px;padding:26px 16px 18px;border-radius:120px 120px 20px 20px;border:2px solid #c9a46a;box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 5px rgba(232,211,168,.75),0 12px 28px color-mix(in srgb,var(--c) 34%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000))}
+.hh-gate b{font-family:var(--serif)}
+.hh-gate em{font-style:normal;font-size:1rem;line-height:1.55;color:#f6f1e7;max-width:18rem}
+.hh-gate small{margin-top:6px;background:#f6f1e7;border:1px solid #c9a46a}
+.hh-chips a{border-color:var(--c,#0e3b43);color:var(--c,#0e3b43)}
+.hh-chips{background:rgba(246,241,231,.92)}
+@media (min-width:900px){.hh-chips{position:static;flex-wrap:wrap;justify-content:center;overflow:visible;max-width:70rem;background:transparent;backdrop-filter:none}}
+.hh-jump ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0 0 .6rem;padding:0}
+.hh-jump a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #c9a46a;background:#f6f1e7;color:#0e3b43;font-weight:800;text-decoration:none}
+.hh-wrap h2.hh-band{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1.8rem 0 .8rem;padding:12px 18px;scroll-margin-top:130px;font-size:clamp(1.3rem,5vw,1.6rem);text-align:start;color:#f6f1e7;background:linear-gradient(135deg,#0e3b43,#16535e);border:1px solid #c9a46a;border-radius:14px;box-shadow:inset 0 0 0 3px #0e3b43,inset 0 0 0 4px rgba(201,164,106,.6),0 6px 16px rgba(14,59,67,.2)}
+.hh-band small{flex:none;font-family:inherit;font-size:.95rem;font-weight:800;color:#0e3b43;background:#e8d3a8;border-radius:999px;padding:3px 12px}
+.hh-card{border-color:#dcc79c;border-inline-start-color:var(--c)}
+.hh-card b{font-family:var(--serif)}
+.hh-note{border:1px solid #c9a46a;box-shadow:inset 0 0 0 4px #f6f1e7}
+.hh-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.2rem 0 .6rem}
+.hh-pn a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:10px;border-radius:16px;background:var(--c);border:1px solid #c9a46a;color:#f6f1e7!important;text-align:center;text-decoration:none}
+.hh-pn small{font-size:.95rem;color:#f6f1e7}
+.hh-pn b{font-size:1.1rem;color:#fff}
+html[data-theme="dark"] .hh-wrap h2.hh-band{color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .hh-jump a{background:#143138;color:#f6f1e7}
+html[data-theme="dark"] body[data-site] .hh-gate small{background:#f6f1e7;color:#0e3b43!important}
+html[data-theme="dark"] body[data-site] .hh-card{border-color:#5b6b52;border-inline-start-color:var(--c)}
+.hh-card h3{margin:0;font-family:var(--serif);font-size:1.3rem;line-height:1.35;color:var(--c)}
+.hh-card .hh-ex{font-size:.95rem!important;border-top:1px solid #dcc79c;padding-top:6px;margin-top:auto}
+html[data-theme="dark"] body[data-site] .hh-card h3{color:#f6f1e7}

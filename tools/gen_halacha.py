@@ -60,6 +60,46 @@ def chips(gates, current=None):
     return '<nav class="hh-chips no-print" aria-label="שערי ההלכה">' + "".join(out) + "</nav>"
 
 
+def options(url):
+    """השאלות והמקרים שהכלי עצמו מציע (ה-datalist שלו)."""
+    opts = re.findall(r'<option value="([^"]+)"', page_file(url).read_text(encoding="utf-8"))
+    return [o for o in (html.unescape(x) for x in opts) if re.search("[א-ת]", o)]
+
+
+def gate_card(t, gates, n):
+    """כרטיס בשער: שם הכלי ככותרת, ומקרים לדוגמה מתוכו."""
+    ex = list(dict.fromkeys(options(t["url"])))[:n]
+    c = card(t, gates).replace("<b>", "<h3>").replace("</b>", "</h3>")
+    if ex:
+        c = c.replace("</a></li>", '<span class="hh-ex">לדוגמה: %s</span></a></li>' % esc(" · ".join(ex)))
+    return c
+
+
+def crest(emoji, color):
+    return '<div class="hh-crest" style="--c:%s" aria-hidden="true"><span>%s</span></div>\n' % (color, emoji)
+
+
+def groups_block(g, gates, tools):
+    """כרטיסי השער מחולקים לכותרות קבוצה, עם קפיצה מהירה לכל קבוצה."""
+    by_url = {t["url"]: t for t in tools}
+    jump = "".join('<li><a href="#g%d">%s</a></li>' % (i, esc(n)) for i, (n, _) in enumerate(g["groups"], 1))
+    out = ['<nav class="hh-jump no-print" aria-label="קבוצות בשער"><ul>%s</ul></nav>\n' % jump]
+    for i, (name, urls) in enumerate(g["groups"], 1):
+        out.append('<h2 class="hh-band" id="g%d"><span>%s</span><small>%s</small></h2>\n<ul class="hh-cards">%s</ul>\n'
+                   % (i, esc(name), "כלי אחד" if len(urls) == 1 else "%d כלים" % len(urls),
+                      "".join(gate_card(by_url[u], gates, 4 if len(tools) > 11 else 14) for u in urls)))
+    return "".join(out)
+
+
+def next_gates(gates, slug):
+    keys = list(gates)
+    i = keys.index(slug)
+    links = "".join('<a href="%s%s/" style="--c:%s"><small>%s</small><b>%s %s</b></a>'
+                    % (BASE, k, gates[k]["color"], label, gates[k]["emoji"], esc(gates[k]["name"]))
+                    for label, k in (("השער הקודם", keys[i - 1]), ("השער הבא", keys[(i + 1) % len(keys)])))
+    return '<nav class="hh-pn no-print" aria-label="מעבר בין השערים">%s</nav>\n' % links
+
+
 def faq_block(faq):
     items = "".join("<details><summary>%s</summary><p>%s</p></details>\n" % (esc(q), esc(a)) for q, a in faq)
     return '<div class="hh-wrap seo-faq"><h2>שאלות ותשובות</h2>\n%s</div>\n' % items
@@ -89,10 +129,10 @@ def intro(paras):
 def hub_page(data, gates):
     d, tools = data["hub"], data["tools"]
     tiles = "".join(
-        '<li><a class="hh-gate" style="--c:%s" href="%s%s/"><span aria-hidden="true">%s</span><b>%s</b><small>%d כלים</small></a></li>'
-        % (g["color"], BASE, s, g["emoji"], esc(g["tile"]), count(s, tools)) for s, g in gates.items())
-    body = (chips(gates) +
-            '<div class="hh-wrap">\n'
+        '<li><a class="hh-gate" style="--c:%s" href="%s%s/"><span aria-hidden="true">%s</span><b>%s</b><em>%s</em><small>%d כלים</small></a></li>'
+        % (g["color"], BASE, s, g["emoji"], esc(g["tile"]), esc(g["line"]), count(s, tools)) for s, g in gates.items())
+    body = (crest("📜", "#0e3b43") + chips(gates) +
+            '<div class="hh-wrap hh-main">\n'
             '<div class="hh-search" role="search" hidden><label for="hh-q">מה קרה? כתבו מילה</label>'
             '<input id="hh-q" type="search" autocomplete="off" placeholder="למשל: טלטול, במבה, שכחתי"></div>\n'
             '<p class="hh-status" role="status"></p>\n'
@@ -110,11 +150,12 @@ def hub_page(data, gates):
 def gate_page(data, gates, slug):
     g, tools = gates[slug], [t for t in data["tools"] if t["gate"] == slug]
     extra = ('<p><a class="hh-more" href="%s">%s ←</a></p>\n' % (g["extra_link"][0], esc(g["extra_link"][1]))) if g.get("extra_link") else ""
-    body = (chips(gates, slug) +
-            '<div class="hh-wrap">\n<h2>%d כלים בשער: בחרו את השאלה שלכם</h2>\n<ul class="hh-cards">%s</ul>\n'
+    body = (crest(g["emoji"], g["color"]) + chips(gates, slug) +
+            '<div class="hh-wrap">\n<h2>%d כלים בשער: בחרו את השאלה שלכם</h2>\n%s'
             '<h2>איך להשתמש בשער %s</h2>\n%s%s<p class="hh-note">%s</p>\n'
-            '<p><a class="hh-more" href="%s">לחיפוש בכל פסקי ההלכה ←</a></p>\n</div>\n'
-            % (len(tools), "".join(card(t, gates) for t in tools), esc(g["name"]), intro(g["intro"]), extra, esc(NOTE), BASE)
+            '%s<p><a class="hh-more" href="%s">לחיפוש בכל פסקי ההלכה ←</a></p>\n</div>\n'
+            % (len(tools), groups_block(g, gates, tools), esc(g["name"]), intro(g["intro"]), extra, esc(NOTE),
+               next_gates(gates, slug), BASE)
             + faq_block(g["faq"]))
     return page(g, g["h1"], "%d כלים: כותבים מה קרה ומגיעים לתשובה." % len(tools),
                 [["קודש", "/kodesh/"], ["פסקי הלכה", BASE], [g["name"], None]], g["faq"], body, "halacha-" + slug, {"no_rel": True})
@@ -171,8 +212,7 @@ def script(data, gates):
     """Search index: card texts + synonyms + the item names each tool already offers (its datalist)."""
     idx = {}
     for t in data["tools"]:
-        opts = re.findall(r'<option value="([^"]+)"', page_file(t["url"]).read_text(encoding="utf-8"))
-        opts = [o for o in (html.unescape(x) for x in opts) if re.search("[א-ת]", o)]
+        opts = options(t["url"])
         idx[t["url"]] = [" ".join([t["title"], t["tag"], t["line"], t["syn"], gates[t["gate"]]["tile"]]), opts]
     js = """// Generated by tools/gen_halacha.py from tools/data/halacha-hub.json - do not edit.
 (function () {
@@ -265,6 +305,9 @@ def check(data, gates):
         n = len(words(" ".join(g["intro"])))
         assert 150 <= n <= 250, "%s: intro %d words" % (s, n)
         assert s == "hub" or count(s, data["tools"]) >= 4, s + ": under 4 tools"
+        if s != "hub":
+            assert sorted(u for _, urls in g["groups"] for u in urls) == sorted(
+                t["url"] for t in data["tools"] if t["gate"] == s), s + ": groups do not match the gate's tools"
         print(s, "intro", n, "words, title", len(g["title"]))
 
 
