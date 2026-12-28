@@ -34,7 +34,7 @@ function load() {
       setFrozenRows() {}, setRightToLeft() {},
       getLastRow: () => rows.length,
       getRange: cell,
-      getDataRange: () => ({ getValues: () => rows.map((r) => Array.from({ length: 18 }, (_, i) => (r[i] === undefined ? '' : r[i]))) })
+      getDataRange: () => ({ getValues: () => rows.map((r) => Array.from({ length: 20 }, (_, i) => (r[i] === undefined ? '' : r[i]))) })
     };
   }
   const ss = {
