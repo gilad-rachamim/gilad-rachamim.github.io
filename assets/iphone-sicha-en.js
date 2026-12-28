@@ -14,26 +14,26 @@
       '<li>During the call, tap <b>More</b>, then <b>Call Recording</b>.</li>' +
       '<li>Both sides hear a spoken notice that the call is being recorded. That is how Apple built it, and the notice cannot be turned off.</li>' +
       '<li>To stop: tap <b>Stop</b>, or just end the call. The recording is saved in <b>Notes</b>, in the <b>Call Recordings</b> folder.</li>' +
-      '<li>For a Hebrew transcript: open the note, tap the recording, and from its menu save the audio to <b>Files</b>. Then, below on this page: <b>choose a file</b>.</li></ol>' +
+      '<li>For a Hebrew transcript: open the note, tap the recording, and from its menu save the audio to <b>Files</b>. Then <b>choose the file</b> below on this page.</li></ol>' +
       '<p class="ip-why">Apple\'s transcription and summaries work only in certain languages, and Hebrew is not on the list. That is why you upload it here. Menu names may differ slightly between versions.</p>',
     iosold: '<h3>📱 iPhone with iOS older than 18.1: there is no record button</h3><ol class="ip-steps">' +
       '<li>If you can, update: <b>Settings</b> → <b>General</b> → <b>Software Update</b>. Built-in recording starts with iOS 18.1.</li>' +
-      '<li>Cannot update? Record on a second device, using the "I have no recorder" method (the button above).</li>' +
-      '<li>"Call recorder" apps in the store usually work through a conference call with their own server, and most are paid. Here it is free.</li></ol>',
+      '<li>Cannot update? Record on a second device, using the "I have no call recorder" method (the button above).</li>' +
+      '<li>"Call recorder" apps in the App Store usually work through a conference call with their own server, and most are paid. This page is free.</li></ol>',
     samsung: '<h3>🤖 Samsung Galaxy: the Phone app can record</h3><ol class="ip-steps">' +
       '<li>During the call, tap <b>⋮</b> (three dots) and choose <b>Record call</b>.</li>' +
       '<li>To record every call automatically: <b>Phone</b> app → <b>⋮</b> → <b>Settings</b> → <b>Call recording</b>.</li>' +
       '<li>The recordings are in the <b>My Files</b> app, in the recordings folder. Choose the file below.</li></ol>' +
       '<p class="ip-why">Names may differ slightly by model and version.</p>',
     android: '<h3>🤖 Other Android (Xiaomi, Pixel, Huawei and more)</h3><ol class="ip-steps">' +
-      '<li>During a call, look for a <b>Record</b> button, or look in the Phone app settings for <b>Call recording</b>.</li>' +
+      '<li>During a call, look for a <b>Record</b> button, or check the Phone app settings for <b>Call recording</b>.</li>' +
       '<li>In Google\'s Phone app, recording exists only in some countries, and the other side hears a notice.</li>' +
-      '<li>No button? Record on a second device, using the "I have no recorder" method.</li></ol>',
+      '<li>No button? Record on a second device, using the "I have no call recorder" method.</li></ol>',
     none: '<h3>🎙 I have no call recorder: record here, on a second device</h3><ol class="ip-steps">' +
       '<li>Open this page on <b>another</b> device: a computer, a tablet or a family member\'s phone.</li>' +
       '<li>On the phone you are talking on, turn on the <b>speaker</b> and put it next to the second device.</li>' +
       '<li>On the second device, tap <b>Record now</b> below. Stop when the call ends, and the transcription starts by itself.</li></ol>' +
-      '<p class="ip-why">Why a second device? During a phone call, neither iPhone nor Android lets a website or another app use the microphone. This is a system protection. And of course: tell the other side you are recording.</p>'
+      '<p class="ip-why">Why a second device? During a phone call, neither iPhone nor Android lets a website or another app use the microphone. The phone\'s system blocks it to protect you. And of course: tell the other side you are recording.</p>'
   };
   var pick = $('ip-pick'), out = $('ip-how');
   if (pick && out) {

@@ -55,7 +55,7 @@
   function card(r) {
     var o = open_(r), det = (r.who ? 'Call with ' + r.who + '. ' : '') + 'From the call log: hakelim.com/kelim/android/yoman-sichot/en/';
     var h = '<article class="ys-e" data-id="' + esc(r.id) + '"><header><b>' + esc(r.who || 'Unnamed call') + '</b><span class="ys-d">' + fmt(r.when) + '</span>' +
-      (o ? '<span class="ys-open">' + o + ' open tasks</span>' : '') + '</header>';
+      (o ? '<span class="ys-open">Open tasks: ' + o + '</span>' : '') + '</header>';
     if (r.tags && r.tags.length) h += '<p class="ys-tags">' + r.tags.map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join(' ') + '</p>';
     if (r.summary && r.summary.length) h += '<ul class="ys-sum">' + r.summary.slice(0, 4).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
     if (r.tasks && r.tasks.length) h += '<ul class="ys-tasks">' + r.tasks.map(function (t, i) {
@@ -82,7 +82,7 @@
     function n(k) { return k === 1 ? '1 call' : k + ' calls'; }
     cnt.textContent = rows.length ? (show.length === rows.length ? n(rows.length) + ' in the log' : 'Showing ' + show.length + ' of ' + n(rows.length)) : '';
   }
-  function load() { return DB.all().then(function (a) { rows = a; draw(); }).catch(function () { empty.hidden = false; empty.textContent = 'This browser does not let you save the log (maybe private browsing mode). You can still transcribe and summarize.'; }); }
+  function load() { return DB.all().then(function (a) { rows = a; draw(); }).catch(function () { empty.hidden = false; empty.textContent = 'This browser does not let you save the log (you may be in private browsing mode). You can still transcribe and summarize.'; }); }
   function rowOf(el) { var e = el.closest('.ys-e'); return e && rows.filter(function (r) { return r.id === e.getAttribute('data-id'); })[0]; }
 
   list.addEventListener('change', function (e) {
@@ -96,7 +96,7 @@
   list.addEventListener('click', function (e) {
     var t = e.target, r = rowOf(t); if (!r) return;
     if (t.hasAttribute('data-del')) {
-      if (!confirm('Delete the call with ' + (r.who || 'no name') + ' from the log? This cannot be undone.')) return;
+      if (!confirm((r.who ? 'Delete the call with ' + r.who : 'Delete this unnamed call') + ' from the log? This cannot be undone.')) return;
       DB.del(r.id).then(load); used('delete');
     } else if (t.hasAttribute('data-copy')) {
       try { navigator.clipboard.writeText(r.text || ''); t.textContent = 'Copied ✓'; } catch (x) {}
@@ -122,7 +122,7 @@
   var im = document.getElementById('ys-import');
   if (im) im.onchange = function () {
     var f = im.files && im.files[0]; if (!f) return;
-    f.text().then(DB.importJSON).then(function (n) { cnt.textContent = 'Restored ' + n + ' calls from the backup ✓'; im.value = ''; return DB.all(); }).then(function (a) { rows = a; draw(); used('import'); })
+    f.text().then(DB.importJSON).then(function (n) { cnt.textContent = 'Calls restored from the backup: ' + n + ' ✓'; im.value = ''; return DB.all(); }).then(function (a) { rows = a; draw(); used('import'); })
       .catch(function () { cnt.textContent = 'This file does not look like a backup of the log.'; im.value = ''; });
   };
   load();

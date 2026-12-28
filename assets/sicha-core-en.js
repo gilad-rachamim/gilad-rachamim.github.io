@@ -97,7 +97,7 @@
     var body = ics(items, opt);
     if (IOS) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body); return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
-    a.download = (opt && opt.file) || 'tizkorot-mehasicha.ics'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    a.download = (opt && opt.file) || 'call-reminders.ics'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   }
   function gcal(it, details) {
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Jerusalem&text=' + encodeURIComponent(it.title) +
