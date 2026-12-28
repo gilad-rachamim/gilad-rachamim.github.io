@@ -75,6 +75,6 @@ page('/limudim/sugei-meshulashim/', 'gal110e-tri', 'סוגי משולשים: ש�
 
 page('/limudim/he-hayedia/', 'gal110e-he', 'ה הידיעה: כללים, דגש וסמיכות עם משחק – נסו עכשיו',
      'ה הידיעה בסמיכות, עם תואר ועם בכ"ל, וכללי הדגש והניקוד. משחק תרגילים עם הסברים. נסו עכשיו.',
-     'ה הידיעה', 'בחרו איפה שמים את ה-ה\', וקבלו הסבר לכל תשובה.', he_w, 'he', HE_SECS, HE_FAQ,
+     'ה הידיעה', 'בחרו איפה שמים את ה-ה״א, וקבלו הסבר לכל תשובה.', he_w, 'he', HE_SECS, HE_FAQ,
      [('/limudim/smichut/', 'סמיכות'), ('/limudim/shem-toar/', 'שם תואר'), ('/limudim/shem-etzem/', 'שם עצם'),
       ('/limudim/shem-hapoal/', 'שם הפועל'), ('/limudim/milot-kishur/', 'מילות קישור'), ('/limudim/sugei-meshulashim/', 'סוגי משולשים')])
