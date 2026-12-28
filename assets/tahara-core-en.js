@@ -96,7 +96,7 @@
     var eve = onah === 'night' ? new H.HDate(abs - 1).greg() : null;
     return {
       abs: abs, onah: onah,
-      hebrew: hd.renderGematriya(true),
+      hebrew: hd.getDate() + ' ' + hd.getMonthName() + ' ' + hd.getFullYear(),
       greg: g, gregEve: eve, ymd: ymd(g), ymdEve: eve ? ymd(eve) : null,
       dow: hd.getDay(), dowEve: eve ? eve.getDay() : null
     };

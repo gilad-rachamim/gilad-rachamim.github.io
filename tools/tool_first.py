@@ -1,7 +1,7 @@
 """בטלפון הכלי ראשון (28.12.2026): כפתור מועדפים בכל דף כלי ומרכז, ומה שלא הכלי יורד מתחתיו.
 
 עובד על ה-HTML המוגמר (build.py, אחרי tool_perks): המשפט האישי (eh-me), "לשתף את הכלי" (dv-sec)
-ופס "בחינם / מתוך רצון לעשות חסד" (chesed) עוברים אל לפני ההסברים. שום טקסט לא נמחק.
+ופס "בחינם / מתוך רצון לעשות חסד" (chesed, chesed-line) עוברים אל לפני ההסברים. שום טקסט לא נמחק.
 """
 import re
 
@@ -15,7 +15,8 @@ PERKS = re.compile(r'<p class="k-perks[^"]*">')
 TEXT = re.compile(r'<section[^>]*class="[^"]*(?:seo-txt|seo-faq|faq|-text\b)[^"]*"')
 BLOCKS = (re.compile(r'<p class="eh-me">.*?</p>\s*', re.S),
           re.compile(r'<section class="k-sec dv-sec no-print".*?</section>\s*', re.S),
-          re.compile(r'<div class="chesed no-print" role="note">.*?</div>\s*', re.S))
+          re.compile(r'<div class="chesed no-print" role="note">.*?</div>\s*', re.S),
+          re.compile(r'<p class="chesed-line"[^>]*>.*?</p>\s*', re.S))
 
 
 def fav(url_path, html, meta):

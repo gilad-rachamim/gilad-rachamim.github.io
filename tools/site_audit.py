@@ -22,6 +22,7 @@ JS_STEP = r"""() => {
   for (const el of document.querySelectorAll('main :is(h1,h2,h3,p,li,a,button,summary,label)')) {
     const r = el.getBoundingClientRect();
     if (r.right <= 0 || r.left >= innerWidth || r.bottom < vh * .15 || r.top > vh * .75 || r.width < 2 || r.height < 2 || !el.textContent.trim()) continue;
+    if (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true })) continue;   // תוכן שהדפדפן עוד לא צייר: המלבן שלו לא אמיתי
     let e = el, why = null;
     for (; e && e !== document.body; e = e.parentElement) {
       if (+getComputedStyle(e).opacity < .1) { why = e.tagName.toLowerCase() + '.' + [...e.classList].slice(0, 3).join('.'); break; }
@@ -103,12 +104,16 @@ JS_STATIC = r"""() => {
     const n = document.querySelectorAll('.k-favtop').length;
     if (n !== 1) out.fav = [{ k: n ? 'more than one' : 'missing', t: document.title.slice(0, 50) }];
     const vis = e => e.getBoundingClientRect().height > 1 && getComputedStyle(e).visibility !== 'hidden';
+    // דף כלי = יש פקד או כרטיס כלי מחוץ להסברים, לקשורים ולמאמר. בלי כזה זה דף תוכן ואין "כלי מתחת למסך".
     const tool = [...document.querySelectorAll('main :is(.tool,input:not([type=hidden]),select,textarea,canvas,button:not(.k-favtop):not([data-share-tool]),.dom>a,a.card,.card a,.o-card,.sh-card,.h-cat a,.actions a,.bcards a)')]
-      .find(e => vis(e) && !e.closest('.chesed,.dv-sec,.k-perks,.eh-about,.share-row'));
+      .find(e => vis(e) && !e.closest('.chesed,.dv-sec,.k-perks,.eh-about,.share-row,.rel,.al-more,.seo-txt,.seo-faq,.yte-sec,.founder-band,nav,article,div.ch'));
     if (tool) {
-      const top = tool.getBoundingClientRect().top + scrollY;
-      if (top > innerHeight - 60) out.fold = [{ k: 'tool below first screen', t: Math.round(top) + 'px' }];
-      const sh = [...document.querySelectorAll('main :is(.dv-sec,.share-row,[data-share-tool])')].find(e => vis(e) && !tool.contains(e) && e.getBoundingClientRect().top + scrollY < top);
+      // נמדד ראש המקטע של הכלי (כותרת והוראות הן חלק ממנו); פקד ראשון עמוק משני מסכים עדיין נחשב כישלון
+      let box = tool; while (box.parentElement && box.parentElement !== main) box = box.parentElement;
+      const y = e => e.getBoundingClientRect().top + scrollY;
+      const top = y(box);
+      if (top > innerHeight - 60 || y(tool) > innerHeight * 2) out.fold = [{ k: 'tool below first screen', t: Math.round(y(tool)) + 'px' }];
+      const sh = [...document.querySelectorAll('main :is(.dv-sec,.share-row,[data-share-tool])')].find(e => vis(e) && !tool.contains(e) && y(e) < top);
       if (sh) out.share_first = [{ k: 'share before tool', t: sh.className.slice(0, 40) }];
     }
   }

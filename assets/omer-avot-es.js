@@ -132,7 +132,7 @@
   var qt = /[?&]theme=(gold|night|parch|clean)\b/.exec(location.search);
   setTheme(qt ? qt[1] : (store.get('theme') || 'gold')); setFs(fs);
   if (store.get('pr') === '0') { $('oa-pr').checked = false; root.classList.add('nopr'); }
-  ['ts', 'tl', 'what'].forEach(function (k) { var v = store.get(k); if (v) $('oa-es-' + k).value = v; $('oa-es-' + k).onchange = function () { store.set(k, this.value); }; });
+  ['ts', 'tl', 'what'].forEach(function (k) { var v = store.get(k); if (v) $('oa-' + k).value = v; $('oa-' + k).onchange = function () { store.set(k, this.value); }; });
 
   // ---------- קובץ יומן (ics) ----------
   function pad(n) { return (n < 10 ? '0' : '') + n; }

@@ -1,0 +1,6 @@
+{
+ "page": "/kodesh/omer-avot/es/",
+ "steps": [{"click": "#oa-fs"}],
+ "expect": {"selector": "#oa-all", "matches": "\\d"},
+ "timeout": 30
+}

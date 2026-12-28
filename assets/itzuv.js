@@ -84,6 +84,8 @@
   function soon() { if (!queued) queued = requestAnimationFrame(rise); }
   addEventListener('scroll', soon, { passive: true });
   addEventListener('load', soon);
+  // גם כשהפריסה זזה בלי גלילה (content-visibility, תמונות): בודקים שוב, אחרת מקטע שנכנס למסך נשאר לבן.
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(d.body);
   // רשת ביטחון (reveal-net): אחרי כמה שניות שום דבר לא נשאר שקוף, גם אם המעקב אחרי הגלילה נכשל.
   setTimeout(function () {
     wait = [];
@@ -151,7 +153,7 @@
   head.after(box);
 })();
 
-/* מצב כהה: רשת ביטחון לניגודיות. טקסט שיצא כמעט בצבע הרקע (כרטיס שנשאר בהיר, לוח משחק) מקבל צבע קריא. רץ רק במצב כהה. */
+/* רשת ביטחון לניגודיות, בהיר וכהה. טקסט שיצא כמעט בצבע הרקע (כרטיס שנשאר בהיר, לוח משחק) מקבל צבע קריא. בבהיר מדלגים על טקסט בהיר שמונח על תמונה. */
 (function () {
   'use strict';
   var r = document.documentElement, t = 0, mo = null;
@@ -170,23 +172,28 @@
     seen.set(el, res);
     return res;
   }
+  function onPicture(el) {
+    for (var i = 0; el && el !== document.body && i < 4; i++, el = el.parentElement) if ([].some.call(el.querySelectorAll(':scope>img,:scope>video,:scope>canvas,:scope>picture'), function (m) { return getComputedStyle(m).position === 'absolute'; })) return true;
+    return false;
+  }
   function undo() {
     document.querySelectorAll('[data-cfix]').forEach(function (e) { e.style.removeProperty('color'); e.style.removeProperty('-webkit-text-fill-color'); e.removeAttribute('data-cfix'); });
   }
   function fix() {
-    if (r.getAttribute('data-theme') !== 'dark') return;
+    var dark = r.getAttribute('data-theme') === 'dark';
     undo();
     var seen = new Map(), done = new Set(), list = [], n, el, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while ((n = w.nextNode()) && done.size < 2500) {
       el = n.parentElement;
       if (!el || done.has(el) || !n.nodeValue.trim()) continue;
       done.add(el);
-      if (el.closest('script,style,svg,select,:disabled,[aria-hidden=true]')) continue;
+      if (el.closest('script,style,svg,select,:disabled,[aria-disabled=true],[aria-hidden=true]')) continue;
       var s = getComputedStyle(el), bg, fg;
       if (s.visibility === 'hidden' || s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text' || s.textShadow !== 'none') continue;
       bg = bgOf(el, seen); fg = rgb(s.webkitTextFillColor) || rgb(s.color);
       if (!bg || !fg) continue;
       var a = lum(mix(fg, bg)), b = lum(bg);
+      if (!dark && a > b && onPicture(el)) continue;
       if ((Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 3) list.push([el, b > .2 ? '#0b1f23' : '#f6f1e7']);
     }
     // קודם כל המדידות ורק אז השינויים
@@ -194,10 +201,8 @@
   }
   function later() { if (!t) t = setTimeout(function () { t = 0; fix(); }, 400); }
   function sync() {
-    if (r.getAttribute('data-theme') === 'dark') {
-      if (!mo && 'MutationObserver' in window) { mo = new MutationObserver(later); mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'aria-pressed'] }); }
-      later();
-    } else { if (mo) { mo.disconnect(); mo = null; } clearTimeout(t); t = 0; undo(); }
+    if (!mo && 'MutationObserver' in window) { mo = new MutationObserver(later); mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'aria-pressed'] }); }
+    later();
   }
   if ('MutationObserver' in window) new MutationObserver(sync).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
   if (document.readyState === 'complete') sync(); else addEventListener('load', sync);

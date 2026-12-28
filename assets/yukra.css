@@ -146,3 +146,5 @@ body.yk-hub .topbar .in{flex-wrap:wrap}
 body.yk-hub .topbar .topnav{flex-wrap:wrap;justify-content:center;gap:4px 10px;min-width:0}
 }
 @media print{body.yk-hub main header.k-hero{display:none!important}}
+/* שורת השפות נשברת לשתי שורות במקום לגלוש מהמסך */
+body[data-site] nav.hk-lang{flex-wrap:wrap;max-width:100%}
