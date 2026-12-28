@@ -204,11 +204,17 @@
     var p = $('ch-prog'); p.hidden = false; p.value = 0;
     var s = slice(), kbps = +$('ch-q').value || 192;
     if (!worker) worker = new Worker('/assets/shir-chituch-enc.js');
+    // 60 שניות בלי שום הודעה מהמקודד = הקובץ שלו חסום או תקוע
+    var t = null;
+    function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; busy = false; $('ch-go').disabled = false; p.hidden = true; msg('No se pudo cargar el codificador. Revise la conexión a Internet e inténtelo de nuevo.', 'warn'); }
+    function kick() { clearTimeout(t); t = setTimeout(lost, 60000); }
+    kick();
     worker.onmessage = function (e) {
       var d = e.data;
+      kick();
       if (d.p != null) p.value = d.p;
       if (!d.blob && !d.error) return;
-      busy = false; $('ch-go').disabled = false; p.hidden = true;
+      clearTimeout(t); busy = false; $('ch-go').disabled = false; p.hidden = true;
       if (d.error) { msg('No se pudo preparar el archivo. Pruebe con un fragmento más corto o actualice la página.', 'warn'); return; }
       blob = d.blob; url = URL.createObjectURL(blob);
       var bn = (isSample ? 'Melodía de ejemplo' : name.replace(/\.[^.]+$/, '')).replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Música';
@@ -220,7 +226,7 @@
       try { localStorage.setItem(KEY, JSON.stringify({ q: kbps, fin: fin(), fout: fout() })); } catch (er) {}
       used(isSample ? 'sample' : 'cut');
     };
-    worker.onerror = function () { busy = false; $('ch-go').disabled = false; p.hidden = true; msg('No se pudo cargar el codificador. Revise la conexión a Internet e inténtelo de nuevo.', 'warn'); worker = null; };
+    worker.onerror = lost;
     var tr = [s.l.buffer]; if (s.r) tr.push(s.r.buffer);
     worker.postMessage({ l: s.l.buffer, r: s.r ? s.r.buffer : null, sr: s.sr, kbps: kbps }, tr);
   });

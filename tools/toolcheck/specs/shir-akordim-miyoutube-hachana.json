@@ -1,0 +1,77 @@
+{
+ "page": "/kelim/shir/akordim/miyoutube/",
+ "steps": [
+  {
+   "fill": "#yt-q",
+   "value": "שיר לדוגמה"
+  },
+  {
+   "click": "#yt-form button[type=submit]"
+  },
+  {
+   "click": "#yt-status button"
+  }
+ ],
+ "expect": {
+  "selector": "#yt-status",
+  "matches": "מכינים את השיר"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*workers.dev/kf/web/hello*",
+   "error": {
+    "selector": "#yt-status",
+    "matches": "אין תשובה מהשרת"
+   },
+   "within": 120
+  },
+  {
+   "block": "*workers.dev/kf/web/song*",
+   "error": {
+    "selector": "#yt-status",
+    "matches": "אין תשובה מהשרת"
+   },
+   "within": 120
+  }
+ ],
+ "mock": [
+  {
+   "url": "*workers.dev/kf/web/find*",
+   "json": {
+    "found": false
+   }
+  },
+  {
+   "url": "*workers.dev/kf/web/hello*",
+   "json": {
+    "ok": true,
+    "id": "t",
+    "sig": "s"
+   }
+  },
+  {
+   "url": "*workers.dev/kf/web/state*",
+   "json": {
+    "ok": true,
+    "seq": 0,
+    "events": []
+   }
+  },
+  {
+   "url": "*workers.dev/kf/web/song*",
+   "json": {
+    "ok": true,
+    "seq": 1,
+    "building": true,
+    "events": [
+     {
+      "n": 1,
+      "kind": "building",
+      "t": 1
+     }
+    ]
+   }
+  }
+ ]
+}

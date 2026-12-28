@@ -8,9 +8,23 @@
   var V = '/assets/vendor/';
   function S() { return TR.state; }
 
-  function script(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { s.remove(); rej(new Error('load')); }; document.head.appendChild(s); }); }
+  // קובץ שלא מגיע (חיבור תקוע או סינון אינטרנט) נגמר בשגיאת 'load' ולא בהמתנה בלי סוף
+  function limit(ms, run) { return window.kelimOcr.guard(ms, run).catch(function (e) { throw e && e.message === 'stall' ? new Error('load') : e; }); }
+  function script(src) {
+    var s = document.createElement('script');
+    return limit(45000, function (res, rej) { s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load')); }; document.head.appendChild(s); })
+      .catch(function (e) { s.remove(); throw e; });
+  }
+  function open(lib, buf) {
+    var task = lib.getDocument({ data: buf, isEvalSupported: false });
+    return limit(60000, function (ok, bad) { task.promise.then(ok, bad); }).catch(function (e) {
+      if (!/load|worker/i.test(e && e.message)) throw e;
+      task.destroy().catch(function () {});
+      throw new Error('load');
+    });
+  }
   function pdfjs() {
-    return (window.pdfjsLib ? Promise.resolve() : script(V + 'pdfjs/pdf.min.js')).then(function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js'; return window.pdfjsLib; });
+    return (window.pdfjsLib ? Promise.resolve() : script(V + 'pdfjs/pdf.min.js')).then(function () { if (!window.pdfjsLib) throw new Error('load'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js'; return window.pdfjsLib; });
   }
   function ocrWorker(onp) {
     var show = function (st, v) { onp(st === 'recognizing text' ? 'מזהה אותיות… ' + Math.round(v * 100) + ' מתוך 100' : 'טוען את רכיב הזיהוי…'); };
@@ -30,7 +44,7 @@
   TR.pageImage = function (blob, isPdf) {
     if (!isPdf) return Promise.resolve(blob);
     return pdfjs().then(function (lib) {
-      return blob.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf, isEvalSupported: false }).promise; });
+      return blob.arrayBuffer().then(function (buf) { return open(lib, buf); });
     }).then(function (pdf) {
       return pdf.getPage(1).then(function (p) {
         var vp = p.getViewport({ scale: 1.5 }), cv = document.createElement('canvas');
@@ -59,7 +73,7 @@
   function readPdf(file, onp, opts) {
     opts = opts || {};
     return pdfjs().then(function (lib) {
-      return file.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf, isEvalSupported: false }).promise; });
+      return file.arrayBuffer().then(function (buf) { return open(lib, buf); });
     }).then(function (pdf) {
       var n = Math.min(pdf.numPages, opts.pages || 30), texts = [], i = 0;
       var done = function (r) { pdf.destroy(); return r; }, fail = function (e) { pdf.destroy(); throw e; };
@@ -147,7 +161,7 @@
     var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
     status('קורא את הקובץ…');
     (isPdf ? readPdf(f, status) : ocr([f], status).then(function (t) { return { text: t, ocr: true }; }))
-      .catch(function () { return { text: '', ocr: true, failed: true }; })
+      .catch(function (e) { return { text: '', ocr: true, failed: true, load: !!e && e.message === 'load' }; })
       .then(function (r) { status(''); review(r.text.trim(), f, r); });
   };
   acts.paste = function () {
@@ -168,7 +182,8 @@
     var medBy = function (name) { return S().meds.filter(function (m) { return m.name.toLowerCase() === String(name).toLowerCase(); })[0]; };
     var drugs = x.drugs.filter(function (d) { return d && d.name && !medBy(d.name); }).slice(0, 15);
     var changes = x.drugs.filter(function (d) { return d && d.name && medBy(d.name) && /^(up|down|stop|start)$/.test(d.change || '') && !(d.change === 'start' && !medBy(d.name).stop); }).slice(0, 10);
-    var note = info.failed || (file && text.replace(/\s/g, '').length < 25) ? '<p class="tr-warn">לא הצלחתי לקרוא טקסט מהקובץ. הוא יישמר כמו שהוא – כתבו 3 שורות עיקרים בתיבה.</p>'
+    var note = info.load ? '<p class="tr-warn">לא הצלחנו לטעון את רכיב הקריאה (חיבור איטי, או שסינון האינטרנט חוסם אותו). אפשר לבטל ולנסות שוב, או לשמור את הקובץ ולכתוב 3 שורות עיקרים בתיבה.</p>'
+      : info.failed || (file && text.replace(/\s/g, '').length < 25) ? '<p class="tr-warn">לא הצלחתי לקרוא טקסט מהקובץ. הוא יישמר כמו שהוא – כתבו 3 שורות עיקרים בתיבה.</p>'
       : info.ocr ? '<p class="tr-warn">הטקסט זוהה מתמונה ויכולות להיות טעויות. כדאי לעבור עליו.</p>' : '';
     var recs = String(x.decided || x.sections.filter(function (s) { return /המלצות|המשך|תוכנית|תכנית|הנחיות/.test(s.head); }).map(function (s) { return s.text; }).join('\n')).slice(0, 500);
     var next = String(x.next || '').trim(), nextDate = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(next) ? next : '';

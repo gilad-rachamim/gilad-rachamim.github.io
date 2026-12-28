@@ -49,12 +49,40 @@
   [].forEach.call(document.querySelectorAll('input[name=hc-fmt],input[name=hc-q]'), function (r) { r.addEventListener('change', function () { reset(); msg('', ''); plan(); }); });
 
   // ---- טעינת libheif (רק בלחיצה)
-  function script(src) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); });
+  // קובץ חסום או תקוע (סינון אינטרנט) נגמר בשגיאת 'load' ולא בהמתנה בלי סוף
+  function script(src, name) {
+    return new Promise(function (ok, bad) {
+      var s = document.createElement('script'), t = setTimeout(fail, 60000);
+      function fail() { clearTimeout(t); s.remove(); bad(new Error('load')); }
+      s.src = src; s.onload = function () { clearTimeout(t); if (window[name]) ok(); else fail(); }; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  // הורדה עם שומר: נכשלת אחרי 45 שניות בלי שום התקדמות, כך שגם רשת איטית מספיקה
+  function wasm(url) {
+    var ac = window.AbortController ? new AbortController() : null;
+    return new Promise(function (ok, bad) {
+      var t = null;
+      function fail() { clearTimeout(t); bad(new Error('load')); if (ac) ac.abort(); }
+      function kick() { clearTimeout(t); t = setTimeout(fail, 45000); }
+      kick();
+      fetch(url, ac ? { signal: ac.signal } : {}).then(function (r) {
+        if (!r.ok) throw new Error('load');
+        kick();
+        if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { return new Uint8Array(b); });
+        var rd = r.body.getReader(), chunks = [], got = 0;
+        return rd.read().then(function step(x) {
+          if (x.done) { var all = new Uint8Array(got), at = 0; chunks.forEach(function (c) { all.set(c, at); at += c.length; }); return all; }
+          chunks.push(x.value); got += x.value.length; kick(); return rd.read().then(step);
+        });
+      }).then(function (u) {
+        if (u[0] !== 0 || u[1] !== 97 || u[2] !== 115 || u[3] !== 109) throw new Error('load'); // לא wasm: דף חסימה
+        clearTimeout(t); ok(u.buffer);
+      }).catch(fail);
+    });
   }
   function heif() {
     if (heifP) return heifP;
-    heifP = Promise.all([window.libheif ? 0 : script(V + 'libheif.js'), fetch(V + 'libheif.wasm').then(function (r) { if (!r.ok) throw new Error('load'); return r.arrayBuffer(); })]).then(function (a) {
+    heifP = Promise.all([window.libheif ? 0 : script(V + 'libheif.js', 'libheif'), wasm(V + 'libheif.wasm')]).then(function (a) {
       return new Promise(function (ok, bad) {
         var fin = false, mod = null;
         var res = window.libheif({ wasmBinary: a[1], onRuntimeInitialized: function () { if (!fin && mod) { fin = true; ok(mod); } } });
@@ -96,7 +124,7 @@
     });
   }
   function outName(n) { return n.replace(/\.(heic|heif|hif)$/i, '') + (fmt() === 'png' ? '.png' : '.jpg'); }
-  function zipLib() { return window.JSZip ? Promise.resolve(window.JSZip) : script('/assets/vendor/jszip/jszip-3.10.1.min.js').then(function () { return window.JSZip; }); }
+  function zipLib() { return window.JSZip ? Promise.resolve(window.JSZip) : script('/assets/vendor/jszip/jszip-3.10.1.min.js', 'JSZip').then(function () { return window.JSZip; }); }
 
   $('hc-go').addEventListener('click', function () {
     if (busy) return;
