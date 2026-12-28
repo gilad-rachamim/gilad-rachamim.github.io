@@ -28,13 +28,13 @@
       beinonit: 'onah', orZarua: false, haflagaFrom: 'start', oldHaflagot: 'ask', minDays: 5, chodesh30: 'ask',
       dochak: 'Important: 5 days is the preferred practice (lechatchila). In pressing circumstances there is much room to be lenient, following Maran the Shulchan Aruch: (a) 4 days suffice – the hefsek tahara on the 4th day and counting from the 5th (Maran counts from the day of relations, YD 196:11). (b) Even without waiting 4 days – wash that place well with warm water (or wipe it thoroughly), and as soon as the bleeding stops make the hefsek tahara and count seven clean days from the next day (YD 196:13). And if she had no relations – according to Maran she does not wait at all (YD 196:11). In practice – ask a rabbi.',
       sources: { minDays: 'Responsa of Rabbi Shaul Azriel, October 7, 2020 and March 31, 2022' },
-      notes: ['Waiting days: 5, as instructed by Rabbi Shaul Azriel. The original North African custom was 7 days; a woman who keeps that custom should choose "My rabbi said otherwise". In case of doubt, ask a rabbi.', 'No documented difference was found between the Moroccan custom and the Sephardic one in calculating the onot; for questions about Friday night, ask the rabbi.'],
+      notes: ['Waiting days: 5, as instructed by Rabbi Shaul Azriel. The original North African custom was 7 days; a woman who keeps that custom should choose "My rabbi ruled otherwise". In case of doubt, ask a rabbi.', 'No documented difference was found between the Moroccan custom and the Sephardic one in calculating the onot; for questions about Friday night, ask the rabbi.'],
       unverified: ['old_haflagot', 'leil_shabbat']
     },
     ben_ish_chai: {
       id: 'ben_ish_chai', name: 'Ben Ish Chai / Rabbi Mordechai Eliyahu',
       beinonit: 'onah', orZarua: 'recommended', haflagaFrom: 'start', oldHaflagot: 'ask', minDays: 5, chodesh30: 'ask',
-      sources: { beinonit: 'Darkei Taharah 7:7 (secondary source)', orZarua: 'Darkei Taharah 6:11 – "preferable to be stringent" (secondary source)' },
+      sources: { beinonit: 'Darkei Taharah 7:7 (secondary source)', orZarua: 'Darkei Taharah 6:11 – "it is proper to be stringent" (secondary source)' },
       unverified: ['old_haflagot', 'min_days']
     },
     ashkenaz: {
@@ -55,7 +55,7 @@
     var p = {}, b = PRESETS[base] || PRESETS.sephardi_ovadia, k;
     for (k in b) p[k] = b[k];
     for (k in (over || {})) p[k] = over[k];
-    p.id = 'custom'; p.base = b.id; p.name = 'As my rabbi instructed (based on ' + b.name + ')';
+    p.id = 'custom'; p.base = b.id; p.name = 'My rabbi ruled otherwise (based on ' + b.name + ')';
     p.unverified = [];
     return p;
   }
@@ -249,7 +249,7 @@
       if (s.length >= 2) {
         var prev = s[s.length - 2], len = haflagaLen(prev, last, preset), ht = haflagaTarget(last, len, preset);
         add('haflaga', ht.abs, ht.onah, preset.haflagaFrom === 'end'
-          ? 'A haflagah of ' + len + ' days from the end of the previous sighting – counted from the end of the last sighting (Shulchan Aruch HaRav)'
+          ? 'A haflagah of ' + len + ' days from the end of the previous bleeding – counted from the end of the last bleeding (Shulchan Aruch HaRav)'
           : 'A haflagah of ' + len + ' days, like the interval between the last two sightings', 'haflaga', { interval: len });
         // הפלגות קודמות שלא נעקרו (ב15–ב18)
         for (var j = 1; j < s.length - 1; j++) {
@@ -271,7 +271,7 @@
       res.onot.slice().forEach(function (o) {
         if (o.rule === 'beinonit_24h' || o.type === 'chodesh_partial') return;
         var p = fromIdx(idxOf(o.abs, o.onah) - 1);
-        add('or_zarua', p.abs, p.onah, 'Or zarua – the onah before ' + LABEL[o.type] + (preset.orZarua === 'recommended' ? ' (preferable to be stringent)' : ''), 'or_zarua', { of: o.type, recommended: preset.orZarua === 'recommended' });
+        add('or_zarua', p.abs, p.onah, 'Or zarua – the onah before ' + LABEL[o.type] + (preset.orZarua === 'recommended' ? ' (proper to be stringent)' : ''), 'or_zarua', { of: o.type, recommended: preset.orZarua === 'recommended' });
       });
     }
     // אותה עונה מאותו סוג פעמיים (למשל אור זרוע לשתי עונות שנופלות יחד) – פעם אחת
@@ -304,7 +304,7 @@
     pregnant: 'Recognized pregnancy – the tool does not calculate onot; ask a rabbi when to return to counting after birth and nursing',
     doubt_time: 'The sighting was close to sunset or sunrise',
     adar1: 'Sighting in Adar I – the tool calculated for Adar II; confirm with your rabbi',
-    flow_end_missing: 'In the Chabad custom the haflagah is counted from the end of the sighting – the end date is missing',
+    flow_end_missing: 'In the Chabad custom the haflagah is counted from the end of the bleeding – the end date is missing',
     chodesh30_ask: 'Sighting on the 30th and the next month has 29 days – there is no corresponding date',
     chodesh30_rc: 'Sighting on the 30th and the next month has 29 days', chodesh30_none: 'Sighting on the 30th and the next month has 29 days',
     old_haflagot: 'Earlier haflagot that were not uprooted – no source was found for this custom; shown stringently',
@@ -421,7 +421,7 @@
       else if (f & H.flags.ROSH_CHODESH) kinds.push('rc');
       else if (f & (H.flags.MAJOR_FAST | H.flags.MINOR_FAST)) kinds.push('fast');
       else kinds.push('moed');
-      var n = ev.render('he-x-NoNikud');
+      var n = ev.render('en');
       if (names.indexOf(n) < 0) names.push(n);
     });
     return { shabbat: hd.getDay() === 6, chag: chag, names: names, kinds: kinds, day: hd.getDate() };
