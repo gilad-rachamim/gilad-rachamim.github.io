@@ -44,6 +44,7 @@ function doPost(e) {
     // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
+    if (p._buy) return txt(buyMark_(p._buy));             // קנייה ב-Payhip: מאמתים מול שרת הקבלות ומסמנים "קנה"
     if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     if (p._sh) return txt(shaalaMail(p));                // שאלה/תגובה ממאמר: "יש פנייה חדשה" לגילעד בלבד
@@ -536,6 +537,7 @@ function dailyNurtureRun_(dryRun) {
     try { sesSync_(); } catch (eS) { log('sesSync: ' + eS); }
     try { ensureBounceTrigger_(); } catch (eT) { log('bounceTrigger: ' + eT); }
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
+    kabalotRetry_();
   }
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
   try { first_ = parashaWeekly_(dryRun); } catch (eP) { log('parashaWeekly: ' + eP); }
@@ -815,22 +817,48 @@ function ensureStageCol_(sh) {
   if (sh.getRange(1, C['שלב'] + 1).getValue() !== 'שלב') sh.getRange(1, C['שלב'] + 1).setValue('שלב');
 }
 // מסמנים קונה: סטטוס "קנה" (מפסיק את סדרת הלידים), שלב "קנה קטן" או "קנה גדול". product = מזהה Payhip או מחיר
+function buyerRank_(stage) { return stage === 'קנה גדול' ? 2 : /^קנה/.test(String(stage)) ? 1 : 0; }
 function markBuyer(email, product) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   ensureStageCol_(sh);
   var val = PRODUCT_VALUE[product] || Number(product) || 0, stage = val >= 147 ? 'קנה גדול' : product === 'kNyeO' ? 'קנה קבוצה' : 'קנה קטן';
-  var data = sh.getDataRange().getValues(), n = 0;
+  var data = sh.getDataRange().getValues(), n = 0, rows = [];
   for (var i = 1; i < data.length; i++) {
-    if (String(data[i][C['מייל']]).toLowerCase() !== String(email).toLowerCase()) continue;
+    if (String(data[i][C['מייל']]).toLowerCase() !== String(email).trim().toLowerCase()) continue;
     if (isParasha_(data[i][C['מקור']])) continue;      // שורת הפרשה שומרת את הסימון השבועי שלה
+    rows.push(i);
+  }
+  // כבר מסומן באותה דרגה או גבוהה יותר (אותה קנייה שוב): לא נוגעים, כדי שהסדרה לא תתחיל מחדש
+  if (rows.some(function (i) { return data[i][C['סטטוס']] === 'קנה' && buyerRank_(data[i][C['שלב']]) >= buyerRank_(stage); })) return rows.length;
+  // סדרת הקונים יוצאת משורה אחת בלבד (עם הסכמה ודף מתנה מוכר); בשאר השורות היא מסומנת כגמורה
+  var lead = rows.filter(function (i) { return data[i][C['הסכמה לדיוור']] === 'כן' && (stage === 'קנה קבוצה' || BUYER_INFO[giftSlug_(data[i][C['מקור']])]); })[0];
+  var steps = BUYER_STEPS[stage], done = steps[steps.length - 1][0];
+  rows.forEach(function (i) {
     sh.getRange(i + 1, C['סטטוס'] + 1).setValue('קנה');
     sh.getRange(i + 1, C['שלב'] + 1).setValue(stage);
-    sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(new Date());
-    sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue('');
+    sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(i === lead ? new Date() : '');
+    sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(i === lead ? '' : done);
     n++;
-  }
+  });
   log('markBuyer ' + email + ' ' + product + ' -> ' + stage + ' (' + n + ' שורות)');
   return n;
+}
+// שרת הקבלות (tools/kabalot-auto-worker) שולח nonce חד-פעמי; את המייל והמוצר מקבלים ממנו, כך שאי אפשר לסמן מבחוץ
+var KABALOT_API = 'https://kelim-kabalot-auto.gilad4049.workers.dev';
+function buyMark_(n) {
+  if (!/^[0-9a-f]{32}$/.test(String(n))) return 'no';
+  var r = UrlFetchApp.fetch(KABALOT_API + '/buycheck?n=' + n, { muteHttpExceptions: true });
+  var j; try { j = JSON.parse(r.getContentText()); } catch (e) { return 'no'; }
+  if (!j || !j.ok || !j.email) return 'no';
+  var key = '';   // כמה מוצרים בעסקה: לפי היקר שבהם
+  (j.keys || []).forEach(function (k) { if (PRODUCT_VALUE.hasOwnProperty(k) && (!key || PRODUCT_VALUE[k] > PRODUCT_VALUE[key])) key = k; });
+  if (!key && !(Number(j.price) > 0)) return 'skip';   // מוצר חינמי: לא עוצר את סדרת הלידים
+  return 'marked:' + markBuyer(j.email, key || j.price);
+}
+// פעם ביום: קנייה שלא סומנה (וקבלה שנכשלה) מקבלת ניסיון נוסף
+function kabalotRetry_() {
+  try { UrlFetchApp.fetch(KABALOT_API + '/retry', { method: 'post', muteHttpExceptions: true }); }
+  catch (e) { log('kabalotRetry: ' + e); }
 }
 // דוח לרב צדוק: כמה לידים הגיעו לדף קורס המוהלים לפי מקור (utm), ושולח לגילעד. לא נשלח לאף אחד אחר
 function tzadokReport() {
