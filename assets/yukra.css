@@ -85,7 +85,7 @@ body.tool-v2[data-site] main .ch-pn{color:#3d4a4e;opacity:1}
 /* BMI: שומרים מקום לתוצאה לפני שהיא נטענת, בלי קפיצה */
 body.tool-v2 main #bmi-res[hidden]{display:block!important;visibility:hidden;min-height:325px}
 body.tool-v2 main #bmi-res{min-height:325px}
-@media(max-width:600px){body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:center;gap:8px;flex-wrap:wrap}}
+@media(max-width:600px){body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:safe center;gap:8px;flex-wrap:nowrap}}
 /* למילים בגמרא: שומרים מקום לכלי לפני שנטען, בלי קפיצה */
 body.tool-v2 main #gm-app{min-height:100vh}
 /* מוהל ומתנה (yk-page): אותו צבע, פינות וכפתור ראשי, בלי לשנות את מבנה הדף */

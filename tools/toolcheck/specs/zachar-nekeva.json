@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/zachar-nekeva/",
+ "steps": [
+  {
+   "fill": "#g111a-q",
+   "value": "שמש"
+  },
+  {
+   "click": ".g111a-form button"
+  }
+ ],
+ "expect": {
+  "selector": ".g111a-res",
+  "contains": "זכר וגם נקבה"
+ },
+ "timeout": 30
+}
