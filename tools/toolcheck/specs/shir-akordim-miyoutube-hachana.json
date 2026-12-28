@@ -72,6 +72,11 @@
      }
     ]
    }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
   }
  ]
 }

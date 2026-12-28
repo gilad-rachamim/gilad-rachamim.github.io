@@ -14,9 +14,6 @@ body.hk-focus main>header.k-hero .sub{font-size:.98rem;line-height:1.45;margin-t
 body.hk-focus .k-hero .k-perks{margin-top:.35rem}
 body.hk-focus .k-hero .k-tag{display:none}
 body.hk-focus .k-hero .k-pk{font-size:.85rem;padding:.05rem .7rem}
-body.hk-focus .k-hero .k-favtop{position:absolute;top:.5rem;inset-inline-end:.5rem;width:44px;height:44px;min-height:44px;padding:0;font-size:0}
-body.hk-focus .k-hero .k-favtop::before{content:"☆";font-size:1.35rem}
-body.hk-focus .k-hero .k-favtop[aria-pressed="true"]::before{content:"★"}
 body.hk-focus .k-hero .sh-go{margin-top:.5rem}
 
 /* הכלי בכרטיס, בשפה של דף הבית */

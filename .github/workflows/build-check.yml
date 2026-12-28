@@ -67,6 +67,12 @@ jobs:
       - name: the tool gate catches broken tools
         if: env.TOOLCHECK == '1'
         run: python tools/toolcheck/selftest.py
+      - name: no language home page stays transparent (tools/reveal_check.py)
+        env: { PYTHONUTF8: "1" }
+        run: |
+          pip install -q playwright==1.64.1
+          python -m playwright install --with-deps chromium > /dev/null
+          python tools/reveal_check.py
       # הבדיקות עצמן רצות ב-job toolcheck, על אותו אתר בנוי: נארזים רק הקבצים שהבנייה שינתה או יצרה
       - name: pack the built files for the tool gate
         if: steps.tools.outputs.count != '0'
