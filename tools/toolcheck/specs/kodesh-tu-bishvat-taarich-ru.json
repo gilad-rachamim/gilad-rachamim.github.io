@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/tu-bishvat-taarich/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#g104-year",
+   "value": "5790"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pick]",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/azkara-o-hazkara/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g103d-name",
+   "value": "Мирьям бат Сара"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g103d-out]",
+  "contains": "Мирьям бат Сара"
+ },
+ "timeout": 30
+}

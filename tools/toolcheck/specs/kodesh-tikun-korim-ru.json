@@ -1,0 +1,42 @@
+{
+ "page": "/kodesh/tikun-korim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-load]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "בראשית"
+ },
+ "timeout": 30,
+ "mock": [
+  {
+   "url": "*sefaria.org/*",
+   "json": {
+    "versions": [
+     {
+      "text": [
+       "בראשית ברא אלהים"
+      ]
+     }
+    ],
+    "sections": [
+     1,
+     1
+    ]
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*sefaria.org/*",
+   "error": {
+    "selector": "[data-status]",
+    "matches": "Не удалось"
+   },
+   "within": 30
+  }
+ ]
+}
