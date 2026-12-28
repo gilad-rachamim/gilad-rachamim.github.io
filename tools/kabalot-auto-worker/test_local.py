@@ -1,19 +1,41 @@
 # בדיקה מקומית: שרת דמה של אלופים + wrangler dev, ושולחים מכירה לדוגמה כמו ש-Payhip שולח.
 import hashlib, json, os, subprocess, sys, threading, time, urllib.error, urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 CALLS = []
 REJECT_DETAIL = {'on': False}
+LEADS = {'down': False, 'got': [], 'reuse': None}
 
 
 class Mock(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def _leads(self, raw):
+        # דמה של סקריפט הלידים: חוזר לשרת עם ה-nonce, כמו buyMark_
+        nonce = urllib.parse.parse_qs(raw).get('_buy', [''])[0]
+        out = b'error'
+        if not LEADS['down']:
+            with urllib.request.urlopen('http://127.0.0.1:8798/buycheck?n=' + nonce, timeout=20) as r:
+                LEADS['got'].append(json.loads(r.read()))
+            try:
+                urllib.request.urlopen('http://127.0.0.1:8798/buycheck?n=' + nonce, timeout=20)
+                LEADS['reuse'] = True
+            except urllib.error.HTTPError:
+                LEADS['reuse'] = False
+            out = b'marked:1'
+        self.send_response(200)
+        self.send_header('content-length', str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
     def _do(self):
         n = int(self.headers.get('content-length') or 0)
+        if self.path == '/leads':
+            return self._leads(self.rfile.read(n).decode())
         body = json.loads(self.rfile.read(n) or b'{}')
         CALLS.append((self.command, self.path, body, self.headers.get('idempotency-key'), self.headers.get('authorization')))
         code, out = 200, {'ok': True, 'data': {}, 'requestId': 'r'}
@@ -46,12 +68,12 @@ class Mock(BaseHTTPRequestHandler):
     do_PUT = do_POST = _do
 
 
-srv = HTTPServer(('127.0.0.1', 8799), Mock)
+srv = ThreadingHTTPServer(('127.0.0.1', 8799), Mock)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 DEV_VARS = os.path.join(HERE, '.dev.vars')
 with open(DEV_VARS, 'w') as f:
-    f.write('ALUFFIM_API_KEY=ak1.test.test\nALUFFIM_BUSINESS_ID=biz-test\nPAYHIP_API_KEY=payhip-test\nADMIN_KEY=admin-test\nALUFFIM_BASE=http://127.0.0.1:8799\n')
+    f.write('ALUFFIM_API_KEY=ak1.test.test\nALUFFIM_BUSINESS_ID=biz-test\nPAYHIP_API_KEY=payhip-test\nADMIN_KEY=admin-test\nALUFFIM_BASE=http://127.0.0.1:8799\nLEADS_URL=http://127.0.0.1:8799/leads\n')
 proc = subprocess.Popen('npx wrangler@4 dev --local --port 8798', shell=True, cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -128,6 +150,31 @@ try:
     check('מטבע זר: לטיפול ידני', st == 200 and out.get('manual') == 'currency')
     st, out = call('/payhip', {**sale, 'type': 'refunded', 'amount_refunded': 1800, 'date_refunded': 1})
     check('החזר: נרשם לטיפול ידני', st == 200 and out.get('refund') == 'manual')
+
+    def wait(cond):
+        for _ in range(40):
+            if cond():
+                return True
+            time.sleep(0.5)
+        return False
+
+    mine = lambda i: [g for g in LEADS['got'] if g.get('id') == i]
+    check('סימון קונה: הסקריפט קיבל מייל, מוצר ומחיר בשקלים',
+          wait(lambda: mine(tid)) and mine(tid)[0]['email'] == 'buyer@example.com' and mine(tid)[0]['keys'] == ['kNyeO'] and mine(tid)[0]['price'] == 18)
+    check('סימון קונה: ה-nonce חד-פעמי', LEADS['reuse'] is False)
+    check('nonce מומצא נדחה', call('/buycheck?n=' + 'a' * 32)[0] == 404)
+    time.sleep(2)
+    n = len(mine(tid))
+    call('/payhip', sale)
+    time.sleep(2)
+    check('אותה מכירה שוב: לא מסמנים פעמיים', n == 1 and len(mine(tid)) == 1)
+
+    LEADS['down'] = True
+    call('/payhip', {**sale, 'id': tid + 'e'})
+    time.sleep(3)
+    LEADS['down'] = False
+    st, out = call('/retry', {})
+    check('סימון שנכשל: מצליח ב-/retry', st == 200 and out['marks']['marked'] >= 1 and len(mine(tid + 'e')) == 1)
 
     check('מצב בלי מפתח: נדחה', call('/matzav')[0] == 403)
     st, out = call('/matzav', headers={'x-admin-key': 'admin-test'})
