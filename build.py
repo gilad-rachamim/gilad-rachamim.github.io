@@ -75,7 +75,7 @@ def apply_titles(url_path, meta):
 
 
 # "בחינם" גם בכותרת (21.12.2026, גילעד): נוסף כשיש מקום, גם על חשבון הסיומת "| גילעד רחמים". לא בדפים בתשלום, נפש ואבל.
-FREE_WORD = {"he": ("בחינם", "חינם"), "en": ("Free", "free"), "fr": ("gratuit", "gratuit"), "ru": ("бесплатно", "бесплатн"), "es": ("gratis", "gratis")}
+FREE_WORD = {"he": ("בחינם", "חינם"), "en": ("Free", "free"), "fr": ("gratuit", "gratuit"), "ru": ("бесплатно", "бесплатн"), "es": ("gratis", "gratis"), "pt": ("grátis", "grátis")}
 FREE_SKIP = ("/kodesh/azkara/", "/kodesh/kaddish/", "/kodesh/yahrzeit/", "/kodesh/tziyud/")
 
 
@@ -286,6 +286,12 @@ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[d
 function start(){if(v==='yes'||v==='no'||gpc||app())return;try{if(localStorage.getItem(S))return;localStorage.setItem(S,'1')}catch(e){}show(1)}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
 """.replace("__GA__", GA_ID).replace("__MODE__", CONSENT_MODE)
+# פורטוגזית: החלפה רק בדפי /pt/, כדי שהבועה בשאר הדפים לא תשתנה
+CONSENT_PT = CONSENT
+for _o, _n in (("l==='es'?[", "l==='pt'?['Medimos visitas e anúncios.','Podemos medir visitas e anúncios?','Privacidade','Recusar','Sim','Não','Fechar','Consentimento de medição']:l==='es'?["),
+               ("||l==='es'?'ltr'", "||l==='es'||l==='pt'?'ltr'")):
+    assert _o in CONSENT_PT
+    CONSENT_PT = CONSENT_PT.replace(_o, _n)
 # דפים רגישים בלי פיקסל – אושר על ידי גילעד 11.12.2026
 SENSITIVE_NO_PIXEL = True
 SENSITIVE_PATHS = ("/kelim/shiduchim/", "/kelim/tipul-post-trauma", "/kelim/briut/", "/kodesh/tahara/", "/kelim/shikum/", "/kelim/herayon/")
@@ -320,7 +326,8 @@ LATER = r"""<script>(function(w,d){var q=[],z=[],on=0,E=['pointerdown','keydown'
 """
 def consent_head(meta, url_path):
     t = ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path)
-    return (CONSENT if t and not meta.get("guest") else "") + t
+    c = CONSENT_PT if meta.get("lang") == "pt" else CONSENT
+    return (c if t and not meta.get("guest") else "") + t
 # 13.12.2026: בדפי המוהל, מי שנכנס מפרסום נטען מיד גם בדפים הבאים של אותו ביקור (המזהה כבר לא בכתובת)
 AD_TEST = r"/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)"
 assert AD_TEST in LATER
@@ -523,12 +530,35 @@ NEFESH_JOIN_ES = """<section class="join" id="join" aria-labelledby="join-h"><di
   </form>
 </div></section>"""
 
+def pt_foot(home, label, text, extra=""):
+    return ("""<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a um amigo pelo WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Instalar no celular, como um aplicativo</button>
+    <p class="ios-tip" id="ios-tip" hidden>No iPhone: toque no botão de compartilhar <b>⬆︎</b> na parte de baixo do Safari e depois em “Adicionar à Tela de Início”.%s</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="%s">%s (em hebraico)</a> · Grátis · Sem cadastro · Seus dados ficam no seu celular</p>
+</div>""" % (text, extra, home, label))
+
+NEFESH_HELP_PT = """<aside class="help-strip" aria-label="Ajuda imediata"><div class="in"><span>Está passando por um momento difícil?</span><a class="rega" href="/nefesh/rega/">Tela para um momento difícil (em hebraico) →</a><a href="tel:*8944" data-line="8944">Nefesh Ahat <span dir="ltr">*8944</span></a><a href="tel:1201" data-line="1201">ERAN <span dir="ltr">1201</span></a><a href="tel:*3362" data-line="3362">NATAL <span dir="ltr">*3362</span></a></div></aside>"""
+
+NEFESH_JOIN_PT = """<section class="join" id="join" aria-labelledby="join-h"><div class="in">
+  <h2 id="join-h">Vamos manter contato?</h2>
+  <p>Se isto ajudou você, pode entrar para a família das ferramentas: no máximo um e-mail por semana, com uma ferramenta nova, uma palavra gentil e, às vezes, um benefício. As ferramentas vão continuar funcionando sempre, mesmo sem isso.</p>
+  <form class="lead-form" id="join-form" data-ready="{ready}" action="{endpoint}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Não preencha este campo <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="j-name">Nome</label><input id="j-name" name="fname" type="text" autocomplete="given-name" required maxlength="40"></div>
+    <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
+    <label class="check"><input type="checkbox" required> <span>Quero receber e-mails da família das ferramentas (ferramentas novas, novidades e às vezes benefícios). Posso cancelar a inscrição com um clique a qualquer momento.</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Participar</button>
+    <p class="privacy">Só o nome e o e-mail são guardados, apenas com Gilad Rachamim, e não são repassados a ninguém. O que você escreve nas ferramentas não é enviado para lugar nenhum. Você pode pedir a exclusão a qualquer momento. <a href="/mohel/privacy/">Privacidade (em hebraico)</a></p>
+  </form>
+</div></section>"""
+
 def nefesh_blocks(html, lang=None):
-    html = html.replace("{{N:help}}", {"fr": NEFESH_HELP_FR, "en": NEFESH_HELP_EN, "ru": NEFESH_HELP_RU, "es": NEFESH_HELP_ES}.get(lang, NEFESH_HELP))
-    join = {"fr": NEFESH_JOIN_FR, "en": NEFESH_JOIN_EN, "ru": NEFESH_JOIN_RU, "es": NEFESH_JOIN_ES}.get(lang, NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
+    html = html.replace("{{N:help}}", {"fr": NEFESH_HELP_FR, "en": NEFESH_HELP_EN, "ru": NEFESH_HELP_RU, "es": NEFESH_HELP_ES, "pt": NEFESH_HELP_PT}.get(lang, NEFESH_HELP))
+    join = {"fr": NEFESH_JOIN_FR, "en": NEFESH_JOIN_EN, "ru": NEFESH_JOIN_RU, "es": NEFESH_JOIN_ES, "pt": NEFESH_JOIN_PT}.get(lang, NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
     html = html.replace("{{N:join:wait}}", join.replace('class="join"', 'class="join wait"', 1))
     html = html.replace("{{N:join}}", join)
-    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else en_foot("/nefesh/", "All wellbeing tools", m.group(1), " It then opens like an app, even offline.") if lang == "en" else ru_foot("/nefesh/", "Все инструменты (на иврите)", m.group(1)) if lang == "ru" else es_foot("/nefesh/", "Todas las herramientas de bienestar", m.group(1), " Así se abre como una aplicación, incluso sin conexión.") if lang == "es" else NEFESH_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else en_foot("/nefesh/", "All wellbeing tools", m.group(1), " It then opens like an app, even offline.") if lang == "en" else ru_foot("/nefesh/", "Все инструменты (на иврите)", m.group(1)) if lang == "ru" else es_foot("/nefesh/", "Todas las herramientas de bienestar", m.group(1), " Así se abre como una aplicación, incluso sin conexión.") if lang == "es" else pt_foot("/nefesh/", "Todas as ferramentas de bem-estar", m.group(1), " Assim ele abre como um aplicativo, mesmo sem conexão.") if lang == "pt" else NEFESH_FOOT.format(text=m.group(1)), html)
 
 # ---------- כלים לכסף: פוטר קבוע בכל כלי ----------
 KESEF_FOOT = """<div class="tool-foot">
@@ -547,7 +577,7 @@ def ru_foot(home, label, text):
 </div>""" % (text, home, label))
 
 def kesef_blocks(html, lang=None):
-    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else en_foot("/kesef/", "All money tools", m.group(1)) if lang == "en" else ru_foot("/kesef/ru/", "Все инструменты о деньгах", m.group(1)) if lang == "ru" else es_foot("/kesef/", "Todas las herramientas de dinero", m.group(1)) if lang == "es" else KESEF_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else en_foot("/kesef/", "All money tools", m.group(1)) if lang == "en" else ru_foot("/kesef/ru/", "Все инструменты о деньгах", m.group(1)) if lang == "ru" else es_foot("/kesef/", "Todas las herramientas de dinero", m.group(1)) if lang == "es" else pt_foot("/kesef/", "Todas as ferramentas de dinheiro", m.group(1)) if lang == "pt" else KESEF_FOOT.format(text=m.group(1)), html)
 
 # מספר גרסה לכל קובץ ב-/assets/ (?v=<טביעה של התוכן>): כשהקובץ משתנה הכתובת משתנה,
 # ולכן ה-service worker והדפדפן לא מגישים את הגרסה הישנה מהשמור (נצפה ב-08.11 בכלי מי שברך).
@@ -1158,6 +1188,7 @@ _PROMISE_LANG = {  # 21.12.2026: אותה הבטחה בדפים בשפות זר�
     "fr": ("Projet solidaire 100 % gratuit : sans inscription, sans pub.", "Projet solidaire 100 % gratuit, sans pub."),
     "ru": ("Некоммерческий проект: бесплатно, без регистрации и без рекламы.", "Некоммерческий проект: бесплатно и без рекламы."),
     "es": ("Proyecto solidario 100 % gratis: sin registro ni anuncios.", "Proyecto solidario 100 % gratis, sin anuncios."),
+    "pt": ("Projeto solidário 100% grátis: sem cadastro nem anúncios.", "Projeto solidário 100% grátis, sem anúncios."),
 }
 _DANGLING = {"the", "a", "an", "and", "or", "your", "with", "for", "to", "of", "in", "on", "see", "get", "each", "every", "is", "if",
              "de", "des", "du", "la", "le", "les", "et", "el", "los", "las", "del", "un", "una", "y", "o", "su", "con", "para", "por", "en", "ou", "votre", "avec", "sur", "pour", "à", "un", "une", "voyez",
@@ -1191,7 +1222,7 @@ def _desc_cut(s, limit, least, log=None):
 
 def _lang_desc(meta, desc):
     promise = _PROMISE_LANG[meta["lang"]][1 if meta.get("_login") else 0]
-    body = re.sub(r"(?<=[.!?])\s*(?:Free|Gratuit|Gratis|Бесплатно)[^.!?]{0,60}(?:sign-up|registration|inscription|registro|регистрации)[^.!?]{0,30}[.!]", "", desc).strip()
+    body = re.sub(r"(?<=[.!?])\s*(?:Free|Gratuit|Gratis|Grátis|Бесплатно)[^.!?]{0,60}(?:sign-up|registration|inscription|registro|регистрации|cadastro|inscrição)[^.!?]{0,30}[.!]", "", desc).strip()
     if promise in body:
         return desc
     parts = re.split(r"(?<=[.!?…])\s+", body)
@@ -1205,7 +1236,7 @@ def _lang_desc(meta, desc):
             head = short
     out = head + " " + promise
     for s in rest:
-        if re.search(r"(?i)sign[- ]?up|no ads|sans inscription|sans pub|без регистрации|без рекламы|^Бесплатно[.!]?$", s):
+        if re.search(r"(?i)sign[- ]?up|no ads|sans inscription|sans pub|без регистрации|без рекламы|sem cadastro|sem anúncios|^Бесплатно[.!]?$", s):
             continue
         if len(out) + 1 + len(s) > DESC_W:
             break
@@ -1255,22 +1286,22 @@ def chesed_desc(p, meta, desc):
 
 
 # קריאה לפעולה (21.12.2026, גילעד: "שתחדד"): פועל קצר לפי סוג הדף, ממש לפני שורת ההבטחה. רק כשיש מקום.
-CTA_WORDS = {  # סוג: (he, en, fr, ru, es)
-    "print": ("הדפיסו עכשיו.", "Print it now.", "Imprimez maintenant.", "Распечатайте сейчас.", "Imprímalo ahora."),
-    "calc": ("חשבו עכשיו.", "Calculate now.", "Calculez maintenant.", "Посчитайте сейчас.", "Calcule ahora."),
-    "play": ("שחקו עכשיו.", "Play now.", "Jouez maintenant.", "Играйте сейчас.", "Juegue ahora."),
-    "sing": ("שירו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас.", "Cante ahora."),
-    "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас.", "Consulte ahora."),
-    "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас.", "Léalo ahora."),
-    "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас.", "Pruébelo ahora."),
-    "bris": ("תאמו ברית עכשיו.", "Book a bris now.", "Réservez la brit maintenant.", "Запишитесь на брит сейчас.", "Coordine el brit ahora."),
-    "make": ("צרו עכשיו.", "Create it now.", "Créez-la maintenant.", "Создайте сейчас.", "Créelo ahora."),
-    "rate": ("דרגו כאן.", "Rate it here.", "Notez-la ici.", "Оцените здесь.", "Califíquela aquí."),
-    "listen": ("האזינו עכשיו.", "Listen now.", "Écoutez maintenant.", "Слушайте сейчас.", "Escúchelo ahora."),
+CTA_WORDS = {  # סוג: (he, en, fr, ru, es, pt)
+    "print": ("הדפיסו עכשיו.", "Print it now.", "Imprimez maintenant.", "Распечатайте сейчас.", "Imprímalo ahora.", "Imprima agora."),
+    "calc": ("חשבו עכשיו.", "Calculate now.", "Calculez maintenant.", "Посчитайте сейчас.", "Calcule ahora.", "Calcule agora."),
+    "play": ("שחקו עכשיו.", "Play now.", "Jouez maintenant.", "Играйте сейчас.", "Juegue ahora.", "Jogue agora."),
+    "sing": ("שירו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас.", "Cante ahora.", "Cante agora."),
+    "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас.", "Consulte ahora.", "Confira agora."),
+    "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас.", "Léalo ahora.", "Leia agora."),
+    "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас.", "Pruébelo ahora.", "Experimente agora."),
+    "bris": ("תאמו ברית עכשיו.", "Book a bris now.", "Réservez la brit maintenant.", "Запишитесь на брит сейчас.", "Coordine el brit ahora.", "Agende o brit agora."),
+    "make": ("צרו עכשיו.", "Create it now.", "Créez-la maintenant.", "Создайте сейчас.", "Créelo ahora.", "Crie agora."),
+    "rate": ("דרגו כאן.", "Rate it here.", "Notez-la ici.", "Оцените здесь.", "Califíquela aquí.", "Avalie aqui."),
+    "listen": ("האזינו עכשיו.", "Listen now.", "Écoutez maintenant.", "Слушайте сейчас.", "Escúchelo ahora.", "Ouça agora."),
     # תפילה, אבל, מצוקה ודפי מדיניות: בלי "עכשיו" (21.12.2026, פייבל: דחיפות שיווקית צורמת שם)
-    "fulltext": ("לנוסח המלא.", "Read the full text.", "Lire le texte complet.", "Читать полный текст.", "Leer el texto completo."),
-    "more": ("לפרטים.", "Learn more.", "En savoir plus.", "Подробнее.", "Más información."),
-    "help": ("עזרה כאן.", "Help is here.", "De l’aide ici.", "Помощь здесь.", "Ayuda aquí."),
+    "fulltext": ("לנוסח המלא.", "Read the full text.", "Lire le texte complet.", "Читать полный текст.", "Leer el texto completo.", "Leia o texto completo."),
+    "more": ("לפרטים.", "Learn more.", "En savoir plus.", "Подробнее.", "Más información.", "Saiba mais."),
+    "help": ("עזרה כאן.", "Help is here.", "De l’aide ici.", "Помощь здесь.", "Ayuda aquí.", "Ajuda aqui."),
 }
 _PRAYER = re.compile(r"^/kodesh/(al-hanisim|arvit|asher-yatzar|birkat-hamazon|boker|havdala|igeret-haramban|kaddish|mincha|misheberach|modeh-ani|musaf-[a-z-]+|nishmat-kol-chai|omer-avot|parashat-haman|perek-shira|pitum-haketoret|shacharit|shema-al-hamita|shema-israel|sheva-brachot|shlichei-tzibur|tefila-lechayal|tefilat-haderech|tehillim|tikun-haklali)/")
 
@@ -1304,7 +1335,7 @@ CTA_MAX_END = 142  # ההבטחה צריכה להיגמר עד כאן
 
 def cta_kind(p, title):
     t = title.lower()
-    q = re.sub(r"/(en|fr|ru|es)(?=/)", "", "/" + p.strip("/") + "/")
+    q = re.sub(r"/(en|fr|ru|es|pt)(?=/)", "", "/" + p.strip("/") + "/")
     quiet = cta_quiet(q)
     if quiet:
         return quiet
@@ -1331,9 +1362,9 @@ def cta_kind(p, title):
     return "try"
 
 
-_LANGS = ("he", "en", "fr", "ru", "es")
-_NOW = re.compile(r"(?i)עכשיו|\bnow\b|maintenant|сейчас|\bahora\b")
-_HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("сейчас", "здесь"), ("ahora", "aquí"))
+_LANGS = ("he", "en", "fr", "ru", "es", "pt")
+_NOW = re.compile(r"(?i)עכשיו|\bnow\b|maintenant|сейчас|\bahora\b|\bagora\b")
+_HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("сейчас", "здесь"), ("ahora", "aquí"), ("agora", "aqui"))
 # כבר יש קריאה לפעולה בטקסט עצמו (ולא סתם המילה "עכשיו", למשל בשם של שיר)
 _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
 
@@ -1342,9 +1373,14 @@ _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_
 _HAS_CTA_ES = re.compile(r"(?i)\b(?!(?:vehículos?|capítulos?|subtítulos?|versículos?|títulos?|artículos?|círculos?|cálculos?|módulos?|fórmulas?|brújulas?|películas?)\b)(?:suba|abra|pegue|siga|copie|envíe|calcule|consulte|rece|use|lea|ponga|escriba|imprima|empiece|juegue|elija|vea|cree|convierta|arme|revise|practique|traduzca|grabe|conozca|mida|aprenda|prepare|busque|hable|cante|reduzca|ordene|estudie|planifique|pida|sortee|resuelva|genere|salude|llame|cuente|organice|respire|haga|compare|analice|complete|proponga|anote|lleve|adivine|gire|ejercite|trace|lance|acepte|rellene|descubra|invierta|junte|borre|frene|llene|entrene|sume|apele|ajuste|diseñe|firme|controle|sepa|kasherice|envíele|una varias|obtenga|resuma|agregue|quite|marque|separe|encienda|cocine|avise|dedique|rete|\w*[áéíóú]\w*(?:lo|la|los|las|se))\b")
 
 
+_HAS_CTA_PT = re.compile(r"(?i)\b(?:calcule|baixe|use|crie|imprima|jogue|cante|leia|veja|ouça|experimente|converta|gere|descubra|confira|consulte|faça|envie|monte|aprenda|pratique|traduza|grave|meça|prepare|busque|encontre|escolha|digite|cole|copie|abra|organize|sorteie|compare|anote|complete|teste|pesquise|transcreva|marque|separe|avalie|agende)\b")
+
+
 def _has_cta(meta, text):
     # מאמר אישי: הפועל הוא "קראו"; אם כבר כתוב "קראו" בטקסט – לא מוסיפים שוב
     if meta.get("lang") == "es" and _HAS_CTA_ES.search(text):
+        return True
+    if meta.get("lang") == "pt" and _HAS_CTA_PT.search(text):
         return True
     return bool(_HAS_CTA.search(text)) or bool(meta.get("maamar") and "קראו" in text)
 
@@ -1392,6 +1428,7 @@ _PROMISE_SHORT = {  # (רגיל, דף עם כניסת גוגל)
     "fr": ("Gratuit, sans inscription ni pub.", "Gratuit et sans pub."),
     "ru": ("Бесплатно, без регистрации и рекламы.", "Бесплатно и без рекламы."),
     "es": ("Gratis, sin registro ni anuncios.", "Gratis y sin anuncios."),
+    "pt": ("Grátis, sem cadastro e sem anúncios.", "Grátis e sem anúncios."),
 }
 _JOIN = re.compile(r" (?=(?:and|or|y|e|o|et|ou|и|или) |ו)")
 
@@ -1407,7 +1444,7 @@ def _desc_whole(p, meta, title, desc):
         head = head.rstrip(" ,;:·–-") + "."
     full = [x for x in _PROMISE_LANG.get(lang, ()) if x in desc]
     full += [x for x in ("מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות.", "מיזם חסד: בחינם ובלי פרסומות.") if x in desc]
-    login = bool(full) and "registr" not in full[0] and "sign-up" not in full[0] and "inscription" not in full[0] \
+    login = bool(full) and "registr" not in full[0] and "sign-up" not in full[0] and "inscription" not in full[0] and "cadastro" not in full[0] \
         and "регистрац" not in full[0] and "הרשמה" not in full[0]
     promises = [_PROMISE_SHORT[lang][login], full[0]] if full else [""]
     cta = "" if _has_cta(meta, head) else CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, head, lang)
@@ -1489,6 +1526,7 @@ FOUNDER_ABOUT = {
     "fr": '<p>Je suis l’auteur de trois livres (en hébreu) : <a class="gold" href="/kelim/chanut/sefer-halom-krav/">un témoignage sur le trauma de guerre</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/fr/">Vivre comme un milliardaire dès le plus jeune âge</a> et <a class="gold" href="/kelim/chanut/hasuper-al-shebach/fr/">Le Super en vous</a>.</p><p>Dans le cadre du projet, j’ai créé plus de %APPS_MIN% applications de hessed, gratuites et sans publicité : %APPS_LIVE% sont déjà sur Google Play, les autres arrivent.</p><p>Tout voir : <a class="gold" href="/kelim/">tous les outils</a> · <a class="gold" href="/kelim/apps/fr/">les applications</a> · <a class="gold" href="/kelim/chanut/fr/">les livres et la boutique</a></p><p>Je fais tout cela seul. Si vous voulez soutenir le projet et en faire partie, vous êtes les bienvenus : <a class="gold" href="/kelim/shutafim/fr/">partenaires du projet</a>.</p>',
     "ru": '<p>Я автор трёх книг (на иврите): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">о боевой травме</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">«Как жить как миллиардер с юных лет»</a> и <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">«Супер внутри тебя»</a>.</p><p>В рамках проекта я создал более %APPS_MIN% приложений ради добра, бесплатных и без рекламы: %APPS_LIVE% уже в Google Play, остальные на подходе.</p><p>Посмотреть всё: <a class="gold" href="/kelim/">все инструменты</a> · <a class="gold" href="/kelim/apps/">приложения</a> · <a class="gold" href="/kelim/chanut/en/">книги и магазин</a></p><p>Я делаю это один. Кто хочет поддержать и быть частью проекта, добро пожаловать: <a class="gold" href="/kelim/shutafim/en/">партнёры проекта</a>.</p>',
     "es": '<p>Escribí tres libros (en hebreo): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">un testimonio sobre el trauma de guerra</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> (en inglés) y <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a> (en inglés).</p><p>Como parte del proyecto, creé más de %APPS_MIN% aplicaciones como un acto de bondad, gratis y sin anuncios: %APPS_LIVE% ya están en Google Play y las demás están en camino.</p><p>Véalo todo: <a class="gold" href="/kelim/">todas las herramientas</a> (en hebreo) · <a class="gold" href="/kelim/apps/">las aplicaciones</a> (en hebreo) · <a class="gold" href="/kelim/chanut/en/">libros y tienda</a> (en inglés)</p><p>Hago todo esto solo. Si quiere apoyar el proyecto y ser parte de él, es bienvenido: <a class="gold" href="/kelim/shutafim/en/">socios del proyecto</a> (en inglés).</p>',
+    "pt": '<p>Escrevi três livros (em hebraico): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">um testemunho sobre o trauma de guerra</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> (em inglês) e <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a> (em inglês).</p><p>Como parte do projeto, criei mais de %APPS_MIN% aplicativos como um ato de bondade, grátis e sem anúncios: %APPS_LIVE% já estão no Google Play e os demais estão a caminho.</p><p>Veja tudo: <a class="gold" href="/kelim/">todas as ferramentas</a> (em hebraico) · <a class="gold" href="/kelim/apps/">os aplicativos</a> (em hebraico) · <a class="gold" href="/kelim/chanut/en/">livros e loja</a> (em inglês)</p><p>Faço tudo isso sozinho. Se você quiser apoiar o projeto e fazer parte dele, seja bem-vindo: <a class="gold" href="/kelim/shutafim/en/">parceiros do projeto</a> (em inglês).</p>',
 }
 FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
@@ -1536,7 +1574,7 @@ def kesher_band(p, meta):
                 'Ainsi le site reste gratuit pour tous ceux qui souhaitent se marier. Une œuvre de bienfaisance, sans but lucratif.</div><div class="actions">'
                 '<a class="btn btn-gold" href="/kelim/shutafim/fr/" data-sh="shutaf">Devenir partenaire du projet</a>'
                 f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
-    if "/es/" in p:  # ספרדית: עוד אין דפי שידוכים
+    if "/es/" in p or "/pt/" in p:  # ספרדית ופורטוגזית: עוד אין דפי שידוכים
         return ""
     if "/ru/" in p:
         g = SHUTAF_GIFT.get("ru", SHUTAF_GIFT["he"])
@@ -2154,7 +2192,7 @@ def build_catalog():
             else:
                 kind = "tool"
         # נושא: ההתחלה הארוכה ביותר שמתאימה; דף שפה יורש מהדף העברי (אחרי /en/ או /ru/)
-        base = re.sub(r"/(en|fr|ru|es)(/|$)", "/", u) if lang != "he" else u
+        base = re.sub(r"/(en|fr|ru|es|pt)(/|$)", "/", u) if lang != "he" else u
         g = next((t["id"] for t in tp["topics"] if base in t.get("exact", []) or any(base.startswith(p) for p in t["prefix"])), None)
         if not g:
             notopic.append(u)
@@ -2479,9 +2517,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "{{mapa}}" in content:
         content = content.replace("{{mapa}}", mapa_html())
     if meta.get("site") == "nefesh":
-        content = nefesh_blocks(content, next((l for l in ("fr", "en", "ru", "es") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
+        content = nefesh_blocks(content, next((l for l in ("fr", "en", "ru", "es", "pt") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     if meta.get("site") == "kesef":
-        content = kesef_blocks(content, next((l for l in ("fr", "en", "ru", "es") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
+        content = kesef_blocks(content, next((l for l in ("fr", "en", "ru", "es", "pt") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     rel = path.relative_to(SRC).as_posix()            # e.g. mohel/moed/index.html
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
@@ -2579,7 +2617,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
         })
-        lg = re.search(r"/(fr|en|ru|es)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
+        lg = re.search(r"/(fr|en|ru|es|pt)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
         rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in (
             f"{j[:-3]}-{lg[1]}.js" if lg and os.path.exists(f"{j.lstrip('/')[:-3]}-{lg[1]}.js") else j for j in site.get("js", [])))
         if url_path in NEWSBAR_PAGES:

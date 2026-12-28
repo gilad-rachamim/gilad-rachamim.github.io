@@ -6,9 +6,10 @@
 import re
 
 FAV = {"he": "☆ לשמור במועדפים", "en": "☆ Save to favorites", "fr": "☆ Ajouter aux favoris",
-       "ru": "☆ В избранное", "es": "☆ Guardar en favoritos"}
+       "ru": "☆ В избранное", "es": "☆ Guardar en favoritos",
+       "pt": "☆ Salvar nos favoritos"}
 NO_FAV = ("/kelim/", "/nefesh/rega/", "/kelim/pratiut", "/kelim/takanon", "/kelim/negishut")
-MINE = {"en": "Yours, in one place", "fr": "À vous, au même endroit", "ru": "Ваше в одном месте", "es": "Lo suyo, en un solo lugar"}
+MINE = {"en": "Yours, in one place", "fr": "À vous, au même endroit", "ru": "Ваше в одном месте", "es": "Lo suyo, en un solo lugar", "pt": "O que é seu, em um só lugar"}
 OLD = re.compile(r'<button[^>]*class="k-favtop"[^>]*>.*?</button>\s*', re.S)
 EMPTY = re.compile(r'<p class="k-perks[^"]*">\s*</p>\s*')
 PERKS = re.compile(r'<p class="k-perks[^"]*">')

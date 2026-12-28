@@ -30,8 +30,8 @@ GROUPS = [
 CALM = re.compile(r"^/(nefesh|horim|mohel)/|^/kelim/(shiduchim|briut|shikum|herayon|tipul-post-trauma)|^/kodesh/tahara/|azkara|avel|shiva|levaya|kadish|rega|tmicha|nefesh|post-trauma|halom-krav")
 # דפים של אנשים ועסקים (kelim/b, demo) ודפי עזר פנימיים נשארים כמו שהם
 SKIP = re.compile(r"^/(kelim/b|demo|go|k|s|my-status|tzav)/")
-HOME = re.compile(r"^(/kelim|/mohel)?(/(en|fr|ru|es))?/$")
-LANG = re.compile(r"/(en|fr|ru|es)/")
+HOME = re.compile(r"^(/kelim|/mohel)?(/(en|fr|ru|es|pt))?/$")
+LANG = re.compile(r"/(en|fr|ru|es|pt)/")
 
 
 def art(url_path):
