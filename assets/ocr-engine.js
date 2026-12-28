@@ -30,7 +30,7 @@
     var ac = window.AbortController ? new AbortController() : null;
     return guard(T.net, function (ok, bad, kick) {
       fetch(url, ac ? { signal: ac.signal } : {}).then(function (r) {
-        if (!r.ok) throw new Error('load');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
         kick();
         var total = +r.headers.get('content-length') || 0;
         if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { return new Uint8Array(b); });
@@ -42,9 +42,9 @@
           return rd.read().then(step);
         });
       }).then(function (u) {
-        if (u[0] !== 31 || u[1] !== 139) throw new Error('load'); // לא gzip – דף חסימה במקום הקובץ
+        if (u[0] !== 31 || u[1] !== 139) throw new Error('not-gzip'); // לא gzip – דף חסימה במקום הקובץ
         ok(u);
-      }).catch(function () { bad(new Error('load')); });
+      }).catch(function (x) { var er = new Error('load'); er.why = x && x.message; bad(er); });
     }).catch(function (e) { if (ac) ac.abort(); throw e; });
   }
   function fromScript(code) {
@@ -59,7 +59,11 @@
   }
   function langData(code, onp) {
     if (data[code]) return Promise.resolve(data[code]);
-    return download(V + 'lang/' + code + '.traineddata.gz', onp).catch(function () { onp(0); return fromScript(code); })
+    var gz = 'lang/' + code + '.traineddata.gz';
+    return download(V + gz, onp).catch(function (e) {
+      onp(0);
+      return fromScript(code).catch(function () { var er = new Error('load'); er.where = gz + ' (' + (e.why || e.message) + '), lang/' + code + '.traineddata.js'; throw er; });
+    })
       .then(function (u) { data[code] = u; return u; });
   }
 
@@ -68,7 +72,9 @@
     onp = onp || function () {};
     if (!libP) { libP = window.Tesseract ? Promise.resolve() : script(V + 'tesseract.min.js'); libP.catch(function () { libP = null; }); }
     var codes = lang.split('+');
+    var at = 'tesseract.min.js'; // הקובץ או השלב הנוכחי – מוצג בהודעת השגיאה, כדי לדעת מה הסינון חוסם
     return libP.then(function () {
+      at = 'lang';
       return codes.reduce(function (p, code, i) {
         return p.then(function (list) {
           return langData(code, function (v) { onp('loading language traineddata', (i + v) / codes.length); })
@@ -77,15 +83,24 @@
       }, Promise.resolve([]));
     }).then(function (list) {
       var over = false;
+      at = 'worker.min.js';
       return guard(T.start, function (ok, bad, kick) {
-        beat = function (m) { kick(); if (m && typeof m.progress === 'number') onp(m.status, m.progress); };
+        beat = function (m) {
+          kick();
+          if (m && m.status) at = m.status === 'loading tesseract core' ? 'core/*.wasm.js' : m.status;
+          if (m && typeof m.progress === 'number') onp(m.status, m.progress);
+        };
         window.Tesseract.createWorker(list, 1, {
           workerPath: V + 'worker.min.js?v=2', corePath: V + 'core/', gzip: true, cacheMethod: 'none',
           logger: function (m) { if (beat) beat(m); },
           errorHandler: function () { bad(new Error('load')); }
         }).then(function (w) { if (over) w.terminate(); else ok(w); }, function () { bad(new Error('load')); });
       }).catch(function (e) { over = true; data = {}; throw e; });
-    }).catch(function () { throw new Error('load'); }); // כל כשל לפני הזיהוי הוא כשל טעינה
+    }).catch(function (e) { // כל כשל לפני הזיהוי הוא כשל טעינה
+      var er = new Error('load');
+      er.where = (e && e.where) || at + (e && e.message === 'stall' ? ' (stall)' : '');
+      throw er;
+    });
   }
 
   // זיהוי עם שומר: אם אין שום התקדמות זמן רב – עוצרים את ה-worker ומחזירים 'stall'

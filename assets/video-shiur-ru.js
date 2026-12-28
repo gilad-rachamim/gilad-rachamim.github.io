@@ -332,7 +332,9 @@
     if (window.Mp4Muxer) return Promise.resolve();
     return muxP || (muxP = new Promise(function (res, rej) {
       var s = document.createElement('script'); s.src = MUX; s.async = true; s.crossOrigin = 'anonymous';
-      s.onload = res; s.onerror = function () { muxP = null; rej(new Error('lib')); }; document.head.appendChild(s);
+      // בלי תשובה תוך 20 שניות (סינון): מוותרים וחוזרים למנוע הרגיל
+      var bad = function () { clearTimeout(t); muxP = null; s.remove(); rej(new Error('lib')); }, t = setTimeout(bad, 20000);
+      s.onload = function () { clearTimeout(t); res(); }; s.onerror = bad; document.head.appendChild(s);
     }));
   }
   function readAt(f, off, len) { return f.slice(off, off + len).arrayBuffer(); }
@@ -861,22 +863,43 @@
       });
     });
   }
+  // שומר זמן (27.12.2026): שרת או סינון שלא עונים לא ישאירו את הדף ב"מתמלל" לנצח
+  var moved = 0;
+  function upload(body) {   // XHR ולא fetch: רואים שההעלאה מתקדמת, וכך קובץ גדול ברשת איטית לא נקטע
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest(), t0 = Date.now();
+      var iv = setInterval(function () { if (Date.now() - Math.max(t0, moved) > 60000) { clearInterval(iv); rej(new Error('net')); x.abort(); } }, 2000);
+      x.open('POST', API + '/run'); x.setRequestHeader('Content-Type', 'application/json');
+      x.upload.onprogress = x.onprogress = function () { moved = Date.now(); };
+      x.onload = function () { clearInterval(iv); if (x.status === 429) return rej(new Error('limit')); try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('net')); } };
+      x.onerror = function () { clearInterval(iv); rej(new Error('net')); };
+      x.send(body);
+    });
+  }
+  function askStatus(token) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 20000);
+    return fetch(API + '/status/' + token, ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
   function runOne(p) {
     return b64(p.blob).then(function (data) {
-      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: 'he', words: true }) });
-    }).then(function (r) { if (r.status === 429) throw new Error('limit'); return r.json(); }).then(function (j) {
+      return upload(JSON.stringify({ b64: data, lang: 'he', words: true }));
+    }).then(function (j) {
       if (!j.token) throw new Error(j.error || 'run');
-      var t0 = Date.now();
+      var t0 = Date.now(), heard = t0, misses = 0;
       return new Promise(function (res, rej) {
         (function tick() {
-          fetch(API + '/status/' + j.token).then(function (r) { return r.json(); }).then(function (s) {
+          askStatus(j.token).then(function (s) {
+            heard = Date.now(); misses = 0;
             if (s.status === 'COMPLETED') return res((s.segments || []).map(function (x) {
               return { start: x.start + p.off, end: x.end + p.off, text: x.text, words: (x.words || []).map(function (w) { return { w: w.w, s: w.s + p.off, e: w.e + p.off }; }) };
             }));
             if (s.status === 'FAILED' || s.error) return rej(new Error('failed'));
             if (Date.now() - t0 > 20 * 60e3) return rej(new Error('timeout'));
             setTimeout(tick, 3000);
-          }).catch(function () { if (Date.now() - t0 > 20 * 60e3) rej(new Error('net')); else setTimeout(tick, 5000); });
+          }).catch(function () {   // דקה וחצי בלי תשובה: מפסיקים ומציגים שגיאה
+            if (Date.now() - t0 > 20 * 60e3 || (++misses >= 3 && Date.now() - heard > 90e3)) rej(new Error('net')); else setTimeout(tick, 5000);
+          });
         })();
       });
     });
@@ -975,14 +998,14 @@
       var o = q();
       if (!o.free && o.used + dur > FREE_SEC) { $('vs-limit').hidden = false; say('⚠️ Видео длиннее оставшихся минут расшифровки в этом месяце.'); return; }
       lock(true); say('Готовлю звук для расшифровки…', true);
-      var done = 0, n = 0;
+      var done = 0, n = 0, dead = false;
       pieces(file).then(function (list) {
         n = list.length; say('Расшифровываю в облаке' + (n > 1 ? ' (' + n + ' частей параллельно)' : '') + '… это займёт около минуты' + (n > 4 ? ' или двух' : '') + '.', true);
         var res = new Array(n), idx = 0;
         function worker() {
-          if (idx >= n) return Promise.resolve();
+          if (dead || idx >= n) return Promise.resolve();
           var k = idx++;
-          return runOne(list[k]).then(function (r) { res[k] = r; done++; prog.value = done / n; say('Расшифровываю в облаке… ' + done + ' из ' + n, true); return worker(); });
+          return runOne(list[k]).then(function (r) { res[k] = r; done++; if (dead) return; prog.value = done / n; say('Расшифровываю в облаке… ' + done + ' из ' + n, true); return worker(); });
         }
         var ws = []; for (var i = 0; i < Math.min(PAR, n); i++) ws.push(worker());
         return Promise.all(ws).then(function () { return [].concat.apply([], res); });
@@ -992,8 +1015,9 @@
         var o2 = q(); o2.used += dur; qsave(o2); quota();
         lock(false); gotSegs(all, false);
       }).catch(function (e) {
-        lock(false);
-        if (e && e.message === 'limit') say('⚠️ Вы достигли дневного лимита страницы: 5 часов записи в день. Можно продолжить сейчас <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">в боте в Telegram</a>: 5 часов записи в день, а для партнёров проекта без личного дневного ограничения. Или попробуйте завтра.');
+        dead = true; lock(false);
+        if (e && e.message === 'net') say('⚠️ Не удалось связаться с сервером расшифровки, или он не ответил вовремя. Попробуйте ещё раз чуть позже. Если это повторяется, вероятно, ваш интернет-фильтр блокирует расшифровку.');
+        else if (e && e.message === 'limit') say('⚠️ Вы достигли дневного лимита страницы: 5 часов записи в день. Можно продолжить сейчас <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">в боте в Telegram</a>: 5 часов записи в день, а для партнёров проекта без личного дневного ограничения. Или попробуйте завтра.');
         else if (e && e.message === 'empty') say('⚠️ В видео не слышно речи.');
         else say('⚠️ Расшифровать не удалось. Проверьте подключение к интернету и попробуйте ещё раз.');
         used('tamlul_fail', { err: e && e.message || '' });

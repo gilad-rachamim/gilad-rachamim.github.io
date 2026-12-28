@@ -544,6 +544,7 @@ function dailyNurtureRun_(dryRun) {
   if (!dryRun) {
     try { first_ = first_.concat(catchUp_()); } catch (eU) { log('catchUp: ' + eU); }
     try { first_ = first_.concat(kursOnce_(false)); } catch (eK) { log('kursOnce: ' + eK); }
+    try { first_ = first_.concat(kursBonim_(false)); } catch (eK2) { log('kursBonim: ' + eK2); }
   }
   try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
   var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
@@ -1188,6 +1189,60 @@ function kursOnce_(dryRun) {
   return sent;
 }
 function kursOnceDry() { return kursOnce_(true); }
+// 28.12.2026: מייל חד-פעמי עם קופון BONIM30. גילעד אישר את הנוסח והשליחה ("כן, תשלח מחר"). רק ב-29.12.
+var KURS_BONIM_DAY = '2026-12-29';
+var KURS_BONIM_SINCE = '2026-12-14';
+function kursBonimMail_(name) {
+  var url = CFG.SITE + '/kelim/claude/kurs/?utm_source=mail&utm_medium=once&utm_campaign=kurs_bonim30';
+  var first = firstPlain_(name), BR = '<br><br>';
+  return ['פרסומת: ממשיכים לבנות עם Claude? 30% הנחה עד חמישי',
+    'שלום' + (first ? ' ' + first : '') + ',' + BR +
+    'קיבלתם ממני לאחרונה מתנה על Claude ועל בניית כלים. רוצים לבנות כלים משלכם?<br>' +
+    'הקורס הוא חלק ממיזם חסד, ולכן המחיר נמוך. בפנים: 29 שיעורים בעברית פשוטה, בלי לדעת לתכנת, 30 בקשות מוכנות וקבוצת ווטסאפ.' + BR +
+    '<b>ובמתנה לרוכשים:</b> קורס שיווק אורגני וממומן בפייסבוק, בגוגל וביוטיוב.' + BR +
+    'עד חמישי 31.12 ב-23:59: 102.90 ₪ במקום 147 ₪, בתשלום חד-פעמי.<br>' +
+    'קוד קופון: <b>BONIM30</b>' + BR +
+    gBtn(url, 'להצטרפות לקורס') + BR +
+    'יש 14 יום להחזר מלא. שאלות? השיבו למייל.<br>גילעד רחמים' + BR +
+    'להסרה מהרשימה השיבו "הסר".'];
+}
+// נמענים: מתנת claude/kelim מ-14.12, וקוני הקבוצה. מי שקנה את הקורס (או מוצר גדול) לא מקבל.
+function kursBonim_(dryRun) {
+  var now = new Date();
+  if (!dryRun && (today_() !== KURS_BONIM_DAY || isShabbatOrHoliday(now))) return [];
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, skip = {}, sent = [], group = 0;
+  // קונים שלא נרשמו בגיליון (ה-webhook של Payhip כבוי): הכתובות במאפייני הסקריפט בלבד, לא בקוד
+  var groupList = ',' + String(props.getProperty('kurs-bonim-group') || '').toLowerCase() + ',';
+  data.forEach(function (x) {
+    var st = String(x[C['סטטוס']]), stage = x[C['שלב']];
+    if (st === 'לא רלוונטי' || (/^קנה/.test(st) && stage !== 'קנה קטן' && stage !== 'קנה קבוצה')) skip[String(x[C['מייל']]).toLowerCase()] = 1;
+  });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!em || seen[em] || blocked[em] || skip[em] || r[C['הסכמה לדיוור']] !== 'כן') continue;
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    var isGroup = groupList.indexOf(',' + em + ',') > -1 || (r[C['סטטוס']] === 'קנה' && r[C['שלב']] === 'קנה קבוצה');
+    var when = r[C['תאריך']];
+    var isNew = isGift_(r[C['מקור']]) && /^(claude|kelim)$/.test(giftSlug_(r[C['מקור']])) &&
+      when instanceof Date && Utilities.formatDate(when, CFG.TZ, 'yyyy-MM-dd') >= KURS_BONIM_SINCE;
+    if (!isGroup && !isNew) continue;
+    seen[em] = 1;
+    if (props.getProperty('kurs-bonim:' + em)) continue;
+    if (dryRun) { sent.push(i + 1); if (isGroup) group++; continue; }
+    if (!takeSeries_()) break;
+    try {
+      var m = kursBonimMail_(r[C['שם']]);
+      giftSend(raw, m[0], wrapGift(m[1], unsubLink(r[C['טוקן']]), 'claude'), 'claude');
+      props.setProperty('kurs-bonim:' + em, '1');
+      sent.push(i + 1);
+    } catch (err) { log('kursBonim, שורה ' + (i + 1) + ': ' + err); }
+  }
+  log((dryRun ? 'dry ' : '') + 'kursBonim: ' + sent.length + (dryRun ? ' · קבוצה ' + group : ''));
+  return sent;
+}
+function kursBonimDry() { return kursBonim_(true); }
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
 var KURS_LAST_CAP = 470;
