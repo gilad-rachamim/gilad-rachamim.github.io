@@ -38,6 +38,15 @@
       <div class="field"><label for="sh-bb">בן / בת</label><select id="sh-bb"><option>בן</option><option>בת</option></select></div>
       <div class="field"><label for="sh-par">שם האם (לא יודעים? כתבו חוה)</label><input id="sh-par" required type="text" maxlength="30" autocomplete="off"></div>
     </div>
+    <div id="sh-yb" hidden>
+      <div class="field"><label for="sh-bd">תאריך הלידה</label><input id="sh-bd" type="date"></div>
+      <label class="check"><input type="checkbox" id="sh-eve"> <span>הלידה הייתה אחרי השקיעה</span></label>
+      <div class="sh-row">
+        <div class="field"><label for="sh-bg">הרך הנולד</label><select id="sh-bg"><option value="בן">בן</option><option value="בת">בת</option><option value="תאומים">תאומים</option><option value="">לא להוסיף</option></select></div>
+        <div class="field"><label for="sh-bn">שם הרך הנולד (אם כבר יש)</label><input id="sh-bn" type="text" maxlength="30" autocomplete="off"></div>
+      </div>
+      <p>היולדת והרך הנולד ברשימה 30 יום מהלידה. ניתן שם? מוסיפים שוב את אותה יולדת, עם השם.</p>
+    </div>
     <label class="check" id="sh-consent-w" hidden><input type="checkbox" id="sh-consent"> <span>קיבלתי רשות מהאדם או מהמשפחה</span></label>
     <button class="btn btn-gold btn-block" type="submit" id="sh-add-go">להוסיף לרשימה</button>
     <p class="sh-err" id="sh-add-err" role="alert" hidden></p>

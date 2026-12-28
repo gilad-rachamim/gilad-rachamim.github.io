@@ -63,3 +63,5 @@
 .sh-grand .sh-name{font-family:"Frank Ruhl Libre",serif;font-size:1.55rem;color:#fff6dc}
 .sh-grand .sh-psalm p,.sh-grand .sh-psalm sup{color:#f6efdc}
 .sh-grand .sh-note,.sh-grand .sh-th,.sh-grand .sh-count{background:rgba(255,255,255,.04)}
+.sh-baby{display:block;font-size:.85em}
+#sh-yb[hidden]{display:none}

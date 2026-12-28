@@ -180,11 +180,25 @@ export class Siyum {
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
       const pub = ls.id === KLALI;
       if (pub && (!NAME_OK.test(n) || (par && !NAME_OK.test(par)))) return json({ error: 'בשם מותרות רק אותיות' }, 400);
+      // יולדת: ה-30 יום נספרים מתאריך הלידה, והרך הנולד נשמר באותה רשומה
+      let ts = now, birth = null;
+      if (c === 'yoledet' && b.bd) {
+        const born = /^\d{4}-\d\d-\d\d$/.test(b.bd) ? Date.parse(b.bd + 'T09:00:00Z') : NaN;
+        if (!(born - now < 36 * 3600e3)) return json({ error: 'תאריך הלידה לא תקין' }, 400);
+        if (now - born >= LDAYS * 864e5) return json({ error: 'עברו יותר מ-30 יום מהלידה' }, 400);
+        const bn = clean(b.bn, 30);
+        if (pub && bn && !NAME_OK.test(bn)) return json({ error: 'בשם מותרות רק אותיות' }, 400);
+        ts = Math.min(born, now);
+        birth = { bd: b.bd, eve: b.eve ? 1 : 0, bg: BABY.includes(b.bg) ? b.bg : '', bn };
+      }
       const same = ls.names.find(x => x.n === n && x.par === par && x.c === c);
-      if (same) same.ts = now;
-      else {
+      if (same) {
+        same.ts = ts;
+        // רק מי שהוסיף (או המנהל) משנה את פרטי הלידה
+        if (birth && (same.t === t || adm)) Object.assign(same, birth);
+      } else {
         if (ls.names.length >= (pub ? 3 * LMAX : LMAX)) return json({ error: 'הרשימה מלאה' }, 400);
-        ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts: now, perm: 0 });
+        ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts, perm: 0, ...birth });
       }
     } else if (op === 'report') {
       if (!e || ls.id !== KLALI || t.length < 8) return json({ error: 'השם לא נמצא' }, 404);
@@ -360,6 +374,7 @@ const LCATS = ['refua', 'yoledet', 'zivug', 'niftar', 'hatzlacha'];
 // הלוח הכללי: פתוח לכולם; בעל המיזם מנהל (נשמר רק hash של מפתח הניהול)
 const KLALI = 'klali000', KLALI_AH = '6c1a2abd3c74e2126782eedacbf13c8ebe5bae213a7729735a4ffac59c6511d2';
 const LHIDE = 3; // דיווחים מכמה אנשים שונים שמסתירים שם
+const BABY = ['בן', 'בת', 'תאומים'];
 const NAME_OK = /^[\u0590-\u05FFa-zA-Z'"\- ]+$/;
 const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" נשאר
 
@@ -393,6 +408,7 @@ function listView(ls, t, adm) {
   const hid = x => !x.perm && (x.rep || []).length >= LHIDE;
   const names = ls.names.filter(x => (x.perm || now - x.ts < LDROP * 864e5) && (adm || !hid(x))).map(x => ({
     k: x.k, n: x.n, par: x.par, bb: x.bb, c: x.c, perm: x.perm,
+    bd: x.bd, eve: x.eve, bg: x.bg, bn: x.bn,
     old: x.perm || now - x.ts < LDAYS * 864e5 ? 0 : 1,
     mine: t && x.t === t ? 1 : 0,
     rep: adm ? (x.rep || []).length : 0,

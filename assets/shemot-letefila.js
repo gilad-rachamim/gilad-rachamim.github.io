@@ -69,6 +69,36 @@
 
   // ---------- הרשימה ----------
   function full(x) { return x.n + (x.par ? ' ' + x.bb + ' ' + x.par : ''); }
+  // הרך הנולד: עוד אין שם? "תינוק בן רחל" / "תינוקת בת רחל"
+  function baby(x) {
+    if (x.c !== 'yoledet' || !x.bg) return '';
+    var rel = x.bg === 'תאומים' ? 'בני' : x.bg;
+    var name = x.bn || (x.bg === 'בן' ? 'תינוק' : x.bg === 'בת' ? 'תינוקת' : 'תאומים');
+    return name + ' ' + rel + ' ' + (x.par ? x.n : 'היולדת');
+  }
+  function born(x) {
+    if (!x.bd) return '';
+    var d = new Date(x.bd + 'T12:00:00');
+    if (x.eve) d.setDate(d.getDate() + 1);
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long' }).formatToParts(d).forEach(function (a) { p[a.type] = a.value; });
+      var g = num(+p.day);
+      return 'ילדה ב' + (g.length > 1 ? g.slice(0, -1) + '״' + g.slice(-1) : g + '׳') + ' ב' + p.month;
+    } catch (e) { return ''; }
+  }
+  function iso(daysAgo) {
+    var d = new Date(); d.setDate(d.getDate() - daysAgo);
+    return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  }
+  function yoledetFields() {
+    var on = $('sh-c').value === 'yoledet';
+    $('sh-yb').hidden = !on;
+    document.querySelector('label[for="sh-n"]').textContent = on ? 'שם היולדת' : 'שם פרטי';
+    if (on && !$('sh-bd').value) $('sh-bd').value = iso(0);
+    if (on) $('sh-bb').value = 'בת';
+    $('sh-bd').max = iso(0); $('sh-bd').min = iso(29);
+  }
   function live(cat) { return S.names.filter(function (x) { return !x.old && (cat === 'all' || x.c === cat); }); }
   function act(path, body) {
     body.t = TOK; if (ADM) body.a = ADM;
@@ -82,6 +112,8 @@
   function row(x) {
     var li = el('li'), name = el('span', 'sh-name', full(x));
     if (x.perm) name.appendChild(el('small', '', ' · קבוע'));
+    if (born(x)) name.appendChild(el('small', '', ' · ' + born(x)));
+    if (baby(x)) name.appendChild(el('span', 'sh-baby', baby(x)));
     li.appendChild(name);
     var tools = el('span', 'sh-tools');
     if (x.old) tools.appendChild(small('לחדש ל-30 יום', function () { act('renew', { k: x.k }).catch(function () {}); }));
@@ -151,6 +183,8 @@
       if (!HOME) { ev.preventDefault(); location.href = PAGE; }
     });
     $('sh-th-take').addEventListener('click', take);
+    $('sh-c').addEventListener('change', yoledetFields);
+    yoledetFields();
     $('sh-th-mine').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-r]'); if (b) open({ r: +b.getAttribute('data-r'), i: +b.getAttribute('data-i') });
     });
@@ -161,8 +195,14 @@
       if (!$('sh-par').value.trim()) return err('sh-add-err', 'כתבו את שם האם. לא יודעים? כתבו חוה');
       if (ID === KLALI && !$('sh-consent').checked) return err('sh-add-err', 'סמנו שקיבלתם רשות להוסיף את השם');
       err('sh-add-err'); $('sh-add-go').disabled = true;
-      act('add', { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value }).then(function () {
-        $('sh-n').value = ''; $('sh-par').value = '';
+      var data = { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value };
+      if (data.c === 'yoledet') {
+        data.bd = $('sh-bd').value; data.eve = $('sh-eve').checked ? 1 : 0;
+        data.bg = $('sh-bg').value; data.bn = $('sh-bn').value.trim();
+      }
+      act('add', data).then(function () {
+        $('sh-n').value = ''; $('sh-par').value = ''; $('sh-bn').value = ''; $('sh-bd').value = ''; $('sh-eve').checked = false;
+        yoledetFields();
       }).catch(function (e) { err('sh-add-err', e.message); }).then(function () { $('sh-add-go').disabled = false; });
     });
     $('sh-filter').addEventListener('change', function () { CAT = this.value; if (S) draw(); });
@@ -173,7 +213,7 @@
     $('sh-copy').addEventListener('click', function () {
       if (!S) return;
       var text = Object.keys(CATS).filter(function (c) { return live(c).length && (CAT === 'all' || CAT === c); })
-        .map(function (c) { return CATS[c] + ':\n' + live(c).map(full).join('\n'); }).join('\n\n');
+        .map(function (c) { return CATS[c] + ':\n' + live(c).map(function (x) { return full(x) + (baby(x) ? '\n' + baby(x) : ''); }).join('\n'); }).join('\n\n');
       copy(text, this);
     });
     $('sh-link').addEventListener('click', function () { copy(this.getAttribute('data-link'), this); });
