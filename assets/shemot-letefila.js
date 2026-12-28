@@ -140,6 +140,7 @@
       ev.preventDefault();
       var n = $('sh-n').value.trim();
       if (!n) return err('sh-add-err', 'כתבו שם');
+      if (!$('sh-par').value.trim()) return err('sh-add-err', 'כתבו את שם האם. לא יודעים? כתבו חוה');
       if (ID === KLALI && !$('sh-consent').checked) return err('sh-add-err', 'סמנו שקיבלתם רשות להוסיף את השם');
       err('sh-add-err'); $('sh-add-go').disabled = true;
       act('add', { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value }).then(function () {
