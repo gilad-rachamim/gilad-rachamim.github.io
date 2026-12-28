@@ -17,7 +17,7 @@
   var DESC = {
     sephardi_ovadia: 'Onah beinonit on day 30, in the onah of the sighting, without or zarua. Hefsek tahara on the 4th day.',
     morocco: 'Onot as for Sephardim; hefsek tahara from the 5th day. Points with no documented source are marked “ask a rabbi”.',
-    ben_ish_chai: 'Onah beinonit on day 30, or zarua “preferable to be stringent”. Hefsek on the 5th day – confirm with a rabbi.',
+    ben_ish_chai: 'Onah beinonit on day 30, or zarua “it is proper to be stringent”. Hefsek on the 5th day – confirm with a rabbi.',
     ashkenaz: 'Day 30 and also the veset hachodesh (Chochmat Adam), with or zarua. Hefsek tahara on the 5th day (Rema).',
     chabad: 'Onah beinonit for a full 24 hours – the night and day of day 30. The haflagah is counted from the end of the bleeding.'
   };
@@ -30,15 +30,15 @@
   var ALERT = {
     hefsek_yom_tov: 'The hefsek day is a Yom Tov. No checked source was found for this calculation – ask a rabbi.',
     hefsek_shabbat: 'The hefsek day is Shabbat – ask a rabbi in advance what to prepare before Shabbat.',
-    leil_shabbat: 'The mikvah night is Friday night. According to the Rema it is permitted when she could not immerse earlier; if she could have, some places forbid it (Rema YD 197:2). Check with a rabbi and with the mikvah.',
+    leil_shabbat: 'The mikvah night is Friday night. According to the Rema it is permitted when she could not immerse earlier; if she could have, some places have the custom to forbid it (Rema YD 197:2). Check with a rabbi and with the mikvah.',
     motzei_shabbat: 'The mikvah night is Saturday night. According to the Rema, where the custom is to be stringent on Friday night (when she could have immersed earlier), she also does not immerse on Saturday night (Rema YD 197:2). Ask a rabbi, and check the preparations.',
     yom_tov: 'The mikvah night is the night of a Yom Tov. No checked source was found – ask a rabbi.',
-    postponed_yom_kippur: 'The original night is Yom Kippur eve – immersion is forbidden (Shulchan Aruch OC 613:12). It moves to the following night.',
-    postponed_tisha_bav: 'The original night is the eve of Tisha B’Av – one does not immerse (Shulchan Aruch OC 554:8). It moves to the following night.'
+    postponed_yom_kippur: 'The original night is the night of Yom Kippur – immersion is forbidden (Shulchan Aruch OC 613:12). It moves to the following night.',
+    postponed_tisha_bav: 'The original night is the night of Tisha B’Av – one does not immerse (Shulchan Aruch OC 554:8). It moves to the following night.'
   };
   var EXTRA_RAV = {
-    guf: 'A physical veset (bodily signs) or a veset caused by eating or exertion – the tool does not calculate',
-    tashmish: 'Blood caused by relations – ask a rabbi immediately'
+    guf: 'A physical veset (bodily signs) or a veset triggered by eating or exertion – the tool does not calculate these',
+    tashmish: 'Bleeding caused by relations (dam machmat tashmish) – ask a rabbi immediately'
   };
 
   /* ---------- כלים קטנים ---------- */
@@ -73,15 +73,15 @@
     h += '<li><span class="th-n">2</span><div><b>Veset hachodesh</b> – the same Hebrew date in the next month, in the same onah' +
       ch.list.map(function (o) { return '<span class="th-when">' + when(o.abs, o.onah) + '</span>'; }).join('') + '<small>' + chTxt + '</small></div></li>';
     if (r.haflaga) h += '<li><span class="th-n">3</span><div><b>Veset haflagah</b> – ' + r.haflaga.len + ' days, as from ' + heb(r.haflaga.from.abs) + ' to ' + heb(r.last.abs) +
-      (p && p.haflagaFrom === 'end' ? ' (In this method – from the end of the bleeding)' : ' (counting both sighting days)') + '<span class="th-when">' + when(r.haflaga.abs, r.haflaga.onah) + '</span></div></li>';
+      (p && p.haflagaFrom === 'end' ? ' (in this custom – from the end of the bleeding)' : ' (counting both sighting days)') + '<span class="th-when">' + when(r.haflaga.abs, r.haflaga.onah) + '</span></div></li>';
     else h += '<li><span class="th-n">3</span><div><b>Veset haflagah</b> – <span class="th-sm">The previous sighting is also needed to know the interval. Add it.</span></div></li>';
     h += '</ol>';
     var notes = [];
-    if (!p || p.beinonit !== '24h') notes.push('<b>Kreti uPleti</b> (Tiferet Yisrael) – for the onah beinonit she is concerned for all of day 30, that is also for ' + when(r.notes.hakarti.abs, r.notes.hakarti.onah) +
-      '. The Bach and the Sidrei Taharah disagree: only the onah of the sighting. The calculator does not add it.');
-    if (!p || !p.orZarua) notes.push('<b>Or zarua</b> – Abstaining also in the preceding onah (24 hours in all): ' + when(r.notes.orZarua.abs, r.notes.orZarua.onah) +
-      '. Maran in Beit Yosef: “an extra stringency”; the Shach is concerned for it. In the method you chose the calculator does not add it.');
-    else notes.push('<b>Or zarua</b> – In the method you chose the calculator also adds the preceding onah (in the full list).');
+    if (!p || p.beinonit !== '24h') notes.push('<b>Kreti uPleti</b> (Tiferet Yisrael) – for the onah beinonit she is concerned for all of day 30, that is also: ' + when(r.notes.hakarti.abs, r.notes.hakarti.onah) +
+      '. The Bach and the Sidrei Taharah disagree and hold that only the onah of the sighting. The calculator does not add it.');
+    if (!p || !p.orZarua) notes.push('<b>Or zarua</b> – abstaining also in the preceding onah (24 hours in all): ' + when(r.notes.orZarua.abs, r.notes.orZarua.onah) +
+      '. Maran in Beit Yosef: “an extra stringency”; the Shach is concerned for it. In the custom you chose the calculator does not add it.');
+    else notes.push('<b>Or zarua</b> – In the custom you chose the calculator also adds the preceding onah (in the full list).');
     h += '<details class="th-sumnotes"><summary>Notes: Kreti uPleti and or zarua</summary>' + notes.map(function (n) { return '<p>' + n + '</p>'; }).join('') + '</details>';
     h += '<p class="th-note"><b>Checking during the onah of abstention:</b> It is enough to check once during the onah. Some, following Rabbi Mordechai Eliyahu, check at the start and at the end. If she did not check, she may not have relations until she checks. To have relations after the onah she simply checks first, and is permitted.</p>';
     h += '<p class="th-note">These are the accepted days of abstention. Some wrote that according to Maran, for a woman with no fixed veset the onah beinonit alone is enough – but most authorities today are also concerned for the veset hachodesh and the haflagah. In any question, ask a rabbi.</p></div>';
@@ -172,27 +172,27 @@
   function shell() {
     var h = '';
     if (VIEW) h += '<div class="th-view" role="status"><b>This calendar was shared with you by a link.</b> It is not saved on your device. <button type="button" class="btn btn-line btn-sm" id="th-keep">Save it here</button> <button type="button" class="btn btn-line btn-sm" id="th-leave">Back to my calendar</button></div>';
-    h += '<section class="th-box" id="th-method" aria-labelledby="th-method-h"><h2 class="th-h" id="th-method-h">Which method?</h2>' +
-      '<p class="th-note">The tool does not choose for you. Choose your custom, and if your rabbi ruled otherwise – “As my rabbi instructed”.</p><div class="th-presets" role="radiogroup" aria-label="method”>';
+    h += '<section class="th-box" id="th-method" aria-labelledby="th-method-h"><h2 class="th-h" id="th-method-h">Which custom?</h2>' +
+      '<p class="th-note">The tool does not choose for you. Choose your custom, and if your rabbi ruled otherwise – “My rabbi ruled otherwise”.</p><div class="th-presets" role="radiogroup" aria-label="Custom">';
     Object.keys(C.PRESETS).forEach(function (id) {
       h += '<label class="th-p"><input type="radio" name="th-preset" value="' + id + '"><span><b>' + esc(C.PRESETS[id].name) + '</b><small>' + esc(DESC[id] || '') + '</small></span></label>';
     });
-    h += '<label class="th-p"><input type="radio" name="th-preset" value="custom"><span><b>As my rabbi instructed</b><small>Start from one method and change it according to what the rabbi said.</small></span></label></div>' +
+    h += '<label class="th-p"><input type="radio" name="th-preset" value="custom"><span><b>My rabbi ruled otherwise</b><small>Start from one custom and change it according to what the rabbi said.</small></span></label></div>' +
       '<div id="th-custom" class="k-form" hidden><div class="th-grid">' +
       sel('th-c-base', 'Based on', Object.keys(C.PRESETS).map(function (k) { return [k, C.PRESETS[k].name]; })) +
       sel('th-c-bein', 'Onah beinonit', [['onah', 'Day 30 – the onah of the sighting'], ['24h', 'Day 30 – night and day'], ['31', 'Day 30 and also the veset hachodesh']]) +
-      sel('th-c-oz', 'Or zarua', [['false', 'No'], ['recommended', 'Preferable to be stringent'], ['true', 'Yes']]) +
+      sel('th-c-oz', 'Or zarua', [['false', 'No'], ['recommended', 'Proper to be stringent'], ['true', 'Yes']]) +
       sel('th-c-min', 'Days until the hefsek tahara (including the day of the sighting)', [['4', '4 days'], ['5', '5 days'], ['6', '6 days'], ['7', '7 days']]) +
       sel('th-c-old', 'Earlier haflagot that were not uprooted', [['true', 'Concerned for them'], ['ask', 'Show stringently and ask'], ['false', 'Not concerned']]) +
       sel('th-c-from', 'Counting the haflagah', [['start', 'From the start of the bleeding'], ['end', 'From the end of the bleeding']]) +
       '</div></div><div id="th-pinfo" class="th-pinfo" aria-live="polite"></div></section>';
     h += '<div id="th-body">';
     if (has(['vestot', 'luach'])) h += entryHtml();
-    if (has(['vestot', 'luach'])) h += '<section class="th-box" id="th-res" aria-labelledby="th-res-h"><h2 class="th-h" id="th-res-h">Days to abstain</h2><div id="th-res-in" aria-live="polite"></div></section>';
+    if (has(['vestot', 'luach'])) h += '<section class="th-box" id="th-res" aria-labelledby="th-res-h"><h2 class="th-h" id="th-res-h">Onot of abstention</h2><div id="th-res-in" aria-live="polite"></div></section>';
     if (has(['luach'])) h += '<section class="th-box" id="th-cal" aria-labelledby="th-cal-h"><h2 class="th-h" id="th-cal-h">Monthly calendar</h2><div id="th-cal-in"></div></section>';
     if (has(['tevila', 'luach'])) h += tevHtml();
     h += dataHtml() + '</div>';
-    h += '<p class="disclaimer th-disc">The tool calculates by the method you chose and by the sources written on the page. It does not issue rulings and does not replace a rabbi. In any doubt, and wherever it says “ask a rabbi”, ask a rabbi. The idea is courtesy of Aharon Greenberg.</p>';
+    h += '<p class="disclaimer th-disc">The tool calculates by the custom you chose and by the sources written on the page. It does not issue rulings and does not replace a rabbi. In any doubt, and wherever it says “ask a rabbi”, ask a rabbi. The idea is courtesy of Aharon Greenberg.</p>';
     return h;
   }
   function sel(id, label, opts) {
@@ -202,19 +202,19 @@
     return '<section class="th-box" id="th-entry" aria-labelledby="th-entry-h"><h2 class="th-h" id="th-entry-h">Add a sighting</h2><form class="k-form" id="th-form" novalidate onsubmit="return false">' +
       '<div class="th-grid">' + sel('th-city', 'City (for the sunset time)', CITIES.map(function (c) { return [c[0], c[1]]; })) +
       '<div class="field"><label for="th-date">Date of the sighting</label><input id="th-date" type="date"></div>' +
-      '<div class="field"><label for="th-time">Time <span class="opt">(If you do not remember, leave it empty)</span></label><input id="th-time" type="time"></div></div>' +
-      '<div class="field" id="th-notime"><span class="label">About when?</span><div class="radios">' +
+      '<div class="field"><label for="th-time">Time <span class="opt">(if you do not remember, leave it empty)</span></label><input id="th-time" type="time"></div></div>' +
+      '<div class="field" id="th-notime"><span class="label">Roughly when?</span><div class="radios">' +
       '<label><input type="radio" name="th-nt" value="day" checked> By day (between sunrise and sunset)</label>' +
       '<label><input type="radio" name="th-nt" value="eve"> In the evening or night, after sunset</label>' +
       '<label><input type="radio" name="th-nt" value="dawn"> Before dawn, before sunrise</label></div></div>' +
       '<div class="field" id="th-near" hidden><span class="label" id="th-near-l"></span><div class="radios" id="th-near-r"></div></div>' +
-      '<div class="field" id="th-endf" hidden><label for="th-end">When did the bleeding end? <span class="opt">(In the Chabad method the haflagah is counted from the end of the bleeding)</span></label><input id="th-end" type="date"></div>' +
-      '<details class="th-more"><summary>Did the bleeding continue past sunrise?</summary><div class="field"><label for="th-netz">How many minutes after sunrise <span class="opt">(Only for a sighting that began at night)</span></label><input id="th-netz" type="number" min="0" max="720" inputmode="numeric"></div></details>' +
+      '<div class="field" id="th-endf" hidden><label for="th-end">When did the bleeding end? <span class="opt">(in the Chabad custom the haflagah is counted from the end of the bleeding)</span></label><input id="th-end" type="date"></div>' +
+      '<details class="th-more"><summary>Did the bleeding continue past sunrise?</summary><div class="field"><label for="th-netz">How many minutes after sunrise <span class="opt">(only for a sighting that began at night)</span></label><input id="th-netz" type="number" min="0" max="720" inputmode="numeric"></div></details>' +
       '<p class="th-prev" id="th-prev" aria-live="polite"></p><div id="th-quick" aria-live="polite"></div>' +
       '<div class="share-row"><button class="btn btn-gold" type="button" id="th-add">Add sighting</button></div></form>' +
       '<h3 class="th-h3">Saved sightings</h3><ul class="th-list" id="th-list"></ul>' +
       '<details class="th-more" id="th-status"><summary>Special situation (pregnancy, nursing and more)</summary><div class="radios th-checks">' +
-      chk('pregnant', 'A recognised pregnancy') + chk('nursing', 'Nursing (up to 24 months from birth)') + chk('menopause', 'Menopause / three months without a sighting') +
+      chk('pregnant', 'A recognized pregnancy') + chk('nursing', 'Nursing (up to 24 months from birth)') + chk('menopause', 'Menopause / three months without a sighting') +
       chk('pill', 'Pills or hormonal treatment') + chk('guf', 'A physical veset (bodily signs before the sighting)') + chk('tashmish', 'Blood caused by relations') +
       '</div><p class="th-note">In these situations the rules change. The tool does not calculate on its own – it shows “ask a rabbi”.</p></details></section>';
   }
@@ -222,7 +222,7 @@
   function tevHtml() {
     return '<section class="th-box" id="th-tev" aria-labelledby="th-tev-h"><h2 class="th-h" id="th-tev-h">Mikvah night calculator</h2><form class="k-form" novalidate onsubmit="return false"><div class="th-grid">' +
       '<div class="field"><label for="th-tstart">First day of the bleeding</label><input id="th-tstart" type="date"></div>' +
-      '<div class="field"><label for="th-thef">Actual hefsek day <span class="opt">(If it was later; otherwise leave empty)</span></label><input id="th-thef" type="date"></div>' +
+      '<div class="field"><label for="th-thef">Actual hefsek day <span class="opt">(if it was later; otherwise leave empty)</span></label><input id="th-thef" type="date"></div>' +
       (MODE === 'tevila' ? sel('th-tcity', 'City (for nightfall)', CITIES.map(function (c) { return [c[0], c[1]]; })) : '') +
       '</div></form><div id="th-tev-in" aria-live="polite"></div></section>';
   }
@@ -230,7 +230,7 @@
     return '<section class="th-box th-data" id="th-data" aria-labelledby="th-data-h"><h2 class="th-h" id="th-data-h">Your data</h2>' +
       '<p class="th-note">Everything is saved only on this device. No data is sent to a server, nor to the site statistics (which count only page visits).</p>' +
       '<div class="share-row">' +
-      '<button class="btn btn-line btn-sm" type="button" id="th-ics">To calendar (.ics file)</button>' +
+      '<button class="btn btn-line btn-sm" type="button" id="th-ics">Add to calendar (.ics file)</button>' +
       (inApp() ? '<button class="btn btn-line btn-sm" type="button" id="th-remind-on">Turn on phone reminders</button><button class="btn btn-line btn-sm" type="button" id="th-remind-off">Turn off reminders</button>' : '') +
       '<button class="btn btn-line btn-sm" type="button" id="th-print">Print</button>' +
       '<button class="btn btn-line btn-sm" type="button" id="th-share">Link for your spouse</button>' +
@@ -241,7 +241,7 @@
       '<div id="th-share-box" class="th-warn" hidden><p><b>Caution:</b> Whoever has the link sees all the sightings and dates. Send it only to your spouse, and not in a group.</p>' +
       '<div class="share-row"><a class="btn btn-gold btn-sm" id="th-share-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="th-share-copy">Copy the link</button></div></div>' +
       '<form id="th-lock-box" class="k-form th-warn" hidden novalidate onsubmit="return false"><div class="field"><label for="th-code" id="th-code-l">New lock code (4 digits or more)</label><input id="th-code" type="password" inputmode="numeric" autocomplete="new-password" minlength="4"></div>' +
-      '<p class="th-note">Without the code the data cannot be opened, and we have no way to recover it either. If you forget it, you can only delete and start over.</p>' +
+      '<p class="th-note">Without the code the data cannot be opened, and we have no way to recover the code either. If you forget it, you can only delete and start over.</p>' +
       '<div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="th-code-ok">Save code</button><button class="btn btn-line btn-sm" type="button" id="th-code-off" hidden>Remove the code</button></div></form>' +
       '<p class="th-msg" id="th-msg" role="status"></p></section>';
   }
@@ -258,13 +258,13 @@
     }
     $('th-body').hidden = !S.preset;
     var p2 = preset(), info = '';
-    if (!p2) info = '<p class="th-pick">Choose a method, and the calculator appears.</p>';
+    if (!p2) info = '<p class="th-pick">Choose a custom, and the calculator appears.</p>';
     else {
-      info = '<p>Method: <b>' + esc(p2.name) + '</b>. Days until the hefsek tahara: ' + p2.minDays + ' (including the day of the sighting).</p>';
-      if (p2.sources) info += '<details><summary>Sources for this method</summary><ul>' + Object.keys(p2.sources).map(function (k) { return '<li>' + esc(p2.sources[k]) + '</li>'; }).join('') + '</ul></details>';
+      info = '<p>Custom: <b>' + esc(p2.name) + '</b>. Days until the hefsek tahara: ' + p2.minDays + ' (including the day of the sighting).</p>';
+      if (p2.sources) info += '<details><summary>Sources for this custom</summary><ul>' + Object.keys(p2.sources).map(function (k) { return '<li>' + esc(p2.sources[k]) + '</li>'; }).join('') + '</ul></details>';
       if (p2.id === 'morocco') info += '<p class="th-alert">' + esc(p2.dochak) + '</p>';
       (p2.notes || []).forEach(function (n) { info += '<p class="th-note">' + esc(n) + '</p>'; });
-      if ((p2.unverified || []).length) info += '<div class="th-unv"><b>What was not verified in this method</b> (Shown stringently, ask a rabbi):<ul>' + p2.unverified.map(function (k) { return '<li>' + esc(C.RAV[k] || k) + '</li>'; }).join('') + '</ul></div>';
+      if ((p2.unverified || []).length) info += '<div class="th-unv"><b>What was not verified for this custom</b> (shown stringently; ask a rabbi):<ul>' + p2.unverified.map(function (k) { return '<li>' + esc(C.RAV[k] || k) + '</li>'; }).join('') + '</ul></div>';
     }
     $('th-pinfo').innerHTML = info;
   }
@@ -338,7 +338,7 @@
       return '<li' + (q.missed ? ' class="th-missed"' : '') + '><span>' + (q.missed ? 'Passed without a sighting: ' : '') + when(q.abs, q.onah) +
         (q.doubt ? ' <span class="th-tag">Doubt about the time</span>' : '') + (q.endAbs != null ? ' · ended ' + bd(C.describe(q.endAbs, 'day').greg) : '') +
         (q.afterNetzMin ? ' · continued ' + q.afterNetzMin + ' min after sunrise' : '') + gap + '</span>' +
-        (VIEW ? '' : '<button type="button" class="th-x" data-del="' + i + '" aria-label="Delete the entry”>✕</button>') + '</li>';
+        (VIEW ? '' : '<button type="button" class="th-x" data-del="' + i + '" aria-label="Delete the entry">✕</button>') + '</li>';
     }).reverse().join('');
   }
 
@@ -351,7 +351,7 @@
     return RES;
   }
   function checkNote(o, p) {
-    var t = 'You must check during this onah. If you did not check, you may not have relations until you do; to have relations after it, check first, and you are permitted.';
+    var t = 'Checking is required during this onah. If she did not check, she may not have relations until she checks; to have relations after it, she checks first and is permitted.';
     if (o.type === 'beinonit' || o.alsoBeinonit || o.rule === 'kavua') return t + ' (Shulchan Aruch YD 189:4; Rema 184:9)';
     return t;
   }
@@ -361,15 +361,15 @@
     if (!S.sightings.filter(function (q) { return !q.missed; }).length && !S.status.pregnant) { box.innerHTML = '<p class="th-empty">Add a sighting, and the onot will appear here.</p>'; return; }
     var h = '', today = absToday();
     if (r.needRav.length) h += '<div class="th-rav"><b>Ask a rabbi:</b><ul>' + r.needRav.map(function (k) { return '<li>' + esc(C.RAV[k] || EXTRA_RAV[k] || k) + '</li>'; }).join('') + '</ul></div>';
-    if (r.fixed) h += '<p class="th-fixed">Identified <b>' + esc(C.LABEL[r.fixed.kind === 'chodesh' ? 'chodesh_kavua' : 'haflaga_kavua']) + '</b>. A fixed veset is uprooted only after three times passed without a sighting.</p>';
+    if (r.fixed) h += '<p class="th-fixed">Identified: <b>' + esc(C.LABEL[r.fixed.kind === 'chodesh' ? 'chodesh_kavua' : 'haflaga_kavua']) + '</b>. A fixed veset is uprooted only after it has passed three times without a sighting.</p>';
     if (!r.fixed && !S.status.pregnant) h += sumHtml(C.summary(S.sightings, p), p, 'The main one – from the last sighting');
     if (r.onot.length) h += '<h3 class="th-h3">All the onot in order</h3>';
-    if (!r.onot.length) h += '<p class="th-empty">' + (S.status.pregnant ? 'In a recognised pregnancy the tool does not calculate onot – ask a rabbi.' : 'There are no onot to calculate at the moment.') + '</p>';
+    if (!r.onot.length) h += '<p class="th-empty">' + (S.status.pregnant ? 'In a recognized pregnancy the tool does not calculate onot – ask a rabbi.' : 'There are no onot to calculate at the moment.') + '</p>';
     else {
       h += '<ol class="th-onot">';
       C.merge(r.onot).forEach(function (o) {
         var past = o.abs < today, oz = o.parts.every(function (x) { return x.type === 'or_zarua'; });
-        var lbl = o.parts.map(function (x) { return (C.LABEL[x.type] || x.type) + (x.alsoBeinonit ? ' (and also onah beinonit)' : '') + (x.recommended ? ' – Preferable to be stringent' : ''); })
+        var lbl = o.parts.map(function (x) { return (C.LABEL[x.type] || x.type) + (x.alsoBeinonit ? ' (and also onah beinonit)' : '') + (x.recommended ? ' – proper to be stringent' : ''); })
           .filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' + ');
         var why = o.parts.map(function (x) { return '<p>' + esc(x.why) + '. <span class="th-src">Source: ' + esc(SRC[x.rule] || 'See the source table on the page') + '</span></p>'; }).join('');
         var cn = o.parts.map(function (x) { return checkNote(x, p); }).sort(function (a, b) { return b.length - a.length; })[0];
@@ -383,7 +383,7 @@
       if (r.onot.some(function (o) { return o.doubt; })) h += '<p class="th-note">Where there is doubt, the tool shows both possibilities and does not choose between them.</p>';
     }
     h += '<div class="share-row"><a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(C.ravText(S.sightings, p, r)) + '"><svg class="ic"><use href="#wa"/></svg> Send a question to a rabbi</a></div>' +
-      '<p class="th-note">The message to the rabbi includes only Hebrew dates and the method – no name and no phone. You can read it before sending.</p>';
+      '<p class="th-note">The message to the rabbi includes only Hebrew dates and the custom – no name and no phone number. You can read it before sending.</p>';
     box.innerHTML = h;
   }
 
@@ -399,7 +399,7 @@
     var m = TEV = C.mikveh(S.cycle.start, p, S.cycle.hefsek);
     var zH = zm(m.hefsek.greg), zT = zm(m.tevila.gregEve);
     var h = (p.id === 'morocco' ? '<p class="th-alert">' + esc(p.dochak) + '</p>' : '') + '<div class="res th-tres"><p class="th-k">Mikvah night</p><p class="th-big">Night of ' + esc(m.tevila.hebrew) + '</p>' +
-      '<p class="th-sub">Following ' + C.DOW[m.tevila.dowEve] + ', ' + bd(m.tevila.gregEve) + ', after nightfall (about ' + hm(zT.tzeit()) + ' in ' + esc(city(S.city)[1]) + ')</p></div>' +
+      '<p class="th-sub">' + C.DOW[m.tevila.dowEve] + ' evening, ' + bd(m.tevila.gregEve) + ', after nightfall (about ' + hm(zT.tzeit()) + ' in ' + esc(city(S.city)[1]) + ')</p></div>' +
       '<ol class="th-steps">' +
       '<li><b>Hefsek tahara:</b>  ' + C.DOW[m.hefsek.dow] + ', ' + esc(m.hefsek.hebrew) + ' (' + bd(m.hefsek.greg) + '), before sunset (' + hm(zH.sunset()) + ') and preferably before the congregation’s Maariv.' +
       (m.hefsekLate ? ' <span class="th-tag">by the day you entered</span>' : ' <span class="th-sm">(day ' + m.minDays + ' including the day of the sighting)</span>') + '</li>' +
@@ -407,7 +407,7 @@
       '<li><b>Immersion:</b> On the night after the seventh day, after nightfall. One does not immerse on the seventh day.</li></ol>';
     if (m.postponedFrom) h += '<p class="th-alert">The original night was the night of ' + esc(m.postponedFrom.hebrew) + '.</p>';
     m.alerts.forEach(function (a) { if (ALERT[a]) h += '<p class="th-alert">' + esc(ALERT[a]) + '</p>'; });
-    h += '<details><summary>Why?</summary><p>Waiting days before the hefsek: for Ashkenazim 5 days including the day of the sighting (Rema YD 196:11). For Sephardim 4 days including the day of the sighting, according to Taharat HaBayit (secondary source). In the Moroccan custom 5 days preferably (Rabbi Shaul Azriel), and in pressing need there is room to be lenient like Maran. In a method not verified – 5 stringently, confirm with a rabbi. The seven clean days start the day after the hefsek (Shulchan Aruch 196:1), and immersion is on the night after the seventh (Shulchan Aruch 197:3).</p>' +
+    h += '<details><summary>Why?</summary><p>Waiting days before the hefsek: for Ashkenazim 5 days including the day of the sighting (Rema YD 196:11). For Sephardim 4 days including the day of the sighting, according to Taharat HaBayit (secondary source). In the Moroccan custom 5 days preferably (Rabbi Shaul Azriel), and in pressing need there is room to be lenient like Maran. In an unverified custom – stringently 5; confirm with a rabbi. The seven clean days start the day after the hefsek (Shulchan Aruch 196:1), and immersion is on the night after the seventh (Shulchan Aruch 197:3).</p>' +
       '<p>If you saw blood during the seven days, even at the end of the seventh, start again from a new hefsek tahara (Shulchan Aruch YD 196:10). Enter the new date above.</p></details>';
     box.innerHTML = h;
   }
@@ -418,11 +418,11 @@
     function put(ymd, cls, t) { (M[ymd] = M[ymd] || []).push([cls, t]); }
     function key(abs, onah) { var d = C.describe(abs, onah); return onah === 'night' ? d.ymdEve : d.ymd; }
     S.sightings.forEach(function (q) { if (!q.missed) put(key(q.abs, q.onah), 'see', 'Sighting' + (q.onah === 'night' ? ' at night' : '')); });
-    if (RES) C.merge(RES.onot).forEach(function (o) { put(key(o.abs, o.onah), o.doubt ? 'on dbt' : 'on', (o.type === 'or_zarua' ? 'Or zarua' : 'Onah') + (o.onah === 'night' ? ' – from the evening of' : ' – by day')); });
+    if (RES) C.merge(RES.onot).forEach(function (o) { put(key(o.abs, o.onah), o.doubt ? 'on dbt' : 'on', (o.type === 'or_zarua' ? 'Or zarua' : 'Onah') + (o.onah === 'night' ? ' – from the evening' : ' – by day')); });
     if (TEV) {
       put(TEV.hefsek.ymd, 'hef', 'Hefsek tahara');
       for (var i = 0; i < 7; i++) put(C.describe(TEV.cleanFirst.abs + i, 'day').ymd, 'clean', 'Clean ' + (i + 1));
-      put(TEV.tevila.ymdEve, 'tev', 'Mikvah night – from the evening of');
+      put(TEV.tevila.ymdEve, 'tev', 'Mikvah night – from the evening');
     }
     return M;
   }
@@ -432,22 +432,22 @@
     var M = marks(), first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), td = todayYmd();
     var GM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var h1 = new H.HDate(first), h2 = new H.HDate(new Date(calY, calM, days));
-    var h = '<div class="th-calbar"><button type="button" class="th-nav" id="th-prevm" aria-label="Previous month”>›</button><p><b>' + GM[calM] + ' ' + calY + '</b><small>' +
-      esc(h1.getMonthName() + ' ' + h1.getFullYear()) + ' – ' + esc(h2.getMonthName() + ' ' + h2.getFullYear()) + '</small></p><button type="button" class="th-nav" id="th-nextm" aria-label="Next month”>‹</button></div>' +
+    var h = '<div class="th-calbar"><button type="button" class="th-nav" id="th-prevm" aria-label="Previous month">‹</button><p><b>' + GM[calM] + ' ' + calY + '</b><small>' +
+      esc(h1.getMonthName() + ' ' + h1.getFullYear()) + ' – ' + esc(h2.getMonthName() + ' ' + h2.getFullYear()) + '</small></p><button type="button" class="th-nav" id="th-nextm" aria-label="Next month">›</button></div>' +
       '<table class="th-caltab"><caption class="sr-only">Purity calendar for ' + GM[calM] + ' ' + calY + '</caption><thead><tr>' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (d) { return '<th scope="col">' + d + '</th>'; }).join('') + '</tr></thead><tbody><tr>';
     for (var i = 0; i < first.getDay(); i++) h += '<td></td>';
     for (var d = 1; d <= days; d++) {
       var g = new Date(calY, calM, d, 12), y = C.ymd(g), hd = new H.HDate(g), mk = M[y] || [], di = C.dayInfo(hd.abs());
       var cls = [y === td ? 'th-today' : '', di.shabbat ? 'th-shab' : '', di.chag ? 'th-chag' : ''].filter(Boolean).join(' ');
       var hdTxt = hd.getDate() === 1 || d === 1 ? hd.getDate() + ' ' + hd.getMonthName() : String(hd.getDate());
-      var hol = (di.shabbat && !di.chag ? ['Sat'] : []).concat(di.names);
+      var hol = (di.shabbat && !di.chag ? ['Shabbat'] : []).concat(di.names);
       h += '<td class="' + cls + '"><span class="th-dn">' + d + '</span><span class="th-hd">' + esc(hdTxt) + '</span>' +
         (hol.length ? '<span class="th-hol">' + esc(hol.join(' · ')) + '</span>' : '') +
         mk.map(function (x) { return '<span class="th-mk th-' + x[0].split(' ').join(' th-') + '">' + esc(x[1]) + '</span>'; }).join('') + '</td>';
       if (g.getDay() === 6 && d < days) h += '</tr><tr>';
     }
     var end = new Date(calY, calM, days).getDay(); for (var j = end; j < 6; j++) h += '<td></td>';
-    h += '</tr></tbody></table><p class="th-legend"><span class="th-mk th-see">Sighting</span><span class="th-mk th-on">Onah of abstention</span><span class="th-mk th-on th-dbt">Doubt</span><span class="th-mk th-hef">Hefsek</span><span class="th-mk th-clean">Clean</span><span class="th-mk th-tev">Immersion</span><span class="th-lg-shab">Sat</span><span class="th-lg-chag">Yom Tov</span></p>' +
+    h += '</tr></tbody></table><p class="th-legend"><span class="th-mk th-see">Sighting</span><span class="th-mk th-on">Onah of abstention</span><span class="th-mk th-on th-dbt">Doubt</span><span class="th-mk th-hef">Hefsek</span><span class="th-mk th-clean">Clean</span><span class="th-mk th-tev">Immersion</span><span class="th-lg-shab">Shabbat</span><span class="th-lg-chag">Yom Tov</span></p>' +
       '<p class="th-note">A night onah is marked on the day whose evening it begins (“from the evening”). Next to each civil date is the Hebrew date; holidays follow the Land of Israel.</p>';
     box.innerHTML = h;
   }
@@ -460,8 +460,8 @@
       L.push('BEGIN:VEVENT', 'UID:' + d + '-' + Math.random().toString(36).slice(2) + '@hakelim.com', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nx, 'SUMMARY:' + title, 'DESCRIPTION:' + desc, 'END:VEVENT');
     }
     var n = 0, today = absToday();
-    if (RES) C.merge(RES.onot).forEach(function (o) { if (o.abs < today) return; var d = C.describe(o.abs, o.onah); ev(o.onah === 'night' ? d.ymdEve : d.ymd, o.onah === 'night' ? 'Onah – from the evening' : 'Onah – by day', (C.LABEL[o.type] || '') + (o.doubt ? ' (Doubt)' : '') + ' – ' + d.hebrew); n++; });
-    if (TEV && TEV.tevila.abs >= today) { ev(TEV.hefsek.ymd, 'Hefsek', 'Before sunset – ' + TEV.hefsek.hebrew); ev(TEV.tevila.ymdEve, 'Night of the 9th', 'After nightfall – night of ' + TEV.tevila.hebrew); n += 2; }
+    if (RES) C.merge(RES.onot).forEach(function (o) { if (o.abs < today) return; var d = C.describe(o.abs, o.onah); ev(o.onah === 'night' ? d.ymdEve : d.ymd, o.onah === 'night' ? 'Onah – from the evening' : 'Onah – by day', (C.LABEL[o.type] || '') + (o.doubt ? ' (doubt)' : '') + ' – ' + d.hebrew); n++; });
+    if (TEV && TEV.tevila.abs >= today) { ev(TEV.hefsek.ymd, 'Hefsek', 'Before sunset – ' + TEV.hefsek.hebrew); ev(TEV.tevila.ymdEve, 'T. night', 'After nightfall – night of ' + TEV.tevila.hebrew); n += 2; }
     L.push('END:VCALENDAR');
     if (!n) { msg('There are no upcoming dates to export.'); return; }
     download('tahara.ics', L.join('\r\n'), 'text/calendar;charset=utf-8'); msg('A calendar file was created with ' + n + ' dates. The calendar titles are discreet.');
@@ -534,11 +534,11 @@
       if (id === 'th-lockb') { var lb = $('th-lock-box'); lb.hidden = !lb.hidden; $('th-code-off').hidden = !Store.key; $('th-code-l').textContent = Store.key ? 'New code instead of the current one' : 'New lock code (4 digits or more)'; return; }
       if (id === 'th-code-ok') {
         var c = $('th-code').value; if (c.length < 4) { msg('The code is too short – at least 4 digits.'); return; }
-        Store.setLock(c, S).then(function () { $('th-code').value = ''; $('th-lock-box').hidden = true; msg('Saved. From now on the data is encrypted, and the code will be asked next time.'); }); return;
+        Store.setLock(c, S).then(function () { $('th-code').value = ''; $('th-lock-box').hidden = true; msg('Saved. From now on the data is encrypted, and you will be asked for the code next time.'); }); return;
       }
       if (id === 'th-code-off') { Store.removeLock(S).then(function () { $('th-lock-box').hidden = true; msg('The code was removed.'); }); return; }
       if (id === 'th-backup') {
-        download('tahara-gibui-' + todayYmd() + '.json', JSON.stringify({ app: 'kelim-tahara', v: 1, saved: todayYmd(), data: S }, null, 1), 'application/json');
+        download('tahara-backup-' + todayYmd() + '.json', JSON.stringify({ app: 'kelim-tahara', v: 1, saved: todayYmd(), data: S }, null, 1), 'application/json');
         msg('A backup file was created. It is not encrypted – keep it in a private place.'); return;
       }
       if (id === 'th-wipe') {
