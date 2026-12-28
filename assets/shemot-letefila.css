@@ -12,3 +12,5 @@
 .sh-pray #sh-add,.sh-pray .sh-tools,.sh-pray .share-row,.sh-pray #sh-old,.sh-pray #sh-admin{display:none}
 .sh-h2{margin:1.2rem 0 .4rem;text-align:center}
 #sh-consent-w[hidden],#sh-del[hidden]{display:none}
+.sh-note{border:2px solid #d4a63a;border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.6}
+.sh-note p{margin:6px 0}
