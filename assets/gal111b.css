@@ -8,7 +8,7 @@
 .g111b-grid td{position:relative;aspect-ratio:1;padding:0;border:0}
 .g111b-grid td.on{border:1px solid var(--parchment)}
 .g111b-grid i{position:absolute;top:0;right:1px;font-size:.6rem;font-style:normal;line-height:1;pointer-events:none}
-.g111b-grid input{width:100%;height:100%;box-sizing:border-box;border:0;padding:0;text-align:center;font:700 1.05rem var(--serif);background:var(--bg-2);color:var(--parchment);border-radius:0;min-width:0}
+.g111b-grid input{display:block;width:100%;height:100%;min-height:26px;box-sizing:border-box;border:0;padding:0;text-align:center;font:700 1.05rem var(--serif);background:var(--bg-2);color:var(--parchment);border-radius:0;min-width:0}
 .g111b-grid input.bad{text-decoration:line-through;outline:2px solid currentColor;outline-offset:-3px;font-style:italic}
 .g111b-clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .g111b-clues ul{list-style:none;padding:0;margin:0}
