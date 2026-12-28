@@ -129,7 +129,7 @@ def render(slug, cur, title, desc, og, crumb, h1, sub, body_html, faq, share):
 %s
     </div>
   </div>
-  <div class="hg-book no-print"><b>📖 הספר המלא – שלמו כמה שתרצו</b><span>כל 104 המצבים, מגיל אפס ועד 18, בקובץ PDF אחד להדפסה (116 עמודים). משלמים כמה שרוצים, גם 0 ₪.</span><a class="btn btn-sm" href="https://payhip.com/b/kZlaL" target="_blank" rel="noopener" data-hg-book>להוריד את הספר (PDF)</a></div>
+  <div class="hg-book no-print"><b>📖 לפני שכועסים, הספר המלא – שלמו כמה שתרצו</b><span>כל 104 המצבים, מגיל אפס ועד 18, בקובץ PDF אחד להדפסה (116 עמודים). משלמים כמה שרוצים, גם 0 ₪.</span><a class="btn btn-sm" href="https://payhip.com/b/kZlaL" target="_blank" rel="noopener" data-hg-book>להוריד את הספר (PDF)</a> <a class="btn btn-sm btn-line" href="https://bookpod.co.il/?sku=41573" target="_blank" rel="noopener" data-hg-book>להזמנת הספר המודפס – 49 ₪</a></div>
   <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לבן/בת הזוג</a></div>
   <p class="note">הגילים משוערים – כל ילד מתפתח בקצב שלו. משהו מדאיג? פונים לרופא הילדים או למכון להתפתחות הילד. בשאלות הלכה – לרב.</p>
 </section>
