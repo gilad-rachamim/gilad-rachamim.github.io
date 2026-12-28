@@ -1,0 +1,1 @@
+{"page": "/limudim/ech-kotvim-reflektzia/", "steps": [{"click": "[data-g112=ref] [data-example]"}], "expect": {"selector": "[data-g112=ref] [data-status]", "contains": "השלד מוכן"}, "timeout": 30}

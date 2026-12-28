@@ -1,0 +1,1 @@
+{"page": "/kelim/chashiva/milim-randomaliot/", "steps": [{"click": "[data-g112=words] [data-gen]"}], "expect": {"selector": "[data-g112=words] [data-status]", "contains": "הוגרלו 5 מילים"}, "timeout": 30}
