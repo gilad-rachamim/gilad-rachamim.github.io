@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/rechitza-beshabat/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"горячий душ\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
