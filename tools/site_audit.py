@@ -99,20 +99,22 @@ JS_STATIC = r"""() => {
   const main = document.querySelector('main') || document.body;
   if (main.innerText.trim().length < 120) out.empty = [{ k: 'main', t: main.innerText.trim().slice(0, 80) }];
   // הכלי ראשון ומועדפים (tools/tool_first.py), בכל השפות
-  if (document.body.classList.contains('tool-v2') && !/^\/(kelim\/|nefesh\/rega\/|kelim\/(pratiut|takanon|negishut).*)$/.test(location.pathname)
+  // דפי תוכן (כתבות, ספרי קריאה, תקנון): אין בהם "כלי" גם כשיש בהם כפתור
+  const article = /^\/(kelim\/(bniti-bli-lehiyot-metachnet|eich-lachsoch-kesef|halom-krav|zchuyot-nechei-tzahal|lama-livchor|sfarim|shiduchim\/takanon)|nefesh\/mishpacha|kodesh\/chanuka\/(mekabim|shirim))\//.test(location.pathname);
+  if (!article && document.body.classList.contains('tool-v2') && !/^\/(kelim\/|nefesh\/rega\/|kelim\/(pratiut|takanon|negishut).*)$/.test(location.pathname)
       && !/noindex/.test((document.querySelector('meta[name=robots]') || {}).content || '')) {
     const n = document.querySelectorAll('.k-favtop').length;
     if (n !== 1) out.fav = [{ k: n ? 'more than one' : 'missing', t: document.title.slice(0, 50) }];
     const vis = e => e.getBoundingClientRect().height > 1 && getComputedStyle(e).visibility !== 'hidden';
     // דף כלי = יש פקד או כרטיס כלי מחוץ להסברים, לקשורים ולמאמר. בלי כזה זה דף תוכן ואין "כלי מתחת למסך".
-    const tool = [...document.querySelectorAll('main :is(.tool,input:not([type=hidden]),select,textarea,canvas,button:not(.k-favtop):not([data-share-tool]),.dom>a,a.card,.card a,.o-card,.sh-card,.h-cat a,.actions a,.bcards a)')]
-      .find(e => vis(e) && !e.closest('.chesed,.dv-sec,.k-perks,.eh-about,.share-row,.rel,.al-more,.seo-txt,.seo-faq,.yte-sec,.founder-band,nav,article,div.ch'));
+    const tool = [...document.querySelectorAll('main :is(.tool,input:not([type=hidden]),select,textarea,canvas,button:not(.k-favtop):not([data-share-tool]),.dom>a,a.card,.card a,.o-card,.sh-card,.h-cat a,.actions a,.bcards a,.ap-dl,[data-tool])')]
+      .find(e => vis(e) && !e.closest('.chesed,.dv-sec,.k-perks,.eh-about,.share-row,.rel,.al-more,.seo-txt,.seo-faq,.yte-sec,.founder-band,nav,article,div.ch,#shaala,#join'));
     if (tool) {
-      // נמדד ראש המקטע של הכלי (כותרת והוראות הן חלק ממנו); פקד ראשון עמוק משני מסכים עדיין נחשב כישלון
+      // נמדד ראש המקטע של הכלי (כותרת והוראות הן חלק ממנו): כשהוא במסך הראשון אין כשל, גם אם כפתור ההדפסה עמוק
       let box = tool; while (box.parentElement && box.parentElement !== main) box = box.parentElement;
       const y = e => e.getBoundingClientRect().top + scrollY;
       const top = y(box);
-      if (top > innerHeight - 60 || y(tool) > innerHeight * 2) out.fold = [{ k: 'tool below first screen', t: Math.round(y(tool)) + 'px' }];
+      if (top > innerHeight - 60) out.fold = [{ k: 'tool below first screen', t: Math.round(y(tool)) + 'px' }];
       const sh = [...document.querySelectorAll('main :is(.dv-sec,.share-row,[data-share-tool])')].find(e => vis(e) && !tool.contains(e) && y(e) < top);
       if (sh) out.share_first = [{ k: 'share before tool', t: sh.className.slice(0, 40) }];
     }
