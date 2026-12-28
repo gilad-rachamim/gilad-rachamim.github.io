@@ -14,6 +14,8 @@
   }
   var q = new URLSearchParams(location.search);
   var ID = (q.get('l') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  var HOME = !ID, KLALI = 'klali000';
+  if (HOME) ID = KLALI; // הדף הראשי הוא הלוח הכללי: נכנסים ומוסיפים שם
   var hashA = (location.hash.match(/a=([a-z0-9]+)/) || [])[1];
   var admins = ls('shemot-adm') || {};
   if (ID && hashA) {
@@ -23,7 +25,7 @@
   var ADM = admins[ID] || '';
   var TOK = ls('shemot-tok');
   if (!TOK) { TOK = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); ls('shemot-tok', TOK); }
-  var S = null, CAT = 'all', KLALI = 'klali000';
+  var S = null, CAT = 'all';
   // קישור של רשימה לא אמור להופיע בגוגל
   function noindex() { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); }
 
@@ -44,7 +46,6 @@
 
   // ---------- פתיחת רשימה ----------
   function initNew() {
-    $('sh-new').hidden = false;
     var mine = ls('shemot-lists') || [];
     if (mine.length) {
       $('sh-mine').hidden = false;
@@ -60,15 +61,44 @@
       $('sh-create').disabled = true; err('sh-err');
       call('/l', { n: n }).then(function (d) {
         mine.unshift({ id: d.id, n: n }); ls('shemot-lists', mine.slice(0, 20));
-        ID = d.id; ADM = d.a; admins[ID] = ADM; ls('shemot-adm', admins);
-        try { history.pushState(null, '', PAGE + '?l=' + ID); } catch (e) {}
-        $('sh-new').hidden = true; initView(); window.scrollTo(0, 0);
+        admins[d.id] = d.a; ls('shemot-adm', admins);
+        location.href = PAGE + '?l=' + d.id;
       }).catch(function (e) { $('sh-create').disabled = false; err('sh-err', e.message); });
     });
   }
 
   // ---------- הרשימה ----------
   function full(x) { return x.n + (x.par ? ' ' + x.bb + ' ' + x.par : ''); }
+  // הרך הנולד: עוד אין שם? "תינוק בן רחל" / "תינוקת בת רחל"
+  function baby(x) {
+    if (x.c !== 'yoledet' || !x.bg) return '';
+    var rel = x.bg === 'תאומים' ? 'בני' : x.bg;
+    var name = x.bn || (x.bg === 'בן' ? 'תינוק' : x.bg === 'בת' ? 'תינוקת' : 'תאומים');
+    return name + ' ' + rel + ' ' + (x.par ? x.n : 'היולדת');
+  }
+  function born(x) {
+    if (!x.bd) return '';
+    var d = new Date(x.bd + 'T12:00:00');
+    if (x.eve) d.setDate(d.getDate() + 1);
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long' }).formatToParts(d).forEach(function (a) { p[a.type] = a.value; });
+      var g = num(+p.day);
+      return 'ילדה ב' + (g.length > 1 ? g.slice(0, -1) + '״' + g.slice(-1) : g + '׳') + ' ב' + p.month;
+    } catch (e) { return ''; }
+  }
+  function iso(daysAgo) {
+    var d = new Date(); d.setDate(d.getDate() - daysAgo);
+    return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  }
+  function yoledetFields() {
+    var on = $('sh-c').value === 'yoledet';
+    $('sh-yb').hidden = !on;
+    document.querySelector('label[for="sh-n"]').textContent = on ? 'שם היולדת' : 'שם פרטי';
+    if (on && !$('sh-bd').value) $('sh-bd').value = iso(0);
+    if (on) $('sh-bb').value = 'בת';
+    $('sh-bd').max = iso(0); $('sh-bd').min = iso(29);
+  }
   function live(cat) { return S.names.filter(function (x) { return !x.old && (cat === 'all' || x.c === cat); }); }
   function act(path, body) {
     body.t = TOK; if (ADM) body.a = ADM;
@@ -82,6 +112,8 @@
   function row(x) {
     var li = el('li'), name = el('span', 'sh-name', full(x));
     if (x.perm) name.appendChild(el('small', '', ' · קבוע'));
+    if (born(x)) name.appendChild(el('small', '', ' · ' + born(x)));
+    if (baby(x)) name.appendChild(el('span', 'sh-baby', baby(x)));
     li.appendChild(name);
     var tools = el('span', 'sh-tools');
     if (x.old) tools.appendChild(small('לחדש ל-30 יום', function () { act('renew', { k: x.k }).catch(function () {}); }));
@@ -100,8 +132,18 @@
     return li;
   }
   function draw() {
-    $('sh-h').textContent = S.n;
+    $('sh-h').textContent = ID === KLALI ? 'לוח התפילות הכללי' : S.n;
     var box = $('sh-names'); box.textContent = '';
+    $('sh-count').hidden = false;
+    $('sh-count-n').textContent = live('all').length;
+    var chips = $('sh-count-cats'); chips.textContent = '';
+    Object.keys(CATS).forEach(function (c) {
+      if (live(c).length) chips.appendChild(el('span', '', CATS[c] + ': ' + live(c).length));
+    });
+    var all = S.all;
+    $('sh-count-all').hidden = !all || !all.names;
+    if (all) $('sh-count-all').textContent = 'סך הכול בכל המיזם: ' + many(all.names, 'שם אחד', 'שמות') + ' ב' + (all.lists === 1 ? 'רשימה אחת' : '-' + all.lists + ' רשימות') +
+      (all.read ? ' · ' + many(all.read, 'פרק תהילים אחד', 'פרקי תהילים') : '') + (all.books ? ' · ' + many(all.books, 'ספר שלם אחד', 'ספרים שלמים') : '');
     Object.keys(CATS).forEach(function (c) {
       var list = live(c);
       if (!list.length || (CAT !== 'all' && CAT !== c)) return;
@@ -118,8 +160,7 @@
     $('sh-link').setAttribute('data-link', link);
     $('sh-siyum').hidden = !S.sid;
     if (S.sid) $('sh-siyum').href = '/kodesh/tehillim/?s=' + S.sid;
-    $('sh-siyum-new').hidden = !ADM;
-    $('sh-siyum-new').textContent = S.sid ? 'לפתוח סיום תהילים חדש לרשימה' : 'לפתוח סיום תהילים על כל הרשימה';
+    drawTh();
     $('sh-admin').hidden = !ADM;
     $('sh-del').hidden = ID === KLALI;
     $('sh-consent-w').hidden = ID !== KLALI;
@@ -135,7 +176,18 @@
       .catch(function (e) { if (!S) $('sh-h').textContent = 'הרשימה לא נטענה'; err('sh-list-err', e.message); });
   }
   function initView() {
-    noindex(); $('sh-new').hidden = true; $('sh-view').hidden = false;
+    if (!HOME) { noindex(); $('sh-new').hidden = true; }
+    $('sh-view').hidden = false;
+    if (ID === KLALI) { $('sh-view').classList.add('sh-grand'); $('sh-verse').hidden = false; }
+    document.querySelector('[data-newlist]').addEventListener('click', function (ev) {
+      if (!HOME) { ev.preventDefault(); location.href = PAGE; }
+    });
+    $('sh-th-take').addEventListener('click', take);
+    $('sh-c').addEventListener('change', yoledetFields);
+    yoledetFields();
+    $('sh-th-mine').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-r]'); if (b) open({ r: +b.getAttribute('data-r'), i: +b.getAttribute('data-i') });
+    });
     $('sh-add').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var n = $('sh-n').value.trim();
@@ -143,8 +195,14 @@
       if (!$('sh-par').value.trim()) return err('sh-add-err', 'כתבו את שם האם. לא יודעים? כתבו חוה');
       if (ID === KLALI && !$('sh-consent').checked) return err('sh-add-err', 'סמנו שקיבלתם רשות להוסיף את השם');
       err('sh-add-err'); $('sh-add-go').disabled = true;
-      act('add', { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value }).then(function () {
-        $('sh-n').value = ''; $('sh-par').value = '';
+      var data = { n: n, par: $('sh-par').value.trim(), bb: $('sh-bb').value, c: $('sh-c').value };
+      if (data.c === 'yoledet') {
+        data.bd = $('sh-bd').value; data.eve = $('sh-eve').checked ? 1 : 0;
+        data.bg = $('sh-bg').value; data.bn = $('sh-bn').value.trim();
+      }
+      act('add', data).then(function () {
+        $('sh-n').value = ''; $('sh-par').value = ''; $('sh-bn').value = ''; $('sh-bd').value = ''; $('sh-eve').checked = false;
+        yoledetFields();
       }).catch(function (e) { err('sh-add-err', e.message); }).then(function () { $('sh-add-go').disabled = false; });
     });
     $('sh-filter').addEventListener('change', function () { CAT = this.value; if (S) draw(); });
@@ -155,7 +213,7 @@
     $('sh-copy').addEventListener('click', function () {
       if (!S) return;
       var text = Object.keys(CATS).filter(function (c) { return live(c).length && (CAT === 'all' || CAT === c); })
-        .map(function (c) { return CATS[c] + ':\n' + live(c).map(full).join('\n'); }).join('\n\n');
+        .map(function (c) { return CATS[c] + ':\n' + live(c).map(function (x) { return full(x) + (baby(x) ? '\n' + baby(x) : ''); }).join('\n'); }).join('\n\n');
       copy(text, this);
     });
     $('sh-link').addEventListener('click', function () { copy(this.getAttribute('data-link'), this); });
@@ -164,17 +222,78 @@
       if (!confirm('למחוק את כל הרשימה? אי אפשר לשחזר.')) return;
       act('admin', { op: 'delete' }).then(function () { location.href = PAGE; }).catch(function () {});
     });
-    $('sh-siyum-new').addEventListener('click', function () {
-      var btn = this; btn.disabled = true;
-      call('/s', { m: { p: 'zchut', n: 'כל הרשומים ברשימת ' + S.n, mo: 'perek', r: 1 } }).then(function (d) {
-        var ta = ls('kodesh-tehillim-adm') || {}; ta[d.id] = d.a; ls('kodesh-tehillim-adm', ta);
-        return act('admin', { op: 'siyum', sid: d.id });
-      }).catch(function (e) { err('sh-list-err', e.message); }).then(function () { btn.disabled = false; });
-    });
     load();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
   }
 
-  window.addEventListener('popstate', function () { location.reload(); });
-  if (ID) initView(); else initNew();
+  // ---------- תהילים בלי סוף ----------
+  var reading = null;
+  function many(n, one, more) { return n === 1 ? one : n + ' ' + more; }
+  function num(n) { return window.TehillimText.num(n); }
+  // 151 יחידות: פרק קי"ט בשניים
+  function unit(i) {
+    if (i === 118) return { name: 'פרק קיט (א–צו)', ref: 'Psalms.119.1-96' };
+    if (i === 119) return { name: 'פרק קיט (צז–קעו)', ref: 'Psalms.119.97-176' };
+    var c = i < 118 ? i + 1 : i;
+    return { name: 'פרק ' + num(c), ref: 'Psalms.' + c };
+  }
+  function drawTh() {
+    var t = S.th;
+    $('sh-th').hidden = !t;
+    if (!t) return;
+    $('sh-th-books').textContent = t.books;
+    $('sh-th-read').textContent = t.read;
+    var bar = $('sh-th-bar');
+    bar.querySelector('.d').style.width = (t.done / t.n * 100) + '%';
+    bar.querySelector('.t').style.width = (t.taken / t.n * 100) + '%';
+    $('sh-th-prog').textContent = 'בספר הנוכחי: ' + t.done + ' מתוך ' + t.n + ' נקראו' + (t.taken ? ', עוד ' + t.taken + ' נלקחו' : '') + '.';
+    var box = $('sh-th-mine'); box.textContent = '';
+    if (t.mine.length) {
+      box.appendChild(el('p', '', 'הפרקים שלקחתם ומחכים לכם:'));
+      t.mine.forEach(function (m) {
+        var b = el('button', 'sh-mini', unit(m.i).name); b.type = 'button';
+        b.setAttribute('data-r', m.r); b.setAttribute('data-i', m.i); box.appendChild(b);
+      });
+    }
+  }
+  function take() {
+    var btn = $('sh-th-take'); btn.disabled = true; err('sh-th-err');
+    act('take', {}).then(function (d) { if (d.got) open(d.got); })
+      .catch(function (e) { err('sh-th-err', e.message); }).then(function () { btn.disabled = false; });
+  }
+  function open(u) {
+    reading = u;
+    var box = $('sh-th-reader'), info = unit(u.i);
+    box.hidden = false; box.textContent = '';
+    var h = el('h4', '', 'תהילים ' + info.name); h.tabIndex = -1; box.appendChild(h);
+    var text = el('div', 'sh-psalm', ''); text.appendChild(el('p', '', 'טוען…')); box.appendChild(text);
+    var nav = el('div', 'sh-rnav');
+    var ok = el('button', 'btn btn-gold btn-block sh-big-btn', 'קראתי ✓'); ok.type = 'button';
+    var back = small('לא אספיק, להחזיר את הפרק', function () {
+      act('free', { r: u.r, i: u.i }).then(function () { box.hidden = true; reading = null; }).catch(function (e) { err('sh-th-err', e.message); });
+    });
+    ok.addEventListener('click', function () {
+      ok.disabled = true; err('sh-th-err');
+      act('read', { r: u.r, i: u.i }).then(function () {
+        if (window.toolUsed) window.toolUsed('shemot_letefila', { how: 'psalm_read' });
+        nav.textContent = '';
+        nav.appendChild(el('p', 'sh-thanks', 'תזכו למצוות! הפרק נספר לזכות כל השמות.'));
+        var more = el('button', 'btn btn-gold btn-block sh-big-btn', 'לקחת עוד פרק'); more.type = 'button';
+        more.addEventListener('click', take); nav.appendChild(more);
+      }).catch(function (e) { ok.disabled = false; err('sh-th-err', e.message); });
+    });
+    nav.appendChild(ok); nav.appendChild(back); box.appendChild(nav);
+    h.focus({ preventScroll: true }); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.TehillimText.load(info.ref).then(function (vs) {
+      if (reading !== u) return;
+      text.textContent = '';
+      if (!vs) {
+        var again = small('הטקסט לא נטען. לנסות שוב', function () { open(u); }); text.appendChild(again); return;
+      }
+      vs.forEach(function (v) { var p = el('p'); p.appendChild(el('sup', '', num(v.v))); p.appendChild(document.createTextNode(' ' + v.t)); text.appendChild(p); });
+    });
+  }
+
+  initView();
+  if (HOME) initNew();
 })();

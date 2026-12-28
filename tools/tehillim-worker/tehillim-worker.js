@@ -31,9 +31,12 @@ export default {
     try {
       const m = url.pathname.match(/^\/s(?:\/([a-z0-9]{6,12}))?(?:\/(take|done|free|chesed|admin))?\/?$/);
       const j = url.pathname.match(/^\/j\/([a-z0-9]{6,12})\/?$/);
-      const l = url.pathname.match(/^\/l(?:\/([a-z0-9]{8})(?:\/(add|renew|del|admin|report))?)?\/?$/);
+      const l = url.pathname.match(/^\/l(?:\/([a-z0-9]{8})(?:\/(add|renew|del|admin|report|take|read|free))?)?\/?$/);
       const lj = url.pathname.match(/^\/lj\/([a-z0-9]{8})\/?$/);
-      if (l || lj) res = await list(req, env, url, l, lj);
+      if (url.pathname === '/stats' && req.method === 'GET') {
+        res = await env.SIYUM.get(env.SIYUM.idFromName('th:total')).fetch('https://do/total');
+      }
+      else if (l || lj) res = await list(req, env, url, l, lj);
       else if (url.pathname === '/' || url.pathname === '/ping') res = json({ ok: true, name: 'kodesh-tehillim', v: 2 });
       else if (j && req.method === 'GET') {
         const r = await env.SIYUM.get(env.SIYUM.idFromName('s:' + j[1])).fetch('https://do/og');
@@ -72,6 +75,7 @@ export class Siyum {
   async fetch(req) {
     const url = new URL(req.url);
     const op = url.pathname.slice(1);
+    if (op === 'total') return this.total(req.method === 'POST' ? await readJson(req) : null);
     if (op === 'rl') return this.rateLimit(+url.searchParams.get('max') || 8);
     if (op.startsWith('l-')) return this.list(op.slice(2), url, req);
     const body = req.method === 'POST' ? await readJson(req) : null;
@@ -98,6 +102,24 @@ export class Siyum {
     return r.n > max ? json({ error: 'rate' }, 429) : json({ ok: true });
   }
 
+  // המונים של כל המיזם (Durable Object אחד, th:total): פרקים, ספרים, ולכל רשימה מועדי התפוגה של השמות שבה
+  async total(b) {
+    const c = (await this.ctx.storage.get('total')) || { read: 0, books: 0 };
+    if (b && b.read) { c.read++; if (b.book) c.books++; await this.ctx.storage.put('total', c); }
+    if (b && b.id) {
+      const key = 'n:' + b.id, old = await this.ctx.storage.get(key);
+      if (!b.exp.length) { if (old) await this.ctx.storage.delete(key); }
+      else if (JSON.stringify(old) !== JSON.stringify(b.exp)) await this.ctx.storage.put(key, b.exp);
+    }
+    let names = 0, lists = 0;
+    const now = Date.now();
+    for (const exp of (await this.ctx.storage.list({ prefix: 'n:' })).values()) {
+      const n = exp.filter(x => x > now).length;
+      if (n) { names += n; lists++; }
+    }
+    return json({ names, lists, read: c.read, books: c.books });
+  }
+
   // ---------- רשימת שמות לתפילה (קהילתית, בקישור) ----------
   async list(op, url, req) {
     if (op === 'create') {
@@ -115,24 +137,68 @@ export class Siyum {
     if (!ls) return json({ error: 'הרשימה לא נמצאה. אולי הקישור לא שלם, או שהרשימה נמחקה.' }, 404);
     if (op === 'get') {
       const adm = (await sha(clean(url.searchParams.get('a') || '', 40))) === ls.ah;
-      return json(listView(ls, url.searchParams.get('t') || '', adm));
+      return json(await this.listOut(ls, url.searchParams.get('t') || '', adm));
     }
     const b = await readJson(req);
     if (!b) return json({ error: 'בקשה לא תקינה' }, 400);
     const t = clean(b.t, 40), adm = b.a ? (await sha(clean(b.a, 40))) === ls.ah : false, now = Date.now();
     ls.names = ls.names.filter(x => x.perm || now - x.ts < LDROP * 864e5);
     const e = ls.names.find(x => x.k === parseInt(b.k, 10));
-    if (op === 'add') {
+    let got = null;
+    if (op === 'take' || op === 'read' || op === 'free') {
+      if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
+      const th = thOf(ls);
+      // פרק שנלקח ולא סומן 48 שעות חוזר לפנויים (48 ולא 24, בגלל שבת)
+      for (const r of th.rounds) for (const i of Object.keys(r.u)) if (!r.u[i][1] && now - r.u[i][2] > THOLD) delete r.u[i];
+      if (op === 'take') {
+        const held = th.rounds.reduce((a, r) => a + Object.values(r.u).filter(x => x[0] === t && !x[1]).length, 0);
+        if (held >= 10) return json({ error: 'יש לכם כבר 10 פרקים שמחכים. קראו אותם או החזירו, ואז קחו עוד.' }, 400);
+        // קודם ממלאים חורים בסבב הוותיק; כשהכול תפוס נפתח סבב חדש, כך שזה לא נעצר לעולם
+        let round = th.rounds.find(r => Object.keys(r.u).length < TUNITS);
+        if (!round) { round = { n: ++th.last, u: {} }; th.rounds.push(round); }
+        let i = 0; while (round.u[i]) i++;
+        round.u[i] = [t, 0, now];
+        got = { r: round.n, i };
+      } else {
+        const round = th.rounds.find(r => r.n === parseInt(b.r, 10)), i = parseInt(b.i, 10);
+        if (!(i >= 0 && i < TUNITS)) return json({ error: 'הפרק לא נמצא' }, 404);
+        const u = round && round.u[i];
+        if (op === 'free') { if (u && u[0] === t && !u[1]) delete round.u[i]; }
+        else if (round && (!u || !u[1])) {
+          // גם אם הפרק כבר השתחרר בינתיים, הקריאה נספרת
+          if (u && u[0] !== t) return json({ error: 'הפרק עבר לקורא אחר. קחו פרק חדש.' }, 409);
+          round.u[i] = [t, 1, now];
+          th.read++;
+          const done = Object.values(round.u).filter(x => x[1]).length === TUNITS;
+          if (done) { th.books++; th.rounds = th.rounds.filter(r => r !== round); }
+          await this.tell({ read: 1, book: done ? 1 : 0 });
+        }
+      }
+    } else if (op === 'add') {
       const n = clean(b.n, 30), par = clean(b.par, 30), c = LCATS.includes(b.c) ? b.c : 'refua';
       if (!n) return json({ error: 'כתבו שם' }, 400);
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
       const pub = ls.id === KLALI;
       if (pub && (!NAME_OK.test(n) || (par && !NAME_OK.test(par)))) return json({ error: 'בשם מותרות רק אותיות' }, 400);
+      // יולדת: ה-30 יום נספרים מתאריך הלידה, והרך הנולד נשמר באותה רשומה
+      let ts = now, birth = null;
+      if (c === 'yoledet' && b.bd) {
+        const born = /^\d{4}-\d\d-\d\d$/.test(b.bd) ? Date.parse(b.bd + 'T09:00:00Z') : NaN;
+        if (!(born - now < 36 * 3600e3)) return json({ error: 'תאריך הלידה לא תקין' }, 400);
+        if (now - born >= LDAYS * 864e5) return json({ error: 'עברו יותר מ-30 יום מהלידה' }, 400);
+        const bn = clean(b.bn, 30);
+        if (pub && bn && !NAME_OK.test(bn)) return json({ error: 'בשם מותרות רק אותיות' }, 400);
+        ts = Math.min(born, now);
+        birth = { bd: b.bd, eve: b.eve ? 1 : 0, bg: BABY.includes(b.bg) ? b.bg : '', bn };
+      }
       const same = ls.names.find(x => x.n === n && x.par === par && x.c === c);
-      if (same) same.ts = now;
-      else {
+      if (same) {
+        same.ts = ts;
+        // רק מי שהוסיף (או המנהל) משנה את פרטי הלידה
+        if (birth && (same.t === t || adm)) Object.assign(same, birth);
+      } else {
         if (ls.names.length >= (pub ? 3 * LMAX : LMAX)) return json({ error: 'הרשימה מלאה' }, 400);
-        ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts: now, perm: 0 });
+        ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts, perm: 0, ...birth });
       }
     } else if (op === 'report') {
       if (!e || ls.id !== KLALI || t.length < 8) return json({ error: 'השם לא נמצא' }, 404);
@@ -148,11 +214,31 @@ export class Siyum {
       if (b.op === 'perm' && e) { e.perm = e.perm ? 0 : 1; e.ts = now; }
       else if (b.op === 'restore' && e) delete e.rep;
       else if (b.op === 'siyum') ls.sid = clean(b.sid, 12).replace(/[^a-z0-9]/g, '');
-      else if (b.op === 'delete' && ls.id !== KLALI) { await this.ctx.storage.deleteAll(); return json({ ok: true, deleted: true }); }
+      else if (b.op === 'delete' && ls.id !== KLALI) { await this.tell({ id: ls.id, exp: [] }); await this.ctx.storage.deleteAll(); return json({ ok: true, deleted: true }); }
       else return json({ error: 'פעולה לא מוכרת' }, 400);
     }
     await this.saveList(ls);
-    return json({ ok: true, s: listView(ls, t, adm) });
+    return json({ ok: true, got, s: await this.listOut(ls, t, adm) });
+  }
+
+  async tell(body) {
+    try {
+      const stub = this.env.SIYUM.get(this.env.SIYUM.idFromName('th:total'));
+      return await (await stub.fetch('https://do/total', body ? { method: 'POST', body: JSON.stringify(body) } : {})).json();
+    } catch (e) { return null; }
+  }
+
+  async listOut(ls, t, adm) {
+    const v = listView(ls, t, adm), th = thOf(ls), now = Date.now();
+    const alive = x => x[1] || now - x[2] <= THOLD;
+    const cur = th.rounds[0], vals = cur ? Object.values(cur.u).filter(alive) : [];
+    const mine = [];
+    for (const r of th.rounds) for (const [i, x] of Object.entries(r.u)) if (t && x[0] === t && !x[1] && alive(x)) mine.push({ r: r.n, i: +i });
+    v.th = { n: TUNITS, books: th.books, read: th.read, done: vals.filter(x => x[1]).length, taken: vals.filter(x => !x[1]).length, mine };
+    // מתי כל שם יורד מהספירה: אחרי 30 יום, "קבוע" אף פעם; שם שהוסתר בדיווחים לא נספר
+    const exp = ls.names.filter(x => x.perm || (x.rep || []).length < LHIDE).map(x => x.perm ? 9e15 : x.ts + LDAYS * 864e5).filter(x => x > now).sort();
+    v.all = await this.tell({ id: ls.id, exp });
+    return v;
   }
 
   // רשימה שלא נגעו בה שנה נמחקת מעצמה
@@ -288,6 +374,7 @@ const LCATS = ['refua', 'yoledet', 'zivug', 'niftar', 'hatzlacha'];
 // הלוח הכללי: פתוח לכולם; בעל המיזם מנהל (נשמר רק hash של מפתח הניהול)
 const KLALI = 'klali000', KLALI_AH = '6c1a2abd3c74e2126782eedacbf13c8ebe5bae213a7729735a4ffac59c6511d2';
 const LHIDE = 3; // דיווחים מכמה אנשים שונים שמסתירים שם
+const BABY = ['בן', 'בת', 'תאומים'];
 const NAME_OK = /^[\u0590-\u05FFa-zA-Z'"\- ]+$/;
 const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" נשאר
 
@@ -302,17 +389,26 @@ async function list(req, env, url, l, lj) {
     const r = await env.SIYUM.get(env.SIYUM.idFromName(key)).fetch('https://do/rl?max=' + (id ? 60 : 8), { method: 'POST' });
     if (r.status === 429) return json({ error: 'יותר מדי פעולות ברצף. נסו שוב בעוד שעה.' }, 429);
   }
+  if (op === 'take' || op === 'read') {
+    const r = await env.SIYUM.get(env.SIYUM.idFromName('rlt:' + (req.headers.get('CF-Connecting-IP') || 'x'))).fetch('https://do/rl?max=1200', { method: 'POST' });
+    if (r.status === 429) return json({ error: 'יותר מדי פעולות ברצף. נסו שוב בעוד שעה.' }, 429);
+  }
   if (!id) { const nid = shortId(8); return stub(nid).fetch('https://do/l-create?id=' + nid, { method: 'POST', body }); }
   const q = new URLSearchParams(url.search);
   q.delete('k'); if (id === KLALI) q.set('k', KLALI);
   return stub(id).fetch('https://do/l-' + (op || 'get') + '?' + q, { method: req.method, body, headers: { 'X-Ip': req.headers.get('CF-Connecting-IP') || '' } });
 }
 
+// תהילים בלי סוף לכל רשימה: 151 יחידות (פרק קי"ט בשניים). ספר נספר רק כשכולן נקראו.
+const TUNITS = 151, THOLD = 48 * 3600e3;
+function thOf(ls) { return ls.th || (ls.th = { books: 0, read: 0, last: 0, rounds: [] }); }
+
 function listView(ls, t, adm) {
   const now = Date.now();
   const hid = x => !x.perm && (x.rep || []).length >= LHIDE;
   const names = ls.names.filter(x => (x.perm || now - x.ts < LDROP * 864e5) && (adm || !hid(x))).map(x => ({
     k: x.k, n: x.n, par: x.par, bb: x.bb, c: x.c, perm: x.perm,
+    bd: x.bd, eve: x.eve, bg: x.bg, bn: x.bn,
     old: x.perm || now - x.ts < LDAYS * 864e5 ? 0 : 1,
     mine: t && x.t === t ? 1 : 0,
     rep: adm ? (x.rep || []).length : 0,
@@ -324,7 +420,7 @@ function listShare(ls) {
   const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const to = 'https://hakelim.com/kodesh/shemot-letefila/' + (ls ? '?l=' + ls.id : '');
   const title = 'שמות לתפילה' + (ls ? ': ' + ls.n : '');
-  const desc = 'רשימה משותפת לרפואה, ליולדות, לזיווג ולעילוי נשמה. כנסו, התפללו והוסיפו שם.';
+  const desc = 'רשימה משותפת לרפואה, ליולדות, לזיווג ולעילוי נשמה. כנסו, הוסיפו שם וקחו פרק תהילים.';
   const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="robots" content="noindex">' +
     '<meta property="og:type" content="website"><meta property="og:title" content="' + h(title) + '"><meta property="og:description" content="' + h(desc) + '">' +
