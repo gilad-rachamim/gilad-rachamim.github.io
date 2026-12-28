@@ -53,6 +53,8 @@ V = [
     ("EyS1kGPSx54", "tirgum-anglit-ivrit-short-v3", "computer", ["/kelim/tochen/tirgum/"], ch((0, "תרגום מאנגלית לעברית"), (4, "כותבים, מדברים או מצלמים"), (11, "לוחצים על לתרגם"), (14, "מעתיקים או שולחים"))),
     ("I7ivz0Ckads", "promo-tirgum-v3", "computer", ["/kelim/tochen/tirgum/"], ch((0, "תרגום גם מצילום"), (5, "תרגום קולי"), (8, "צילום ומסמכים"))),
     ("3wKkfrMa834", "hasarat-rakaa-v2", "computer", ["/kelim/tochen/studio/"], []),
+    ("GO4g4dvoxXI", "yt:GO4g4dvoxXI", "money", ["/kesef/kupat-gemel-lehashkaa/"], ch((0, "כמה יישאר לכם"), (3, "כמה מפקידים בחודש"), (8, "שורה אחרי שורה וקצבה מגיל 60"))),
+    ("WXaXoFAmV3g", "yt:WXaXoFAmV3g", "money", ["/kesef/hanacha-bearnona/"], ch((0, "משלמים ארנונה מלאה"), (3, "הכנסה ונפשות"), (7, "המסמכים והדוגמה"))),
     ("qDQwFKS3GCM", "promo-kesef-v3", "money", ["/kesef/halvaa/"], ch((0, "מחשבון משכנתא"), (9, "ברוטו נטו"), (13, "תלוש שכר והחזר מס"))),
     ("0ZvIzONtZAU", "korot-chaim-short-v3", "money", ["/kelim/avoda/korot/"], ch((0, "קורות חיים בדף אחד"), (4, "בוחרים דוגמה"), (8, "כותבים פרטים"), (13, "עיצוב, הדפסה ושמירה"))),
     ("MXKvevC2_os", "tafrit-digitali-short", "money", ["/esek/misadot/", "/esek/tafrit/"], ch((0, "תפריט דיגיטלי עם קוד סריקה"), (7, "כותבים מנות ומחירים"), (16, "בוחרים צבע"), (23, "מדפיסים שלט"))),
