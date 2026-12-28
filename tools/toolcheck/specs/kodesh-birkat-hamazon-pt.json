@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/birkat-hamazon/pt/",
+ "steps": [
+  {
+   "click": "[data-set-n=\"sef\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#kr-paper [data-n=\"sef\"]",
+  "contains": "רַבּוֹתַי נְבָרֵךְ"
+ }
+}

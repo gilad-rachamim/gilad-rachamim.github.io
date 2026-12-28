@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/simcha/pt/",
+ "steps": [
+  {
+   "fill": "#sm-name",
+   "value": "Yossef"
+  },
+  {
+   "click": "#sm-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 20000,
+   "starts": "PNG"
+  }
+ }
+}

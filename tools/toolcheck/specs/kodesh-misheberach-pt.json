@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/misheberach/pt/",
+ "steps": [
+  {
+   "select": "#mb-k",
+   "value": "choleh"
+  },
+  {
+   "fill": "#mb-name",
+   "value": "דוד בן שרה"
+  }
+ ],
+ "expect": {
+  "selector": "#mb-text",
+  "contains": "דוד בן שרה"
+ }
+}

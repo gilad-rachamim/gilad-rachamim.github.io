@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/hafrashat-challah/pt/",
+ "steps": [
+  {
+   "select": "#ch-flour",
+   "value": "white"
+  },
+  {
+   "fill": "#ch-kg",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-res",
+  "contains": "Separa-se a chalá com berachá"
+ }
+}
