@@ -1,0 +1,14 @@
+.g111a-card{display:flex;flex-direction:column;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.g111a-l{display:block;font-weight:700;margin-bottom:6px}
+.g111a-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.g111a-row input{flex:1 1 180px;max-width:360px;min-width:0;min-height:48px;font:inherit;font-size:1.2rem;padding:8px 12px;border:2px solid var(--gold-soft);border-radius:12px;background:transparent;color:inherit;box-sizing:border-box}
+.g111a-word{font-size:1.5rem;font-weight:700;margin:8px 0 0}
+.g111a-big{font-size:2.6rem;font-weight:800;margin:4px 0;line-height:1.2}
+.g111a-sub{margin:2px 0;opacity:.85}
+.g111a-spell{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px;align-items:center}
+.g111a-spell li{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;max-width:360px}
+.g111a-spell span{font-size:1.6rem;font-weight:700;overflow-wrap:anywhere}
+.g111a-spell button{min-height:44px}
+.g111a-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0}
+.g111a-chip{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-soft);background:transparent;color:inherit}
+.g111a-list{line-height:2}
