@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import yukra, reveal_check
 
 HOST = "https://hakelim.com"
-LANGS = ("en", "fr", "ru", "es")
+LANGS = ("en", "fr", "ru", "es", "pt")
 MUST = ["/kelim/", "/kelim/tamlul/", "/kelim/chanut/", "/kelim/shutafim/", "/kesef/", "/kesef/en/", "/kodesh/shabat/",
         "/limudim/gemara/milim/", "/kelim/briut/bmi/", "/mohel/", "/mohel/yerushalaim/", "/matana/claude/",
         "/matana/mohel-kurs/", "/kelim/shir/karaoke/", "/kelim/claude/kurs/"]

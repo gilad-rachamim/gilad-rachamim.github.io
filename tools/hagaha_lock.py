@@ -65,7 +65,7 @@ def fingerprint(path):
 
 def hebrew_of(rel):
     parts = rel.split("/")
-    for lang in ("en", "fr", "ru", "es"):
+    for lang in ("en", "fr", "ru", "es", "pt"):
         if rel.startswith("src/pages/") and lang in parts:
             parts.remove(lang)
             p = ROOT / "/".join(parts)
