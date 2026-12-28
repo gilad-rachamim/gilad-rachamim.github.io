@@ -1213,6 +1213,8 @@ function kursBonim_(dryRun) {
   var props = PropertiesService.getScriptProperties();
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
   var blocked = removedEmails_(data), seen = {}, skip = {}, sent = [], group = 0;
+  // קונים שלא נרשמו בגיליון (ה-webhook של Payhip כבוי): הכתובות במאפייני הסקריפט בלבד, לא בקוד
+  var groupList = ',' + String(props.getProperty('kurs-bonim-group') || '').toLowerCase() + ',';
   data.forEach(function (x) {
     var st = String(x[C['סטטוס']]), stage = x[C['שלב']];
     if (st === 'לא רלוונטי' || (/^קנה/.test(st) && stage !== 'קנה קטן' && stage !== 'קנה קבוצה')) skip[String(x[C['מייל']]).toLowerCase()] = 1;
@@ -1221,7 +1223,7 @@ function kursBonim_(dryRun) {
     var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
     if (!em || seen[em] || blocked[em] || skip[em] || r[C['הסכמה לדיוור']] !== 'כן') continue;
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
-    var isGroup = r[C['סטטוס']] === 'קנה' && r[C['שלב']] === 'קנה קבוצה';
+    var isGroup = groupList.indexOf(',' + em + ',') > -1 || (r[C['סטטוס']] === 'קנה' && r[C['שלב']] === 'קנה קבוצה');
     var when = r[C['תאריך']];
     var isNew = isGift_(r[C['מקור']]) && /^(claude|kelim)$/.test(giftSlug_(r[C['מקור']])) &&
       when instanceof Date && Utilities.formatDate(when, CFG.TZ, 'yyyy-MM-dd') >= KURS_BONIM_SINCE;
