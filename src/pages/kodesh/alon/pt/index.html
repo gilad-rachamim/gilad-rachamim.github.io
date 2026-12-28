@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "alon_pt",
+ "title": "Folheto para imprimir de Shabat: crie aqui",
+ "description": "Folheto para imprimir a partir da sua aula: folha A4 em duas colunas com título, citação e dedicatória. Grátis e sem cadastro. Crie já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/alon.css\"><style>.al-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea.al-body{min-height:13rem;line-height:1.6}.al-marks{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .5rem}.al-marks .btn{padding:.35rem .8rem}.al-marks small{opacity:.8;font-size:.82rem}.al-item{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin:0 0 .7rem}.al-item legend{font-weight:700;padding:0 .3rem}.al-item-acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}.al-item-acts .btn{padding:.25rem .7rem;font-size:.85rem}#al-info{text-align:center;opacity:.85;margin:.8rem 0 0}.al-help{font-size:.9rem;line-height:1.7;border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.2rem 0 .8rem}.al-help code{background:rgba(255,255,255,.08);padding:0 .3rem;border-radius:4px;font-weight:700}.al-logo-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.al-logo-row img{max-height:44px;max-width:90px;background:#fff;border-radius:6px;padding:2px}@media(max-width:520px){.al-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como transformar uma aula em uma folha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cole o texto, marque os títulos e a citação, e toque em «Imprimir ou salvar como PDF».\"}}, {\"@type\": \"Question\", \"name\": \"Dá para preparar um folheto com várias aulas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Folheto com várias aulas\\\", adicione as aulas e você terá um índice.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta muda as palavras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela apenas formata conforme as marcações.\"}}, {\"@type\": \"Question\", \"name\": \"Como salvo um PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na janela de impressão, escolha \\\"Salvar como PDF\\\", em tamanho A4.\"}}, {\"@type\": \"Question\", \"name\": \"Como marco os títulos na folha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma linha que começa com # vira subtítulo, uma linha com > vira uma citação em caixa, e as palavras entre dois asteriscos ficam em negrito. As palavras em si não mudam.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/alon-pt.js\" defer></script><script src=\"/assets/alon-page-pt.js\" defer></script>",
+ "og_title": "Folheto para imprimir de Shabat: crie aqui",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Da aula para a folha",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Folheto para imprimir com a sua aula de Torá</h1>
+  <p class="sub">Cole uma aula ou uma transcrição, marque os títulos e uma frase para citar, e obtenha uma folha A4 diagramada para imprimir. Ou um folheto completo com várias aulas, com índice. Suas palavras ficam exatamente como você escreveu.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="al-form" novalidate>
+    <div class="al-row">
+      <div class="field"><label for="al-mode">O que você vai preparar</label><select id="al-mode" name="mode"><option value="alon">Folha com uma aula</option><option value="sefer">Folheto com várias aulas</option></select></div>
+      <div class="field"><label for="al-theme">Estilo</label><select id="al-theme" name="theme"><option value="kachol">Azul e dourado</option><option value="zahav">Marrom e dourado</option><option value="bordo">bordô</option><option value="zayit">Verde-oliva</option><option value="lavan">Preto e branco (economiza tinta)</option></select></div>
+    </div>
+    <div class="field" data-for="sefer" hidden><label for="al-btitle">Nome do folheto</label><input id="al-btitle" name="btitle" type="text" maxlength="60" placeholder="Aulas sobre a parashá da semana"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-name">Nome da folha ou da comunidade <span class="opt">(opcional)</span></label><input id="al-name" name="name" type="text" maxlength="60" placeholder="Folha semanal · Comunidade Ohel Yitzhak"></div>
+      <div class="field"><label for="al-par">Parashá, festividade ou data <span class="opt">(opcional)</span></label><input id="al-par" name="par" type="text" maxlength="50" placeholder="Parashat Lech Lecha"></div>
+    </div>
+
+    <div class="al-help">
+      <b>Como marcar (sem mudar nenhuma palavra):</b><br>
+      Uma linha que começa com<code>#</code> é um subtítulo.<br>
+      Uma linha que começa com<code>&gt;</code> é uma citação em destaque numa caixa.<br>
+      <code>**palavras**</code> entre dois asteriscos ficam em negrito. Cada linha é um parágrafo.<br>
+      <a class="gold" href="#" id="al-demo">Carregar um texto de exemplo</a> · Tem uma gravação? <a class="gold" href="/kelim/tamlul/">Transcreva-a</a>, e lá há um botão «Para a folha».
+    </div>
+    <div class="al-marks" aria-label="Marcar a linha onde está o cursor">
+      <button class="btn btn-line btn-sm" type="button" data-mark="#"># Título</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark=">">&gt; Citação</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark="**">Negrito</button>
+      <small>Coloque o cursor em uma linha (ou selecione palavras) e toque no botão.</small>
+    </div>
+    <div id="al-items"></div>
+    <button class="btn btn-line btn-sm" type="button" id="al-add" data-for="sefer" hidden>+ Adicionar uma aula ao folheto</button>
+
+    <div class="al-row" style="margin-top:.6rem">
+      <div class="field"><label for="al-rav">Nome do rabino ou assinatura</label><input id="al-rav" name="rav" type="text" maxlength="60" placeholder="Rabino Moshé Cohen"></div>
+      <div class="field" data-for="alon"><label for="al-issue">Número da edição <span class="opt">(opcional)</span></label><input id="al-issue" name="issue" type="text" maxlength="12" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="al-ded">Dedicatória <span class="opt">(opcional)</span></label><input id="al-ded" name="ded" type="text" maxlength="120" placeholder="Folha dedicada à elevação da alma de... / pela cura de..."></div>
+    <div class="field"><label for="al-foot">Linha no rodapé de cada página <span class="opt">(opcional)</span></label><input id="al-foot" name="foot" type="text" maxlength="80" placeholder="Para entrar no grupo de aulas: 050-0000000"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-cols">Colunas</label><select id="al-cols" name="cols"><option value="2">Duas colunas</option><option value="1">Uma coluna</option></select></div>
+      <div class="field"><label for="al-big">Tamanho da letra</label><select id="al-big" name="big"><option value="">Normal</option><option value="1">Grande (confortável para ler)</option></select></div>
+    </div>
+    <div class="field"><label for="al-logo">Logo <span class="opt">(opcional)</span></label>
+      <div class="al-logo-row"><input id="al-logo" type="file" accept="image/*"><img id="al-logo-img" alt="O logotipo escolhido" hidden><button class="btn btn-line btn-sm" type="button" id="al-logo-x" hidden>Remover</button></div>
+    </div>
+  </form>
+
+  <p id="al-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="al-printbtn">Imprimir ou salvar como PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="al-shavua">Transformar esta aula em uma semana de conteúdo</button>
+  </div>
+  <div class="al-view" id="al-view" aria-label="Visualização da folha"></div>
+  <p class="disclaimer">Na janela de impressão escolha "Salvar como PDF" para obter um arquivo para enviar. Convém escolher tamanho A4 e sem margens adicionais. O texto fica no seu celular ou computador e não é enviado para lugar nenhum.</p>
+  <p class="disclaimer">Quer tirar da mesma aula imagens para status, um vídeo e mensagens para a semana toda? <a class="gold" href="/kodesh/shavua/">Uma aula, uma semana de conteúdo</a>. Para um dvar Torá curto em forma de imagem: <a class="gold" href="/kodesh/dvar-torah/">Dvar Torá diagramado</a>.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Ferramentas sagradas</a>. Quer outro design? <a class="gold" href="/kelim/bakasha/">Conte para mim</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Da aula para uma folha impressa em duas colunas</h2>
+  <p>Cole uma aula ou uma transcrição e marque sem mudar nem uma palavra: uma linha com # é um subtítulo, uma linha com &gt; é uma citação em destaque numa caixa, e as palavras entre dois asteriscos ficam em negrito. Você obtém uma folha A4 pronta para imprimir.</p>
+  <h3>Folha ou folheto</h3>
+  <p>Uma folha com uma só aula, ou um folheto com várias aulas e índice. Acrescente o nome da folha, a parashá, a assinatura, o número da edição, uma dedicatória e um logotipo. Duas colunas ou uma, e vários designs, inclusive preto e branco, que economiza tinta.</p>
+  <p>Salve como PDF pela janela de impressão e envie. Tem uma gravação? <a class="gold" href="/kelim/tamlul/">transcrição de aulas</a>. E da mesma aula, também imagens, vídeo e mensagens: <a class="gold" href="/kodesh/shavua/">Uma aula, uma semana de conteúdo</a>.</p>
+  <h3>Folheto para uma festividade ou uma azkará</h3>
+  <p>Escolha "Folheto com várias aulas", dê um nome e adicione aulas com o botão "Adicionar uma aula ao folheto". O índice é montado sozinho. Serve para um folheto de uma festividade, para o resumo de um período de estudo na yeshivá ou para uma azkará.</p>
+  <h3>Para ler com conforto</h3>
+  <p>A letra grande é confortável para as pessoas mais velhas na sinagoga. Uma linha no rodapé de cada página pode levar uma dedicatória ou o nome da comunidade. O preto e branco economiza tinta quando são impressas dezenas de cópias para Shabat.</p>
+  <h3>Para imprimir e enviar</h3>
+  <p>Imprima direto da página, ou salve como PDF e envie para uma gráfica ou um grupo. Quatro cores para a folha: azul e dourado, marrom e dourado, bordô e verde-oliva, além de preto e branco para economizar. O texto fica no seu celular ou computador. Você pode acrescentar o logotipo da comunidade, o número da edição e uma dedicatória, e eles aparecem nos seus lugares na folha.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. A ferramenta foi criada como um ato de chéssed, sem anúncios e sem coletar dados. Pode usá-la o quanto quiser e enviá-la ao gabai, ao rabino ou aos seus amigos.</p>
+  <h3>Tipo e tamanho da letra</h3>
+  <p>Texto com uma tipografia clara, de 11 a 12 pontos para a folha.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como transformar uma aula em uma folha?</summary><p>Cole o texto, marque os títulos e a citação, e toque em «Imprimir ou salvar como PDF».</p></details>
+  <details><summary>Dá para preparar um folheto com várias aulas?</summary><p>Sim. Escolha "Folheto com várias aulas", adicione as aulas e você terá um índice.</p></details>
+  <details><summary>A ferramenta muda as palavras?</summary><p>Não. Ela apenas formata conforme as marcações.</p></details>
+  <details><summary>Como salvo um PDF?</summary><p>Na janela de impressão, escolha "Salvar como PDF", em tamanho A4.</p></details>
+  <details><summary>Como marco os títulos na folha?</summary><p>Uma linha que começa com # vira subtítulo, uma linha com &gt; vira uma citação em caixa, e as palavras entre dois asteriscos ficam em negrito. As palavras em si não mudam.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
