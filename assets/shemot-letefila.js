@@ -117,7 +117,7 @@
     li.appendChild(name);
     var tools = el('span', 'sh-tools');
     if (x.old) tools.appendChild(small('לחדש ל-30 יום', function () { act('renew', { k: x.k }).catch(function () {}); }));
-    if (ADM) tools.appendChild(small(x.perm ? 'לבטל קבוע' : 'קבוע', function () { act('admin', { op: 'perm', k: x.k }).catch(function () {}); }));
+    if (ADM && x.c !== 'niftar') tools.appendChild(small(x.perm ? 'לבטל קבוע' : 'קבוע', function () { act('admin', { op: 'perm', k: x.k }).catch(function () {}); }));
     if (ADM || x.mine) tools.appendChild(small('להסיר', function () {
       if (confirm('להסיר את ' + full(x) + ' מהרשימה?')) act('del', { k: x.k }).catch(function () {});
     }));

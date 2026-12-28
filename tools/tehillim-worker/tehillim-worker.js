@@ -142,7 +142,7 @@ export class Siyum {
     const b = await readJson(req);
     if (!b) return json({ error: 'בקשה לא תקינה' }, 400);
     const t = clean(b.t, 40), adm = b.a ? (await sha(clean(b.a, 40))) === ls.ah : false, now = Date.now();
-    ls.names = ls.names.filter(x => x.perm || now - x.ts < LDROP * 864e5);
+    ls.names = ls.names.filter(x => stays(x) || now - x.ts < LDROP * 864e5);
     const e = ls.names.find(x => x.k === parseInt(b.k, 10));
     let got = null;
     if (op === 'take' || op === 'read' || op === 'free') {
@@ -236,7 +236,7 @@ export class Siyum {
     for (const r of th.rounds) for (const [i, x] of Object.entries(r.u)) if (t && x[0] === t && !x[1] && alive(x)) mine.push({ r: r.n, i: +i });
     v.th = { n: TUNITS, books: th.books, read: th.read, done: vals.filter(x => x[1]).length, taken: vals.filter(x => !x[1]).length, mine };
     // מתי כל שם יורד מהספירה: אחרי 30 יום, "קבוע" אף פעם; שם שהוסתר בדיווחים לא נספר
-    const exp = ls.names.filter(x => x.perm || (x.rep || []).length < LHIDE).map(x => x.perm ? 9e15 : x.ts + LDAYS * 864e5).filter(x => x > now).sort();
+    const exp = ls.names.filter(x => x.perm || (x.rep || []).length < LHIDE).map(x => stays(x) ? 9e15 : x.ts + LDAYS * 864e5).filter(x => x > now).sort();
     v.all = await this.tell({ id: ls.id, exp });
     return v;
   }
@@ -244,7 +244,9 @@ export class Siyum {
   // רשימה שלא נגעו בה שנה נמחקת מעצמה
   async saveList(ls) {
     await this.ctx.storage.put('ls', ls);
-    await this.ctx.storage.setAlarm(Date.now() + 365 * 864e5);
+    // רשימה עם שם לעילוי נשמה לא נמחקת
+    if (ls.names.some(x => x.c === 'niftar')) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(Date.now() + 365 * 864e5);
   }
 
   async create(id, b) {
@@ -376,7 +378,8 @@ const KLALI = 'klali000', KLALI_AH = '6c1a2abd3c74e2126782eedacbf13c8ebe5bae213a
 const LHIDE = 3; // דיווחים מכמה אנשים שונים שמסתירים שם
 const BABY = ['בן', 'בת', 'תאומים'];
 const NAME_OK = /^[\u0590-\u05FFa-zA-Z'"\- ]+$/;
-const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" נשאר
+const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" ולעילוי נשמה נשארים
+const stays = x => x.perm || x.c === 'niftar';
 
 async function list(req, env, url, l, lj) {
   const stub = id => env.SIYUM.get(env.SIYUM.idFromName('l:' + id));
@@ -406,10 +409,10 @@ function thOf(ls) { return ls.th || (ls.th = { books: 0, read: 0, last: 0, round
 function listView(ls, t, adm) {
   const now = Date.now();
   const hid = x => !x.perm && (x.rep || []).length >= LHIDE;
-  const names = ls.names.filter(x => (x.perm || now - x.ts < LDROP * 864e5) && (adm || !hid(x))).map(x => ({
+  const names = ls.names.filter(x => (stays(x) || now - x.ts < LDROP * 864e5) && (adm || !hid(x))).map(x => ({
     k: x.k, n: x.n, par: x.par, bb: x.bb, c: x.c, perm: x.perm,
     bd: x.bd, eve: x.eve, bg: x.bg, bn: x.bn,
-    old: x.perm || now - x.ts < LDAYS * 864e5 ? 0 : 1,
+    old: stays(x) || now - x.ts < LDAYS * 864e5 ? 0 : 1,
     mine: t && x.t === t ? 1 : 0,
     rep: adm ? (x.rep || []).length : 0,
   }));
