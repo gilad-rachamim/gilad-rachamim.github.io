@@ -552,3 +552,23 @@
     setInterval(function () { if (!document.hidden && !busy && S && !app.querySelector('details[data-pick][open],.ch-grp[open]') && document.activeElement !== $('ch-nick')) load().catch(function () {}); }, 60000);
   } else showHome();
 })();
+
+/* מועדפים בדף הניטרלי: הוא לא טוען את kelim.js, אז הכפתור מטופל כאן (אותה רשימה, hk-fav). */
+(function () {
+  if (document.querySelector('script[src*="/assets/kelim"]')) return;
+  var b = document.querySelector('.k-favtop[data-fav]'), P = location.pathname;
+  if (!b) return;
+  function list() { try { return JSON.parse(localStorage.getItem('hk-fav') || '[]'); } catch (e) { return []; } }
+  function paint() {
+    var on = list().some(function (r) { return r.u === P; });
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+  }
+  b.addEventListener('click', function () {
+    var l = list(), rest = l.filter(function (r) { return r.u !== P; });
+    if (rest.length === l.length) rest.unshift({ u: P });
+    try { localStorage.setItem('hk-fav', JSON.stringify(rest.slice(0, 30))); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
