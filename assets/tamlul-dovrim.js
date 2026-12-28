@@ -253,13 +253,29 @@ export function poolSize(nav) {
 // ---------- Web Worker ----------
 // אותו קובץ משמש גם כמנהל (מדבר עם הדף) וגם כמנוע חישוב (שהמנהל מפעיל במקביל).
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+  // הורדה עם שומר זמן: נעצרת רק אם 30 שניות לא הגיע כלום, כך שגם רשת איטית מסיימת. alive = סימן חיים לדף
+  const download = async url => {
+    const ac = new AbortController();
+    let timer, told = 0;
+    const kick = () => {
+      clearTimeout(timer); timer = setTimeout(() => ac.abort(), 30000);
+      if (Date.now() - told > 5000) { told = Date.now(); self.postMessage({ type: 'alive' }); }
+    };
+    try {
+      kick();
+      const r = await fetch(url, { signal: ac.signal });
+      // דף חסימה של סינון חוזר כ-200 עם HTML: לא לשמור אותו במטמון כאילו הוא המודל
+      if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) throw new Error('download ' + r.status);
+      const reader = r.body.getReader(), chunks = [];
+      for (;;) { const x = await reader.read(); if (x.done) break; chunks.push(x.value); kick(); }
+      return await new Blob(chunks).arrayBuffer();
+    } finally { clearTimeout(timer); }
+  };
   const getBytes = async url => {
     let c = null;
     try { c = await caches.open(MODEL_CACHE); const hit = await c.match(url) || await c.match(url.slice(url.indexOf('/assets/'))); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
-    const r = await fetch(url);
-    if (!r.ok) throw new Error('download ' + r.status);
-    const copy = r.clone(), buf = await r.arrayBuffer();
-    if (c) c.put(url, copy).catch(() => {});
+    const buf = await download(url);
+    if (c) c.put(url, new Response(buf)).catch(() => {});
     return buf;
   };
   const makeRunner = async (model, wasm) => {
