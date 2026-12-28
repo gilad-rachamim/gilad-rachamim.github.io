@@ -33,6 +33,14 @@ def price_txt(p):
     return pr + " ₪" if pr.startswith("מ-") is False else pr + " ₪"
 
 
+def print_btn(p, place):
+    """ספר מודפס בבוקפוד, למוצר עם "bookpod" (28.12.2026)."""
+    if not p.get("bookpod"):
+        return ""
+    return (f'<a class="btn" href="https://bookpod.co.il/?sku={p["bookpod"]}" rel="noopener" data-ch="chanut_print" '
+            f'data-p="{p["slug"]}" data-pl="{place}">להזמנת הספר המודפס – {p["print_price"]} ₪</a>')
+
+
 def cover(p, big=False):
     stats = "".join(f"<i>{esc(s)}</i>" for s in p["stats"])
     return (f'<div class="cv{" cv-big" if big else ""}" style="--c1:{p["c1"]};--c2:{p["c2"]}" role="img" aria-label="שער: {esc(p["name"])}">'
@@ -190,6 +198,7 @@ def card_html(p, wide=False):
     if page:
         row.append(f'<a class="btn btn-gold" href="{page}" data-ch="chanut_product" data-p="{pid}" data-pl="card">לפרטים</a>')
     row.append(f'<a class="btn" href="{buy_url(p, "card")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="card">{"להורדה" if p.get("free") else "לרכישה"}</a>')
+    row.append(print_btn(p, "card"))
     row.append(f'<a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="card">שאלו אותי בווטסאפ</a>')
     return (f'<article class="card rv{" wide" if wide else ""}" id="p-{pid}">{cover(p)}<div class="cb">{labels}'
             f'<div class="pr">{pr}</div><div class="row">{"".join(row)}</div></div></article>')
@@ -220,9 +229,10 @@ def book_feature(p):
     pid = p["slug"]
     return (f'<section class="feat feat-book" id="feat-{pid}" aria-labelledby="h-book"><p class="feat-k">ספר חדש של גילעד רחמים</p>'
             f'<h2 id="h-book">{esc(p["name"])}</h2>'
-            f'<img src="/assets/sfarim-halom-krav.webp" width="480" height="600" loading="lazy" alt="כריכת הספר כשזה רשום בגוף">'
+            f'<img src="/assets/sfarim-halom-krav.webp" width="480" height="600" loading="lazy" alt="כריכת הספר אל תגידו לי שזה נגמר">'
             f'<p class="feat-all">{esc(p["tag"])}</p><p class="feat-t">עדות אישית מבפנים, בשפה פשוטה. שלמו כמה שתרצו, גם 0 ₪.</p>'
             f'<a class="btn btn-gold" href="{buy_url(p, "feature")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="feature">קבלו את הספר</a>'
+            f'{print_btn(p, "feature")}'
             f'<a class="btn" href="{p["existing"]}" data-ch="chanut_product" data-p="{pid}" data-pl="feature">קראו על הספר</a></section>')
 
 
@@ -321,7 +331,7 @@ def build_product(p):
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות.</p>
 {cover(p, True)}
 <div class="pbox" id="buy">{label}{price_line}{pw}
-<a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>
+<a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>{print_btn(p, "top")}
 <a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="top">שאלו אותי בווטסאפ</a>
 <span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד רחמים, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
 {pitch}<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
@@ -330,7 +340,7 @@ def build_product(p):
 <section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות</h2>
 {"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</section>
 <section><h2>עוד מהחנות</h2><ul class="ok">{related}<li><a href="/kelim/chanut/">כל הספרים והקורסים בחנות</a></li></ul>
-<p class="fine">{esc(cat)} · מאת גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. הרכישה נעשית ב-Payhip ונשלחת למייל.</p></section>
+<p class="fine">{esc(cat)} · מאת גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. הרכישה הדיגיטלית נעשית ב-Payhip ונשלחת למייל.{" הספר המודפס נמכר ונשלח על ידי בוקפוד." if p.get("bookpod") else ""}</p></section>
 </div>
 <div class="sticky"><span>{esc(p['name'])}</span><a class="btn btn-gold" href="{buy_url(p, 'sticky')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="sticky">לרכישה</a></div>
 """
