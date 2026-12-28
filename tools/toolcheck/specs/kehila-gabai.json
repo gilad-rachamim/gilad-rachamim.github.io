@@ -1,0 +1,10 @@
+{
+ "page": "/kelim/kehila/gabai/",
+ "steps": [
+  {"fill": "#gb-new", "value": "בדיקה להזמין חזן"},
+  {"click": "#gb-add button"}
+ ],
+ "expect": {"selector": "#gb-list", "matches": "בדיקה להזמין חזן"},
+ "timeout": 40,
+ "inherit": false
+}
