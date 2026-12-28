@@ -1,0 +1,28 @@
+{
+ "page": "/kelim/tiyulim/hotzaot/pt/",
+ "steps": [
+  {
+   "click": "#hz-demo-x"
+  },
+  {
+   "fill": "#hz-people .ty-pp:nth-child(1) input",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-people .ty-pp:nth-child(2) input",
+   "value": "Luis"
+  },
+  {
+   "click": "#hz-add"
+  },
+  {
+   "fill": "#hz-list [data-f=\"amt\"]",
+   "value": "300"
+  }
+ ],
+ "expect": {
+  "selector": "#hz-tr",
+  "matches": "Luis → Ana\\s*150\\s*₪"
+ },
+ "inherit": false
+}

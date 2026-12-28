@@ -1,0 +1,217 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesharim_bracha_pt",
+ "title": "Felicitações de boas festas com nome: crie e envie grátis",
+ "description": "Felicitações de boas festas personalizadas: anote seus entes queridos e envie a cada um por WhatsApp, SMS ou e-mail. Você usa grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kesharim-bracha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como enviar uma felicitação de festa para todos os contatos, cada um com o seu nome?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote as pessoas uma vez (colando, com um arquivo de contatos ou escolhendo-as no celular), escolha a festa e o estilo, e a ferramenta escreve para cada uma uma mensagem com o nome dela. No WhatsApp, cada chat se abre com a mensagem escrita e você toca em enviar; por e-mail, dá para enviar para todos com um único toque.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para enviar uma mensagem para todos os contatos do WhatsApp com um único toque?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não de forma automática: o WhatsApp não permite envio automático a partir de um celular comum, e um número que envia assim pode ser bloqueado. Aqui cada chat se abre com a mensagem pessoal já escrita; você toca em enviar e volta para o próximo. Alguns segundos por pessoa, e a mensagem chega também a quem não tem o seu número salvo.\"}}, {\"@type\": \"Question\", \"name\": \"A lista fica salva para a próxima festa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A lista, os textos e a assinatura ficam salvos no seu navegador, e na próxima festa basta abrir e enviar. Você também pode salvar uma cópia de segurança em CSV e adicionar ao calendário um lembrete dois dias antes de cada festa.\"}}, {\"@type\": \"Question\", \"name\": \"O que é \\\"Como se dirigir\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É o que será escrito na mensagem no lugar do nome. Por exemplo, para Raquel Cohen escreva \\\"Mãe\\\", e para a família Levi, \\\"Querida família Levi\\\". Sem isso, a ferramenta usa o primeiro nome.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para enviar uma mensagem diferente para clientes e para a família?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Para cada grupo (família, amigos, clientes, trabalho) você escolhe um estilo: caloroso e pessoal, respeitoso ou breve. Cada um recebe o texto do seu grupo, com o nome da pessoa.\"}}, {\"@type\": \"Question\", \"name\": \"Custa dinheiro? Alguém vê a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, sem cadastro e sem anúncios. A lista fica salva apenas no seu navegador e não é enviada a nenhum servidor. Mesmo o envio de e-mail com um toque sai da sua conta, com um código instalado nela.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesharim-bracha-data-pt.js\" defer></script><script src=\"/assets/kesharim-bracha-pt.js\" defer></script>",
+ "og_title": "Felicitações de festas com nome: envie",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Vida social e relacionamentos",
+   "/kelim/kesharim/"
+  ],
+  [
+   "Felicitações de festas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Felicitações de boas festas com o nome de cada um</h1>
+  <p class="sub">Anote uma só vez as suas pessoas próximas: família, amigos, clientes. Em cada festa escolha um texto, e cada um recebe com o seu nome, por WhatsApp, SMS ou e-mail. Grátis, e a lista fica só no seu dispositivo.</p>
+</header>
+
+<div class="tool bl">
+  <ol class="bl-steps no-print" aria-label="Cinco passos">
+    <li><a href="#bl-occ-h">1. A festa</a></li>
+    <li><a href="#bl-ppl-h">2. As pessoas</a></li>
+    <li><a href="#bl-msg-h">3. A mensagem</a></li>
+    <li><a href="#bl-send-h">4. Envio</a></li>
+    <li><a href="#bl-rem-h">5. Lembrete</a></li>
+  </ol>
+
+  <section class="bl-box" aria-labelledby="bl-occ-h">
+    <h2 id="bl-occ-h">1. Para qual festa?</h2>
+    <div class="bl-occs" id="bl-occs" role="group" aria-label="Escolher festa"></div>
+    <p class="bl-info" id="bl-occ-info" aria-live="polite"></p>
+    <label class="bl-check" id="bl-sh-wrap"><input type="checkbox" id="bl-sh"> <span>Adicionar “e Shabat Shalom” a cada mensagem <small id="bl-sh-why"></small></span></label>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-ppl-h">
+    <h2 id="bl-ppl-h">2. Meus entes queridos</h2>
+    <p class="bl-demo" id="bl-demo" hidden>👀 Esta é uma lista de exemplo, para ver como funciona. Adicione seus contatos e o exemplo é apagado. A lista fica salva no celular, e na próxima festa já estará aqui.</p>
+    <div class="bl-add">
+      <div class="field"><label for="bl-addgrp">Grupo da pessoa que está adicionando</label><select id="bl-addgrp"><option value="mishpacha">Família</option><option value="chaverim">Amigos</option><option value="lekochot">Clientes</option><option value="avoda">Trabalho</option></select></div>
+      <label class="bl-lbl" for="bl-paste">Colar nomes e números (do Excel, Google Sheets ou do celular)</label>
+      <textarea id="bl-paste" rows="4" dir="auto" placeholder="Avó Raquel	050-1234567
+Moshé Cohen	052-7654321	moshe@gmail.com
+Família Levi	054-1112233"></textarea>
+      <p class="bl-hint">Uma linha por pessoa: <b>nome, telefone, e-mail</b>. Não é preciso ter todos os dados e a ordem não importa: o e-mail e o telefone são reconhecidos sozinhos. A quarta coluna é como tratar a pessoa (por exemplo, “Mamãe”).</p>
+      <div class="bl-row">
+        <button class="btn btn-gold btn-sm" type="button" id="bl-add-paste">Adicionar à lista</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-pick" hidden>📱 Escolher dos contatos</button>
+        <label class="btn btn-line btn-sm bl-file">📄 Arquivo de contatos (CSV / VCF)<input type="file" id="bl-file" accept=".csv,.vcf,.txt,text/csv,text/vcard,text/x-vcard,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="bl-one-open" aria-expanded="false">+ Uma pessoa</button>
+      </div>
+      <form class="bl-one" id="bl-one" hidden novalidate>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-name">Nome</label><input id="bl-o-name" type="text" maxlength="60" autocomplete="off" placeholder="Raquel Cohen"></div>
+          <div class="field"><label for="bl-o-call">Como tratar (o que será escrito na mensagem)</label><input id="bl-o-call" type="text" maxlength="40" autocomplete="off" placeholder="Mamãe / Vó Raquel / Moshé"></div>
+        </div>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-phone">Telefone</label><input id="bl-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="bl-o-email">E-mail</label><input id="bl-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="bl-o-grp">Grupo</label><select id="bl-o-grp"><option value="mishpacha">Família</option><option value="chaverim">Amigos</option><option value="lekochot">Clientes</option><option value="avoda">Trabalho</option></select></div>
+        <label class="bl-check"><input type="checkbox" id="bl-o-pl"> <span>Família ou casal: tratar no plural (“a vocês”, “com vocês”)</span></label>
+        <div class="bl-row" style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="submit" id="bl-o-save">Adicionar</button><button class="btn btn-line btn-sm" type="button" id="bl-o-cancel">Desfazer</button></div>
+        <p class="bl-msg" id="bl-one-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="bl-msg" id="bl-add-msg" role="status" aria-live="polite"></p>
+      <details class="bl-how"><summary>Como obter um arquivo de contatos do celular ou do Google?</summary>
+        <p><b>Google (Android):</b> Entre em <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, marque um rótulo (por exemplo, “Família”), e no menu escolha <b>Exportar</b> ← <b>Google CSV</b>. <b>iPhone:</b> No site do iCloud, Contatos → selecione → <b>Exportar vCard</b>. Envie aqui o arquivo baixado com o botão “Arquivo de contatos”. No Chrome para Android há também um botão “Escolher dos contatos” que os pega direto do celular.</p>
+      </details>
+    </div>
+    <div class="bl-listhead">
+      <p id="bl-count">0 pessoas</p>
+      <div class="bl-row">
+        <input type="search" id="bl-find" placeholder="Buscar na lista" aria-label="Buscar na lista">
+        <button class="btn btn-line btn-sm" type="button" id="bl-export">⬇ Cópia de segurança CSV</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-clear">🗑 Esvaziar</button>
+      </div>
+    </div>
+    <ul class="bl-list" id="bl-list" aria-label="Minha lista"></ul>
+    <p class="bl-lbl" style="margin-top:.9rem">Para quem você envia desta vez?</p>
+    <div class="bl-sel" id="bl-sel" role="group" aria-label="Grupos para o envio"></div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-msg-h">
+    <h2 id="bl-msg-h">3. A mensagem para <span data-occ-name></span></h2>
+    <p class="bl-lbl">Qual estilo para cada grupo?</p>
+    <div class="bl-gstyle" id="bl-gstyle"></div>
+    <p class="bl-lbl">O texto (pode mudar qualquer palavra)</p>
+    <div class="bl-tabs" id="bl-stabs" role="group" aria-label="Estilo para editar"></div>
+    <div class="field"><label for="bl-text" class="vh">Texto da mensagem</label><textarea id="bl-text" rows="6" dir="auto"></textarea></div>
+    <div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-other">↻ Outro texto</button><button class="btn btn-line btn-sm" type="button" id="bl-reset" hidden>Voltar ao texto original</button><span class="bl-varn" id="bl-var-n"></span></div>
+    <div class="bl-chips" id="bl-chips" role="group" aria-label="Inserir no texto"><button type="button" data-v="{שם}">{<span lang="he" dir="rtl">שם</span>}</button><button type="button" data-v="{שם מלא}">{<span lang="he" dir="rtl">שם מלא</span>}</button><button type="button" data-v="{לך}">{<span lang="he" dir="rtl">לך</span>}</button><button type="button" data-v="{חתימה}">{<span lang="he" dir="rtl">חתימה</span>}</button></div>
+    <p class="bl-hint"><b>{<span lang="he" dir="rtl">שם</span>}</b> é substituído pelo nome de cada um (ou pelo que você escreveu em “Como tratar”). <b>{<span lang="he" dir="rtl">לך</span>}</b> passa para o plural para uma família ou um casal.</p>
+    <div class="field" style="margin-top:.8rem"><label for="bl-sign">A assinatura no final de cada mensagem</label><input id="bl-sign" type="text" maxlength="80" placeholder="Por exemplo: Moshé e Raquel Cohen e as crianças"></div>
+    <div class="bl-prev">
+      <div class="bl-prev-top"><h3>Assim vai ficar</h3><div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-pv-prev" aria-label="Anterior">→</button><span id="bl-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="bl-pv-next" aria-label="Próximo">←</button></div></div>
+      <div class="bl-bubble" id="bl-pv" dir="auto" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-send-h">
+    <h2 id="bl-send-h">4. Envio, um após o outro</h2>
+    <div class="bl-tabs" id="bl-modes" role="group" aria-label="Forma de envio">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="sms" aria-pressed="false">SMS</button>
+      <button type="button" data-m="em" aria-pressed="false">E-mail</button>
+      <button type="button" data-m="acc" aria-pressed="false">E-mail para todos com um toque</button>
+      <button type="button" data-m="copy" aria-pressed="false">Copiar tudo</button>
+    </div>
+    <div class="bl-mode" data-mode="wa">
+      <div id="bl-next-wa"></div>
+      <p class="bl-note">📌 <b>Por que é preciso tocar em “Enviar” em cada conversa?</b> O WhatsApp não permite enviar mensagens automáticas de um celular comum, e um número que envia tantas mensagens assim pode ser bloqueado. Aqui cada conversa abre com a mensagem pessoal já escrita; você só toca em enviar e volta aqui para a próxima. Alguns segundos por pessoa. A mensagem também chega a quem não tem o seu número salvo.</p>
+      <details class="bl-all"><summary>Toda a lista (abrir em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-wa"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (apagar as marcas)</button>
+    </div>
+    <div class="bl-mode" data-mode="sms" hidden>
+      <div id="bl-next-sms"></div>
+      <p class="bl-note">📌 Para quem não tem WhatsApp (os avós, um celular kosher): abre-se um SMS com a mensagem e você toca em enviar. Custa como qualquer SMS do seu plano.</p>
+      <details class="bl-all"><summary>Toda a lista (abrir em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-sms"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (apagar as marcas)</button>
+    </div>
+    <div class="bl-mode" data-mode="em" hidden>
+      <div id="bl-next-em"></div>
+      <p class="bl-note">📌 Cada e-mail abre com o nome daquela pessoa e é enviado da sua própria conta. Quer enviar para todos com um toque? Escolha “E-mail para todos com um toque”.</p>
+      <details class="bl-all"><summary>Toda a lista (abrir em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-em"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (apagar as marcas)</button>
+    </div>
+    <div class="bl-mode" data-mode="acc" hidden>
+      <p class="bl-note">✉️ <b>Cada um recebe um e-mail pessoal com o seu nome, com um toque só.</b> Os e-mails saem do seu Gmail e aparecem na sua pasta “Enviados”. Funciona com um pequeno código que é instalado uma só vez na sua conta do Google, e a lista não passa pelo site. O Google permite até cerca de 100 e-mails por dia a partir de um Gmail comum. Grátis.</p>
+      <div id="bl-acc-setup">
+        <h3>Instalação, uma só vez (cerca de 5 minutos)</h3>
+        <ol class="bl-install">
+          <li>Abra <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> na sua conta do Google. Abre-se um projeto novo.</li>
+          <li>Apague o que está escrito ali e cole o código: <button class="btn btn-line btn-sm" type="button" id="bl-copy-code">Copiar o código</button> <span class="bl-msg" id="bl-code-msg" role="status"></span></li>
+          <li>Salve (💾), escolha no topo a função <b>setup</b> e clique em <b>Executar</b>. O Google pede autorização para o envio de e-mails em seu nome: autorize.</li>
+          <li><b>Implantar</b> ← <b>Nova implantação</b> → Tipo: <b>Aplicativo da web</b>. “Executar como”: Eu. “Quem tem acesso”: <b>Qualquer usuário</b>. Toque em Implantar e copie o endereço do aplicativo da web.</li>
+          <li>Cole aqui:</li>
+        </ol>
+        <textarea id="bl-code" rows="6" dir="ltr" readonly hidden aria-label="Código de envio"></textarea>
+        <form class="bl-form" id="bl-conn" novalidate>
+          <div class="field"><label for="bl-url">Endereço do aplicativo da web</label><input id="bl-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Conectar</button>
+          <p class="bl-msg" id="bl-conn-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="bl-hint">Já conectou o código na <a class="gold" href="/esek/tfutsa/">lista de transmissão para o seu negócio</a> neste mesmo navegador? É o mesmo código e a conexão já está pronta aqui.</p>
+      </div>
+      <div id="bl-acc-ready" hidden>
+        <p class="bl-okline">✓ Conectado à sua conta do Google. <span id="bl-quota"></span></p>
+        <p class="bl-prog" id="bl-acc-prog"></p>
+        <button class="btn btn-gold" type="button" id="bl-acc-send">Enviar todas as mensagens por e-mail</button>
+        <p class="bl-msg" id="bl-acc-msg" role="status" aria-live="polite"></p>
+        <p class="bl-hint">Envia-se somente para quem tem e-mail, está nos grupos que você marcou e ainda não recebeu a mensagem desta festa. Nome do remetente: a primeira linha da assinatura.</p>
+        <button class="btn btn-line btn-sm" type="button" id="bl-acc-off">Desconectar este navegador</button>
+      </div>
+    </div>
+    <div class="bl-mode" data-mode="copy" hidden>
+      <p class="bl-note">Todas as mensagens, cada uma com o seu nome, em um só texto. Serve para imprimir, para cartões escritos à mão ou para colar em outro lugar.</p>
+      <button class="btn btn-gold btn-sm" type="button" id="bl-copy">Copiar todas as mensagens</button> <span class="bl-msg" id="bl-copy-msg" role="status"></span>
+      <textarea id="bl-copy-ta" rows="10" dir="auto" readonly aria-label="Todas as mensagens"></textarea>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-rem-h">
+    <h2 id="bl-rem-h">5. Lembrete para a próxima festa</h2>
+    <div id="bl-rem-next">
+      <p class="bl-hint" id="bl-rem-txt" style="color:var(--parchment)"></p>
+      <div class="bl-row" style="margin-top:.7rem"><a class="btn btn-gold btn-sm" id="bl-rem-g" href="#" target="_blank" rel="noopener">📅 Para o Google Agenda</a><button class="btn btn-line btn-sm" type="button" id="bl-rem-ics">Lembrete para todas as festas do ano (arquivo de calendário)</button></div>
+      <p class="bl-msg" id="bl-rem-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="disclaimer">A ferramenta não envia nada sozinha: cada mensagem sai somente quando você toca. A lista fica salva apenas no seu navegador e ninguém mais a vê. Antes de trocar de celular, toque em “Cópia de segurança CSV”.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Ferramenta grátis que envia uma saudação de festas para todas as pessoas próximas, cada uma com o seu nome:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Felicitações de festas para os seus, cada um pelo seu nome</h2>
+  <p>Antes de cada festa acontece sempre a mesma coisa: a pessoa quer saudar a família, os amigos e os clientes, e acaba enviando a todos a mesma mensagem copiada, ou desiste porque não tem forças para escrever a cada um. Esta ferramenta resolve isso. Anote uma vez as suas pessoas próximas e elas ficam guardadas. Em cada festa escolha um texto, e cada um recebe com o seu nome: “Shaná tová u'metuká, mamãe”, “Chanucá sameach, Moshé!”, “Oi, Dana, por ocasião de Pessach...”. Parece uma mensagem escrita só para aquela pessoa, porque de fato foi escrita para ela.</p>
+  <h3>Textos prontos para cada festa, em três estilos</h3>
+  <p>Cada festa tem nove textos: três calorosos e pessoais para família e amigos, três respeitosos para clientes e trabalho, e três breves de uma só linha. Há felicitações para <a class="gold" href="/kelim/kesharim/bracha-lechag/rosh-hashana/">Rosh Hashaná</a>, Yom Kipur (Gmar jatimá tová),  <a class="gold" href="/kelim/kesharim/bracha-lechag/sukot/">Sucot</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/chanuka/">Chanucá</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/purim/">Purim</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/pesach/">Pessach</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/shavuot/">Shavuot</a>, o ano novo civil, aniversários e uma saudação festiva geral. Para cada grupo você escolhe um estilo e pode mudar qualquer palavra. Para uma família ou um casal, a ferramenta passa sozinha para o plural ("vocês"), e quando a festa começa numa sexta-feira ou em Shabat, propõe acrescentar "e Shabat Shalom".</p>
+  <h3>As próximas festas</h3>
+  <ul>
+    <li>🕎 <b>Chanucá</b>: primeira vela na sexta-feira, 4 de dezembro de 2026 (5787)</li>
+    <li>🎭 <b>Purim</b>: véspera da festa na segunda-feira, 22 de março de 2027 (5787)</li>
+    <li>🍷 <b>Pessach</b>: véspera da festa na quarta-feira, 21 de abril de 2027 (5787)</li>
+    <li>🌾 <b>Shavuot</b>: véspera da festa na quinta-feira, 10 de junho de 2027 (5787)</li>
+    <li>🍎 <b>Rosh Hashaná</b>: véspera da festa na sexta-feira, 1 de outubro de 2027 (5788)</li>
+    <li>🤍 <b>Yom Kipur</b>: véspera da festa no domingo, 10 de outubro de 2027 (5788)</li>
+    <li>🌿 <b>Sucot</b>: véspera da festa na sexta-feira, 15 de outubro de 2027 (5788)</li>
+  </ul>
+  <h3>Como enviar para todos</h3>
+  <p><b>WhatsApp: </b> Toque em "Abrir no WhatsApp": o chat se abre com a mensagem e o nome já escritos. Toque em enviar e volte para o próximo. A ferramenta marca quem já recebeu, então você pode parar no meio e continuar depois. <b>SMS:</b> O mesmo, para quem não tem WhatsApp. <b>E-mail: </b> Um após o outro pelo Gmail ou pelo aplicativo de e-mail, ou para todos com um único toque pela sua conta, com um pequeno código que é instalado uma vez (como no <a class="gold" href="/esek/tfutsa/">lista de transmissão para o seu negócio</a>). A ferramenta não envia nada sem que você toque.</p>
+  <h3>Lembrete, para não perder a próxima festa</h3>
+  <p>No final da página você pode adicionar ao calendário um lembrete dois dias antes da próxima festa, ou um único arquivo com lembretes antes de todas as festas do ano. Na próxima festa, abra a página: a lista e a assinatura já estarão esperando. Para os aniversários há a  <a class="gold" href="/kelim/kesharim/yomulda/">lista de aniversários e datas</a>, e para felicitar nas celebrações (casamento, bar mitzvá, nascimento) há as  <a class="gold" href="/kodesh/brachot/">bênçãos de todo coração para cada ocasião</a>. Também a  <a class="gold" href="/kelim/tochen/chatimat-mail/">assinatura de e-mail</a>  pode incluir uma linha de felicitação pela festa.</p>
+  <h3>Grátis, e a lista fica com você</h3>
+  <p>As ferramentas do projeto de Gilad Rachamim são construídas como um chéssed: sem pagamento, sem anúncios e sem cadastro. A lista é salva apenas no seu navegador e não vai para nenhum servidor. Se a ferramenta ajudou você, envie para alguém que também saúda muitas pessoas nas festas. Está faltando algo?  <a class="gold" href="/kelim/bakasha/">escreva para mim qual ferramenta construir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como enviar uma felicitação de festa para todos os contatos, cada um com o seu nome?</summary><p>Anote as pessoas uma vez (colando, com um arquivo de contatos ou escolhendo-as no celular), escolha a festa e o estilo, e a ferramenta escreve para cada uma uma mensagem com o nome dela. No WhatsApp, cada chat se abre com a mensagem escrita e você toca em enviar; por e-mail, dá para enviar para todos com um único toque.</p></details>
+  <details><summary>Dá para enviar uma mensagem para todos os contatos do WhatsApp com um único toque?</summary><p>Não de forma automática: o WhatsApp não permite envio automático a partir de um celular comum, e um número que envia assim pode ser bloqueado. Aqui cada chat se abre com a mensagem pessoal já escrita; você toca em enviar e volta para o próximo. Alguns segundos por pessoa, e a mensagem chega também a quem não tem o seu número salvo.</p></details>
+  <details><summary>A lista fica salva para a próxima festa?</summary><p>Sim. A lista, os textos e a assinatura ficam salvos no seu navegador, e na próxima festa basta abrir e enviar. Você também pode salvar uma cópia de segurança em CSV e adicionar ao calendário um lembrete dois dias antes de cada festa.</p></details>
+  <details><summary>O que é "Como se dirigir"?</summary><p>É o que será escrito na mensagem no lugar do nome. Por exemplo, para Raquel Cohen escreva "Mãe", e para a família Levi, "Querida família Levi". Sem isso, a ferramenta usa o primeiro nome.</p></details>
+  <details><summary>Dá para enviar uma mensagem diferente para clientes e para a família?</summary><p>Sim. Para cada grupo (família, amigos, clientes, trabalho) você escolhe um estilo: caloroso e pessoal, respeitoso ou breve. Cada um recebe o texto do seu grupo, com o nome da pessoa.</p></details>
+  <details><summary>Custa dinheiro? Alguém vê a lista?</summary><p>É grátis, sem cadastro e sem anúncios. A lista fica salva apenas no seu navegador e não é enviada a nenhum servidor. Mesmo o envio de e-mail com um toque sai da sua conta, com um código instalado nela.</p></details>
+</section>
+<!--/seo-txt-->

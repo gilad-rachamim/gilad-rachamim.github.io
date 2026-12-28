@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tizkorot_pt",
+ "title": "Lembrete de remédios sem aplicativo: crie o seu",
+ "description": "Lembrete de remédios que toca na hora certa: escolha horários e dias e adicione ao calendário do celular. Crie o seu grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe um aplicativo de lembrete de remédios grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, e ele funciona sem baixar nada. Abra a página no celular, escreva o nome do remédio, escolha os horários e toque em adicionar ao calendário. O calendário do celular toca na hora certa todos os dias. Grátis, sem cadastro e sem anúncios, e tudo fica salvo só no celular. Também dá para adicionar a página à tela inicial, e aí ela abre como um aplicativo.\"}}, {\"@type\": \"Question\", \"name\": \"O lembrete toca com a página fechada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, depois de adicionar ao calendário. O aviso é enviado pelo calendário do celular, mesmo com a página e o navegador fechados. Os avisos e a leitura em voz alta da própria página funcionam só enquanto ela estiver aberta.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona no iPhone e no Samsung?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No iPhone e no Samsung, o botão abre a inclusão no calendário do celular, e quem usa o Google Agenda toca no botão do Google Agenda. No Google Agenda, o aviso segue a configuração do calendário (às vezes 30 minutos antes), e dá para mudar para «na hora do evento» ao editar o evento.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para gerenciar lembretes de remédios de um pai idoso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você escreve para quem é (mãe, pai, avô), imprime um quadro semanal para a geladeira e envia pelo WhatsApp aos irmãos a lista ou um resumo do que já foi tomado hoje. O melhor é adicionar os lembretes ao calendário do próprio celular do pai ou da mãe, para que o aviso toque lá.\"}}, {\"@type\": \"Question\", \"name\": \"Tem lembrete com voz e letra grande?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão «Ler em voz alta» lê o nome do remédio na hora certa, enquanto a página estiver aberta, e o botão «Letra grande» aumenta toda a ferramenta. No calendário você pode escolher o som do aviso, e há também a opção de o lembrete tocar de novo depois de 10 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"Como saber quando os comprimidos vão acabar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva quantos comprimidos há na caixa, e a cada marcação de «Tomado» o número diminui. A ferramenta calcula para quantos dias isso dá e avisa quando faltar uma semana. Você também pode definir uma data para renovar a receita, e ela entra no calendário com o lembrete.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-pt.js\" defer></script>",
+ "og_title": "Lembrete de remédios no celular – grátis, sem aplicativo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Saúde",
+   "/kelim/briut/pt/"
+  ],
+  [
+   "Lembrete de remédios",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lembrete de remédios sem baixar aplicativo</h1>
+  <p class="sub">Escolha horários e dias e adicione ao calendário do celular com um clique. O lembrete toca na hora certa, mesmo com a página fechada. Também para os pais, com letra grande e voz. Grátis, sem cadastro, e tudo fica somente com você.</p>
+</header>
+<div class="tool">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Ativar avisos com a página aberta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Ler em voz alta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Letra grande</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Avisar a família o que foi tomado</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+  <p class="tz-banner tz-hide" id="tz-import">Você tem uma lista em "Meus remédios" (<b id="tz-import-n"></b>). <button type="button" id="tz-import-b">trazê-las para cá</button><span class="tz-msg" id="tz-import-msg" aria-live="polite" style="display:block"></span></p>
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Novo lembrete</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">Que tipo de lembrete é?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">O que você precisa lembrar?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Omepradex 20 mg / medir a pressão"></div>
+    <div class="field"><label for="tz-who">Para quem? <span class="opt">(opcional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mamãe / vovô / eu"></div>
+    <div class="field"><span class="label" id="tz-presets-l">A que horas? <span class="opt">(pode escolher vários)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Outro horário"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Outro horário</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">Com que frequência?</label>
+      <select id="tz-rep"><option value="d">Todo dia</option><option value="w">Só alguns dias da semana</option><option value="n">A cada alguns dias</option><option value="o">Uma vez</option><option value="m">Todo mês</option><option value="y">Todo ano</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">Quais dias?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">A cada quantos dias?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">A partir da data</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Até <span class="opt">(opcional: por exemplo, fim de um tratamento)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Nota <span class="opt">(opcional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Depois da comida / com um copo de água"></div>
+    <details class="tz-more" id="tz-more"><summary>Mais opções: quantos comprimidos há, renovação de receita, lembrete extra</summary>
+      <div class="field"><label for="tz-stock">Quantos comprimidos há na caixa? <span class="opt">(opcional – diminui a cada marcação)</span></label><input id="tz-stock" type="number" min="0" max="9999" inputmode="numeric" placeholder="30"></div>
+      <div class="field"><label for="tz-refill">Quando renovar a receita? <span class="opt">(opcional – entra no calendário)</span></label><input id="tz-refill" type="date"></div>
+      <div class="field"><label for="tz-pre">Avisar também antes? <span class="opt">(no calendário)</span></label><select id="tz-pre"><option value="">Não, só na hora</option><option value="PT15M">15 minutos antes</option><option value="PT1H">Uma hora antes</option><option value="P1D">Um dia antes</option><option value="P7D">Uma semana antes</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Avisar de novo 10 minutos depois (no calendário)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Salvar o lembrete</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancelar a edição</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Meus lembretes</h3>
+    <p class="note">Para que o lembrete toque mesmo com a página fechada, toque em «Adicionar ao calendário do celular» (iPhone e Samsung) ou «Ao Google Agenda».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Todos os lembretes para o calendário, de uma vez</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimir um calendário semanal para a geladeira</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a lista para a família</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>O arquivo foi baixado. E agora?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> abre uma janela: toque em «Adicionar tudo» e escolha um calendário.</li>
+        <li><b>Samsung:</b> abra o arquivo baixado (na notificação de cima ou em «Meus arquivos») → «Samsung Calendar» → Salvar.</li>
+        <li><b>Google Agenda no Android:</b> o app não abre arquivos: use o botão «Ao Google Agenda».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">O que foi marcado nos últimos dias</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">A ferramenta ajuda a lembrar e não dá orientação médica. Quando e como tomar um remédio – só conforme o médico ou o farmacêutico. Esqueceu uma dose? Pergunte ao farmacêutico o que fazer, e não dobre a dose por conta própria. Tudo fica salvo só neste celular.</p>
+  <p class="k-next">⏰ Lembrete de outra coisa – pagamento, aniversário, ligar? <a class="gold" href="/kelim/machshev/tizkoret/">Lembrete no celular para tudo</a> (a mesma lista).</p>
+  <p class="k-next">💊 Lista de remédios para imprimir e levar ao médico, com alergias: <a class="gold" href="/kelim/briut/trufot/">Meus medicamentos</a>. 🩺 Tem consulta? <a class="gold" href="/kelim/briut/rofe/">Preparar-se para a consulta médica</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lembrete de remédios que realmente toca na hora certa – entra no calendário do celular, com leitura em voz alta e letra grande, também para os pais. Grátis e sem baixar aplicativo:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lembrete de remédios que toca no horário certo</h2>
+  <p>"Já tomei o comprimido?" é uma das perguntas mais comuns em casa, principalmente quando há vários remédios em horários diferentes ou quando se cuida de um parente idoso. A maioria de quem procura um aplicativo de lembrete de remédios descobre que precisa baixá-lo, se cadastrar, aguentar anúncios e, às vezes, pagar. Aqui é diferente: você monta o lembrete em uma página só e o coloca no calendário que já está no celular. O calendário toca na hora certa todos os dias, mesmo com a página e o navegador fechados, sem conta e sem nada que saia do celular.</p>
+  <h3>Como criar um lembrete de remédios no celular, em três passos</h3>
+  <p>Escreva o que lembrar – nome do remédio e dose, ou qualquer outra coisa: beber água, medir pressão ou glicose, trocar o adesivo, a pílula, uma consulta de exame. Escolha um horário ou vários (manhã, meio-dia, tarde, noite, antes de dormir, ou qualquer outro horário) e com que frequência: todo dia, só em certos dias da semana, a cada alguns dias ou uma vez só. Também é possível definir uma data final, por exemplo para uma semana de antibiótico. No fim, toque em «Adicionar ao calendário do celular» no iPhone e no Samsung, ou em «Ao Google Agenda», e pronto.</p>
+  <h3>Como um despertador de remédios, só que no celular</h3>
+  <p>Quem procura um despertador que lembre de tomar comprimidos pode ativar aqui a leitura em voz alta: no horário marcado, a página diz em hebraico o que tomar, enquanto estiver aberta. O botão «Letra grande» aumenta toda a ferramenta, e o lembrete no calendário pode tocar de novo depois de dez minutos para quem não ouviu na primeira vez.</p>
+  <h3>O que já foi tomado hoje e quando a caixa acaba</h3>
+  <p>No topo da página aparece a lista do dia por horário, e você marca «Tomado» ou «Feito». O que já chegou na hora e ainda não foi marcado fica destacado em dourado, e as marcações zeram sozinhas toda manhã. Embaixo, você vê o que foi marcado em cada um dos últimos 14 dias. Se você escrever quantos comprimidos há na caixa, o número diminui a cada marcação, e a ferramenta avisa quando faltar uma semana – é a hora de comprar ou renovar a receita. A data de renovação pode entrar no calendário junto com o lembrete.</p>
+  <h3>Lembrete de remédios para pais idosos e cuidadores</h3>
+  <p>Há o campo "Para quem", então você pode gerenciar lembretes para a mamãe, o papai ou o vovô. Imprima um quadro semanal para a geladeira com espaços para marcar, envie a lista para os irmãos pelo WhatsApp e, no fim do dia, mande um resumo curto do que já foi tomado e do que ainda falta. O melhor é abrir a página no celular do pai ou da mãe e adicionar ali no calendário – assim o aviso aparece no celular dele.</p>
+  <h3>Privacidade e o que a ferramenta não faz</h3>
+  <p>Não há cadastro nem servidor. Os lembretes ficam salvos só no seu celular e entram só no seu calendário. A ferramenta ajuda a lembrar e não dá orientação médica: os horários e a dose são definidos com o médico ou o farmacêutico, e quem esqueceu uma dose pergunta ao farmacêutico o que fazer. Mais ferramentas de saúde: <a class="gold" href="/kelim/briut/trufot/">Meus medicamentos</a> – lista para imprimir com alergias, <a class="gold" href="/kelim/briut/madadim/">Diário de medições</a> de pressão e glicose, <a class="gold" href="/kelim/briut/rofe/">Preparar-se para a consulta médica</a>, e <a class="gold" href="/kelim/briut/">Todas as ferramentas de saúde</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Existe um aplicativo de lembrete de remédios grátis?</summary><p>Sim, e ele funciona sem baixar nada. Abra a página no celular, escreva o nome do remédio, escolha os horários e toque em adicionar ao calendário. O calendário do celular toca na hora certa todos os dias. Grátis, sem cadastro e sem anúncios, e tudo fica salvo só no celular. Também dá para adicionar a página à tela inicial, e aí ela abre como um aplicativo.</p></details>
+  <details><summary>O lembrete toca com a página fechada?</summary><p>Sim, depois de adicionar ao calendário. O aviso é enviado pelo calendário do celular, mesmo com a página e o navegador fechados. Os avisos e a leitura em voz alta da própria página funcionam só enquanto ela estiver aberta.</p></details>
+  <details><summary>Funciona no iPhone e no Samsung?</summary><p>Sim. No iPhone e no Samsung, o botão abre a inclusão no calendário do celular, e quem usa o Google Agenda toca no botão do Google Agenda. No Google Agenda, o aviso segue a configuração do calendário (às vezes 30 minutos antes), e dá para mudar para «na hora do evento» ao editar o evento.</p></details>
+  <details><summary>Dá para gerenciar lembretes de remédios de um pai idoso?</summary><p>Sim. Você escreve para quem é (mãe, pai, avô), imprime um quadro semanal para a geladeira e envia pelo WhatsApp aos irmãos a lista ou um resumo do que já foi tomado hoje. O melhor é adicionar os lembretes ao calendário do próprio celular do pai ou da mãe, para que o aviso toque lá.</p></details>
+  <details><summary>Tem lembrete com voz e letra grande?</summary><p>Sim. O botão «Ler em voz alta» lê o nome do remédio na hora certa, enquanto a página estiver aberta, e o botão «Letra grande» aumenta toda a ferramenta. No calendário você pode escolher o som do aviso, e há também a opção de o lembrete tocar de novo depois de 10 minutos.</p></details>
+  <details><summary>Como saber quando os comprimidos vão acabar?</summary><p>Escreva quantos comprimidos há na caixa, e a cada marcação de «Tomado» o número diminui. A ferramenta calcula para quantos dias isso dá e avisa quando faltar uma semana. Você também pode definir uma data para renovar a receita, e ela entra no calendário com o lembrete.</p></details>
+</section>
+<!--/seo-txt-->

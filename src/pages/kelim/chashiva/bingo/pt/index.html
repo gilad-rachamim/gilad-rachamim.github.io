@@ -1,0 +1,149 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machol_bingo_pt",
+ "title": "Cartelas de bingo para imprimir: gere e jogue",
+ "description": "Cartelas de bingo para imprimir: gere 30 cartelas diferentes em um clique, com suas palavras, números ou por tema. Depois é só você imprimir e jogar.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como preparar cartelas de bingo para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha bingo de palavras ou de números, digite as palavras (ou escolha um tema pronto), escolha o tamanho do tabuleiro e quantas cartelas você precisa, e toque em “Criar”. Cada cartela sai diferente. Toque em “Imprimir” ou “Arquivo PDF”, e você pode escolher 1, 2, 4 ou 6 cartelas em cada folha A4.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas palavras são necessárias para um bingo de 4 por 4?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pelo menos 16, mas para que as cartelas sejam realmente diferentes o ideal é ter 24 palavras ou mais. Em um tabuleiro de 5×5 com casa livre são necessárias pelo menos 24 palavras, e recomendam-se 36. Em um tabuleiro de 3×3 com casa livre são necessárias pelo menos 8, e recomendam-se 12.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para fazer um bingo por tema sem digitar as palavras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha “Por tema” e toque em um tema pronto (Chanucá, Purim, Pessach, animais, frutas e verduras, o corpo humano, o espaço, a Terra de Israel, profissões, inglês e mais) e as palavras aparecem na hora. Você pode apagar, trocar e acrescentar antes de criar as cartelas.\"}}, {\"@type\": \"Question\", \"name\": \"Como se joga bingo na sala de aula?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entregue uma cartela para cada aluno. O animador sorteia um item, lê em voz alta, e as crianças que o têm marcam. O primeiro que completa uma fila, coluna ou diagonal grita “bingo!” e ganha. Dá para continuar até preencher a cartela. No bingo de palavras em inglês o animador pode ler a tradução em hebraico, e as crianças procuram a palavra em inglês.\"}}, {\"@type\": \"Question\", \"name\": \"Como confiro se o bingo de alguém está correto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada cartela tem um número. No modo animador digite o número e toque em “Conferir”: a ferramenta mostra a cartela com tudo o que já saiu marcado, e diz se há uma linha completa. Serve tanto para cartelas impressas quanto para cartelas no celular.\"}}, {\"@type\": \"Question\", \"name\": \"O gerador é grátis? Posso distribuir as cartelas na sala de aula?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo é grátis, sem cadastro e sem anúncios, e você pode imprimir e distribuir quantas quiser: na sala de aula, no jardim de infância, no movimento juvenil e em casa. As listas são guardadas apenas no seu celular ou computador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-pt.js\" defer></script><script src=\"/assets/machol-core-pt.js\" defer></script><script src=\"/assets/machol-bingo-pt.js\" defer></script>",
+ "og_title": "Cartelas de bingo para imprimir: gere grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Gerador de bingo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cartelas de bingo para imprimir</h1>
+  <p class="sub">Digite palavras, escolha um tema ou jogue com números, e obtenha uma cartela diferente para cada participante. Imprima, salve como PDF ou envie um link para que cada um jogue no seu celular. Grátis e sem cadastro.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 Convidaram você para jogar bingo</span><b id="bg-from-t">bingo</b>
+    <p class="note">Esta é a sua cartela. Toque na palavra quando o animador a ler. Uma linha completa (vertical, horizontal ou diagonal): bingo!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Apagar as marcas</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Outra cartela</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Criar meu próprio bingo</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> O que vai ter nas cartelas?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Tipo de bingo">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Bingo de palavras</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Bingo de números</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">A partir do número</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">Até o número</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Bingo clássico: colunas B-I-N-G-O, cada uma com sua própria faixa de números</label></div>
+      <p class="note">O clássico: do 1 ao 75 em um tabuleiro de 5×5. Para os menores: do 1 ao 20 em um tabuleiro de 3×3. Para praticar a tabuada: digite no modo palavras “6×7” e similares.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> As cartelas</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Tamanho do tabuleiro</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · pequenos</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · clássico</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Quantas cartelas</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Cartelas por folha</label><select id="bg-per"><option value="1">1 – grande</option><option value="2">2</option><option value="4">4</option><option value="6">6 – pequenas</option></select></div>
+        <div class="field"><label for="bg-title">Título <span class="opt">(opcional)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Bingo de Chanucá do 3º ano"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Casa livre no centro</label><input id="bg-ft" type="text" maxlength="14" placeholder="Livre ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Casa livre no centro (em tabuleiros de 3×3 e 5×5)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Desenhinho ao lado da palavra (para os menores)</label>
+        <label><input type="checkbox" id="bg-name"> Linha para o nome</label>
+        <label><input type="checkbox" id="bg-callp"> Folha do animador com todos os elementos</label>
+        <label><input type="checkbox" id="bg-slips"> Papelzinhos para recortar e sortear</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Criar as cartelas de bingo</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> As cartelas estão prontas</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="Cartela anterior">›</button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="Próxima cartela">‹</button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 Arquivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Cada um no seu celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Copiar link</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Outras cartelas</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Modo animador: sorteie e leia em voz alta</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Sortear</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 De novo</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo">↩ Desfazer</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">Nova partida</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Ler em voz alta</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="O que já saiu"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">Alguém gritou “bingo!”? Número da cartela:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk">✓ Conferir a cartela</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> Assim vai aparecer na folha</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Mais geradores: <a class="gold" href="/kelim/chashiva/tashbetz/">Gerador de palavras cruzadas</a> · <a class="gold" href="/kelim/chashiva/tifzoret/">Gerador de caça-palavras</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorir por números</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gerador de bingo grátis: cartelas diferentes para cada criança, com palavras, números ou por tema. Para imprimir ou no celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Gerador de bingo: cartela diferente para cada participante</h2>
+  <p>O bingo é um dos jogos mais simples que existem, e por isso funciona em todo lugar: na sala de aula, no jardim de infância, em uma festa de aniversário, em uma noite em família, em um centro para idosos e nas festas. Cada participante recebe uma cartela com casas, o animador sorteia e lê um item de cada vez, e quem completa uma linha (horizontal, vertical ou diagonal) grita “bingo!”. O que torna o jogo justo é que cada cartela é diferente das outras. É exatamente isso que o gerador faz por você: você decide o que vai ter nas cartelas e ele prepara 30 cartelas diferentes entre si (ou quantas precisar, até 200), organizadas em folhas para imprimir.</p>
+  <h3>Três maneiras de preparar as palavras</h3>
+  <p><b>Eu escrevo:</b> Digite suas próprias palavras, uma por linha ou separadas por vírgulas: vocabulário da turma, nomes das crianças da sala, operações como “6×7”. <b>Por tema:</b> Digite um tema ou toque em um dos que já estão prontos (Chanucá, Purim, Pessach, animais, o corpo humano, o espaço, a Terra de Israel, inglês e mais) e na hora você recebe uma lista de palavras já preparada, que pode alterar. <b>As duas coisas:</b> Digite algumas palavras suas e o gerador completa o resto com o tema que você escolheu.</p>
+  <h3>Bingo de números 1–75 e bingo de palavras para a sala de aula</h3>
+  <p>No bingo clássico de números o tabuleiro é de 5×5, com colunas B-I-N-G-O: cada coluna tem sua própria faixa de números, e no centro há uma casa livre. Para os menores, o ideal é um tabuleiro de 3×3 com números até o 20, ou um bingo de palavras com um desenhinho ao lado de cada palavra. Uma regra prática importante: tenha pelo menos uma vez e meia mais palavras do que casas (em um tabuleiro de 4×4, 24 palavras); senão, as cartelas ficam muito parecidas e vários alunos chegam ao bingo ao mesmo tempo. O gerador avisa quando há poucas palavras.</p>
+  <h3>Folha do animador, papelzinhos para recortar e conferência das cartelas</h3>
+  <p>Junto com as cartelas é impressa uma folha do animador com todos os elementos e uma casa para marcar, e você pode acrescentar uma folha de papelzinhos para recortar e sortear de um chapéu. Em cada cartela é impresso um número. Quando alguém gritar “bingo!”, digite o número da cartela no modo animador e veja na hora se a pessoa realmente tem uma linha completa de acordo com o que já saiu, sem discussão. O modo animador ainda sorteia por você e lê cada item em voz alta, em hebraico e em inglês.</p>
+  <h3>Bingo no celular, sem imprimir</h3>
+  <p>Não tem impressora? Toque em “Cada um no seu celular” e envie o link para o grupo de WhatsApp da turma ou da família. Cada pessoa que abrir o link recebe a sua própria cartela, marca com um toque, e o celular avisa quando ela tem uma linha. O animador sorteia na própria tela: é ótimo também para uma aula pelo Zoom e para uma família espalhada em várias casas.</p>
+  <h3>Ideias para o bingo</h3>
+  <p><a class="gold" href="/kelim/chashiva/bingo/yeladim/">Bingo para crianças com desenhos</a> Para o jardim de infância e a sala de aula, bingo de Chanucá e das festas, bingo de aniversário, bingo em inglês para praticar vocabulário, bingo da tabuada, bingo “encontre alguém que...” para começar o ano, e bingo de lembranças para os avós. Quer mais atividades com as mesmas palavras? Prepare com elas <a class="gold" href="/kelim/chashiva/tifzoret/">um caça-palavras para imprimir,</a> ou <a class="gold" href="/kelim/chashiva/tashbetz/">palavras cruzadas personalizadas</a>; para os sorteios há uma <a class="gold" href="/kelim/chashiva/galgal/">roleta da sorte</a> e <a class="gold" href="/kelim/chashiva/hagrala/">, o sorteio de nomes</a>, e os professores também têm um <a class="gold" href="/limudim/dapim/">gerador de folhas de exercícios de matemática</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como preparar cartelas de bingo para imprimir?</summary><p>Escolha bingo de palavras ou de números, digite as palavras (ou escolha um tema pronto), escolha o tamanho do tabuleiro e quantas cartelas você precisa, e toque em “Criar”. Cada cartela sai diferente. Toque em “Imprimir” ou “Arquivo PDF”, e você pode escolher 1, 2, 4 ou 6 cartelas em cada folha A4.</p></details>
+  <details><summary>Quantas palavras são necessárias para um bingo de 4 por 4?</summary><p>Pelo menos 16, mas para que as cartelas sejam realmente diferentes o ideal é ter 24 palavras ou mais. Em um tabuleiro de 5×5 com casa livre são necessárias pelo menos 24 palavras, e recomendam-se 36. Em um tabuleiro de 3×3 com casa livre são necessárias pelo menos 8, e recomendam-se 12.</p></details>
+  <details><summary>Dá para fazer um bingo por tema sem digitar as palavras?</summary><p>Sim. Escolha “Por tema” e toque em um tema pronto (Chanucá, Purim, Pessach, animais, frutas e verduras, o corpo humano, o espaço, a Terra de Israel, profissões, inglês e mais) e as palavras aparecem na hora. Você pode apagar, trocar e acrescentar antes de criar as cartelas.</p></details>
+  <details><summary>Como se joga bingo na sala de aula?</summary><p>Entregue uma cartela para cada aluno. O animador sorteia um item, lê em voz alta, e as crianças que o têm marcam. O primeiro que completa uma fila, coluna ou diagonal grita “bingo!” e ganha. Dá para continuar até preencher a cartela. No bingo de palavras em inglês o animador pode ler a tradução em hebraico, e as crianças procuram a palavra em inglês.</p></details>
+  <details><summary>Como confiro se o bingo de alguém está correto?</summary><p>Cada cartela tem um número. No modo animador digite o número e toque em “Conferir”: a ferramenta mostra a cartela com tudo o que já saiu marcado, e diz se há uma linha completa. Serve tanto para cartelas impressas quanto para cartelas no celular.</p></details>
+  <details><summary>O gerador é grátis? Posso distribuir as cartelas na sala de aula?</summary><p>Sim. Tudo é grátis, sem cadastro e sem anúncios, e você pode imprimir e distribuir quantas quiser: na sala de aula, no jardim de infância, no movimento juvenil e em casa. As listas são guardadas apenas no seu celular ou computador.</p></details>
+</section>
+<!--/seo-txt-->

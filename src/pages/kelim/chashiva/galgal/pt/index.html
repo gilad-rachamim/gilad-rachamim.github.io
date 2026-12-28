@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_galgal_pt",
+ "title": "Roleta aleatória online grátis: gire agora",
+ "description": "Roleta aleatória online grátis: digite nomes ou opções, gire e deixe a sorte escolher. Para turma, festa ou sorteio, sem cadastro. Gire a sua!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como adicionar nomes à roda da sorte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite na caixa um nome ou opção por linha, ou cole uma lista pronta. A roda se atualiza na hora.\"}}, {\"@type\": \"Question\", \"name\": \"A roda é realmente ao acaso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Cada opção tem a mesma probabilidade em cada giro, e a escolha é feita no seu dispositivo com o gerador aleatório do navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para tirar quem já saiu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Marque «Tirar da roda quem sair sorteado» ou toque em «Tirar da roda» depois do giro. «Devolver todos» restaura a lista completa.\"}}, {\"@type\": \"Question\", \"name\": \"Posso compartilhar a roda que criei?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. «Enviar a roda» cria um link para o WhatsApp. Quem abrir recebe a mesma roda com as mesmas opções.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas opções cabem na roda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 300. Com mais de 120 opções, os nomes não são escritos na roda, mas o sorteado aparece em destaque.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-pt.js\" defer></script>",
+ "og_title": "Roleta aleatória online grátis: gire agora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Roda da sorte",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Roleta aleatória online: a roleta da sorte</h1>
+  <p class="sub">Digite nomes ou opções, gire a roda e ela escolhe. Para a turma, a família, uma festa e qualquer decisão pequena.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Roleta"></canvas><button class="gr-hub" type="button" id="gr-spin">Girar</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Girar a roleta</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">O que há na roleta? <span class="opt">(uma linha por nome ou opção)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Embaralhar</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Esvaziar</button></div>
+    <div class="field"><label for="gr-title">Nome da roleta <span class="opt">(opcional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Roletas prontas</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">O que comemos?</button><button type="button" data-preset="yesno">Sim ou não</button><button type="button" data-preset="nums">Número 1–10</button><button type="button" data-preset="chores">Tarefas de casa</button><button type="button" data-preset="prizes">Roleta de prêmios</button><button type="button" data-preset="names">Nomes</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Tirar da roleta quem sair</label><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Quem saiu</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar os resultados</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copiar</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Apagar</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a roleta</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copiar link da roleta</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Tela cheia</button></div>
+  <p class="gr-fair gr-hide">A escolha é totalmente aleatória e feita no seu dispositivo. Nada é enviado para lugar nenhum e não temos como influenciar o resultado.</p>
+  <nav class="gr-links gr-hide" aria-label="Mais formas de sortear"><a href="/kelim/chashiva/galgal/" aria-current="page">🎡 Roleta da sorte</a><a href="/kelim/chashiva/galgal-shemot/">👥 Roleta de nomes</a><a href="/kelim/chashiva/hagrala/">🎟 Sorteio</a><a href="/kelim/chashiva/kubiya/">🎲 Jogar dado</a><a href="/kelim/chashiva/matbea/">🌳 Jogar moeda</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Roleta da sorte grátis: digite nomes ou opções, gire e a roleta escolhe:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+
+<nav class="gr-links" aria-label="Mais roletas"><a href="/kelim/chashiva/galgal/" aria-current="page">🎡 Roleta da sorte</a><a href="/kelim/chashiva/galgal/ken-o-lo/">Roleta sim ou não</a><a href="/kelim/chashiva/galgal/sheelot/">Roleta de perguntas</a><a href="/kelim/chashiva/galgal-shemot/">Roda de nomes</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Roda da sorte online: digite, gire e a roda decide</h2>
+  <p>A roda da sorte é a forma mais divertida de escolher ao acaso. Escreva em cada linha um nome ou opção, toque em «Girar», e a roda gira e para em uma delas. Serve para a escola e o jardim de infância, uma noite em família, uma festa de aniversário, a entrega de prêmios, um sorteio entre amigos e também para decisões pequenas: o que se janta, qual filme assistir e quem lava a louça.</p>
+  <h3>Como usar</h3>
+  <p>Apague o exemplo e digite suas opções, uma por linha. Também pode colar uma lista completa. Dê um nome à roda e toque na roda ou no botão. Depois do giro você vê quem saiu, e pode girar outra vez ou tirá-lo da roda. Também há rodas prontas: sim ou não, números, tarefas de casa e roda de prêmios.</p>
+  <h3>Envie a roda com um link</h3>
+  <p>O botão «Enviar a roda» cria um link com todas as opções que você escreveu. Quem abrir recebe a mesma roda e pode girá-la. Assim você prepara uma só roda para a turma inteira ou para a família toda. «Tela cheia» mostra só a roda, em destaque, para um projetor ou uma televisão.</p>
+  <h3>Um sorteio justo</h3>
+  <p>A cada giro, cada opção tem exatamente a mesma probabilidade. A escolha é feita no seu dispositivo, com o gerador de números aleatórios do navegador, e nada é enviado para lugar nenhum. Quer que uma opção saia mais? Escreva-a em várias linhas. Precisa sortear vários vencedores ao mesmo tempo? Você tem o <a href="/kelim/chashiva/hagrala/">Sorteio de nomes e números</a>, e também <a href="/kelim/chashiva/kubiya/">Jogar um dado</a> e <a href="/kelim/chashiva/matbea/">Jogar uma moeda</a>.</p>
+  <h3>Ideias para a roda da sorte</h3>
+  <p>Na sala de aula: quem responde a próxima pergunta, quem apaga o quadro ou qual assunto se revisa hoje. Em casa: o que se janta, quem escolhe o filme e qual tarefa cada filho faz. No trabalho: quem apresenta primeiro na reunião e quem ganha um sorteio entre os funcionários. Em eventos: uma roda de perguntas para se conhecerem ou uma roda de desafios para uma festa. Cada ideia vira uma roda própria em um minuto, e você pode salvá-la em um link e usá-la de novo.</p>
+  <h3>Roda da sorte para a escola e o jardim de infância</h3>
+  <p>As professoras usam a roda da sorte para escolher um aluno que responda, distribuir turnos, definir a ordem das apresentações ou sortear um pequeno prêmio no fim da aula. Digite uma vez os nomes das crianças, projete no quadro, e a cada giro a roda escolhe uma criança. Como é ao acaso e fica à vista na tela, nenhuma criança sente que foi escolhida de propósito, e a turma espera com curiosidade em quem a roda vai parar.</p>
+  <h3>Roda da sorte para festas, família e trabalho</h3>
+  <p>Em um aniversário, a roda decide quem recebe um desafio ou quem abre um presente. Em casa, decide o que se janta, qual filme assistir ou quem lava a louça. Na equipe de trabalho, escolhe quem apresenta primeiro na reunião ou quem leva o bolo na quinta. Quando há várias boas opções e ninguém quer decidir, um giro encerra o assunto sem discussão. Funciona no celular e no computador, grátis, sem cadastro nem anúncios, e sem limite de giros.</p>
+  <h3>Dicas para uma roda justa</h3>
+  <p>Digite todas as opções antes do primeiro giro e combine de antemão com todos que o resultado vale. Se quiser dar mais chance a uma opção, escreva-a duas vezes. Com muitos participantes, vale girar na frente de todos ou projetar a tela, para que se veja que o resultado é ao acaso. E se a ninguém agradar o resultado, é sinal de que já sabiam o que queriam, e isso também é uma resposta.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como adicionar nomes à roda da sorte?</summary><p>Digite na caixa um nome ou opção por linha, ou cole uma lista pronta. A roda se atualiza na hora.</p></details>
+  <details><summary>A roda é realmente ao acaso?</summary><p>Sim. Cada opção tem a mesma probabilidade em cada giro, e a escolha é feita no seu dispositivo com o gerador aleatório do navegador.</p></details>
+  <details><summary>Dá para tirar quem já saiu?</summary><p>Sim. Marque «Tirar da roda quem sair sorteado» ou toque em «Tirar da roda» depois do giro. «Devolver todos» restaura a lista completa.</p></details>
+  <details><summary>Posso compartilhar a roda que criei?</summary><p>Sim. «Enviar a roda» cria um link para o WhatsApp. Quem abrir recebe a mesma roda com as mesmas opções.</p></details>
+  <details><summary>Quantas opções cabem na roda?</summary><p>Até 300. Com mais de 120 opções, os nomes não são escritos na roda, mas o sorteado aparece em destaque.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

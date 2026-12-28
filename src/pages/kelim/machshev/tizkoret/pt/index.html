@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tizkoret_pt",
+ "title": "Lembretes no celular: crie o seu com hora e repetição",
+ "description": "Lembretes no celular para pagamentos, aniversários e remédio de sede: beber água. Escolha a frequência e crie o seu, grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como crio um lembrete no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva o que lembrar, escolha o horário e a frequência: todos os dias, certos dias, todo mês, todo ano ou uma única vez. Toque em «Adicionar à agenda do celular» no iPhone e no Samsung, ou em «Para a agenda do Google», e a agenda vai tocar na hora certa. Sem baixar nenhum app e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Como crio um lembrete diário que se repita todos os dias?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha «Todos os dias» e um horário ou vários. O lembrete entra na agenda como um evento que se repete e toca todo dia na mesma hora até você apagá-lo ou até a data final que escolher.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para criar um lembrete mensal para um pagamento ou anual para um aniversário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. «Cada mês» se repete na mesma data todos os meses (por exemplo, a taxa de condomínio no dia 10), e «Cada ano» se repete na mesma data todos os anos (aniversário, aniversário de casamento, renovação do seguro). Você pode acrescentar um aviso prévio: 15 minutos, uma hora, um dia ou uma semana antes.\"}}, {\"@type\": \"Question\", \"name\": \"O lembrete toca com a página fechada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, depois de adicionar à agenda. O aviso é enviado pela agenda do celular, mesmo com a página e o navegador fechados. Os avisos e a leitura em voz alta da própria página funcionam somente enquanto ela estiver aberta.\"}}, {\"@type\": \"Question\", \"name\": \"Existe lembrete por voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão «Ler em voz alta» lê o lembrete na hora marcada, enquanto a página estiver aberta. Na agenda do celular você pode escolher o som do aviso, e há também uma opção para o lembrete tocar de novo aos 10 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona no iPhone, no Samsung e na agenda do Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No iPhone e no Samsung o botão abre a opção de adicionar à agenda do celular, e para o Google há um botão separado. Na agenda do Google o aviso segue a configuração da agenda (às vezes 30 minutos antes), e você pode mudá-lo para «na hora do evento» editando o evento.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-pt.js\" defer></script>",
+ "og_title": "Lembretes: crie o seu no celular",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Lembretes no celular",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lembretes no celular para não esquecer nada</h1>
+  <p class="sub">Um pagamento, um aniversário, uma ligação, levar o lixo para fora. Escolha horário e frequência e adicione à agenda com um toque. O lembrete toca na hora certa, mesmo com a página fechada. Grátis, sem cadastro e sem aplicativo.</p>
+</header>
+<div class="tool" data-tz-mode="klali">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Ativar avisos com a página aberta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Ler em voz alta</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Letra grande</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Avisar a família o que foi tomado</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Novo lembrete</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">Que tipo de lembrete é?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">O que você precisa lembrar?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Pagar o IPTU / ligar para a vó / aniversário da Noa"></div>
+    <div class="field"><label for="tz-who">Para quem? <span class="opt">(opcional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mamãe / vovô / eu"></div>
+    <div class="field"><span class="label" id="tz-presets-l">A que horas? <span class="opt">(pode escolher vários)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Outro horário"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Outro horário</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">Com que frequência?</label>
+      <select id="tz-rep"><option value="d">Todo dia</option><option value="w">Só alguns dias da semana</option><option value="n">A cada alguns dias</option><option value="o">Uma vez</option><option value="m">Todo mês</option><option value="y">Todo ano</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">Quais dias?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">A cada quantos dias?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">A partir da data</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Até <span class="opt">(opcional: por exemplo, fim de um tratamento)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Nota <span class="opt">(opcional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="O número de telefone / o que levar"></div>
+    <details class="tz-more" id="tz-more"><summary>Mais opções: avisar antes e um segundo lembrete</summary>
+      <input id="tz-stock" type="hidden">
+      <input id="tz-refill" type="hidden">
+      <div class="field"><label for="tz-pre">Avisar também antes? <span class="opt">(no calendário)</span></label><select id="tz-pre"><option value="">Não, só na hora</option><option value="PT15M">15 minutos antes</option><option value="PT1H">Uma hora antes</option><option value="P1D">Um dia antes</option><option value="P7D">Uma semana antes</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Avisar de novo 10 minutos depois (no calendário)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Salvar o lembrete</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancelar a edição</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Meus lembretes</h3>
+    <p class="note">Para que o lembrete toque mesmo com a página fechada, toque em «Adicionar ao calendário do celular» (iPhone e Samsung) ou «Ao Google Agenda».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Todos os lembretes para o calendário, de uma vez</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimir um calendário semanal para a geladeira</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a lista para a família</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>O arquivo foi baixado. E agora?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> abre uma janela: toque em «Adicionar tudo» e escolha um calendário.</li>
+        <li><b>Samsung:</b> abra o arquivo baixado (na notificação de cima ou em «Meus arquivos») → «Samsung Calendar» → Salvar.</li>
+        <li><b>Google Agenda no Android:</b> o app não abre arquivos: use o botão «Ao Google Agenda».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">O que foi marcado nos últimos dias</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">Tudo fica salvo só neste celular, sem cadastro. Os lembretes entram somente na sua agenda.</p>
+  <p class="k-next">💊 Lembretes de medicamentos, com contagem de comprimidos e renovação de receita: <a class="gold" href="/kelim/briut/tizkorot/">Lembrete de remédios</a> (a mesma lista). 🛂 Vencimento de passaporte, habilitação e seguro: <a class="gold" href="/bait/mismachim/">os documentos da casa</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lembrete no celular para tudo – diário, semanal, mensal ou uma vez só. Entra na agenda e toca na hora certa, mesmo com a página fechada. Grátis e sem aplicativo:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<p class="k-next no-print">🏢 Quer pendurar um aviso de lembrete no prédio? <a href="/bait/hodaa-ladayarim/">Crie um aviso para os vizinhos, com layout e o importante em vermelho</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lembrete no celular que toca na hora certa, sem aplicativo</h2>
+  <p>Todos esquecemos coisas: a taxa de condomínio, o aniversário do amigo, a ligação que prometemos à mãe, o lixo na véspera da coleta. O celular sabe avisar, mas nem sempre fica claro como criar um lembrete que se repita sozinho, no iPhone ou no Samsung. Aqui é simples: escreva numa única página o que lembrar e toque para adicionar à agenda que você já tem no celular. A agenda toca na hora certa, mesmo com a página fechada, e repete tudo o que for preciso.</p>
+  <h3>Lembrete diário, semanal, mensal ou anual</h3>
+  <p>Escolha um horário ou vários, e a frequência: todos os dias (beber água, sair para caminhar), só em certos dias da semana (lixo domingo e quarta, uma aula na terça), a cada certo número de dias, todo mês na mesma data (aluguel, taxa de condomínio, conta de luz), todo ano (aniversário, aniversário de casamento, renovação do seguro) ou uma única vez (uma consulta, uma reunião, uma entrega). Também pode definir uma data final.</p>
+  <h3>Avisar antes e avisar de novo</h3>
+  <p>Para um aniversário convém saber com um dia de antecedência, para dar tempo de comprar um presente; para um pagamento, uma semana antes. Em cada lembrete você pode acrescentar um aviso prévio: 15 minutos, uma hora, um dia ou uma semana antes. E para quem não ouviu na primeira vez, o lembrete da agenda pode tocar de novo dez minutos depois.</p>
+  <h3>Lembrete por voz e letra grande</h3>
+  <p>O botão «Ler em voz alta» lê o lembrete na hora marcada, enquanto a página estiver aberta, como um despertador que fala. O botão «Letra grande» aumenta a ferramenta, o que ajuda especialmente pais e pessoas idosas. No topo da página há uma lista do que está para hoje, e marca-se «Feito» em cada item concluído.</p>
+  <h3>Para toda a família, sem compartilhar dados</h3>
+  <p>Envie a lista pelo WhatsApp para a família, imprima uma agenda semanal para a geladeira e mande um aviso do que já foi feito hoje. Não há cadastro nem servidor: os lembretes ficam salvos só no seu celular e entram somente na sua agenda. Para os medicamentos há o <a class="gold" href="/kelim/briut/tizkorot/">Lembrete de remédios</a> com contagem de comprimidos e renovação de receita, na mesma lista. Para o vencimento de passaporte, habilitação e seguro: <a class="gold" href="/bait/mismachim/">os documentos da casa</a>. E mais <a class="gold" href="/kelim/machshev/">a seção de computador e celular</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como crio um lembrete no celular?</summary><p>Escreva o que lembrar, escolha o horário e a frequência: todos os dias, certos dias, todo mês, todo ano ou uma única vez. Toque em «Adicionar à agenda do celular» no iPhone e no Samsung, ou em «Para a agenda do Google», e a agenda vai tocar na hora certa. Sem baixar nenhum app e sem cadastro.</p></details>
+  <details><summary>Como crio um lembrete diário que se repita todos os dias?</summary><p>Escolha «Todos os dias» e um horário ou vários. O lembrete entra na agenda como um evento que se repete e toca todo dia na mesma hora até você apagá-lo ou até a data final que escolher.</p></details>
+  <details><summary>Dá para criar um lembrete mensal para um pagamento ou anual para um aniversário?</summary><p>Sim. «Cada mês» se repete na mesma data todos os meses (por exemplo, a taxa de condomínio no dia 10), e «Cada ano» se repete na mesma data todos os anos (aniversário, aniversário de casamento, renovação do seguro). Você pode acrescentar um aviso prévio: 15 minutos, uma hora, um dia ou uma semana antes.</p></details>
+  <details><summary>O lembrete toca com a página fechada?</summary><p>Sim, depois de adicionar à agenda. O aviso é enviado pela agenda do celular, mesmo com a página e o navegador fechados. Os avisos e a leitura em voz alta da própria página funcionam somente enquanto ela estiver aberta.</p></details>
+  <details><summary>Existe lembrete por voz?</summary><p>Sim. O botão «Ler em voz alta» lê o lembrete na hora marcada, enquanto a página estiver aberta. Na agenda do celular você pode escolher o som do aviso, e há também uma opção para o lembrete tocar de novo aos 10 minutos.</p></details>
+  <details><summary>Funciona no iPhone, no Samsung e na agenda do Google?</summary><p>Sim. No iPhone e no Samsung o botão abre a opção de adicionar à agenda do celular, e para o Google há um botão separado. Na agenda do Google o aviso segue a configuração da agenda (às vezes 30 minutos antes), e você pode mudá-lo para «na hora do evento» editando o evento.</p></details>
+</section>
+<!--/seo-txt-->
