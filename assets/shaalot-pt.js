@@ -33,7 +33,7 @@
     var g = function (n) { return form.elements[n].value.trim(); };
     var body = { text: g('text'), nick: g('nick'), email: g('email'), ok: form.elements.ok.checked, hp: g('_honey'), page: form.getAttribute('data-shaalot') };
     btn.disabled = true; btn.textContent = 'Enviando…'; msg.textContent = '';
-    fetch(API + '/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    Promise.race([fetch(API + '/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), new Promise(function (_, no) { setTimeout(function () { no(new Error('network timeout')); }, 20000); })])
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw new Error(j.error || '');

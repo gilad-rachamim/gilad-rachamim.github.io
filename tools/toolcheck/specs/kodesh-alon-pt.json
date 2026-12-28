@@ -3,6 +3,10 @@
  "inherit": false,
  "steps": [
   {
+   "select": "#al-mode",
+   "value": "sefer"
+  },
+  {
    "fill": "#al-btitle",
    "value": "Folha Teste da Paz"
   }

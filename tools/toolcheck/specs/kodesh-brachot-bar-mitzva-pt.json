@@ -13,7 +13,7 @@
  ],
  "expect": {
   "selector": "#pr-out",
-  "contains": "na semana da parashá וארא"
+  "contains": "na semana da parashá Vaera"
  },
  "timeout": 60
 }

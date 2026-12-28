@@ -4,7 +4,7 @@
  "steps": [
   {
    "fill": "[data-tv=\"q\"]",
-   "value": "קומקום חשמלי"
+   "value": "כלי מתכת"
   }
  ],
  "expect": {

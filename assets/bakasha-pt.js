@@ -11,8 +11,10 @@
   function used(how, extra) { if (window.toolUsed) window.toolUsed('kelim_bakasha', Object.assign({ how: how }, extra || {})); }
   function call(path, body, key) {
     var h = {}; if (body) h['Content-Type'] = 'application/json'; if (key) h['X-Admin-Key'] = key;
-    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+    var req = fetch(API + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+    // שרת תקוע: אחרי 20 שניות מציגים שגיאה במקום לחכות בלי סוף
+    return Promise.race([req, new Promise(function (_, no) { setTimeout(function () { no(new Error('network timeout')); }, 20000); })]);
   }
   function count(v) { return v > 1 ? v + ' pessoas querem' : 'Pedido por uma pessoa'; }
 
