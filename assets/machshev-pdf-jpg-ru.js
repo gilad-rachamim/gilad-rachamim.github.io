@@ -40,13 +40,23 @@
   function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(b / 1024)) + ' КБ'; }
   function msg(t, cls) { var m = $('pj-msg'); m.textContent = t; m.className = cls || ''; }
   var loaded = {};
-  function script(src) {
+  function script(src, name) {
     if (loaded[src]) return loaded[src];
     loaded[src] = new Promise(function (ok, bad) {
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { delete loaded[src]; bad(new Error('load')); };
+      var s = document.createElement('script'), t = setTimeout(fail, 60000);
+      function fail() { clearTimeout(t); s.remove(); delete loaded[src]; bad(new Error('load')); }
+      s.src = src; s.onload = function () { clearTimeout(t); if (window[name]) ok(); else fail(); }; s.onerror = fail;
       document.head.appendChild(s);
     });
     return loaded[src];
+  }
+  // worker של PDF.js שלא נטען (סינון אינטרנט) לא מחזיר תשובה אף פעם, לכן יש מגבלת זמן לפתיחה
+  function openPdf(data) {
+    var task = window.pdfjsLib.getDocument({ data: data, isEvalSupported: false });
+    return new Promise(function (ok, bad) {
+      var t = setTimeout(function () { bad(new Error('load')); task.destroy(); }, 60000);
+      task.promise.then(function (d) { clearTimeout(t); ok(d); }, function (e) { clearTimeout(t); bad(/worker/i.test(e && e.message) ? new Error('load') : e); });
+    });
   }
   function radio(name, def) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : def; }
   function fmt() { return radio('pj-fmt', 'jpg'); }
@@ -87,11 +97,11 @@
   function openDoc() {
     var key = isSample ? 'sample' : file;
     if (doc && docFor === key) return Promise.resolve(doc);
-    return script(V + 'pdfjs/pdf.min.js').then(function () {
+    return script(V + 'pdfjs/pdf.min.js', 'pdfjsLib').then(function () {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
       return source();
     }).then(function (buf) {
-      return window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false }).promise;
+      return openPdf(new Uint8Array(buf.slice(0)));
     }).then(function (d) { if (doc && doc !== d) try { doc.destroy(); } catch (e) {} doc = d; docFor = key; return d; });
   }
 
@@ -138,8 +148,8 @@
     var p = plan(); if (busy || p.error) return;
     busy = true; reset(); preview(); $('pj-box').hidden = false; msg('Конвертируем…', '');
     var f = fmt(), q = dpi(), ext = f === 'jpg' ? '.jpg' : '.png', b = base(), shrunk = false;
-    var libs = [script(V + 'pdfjs/pdf.min.js')];
-    if (p.pages.length > 1) libs.push(script(V + 'jszip/jszip-3.10.1.min.js'));
+    var libs = [script(V + 'pdfjs/pdf.min.js', 'pdfjsLib')];
+    if (p.pages.length > 1) libs.push(script(V + 'jszip/jszip-3.10.1.min.js', 'JSZip'));
     Promise.all(libs).then(openDoc).then(function (d) {
       var chain = Promise.resolve(), grid = $('pj-grid');
       p.pages.forEach(function (n, i) {

@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/sugei-meshulashim/",
+ "steps": [
+  {
+   "click": "button[data-ex=\"5,5,5\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#g110e-out",
+  "contains": "משולש חד זווית, שווה צלעות. זוויות בערך:"
+ },
+ "timeout": 30
+}

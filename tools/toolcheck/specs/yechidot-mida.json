@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/yechidot-mida/",
+ "steps": [
+  {
+   "fill": "#g110d-val",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": ".g110d-res",
+  "contains": "7,000"
+ },
+ "timeout": 30
+}

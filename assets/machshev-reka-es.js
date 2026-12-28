@@ -21,19 +21,29 @@
   function say(t, cls) { msg.textContent = t || ''; msg.className = 'rk-msg' + (cls ? ' ' + cls : ''); }
 
   // ---------- worker ----------
-  var worker = null, waiters = {};
+  var worker = null, waiters = {}, timer = null;
+  // שגיאה או הורדה תקועה: עוצרים את ה-worker ומשחררים את כל מי שמחכה
+  function fail(msg) {
+    clearTimeout(timer);
+    if (worker) worker.terminate();
+    worker = null;
+    Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error(msg)); delete waiters[k]; });
+  }
+  function kick(ms) { clearTimeout(timer); timer = setTimeout(function () { fail('load'); }, ms || 60000); }
   function getWorker() {
     if (worker) return worker;
     worker = new Worker('/assets/studio-bg-worker.js', { type: 'module' });
     worker.onmessage = function (ev) {
       var m = ev.data || {};
+      if (m.type === 'progress' || m.type === 'alive') kick(m.stage ? 240000 : 0); // בשלבי ההכנה והזיהוי נותנים יותר זמן
+      else clearTimeout(timer);
       if (m.type === 'progress') {
         if (m.stage === 'run') { say(L10N({ he: 'Detectando el fondo y el sujeto… (unos segundos)', es: 'Detectando el fondo y el sujeto… (unos segundos)' })); prog.hidden = true; }
         else if (!m.cached) { prog.hidden = false; bar.style.width = Math.round(m.p * 100) + '%'; say(L10N({ he: 'Descargando la herramienta para quitar el fondo, solo la primera vez: ', es: 'Descargando la herramienta para quitar el fondo, solo la primera vez: ' }) + Math.round(m.p * 100) + '%'); }
       } else if (m.type === 'mask' && waiters[m.id]) { waiters[m.id].res(m.mask); delete waiters[m.id]; }
-      else if (m.type === 'error') { Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error(m.msg)); delete waiters[k]; }); }
+      else if (m.type === 'error') fail(m.msg);
     };
-    worker.onerror = function () { Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error('worker')); delete waiters[k]; }); worker = null; };
+    worker.onerror = function () { fail('load'); };
     return worker;
   }
 
@@ -54,7 +64,7 @@
     var px = x.getImageData(0, 0, N, N).data, input = new Float32Array(3 * N * N);
     for (var i = 0, j = 0; i < N * N; i++, j += 4) { input[i] = px[j] / 255 - 0.5; input[N * N + i] = px[j + 1] / 255 - 0.5; input[2 * N * N + i] = px[j + 2] / 255 - 0.5; }
     var id = 'r' + (nextId++);
-    var mask = await new Promise(function (res, rej) { waiters[id] = { res: res, rej: rej }; getWorker().postMessage({ type: 'run', id: id, input: input }, [input.buffer]); });
+    var mask = await new Promise(function (res, rej) { waiters[id] = { res: res, rej: rej }; getWorker().postMessage({ type: 'run', id: id, input: input }, [input.buffer]); kick(); });
     var mc = mk(N, N), mx = mc.getContext('2d'), md = mx.createImageData(N, N);
     for (var k = 0; k < N * N; k++) { var a = Math.min(1, Math.max(0, (mask[k] - 0.08) / 0.84)); md.data[k * 4 + 3] = Math.round(a * 255); }
     mx.putImageData(md, 0, 0);
@@ -152,7 +162,7 @@
       try { it.cut = await cutout(it); it.state = 'done'; it.box = null; say(L10N({ he: '✓ Fondo eliminado. Puede retocar con el pincel, elegir un fondo y descargar.', es: '✓ Fondo eliminado. Puede retocar con el pincel, elegir un fondo y descargar.' }), 'ok'); }
       catch (e) {
         it.state = 'err';
-        say(/empty/.test(e && e.message) ? L10N({ he: 'No encontré ningún sujeto claro en esta imagen. Pruebe con una foto donde el sujeto se distinga bien del fondo.', es: 'No encontré ningún sujeto claro en esta imagen. Pruebe con una foto donde el sujeto se distinga bien del fondo.' }) : L10N({ he: 'No se pudo quitar el fondo en este dispositivo (¿falta de memoria?). Pruebe con una imagen más pequeña.', es: 'No se pudo quitar el fondo en este dispositivo (¿falta de memoria?). Pruebe con una imagen más pequeña.' }), 'warn');
+        say(/^(load|model|wasm)|fetch|network|dynamically imported/i.test(e && e.message) ? L10N({ he: 'No pudimos descargar la herramienta para quitar el fondo. Revise la conexión a Internet (puede que su filtro la esté bloqueando) e intente de nuevo.', es: 'No pudimos descargar la herramienta para quitar el fondo. Revise la conexión a Internet (puede que su filtro la esté bloqueando) e intente de nuevo.' }) : /empty/.test(e && e.message) ? L10N({ he: 'No encontré ningún sujeto claro en esta imagen. Pruebe con una foto donde el sujeto se distinga bien del fondo.', es: 'No encontré ningún sujeto claro en esta imagen. Pruebe con una foto donde el sujeto se distinga bien del fondo.' }) : L10N({ he: 'No se pudo quitar el fondo en este dispositivo (¿falta de memoria?). Pruebe con una imagen más pequeña.', es: 'No se pudo quitar el fondo en este dispositivo (¿falta de memoria?). Pruebe con una imagen más pequeña.' }), 'warn');
       }
       prog.hidden = true; renderList(); if (items[cur] === it || !items[cur] || !items[cur].cut) { if (items[cur] !== it && it.state === 'done') cur = items.indexOf(it); } draw(); ui();
     }

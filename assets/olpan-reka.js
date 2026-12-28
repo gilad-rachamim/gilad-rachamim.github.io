@@ -16,12 +16,20 @@
   function say(t) { state.textContent = t; }
   function used(how, extra) { if (window.toolUsed) { var o = { how: how, mode: mode }; for (var k in extra || {}) o[k] = extra[k]; window.toolUsed('reka', o); } }
 
+  // כל כשל בטעינה (כולל קובץ שלא מגיע בגלל חיבור תקוע או סינון) נגמר בשגיאת 'mp'
+  function limit(p, ms) {
+    return new Promise(function (ok, bad) {
+      var fail = function () { clearTimeout(t); bad(new Error('mp')); }, t = setTimeout(fail, ms);
+      p.then(function (v) { clearTimeout(t); ok(v); }, fail);
+    });
+  }
   function loadMP() {
     if (window.SelfieSegmentation) return Promise.resolve();
-    return new Promise(function (ok, bad) {
-      var s = document.createElement('script'); s.src = MP + 'selfie_segmentation.js'; s.crossOrigin = 'anonymous';
-      s.onload = ok; s.onerror = function () { bad(new Error('mp')); }; document.head.appendChild(s);
-    });
+    var s = document.createElement('script');
+    return limit(new Promise(function (ok, bad) {
+      s.src = MP + 'selfie_segmentation.js'; s.crossOrigin = 'anonymous';
+      s.onload = function () { if (window.SelfieSegmentation) ok(); else bad(); }; s.onerror = bad; document.head.appendChild(s);
+    }), 45000).catch(function (e) { s.remove(); throw e; });
   }
 
   function size() {
@@ -125,7 +133,8 @@
           seg.setOptions({ modelSelection: 1, selfieMode: false });
           seg.onResults(draw);
         }
-        return seg.initialize ? seg.initialize() : null;
+        // המודל (כ-6MB) יורד כאן. נכשל: זורקים את המנוע כדי שהניסיון הבא יתחיל מחדש
+        return seg.initialize ? limit(seg.initialize(), 120000).catch(function (e) { seg = null; throw e; }) : null;
       })
       .then(function () {
         size(); running = true; fpsT = performance.now(); frames = 0;

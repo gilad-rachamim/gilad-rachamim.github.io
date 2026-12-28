@@ -1,0 +1,51 @@
+{
+ "page": "/kelim/tochen/tirgum/ivrit-aravit/",
+ "steps": [
+  {
+   "fill": "#tg-src",
+   "value": "Good morning, see you tomorrow."
+  },
+  {
+   "click": "#tg-go"
+  }
+ ],
+ "expect": {
+  "selector": "#tg-out",
+  "contains": "תרגום לדוגמה"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-tirgum.gilad4049.workers.dev/*",
+   "json": {
+    "t": "תרגום לדוגמה"
+   }
+  },
+  {
+   "url": "*api.mymemory.translated.net/*",
+   "json": {
+    "responseStatus": 200,
+    "responseData": {
+     "translatedText": "תרגום לדוגמה"
+    }
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*/assets/demo/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {}
+  }
+ ],
+ "unused_vendor": [
+  "assets/vendor/pdfjs/"
+ ]
+}

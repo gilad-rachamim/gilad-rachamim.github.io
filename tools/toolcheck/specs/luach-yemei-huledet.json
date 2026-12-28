@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/hadpasa/luach-yemei-huledet/",
+ "steps": [
+  {
+   "fill": "#g110f-list",
+   "value": "משה, 1/1/2018"
+  },
+  {
+   "click": ".g110f-make"
+  }
+ ],
+ "expect": {
+  "selector": ".g110f-board",
+  "contains": "משה"
+ },
+ "timeout": 30
+}
