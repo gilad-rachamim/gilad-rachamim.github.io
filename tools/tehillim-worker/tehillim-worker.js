@@ -31,7 +31,7 @@ export default {
     try {
       const m = url.pathname.match(/^\/s(?:\/([a-z0-9]{6,12}))?(?:\/(take|done|free|chesed|admin))?\/?$/);
       const j = url.pathname.match(/^\/j\/([a-z0-9]{6,12})\/?$/);
-      const l = url.pathname.match(/^\/l(?:\/([a-z0-9]{8})(?:\/(add|renew|del|admin))?)?\/?$/);
+      const l = url.pathname.match(/^\/l(?:\/([a-z0-9]{8})(?:\/(add|renew|del|admin|report))?)?\/?$/);
       const lj = url.pathname.match(/^\/lj\/([a-z0-9]{8})\/?$/);
       if (l || lj) res = await list(req, env, url, l, lj);
       else if (url.pathname === '/' || url.pathname === '/ping') res = json({ ok: true, name: 'kodesh-tehillim', v: 2 });
@@ -108,10 +108,15 @@ export class Siyum {
       await this.saveList({ id, n, ah: await sha(a), at: Date.now(), k: 0, names: [], sid: '' });
       return json({ id, a });
     }
-    const ls = await this.ctx.storage.get('ls');
+    let ls = await this.ctx.storage.get('ls');
+    const isK = url.searchParams.get('k') === KLALI;
+    if (!ls && isK) ls = { id: KLALI, n: 'הלוח הכללי', ah: KLALI_AH, at: Date.now(), k: 0, names: [], sid: '' };
     if (op === 'og') return listShare(ls);
     if (!ls) return json({ error: 'הרשימה לא נמצאה. אולי הקישור לא שלם, או שהרשימה נמחקה.' }, 404);
-    if (op === 'get') return json(listView(ls, url.searchParams.get('t') || ''));
+    if (op === 'get') {
+      const adm = (await sha(clean(url.searchParams.get('a') || '', 40))) === ls.ah;
+      return json(listView(ls, url.searchParams.get('t') || '', adm));
+    }
     const b = await readJson(req);
     if (!b) return json({ error: 'בקשה לא תקינה' }, 400);
     const t = clean(b.t, 40), adm = b.a ? (await sha(clean(b.a, 40))) === ls.ah : false, now = Date.now();
@@ -121,12 +126,17 @@ export class Siyum {
       const n = clean(b.n, 30), par = clean(b.par, 30), c = LCATS.includes(b.c) ? b.c : 'refua';
       if (!n) return json({ error: 'כתבו שם' }, 400);
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
+      const pub = ls.id === KLALI;
+      if (pub && (!NAME_OK.test(n) || (par && !NAME_OK.test(par)))) return json({ error: 'בשם מותרות רק אותיות' }, 400);
       const same = ls.names.find(x => x.n === n && x.par === par && x.c === c);
       if (same) same.ts = now;
       else {
-        if (ls.names.length >= LMAX) return json({ error: 'הרשימה מלאה' }, 400);
+        if (ls.names.length >= (pub ? 3 * LMAX : LMAX)) return json({ error: 'הרשימה מלאה' }, 400);
         ls.names.push({ k: ++ls.k, n, par, bb: b.bb === 'בת' ? 'בת' : 'בן', c, t, ts: now, perm: 0 });
       }
+    } else if (op === 'report') {
+      if (!e || ls.id !== KLALI || t.length < 8) return json({ error: 'השם לא נמצא' }, 404);
+      e.rep = [...new Set([...(e.rep || []), req.headers.get('X-Ip') || t])].slice(0, 20);
     } else if (op === 'renew') {
       if (!e) return json({ error: 'השם לא נמצא' }, 404);
       e.ts = now;
@@ -136,12 +146,13 @@ export class Siyum {
     } else if (op === 'admin') {
       if (!adm) return json({ error: 'אין הרשאה' }, 403);
       if (b.op === 'perm' && e) { e.perm = e.perm ? 0 : 1; e.ts = now; }
+      else if (b.op === 'restore' && e) delete e.rep;
       else if (b.op === 'siyum') ls.sid = clean(b.sid, 12).replace(/[^a-z0-9]/g, '');
-      else if (b.op === 'delete') { await this.ctx.storage.deleteAll(); return json({ ok: true, deleted: true }); }
+      else if (b.op === 'delete' && ls.id !== KLALI) { await this.ctx.storage.deleteAll(); return json({ ok: true, deleted: true }); }
       else return json({ error: 'פעולה לא מוכרת' }, 400);
     }
     await this.saveList(ls);
-    return json({ ok: true, s: listView(ls, t) });
+    return json({ ok: true, s: listView(ls, t, adm) });
   }
 
   // רשימה שלא נגעו בה שנה נמחקת מעצמה
@@ -274,29 +285,37 @@ function sharePage(st) {
 
 // ---------- רשימות ----------
 const LCATS = ['refua', 'yoledet', 'zivug', 'niftar', 'hatzlacha'];
+// הלוח הכללי: פתוח לכולם; בעל המיזם מנהל (נשמר רק hash של מפתח הניהול)
+const KLALI = 'klali000', KLALI_AH = '6c1a2abd3c74e2126782eedacbf13c8ebe5bae213a7729735a4ffac59c6511d2';
+const LHIDE = 3; // דיווחים מכמה אנשים שונים שמסתירים שם
+const NAME_OK = /^[\u0590-\u05FFa-zA-Z'"\- ]+$/;
 const LDAYS = 30, LDROP = 90, LMAX = 1000; // שם בתוקף 30 יום; אחרי 90 נמחק; "קבוע" נשאר
 
 async function list(req, env, url, l, lj) {
   const stub = id => env.SIYUM.get(env.SIYUM.idFromName('l:' + id));
-  if (lj) return stub(lj[1]).fetch('https://do/l-og');
+  if (lj) return stub(lj[1]).fetch('https://do/l-og' + (lj[1] === KLALI ? '?k=' + KLALI : ''));
   const [, id, op] = l, post = req.method === 'POST';
   if (post !== (!!op || !id)) return json({ error: 'not found' }, 404);
   const body = post ? await req.text() : undefined;
-  if (!id || op === 'add') {
-    const key = (id ? 'rla:' : 'rl:') + (req.headers.get('CF-Connecting-IP') || 'x');
+  if (!id || op === 'add' || op === 'report') {
+    const key = (op ? 'rla:' : 'rl:') + (req.headers.get('CF-Connecting-IP') || 'x');
     const r = await env.SIYUM.get(env.SIYUM.idFromName(key)).fetch('https://do/rl?max=' + (id ? 60 : 8), { method: 'POST' });
     if (r.status === 429) return json({ error: 'יותר מדי פעולות ברצף. נסו שוב בעוד שעה.' }, 429);
   }
   if (!id) { const nid = shortId(8); return stub(nid).fetch('https://do/l-create?id=' + nid, { method: 'POST', body }); }
-  return stub(id).fetch('https://do/l-' + (op || 'get') + url.search, { method: req.method, body });
+  const q = new URLSearchParams(url.search);
+  q.delete('k'); if (id === KLALI) q.set('k', KLALI);
+  return stub(id).fetch('https://do/l-' + (op || 'get') + '?' + q, { method: req.method, body, headers: { 'X-Ip': req.headers.get('CF-Connecting-IP') || '' } });
 }
 
-function listView(ls, t) {
+function listView(ls, t, adm) {
   const now = Date.now();
-  const names = ls.names.filter(x => x.perm || now - x.ts < LDROP * 864e5).map(x => ({
+  const hid = x => !x.perm && (x.rep || []).length >= LHIDE;
+  const names = ls.names.filter(x => (x.perm || now - x.ts < LDROP * 864e5) && (adm || !hid(x))).map(x => ({
     k: x.k, n: x.n, par: x.par, bb: x.bb, c: x.c, perm: x.perm,
     old: x.perm || now - x.ts < LDAYS * 864e5 ? 0 : 1,
     mine: t && x.t === t ? 1 : 0,
+    rep: adm ? (x.rep || []).length : 0,
   }));
   return { id: ls.id, n: ls.n, sid: ls.sid, names };
 }
