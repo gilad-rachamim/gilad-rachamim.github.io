@@ -8,7 +8,7 @@
   }
   function play(box, sec) {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-id') + '?autoplay=1&rel=0&hl=es-419' + (sec ? '&start=' + sec : '');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-id') + '?autoplay=1&rel=0&hl=pt-BR' + (sec ? '&start=' + sec : '');
     f.title = box.getAttribute('data-title') || L10N({ he: 'Vídeo', es: 'Vídeo' });
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;

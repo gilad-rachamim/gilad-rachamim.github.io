@@ -1,4 +1,4 @@
-// Calculadora de embarazo (version en espanol de herayon.js).
+// Calculadora de gravidez (versao em portugues de herayon.js).
 // Formulas: ultima regla + 280 + (ciclo - 28); transferencia D5 + 261, D3 + 263 (ACOG 700).
 (function () {
   'use strict';
@@ -10,10 +10,10 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function g(d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); }
   function today() { var t = new Date(); return D(t.getFullYear(), t.getMonth(), t.getDate()); }
-  var WD = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var WD = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
-  // fecha hebrea (calendario hebreo del navegador, nombres de meses en espanol)
-  var fmt; try { fmt = new Intl.DateTimeFormat('es-419-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+  // data hebraica (calendario do navegador, nomes dos meses em portugues)
+  var fmt; try { fmt = new Intl.DateTimeFormat('pt-BR-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
   function heb(d) { return fmt ? fmt.format(d).replace(/\s*A\.?\s*M\.?$/, '') : ''; }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
