@@ -14,3 +14,31 @@
 #sh-consent-w[hidden],#sh-del[hidden]{display:none}
 .sh-note{border:2px solid #d4a63a;border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.6}
 .sh-note p{margin:6px 0}
+.sh-jump{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0 1rem}
+.sh-jump a{text-align:center;justify-content:center;min-height:3rem;display:flex;align-items:center}
+#sh-add,#sh-th{scroll-margin-top:5rem}
+.sh-th{border:2px solid #d4b062;border-radius:1rem;padding:1rem;margin:1.4rem 0;text-align:center}
+.sh-th h3{font-family:"Frank Ruhl Libre",serif;font-size:1.7rem;margin:.2rem 0}
+.sh-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0}
+.sh-stats b{display:block;font-size:2.2rem;line-height:1.2;color:#b8902f}
+.sh-prog{display:flex;height:1.1rem;border-radius:999px;overflow:hidden;background:rgba(128,128,128,.25)}
+.sh-prog i{display:block;width:0;transition:width .6s}
+.sh-prog .d{background:#d4b062}
+.sh-prog .t{background:#8a7444}
+.sh-big-btn{min-height:3.4rem;font-size:1.25rem}
+.sh-psalm{text-align:right;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;line-height:2}
+.sh-psalm p{margin:.2rem 0}
+.sh-psalm sup{font-size:.6em;opacity:.7}
+.sh-rnav{display:flex;flex-direction:column;gap:.6rem;align-items:center;margin-top:1rem}
+.sh-thanks{font-weight:700;font-size:1.15rem}
+.sh-part{font-size:.9rem;opacity:.85}
+.sh-count{border:2px solid #d4b062;border-radius:1rem;padding:.6rem;margin:.6rem 0;text-align:center}
+.sh-count p{margin:.3rem 0}
+.sh-count-main{font-size:1.15rem;font-weight:700}
+.sh-count-main b{display:block;font-size:3rem;line-height:1.1;color:#b8902f}
+.sh-chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.sh-chips span{border:1px solid #d4b062;border-radius:999px;padding:.15rem .7rem;font-weight:700}
+.sh-count-all{font-weight:700}
+.sh-pray .sh-count,#sh-count[hidden],#sh-count-all[hidden]{display:none}
+#sh-th[hidden],#sh-th-reader[hidden],#sh-th-total[hidden]{display:none}
+.sh-pray .sh-th,.sh-pray .sh-jump,.sh-pray .sh-note{display:none}
