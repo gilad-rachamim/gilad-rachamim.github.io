@@ -1,0 +1,29 @@
+{
+ "page": "/limudim/distance/pt/",
+ "steps": [
+  {
+   "fill": "[data-g43-f=\"x1\"]",
+   "value": "-2"
+  },
+  {
+   "fill": "[data-g43-f=\"y1\"]",
+   "value": "3"
+  },
+  {
+   "fill": "[data-g43-f=\"x2\"]",
+   "value": "10"
+  },
+  {
+   "fill": "[data-g43-f=\"y2\"]",
+   "value": "-2"
+  },
+  {
+   "click": "[data-g43-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g43-out]",
+  "matches": "d = 13[\\s\\S]*M\\(4, 0\\.5\\)"
+ },
+ "inherit": false
+}

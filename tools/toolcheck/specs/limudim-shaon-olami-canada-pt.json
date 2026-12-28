@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/canada/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^[^\\n]*Israel: 00:15\\. [^:\\n]+: (?:17:15 \\([^)]*anterior\\)\\.|18:15 \\([^)]*anterior\\)\\.)\\n+(?:7 horas[^\\n]*|6 horas[^\\n]*)\\n+(?:6 horas[^\\n]*|5 horas[^\\n]*)\\n+(?:5[.,]5 horas[^\\n]*|4[.,]5 horas[^\\n]*)\\n+(?:8 horas[^\\n]*|7 horas[^\\n]*)\\n+(?:9 horas[^\\n]*|8 horas[^\\n]*)\\n+(?:10 horas[^\\n]*|9 horas[^\\n]*)$"
+ },
+ "inherit": false
+}

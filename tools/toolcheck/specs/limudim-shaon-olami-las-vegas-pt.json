@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/las-vegas/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Israel: 00:15\\. [^:]+: (?:14:15 \\([^)]*anterior\\)\\.|15:15 \\([^)]*anterior\\)\\.)"
+ },
+ "inherit": false
+}

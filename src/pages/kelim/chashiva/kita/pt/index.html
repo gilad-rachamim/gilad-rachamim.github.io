@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_kita_pt",
+ "title": "Placar de pontos para a turma: crie agora",
+ "description": "Placar de pontos para a turma, grátis e sem cadastro: você abre a turma, recebe um código e os alunos entram com um apelido.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/kita.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se abre uma turma?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite um nome para a turma e toque em \\\"Abrir uma turma\\\". Você receberá um código de 6 dígitos para os alunos e um link pessoal de administração, sem e-mail e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Quais dados os alunos devem informar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Só um apelido, e de preferência não o nome completo. Não há telefone, e-mail nem endereço, e é possível sair e apagar tudo com um clique.\"}}, {\"@type\": \"Question\", \"name\": \"Como os alunos somam pontos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada jogo de raciocínio resolvido: 10 pontos; desafio diário: 10 a mais; sem dica: 5 a mais. Nos exercícios para o bagrut e na trivia, somam-se os pontos obtidos neles. Até 400 pontos por dia.\"}}, {\"@type\": \"Question\", \"name\": \"Custa dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Grátis, sem anúncios e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kita-app-pt.js\" defer></script>",
+ "og_title": "Placar de pontos para a turma: crie grátis online",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "A turma joga",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Placar de pontos para a turma</h1>
+  <p class="sub">O professor abre uma turma e recebe um código. Os alunos entram com um apelido, e cada jogo e exercício do site soma pontos ao placar da turma. Quem acumular mais ganha o que o professor escolheu.</p>
+</header>
+<div class="tool" id="kt-app" data-page="student">
+
+  <section class="kt-card" id="kt-mine" hidden>
+    <div class="kt-who"><div><span class="kt-pill" id="kt-mine-teacher"></span><br><b id="kt-mine-name"></b></div><span class="kt-pill">Meu apelido: <span id="kt-mine-nick"></span></span></div>
+    <p class="kt-msg" id="kt-mine-msg"></p>
+    <div class="kt-tabs" id="kt-per" role="tablist"><button type="button" data-p="week" aria-selected="true">Esta semana</button><button type="button" data-p="month" aria-selected="false">Este mês</button><button type="button" data-p="round" aria-selected="false">Esta rodada</button><button type="button" data-p="all" aria-selected="false">Desde o início</button></div>
+    <div id="kt-mine-goal" hidden></div>
+    <ol class="kt-board" id="kt-mine-board" aria-live="polite"></ol>
+    <p class="kt-msg" id="kt-mine-fire" hidden></p>
+    <p class="kt-err" id="kt-mine-err"></p>
+    <h3 id="kt-mine-gifts-h" hidden>🎁 Que prêmios dá para ganhar</h3>
+    <ul class="kt-gifts" id="kt-mine-gifts"></ul>
+    <p class="kt-note">🎁 E também há um presente de Gilad Rachamim: todo mês, o primeiro lugar de uma turma ativa pode receber um vale digital de 50 ₪, por meio do professor. 6 vales por mês, conforme a ordem dos pedidos dos professores.</p>
+    <p class="kt-note" id="kt-mine-magen" hidden>Somar pontos à nota interna (maguén) é decisão exclusiva do professor e da escola. O site não atribui notas nem promete nenhum ponto extra.</p>
+    <div class="kt-btns"><a class="btn btn-gold" href="/kelim/chashiva/">🧩 Jogar e somar pontos</a><a class="btn btn-line" href="/limudim/">📚 Prática de estudo</a><a class="btn btn-line" id="kt-parents" href="#" target="_blank" rel="noopener">📨 Enviar aos pais</a></div>
+    <details class="kt-note"><summary>Como se somam pontos?</summary><ul class="kt-list">
+      <li>Cada jogo de raciocínio resolvido: 10 pontos. Desafio diário: 10 a mais. Sem dica: 5 a mais.</li>
+      <li>Prática para o bagrut (exame final) de matemática e inglês (duelo e prática individual) e a trivia: cada exercício concluído soma exatamente os pontos que você obteve nele.</li>
+      <li>🔥 Selo de constância: quem pratica em 5 dias diferentes da semana recebe um selo ao lado do apelido, mesmo que tenha somado poucos pontos. O hábito importa mais que a quantidade.</li>
+      <li>Até 400 pontos por dia, para que todos possam alcançar. Os pontos são enviados automaticamente; basta estar conectado à turma neste celular.</li>
+    </ul></details>
+    <div class="kt-btns"><button class="kt-mini" type="button" id="kt-leave">Sair da turma e apagar meus pontos</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-quiz" hidden>
+    <h2 id="kt-q-title">📝 Prática do professor</h2>
+    <p id="kt-q-sub"></p>
+    <div id="kt-q-box"></div>
+    <div class="kt-btns"><button class="btn btn-gold" type="button" id="kt-q-start">Começar</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-join-sec">
+    <h2>Alunos: entrar na turma</h2>
+    <p>O professor lhe dá um código de 6 dígitos. Digite-o, escolha um apelido e pronto.</p>
+    <form class="kt-f" id="kt-join" novalidate>
+      <label>Código da turma<input class="kt-code-in" id="kt-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000"></label>
+      <p class="kt-ok" id="kt-code-name" aria-live="polite"></p>
+      <label>Meu apelido na tabela <small>Melhor não usar o nome completo. Sem telefone e sem palavras feias.</small><input id="kt-nick" maxlength="16" autocomplete="off" placeholder="Por exemplo: Noa M. 🌸"></label>
+      <p class="kt-err" id="kt-join-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Entrar na turma</button>
+    </form>
+    <p class="kt-note">Só são guardados o apelido e os pontos. Aqui não há nome, telefone, e-mail nem endereço. Dá para sair e apagar tudo com um clique.</p>
+  </section>
+
+  <section class="kt-card" id="kt-teach-sec">
+    <h2>Professores: abra uma turma em um minuto</h2>
+    <p>Sem cadastro e sem e-mail. Receba um código para a turma e um link pessoal de administração. Na página de administração escolha os prêmios, entregue uma coroa e imprima diplomas de excelência.</p>
+    <div class="kt-mine" id="kt-my-classes" hidden></div>
+    <form class="kt-f" id="kt-new" novalidate>
+      <label>Nome da turma<input id="kt-new-name" maxlength="40" placeholder="Por exemplo: 8.º B, matemática"></label>
+      <label>Como assinar na tabela <small>Não é obrigatória</small><input id="kt-new-teacher" maxlength="30" placeholder="Por exemplo: a professora Raquel"></label>
+      <label>A tabela principal é reiniciada<select id="kt-new-period"><option value="week">Toda semana (no domingo)</option><option value="month">Todo mês</option><option value="round">Somente quando eu começar uma nova rodada</option></select></label>
+      <p class="kt-err" id="kt-new-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Abrir uma turma</button>
+    </form>
+    <div class="kt-btns"><a class="btn btn-line" href="/kelim/chashiva/kita/beit-sefer/">📄 Folha explicativa para a escola e os pais</a></div>
+  </section>
+
+  <section class="k-sec no-print" aria-labelledby="kt-share-h">
+    <h2 id="kt-share-h">Conhece um professor?</h2>
+    <p class="lead2">Sou Gilad Rachamim, fui ferido em Khan Yunis, e construo este site sozinho e com carinho, sem anúncios. Esta tabela foi criada para que as crianças dediquem um pouco mais de tempo à matemática e ao inglês, se divertindo. O que mais ajuda: envie-o a um professor.</p>
+    <div class="actions"><a class="btn btn-gold" href="#" data-share-tool="wa" data-text="Para professores: placar de pontos grátis para a turma. Abre-se uma turma, os alunos entram com um apelido e cada jogo e exercício soma pontos. Há prêmios escolhidos pelo professor e diplomas para imprimir:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a um professor</a></div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um placar para a turma que incentiva a praticar todo dia</h2>
+  <p>A turma joga foi criada para professoras, professores, tutores e instrutores que querem incentivar os alunos a pensar e praticar também fora da aula. Em vez de mais uma folha de exercícios, a turma compete junta: cada jogo de raciocínio resolvido e cada prática para o bagrut somam pontos ao placar da turma.</p>
+  <h3>Professores: abrir uma turma em um minuto</h3>
+  <p>Abra uma turma sem e-mail e sem cadastro, e receba um código de 6 dígitos e um link pessoal de administração. Escolha se a tabela é reiniciada a cada semana, a cada mês ou só ao começar uma nova rodada. Na página de administração escolha os prêmios pelos quais se compete, entregue uma coroa e imprima diplomas de excelência. Também há uma folha explicativa para a escola e uma mensagem pronta para os pais.</p>
+  <h3>Alunos: entrar e somar pontos</h3>
+  <p>Entre com o código, escolha um apelido e pronto. Um jogo de raciocínio resolvido vale 10 pontos, o desafio diário 10 a mais, e resolver sem dica 5 a mais. Nos exercícios para o bagrut de matemática e inglês e na trivia, somam-se os pontos obtidos neles. Quem pratica em cinco dias diferentes da semana recebe um distintivo de constância, porque o hábito importa mais que a quantidade. Há um limite de 400 pontos por dia, para que todos tenham oportunidade.</p>
+  <h3>Privacidade</h3>
+  <p>Só são guardados o apelido e os pontos. Não há nome, telefone, e-mail nem endereço, e cada aluno pode sair e apagar tudo com um clique. O site não dá notas, e qualquer prêmio ou ponto extra é decisão do professor e da escola. Tudo é grátis e sem anúncios, como parte do projeto de ferramentas de Gilad Rachamim, criado para ajudar alunos e professores em todo o país.</p>
+  <p>Para uma aula de revisão ou para começar a manhã sem telas, também há <a class="gold" href="/kelim/chashiva/chidon/sheelot/">100 perguntas de trivia com respostas</a>, para imprimir ou ler em voz alta na aula.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se abre uma turma?</summary><p>Digite um nome para a turma e toque em "Abrir uma turma". Você receberá um código de 6 dígitos para os alunos e um link pessoal de administração, sem e-mail e sem cadastro.</p></details>
+  <details><summary>Quais dados os alunos devem informar?</summary><p>Só um apelido, e de preferência não o nome completo. Não há telefone, e-mail nem endereço, e é possível sair e apagar tudo com um clique.</p></details>
+  <details><summary>Como os alunos somam pontos?</summary><p>Cada jogo de raciocínio resolvido: 10 pontos; desafio diário: 10 a mais; sem dica: 5 a mais. Nos exercícios para o bagrut e na trivia, somam-se os pontos obtidos neles. Até 400 pontos por dia.</p></details>
+  <details><summary>Custa dinheiro?</summary><p>Não. Grátis, sem anúncios e sem cadastro.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

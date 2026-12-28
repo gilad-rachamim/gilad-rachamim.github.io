@@ -1,0 +1,27 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/link/pt/",
+ "steps": [
+  {
+   "fill": "#kz-url",
+   "value": "https://tienda.example.net/oferta"
+  },
+  {
+   "click": "#kz-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kz-out",
+  "contains": "s.hakelim.com/mi-oferta"
+ },
+ "mock": [
+  {
+   "url": "*s.hakelim.com/*",
+   "json": {
+    "code": "mi-oferta",
+    "short": "https://s.hakelim.com/mi-oferta",
+    "key": "k"
+   }
+  }
+ ],
+ "inherit": false
+}

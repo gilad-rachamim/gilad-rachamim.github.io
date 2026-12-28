@@ -1,0 +1,16 @@
+{
+ "page": "/esek/tmchur-mana/pt/",
+ "steps": [
+  {
+   "click": "#tm-sample"
+  },
+  {
+   "click": "#tm-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#tm-res",
+  "contains": "111 ₪"
+ },
+ "inherit": false
+}
