@@ -376,7 +376,7 @@
   function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var P = location.pathname;
   // מועדפים: כפתור ★ בתחתית כל כלי, הרשימה נשמרת בדפדפן בלבד
-  var favBtns = document.querySelectorAll('[data-fav]');
+  var favBtns = document.querySelectorAll('.k-favtop[data-fav]');
   if (favBtns.length) {
     var paintFav = function () {
       var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
@@ -412,8 +412,9 @@
         return l.length ? '<div class="mn-row ' + cls + '"><ul>' + l.map(function (r) { var x = by[r.u]; return '<li><a href="' + escH(x.u) + '" data-mine="' + cls + '">' + escH(x.s || x.n) + '</a></li>'; }).join('') + '</ul></div>' : '';
       };
       var a = row(rc, 4, 'rc'), b = row(fv, 6, 'fav'), h = '';
-      if (a) h += '<p class="mn-h">▶ המשך מאיפה שהפסקת</p>' + a;
-      if (b) h += '<p class="mn-h">★ המועדפים שלי</p>' + b;
+      var T = { en: ['▶ Continue where you left off', '★ My favorites'], fr: ['▶ Reprendre', '★ Mes favoris'], ru: ['▶ Продолжить', '★ Избранное'], es: ['▶ Continuar', '★ Mis favoritos'] }[(document.documentElement.lang || 'he').slice(0, 2)] || ['▶ המשך מאיפה שהפסקת', '★ המועדפים שלי'];
+      if (a) h += '<p class="mn-h">' + T[0] + '</p>' + a;
+      if (b) h += '<p class="mn-h">' + T[1] + '</p>' + b;
       if (!h) return none();
       mine.querySelector('.mn-body').innerHTML = h;
       document.documentElement.classList.toggle('has-rc', !!a); document.documentElement.classList.toggle('has-fav', !!b);

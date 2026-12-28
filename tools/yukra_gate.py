@@ -14,7 +14,7 @@ import argparse, collections, concurrent.futures as cf, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "pages"
 sys.path.insert(0, str(ROOT / "tools"))
-import yukra
+import yukra, reveal_check
 
 HOST = "https://hakelim.com"
 LANGS = ("en", "fr", "ru", "es")
@@ -51,7 +51,7 @@ def sample(n=60):
         layout = "matana" if meta.get("bare") else "kelim" if meta.get("site") else "mohel"
         groups.setdefault((layout, meta.get("site", ""), foreign, hub, dyn), []).append(path)
     out = [p for p in MUST if (SRC / p.strip("/") / "index.html").exists()]
-    out += ["/kelim/fr/", "/ru/"]  # דפי בית זרים, נוצרים ב-build.py
+    out += ["/kelim/fr/", "/en/", "/fr/", "/ru/", "/es/", "/limudim/", "/kesef/en/", "/kodesh/en/", "/bait/fr/"]  # דפי בית זרים, נוצרים ב-build.py
     i = 0
     while len(out) < n and i < 20:
         for g in groups.values():
@@ -119,6 +119,15 @@ def cls_of(load, html):
     return sum(x[0] for x in s), max(s, default=[0, ""])[1]
 
 
+def see_through(pg):
+    """גוללים את כל הדף וממתינים לרשת הביטחון; מקטע שנשאר שקוף = דף לבן (tools/reveal_check.py)."""
+    pg.evaluate(reveal_check.SCROLL)
+    pg.wait_for_timeout(1500)
+    ghost = pg.evaluate(reveal_check.GHOSTS)
+    pg.evaluate("scrollTo(0,0)")
+    return ghost
+
+
 def check(path, shots=None, only_cls=False):
     from playwright.sync_api import sync_playwright
     probs = []
@@ -180,6 +189,10 @@ def check(path, shots=None, only_cls=False):
                         c = pg.evaluate(CONTRAST)
                         if c:
                             probs.append("%s contrast %s" % (tag, c))
+                        if not dark and w == widths[0]:
+                            ghost = see_through(pg)
+                            if ghost:
+                                probs.append("%s transparent %s" % (tag, ghost))
                         if not dark:
                             lost = collections.Counter(b[1].evaluate(VIS)) - collections.Counter(pg.evaluate(VIS))
                             if lost:

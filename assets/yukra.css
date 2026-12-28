@@ -85,10 +85,7 @@ body.tool-v2[data-site] main .ch-pn{color:#3d4a4e;opacity:1}
 /* BMI: שומרים מקום לתוצאה לפני שהיא נטענת, בלי קפיצה */
 body.tool-v2 main #bmi-res[hidden]{display:block!important;visibility:hidden;min-height:325px}
 body.tool-v2 main #bmi-res{min-height:325px}
-/* כוכב המועדפים: מתחת לקשת, שלא ייחתך */
-body.tool-v2[data-site] main header.k-hero .k-favtop{top:44px!important;left:22px!important}
-@media(max-width:600px){body.tool-v2[data-site] main header.k-hero .k-favtop{top:30px!important;left:12px!important}
-body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:center;gap:8px;flex-wrap:wrap}}
+@media(max-width:600px){body:is(.tool-v2,.home-v2)[data-site] .topbar .topnav{justify-content:center;gap:8px;flex-wrap:wrap}}
 /* למילים בגמרא: שומרים מקום לכלי לפני שנטען, בלי קפיצה */
 body.tool-v2 main #gm-app{min-height:100vh}
 /* מוהל ומתנה (yk-page): אותו צבע, פינות וכפתור ראשי, בלי לשנות את מבנה הדף */
@@ -135,7 +132,6 @@ body.yk-hub main header.k-hero h1{color:var(--yk-ink)!important;-webkit-text-fil
 body.yk-hub main header.k-hero .sub{color:var(--yk-ink)!important;margin:0 auto!important;max-width:36em}
 body.yk-hub main header.k-hero .actions{display:flex;justify-content:center;margin:18px 0 0}
 body.yk-hub main header.k-hero .actions .btn-gold{background:var(--yk-accent)!important;color:var(--yk-accent-ink)!important;border:0;border-radius:var(--yk-radius-btn);min-height:56px;box-shadow:none;font-size:1.2rem;display:inline-flex;align-items:center}
-body.yk-hub main header.k-hero .k-favtop{top:36px!important;left:18px!important}
 body.yk-hub main :is(a,button,input,summary):focus-visible{outline:3px solid var(--yk-focus);outline-offset:3px}
 body.yk-hub #yk-tools{scroll-margin-top:70px}
 html[data-theme=dark] body.yk-hub main#main>header.k-hero{background:var(--yk-bg-dark)!important}

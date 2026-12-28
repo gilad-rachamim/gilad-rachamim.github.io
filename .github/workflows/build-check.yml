@@ -61,6 +61,12 @@ jobs:
       - name: every changed tool works (tools/toolcheck/gate.py)
         if: env.TOOLCHECK == '1'
         run: python tools/toolcheck/gate.py --from-list "$RUNNER_TEMP/tools.txt"
+      - name: no language home page stays transparent (tools/reveal_check.py)
+        env: { PYTHONUTF8: "1" }
+        run: |
+          pip install -q playwright==1.64.1
+          python -m playwright install --with-deps chromium > /dev/null
+          python tools/reveal_check.py
       - name: tail of build log
         if: always()
         run: tail -15 "$RUNNER_TEMP/build.log" || true

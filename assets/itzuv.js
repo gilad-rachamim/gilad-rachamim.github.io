@@ -84,6 +84,11 @@
   function soon() { if (!queued) queued = requestAnimationFrame(rise); }
   addEventListener('scroll', soon, { passive: true });
   addEventListener('load', soon);
+  // רשת ביטחון (reveal-net): אחרי כמה שניות שום דבר לא נשאר שקוף, גם אם המעקב אחרי הגלילה נכשל.
+  setTimeout(function () {
+    wait = [];
+    [].forEach.call(d.querySelectorAll('.hk-rise,.hk-wait'), function (s) { s.classList.add('hk-rise-go'); s.classList.remove('hk-rise', 'hk-wait'); });
+  }, 6000);
 })();
 
 /* כלי פסקים (26.12.2026): תיבת שאלה בראש הדף כשהכלי נמצא עמוק, ו"שאלו רב" מקושר לוואטסאפ של הרב. */
