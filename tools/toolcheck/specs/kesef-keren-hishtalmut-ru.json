@@ -1,0 +1,15 @@
+{
+ "page": "/kesef/keren-hishtalmut/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g105-sal",
+   "value": "15000"
+  }
+ ],
+ "expect": {
+  "selector": "div[aria-live]",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

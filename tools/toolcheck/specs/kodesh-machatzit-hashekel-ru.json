@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/machatzit-hashekel/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g109c-ppl",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": ".g109c-out",
+  "matches": "^\\s*(?!На четырёх)\\S[\\s\\S]*\\d"
+ },
+ "timeout": 30
+}
