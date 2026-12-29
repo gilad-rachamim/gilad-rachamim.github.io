@@ -417,6 +417,11 @@
      "x": 470,
      "s": 0.9,
      "face": -1
+    },
+    {
+     "k": "cat",
+     "x": 660,
+     "s": 0.6
     }
    ]
   },
@@ -573,22 +578,55 @@
    ]
   },
   {
-   "at": "ופרעה שוב",
-   "bg": "armon_layla",
+   "at": "והחיות הלכו",
+   "bg": "midbar",
    "cam": [
     0,
-    1.15,
+    1.05,
     0,
-    1.35
+    1.2
    ],
    "focus": 0,
    "a": [
     {
+     "k": "moshe",
+     "x": -60,
+     "pose": "open",
+     "emotion": "joy"
+    },
+    {
+     "k": "cat",
+     "x": 520,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "ופרעה שוב",
+   "bg": "armon",
+   "cam": [
+    60,
+    1.25,
+    -60,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -360,
+     "hold": "staff",
+     "pose": "hold",
+     "emotion": "worry",
+     "look": 0.8
+    },
+    {
      "k": "paro",
-     "x": 0,
-     "pose": "shikul",
+     "x": 300,
+     "pose": "point",
      "emotion": "angry",
-     "talk": 1
+     "talk": 1,
+     "face": -1
     }
    ]
   },

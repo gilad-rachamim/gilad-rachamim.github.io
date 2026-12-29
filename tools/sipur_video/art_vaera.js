@@ -8,6 +8,9 @@
 
   /* החרטומים: דמויות מלאות (אותו rig, כל התנוחות והרגשות). הפורמט נקרא גם ב-plan.py וב-common.py */
   Object.assign(A.CAST, {
+    itamar:   { h: 0.44, robe: false, top: '#ffd166', pants: '#6aa9d8', skin: '#f4c8a4', hair: '#7a4a28', hat: 'kippa', kippa: '#2d6a4f', kid: true },
+    mitzri:   { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'nemes', cloth: '#f3ead2', band: '#2a9d8f' },
+    mitzri2:  { h: 0.93, robe: true, top: '#efe2c0', sash: '#c9893a', skin: '#cf9668', hair: '#2f1c10', hat: 'nemes', cloth: '#e3cf9e', band: '#a2543a' },
     chartom:  { h: 0.98, robe: true, top: '#4a3f8f', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', beard: 'trim', hat: 'nemes', cloth: '#8e6bc0', band: '#f1c232', cape: '#2b2a5e' },
     chartom2: { h: 0.93, robe: true, top: '#2f6f62', sash: '#f1c232', skin: '#cf9668', hair: '#2f1c10', hat: 'nemes', cloth: '#e9a23b', band: '#4a3f8f', collarGold: true }
   });
@@ -103,7 +106,7 @@
   prop('tanin', 0, (c, o, t) => {
     const st = o.state || 'tanin';
     const spark = () => [[-190, -170], [-60, -210], [90, -190], [230, -160], [10, -140]].forEach((p, i) => { c.save(); c.globalAlpha *= 0.55 + 0.45 * Math.sin(t * 5 + i * 2); star5(c, p[0], p[1], 22, '#ffe14d'); c.restore(); });
-    if (st === 'mateh') { ell(c, 0, 2, 50, 10, 'rgba(0,0,0,.2)'); staff(c, 0, -4, 0, -490, '#8a5a2b'); return; }
+    if (st === 'mateh') { ell(c, 0, 2, 50, 10, 'rgba(0,0,0,.2)'); staff(c, 0, -4, 0, -490, '#8a5a2b'); if (o.sparkle) spark(); return; }
     ell(c, 0, 2, 270, 22, 'rgba(0,0,0,.2)');
     if (st === 'mid') {
       // חצי מטה עץ וחצי תנין: ראש ירוק צומח בקצה המטה
@@ -261,6 +264,15 @@
   }, true);
 
   /* ---------- רקעים חדשים ---------- */
+  /* היאור אחרי המכה: אותו יאור, המים אדמדמים */
+  A.BG.yeor_dam = {
+    back: (c, V, t) => A.BG.yeor.back(c, V, t),
+    mid(c, V, t) {
+      A.BG.yeor.mid(c, V, t);
+      c.fillStyle = 'rgba(176,32,40,.78)'; c.fillRect(V.l, -210, V.r - V.l, 190);
+    },
+    front: (c, V, t) => A.BG.yeor.front(c, V, t)
+  };
   const floorY = -50;
   /* בתים שקטים בגושן, שמש */
   A.BG.goshen = {

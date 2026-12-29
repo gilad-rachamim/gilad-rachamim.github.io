@@ -505,7 +505,7 @@
      "k": "yoav",
      "x": -260,
      "s": 1.2,
-     "emotion": "warm",
+     "emotion": "angry",
      "pose": "chin",
      "look": 0.8
     },
@@ -513,7 +513,7 @@
      "k": "shira",
      "x": 260,
      "s": 1.2,
-     "emotion": "worry",
+     "emotion": "angry",
      "look": -0.6
     },
     {

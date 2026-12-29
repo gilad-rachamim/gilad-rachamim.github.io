@@ -186,7 +186,7 @@
    "focus": 0,
    "a": [
     {
-     "k": "eved",
+     "k": "mitzri",
      "x": -500,
      "pose": "cheeks",
      "emotion": "worry"
@@ -262,7 +262,7 @@
      "emotion": "worry"
     },
     {
-     "k": "memune",
+     "k": "mitzri2",
      "x": -260,
      "pose": "gesture",
      "talk": 1,
@@ -272,7 +272,7 @@
   },
   {
    "at": "אחר כך",
-   "bg": "kir_yom",
+   "bg": "armon",
    "cam": [
     0,
     1.05,
@@ -313,13 +313,13 @@
    "focus": 0,
    "a": [
     {
-     "k": "eved",
+     "k": "mitzri",
      "x": -300,
      "pose": "cheeks",
      "emotion": "worry"
     },
     {
-     "k": "memune",
+     "k": "mitzri2",
      "x": 40,
      "pose": "heart",
      "emotion": "worry"
@@ -430,7 +430,7 @@
      "s": 0.8
     },
     {
-     "k": "eved",
+     "k": "mitzri",
      "x": -440,
      "pose": "open",
      "emotion": "warm"
@@ -497,7 +497,7 @@
      "s": 0.8
     },
     {
-     "k": "eved",
+     "k": "mitzri",
      "x": -460,
      "pose": "reach",
      "emotion": "warm"
@@ -529,7 +529,7 @@
    "focus": 0,
    "a": [
     {
-     "k": "eved",
+     "k": "mitzri",
      "x": -420,
      "face": -1,
      "pose": "hips",

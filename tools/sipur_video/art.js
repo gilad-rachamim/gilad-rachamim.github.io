@@ -316,7 +316,7 @@
     if (o.choshen) { line(c, [-52, -300, -44, -240], '#f1c232', 9); line(c, [52, -300, 44, -240], '#f1c232', 9); breastplate(c, { x: 0, y: -128, s: 0.86 }); }
     if (o.hold) { // חפץ ביד: נע ומתהפך יחד עם הדמות
       const a = armsFor(o.pose || 'down', 1, t + ph, rightHand), hx = 66 + a[1][0], hy = -272 + a[1][1];
-      if (o.hold === 'cup') cup(c, hx, hy + 24, 1.3, '#4fb8f5');
+      if (o.hold === 'cup') cup(c, hx, hy + 24, 1.3, o.cupCol || '#4fb8f5');
       else if (o.hold === 'staff') { line(c, [hx, hy + 196, hx, hy - 330], '#6b4122', 17); ell(c, hx, hy - 336, 21, 21, '#f1c232'); }
       else if (o.hold === 'scroll') { rr(c, hx - 62, hy - 30, 124, 52, 24, '#f2e6cb'); ell(c, hx - 62, hy - 4, 14, 26, '#d9c9a5'); ell(c, hx + 62, hy - 4, 14, 26, '#d9c9a5'); line(c, [hx - 38, hy - 12, hx + 38, hy - 12], '#9a7a4a', 4); line(c, [hx - 38, hy + 2, hx + 30, hy + 2], '#9a7a4a', 4); }
       else if (o.hold === 'napkin') {
@@ -509,6 +509,7 @@
     }
     else { line(c, [-73, -8, -66, -14, -59, -8], INK, 4); line(c, [-52, -8, -45, -14, -38, -8], INK, 4); line(c, [-64, 9, -56, 17, -48, 9], '#8a2f2a', 4); }
     ell(c, -76, 6, 7, 5, 'rgba(239,111,108,.5)'); ell(c, -36, 6, 7, 5, 'rgba(239,111,108,.5)');
+    if (o.clap) { const g = 3 + Math.abs(Math.sin(t * 7)) * 12; [-1, 1].forEach(sd => { line(c, [-56 + sd * 42, 30, -56 + sd * g, 42], '#f7f1e3', 16); ell(c, -56 + sd * g, 42, 11, 14, SKIN, sd * 0.4); }); }
     c.restore();
   }
   function teiva(c, o) {
