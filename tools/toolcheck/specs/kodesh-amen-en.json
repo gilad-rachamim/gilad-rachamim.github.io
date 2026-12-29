@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/amen/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"A bracha over the phone\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
