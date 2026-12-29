@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/reidat-adama/ru/",
+ "steps": [
+  {
+   "fill": "#g109a-m1",
+   "value": "8"
+  },
+  {
+   "fill": "#g109a-m2",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": ".g109a-mag",
+  "contains": "Землетрясение 8 против 5"
+ },
+ "timeout": 30
+}
