@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tichnut/bits/pt/",
+ "steps": [
+  {
+   "select": "#bt-base",
+   "value": "2"
+  },
+  {
+   "select": "#bt-w",
+   "value": "16"
+  }
+ ],
+ "expect": {
+  "selector": "#bt-out",
+  "contains": "Este número não é válido na base 2."
+ },
+ "inherit": false
+}

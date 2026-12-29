@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/tichnut/vram/pt/",
+ "steps": [
+  {
+   "select": "#vr-model",
+   "value": "1"
+  },
+  {
+   "select": "#vr-prec",
+   "value": "2"
+  },
+  {
+   "select": "#vr-kv",
+   "value": "1"
+  },
+  {
+   "fill": "#vr-ctx",
+   "value": "8192"
+  },
+  {
+   "fill": "#vr-batch",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "#vr-total",
+  "contains": "16 GB"
+ },
+ "inherit": false
+}

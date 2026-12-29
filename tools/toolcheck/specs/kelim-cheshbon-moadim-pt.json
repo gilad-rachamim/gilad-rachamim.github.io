@@ -1,0 +1,38 @@
+{
+ "page": "/kelim/cheshbon/moadim/pt/",
+ "steps": [
+  {
+   "select": "#md-vat",
+   "value": "2"
+  },
+  {
+   "select": "#md-nik",
+   "value": "2"
+  },
+  {
+   "fill": "#mc-name",
+   "value": "Ana"
+  },
+  {
+   "select": "#mc-vat",
+   "value": "2"
+  },
+  {
+   "select": "#mc-nik",
+   "value": "1"
+  },
+  {
+   "fill": "#mc-paste",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#md-ics"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}

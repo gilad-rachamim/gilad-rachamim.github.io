@@ -1,0 +1,17 @@
+{
+ "page": "/kesef/mas-hagralot/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "50000"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(3)",
+  "contains": "Imposto: 0 ₪ · Fica com você: 30,000 ₪"
+ },
+ "inherit": false
+}

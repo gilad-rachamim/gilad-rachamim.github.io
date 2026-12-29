@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/avoda/korot/pt/",
+ "steps": [
+  {
+   "select": "#ko-ex",
+   "value": "student"
+  },
+  {
+   "fill": "#ko-mail",
+   "value": "ana@example.com"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(3) > div:nth-child(9) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#ko-jobs-0-yr",
+  "contains": "2018 – 2020"
+ },
+ "inherit": false
+}

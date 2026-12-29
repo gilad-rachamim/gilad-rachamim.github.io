@@ -1,0 +1,69 @@
+{
+ "page": "/kelim/avoda/misrot/pt/",
+ "steps": [
+  {
+   "fill": "#mi-at",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mi-role",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mi-date",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#mi-st",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "fill": "#mi-src",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mi-who",
+   "value": "08"
+  },
+  {
+   "fill": "#mi-note",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#mi-next",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mi-due",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(4) > select:nth-child(1)",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "select": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(4) > div:nth-child(2) > div:nth-child(2) > div:nth-child(6) > select:nth-child(1)",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "select": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(5) > div:nth-child(2) > div:nth-child(1) > div:nth-child(6) > select:nth-child(1)",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "select": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(5) > div:nth-child(2) > div:nth-child(2) > div:nth-child(4) > select:nth-child(1)",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "select": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(5) > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > select:nth-child(1)",
+   "value": "Entraram em contato comigo"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(2) > div:nth-child(3) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#mi-who",
+  "contains": "08"
+ },
+ "inherit": false
+}

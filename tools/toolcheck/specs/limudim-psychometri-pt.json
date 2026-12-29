@@ -1,0 +1,30 @@
+{
+ "page": "/limudim/psychometri/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "summer"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > label:nth-child(1) > input:nth-child(1)",
+   "value": "30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > label:nth-child(2) > input:nth-child(1)",
+   "value": "26"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > label:nth-child(3) > input:nth-child(1)",
+   "value": "57"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(5) > label:nth-child(1) > input:nth-child(1)",
+   "value": "600"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(6)",
+  "contains": "26 de 46\t29 de 40"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/tichnut/pkudot/pt/",
+ "steps": [
+  {
+   "fill": "#pk-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#pk-list",
+  "contains": "Sem resultados. Tente outra palavra."
+ },
+ "inherit": false
+}
