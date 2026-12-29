@@ -23,7 +23,9 @@ def main(spec_p, out):
     with open(os.path.join(out, 'captions.srt'), 'w', encoding='utf-8') as f:
         for i, (a, b, t) in enumerate(info['srt'], 1):
             f.write('%d\n%s --> %s\n%s\n\n' % (i, ts(a), ts(b), t))
-    title = '%s – %s (פרק %d מתוך 6)' % (phrase, spec['title'], n)
+    q = spec['driving_question']['text']
+    title = '%s: %s צפו | פרק %d' % (phrase, q, n)   # עד 60 תווים; שאלה מסקרנת וציווי (29.12.2026)
+    assert len(title) <= 60, 'כותרת ארוכה מדי (%d): לקצר את driving_question' % len(title)
     open(os.path.join(out, 'title.txt'), 'w', encoding='utf-8').write(title)
     desc = ('%s\n%s\n\nסיפור בהמשכים לילדים ולהורים, פרק %d מתוך 6. כל יום פרק חדש עד שבת.\n%s\n\n'
             'לכל הפרקים, בחינם, בלי הרשמה ובלי פרסומות: %s\nמיזם הכלים של גילעד רחמים.\n\nסיפורי התנ"ך לילדים · פרשת השבוע לילדים · סיפור לפני השינה\n' %
