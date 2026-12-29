@@ -18,8 +18,8 @@
   }
  ],
  "expect": {
-  "selector": "#sf-h",
-  "contains": "17"
+  "selector": "#sf-pre",
+  "contains": "Desde"
  },
  "inherit": false
 }
