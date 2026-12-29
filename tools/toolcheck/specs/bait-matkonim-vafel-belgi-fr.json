@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/vafel-belgi/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4¼ tasses Farine"
+ },
+ "inherit": false
+}

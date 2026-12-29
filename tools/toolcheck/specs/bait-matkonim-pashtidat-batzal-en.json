@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pashtidat-batzal/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4500 grams Onions (about ten medium)"
+ },
+ "inherit": false
+}

@@ -1,0 +1,38 @@
+{
+ "page": "/bait/matkonim/lechem-machmetzet/pt/",
+ "steps": [
+  {
+   "fill": "#g73-n",
+   "value": "2"
+  },
+  {
+   "fill": "#g99b-flour",
+   "value": "1000"
+  },
+  {
+   "fill": "#g99b-water",
+   "value": "700"
+  },
+  {
+   "fill": "#g99b-starter",
+   "value": "200"
+  },
+  {
+   "fill": "#g99b-sh",
+   "value": "200"
+  },
+  {
+   "fill": "#g99b-salt",
+   "value": "20"
+  },
+  {
+   "fill": "#g99b-target",
+   "value": "150"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(9) > ul:nth-child(15)",
+  "contains": "Água total (incluindo a do fermento): 833 g"
+ },
+ "inherit": false
+}

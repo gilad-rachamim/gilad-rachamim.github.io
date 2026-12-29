@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugiyot-chema/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "61"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "405 gramas Manteiga amolecida"
+ },
+ "inherit": false
+}

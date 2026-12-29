@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/french-toast/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "18 slices Challah or bread, about 2 cm thick"
+ },
+ "inherit": false
+}

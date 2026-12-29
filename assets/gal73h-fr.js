@@ -17,11 +17,11 @@
     var R = JSON.parse($('script[data-json]').textContent), n = $('[data-g73-n]'), list = $('[data-items]'), lines = [];
     var FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
     var amount = function (v, unit) {
-      if (unit === 'g') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
+      if (unit === 'g' || unit === 'grammes') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
-    var FORMS = [['verre', 'verres'], ['cuillère à soupe', 'cuillères à soupe'], ['cuillère à café', 'cuillères à café']];
+    var FORMS = [['verre', 'verres'], ['tasse', 'tasses'], ['cuillère à soupe', 'cuillères à soupe'], ['cuillère à café', 'cuillères à café']];
     var unitFor = function (v, unit) {
       var f = FORMS.filter(function (x) { return x.indexOf(unit) > -1; })[0];
       return f ? f[Math.round(v * 4) / 4 > 1 ? 1 : 0] : unit;

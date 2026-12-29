@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/popcorn-besir/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "¾ taza granos de maíz para palomitas"
+ },
+ "inherit": false
+}

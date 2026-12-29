@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/asado/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "5 kg asado con hueso (costillas cortas)"
+ },
+ "inherit": false
+}

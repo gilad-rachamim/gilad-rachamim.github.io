@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/kubbeh/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "41"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 tasses boulgour fin"
+ },
+ "inherit": false
+}

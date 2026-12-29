@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/of-batanur/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "13 Quartiers de cuisse de poulet"
+ },
+ "inherit": false
+}

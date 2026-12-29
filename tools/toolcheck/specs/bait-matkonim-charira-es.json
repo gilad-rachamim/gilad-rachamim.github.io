@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/charira/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1 taza Garbanzos secos, remojados de un día para otro"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/shnitzel/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 kg Pechuga de pollo en tiras finas"
+ },
+ "inherit": false
+}

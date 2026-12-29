@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/rotev-vinaigrette/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "18 cucharadas aceite de oliva"
+ },
+ "inherit": false
+}

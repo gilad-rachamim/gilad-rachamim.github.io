@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/salat-kruv/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1800 grams white cabbage (about half a small head)"
+ },
+ "inherit": false
+}

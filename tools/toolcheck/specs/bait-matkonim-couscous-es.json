@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/couscous/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "5 tazas Cuscús instantáneo"
+ },
+ "inherit": false
+}
