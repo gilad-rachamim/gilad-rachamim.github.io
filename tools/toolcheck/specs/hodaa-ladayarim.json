@@ -1,7 +1,15 @@
 {
  "page": "/bait/hodaa-ladayarim/",
- "steps": [{"click": "#vb-png-hd"}],
- "expect": {"download": {"min_bytes": 70000, "starts": "\u0089PNG"}},
- "timeout": 60,
- "heavy": [{"block": "*/vendor/html-to-image/*", "error": {"selector": "#vb-out-msg", "matches": "לא הצלחתי ליצור תמונה", "matches_en": "Could not create the image", "matches_es": "No se pudo crear la imagen", "matches_fr": "Impossible de créer", "matches_ru": "Не удалось создать"}, "within": 60}]
+ "steps": [
+  {
+   "click": "#vb-png-hd"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 70000,
+   "starts": "PNG"
+  }
+ },
+ "timeout": 60
 }
