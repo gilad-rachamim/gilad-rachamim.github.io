@@ -120,16 +120,16 @@
       URL.revokeObjectURL(u);
       face = null; person = null; st.zoom = 1; st.dx = 0; st.dy = 0; st.light = 0; st.contrast = 0; st.warm = 0; sync();
       $('st-work').hidden = false; $('st-demo').hidden = true; draw(); used('add');
-      say('Buscando el rostro… (la primera vez tarda unos segundos)');
+      say('Buscando o rosto… (a primeira vez leva alguns segundos)');
       var mine = src;
       ensureModels().then(function () {
         if (mine !== src) return;
         analyse(); auto(); bgState();
-        say(face ? 'Recorté alrededor del rostro y aclaré la foto. Puede ajustarla a mano abajo.' : 'No se detectó ningún rostro. Puede moverla y ampliarla a mano.');
-      }).catch(function () { say('La detección automática no se cargó. El recorte y la luz funcionan a mano; para cambiar el fondo hay que recargar la página.', true); });
+        say(face ? 'Recortei em volta do rosto e clareei a foto. Você pode ajustá-la manualmente abaixo.' : 'Nenhum rosto foi detectado. Você pode movê-la e ampliá-la manualmente.');
+      }).catch(function () { say('A detecção automática não carregou. O recorte e a luz funcionam manualmente; para mudar o fundo, é preciso recarregar a página.', true); });
       $('st-work').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    im.onerror = function () { URL.revokeObjectURL(u); say('No se pudo leer el archivo. Pruebe con una imagen en formato JPG o PNG.', true); };
+    im.onerror = function () { URL.revokeObjectURL(u); say('Não foi possível ler o arquivo. Tente uma imagem em formato JPG ou PNG.', true); };
     im.src = u;
   }
   function bgState() { Array.prototype.forEach.call(document.querySelectorAll('#st-bg button'), function (b) { b.disabled = b.value !== 'orig' && !person; }); }
@@ -154,7 +154,7 @@
   $('st-card').onclick = function () {
     var k = Math.min(1, 800 / out.height), c = mk(Math.round(out.width * k), Math.round(out.height * k));
     c.getContext('2d').drawImage(out, 0, 0, c.width, c.height);
-    try { localStorage.setItem('sh-photo', c.toDataURL('image/jpeg', 0.88)); } catch (e) { say('No queda espacio para guardar en el navegador. Descargue la foto y adjúntela a la ficha.', true); return; }
+    try { localStorage.setItem('sh-photo', c.toDataURL('image/jpeg', 0.88)); } catch (e) { say('Não há espaço para salvar no navegador. Baixe a foto e anexe-a à ficha.', true); return; }
     used('to_card'); location.href = '/kelim/shiduchim/kartis/pt/';
   };
 

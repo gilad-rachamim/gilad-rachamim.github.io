@@ -49,7 +49,7 @@
     return loaded[src];
   }
   function mode() { var r = document.querySelector('input[name="pz-mode"]:checked'); return r ? r.value : 'each'; }
-  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'archivo'; }
+  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'arquivo'; }
   function reset() { if (url) { URL.revokeObjectURL(url); url = null; } blob = null; $('pz-dl').hidden = true; $('pz-share').hidden = true; $('pz-size').textContent = ''; }
 
   function plan() {

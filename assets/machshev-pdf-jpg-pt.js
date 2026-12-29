@@ -62,7 +62,7 @@
   function fmt() { return radio('pj-fmt', 'jpg'); }
   function dpi() { return +radio('pj-dpi', '150'); }
   function which() { return radio('pj-which', 'all'); }
-  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'archivo'; }
+  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'arquivo'; }
   function reset() {
     outs.forEach(function (o) { URL.revokeObjectURL(o.url); }); outs = [];
     if (zipUrl) { URL.revokeObjectURL(zipUrl); zipUrl = null; } zipBlob = null;
