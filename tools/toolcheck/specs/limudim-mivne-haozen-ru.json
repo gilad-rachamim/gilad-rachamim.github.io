@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haozen/ru/",
+ "steps": [
+  {
+   "click": "button[data-part=\"pinna\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "Ушная раковина: Часть"
+ },
+ "timeout": 30
+}
