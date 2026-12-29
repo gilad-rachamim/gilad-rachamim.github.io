@@ -330,9 +330,11 @@
     return new Promise(function (res, rej) {
       if (!window.htmlToImage) { rej(new Error('lib')); return; }
       var f = FORMATS[msg.fmt] || FORMATS.a4p, h = screen ? Math.round(w * 9 / 16) : Math.round(w / f.r);
-      var el = document.createElement('div'); el.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + w + 'px;height:' + h + 'px';
-      document.body.appendChild(el); mount(el, msg, p, (w / 100) + 'px', { screen: screen, r: f.r });
-      var go = function () { window.htmlToImage.toBlob(el, { pixelRatio: 1, width: w, height: h }).then(function (b) { el.remove(); res(b); }, function (e) { el.remove(); rej(e); }); };
+      var el = document.createElement('div'); el.style.cssText = 'position:relative;width:' + w + 'px;height:' + h + 'px';
+      // html-to-image מעתיק את סגנון הצומת עצמו: ההזזה מחוץ למסך חייבת להיות על העוטף, אחרת התמונה יוצאת שקופה (שחורה בווטסאפ)
+      var hold = document.createElement('div'); hold.style.cssText = 'position:fixed;left:-99999px;top:0'; hold.appendChild(el);
+      document.body.appendChild(hold); mount(el, msg, p, (w / 100) + 'px', { screen: screen, r: f.r });
+      var go = function () { window.htmlToImage.toBlob(el, { pixelRatio: 1, width: w, height: h }).then(function (b) { hold.remove(); res(b); }, function (e) { hold.remove(); rej(e); }); };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
     });
   }
