@@ -1846,6 +1846,10 @@ var PARASHA_KITS = [
   { date: '2027-01-23', name: 'בשלח', pdf: 'https://hakelim.com/assets/erka/beshalach-5787.pdf', dedication: '',
     mekarev: 'צריך יד? אני איתך.',
     mekarevWhy: 'בפרשה „ואהרן וחור תמכו בידיו” (שמות י״ז, י״ב). השבת הציעו לילד עזרה קטנה עוד לפני שהוא מבקש.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2027-01-30', name: 'יתרו', pdf: 'https://hakelim.com/assets/erka/yitro-5787.pdf', dedication: '',
+    mekarev: 'מה שלומך? אני רוצה לשמוע.',
+    mekarevWhy: 'בפרשה משה ויתרו „וישאלו איש לרעהו לשלום” (שמות י״ח, ז׳). השבת שאלו כל ילד בשולחן מה שלומו, וחכו לתשובה.',
     mekarevLink: '/kelim/horut/hadrachat-horim/' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
