@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pashtidat-brokoli/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2100 gramas buquês de brócolis, frescos ou congelados"
+ },
+ "inherit": false
+}

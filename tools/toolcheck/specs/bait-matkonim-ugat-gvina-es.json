@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugat-gvina/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "600 gramos Petit beurre o galletas"
+ },
+ "inherit": false
+}

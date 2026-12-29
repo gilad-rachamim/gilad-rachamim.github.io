@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/melafefon-chamutz/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 kg Pepinos pequenos e firmes"
+ },
+ "inherit": false
+}

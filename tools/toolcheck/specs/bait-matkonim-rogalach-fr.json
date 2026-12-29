@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/rogalach/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "73"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1015 grammes farine blanche"
+ },
+ "inherit": false
+}

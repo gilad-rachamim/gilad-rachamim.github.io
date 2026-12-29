@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/chamin/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2¼ kg Carne para cocción lenta (pulpa de pierna, cuello o pa"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/focaccia/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "12 xícaras Farinha de trigo comum ou farinha de pão"
+ },
+ "inherit": false
+}

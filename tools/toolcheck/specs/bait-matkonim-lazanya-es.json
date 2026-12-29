@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/lazanya/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "530 gramos láminas de lasaña"
+ },
+ "inherit": false
+}

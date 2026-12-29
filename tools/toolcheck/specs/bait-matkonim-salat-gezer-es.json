@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/salat-gezer/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1500 gramos zanahorias (unas seis medianas)"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/tapuchei-adama-batanur/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2600 grammes Pommes de terre"
+ },
+ "inherit": false
+}

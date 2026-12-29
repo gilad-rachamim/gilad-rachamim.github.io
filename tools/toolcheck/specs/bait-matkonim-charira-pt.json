@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/charira/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1 xícara Grão-de-bico seco, de molho de véspera"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/creme-brulee/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1083¼ ml Creme de leite fresco (38% de gordura)"
+ },
+ "inherit": false
+}

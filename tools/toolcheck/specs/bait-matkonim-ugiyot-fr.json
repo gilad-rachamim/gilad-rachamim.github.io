@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugiyot/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "61"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "405 grammes beurre mou ou margarine"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugat-tapuchim/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "21"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "8½ Pommes"
+ },
+ "inherit": false
+}

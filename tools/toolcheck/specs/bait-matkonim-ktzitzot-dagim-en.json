@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ktzitzot-dagim/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "33"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1237½ grams ground white fish fillet"
+ },
+ "inherit": false
+}

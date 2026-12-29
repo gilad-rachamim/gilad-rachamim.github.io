@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/marak-tiras/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1085 grammes Grains de maïs (surgelés ou frais)"
+ },
+ "inherit": false
+}
