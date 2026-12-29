@@ -19,9 +19,16 @@
       btn.disabled = true; btn.textContent = 'שולח…';
       ga('hakdasha_submit');
       try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'hakdasha' }); } catch (x) {}
-      fetch(f.getAttribute('action'), { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(function () {
+      // 29.12.2026: לא מחכים לתשובת השרת האיטית; אחרי שנייה עוברים לתשלום, וכשל רשת עדיין מוצג
+      var sent = fetch(f.getAttribute('action'), { method: 'POST', body: fd, mode: 'no-cors', keepalive: true });
+      var shown = false, ok = function () {
+        if (shown) return; shown = true;
         f.hidden = true; var p = document.getElementById('hk-pay'); p.hidden = false; p.focus(); p.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }, function () { btn.disabled = false; btn.textContent = 'לא נשלח, נסו שוב'; });
+      };
+      var t = setTimeout(ok, 1000);
+      sent.then(function () { clearTimeout(t); ok(); }, function () {
+        clearTimeout(t); shown = true; f.hidden = false; document.getElementById('hk-pay').hidden = true; btn.disabled = false; btn.textContent = 'לא נשלח, נסו שוב';
+      });
     });
   }
   document.addEventListener('click', function (e) {
