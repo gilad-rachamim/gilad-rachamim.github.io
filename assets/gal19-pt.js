@@ -18,42 +18,48 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   /* ---- מספר למילים ---- */
-  var U = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
-  var TENS = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
-  var HUND = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
-  /* fem: género femenino; apo: apócope delante de un sustantivo o de "mil" */
-  function one(n, fem, apo) {
-    if (n === 1) return fem ? "una" : apo ? "un" : "uno";
-    if (n === 21) return fem ? "veintiuna" : apo ? "veintiún" : "veintiuno";
+  var U = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+  var TENS = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+  var HUND = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+  /* fem: gênero feminino (uma, duas, duzentas) */
+  function one(n, fem) {
+    if (fem && n === 1) return "uma";
+    if (fem && n === 2) return "duas";
     return U[n];
   }
-  function group(n, fem, apo) {
-    if (n === 100) return "cien";
+  function group(n, fem) {
+    if (n === 100) return "cem";
     var p = [], h = Math.floor(n / 100), r = n % 100;
     if (h) p.push(fem && h > 1 ? HUND[h].replace(/os$/, "as") : HUND[h]);
-    if (r >= 30) p.push(TENS[Math.floor(r / 10)] + (r % 10 ? " y " + one(r % 10, fem, apo) : ""));
-    else if (r > 0) p.push(one(r, fem, apo));
-    return p.join(" ");
+    if (r >= 20) p.push(TENS[Math.floor(r / 10)] + (r % 10 ? " e " + one(r % 10, fem) : ""));
+    else if (r > 0) p.push(one(r, fem));
+    return p.join(" e ");
   }
-  function upToMillion(n, fem, apo) {
-    var parts = [], t = Math.floor(n / 1000), r = n % 1000;
-    if (t) parts.push(t === 1 ? "mil" : group(t, fem, true) + " mil");
-    if (r) parts.push(group(r, fem, apo));
-    return parts.join(" ");
+  /* "e" antes do último grupo quando é menor que 100 ou uma centena exata */
+  function link(r) { while (r && r % 1000 === 0) r /= 1000; return r < 100 || (r < 1000 && r % 100 === 0) ? " e " : " "; }
+  function upToMillion(n, fem) {
+    var t = Math.floor(n / 1000), r = n % 1000, head = t ? (t === 1 ? "mil" : group(t, fem) + " mil") : "";
+    if (!r) return head;
+    return head ? head + link(r) + group(r, fem) : group(r, fem);
   }
-  function words(n, fem, apo) {
-    if (n === 0) return "cero";
-    var parts = [], m = Math.floor(n / 1e6), r = n % 1000000;
-    if (m) parts.push(m === 1 ? "um milhão" : upToMillion(m, false, true) + " milhões");
-    if (r) parts.push(upToMillion(r, fem, apo));
-    return parts.join(" ");
+  function upToBillions(n, fem) {
+    var m = Math.floor(n / 1e6), r = n % 1000000;
+    var b = Math.floor(m / 1000), mm = m % 1000, parts = [];
+    if (b) parts.push(b === 1 ? "um bilhão" : group(b, false) + " bilhões");
+    if (mm) parts.push(mm === 1 ? "um milhão" : group(mm, false) + " milhões");
+    var head = parts.join(mm && (mm < 100 || mm % 100 === 0) ? " e " : " ");
+    if (!r) return head;
+    return head ? head + link(r) + upToMillion(r, fem) : upToMillion(r, fem);
+  }
+  function words(n, fem) {
+    return n === 0 ? "zero" : upToBillions(n, fem);
   }
   function numwords(root) {
     var out = $("[data-out]", root);
     function money(n, unit1, unitN, fem) {
       var de = n >= 1000000 && n % 1000000 === 0 ? "de " : "";
 
-      return words(n, fem, true) + " " + de + (n === 1 ? unit1 : unitN);
+      return words(n, fem) + " " + de + (n === 1 ? unit1 : unitN);
     }
     function run() {
       var raw = String($("[data-n]", root).value).replace(/[,\s]/g, "").replace("−", "-"), m = $("[data-mode]", root).value;
@@ -72,8 +78,8 @@
         show(out, "g17-yes", '<p class="g17-big" data-copy>' + esc(txt) + "</p><p>Para escrever em um cheque ou uma fatura: " + esc(Number(ip).toLocaleString("en-US")) + (ag ? "." + (fp + "00").slice(0, 2) : "") + " ₪.</p>");
         return;
       }
-      var fem = m === "f"; txt = words(n, fem, false);
-      if (fp) txt += " ponto " + fp.split("").map(function (d) { return one(+d, fem, false); }).join(" ");
+      var fem = m === "f"; txt = words(n, fem);
+      if (fp) txt += " ponto " + fp.split("").map(function (d) { return one(+d, fem); }).join(" ");
       if (neg) txt = "menos " + txt;
       show(out, "g17-yes", '<p class="g17-big" data-copy>' + esc(txt) + "</p><p>" + (fem ? "No feminino, por exemplo com um substantivo feminino como horas ou linhas (antes do substantivo)." : "No masculino. Antes de um substantivo masculino, a forma é \"um\" (vinte e um dias).") + "</p>");
     }
@@ -97,7 +103,7 @@
         if (n <= 0 || n !== Math.floor(n) || n > 100) { bad(out, "Digite um índice de raiz inteiro entre 1 e 100."); return; }
         if (a < 0 && n % 2 === 0) { bad(out, "Um número negativo não tem raiz de ordem par."); return; }
         var rt = a < 0 ? -Math.pow(-a, 1 / n) : Math.pow(a, 1 / n);
-        show(out, "g17-yes", '<p class="g17-big">Raiz ' + (n === 2 ? "cuadrada" : n === 3 ? "cúbica" : "de ordem " + n) + " de " + fmt(a) + " é " + fmt(rt) + "</p>" + steps([fmt(rt) + " elevado a " + n + " = " + fmt(Math.pow(rt, n)), "Uma raiz é uma potência de expoente 1/" + n]));
+        show(out, "g17-yes", '<p class="g17-big">Raiz ' + (n === 2 ? "quadrada" : n === 3 ? "cúbica" : "de ordem " + n) + " de " + fmt(a) + " é " + fmt(rt) + "</p>" + steps([fmt(rt) + " elevado a " + n + " = " + fmt(Math.pow(rt, n)), "Uma raiz é uma potência de expoente 1/" + n]));
         return;
       }
       if (n !== Math.floor(n) || Math.abs(n) > 1000) { bad(out, "Digite um expoente inteiro entre -1000 e 1000."); return; }
@@ -189,7 +195,7 @@
         if (c < 1 || c > 1000) { bad(out, "Quantidade de números: entre 1 e 1000."); return; }
         if (u && c > hi - lo + 1) { bad(out, "Não é possível sortear " + c + " números diferentes de um intervalo de apenas " + (hi - lo + 1) + " números."); return; }
         var r = pick(lo, hi, c, u); if (so) r.sort(function (a, b) { return a - b; });
-        html = c === 1 ? '<p class="g17-big">' + r[0] + "</p><p>Número aleatório entre " + lo + " y " + hi + ".</p>" : '<p class="g17-big">' + r.join(", ") + "</p><p>" + c + " números entre " + lo + " y " + hi + (u ? ", sem repetir" : "") + ".</p>";
+        html = c === 1 ? '<p class="g17-big">' + r[0] + "</p><p>Número aleatório entre " + lo + " e " + hi + ".</p>" : '<p class="g17-big">' + r.join(", ") + "</p><p>" + c + " números entre " + lo + " e " + hi + (u ? ", sem repetir" : "") + ".</p>";
       }
       show(out, "g17-yes", html);
     }

@@ -346,7 +346,7 @@
   function botSoon(ms) { var g = gen; setTimeout(function () { if (g === gen) botTurn(); }, ms); }
   function botTurn() {
     var ds = diceList(dice(S)), lv = botLv(), plan = botPlan(S, ds, lv), d = dice(S);
-    say(d[0] === d[1] ? quip(lv, 'dbl') : '🤖 ' + LEVELS[lv].who + ' tirou ' + d[0] + ' y ' + d[1] + (plan.length ? '' : ' – e não tem jogadas possíveis'));
+    say(d[0] === d[1] ? quip(lv, 'dbl') : '🤖 ' + LEVELS[lv].who + ' tirou ' + d[0] + ' e ' + d[1] + (plan.length ? '' : ' – e não tem jogadas possíveis'));
     var k = 0, g = gen;
     function step() {
       if (g !== gen) return;
@@ -366,7 +366,7 @@
     var d = dice({ s: S.s, n: S.n - 1 });
     CH.turnSend({ el: $('sb-send'), tool: TOOL, p: { g: G, z: enc(S), i: friend.id, o: friend.op || '' },
       title: over ? '📨 Enviar a última vez ao seu amigo' : '📨 Agora é a vez de ' + (friend.op || 'seu amigo'),
-      msg: function (nm) { return '🎲 ' + (nm || 'Um amigo') + ' tirou ' + d[0] + ' y ' + d[1] + ' no gamão' + (over ? ' – e ganhou! 😉' : '') + '. Agora é a sua vez:'; } });
+      msg: function (nm) { return '🎲 ' + (nm || 'Um amigo') + ' tirou ' + d[0] + ' e ' + d[1] + ' no gamão' + (over ? ' – e ganhou! 😉' : '') + '. Agora é a sua vez:'; } });
     CH.used(TOOL, 'turn', { n: S.n });
   }
   function friendStart(theyStart) {
@@ -406,7 +406,7 @@
     var msg = '🎲 Gamão do dia ' + shortDay(day) + ': ' + res + '.\nOs mesmos dados para todos. Consegue superar?\nhttps://hakelim.com/kelim/chashiva/shesh-besh/pt/#daily';
     var d = CH.load(G); if (official && !(d.daily && d.daily.day === day)) { d.daily = { day: day, text: res }; CH.save(G, d); if (won) CH.record(G, true, clock.sec, 0); }
     var list = notes.slice().sort(function (a, b) { return b.gap - a.gap; }).slice(0, 3).map(function (x) {
-      return '<li><b>Vez ' + x.n + ' (' + x.d[0] + ' y ' + x.d[1] + '):</b> ' + x.why + ' O computador preferiria: ' + x.move + '.</li>';
+      return '<li><b>Vez ' + x.n + ' (' + x.d[0] + ' e ' + x.d[1] + '):</b> ' + x.why + ' O computador preferiria: ' + x.move + '.</li>';
     }).join('');
     if (won) confetti();
     $('sb-win').innerHTML = '<div class="ch-win"><h2>' + (won ? '🎉 Você ganhou!' : '💪 Desta vez ganhou o tio') + (over.mars ? ' Gamão!' : '') + '</h2><p>Diferença: <b>' + margin + '</b> pips · <b>' + turns + '</b> turnos · precisão <b>' + acc + '%</b></p>' +
@@ -474,7 +474,7 @@
     started = true; clock.set(same ? prev.sec || 0 : 0); clock.on = true;
     over = null; ['w', 'b'].forEach(function (t) { if (S.off[t] === 15) over = { r: t, mars: S.off[t === 'w' ? 'b' : 'w'] === 0 }; });
     var pd = S.n > 1 ? dice({ s: S.s, n: S.n - 1 }) : null;
-    CH.turnBanner('🎲 <b>' + (over ? 'A partida terminou' : 'É a sua vez!') + '</b> ' + (pd ? CH.esc(friend.op || 'Seu amigo') + ' tirou ' + pd[0] + ' y ' + pd[1] + '.' : CH.esc(friend.op || 'Seu amigo') + ' convidou você para jogar gamão.') + (over ? '' : ' Você joga com as ' + who(S.t) + '.'));
+    CH.turnBanner('🎲 <b>' + (over ? 'A partida terminou' : 'É a sua vez!') + '</b> ' + (pd ? CH.esc(friend.op || 'Seu amigo') + ' tirou ' + pd[0] + ' e ' + pd[1] + '.' : CH.esc(friend.op || 'Seu amigo') + ' convidou você para jogar gamão.') + (over ? '' : ' Você joga com as ' + who(S.t) + '.'));
     CH.used(TOOL, 'turn_open');
     persist(); drawOpts(); draw();
     if (over) finish();

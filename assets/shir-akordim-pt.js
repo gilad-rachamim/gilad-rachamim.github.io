@@ -312,7 +312,7 @@
   function svgPiano(name) {
     var ns = notes(name), c = parse(name), on = {};
     ns.forEach(function (n) { on[n] = 1; });
-    var wk = [0, 2, 4, 5, 7, 9, 11], bk = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }, W = 14 * 14 + 2, s = '<svg viewBox="0 0 ' + W + ' 78" class="ak-svg ak-svg-p" role="img" aria-label="' + esc('Diagrama de ' + name + ' en el piano: ' + noteNames(name).join(' ')) + '">';
+    var wk = [0, 2, 4, 5, 7, 9, 11], bk = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }, W = 14 * 14 + 2, s = '<svg viewBox="0 0 ' + W + ' 78" class="ak-svg ak-svg-p" role="img" aria-label="' + esc('Diagrama de ' + name + ' no piano: ' + noteNames(name).join(' ')) + '">';
     for (var o = 0; o < 2; o++) wk.forEach(function (p, i) {
       var x = 1 + (o * 7 + i) * 14, abs = o * 12 + p;
       s += '<rect x="' + x + '" y="14" width="14" height="62" class="' + (on[abs] ? 'ak-pk-on' : 'ak-pk-w') + '"/>';
@@ -325,8 +325,8 @@
   }
   function diagram(name, inst, easy) {
     if (inst === 'piano') return svgPiano(name);
-    if (inst === 'uke') { var u = ukulele(name); return u ? svgFrets(name, u.frets, 4, 0, 'Diagrama de ' + name + ' en el ukulele') : ''; }
-    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (fácil)' : ''), g.frets, 6, g.barre, 'Diagrama de ' + name + ' en la guitarra' + (g.easy ? ', versión fácil sin cejilla completa' : '')) : '';
+    if (inst === 'uke') { var u = ukulele(name); return u ? svgFrets(name, u.frets, 4, 0, 'Diagrama de ' + name + ' no ukulele') : ''; }
+    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (fácil)' : ''), g.frets, 6, g.barre, 'Diagrama de ' + name + ' no violão' + (g.easy ? ', versão fácil sem pestana completa' : '')) : '';
   }
   A.diagram = diagram;
 
@@ -389,13 +389,13 @@
     var model, vm;
     el.classList.add('ak-on');
     var bar = h('div', { 'class': 'ak-bar no-print', role: 'toolbar', 'aria-label': 'Herramientas de acordes' },
-      '<div class="ak-grp" role="group" aria-label="Transposición"><button type="button" class="ak-b" data-a="dn" aria-label="Medio tono abajo">−½</button><span class="ak-key" aria-live="polite"></span><button type="button" class="ak-b" data-a="up" aria-label="Medio tono arriba">+½</button><button type="button" class="ak-b ak-sm" data-a="reset">Restablecer</button></div>' +
-      '<div class="ak-grp"><button type="button" class="ak-b ak-gold" data-a="easy" aria-pressed="false">✨ Versión fácil</button><label class="ak-cap">Cejilla <select data-a="capo" aria-label="Traste de la cejilla">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<option value="' + i + '">' + (i ? i : 'sin') + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="ak-grp" role="group" aria-label="Transposição"><button type="button" class="ak-b" data-a="dn" aria-label="Meio tom abaixo">−½</button><span class="ak-key" aria-live="polite"></span><button type="button" class="ak-b" data-a="up" aria-label="Meio tom acima">+½</button><button type="button" class="ak-b ak-sm" data-a="reset">Restaurar</button></div>' +
+      '<div class="ak-grp"><button type="button" class="ak-b ak-gold" data-a="easy" aria-pressed="false">✨ Versão fácil</button><label class="ak-cap">Pestana <select data-a="capo" aria-label="Traste da pestana">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<option value="' + i + '">' + (i ? i : 'sem') + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="ak-grp"><button type="button" class="ak-b" data-a="scroll" aria-pressed="false">▶ Desplazar</button><label class="ak-spd"><span class="vh">Velocidad de desplazamiento</span><input type="range" min="1" max="10" step="1" data-a="speed" aria-label="Velocidad de desplazamiento"></label></div>' +
-      '<div class="ak-grp"><button type="button" class="ak-b ak-sm" data-a="fs-" aria-label="Letra más pequeña">A−</button><button type="button" class="ak-b ak-sm" data-a="fs+" aria-label="Letra más grande">A+</button><button type="button" class="ak-b ak-sm" data-a="dark" aria-pressed="false" aria-label="Modo oscuro">🌙</button><button type="button" class="ak-b ak-sm" data-a="full" aria-label="Pantalla completa">⛶</button><button type="button" class="ak-b ak-sm" data-a="print" aria-label="Imprimir">🖨️</button><button type="button" class="ak-b ak-sm" data-a="play" aria-pressed="false">🔊 Escuchar</button></div>' +
-      '<div class="ak-grp ak-inst" role="group" aria-label="Instrumento de los diagramas"><button type="button" data-inst="guitar">Guitarra</button><button type="button" data-inst="uke">Ukulele</button><button type="button" data-inst="piano">Piano</button></div>');
+      '<div class="ak-grp"><button type="button" class="ak-b ak-sm" data-a="fs-" aria-label="Letra menor">A−</button><button type="button" class="ak-b ak-sm" data-a="fs+" aria-label="Letra maior">A+</button><button type="button" class="ak-b ak-sm" data-a="dark" aria-pressed="false" aria-label="Modo escuro">🌙</button><button type="button" class="ak-b ak-sm" data-a="full" aria-label="Tela cheia">⛶</button><button type="button" class="ak-b ak-sm" data-a="print" aria-label="Imprimir">🖨️</button><button type="button" class="ak-b ak-sm" data-a="play" aria-pressed="false">🔊 Ouvir</button></div>' +
+      '<div class="ak-grp ak-inst" role="group" aria-label="Instrumento dos diagramas"><button type="button" data-inst="guitar">Violão</button><button type="button" data-inst="uke">Ukulele</button><button type="button" data-inst="piano">Piano</button></div>');
     var info = h('p', { 'class': 'ak-info', 'aria-live': 'polite' });
-    var used = h('div', { 'class': 'ak-used no-print', 'aria-label': 'Los acordes de la canción' });
+    var used = h('div', { 'class': 'ak-used no-print', 'aria-label': 'Os acordes da canção' });
     var diag = h('div', { 'class': 'ak-diag no-print', hidden: '' });
     var sheet = h('div', { 'class': 'ak-sheet', dir: 'rtl' });
     var ttl = h('h2', { 'class': 'ak-title' });
@@ -405,12 +405,12 @@
     var ed = null;
     if (editable) {
       ed = h('div', { 'class': 'ak-edit no-print' },
-        '<label for="' + id + '-t">Título de la canción</label><input id="' + id + '-t" type="text" maxlength="80" autocomplete="off">' +
-        '<label for="' + id + '-x">Pegue aquí una canción con sus acordes (una línea de acordes sobre la letra, o [Am] dentro del renglón)</label>' +
+        '<label for="' + id + '-t">Título da canção</label><input id="' + id + '-t" type="text" maxlength="80" autocomplete="off">' +
+        '<label for="' + id + '-x">Cole aqui uma canção com seus acordes (uma linha de acordes sobre a letra, ou [Am] dentro da linha)</label>' +
         '<textarea id="' + id + '-x" rows="10" spellcheck="false" dir="auto"></textarea>' +
-        '<label class="ak-mir"><input type="checkbox" data-a="mirror"> ¿Los acordes salen al revés? Invierta el sentido de la línea de acordes</label>' +
-        '<div class="ak-row"><button type="button" class="btn btn-gold btn-sm" data-a="save">💾 Guardar en Mis canciones</button><button type="button" class="btn btn-line btn-sm" data-a="new">Nueva canción</button><button type="button" class="btn btn-line btn-sm" data-a="copy">📋 Copiar con los acordes mostrados</button></div>' +
-        '<div class="ak-mine" aria-live="polite"></div><p class="ak-note">El texto queda solo en su navegador. Nada se envía a un servidor.</p>');
+        '<label class="ak-mir"><input type="checkbox" data-a="mirror"> Os acordes saem invertidos? Inverta o sentido da linha de acordes</label>' +
+        '<div class="ak-row"><button type="button" class="btn btn-gold btn-sm" data-a="save">💾 Salvar em Minhas canções</button><button type="button" class="btn btn-line btn-sm" data-a="new">Nova canção</button><button type="button" class="btn btn-line btn-sm" data-a="copy">📋 Copiar com os acordes exibidos</button></div>' +
+        '<div class="ak-mine" aria-live="polite"></div><p class="ak-note">O texto fica somente no seu navegador. Nada é enviado a um servidor.</p>');
       el.appendChild(ed);
     }
     function save() { LS.set('ak-st:' + id, { shift: S.shift, capo: S.capo, easy: S.easy, mirror: S.mirror }); if (editable) LS.set('ak-cur', { title: S.title, text: S.text }); }
@@ -418,7 +418,7 @@
       model = parseSong(S.text, { mirror: S.mirror });
       vm = viewMap(model, { shift: S.shift, capo: S.capo, easy: S.easy });
       var fn = vm.fn;
-      body.innerHTML = renderSheet(model, fn) || '<p class="ak-empty">Pegue una canción abajo y los acordes aparecerán aquí.</p>';
+      body.innerHTML = renderSheet(model, fn) || '<p class="ak-empty">Cole uma canção abaixo e os acordes aparecerão aqui.</p>';
       ttl.textContent = S.title || ''; ttl.hidden = !S.title;
       var k = keyOf(model.chords), kn = '';
       if (k) { var nk = vm.key || k; kn = keyName(nk.root, nk.minor); }
@@ -429,12 +429,12 @@
       bar.querySelector('[data-a=speed]').value = S.speed;
       [].forEach.call(bar.querySelectorAll('[data-inst]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-inst') === S.inst); });
       var msg = [];
-      if (vm.capo) msg.push('<b>Cejilla en el traste ' + vm.capo + '</b>' + (S.easy ? ' – así usted toca con acordes abiertos y suena exactamente en el tono original' : ''));
-      else if (S.easy) msg.push('<b>Versión fácil</b> – sin cejilla, solo acordes sencillos');
-      if (S.easy && vm.easy.length) msg.push('· ' + vm.easy.map(esc).join(', ') + ' en posición fácil sin cejilla completa (haga clic en el acorde para ver el diagrama)');
+      if (vm.capo) msg.push('<b>Pestana na casa ' + vm.capo + '</b>' + (S.easy ? ' – assim você toca com acordes abertos e soa exatamente no tom original' : ''));
+      else if (S.easy) msg.push('<b>Versão fácil</b> – sem pestana, só acordes simples');
+      if (S.easy && vm.easy.length) msg.push('· ' + vm.easy.map(esc).join(', ') + ' em posição fácil sem pestana completa (clique no acorde para ver o diagrama)');
       info.innerHTML = msg.join(' '); info.hidden = !msg.length;
       var u = uniq(model.chords.map(fn));
-      used.innerHTML = u.length ? '<span class="ak-ul">Los acordes de la canción:</span> ' + u.map(function (c) { var ez = vm.easy.indexOf(c) >= 0; return '<button type="button" class="ak-c' + (ez ? ' ak-ez' : '') + '" data-c="' + esc(c) + '" aria-label="Diagrama de ' + esc(c) + (ez ? ' en posición fácil' : '') + '">' + esc(c) + (ez ? ' <small>fácil</small>' : '') + '</button>'; }).join('') : '';
+      used.innerHTML = u.length ? '<span class="ak-ul">Os acordes da canção:</span> ' + u.map(function (c) { var ez = vm.easy.indexOf(c) >= 0; return '<button type="button" class="ak-c' + (ez ? ' ak-ez' : '') + '" data-c="' + esc(c) + '" aria-label="Diagrama de ' + esc(c) + (ez ? ' em posição fácil' : '') + '">' + esc(c) + (ez ? ' <small>fácil</small>' : '') + '</button>'; }).join('') : '';
       sheet.style.fontSize = (S.fs / 100) + 'em';
       sheet.classList.toggle('ak-dark', !!S.dark);
       if (ed) { var ti = ed.querySelector('input[type=text]'), tx = ed.querySelector('textarea'); if (document.activeElement !== tx) tx.value = S.text; if (document.activeElement !== ti) ti.value = S.title; ed.querySelector('[data-a=mirror]').checked = S.mirror; mineList(); }
@@ -444,7 +444,7 @@
       var easyAlt = S.inst === 'guitar' && G_EASY[format(Object.assign(parse(c) || { root: 0, q: '', bass: null }, { bass: null }), false)];
       var onlyEasy = easyAlt && S.easy && vm && vm.easy.indexOf(c) >= 0;
       diag.innerHTML = '<div class="ak-dg">' + (onlyEasy ? '' : diagram(c, S.inst)) + (easyAlt ? diagram(c, 'guitar', true) : '') + '</div><p class="ak-dn">' + esc(c) + ': ' + noteNames(c).join(' · ') + '</p>' +
-        '<div class="ak-row"><button type="button" class="btn btn-line btn-sm" data-a="hear" data-c="' + esc(c) + '">🔊 Escuchar</button><button type="button" class="btn btn-line btn-sm" data-a="close">Cerrar</button></div>';
+        '<div class="ak-row"><button type="button" class="btn btn-line btn-sm" data-a="hear" data-c="' + esc(c) + '">🔊 Ouvir</button><button type="button" class="btn btn-line btn-sm" data-a="close">Fechar</button></div>';
       diag.setAttribute('data-c', c); diag.hidden = false;
       if (!keep) { try { strum(c, 0, S.inst); } catch (e) {} }
     }
@@ -481,12 +481,12 @@
     function stopPlay() {
       if (playing) clearTimeout(playing.timer); playing = null;
       [].forEach.call(sheet.querySelectorAll('.ak-now'), function (n) { n.classList.remove('ak-now'); });
-      var pb = bar.querySelector('[data-a=play]'); pb.setAttribute('aria-pressed', 'false'); pb.textContent = '🔊 Escuchar';
+      var pb = bar.querySelector('[data-a=play]'); pb.setAttribute('aria-pressed', 'false'); pb.textContent = '🔊 Ouvir';
       if (!S.scrolling) wakeOff();
     }
     function mineList() {
       var m = LS.get('ak-mine', []), box = ed.querySelector('.ak-mine');
-      box.innerHTML = m.length ? '<b>Mis canciones (' + m.length + '):</b><ul>' + m.map(function (s, i) { return '<li><button type="button" class="ak-lnk" data-a="load" data-n="' + i + '">' + esc(s.title || 'Canción sin título') + '</button> <button type="button" class="ak-x" data-a="del" data-n="' + i + '" aria-label="Eliminar ' + esc(s.title || 'la canción') + '">✕</button></li>'; }).join('') + '</ul>' : '';
+      box.innerHTML = m.length ? '<b>Minhas músicas (' + m.length + '):</b><ul>' + m.map(function (s, i) { return '<li><button type="button" class="ak-lnk" data-a="load" data-n="' + i + '">' + esc(s.title || 'Canção sem título') + '</button> <button type="button" class="ak-x" data-a="del" data-n="' + i + '" aria-label="Excluir ' + esc(s.title || 'a canção') + '">✕</button></li>'; }).join('') + '</ul>' : '';
     }
     el.addEventListener('click', function (e) {
       var t = e.target.closest('[data-a],[data-inst],.ak-c'); if (!t || !el.contains(t)) return;
@@ -504,11 +504,11 @@
       else if (a === 'play') { playSong(); return; }
       else if (a === 'hear') { strum(t.getAttribute('data-c'), 0, S.inst); return; }
       else if (a === 'close') { diag.hidden = true; diag.removeAttribute('data-c'); return; }
-      else if (a === 'save') { var m = LS.get('ak-mine', []), ttl2 = S.title || 'Canción sin título', j = -1; m.forEach(function (s, i) { if (s.title === ttl2) j = i; }); var rec = { title: ttl2, text: S.text, t: Date.now() }; if (j >= 0) m[j] = rec; else m.unshift(rec); LS.set('ak-mine', m.slice(0, 200)); track('save'); }
+      else if (a === 'save') { var m = LS.get('ak-mine', []), ttl2 = S.title || 'Canção sem título', j = -1; m.forEach(function (s, i) { if (s.title === ttl2) j = i; }); var rec = { title: ttl2, text: S.text, t: Date.now() }; if (j >= 0) m[j] = rec; else m.unshift(rec); LS.set('ak-mine', m.slice(0, 200)); track('save'); }
       else if (a === 'new') { S.text = ''; S.title = ''; S.shift = 0; S.capo = 0; S.easy = false; }
       else if (a === 'load') { var s = LS.get('ak-mine', [])[+t.getAttribute('data-n')]; if (s) { S.text = s.text; S.title = s.title; S.shift = 0; S.capo = 0; S.easy = false; } }
       else if (a === 'del') { var mm = LS.get('ak-mine', []); mm.splice(+t.getAttribute('data-n'), 1); LS.set('ak-mine', mm); }
-      else if (a === 'copy') { var txt = (S.title ? S.title + '\n' : '') + (vm.capo ? 'Cejilla en el traste ' + vm.capo + '\n' : '') + toInline(model, vm.fn); try { navigator.clipboard.writeText(txt); t.textContent = '✓ Copiado'; } catch (x) {} track('copy'); return; }
+      else if (a === 'copy') { var txt = (S.title ? S.title + '\n' : '') + (vm.capo ? 'Pestana na casa ' + vm.capo + '\n' : '') + toInline(model, vm.fn); try { navigator.clipboard.writeText(txt); t.textContent = '✓ Copiado'; } catch (x) {} track('copy'); return; }
       else return;
       save(); draw();
     });

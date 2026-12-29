@@ -160,8 +160,8 @@
       for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;
       var p = 40 + h % 61;
       var t = p > 90 ? 'Um casal lendário' : p > 75 ? 'Aqui há algo bonito' : p > 60 ? 'Com um pouco de esforço, vai florescer' : 'Os opostos se atraem, e vai ser preciso conversar muito';
-      text = a + ' y ' + c + ': ' + p + '% – ' + t;
-      box.innerHTML = '<b style="font-size:2.4rem">' + p + '%</b><br>' + esc(a) + ' y ' + esc(c) + ' – ' + t + '<br><small>Só para se divertir.</small>';
+      text = a + ' e ' + c + ': ' + p + '% – ' + t;
+      box.innerHTML = '<b style="font-size:2.4rem">' + p + '%</b><br>' + esc(a) + ' e ' + esc(c) + ' – ' + t + '<br><small>Só para se divertir.</small>';
     });
   }
 

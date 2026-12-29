@@ -230,7 +230,7 @@
     }
     out.style.background = r[1];
     out.style.setProperty('color', textOn(r[1]), 'important');
-    out.textContent = a + ' y ' + b + ' resultam em ' + r[0];
+    out.textContent = a + ' e ' + b + ' resultam em ' + r[0];
   }
 
   function pick(el) {

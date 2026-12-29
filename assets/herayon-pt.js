@@ -118,9 +118,9 @@
     h.push('<div class="hr-big"><span class="lbl">Data provável do parto</span><strong>' + g(edd) + '</strong><span class="hd">' + WD[edd.getDay()] + ' · ' + heb(edd) + '</span></div>');
     if (ga >= 0) {
       var pct = Math.min(100, Math.round(ga / 280 * 100)), r = 280 - ga;
-      h.push('<p class="hr-now">Você está na semana <b>' + w + '</b>' + (d === 1 ? ' e 1 dia' : d ? ' y <b>' + d + '</b> dias' : '') + ' · ' + tri(w) + '</p>');
+      h.push('<p class="hr-now">Você está na semana <b>' + w + '</b>' + (d === 1 ? ' e 1 dia' : d ? ' e <b>' + d + '</b> dias' : '') + ' · ' + tri(w) + '</p>');
       h.push('<div class="hr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>');
-      h.push('<p class="hr-left">' + (r > 0 ? 'Faltam cerca de ' + Math.floor(r / 7) + ' semanas' + (r % 7 === 1 ? ' e 1 dia' : r % 7 ? ' y ' + (r % 7) + ' dias' : '') + ' para a data prevista.' : r === 0 ? 'Hoje é a data prevista. Mazal tov!' : 'Já se passaram ' + (-r) + ' dias desde a data prevista. A equipe médica acompanha de perto.') + '</p>');
+      h.push('<p class="hr-left">' + (r > 0 ? 'Faltam cerca de ' + Math.floor(r / 7) + ' semanas' + (r % 7 === 1 ? ' e 1 dia' : r % 7 ? ' e ' + (r % 7) + ' dias' : '') + ' para a data prevista.' : r === 0 ? 'Hoje é a data prevista. Mazal tov!' : 'Já se passaram ' + (-r) + ' dias desde a data prevista. A equipe médica acompanha de perto.') + '</p>');
     } else {
       h.push('<p class="hr-now">Segundo o cálculo, a gravidez começará em ' + (-ga) + ' dias.</p>');
     }

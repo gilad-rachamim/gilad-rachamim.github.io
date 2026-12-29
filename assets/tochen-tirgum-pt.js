@@ -9,9 +9,9 @@
 
   // קוד, שם, קוד דיבור
   var LANGS = [
-    ['he', 'hebreo', 'he-IL'], ['en', 'inglés', 'en-US'], ['ar', 'árabe', 'ar-IL'], ['ru', 'ruso', 'ru-RU'],
-    ['fr', 'francés', 'fr-FR'], ['es', 'español', 'es-MX'], ['am', 'amárico', 'am-ET'], ['uk', 'ucraniano', 'uk-UA'],
-    ['de', 'alemán', 'de-DE'], ['it', 'italiano', 'it-IT'], ['pt', 'portugués', 'pt-BR'], ['tr', 'turco', 'tr-TR'],
+    ['he', 'hebraico', 'he-IL'], ['en', 'inglês', 'en-US'], ['ar', 'árabe', 'ar-IL'], ['ru', 'russo', 'ru-RU'],
+    ['fr', 'francês', 'fr-FR'], ['es', 'espanhol', 'es-MX'], ['am', 'amárico', 'am-ET'], ['uk', 'ucraniano', 'uk-UA'],
+    ['de', 'alemão', 'de-DE'], ['it', 'italiano', 'it-IT'], ['pt', 'português', 'pt-BR'], ['tr', 'turco', 'tr-TR'],
     ['ro', 'rumano', 'ro-RO'], ['pl', 'polaco', 'pl-PL'], ['nl', 'neerlandés', 'nl-NL'], ['hu', 'húngaro', 'hu-HU'],
     ['fa', 'persa', 'fa-IR'], ['el', 'griego', 'el-GR'], ['hi', 'hindi', 'hi-IN'], ['th', 'tailandés', 'th-TH'],
     ['zh', 'chino', 'zh-CN'], ['ja', 'japonés', 'ja-JP'], ['ko', 'coreano', 'ko-KR']

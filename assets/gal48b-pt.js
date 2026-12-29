@@ -219,7 +219,7 @@
       out.push(text('Senhor do mundo, eu, ' + full(me, o.mother, false) + ', rezo pela minha esposa ' + (sp || '(nome da esposa)') + '.'));
       out.push(text('Dá-lhe saúde, alegria e paz de alma, ilumina o coração dela para mim e o meu para ela, e ajuda-me a honrá-la, escutá-la e agradecer-lhe.'));
     } else {
-      out.push(text('Senhor do mundo, nós, ' + (me || '(nome)') + ' y ' + (sp || '(nome)') + ', pedimos juntos que cuides do lar que construímos.'));
+      out.push(text('Senhor do mundo, nós, ' + (me || '(nome)') + ' e ' + (sp || '(nome)') + ', pedimos juntos que cuides do lar que construímos.'));
       out.push(text('Concede a cada um ver as virtudes do outro, ceder com amor e pedir perdão sem vergonha.'));
     }
     var picked = (o.topics || []).filter(function (k) { return TOPICS[k]; });
