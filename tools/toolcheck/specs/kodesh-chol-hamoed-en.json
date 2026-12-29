@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chol-hamoed/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Laundry\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
