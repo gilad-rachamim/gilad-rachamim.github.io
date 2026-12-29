@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/muktzeh/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Teléfono\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

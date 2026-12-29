@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/nikuy-ktamim-beshabbat/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Limpiar una mancha en la ropa\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
