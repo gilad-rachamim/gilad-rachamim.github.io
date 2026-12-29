@@ -27,6 +27,8 @@
     return s - name.split(' ').length;
   }
   function find(q) {
+    var same = ITEMS.filter(function (it) { return norm(it[0]) === norm(q); });
+    if (same.length) return same.slice(0, 1);
     var all = norm(q).split(' ').filter(function (w) { return w.length > 1; });
     var frozen = all.some(function (w) { return inList(w, FROZEN); });
     var sup = all.some(function (w) { return inList(w, SUPER); });
