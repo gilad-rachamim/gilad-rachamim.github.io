@@ -142,7 +142,7 @@ def options(url, hebrew=True):
 def gate_card(t, gates, n):
     """כרטיס בשער: שם הכלי ככותרת, ומקרים לדוגמה מתוכו."""
     u = tool_url(t["url"])
-    ex = list(dict.fromkeys(options(u, LANG == "he")))[:n] if u else []
+    ex = list(dict.fromkeys(o for o in options(u, LANG == "he") if LANG == "he" or not re.search("[א-ת]", o)))[:n] if u else []
     c = card(t, gates).replace("<b>", "<h3>").replace("</b>", "</h3>")
     if ex:
         c = c.replace("</a></li>", '<span class="hh-ex">לדוגמה: %s</span></a></li>' % esc(" · ".join(ex))).replace("לדוגמה:", esc(tr("לדוגמה:")))
