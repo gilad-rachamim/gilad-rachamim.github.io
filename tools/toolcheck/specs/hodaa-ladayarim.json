@@ -1,0 +1,15 @@
+{
+ "page": "/bait/hodaa-ladayarim/",
+ "steps": [
+  {
+   "click": "#vb-png-hd"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 70000,
+   "starts": "PNG"
+  }
+ },
+ "timeout": 60
+}
