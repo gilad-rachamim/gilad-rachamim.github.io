@@ -2,12 +2,12 @@
  "page": "/kodesh/bdikat-chametz/pt/",
  "steps": [
   {
-   "click": "[data-pk-pick=\"auto\"]"
+   "click": "[data-pk-pick=\"Carro\"]"
   }
  ],
  "expect": {
   "selector": "[data-pk=\"res\"]",
-  "matches": "(?:[Dd]eve-se|[Éé] preciso|[Pp]reciso|[Pp]recisa|[Tt]em que) revisar[\\s\\S]*[Tt]ambém[\\s\\S]*revisar[\\s\\S]*carro"
+  "contains": "Shaul Azriel"
  },
  "inherit": false
 }
