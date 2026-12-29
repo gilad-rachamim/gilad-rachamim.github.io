@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shiva/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Ducha\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

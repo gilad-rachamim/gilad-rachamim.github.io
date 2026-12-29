@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/beit-kevarot/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Cuándo se levanta la matzevá\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
