@@ -1147,21 +1147,9 @@ CHESED_CODE = ('<details class="chesed-p"><summary>🤝 יש לי קוד שות�
                '<span>הקוד נשמר רק בטלפון הזה. <a class="gold" href="/kelim/#litmoch">איך נהיים שותפים?</a></span></details>')
 CHESED_SUB = "הרבה כלים כאלה ברשת מוגבלים ומלאים בפרסומות. כאן לא, מתוך רצון לעשות חסד."
 
-_ACCOUNT_BAND = {  # תיבת החסד לכלי שרץ בחשבון של המשתמש, בשפות זרות
-    "en": (["Free", "No ads"], "This page was built as an act of kindness. The processing itself runs in your own account, under its terms and limits."),
-    "ru": (["Бесплатно", "Без рекламы"], "Эта страница создана из желания делать добро. Сама обработка происходит в вашем аккаунте, на его условиях и с его ограничениями."),
-    "fr": (["Gratuit", "Sans publicité"], "Cette page a été créée par esprit de bienfaisance. Le traitement se fait dans votre propre compte, selon ses conditions et ses limites."),
-    "es": (["Gratis", "Sin anuncios"], "Esta página se creó como un acto de bondad. El procesamiento se hace en su propia cuenta, según sus condiciones y límites."),
-    "pt": (["Grátis", "Sem anúncios"], "Esta página foi criada como um ato de bondade. O processamento acontece na sua própria conta, conforme as condições e os limites dela."),
-}
-
 def chesed_band(p, meta):
     if meta.get("noindex") or meta.get("no_chesed") or p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP:
         return ""
-    if meta.get("_account") and meta.get("lang") in _ACCOUNT_BAND:
-        chips, sub = _ACCOUNT_BAND[meta["lang"]]
-        return ('<div class="chesed no-print" role="note"><p class="chesed-t">' + "".join(f"<b>✓ {c}</b>" for c in chips)
-                + f'</p><p class="chesed-s">{sub}</p></div>')
     if meta.get("_account"):  # התמלול/העיבוד בחשבון חיצוני של המשתמש: לא "בלי הרשמה" ולא "ללא הגבלה"
         return ('<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ בחינם</b><b>✓ בלי פרסומות</b></p>'
                 '<p class="chesed-s">הדף הזה נבנה מתוך רצון לעשות חסד. העיבוד עצמו נעשה בחשבון שלכם, לפי התנאים והמגבלות שם.</p></div>')
