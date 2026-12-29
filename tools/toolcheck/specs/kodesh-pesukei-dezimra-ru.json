@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pesukei-dezimra/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Опоздал на псукей де-зимра\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
