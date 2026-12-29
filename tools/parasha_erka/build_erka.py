@@ -207,9 +207,10 @@ body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.6
 header{position:relative;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 62%);color:#fff;border-radius:22px;border-bottom:4px solid var(--gold);text-align:center;padding:8px 14px 10px;overflow:hidden}
 header:before,header:after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,196,0,.28)}
 header:before{width:150px;height:150px;top:-62px;left:-44px}header:after{width:210px;height:210px;bottom:-118px;right:-66px;border-color:rgba(255,255,255,.14)}
-.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--navy);border-radius:99px;padding:4px 6px 4px 14px;font-size:10.5pt;font-weight:800}
+.top{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:99px;padding:4px 10px;font-size:10.5pt;font-weight:800}
 .lgi{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:6px}
-.site{direction:ltr;font-weight:800;color:var(--blue)}
+.top .lgi{justify-self:start}
+.site{justify-self:end;direction:ltr;font-weight:800;color:var(--blue)}
 .bsd{position:relative;margin:5px 0 0;font-size:9pt;text-align:right;color:#cfdcff}
 header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt;font-weight:900;line-height:1.2;color:var(--navy);background:var(--gold);border-radius:99px;padding:2px 16px;box-shadow:0 3px 0 var(--goldd)}
 .sub{position:relative;margin:7px 0 0;font-family:'Frank Ruhl Libre','David',serif;font-size:32pt;font-weight:900;line-height:1.05;color:#fff}.date{position:relative;margin:3px 0 0;font-size:11.5pt;font-weight:600;color:var(--gold2)}
