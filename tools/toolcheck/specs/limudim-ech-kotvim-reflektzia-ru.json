@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/ech-kotvim-reflektzia/ru/",
+ "steps": [
+  {
+   "click": "[data-g112=ref] [data-example]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g112=ref] [data-status]",
+  "contains": "Заготовка готова"
+ },
+ "timeout": 30
+}

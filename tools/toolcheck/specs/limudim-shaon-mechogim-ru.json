@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shaon-mechogim/ru/",
+ "steps": [
+  {
+   "click": "[data-step] >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": "[data-digits]",
+  "contains": "4:15"
+ },
+ "timeout": 30
+}
