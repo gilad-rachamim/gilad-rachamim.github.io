@@ -6,7 +6,7 @@
   {"fill": "#hk-form [name=phone]", "value": "0500000000"},
   {"click": "#hk-form button[type=submit]"}
  ],
- "expect": {"selector": "#hk-pay", "contains": "0584049049"},
+ "expect": {"selector": "#hk-pay", "contains": "058-404-9049"},
  "mock": [{"url": "*script.google.com/*", "json": {"ok": true}}],
  "timeout": 60
 }
