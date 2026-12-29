@@ -66,7 +66,7 @@
     $('sf-dl').textContent = d === 1 ? 'dia' : 'dias';
     $('sf-nums').hidden = today && !cur.t;
     var wk = Math.floor(d / 7);
-    $('sf-extra').textContent = !past && d >= 14 ? 'ou seja, ' + wk + ' semanas' + (d % 7 ? ' y ' + (d % 7 === 1 ? '1 dia' : d % 7 === 2 ? '2 dias' : (d % 7) + ' dias') : '') : '';
+    $('sf-extra').textContent = !past && d >= 14 ? 'ou seja, ' + wk + ' semanas' + (d % 7 ? ' e ' + (d % 7 === 1 ? '1 dia' : d % 7 === 2 ? '2 dias' : (d % 7) + ' dias') : '') : '';
   }
   function paint() {
     card.className = 'sf-card s' + cur.s;

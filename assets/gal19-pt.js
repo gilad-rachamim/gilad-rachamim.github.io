@@ -31,7 +31,7 @@
     if (n === 100) return "cien";
     var p = [], h = Math.floor(n / 100), r = n % 100;
     if (h) p.push(fem && h > 1 ? HUND[h].replace(/os$/, "as") : HUND[h]);
-    if (r >= 30) p.push(TENS[Math.floor(r / 10)] + (r % 10 ? " y " + one(r % 10, fem, apo) : ""));
+    if (r >= 30) p.push(TENS[Math.floor(r / 10)] + (r % 10 ? " e " + one(r % 10, fem, apo) : ""));
     else if (r > 0) p.push(one(r, fem, apo));
     return p.join(" ");
   }
@@ -189,7 +189,7 @@
         if (c < 1 || c > 1000) { bad(out, "Quantidade de números: entre 1 e 1000."); return; }
         if (u && c > hi - lo + 1) { bad(out, "Não é possível sortear " + c + " números diferentes de um intervalo de apenas " + (hi - lo + 1) + " números."); return; }
         var r = pick(lo, hi, c, u); if (so) r.sort(function (a, b) { return a - b; });
-        html = c === 1 ? '<p class="g17-big">' + r[0] + "</p><p>Número aleatório entre " + lo + " y " + hi + ".</p>" : '<p class="g17-big">' + r.join(", ") + "</p><p>" + c + " números entre " + lo + " y " + hi + (u ? ", sem repetir" : "") + ".</p>";
+        html = c === 1 ? '<p class="g17-big">' + r[0] + "</p><p>Número aleatório entre " + lo + " e " + hi + ".</p>" : '<p class="g17-big">' + r.join(", ") + "</p><p>" + c + " números entre " + lo + " e " + hi + (u ? ", sem repetir" : "") + ".</p>";
       }
       show(out, "g17-yes", html);
     }

@@ -172,7 +172,7 @@
         var s2 = (diff + c2 + d2) / 2, t = s2 * (s2 - diff) * (s2 - c2) * (s2 - d2);
         if (t <= 0) { out.innerHTML = "<p>Esse trapézio não existe: os lados não fecham a figura. Confira se as bases e os lados foram digitados corretamente.</p>"; return; }
         var hh = 2 * Math.sqrt(t) / diff, A2 = (a2 + b2) / 2 * hh;
-        html = '<p class="g15-big">Área do trapézio: ' + fmt(A2) + " (unidades quadradas)</p><p>Primeiro calcula-se a altura com um triângulo auxiliar de lados " + fmt(diff) + ", " + fmt(c2) + " y " + fmt(d2) + ": altura = " + fmt(hh) + ". Depois, área = ((" + fmt(a2) + " + " + fmt(b2) + ") ÷ 2) × " + fmt(hh) + " = " + fmt(A2) + "</p>";
+        html = '<p class="g15-big">Área do trapézio: ' + fmt(A2) + " (unidades quadradas)</p><p>Primeiro calcula-se a altura com um triângulo auxiliar de lados " + fmt(diff) + ", " + fmt(c2) + " e " + fmt(d2) + ": altura = " + fmt(hh) + ". Depois, área = ((" + fmt(a2) + " + " + fmt(b2) + ") ÷ 2) × " + fmt(hh) + " = " + fmt(A2) + "</p>";
       } else {
         var A3 = val("area"), a3 = val("sa"), b3 = val("sb");
         if (!(A3 > 0 && a3 > 0 && b3 > 0)) { out.innerHTML = "<p>Digite a área e as duas bases com números positivos.</p>"; return; }

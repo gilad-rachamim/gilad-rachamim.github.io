@@ -144,7 +144,7 @@
       var t = SHOE[G.value], col = +S.value, x = num(V.value), kids = G.value === "kids";
       var min = t[0][col], max = t[t.length - 1][col];
       if (kids && col > 1) return show(out, "g17-bad", "Em crianças, os tamanhos US e UK recomeçam do zero na metade da faixa. Converta a partir de cm ou do tamanho europeu.");
-      if (x === null || x < min - 1 || x > max + 1) return show(out, "g17-bad", "Digite um valor entre " + min + " y " + max + ".");
+      if (x === null || x < min - 1 || x > max + 1) return show(out, "g17-bad", "Digite um valor entre " + min + " e " + max + ".");
       var cm = col === 0 ? x : interp(t, col, x, 0);
       var eu = col === 1 ? x : half(interp(t, 0, cm, 1));
       var head = "<p class=\"g17-big\">Tamanho europeu: " + ltr(fmt(eu)) + "</p><p>Comprimento do pé: aproximadamente " + ltr(fmt(Math.round(cm * 10) / 10)) + " cm</p>";
