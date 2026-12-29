@@ -279,7 +279,7 @@ html.hkd-open{scroll-padding-bottom:8.5rem}
 @media (prefers-reduced-motion:reduce){.reveal{animation:none!important}.halo::before{animation:none;opacity:.8}}
 
 /* מחליף ארבע השפות (tools/i18n.py): גובה קבוע, בלי JS */
-.hk-lang{display:flex;justify-content:center;align-items:center;gap:.15rem;min-height:46px;padding:2px 6px;border-bottom:1px solid var(--line,#8884);font-size:.92rem;box-sizing:border-box}
+.hk-lang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.15rem;min-height:46px;padding:2px 6px;border-bottom:1px solid var(--line,#8884);font-size:.92rem;box-sizing:border-box}
 .hk-lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 .7rem;border:1px solid transparent;border-radius:99px;text-decoration:none;color:inherit;white-space:nowrap}
 .hk-lang a[aria-current=page]{border-color:currentColor;font-weight:700}
 @media(max-width:400px){.hk-lang{gap:0}.hk-lang a{padding-inline:.5rem}}
