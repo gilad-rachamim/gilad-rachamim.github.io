@@ -23,7 +23,7 @@
       } else if (/^\d+$/.test(parts[i])) { a = b = +parts[i]; }
       else return { error: 'Não entendemos «' + parts[i] + '». Digite números de página e traços, por exemplo 1-3, 5' };
       if (a < 1 || b < 1) return { error: 'Não existe a página 0. A primeira página é a 1.' };
-      if (a > n || b > n) return { error: 'O arquivo tem apenas ' + pagesText(n) + ', y «' + parts[i] + '» ultrapassa o arquivo.' };
+      if (a > n || b > n) return { error: 'O arquivo tem apenas ' + pagesText(n) + ', e «' + parts[i] + '» ultrapassa o arquivo.' };
       if (a > b) { k = a; a = b; b = k; }
       for (k = a; k <= b; k++) if (!seen[k]) { seen[k] = 1; out.push(k); }
     }
@@ -62,7 +62,7 @@
   function fmt() { return radio('pj-fmt', 'jpg'); }
   function dpi() { return +radio('pj-dpi', '150'); }
   function which() { return radio('pj-which', 'all'); }
-  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'archivo'; }
+  function base() { var n = isSample ? SAMPLE.name : file.name; return n.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'arquivo'; }
   function reset() {
     outs.forEach(function (o) { URL.revokeObjectURL(o.url); }); outs = [];
     if (zipUrl) { URL.revokeObjectURL(zipUrl); zipUrl = null; } zipBlob = null;

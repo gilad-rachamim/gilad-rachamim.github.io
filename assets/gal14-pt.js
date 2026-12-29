@@ -63,7 +63,7 @@
   function mixed(n, d) {
     var s = n < 0 ? "−" : "", a = Math.abs(n), w = Math.floor(a / d), r = a % d;
     if (!r) return s + w;
-    return s + (w ? w + " y " : "") + r + "/" + d;
+    return s + (w ? w + " e " : "") + r + "/" + d;
   }
   function fractions(root) {
     var out = $("[data-out]", root);
@@ -75,7 +75,7 @@
       if (dn === 0) return "zero";
       var sign = (wn < 0 || /^-/.test(w)) !== (nn < 0) !== (dn < 0) ? -1 : 1;
       var whole = Math.abs(wn), top = Math.abs(nn), bot = Math.abs(dn);
-      var steps = whole && top ? (sign < 0 ? "−" : "") + whole + " y " + top + "/" + bot + " = " + (sign < 0 ? "−" : "") + (whole * bot + top) + "/" + bot : "";
+      var steps = whole && top ? (sign < 0 ? "−" : "") + whole + " e " + top + "/" + bot + " = " + (sign < 0 ? "−" : "") + (whole * bot + top) + "/" + bot : "";
       return { n: sign * (whole * bot + top), d: bot, steps: steps };
     }
     function show(lines) {
@@ -103,7 +103,7 @@
       var s = function (x) { return x.n + "/" + x.d; };
       if (op === "+" || op === "-") {
         var l = a.d / gcd(a.d, b.d) * b.d, x = a.n * (l / a.d), y = b.n * (l / b.d), r = op === "+" ? x + y : x - y;
-        if (a.d !== b.d) lines.push("Denominador comum " + l + ": " + x + "/" + l + " y " + y + "/" + l);
+        if (a.d !== b.d) lines.push("Denominador comum " + l + ": " + x + "/" + l + " e " + y + "/" + l);
         lines.push((op === "+" ? "Somamos" : "Subtraímos") + " os numeradores: " + x + (op === "+" ? " + " : " − ") + y + " = " + r + ", e o denominador permanece em " + l);
         return finish(r, l, lines);
       }

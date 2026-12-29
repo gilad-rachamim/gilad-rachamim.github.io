@@ -295,7 +295,7 @@
     var m = Math.round(sec / 60);
     if (m < 90) return m + ' minutos';
     var h = Math.floor(m / 60); m = m % 60;
-    return h + ' horas' + (m ? ' y ' + m + ' minutos' : '');
+    return h + ' horas' + (m ? ' e ' + m + ' minutos' : '');
   }
 
   // ---------- חלוקה לפרקים ולקטעים ----------

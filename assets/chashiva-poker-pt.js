@@ -60,7 +60,7 @@
     switch (c) {
       case 0: return 'Carta alta: ' + one(a);
       case 1: return 'Par: ' + (a > 10 ? many(a) : '​' + a);
-      case 2: return 'Dois pares: ' + many(a) + ' y ' + many(b);
+      case 2: return 'Dois pares: ' + many(a) + ' e ' + many(b);
       case 3: return 'Trinca: ' + many(a);
       case 4: return 'Sequência, carta alta: ' + one(a);
       case 5: return 'Cor, ' + one(a) + ' como carta alta';

@@ -85,7 +85,7 @@
     var n = dayDiff(d), len = o.len || 1;
     if (n < 0 && n > -len) return 'nestes dias';
     if (n === 0) return 'hoy';
-    if (n === 1) return 'mañana';
+    if (n === 1) return 'manhã';
     return 'em ' + n + ' dias';
   }
   function eveText(o) {
@@ -416,8 +416,8 @@
     if (!nx) for (i = 0; i < Q.length; i++) if (!sentRec(Q[i])) { nx = Q[i]; break; }
     var box = $('bl-next-' + kind); if (!box) return;
     var miss = targets().length - Q.length;
-    var head = '<p class="bl-prog">Enviados: <b>' + done + '</b> de ' + Q.length + (miss ? ' · ' + miss + ' sem ' + (need(kind) === 'email' ? 'correo' : 'teléfono') : '') + '</p><div class="bl-bar" aria-hidden="true"><i style="width:' + (Q.length ? Math.round(done * 100 / Q.length) : 0) + '%"></i></div>';
-    if (!Q.length) { box.innerHTML = head + '<p class="bl-note">Não há ninguém na lista com ' + (need(kind) === 'email' ? 'correo' : 'número de telefone') + ' nos grupos marcados.</p>'; return; }
+    var head = '<p class="bl-prog">Enviados: <b>' + done + '</b> de ' + Q.length + (miss ? ' · ' + miss + ' sem ' + (need(kind) === 'email' ? 'e-mail' : 'telefone') : '') + '</p><div class="bl-bar" aria-hidden="true"><i style="width:' + (Q.length ? Math.round(done * 100 / Q.length) : 0) + '%"></i></div>';
+    if (!Q.length) { box.innerHTML = head + '<p class="bl-note">Não há ninguém na lista com ' + (need(kind) === 'email' ? 'e-mail' : 'número de telefone') + ' nos grupos marcados.</p>'; return; }
     if (!nx) { box.innerHTML = head + '<p class="bl-done">🎉 Pronto! Todos receberam sua saudação: ' + esc(OCC[cur].name) + '.</p>'; return; }
     var btns = kind === 'wa' ? '<button class="btn btn-gold bl-go" type="button" data-go="wa">Abrir no WhatsApp e enviar →</button>'
       : kind === 'sms' ? '<button class="btn btn-gold bl-go" type="button" data-go="sms">Abrir em SMS →</button>'
