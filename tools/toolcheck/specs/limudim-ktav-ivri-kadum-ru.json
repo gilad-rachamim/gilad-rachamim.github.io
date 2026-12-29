@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/ktav-ivri-kadum/ru/",
+ "steps": [
+  {
+   "fill": "#g110a-in",
+   "value": "abc"
+  }
+ ],
+ "expect": {
+  "selector": ".g110a-msg",
+  "contains": "Напишите буквы на иврите."
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/matzavei-tzvira/ru/",
+ "steps": [
+  {
+   "fill": "[data-t]",
+   "value": "150"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "contains": "Температура 150 градусов, Вода: Газ."
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/mofaei-hayareach/ru/",
+ "steps": [
+  {
+   "fill": "#g110d-date",
+   "value": "2027-01-07"
+  }
+ ],
+ "expect": {
+  "selector": ".g110d-out",
+  "contains": "Новолуние"
+ },
+ "timeout": 30
+}
