@@ -182,6 +182,7 @@
 /kelim/shir/karaoke/shirim/set-shel-mita-gami/
 /kelim/shir/karaoke/shirim/mishehu-sheyire-oti-beemet/
 /kelim/shir/karaoke/shirim/layla-tov/
+/kelim/shir/karaoke/shirim/alkantara/
 /kelim/shir/karaoke/shirim/od-shir-meule/
 /kelim/shir/karaoke/shirim/partzufa-shel-hamedina/
 /kelim/shir/karaoke/shirim/laila-lavan/
