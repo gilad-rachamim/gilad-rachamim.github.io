@@ -38,12 +38,62 @@ var COLS = ['תאריך', 'שם', 'טלפון', 'מייל', 'מועד לידה',
             'המשך', 'המשך קונים'];   // 28.12: השבועי שאחרי הסדרה, ומיילי ההמשך לקונים
 var C = {}; COLS.forEach(function (n, i) { C[n] = i; });
 
+// ---------- לוח התפוצה (/my-leads/, 29.12): מספרים בלבד, בלי כתובות. המפתח לא כאן, רק הגיבוב שלו ----------
+var STATS_HASH = '1fc1de5ebe0c916b5a3898d984ae835f3be2d7439976dccf8a948172bbe3ee8f';
+function statsAllowed_(key) {
+  var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(key || ''), Utilities.Charset.UTF_8);
+  return d.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('') === STATS_HASH;
+}
+function listKey_(src) {
+  if (src === KESHER_SRC) return 'kesher';
+  if (isGift_(src)) return giftSlug_(src);
+  return /^כלים:/.test(String(src)) ? 'family' : 'madrich';
+}
+// אותו סינון כמו בשליחה: הוסר / חסום (לכתובת כולה) בחוץ, ורק שורות עם הסכמה
+function listsStats_(data) {
+  var blocked = removedEmails_(data), all = {}, gone = {}, by = {}, bought = {};
+  data.slice(1).forEach(function (r) {
+    var em = emailOf_(r);
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(em) || em === CFG.OWNER_EMAIL) return;
+    all[em] = 1;
+    if (blocked[em]) { gone[em] = 1; return; }
+    if (r[C['סטטוס']] === 'קנה') bought[em] = 1;
+    var yes = String(r[C['הסכמה לדיוור']]);
+    if (r[C['סטטוס']] === 'לא רלוונטי' || !(/^כן/.test(yes) || yes === 'מיילים על המאגר והכרטיס')) return;
+    (by[em] = by[em] || {})[listKey_(String(r[C['מקור']]))] = 1;
+  });
+  var lists = {}, mults = {};
+  Object.keys(by).forEach(function (em) {
+    var keys = Object.keys(by[em]);
+    mults[keys.length] = (mults[keys.length] || 0) + 1;
+    keys.forEach(function (k) {
+      var l = lists[k] = lists[k] || { k: k, n: 0, only: 0, shared: {} };
+      l.n++;
+      if (keys.length === 1) l.only++;
+      keys.forEach(function (o) { if (o !== k) l.shared[o] = (l.shared[o] || 0) + 1; });
+    });
+  });
+  var size = function (o) { return Object.keys(o).length; };
+  return {
+    at: Utilities.formatDate(new Date(), CFG.TZ, 'd.M.yyyy HH:mm'),
+    total: size(by), removed: size(gone), noConsent: size(all) - size(gone) - size(by),
+    buyers: size(bought), mults: mults,
+    lists: Object.keys(lists).map(function (k) { return lists[k]; }).sort(function (a, b) { return b.n - a.n; })
+  };
+}
+function statsJson_(key) {
+  var out = { error: 'key' };
+  if (statsAllowed_(key)) out = listsStats_(sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues());
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
 // ---------- קליטת טופס ----------
 function doPost(e) {
   var p = (e && e.parameter) || {};
   try {
     // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
+    if (p._stats) return statsJson_(p._stats);            // לוח התפוצה
     if (p._honey) return txt('ok');                       // בוט
     if (p._buy) return txt(buyMark_(p._buy));             // קנייה ב-Payhip: מאמתים מול שרת הקבלות ומסמנים "קנה"
     if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
