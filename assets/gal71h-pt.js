@@ -112,7 +112,7 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'g71-tile' + (!over && turn === 'me' && fits(t) ? ' ok' : '');
         b.textContent = label(t); b.disabled = over || turn !== 'me' || !fits(t);
-        b.setAttribute('aria-label', 'Peça ' + t[0] + ' y ' + t[1]);
+        b.setAttribute('aria-label', 'Peça ' + t[0] + ' e ' + t[1]);
         b.onclick = function () { hand.splice(i, 1); place(t); after('me'); };
         box.appendChild(b);
       });

@@ -49,7 +49,7 @@
   }
   function ageText(a) {
     var y = a.y === 1 ? 'um ano' : a.y + ' anos', m = a.m === 1 ? 'um mês' : a.m + ' meses', d = a.d === 1 ? 'um dia' : a.d + ' dias';
-    return y + ', ' + m + ' y ' + d;
+    return y + ', ' + m + ' e ' + d;
   }
   function dmy(d) { return d.d + '.' + d.m + '.' + d.y; }
 
@@ -164,7 +164,7 @@
       var min = sex.value === 'm' ? 1945 : 1930;
       if (!b || b.y < min || utc(b) > utc(today())) { po.textContent = 'Escolha uma data de nascimento a partir do ano ' + min + '.'; pr.innerHTML = ''; return; }
       var r = retire(sex.value, b), t = today(), left = utc(r.date) > utc(t) ? ageText(diff(t, r.date)) : null;
-      var age = r.age.y + ' anos' + (r.age.m ? ' y ' + r.age.m + ' meses' : '');
+      var age = r.age.y + ' anos' + (r.age.m ? ' e ' + r.age.m + ' meses' : '');
       po.textContent = 'Idade de aposentadoria: ' + age + ' · Data: ' + dmy(r.date);
       var heb = '';
       try { heb = new Intl.DateTimeFormat('es-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(utc(r.date))); } catch (e) { heb = ''; }
@@ -268,7 +268,7 @@
         body.appendChild(tr);
       });
       var last = r[r.length - 1], sum = r.reduce(function (s, p) { return s + p.age.months; }, 0), avg = Math.round(sum / r.length);
-      go.textContent = 'Diferença entre ' + r[0].name + ' y ' + last.name + ': ' + ageText(diff(r[0].b, last.b)) + ' · idade média: ' + Math.floor(avg / 12) + ' anos e ' + (avg % 12) + ' meses';
+      go.textContent = 'Diferença entre ' + r[0].name + ' e ' + last.name + ': ' + ageText(diff(r[0].b, last.b)) + ' · idade média: ' + Math.floor(avg / 12) + ' anos e ' + (avg % 12) + ' meses';
     };
     $('add').addEventListener('click', function () {
       if (list.children.length >= 10) return;

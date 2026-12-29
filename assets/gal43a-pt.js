@@ -107,7 +107,7 @@
   function roshSummary(r, now) {
     var n = Math.round((r.dates[0] - now) / DAY), two = r.dates.length === 2;
     var when = n <= 0 ? 'Hoje é Rosh Chodesh!' : daysWord(n);
-    var list = r.dates.map(function (x) { return dayName(x) + ', ' + fmtDate(x); }).join(' y ');
+    var list = r.dates.map(function (x) { return dayName(x) + ', ' + fmtDate(x); }).join(' e ');
     var eve = add(r.dates[0], -1);
     return '<p class="g43-out">Rosh Chodesh ' + r.month + ' ' + heYear(r.year) + ': ' + list + '</p>' +
       '<p class="g43-note"><b>' + when + '</b>. ' + (two ? 'Rosh Chodesh de dois dias.' : 'Rosh Chodesh de um dia.') +
@@ -115,7 +115,7 @@
   }
   function roshRows(list) {
     return list.map(function (r) {
-      return ['Rosh Chodesh ' + r.month + ' ' + heYear(r.year), r.dates.map(num).join(' y '), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'Shabat' : WD[w]; }).join(' y '), r.dates.length === 2 ? 'dos' : 'uno'];
+      return ['Rosh Chodesh ' + r.month + ' ' + heYear(r.year), r.dates.map(num).join(' e '), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'Shabat' : WD[w]; }).join(' e '), r.dates.length === 2 ? 'dos' : 'uno'];
     });
   }
   function roshTable(list) {

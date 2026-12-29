@@ -11,9 +11,9 @@
   function distance(iso) {
     var p = iso.split('-');
     var n = Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-    if (n === 0) return 'hoy';
-    if (n === 1) return 'mañana';
-    if (n === -1) return 'ayer';
+    if (n === 0) return 'hoje';
+    if (n === 1) return 'manhã';
+    if (n === -1) return 'ontem';
     return n > 0 ? 'em ' + n + ' dias' : 'há ' + (-n) + ' dias';
   }
   function show(btn) {

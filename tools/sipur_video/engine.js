@@ -122,6 +122,7 @@
     const x = (it.from != null ? it.from + (it.x - it.from) * ease(clamp(k * 1.7, 0, 1)) : it.x || 0) * vx;
     const y = (it.y || 0) - (it.hop ? Math.abs(Math.sin(t * 5.2 + (it.x || 0))) * 46 : 0);
     const o = Object.assign({}, it, { x, y, t });
+    if (A.EXTRA && A.EXTRA[it.k]) return A.EXTRA[it.k](c, o);
     switch (it.k) {
       case 'baby': return A.baby(c, o);
       case 'sandals': return A.sandals(c, o);
@@ -335,23 +336,49 @@
     return s.toDataURL('image/jpeg', 0.8).slice(23);
   };
 
+  /* תמונה ממוזערת (29.12.2026): תקריב פנים גדולות, שאלה של שתי שורות, צבע לכל פרק.
+     אופציונלי ב-spec.thumb: lines, hero, side, colors. */
+  const PAL = [['#35d0ff', '#0a4fd0'], ['#2fe6c8', '#046a86'], ['#ff7ab8', '#b0106a'], ['#ffb02e', '#d8450a'], ['#b47cff', '#4a12a0'], ['#8be83a', '#16803a']];
+  const sprite = item => {
+    const N = 4200, s = document.createElement('canvas'); s.width = N; s.height = N; const c = s.getContext('2d', { willReadFrequently: true });
+    scene(c, N, N, { bg: 'sade', nobg: 1, cam: [0, 1.2, 0, 1.2], a: [Object.assign({}, item, { x: 0, y: 0, s: 1 })] }, 0.5, 1.3, 0);
+    const im = c.getImageData(0, 0, N, N), d = im.data; let x0 = N, y0 = N, x1 = 0, y1 = 0;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4 + 3; if (d[i] <= 110) d[i] = 0; else { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < x0) return null;
+    c.putImageData(im, 0, 0);
+    const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(s, -x0, -y0); return o;
+  };
+  const splitQ = q => { const w = q.trim().split(/\s+/); let best = [q, ''], bd = 1e9; for (let i = 1; i < w.length; i++) { const l = w.slice(0, i).join(' '), r = w.slice(i).join(' '), df = Math.abs(l.length - r.length); if (df < bd) { bd = df; best = [l, r]; } } return best; };
   window.thumb = th => {
     const W = 1280, H = 720, s = document.createElement('canvas'); s.width = W; s.height = H; const c = s.getContext('2d');
     D.vertical = false;
-    const g0 = c.createLinearGradient(0, 0, W, H); g0.addColorStop(0, '#ffd400'); g0.addColorStop(1, '#ff7a1f'); c.fillStyle = g0; c.fillRect(0, 0, W, H);
-    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tc = tmp.getContext('2d');
-    const acts = (th.shot.a || []).filter(a => a.k !== 'q'); const xs = acts.map(a => a.x || 0);
-    const mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1), dev = Math.max(...xs.map(x => Math.abs(x - mean)), 1);
-    const zt = Math.max(0.7, Math.min(1.15, 300 / (dev + 240)));
-    const sh = Object.assign({}, th.shot, { a: acts, dy: -20, cam: [mean + (640 - 350) / zt, zt, mean + (640 - 350) / zt, zt] });
-    c.save(); c.filter = 'saturate(1.4) contrast(1.06)'; scene(tc, W, H, sh, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
-    c.fillStyle = '#3a1768'; c.fillRect(700, 0, 580, H);
-    c.fillStyle = '#ffe600'; c.fillRect(700, 0, 12, H);
-    const fit = (txt, px, maxw) => { c.font = FONT(px); while (c.measureText(txt).width > maxw && px > 40) { px -= 4; c.font = FONT(px); } return px; };
-    const draw = (txt, y, px, col, stroke) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; const p = fit(txt, px, 530); stroked(c, txt, 990, y, col, p * 0.14, stroke || '#16052e'); c.restore(); };
-    draw(th.parasha || 'פרשת שמות', 190, 190, '#ffffff'); draw(th.kids || 'לילדים', 360, 230, '#ffe600');
-    c.save(); c.translate(990, 540); c.fillStyle = '#00a844'; c.strokeStyle = '#ffffff'; c.lineWidth = 8; c.beginPath(); c.roundRect(-230, -62, 460, 124, 40); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(84); c.fillStyle = '#fff'; c.fillText(th.chapter || '', 0, 6); c.restore();
-    c.save(); c.translate(990, 660); c.fillStyle = '#ff2e74'; c.beginPath(); c.roundRect(-190, -40, 380, 80, 30); c.fill(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(58); c.fillStyle = '#fff'; c.fillText('בחינם!', 0, 4); c.restore();
+    // דמות ראשית: תמיד אדם ובהפתעה; מיטה נעשית יעקב אבינו, רקעים כמו קנים לא נחשבים
+    const AS = { mita: 'yaakov', shikul: 'yaakov' }, SKIP = ['q', 'reeds', 'arisa'];
+    const PROP = ['baby', 'teiva', 'beer', 'sneh', 'cat', 'gedi', 'bowl', 'mateh', 'sandals', 'tzon', 'kubiyot', 'lapid', 'table', 'bed', 'lechem', 'mapa', 'nerot11', 'pot', 'arye', 'ayala', 'zeev', 'sira', 'dubi', 'buba'];
+    const acts = (th.shot.a || []).filter(a => !SKIP.includes(a.k)).map(a => AS[a.k] ? Object.assign({}, a, { k: AS[a.k], state: undefined, pose: undefined }) : a);
+    const main = th.hero || acts.find(a => !PROP.includes(a.k)) || acts[0];
+    const hero = th.hero || Object.assign({}, main, { emotion: 'wow', talk: 0 }), side = th.side || acts.find(a => a.k !== hero.k);
+    const col = th.colors || PAL[(th.n - 1) % PAL.length];
+    const g = c.createRadialGradient(330, 325, 40, 330, 325, 1000); g.addColorStop(0, col[0]); g.addColorStop(0.78, col[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = 'rgba(255,255,255,.15)';
+    for (let k = 0; k < 360; k += 18) { c.beginPath(); c.moveTo(333, 324); c.arc(333, 324, 1500, k * Math.PI / 180, (k + 7) * Math.PI / 180); c.fill(); }
+    const put = (img, x, y, w, h) => { c.save(); c.shadowColor = '#fff'; c.shadowBlur = 20; c.drawImage(img, x, y, w, h); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 28; c.shadowOffsetY = 14; c.drawImage(img, x, y, w, h); c.restore(); };
+    const h = sprite(hero);
+    if (h) { const k = Math.min(600 / h.width, 1000 / h.height); put(h, 50 + (600 - h.width * k) / 2, 34, h.width * k, h.height * k); }
+    const sd = side && sprite(side);
+    if (sd) {
+      const r = sd.width / sd.height;
+      if (r > 0.8) { const w = r > 2.5 ? 640 : 380, hh = w / r; put(sd, 20, H - 14 - hh, w, hh); }
+      else put(sd, -10, H + 170 - 520, 520 * r, 520);
+    }
+    const [l1, l2] = th.lines || splitQ(th.q || th.title.join(' '));
+    c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const line = (txt, y, colr) => { let px = Math.min(230, Math.round(1600 / Math.max(txt.length, 1))); c.font = FONT(px); while (c.measureText(txt).width > 600 && px > 80) { px -= 4; c.font = FONT(px); } stroked(c, txt, 936, y + 9, '#14042b', 22, '#14042b'); stroked(c, txt, 936, y, colr, 22, '#14042b'); };
+    if (l2) { line(l1, 230, '#ffffff'); line(l2, 425, '#ffe600'); } else line(l1, 327, '#ffe600');
+    const pill = (txt, cx, cy, px, fg, bg, pad, r, edge) => { c.font = FONT(px); const w = c.measureText(txt).width + pad * 2, hh = px * 1.3; c.fillStyle = bg; c.beginPath(); c.roundRect(cx - w / 2, cy - hh / 2, w, hh, r); c.fill(); if (edge) { c.strokeStyle = edge; c.lineWidth = 6; c.stroke(); } c.fillStyle = fg; c.fillText(txt, cx, cy + px * 0.04); return w; };
+    const tag = (th.parasha || '') + ' לילדים'; c.font = FONT(46); pill(tag, W - 34 - (c.measureText(tag).width + 44) / 2, 56, 46, '#14042b', '#ffffff', 22, 18);
+    c.save(); c.translate(955, 628); c.rotate(-3 * Math.PI / 180); pill('בחינם!', 0, 0, 76, '#ffffff', '#ff1f6b', 44, 28, '#ffffff'); c.restore();
+    c.direction = 'ltr'; pill('hakelim.com', 690, 692, 27, '#ffffff', 'rgba(20,4,43,.8)', 12, 10);
     return s.toDataURL('image/jpeg', 0.93).slice(23);
   };
 
