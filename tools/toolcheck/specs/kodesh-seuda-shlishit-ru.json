@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/seuda-shlishit/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"После захода солнца\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
