@@ -119,3 +119,26 @@ body.mt{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-
 .mt-brand{padding-top:8px!important;padding-bottom:7px!important}
 .mt-brand img{width:32px;height:32px}
 .mt-form{padding:12px;gap:8px}
+
+/* הצעת קורס Claude בדפי המתנה והתודה (30.12.2026) */
+.mk-hero{background:linear-gradient(160deg,#c4006a,#5a0fb5);color:#fff;border:5px solid #ffd60a;border-radius:20px;padding:18px 14px;margin:.8rem 0 1.2rem;text-align:center;box-shadow:0 12px 30px rgba(60,0,110,.35)}
+.mk-hero p{margin:.5rem 0}
+.mk-hero h2{font-size:2.1rem;line-height:1.12;font-weight:900;margin:.1rem 0 .7rem;text-wrap:balance;color:#fff}
+.mk-hero h3{font-size:1.5rem;font-weight:900;margin:.6rem 0 .4rem;color:#ffd60a}
+.mk-hero ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;text-align:start}
+.mk-hero li{position:relative;padding-inline-start:2rem;font-size:1.12rem;font-weight:700;line-height:1.35}
+.mk-hero li::before{position:absolute;inset-inline-start:0;content:"✓";color:#ffd60a;font-weight:900}
+.mk-hero .mk-pains li::before{content:"✗"}
+.mk-fix{background:rgba(0,0,0,.28);border-radius:14px;padding:6px 12px 14px;margin:.6rem 0}
+.mk-price{font-size:1.05rem;font-weight:800}
+.mk-hero .mk-btn{display:flex;align-items:center;justify-content:center;min-height:66px;margin:.9rem 0 .6rem;border-radius:14px;background:#ffd60a;color:#1a1300;font:900 1.6rem/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 0 #a16207}
+.mk-hero .mk-kupon{font-size:1rem}
+.mk-hero .mk-kupon a{display:inline-block;color:#fff;font-weight:900;text-decoration:underline;padding:8px 2px}
+.mk-mini{background:#fff;color:var(--ink);border:2px solid #5a0fb5;border-radius:14px;padding:10px 14px;margin:.9rem 0;text-align:center}
+.mk-mini h2{font-size:1.05rem;margin:0;color:#3b0a78;font-weight:900}
+.mk-mini p{margin:.2rem 0 .5rem}
+.mk-mini a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border-radius:10px;background:#5a0fb5;color:#fff;font-weight:800;text-decoration:none}
+/* מאמר /matana/bniti/ */
+.mt-art{font-size:1.15rem;line-height:1.65}
+.mt-art p{margin:0 0 .9rem}
+.mt-art .mt-btn{margin:1.2rem 0;font-size:1.3rem;min-height:66px}
