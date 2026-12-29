@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_shetach_meshulash_fr",
+ "title": "Aire d’un triangle : résultat en 1 seconde",
+ "description": "Aire d’un triangle : calculez-la avec base et hauteur, trois côtés, un angle ou des coordonnées, formule et étapes comprises. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’aire d’un triangle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aire d’un triangle = (base × hauteur) ÷ 2, la hauteur étant perpendiculaire à la base.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un triangle avec seulement trois côtés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec la formule de Héron : on calcule le demi-périmètre s, et l’aire est la racine carrée de s(s−a)(s−b)(s−c).\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un triangle avec un angle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si l’on connaît deux côtés et l’angle compris, l’aire vaut ½ × a × b × sin de l’angle.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un triangle à partir de points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On place les coordonnées dans la formule x1(y2−y3) + x2(y3−y1) + x3(y1−y2), on prend la valeur absolue et on divise par deux.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer la hauteur d’un triangle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hauteur = (2 × aire) ÷ base. Si l’on connaît les trois côtés, on calcule l’aire avec Héron puis on en déduit la hauteur.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est l’aire d’un triangle équilatéral ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aire = (a² × √3) ÷ 4, où a est la longueur du côté.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un triangle rectangle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On multiplie les deux côtés de l’angle droit et on divise par deux.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on choisir n’importe quel côté comme base ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, mais il faut utiliser la hauteur qui descend sur ce côté. Le résultat sera identique.\"}}, {\"@type\": \"Question\", \"name\": \"Dans quelles unités s’exprime l’aire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En unités de longueur au carré : si les côtés sont en centimètres, l’aire est en centimètres carrés.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi la calculatrice dit-elle parfois que le triangle n’existe pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que dans tout triangle, la somme de deux côtés doit être supérieure au troisième. Sinon les côtés ne ferment pas la figure.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-fr.js\" defer></script>",
+ "og_title": "Aire d’un triangle : calculez-la en 1 seconde",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Aire d’un triangle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Aire d’un triangle : calculatrice et formules</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
+  <p class="sub">Choisissez vos données et obtenez l’aire avec le détail du calcul. Exemple : une base de 8 et une hauteur de 5 donnent une aire de 20.</p>
+</header>
+
+<section class="k-sec g15" data-g15="triangle">
+  <div class="g15-f"><label>Données dont je dispose <select data-mode><option value="bh">Base et hauteur</option><option value="sss">Trois côtés (Héron)</option><option value="sas">Deux côtés et l’angle compris</option><option value="xy">Trois sommets (coordonnées)</option></select></label></div>
+  <div class="g15-f" data-pane="bh"><label>Base <input type="number" step="any" min="0" inputmode="decimal" data-b value="8" ></label><label>Hauteur <input type="number" step="any" min="0" inputmode="decimal" data-h value="5" ></label></div>
+  <div class="g15-f" data-pane="sss" hidden><label>Côté a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="7" ></label><label>Côté b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="8" ></label><label>Côté c <input type="number" step="any" min="0" inputmode="decimal" data-sc value="9" ></label></div>
+  <div class="g15-f" data-pane="sas" hidden><label>Côté a <input type="number" step="any" min="0" inputmode="decimal" data-p value="7" ></label><label>Côté b <input type="number" step="any" min="0" inputmode="decimal" data-q value="10" ></label><label>Angle (en degrés) <input type="number" step="any" min="0" inputmode="decimal" data-g value="40" max="179"></label></div>
+  <div class="g15-f" data-pane="xy" hidden><label>x1 <input type="number" step="any" data-x1 value="0"></label><label>y1 <input type="number" step="any" data-y1 value="0"></label><label>x2 <input type="number" step="any" data-x2 value="6"></label><label>y2 <input type="number" step="any" data-y2 value="0"></label><label>x3 <input type="number" step="any" data-x3 value="2"></label><label>y3 <input type="number" step="any" data-y3 value="5"></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La formule de base</h2>
+  <p>L’aire d’un triangle est égale à la moitié du produit de la base par la hauteur : Aire = (base × hauteur) ÷ 2. La base est l’un des côtés, et la hauteur est le segment perpendiculaire à la base issu du sommet opposé. N’importe quel côté peut servir de base, à condition d’utiliser la hauteur qui lui correspond. Le résultat est le même dans tous les cas.</p>
+<h2>Pourquoi la moitié</h2>
+  <p>Un triangle est exactement la moitié d’un parallélogramme de même base et de même hauteur. Si l’on copie le triangle, qu’on le retourne et qu’on l’accole par un côté, on obtient un parallélogramme dont l’aire vaut base fois hauteur. L’aire du triangle en est donc la moitié. Ce raisonnement explique la formule au lieu de seulement la faire apprendre par cœur.</p>
+<h2>Trois côtés et la formule de Héron</h2>
+  <p>Sans la hauteur, avec seulement les longueurs des côtés, on utilise la formule de Héron. On calcule le demi-périmètre s = (a + b + c) ÷ 2, puis l’aire est la racine carrée de s fois (s−a) fois (s−b) fois (s−c). La formule vaut pour tout triangle, pas seulement pour les triangles rectangles. Si la somme de deux côtés est inférieure ou égale au troisième, le triangle n’existe pas, et la calculatrice vous le dira.</p>
+<h2>Deux côtés et un angle</h2>
+  <p>Quand on connaît deux côtés et l’angle qu’ils forment, l’aire est la moitié du produit des côtés multipliée par le sinus de l’angle : ½ × a × b × sin(γ). C’est une formule pratique en géométrie et en trigonométrie, avec un angle en degrés. Attention : l’angle doit être compris entre les deux côtés connus, et non opposé à l’un d’eux. On obtient ainsi l’aire sans mesurer de hauteur.</p>
+<h2>L’aire à partir des coordonnées</h2>
+  <p>Si l’on connaît les trois points dans un repère, on peut calculer l’aire sans les longueurs des côtés. La formule est la valeur absolue de x1(y2−y3) + x2(y3−y1) + x3(y1−y2), divisée par deux. Elle sert pour les cartes, les plans et les questions de géométrie analytique, et le résultat ne dépend pas de l’ordre de saisie des points.</p>
+<h2>Triangle rectangle, isocèle et équilatéral</h2>
+  <p>Dans un triangle rectangle, on peut prendre les deux côtés de l’angle droit comme base et hauteur : Aire = ½ × côté × côté. Dans un triangle équilatéral de côté a, la hauteur vaut a√3/2 et l’aire a²√3/4. Dans un triangle isocèle, on trouve la hauteur relative à la base avec le théorème de Pythagore, puis on applique la formule de base.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>L’erreur la plus fréquente consiste à prendre un côté oblique pour la hauteur. La hauteur est toujours perpendiculaire à la base et, le plus souvent, plus courte que le côté. Autre erreur : oublier de diviser par deux et obtenir le double de l’aire. Il arrive aussi qu’on mélange les unités : avec une base en mètres et une hauteur en centimètres, il faut d’abord convertir. L’aire s’exprime en unités carrées, par exemple en centimètres carrés.</p>
+<h2>Usages au quotidien</h2>
+  <p>Calculer l’aire d’un toit en pente, d’un coin de jardin triangulaire, d’un tissu pour une fenêtre ou d’un carreau triangulaire. Et pour les examens : en mathématiques et à l’examen psychométrique, on rencontre souvent un triangle inclus dans une figure plus grande. Qui retient les deux formules, base et hauteur ou Héron, peut résoudre presque toutes les questions.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · <a class="gold" href="/limudim/pitagoras/fr/">Théorème de Pythagore</a> · <a class="gold" href="/limudim/hekef-maagal/fr/">Périmètre du cercle</a> · <a class="gold" href="/limudim/shetach-trapez/fr/">Aire du trapèze</a> · <a class="gold" href="/limudim/shvarim/fr/">Calculatrice de fractions</a> · <a class="gold" href="/limudim/machshevon/fr/">Calculatrice</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la formule de l’aire d’un triangle ?</summary><p>Aire d’un triangle = (base × hauteur) ÷ 2, la hauteur étant perpendiculaire à la base.</p></details>
+  <details><summary>Comment calculer l’aire d’un triangle avec seulement trois côtés ?</summary><p>Avec la formule de Héron : on calcule le demi-périmètre s, et l’aire est la racine carrée de s(s−a)(s−b)(s−c).</p></details>
+  <details><summary>Comment calculer l’aire d’un triangle avec un angle ?</summary><p>Si l’on connaît deux côtés et l’angle compris, l’aire vaut ½ × a × b × sin de l’angle.</p></details>
+  <details><summary>Comment calculer l’aire d’un triangle à partir de points ?</summary><p>On place les coordonnées dans la formule x1(y2−y3) + x2(y3−y1) + x3(y1−y2), on prend la valeur absolue et on divise par deux.</p></details>
+  <details><summary>Comment calculer la hauteur d’un triangle ?</summary><p>Hauteur = (2 × aire) ÷ base. Si l’on connaît les trois côtés, on calcule l’aire avec Héron puis on en déduit la hauteur.</p></details>
+  <details><summary>Quelle est l’aire d’un triangle équilatéral ?</summary><p>Aire = (a² × √3) ÷ 4, où a est la longueur du côté.</p></details>
+  <details><summary>Comment calculer l’aire d’un triangle rectangle ?</summary><p>On multiplie les deux côtés de l’angle droit et on divise par deux.</p></details>
+  <details><summary>Peut-on choisir n’importe quel côté comme base ?</summary><p>Oui, mais il faut utiliser la hauteur qui descend sur ce côté. Le résultat sera identique.</p></details>
+  <details><summary>Dans quelles unités s’exprime l’aire ?</summary><p>En unités de longueur au carré : si les côtés sont en centimètres, l’aire est en centimètres carrés.</p></details>
+  <details><summary>Pourquoi la calculatrice dit-elle parfois que le triangle n’existe pas ?</summary><p>Parce que dans tout triangle, la somme de deux côtés doit être supérieure au troisième. Sinon les côtés ne ferment pas la figure.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

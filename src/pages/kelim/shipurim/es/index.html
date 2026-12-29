@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kelim_shipurim_es",
+ "title": "Buzón de sugerencias: proponga mejoras y vea cambios",
+ "description": "Buzón de sugerencias de las herramientas de Gilad Rachamim: proponga una mejora y vea qué cambió gracias a los usuarios, en cuál y cuándo.",
+ "head": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo sugerir una mejora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Al pie de cada herramienta, abra el recuadro «💡 ¿Tiene una idea para mejorarla?», escriba una frase y envíela. También puede escribir por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que dar el nombre?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El nombre no es obligatorio, y un nombre de pila solo aparece en esta página si su autor lo pidió.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sugerir cuesta algo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Las herramientas son gratis, sin límite, sin registro y sin anuncios, y proponer una idea también.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde ver lo que cambió?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En esta página, en la lista «Lo que cambió», ordenada de lo más nuevo a lo más antiguo, con la herramienta y la fecha.\"}}]}</script><style>.shp{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}.shp li{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:rgba(255,255,255,.03)}.shp .top{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;justify-content:space-between}.shp .tool{font-family:var(--serif);font-size:1.18rem;color:var(--cream);text-decoration:none}.shp a.tool:hover{color:var(--gold)}.shp time{color:var(--muted);font-size:.92rem;white-space:nowrap}.shp p{margin:.35rem 0 0;color:var(--body);line-height:1.65}.shp .by{color:var(--gold)}.shp .new{display:inline-block;font-size:.8rem;color:var(--ink);background:var(--cta,var(--gold));border-radius:999px;padding:.05rem .55rem;margin-inline-start:.4rem;vertical-align:middle}</style>",
+ "og_title": "Buzón de sugerencias: proponga mejoras y vea cambios",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Mejorado gracias a usted",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Buzón de sugerencias: lo que cambió gracias a usted</h1>
+  <p class="sub">Al pie de cada herramienta hay un pequeño recuadro: «¿Tiene una idea para mejorarla?». Sugerir una mejora es sencillo, y aquí ve lo que ya cambió gracias a quienes las usan. Un nombre de pila solo aparece si su autor lo pidió. Muchas gracias a todos.</p>
+</header>
+
+<section class="k-sec" aria-labelledby="shp-h">
+  <h2 id="shp-h">Lo que cambió</h2>
+  <p class="lead2">De lo más nuevo a lo más antiguo. Cada línea es algo que alguien pidió y que ahora está en la herramienta para todos (la lista está en hebreo).</p>
+  <!-- הרשימה נבנית מ-src/shipurim.json. להוסיף שיפור: שם, לא כאן. -->
+  {{shipurim_list}}
+</section>
+
+<section class="k-sec" aria-labelledby="shp-you">
+  <h2 id="shp-you">¿Usted también tiene una idea?</h2>
+  <p class="lead2">Al pie de cada herramienta: «💡 ¿Tiene una idea para mejorarla?». Escriba una frase; el nombre no es obligatorio. Leo cada sugerencia, y lo que surge de ella aparece aquí.</p>
+  <div class="actions"><a class="btn btn-gold" href="/kelim/#tchumim">Ver todas las herramientas (en hebreo)</a><a class="btn btn-line" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> O escríbame por WhatsApp</a></div>
+  <p class="no-app"><a class="gold" href="/kelim/claude/kurs/es/?utm_source=shipurim" data-kurs="shipurim">¿Quiere crear una herramienta usted mismo? Así se aprende.</a></p>
+</section>
+
+<section class="k-sec" aria-labelledby="shp-why">
+  <h2 id="shp-why">Por qué importan sus ideas</h2>
+  <p>Las herramientas del proyecto se crean para personas reales, en Israel y en otros lugares. Un comentario sobre un botón difícil de encontrar, un cálculo que hay que precisar o un texto poco claro permite corregir la herramienta para todos los que la usen después. Basta una frase: diga qué quería hacer y qué le estorbó.</p>
+</section>
+<section class="k-sec" aria-labelledby="shp-faq">
+  <h2 id="shp-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo sugerir una mejora?</summary><p>Al pie de cada herramienta, abra el recuadro «💡 ¿Tiene una idea para mejorarla?», escriba una frase y envíela. También puede escribir por WhatsApp.</p></details>
+  <details><summary>¿Hay que dar el nombre?</summary><p>No. El nombre no es obligatorio, y un nombre de pila solo aparece en esta página si su autor lo pidió.</p></details>
+  <details><summary>¿Sugerir cuesta algo?</summary><p>No. Las herramientas son gratis, sin límite, sin registro y sin anuncios, y proponer una idea también.</p></details>
+  <details><summary>¿Dónde ver lo que cambió?</summary><p>En esta página, en la lista «Lo que cambió», ordenada de lo más nuevo a lo más antiguo, con la herramienta y la fecha.</p></details>
+</section>

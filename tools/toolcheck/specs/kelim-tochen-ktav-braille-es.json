@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/ktav-braille/es/",
+ "steps": [
+  {
+   "fill": "[data-g42-in]",
+   "value": "דג"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g42-out]",
+  "matches": "⠙⠛"
+ }
+}

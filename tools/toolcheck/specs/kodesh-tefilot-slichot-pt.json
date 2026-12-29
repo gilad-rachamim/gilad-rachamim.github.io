@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/slichot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g50-bigger]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g50-when]",
+  "matches": "Selichot antes de Rosh Hashan.*(5788|תשפ)"
+ },
+ "timeout": 60
+}

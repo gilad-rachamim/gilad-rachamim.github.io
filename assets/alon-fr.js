@@ -128,16 +128,16 @@
     }
     function topBlock(it, first) {
       var t = el('header', 'al-top');
-      var line = [d.par, d.issue ? 'גיליון ' + d.issue : ''].filter(Boolean).join(' · ');
+      var line = [d.par, d.issue ? 'N° ' + d.issue : ''].filter(Boolean).join(' · ');
       if (d.mode === 'sefer') {
         t.className = 'al-top al-top-s';
-        t.innerHTML = '<div class="al-bsd">בס"ד</div><h1>' + esc(plain(it.title || 'שיעור')) + '</h1>' + (it.sub ? '<div class="al-line">' + esc(it.sub) + '</div>' : '') + '<div class="al-rule"></div>';
+        t.innerHTML = '<div class="al-bsd">BS’’D</div><h1>' + esc(plain(it.title || 'Cours')) + '</h1>' + (it.sub ? '<div class="al-line">' + esc(it.sub) + '</div>' : '') + '<div class="al-rule"></div>';
         return t;
       }
-      t.innerHTML = '<div class="al-bsd">בס"ד</div>' + logoImg(d) +
+      t.innerHTML = '<div class="al-bsd">BS’’D</div>' + logoImg(d) +
         (d.name ? '<div class="al-name">' + esc(d.name) + '</div>' : '') +
         (line ? '<div class="al-line">' + esc(line) + '</div>' : '') +
-        '<h1>' + esc(plain(it.title || 'דבר תורה')) + '</h1>' +
+        '<h1>' + esc(plain(it.title || 'Dvar Torah')) + '</h1>' +
         (d.rav ? '<div class="al-by">' + esc(d.rav) + '</div>' : '') +
         '<div class="al-rule"></div>' +
         (d.ded ? '<div class="al-ded">' + esc(d.ded) + '</div>' : '');
@@ -145,7 +145,7 @@
     }
     function flowItem(it, idx) {
       newPage('first', topBlock(it, idx === 0));
-      toc.push({ title: plain(it.title || 'שיעור ' + (idx + 1)), page: pageNo });
+      toc.push({ title: plain(it.title || 'Cours ' + (idx + 1)), page: pageNo });
       var blocks = parse(it.body);
       if (!blocks.length) blocks = [{ t: 'p', text: '…' }];
       blocks.forEach(function (b) { place(b, it.title); });
@@ -170,9 +170,9 @@
     if (!items.length) items = [{ title: '', body: '' }];
     if (d.mode === 'sefer') {
       var cv = newPage('cover');
-      cv.innerHTML = '<div class="al-bsd">בס"ד</div><div class="al-cv">' + logoImg(d) +
+      cv.innerHTML = '<div class="al-bsd">BS’’D</div><div class="al-cv">' + logoImg(d) +
         (d.name ? '<div class="al-name">' + esc(d.name) + '</div>' : '') +
-        '<h1>' + esc(d.btitle || 'קובץ שיעורים') + '</h1>' +
+        '<h1>' + esc(d.btitle || 'Recueil de cours') + '</h1>' +
         (d.par ? '<div class="al-line">' + esc(d.par) + '</div>' : '') +
         '<div class="al-rule"></div>' +
         (d.rav ? '<div class="al-by">' + esc(d.rav) + '</div>' : '') +
@@ -180,7 +180,7 @@
         '</div>' + (d.foot ? '<div class="al-cvfoot">' + esc(d.foot) + '</div>' : '');
       var tp = newPage('toc');
       items.forEach(function (it, i) { flowItem(it, i); });
-      tp.innerHTML = '<div class="al-bsd">בס"ד</div><h2>תוכן העניינים</h2><ol class="al-toc">' + toc.map(function (x) {
+      tp.innerHTML = '<div class="al-bsd">BS’’D</div><h2>Sommaire</h2><ol class="al-toc">' + toc.map(function (x) {
         return '<li><span>' + esc(x.title) + '</span><i></i><b>' + x.page + '</b></li>';
       }).join('') + '</ol>';
     } else {
@@ -220,28 +220,28 @@
   }
   // טקסט לדוגמה (נכתב לכלי הזה), כדי לראות איך העלון נראה לפני שמדביקים שיעור אמיתי
   var DEMO = {
-    title: 'הדרך היא חלק מהמקום',
-    par: 'פרשת לך לך',
+    title: 'La route fait partie du lieu',
+    par: 'Paracha Lekh Lekha',
     body: [
-      'אברהם אבינו שומע ציווי שאין בו כתובת. "לך לך מארצך וממולדתך ומבית אביך, אל הארץ אשר אראך". הוא יודע מה הוא עוזב, ואינו יודע לאן הוא הולך.',
-      'רוב האנשים רוצים לראות את הסוף לפני שהם יוצאים לדרך. אנחנו מבקשים תוכנית, לוח זמנים ותשובה ברורה. התורה מלמדת אותנו שלפעמים הצעד הראשון בא לפני ההבנה.',
-      '# לצאת בלי לדעת',
-      'מה נתן לאברהם את הכוח לצאת? לא הידיעה, אלא האמון. מי שסומך על מי ששולח אותו, יכול ללכת גם בלי מפה.',
-      '> הצעד הראשון לא צריך לראות את כל הדרך. הוא צריך רק לסמוך על מי ששולח אותו.',
-      'כך גם אצלנו. החלטה ללמוד דף אחד ביום, לבקר חבר חולה, או לפתוח מחדש קשר שנסגר. איננו יודעים לאן זה יוביל, ובכל זאת יוצאים.',
-      '# הדרך עצמה מלמדת',
-      'המילים "לך לך" נדרשו גם במובן של "לך לעצמך": ההליכה היא לא רק אל מקום חדש, אלא גם אל האדם שאברהם עתיד להיות. בכל תחנה בדרך הוא בונה מזבח, וקורא בשם ה\'.',
-      'מי שמחכה להגיע כדי להתחיל לחיות, מפספס את הדרך. מי שבונה מזבח בכל תחנה, מגלה שהדרך עצמה היא כבר חלק מהמקום.',
-      '> כל תחנה בדרך יכולה להיות מקום של קדושה, אם רק עוצרים לבנות בה מזבח.',
-      '# מזבח בכל תחנה',
-      'יש מי שחושב שקדושה שייכת רק למקומות גדולים: לבית המקדש, לבית הכנסת, לשבת ולחג. אברהם מלמד שגם אוהל במדבר, גם באר בדרך וגם עצירה קצרה בין שתי ערים יכולים להיות מקום שבו קוראים בשם ה\'.',
-      'הבית שלנו, מקום העבודה, הנסיעה בבוקר והשיחה עם השכן הם התחנות שלנו. בכל אחת מהן אפשר לעצור לרגע, להודות, לברך ולהיטיב.',
-      'השבוע ננסה לבחור צעד אחד קטן שדחינו, ולצאת אליו. לא לחכות לתמונה המלאה. **ללכת**, ולתת לדרך ללמד אותנו.'
+      'Avraham notre père entend un ordre sans adresse : « Quitte ton pays, ton lieu natal et la maison de ton père pour le pays que je te montrerai. » Il sait ce qu’il quitte, et ignore où il va.',
+      'La plupart des gens veulent voir la fin avant de se mettre en route. Nous demandons un plan, un calendrier et une réponse claire. La Torah nous enseigne que parfois le premier pas vient avant la compréhension.',
+      '# Partir sans savoir',
+      'Qu’est-ce qui a donné à Avraham la force de partir ? Non pas le savoir, mais la confiance. Celui qui se fie à celui qui l’envoie peut marcher même sans carte.',
+      '> Le premier pas n’a pas besoin de voir tout le chemin. Il lui suffit de faire confiance à celui qui l’envoie.',
+      'Il en va de même pour nous. Décider d’étudier une page par jour, rendre visite à un ami malade ou rouvrir une relation qui s’était fermée. Nous ne savons pas où cela mènera, et pourtant nous partons.',
+      '# La route elle-même enseigne',
+      'Les mots « Lekh Lekha » ont aussi été interprétés comme « va pour toi-même » : la marche ne mène pas seulement vers un nouveau lieu, mais aussi vers l’homme qu’Avraham est appelé à devenir. À chaque étape, il construit un autel et invoque le nom de Dieu.',
+      'Celui qui attend d’arriver pour commencer à vivre manque la route. Celui qui construit un autel à chaque étape découvre que la route fait déjà partie du lieu.',
+      '> Chaque étape du chemin peut devenir un lieu de sainteté, si seulement on s’arrête pour y bâtir un autel.',
+      '# Un autel à chaque étape',
+      'Certains pensent que la sainteté n’appartient qu’aux grands lieux : le Temple, la synagogue, le Chabbat et les fêtes. Avraham enseigne qu’une tente dans le désert, un puits sur la route ou une courte halte entre deux villes peuvent aussi être un lieu où l’on invoque le nom de Dieu.',
+      'Notre maison, notre travail, le trajet du matin et la conversation avec le voisin sont nos étapes. À chacune, on peut s’arrêter un instant pour remercier, bénir et faire le bien.',
+      'Cette semaine, essayons de choisir un petit pas que nous avons remis à plus tard et de nous y lancer. Sans attendre l’image complète. **Marcher**, et laisser la route nous enseigner.'
     ].join('\n'),
-    rav: 'הרב משה כהן',
-    name: 'עלון שבועי · קהילת אהל יצחק',
-    ded: 'העלון מוקדש לרפואה שלמה של כל החולים',
-    foot: 'להצטרפות לקבוצת השיעורים: 050-0000000'
+    rav: 'Rav Moché Cohen',
+    name: 'Feuillet hebdomadaire · Communauté Ohel Its’hak',
+    ded: 'Ce feuillet est dédié à la guérison complète de tous les malades',
+    foot: 'Pour rejoindre le groupe de cours : 050-0000000'
   };
   window.KAlon = { DEMO: DEMO, parse: parse, render: render, print: print, preview: preview, fontsReady: fontsReady, plain: plain, clean: clean };
 })();

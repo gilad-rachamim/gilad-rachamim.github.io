@@ -355,6 +355,8 @@
     return s.toDataURL('image/jpeg', 0.93).slice(23);
   };
 
+  // תמונה בודדת של שוט, בלי טקסט (לחוברת ההדפסה)
+  window.still = (sh, W, H) => { const s = document.createElement('canvas'); s.width = W; s.height = H; D = D || {}; D.vertical = false; scene(s.getContext('2d'), W, H, sh, 0.5, 1.3, 0); return s.toDataURL('image/png').slice(22); };
   window.init = async data => {
     D = data;
     for (const [fam, b64] of Object.entries(D.fonts)) { const f = new FontFace(fam, `url(data:font/woff2;base64,${b64})`, { weight: '300 900' }); await f.load(); document.fonts.add(f); }

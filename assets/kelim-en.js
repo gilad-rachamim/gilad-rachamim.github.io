@@ -376,7 +376,7 @@
   function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var P = location.pathname;
   // מועדפים: כפתור ★ בתחתית כל כלי, הרשימה נשמרת בדפדפן בלבד
-  var favBtns = document.querySelectorAll('[data-fav]');
+  var favBtns = document.querySelectorAll('.k-favtop[data-fav]');
   if (favBtns.length) {
     var paintFav = function () {
       var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
@@ -411,7 +411,7 @@
         return l.length ? '<div class="mn-row ' + cls + '"><ul>' + l.map(function (r) { var x = by[r.u]; return '<li><a href="' + escH(x.u) + '" data-mine="' + cls + '">' + escH(x.s || x.n) + '</a></li>'; }).join('') + '</ul></div>' : '';
       };
       var a = row(rc, 4, 'rc'), b = row(fv, 6, 'fav'), h = '';
-      if (a) h += '<p class="mn-h">▶ Pick up where you left off</p>' + a;
+      if (a) h += '<p class="mn-h">▶ Continue where you left off</p>' + a;
       if (b) h += '<p class="mn-h">★ My favorites</p>' + b;
       if (!h) return none();
       mine.querySelector('.mn-body').innerHTML = h;

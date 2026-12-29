@@ -1,0 +1,27 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/bechinam/pt/",
+ "steps": [
+  {
+   "fill": "#kz-url",
+   "value": "https://www.example.org/menu/2024"
+  },
+  {
+   "click": "#kz-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kz-out .kz-dest",
+  "contains": "www.example.org"
+ },
+ "mock": [
+  {
+   "url": "*s.hakelim.com/*",
+   "json": {
+    "code": "prueba-gratis",
+    "short": "https://s.hakelim.com/prueba-gratis",
+    "key": "k"
+   }
+  }
+ ],
+ "inherit": false
+}

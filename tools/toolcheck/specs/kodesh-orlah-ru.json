@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/orlah/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"виноградные листья\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

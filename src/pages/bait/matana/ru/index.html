@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "bait",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "bait_matana_ru",
+ "title": "Совместный подарок: кто скинулся и сколько",
+ "description": "Совместный подарок воспитательнице, учителю или другу: отправьте сбор в группу, пусть каждый запишет имя и сумму. Видно, сколько собрано и не хватает.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как организовать подарок воспитательнице?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Откройте сбор с суммой и способом оплаты, отправьте ссылку в родительскую группу, и каждый родитель запишется сам. Все видят, сколько собрано.\"}}, {\"@type\": \"Question\", \"name\": \"Можно скрыть, сколько дал каждый?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отметьте «Показывать только имена».\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент переводит деньги?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он только отслеживает. Платят способом, который указал организатор.\"}}, {\"@type\": \"Question\", \"name\": \"Нужна регистрация?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё в ссылке, без приложения.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько даёт каждый родитель на подарок воспитательнице?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Постоянного правила нет. Многие группы выбирают 20–30 ₪ с родителя, чтобы все могли участвовать. В инструменте можно оставить сумму открытой и скрыть, сколько дал каждый.\"}}, {\"@type\": \"Question\", \"name\": \"Как напомнить тем, кто не перевёл, не смущая?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отправьте в группу обновление из инструмента: сколько собрано и сколько не хватает. Это общее напоминание для всех, без обращения к кому-то по имени.\"}}, {\"@type\": \"Question\", \"name\": \"Можно собирать через Bit или PayBox?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. В поле «Как платят» напишите номер телефона для Bit или ссылку на группу PayBox. Сам инструмент деньги не переводит, только отслеживает участников.\"}}]}</script>",
+ "og_title": "Совместный подарок: сколько уже собрано?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Совместный подарок",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Совместный подарок</h1>
+  <p class="sub">Откройте сбор, отправьте в группу, и каждый записывает, сколько даёт. Все видят, сколько собрано и сколько ещё не хватает.</p>
+</header>
+<div class="tool bt" id="mt-root">
+  <div id="mt-edit" hidden>
+    <h2>Сбор</h2>
+    <div class="ms-form">
+      <label>Кому подарок? <input id="mt-t" type="text" maxlength="60" placeholder="Подарок воспитательнице Михаль, конец года"></label>
+      <label>Сколько хотите собрать? <span>(₪, необязательно)</span> <input id="mt-g" type="number" inputmode="numeric" min="0" placeholder="600"></label>
+      <label>Как платят? <span>(необязательно)</span> <input id="mt-p" type="text" maxlength="80" placeholder="Bit или PayBox Дани, или наличные в садике"></label>
+      <label>До какого числа? <span>(необязательно)</span> <input id="mt-d" type="text" maxlength="60" placeholder="До четверга"></label>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input id="mt-h" type="checkbox" style="width:1.3rem;height:1.3rem;accent-color:var(--gold)"> Показывать только имена, без суммы каждого</label>
+    </div>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mt-go">Открыть сбор ←</button></div>
+  </div>
+
+  <div id="mt-view" hidden>
+    <div class="mv-head"><h2 id="mt-title"></h2><p id="mt-when"></p></div>
+    <div class="mt-meter"><div class="track"><div class="fill" id="mt-bar"></div></div><p id="mt-sum" aria-live="polite"></p></div>
+    <div class="mv-banner" id="mt-pay" hidden><b>Как платят:</b> <span id="mt-pay-t"></span></div>
+    <form class="box" id="mt-join">
+      <b style="color:var(--cream)">Я тоже участвую</b>
+      <div class="row" style="margin-top:.5rem"><input id="mt-me" type="text" maxlength="25" placeholder="Моё имя" autocomplete="given-name" aria-label="Моё имя"><input id="mt-amt" type="number" inputmode="decimal" min="1" placeholder="₪" aria-label="Сумма" style="flex:0 0 5.5rem"></div>
+      <div class="mt-amts"><button type="button" class="chip" data-amt="20">20 ₪</button><button type="button" class="chip" data-amt="30">30 ₪</button><button type="button" class="chip" data-amt="50">50 ₪</button><button type="button" class="chip" data-amt="100">100 ₪</button></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.6rem"><button class="btn btn-gold btn-sm" type="submit">Записать меня</button></div>
+    </form>
+    <h2>Кто уже участвует</h2>
+    <ul class="mv-list" id="mt-list"></ul>
+    <div class="mv-banner" id="mt-nudge" hidden>Чтобы все увидели обновление, отправьте сообщение в группу.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить обновление в группу</a>
+      <button class="btn btn-line btn-sm" type="button" id="mt-copy">Скопировать ссылку</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-editbtn">Изменить</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-new">Новый сбор</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">Важно знать</b>
+    <p class="muted" style="margin-top:.3rem">Инструмент не переводит деньги, он только помогает отслеживать, кто участвует. Сам платёж делается способом, который указал организатор. Весь список находится внутри ссылки, поэтому всегда открывайте ссылку из сообщения, <b>самого последнего</b> в группе.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Совместный подарок без путаницы: каждый записывает, сколько даёт, и все видят, сколько собрано. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сбор денег на подарок в группе, без путаницы</h2>
+  <p>Подарок воспитательнице, учителю в конце года, другу, который женится, или бабушке. Вместо того чтобы следить в группе, кто уже перевёл, откройте сбор, отправьте в группу, и каждый запишет имя и сумму.</p>
+  <h3>Все видят, сколько собрано</h3>
+  <p>Напишите, кому подарок, сколько хотите собрать, как платят и до какого числа. Все видят, сколько собрано и сколько ещё не хватает. Можно показывать только имена, без суммы каждого.</p>
+  <h3>Инструмент не переводит деньги</h3>
+  <p>Он только помогает отслеживать, кто участвует. Сам платёж делается способом, который указал организатор, например Bit или PayBox. Весь список находится внутри ссылки, так что всегда открывайте ссылку из последнего сообщения.</p>
+  <p>Ещё для группы: <a class="gold" href="/bait/mevi/ru/">Кто что приносит</a>.</p>
+  <h3>Идеи для совместного подарка</h3>
+  <p>Подарок воспитательнице или учителю в конце года, другу с работы, который женится или у которого родился ребёнок, прощальный подарок уходящему сотруднику, подарок на круглый юбилей дедушки или участие в лечении друга, которому нужна помощь. Во всех этих случаях проблема не в подарке, а в учёте: кто уже перевёл, сколько собрано и кто ещё не ответил. Здесь всё это в одном списке, который видят все.</p>
+  <h3>Сколько даёт каждый?</h3>
+  <p>Большинство групп выбирают небольшую фиксированную сумму, например 20 или 30 ₪ с родителя, чтобы все могли участвовать без неловкости. Можно оставить сумму открытой и отметить «Показывать только имена», чтобы никто не чувствовал, что его проверяют. Когда указана цель («хотим собрать 600 ₪»), все видят, сколько не хватает, и обычно это подталкивает тех, кто ещё не вписался.</p>
+  <h3>Деликатное напоминание</h3>
+  <p>Вместо того чтобы писать каждому лично, отправьте в группу обновление из инструмента: «Собрано 420 ₪ из 600, до подарка ещё три дня». Такое напоминание никого не смущает. Кто хочет оформить сообщение красивее, с выделениями и списком, может воспользоваться<a class="gold" href="/kelim/tochen/wa/ru/">редактором сообщений для WhatsApp</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как организовать подарок воспитательнице?</summary><p>Откройте сбор с суммой и способом оплаты, отправьте ссылку в родительскую группу, и каждый родитель запишется сам. Все видят, сколько собрано.</p></details>
+  <details><summary>Можно скрыть, сколько дал каждый?</summary><p>Да. Отметьте «Показывать только имена».</p></details>
+  <details><summary>Инструмент переводит деньги?</summary><p>Нет. Он только отслеживает. Платят способом, который указал организатор.</p></details>
+  <details><summary>Нужна регистрация?</summary><p>Нет. Всё в ссылке, без приложения.</p></details>
+  <details><summary>Сколько даёт каждый родитель на подарок воспитательнице?</summary><p>Постоянного правила нет. Многие группы выбирают 20–30 ₪ с родителя, чтобы все могли участвовать. В инструменте можно оставить сумму открытой и скрыть, сколько дал каждый.</p></details>
+  <details><summary>Как напомнить тем, кто не перевёл, не смущая?</summary><p>Отправьте в группу обновление из инструмента: сколько собрано и сколько не хватает. Это общее напоминание для всех, без обращения к кому-то по имени.</p></details>
+  <details><summary>Можно собирать через Bit или PayBox?</summary><p>Да. В поле «Как платят» напишите номер телефона для Bit или ссылку на группу PayBox. Сам инструмент деньги не переводит, только отслеживает участников.</p></details>
+</section>
+<!--/seo-txt-->

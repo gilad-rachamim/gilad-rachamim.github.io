@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_regex_ru",
+ "title": "Проверка регулярных выражений онлайн: группы и замена",
+ "description": "Проверка регулярных выражений онлайн: пишите Regex и сразу смотрите совпадения, группы и замену. Готовые шаблоны: телефон, email, дата.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-word}textarea.tn-code{min-height:7rem;resize:vertical}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.rx-flags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.45rem;color:var(--body);font-size:.92rem;direction:ltr;justify-content:flex-end}.rx-flags label{white-space:nowrap}.rx-slash{direction:ltr;text-align:left;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin-top:.3rem;word-break:break-all}.rx-view mark{background:var(--cta,var(--gold));color:#111;border-radius:3px;padding:0 1px}.rx-list{list-style:none;display:grid;gap:.4rem;margin-top:.6rem}.rx-list li{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment)}.rx-list b{color:var(--gold)}.rx-list code{direction:ltr;font-size:.95rem}.rx-list small{color:var(--muted)}.rx-list div{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--body)}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что такое Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Регулярное выражение: шаблон, описывающий искомый текст, например «три цифры, дефис и семь цифр». Его используют для поиска, проверки форм и замены текста.\"}}, {\"@type\": \"Question\", \"name\": \"Отправляется ли текст на сервер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Проверка выполняется только в вашем браузере.\"}}, {\"@type\": \"Question\", \"name\": \"Как находить слова на иврите в Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Диапазоном [א-ת]+, который находит последовательность букв иврита. В инструменте есть готовый шаблон для слов на иврите, и его можно изменить.\"}}, {\"@type\": \"Question\", \"name\": \"Какой шаблон подходит для мобильного телефона в Израиле?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"05\\\\d-?\\\\d{7}: начинается с 05, ещё одна цифра, необязательный дефис и семь цифр. Он есть в инструменте как готовый шаблон.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"В чём разница между * и + в Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"* означает ноль раз или больше, поэтому срабатывает, даже когда нет ни одного символа. + означает минимум один раз. Например, \\\\d* подходит и для пустой строки, а \\\\d+ требует хотя бы одну цифру.\"}}, {\"@type\": \"Question\", \"name\": \"Почему .* захватывает слишком много?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что квантификаторы жадные: они захватывают как можно больше. В тексте <b>א</b><b>ב</b> шаблон <.*> захватит всю строку. Добавьте вопросительный знак, <.*?>, и он остановится на первой закрывающей скобке.\"}}, {\"@type\": \"Question\", \"name\": \"Как проверить адрес email с помощью Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Простой и хороший шаблон – ^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$: что-то без пробелов, «собака» и точка после неё. Идеального шаблона для любого допустимого адреса нет, поэтому настоящая проверка – отправить письмо с подтверждением.\"}}, {\"@type\": \"Question\", \"name\": \"Как найти специальный символ вроде точки или скобок?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Поставьте перед ним обратную косую черту. \\\\. – это обычная точка, \\\\( – обычная открывающая скобка, а \\\\$ – знак доллара. Без косой черты точка захватывает любой символ.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое (?:...) и зачем это нужно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это скобки, которые группируют, но не запоминают группу. Их используют, когда нужно повторить часть шаблона, например (?:\\\\d{3}-)+, не добавляя в результат ещё $1 или $2.\"}}, {\"@type\": \"Question\", \"name\": \"Отличается ли Regex в Python от JavaScript?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Большинство шаблонов одинаковы. Основные различия: в Python при замене пишут \\\\1 вместо $1, именованная группа записывается как (?P<name>...), и нет флага g, потому что re.findall и re.sub и так проходят по всем совпадениям.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-regex-ru.js\" defer></script>",
+ "og_title": "Проверка регулярных выражений онлайн: группы и замена",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Проверка Regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Проверка регулярных выражений онлайн с пояснениями</h1>
+  <p class="sub">Напишите шаблон и сразу увидите, что он находит в тексте. С готовыми шаблонами для израильского телефона, email, даты и иврита.</p>
+</header>
+<div class="tool">
+  <div class="field"><label for="rx-ready">Готовый шаблон</label><select id="rx-ready"><option value="">Выберите шаблон…</option></select></div>
+  <label class="tn-lab" for="rx-p">Шаблон</label>
+  <input id="rx-p" class="tn-code" dir="ltr" style="unicode-bidi:normal;text-align:left" type="text" spellcheck="false" autocomplete="off">
+  <div class="rx-flags" id="rx-flags">
+    <label><input type="checkbox" id="rx-fg"> g все совпадения</label>
+    <label><input type="checkbox" id="rx-fi"> i без учёта регистра</label>
+    <label><input type="checkbox" id="rx-fm"> m каждая строка</label>
+    <label><input type="checkbox" id="rx-fs"> s точка захватывает перевод строки</label>
+    <label><input type="checkbox" id="rx-fu"> u Юникод</label>
+  </div>
+  <p class="rx-slash" id="rx-slash"></p>
+  <label class="tn-lab" for="rx-t">Текст для проверки</label>
+  <textarea id="rx-t" class="tn-code" spellcheck="false" dir="auto"></textarea>
+  <p class="note" id="rx-msg" aria-live="polite"></p>
+  <div class="tn-code rx-view" id="rx-view" dir="auto"></div>
+  <ul class="rx-list" id="rx-list"></ul>
+  <label class="tn-lab"><input type="checkbox" id="rx-rep"> Также заменить</label>
+  <div id="rx-rbox" hidden>
+    <input id="rx-r" class="tn-code" type="text" spellcheck="false" aria-label="Заменить на (можно $1, $2 для групп)">
+    <p class="note">Можно использовать $1, $2 для групп в скобках.</p>
+    <div class="tn-code" id="rx-out" dir="auto"></div>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="rx-copy">Скопировать как код JavaScript</button>
+    <button class="btn btn-line btn-sm" type="button" id="rx-reset">Вернуться к примеру</button>
+  </div>
+  <p class="disclaimer">Проверка выполняется движком Regex из JavaScript. В Python и C++ большинство шаблонов такие же, но есть небольшие различия (например, в именованных группах).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Проверка Regex с готовыми шаблонами для израильского телефона, email и даты. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Тестер регулярных выражений с ивритом</h2>
+  <p>Регулярное выражение (Regex) – это шаблон для поиска текста: все номера телефонов в документе, все адреса email или каждое слово на иврите. Напишите здесь шаблон и сразу увидите, что он находит в тексте, с подсветкой каждого совпадения.</p>
+  <h3>Готовые шаблоны для Израиля</h3>
+  <p>Израильский мобильный телефон, email, дата и слова на иврите. Выберите шаблон, посмотрите, как он устроен, и измените под себя. Особенно удобно, когда в тексте смешаны иврит и английский.</p>
+  <h3>Группы, флаги и замена</h3>
+  <p>Для каждого совпадения видны группы в скобках. Можно включать флаги: g – все совпадения, i – без различия заглавных и строчных букв, m – каждая строка, s – точка захватывает и перевод строки, u – Юникод. В режиме замены используйте $1 и $2, а в конце скопируйте всё как код JavaScript.</p>
+  <h3>Работает в браузере</h3>
+  <p>Проверка выполняется движком Regex из JavaScript. В Python и C++ большинство шаблонов такие же, с небольшими различиями. Ещё инструменты для программистов: <a class="gold" href="/kelim/tichnut/json/ru/">Форматирование JSON</a> и <a class="gold" href="/kelim/tichnut/base64/ru/">Конвертер Base64</a>.</p>
+  <h3>Замена и готовый код</h3>
+  <p>Отметьте «Также заменить», напишите текст замены и сразу увидите результат. В замене можно использовать группы, например $1 для первой группы. «Скопировать как код JavaScript» выдаёт шаблон с флагами, готовый для вставки в код.</p>
+  <h3>Основные символы</h3>
+  <p>\d – это цифра, \w – английская буква или цифра, а точка – любой символ. + означает один раз или больше, * – ноль раз или больше, а ? – необязательный. ^ и $ – начало и конец. Для иврита используют диапазон [<span lang="he" dir="rtl">א-ת</span>]. Всё работает в браузере, так что можно проверять и текст с личными данными.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Проект инструментов Гилада Рахамима создаётся как благотворительность: без оплаты, без рекламы и без регистрации, чтобы пользоваться мог каждый. Хотите помочь – отправьте страницу другу, которому она пригодится. Не хватает какого-то инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">заказать новый инструмент</a>.</p>
+  <h3>Regex и иврит: что нужно знать</h3>
+  <p>Чтобы находить буквы иврита, используют диапазон [<span lang="he" dir="rtl">א-ת</span>]. Сокращение \w находит только английские буквы, цифры и подчёркивание, поэтому слово на иврите не поймает. По той же причине \b (граница слова) плохо работает с ивритом. Для израильского мобильного подходит шаблон 05\d-?\d{7}, а для семизначного индекса – \d{7}.</p>
+  <h3>Флаги</h3>
+  <p><b>g</b> находит все совпадения, а не только первое, <b>i</b> не различает заглавные и строчные буквы, <b>m</b> заставляет ^ и $ работать на каждой строке, а <b>s</b> позволяет точке захватывать и перевод строки. Чтобы привести в порядок результаты, приходящие из API, есть <a class="gold" href="/kelim/tichnut/json/ru/">Форматирование JSON</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что такое Regex?</summary><p>Регулярное выражение: шаблон, описывающий искомый текст, например «три цифры, дефис и семь цифр». Его используют для поиска, проверки форм и замены текста.</p></details>
+  <details><summary>Отправляется ли текст на сервер?</summary><p>Нет. Проверка выполняется только в вашем браузере.</p></details>
+  <details><summary>Как находить слова на иврите в Regex?</summary><p>Диапазоном [<span lang="he" dir="rtl">א-ת</span>]+, который находит последовательность букв иврита. В инструменте есть готовый шаблон для слов на иврите, и его можно изменить.</p></details>
+  <details><summary>Какой шаблон подходит для мобильного телефона в Израиле?</summary><p>05\d-?\d{7}: начинается с 05, ещё одна цифра, необязательный дефис и семь цифр. Он есть в инструменте как готовый шаблон.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>В чём разница между * и + в Regex?</summary><p>* означает ноль раз или больше, поэтому срабатывает, даже когда нет ни одного символа. + означает минимум один раз. Например, \d* подходит и для пустой строки, а \d+ требует хотя бы одну цифру.</p></details>
+  <details><summary>Почему .* захватывает слишком много?</summary><p>Потому что квантификаторы жадные: они захватывают как можно больше. В тексте &lt;b&gt;<span lang="he" dir="rtl">א</span>&lt;/b&gt;&lt;b&gt;<span lang="he" dir="rtl">ב</span>&lt;/b&gt; шаблон &lt;.*&gt; захватит всю строку. Добавьте вопросительный знак, &lt;.*?&gt;, и он остановится на первой закрывающей скобке.</p></details>
+  <details><summary>Как проверить адрес email с помощью Regex?</summary><p>Простой и хороший шаблон – ^[^\s@]+@[^\s@]+\.[^\s@]+$: что-то без пробелов, «собака» и точка после неё. Идеального шаблона для любого допустимого адреса нет, поэтому настоящая проверка – отправить письмо с подтверждением.</p></details>
+  <details><summary>Как найти специальный символ вроде точки или скобок?</summary><p>Поставьте перед ним обратную косую черту. \. – это обычная точка, \( – обычная открывающая скобка, а \$ – знак доллара. Без косой черты точка захватывает любой символ.</p></details>
+  <details><summary>Что такое (?:...) и зачем это нужно?</summary><p>Это скобки, которые группируют, но не запоминают группу. Их используют, когда нужно повторить часть шаблона, например (?:\d{3}-)+, не добавляя в результат ещё $1 или $2.</p></details>
+  <details><summary>Отличается ли Regex в Python от JavaScript?</summary><p>Большинство шаблонов одинаковы. Основные различия: в Python при замене пишут \1 вместо $1, именованная группа записывается как (?P&lt;name&gt;...), и нет флага g, потому что re.findall и re.sub и так проходят по всем совпадениям.</p></details>
+</section>
+<!--/seo-txt-->

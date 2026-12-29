@@ -1,0 +1,42 @@
+{
+ "page": "/kelim/machshev/heic/pt/",
+ "steps": [
+  {
+   "click": "#hc-go"
+  }
+ ],
+ "expect": {
+  "selector": "#hc-msg",
+  "matches": "מוכן|Done!|¡Listo!|Terminé !|Готово!|Pronto!"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*/vendor/libheif/libheif.wasm*",
+   "error": {
+    "selector": "#hc-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/libheif/libheif.js*",
+   "error": {
+    "selector": "#hc-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
+   },
+   "within": 120
+  }
+ ],
+ "inherit": false
+}

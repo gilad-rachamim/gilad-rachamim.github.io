@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "mohalim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "mohel_hodaot_es",
+ "title": "Brit milá: avise en ruso",
+ "description": "Brit milá: escriba en hebreo y envíe a los padres el mensaje en ruso, inglés o francés, con traducción de vuelta para revisar. Gratis sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mohel-hodaot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se envía a los padres un mensaje en ruso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el mensaje en hebreo, elija ruso y toque Traducir. Lea la traducción de vuelta al hebreo, marque que la revisó y envíe por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué hay una traducción de vuelta al hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que un mohel que no lee ruso pueda ver aproximadamente qué salió. Si la traducción de vuelta suena mal, redacte de otra forma y traduzca de nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La traducción es exacta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una traducción automática y puede tener errores. Por eso el mensaje se envía con una nota de que es traducción automática, y por eso se revisa antes de enviar. En indicaciones médicas importantes conviene además llamar.\"}}, {\"@type\": \"Question\", \"name\": \"¿A qué idiomas se puede traducir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ruso, inglés, ucraniano, francés, español, alemán, portugués y árabe.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los mensajes quedan guardados por ustedes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El texto se envía al servidor solo para traducir, sin nombre y sin teléfono, y no queda en ninguna lista nuestra. No escriba en el mensaje números de documento de identidad ni datos sensibles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin pago, sin registro y sin anuncios. Un proyecto de jésed para todo mohel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/mohel-hodaot-es.js\" defer></script>",
+ "og_title": "Brit milá: avise en ruso",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "כלים למוהלים",
+   "/kodesh/mohalim/"
+  ],
+  [
+   "Mensajes para padres en su idioma",
+   null
+  ]
+ ],
+ "no_cta": true,
+ "dock_href": "#ho-src"
+} -->
+<header class="hero">
+  <span class="bsd">BS"D</span>
+  <p class="slogan">Para mohalim</p>
+  <h1>Brit milá: avise en ruso</h1>
+  <p class="sub">Escriba a los padres en hebreo, revise y envíe en ruso u otro idioma. Debajo de la traducción aparece una traducción de vuelta al hebreo, para que vea aproximadamente qué salió antes de enviar.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="tool">
+  <div class="ho-note"><b>Traducción automática; puede haber errores.</b> Esta nota se agrega a cada mensaje, en el idioma de los padres y en hebreo. Lea la traducción de vuelta y revise antes de cada envío.</div>
+  <div class="field"><label for="ho-src">El mensaje en hebreo</label>
+    <div class="ho-tpls" aria-label="Plantillas listas"><button type="button" class="btn btn-line btn-sm" data-tpl="achrei">Después del brit</button><button type="button" class="btn btn-line btn-sm" data-tpl="machar">Mañana se quita la venda</button><button type="button" class="btn btn-line btn-sm" data-tpl="tizkoret">Recordatorio antes del brit</button><button type="button" class="btn btn-line btn-sm" data-tpl="mazal">Mazal tov</button></div>
+    <textarea id="ho-src" class="ho-ta" dir="rtl" maxlength="4000" placeholder="Escriba aquí en hebreo, o elija una plantilla y modifíquela"></textarea>
+  </div>
+  <div class="ho-row">
+    <div class="field"><label for="ho-lang">Al idioma</label><select id="ho-lang"></select></div>
+    <button type="button" class="btn btn-gold" id="ho-go">Traducir</button>
+  </div>
+  <p id="ho-status" aria-live="polite"></p>
+  <div id="ho-res" hidden>
+    <div class="field"><label for="ho-out">El mensaje en el idioma de los padres <span class="opt">(se puede corregir a mano)</span></label><textarea id="ho-out" class="ho-ta" maxlength="6000"></textarea></div>
+    <p style="margin:.8rem 0 .3rem"><b>Así suena de vuelta en hebreo</b> <span class="opt">(para que usted revise; no se envía)</span></p>
+    <div class="ho-back" id="ho-back"></div>
+    <label class="check" style="margin-top:.9rem"><input type="checkbox" id="ho-ok"> <span>Leí la traducción de vuelta, y el mensaje dice lo que yo quería</span></label>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" id="ho-wa" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="ho-copy" disabled>Copiar</button>
+    </div>
+  </div>
+  <p class="disclaimer">El texto se envía al servidor de traducción del proyecto de herramientas solo para traducir, sin nombre y sin teléfono. No escriba en el mensaje números de documento de identidad ni datos sensibles. En indicaciones médicas importantes, conviene además llamar a los padres. Para traducir documentos, fotos y mensajes de voz: <a class="gold" href="/kelim/tochen/tirgum/">el traductor completo (en hebreo)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Brit milá en ruso, sin saber ruso</h2>
+  <p>Muchas familias a las que llega el mohel hablan en casa ruso, inglés, ucraniano o francés. Los padres entienden hebreo básico, pero cuando se trata de las indicaciones después del brit quieren entender cada palabra. Aquí el mohel escribe en hebreo, como está acostumbrado, y recibe el mensaje en el idioma de la familia, listo para enviar por WhatsApp.</p>
+  <h3>Cómo funciona</h3>
+  <p>Escriba el mensaje en hebreo o elija una de las plantillas: indicaciones después del brit, aviso de que mañana se quita la venda, recordatorio antes del brit o felicitación de Mazal tov. Cambie lo que haga falta, elija el idioma y toque <span lang="he" dir="rtl">“</span>Traducir<span lang="he" dir="rtl">”.</span> Unos segundos después aparece la traducción, y debajo esa misma traducción traducida de vuelta al hebreo.</p>
+  <h3>Por qué una traducción de vuelta</h3>
+  <p>Un mohel que no lee ruso no puede saber qué dice el mensaje. La traducción de vuelta al hebreo muestra aproximadamente qué salió. Si algo suena mal, por ejemplo una palabra médica que se invirtió, redacte con palabras más sencillas y traduzca de nuevo. Solo después de marcar <span lang="he" dir="rtl">“</span>Leí y revisé<span lang="he" dir="rtl">”</span> se activan los botones de enviar y copiar.</p>
+  <h3>La nota de que es traducción automática</h3>
+  <p>Al final de cada mensaje se agrega una línea corta, en el idioma de los padres y en hebreo: traducción automática, puede haber errores. Así los padres saben que, si algo no está claro, conviene llamar y preguntar. La nota está escrita de antemano en cada idioma y no se traduce con máquina.</p>
+  <h3>Consejos para redactar de modo que se traduzca bien</h3>
+  <p>Oraciones cortas, una oración por línea. Palabras sencillas en lugar de expresiones (<span lang="he" dir="rtl">“</span>poner unas gotas de aceite<span lang="he" dir="rtl">”</span> y no <span lang="he" dir="rtl">“</span>aceitar bien la zona<span lang="he" dir="rtl">”).</span> Los números en cifras y las horas en formato 10:30. Sin abreviaturas como «<span lang="he" dir="rtl">בע"ה</span>» o «<span lang="he" dir="rtl">אי"ה</span>», que el traductor no conoce.</p>
+  <h3>Más herramientas para mohalim y padres</h3>
+  <p>Todas las herramientas para el brit están en <a class="gold" href="/kodesh/mohalim/">la página de herramientas para mohalim (en hebreo)</a>, y también <a class="gold" href="/kodesh/mohalim/ru/">en ruso</a> y <a class="gold" href="/kodesh/mohalim/en/">en inglés</a>. Las indicaciones completas para después del brit se pueden enviar desde <a class="gold" href="/mohel/hachana/achrei/">cuidado después del brit milá, día por día (en hebreo)</a>, y para quien no entra en sitios web están <a class="gold" href="/kodesh/mohalim/bli-atar/">las herramientas sin sitio web (en hebreo)</a>, como archivo de Word o PDF.</p>
+  <p>¿Los padres preguntan cuándo es el brit? Envíeles la <a class="gold" href="/mohel/moed/">calculadora de brit milá</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se envía a los padres un mensaje en ruso?</summary><p>Escriba el mensaje en hebreo, elija ruso y toque Traducir. Lea la traducción de vuelta al hebreo, marque que la revisó y envíe por WhatsApp.</p></details>
+  <details><summary>¿Por qué hay una traducción de vuelta al hebreo?</summary><p>Para que un mohel que no lee ruso pueda ver aproximadamente qué salió. Si la traducción de vuelta suena mal, redacte de otra forma y traduzca de nuevo.</p></details>
+  <details><summary>¿La traducción es exacta?</summary><p>Es una traducción automática y puede tener errores. Por eso el mensaje se envía con una nota de que es traducción automática, y por eso se revisa antes de enviar. En indicaciones médicas importantes conviene además llamar.</p></details>
+  <details><summary>¿A qué idiomas se puede traducir?</summary><p>Ruso, inglés, ucraniano, francés, español, alemán, portugués y árabe.</p></details>
+  <details><summary>¿Los mensajes quedan guardados por ustedes?</summary><p>No. El texto se envía al servidor solo para traducir, sin nombre y sin teléfono, y no queda en ninguna lista nuestra. No escriba en el mensaje números de documento de identidad ni datos sensibles.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Sin pago, sin registro y sin anuncios. Un proyecto de jésed para todo mohel.</p></details>
+</section>
+<!--/seo-txt-->

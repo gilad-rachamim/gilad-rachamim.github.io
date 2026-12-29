@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/azkara-halacha/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "אזכרה בשבת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "אזכרה"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_hakraa_sefer_es",
+ "title": "Audiolibros en hebreo: créelos gratis desde su archivo",
+ "description": "Audiolibros en hebreo hechos por usted: suba un libro o resumen en PDF o Word y escúchelo con voz humana, por capítulos y en MP3. Pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se convierte un libro en audiolibro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Súbalo como archivo Word, TXT o PDF con texto, elija un lector o una lectora y pulse \\\"Convertir en archivo de audio\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede convertir un libro entero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, poco a poco. Un libro grueso puede tomar varios días debido al tope diario de habla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede convertir un libro impreso en audiolibro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Un texto digital es lo más exacto, pero las fotos de las páginas también sirven: la herramienta reconoce las letras en su dispositivo. Conviene fotografiar derecho y con buena luz, y revisar el texto antes de la lectura.\"}}, {\"@type\": \"Question\", \"name\": \"¿Reemplaza a una biblioteca para ciegos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Allí hay miles de libros leídos por personas. Aquí se completa lo que falta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede compartir el audiolibro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lo que usted escribió o lo que se permite distribuir, sí. Una obra protegida es solo para su uso.\"}}, {\"@type\": \"Question\", \"name\": \"¿El libro seguirá ahí mañana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en el mismo navegador y en el mismo dispositivo. Como respaldo, descargue el MP3.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un pago por página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Sin suscripción, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ocr-engine.js\" defer></script><script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-es.js\" defer></script>",
+ "og_title": "Audiolibros en hebreo: créelos gratis desde su archivo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Texto a voz en hebreo",
+   "/kelim/tochen/hakraa/es/"
+  ],
+  [
+   "Audiolibro desde un archivo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Audiolibros en hebreo, desde cualquier archivo que tenga</h1>
+  <p class="sub">¿Tiene un libro, un cuadernillo de estudio o un resumen como archivo PDF o Word? Súbalo y reciba un audiolibro en hebreo, con voz humana y por capítulos.</p>
+  <p class="hk-free">Gratis · Sin registro · Sin anuncios · Accesible con lector de pantalla y teclado</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. El texto para leer</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Subir un archivo o imágenes</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Fotografiar una página</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (también escaneado), Word, texto o fotos de páginas de la galería. Los escaneos y las imágenes se leen en su dispositivo.</p>
+    <label for="hk-src">O pegue el texto aquí:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Quién lee</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voz de hombre</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voz de mujer</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Qué leer</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lectura completa, palabra por palabra</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Resumen hablado corto del documento</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en archivo de audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Detener la conversión</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Leer con la voz del dispositivo</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progreso de la conversión"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Reproductor</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Reproducir</button>
+      <button type="button" class="btn btn-line" id="hk-back">15 segundos atrás</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">15 segundos adelante</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Capítulo anterior</button>
+      <button type="button" class="btn btn-line" id="hk-next">Capítulo siguiente</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Velocidad de lectura</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lenta, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Descargar como archivo MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Capítulos</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Mostrar el texto que se está leyendo</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Texto que se está leyendo"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mis lecturas</h2>
+    <p class="note">Se guardan solo en este dispositivo. Ábralas y siga escuchando desde donde se detuvo.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Insertar la herramienta en su sitio (asociaciones, bibliotecas e instituciones)</summary>
+    <p class="note">Copie esta línea en una página de su sitio y la herramienta aparecerá tal como es: gratis, sin registro y sin anuncios.</p>
+    <label for="hk-embed-code" class="sr">Línea de inserción</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copiar la línea</button>
+  </details>
+  <p class="hk-by">Una herramienta del <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">proyecto de herramientas de Gilad Rachamim</a> – gratis, para todos.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un audiolibro que usted mismo prepara, con el material que necesita</h2>
+  <p>Los audiolibros son una forma maravillosa de leer sin usar los ojos, pero en el catálogo solo está lo que alguien ya grabó. El cuadernillo del curso, el resumen de un compañero o el libro profesional que recibió como archivo por lo general no están ahí. Aquí usted mismo los convierte en un audiolibro (en hebreo).</p>
+  <h3>Para estudiantes y personas con discapacidad visual</h3>
+  <p>Un estudiante ciego o con baja visión recibe montones de artículos y presentaciones. En lugar de esperar semanas una grabación, los convierte por la noche y los escucha por la mañana. La literatura leída por narradores se pide prestada en la Biblioteca Central para Ciegos y Personas con Dificultades de Lectura de Israel (en hebreo); esta página la complementa con lo que todavía no se grabó.</p>
+  <h3>Audiolibros gratis: qué es legal</h3>
+  <p>Para convertir para uso personal sirve el material que usted escribió, los libros cuyos derechos de autor vencieron o los archivos que compró y tiene permiso de usar. No distribuya un audiolibro que hizo a partir de una obra protegida sin permiso del autor o de la editorial. Fuentes como el Proyecto Ben-Yehuda ofrecen mucha literatura en hebreo que se puede descargar y pegar aquí.</p>
+  <h3>Un libro largo: cuánto tarda</h3>
+  <p>Una novela de doscientas páginas son muchas horas de habla. La conversión avanza por tandas, y se puede empezar a escuchar cuando la primera tanda está lista. Debido al tope diario, un libro entero suele repartirse en varios días: pulse "Continuar la conversión" y sigue desde donde se detuvo.</p>
+  <h3>Lectura de libros por capítulos</h3>
+  <p>Para obtener un índice en el que se pueda hacer clic, ponga cada título de capítulo en una línea aparte, en hebreo: "<span lang="he" dir="rtl">פרק ראשון"</span> (primer capítulo), "<span lang="he" dir="rtl">פרק שני"</span> (segundo capítulo), "<span lang="he" dir="rtl">אחרית דבר"</span> (epílogo). Así es fácil volver a un capítulo determinado, y quien se durmió a la mitad encuentra su lugar.</p>
+  <h3>Escuchar en el auto, caminando y en la cama</h3>
+  <p>Un libro convertido sigue sonando con la pantalla del celular bloqueada. También se puede descargar el MP3 y ponerlo en un reproductor, en una memoria USB para la radio del auto o en el celular de un padre o madre mayor. Los oyentes con experiencia aceleran a 2x, y quien estudia material nuevo lo hace más lento.</p>
+  <h3>Dónde se guarda el libro</h3>
+  <p>Su estante está en la memoria del navegador: "Mis lecturas". Borrar los datos de navegación lo elimina, y otro dispositivo no lo ve; por eso, descargue como archivo el libro que sea importante para usted. El texto en sí se envía al servidor de voz de Google para convertirlo en habla, y nosotros no lo almacenamos.</p>
+  <h3>Antes de convertir: limpie el archivo</h3>
+  <p>Conviene borrar de la copia la página de derechos, el índice analítico y las listas de fuentes, para no gastar habla en ellos ni escuchar decenas de números de página.</p>
+  <p>Para quienes leen escuchando: <a class="gold" href="/kelim/tochen/hakraa/pdf/">documento PDF en voz alta</a>, <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/">lector de pantalla</a>, <a class="gold" href="/kelim/tochen/hakraa/">herramientas de lectura en voz alta</a>, <a class="gold" href="/kelim/negishut/">ajustes de accesibilidad</a>, <a class="gold" href="/kelim/pratiut/">privacidad</a>. <a class="gold" href="/kelim/tochen/">contenido y creación</a> · <a class="gold" href="/kelim/">mapa de herramientas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se convierte un libro en audiolibro?</summary><p>Súbalo como archivo Word, TXT o PDF con texto, elija un lector o una lectora y pulse "Convertir en archivo de audio".</p></details>
+  <details><summary>¿Se puede convertir un libro entero?</summary><p>Sí, poco a poco. Un libro grueso puede tomar varios días debido al tope diario de habla.</p></details>
+  <details><summary>¿Se puede convertir un libro impreso en audiolibro?</summary><p>Sí. Un texto digital es lo más exacto, pero las fotos de las páginas también sirven: la herramienta reconoce las letras en su dispositivo. Conviene fotografiar derecho y con buena luz, y revisar el texto antes de la lectura.</p></details>
+  <details><summary>¿Reemplaza a una biblioteca para ciegos?</summary><p>No. Allí hay miles de libros leídos por personas. Aquí se completa lo que falta.</p></details>
+  <details><summary>¿Se puede compartir el audiolibro?</summary><p>Lo que usted escribió o lo que se permite distribuir, sí. Una obra protegida es solo para su uso.</p></details>
+  <details><summary>¿El libro seguirá ahí mañana?</summary><p>Sí, en el mismo navegador y en el mismo dispositivo. Como respaldo, descargue el MP3.</p></details>
+  <details><summary>¿Hay un pago por página?</summary><p>No. Sin suscripción, sin registro y sin anuncios.</p></details>
+</section>

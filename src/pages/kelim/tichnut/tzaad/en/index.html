@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_tzaad_en",
+ "title": "Python Code Visualizer – Step Through It Free | Gilad Rachamim's tools",
+ "description": "Python code visualizer: paste Python or JavaScript, run it line by line, and watch variables, arrays and recursion change. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tz-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-bottom:.6rem}.tz-top .field{flex:1 1 14rem;margin:0}.tz-in{width:100%;min-height:16rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;resize:vertical;tab-size:2;unicode-bidi:plaintext}.tz-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.tz-grid2{display:grid;gap:.9rem}@media(min-width:900px){.tz-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.tz-code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;line-height:1.55;max-height:24rem;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:#cfe3c8;padding:.4rem 0;position:relative}.tz-ln{white-space:pre;padding:0 .7rem 0 0;border-left:3px solid transparent}.tz-ln span{display:inline-block;width:2.4em;text-align:right;margin-right:.8em;color:#6f7d6a;user-select:none}.tz-ln.cur{background:rgba(216,179,95,.2);border-left-color:var(--gold);color:#fff}.tz-ln.was{background:rgba(255,255,255,.04)}.tz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.6rem 0 .3rem}.tz-ctl button{min-width:2.6rem}.tz-ctl select{width:auto;padding:.35rem .5rem}.tz-range{width:100%;accent-color:var(--gold)}.tz-count{color:var(--muted);font-size:.85rem}.tz-ev{padding:.6rem .8rem;border-radius:12px;background:rgba(216,179,95,.08);border:1px solid var(--gold-soft);color:var(--parchment);line-height:1.7;margin-bottom:.6rem}.tz-frame{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-bottom:.5rem;opacity:.7}.tz-frame.top{opacity:1;border-color:var(--gold)}.tz-frame h3{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;color:var(--cream);text-align:left}.tz-frame h3 small{font-family:var(--sans,inherit);color:var(--muted);font-weight:400}.tz-frame dl{display:grid;gap:.3rem;margin-top:.35rem}.tz-var{display:grid;grid-template-columns:minmax(3.2rem,auto) 1fr;gap:.6rem;align-items:baseline;direction:ltr;padding:.15rem .35rem;border-radius:8px}.tz-var.chg{background:rgba(159,211,155,.13);box-shadow:inset 3px 0 0 #9fd39b}.tz-var dt{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-weight:600;font-size:.9rem;margin:0}.tz-var dd{margin:0;min-width:0}.tz-grid2>div{min-width:0}.tz-var dd{font-family:ui-monospace,Consolas,monospace;color:#e9f5e1;font-size:.88rem;overflow-x:auto;text-align:left}.tz-n{color:#9fd3f0}.tz-s{color:#f0d29b}.tz-k{color:#b9a8e6}.tz-p{color:#cfe3c8}.tz-arr{display:inline-flex;flex-wrap:wrap;gap:2px;padding-bottom:.2rem}.tz-cell{display:inline-grid;justify-items:center;min-width:2.2rem}.tz-cell b{display:block;min-width:2.2rem;text-align:center;padding:.25rem .3rem;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.04);font-weight:400}.tz-cell.on b{border-color:var(--gold);background:rgba(216,179,95,.22)}.tz-cell i{font-style:normal;font-size:.7rem;color:#6f7d6a}.tz-cell em{font-style:normal;font-size:.72rem;color:var(--gold);font-weight:700}.tz-grid{border-collapse:collapse}.tz-grid td{border:1px solid var(--line);padding:.2rem .45rem;text-align:center}.tz-grid td.half{background:rgba(216,179,95,.07)}.tz-grid td.on{background:rgba(216,179,95,.3)}.tz-out{margin-top:.5rem}.tz-out b{color:var(--cream);font-size:.9rem}.tz-out pre{margin-top:.3rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.6rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;text-align:left}.tz-tips{display:grid;gap:.3rem;color:var(--body);font-size:.9rem;line-height:1.6;margin-top:.4rem}.tz-draw{border:1px solid var(--line);border-radius:12px;padding:.45rem .4rem .3rem;margin-bottom:.6rem;overflow-x:auto;background:rgba(0,0,0,.28)}.tz-draw svg{display:block;height:auto;margin:0 auto}.tz-dt{font-size:.82rem;color:var(--cream);margin:0 .35rem .25rem}.tz-dt span{color:var(--muted)}.tz-nd{fill:#1d2a22;stroke:#7d8c78;stroke-width:1.5}.tz-nd.on{stroke:var(--gold);stroke-width:3}.tz-nd.vis{fill:#3f6b45}.tz-nd.que{stroke:var(--gold);stroke-dasharray:4 3;stroke-width:2}.tz-nd.on.que{stroke-dasharray:none}.tz-nt{fill:#f2f7ee;font:600 13px ui-monospace,Consolas,monospace}.tz-pl{fill:var(--gold);font:700 11px ui-monospace,Consolas,monospace}.tz-e{stroke:#a7b8a2;stroke-width:1.6;fill:none}.tz-e.new{stroke:#9fd39b;stroke-width:2.6}.tz-e.on{stroke:var(--gold);stroke-width:2.8}.tz-e.nul{stroke:#6f7d6a;stroke-dasharray:2 2}.tz-ah{fill:#a7b8a2}.tz-ahn{fill:#9fd39b}.tz-nl{fill:#8a9785;font:11px ui-monospace,Consolas,monospace}.tz-w{fill:#f0d29b;font:600 11px ui-monospace,Consolas,monospace}.tz-dd{fill:#9fd3f0;font:600 11px ui-monospace,Consolas,monospace}.tz-lgd{display:flex;flex-wrap:wrap;gap:.35rem .9rem;justify-content:center;font-size:.78rem;color:var(--muted);margin:.25rem 0 0}.tz-lgd span{display:inline-flex;align-items:center;gap:.3rem}.tz-lgd b{color:var(--cream);font-weight:600}.tz-lgd i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:1.5px solid #7d8c78}.tz-lgd i.v{background:#3f6b45}.tz-lgd i.q{border:2px dashed var(--gold)}.tz-lgd i.d{border:0;background:#9fd3f0;width:.5rem;height:.5rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How can I see what code does line by line?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the code with a function call at the end and press \\\"Run step by step\\\". Then move forward and back with the arrows.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work with Python?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Python runs in the browser with Pyodide. There is no input() and there are no external packages.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see recursion?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Each call is shown as a box on the stack, with its own variables. The top one is the one running now.\"}}, {\"@type\": \"Question\", \"name\": \"Is my code sent to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It runs in your browser in an isolated sandbox, and nothing is sent.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and there is nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"Can I go back a step?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every step is saved, and \\\"Back\\\" returns the code and all variables exactly to the state they were in. That is what helps you understand where a value changed.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the run stop in the middle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is a limit of 2,000 steps per run, so an infinite loop will not freeze the browser. If the code is long, shrink the input, for example an array of 10 elements instead of 1,000.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/vendor/acorn/acorn.js\" defer></script><script src=\"/assets/tichnut-sim-data-en.js\" defer></script><script src=\"/assets/tichnut-tzaad-en.js\" defer></script>",
+ "og_title": "Python Code Visualizer: See What Your Code Does",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Developer tools (Hebrew)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Step by Step",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Python Code Visualizer: Watch Python and JavaScript Run Line by Line</h1>
+  <p class="sub">What does your code really do? In Python or JavaScript, you can see it here: the line running now, every variable and what changed, arrays with arrows on the indices, the call stack in recursion, and linked lists, trees and graphs drawn out. For learning, debugging and interview prep.</p>
+</header>
+<div class="tool">
+  <div id="tz-edit" hidden>
+    <div class="tz-top">
+      <div class="field" style="flex:0 1 9rem"><label for="tz-lang">Language</label><select id="tz-lang"><option value="js">JavaScript</option><option value="py">Python</option></select></div>
+      <div class="field"><label for="tz-ex">Example or exercise</label><select id="tz-ex"></select></div>
+    </div>
+    <textarea id="tz-in" class="tz-in" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="The code"></textarea>
+    <div class="tz-btns"><button class="btn btn-gold btn-sm" type="button" id="tz-run">▶ Run step by step (Ctrl+Enter)</button></div>
+    <p class="note" id="tz-note-js">Write a function, then call it at the end, for example <code dir="ltr">sum([1, 2, 3]);</code>. You can also use <code dir="ltr">console.log</code>.</p>
+    <p class="note" id="tz-note-py" hidden>Write a function with <code dir="ltr">def</code>, then call it at the end, for example <code dir="ltr">my_sum([1, 2, 3])</code>. You can also use <code dir="ltr">print</code>. Indentation (spaces at the start of a line) matters in Python.</p>
+  </div>
+  <div id="tz-msg" aria-live="polite"></div>
+
+  <div id="tz-view" hidden>
+    <div class="tz-grid2">
+      <div>
+        <div class="tz-code" id="tz-code"></div>
+        <div class="tz-ctl">
+          <button class="btn btn-line btn-sm" type="button" id="tz-first" title="To the start">⏮</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-prev">← Back</button>
+          <button class="btn btn-gold btn-sm" type="button" id="tz-next">Next →</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-last" title="To the end">⏭</button>
+          <button class="btn btn-line btn-sm" type="button" id="tz-play">▶ Play</button>
+          <select id="tz-speed" aria-label="Speed"><option value="1200">Slow</option><option value="600" selected>Normal</option><option value="250">Fast</option></select>
+        </div>
+        <input class="tz-range" type="range" id="tz-range" min="0" max="0" value="0" aria-label="Step">
+        <p class="tz-count" id="tz-count"></p>
+        <button class="btn btn-line btn-sm" type="button" id="tz-editbtn">✏️ Edit the code or pick an example</button>
+      </div>
+      <div aria-live="polite">
+        <div class="tz-ev" id="tz-ev"></div>
+        <div id="tz-draw" hidden></div>
+        <div id="tz-frames"></div>
+        <div id="tz-outbox"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="tn-h" style="margin-top:1.4rem;color:var(--cream);font-size:1.1rem">How to get the most out of it</h2>
+  <div class="tz-tips">
+    <p>✦ <b>Before you press "Next", guess</b> what will change. When your guess does not match what happens, that is exactly where the bug is, or the part you have not understood yet.</p>
+    <p>✦ <b>Green</b> marks a variable that changed in the last step. <b>Gold</b> marks the array cells that the variables i, j, lo, hi, mid, left and right point to.</p>
+    <p>✦ <b>In recursion,</b> every call gets its own box on the stack, with its own variables. The top box, with the gold border, is the one running now. Below it are the calls waiting for it.</p>
+    <p>✦ <b>Linked lists, trees and graphs are drawn</b> with arrows. A name in gold above a node is a variable pointing at it right now (for example <span dir="ltr">prev, curr</span>), and a green arrow is one that was created or changed in this step. In a graph: green = visited, dashed border = waiting in the queue. Try the examples "Linked list: reversal", "Binary search tree" and "BFS on a graph".</p>
+    <p>✦ On the keyboard: right arrow for the next step, left arrow for the previous one.</p>
+  </div>
+
+  <p class="tn-shut">💛 This tool is free and has no ads. I build it on my own and pay for it out of pocket, with love. If it helps you, <a class="gold" href="/kelim/tichnut/#shutafim">you can become a project partner</a>: sponsor it, write an exercise, or give a small donation.</p>
+  <p class="disclaimer">The code runs only in your browser, in an isolated sandbox (Web Worker), and nothing is sent anywhere. JavaScript or Python, with up to 2,000 steps per run. Python runs in the browser with Pyodide: the first time, about 14MB is downloaded, and after that it stays cached. Python here has no input() and no external packages. Asynchronous code (setTimeout, Promise, async) is not shown step by step. To practice: <a class="gold" href="/kelim/tichnut/simulator/">interview simulator (Hebrew)</a> · <a class="gold" href="/kelim/tichnut/miunim/en/">sorting in motion</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A tool that runs code step by step and shows the variables, arrays and recursion. Great for learning to code and understanding algorithms, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend who is learning to code</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">See your code run: a step-by-step visualizer</h2>
+  <p>Paste Python or JavaScript code and run it line by line. The running line is highlighted, and every variable is shown with what changed in the last step. Arrays have arrows on the indices i, j, lo, hi and mid, and in recursion every call gets its own box on the stack.</p>
+  <h3>Lists, trees and graphs</h3>
+  <p>Data structures are drawn with arrows: pointers like prev and curr above the nodes, a green arrow for whatever changed, and in a graph you see what was visited and what is waiting in the queue. Tip: before pressing "Next", guess what will change. Where your guess does not match, that's where the bug is.</p>
+  <p>The code runs only in your browser, up to 2,000 steps per run. Python runs with Pyodide, and the first time about 14MB is downloaded. More: <a class="gold" href="/kelim/tichnut/simulator/">technical interview simulator (Hebrew)</a> and <a class="gold" href="/kelim/tichnut/miunim/en/">sorting in motion</a>.</p>
+  <h3>Controlling the run</h3>
+  <p>"Next" and "Back" move one step, ⏮ and ⏭ jump to the start and end, and "Play" runs on its own at slow, normal or fast speed. You can pick a ready-made example, such as sorting or binary search, or edit the code and run it again.</p>
+  <h3>Who it helps</h3>
+  <p>Students in an intro course who want to see what a loop or recursion really does, teachers explaining at the board, and anyone hunting a bug who cannot tell where a value changed.</p>
+  <h3>Ready-made examples</h3>
+  <p>Bubble sort, binary search with lo, hi and mid, recursive factorial, linked lists, trees and graphs. In each example you watch the variables change and understand the algorithm by seeing it. You can also paste your own code.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no payment, no ads and no sign-up, so anyone can use them. If you want to help, send this page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>Loops and recursion</h3>
+  <p>Watch every call and every variable change, line by line.</p>
+<h3>Example: finding a bug in a binary search</h3>
+  <p>Here is a binary search with a small, common bug:</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def search(a, x):
+    lo, hi = 0, len(a) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if a[mid] == x: return mid
+        if a[mid] &lt; x: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+
+print(search([1, 3, 5, 7], 7))</code></pre>
+  <p>Run it step by step and watch the arrows. After two rounds, <code>lo</code> and<code>hi</code> both point to 7, but the condition <code>lo &lt; hi</code> no longer holds, and the loop exits with <code>-1</code>. The fix is <code>lo &lt;= hi</code>. It is easy to miss when you just read the code. When you see the arrows stop on the same cell, it is immediately clear.</p>
+  <h3>How it differs from a regular debugger</h3>
+  <p>A debugger in a development environment, like the one in VS Code, stops at breakpoints you choose and suits a large project. Here every step is saved, so you can also go back, see arrays and data structures drawn, and send a friend a link. It fits a single function or an exercise, not a whole program.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How can I see what code does line by line?</summary><p>Paste the code with a function call at the end and press "Run step by step". Then move forward and back with the arrows.</p></details>
+  <details><summary>Does it work with Python?</summary><p>Yes. Python runs in the browser with Pyodide. There is no input() and there are no external packages.</p></details>
+  <details><summary>Can I see recursion?</summary><p>Yes. Each call is shown as a box on the stack, with its own variables. The top one is the one running now.</p></details>
+  <details><summary>Is my code sent to a server?</summary><p>No. It runs in your browser in an isolated sandbox, and nothing is sent.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and there is nothing to install.</p></details>
+  <details><summary>Can I go back a step?</summary><p>Yes. Every step is saved, and "Back" returns the code and all variables exactly to the state they were in. That is what helps you understand where a value changed.</p></details>
+  <details><summary>Why does the run stop in the middle?</summary><p>There is a limit of 2,000 steps per run, so an infinite loop will not freeze the browser. If the code is long, shrink the input, for example an array of 10 elements instead of 1,000.</p></details>
+</section>
+<!--/seo-txt-->

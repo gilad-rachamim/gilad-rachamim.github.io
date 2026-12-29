@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_kitzbat_zikna_es",
+ "title": "Jubilación en Israel: calcule su pensión",
+ "description": "Jubilación en Israel: calcule su pensión de vejez 2026 con base, antigüedad, aplazamiento, familia e ingresos. Úsela gratis, sin registro ni anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-kitzbat-zikna.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto se cobra de pensión de vejez en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La pensión básica para una persona sola es de 1,838 ₪ al mes, y para una pareja 2,762 ₪. A eso se suma un 2% por cada año de seguro, hasta 50%, así que una persona sola con 25 años de seguro o más cobra 2,757 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la pensión de ciudadano mayor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pensión básica, más el adicional por antigüedad, el adicional por aplazamiento si lo hubo y los adicionales por cónyuge e hijos. Entre la edad de jubilación y los 70 también se revisa el ingreso del trabajo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos años se necesitan para el adicional completo por antigüedad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 años completos de seguro. Cada año suma el 2% de la pensión básica y el adicional máximo es del 50%.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el examen de ingresos para la pensión de vejez en 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta los 70: una persona sola con ingresos del trabajo de hasta 10,113 ₪ cobra la pensión completa, hasta 14,402 ₪ una parcial, y por encima no cobra. Para una pareja: 13,484 y 20,082 ₪. Desde los 70 no hay examen de ingresos.\"}}, {\"@type\": \"Question\", \"name\": \"¿La jubilación del fondo de pensiones reduce la pensión de vejez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. En el examen de ingresos solo cuenta el ingreso del trabajo. La pensión del fondo de jubilación no cuenta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el adicional por aplazamiento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El 5% de la pensión completa, incluida la antigüedad, por cada año en que no se pagó la pensión por ingresos del trabajo después de la edad de jubilación.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-kitzbat-zikna-es.js\" defer></script>",
+ "og_title": "Jubilación en Israel: calcule su pensión",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de pensión de vejez",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Jubilación en Israel: calculadora de pensión de vejez 2026</h1>
+  <p class="sub">Elija su estado civil, edad y años de seguro, y vea cuánto paga por mes Bituaj Leumí (Seguro Nacional de Israel) de pensión de vejez, con el desglose.</p>
+</header>
+
+<div class="tool" id="kz-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-status">Estado civil</label><select id="kz-status"><option value="single">Soltero o soltera</option><option value="couple">Con cónyuge que depende de mí</option></select></div>
+    <div class="field"><label for="kz-kids">Hijos que dependen de mí</label><select id="kz-kids"><option value="0">Ninguno</option><option value="1">Un hijo</option><option value="2">2 hijos o más</option></select></div>
+  </div>
+  <div class="field"><label for="kz-age">Mi edad</label><select id="kz-age"><option value="u70">De la edad de jubilación a los 70</option><option value="70" selected>De 70 a 79</option><option value="80">80 o más</option></select></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-years">Años completos de seguro en Bituaj Leumí</label><input id="kz-years" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr" aria-describedby="kz-years-h"><small id="kz-years-h">Un año completo = 12 meses de seguro, aunque no sean seguidos. Cada año suma 2%, hasta un 50%.</small></div>
+    <div class="field"><label for="kz-defer">Años en que se aplazó la pensión</label><input id="kz-defer" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-defer-h"><small id="kz-defer-h">Años posteriores a la edad de jubilación en los que no se pagó la pensión por ingresos del trabajo.</small></div>
+  </div>
+  <div class="field" id="kz-inc-f" hidden><label for="kz-inc">Ingreso mensual bruto del trabajo (<span lang="he" dir="rtl">₪</span>)</label><input id="kz-inc" type="text" inputmode="decimal" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-inc-h"><small id="kz-inc-h">Solo el trabajo, como empleado o independiente. La pensión del fondo de jubilación no cuenta. Desde los 70 no hay examen de ingresos.</small></div>
+  <div class="ns-res" aria-live="polite"><span>Pensión de vejez estimada por mes:</span><br><b class="ns-big" id="kz-total"></b><br><span id="kz-note"></span></div>
+  <table class="ns-tbl kz-tbl"><caption>Desglose de la pensión completa</caption><tbody id="kz-rows"></tbody><tfoot><tr><th scope="row">Pensión completa</th><td id="kz-full"></td></tr></tfoot></table>
+  <p class="kz-actions"><button type="button" class="btn btn-line btn-sm" id="kz-copy">Copiar el resultado</button> <span id="kz-copied" role="status"></span></p>
+  <p class="disclaimer">Solo una estimación, según el sitio del Instituto de Seguro Nacional. El derecho y el monto real los determina Bituaj Leumí. Esto no es asesoría legal.</p>
+  <p class="disclaimer">Actualizado a 2026. Los datos de 2027 se actualizarán cuando se publiquen oficialmente.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de pensión de vejez 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/tsua/">📈 Rendimiento</a> · <a href="/kesef/kranot/">Comparar fondos</a> · <a href="/kesef/taktziv/">Presupuesto</a> · <a href="/kesef/hatzmada/">Ajuste por el índice</a> · <a href="/kesef/bruto-neto/">💼 Bruto a neto</a> · <a href="/kesef/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de pensión de vejez 2026: cuánto paga Bituaj Leumí</h2>
+  <p>La pensión de vejez, que Bituaj Leumí llama hoy pensión de ciudadano mayor (kitzbat ezraj vatik), se paga cada mes a quien llegó a la edad de jubilación y cumplió el período de seguro. El monto no es igual para todos: parte de una pensión básica y sube según los años de seguro, los familiares que dependen de usted, la edad y los años en que la aplazó. La calculadora de arriba suma todas las partes con los montos vigentes desde el 1 de enero de 2026 y muestra el monto mensual y su desglose. Es gratis, sin registro, sin entrar a su área personal y sin anuncios.</p>
+  <h2>¿Cuál es el monto de la pensión de vejez en 2026?</h2>
+  <p>La pensión básica para una persona sola es de 1,838 <span lang="he" dir="rtl">₪</span> al mes. Desde los 80 años el monto para una persona sola sube a 1,941 <span lang="he" dir="rtl">₪.</span> Una pareja, es decir, la pensión individual con el adicional por cónyuge, recibe 2,762 <span lang="he" dir="rtl">₪</span>, y una pareja en la que quien cobra tiene 80 años o más, 2,865 <span lang="he" dir="rtl">₪.</span> Son montos antes del adicional por antigüedad y del adicional por aplazamiento, por eso la mayoría cobra más que el monto básico.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Situación</th><th scope="col">Monto mensual desde el 1.1.2026</th></tr></thead><tbody><tr><td>Persona sola</td><td>1,838 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Persona sola de 80 años o más</td><td>1,941 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Pareja</td><td>2,762 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Pareja, con titular de 80 años o más</td><td>2,865 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Persona sola con un hijo</td><td>2,419 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Pareja con un hijo</td><td>3,343 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Persona sola con 2 hijos o más</td><td>3,000 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Pareja con 2 hijos o más</td><td>3,924 <span lang="he" dir="rtl">₪</span></td></tr></tbody></table>
+  <h2>¿Cómo se calcula la pensión de vejez?</h2>
+  <p>El cálculo se hace por etapas. Se parte de la pensión básica individual. Se le suma el adicional por antigüedad según los años de seguro. Si aplazó la pensión después de la edad de jubilación, se suma el adicional por aplazamiento. Después se suman los adicionales por cónyuge e hijos que dependen de usted. Si tiene entre la edad de jubilación y los 70 años y trabaja, se revisa el ingreso del trabajo, y según el resultado la pensión es completa, parcial o no se paga. La calculadora hace todas estas etapas a la vez.</p>
+  <h2>Adicional por antigüedad: 2% por cada año de seguro</h2>
+  <p>Por cada año completo en que estuvo asegurado en Bituaj Leumí recibe un adicional del 2% de la pensión básica. Un año completo son 12 meses de seguro, aunque no hayan sido seguidos. El adicional máximo es del 50%, es decir, con 25 años de seguro ya está completo. Según un ejemplo de Bituaj Leumí, quien acumuló 15 años de seguro recibe un adicional del 30%. Para una persona sola con antigüedad máxima la pensión es de 2,757 <span lang="he" dir="rtl">₪</span> al mes (1,838 más 50%).</p>
+  <h2>Adicional por aplazamiento: 5% por año</h2>
+  <p>Quien siguió trabajando después de la edad de jubilación y no cobró la pensión por sus ingresos del trabajo recibe después un adicional por aplazamiento. Es del 5% de la pensión completa, incluida la antigüedad, por cada año en que se aplazó. Así, quien trabajó tres años más con un sueldo alto cobrará desde los 70 una pensión más alta de por vida.</p>
+  <h2>Adicional por cónyuge e hijos</h2>
+  <p>Por un cónyuge que depende de usted recibe un adicional de 924 <span lang="he" dir="rtl">₪</span> al mes. Por cada hijo recibe 581 <span lang="he" dir="rtl">₪</span>, hasta dos hijos. Estos adicionales se revisan según los ingresos del cónyuge y otras condiciones de Bituaj Leumí, por eso en la calculadora marque cónyuge solo si de verdad se considera dependiente. El adicional por antigüedad se calcula solo sobre la pensión básica, no sobre los adicionales familiares.</p>
+  <h2>Edad para cobrar la pensión de vejez</h2>
+  <p>Para los hombres la edad de jubilación es 67. Para las mujeres se determina según la fecha de nacimiento y sube gradualmente hasta 65, y las nacidas desde enero de 1970 llegarán a la edad de jubilación a los 65. Entre la edad de jubilación y los 70 la pensión depende del ingreso del trabajo. Desde los 70 se paga sin examen de ingresos, incluso a quien sigue trabajando con un sueldo alto.</p>
+  <h2>Examen de ingresos 2026: ¿pensión completa, parcial o nada?</h2>
+  <p>Entre la edad de jubilación y los 70 solo se revisa el ingreso del trabajo, sin la pensión del fondo de jubilación:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Situación</th><th scope="col">Pensión completa</th><th scope="col">Pensión parcial</th><th scope="col">Sin pensión</th></tr></thead><tbody><tr><td>Persona sola</td><td>Hasta 10,113 <span lang="he" dir="rtl">₪</span></td><td>De 10,113 a 14,402 <span lang="he" dir="rtl">₪</span></td><td>Más de 14,402 <span lang="he" dir="rtl">₪</span></td></tr><tr><td>Con cónyuge</td><td>Hasta 13,484 <span lang="he" dir="rtl">₪</span></td><td>De 13,484 a 20,082 <span lang="he" dir="rtl">₪</span></td><td>Más de 20,082 <span lang="he" dir="rtl">₪</span></td></tr></tbody></table>
+  <p>En la pensión parcial se resta el límite al ingreso y se descuenta de la pensión completa el 60% de la diferencia. En el ejemplo de Bituaj Leumí para una persona sola con un ingreso de 11,113 <span lang="he" dir="rtl">₪</span> y una pensión completa de 2,757 <span lang="he" dir="rtl">₪</span>, la diferencia es de 1,000 <span lang="he" dir="rtl">₪</span>, el 60% son 600 <span lang="he" dir="rtl">₪</span> y la pensión parcial es de 2,157 <span lang="he" dir="rtl">₪.</span> La pensión parcial no baja de 184 <span lang="he" dir="rtl">₪.</span></p>
+  <h2>¿Subirá la pensión de vejez en 2026?</h2>
+  <p>Los montos de Bituaj Leumí suelen actualizarse el 1 de enero de cada año, según el cambio en el índice de precios al consumidor. Los montos de la calculadora son los vigentes desde el 1 de enero de 2026. Cuando Bituaj Leumí publique montos nuevos, se actualizarán aquí. Para ver cuánto perdió valor el dinero con el tiempo puede usar la <a href="/kesef/hatzmada/">calculadora de ajuste por el índice</a>.</p>
+  <h2>Pensión de vejez y jubilación privada: dos cosas distintas</h2>
+  <p>La pensión de vejez de Bituaj Leumí es una pensión estatal y se paga además de la del fondo de jubilación o de la caja de ahorro previsional. La jubilación privada depende del dinero ahorrado, por eso conviene planificar las dos juntas. Puede revisar el crecimiento del ahorro en la <a href="/kesef/tsua/">calculadora de rendimiento</a> y en la <a href="/kesef/kranot/">comparación de fondos</a>, y el presupuesto mensual después de jubilarse en la <a href="/kesef/taktziv/">calculadora de presupuesto</a>. Quien todavía trabaja puede ver su sueldo neto en la <a href="/kesef/bruto-neto/">calculadora de bruto a neto</a>.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos provienen del sitio del <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Shum.aspx" rel="noopener" target="_blank">Instituto de Seguro Nacional: monto de la pensión de vejez (en hebreo)</a>, la página de <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx" rel="noopener" target="_blank">adicionales a la pensión (en hebreo)</a>, la página de <a href="https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotMewavoda.aspx" rel="noopener" target="_blank">ingresos del trabajo (en hebreo)</a> y la página del adicional por antigüedad. Se revisaron el 3 de diciembre de 2026. Para un cálculo personal exacto existe el <a href="https://www.btl.gov.il/Simulators/ziknaCalc/Pages/default.aspx" rel="noopener" target="_blank">simulador de Bituaj Leumí (en hebreo)</a>.</p>
+  <p>La calculadora es gratis, sin límite, sin registro y sin anuncios, y el cálculo se hace en su navegador. Es parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto se cobra de pensión de vejez en 2026?</summary><p>La pensión básica para una persona sola es de 1,838 <span lang="he" dir="rtl">₪</span> al mes, y para una pareja 2,762 <span lang="he" dir="rtl">₪.</span> A eso se suma un 2% por cada año de seguro, hasta 50%, así que una persona sola con 25 años de seguro o más cobra 2,757 <span lang="he" dir="rtl">₪.</span></p></details>
+  <details><summary>¿Cómo se calcula la pensión de ciudadano mayor?</summary><p>Pensión básica, más el adicional por antigüedad, el adicional por aplazamiento si lo hubo y los adicionales por cónyuge e hijos. Entre la edad de jubilación y los 70 también se revisa el ingreso del trabajo.</p></details>
+  <details><summary>¿Cuántos años se necesitan para el adicional completo por antigüedad?</summary><p>25 años completos de seguro. Cada año suma el 2% de la pensión básica y el adicional máximo es del 50%.</p></details>
+  <details><summary>¿Cuál es el examen de ingresos para la pensión de vejez en 2026?</summary><p>Hasta los 70: una persona sola con ingresos del trabajo de hasta 10,113 <span lang="he" dir="rtl">₪</span> cobra la pensión completa, hasta 14,402 <span lang="he" dir="rtl">₪</span> una parcial, y por encima no cobra. Para una pareja: 13,484 y 20,082 <span lang="he" dir="rtl">₪.</span> Desde los 70 no hay examen de ingresos.</p></details>
+  <details><summary>¿La jubilación del fondo de pensiones reduce la pensión de vejez?</summary><p>No. En el examen de ingresos solo cuenta el ingreso del trabajo. La pensión del fondo de jubilación no cuenta.</p></details>
+  <details><summary>¿Qué es el adicional por aplazamiento?</summary><p>El 5% de la pensión completa, incluida la antigüedad, por cada año en que no se pagó la pensión por ingresos del trabajo después de la edad de jubilación.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis datos?</summary><p>Es gratis, sin límite, sin registro y sin anuncios. El cálculo se hace en su navegador y los datos no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machol_tifzoret_pt",
+ "title": "Caça-palavras para imprimir: crie o seu agora",
+ "description": "Caça-palavras para imprimir com solução: escreva as suas palavras ou escolha um tema, defina um dos 4 níveis de dificuldade e crie você mesmo o seu.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como preparar um caça-palavras para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva as palavras (uma por linha ou separadas por vírgulas) ou escolha um tema pronto, escolha o nível e toque em \\\"Criar o caça-palavras\\\". Depois toque em \\\"Imprimir\\\" ou \\\"Arquivo PDF\\\". Você obterá uma folha A4 com o tabuleiro e a lista de palavras, e uma folha de soluções à parte.\"}}, {\"@type\": \"Question\", \"name\": \"Qual nível é adequado para o 1.º e o 2.º ano?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O nível \\\"Fácil\\\": palavras só na horizontal e para baixo, sem palavras ao contrário nem letras compartilhadas, e um tabuleiro pequeno de 8 a 10 linhas. Convém de 6 a 10 palavras curtas. A partir do 3.º ano pode-se usar \\\"Médio\\\", com diagonais.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para fazer caça-palavras em inglês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escreva as palavras em inglês e o tabuleiro se monta em maiúsculas da esquerda para a direita. No tema \\\"Inglês\\\" há listas prontas para crianças: cores, membros da família, escola e animais.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas palavras convém colocar num caça-palavras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para crianças pequenas, de 6 a 10 palavras; para os anos mais avançados, de 12 a 20; e para adultos, até 30. Quanto mais palavras, maior o tabuleiro. Se uma palavra não entrar, aparece um aviso, e você pode escolher um tabuleiro maior ou um nível com mais direções.\"}}, {\"@type\": \"Question\", \"name\": \"Há folha de soluções?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Ao imprimir e no PDF há uma folha de soluções com cada palavra marcada em uma cor diferente. Na tela há um botão \\\"Revelar as palavras\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Como resolver um caça-palavras no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Arraste o dedo da primeira letra da palavra até a última, ou toque na primeira letra e depois na última. A palavra encontrada é colorida e riscada da lista, e o cronômetro mostra quanto tempo levou.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-pt.js\" defer></script><script src=\"/assets/machol-core-pt.js\" defer></script><script src=\"/assets/machol-tifzoret-pt.js\" defer></script>",
+ "og_title": "Caça-palavras para imprimir: crie grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Gerador de caça-palavras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Caça-palavras para imprimir com solução</h1>
+  <p class="sub">Escreva palavras, escolha um tema, ou as duas coisas, e obtenha um caça-palavras pronto com folha de soluções. Quatro níveis, em hebraico e em inglês. Resolva no celular, imprima ou envie para a turma. Grátis e sem cadastro.</p>
+</header>
+<div class="tool" id="tz-app">
+  <div class="mc-from mc-sonly" id="tz-from" hidden>
+    <span>🔎 Você recebeu um caça-palavras</span><b id="tz-from-t">Caça-palavras</b>
+    <p class="note">Arraste o dedo da primeira letra da palavra até a última, ou toque na primeira letra e depois na última.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tz-own">🔎 Criar meu próprio caça-palavras</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> As palavras</h2>
+    <div class="mc-box-ui"><div id="tz-words"></div></div>
+    <h2 class="mc-step"><b>2</b> O nível e o tabuleiro</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tz-lvl">Nível</label><select id="tz-lvl"><option value="1">Fácil: horizontal e para baixo (1.º e 2.º ano)</option><option value="2">Médio: também na diagonal</option><option value="3">Difícil: também ao contrário</option><option value="4">Especialista: as 8 direções</option></select></div>
+        <div class="field"><label for="tz-size">Tamanho do tabuleiro</label><select id="tz-size"><option value="0">Automático, conforme as palavras</option><option value="10">10×10</option><option value="12">12×12</option><option value="15">15×15</option><option value="18">18×18</option></select></div>
+        <div class="field"><label for="tz-listm">Lista de palavras na folha</label><select id="tz-listm"><option value="w">As palavras</option><option value="c">Definições: encontre pela dica</option></select></div>
+        <div class="field"><label for="tz-title">Título <span class="opt">(opcional)</span></label><input id="tz-title" type="text" maxlength="50" placeholder="Caça-palavras de animais"></div>
+      </div>
+      <div class="mc-checks"><label><input type="checkbox" id="tz-ans"> Folha de soluções na impressão</label></div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tz-make">🔎 Criar o caça-palavras</button>
+  </div>
+
+  <div id="tz-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> O caça-palavras está pronto</h2>
+    <p class="mc-sum" id="tz-sum"></p>
+    <div class="mc-warn" id="tz-miss" hidden></div>
+    <div class="tz-bar"><span>Arraste da primeira letra até a última</span><span id="tz-time" aria-live="off"></span></div>
+    <div class="tz-grid" id="tz-grid" role="group" aria-label="Tabuleiro do caça-palavras"></div>
+    <p class="mc-msg" id="tz-msg" aria-live="polite"></p>
+    <div class="tz-list" id="tz-list"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tz-new">🔀 Tabuleiro novo</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-reveal">Revelar as palavras</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-restart">Começar de novo</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tz-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-pdf">📄 Arquivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-send"><svg class="ic"><use href="#wa"/></svg> Enviar para resolver no celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-copy">🔗 Copiar link</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Assim vai aparecer na folha</h2>
+      <div class="mc-prev" id="tz-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Mais geradores: <a class="gold" href="/kelim/chashiva/tashbetz/">Gerador de palavras cruzadas</a> · <a class="gold" href="/kelim/chashiva/bingo/">Gerador de bingo (em hebraico)</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Colorir por números</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gerador de caça-palavras grátis: você digita palavras ou escolhe um tema e recebe um caça-palavras para imprimir com solução, ou para resolver no celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Caça-palavras para imprimir, em poucos segundos</h2>
+  <p>Um caça-palavras é um tabuleiro de letras onde se escondem palavras (na horizontal, na vertical, na diagonal e às vezes ao contrário), e é preciso encontrá-las e marcar todas. É uma atividade tranquila e divertida para crianças e adultos, e exercita a leitura, a ortografia, a percepção visual e a concentração. No gerador você pode criar o seu próprio caça-palavras: com as palavras da turma, com o tema da festa, com vocabulário em inglês ou com os nomes das crianças da classe. O tabuleiro se monta sozinho, as letras restantes são preenchidas ao acaso, e no final você obtém uma folha pronta para imprimir e uma folha de soluções com cada palavra marcada em cor.</p>
+  <h3>Quatro níveis: do caça-palavras infantil ao difícil</h3>
+  <p><b>Fácil</b> : as palavras vão só na horizontal (da direita para a esquerda) e para baixo, sem compartilhar letras. Adequado para o 1.º e o 2.º ano e para quem está começando a ler. <b>Intermediário</b> : acrescenta palavras na diagonal. <b>Difícil</b> : acrescenta palavras ao contrário, e as letras de preenchimento são tiradas das próprias palavras, então é mais difícil distingui-las. <b>Especialista</b> : as oito direções e palavras que compartilham letras entre si. O tamanho do tabuleiro é definido sozinho conforme a quantidade e o comprimento das palavras, e você também pode escolher um tamanho fixo.</p>
+  <h3>Caça-palavras por tema</h3>
+  <p>Toque em um tema pronto (Chanucá, Purim, Pessach, Rosh Hashaná, Sucot, Tu BiShvat, Shavuot, Shabat, animais, frutas e verduras, o corpo humano, o espaço, ciências, a Terra de Israel, personagens do Tanach, profissões, esportes, transporte, inverno, verão, a escola e música) e você receberá uma lista de palavras já pronta. Pode apagar e acrescentar, ou escolher "as duas coisas": escrever algumas palavras suas e deixar o gerador completar.</p>
+  <h3>Caça-palavras em inglês</h3>
+  <p>As palavras em inglês são escritas em maiúsculas e o tabuleiro se monta da esquerda para a direita. É uma excelente prática de ortografia em inglês: a criança precisa reconhecer a sequência correta de letras. No modo "definições" a lista embaixo do tabuleiro mostra a tradução em hebraico, e a criança precisa saber qual palavra em inglês procurar: dupla prática de vocabulário.</p>
+  <h3>Encontrar pela definição</h3>
+  <p>Para os maiores: em vez da lista de palavras, embaixo do tabuleiro aparecem definições (por exemplo "rei dos animais (4)"), e primeiro é preciso resolver e depois encontrar. As definições vêm dos temas prontos, e nas palavras que você escreveu pode acrescentar uma definição depois de um traço.</p>
+  <h3>Resolver no celular e enviar para a turma</h3>
+  <p>O caça-palavras também funciona na tela: arraste o dedo sobre a palavra e ela se colore. Há um cronômetro, a contagem do que foi encontrado e, ao terminar, uma mensagem de fim. "Enviar para resolver no celular" cria um link com exatamente o mesmo caça-palavras, assim toda a turma resolve o mesmo tabuleiro. Com as mesmas palavras também é possível preparar uma <a class="gold" href="/kelim/chashiva/tashbetz/">palavras cruzadas personalizadas</a> e <a class="gold" href="/kelim/chashiva/bingo/">cartela de bingo</a>, e para Chanucá há uma <a class="gold" href="/kodesh/chanuka/tashbetz/">palavra cruzada e um caça-palavras prontos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como preparar um caça-palavras para imprimir?</summary><p>Escreva as palavras (uma por linha ou separadas por vírgulas) ou escolha um tema pronto, escolha o nível e toque em "Criar o caça-palavras". Depois toque em "Imprimir" ou "Arquivo PDF". Você obterá uma folha A4 com o tabuleiro e a lista de palavras, e uma folha de soluções à parte.</p></details>
+  <details><summary>Qual nível é adequado para o 1.º e o 2.º ano?</summary><p>O nível "Fácil": palavras só na horizontal e para baixo, sem palavras ao contrário nem letras compartilhadas, e um tabuleiro pequeno de 8 a 10 linhas. Convém de 6 a 10 palavras curtas. A partir do 3.º ano pode-se usar "Médio", com diagonais.</p></details>
+  <details><summary>Dá para fazer caça-palavras em inglês?</summary><p>Sim. Escreva as palavras em inglês e o tabuleiro se monta em maiúsculas da esquerda para a direita. No tema "Inglês" há listas prontas para crianças: cores, membros da família, escola e animais.</p></details>
+  <details><summary>Quantas palavras convém colocar num caça-palavras?</summary><p>Para crianças pequenas, de 6 a 10 palavras; para os anos mais avançados, de 12 a 20; e para adultos, até 30. Quanto mais palavras, maior o tabuleiro. Se uma palavra não entrar, aparece um aviso, e você pode escolher um tabuleiro maior ou um nível com mais direções.</p></details>
+  <details><summary>Há folha de soluções?</summary><p>Sim. Ao imprimir e no PDF há uma folha de soluções com cada palavra marcada em uma cor diferente. Na tela há um botão "Revelar as palavras".</p></details>
+  <details><summary>Como resolver um caça-palavras no celular?</summary><p>Arraste o dedo da primeira letra da palavra até a última, ou toque na primeira letra e depois na última. A palavra encontrada é colorida e riscada da lista, e o cronômetro mostra quanto tempo levou.</p></details>
+</section>
+<!--/seo-txt-->

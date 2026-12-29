@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_kitzur_free_ru",
+ "title": "Сократить ссылку бесплатно: без рекламы и срока",
+ "description": "Сократить ссылку бесплатно по-настоящему: без регистрации, рекламы и платных тарифов, ссылка не истекает. Своё имя, QR и подсчёт кликов.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сокращение ссылки действительно бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нет ни оплаты, ни регистрации, ни рекламы, и все функции открыты.\"}}, {\"@type\": \"Question\", \"name\": \"Какое единственное ограничение?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 20 новых ссылок в час и 100 в день с одного подключения, чтобы предотвратить злоупотребления.\"}}, {\"@type\": \"Question\", \"name\": \"Истечёт ли срок короткой ссылки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Она работает, пока вы её не удалите.\"}}, {\"@type\": \"Question\", \"name\": \"Почему не нужен аккаунт?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Браузер хранит список ваших ссылок, а личная «ссылка управления» позволяет редактировать их и с другого устройства.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли реклама перед переходом по ссылке?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Ссылка сразу ведёт на нужный адрес.\"}}, {\"@type\": \"Question\", \"name\": \"Кто это финансирует?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это благотворительный проект инструментов Гилада Рахамима, без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли использовать это для бизнеса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, бесплатно. Короткий адрес имеет вид s.hakelim.com/имя, а не частный домен.\"}}, {\"@type\": \"Question\", \"name\": \"Как убедиться, что короткая ссылка безопасна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Добавьте + в конец короткой ссылки и посмотрите полный адрес на странице предварительного просмотра.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-ru.js\" defer></script>",
+ "og_title": "Сократить ссылку бесплатно – действительно бесплатно",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Сократить ссылку",
+   "/kelim/machshev/kitzur-kishurim/ru/"
+  ],
+  [
+   "Сократить ссылку бесплатно",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сократить ссылку бесплатно: без регистрации, рекламы и ограничений</h1>
+  <p class="sub">Сокращатель ссылок, который действительно бесплатен: без аккаунта, без платного тарифа и без ссылок, исчезающих через месяц.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Бесплатно, без регистрации, без рекламы и без ограничений. Короткая ссылка не истекает, и видно, сколько людей на неё нажали.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Одна ссылка</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Несколько ссылок</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Вставьте сюда длинную ссылку</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Вставить</button></div>
+      <label for="kz-alias">Своё имя для ссылки (необязательно)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Сократить ссылку</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">По одной ссылке в строке (до 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Сократить все</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Номер телефона в WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Готовое сообщение (необязательно)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Здравствуйте, хочу узнать подробности о..."></textarea>
+      <label for="kz-wa-alias">Своё имя для ссылки (необязательно)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Создать короткую ссылку на WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Мои ссылки</h2>
+    <p class="kz-hint">Список хранится только в этом браузере. Чтобы управлять с другого устройства, используйте «ссылку управления» на каждой карточке.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Сообщить об опасной или обманной короткой ссылке</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Короткая ссылка, о которой хотите сообщить</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Отправить жалобу</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/ru/">Нужен QR-код с цветами и логотипом? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сократить ссылку бесплатно: что это значит здесь</h2>
+  <p>Многие сервисы предлагают бесплатно сократить ссылку, а потом выясняется, что бесплатно только несколько ссылок, или с рекламой, или пока аккаунт не заблокируют. На этой странице бесплатно означает, что всё, что здесь можно сделать, делается без оплаты и без ввода почты. Это часть благотворительного проекта: бесплатные инструменты для всех, созданные помогать, а не продавать.</p>
+  <h3>Что входит бесплатно</h3>
+  <p>Короткая ссылка с автоматическим кодом или своим именем, в том числе на иврите. QR-код для скачивания. Подсчёт кликов по дням с графиком за 30 дней. Изменение адреса назначения и удаление. Предварительный просмотр любой ссылки, если добавить плюс. Сокращение до 20 ссылок за один раз. И особый режим для ссылок на WhatsApp. Ни одна функция не спрятана за платным тарифом.</p>
+  <h3>Есть ли всё-таки ограничения</h3>
+  <p>Есть одно ограничение, чтобы защитить всех: до 20 новых ссылок в час и 100 в день с одного подключения. Кто отправляет больше, видит сообщение и пробует позже. Сами ссылки не истекают, а количество кликов по ним не ограничено.</p>
+  <h3>Почему без регистрации</h3>
+  <p>Аккаунт — это сведения о людях, хранить которые у нас нет причины. Вместо аккаунта ваш браузер хранит список созданных вами ссылок, а для каждой ссылки есть личная «ссылка управления», которую можно сохранить и открыть на любом устройстве. Тот, у кого она есть, может изменить и удалить ссылку, а без неё это невозможно.</p>
+  <h3>Почему без рекламы</h3>
+  <p>Нажав на короткую ссылку, человек сразу попадает на нужный адрес: без промежуточной страницы, без секунд ожидания и без баннера. Сервисы, зарабатывающие на рекламе, вставляют её перед переходом, и тогда каждый, кто нажал на вашу ссылку, видит рекламу. У нас такого нет.</p>
+  <h3>Безопасность и прозрачность</h3>
+  <p>Короткая ссылка может скрывать адрес назначения, поэтому есть проверки: вредоносные сайты блокируются, ссылки перепроверяются раз в сутки, ссылка, на которую несколько раз пожаловались, отключается, а к любой короткой ссылке можно добавить + и увидеть, куда она ведёт, до перехода.</p>
+  <h3>Кому это подойдёт</h3>
+  <p>Для малого бизнеса, который печатает визитки, для учителей и вожатых, отправляющих ссылки в группы, для амутот (некоммерческих организаций) и всех, кто хочет отправить аккуратную ссылку. Если вам нужен свой бренд или домен, имейте в виду: адрес здесь s.hakelim.com, а не частный домен.</p>
+  <p>Полный инструмент здесь: <a href="/kelim/machshev/kitzur-kishurim/ru/">сокращение ссылок</a>. А также:  <a href="/kelim/machshev/kitzur-kishurim/link/ru/">сокращение линка</a>, <a href="/kelim/machshev/kitzur-kishurim/whatsapp/ru/">ссылка на WhatsApp</a> и<a href="/kelim/machshev/kitzur-kishurim/url/ru/">сокращение адреса</a>. О том, что сохраняется, читайте в <a href="/kelim/pratiut/">политике конфиденциальности (на иврите)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сокращение ссылки действительно бесплатно?</summary><p>Да. Нет ни оплаты, ни регистрации, ни рекламы, и все функции открыты.</p></details>
+  <details><summary>Какое единственное ограничение?</summary><p>До 20 новых ссылок в час и 100 в день с одного подключения, чтобы предотвратить злоупотребления.</p></details>
+  <details><summary>Истечёт ли срок короткой ссылки?</summary><p>Нет. Она работает, пока вы её не удалите.</p></details>
+  <details><summary>Почему не нужен аккаунт?</summary><p>Браузер хранит список ваших ссылок, а личная «ссылка управления» позволяет редактировать их и с другого устройства.</p></details>
+  <details><summary>Есть ли реклама перед переходом по ссылке?</summary><p>Нет. Ссылка сразу ведёт на нужный адрес.</p></details>
+  <details><summary>Кто это финансирует?</summary><p>Это благотворительный проект инструментов Гилада Рахамима, без рекламы.</p></details>
+  <details><summary>Можно ли использовать это для бизнеса?</summary><p>Да, бесплатно. Короткий адрес имеет вид s.hakelim.com/имя, а не частный домен.</p></details>
+  <details><summary>Как убедиться, что короткая ссылка безопасна?</summary><p>Добавьте + в конец короткой ссылки и посмотрите полный адрес на странице предварительного просмотра.</p></details>
+</section>
+<!--/seo-txt-->

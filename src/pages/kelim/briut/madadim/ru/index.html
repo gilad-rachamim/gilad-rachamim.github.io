@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "madadim_ru",
+ "title": "Дневник давления: все замеры врачу в WhatsApp",
+ "description": "Дневник давления в телефоне: записывайте давление, сахар, вес, пульс и температуру и отправляйте врачу весь список в WhatsApp. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.md-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.md-row .field{min-width:0}.md-list{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}.md-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.md-list .v{font-family:var(--serif);font-size:1.3rem;color:var(--cream);direction:ltr}.md-list small{display:block;color:var(--muted);font-size:.88rem}.md-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.md-paper{margin-top:1.6rem}.md-paper h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}.md-paper p{color:var(--parchment)}.md-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 .8rem;font-size:.85rem;color:var(--parchment)}.md-table th,.md-table td{border:1px solid var(--muted);padding:.3rem .15rem;text-align:center;height:1.9rem;overflow-wrap:anywhere}#md-pr{display:none}@media print{body.md-printing{background:#fff!important}body.md-printing>*{display:none!important}body.md-printing>#md-pr{display:block!important;direction:ltr;color:#000;background:#fff}#md-pr h2{font-size:18pt;margin:0 0 3mm;color:#000}#md-pr p{font-size:11pt;margin:0 0 3mm;color:#000}#md-pr .md-table{color:#000;font-size:11pt;margin:0 0 3mm}#md-pr th,#md-pr td{border:1px solid #000;height:8.4mm;padding:0 1mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как вести дневник артериального давления?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Записывайте каждый замер с датой и временем и при необходимости добавляйте заметку. В этом инструменте это занимает секунду, а весь список можно отправить врачу.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент скажет, нормальное ли давление?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он только записывает. Что для вас норма, спросите у врача.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли записывать также сахар и вес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да: давление, сахар, вес, пульс и температуру.\"}}, {\"@type\": \"Question\", \"name\": \"Сохраняются ли данные у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Они хранятся только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"В какое время дня измерять давление?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В одно и то же время каждый день, так, как попросил врач. Многие врачи просят измерять утром и вечером.\"}}, {\"@type\": \"Question\", \"name\": \"Как отправить врачу все замеры?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Отправить», и весь список уйдёт одним сообщением в WhatsApp или по электронной почте, с датой и временем каждого замера.\"}}]}</script>",
+ "foot": "<script src=\"/assets/madadim-ru.js\" defer></script>",
+ "og_title": "Дневник давления: все замеры врачу в WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Здоровье",
+   "/kelim/briut/ru/"
+  ],
+  [
+   "Дневник показателей",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Дневник давления: таблица давления, сахара и веса</h1>
+  <p class="sub">Запишите замер за секунду, а когда врач спросит – отправьте ему весь список. Всё хранится только в вашем телефоне.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="md-form" novalidate>
+    <div class="tabs" id="md-type" role="tablist"></div>
+    <div class="md-row" id="md-vals"></div>
+    <div class="field"><label for="md-when">Когда?</label><input id="md-when" type="datetime-local"></div>
+    <div class="field"><label for="md-note">Заметка <span class="opt">(необязательно)</span></label><input id="md-note" type="text" maxlength="60" placeholder="Натощак / после прогулки / до таблетки"></div>
+    <button class="btn btn-gold btn-block" type="submit">Записать</button>
+    <p class="note" id="md-msg" aria-live="polite"></p>
+  </form>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.4rem" id="md-h">Замеры</h2>
+  <ul class="md-list" id="md-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="md-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить врачу</a>
+    <button class="btn btn-line btn-sm" type="button" id="md-copy">Скопировать</button>
+  </div>
+  <p class="disclaimer">Инструмент только записывает и не толкует цифры. Что для вас норма, спросите у врача. В экстренном случае звоните в МАДА (скорую помощь): <span dir="ltr">101</span>.</p>
+  <section class="md-paper" id="md-paper" aria-labelledby="md-paper-h">
+    <h2 id="md-paper-h">Таблица контроля давления для печати</h2>
+    <p>Привычнее писать на бумаге? Распечатайте пустую таблицу на одной странице или сохраните её в PDF.</p>
+    <table class="md-table" id="md-table">
+      <thead><tr><th scope="col">Дата</th><th scope="col">Время</th><th scope="col">Верхнее</th><th scope="col">Нижнее</th><th scope="col">Пульс</th><th scope="col">Заметка</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <button class="btn btn-gold btn-block" type="button" id="md-print">Распечатать пустую таблицу</button>
+  </section>
+  <p class="k-next no-print">🩺 Записаны к врачу? <a class="gold" href="/kelim/briut/rofe/ru/">Страница подготовки к визиту</a> · 💊 <a class="gold" href="/kelim/briut/trufot/ru/">Список лекарств</a></p>
+  <p class="k-next no-print">🗂 Несколько врачей и документов? <a class="gold" href="/kelim/briut/tik-refui/">Личная медицинская карта (на иврите)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/ru/">Как получить медицинскую выписку</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Дневник показателей в телефоне: давление, сахар, вес. Отправьте врачу весь список. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Дневник давления и сахара без приложения</h2>
+  <p>Врач попросил две недели измерять давление каждое утро или следить за сахаром? Вместо таблицы давления на листке, записок и фотографий тонометра записывайте здесь каждый замер за секунду: давление, сахар, вес, пульс или температуру, с датой и временем.</p>
+  <h3>Отправьте врачу весь список</h3>
+  <p>Когда врач спросит: «Как прошла неделя?», отправьте ему в WhatsApp все замеры разом или скопируйте в письмо. К каждому замеру можно добавить заметку, например «после еды» или «до лекарства».</p>
+  <h3>Записывает, но не толкует</h3>
+  <p>Инструмент только записывает и не говорит, в норме ли цифра. Что для вас норма, спросите у врача. В экстренном случае звоните в МАДА (скорую) по номеру 101. Всё хранится только в вашем телефоне. Перед приёмом: <a class="gold" href="/kelim/briut/rofe/ru/">страница подготовки к визиту к врачу</a> и <a class="gold" href="/kelim/briut/trufot/ru/">список лекарств</a>.</p>
+  <h2>Таблица контроля давления: что записывать</h2>
+  <p>При каждом замере записывайте то, что показывает прибор, с датой и временем. Короткая заметка помогает врачу понять картину: после отдыха, после еды, до лекарства или после нагрузки. Сколько раз и в какие часы измерять, решает врач или медсестра. Здесь только записывают, чтобы ни один замер не потерялся. То же самое для сахара, веса, пульса и температуры: выберите показатель и запишите.</p>
+  <h3>Телефон или листок на холодильнике</h3>
+  <p>Бумажная таблица часто остаётся дома, когда вы идёте к врачу, а иногда теряется. Список в телефоне всегда с вами, его можно отправить врачу в WhatsApp или скопировать в письмо перед приёмом. А кому удобнее с ручкой, здесь есть и <a class="gold" href="#md-paper">пустая таблица для печати</a>. Подходит и тем, кто сопровождает пожилого родителя и записывает за него. Так вы приходите на приём со всеми данными.</p>
+  <h3>Почему это бесплатно и без регистрации</h3>
+  <p>Медицинские показатели – личная информация. Поэтому здесь нет регистрации и учётной записи, а замеры хранятся только в вашем телефоне и не отправляются нам. Нет рекламы и нет оплаты. Это часть проекта бесплатных инструментов Гилада Рахамима.</p>
+  <h3>Советы по измерению давления дома</h3>
+  <p>Измеряйте давление каждый день в одно и то же время. Сначала спокойно посидите пять минут, обопритесь на спинку стула, а руку положите на стол на уровне сердца. Не измеряйте сразу после кофе, курения или нагрузки. Стоит сделать два замера с промежутком в минуту и записать оба. Что означают цифры и какова ваша цель, решает врач.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как вести дневник артериального давления?</summary><p>Записывайте каждый замер с датой и временем и при необходимости добавляйте заметку. В этом инструменте это занимает секунду, а весь список можно отправить врачу.</p></details>
+  <details><summary>Инструмент скажет, нормальное ли давление?</summary><p>Нет. Он только записывает. Что для вас норма, спросите у врача.</p></details>
+  <details><summary>Можно ли записывать также сахар и вес?</summary><p>Да: давление, сахар, вес, пульс и температуру.</p></details>
+  <details><summary>Сохраняются ли данные у вас?</summary><p>Нет. Они хранятся только в вашем телефоне.</p></details>
+  <details><summary>В какое время дня измерять давление?</summary><p>В одно и то же время каждый день, так, как попросил врач. Многие врачи просят измерять утром и вечером.</p></details>
+  <details><summary>Как отправить врачу все замеры?</summary><p>Нажмите «Отправить», и весь список уйдёт одним сообщением в WhatsApp или по электронной почте, с датой и временем каждого замера.</p></details>
+</section>
+<!--/seo-txt-->

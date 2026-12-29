@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "iphone_sricat_mismachim_es",
+ "title": "Escanear documentos en iPhone a PDF: hágalo gratis",
+ "description": "Escanear documentos en iPhone desde el navegador: fotografíe, recorte y guarde varias páginas en un PDF. Todo queda en su teléfono. Pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#sk-cv{max-width:100%;border-radius:10px;touch-action:none;display:block;margin:.5rem auto}#sk-pages{list-style:none;padding:0;display:grid;gap:.7rem}#sk-pages li{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.5rem}#sk-pages canvas{border-radius:6px;background:#fff;flex:0 0 110px}.sk-pg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.sk-pg b{flex:1 0 100%}.sk-in{position:absolute;width:1px;height:1px;opacity:0}.sk-up{display:block;text-align:center;padding:1.2rem 1rem;border:2px dashed var(--gold-soft);border-radius:16px;cursor:pointer;color:var(--cream);font-size:1.15rem;margin:.5rem 0}.sk-up small{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}.sk-in:focus-visible+.sk-up,.sk-up:focus-within{outline:3px solid var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo escanear un documento en iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En esta página: fotografíe la hoja, recorte, elija blanco y negro limpio y guarde el PDF. O en la aplicación Notas: botón de adjuntos y luego 'Escanear documentos'.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un escáner gratis para iPhone sin app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El escáner de esta página funciona desde el navegador, gratis, sin registro y sin marca de agua. El escáner de Notas de Apple también es gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo escanear varias páginas en un solo PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fotografíe una página y toque 'Agregar la página', luego fotografíe la siguiente. Al final, 'Guardar PDF' crea un archivo con todas las páginas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mis fotos se envían a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El recorte, la limpieza y la creación del PDF se hacen dentro del celular. Ninguna foto se sube a internet.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en Android?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El escáner funciona en cualquier celular con navegador y cámara, y también en la computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo envío el escaneo por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque 'Compartir' y elija WhatsApp, o guarde el PDF y adjúntelo en el chat como documento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guarda el PDF en iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la aplicación Archivos, en la carpeta de Descargas. También puede tocar 'Compartir' y elegir 'Guardar en Archivos' en otro lugar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro, sin anuncios y sin límite de páginas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-es.js\" defer></script><script src=\"/assets/iphone-sorek-es.js\" defer></script>",
+ "og_title": "Escanear documentos en iPhone a PDF: hágalo gratis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para iPhone",
+   "/kelim/iphone/es/"
+  ],
+  [
+   "Escanear documentos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Escanear documentos en iPhone: fotografíe, limpie y guarde en PDF</h1>
+  <p class="sub">Un escáner que funciona directo desde esta página, en iPhone y también en Android. Fotografíe la hoja, recorte los márgenes y conviértala a un blanco y negro limpio. Varias páginas caben en un solo PDF. Las fotos no se suben a ningún servidor.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="sk-h1">
+  <h2 id="sk-h1">Paso 1: fotografíe la hoja</h2>
+  <input class="sk-in" id="sk-cam" type="file" accept="image/*" capture="environment">
+  <label class="sk-up" for="sk-cam">📷 Fotografiar una hoja ahora<small>Ponga la hoja sobre una superficie oscura, con buena luz, y fotografíe desde arriba</small></label>
+  <input class="sk-in" id="sk-gal" type="file" accept="image/*" multiple>
+  <label class="sk-up" for="sk-gal" style="padding:.8rem 1rem;font-size:1rem">🖼 Elegir fotos que ya tomé</label>
+  <p class="ip-why" id="sk-msg" role="status" aria-live="polite"></p>
+
+  <div class="ip-out" id="sk-edit" hidden>
+    <h3>Paso 2: recorte y limpie</h3>
+    <p class="ip-why">Arrastre los cuatro puntos dorados hasta que quede dentro solo la hoja.</p>
+    <canvas id="sk-cv" role="img" aria-label="La foto tomada, con un marco de recorte"></canvas>
+    <div class="ip-chips" id="sk-mode" role="group" aria-label="Tipo de escaneo">
+      <button type="button" data-m="bw" aria-pressed="true">Blanco y negro limpio</button>
+      <button type="button" data-m="gray" aria-pressed="false">Tonos de gris</button>
+      <button type="button" data-m="color" aria-pressed="false">Color</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-add" type="button"><span lang="he" dir="rtl">✅</span> Agregar la página</button>
+      <button class="btn btn-line btn-sm" id="sk-rot" type="button"><span lang="he" dir="rtl">↻</span> Girar</button>
+      <button class="btn btn-line btn-sm" id="sk-full" type="button">Sin recorte</button>
+      <button class="btn btn-line btn-sm" id="sk-skip" type="button">Omitir la foto</button>
+    </div>
+  </div>
+
+  <ul id="sk-pages" aria-label="Las páginas escaneadas"></ul>
+
+  <div class="ip-out" id="sk-out" hidden>
+    <h3>Paso 3: guarde el PDF</h3>
+    <p id="sk-count" class="ip-why"></p>
+    <div class="ip-field"><label for="sk-name">Nombre del archivo</label><input id="sk-name" type="text" value="מסמך סרוק" maxlength="60"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-save" type="button"><span lang="he" dir="rtl">⬇</span> Guardar PDF</button>
+      <button class="btn btn-line" id="sk-share" type="button" hidden>📤 Compartir (WhatsApp, correo, Archivos)</button>
+    </div>
+    <p class="ip-why">¿Quiere agregar otra página? Solo vuelva a fotografiar arriba. ¿Necesita firmar el documento? <a class="gold" href="/kelim/machshev/chatima/">Firmar un PDF en el celular</a>.</p>
+  </div>
+  <p class="ip-warn">🔒 Todo el escaneo se hace dentro del celular. Las fotos y el PDF no se envían a ningún servidor, y no hay marca de agua.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="sk-h2">
+  <h2 id="sk-h2">El escáner que ya tiene en el iPhone: en Notas</h2>
+  <ol class="ip-steps">
+    <li>Abra <b>Notas</b> y cree una nota nueva.</li>
+    <li>Toque el botón de adjuntos (un clip o una cámara, según la versión) y elija <b>Escanear documentos</b>.</li>
+    <li>Apunte la cámara a la hoja. El iPhone detecta los bordes y toma la foto solo, o usted toca el botón de la cámara.</li>
+    <li>Siga con la página siguiente y al final toque <b>Guardar</b>. El escaneo queda en la nota como PDF.</li>
+  </ol>
+  <p class="ip-why">Según <a class="gold" href="https://support.apple.com/he-il/guide/iphone/iph653f28965/ios" target="_blank" rel="noopener">la guía de Apple</a>. Los nombres pueden variar un poco entre versiones.</p>
+</section>
+<p class="ip-test">Probado en una simulación de iPhone y de Android en el navegador, no en un iPhone real. ¿Encontró algo que no funciona? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Escanear documentos en iPhone: tres formas, todas gratis</h2>
+  <p>No necesita un escáner de oficina ni una aplicación de pago. En el iPhone hay tres formas de escanear un documento a PDF: el escáner de esta página, el escáner integrado en la aplicación Notas y el de la aplicación Archivos. Cada uno sirve para una situación distinta. Aquí explicamos cuándo usar cada uno y cómo lograr un escaneo limpio que parece hecho con un escáner de verdad.</p>
+  <h3>Cómo escanear documentos con Notas en iPhone</h3>
+  <p>Abra una nota nueva, toque el botón de adjuntos y elija <b>Escanear documentos</b>. El iPhone detecta la hoja, la endereza y toma la foto. Puede seguir con la página siguiente y al final <b>Guardar</b>. El escaneo queda dentro de la nota. Para enviarlo, tóquelo y luego toque el botón de compartir. Es una excelente opción si quiere que el escaneo quede en iCloud con sus demás notas.</p>
+  <h3>Cuándo conviene el escáner de esta página</h3>
+  <p>Cuando quiere el PDF en la mano de inmediato: para enviarlo por WhatsApp, adjuntarlo a un correo o subirlo a un sitio del gobierno. Aquí el archivo se descarga directo al celular, con el nombre que usted eligió, sin buscarlo dentro de una nota. El escáner también funciona en Android y en computadoras con cámara, así que puede enviar el enlace a sus padres o a un amigo sin iPhone. Además, puede agregar al escaneo fotos que tomó antes.</p>
+  <h3>¿Hay una app de escáner gratis para iPhone?</h3>
+  <p>Sí, y ya la tiene: el escáner de Notas y de Archivos es de Apple, gratis y sin anuncios. La mayoría de las apps de escaneo de la tienda ofrecen una prueba corta y luego una suscripción semanal o anual, y a veces añaden una marca de agua. El escáner de aquí es parte de un proyecto de herramientas gratis: sin registro, sin límite de páginas y sin marca de agua.</p>
+  <h3>Cómo lograr un escaneo limpio</h3>
+  <p>Tres cosas marcan la diferencia. Una superficie oscura debajo de la hoja, para que los bordes se vean claros. Luz de lado y no desde arriba, para que el celular no haga sombra. Y la foto tomada en línea recta desde arriba. Después elija "Blanco y negro limpio": la herramienta quita sombras y luz despareja, y deja papel blanco y texto oscuro. Para certificados, fotos y documentos con sello de color es mejor "Color".</p>
+  <h3>Cómo escanear una foto o varias páginas en un PDF</h3>
+  <p>Fotografíe una página, toque "Agregar la página" y fotografíe la siguiente. Todas las páginas aparecen en una lista, y puede cambiar el orden o borrar una que haya salido mal. Al final toque "Guardar PDF" y obtendrá un solo archivo en tamaño A4. ¿Ya tiene varios PDF separados? Únalos con la <a class="gold" href="/kelim/machshev/ichud-pdf/">herramienta para unir PDF</a>.</p>
+  <h3>Escanear en iPhone 17 y versiones nuevas</h3>
+  <p>El escaneo en Notas existe desde hace muchos años y funciona igual en los iPhone nuevos. Lo que cambia entre versiones es sobre todo la forma del botón: a veces una cámara, a veces un clip. Si no lo encuentra, el escáner de esta página funciona en cualquier iPhone con Safari, sin importar la versión.</p>
+  <h3>Después de escanear: firmar, enviar, guardar</h3>
+  <p>¿Necesita firmar el formulario escaneado? <a class="gold" href="/kelim/machshev/chatima/">Firmar un PDF</a> desde el celular. ¿Debe enviarlo a un lugar que pide fax? <a class="gold" href="/kelim/machshev/fax/">Enviar sin fax</a>. ¿Quiere que sus documentos tengan copia de seguridad? <a class="gold" href="/kelim/machshev/gibui/">Copia de seguridad del celular</a>. Y todas las herramientas para usuarios de iPhone: <a class="gold" href="/kelim/iphone/">Herramientas para iPhone</a>.</p>
+  <h3>Privacidad: por qué importa al escanear</h3>
+  <p>Los documentos escaneados suelen ser lo más delicado que existe: el documento de identidad, el recibo de sueldo, un informe médico. Por eso este escáner no sube nada. La imagen se abre en el navegador, el recorte y la limpieza se hacen en el celular y el PDF se arma en el celular. Puede comprobarlo: una vez cargada la página, el escáner funciona incluso en modo avión.</p>
+</section>
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Después de escanear: <a href="/kelim/machshev/fax/">Alternativa al fax desde el celular, con portada y registro personal</a>.</p>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo escanear un documento en iPhone?</summary><p>En esta página: fotografíe la hoja, recorte, elija blanco y negro limpio y guarde el PDF. O en la aplicación Notas: botón de adjuntos y luego 'Escanear documentos'.</p></details>
+  <details><summary>¿Hay un escáner gratis para iPhone sin app?</summary><p>Sí. El escáner de esta página funciona desde el navegador, gratis, sin registro y sin marca de agua. El escáner de Notas de Apple también es gratis.</p></details>
+  <details><summary>¿Cómo escanear varias páginas en un solo PDF?</summary><p>Fotografíe una página y toque 'Agregar la página', luego fotografíe la siguiente. Al final, 'Guardar PDF' crea un archivo con todas las páginas.</p></details>
+  <details><summary>¿Mis fotos se envían a un servidor?</summary><p>No. El recorte, la limpieza y la creación del PDF se hacen dentro del celular. Ninguna foto se sube a internet.</p></details>
+  <details><summary>¿Funciona también en Android?</summary><p>Sí. El escáner funciona en cualquier celular con navegador y cámara, y también en la computadora.</p></details>
+  <details><summary>¿Cómo envío el escaneo por WhatsApp?</summary><p>Toque 'Compartir' y elija WhatsApp, o guarde el PDF y adjúntelo en el chat como documento.</p></details>
+  <details><summary>¿Dónde se guarda el PDF en iPhone?</summary><p>En la aplicación Archivos, en la carpeta de Descargas. También puede tocar 'Compartir' y elegir 'Guardar en Archivos' en otro lugar.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin registro, sin anuncios y sin límite de páginas.</p></details>
+</section>
+<!--/seo-txt-->

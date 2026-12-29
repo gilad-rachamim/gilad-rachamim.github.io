@@ -740,16 +740,22 @@
   // ---------- הסרת רקע (כולה במכשיר) ----------
   let bgw = null, bgBusy = false;
   const bgWaiters = {};
+  let bgTimer = null;
+  const bgFail = msg => { clearTimeout(bgTimer); Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error(msg)); delete bgWaiters[k]; }); };
+  // שומר: אם עבר זמן בלי שום התקדמות (הורדה תקועה) – עוצרים. בזמן הזיהוי עצמו נותנים יותר, למכשיר איטי.
+  function bgKick(ms) { clearTimeout(bgTimer); bgTimer = setTimeout(() => { if (bgw) bgw.terminate(); bgw = null; bgFail('load'); }, ms || 60000); }
   function bgWorker() {
     if (bgw) return bgw;
     bgw = new Worker('/assets/studio-bg-worker.js', { type: 'module' });
     bgw.onmessage = ev => {
       const m = ev.data || {};
+      if (m.type === 'progress' || m.type === 'alive') bgKick(m.stage ? 240000 : 0); // בשלבי ההכנה והזיהוי נותנים יותר זמן
+      else clearTimeout(bgTimer);
       if (m.type === 'progress') { if (m.stage === 'run') status('Détection de l’arrière-plan et du sujet… (quelques secondes)', true); else if (!m.cached) status('Téléchargement de l’outil de suppression d’arrière-plan (première fois seulement) : ' + Math.round(m.p * 100) + '%', true); }
       else if (m.type === 'mask' && bgWaiters[m.id]) { bgWaiters[m.id].res(m.mask); delete bgWaiters[m.id]; }
-      else if (m.type === 'error') { Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error(m.msg)); delete bgWaiters[k]; }); }
+      else if (m.type === 'error') { bgw.terminate(); bgw = null; bgFail(m.msg); } // עוצרים גם את ההורדה, שלא תדרוס את ההודעה
     };
-    bgw.onerror = () => { Object.keys(bgWaiters).forEach(k => { bgWaiters[k].rej(new Error('worker')); delete bgWaiters[k]; }); bgw = null; };
+    bgw.onerror = () => { bgFail('load'); bgw = null; };
     return bgw;
   }
   async function removeBg(e) {
@@ -765,7 +771,7 @@
       const px = x.getImageData(0, 0, N, N).data, input = new Float32Array(3 * N * N);
       for (let i = 0, j = 0; i < N * N; i++, j += 4) { input[i] = px[j] / 255 - 0.5; input[N * N + i] = px[j + 1] / 255 - 0.5; input[2 * N * N + i] = px[j + 2] / 255 - 0.5; }
       const id = uid();
-      const mask = await new Promise((res, rej) => { bgWaiters[id] = { res, rej }; bgWorker().postMessage({ type: 'run', id, input }, [input.buffer]); });
+      const mask = await new Promise((res, rej) => { bgWaiters[id] = { res, rej }; bgWorker().postMessage({ type: 'run', id, input }, [input.buffer]); bgKick(); });
       // המסכה (1024×1024) הופכת לשקיפות בגודל המקורי
       const mc = document.createElement('canvas'); mc.width = N; mc.height = N;
       const mx = mc.getContext('2d'), md = mx.createImageData(N, N);
@@ -795,7 +801,7 @@
       status('✓ Arrière-plan supprimé. La nouvelle image (transparente) est aussi enregistrée dans « Mes images ». Elle ne vous plaît pas ? « Annuler » rétablit l’original.');
       used('bg_remove');
     } catch (err) {
-      status(/empty/.test(err && err.message) ? 'Je n’ai pas trouvé de personne ou d’objet net dans cette image. Essayez une image où le sujet se détache bien du fond.' : 'La suppression de l’arrière-plan a échoué sur cet appareil. Réessayez, ou utilisez un navigateur Chrome à jour.');
+      status(/empty/.test(err && err.message) ? 'Je n’ai pas trouvé de personne ou d’objet net dans cette image. Essayez une image où le sujet se détache bien du fond.' : /^(load|model|wasm)|fetch|network|dynamically imported/i.test(err && err.message) ? 'Nous n’avons pas pu télécharger l’outil de suppression de l’arrière-plan. Vérifiez la connexion Internet (votre filtre le bloque peut-être) et réessayez.' : 'La suppression de l’arrière-plan a échoué sur cet appareil. Réessayez, ou utilisez un navigateur Chrome à jour.');
     }
     bgBusy = false;
   }
@@ -838,12 +844,23 @@
     addEl(e);
   }
   // מסמך PDF: כל עמוד נהיה עמוד בעיצוב, עם המסמך כרקע – ואפשר לכתוב עליו
-  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  // קובץ שלא מגיע (חיבור תקוע או סינון אינטרנט) נגמר בשגיאת 'load' ולא בהמתנה בלי סוף
+  function limit(p, ms) { let t; return Promise.race([p, new Promise((_, bad) => { t = setTimeout(() => bad(new Error('load')), ms); })]).finally(() => clearTimeout(t)); }
+  function loadScript(src) {
+    const s = document.createElement('script');
+    return limit(new Promise((res, rej) => { s.src = src; s.onload = res; s.onerror = () => rej(new Error('load')); document.head.appendChild(s); }), 45000)
+      .catch(e => { s.remove(); throw e; });
+  }
   async function openPdf(f) {
     status('Ouverture du document…');
     try {
-      if (!window.pdfjsLib) { await loadScript('/assets/vendor/pdfjs/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js'; }
-      const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise;
+      if (!window.pdfjsLib) await loadScript('/assets/vendor/pdfjs/pdf.min.js');
+      if (!window.pdfjsLib) throw new Error('load'); // חזר דף חסימה במקום הקובץ
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
+      const task = window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false });
+      let doc;
+      try { doc = await limit(task.promise, 60000); }
+      catch (e) { if (/load|worker/i.test(e.message)) { task.destroy().catch(() => {}); throw new Error('load'); } throw e; }
       const n = Math.min(doc.numPages, 30);
       snap();
       const pages = [];
@@ -864,7 +881,7 @@
       P.w = W; P.h = H; P.pages = pages; P.cur = 0; sel = null;
       full(); status('Le document est ouvert (' + n + ' pages). Vous pouvez maintenant ajouter du texte, une signature ou une image par-dessus.' + (doc.numPages > 30 ? ' Les 30 premières pages ont été ouvertes.' : ''));
       used('pdf', { pages: n });
-    } catch (e) { status('Impossible d’ouvrir le document. Pour un document Word, enregistrez-le d’abord en PDF.'); }
+    } catch (e) { status(e && e.message === 'load' ? 'Nous n’avons pas pu charger le lecteur PDF. Vérifiez la connexion Internet (votre filtre le bloque peut-être) et réessayez.' : 'Impossible d’ouvrir le document. Pour un document Word, enregistrez-le d’abord en PDF.'); }
   }
 
   // ---------- עמודים ----------

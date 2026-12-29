@@ -2,7 +2,9 @@ import { DurableObject } from 'cloudflare:workers';
 
 // אישורי הגעה ולוח מעקב למחולל ההזמנות לכל אירוע (/kelim/eruim/hazmana/) – Cloudflare Worker + KV.
 // נפרד משרת הברית של המוהל (tools/rsvp-worker), שלא משתנה.
-// פרטי האירוע והתשובות במפתח KV אחד, ונמחקים מעצמם 30 יום אחרי האירוע.
+// פרטי האירוע במפתח KV אחד, ונמחקים מעצמם 30 יום אחרי האירוע.
+// התשובות ב-Durable Object של האירוע, רשומה לכל תשובה: ב-KV שתי תשובות באותו רגע דרסו זו את זו.
+// תשובות ישנות שנשארו ב-KV (ev.answers) רק נקראות ומתמזגות.
 // רשימת המוזמנים המשותפת (שמות, טלפונים, צדדים, שיוכים) ב-Durable Object לכל אירוע (GuestList):
 // עקביות מלאה כששני בני הזוג עורכים, נגישה רק עם טוקן הניהול, ונמחקת ב-alarm באותו מועד.
 //
@@ -91,6 +93,13 @@ const answerId = a => typeof a === 'string' && /^a[a-z0-9]{5,11}$/.test(a);
 const normName = s => String(s || '').replace(/["'״׳.,\-–()]/g, ' ').replace(/^\s*(משפחת|משפ|מש)\s+/, '').replace(/\s+/g, ' ').trim();
 const normPhone = s => String(s || '').replace(/\D/g, '').replace(/^972/, '0');
 
+// סימון ידני של בעל האירוע: תשובה שהגיעה בצ'אט ולא בקישור
+function cleanMark(m) {
+  if (!m || !(+m.t > 0)) return null;
+  const ok = +m.ok === 2 ? 2 : +m.ok === 1 ? 1 : 0;
+  return { ok, c: ok ? Math.min(LIM.count, Math.max(1, parseInt(m.c, 10) || 1)) : 0, t: Math.round(+m.t) };
+}
+
 function cleanGuest(x) {
   if (!x || !codeOk(x.c)) return null;
   const n = clean(x.n, LIM.name);
@@ -98,6 +107,7 @@ function cleanGuest(x) {
   const g = { c: x.c, n, p: clean(x.p, LIST.phone).replace(/[^\d+]/g, ''), sd: sideOf(x.sd) };
   if (+x.s > 0) g.s = Math.round(+x.s);
   if (answerId(x.a)) g.a = x.a;
+  if (cleanMark(x.m)) g.m = cleanMark(x.m);
   return g;
 }
 
@@ -113,6 +123,7 @@ function applyOp(st, op) {
       same.al = (same.al || []).concat(g.c).slice(-5);
       if (!same.sd) same.sd = g.sd;
       if (g.s && !(same.s > g.s)) same.s = g.s;
+      if (g.m && !same.m) same.m = g.m;
     } else if (st.g.length < LIST.guests) st.g.push(g);
   } else if (op.op === 'del') {
     const g = find(op.c);
@@ -122,6 +133,7 @@ function applyOp(st, op) {
     if (!g) return;
     if ('sd' in f) g.sd = sideOf(f.sd);
     if (+f.s > 0) g.s = Math.round(+f.s);
+    if ('m' in f) { const mk = cleanMark(f.m); if (mk) g.m = mk; else delete g.m; }
     if ('a' in f) {
       if (answerId(f.a)) { for (const x of st.g) if (x.a === f.a) delete x.a; g.a = f.a; } else delete g.a;
     }
@@ -142,8 +154,27 @@ export class GuestList extends DurableObject {
     await this.ctx.storage.setAlarm(exp);
     return st;
   }
+  async answers(old) { // old = תשובות ישנות מ-KV; מה שנשמר כאן גובר
+    const out = Object.assign({}, old);
+    for (const [k, v] of await this.ctx.storage.list({ prefix: 'a:' })) out[k.slice(2)] = v;
+    return out;
+  }
+  async answer(aid, rec, old, exp) { // הוספה או עדכון של תשובה אחת, בלי לגעת באחרות
+    const all = await this.answers(old);
+    if (!all[aid]) {
+      if (Object.keys(all).length >= LIM.answers) return null;
+      aid = 'a' + shortId(6);
+    }
+    const prev = all[aid] || {}, s = rec.s || prev.s, g = rec.g || prev.g;
+    delete rec.s; delete rec.g;
+    if (g) rec.g = g;
+    if (s) rec.s = s;
+    await this.ctx.storage.put('a:' + aid, rec);
+    await this.ctx.storage.setAlarm(exp);
+    return aid;
+  }
   async expire(exp) { // תאריך האירוע השתנה
-    if (await this.ctx.storage.get('list')) await this.ctx.storage.setAlarm(exp);
+    if ((await this.ctx.storage.list({ limit: 1 })).size) await this.ctx.storage.setAlarm(exp);
   }
   async wipe() {
     await this.ctx.storage.deleteAlarm();
@@ -227,14 +258,11 @@ async function rsvp(id, req, env) {
   let c = parseInt(b.c, 10);
   if (!ok) c = 0; else if (!(c >= 1)) c = 1; else if (c > LIM.count) c = LIM.count;
   if (n.length < 2) return json({ error: 'כתבו שם (לפחות 2 אותיות)' }, 400);
-  let aid = clean(b.aid, 12);
-  if (!/^a[a-z0-9]{5,}$/.test(aid) || !ev.answers[aid]) aid = 'a' + shortId(6);
-  if (Object.keys(ev.answers).length >= LIM.answers && !ev.answers[aid]) return json({ error: 'הרשימה מלאה' }, 400);
-  const prev = ev.answers[aid] || {}, s = sideOf(b.s) || prev.s || 0;
-  ev.answers[aid] = { n, c, ok, note, ts: new Date().toISOString() };
-  if (g || prev.g) ev.answers[aid].g = g || prev.g;
-  if (s) ev.answers[aid].s = s;
-  await save(env, ev);
+  const asked = clean(b.aid, 12), rec = { n, c, ok, note, ts: new Date().toISOString() };
+  if (g) rec.g = g;
+  if (sideOf(b.s)) rec.s = sideOf(b.s);
+  const aid = await listStub(env, id).answer(/^a[a-z0-9]{5,}$/.test(asked) ? asked : '', rec, ev.answers || {}, listExpiry(ev.d));
+  if (!aid) return json({ error: 'הרשימה מלאה' }, 400);
   return json({ ok: true, aid }, 201);
 }
 
@@ -243,7 +271,7 @@ async function admin(id, action, url, req, env) {
   if (!ev) return json({ error: 'האירוע לא נמצא, או שהנתונים כבר נמחקו' }, 404);
   const tok = url.searchParams.get('t') || '';
   if (!tok || (await sha(tok)) !== ev.th) return json({ error: 'קישור הניהול לא תקין' }, 403);
-  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS, img: ev.img || null });
+  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: await listStub(env, id).answers(ev.answers || {}), exp: KEEP_DAYS, img: ev.img || null });
   if (action === 'list' && req.method === 'GET') return json(await listStub(env, id).read());
   if (req.method !== 'POST') return json({ error: 'not found' }, 404);
   if (action === 'image') return putImage(ev, url.searchParams.get('og') === '1', url.searchParams.get('auto') || '', req, env);
@@ -356,6 +384,20 @@ const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 const HEB = 'אבגדהוזחטיךכלםמןנסעףפץצקרשת', LAT = 'abcdefghijklmnopqrstuvwxyzA';
 const unpackName = h => String(h).slice(0, LIM.name).split('').map(c => (c === '_' ? ' ' : c === '-' ? '-' : LAT.indexOf(c) >= 0 ? HEB[LAT.indexOf(c)] : '')).join('');
 
+// ?l=en|fr|ru (רק עם v=h): התצוגה המקדימה ודף האורח בשפת המזמינים
+const L10N = {
+  en: { loc: 'en-GB', og: 'en_US', site: "Gilad Rachamim's tools", and: ' & ', invite: 'Invitation to a celebration', rsvp: 'RSVP to a celebration', at: ' at ', tap: 'Tap to RSVP.', alt: 'Invitation image: ', opening: 'Opening the invitation…', link: 'RSVP' },
+  fr: { loc: 'fr-FR', og: 'fr_FR', site: 'Les outils de Gilad Rachamim', and: ' et ', invite: 'Invitation à une fête', rsvp: 'Confirmation de présence', at: ' à ', tap: 'Touchez pour confirmer votre présence.', alt: "Image de l'invitation : ", opening: "Ouverture de l'invitation…", link: 'Confirmer ma présence' },
+  ru: { loc: 'ru-RU', og: 'ru_RU', site: 'Инструменты Гилада Рахамима', and: ' и ', invite: 'Приглашение на торжество', rsvp: 'Подтверждение участия', at: ' в ', tap: 'Нажмите, чтобы ответить на приглашение.', alt: 'Приглашение: ', opening: 'Открываем приглашение…', link: 'Ответить на приглашение' }
+};
+function dateIn(d, L, weekday) {
+  const t = new Date(d.dt + 'T12:00:00Z');
+  if (isNaN(t)) return '';
+  const o = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
+  if (weekday) o.weekday = 'long';
+  return new Intl.DateTimeFormat(L.loc, o).format(t);
+}
+
 async function invitePage(id, url, env) {
   const ev = await load(env, id);
   const q = url.searchParams, p = new URLSearchParams({ e: id });
@@ -364,24 +406,27 @@ async function invitePage(id, url, env) {
   if (codeOk(g)) p.set('g', g);
   if (n) p.set('n', n);
   const site = env.SITE || SITE;
-  const target = site + (q.get('v') === 'h' ? '/kelim/eruim/hazmana/v/' : '/kelim/eruim/ishurim/a/') + '?' + p.toString();
+  const l = q.get('v') === 'h' && Object.prototype.hasOwnProperty.call(L10N, q.get('l') || '') ? q.get('l') : '';
+  const L = l ? L10N[l] : null;
+  const target = site + (q.get('v') === 'h' ? '/kelim/eruim/hazmana/v/' + (l ? l + '/' : '') : '/kelim/eruim/ishurim/a/') + '?' + p.toString();
   const d = ev ? ev.d : null;
-  const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(' ו') || 'הזמנה לשמחה' : 'אישור הגעה לשמחה';
+  const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(L ? L.and : ' ו') || (L ? L.invite : 'הזמנה לשמחה') : L ? L.rsvp : 'אישור הגעה לשמחה';
   const dt = d ? d.dt.split('-') : null;
-  const title = dt ? name + ' · ' + +dt[2] + '.' + +dt[1] + '.' + dt[0] : name;
-  const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + (ev && ev.img && ev.img.auto === 'en' ? 'Tap to RSVP.' : 'לחצו לאישור הגעה.');
+  const title = dt ? name + ' · ' + (L ? dateIn(d, L) : +dt[2] + '.' + +dt[1] + '.' + dt[0]) : name;
+  const when = !d ? '' : L ? dateIn(d, L, true) + (d.tm ? L.at + d.tm.replace(/^0(\d)/, '$1') : '') : whenText(d);
+  const desc = (d ? [when, noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + (L ? L.tap : ev && ev.img && ev.img.auto === 'en' ? 'Tap to RSVP.' : 'לחצו לאישור הגעה.');
   const sq = ev && ev.img && ev.img.og;
   const img = ev && ev.img ? { url: url.origin + '/img/' + id + (sq ? '-og' : '') + '.jpg?v=' + ev.img.v, w: (sq || ev.img).w, h: (sq || ev.img).h } : OG_FALLBACK;
   const meta = (k, v) => '<meta property="' + k + '" content="' + escHtml(v) + '">';
   const js = JSON.stringify(target).replace(/</g, '\\u003c');
-  const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+  const html = '<!doctype html><html lang="' + (l || 'he') + '" dir="' + (l ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
     '<title>' + escHtml(title) + '</title><meta name="description" content="' + escHtml(desc) + '">' +
-    meta('og:type', 'website') + meta('og:locale', 'he_IL') + meta('og:site_name', 'הכלים של גילעד רחמים') +
+    meta('og:type', 'website') + meta('og:locale', L ? L.og : 'he_IL') + meta('og:site_name', L ? L.site : 'הכלים של גילעד רחמים') +
     meta('og:title', title) + meta('og:description', desc) + meta('og:url', url.href) +
     meta('og:image', img.url) + meta('og:image:secure_url', img.url) + meta('og:image:type', 'image/jpeg') +
-    meta('og:image:width', img.w) + meta('og:image:height', img.h) + meta('og:image:alt', 'תמונת ההזמנה: ' + name) +
+    meta('og:image:width', img.w) + meta('og:image:height', img.h) + meta('og:image:alt', (L ? L.alt : 'תמונת ההזמנה: ') + name) +
     '<meta name="twitter:card" content="summary_large_image">' +
     '<script>location.replace(' + js + ')</script><noscript><meta http-equiv="refresh" content="0;url=' + escHtml(target) + '"></noscript></head>' +
-    '<body style="margin:0;font-family:Arial,sans-serif;text-align:center;padding:3rem 1rem"><p>פותחים את ההזמנה…</p><p><a href="' + escHtml(target) + '">לאישור ההגעה</a></p></body></html>';
+    '<body style="margin:0;font-family:Arial,sans-serif;text-align:center;padding:3rem 1rem"><p>' + escHtml(L ? L.opening : 'פותחים את ההזמנה…') + '</p><p><a href="' + escHtml(target) + '">' + escHtml(L ? L.link : 'לאישור ההגעה') + '</a></p></body></html>';
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
 }

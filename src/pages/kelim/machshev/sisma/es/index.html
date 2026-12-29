@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_sisma_es",
+ "title": "Generador de contraseñas seguras: cree la suya",
+ "description": "Generador de contraseñas: compruebe la seguridad de la suya, vea cuánto se tardaría en adivinarla y cree una nueva y fuerte con un clic.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ss-in{display:flex;gap:.45rem}.ss-in input{flex:1;min-width:0;font-size:1.15rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}.ss-meter{height:.6rem;border-radius:999px;background:var(--line);overflow:hidden;margin-top:.9rem}.ss-meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}.ss-verdict{font-family:var(--serif);font-size:1.35rem;color:var(--cream);margin-top:.6rem}.ss-time{color:var(--parchment);margin-top:.2rem}.ss-tips{list-style:none;display:grid;gap:.3rem;margin-top:.7rem;color:var(--parchment)}.ss-tips li::before{content:'• ';color:var(--gold)}.ss-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.ss-out{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:center;font-size:1.35rem;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:.9rem .6rem;word-break:break-all;margin:.6rem 0;user-select:all}.ss-len{display:flex;align-items:center;gap:.7rem}.ss-len input{flex:1;accent-color:var(--gold)}.ss-len b{font-family:var(--serif);color:var(--cream);min-width:2ch;text-align:center}.ss-h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Es seguro escribir aquí mi contraseña?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La prueba se ejecuta solo en su navegador. La contraseña no se envía, no se guarda ni se registra, y puede probar también sin internet.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es mejor, una contraseña larga o complicada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Larga. 16 caracteres son más fuertes que 8 con símbolos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo recordar muchas contraseñas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hace falta recordarlas. El administrador de contraseñas de Google o de Apple las guarda por usted, gratis.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tipos de contraseñas crea el generador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Muy fuerte, fácil de escribir en el celular o código numérico, con la longitud que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos caracteres debe tener una contraseña segura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Al menos 12, y mejor 16 o más. La longitud importa más que los caracteres especiales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es la verificación en dos pasos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una capa extra de protección: además de la contraseña, recibe un código en el celular. Aunque la contraseña se filtre, sin el código no se puede entrar. Conviene activarla en el correo y en el banco.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-sisma-es.js\" defer></script>",
+ "og_title": "Generador de contraseñas seguras: cree la suya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Prueba de contraseña",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Generador de contraseñas y prueba de seguridad</h1>
+  <p class="sub">¿Cuánto tardaría la computadora de un hacker en adivinar su contraseña? ¿Y qué hacer para que tarde millones de años?</p>
+</header>
+<div class="tool">
+  <p class="ss-safe">🔒 La prueba se ejecuta solo dentro de su celular. La contraseña no se envía a ninguna parte, no se guarda ni se registra. Puede desconectar internet y probar: funciona igual.</p>
+  <div class="field">
+    <label for="ss-pw">La contraseña a probar</label>
+    <div class="ss-in"><input id="ss-pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escriba aquí…"><button class="btn btn-line btn-sm" type="button" id="ss-eye" aria-pressed="false">Mostrar</button></div>
+  </div>
+  <div class="ss-meter" aria-hidden="true"><i id="ss-bar"></i></div>
+  <p class="ss-verdict" id="ss-verdict" aria-live="polite">Esperando una contraseña</p>
+  <p class="ss-time" id="ss-time"></p>
+  <ul class="ss-tips" id="ss-tips"></ul>
+
+  <h2 class="ss-h2">Nueva contraseña segura</h2>
+  <div class="tabs" id="ss-mode" role="tablist">
+    <button type="button" role="tab" data-mode="strong" aria-selected="true">Muy fuerte</button>
+    <button type="button" role="tab" data-mode="phone" aria-selected="false">Fácil de escribir en el celular</button>
+    <button type="button" role="tab" data-mode="pin" aria-selected="false">Código numérico</button>
+  </div>
+  <div class="field ss-len"><label for="ss-n">Longitud</label><input id="ss-n" type="range" min="8" max="32" value="16"><b id="ss-nv">16</b></div>
+  <div class="ss-out" id="ss-out" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="ss-copy">Copiar</button>
+    <button class="btn btn-line btn-sm" type="button" id="ss-new">Otra contraseña</button>
+    <button class="btn btn-line btn-sm" type="button" id="ss-test">Probarla arriba</button>
+  </div>
+  <p class="note" id="ss-mnote"></p>
+
+  <h2 class="ss-h2">Tres reglas que bastan</h2>
+  <ul class="ss-tips">
+    <li>Una contraseña larga es mejor que una complicada. 16 caracteres son más fuertes que 8 con símbolos.</li>
+    <li>Una contraseña distinta para cada cuenta importante. Cuando hackean un sitio, prueban esa misma contraseña en todos los demás.</li>
+    <li>No hace falta recordar todo: el administrador de contraseñas de Google o de Apple las guarda por usted, gratis. Y en la cuenta principal, active la verificación en dos pasos.</li>
+  </ul>
+  <p class="disclaimer">El tiempo es una estimación para una computadora potente que prueba diez mil millones de intentos por segundo. Eso no significa que una contraseña «fuerte» proteja de todo: no escriba una contraseña en un enlace que llegó en un mensaje ni se la dé a nadie por teléfono.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="¿Cuánto se tardaría en descifrar su contraseña? Un verificador de contraseñas que funciona solo en el celular y no envía nada. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <p class="note"><a href="/kelim/machshev/gibui/">Y después de la contraseña: lista para respaldar el celular <span lang="he" dir="rtl">←</span></a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo saber si una contraseña es segura</h2>
+  <p>¿Cuánto tardaría la computadora de un hacker en adivinar su contraseña? La herramienta responde a esa pregunta y explica qué mejorar. Sirve para quien abre una cuenta nueva, cambia una contraseña o quiere comprobar que la del banco y la del correo sean lo bastante fuertes.</p>
+  <h3>Cómo se usa</h3>
+  <p>Escriba una contraseña en el campo de prueba y verá enseguida qué tan fuerte es y cuánto tardarían en adivinarla. ¿Quiere una nueva? Elija el tipo: muy fuerte, fácil de escribir en el celular o código numérico. Elija la longitud y toque. Puede copiarla, pedir otra o probarla arriba.</p>
+  <h3>La contraseña no sale del celular</h3>
+  <p>La prueba se ejecuta solo dentro de su navegador. La contraseña no se envía a ninguna parte, no se guarda ni se registra. Incluso puede desconectar internet y probar, y funciona igual.</p>
+  <h3>Tres reglas que bastan</h3>
+  <p>Una contraseña larga es mejor que una complicada: 16 caracteres son más fuertes que 8 con símbolos. Use una contraseña distinta para cada cuenta importante, porque cuando hackean un sitio, prueban esa misma contraseña en todos los demás. Y no hace falta recordar todo: el administrador de contraseñas de Google o de Apple las guarda por usted gratis, y en la cuenta principal conviene activar la verificación en dos pasos. El tiempo que se muestra es solo una estimación, y una contraseña fuerte no protege de todo: no escriba una contraseña en un enlace que llegó en un mensaje ni se la dé a nadie por teléfono.</p>
+  <h3>Qué hace fuerte una contraseña</h3>
+  <p>La longitud importa más que los caracteres especiales: una contraseña de 16 letras, solo minúsculas, es más fuerte que una de 8 caracteres con símbolos. Una frase corta que recuerde, con varias palabras sin relación entre sí, es un buen método. Y lo más importante: una contraseña distinta para cada sitio. Cuando hackean un sitio, la contraseña de allí no abrirá su correo ni su banco. Un administrador de contraseñas las recuerda todas por usted.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Es seguro escribir aquí mi contraseña?</summary><p>La prueba se ejecuta solo en su navegador. La contraseña no se envía, no se guarda ni se registra, y puede probar también sin internet.</p></details>
+  <details><summary>¿Qué es mejor, una contraseña larga o complicada?</summary><p>Larga. 16 caracteres son más fuertes que 8 con símbolos.</p></details>
+  <details><summary>¿Cómo recordar muchas contraseñas?</summary><p>No hace falta recordarlas. El administrador de contraseñas de Google o de Apple las guarda por usted, gratis.</p></details>
+  <details><summary>¿Qué tipos de contraseñas crea el generador?</summary><p>Muy fuerte, fácil de escribir en el celular o código numérico, con la longitud que elija.</p></details>
+  <details><summary>¿Cuántos caracteres debe tener una contraseña segura?</summary><p>Al menos 12, y mejor 16 o más. La longitud importa más que los caracteres especiales.</p></details>
+  <details><summary>¿Qué es la verificación en dos pasos?</summary><p>Una capa extra de protección: además de la contraseña, recibe un código en el celular. Aunque la contraseña se filtre, sin el código no se puede entrar. Conviene activarla en el correo y en el banco.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

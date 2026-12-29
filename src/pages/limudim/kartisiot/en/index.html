@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kartisiot_en",
+ "title": "Free Online Flashcards – A Quizlet Alternative | Gilad Rachamim's tools",
+ "description": "Free online flashcards with no sign-up: paste one question and answer per line (from Excel too) and study with spaced repetition.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is spaced repetition?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A study method where a card you know comes back after a longer and longer time, and a card you don't know comes back soon. That way you mostly practice what's hard.\"}}, {\"@type\": \"Question\", \"name\": \"How do I enter many words at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste a list, one line per card, with a separator between question and answer: dash, colon, equals or a tab from Excel. You can also choose your own separator.\"}}, {\"@type\": \"Question\", \"name\": \"Can I share a deck with friends?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Share by link\\\" creates a link, and whoever opens it gets their own copy of the cards. Your progress isn't sent.\"}}, {\"@type\": \"Question\", \"name\": \"Where are the cards saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only on your phone or computer. You can save a backup file and restore from it.\"}}, {\"@type\": \"Question\", \"name\": \"How much time a day should I practice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ten minutes a day is enough for most students. Practicing every day matters more than cramming a lot at once.\"}}, {\"@type\": \"Question\", \"name\": \"Can I move a list from Excel or Google Sheets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Copy two columns, question and answer, and paste. The tab separator is detected automatically.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, with nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-en.js\" defer></script>",
+ "og_title": "Smart study flashcards – free",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Flashcards",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free online flashcards for smart review</h1>
+  <p class="sub">Paste questions and answers, and practice a few minutes a day. What you already know comes back slowly, and what's hard comes back fast.</p>
+</header>
+
+<div class="tool">
+  <div class="share-box" id="fc-incoming" hidden>
+    <b id="fc-in-t" style="color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <span class="note" id="fc-in-ex"></span>
+    <div class="btns"><button class="btn btn-gold" type="button" id="fc-in-add">Add to mine</button><button class="btn btn-line btn-sm" type="button" id="fc-in-no">Not now</button></div>
+  </div>
+  <div id="fc-home">
+    <p class="hk-strip" data-hk="kartisiot" data-goal="5" data-tool="kartisiot" data-what="review" hidden></p>
+    <div class="panel">
+      <div class="field"><label for="fc-deck">Deck</label><select id="fc-deck"></select></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="fc-new">+ New deck</button><button class="btn btn-line btn-sm" type="button" id="fc-ren">Rename</button><button class="linkish" type="button" id="fc-delete">Delete deck</button></div>
+      <div class="stat3"><div><b id="fc-n-due">0</b><span>Due today</span></div><div><b id="fc-n-all">0</b><span>In deck</span></div><div><b id="fc-n-known">0</b><span>Already known</span></div></div>
+      <button class="btn btn-gold btn-block big" type="button" id="fc-start">Start review</button>
+      <div class="btns c"><button class="btn btn-line btn-sm" type="button" id="fc-all">Practice the whole deck</button><button class="btn btn-line btn-sm" type="button" id="fc-share">🔗 Share by link</button></div>
+      <div class="share-box" id="fc-share-box" hidden>
+        <b style="color:var(--cream)">The link to the deck is ready</b>
+        <span class="note" id="fc-share-n"></span>
+        <input type="text" id="fc-share-url" readonly aria-label="Deck link">
+        <div class="btns"><a class="btn btn-gold btn-sm" id="fc-share-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="fc-share-copy">Copy link</button></div>
+        <span class="note">Whoever clicks the link gets their own copy of the cards. Your progress isn't sent, and the cards don't go through any server: they are inside the link itself.</span>
+      </div>
+      <label class="checks"><span style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="fc-rev"> Flip: show the answer and ask what the question is</span></label>
+    </div>
+
+    <div class="panel">
+      <h2>Add cards</h2>
+      <div class="field"><label for="fc-text">One line per card: question, separator, answer</label>
+        <textarea id="fc-text" placeholder="chien - dog What is a prime number? - A number with exactly two divisors 2+2 = 4"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="fc-sep">Separator</label><select id="fc-sep">
+          <option value="auto">Auto-detect</option><option value="dash">Dash ( - )</option><option value="colon">Colon ( : )</option><option value="eq">Equals ( = )</option><option value="tab">Tab (from Excel or Google Sheets)</option><option value="pipe">Pipe ( | )</option><option value="semi">Semicolon ( ; )</option><option value="custom">Other…</option></select></div>
+        <div class="field" id="fc-sep-c-wrap" hidden><label for="fc-sep-c">My separator</label><input id="fc-sep-c" type="text" maxlength="5" placeholder="For example: &gt;&gt;"></div>
+      </div>
+      <button class="btn btn-gold" type="button" id="fc-add">Add to deck</button>
+      <p class="status" id="fc-add-st" role="status"></p>
+      <details><summary>All the cards in the deck (<span id="fc-list-n">0</span>)</summary><ul class="clist" id="fc-list" style="margin-top:.6rem"></ul></details>
+    </div>
+
+    <details class="panel"><summary>How does it work?</summary>
+      <p>Each card sits in one of six "boxes". When you know it, it moves up a box, and the next review moves further away: tomorrow, in 3 days, a week, two weeks, a month. When you don't know it, it goes back to the start and shows up again in the same round. That way you mostly practice what's hard, and remember it over time. The method is called "spaced repetition".</p>
+      <p>Tip: for English words, the 🔊 button reads the word aloud. On a computer, space shows the answer, 1 = I knew it, 2 = I didn't.</p>
+    </details>
+  </div>
+
+  <div id="fc-play" hidden>
+    <div id="fc-cardbox">
+      <div class="fmeta"><span id="fc-pos"></span><button class="say" type="button" id="fc-say" aria-label="Read aloud">🔊</button></div>
+      <div class="fcard" style="margin-top:.5rem" aria-live="polite"><div><div class="q" id="fc-q"></div><div class="a" id="fc-a" hidden></div></div></div>
+      <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="fc-show">Show answer</button></div>
+      <div class="btns" id="fc-judge" hidden style="margin-top:1rem"><button class="btn btn-ok big" type="button" id="fc-yes">I knew it ✓</button><button class="btn btn-no big" type="button" id="fc-no">I didn't know</button></div>
+      <p style="text-align:center;margin-top:1rem"><button class="linkish" type="button" id="fc-stop">Stop and return to decks</button></p>
+    </div>
+    <div id="fc-end" class="sum-box" hidden style="text-align:center">
+      <div class="big-n" id="fc-end-t"></div>
+      <p id="fc-end-n"></p>
+      <div class="btns c" style="margin-top:1rem"><button class="btn btn-gold" type="button" id="fc-back">Back to decks</button><button class="btn btn-line" type="button" id="fc-again">Another round of everything</button></div>
+      <div id="fc-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="local-note"><span>🔒</span><span>The cards are saved only on this phone. No one sees them, not even me.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="fc-copy">Copy the deck as text (to send to a friend)</button><button class="linkish" type="button" id="fc-export">Save a backup file</button><label class="linkish" style="cursor:pointer">Restore from file<input type="file" id="fc-import" accept=".json,application/json" hidden></label></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Free smart study flashcards: paste questions and answers and practice with spaced repetition" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/">All study tools (Hebrew)</a> · Free · No sign-up</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Review flashcards that help you remember over time</h2>
+  <p>The flashcards suit anyone who needs to remember a lot: foreign vocabulary, terms in history and biology, formulas, names and dates. They work for students from elementary school to university, and for parents helping a child prepare for a test.</p>
+  <h3>How to use it</h3>
+  <p>Create a deck and paste one line per card: question, separator and answer, for example chien - dog. The separator is detected automatically, and columns copied from Excel or Google Sheets work too. Then tap "Start review". You see the question, think, and reveal the answer. Knew it? The card comes back in a few days. Didn't? It comes back in the same round, and again tomorrow.</p>
+  <h3>What is spaced repetition</h3>
+  <p>Each card sits in one of six boxes. Each time you know it, it moves up a box and the next review moves further away: tomorrow, in three days, a week, two weeks, a month. So you mostly practice what's hard, and a few minutes a day are enough to remember over time. For English words there is a button that reads the word aloud, and on a computer you can practice with the keyboard.</p>
+  <h3>For parents and teachers</h3>
+  <p>A teacher can prepare a vocabulary deck for the class and send it by link, and every student gets their own copy. Parents can make a deck with their child for the coming test and practice five minutes each evening. You can open several decks, one per subject, and flip a deck to see the answer and ask what the question is. The cards are saved only on the phone, and no one sees them, not even me. You can save a backup file. It's all free with no sign-up.</p>
+  <h3>How many flashcards a day</h3>
+  <p>Ten to twenty new ones a day, plus the reviews the tool brings up. Ten minutes every day beats an hour before the test. Adding a hundred cards in one day means a big pile of reviews all at once a few days later. A small, steady pace keeps the daily review short and pleasant. With a week to go before the test, you can tap "Practice the whole deck" and go over everything, including cards that aren't due yet.</p>
+  <h3>For English exams too</h3>
+  <p>Paste the word list from your teacher: an English word, a dash and the translation. The read-aloud button pronounces the word, so you learn how to say it too. It's worth practicing in reverse as well: check "Flip", see the translation and try to recall the English word. It's harder, and that is exactly why it strengthens memory. Once the words stick, you can practice them in a game against a friend in<a class="gold" href="/limudim/krav-anglit/">English vocabulary duel (Hebrew)</a>.</p>
+  <h3>How to write a good card</h3>
+  <p>A good card asks one thing. "What did Herzl do in 1897?" beats "Tell about Zionism". A short answer is easy to check: you either knew it or you didn't. Break a big topic into several small cards, each with a clear question. For formulas, write when the formula is used as the question, and the formula itself as the answer. And be honest: if the answer only half came to you, tap "I didn't know". The card will come back soon, and that's exactly what's needed.</p>
+  <h3>Online flashcards or paper cards</h3>
+  <p>Paper cards work, but you have to remember on your own which card to review and when. Here the tool does that: each day it shows only what's due and keeps the order. There is no sign-up and no ads, and the cards never leave your device. If you're planning for a test, you can fit the daily review into a<a class="gold" href="/limudim/mivchan/">study plan for a test (Hebrew)</a>.</p>
+  <p>For class review: <a class="gold" href="/limudim/kahoot/">Kahoot in Hebrew (Hebrew)</a> – a ready-made quiz by topic.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is spaced repetition?</summary><p>A study method where a card you know comes back after a longer and longer time, and a card you don't know comes back soon. That way you mostly practice what's hard.</p></details>
+  <details><summary>How do I enter many words at once?</summary><p>Paste a list, one line per card, with a separator between question and answer: dash, colon, equals or a tab from Excel. You can also choose your own separator.</p></details>
+  <details><summary>Can I share a deck with friends?</summary><p>Yes. "Share by link" creates a link, and whoever opens it gets their own copy of the cards. Your progress isn't sent.</p></details>
+  <details><summary>Where are the cards saved?</summary><p>Only on your phone or computer. You can save a backup file and restore from it.</p></details>
+  <details><summary>How much time a day should I practice?</summary><p>Ten minutes a day is enough for most students. Practicing every day matters more than cramming a lot at once.</p></details>
+  <details><summary>Can I move a list from Excel or Google Sheets?</summary><p>Yes. Copy two columns, question and answer, and paste. The tab separator is detected automatically.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, with nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

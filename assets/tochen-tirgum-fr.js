@@ -54,6 +54,14 @@
   var HAS_D = typeof self !== 'undefined' && 'LanguageDetector' in self;
   var detector = null, detectorTried = false, lastForeign = 'en';
 
+  // כרום לפעמים לא מחזיר שום תשובה (דפדפן מוטמע, מודל שלא ירד) – לכל קריאה למנוע המובנה יש זמן קצוב
+  var engineStuck = false;
+  function limit(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (_, bad) { t = setTimeout(function () { bad(new Error('stuck')); }, ms); })])
+      .finally(function () { clearTimeout(t); });
+  }
+
   function scriptGuess(t) {
     var c = function (re) { var m = t.match(re); return m ? m.length : 0; };
     var counts = {
@@ -76,11 +84,11 @@
       try {
         if (!detector && !detectorTried) {
           detectorTried = true;
-          var av = await LanguageDetector.availability();
-          if (av === 'available') detector = await LanguageDetector.create();
+          var av = await limit(LanguageDetector.availability(), 4000);
+          if (av === 'available') detector = await limit(LanguageDetector.create(), 8000);
         }
         if (detector) {
-          var r = await detector.detect(t.slice(0, 600));
+          var r = await limit(detector.detect(t.slice(0, 600)), 5000);
           if (r && r[0] && r[0].confidence > 0.5) {
             var code = String(r[0].detectedLanguage).split('-')[0];
             if (code === 'iw') code = 'he';
@@ -100,8 +108,9 @@
     if (!HAS_T) return 'no';
     var k = pk(a, b);
     if (pairState[k] === 'available') return 'available';
-    try { pairState[k] = await Translator.availability({ sourceLanguage: a, targetLanguage: b }); }
-    catch (e) { pairState[k] = 'no'; }
+    if (engineStuck) return 'no';
+    try { pairState[k] = await limit(Translator.availability({ sourceLanguage: a, targetLanguage: b }), 5000); }
+    catch (e) { if (e && e.message === 'stuck') engineStuck = true; pairState[k] = 'no'; }
     return pairState[k];
   }
 
@@ -112,10 +121,15 @@
     dlBox.hidden = false; prog.style.width = '3%';
     $('tg-dl-t').textContent = 'Chrome télécharge une seule fois le modèle de traduction : ' + NAME[a] + ' ↔ ' + NAME[b] + '. Ensuite, c’est rapide et cela fonctionne même sans connexion.';
     try {
-      var tr = await Translator.create({
+      var timer, arm;
+      var stall = new Promise(function (_, bad) { arm = function (ms) { clearTimeout(timer); timer = setTimeout(function () { bad(new Error('stuck')); }, ms); }; });
+      arm(20000);
+      var making = Translator.create({
         sourceLanguage: a, targetLanguage: b,
-        monitor: function (m) { m.addEventListener('downloadprogress', function (e) { prog.style.width = Math.max(3, Math.round(e.loaded * 100)) + '%'; setStatus('Téléchargement du modèle de traduction… ' + Math.round(e.loaded * 100) + '%'); }); }
+        monitor: function (m) { m.addEventListener('downloadprogress', function (e) { arm(e.loaded >= 1 ? 90000 : 30000); prog.style.width = Math.max(3, Math.round(e.loaded * 100)) + '%'; setStatus('Téléchargement du modèle de traduction… ' + Math.round(e.loaded * 100) + '%'); }); }
       });
+      var tr;
+      try { tr = await Promise.race([making, stall]); } finally { clearTimeout(timer); }
       translators[k] = tr; pairState[k] = 'available';
       track('download');
       return tr;
@@ -181,28 +195,41 @@
     if (a === b) return text;
     var av = await chromeAvail(a, b);
     var tr = null;
-    if (av === 'available') tr = await chromeCreate(a, b);
-    else if ((av === 'downloadable' || av === 'downloading') && fromClick) tr = await chromeCreate(a, b);
+    if (av === 'available' || ((av === 'downloadable' || av === 'downloading') && fromClick)) {
+      try { tr = await chromeCreate(a, b); }
+      catch (err) {
+        if (err && err.name === 'NotAllowedError') { err.needClick = true; throw err; }
+        if (err && err.message === 'stuck') engineStuck = true;
+      }
+    }
     else if (av === 'downloadable' || av === 'downloading') {
       var e = new Error('need-click'); e.needClick = true; throw e;
     }
     var g = applyGlossary(text);
     var joined = null;
-    if (!tr) {
-      // השרת של מיזם הכלים (Gemini / Llama), ואם הוא עמוס או שנגמרה המכסה – MyMemory
-      try { joined = await serverTranslate(g.text, a, b); usedEngine = 'server'; }
-      catch (e) { if (e && e.message === 'too_long') throw e; joined = null; }
-    }
-    if (joined == null) {
+    async function byLines(one) {
       var lines = g.text.split('\n'), res = [];
       for (var i = 0; i < lines.length; i++) {
         var ln = lines[i];
         if (!ln.trim()) { res.push(ln); continue; }
         if (lines.length > 40 && i % 15 === 0) setStatus('Traduction en cours… ' + Math.round(i * 100 / lines.length) + '%');
-        if (tr) { res.push(await tr.translate(ln)); usedEngine = 'chrome'; }
-        else { res.push(await fallbackTranslate(ln, a, b)); usedEngine = 'mm'; }
+        res.push(await one(ln));
       }
-      joined = res.join('\n');
+      return res.join('\n');
+    }
+    if (tr) {
+      try { joined = await byLines(function (ln) { return limit(tr.translate(ln), 30000); }); usedEngine = 'chrome'; }
+      catch (err) { engineStuck = true; delete translators[pk(a, b)]; delete pairState[pk(a, b)]; }
+    }
+    if (joined == null) {
+      if (engineStuck) setStatus('Le traducteur intégré au navigateur ne répond pas, passage au serveur de traduction…');
+      // השרת של מיזם הכלים (Gemini / Llama), ואם הוא עמוס או שנגמרה המכסה – MyMemory
+      try { joined = await serverTranslate(g.text, a, b); usedEngine = 'server'; }
+      catch (e) { if (e && e.message === 'too_long') throw e; joined = null; }
+    }
+    if (joined == null) {
+      joined = await byLines(function (ln) { return fallbackTranslate(ln, a, b); });
+      usedEngine = 'mm';
     }
     var outT = restoreGlossary(joined, g.map);
     if (b === 'he') outT = stripNiqqud(outT);
@@ -241,6 +268,7 @@
   }
 
   function showEngine() {
+    if (engineStuck && (usedEngine === 'server' || usedEngine === 'mm')) { engineEl.textContent = 'Le traducteur intégré au navigateur n’a pas répondu, la traduction a donc été faite par un serveur. Le texte a été envoyé uniquement pour être traduit (notre serveur ou, s’il est occupé, MyMemory).'; return; }
     if (usedEngine === 'chrome') engineEl.textContent = '🔒 Traduit dans votre ordinateur, avec la traduction intégrée du navigateur. Le texte n’est envoyé nulle part.';
     else if (usedEngine === 'server') engineEl.textContent = 'Traduit sur le serveur de traduction du projet d’outils. Le texte est envoyé uniquement pour être traduit et n’est pas conservé chez nous. Dans Chrome sur ordinateur, la traduction se fait dans l’ordinateur.';
     else if (usedEngine === 'image') engineEl.textContent = 'Le texte a été lu à partir de l’image et traduit sur un serveur du projet d’outils. L’image n’est pas conservée.';
@@ -562,8 +590,16 @@
 
   // ---------- תרגום מסמכים: PDF, Word, TXT (נקרא בדפדפן, בלי להעלות את הקובץ) ----------
   var MAX_DOC = 60000;
+  // קובץ שלא מגיע (חיבור תקוע או סינון אינטרנט) לא משאיר את הדף ממתין לנצח
+  function limit(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (ok, bad) { t = setTimeout(function () { bad(new Error('load')); }, ms); })])
+      .finally(function () { clearTimeout(t); });
+  }
   function loadScript(u) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    var s = document.createElement('script');
+    return limit(new Promise(function (ok, bad) { s.src = u; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); }), 45000)
+      .catch(function (e) { s.remove(); throw e; });
   }
   // ב-PDF כל שורה מודפסת נשברת באמצע משפט; מחברים שורות של אותה פסקה כדי שהתרגום יקבל משפט שלם
   function reflow(t) {
@@ -580,8 +616,11 @@
   }
   async function pdfText(buf) {
     if (!window.pdfjsLib) await loadScript('/assets/vendor/pdfjs/pdf.min.js');
+    if (!window.pdfjsLib) throw new Error('load'); // חזר דף חסימה במקום הקובץ
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
-    var doc = await window.pdfjsLib.getDocument({ data: buf }).promise, pages = [];
+    var task = window.pdfjsLib.getDocument({ data: buf }), pages = [], doc;
+    try { doc = await limit(task.promise, 60000); }
+    catch (e) { if (e.message === 'load' || /worker/i.test(e.message)) { task.destroy().catch(function () {}); throw new Error('load'); } throw e; }
     for (var i = 1; i <= doc.numPages; i++) {
       var tc = await (await doc.getPage(i)).getTextContent();
       pages.push(reflow(tc.items.map(function (it) { return (it.str || '') + (it.hasEOL ? '\n' : ''); }).join('').replace(/[ \t]+\n/g, '\n').trim()));
@@ -637,7 +676,10 @@
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { setStatus('Les anciens fichiers Word (.doc) ne sont pas pris en charge. Enregistrez-le au format docx dans Word et réessayez.', true); return; }
       else { setStatus('Vous pouvez traduire un fichier PDF, Word (docx) ou TXT.', true); return; }
-    } catch (e) { setStatus('Impossible de lire le fichier. S’il est protégé par un mot de passe, ouvrez-le et enregistrez-en une copie sans mot de passe.', true); return; }
+    } catch (e) {
+      setStatus(e && e.message === 'load' ? 'Nous n’avons pas pu charger le lecteur PDF. Vérifiez la connexion Internet (votre filtre le bloque peut-être) et réessayez.'
+        : 'Impossible de lire le fichier. S’il est protégé par un mot de passe, ouvrez-le et enregistrez-en une copie sans mot de passe.', true); return;
+    }
     finally { $('tg-docfile').value = ''; }
     text = text.replace(/\r/g, '').trim();
     if (text.replace(/\s/g, '').length < 15) { setStatus('Aucun texte trouvé dans le document – il s’agit probablement d’un scan. Photographiez la page et traduisez-la avec 📷 Photo.', true); return; }
@@ -701,8 +743,19 @@
   function blob64(blob) {
     return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = bad; r.readAsDataURL(blob); });
   }
+  // בקשה לשרת התמלול עם זמן קצוב (גם לקריאת התשובה)
+  async function askTamlul(path, opts, ms) {
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, ms);
+    try {
+      var r = await fetch(TAMLUL + path, Object.assign({ signal: ctl.signal }, opts));
+      if (r.status === 429) throw new Error('limit');
+      return await r.json();
+    } catch (e) { throw e.message === 'limit' ? e : new Error('net'); }
+    finally { clearTimeout(timer); }
+  }
   async function fromVoice(file) {
     if (!file) return;
+    clearTimeout(tmr); // תרגום מושהה של התיבה לא ידרוס את הודעות ההקלטה
     if (file.size > 5e6) { setStatus('L’enregistrement est trop long pour cet outil (environ 5 minutes maximum). Pour un long enregistrement en hébreu, utilisez l’outil de transcription (/kelim/tamlul/), puis collez le texte.', true); return; }
     $('tg-voice').disabled = true;
     track('voice');
@@ -712,13 +765,12 @@
         // עברית: התמלול של כלי התמלול (מודל ivrit.ai), ואז תרגום
         setStatus('Envoi de l’enregistrement pour transcription…');
         fetch(TAMLUL + '/warm', { method: 'POST' }).catch(function () {});
-        var r = await fetch(TAMLUL + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: 'he' }) });
-        if (r.status === 429) throw new Error('limit');
-        var j = await r.json(); if (!j.token) throw new Error(j.error || 'run');
+        var j = await askTamlul('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: 'he' }) }, 90000);
+        if (!j.token) throw new Error(j.error || 'run');
         var t0 = Date.now(), segs = null;
         while (!segs) {
           await new Promise(function (ok) { setTimeout(ok, Date.now() - t0 < 120e3 ? 1500 : 3000); });
-          var s2 = await (await fetch(TAMLUL + '/status/' + j.token)).json();
+          var s2 = await askTamlul('/status/' + j.token, {}, 30000);
           if (s2.status === 'COMPLETED') segs = s2.segments || [];
           else if (s2.status === 'FAILED' || s2.status === 'CANCELLED' || s2.error) throw new Error('failed');
           else setStatus(s2.status === 'IN_QUEUE' ? 'En file d’attente pour la transcription. La première fois, cela peut prendre une minute…' : 'Transcription de l’enregistrement…');
@@ -745,7 +797,7 @@
       setStatus('✓ Enregistrement traduit' + (d.from && NAME[d.from] ? ' (' + NAME[d.from] + ' ← ' + NAME[to] + ')' : ''));
       remember(d.src, d.t, d.from || 'auto', to);
     } catch (e) {
-      setStatus(e && e.message === 'limit' ? 'Vous avez atteint le nombre de transcriptions pour aujourd’hui. Vous pourrez réessayer demain.' : 'Impossible de traduire l’enregistrement. Réessayez, ou essayez un autre fichier audio (ogg, mp3, m4a).', true);
+      setStatus(e && e.message === 'limit' ? 'Vous avez atteint le nombre de transcriptions pour aujourd’hui. Vous pourrez réessayer demain.' : e && e.message === 'net' ? 'Le serveur de transcription ne répond pas. Vérifiez la connexion Internet (votre filtre le bloque peut-être) et réessayez.' : 'Impossible de traduire l’enregistrement. Réessayez, ou essayez un autre fichier audio (ogg, mp3, m4a).', true);
     } finally { $('tg-voice').disabled = false; $('tg-voicefile').value = ''; }
   }
   $('tg-voice').addEventListener('click', function () { $('tg-voicefile').click(); });

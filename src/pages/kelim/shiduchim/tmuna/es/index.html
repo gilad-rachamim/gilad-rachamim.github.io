@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shiduchim_tmuna_es",
+ "title": "Imagen para tarjeta de shiduj: recorte, edítela",
+ "description": "Imagen para tarjeta de shiduj desde una foto del celular: recorte al rostro, más luz, fondo limpio y descarga. Gratis, sin subirla. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Mi foto se sube al servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo el proceso se hace en su navegador y la foto no se envía a ningún lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin límite de fotos y sin marca de agua.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tamaño de foto conviene para la tarjeta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una proporción de 4 por 5, vertical, sirve para la tarjeta y para WhatsApp. También puede elegir un cuadrado.\"}}, {\"@type\": \"Question\", \"name\": \"El fondo no se recortó bien, ¿qué hago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tome la foto ante un fondo claro y uniforme, elija \\\"Desenfocado\\\" para disimular imperfecciones o use la herramienta de quitar fondo del sitio.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta alisa la piel o cambia el rostro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo recorte, luz, contraste, calidez y fondo. Así la otra parte lo ve de verdad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas fotos poner en la tarjeta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una buena es mejor que varias regulares. Si el shadján pide más, envíe también una de cuerpo entero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué foto de perfil conviene para una tarjeta de shiduj?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una foto reciente y clara, con luz de día, sonrisa natural y fondo simple. Es mejor una buena que varias regulares, y que en ella se vea como en la vida real.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-es.js\" defer></script><script src=\"/assets/shiduchim-tmuna-es.js\" defer></script>",
+ "og_title": "Imagen para tarjeta de shiduj: recorte, edítela",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Shidujim: conexión para la vida",
+   "/kelim/shiduchim/es/"
+  ],
+  [
+   "Imagen para tarjeta",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Imagen para tarjeta de shiduj: recorte, luz y fondo</h1>
+  <p class="sub">Elija una foto del celular y la herramienta recorta alrededor del rostro, aclara y limpia el fondo. Todo ocurre en su dispositivo: la foto no se envía a nadie.</p>
+</header>
+<a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/">Hoy está libre para dedicar<small>Dedique un día o una semana: proyecto de jésed, sin fines de lucro</small></a>
+<section class="k-sec" aria-label="Elegir imagen">
+  <div class="k-form">
+    <label class="sh-f">Elija una foto (JPG o PNG)<input type="file" id="st-file" accept="image/*"></label>
+    <p class="sh-msg" id="st-msg" role="status"></p>
+  </div>
+</section>
+<section class="k-sec" id="st-demo" aria-labelledby="st-demo-h">
+  <h2 id="st-demo-h">Ejemplo: antes y después (ilustración)</h2>
+  <div class="sh-ba">
+    <figure><canvas id="st-before" width="400" height="500" role="img" aria-label="Ilustración de antes: una figura pequeña y oscura sobre un fondo cargado"></canvas><figcaption>Antes: lejos, oscura, fondo cargado</figcaption></figure>
+    <figure><canvas id="st-after" width="400" height="500" role="img" aria-label="Ilustración de después: un rostro cercano e iluminado sobre fondo limpio"></canvas><figcaption>Después: cerca, iluminada, fondo limpio</figcaption></figure>
+  </div>
+</section>
+<section class="k-sec" id="st-work" hidden aria-label="Editar la foto">
+  <canvas class="sh-stage" id="st-canvas" role="img" aria-label="Su foto después de la edición"></canvas>
+  <div class="k-form" style="margin-top:1rem">
+    <div class="sh-row"><button type="button" class="btn btn-line" id="st-auto">Mejora automática</button></div>
+    <div class="sh-f"><span>Fondo</span><div class="sh-chips" id="st-bg" role="group" aria-label="Fondo"><button type="button" value="orig" aria-pressed="true">Original</button><button type="button" value="blur" aria-pressed="false">Desenfocado</button><button type="button" value="white" aria-pressed="false">Blanco</button><button type="button" value="tchelet" aria-pressed="false">Celeste</button><button type="button" value="krem" aria-pressed="false">Crema</button><button type="button" value="menta" aria-pressed="false">Menta</button></div></div>
+    <div class="sh-f"><span>Formato</span><div class="sh-chips" id="st-ratio" role="group" aria-label="Forma de la foto"><button type="button" value="0.8" aria-pressed="true">Vertical 4:5</button><button type="button" value="1" aria-pressed="false">Cuadrado</button></div></div>
+    <label class="sh-range"><span lang="he" dir="rtl">אור</span><input type="range" id="st-light" min="-40" max="60" value="0"></label>
+    <label class="sh-range">Contraste<input type="range" id="st-contrast" min="-30" max="30" value="0"></label>
+    <label class="sh-range">Calidez<input type="range" id="st-warm" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Ampliar<input type="range" id="st-zoom" min="1" max="3" step="0.02" value="1"></label>
+    <label class="sh-range">Derecha e izquierda<input type="range" id="st-dx" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Arriba y abajo<input type="range" id="st-dy" min="-60" max="60" value="0"></label>
+    <div class="sh-row"><button type="button" class="sh-big" id="st-card">Poner en mi tarjeta</button><button type="button" class="btn btn-line" id="st-dl">Quitar la foto</button></div>
+  </div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué foto poner en una tarjeta de shiduj</h2>
+  <p>La foto de la tarjeta debe mostrarlo como se verá en la cita: reciente, clara y agradable. No tiene que ser de un fotógrafo. Un celular, buena luz y un amigo paciente bastan. Quien recibe la tarjeta debe ver el rostro, la mirada y la sonrisa, y no tener que buscarlo dentro de un paisaje.</p>
+  <h3><span lang="he" dir="rtl">אור</span></h3>
+  <p>Lo más favorecedor: junto a una ventana, o afuera por la mañana y en la hora antes del atardecer, cuando la luz es suave. Póngase de cara a la luz, no de espaldas. El sol directo del mediodía crea sombras duras, y el flash de cerca aplana el rostro.</p>
+  <h3>Distancia y ángulo</h3>
+  <p>La cámara a la altura de los ojos o un poco más arriba, a un metro y medio como mínimo. Una selfie de cerca agranda la nariz y distorsiona. Mejor pedir a alguien que tome la foto, o apoyar el celular y usar el temporizador.</p>
+  <h3>Fondo</h3>
+  <p>Una pared clara, plantas o un fondo lejano y tranquilo. Si el fondo está cargado, elija aquí "Desenfocado" o un color uniforme. Para un recorte muy preciso también hay <a class="gold" href="/kelim/machshev/hasarat-reka/">Quitar el fondo de una imagen</a>.</p>
+  <h3>Ropa y expresión</h3>
+  <p>Ropa con la que se sienta bien, respetable y conocida para usted. Un solo color limpio funciona bien. La sonrisa auténtica aparece cuando uno se ríe justo antes de la foto: tome muchas y elija una.</p>
+  <h3>Qué no poner</h3>
+  <p>Una foto grupal, una foto recortada donde quedó la mano de otra persona, anteojos de sol, filtros que cambian el rostro y una foto vieja. La herramienta solo mejora la luz, el recorte y el fondo: no cambia los rasgos.</p>
+  <h3>Cómo funciona la herramienta</h3>
+  <p>La detección del rostro y la separación del fondo funcionan dentro del navegador. La primera vez se cargan algunos megabytes, así que conviene conectarse a una buena red. No hay subida, ni cuenta, ni guardado de nuestro lado.</p>
+  <h3>Foto con ayuda de un amigo, paso a paso</h3>
+  <p>Fije diez minutos a una hora con buena luz. Limpie el lente con un paño suave. El amigo se para a dos pasos, sostiene el celular en vertical a la altura de los ojos y usa la cámara trasera. Hablen mientras tanto para que la expresión sea natural y tome veinte fotos seguidas. Luego elija tres y pregunte a alguien cercano cuál se parece más a usted en un buen día.</p>
+  <h3>Proporción y tamaño de la foto</h3>
+  <p>Una foto vertical sirve para la mayoría de las tarjetas, porque el rostro ocupa espacio. En la herramienta elija la proporción, amplíe y mueva hasta que quede un poco de aire sobre la cabeza y se vean los hombros. No recorte demasiado cerca: en nuestra tarjeta la foto se muestra en un círculo y las esquinas no se ven.</p>
+  <h3>Cuánto retocar</h3>
+  <p>Poco. Aclarar levemente y dar tonos cálidos ayuda a una foto tomada dentro de casa. Si la piel se ve demasiado blanca o anaranjada, regrese el control. Después de cambiar el fondo, amplíe y revise la línea del cabello y los hombros. Si el recorte no quedó limpio, mejor elegir "Desenfocado" o dejar el fondo original.</p>
+  <h3>A quién enviar la foto</h3>
+  <p>Envíe una foto personal solo a alguien en quien confíe, y puede pedirle que no la reenvíe sin preguntar. Hay quien prefiere enviar primero una tarjeta sin foto y adjuntarla cuando hay interés de ambas partes. Eso también está muy bien.</p>
+  <h3>Imagen para tarjeta de shiduj en un celular viejo</h3>
+  <p>También con un celular sencillo se puede lograr un buen resultado. Limpie el lente, tome la foto junto a una ventana y use la cámara trasera. Si el archivo es muy pesado, no hay problema: la herramienta lo reduce sola a un tamaño razonable para la tarjeta, sin pérdida apreciable de nitidez. Si la detección automática del rostro no funcionó, mueva y amplíe a mano; toma unos segundos.</p>
+  <h3>Preguntas antes de elegir la foto</h3>
+  <p>¿Quien me conoce me reconocería de inmediato? ¿La foto se tomó en el último año? ¿Me veo en ella como en un día normal y feliz? ¿No hay en ella otras personas, documentos o datos identificativos en el fondo, como el número de una casa o el cartel de una calle? Si la respuesta a todo es sí, la foto está lista para la tarjeta.</p>
+  <h3>Y después de la foto</h3>
+  <p>Al pulsar "Poner en mi tarjeta", la foto pasa a <a class="gold" href="/kelim/shiduchim/kartis/">Ficha de shiduj</a>. Desde allí puede descargarla y enviarla, e inscribirse en <a class="gold" href="/kelim/shiduchim/">Kesher LeJaim, el sitio de shiduj</a>. Para cambiar el tamaño y el peso del archivo hay <a class="gold" href="/kelim/machshev/tmuna/">herramientas de imágenes</a>.</p>
+  <h3>Foto de perfil para shidujim</h3>
+  <p>La foto de perfil para shidujim debe ser sencilla: rostro claro, luz suave y sonrisa natural. Una buena foto de perfil lo muestra como se ve en un día normal, por eso es mejor una reciente del último año. Esto vale para todo el que busca una relación seria, a cualquier edad y en cualquier estado civil, y también para quien empieza de nuevo tras un largo tiempo y quiere una foto que le haga sentirse bien.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Mi foto se sube al servidor?</summary><p>No. Todo el proceso se hace en su navegador y la foto no se envía a ningún lado.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin límite de fotos y sin marca de agua.</p></details>
+  <details><summary>¿Qué tamaño de foto conviene para la tarjeta?</summary><p>Una proporción de 4 por 5, vertical, sirve para la tarjeta y para WhatsApp. También puede elegir un cuadrado.</p></details>
+  <details><summary>El fondo no se recortó bien, ¿qué hago?</summary><p>Tome la foto ante un fondo claro y uniforme, elija "Desenfocado" para disimular imperfecciones o use la herramienta de quitar fondo del sitio.</p></details>
+  <details><summary>¿La herramienta alisa la piel o cambia el rostro?</summary><p>No. Solo recorte, luz, contraste, calidez y fondo. Así la otra parte lo ve de verdad.</p></details>
+  <details><summary>¿Cuántas fotos poner en la tarjeta?</summary><p>Una buena es mejor que varias regulares. Si el shadján pide más, envíe también una de cuerpo entero.</p></details>
+  <details><summary>¿Qué foto de perfil conviene para una tarjeta de shiduj?</summary><p>Una foto reciente y clara, con luz de día, sonrisa natural y fondo simple. Es mejor una buena que varias regulares, y que en ella se vea como en la vida real.</p></details>
+</section>
+<!--/seo-txt-->
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">Reglamento de Kesher LeJaim</a> · <a class="gold" href="/kelim/pratiut/#kesher">Privacidad</a></p>

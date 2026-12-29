@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_sql_ru",
+ "title": "Тренажер SQL онлайн: 12 задач от SELECT до JOIN",
+ "description": "Тренажер SQL онлайн на русском, без установки: пишите запросы к настоящей базе SQLite прямо в браузере – студенты, курсы и оценки. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.sq-status{color:var(--muted);font-size:.88rem;margin-bottom:.6rem}.sq-schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.45rem;direction:ltr;margin-bottom:.9rem}.sq-schema div{padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;color:var(--body);line-height:1.5}.sq-schema b{color:var(--gold);display:block}.sq-ex{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .8rem}.sq-ex button{padding:.3rem .65rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);font:inherit;font-size:.85rem;cursor:pointer}.sq-ex button[aria-current]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.sq-ex button.ok{color:#9fd39b}.sq-task{padding:.7rem .85rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:8px;color:var(--parchment);line-height:1.6}.sq-task b{color:var(--cream)}.sq-in{width:100%;min-height:7.5rem;margin-top:.7rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.3);color:#e9f5e1;resize:vertical;unicode-bidi:plaintext}.sq-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sq-hint,.sq-sol{padding:.55rem .75rem;border-radius:10px;background:rgba(255,255,255,.03);color:var(--parchment);margin-top:.4rem}.sq-sol{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;white-space:pre-wrap;unicode-bidi:plaintext}.sq-ok{color:#9fd39b;font-weight:600;margin:.5rem 0}.sq-no{color:#f0a39b;margin:.5rem 0}.sq-tw{overflow-x:auto;margin-top:.4rem;max-height:24rem;overflow-y:auto}.sq-t{border-collapse:collapse;width:100%;font-size:.9rem}.sq-t th,.sq-t td{padding:.35rem .55rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:start;white-space:nowrap}.sq-t th{color:var(--gold);position:sticky;top:0;background:var(--bg,#0f1d1c)}.sq-t i{color:var(--muted)}.sq-prog{color:var(--muted);font-size:.88rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Нужно ли что-то устанавливать для практики?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. База данных работает в браузере, без установки и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Какие темы охватывают задачи?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"SELECT, WHERE, GROUP BY, HAVING, JOIN, подзапросы и вопросы в стиле собеседования. 12 задач по возрастанию сложности.\"}}, {\"@type\": \"Question\", \"name\": \"Как проверяется ответ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По результату запроса, а не по тому, как вы его записали. Принимается любой запрос, возвращающий правильный результат.\"}}, {\"@type\": \"Question\", \"name\": \"Подходит ли то, что здесь учат, и для MySQL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Большая часть того, что пишут здесь, работает и в MySQL, и в PostgreSQL.\"}}, {\"@type\": \"Question\", \"name\": \"Чем WHERE отличается от HAVING?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WHERE фильтрует строки до группировки, а HAVING фильтрует группы после GROUP BY, например по COUNT или AVG.\"}}, {\"@type\": \"Question\", \"name\": \"Чем INNER JOIN отличается от LEFT JOIN?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"INNER JOIN возвращает только строки, у которых есть совпадение в обеих таблицах. LEFT JOIN возвращает все строки левой таблицы, даже без совпадения.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/vendor/sqljs/sql-wasm-1.10.3.js\" defer></script><script src=\"/assets/tichnut-sql-ru.js\" defer></script>",
+ "og_title": "Тренажер SQL онлайн: 12 задач от SELECT до JOIN",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Тренажер SQL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Тренажер SQL онлайн бесплатно: от SELECT до JOIN</h1>
+  <p class="sub">Настоящая база данных работает прямо в вашем браузере. Пишите запрос, смотрите результат и проверяйте себя на 12 задачах – от SELECT до вопросов с собеседований.</p>
+</header>
+<div class="tool">
+  <p class="sq-status" id="sq-status"></p>
+  <div class="sq-schema" aria-label="Таблицы">
+    <div><b>students</b>id, name, city, year</div>
+    <div><b>courses</b>id, title, credits, dept</div>
+    <div><b>grades</b>student_id, course_id, grade</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:var(--cream)">Задачи</b><span class="sq-prog" id="sq-prog"></span></div>
+  <div class="sq-ex" id="sq-ex"></div>
+  <p class="sq-task" id="sq-task"></p>
+  <textarea id="sq-in" class="sq-in" spellcheck="false" autocomplete="off" aria-label="Запрос" placeholder="SELECT ..."></textarea>
+  <div class="sq-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="sq-check">Проверить (Ctrl+Enter)</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-run">Только выполнить</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-hint-b">Подсказка</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-sol-b">Решение</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-reset">Сбросить базу</button>
+  </div>
+  <p class="sq-hint" id="sq-hint" hidden></p>
+  <p class="sq-sol" id="sq-sol" hidden></p>
+  <div id="sq-out" aria-live="polite"></div>
+  <p class="tn-shut">💛 Этот инструмент бесплатный и без рекламы. Я делаю его сам и оплачиваю из своего кармана, с любовью. Если он вам помогает, <a class="gold" href="/kelim/tichnut/ru/#shutafim">можно стать партнёрами проекта</a>: спонсорство, упражнение, которое вы напишете, или небольшая поддержка.</p>
+  <p class="disclaimer">База – это SQLite, работающий в вашем браузере (sql.js): можно и INSERT, UPDATE и CREATE, ничего не сломав, а «Сбросить базу» всё вернёт. Большая часть написанного здесь работает и в MySQL и PostgreSQL. Ответ проверяется по результату, а не по тому, как вы его написали.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Практика SQL в браузере с автоматической проверкой – 12 задач от SELECT до JOIN. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить однокурснику</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">SQL учат на практике, а не по книгам</h2>
+  <p>SQL осваивают только тогда, когда сами пишут запросы. Тренажер подходит студентам информатики и инженерии на курсе баз данных, тем, кто готовится к первому собеседованию, начинающим аналитикам и всем, кто хочет научиться извлекать данные, ничего не устанавливая.</p>
+  <h3>Что есть в тренажере</h3>
+  <p>В вашем браузере работает настоящая база данных с тремя таблицами: студенты, курсы и оценки. Вы пишете запрос, нажимаете кнопку и видите результат. Есть 12 задач по возрастанию сложности: SELECT и WHERE, затем GROUP BY и HAVING, а в конце JOIN, подзапросы и вопросы в стиле собеседования. Объяснения на русском.</p>
+  <h3>Автоматическая проверка, подсказка и решение</h3>
+  <p>Каждая задача проверяется автоматически. Ответ проверяется по результату, а не по способу записи, поэтому принимается любой правильный запрос. Застряли? Есть подсказка, а при необходимости и решение. Можно также просто выполнить свой запрос и посмотреть, что получится.</p>
+  <h3>Сломать ничего нельзя</h3>
+  <p>База – это SQLite, работающий в вашем браузере. Можно пробовать и INSERT, UPDATE и CREATE, а кнопка «Сбросить базу» вернёт всё в исходное состояние. Большая часть того, что пишут здесь, работает и в MySQL, и в PostgreSQL.</p>
+  <p>Тренажер бесплатный и без рекламы, это один из инструментов для программистов в нашем проекте. Тем, кто готовится к собеседованиям, есть также подготовка к первому техническому собеседованию и симулятор собеседования с задачами по коду, которые проверяются в браузере.</p>
+  <h3>Порядок, в котором SQL выполняется на самом деле</h3>
+  <p>SELECT пишут в начале, но база выполняет запрос в другом порядке: FROM и JOIN, затем WHERE, GROUP BY, HAVING и только потом SELECT и ORDER BY. Поэтому нельзя использовать WHERE для результата COUNT, и для этого есть HAVING. Кто понимает этот порядок, решает половину вопросов на собеседовании.</p>
+  <h3>Что спрашивают на собеседовании</h3>
+  <p>Частые вопросы: студент с самым высоким средним баллом на каждом курсе, курсы без единого записавшегося (LEFT JOIN с IS NULL), вторая по величине оценка и кто записался больше чем на три курса (GROUP BY с HAVING). Всё это есть в задачах здесь. Для полной подготовки есть: <a class="gold" href="/kelim/tichnut/reayon-tech/ru/">Подготовка к техническому собеседованию</a> и <a class="gold" href="/kelim/tichnut/simulator/en/">симулятор собеседования (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Нужно ли что-то устанавливать для практики?</summary><p>Нет. База данных работает в браузере, без установки и без регистрации.</p></details>
+  <details><summary>Какие темы охватывают задачи?</summary><p>SELECT, WHERE, GROUP BY, HAVING, JOIN, подзапросы и вопросы в стиле собеседования. 12 задач по возрастанию сложности.</p></details>
+  <details><summary>Как проверяется ответ?</summary><p>По результату запроса, а не по тому, как вы его записали. Принимается любой запрос, возвращающий правильный результат.</p></details>
+  <details><summary>Подходит ли то, что здесь учат, и для MySQL?</summary><p>Большая часть того, что пишут здесь, работает и в MySQL, и в PostgreSQL.</p></details>
+  <details><summary>Чем WHERE отличается от HAVING?</summary><p>WHERE фильтрует строки до группировки, а HAVING фильтрует группы после GROUP BY, например по COUNT или AVG.</p></details>
+  <details><summary>Чем INNER JOIN отличается от LEFT JOIN?</summary><p>INNER JOIN возвращает только строки, у которых есть совпадение в обеих таблицах. LEFT JOIN возвращает все строки левой таблицы, даже без совпадения.</p></details>
+</section>
+<!--/seo-txt-->

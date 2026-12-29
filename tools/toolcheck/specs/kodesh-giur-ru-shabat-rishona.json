@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/giur/ru/shabat-rishona/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[data-k=\"b1\"]"
+  },
+  {
+   "click": "input[data-k=\"b2\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sr-pc",
+  "contains": "2 из 15"
+ }
+}

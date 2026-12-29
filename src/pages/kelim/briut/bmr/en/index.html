@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "briut_bmr_en",
+ "title": "BMR TDEE Calculator: Find Your Daily Burn",
+ "description": "BMR TDEE calculator with two formulas and a calorie deficit table: see your metabolism at rest and your daily burn in seconds. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal36.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a normal BMR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no single normal number. In adults results range roughly from 1,200 to 2,000 calories, depending on weight, height, age and sex.\"}}, {\"@type\": \"Question\", \"name\": \"How do you raise your BMR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The practical way is strength training that preserves and builds muscle mass, along with enough sleep and regular eating. The effect is gradual.\"}}, {\"@type\": \"Question\", \"name\": \"Should I eat according to BMR or TDEE?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to TDEE. BMR is only the expenditure at rest, with no movement at all.\"}}, {\"@type\": \"Question\", \"name\": \"How accurate is the calculation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is a statistical estimate. For a particular person the gap can reach a few hundred calories, so check against your actual weight.\"}}, {\"@type\": \"Question\", \"name\": \"Why do the two formulas give different numbers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"They were developed on different groups of people at different times. Mifflin is newer and suits most people.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculation is done in your browser and nothing is sent.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal36-en.js\" defer></script>",
+ "og_title": "BMR TDEE Calculator: Find Your Daily Burn",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Health",
+   "/kelim/briut/en/"
+  ],
+  [
+   "BMR calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>BMR TDEE calculator</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads. And hundreds more tools as a gift.</p>
+  <p class="sub">Your metabolism at rest and your daily expenditure. An example is already shown: a 30-year-old man, 75 kg, 175 cm. Replace it with your own details.</p>
+</header>
+
+<section class="k-sec g36" data-g36="bmr">
+<div class="g36-card"><div class="g36-grid"><label class="g36-f">Sex<select data-gender><option value="m" selected>Male</option><option value="f">Female</option></select></label><label class="g36-f">Age<input type="number" data-age value="30" min="15" max="100" inputmode="numeric"></label><label class="g36-f">Weight in kilograms<input type="number" data-weight value="75" min="30" max="300" inputmode="numeric"></label><label class="g36-f">Height in centimeters<input type="number" data-height value="175" min="120" max="230" inputmode="numeric"></label><label class="g36-f">Activity level<select data-activity><option value="1.2">Little or no activity</option><option value="1.375" selected>Light: 1 to 3 times a week</option><option value="1.55">Moderate: 3 to 5 times</option><option value="1.725">High: 6 to 7 times</option><option value="1.9">Very high, or physical work</option></select></label></div><p data-err role="alert" hidden>The calculator is meant for ages 15 to 100, weight 30 to 300 kg and height 120 to 230 cm.</p><div data-out><div class="g36-res" aria-live="polite"><div>BMR by Mifflin<div class="g36-big" data-mif>1,699</div>calories a day</div><div>BMR by Harris-Benedict<div class="g36-big" data-har>1,763</div>calories a day</div><div>TDEE, daily expenditure<div class="g36-big" data-tdee>2,336</div>calories a day</div></div><p>At complete rest your body burns about <b data-hour>71</b> calories every hour.</p><h2>Daily expenditure at each activity level</h2><table class="g36-table"><thead><tr><th scope="col">Activity</th><th scope="col">Factor</th><th scope="col">TDEE</th></tr></thead><tbody data-levels></tbody></table><h2>By goal</h2><table class="g36-table"><thead><tr><th scope="col">Goal</th><th scope="col">Difference</th><th scope="col">calories a day</th></tr></thead><tbody data-goals></tbody></table><p data-warn role="status" hidden>Note: a 500-calorie deficit would bring you to a very low intake. Talk to a dietitian or doctor before a plan like that.</p></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>What is BMR</h2>
+  <p>BMR, short for Basal Metabolic Rate, is your basic metabolism: the amount of energy the body uses just to stay alive at complete rest. The heart beats, the lungs breathe, the brain works, body heat is kept up and cells renew. All of this happens even if you don't get out of bed all day.</p><p>For most people this is the largest part of daily energy expenditure, roughly sixty to seventy percent of it. Movement, exercise and digestion add the rest.</p>
+<h2>The difference between BMR and TDEE</h2>
+  <p>TDEE is your total daily expenditure: the BMR plus everything you do. A TDEE calculator multiplies the BMR by a factor according to activity level. When planning meals, look at the TDEE, not the BMR.</p><table class="g36-table"><tr><th scope="col"></th><th scope="col">BMR</th><th scope="col">TDEE</th></tr><tr><td>What is measured</td><td>Complete rest</td><td>A whole day including movement</td></tr><tr><td>In the example (man, 30, 75 kg, 175 cm)</td><td>1,699</td><td>2,336 with light activity</td></tr><tr><td>What it's used for</td><td>Basis for calculation</td><td>Planning daily intake</td></tr></table>
+<h2>The Mifflin-St Jeor formula</h2>
+  <p>This formula was published in 1990 and is considered today the most accurate for most adults when body fat percentage is unknown.</p><ul><li>Male: 10 × weight + 6.25 × height − 5 × age + 5</li><li>Female: 10 × weight + 6.25 × height − 5 × age − 161</li></ul><p>Example: a 30-year-old woman, 65 kg, 165 cm: 650 + 1,031 − 150 − 161, about 1,370 calories.</p>
+<h2>The Harris-Benedict formula</h2>
+  <p>The older formula, from 1919. Calculated here in the updated 1984 version.</p><ul><li>Male: 88.362 + 13.397 × weight + 4.799 × height − 5.677 × age</li><li>Female: 447.593 + 9.247 × weight + 3.098 × height − 4.330 × age</li></ul><p>It usually gives a slightly higher number than Mifflin. Seeing both side by side shows that this is an estimate with a range, not a number exact to the calorie.</p>
+<h2>Which formula to choose</h2>
+  <p>Start with Mifflin. If the gap between the two results is small, it makes no practical difference. If you know your body fat percentage, especially athletes with a lot of muscle, you can use the Katch-McArdle formula: 370 plus 21.6 times lean mass in kilograms. A lab test (indirect calorimetry) is the way to actually measure it.</p>
+<h2>What affects BMR</h2>
+  <ul><li>Muscle mass: muscle uses more energy than fat, so two people of the same weight can get different results in practice.</li><li>Age: the rate declines slowly over the years, partly because of muscle loss.</li><li>Sex: men on average have more muscle mass.</li><li>A bigger, taller body uses more.</li><li>Pregnancy, breastfeeding, fever and illness raise energy use.</li><li>Thyroid problems can raise or lower it.</li><li>An extreme, prolonged diet lowers the rate.</li></ul>
+<h2>Examples by age and sex</h2>
+  <p>To get a feel for the numbers, here are the Mifflin results for different people with light activity:</p><table class="g36-table"><tr><th scope="col">Sex</th><th scope="col">Age</th><th scope="col">Weight and height</th><th scope="col">BMR</th><th scope="col">TDEE</th></tr><tr><td>Male</td><td>20</td><td>70 kg, 178 cm</td><td>1,718</td><td>2,362</td></tr><tr><td>Male</td><td>30</td><td>75 kg, 175 cm</td><td>1,699</td><td>2,336</td></tr><tr><td>Male</td><td>50</td><td>85 kg, 175 cm</td><td>1,699</td><td>2,336</td></tr><tr><td>Female</td><td>20</td><td>55 kg, 165 cm</td><td>1,320</td><td>1,815</td></tr><tr><td>Female</td><td>30</td><td>65 kg, 165 cm</td><td>1,370</td><td>1,884</td></tr><tr><td>Female</td><td>50</td><td>70 kg, 162 cm</td><td>1,302</td><td>1,790</td></tr></table><p>Note the gap between age 30 and age 50 and between men and women. These are averages: an athlete or someone doing physical work will get different values, so enter your own details rather than copying a row from the table.</p>
+<h2>How to choose an activity level</h2>
+  <p>This is the choice that affects the result most, and most people tend to overestimate it. Someone with a desk job who exercises three times a week is usually between light and moderate activity. A nurse, waiter or construction worker who stands and walks most of the day needs a higher factor even without a gym.</p><p>When in doubt, choose the lower of the two levels and adjust according to what actually happens to your weight. A watch or phone that counts steps can help you see whether your day is really active.</p>
+<h2>Calorie deficit based on TDEE</h2>
+  <p>A calorie deficit means eating less than you burn. A deficit of 300 to 500 calories a day is a common range for gradual weight loss. At the start weight may drop faster because of fluids, then it steadies.</p><p>Eating much less than your BMR for a long time without supervision is not recommended. After losing a few kilograms, calculate again, because a lighter body burns less.</p>
+<h2>How to use the result in practice</h2>
+  <p>Take the TDEE as your starting point, eat about that much for two or three weeks and weigh yourself a few times a week, in the morning. If your weight is stable, you've found your intake. If it went up or down, adjust by 100 to 200 calories.</p><p>For a daily menu, a food table and a split into protein, carbohydrates and fat there is a separate <a class="gold" href="/kelim/briut/kaloriot/en/">daily calorie calculator (in Hebrew)</a> .</p>
+<h2>When not to rely on a calculator</h2>
+  <p>The calculator suits healthy adults. Children and teens who are still growing, pregnant or breastfeeding women, anyone with a chronic illness or eating disorder, and frail older people need a personal assessment by a professional. The result is general information and not medical advice.</p>
+<h2>More health tools</h2>
+  <p>Everything runs in your browser, and your data stays with you.</p><p><a class="gold" href="/kelim/briut/en/">All health tools</a> · <a class="gold" href="/kelim/briut/kaloriot/en/">Calorie calculator</a> · <a class="gold" href="/kelim/briut/bmi/en/">BMI calculator</a> · <a class="gold" href="/kelim/briut/madadim/en/">Health tracker</a> · <a class="gold" href="/kelim/maakav-hergelim/">Habit tracker (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is a normal BMR?</summary><p>There is no single normal number. In adults results range roughly from 1,200 to 2,000 calories, depending on weight, height, age and sex.</p></details>
+  <details><summary>How do you raise your BMR?</summary><p>The practical way is strength training that preserves and builds muscle mass, along with enough sleep and regular eating. The effect is gradual.</p></details>
+  <details><summary>Should I eat according to BMR or TDEE?</summary><p>According to TDEE. BMR is only the expenditure at rest, with no movement at all.</p></details>
+  <details><summary>How accurate is the calculation?</summary><p>It is a statistical estimate. For a particular person the gap can reach a few hundred calories, so check against your actual weight.</p></details>
+  <details><summary>Why do the two formulas give different numbers?</summary><p>They were developed on different groups of people at different times. Mifflin is newer and suits most people.</p></details>
+  <details><summary>Is my data saved?</summary><p>No. The calculation is done in your browser and nothing is sent.</p></details>
+</section>
+<!--/seo-txt-->

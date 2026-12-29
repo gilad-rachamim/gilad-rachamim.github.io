@@ -69,7 +69,7 @@
     if (!info) return;
     var place = $('ts-place').value.trim(), time = $('ts-time').value;
     var t = 'מוזמנים למדורת היום התשיעי של חנוכה! 🔥\n' + info.main + (time ? ', בשעה ' + time : '') + '\n' +
-      (place ? 'המקום: ' + place + '\n' : '') + 'מביאים את הפתילות והשמן שנשארו מהחנוכייה, ושורפים יחד בשמחה.\n\n' +
+      (place ? 'המקום: ' + place + '\n' : '') + 'מביאים את הפתילות והשמן של נרות שכבו לפני שדלקו חצי שעה, ושורפים יחד בשמחה.\n\n' +
       'לפרטים ולרשימת הכנה:\n' + location.origin + '/kodesh/chanuka/tshii/';
     $('ts-wa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
   }
@@ -86,7 +86,7 @@
     var tm = ($('ts-time').value || '19:00').split(':');
     var at = new Date(info.at.getFullYear(), info.at.getMonth(), info.at.getDate(), +tm[0] || 19, +tm[1] || 0);
     var end = new Date(at.getTime() + 90 * 60000), url = location.origin + '/kodesh/chanuka/tshii/';
-    var title = 'מדורת היום התשיעי של חנוכה', desc = 'שורפים את הפתילות והשמן שנשארו מהחנוכייה.' + (info.alt ? '\nאפשר גם ' + info.alt.replace(/^או /, '') + '.' : '') + '\n' + url;
+    var title = 'מדורת היום התשיעי של חנוכה', desc = 'שורפים את הפתילות והשמן של נרות שכבו לפני שדלקו חצי שעה.' + (info.alt ? '\nאפשר גם ' + info.alt.replace(/^או /, '') + '.' : '') + '\n' + url;
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//kodesh//chanuka-tshii//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT', 'UID:chanuka-tshii-' + at.getFullYear() + '@kodesh', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'),
       'DTSTART:' + stamp(at), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(desc), 'URL:' + url,

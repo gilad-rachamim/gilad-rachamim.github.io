@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_kitzur_bitly_ru",
+ "title": "Bitly что это: замена без регистрации",
+ "description": "Bitly что это: сервис сокращения ссылок, и как сократить ссылку бесплатно, без регистрации и рекламы. QR и счётчик переходов.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Битли и Bitly – это одно и то же?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Битли – это написание названия Bitly по-русски, известного сервиса сокращения ссылок. Эта страница с ним не связана и действует не от его имени.\"}}, {\"@type\": \"Question\", \"name\": \"Этот инструмент принадлежит Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Это отдельный инструмент сайта инструментов со своим сервером, и ссылки начинаются с s.hakelim.com.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сократить ссылку без аккаунта?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь вообще нет регистрации: вставляете адрес и получаете короткую ссылку. Ваш браузер хранит список созданных вами ссылок.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нисколько. Платного тарифа и рекламы нет, всё открыто всем. Что есть в других сервисах, смотрите на их сайтах.\"}}, {\"@type\": \"Question\", \"name\": \"Можно выбрать своё название ссылки, в том числе на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Можно выбрать своё окончание, в том числе буквами иврита, а если имя занято, вы получите сообщение.\"}}, {\"@type\": \"Question\", \"name\": \"Можно увидеть, сколько раз нажали на ссылку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Есть подсчёт переходов по дням и график за тридцать дней на странице управления ссылкой.\"}}, {\"@type\": \"Question\", \"name\": \"Истечёт ли короткая ссылка со временем?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Ссылки не истекают, и число переходов не ограничено. Изменить адрес или удалить можно через ссылку управления.\"}}, {\"@type\": \"Question\", \"name\": \"Когда всё-таки нужен платный сервис вроде Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Когда нужен свой домен, управление командой, интеграции с маркетинговыми инструментами или продвинутые отчёты. Для повседневного использования в группах, на визитках и в малом бизнесе этого инструмента достаточно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-ru.js\" defer></script>",
+ "og_title": "Bitly что это – бесплатная замена без регистрации",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Сократить ссылку",
+   "/kelim/machshev/kitzur-kishurim/ru/"
+  ],
+  [
+   "Bitly что это",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bitly что это: и бесплатная замена без регистрации</h1>
+  <p class="sub">Ищете Bitly? Вот сокращатель ссылок без аккаунта, без рекламы и без платных тарифов.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Бесплатно, без регистрации, без рекламы и без ограничений. Короткая ссылка не истекает, и видно, сколько людей на неё нажали.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Одна ссылка</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Несколько ссылок</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Вставьте сюда длинную ссылку</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Вставить</button></div>
+      <label for="kz-alias">Своё имя для ссылки (необязательно)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Сократить ссылку</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">По одной ссылке в строке (до 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Сократить все</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Номер телефона в WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Готовое сообщение (необязательно)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Здравствуйте, хочу узнать подробности о..."></textarea>
+      <label for="kz-wa-alias">Своё имя для ссылки (необязательно)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Создать короткую ссылку на WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Мои ссылки</h2>
+    <p class="kz-hint">Список хранится только в этом браузере. Чтобы управлять с другого устройства, используйте «ссылку управления» на каждой карточке.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Сообщить об опасной или обманной короткой ссылке</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Короткая ссылка, о которой хотите сообщить</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Отправить жалобу</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/ru/">Нужен QR-код с цветами и логотипом? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bitly что это и когда нужна замена</h2>
+  <p>Битли, по-английски Bitly, – один из известных в мире сервисов сокращения ссылок: вставляете длинный адрес и получаете короткий, который удобно отправить, напечатать и набрать. Эта страница не связана с Bitly и создана не от имени компании. Она для тех, кто искал это название, хочет понять, что это, и узнать, что сократить ссылку можно бесплатно и без аккаунта.</p>
+  <h3>Что делает сервис вроде Bitly</h3>
+  <p>Он сокращает адрес, позволяет выбрать своё окончание, создаёт QR-код и показывает, сколько людей нажали. Такие сервисы обычно работают через аккаунт, с бесплатным и платными тарифами. Что именно входит в каждый тариф и какие ограничения у бесплатного, время от времени меняется, поэтому проверяйте актуальные условия на сайте самого Bitly, а не на сторонней странице, в том числе этой.</p>
+  <h3>Что вы получите здесь вместо этого</h3>
+  <p>Инструмент выше – действительно бесплатная альтернатива. Вставляете адрес и получаете короткую ссылку на s.hakelim.com с автоматическим кодом или вашим названием, можно и буквами иврита. Нет регистрации, почты, рекламы и промежуточной страницы: кто нажимает, попадает сразу по адресу. Все функции открыты всем, платного тарифа нет, потому что это часть благотворительного проекта сайта инструментов.</p>
+  <h3>Что входит</h3>
+  <p>QR-код для скачивания на каждую ссылку. Подсчёт переходов по дням с графиком за тридцать дней. Изменение адреса и удаление в любое время через личную ссылку управления, которую можно сохранить и открыть на любом устройстве. Предпросмотр: добавьте плюс в конце короткой ссылки и увидите, куда она ведёт, не заходя. Сокращение до двадцати ссылок сразу. И особый режим для ссылок WhatsApp.</p>
+  <h3>Как сократить ссылку, коротко</h3>
+  <p>Вставьте адрес в поле, при желании выберите своё название, нажмите кнопку и скопируйте результат. Ссылка не истекает, и число переходов не ограничено. Если нужен только QR-код, есть <a href="/esek/qr/ru/">генератор QR-кодов</a>, а для ссылки, начинающей разговор в WhatsApp, есть <a href="/kelim/tochen/kishur-wa/ru/">ссылка на WhatsApp</a>.</p>
+  <h3>Когда Bitly лучше</h3>
+  <p>Честно говоря: тот, кому нужен свой домен в короткой ссылке, управление командой с несколькими пользователями, интеграции с маркетинговыми инструментами или продвинутые отчёты за долгий период, найдёт это в платных сервисах, и Bitly – один из них. Здесь адрес всегда s.hakelim.com, и общего аккаунта нет. Тем, кто шлёт ссылки в группу, печатает визитку, руководит НКО или малым бизнесом и хочет, чтобы всё просто работало, этого инструмента обычно достаточно.</p>
+  <h3>Единственное ограничение</h3>
+  <p>Чтобы защитить всех: не более двадцати новых ссылок в час и ста в день с одного подключения. Кто отправляет больше, видит сообщение и пробует позже. Уже созданные ссылки не затрагиваются.</p>
+  <h3>Безопасность</h3>
+  <p>Короткая ссылка может скрывать адрес, поэтому есть проверки: вредоносные сайты блокируются, ссылка перепроверяется раз в день, а ссылка, на которую несколько раз пожаловались, отключается. Любую незнакомую короткую ссылку советуем перед переходом проверить плюсом, в любом сервисе.</p>
+  <p>Полный инструмент здесь: <a href="/kelim/machshev/kitzur-kishurim/ru/">сокращение ссылок</a>. А также:  <a href="/kelim/machshev/kitzur-kishurim/link/ru/">сокращение линка</a>, <a href="/kelim/machshev/kitzur-kishurim/url/ru/">сокращение адреса</a> и<a href="/kelim/machshev/kitzur-kishurim/bechinam/ru/">Сократить ссылку бесплатно</a>. О том, что сохраняется, читайте в <a href="/kelim/pratiut/">политике конфиденциальности (на иврите)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Битли и Bitly – это одно и то же?</summary><p>Да. Битли – это написание названия Bitly по-русски, известного сервиса сокращения ссылок. Эта страница с ним не связана и действует не от его имени.</p></details>
+  <details><summary>Этот инструмент принадлежит Bitly?</summary><p>Нет. Это отдельный инструмент сайта инструментов со своим сервером, и ссылки начинаются с s.hakelim.com.</p></details>
+  <details><summary>Можно сократить ссылку без аккаунта?</summary><p>Да. Здесь вообще нет регистрации: вставляете адрес и получаете короткую ссылку. Ваш браузер хранит список созданных вами ссылок.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Нисколько. Платного тарифа и рекламы нет, всё открыто всем. Что есть в других сервисах, смотрите на их сайтах.</p></details>
+  <details><summary>Можно выбрать своё название ссылки, в том числе на иврите?</summary><p>Да. Можно выбрать своё окончание, в том числе буквами иврита, а если имя занято, вы получите сообщение.</p></details>
+  <details><summary>Можно увидеть, сколько раз нажали на ссылку?</summary><p>Да. Есть подсчёт переходов по дням и график за тридцать дней на странице управления ссылкой.</p></details>
+  <details><summary>Истечёт ли короткая ссылка со временем?</summary><p>Нет. Ссылки не истекают, и число переходов не ограничено. Изменить адрес или удалить можно через ссылку управления.</p></details>
+  <details><summary>Когда всё-таки нужен платный сервис вроде Bitly?</summary><p>Когда нужен свой домен, управление командой, интеграции с маркетинговыми инструментами или продвинутые отчёты. Для повседневного использования в группах, на визитках и в малом бизнесе этого инструмента достаточно.</p></details>
+</section>
+<!--/seo-txt-->

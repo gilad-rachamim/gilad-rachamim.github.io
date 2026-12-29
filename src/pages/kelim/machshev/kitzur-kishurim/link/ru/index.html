@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_kitzur_link_ru",
+ "title": "Сократить ссылку без регистрации: бесплатно",
+ "description": "Сократить ссылку без регистрации: вставьте длинную и получите короткую со своим названием для био в Instagram и TikTok. Без рекламы.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сократить ссылку для Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте длинную ссылку в поле вверху страницы, при желании выберите своё название и нажмите «Сократить». Скопируйте короткую ссылку и вставьте в био.\"}}, {\"@type\": \"Question\", \"name\": \"Можно изменить, куда ведёт ссылка, не меняя её в био?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. «Изменить цель» на карточке ссылки меняет адрес, на который она ведёт, а короткая ссылка остаётся прежней.\"}}, {\"@type\": \"Question\", \"name\": \"Короткая ссылка действительно бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нет оплаты, регистрации и рекламы, и срок действия ссылки не истекает.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сделать ссылку на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, можно выбрать название на иврите. В некоторых приложениях при копировании оно отображается как набор процентов, поэтому английское название выглядит чище везде.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать, сколько раз нажали на ссылку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Переходы» на карточке ссылки и увидите общее число, за 7 дней и график за 30 дней.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько ссылок можно сократить сразу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 20 на вкладке «Несколько ссылок», по одной в строке.\"}}, {\"@type\": \"Question\", \"name\": \"Будет ли ссылка работать в TikTok и Facebook?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Это обычная ссылка, открывающая нужный адрес, поэтому она работает в любом приложении, на сайте и в сообщении.\"}}, {\"@type\": \"Question\", \"name\": \"Как удалить созданную ссылку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На карточке ссылки нажмите «Удалить». Кто нажмёт на неё потом, увидит сообщение, что ссылка удалена.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-ru.js\" defer></script>",
+ "og_title": "Сократить ссылку без регистрации для Instagram, TikTok и Facebook",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Сократить ссылку",
+   "/kelim/machshev/kitzur-kishurim/ru/"
+  ],
+  [
+   "сокращение линка",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сократить ссылку без регистрации и без рекламы</h1>
+  <p class="sub">Длинная ссылка превращается в короткую с вашим названием – для био в Instagram, TikTok и сообщений. И ссылка остаётся навсегда.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Бесплатно, без регистрации, без рекламы и без ограничений. Короткая ссылка не истекает, и видно, сколько людей на неё нажали.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Одна ссылка</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Несколько ссылок</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Вставьте сюда длинную ссылку</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Вставить</button></div>
+      <label for="kz-alias">Своё имя для ссылки (необязательно)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Сократить ссылку</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">По одной ссылке в строке (до 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Сократить все</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Номер телефона в WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Готовое сообщение (необязательно)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Здравствуйте, хочу узнать подробности о..."></textarea>
+      <label for="kz-wa-alias">Своё имя для ссылки (необязательно)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Создать короткую ссылку на WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Мои ссылки</h2>
+    <p class="kz-hint">Список хранится только в этом браузере. Чтобы управлять с другого устройства, используйте «ссылку управления» на каждой карточке.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Сообщить об опасной или обманной короткой ссылке</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Короткая ссылка, о которой хотите сообщить</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Отправить жалобу</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/ru/">Нужен QR-код с цветами и логотипом? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как сократить ссылку для соцсетей</h2>
+  <p>Чаще всего короткую ссылку ищут, когда вставить её можно только в одно место: био Instagram, профиль TikTok, строка описания видео или сообщение в группе. Везде длинная ссылка с вопросительными знаками, процентами и цифрами выглядит неряшливо и отпугивает. На этой странице вставляете ссылку и за секунду получаете короткую и аккуратную, которую можно скопировать и вставить. Всё бесплатно, без регистрации и без рекламы.</p>
+  <h3>Ссылка для био в Instagram</h3>
+  <p>В био Instagram можно показать один адрес, поэтому он должен работать. Выберите своё название, например имя бизнеса или страницы, и ссылка будет выглядеть как имя, а не набор букв. Когда появится новая акция, не нужно трогать био: откройте «Изменить цель», поменяйте, куда ведёт ссылка, а короткая ссылка останется прежней.</p>
+  <h3>Ссылка для профиля TikTok</h3>
+  <p>В TikTok ссылка в профиле часто единственный способ привести людей в магазин, к форме или в группу. Короткую ссылку легко набрать даже тому, кто смотрит видео на одном телефоне и вводит ссылку на другом устройстве. А добавив QR-код, можно показать его и в самом видео.</p>
+  <h3>Ссылка в Facebook и группах</h3>
+  <p>В группах Facebook и постах публикуют ссылки на события, формы регистрации и документы. Короткая ссылка оставляет больше места тексту и меньше шансов, что её обрежут на середине. Если используете в нескольких местах, создайте для каждого свою ссылку и увидите, где кликали чаще.</p>
+  <h3>Несколько ссылок за раз</h3>
+  <p>Кто готовит список ссылок, например для рассылки или таблицы, может перейти на вкладку «Несколько ссылок» и вставить до 20 ссылок, по одной в строке. Получите таблицу с исходными и короткими и кнопку, копирующую все. Неправильная ссылка отмечается, остальные сокращаются как обычно.</p>
+  <h3>Кто нажал? Подсчёт переходов без аккаунта</h3>
+  <p>У каждой ссылки есть кнопка «Переходы» с общим числом, за последние 7 дней и графиком за 30 дней. Так понятно, привёл ли пост людей, без входа в какой-либо сервис. Боты предпросмотра не считаются.</p>
+  <h3>Короткая ссылка на иврите</h3>
+  <p>Можно выбрать название на иврите, например s.hakelim.com/<span lang="he" dir="rtl">מבצע</span>, а не только на английском. В одних приложениях ссылка на иврите показывается как есть, в других при копировании превращается в набор процентов. Если важно, чтобы ссылка выглядела чисто везде, выберите английское название. Страница проверяет по мере ввода, свободно ли имя.</p>
+  <h3>Несколько советов по хорошему названию ссылки</h3>
+  <p>Лучше всего работает короткое и понятное имя: название бизнеса, кампании или слово, которое вы произносите вслух. Можно использовать дефис, но не в начале и не в конце. Не используйте названия крупных компаний: они заблокированы, чтобы никто не выдавал себя за них. И сохраните «ссылку управления» важных ссылок, чтобы редактировать их с другого устройства.</p>
+  <p>Подробнее о полном инструменте, включая QR-код, предпросмотр и сообщение об опасной ссылке, – на странице<a href="/kelim/machshev/kitzur-kishurim/ru/">сокращение ссылок</a>. Кто хочет отправить ссылку в WhatsApp, найдёт <a href="/kelim/machshev/kitzur-kishurim/whatsapp/ru/">сокращение ссылки для WhatsApp</a>, а также <a href="/kelim/machshev/kitzur-kishurim/url/ru/">сокращение интернет-адреса</a>. Для QR-кода, который можно распечатать, есть <a href="/esek/qr/ru/">отдельный инструмент</a>, а о том, что сохраняется и что нет, – на странице<a href="/kelim/pratiut/">политике конфиденциальности (на иврите)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сократить ссылку для Instagram?</summary><p>Вставьте длинную ссылку в поле вверху страницы, при желании выберите своё название и нажмите «Сократить». Скопируйте короткую ссылку и вставьте в био.</p></details>
+  <details><summary>Можно изменить, куда ведёт ссылка, не меняя её в био?</summary><p>Да. «Изменить цель» на карточке ссылки меняет адрес, на который она ведёт, а короткая ссылка остаётся прежней.</p></details>
+  <details><summary>Короткая ссылка действительно бесплатна?</summary><p>Да. Нет оплаты, регистрации и рекламы, и срок действия ссылки не истекает.</p></details>
+  <details><summary>Можно сделать ссылку на иврите?</summary><p>Да, можно выбрать название на иврите. В некоторых приложениях при копировании оно отображается как набор процентов, поэтому английское название выглядит чище везде.</p></details>
+  <details><summary>Как узнать, сколько раз нажали на ссылку?</summary><p>Нажмите «Переходы» на карточке ссылки и увидите общее число, за 7 дней и график за 30 дней.</p></details>
+  <details><summary>Сколько ссылок можно сократить сразу?</summary><p>До 20 на вкладке «Несколько ссылок», по одной в строке.</p></details>
+  <details><summary>Будет ли ссылка работать в TikTok и Facebook?</summary><p>Да. Это обычная ссылка, открывающая нужный адрес, поэтому она работает в любом приложении, на сайте и в сообщении.</p></details>
+  <details><summary>Как удалить созданную ссылку?</summary><p>На карточке ссылки нажмите «Удалить». Кто нажмёт на неё потом, увидит сообщение, что ссылка удалена.</p></details>
+</section>
+<!--/seo-txt-->

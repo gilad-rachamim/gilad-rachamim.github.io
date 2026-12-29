@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/birkat-hamazon/bore-nefashot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Забыл и ушёл\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

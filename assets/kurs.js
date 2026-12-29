@@ -47,56 +47,147 @@
   }, true);
 })();
 
-/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה לדף.
-   מוצג רק בדפים שיש בהם פס הקורס (kurs-band) – כך כל ההחרגות (מצוקה, תפילה, אבל, שפות, אפליקציה) חלות גם כאן.
-   פעם ב-30 יום. אירועים: kurs_pop (show / yes / no / store). */
+/* חלון תחתון: קורס Claude, ובביקור אחר הספר "איך לחיות כמו מיליארדרים" (25.12.2026, גילעד).
+   רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה. לכל היותר חלון אחד בביקור,
+   כל אחד פעם ב-30 יום, יום לפחות ביניהם, וסגירה משתיקה את שניהם לשבוע.
+   רק בדפים שיש בהם פס הקורס (kurs-band) ובדף הבית, כך שהחרגות המצוקה, התפילה, האבל, השפות והאפליקציה חלות גם כאן.
+   אירועים: kurs_pop (show / yes / no / gift / wa), sefer_pop (show / yes / no), erka_pop (show / open / no).
+   ערכת שולחן שבת (25.12.2026): סוג שלישי בתור, ובקדימות מרביעי עד שישי בצהריים ובדפי הפרשה והסיפורים.
+   לא מוצגת משישי 14:00 עד מוצאי שבת, לא בחג, ולא למי שכבר נרשם. */
 (function () {
-  var K = "hk-kurs-pop", EVERY = 30 * 864e5, orig = window.toolUsed, touched = false, queued = false;
-  if (!orig) return;
+  var DAY = 864e5, EVERY = 30 * DAY, orig = window.toolUsed, touched = false, queued = false;
+  var path = location.pathname, home = document.body.getAttribute("data-tool") === "kelim_home";
+  var K = { kurs: "hk-kurs-pop", sefer: "hk-sefer-pop", erka: "hk-erka-pop" };
+  /* דפי הפרשה והסיפורים בעברית: שם מוצעת רק הערכה. לא בדף השינה ולא בדף ההקדשה. */
+  var kodesh = /^\/kodesh\/(sipurim|parasha)\//.test(path) && !/laila|hakdasha|\/(en|ru|fr|es)\//.test(path);
+  /* שעון ישראל: שבת (משישי 14:00 עד שבת 21:00) וימים טובים, כולל ערביהם */
+  function il() {
+    var o = {}, now = new Date();
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "numeric", hourCycle: "h23" })
+      .formatToParts(now).forEach(function (x) { o[x.type] = x.value; });
+    var h = +o.hour, tov = /^(Tishri (1|2|10|15|22)|Nisan (15|21)|Sivan 6)$/;
+    function heb(t) {
+      var m = {};
+      new Intl.DateTimeFormat("en-US-u-ca-hebrew", { timeZone: "Asia/Jerusalem", month: "long", day: "numeric" })
+        .formatToParts(t).forEach(function (x) { m[x.type] = x.value; });
+      return m.month + " " + m.day;
+    }
+    var rest = (o.weekday === "Fri" && h >= 14) || (o.weekday === "Sat" && h < 21) ||
+      (tov.test(heb(now)) && h < 21) || (h >= 14 && tov.test(heb(new Date(+now + DAY))));
+    return { rest: rest, before: o.weekday === "Wed" || o.weekday === "Thu" || (o.weekday === "Fri" && h < 14) };
+  }
   document.addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
   document.addEventListener("keydown", function () { touched = true; }, { once: true, capture: true });
-  function ev(a) { if (window.gtag) gtag("event", "kurs_pop", { action: a, tool: document.body.getAttribute("data-tool") || location.pathname }); }
-  function recent() { try { return Date.now() - (+localStorage.getItem(K) || 0) < EVERY; } catch (e) { return true; } }
-  function show() {
-    var band = document.querySelector(".kurs-band");
-    if (!band || !band.offsetParent || recent()) return;
-    try { localStorage.setItem(K, String(Date.now())); } catch (e) { return; }
-    var box = document.createElement("aside");
-    box.className = "kurs-pop no-print";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-labelledby", "kurs-pop-h");
-    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
-      '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+  function ev(n, a) { if (window.gtag) gtag("event", n + "_pop", { action: a, tool: document.body.getAttribute("data-tool") || path }); }
+  function at(k) { return +localStorage.getItem(k) || 0; }
+  function pick() {
+    try {
+      var now = Date.now();
+      if (sessionStorage.getItem("hk-pop") || now - at("hk-pop-off") < 7 * DAY || now - Math.max(at(K.kurs), at(K.sefer), at(K.erka)) < DAY) return "";
+      var t = il(), erka = now - at(K.erka) >= EVERY && !at("hk-erka-in") && !t.rest;
+      if (erka && (t.before || kodesh)) return "erka";
+      /* הספר על כסף לא מוצע למי שנמצא בדף על חוב, הלוואה או אבטלה */
+      var ok = { kurs: now - at(K.kurs) >= EVERY, sefer: now - at(K.sefer) >= EVERY && !/halva|chov|avtala|minus|pitur|hotzaa-lapoal/.test(path), erka: erka };
+      if (kodesh && !document.querySelector(".kurs-band")) return "";
+      return Object.keys(ok).filter(function (k) { return ok[k]; }).sort(function (a, b) { return at(K[a]) - at(K[b]); })[0] || "";
+    } catch (e) { return ""; }
+  }
+  var HTML = {
+    kurs: '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
       '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
       '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +
       '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
       '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
-      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
+      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>',
+    sefer: '<img src="/assets/sfarim-kesef-2.webp" alt="" width="90" height="128" style="display:block;margin:0 auto .5rem;border-radius:6px">' +
+      '<b id="kurs-pop-h">איך לחיות כמו מיליארדרים</b>' +
+      '<p>ספר על כסף לזוגות צעירים, מאת גילעד רחמים. 15 פרקים קצרים, ב-18 ₪.</p>' +
+      '<a class="kurs-pop-yes" data-p="yes" href="/kelim/chanut/sefer-kesef-lezugot/?utm_source=pop">להציץ בספר</a>',
+    erka: '<span class="kurs-pop-g" aria-hidden="true">🕯️</span>' +
+      '<b id="kurs-pop-h">ערכת שבת במייל, כל חמישי</b>' +
+      '<p>10 דברי תורה של דקה וחידון לילדים. בחינם.</p>' +
+      '<button type="button" class="kurs-pop-yes" data-p="open">הירשמו לערכה</button>' +
+      '<form class="erka-form" hidden method="POST" data-ref="erka-pop" action="https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec">' +
+      '<input type="hidden" name="מקור" value="מתנה: parasha">' +
+      '<div class="erka-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>' +
+      '<input type="email" name="email" required autocomplete="email" placeholder="המייל שלכם" aria-label="מייל" dir="ltr">' +
+      '<label class="erka-chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>' +
+      '<button type="submit">שלחו לי את הערכה</button><p class="erka-msg" role="status"></p></form>'
+  };
+  function show() {
+    var band = document.querySelector(".kurs-band");
+    if (!home && !kodesh && (!band || !band.offsetParent)) return;
+    if (document.documentElement.classList.contains("is-app") || matchMedia("(display-mode: standalone)").matches) return;
+    var n = pick(); if (!n) return;
+    /* המקטע עצמו על המסך: לא מציגים מעליו את אותה הצעה, וננסה בגלילה הבאה */
+    var own = document.getElementById("shabat");
+    if (n === "erka" && own) { var r = own.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { queued = false; return; } }
+    try { localStorage.setItem(K[n], String(Date.now())); sessionStorage.setItem("hk-pop", "1"); } catch (e) { return; }
+    var box = document.createElement("aside");
+    box.className = "kurs-pop no-print no-app";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "kurs-pop-h");
+    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' + HTML[n];
     var nav = document.querySelector(".hk-bnav");
     if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
+    function close() { try { localStorage.setItem("hk-pop-off", String(Date.now())); } catch (e) {} box.remove(); }
     box.addEventListener("click", function (e) {
       var t = e.target.closest("[data-p]");
       if (!t) return;
-      ev(t.getAttribute("data-p"));
-      if (t.tagName === "BUTTON") box.remove();
+      var p = t.getAttribute("data-p");
+      ev(n, p);
+      if (p === "no") close();
+      if (p === "open") { var f = box.querySelector("form"); f.hidden = false; t.remove(); f.querySelector("input[type=email]").focus(); }
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.remove(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.isConnected) close(); });
     document.body.appendChild(box);
-    ev("show");
+    ev(n, "show");
   }
   /* גם בגלילה: מי שהגיע ל-40% מהדף (לא בדפי השינה) */
   var t0 = Date.now();
   addEventListener("scroll", function () {
     var h = document.documentElement;
-    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(location.pathname)) return;
+    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(path)) return;
     if ((scrollY + innerHeight) / h.scrollHeight < .4) return;
     var a = document.activeElement;
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
     queued = true; show();
   }, { passive: true });
-  window.toolUsed = function () {
+  if (orig) window.toolUsed = function () {
     var r = orig.apply(this, arguments);
     if (touched && !queued) { queued = true; setTimeout(show, 6000); }
     return r;
   };
 })();
+
+/* הרשמה לערכת שולחן השבת מדף הבית ומהחלון: אותם שדות כמו בדף /matana/parasha/. ref אומר מאיפה נרשמו. */
+(function () {
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (!f.classList || !f.classList.contains("erka-form")) return;
+    e.preventDefault();
+    if (!f.reportValidity() || f.elements._honey.value) return;
+    var fd = new FormData(f), q = new URLSearchParams(location.search), ref = f.getAttribute("data-ref");
+    fd.append("_page", location.pathname);
+    fd.append("ref", ref);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) fd.append(k, q.get(k)); });
+    var btn = f.querySelector("button[type=submit]"), msg = f.querySelector(".erka-msg");
+    btn.disabled = true; msg.textContent = "שולח…";
+    /* 29.12.2026: לא מחכים לתשובת השרת (היא איטית ואטומה) - אחרי שנייה מציגים "נרשמתם"; כשל רשת עדיין מוצג */
+    var sent = fetch(f.action, { method: "POST", body: fd, mode: "no-cors", keepalive: true });
+    var shown = false, ok = function () {
+      if (shown) return;
+      shown = true;
+      try { localStorage.setItem("hk-erka-in", String(Date.now())); } catch (x) {}
+      if (window.gtag) gtag("event", "generate_lead", { page: "parasha", channel: ref });
+      if (window.fbq) fbq("track", "Lead", { content_name: "parasha" });
+      btn.hidden = true;
+      msg.innerHTML = 'נרשמתם! הערכה בדרך למייל. <a href="/matana/parasha/toda/" style="color:inherit">להורדה עכשיו ←</a>';
+    };
+    var t = setTimeout(ok, 1000);
+    sent.then(function () { clearTimeout(t); ok(); }, function () {
+      clearTimeout(t); shown = true; btn.hidden = false; btn.disabled = false; msg.textContent = "לא נשלח, נסו שוב";
+    });
+  });
+})();
+

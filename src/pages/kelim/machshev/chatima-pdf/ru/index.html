@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_chatima_pdf_ru",
+ "title": "Подписать PDF онлайн бесплатно без регистрации",
+ "description": "Подписать PDF онлайн бесплатно: выберите файл, распишитесь пальцем или мышью и скачайте подписанным. Без печати, регистрации и водяных знаков.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-chatima.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как подписать PDF без печати?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите файл на странице, нажмите на место подписи и распишитесь пальцем или мышью. Затем нажмите «Сохранить подписанный PDF» и скачайте файл. Принтер, сканер и регистрация не нужны.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли подписать PDF на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница сделана для телефона: распишитесь пальцем на экране, перетащите подпись на место и сохраните. Подписанный файл можно сразу отправить в WhatsApp или по почте.\"}}, {\"@type\": \"Question\", \"name\": \"Это квалифицированная цифровая подпись?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Это графическая подпись, как подпись ручкой на отсканированном листе, и именно этого требует большинство бланков. Квалифицированная электронная подпись с сертификатом, выданная уполномоченной компанией, нужна только тогда, когда запрашивающий орган прямо об этом пишет.\"}}, {\"@type\": \"Question\", \"name\": \"На какой сервер отправляется мой файл?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ни на какой. Подпись происходит внутри браузера, и файл остаётся на вашем устройстве и во время работы, и после неё.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сохранить подпись и использовать снова?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, если оставить отметку «Сохранить подпись на этом устройстве». Она хранится только у вас, и в следующий раз вставляется в один клик. Удалить её можно в любой момент.\"}}, {\"@type\": \"Question\", \"name\": \"Это платно или добавляет водяной знак?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Бесплатно, без регистрации, без ограничения числа файлов и без водяного знака на файле.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-chatima-ru.js\" defer></script>",
+ "og_title": "Подписать PDF онлайн бесплатно: подпись прямо в файле",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Подпись PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Подписать PDF онлайн: бесплатно и без регистрации</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Доброе дело: бесплатно, без ограничений, без регистрации и без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">и ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Получили договор или бланк, который надо подписать? Выберите файл, нажмите там, где подпись, распишитесь пальцем и отправьте обратно. Без печати и сканирования.</p>
+</header>
+<div class="tool ch-tool" id="ch-app" data-tool="machshev_chatima_pdf" data-start="sig">
+  <p class="tm-safe">🔒 Файл и подпись никуда не загружаются: всё происходит внутри вашего телефона или компьютера.</p>
+  <label class="ch-pick" for="ch-file"><b>📄 Выбрать PDF-файл</b>С телефона или компьютера (можно и перетащить сюда)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="ch-sample" id="ch-sample" hidden>👀 Это бланк-пример, чтобы попробовать. Мы уже вписали в него имя и галочку. Выберите свой файл выше.</p>
+  <p class="ch-fname" id="ch-fname"></p>
+  <div class="ch-tools" id="ch-tools">
+    <div class="ch-modes" id="ch-modes" role="group" aria-label="Что добавить на страницу">
+      <button type="button" data-m="text" aria-pressed="false"><span aria-hidden="true">✏️</span> Текст</button>
+      <button type="button" data-m="sig" aria-pressed="true"><span aria-hidden="true">✍️</span> Подпись</button>
+      <button type="button" data-m="date" aria-pressed="false"><span aria-hidden="true">📅</span> Дата</button>
+      <button type="button" data-m="check" aria-pressed="false"><span aria-hidden="true">✔️</span> Галочка</button>
+      <button type="button" data-m="white" aria-pressed="false"><span aria-hidden="true">⬜</span> Закрыть</button>
+    </div>
+    <div class="ch-row2">
+      <span class="ch-color" id="ch-color" role="group" aria-label="Цвет">
+        <button type="button" data-c="#111111" aria-pressed="true" aria-label="Чёрный"><i style="background:#111"></i></button>
+        <button type="button" data-c="#1b3a8f" aria-pressed="false" aria-label="Синий"><i style="background:#1b3a8f"></i></button>
+      </span>
+      <button type="button" id="ch-zout" aria-label="Уменьшить масштаб">🔍−</button>
+      <button type="button" id="ch-zin" aria-label="Увеличить масштаб">🔍+</button>
+      <button type="button" id="ch-undo">↶ Отменить</button>
+      <label class="ch-chk"><input type="checkbox" id="ch-showb" checked> Отметить места для заполнения</label>
+    </div>
+    <p class="ch-hint" id="ch-hint" aria-live="polite"></p>
+  </div>
+  <div class="ch-pages" id="ch-pages"></div>
+  <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
+  <div class="actions ch-actions">
+    <button class="btn btn-gold" type="button" id="ch-save">💾 Сохранить подписанный PDF</button>
+    <label class="btn btn-line" for="ch-file2">Другой файл<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+  </div>
+  <div class="share-row ch-out" id="ch-out" hidden>
+    <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ Скачать подписанный файл</a>
+    <button class="btn btn-line btn-sm" type="button" id="ch-share" hidden>Отправить (WhatsApp, почта…)</button>
+  </div>
+  <p class="disclaimer">Инструмент не меняет уже написанный в файле текст. Он добавляет поверх то, что вы напечатали, подпись, дату и отметки, а всё остальное остаётся как было. Исходный файл он не меняет.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Нужно подписать PDF-файл? Распишитесь пальцем на телефоне, без печати и без загрузки на сайт, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+
+<dialog class="ch-dlg" id="ch-sigdlg" aria-labelledby="ch-sig-h">
+  <h2 id="ch-sig-h">Ваша подпись</h2>
+  <div id="ch-saved-w" hidden><p class="note">Сохранённая подпись – один клик:</p><div class="ch-saved" id="ch-saved"></div></div>
+  <p class="note">Распишитесь пальцем или мышью внутри рамки:</p>
+  <canvas class="ch-pad" id="ch-pad" aria-label="Поле для подписи – нарисуйте подпись"></canvas>
+  <div class="ch-padrow">
+    <span class="ch-color" id="ch-pen" role="group" aria-label="Цвет ручки">
+      <button type="button" data-c="#1b3a8f" aria-pressed="true" aria-label="Синяя ручка"><i style="background:#1b3a8f"></i></button>
+      <button type="button" data-c="#111111" aria-pressed="false" aria-label="Чёрная ручка"><i style="background:#111"></i></button>
+    </span>
+    <button type="button" class="btn btn-line btn-sm" id="ch-sig-clear">Очистить</button>
+  </div>
+  <label class="ch-typed-l" for="ch-typed">Или напишите имя вместо рисунка:</label>
+  <input type="text" id="ch-typed" dir="auto" autocomplete="name" placeholder="Например: Исраэль Исраэли">
+  <label class="ch-chk"><input type="checkbox" id="ch-keep" checked> Сохранить подпись на этом устройстве (только у вас, можно удалить)</label>
+  <p class="ch-msg bad" id="ch-sig-msg" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="btn btn-gold" id="ch-sig-ok">Вставить подпись</button><button type="button" class="btn btn-line" id="ch-sig-cancel">Отмена</button></div>
+</dialog>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как подписать PDF без печати и регистрации</h2>
+  <p>Договор аренды, трудовой договор, заявление в банк или справка для школы – всё это приходит PDF-файлом с пустой строкой над словом «подпись». Старый способ – распечатать, подписать ручкой, отсканировать и отправить. На этой странице всё это пропускается: выберите файл, нажмите на место подписи, распишитесь пальцем или мышью и скачайте тот же файл с подписью внутри.</p>
+  <h3>Как подписать PDF-файл: по шагам</h3>
+  <p>Сначала выберите файл с телефона или компьютера. Кнопка «Подпись» уже нажата, так что искать инструменты не нужно. Нажмите на точку на странице, где должна стоять подпись, и откроется небольшое окно. Распишитесь в рамке или напечатайте имя, если рисовать трудно. После «Вставить подпись» её можно перетащить точно на место и подобрать размер. Последнее нажатие «Сохранить подписанный PDF» создаёт новый файл, который можно скачать или отправить в WhatsApp и по почте.</p>
+  <h3>Цифровая подпись в PDF или квалифицированная электронная подпись?</h3>
+  <p>Под запросом «цифровая подпись в PDF» ищут две разные вещи. Первая – графическая подпись: изображение вашей подписи, наложенное на страницу, совсем как подпись ручкой на бумаге. Именно этого просит большинство офисов, школ, арендодателей и работодателей, когда пишут «подпишите и верните». Вторая – квалифицированная электронная подпись, которую выдаёт уполномоченная компания и которая подтверждает личность подписавшего зашифрованным сертификатом. Она нужна только тогда, когда документ или официальный орган прямо этого требуют. Инструмент здесь покрывает первую. Если не уверены, что требуется, спросите того, кто прислал бланк.</p>
+  <h3>Файл не загружается ни на какой сервер</h3>
+  <p>Большинство сайтов для подписи PDF требуют загрузить документ на них. Здесь обработка идёт только в вашем браузере, поэтому можно подписывать и личные документы, не переживая, куда они отправляются. Без водяных знаков, без лимита на число файлов и без аккаунта.</p>
+  <h3>Что ещё можно сделать с тем же файлом</h3>
+  <p>Нужно также заполнить поля в бланке? Перейдите в<a class="gold" href="/kelim/machshev/milui-tofes-pdf/ru/">заполнение PDF-бланка</a>, там тот же инструмент открывается в режиме письма. Хотите добавить дату, галочку или закрыть какую-то деталь? Всё это есть в<a class="gold" href="/kelim/machshev/chatima/ru/">бесплатном редакторе PDF</a>. Файл слишком большой для почты? <a class="gold" href="/kelim/machshev/pdf/ru/">Сжатие PDF</a> уменьшит его. А если нужен файл с самой подписью, создайте его с помощью<a class="gold" href="/kelim/tochen/ktav-yad/digitalit/ru/">бесплатной цифровой подписи</a> или <a class="gold" href="/kelim/tochen/ktav-yad/ru/">создания рукописной подписи</a>. Документ, начатый в Word, сначала пропустите через<a class="gold" href="/kelim/machshev/word-pdf/ru/">Word в PDF</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как подписать PDF без печати?</summary><p>Выберите файл на странице, нажмите на место подписи и распишитесь пальцем или мышью. Затем нажмите «Сохранить подписанный PDF» и скачайте файл. Принтер, сканер и регистрация не нужны.</p></details>
+  <details><summary>Можно ли подписать PDF на телефоне?</summary><p>Да. Страница сделана для телефона: распишитесь пальцем на экране, перетащите подпись на место и сохраните. Подписанный файл можно сразу отправить в WhatsApp или по почте.</p></details>
+  <details><summary>Это квалифицированная цифровая подпись?</summary><p>Нет. Это графическая подпись, как подпись ручкой на отсканированном листе, и именно этого требует большинство бланков. Квалифицированная электронная подпись с сертификатом, выданная уполномоченной компанией, нужна только тогда, когда запрашивающий орган прямо об этом пишет.</p></details>
+  <details><summary>На какой сервер отправляется мой файл?</summary><p>Ни на какой. Подпись происходит внутри браузера, и файл остаётся на вашем устройстве и во время работы, и после неё.</p></details>
+  <details><summary>Можно ли сохранить подпись и использовать снова?</summary><p>Да, если оставить отметку «Сохранить подпись на этом устройстве». Она хранится только у вас, и в следующий раз вставляется в один клик. Удалить её можно в любой момент.</p></details>
+  <details><summary>Это платно или добавляет водяной знак?</summary><p>Нет. Бесплатно, без регистрации, без ограничения числа файлов и без водяного знака на файле.</p></details>
+</section>
+<!--/seo-txt-->

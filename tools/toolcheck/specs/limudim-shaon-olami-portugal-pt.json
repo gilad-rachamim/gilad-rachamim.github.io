@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/portugal/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^[^:]*Israel: 00:15\\. [^:]*: (?:21:15|22:15|23:15) \\([^)]*anterior[^)]*\\)\\.\\n+(?:3 horas|2 horas|1 hora) (?:atrás|a menos|de atraso|atrasad[oa]s?)\\n+(?:3 horas|2 horas|1 hora) (?:atrás|a menos|de atraso|atrasad[oa]s?)\\n+(?:4 horas|3 horas|2 horas) (?:atrás|a menos|de atraso|atrasad[oa]s?)$"
+ },
+ "inherit": false
+}

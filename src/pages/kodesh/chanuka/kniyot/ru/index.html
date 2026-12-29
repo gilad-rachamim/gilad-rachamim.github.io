@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "chanuka_kniyot_ru",
+ "title": "Калькулятор покупок на Хануку: масло и свечи",
+ "description": "Калькулятор покупок на Хануку: выберите число ханукий и получите список – масло, фитили или свечи – для WhatsApp или печати. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.kn-f{display:grid;gap:.9rem}.kn-num{display:flex;align-items:center;gap:.5rem}.kn-num input{width:5rem;text-align:center;font-size:1.4rem;font-weight:700}.kn-num button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--gold-soft);background:none;color:var(--gold);font-size:1.5rem;cursor:pointer}.kn-lab{font-weight:700;color:var(--cream);margin:0 0 .35rem}.kn-ch{display:flex;flex-wrap:wrap;gap:.45rem}.kn-ch label{position:relative}.kn-ch input{position:absolute;opacity:0;inset:0}.kn-ch span{display:inline-block;padding:.5rem 1rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.kn-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.kn-ch input:focus-visible+span{outline:2px solid var(--gold)}.kn-row{display:grid;gap:.3rem;color:var(--body)}.kn-row input,.kn-row select{max-width:14rem}.kn-tbl{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:1.05rem}.kn-tbl td{padding:.65rem .3rem;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}.kn-tbl td b{color:var(--cream)}.kn-tbl small{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem;line-height:1.5}.kn-tbl td.t{text-align:left;font-family:var(--serif);font-size:1.25rem;color:var(--gold);white-space:nowrap}.kn-sum{color:var(--cream);font-weight:700}.kn-st{color:var(--muted);font-size:.9rem;line-height:1.6}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub{display:none!important}body{background:#fff!important}.kn-tbl td,.kn-tbl td b,.kn-tbl td.t,.kn-sum,h1,h2{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько свечей нужно на Хануку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 свечи на каждую ханукию на восемь вечеров, включая шамаш. Умножьте на число ханукий. Калькулятор делает это сам.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько оливкового масла нужно на Хануку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Зависит от объёма стаканчиков и числа ханукий. Введите, сколько мл в каждом стаканчике, и узнаете, сколько бутылок нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени должна гореть свеча?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Не менее получаса. Поэтому проверьте, вмещает ли стаканчик достаточно масла.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли отправить список?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, через WhatsApp или распечатав.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько свечей купить на весь праздник?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 свечи на каждую ханукию, включая шамаш. Если ханукий в доме несколько, умножьте – калькулятор делает это сам.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-kniyot-ru.js\" defer></script>",
+ "og_title": "Калькулятор покупок на Хануку",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Благословения Хануки",
+   "/kodesh/chanuka/ru/"
+  ],
+  [
+   "Калькулятор покупок",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">С Б-жьей помощью</span>
+  <h1>Калькулятор покупок на Хануку</h1>
+  <p class="sub">Калькулятор покупок на Хануку: сколько масла, фитилей или свечей нужно на все восемь вечеров? Выберите и получите готовый список.</p>
+</header>
+
+<section class="k-sec no-print" aria-label="Ваш дом">
+  <div class="kn-f">
+    <div>
+      <p class="kn-lab" id="kn-n-l">Сколько ханукий зажигают в доме?</p>
+      <div class="kn-num"><button type="button" data-step="-1" aria-label="Меньше">−</button><input type="number" id="kn-n" min="1" max="30" inputmode="numeric" aria-labelledby="kn-n-l"><button type="button" data-step="1" aria-label="Больше">+</button></div>
+    </div>
+    <div>
+      <p class="kn-lab">Чем зажигают?</p>
+      <div class="kn-ch">
+        <label><input type="radio" name="kn-kind" value="oil"><span>Оливковое масло и фитили</span></label>
+        <label><input type="radio" name="kn-kind" value="candles"><span>Свечи</span></label>
+      </div>
+    </div>
+    <label class="kn-row">Шамаш
+      <select id="kn-shamash"><option value="candle">Свеча</option><option value="oil">Стаканчик масла</option></select>
+    </label>
+    <label class="kn-row" id="kn-ml-row">Сколько масла в каждом стаканчике (мл)
+      <input type="number" id="kn-ml" min="5" max="200" step="5" inputmode="numeric">
+      <span class="kn-st">Нужно, чтобы огонь горел не менее получаса. Проверьте, сколько вмещает ваш стаканчик.</span>
+    </label>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="kn-res-h">
+  <h2 id="kn-res-h">Список покупок</h2>
+  <p class="kn-sum" id="kn-sum"></p>
+  <table class="kn-tbl"><tbody id="kn-rows"></tbody></table>
+  <p class="kn-st">Расчёт приблизительный. Стоит купить чуть больше, чтобы не закончилось посреди праздника.</p>
+  <div class="actions no-print">
+    <a class="btn btn-gold" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить список</a>
+    <button class="btn btn-line" type="button" id="kn-print">Распечатать</button>
+  </div>
+</section>
+
+<section class="k-sec no-print" aria-labelledby="kn-more-h">
+  <h2 id="kn-more-h">Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/nerot/ru/">Доска восьми свечей</a><a class="btn btn-line" href="/kodesh/chanuka/matkonim/ru/">Рецепты суфганийот и латкес</a><a class="btn btn-line" href="/kodesh/chanuka/ru/">К ханукальному набору для семьи</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Ещё к Хануке">
+  <h2>Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/ru/">Игры на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/ru/">Поделки на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/ru/">Ханукальные песни для детей</a><a class="btn btn-line" href="/kodesh/chanuka/megila/ru/">Свиток Антиоха</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/ru/">Книги Маккавеев кратко</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сколько оливкового масла и свечей нужно на Хануку</h2>
+  <p>За восемь вечеров Хануки на каждую ханукию зажигают 44 свечи, включая шамаш. Когда ханукий в доме несколько, да ещё со стаканчиками масла, расчёт усложняется. Выберите, сколько ханукий зажигают и чем, и получите готовый список покупок.</p>
+  <h3>Оливковое масло или свечи</h3>
+  <p>С маслом: сколько его нужно при объёме ваших стаканчиков и сколько фитилей. Со свечами: сколько упаковок. Можно выбрать, будет ли шамаш свечой или стаканчиком масла. Огонь должен гореть не менее получаса, поэтому проверьте, сколько вмещает ваш стаканчик.</p>
+  <p>Расчёт приблизительный, и стоит купить чуть больше. Отправьте список в WhatsApp или распечатайте. Ещё: <a class="gold" href="/kodesh/chanuka/nerot/ru/">Время зажигания</a> и <a class="gold" href="/kodesh/chanuka/matkonim/ru/">Рецепты суфганийот и латкес</a>.</p>
+  <p><p>А детям на время приготовлений: <a class="gold" href="/kodesh/chanuka/tzviya/ru/">Раскраски к Хануке для печати</a>.</p></p>
+  <h3>Сколько свечей на восемь вечеров</h3>
+  <p>В Хануку каждый вечер зажигают на одну свечу больше, от одной до восьми, и ещё шамаш. Всего 44 свечи на каждую ханукию. В семье, где зажигают несколько человек, умножьте на число ханукий. Калькулятор всё посчитает и добавит, сколько нужно масла по объёму стаканчиков.</p>
+  <h3>Сколько масла на стаканчик</h3>
+  <p>Огоньки должны гореть не менее получаса. Проверьте, сколько мл вмещает ваш стаканчик, и введите это число. Тем, кто зажигает на оливковом масле, нужны ещё фитили, а тем, кто зажигает свечи, калькулятор покажет, сколько упаковок купить. Шамашем может быть свеча или стаканчик масла. Список можно распечатать и взять в магазин.</p>
+  <h3>Бесплатно, ради общего блага</h3>
+  <p>Здесь нет оплаты, подписки и рекламы, и регистрироваться не нужно. Страница сделана так, чтобы каждый мог легко ею пользоваться с телефона или компьютера. Если она вам помогла, поделитесь ею с общиной или семьёй.</p>
+  <h3>Быстрый расчёт</h3>
+  <p>44 свечи на весь праздник, включая шамаши.</p>
+</section>
+<section class="k-sec"><h2>Как составить список к празднику</h2><p>Сначала посчитайте, сколько ханукий зажигают в вашем доме, а затем выберите, чем: оливковым маслом с фитилями или свечами. Если вы выбрали масло, проверьте, сколько мл вмещает стаканчик и хватает ли этого не менее чем на полчаса горения. Шамаш можно считать отдельно: это свеча или стаканчик масла. Готовый список отправьте тому, кто идёт в магазин, через WhatsApp или распечатайте его. Расчёт приблизительный, поэтому возьмите небольшой запас, чтобы ничего не закончилось посреди праздника.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сколько свечей нужно на Хануку?</summary><p>44 свечи на каждую ханукию на восемь вечеров, включая шамаш. Умножьте на число ханукий. Калькулятор делает это сам.</p></details>
+  <details><summary>Сколько оливкового масла нужно на Хануку?</summary><p>Зависит от объёма стаканчиков и числа ханукий. Введите, сколько мл в каждом стаканчике, и узнаете, сколько бутылок нужно.</p></details>
+  <details><summary>Сколько времени должна гореть свеча?</summary><p>Не менее получаса. Поэтому проверьте, вмещает ли стаканчик достаточно масла.</p></details>
+  <details><summary>Можно ли отправить список?</summary><p>Да, через WhatsApp или распечатав.</p></details>
+  <details><summary>Сколько свечей купить на весь праздник?</summary><p>44 свечи на каждую ханукию, включая шамаш. Если ханукий в доме несколько, умножьте – калькулятор делает это сам.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

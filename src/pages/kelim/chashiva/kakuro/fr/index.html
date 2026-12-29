@@ -1,0 +1,65 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_kakuro_fr",
+ "title": "Kakuro en ligne : jouez gratuitement ou imprimez",
+ "description": "Kakuro en ligne : nouvelles grilles à solution unique, aide aux combinaisons pour chaque somme et impression facile. Jouez gratuitement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal38.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment résout-on un kakuro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On commence par les sommes à combinaison unique, comme 3 ou 17 en deux cases, puis on les croise avec la suite qui les traverse.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on utiliser le zéro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Seulement les chiffres de 1 à 9.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on répéter un chiffre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pas dans la même suite. Dans deux suites différentes, même sur la même ligne, c’est permis.\"}}, {\"@type\": \"Question\", \"name\": \"Chaque grille a-t-elle une solution unique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Avant d’afficher la grille, l’ordinateur vérifie qu’il n’existe pas de seconde solution.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifient les nombres dans les cases sombres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce sont des sommes. Celui du haut à gauche concerne la suite horizontale, celui du bas à droite la suite verticale.\"}}, {\"@type\": \"Question\", \"name\": \"Le kakuro en ligne est-il payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec le bouton « Imprimer ». Seule la grille est imprimée.\"}}, {\"@type\": \"Question\", \"name\": \"À partir de quel âge ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les enfants qui maîtrisent l’addition jusqu’à 20 peuvent commencer par la petite grille, avec un peu d’aide.\"}}, {\"@type\": \"Question\", \"name\": \"La grille est-elle conservée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, si vous y avez déjà inscrit quelque chose. Elle vous attend dans le même navigateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal38-kakuro.js\" defer></script><script src=\"/assets/gal38-fr.js\" defer></script>",
+ "og_title": "Kakuro en ligne : jouez gratuitement ou imprimez",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/fr/"
+  ],
+  [
+   "Kakuro",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Kakuro en ligne</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Touchez une case blanche et choisissez un chiffre. La petite grille vous attend déjà.</p>
+</header>
+
+<section class="k-sec g38" data-g38="kakuro">
+<div class="g38-card"><div class="g38-btns" role="group" aria-label="Taille de la grille"><button type="button" class="g38-b" data-size="6" aria-pressed="true">Petite (facile)</button><button type="button" class="g38-b" data-size="8" aria-pressed="false">Moyen</button><button type="button" class="g38-b" data-size="10" aria-pressed="false">Grande (difficile)</button></div><div class="g38-stats"><span>Cases restantes : <b data-left>0</b></span><span>Temps : <b data-time>0:00</b></span></div><p class="g38-status" data-status aria-live="polite"></p><div class="g38-kk" role="group" aria-label="Grille de kakuro"></div><div class="g38-pad" role="group" aria-label="Chiffres"><button type="button" class="g38-b" data-d="1">1</button><button type="button" class="g38-b" data-d="2">2</button><button type="button" class="g38-b" data-d="3">3</button><button type="button" class="g38-b" data-d="4">4</button><button type="button" class="g38-b" data-d="5">5</button><button type="button" class="g38-b" data-d="6">6</button><button type="button" class="g38-b" data-d="7">7</button><button type="button" class="g38-b" data-d="8">8</button><button type="button" class="g38-b" data-d="9">9</button><button type="button" class="g38-b" data-d="0" aria-label="Effacer">⌫</button></div><div class="g38-btns" role="group" aria-label="Actions"><button type="button" class="g38-b" data-pencil aria-pressed="false">✏️ Crayon</button><button type="button" class="g38-b" data-check>✔ Vérifier</button><button type="button" class="g38-b" data-reveal>💡 Révéler une case</button><button type="button" class="g38-b g38-main" data-new>Nouvelle grille</button><button type="button" class="g38-b" data-kkprint>🖨️ Imprimer</button></div><div class="g38-help"><p><b>Aide aux combinaisons :</b> Quels chiffres donnent la somme ?</p><div class="g38-btns"><label class="g38-f row">Somme <input class="g38-in" data-csum type="number" min="3" max="45" value="17" inputmode="numeric"></label><label class="g38-f row">Cases <select class="g38-in" data-clen><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label></div><output data-combos></output></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu’est-ce que le kakuro ?</h2>
+  <p>Le kakuro est une grille de mots croisés avec des nombres. À la place des définitions, il y a des sommes, et à la place des lettres, on inscrit des chiffres de 1 à 9. Les amateurs de sudoku s’y sentiront chez eux, mais il faut ici aussi calculer un peu de tête : un bon exercice d’addition pour enfants et adultes.</p><p>Jouez au kakuro en ligne en trois tailles, obtenez à chaque fois une nouvelle grille et imprimez-la pour la résoudre au crayon pendant Chabbat ou en voyage. Chaque grille est vérifiée par ordinateur et n’a qu’une solution : inutile de deviner.</p>
+<h2>Les règles du jeu</h2>
+  <ol><li>Inscrivez dans chaque case blanche un chiffre de 1 à 9.</li><li>Le nombre en haut à gauche d’une case sombre est la somme de la ligne située à sa gauche.</li><li>Le nombre en bas à droite est la somme de la colonne située en dessous.</li><li>Dans une même suite, un chiffre ne se répète pas. La somme 4 en deux cases, c’est 1+3 et non 2+2.</li><li>La grille est résolue quand toutes les cases sont remplies et toutes les sommes exactes.</li></ol><p>Ici, la grille se lit de droite à gauche, comme des mots croisés en hébreu. Une suite horizontale commence à gauche de son nombre.</p>
+<h2>Les combinaisons à connaître</h2>
+  <p>Certaines sommes n’admettent qu’un seul ensemble de chiffres. On commence par elles :</p><table class="g36-table"><tr><th scope="col">Cases</th><th scope="col">Somme</th><th scope="col">Les chiffres</th></tr><tr><td>2</td><td>3</td><td>1, 2</td></tr><tr><td>2</td><td>4</td><td>1, 3</td></tr><tr><td>2</td><td>16</td><td>7, 9</td></tr><tr><td>2</td><td>17</td><td>8, 9</td></tr><tr><td>3</td><td>6</td><td>1, 2, 3</td></tr><tr><td>3</td><td>7</td><td>1, 2, 4</td></tr><tr><td>3</td><td>23</td><td>6, 8, 9</td></tr><tr><td>3</td><td>24</td><td>7, 8, 9</td></tr><tr><td>4</td><td>10</td><td>1, 2, 3, 4</td></tr><tr><td>4</td><td>30</td><td>6, 7, 8, 9</td></tr><tr><td>5</td><td>15</td><td>1, 2, 3, 4, 5</td></tr><tr><td>5</td><td>35</td><td>5, 6, 7, 8, 9</td></tr></table><p>Pour toute autre somme, utilisez l’aide aux combinaisons sous la grille : saisissez la somme et le nombre de cases pour obtenir toutes les possibilités.</p>
+<h2>Méthode de résolution pour débutants</h2>
+  <ul><li>Cherchez l’endroit où une ligne à combinaison unique croise une colonne à combinaison unique. Le chiffre commun est la réponse.</li><li>Notez au crayon les possibilités dans les cases encore incertaines.</li><li>Dans une suite où il manque une seule case, soustrayez de la somme ce qui est déjà rempli.</li><li>À chaque nouveau chiffre, revenez à la suite qui le croise et réduisez les possibilités.</li><li>Ne devinez pas. Si vous êtes bloqué, il reste probablement une suite moins longue que vous n’avez pas examinée.</li></ul>
+<h2>Crayon, vérification et indice</h2>
+  <p>En mode crayon, toucher un chiffre ajoute ou retire une petite note. « Vérifier » colore en rouge les seuls chiffres qui ne sont pas dans la solution, sans révéler les bons. « Révéler une case » remplit la case sélectionnée. Un chiffre répété dans une suite, ou une suite complète à la mauvaise somme, se colore automatiquement.</p><p>Sur ordinateur, vous pouvez taper les chiffres au clavier et effacer avec la touche Retour arrière.</p>
+<h2>Imprimer</h2>
+  <p>Le bouton « Imprimer » sort la grille seule, dans un format confortable, sans le reste de la page. Vous pouvez imprimer plusieurs grilles pour la classe ou la famille : cliquez sur « Nouvelle grille » et imprimez à nouveau. Ce que vous avez déjà rempli apparaît à l’impression : imprimez donc une grille neuve avant de commencer.</p>
+<h2>Kakuro et sudoku : quelle différence ?</h2>
+  <p>Le sudoku ne demande aucun calcul, seulement de l’ordre : chaque chiffre une fois par ligne, colonne et carré. Au kakuro, les sommes sont les indices et les suites sont de longueurs variables. Pour vous échauffer avant, vous trouverez aussi ici <a class="gold" href="/kelim/chashiva/sudoku/fr/">le sudoku en quatre niveaux</a>.</p>
+<h2>D’autres jeux de réflexion</h2>
+  <p><a class="gold" href="/kelim/chashiva/sudoku/fr/">Sudoku</a> · <a class="gold" href="/kelim/chashiva/spider/fr/">Spider Solitaire</a> · <a class="gold" href="/kelim/chashiva/freecell/fr/">FreeCell</a> · <a class="gold" href="/kelim/chashiva/tashbetz/fr/">Mots croisés</a> · <a class="gold" href="/kelim/chashiva/mokshim/fr/">Démineur</a> · <a class="gold" href="/kelim/chashiva/tifzoret/fr/">Mots mêlés</a> · <a class="gold" href="/kelim/chashiva/fr/">Tous les jeux de réflexion</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment résout-on un kakuro ?</summary><p>On commence par les sommes à combinaison unique, comme 3 ou 17 en deux cases, puis on les croise avec la suite qui les traverse.</p></details>
+  <details><summary>Peut-on utiliser le zéro ?</summary><p>Non. Seulement les chiffres de 1 à 9.</p></details>
+  <details><summary>Peut-on répéter un chiffre ?</summary><p>Pas dans la même suite. Dans deux suites différentes, même sur la même ligne, c’est permis.</p></details>
+  <details><summary>Chaque grille a-t-elle une solution unique ?</summary><p>Oui. Avant d’afficher la grille, l’ordinateur vérifie qu’il n’existe pas de seconde solution.</p></details>
+  <details><summary>Que signifient les nombres dans les cases sombres ?</summary><p>Ce sont des sommes. Celui du haut à gauche concerne la suite horizontale, celui du bas à droite la suite verticale.</p></details>
+  <details><summary>Le kakuro en ligne est-il payant ?</summary><p>Non. Gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Peut-on imprimer ?</summary><p>Oui, avec le bouton « Imprimer ». Seule la grille est imprimée.</p></details>
+  <details><summary>À partir de quel âge ?</summary><p>Les enfants qui maîtrisent l’addition jusqu’à 20 peuvent commencer par la petite grille, avec un peu d’aide.</p></details>
+  <details><summary>La grille est-elle conservée ?</summary><p>Oui, si vous y avez déjà inscrit quelque chose. Elle vous attend dans le même navigateur.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,170 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "eruim_ishurim_ru",
+ "title": "Подтверждение участия гостей: всё бесплатно | инструменты Гилада Рахамима",
+ "description": "Подтверждение участия гостей на свадьбу бесплатно: создайте событие, отправьте ссылку в WhatsApp, следите за ответами и выгружайте в Excel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-ishurim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как бесплатно собрать подтверждения участия?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Создаёте событие с названием, датой и местом и получаете ссылку. Отправляете её в WhatsApp, гости нажимают и отвечают «придём», «возможно» или «нет» и сколько их будет, а ответы появляются на доске. Без оплаты, без рекламы и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать, кто ещё не ответил?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте список гостей, имя и телефон в каждой строке. Каждому создаётся личная ссылка, и когда он отвечает, он отмечается в списке. Подтвердивший сам переходит в список подтвердивших. Рядом с каждым, кто не ответил, есть кнопка личного приглашения или напоминания в WhatsApp, а кнопка «Следующий» проходит по ним одному за другим.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент сам отправляет сообщения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Каждое сообщение открывается в вашем WhatsApp, и вы нажимаете «Отправить». Нет ни автоматических сообщений, ни телефонных звонков.\"}}, {\"@type\": \"Question\", \"name\": \"Что у вас хранится и как долго?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На сервере хранятся данные события, ответы гостей (имя, сколько придёт и примечание) и список гостей с телефонами, чтобы оба супруга его видели. Список видит только тот, у кого есть приватная ссылка на доску. Картинка приглашения, если вы её загрузили, видна всем, кто получил ссылку на приглашение. Всё удаляется само через 30 дней после события или сразу по нажатию.\"}}, {\"@type\": \"Question\", \"name\": \"Это подходит для подтверждений на свадьбу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Создаёте свадьбу как событие, вставляете список гостей и отправляете каждому ссылку в WhatsApp. В конце скачиваете в Excel, сколько людей придёт, и отправляете залу.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Как обоим супругам сделать общую доску подтверждений?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Один создаёт событие и отправляет другому ссылку управления доской. Оба видят один и тот же список гостей и одни и те же ответы, а каждый гость приписан к стороне. Есть фильтр и итог по каждой стороне и отдельная ссылка для группы WhatsApp каждой семьи.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-ishurim-ru.js\" defer></script>",
+ "og_title": "Подтверждение участия гостей на событие, бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Планирование праздника",
+   "/kelim/eruim/ru/"
+  ],
+  [
+   "Подтверждение участия гостей",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Подтверждение участия гостей на свадьбу и любое событие, бесплатно</h1>
+  <p class="sub">Отправляете одну ссылку в WhatsApp, и гости отвечают одним нажатием: придут, возможно или нет, и сколько их будет. Всё видно на одной доске, и вы точно знаете, кому ещё напомнить. Без оплаты, без рекламы и без регистрации.</p>
+</header>
+<div class="eh-wrap ish" id="ish">
+  <p class="ish-chesed">Подтверждения участия созданы и бесплатно доступны в<a class="gold" href="/kelim/">проекта инструментов Гилада Рахамима (на иврите)</a>: благотворительный проект без коммерческой цели. Без ограничений, без регистрации и без рекламы.</p>
+  <div class="er-note" id="ish-off" hidden><span>Сервер подтверждений сейчас недоступен из этой сети. Попробуйте через несколько минут, а пока отмечайте вручную в<a class="gold" href="/kelim/kesharim/ishurim/en/">простом списке подтверждений (на английском)</a>, который сохраняется в телефоне.</span></div>
+
+  <section class="panel ish-mine" id="ish-mine" hidden>
+    <h2>Мои события</h2>
+    <ul class="ish-evs" id="ish-evs"></ul>
+    <button class="btn btn-line btn-block" type="button" id="ish-new">Новое событие +</button>
+  </section>
+
+  <form class="panel ish-form" id="ish-form" novalidate hidden>
+    <h2 id="ish-form-h">Новое событие</h2>
+    <div class="field"><label for="f-ttl">Название события</label><input id="f-ttl" name="host" type="text" maxlength="90" required placeholder="Свадьба Даниэля и Михаль"></div>
+    <div class="eh-two">
+      <div class="field"><label for="f-dt">Дата</label><input id="f-dt" name="dt" type="date" required></div>
+      <div class="field"><label for="f-tm">Время <span class="opt">(необязательно)</span></label><input id="f-tm" name="tm" type="time"></div>
+    </div>
+    <div class="field"><label for="f-pl">Место <span class="opt">(необязательно)</span></label><input id="f-pl" name="pl" type="text" maxlength="90" placeholder="Зал «Сад», Модиин"></div>
+    <div class="field"><label for="f-ad">Адрес для навигации <span class="opt">(необязательно)</span></label><input id="f-ad" name="ad" type="text" maxlength="90" placeholder="ул. ха-Нахаль, 5, Модиин"></div>
+    <div class="hp" aria-hidden="true"><label>Не заполняйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="eh-err" id="f-err" hidden></p>
+    <button class="btn btn-gold btn-block" type="submit" id="f-go">Создать ссылку для подтверждений</button>
+    <button class="btn btn-line btn-block" type="button" id="f-cancel" hidden>Отмена</button>
+    <p class="eh-hint">У вас уже есть приглашение из<a class="gold" href="/kelim/eruim/hazmana/ru/">Генератор приглашений</a> с подтверждениями участия? На доске отслеживания там есть кнопка, которая перенесёт его сюда вместе со списком гостей.</p>
+  </form>
+
+  <section id="ish-ev" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">Доска подтверждений участия</p>
+      <h2 id="ev-title" class="ish-title"></h2>
+      <p id="ev-when" class="note"></p>
+      <button class="ish-link" type="button" id="ev-edit">Изменить данные</button>
+    </header>
+
+    <div class="panel ish-send">
+      <div class="ish-pic">
+        <h3>Картинка приглашения <span class="opt">(необязательно)</span></h3>
+        <img id="pic-prev" alt="Картинка приглашения, которую вы загрузили" hidden>
+        <label class="btn btn-line btn-block ish-file"><span id="pic-pick-t">🖼 Загрузить картинку приглашения</span><input type="file" id="pic-file" accept="image/*"></label>
+        <button class="ish-link" type="button" id="pic-del" hidden>Убрать картинку</button>
+        <p class="eh-hint" id="pic-msg" role="status" hidden></p>
+        <p class="eh-hint">Картинка видна в предпросмотре любой ссылки в WhatsApp и на странице гостей. Она хранится на сервере, видна всем, кто получил ссылку, и удаляется через 30 дней после события.</p>
+      </div>
+      <h3>1. Отправляем ссылку гостям</h3>
+      <p class="eh-short"><bdi dir="ltr" id="ev-short"></bdi> <button class="btn btn-line" type="button" id="ev-copy">Копировать</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ev-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a>
+        <button class="btn btn-gold wide" type="button" id="ev-pic-wa" hidden>🖼 Отправить с картинкой приглашения</button>
+        <a class="btn btn-line wide" id="ev-view" href="#" target="_blank" rel="noopener">Как это видят гости?</a>
+      </div>
+      <p class="eh-hint" id="pic-share-hint" hidden>«Отправить с картинкой приглашения» открывает окно «Поделиться» в телефоне: выбираете WhatsApp и контакт, и картинка отправляется вместе с сообщением.</p>
+      <p class="eh-hint">Ту же ссылку можно отправить в группу или каждому отдельно. Хотите точно знать, кто не ответил? Вставьте список гостей ниже.</p>
+      <div class="ish-sides">
+        <h4>Две стороны? Отдельная ссылка для каждой семьи</h4>
+        <div class="ish-siderow"><input id="side-name-1" type="text" maxlength="30" placeholder="Сторона А, например: сторона жениха" aria-label="Название стороны А"><button class="btn btn-line" type="button" id="side-copy-1">Копировать ссылку</button><a class="btn btn-line" id="side-wa-1" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> В группу</a><button class="btn btn-line" type="button" data-picside="1" hidden>🖼 С картинкой</button></div>
+        <div class="ish-siderow"><input id="side-name-2" type="text" maxlength="30" placeholder="Сторона Б, например: сторона невесты" aria-label="Название стороны Б"><button class="btn btn-line" type="button" id="side-copy-2">Копировать ссылку</button><a class="btn btn-line" id="side-wa-2" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> В группу</a><button class="btn btn-line" type="button" data-picside="2" hidden>🖼 С картинкой</button></div>
+        <p class="eh-hint">Кто отвечает по ссылке стороны, засчитывается этой стороне.</p>
+      </div>
+    </div>
+
+    <h3 class="ish-h3">2. Кто отвечает</h3>
+    <div id="ev-sides" hidden>
+      <div class="eh-tabs" id="ev-side-tabs" role="group" aria-label="Фильтр по стороне"></div>
+      <ul id="ev-side-sum"></ul>
+    </div>
+    <div class="eh-stats ish-stats">
+      <div class="stat on"><b id="st-people">0</b><span>человек придут</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>подтвердили</span></div>
+      <div class="stat"><b id="st-maybe">0</b><span>возможно</span></div>
+      <div class="stat"><b id="st-no">0</b><span>не придут</span></div>
+      <div class="stat" id="st-wait-box" hidden><b id="st-wait">0</b><span>не ответили</span></div>
+    </div>
+    <div class="eh-tabs" id="ev-tabs" role="group" aria-label="Фильтр">
+      <button type="button" data-f="all" aria-pressed="true">Все</button>
+      <button type="button" data-f="yes" aria-pressed="false">Придут</button>
+      <button type="button" data-f="maybe" aria-pressed="false">возможно</button>
+      <button type="button" data-f="no" aria-pressed="false">Нет</button>
+      <button type="button" data-f="wait" aria-pressed="false" id="tab-wait" hidden>не ответили</button>
+      <button type="button" id="ev-refresh">Обновить ↻</button>
+    </div>
+    <ul class="eh-list" id="ev-list"></ul>
+    <p class="eh-err" id="ev-err" hidden></p>
+
+    <div class="panel ish-guests">
+      <h3>3. Список гостей <span class="opt">(необязательно)</span></h3>
+      <p class="eh-hint">Имя и телефон в каждой строке. Можно вставить из Excel или из контактов. Каждый гость получает личную ссылку, и видно, кто ещё не ответил. Список общий для всех, у кого есть ссылка на доску, хранится на сервере и удаляется через 30 дней после события.</p>
+      <textarea id="g-paste" rows="4" maxlength="20000" placeholder="Семья Коэн 050-1234567 Давид Леви, 052-7654321 Дедушка и бабушка"></textarea>
+      <label class="ish-pick">Эти гости со стороны: <select class="ish-sel" id="g-side"><option value="0">Без стороны</option><option value="1">Сторона А</option><option value="2">Сторона Б</option></select></label>
+      <button class="btn btn-gold btn-block" type="button" id="g-add">Добавить в список</button>
+      <p class="eh-hint" id="g-sync" hidden></p>
+      <div class="ish-pick" id="g-bulk" hidden></div>
+      <p class="eh-hint" id="g-sum" hidden></p>
+      <a class="btn btn-gold btn-block ish-next" id="g-next" target="_blank" rel="noopener" hidden></a>
+      <ul class="ish-glist" id="g-list"></ul>
+    </div>
+
+    <div class="panel eh-dash-acts">
+      <h3>4. Итог и сохранение</h3>
+      <div class="eh-btns">
+        <a class="btn btn-line wide" id="ev-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Общее напоминание в группу</a>
+        <button class="btn btn-line" type="button" id="ev-copylist">Копировать список</button>
+        <button class="btn btn-line" type="button" id="ev-csv">Скачать в Excel</button>
+        <a class="btn btn-line wide" id="ev-self" href="#" target="_blank" rel="noopener">Отправить доску жениху или невесте (или себе)</a>
+      </div>
+      <p class="eh-hint">Доска приватная: только тот, у кого есть ссылка управления, видит ответы, список и телефоны. Отправляйте её только жениху или невесте, не гостям. Всё удаляется само через 30 дней после события.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ev-del">Удалить событие и все ответы сейчас</button>
+    </div>
+    <div class="eh-btns ish-more">
+      <a class="btn btn-line" href="/kelim/eruim/hoshava/en/">Когда известно, кто придёт: рассадка гостей (на иврите) → (на английском)</a>
+      <a class="btn btn-line" href="#" data-share-tool="wa" data-text="Подтверждение участия гостей бесплатно: ссылка для WhatsApp, доска отслеживания и список гостей, без рекламы и регистрации:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент тому, кто организует праздник</a>
+    </div>
+  </section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Подтверждение участия без колл-центра и без оплаты</h2>
+  <p>Перед свадьбой, бар-мицвой или любым большим праздником нужно знать, сколько гостей придёт: для зала, кейтеринга и рассадки. Компании по подтверждению участия берут за это деньги и обзванивают гостей. Здесь вы делаете это сами, бесплатно, через WhatsApp, который у вас уже есть.</p>
+  <h3>Одна ссылка, и гости отвечают одним нажатием</h3>
+  <p>Создаёте событие: название, дата, время и место. Получаете короткую ссылку и отправляете в WhatsApp. Гость открывает, выбирает «придём», «возможно» или «нет», пишет, сколько их будет, и при необходимости примечание, например вегетарианское блюдо. Ответ сразу появляется на доске, и подсчёт обновляется сам.</p>
+  <h3>Список гостей: точно известно, кто не ответил</h3>
+  <p>Вставьте список гостей, имя и телефон в каждой строке. Каждому создаётся личная ссылка, и когда он отвечает, он отмечается в списке. Рядом с тем, кто ещё не ответил, есть кнопка WhatsApp с готовым личным сообщением, вам остаётся нажать «Отправить». В конце скачайте всё в Excel и отправьте залу.</p>
+  <h3>Общая доска для обоих супругов, разделённая по сторонам</h3>
+  <p>На свадьбе каждая сторона приглашает свою семью, и обеим сторонам нужно знать одно и то же число. Отправьте жениху или невесте ссылку управления доской, и каждый добавит своих гостей и припишет их к стороне. В семейную группу WhatsApp отправляйте ссылку этой стороны, а ответ под другим именем одним нажатием привяжите к гостю из списка.</p>
+  <h3>Конфиденциальность</h3>
+  <p>На сервере хранятся данные события, ответы гостей и список гостей с телефонами, чтобы оба супруга видели один и тот же список. Если вы загрузили картинку приглашения, она тоже хранится на сервере и видна всем, кто получил ссылку на приглашение. Список видит только тот, у кого есть приватная ссылка на доску, а всё удаляется само через 30 дней после события или сразу по нажатию. Хотите и оформленное приглашение? Оно в<a class="gold" href="/kelim/eruim/hazmana/ru/">Генератор приглашений</a>, а после подтверждений переходите к<a class="gold" href="/kelim/eruim/hoshava/en/">рассадке гостей (на английском)</a>.</p>
+  <h2>Подтверждение участия на свадьбу: когда начинать</h2>
+  <p>Подтверждения требуют времени, потому что отвечают не все сразу. Стоит отправить ссылку за одну-две недели до свадьбы и через несколько дней мягко напомнить тем, кто не ответил. Попросите каждого гостя написать, сколько человек придёт с ним, включая супругов и детей: от этого числа зависит, сколько порций заказать в зале. Так вы заранее знаете, сколько мест бронировать, и не платите за пустые порции.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Свадьба и так стоит немало. Инструмент — часть проекта инструментов Гилада Рахамима, благотворительного проекта без коммерческой цели, поэтому нет оплаты, рекламы и регистрации. Сообщения вы отправляете из своего WhatsApp, и гости получают их от знакомого человека.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как бесплатно собрать подтверждения участия?</summary><p>Создаёте событие с названием, датой и местом и получаете ссылку. Отправляете её в WhatsApp, гости нажимают и отвечают «придём», «возможно» или «нет» и сколько их будет, а ответы появляются на доске. Без оплаты, без рекламы и без регистрации.</p></details>
+  <details><summary>Как узнать, кто ещё не ответил?</summary><p>Вставьте список гостей, имя и телефон в каждой строке. Каждому создаётся личная ссылка, и когда он отвечает, он отмечается в списке. Подтвердивший сам переходит в список подтвердивших. Рядом с каждым, кто не ответил, есть кнопка личного приглашения или напоминания в WhatsApp, а кнопка «Следующий» проходит по ним одному за другим.</p></details>
+  <details><summary>Инструмент сам отправляет сообщения?</summary><p>Нет. Каждое сообщение открывается в вашем WhatsApp, и вы нажимаете «Отправить». Нет ни автоматических сообщений, ни телефонных звонков.</p></details>
+  <details><summary>Что у вас хранится и как долго?</summary><p>На сервере хранятся данные события, ответы гостей (имя, сколько придёт и примечание) и список гостей с телефонами, чтобы оба супруга его видели. Список видит только тот, у кого есть приватная ссылка на доску. Картинка приглашения, если вы её загрузили, видна всем, кто получил ссылку на приглашение. Всё удаляется само через 30 дней после события или сразу по нажатию.</p></details>
+  <details><summary>Это подходит для подтверждений на свадьбу?</summary><p>Да. Создаёте свадьбу как событие, вставляете список гостей и отправляете каждому ссылку в WhatsApp. В конце скачиваете в Excel, сколько людей придёт, и отправляете залу.</p></details>
+  <details><summary>Это работает и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+  <details><summary>Как обоим супругам сделать общую доску подтверждений?</summary><p>Один создаёт событие и отправляет другому ссылку управления доской. Оба видят один и тот же список гостей и одни и те же ответы, а каждый гость приписан к стороне. Есть фильтр и итог по каждой стороне и отдельная ссылка для группы WhatsApp каждой семьи.</p></details>
+  <details><summary>Как собрать подтверждения участия в WhatsApp?</summary><p>Создаёте событие, получаете одну ссылку и отправляете её гостям или в группу. Каждый гость нажимает, отмечает, придёт ли он и сколько человек, а ответы собираются на одной доске.</p></details>
+  <details><summary>Как получить ответ от тех, кто молчит?</summary><p>Ведите список гостей, смотрите, кто ещё не ответил, и отправляйте ему короткое напоминание с той же ссылкой.</p></details>
+</section>
+<!--/seo-txt-->

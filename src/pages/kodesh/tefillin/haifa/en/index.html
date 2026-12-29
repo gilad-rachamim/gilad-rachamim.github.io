@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "tefillin_ir_en",
+ "title": "Tefillin time in Haifa – Check It Today | Kodesh Tools",
+ "description": "Tefillin time in Haifa: see today’s misheyakir and sunset, a full-year table, a countdown and a calendar reminder. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"From what time can you put on tefillin in Haifa today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On 26.11.2026 in Haifa you may put on tefillin from misheyakir at 05:25, and according to some present-day halachic authorities from 05:23. For other days in Haifa there is a table on this page.\"}}, {\"@type\": \"Question\", \"name\": \"Until when can you put on tefillin in Haifa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Until sunset in Haifa: on 26.11.2026 at 16:34, and over the year between 16:33 and 19:52.\"}}, {\"@type\": \"Question\", \"name\": \"When is misheyakir in Haifa earliest and when is it latest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The earliest in Haifa is on 14.6.2027, at 04:30. The latest is on 30.10.2027, at 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"How much time is there in Haifa to put on tefillin on a short winter day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Between misheyakir and sunset in Haifa there are 10 hours and 55 minutes on the shortest day of the year (21.12.2026, from 05:42 to 16:37), and 15 hours and 20 minutes on the longest day (21.6.2027, from 04:31 to 19:51).\"}}, {\"@type\": \"Question\", \"name\": \"How do tefillin times in Haifa differ from Jerusalem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the end of June, misheyakir in Haifa is 3 minutes earlier than in Jerusalem, and sunset is 4 minutes later. At the end of December, misheyakir in Haifa is 3 minutes later than in Jerusalem, and sunset is 2 minutes earlier.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a tefillin reminder for Haifa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the tool, tap “Six-month calendar for Haifa” and open the file on your phone. Each reminder is calculated from that day’s sunset in Haifa, free and with no sign-up.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-en.js\" defer></script>",
+ "og_title": "Tefillin time in Haifa",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Order of putting on tefillin",
+   "/kodesh/tefillin/en/"
+  ],
+  [
+   "Haifa",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tefillin time in Haifa: from when until when</h1>
+  <p class="sub">Today’s misheyakir and sunset in Haifa, how much time is left, a reminder and a full-year table. Free, no sign-up, no ads.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="32.79,34.99" data-name="Haifa">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Checking sunset in Haifa…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">I put on tefillin ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">I was exempt today</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="The past week. Tap a past day: I put them on / I was exempt"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>points</span><b id="tf-lvl">First step</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Location:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 My location</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Reminder before sunset in Haifa</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Six-month calendar for Haifa</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Turn on phone notifications</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tefillin time in Haifa today, 26.11.2026</h2>
+  <p>In Haifa today tefillin may be put on from <bdi>05:25</bdi> (misheyakir) until <bdi>16:34</bdi> (sunset), and sunrise in Haifa is at <bdi>06:19</bdi>. According to some present-day halachic authorities (66 seasonal minutes before sunrise), the time in Haifa begins at <bdi>05:23</bdi>, and anyone who wishes to rely on this should ask their rabbi.</p>
+  <h3>Year-round tefillin times table for Haifa</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Haifa tefillin times table"><table class="tf-tbl">
+  <caption>Tefillin times in Haifa, December 2026 to November 2027, in Israel time (including daylight saving time).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Early*</th><th scope="col">Misheyakir</th><th scope="col">Sunrise</th><th scope="col">Sunset</th><th scope="col">Stars</th></tr></thead>
+  <tbody>
+<tr><th scope="row">December 1</th><td>05:28</td><td>05:29</td><td>06:24</td><td>16:33</td><td>17:13</td></tr>
+<tr><th scope="row">December 15</th><td>05:39</td><td>05:39</td><td>06:34</td><td>16:35</td><td>17:15</td></tr>
+<tr><th scope="row">January 1</th><td>05:47</td><td>05:47</td><td>06:42</td><td>16:44</td><td>17:24</td></tr>
+<tr><th scope="row">January 15</th><td>05:46</td><td>05:48</td><td>06:42</td><td>16:56</td><td>17:35</td></tr>
+<tr><th scope="row">February 1</th><td>05:36</td><td>05:42</td><td>06:35</td><td>17:12</td><td>17:50</td></tr>
+<tr><th scope="row">February 15</th><td>05:23</td><td>05:31</td><td>06:23</td><td>17:25</td><td>18:02</td></tr>
+<tr><th scope="row">March 1</th><td>05:05</td><td>05:17</td><td>06:08</td><td>17:36</td><td>18:13</td></tr>
+<tr><th scope="row">March 15</th><td>04:45</td><td>05:00</td><td>05:50</td><td>17:47</td><td>18:24</td></tr>
+<tr><th scope="row">April 1</th><td>05:19</td><td>05:37</td><td>06:28</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">April 15</th><td>04:59</td><td>05:18</td><td>06:10</td><td>19:09</td><td>19:47</td></tr>
+<tr><th scope="row">May 1</th><td>04:39</td><td>04:58</td><td>05:53</td><td>19:21</td><td>20:00</td></tr>
+<tr><th scope="row">May 15</th><td>04:25</td><td>04:44</td><td>05:41</td><td>19:31</td><td>20:12</td></tr>
+<tr><th scope="row">June 1</th><td>04:15</td><td>04:33</td><td>05:32</td><td>19:42</td><td>20:25</td></tr>
+<tr><th scope="row">June 15</th><td>04:12</td><td>04:30</td><td>05:31</td><td>19:49</td><td>20:32</td></tr>
+<tr><th scope="row">July 1</th><td>04:16</td><td>04:34</td><td>05:35</td><td>19:52</td><td>20:34</td></tr>
+<tr><th scope="row">July 15</th><td>04:24</td><td>04:43</td><td>05:42</td><td>19:49</td><td>20:31</td></tr>
+<tr><th scope="row">August 1</th><td>04:37</td><td>04:56</td><td>05:53</td><td>19:38</td><td>20:19</td></tr>
+<tr><th scope="row">August 15</th><td>04:49</td><td>05:08</td><td>06:03</td><td>19:25</td><td>20:04</td></tr>
+<tr><th scope="row">September 1</th><td>05:03</td><td>05:22</td><td>06:14</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">September 15</th><td>05:15</td><td>05:32</td><td>06:23</td><td>18:46</td><td>19:23</td></tr>
+<tr><th scope="row">October 1</th><td>05:28</td><td>05:43</td><td>06:33</td><td>18:25</td><td>19:01</td></tr>
+<tr><th scope="row">October 15</th><td>05:41</td><td>05:52</td><td>06:43</td><td>18:07</td><td>18:44</td></tr>
+<tr><th scope="row">November 1</th><td>04:57</td><td>05:05</td><td>05:57</td><td>16:49</td><td>17:27</td></tr>
+<tr><th scope="row">November 15</th><td>05:12</td><td>05:16</td><td>06:09</td><td>16:38</td><td>17:17</td></tr>
+  </tbody></table></div>
+  <p class="note">* Early: according to some present-day halachic authorities. The Haifa table is calculated at sea level.</p>
+  <h3>How the time in Haifa changes over the year</h3>
+  <p>Misheyakir in Haifa ranges between  <bdi>04:30</bdi> (14.6.2027) and <bdi>06:03</bdi> (30.10.2027). The earliest sunset in Haifa is at <bdi>16:33</bdi> (4.12.2026), and the latest is at<bdi>19:52</bdi> (30.6.2027). On the shortest day Haifa has 10 hours and 55 minutes (21.12.2026, from 05:42 to 16:37), and on the longest day 15 hours and 20 minutes (21.6.2027, from 04:31 to 19:51).</p>
+  <p>Sunrise in Haifa also changes: the earliest is at <bdi>05:31</bdi> (6.6.2027) and the latest at <bdi>06:55</bdi> (30.10.2027). Those who pray vatikin (at sunrise) in Haifa put on tefillin before sunrise, from misheyakir onward, and can find both times for every period in the Haifa table.</p>
+  <p>Nightfall (tzeit hakochavim) in Haifa today, 26.11.2026, is at <bdi>17:13</bdi>. The times in Haifa update every day in the tool at the top of the page, where you can also choose another place or your own location.</p>
+  <h3>Haifa: location and sunset</h3>
+  <p>Haifa climbs from the seashore up the Carmel ridge, to about 450 meters in the upper neighborhoods. Those who live high on the Carmel see the sun set into the sea later than those in the lower city, but this table is calculated at sea level, like most tables.</p>
+  <h3>Haifa compared with Jerusalem</h3>
+  <p>In summer, on 21.6.2027, misheyakir in Haifa is 3 minutes earlier than in Jerusalem, and sunset is 4 minutes later. In winter, on 21.12.2026, misheyakir in Haifa is 3 minutes later than in Jerusalem, and sunset is 2 minutes earlier.</p>
+  <h3>Cities near Haifa</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/akko/en/">Tefillin time in Akko</a>: about 18 km from Haifa, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:33</bdi></li>
+    <li><a href="/kodesh/tefillin/nahariya/">Tefillin time in Nahariya (Hebrew)</a>: about 27 km from Haifa, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:33</bdi></li>
+    <li><a href="/kodesh/tefillin/karmiel/">Tefillin time in Karmiel (Hebrew)</a>: about 32 km from Haifa, misheyakir <bdi>05:24</bdi> and sunset <bdi>16:32</bdi></li>
+    <li><a href="/kodesh/tefillin/afula/en/">Tefillin time in Afula</a>: about 34 km from Haifa, misheyakir <bdi>05:23</bdi> and sunset <bdi>16:33</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/en/">The full order of putting on tefillin</a> · <a href="/kodesh/zmanim/haifa/en/">Today’s zmanim (halachic times) in Haifa</a> · <a href="/kodesh/shabat/haifa/en/">Shabbat candle lighting in Haifa</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>From what time can you put on tefillin in Haifa today?</summary><p>On 26.11.2026 in Haifa you may put on tefillin from misheyakir at 05:25, and according to some present-day halachic authorities from 05:23. For other days in Haifa there is a table on this page.</p></details>
+  <details><summary>Until when can you put on tefillin in Haifa?</summary><p>Until sunset in Haifa: on 26.11.2026 at 16:34, and over the year between 16:33 and 19:52.</p></details>
+  <details><summary>When is misheyakir in Haifa earliest and when is it latest?</summary><p>The earliest in Haifa is on 14.6.2027, at 04:30. The latest is on 30.10.2027, at 06:03.</p></details>
+  <details><summary>How much time is there in Haifa to put on tefillin on a short winter day?</summary><p>Between misheyakir and sunset in Haifa there are 10 hours and 55 minutes on the shortest day of the year (21.12.2026, from 05:42 to 16:37), and 15 hours and 20 minutes on the longest day (21.6.2027, from 04:31 to 19:51).</p></details>
+  <details><summary>How do tefillin times in Haifa differ from Jerusalem?</summary><p>At the end of June, misheyakir in Haifa is 3 minutes earlier than in Jerusalem, and sunset is 4 minutes later. At the end of December, misheyakir in Haifa is 3 minutes later than in Jerusalem, and sunset is 2 minutes earlier.</p></details>
+  <details><summary>How do I get a tefillin reminder for Haifa?</summary><p>In the tool, tap “Six-month calendar for Haifa” and open the file on your phone. Each reminder is calculated from that day’s sunset in Haifa, free and with no sign-up.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Tefillin times in more cities</h2>
+  <nav class="sb-chips" aria-label="Tefillin times in more cities"><a href="/kodesh/tefillin/yerushalaim/">Jerusalem (Hebrew)</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv (Hebrew)</a><a href="/kodesh/tefillin/haifa/en/" aria-current="page">Haifa</a><a href="/kodesh/tefillin/beer-sheva/en/">Beersheba</a><a href="/kodesh/tefillin/petah-tikva/">Petah Tikva (Hebrew)</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion (Hebrew)</a><a href="/kodesh/tefillin/netanya/">Netanya (Hebrew)</a><a href="/kodesh/tefillin/ashdod/en/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/en/">Bnei Brak</a><a href="/kodesh/tefillin/holon/">Holon (Hebrew)</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan (Hebrew)</a><a href="/kodesh/tefillin/bat-yam/en/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot (Hebrew)</a><a href="/kodesh/tefillin/ashkelon/en/">Ashkelon</a><a href="/kodesh/tefillin/beit-shemesh/en/">Beit Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiin (Hebrew)</a><a href="/kodesh/tefillin/herzliya/">Herzliya (Hebrew)</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba (Hebrew)</a><a href="/kodesh/tefillin/raanana/">Ra'anana (Hebrew)</a><a href="/kodesh/tefillin/hadera/en/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod (Hebrew)</a><a href="/kodesh/tefillin/ramla/">Ramla (Hebrew)</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat (Hebrew)</a><a href="/kodesh/tefillin/dimona/en/">Dimona</a><a href="/kodesh/tefillin/eilat/en/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hebron and Kiryat Arba (Hebrew)</a><a href="/kodesh/tefillin/tveria/">Tiberias (Hebrew)</a><a href="/kodesh/tefillin/tzfat/">Safed (Hebrew)</a><a href="/kodesh/tefillin/afula/en/">Afula</a><a href="/kodesh/tefillin/akko/en/">Akko</a><a href="/kodesh/tefillin/nahariya/">Nahariya (Hebrew)</a><a href="/kodesh/tefillin/karmiel/">Karmiel (Hebrew)</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona (Hebrew)</a></nav>
+</section>

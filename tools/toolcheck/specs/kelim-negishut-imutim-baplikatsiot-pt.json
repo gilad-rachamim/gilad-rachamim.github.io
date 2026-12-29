@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/negishut/imutim-baplikatsiot/pt/",
+ "steps": [
+  {
+   "click": "input[name=\"ni-svc\"][value=\"bank\"]"
+  },
+  {
+   "fill": "#ni-site",
+   "value": "Aplicación Prueba"
+  },
+  {
+   "fill": "#ni-name",
+   "value": "Rosa Pérez"
+  }
+ ],
+ "expect": {
+  "selector": "#ni-letter",
+  "matches": "(?s)Aplicación Prueba.*Rosa Pérez"
+ },
+ "inherit": false
+}

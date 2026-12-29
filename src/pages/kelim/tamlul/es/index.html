@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tamlul",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tamlul_es",
+ "title": "Transcribir audio a texto gratis: suba su archivo",
+ "description": "Transcribir audio a texto gratis y sin registro: suba un archivo o grabe, copie el texto o descárguelo en TXT y subtítulos SRT. ¡Pruébelo!",
+ "og_title": "Transcribir audio a texto gratis: suba su archivo",
+ "priority": "0.8",
+ "no_chesed": true,
+ "no_founder": true,
+ "no_hakraa": true,
+ "no_pixel": true,
+ "no_rel": true,
+ "no_kurs": true,
+ "crumbs": [
+  [
+   "Audio a texto",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/lang-switch.css\"><link rel=\"stylesheet\" href=\"/assets/tamlul-en.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo transcribir audio a texto gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija su archivo de audio o video en la parte superior de esta página, o pulse Grabar ahora. Espere el texto y después cópielo o descargue el TXT o el SRT. No hay cuenta ni pago, dentro del límite diario de 15 archivos y 90 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"¿ChatGPT puede transcribir un audio gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ChatGPT puede convertir el dictado en texto, y algunas versiones aceptan audio, pero lo que se incluye depende de la suscripción y cambia con el tiempo; consulte las páginas de OpenAI. Esta página no pide ninguna cuenta y solo sirve para transcribir un archivo o una grabación.\"}}, {\"@type\": \"Question\", \"name\": \"¿ChatGPT puede convertir un audio en texto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede procesar la voz en varias de sus aplicaciones. Si usted quiere una simple transcripción o un archivo de subtítulos SRT con tiempos a partir de una grabación que ya tiene, una herramienta de transcripción dedicada como esta es el camino más corto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Google Transcribe es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La aplicación Live Transcribe de Google para Android es gratuita y escribe lo que se dice sobre la marcha. Está pensada para escuchar en directo. El servicio en la nube Speech-to-Text de Google para desarrolladores es otro producto, con sus propios precios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Google puede transcribir audio a texto gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Google Docs ofrece un dictado por voz gratuito que escucha a través del micrófono. No acepta archivos subidos. Si usted tiene un MP3, un M4A o una nota de voz grabada, elíjalo mejor aquí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con mi archivo después de la transcripción?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No conservamos ni su audio ni su texto. El proveedor en la nube que ejecuta el modelo de reconocimiento elimina automáticamente la tarea en unos 30 minutos. La lista del historial queda únicamente en su propio navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-en.js\" defer></script>",
+ "no_hub": true
+} -->
+<header class="k-hero">
+  <h1>Transcribir audio a texto gratis</h1>
+  <p class="sub">Suba una grabación o grabe aquí, y obtenga las palabras en forma de texto, con descarga en TXT y subtítulos.</p>
+</header>
+<div class="tool" id="tle">
+  <div class="panel te-pick" id="te-pick">
+    <input id="te-file" type="file" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.amr,.flac,.webm,.mp4">
+    <label class="up" for="te-file">📂 Elegir un archivo de audio o video<small>o arrástrelo aquí</small></label>
+    <button class="btn btn-line btn-block" id="te-rec" type="button">🎙 Grabar ahora</button>
+    <div class="field"><label for="te-lang">Idioma hablado</label><select id="te-lang"><option value="">Detección automática</option><option value="en">Inglés</option><option value="es">Español</option><option value="pt">Portugués</option><option value="fr">Francés</option><option value="de">Alemán</option><option value="it">Italiano</option><option value="nl">Neerlandés</option><option value="pl">Polaco</option><option value="ru">Ruso</option><option value="uk">Ucraniano</option><option value="tr">Turco</option><option value="ar">Árabe</option><option value="he">Hebreo</option><option value="fa">Persa</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="id">Indonesio</option><option value="vi">Vietnamita</option><option value="th">Tailandés</option><option value="zh">Chino</option><option value="ja">Japonés</option><option value="ko">Coreano</option><option value="sw">Suajili</option><option value="tl">Tagalo</option></select></div>
+  </div>
+  <p class="te-limits">Gratis, sin registro, sin anuncios. Límite diario: 15 archivos y 90 minutos, hasta 20 minutos por archivo.</p>
+  <div id="te-status" role="status" aria-live="polite" hidden></div>
+  <div class="res" id="te-out">
+    <h2 id="te-name">Transcripción de ejemplo (aquí aparecerá su propio texto)</h2>
+    <label class="check"><input type="checkbox" id="te-stamps"> <span>Mostrar marcas de tiempo</span></label>
+    <label class="check"><input type="checkbox" id="te-credit" checked> <span>Agregar una línea de crédito al texto copiado, compartido y al TXT</span></label>
+    <div id="te-text"><p dir="auto"><span data-s="0" data-e="3.2">Hola, una breve novedad sobre el jueves.</span></p><p dir="auto"><span data-s="3.4" data-e="7.8">La reunión se pasa a las diez y media, en la sala pequeña del segundo piso.</span></p><p dir="auto"><span data-s="8.1" data-e="12.5">Traigan los formularios firmados y envíenme la planilla del presupuesto antes del miércoles por la noche.</span></p></div>
+    <div class="te-acts">
+      <button class="btn btn-gold btn-sm" id="te-copy" type="button">Copiar texto</button>
+      <button class="btn btn-line btn-sm" id="te-share" type="button">Compartir</button>
+      <button class="btn btn-line btn-sm" id="te-txt" type="button">Descargar TXT</button>
+      <button class="btn btn-line btn-sm" id="te-srt" type="button">Descargar SRT</button>
+    </div>
+    <p class="note">Las transcripciones automáticas contienen errores. Revise los nombres y las cifras antes de confiar en ellas.</p>
+  </div>
+  <details class="panel" id="te-history" hidden><summary><b>Sus transcripciones recientes (guardadas solo en este navegador)</b></summary>
+    <ul id="te-hlist"></ul>
+    <button class="btn btn-line btn-sm" id="te-hclear" type="button">Eliminar todo</button>
+  </details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Cómo transcribir audio a texto en línea</h2>
+<p>Esta página convierte en texto escrito lo que se dice en una grabación. Usted no crea ninguna cuenta ni instala nada. Funciona en el navegador, tanto en el celular como en la computadora.</p>
+<ol>
+<li><b>Elija un archivo</b> con el botón de arriba, o arrástrelo a la zona. También puede pulsar «Grabar ahora» y hablar.</li>
+<li><b>Elija el idioma</b> si lo conoce. Si deja «Detección automática», el modelo lo deduce a partir del sonido.</li>
+<li><b>Espere el texto.</b> Un fragmento corto suele estar listo en pocos segundos una vez que el servidor se ha activado. El primer archivo después de un rato sin uso puede tardar hasta un minuto.</li>
+<li><b>Use el resultado:</b> cópielo, compártalo, o descárguelo como documento TXT o como archivo de subtítulos SRT.</li>
+</ol>
+<p>El ejemplo de arriba muestra cómo se ve una transcripción terminada. Todos sus botones funcionan: puede probar las marcas de tiempo y las descargas antes de subir cualquier cosa.</p>
+
+<h2>Qué archivos se aceptan</h2>
+<p>La mayoría de los archivos de audio y video comunes funcionan: MP3, M4A, WAV, OGG, Opus, AAC, FLAC, WebM y MP4. Su navegador primero abre el archivo y convierte el sonido a un formato mono pequeño; por eso lo que importa es que su navegador pueda reproducirlo. Si un archivo no se abre, pruebe con otro navegador o expórtelo a MP3 o M4A. En un video, solo se envía la pista de sonido. La imagen se queda en su dispositivo.</p>
+<p>Dos tipos de archivos tienen su propia guía: <a href="/kelim/tamlul/en/ogg-to-text/">archivos OGG y Opus a texto (en inglés)</a> y <a href="/kelim/tamlul/en/voice-message-to-text/">mensajes de voz a texto (en inglés)</a> de las aplicaciones de mensajería.</p>
+
+<h2>Transcripción gratis, con límites claros</h2>
+<p>La herramienta es gratuita, pero la capacidad de cómputo que la hace funcionar cuesta dinero; por eso hay límites justos. Cada dirección de red puede transcribir hasta 15 archivos y 90 minutos de audio por día, y un archivo puede durar como máximo 20 minutos. El día se reinicia a la medianoche UTC. Las personas que comparten una misma conexión, como en una oficina o una escuela, comparten también el cupo. Si se agota el presupuesto común del servicio, este se pone en pausa y se lo avisa, en lugar de fallar en silencio.</p>
+<p>¿Una grabación de más de 20 minutos? Divídala en partes con cualquier editor de audio y transcriba las partes una por una.</p>
+
+<h2>Cómo obtener una transcripción más precisa</h2>
+<h3>Grabe cerca de la persona que habla</h3>
+<p>La distancia y el eco de la habitación causan más errores que el formato del archivo. Ponga el celular sobre la mesa, cerca de quien habla, y aléjelo de ventiladores, ventanas abiertas y tazas que chocan.</p>
+<h3>Elija usted el idioma en los fragmentos cortos</h3>
+<p>La detección automática necesita algo de voz para decidir. En un fragmento de pocos segundos, o que mezcle idiomas, elegir el idioma principal suele dar un resultado más limpio.</p>
+<h3>Revise antes de enviar</h3>
+<p>Los errores se esconden en los nombres, los lugares, las cifras y los términos técnicos. Un minuto de revisión evita una corrección incómoda más tarde. No se fíe solo de una transcripción automática en asuntos médicos, legales o financieros.</p>
+
+<h2>Qué puede hacer con el texto</h2>
+<p>Los estudiantes convierten una explicación grabada en apuntes donde se puede buscar. Los periodistas y los investigadores obtienen un primer borrador de una entrevista, que después corrigen mientras escuchan. Los equipos conservan un registro escrito de lo que se decidió en una reunión breve. Los creadores descargan el <b>archivo SRT</b> y lo importan en un programa de edición o en un sitio de videos como subtítulos, con los tiempos ya puestos.</p>
+<h3>¿TXT o SRT?</h3>
+<p>El TXT es texto sin formato en párrafos, práctico para documentos, correos y mensajes. Marque «Mostrar marcas de tiempo» y cada párrafo comenzará con su hora. El SRT es una lista de líneas cortas numeradas, cada una con una hora de inicio y de fin, que es lo que esperan los reproductores de subtítulos. La línea de crédito nunca se agrega a los archivos SRT.</p>
+<h3>Lo que esta herramienta no hace</h3>
+<p>No indica quién habla, no traduce y no lee enlaces de sitios de videos. Escribe lo que se dice, en el idioma en que se dijo.</p>
+
+<h2>Privacidad: adónde va su audio</h2>
+<p>El archivo se convierte en su navegador y después se envía a través de nuestro servidor de Cloudflare a una GPU alquilada en la nube (RunPod), que ejecuta el modelo de reconocimiento de voz Whisper large-v3-turbo. No conservamos ni su audio ni su texto. El proveedor en la nube elimina automáticamente la tarea en unos 30 minutos. Para aplicar los límites diarios, el servidor guarda contadores, un identificador de archivo aleatorio y una huella cifrada (hash) de su dirección de red, no su archivo. La lista de transcripciones recientes se almacena solo en su navegador, y puede eliminarla en cualquier momento. Las visitas a la página se cuentan con Google Analytics, sin su audio ni su texto.</p>
+
+<h2>¿Por qué es gratis?</h2>
+<p>Esta herramienta forma parte de un proyecto de herramientas gratuitas creado por Gilad Rachamim en Israel. No hay publicidad, ni plan de pago, ni registro obligatorio. Los límites diarios son los que permiten ofrecerla a todos.</p>
+<h2>Otras herramientas gratis</h2>
+<ul><li><a href="/kelim/tamlul/en/ogg-to-text/">OGG a texto (en inglés)</a></li><li><a href="/kelim/tamlul/en/voice-message-to-text/">Mensaje de voz a texto (en inglés)</a></li><li><a href="/kelim/tamlul/">Transcripción en hebreo</a> (en hebreo)</li><li><a href="/kelim/shir/kivun-yukalili/en/">Afinador de ukelele en línea (en inglés)</a></li><li><a href="/kelim/machshev/chadashot/en/">Noticias de Israel en inglés</a></li><li><a href="/kelim/">Todas las herramientas gratis</a> (en hebreo)</li></ul>
+<h2>Preguntas y respuestas</h2>
+<h3>¿Cómo transcribir audio a texto gratis?</h3>
+<p>Elija su archivo de audio o video en la parte superior de esta página, o pulse Grabar ahora. Espere el texto y después cópielo o descargue el TXT o el SRT. No hay cuenta ni pago, dentro del límite diario de 15 archivos y 90 minutos.</p>
+<h3>¿ChatGPT puede transcribir un audio gratis?</h3>
+<p>ChatGPT puede convertir el dictado en texto, y algunas versiones aceptan audio, pero lo que se incluye depende de la suscripción y cambia con el tiempo; consulte las páginas de OpenAI. Esta página no pide ninguna cuenta y solo sirve para transcribir un archivo o una grabación.</p>
+<h3>¿ChatGPT puede convertir un audio en texto?</h3>
+<p>Puede procesar la voz en varias de sus aplicaciones. Si usted quiere una simple transcripción o un archivo de subtítulos SRT con tiempos a partir de una grabación que ya tiene, una herramienta de transcripción dedicada como esta es el camino más corto.</p>
+<h3>¿Google Transcribe es gratis?</h3>
+<p>La aplicación Live Transcribe de Google para Android es gratuita y escribe lo que se dice sobre la marcha. Está pensada para escuchar en directo. El servicio en la nube Speech-to-Text de Google para desarrolladores es otro producto, con sus propios precios.</p>
+<h3>¿Google puede transcribir audio a texto gratis?</h3>
+<p>Google Docs ofrece un dictado por voz gratuito que escucha a través del micrófono. No acepta archivos subidos. Si usted tiene un MP3, un M4A o una nota de voz grabada, elíjalo mejor aquí.</p>
+<h3>¿Qué pasa con mi archivo después de la transcripción?</h3>
+<p>No conservamos ni su audio ni su texto. El proveedor en la nube que ejecuta el modelo de reconocimiento elimina automáticamente la tarea en unos 30 minutos. La lista del historial queda únicamente en su propio navegador.</p>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Audio a texto gratis, sin registro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar esta herramienta a un amigo</a></div>
+</section>

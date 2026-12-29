@@ -8,11 +8,11 @@
     mac: 'curl -fsSL https://claude.ai/install.sh | bash',
     linux: 'curl -fsSL https://claude.ai/install.sh | bash'
   };
-  var NAME = { win: 'Windows (PowerShell)', mac: t({ he: 'Mac (מסוף)', fr: 'Mac (Terminal)' }), linux: t({ he: 'Linux או WSL', fr: 'Linux ou WSL' }) };
+  var NAME = { win: 'Windows (PowerShell)', mac: t({ he: 'Mac (מסוף)', fr: 'Mac (Terminal)', es: 'Mac (Terminal)' }), linux: t({ he: 'Linux או WSL', fr: 'Linux ou WSL', es: 'Linux o WSL' }) };
   function mark() {
     var boxes = document.querySelectorAll('.ms-step input[type=checkbox]'), n = 0;
     boxes.forEach(function (b) { var on = !!st.done[b.id]; b.checked = on; if (on) n++; b.closest('.ms-step').classList.toggle('ok', on); });
-    document.getElementById('ms-prog').textContent = n + t({ he: ' מתוך ', fr: ' sur ' }) + boxes.length + t({ he: ' שלבים', fr: ' étapes' });
+    document.getElementById('ms-prog').textContent = n + t({ he: ' מתוך ', fr: ' sur ', es: ' de ' }) + boxes.length + t({ he: ' שלבים', fr: ' étapes', es: ' pasos' });
     document.getElementById('ms-bar').style.width = Math.round(100 * n / boxes.length) + '%';
   }
   function os() {
@@ -33,7 +33,7 @@
   });
   var r = document.getElementById('ms-reset');
   if (r) r.addEventListener('click', function () { st.done = {}; C.save(KEY, st); mark(); });
-  C.wa(document.getElementById('ms-wa'), t({ he: 'מדריך קלוד קוד למתחילים בעברית, עם התקנה צעד אחר צעד. בחינם:\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/', fr: 'Installer Claude Code, guide pas à pas et gratuit :\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/fr/' }));
+  C.wa(document.getElementById('ms-wa'), t({ he: 'מדריך קלוד קוד למתחילים בעברית, עם התקנה צעד אחר צעד. בחינם:\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/', fr: 'Installer Claude Code, guide pas à pas et gratuit :\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/fr/', es: 'Instale Claude Code: guía paso a paso para principiantes, gratis:\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/es/' }));
   document.getElementById('ms-wa').addEventListener('click', function () { C.used(TOOL, 'wa'); });
   os(); mark();
 })();

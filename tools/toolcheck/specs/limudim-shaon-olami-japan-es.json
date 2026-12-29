@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shaon-olami/japan/es/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Hora en Israel: 23:45\\. Hora allí: (?:05:45\\ \\(el\\ día\\ siguiente\\)\\.|06:45\\ \\(el\\ día\\ siguiente\\)\\.)"
+ }
+}

@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chaluka_es",
+ "title": "Reparto de mishnayot por un alma: organícelo gratis",
+ "description": "Reparto de mishnayot por un alma, gratis y sin registro: abra un tablero, envíe el enlace y elijan Mishná, Tehilim, Avot o Rambam. Empiece hoy.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chaluka.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se reparten las mishnayot entre varias personas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra un tablero, marque \\\"Mishná\\\" y envíe el enlace. Cada uno pulsa \\\"Deme una Mishná\\\" y recibe el siguiente capítulo libre, o elige tratado y capítulo de la lista.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos tratados y capítulos hay en los seis órdenes de la Mishná?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En los seis órdenes hay 63 tratados y 525 capítulos, incluidos el capítulo 6 de Avot y el capítulo 4 de Bikurim.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo hay que terminar el estudio por la elevación del alma?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se acostumbra terminar antes de los sheloshim, y después también de cara al aniversario. No hay una obligación fija; decide la costumbre de la familia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden repartir también Tehilim y Pirkei Avot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En el mismo tablero se pueden marcar varios tipos de estudio a la vez.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se abre un tablero para repartir el estudio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba un nombre para el tablero, marque qué se estudia y pulse \\\"Abrir el tablero\\\". Recibirá un solo enlace; envíelo al grupo y cada uno toma una parte desde el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse o dejar un teléfono?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. No hay registro ni teléfono. Puede escribir un apodo, o no hacerlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si dos personas pulsan la misma parte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo una la recibe. El reparto se hace en el servidor, por eso no hay duplicados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con quien tomó una parte y no llegó a estudiarla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lo que no se marcó como \\\"Estudié\\\" hasta el jueves a las 20:00 vuelve a las disponibles y se marca como urgente, para que otros puedan tomarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede estudiar una parte que otra persona ya tomó?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elíjala en la lista y se contará como un estudio adicional sin ocupar la parte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se reinicia el tablero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tehilim vuelve a empezar cada Motzaé Shabat a medianoche. Mishná, Guemará, Rambam y los demás estudios no se reinician: lo estudiado queda marcado, lo no estudiado vuelve a las disponibles, y se continúa hasta terminar. Cuando la ronda se completa se abre una nueva. Los tableros abiertos antes del 20.12.2026 siguen reiniciándose cada semana, y quien abrió el tablero puede pasarlo a estudio acumulativo con un clic al pie del tablero.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-es.js\"></script><script src=\"/assets/chaluka-es.js\"></script><script src=\"/assets/tzav-hero-es.js\"></script>",
+ "og_title": "Reparto de mishnayot por un alma: organícelo gratis",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Reparto de mishnayot",
+   null
+  ]
+ ],
+ "og_image": "og-chaluka.jpg"
+} -->
+<div id="ch-home">
+<h1>Reparto de mishnayot por la elevación del alma y estudio en común</h1>
+<p class="ch-sub">Abra un tablero, envíe el enlace y cada uno toma una parte. Juntos lo completan.</p>
+
+<section id="ch-demo" class="ch-card" aria-label="Tablero de ejemplo">
+<h2 style="margin-top:0">Así se ve un tablero</h2>
+<p><b>Por la curación de todos los enfermos de Israel</b> (ejemplo)</p>
+<p class="ch-count"><b>84</b><span>partes tomadas esta semana</span></p>
+<div class="ch-bar" role="img" aria-label="61 de 84 estudiadas"><i style="width:73%"></i></div>
+<p class="ch-stats">61 estudiadas · 37 personas estudiando</p>
+<button type="button" class="ch-btn big" data-demo>Deme Pirkei Avot</button>
+<p id="ch-demomsg" role="status"></p>
+</section>
+
+<h2>Abrir un tablero para repartir Mishná, Tehilim o Avot</h2>
+<form id="ch-new" class="ch-card">
+<label class="ch-field">Nombre del tablero<input name="title_" required maxlength="60" placeholder="Por ejemplo: por el alma del abuelo"></label>
+<label class="ch-field">Frase corta (opcional)<input name="sub" maxlength="140" placeholder="Por ejemplo: hasta el día treinta (sheloshim)"></label>
+<label class="ch-field">Quién lo abre (opcional)<input name="by" maxlength="40"></label>
+<fieldset class="ch-checks"><legend>¿Qué se estudia?</legend>
+<label><input type="checkbox" id="ch-all"> Marcar todo (Tanaj, Shas, Mishná y halajá)</label>
+<details open><summary>Tanaj</summary>
+<label><input type="checkbox" name="set" value="tehillim" checked> Tehilim (150 capítulos)</label>
+<label><input type="checkbox" name="set" value="torah"> Torá (187 capítulos)</label>
+<label><input type="checkbox" name="set" value="neviim"> Neviim (380 capítulos)</label>
+<label><input type="checkbox" name="set" value="ketuvim"> Ketuvim (362 capítulos)</label>
+</details>
+<details><summary>Shas</summary>
+<label><input type="checkbox" name="set" value="bavli"> Talmud Bavlí por folios (2,684 folios)</label>
+</details>
+<details open><summary>Mishná</summary>
+<label><input type="checkbox" name="set" value="mishnah" checked> Mishná (525 capítulos)</label>
+<label><input type="checkbox" name="set" value="avot" checked> Pirkei Avot (6 capítulos)</label>
+<label><input type="checkbox" name="set" value="peirush"> Comentario de la Mishná del Rambam</label>
+</details>
+<details><summary>Halajá y Rambam</summary>
+<label><input type="checkbox" name="set" value="rambam"> Mishné Torá del Rambam (1,006 capítulos)</label>
+<label><input type="checkbox" name="set" value="teshuva"> Leyes de Teshuvá del Rambam</label>
+<label><input type="checkbox" name="set" value="deot"> Leyes de Deot del Rambam</label>
+<label><input type="checkbox" name="set" value="orach"> Shulján Aruj, Oraj Jaim (697 simanim)</label>
+<label><input type="checkbox" name="set" value="yoreh"> Shulján Aruj, Yoré Deá (403 simanim)</label>
+<label><input type="checkbox" name="set" value="ezer"> Shulján Aruj, Éven HaÉzer (178 simanim)</label>
+<label><input type="checkbox" name="set" value="choshen"> Shulján Aruj, Joshen Mishpat (427 simanim)</label>
+</details>
+</fieldset>
+<button type="submit" class="ch-btn big">Abrir el tablero</button>
+<p id="ch-newmsg" role="alert"></p>
+</form>
+<div id="ch-mine"></div>
+
+<h2>¿Cómo funciona el reparto del estudio?</h2>
+<p>En lugar de manejar una lista en un grupo, responder "yo tomo el capítulo 3", borrar y volver a ordenar, abra un solo tablero. Todo el que entra al enlace ve cuántas partes ya se tomaron, pulsa el botón y recibe la siguiente parte libre. Junto a cada parte hay un enlace para leer en Sefaria, así se puede estudiar enseguida, incluso en el autobús. Al terminar se pulsa "Estudié" y el contador de todos avanza. Quien quiera una parte determinada, por ejemplo un tratado que le gusta, la elige en la lista.</p>
+
+<h2>Reparto de mishnayot por la elevación del alma</h2>
+<p>En los días de la shivá, de cara a los sheloshim o en el aniversario, se reparten las mishnayot entre los familiares y amigos. Escriba el nombre del difunto en el nombre del tablero, marque "Mishná" y envíe el enlace. El reparto es por capítulos, 525 capítulos de la Mishná en total, incluido el tratado de Avot. Si busca un plan personal según las letras del nombre, está el <a href="/limudim/ilui/">generador de mishnayot por la elevación del alma</a>.</p>
+
+<h2>Reparto de Tehilim por curación y éxito</h2>
+<p>Puede abrir un tablero por la curación de un enfermo, por éxito o por cualquier buena causa, y repartir en él los 150 capítulos de Tehilim. Para completar solo Tehilim, con compromiso de buenas acciones, está también la página para <a href="/kodesh/tehillim/">completar Tehilim con un enlace</a>.</p>
+
+<h2>Tablero y tabla de reparto de mishnayot para imprimir</h2>
+<p>Los seis órdenes de la Mishná son 63 tratados y 525 capítulos (incluidos el capítulo 6 de Avot y el capítulo 4 de Bikurim). En la tabla: cada tratado y su número de capítulos, para planificar el reparto también en papel. Quien prefiera una tabla marcada en el refrigerador imprime la página, y quien prefiera que se actualice sola abre un tablero.</p>
+<table class="ch-table"><thead><tr><th scope="col">Orden</th><th scope="col">Tratados (capítulos)</th><th scope="col">Total de capítulos</th></tr></thead><tbody>
+<tr><th scope="row">Seder Zeraím</th><td>Berajot (9), Peá (8), Demai (7), Kilaim (9), Sheviít (10), Terumot (11), Maasrot (5), Maaser Shení (5), Jalá (4), Orlá (3), Bikurim (4)</td><td>75</td></tr>
+<tr><th scope="row">Seder Moed</th><td>Shabat (24), Eruvín (10), Pesajim (10), Shekalim (8), Yomá (8), Sucá (5), Beitzá (5), Rosh Hashaná (4), Taanit (4), Meguilá (4), Moed Katán (3), Jaguigá (3)</td><td>88</td></tr>
+<tr><th scope="row">Seder Nashim</th><td>Yevamot (16), Ketubot (13), Nedarim (11), Nazir (9), Sotá (9), Guitín (9), Kidushín (4)</td><td>71</td></tr>
+<tr><th scope="row">Seder Nezikín</th><td>Bava Kama (10), Bava Metziá (10), Bava Batrá (10), Sanhedrín (11), Makot (3), Shevuot (8), Eduyot (8), Avodá Zará (5), Avot (6), Horayot (3)</td><td>74</td></tr>
+<tr><th scope="row">Seder Kodashim</th><td>Zevajim (14), Menajot (13), Julín (12), Bejorot (9), Arajín (9), Temurá (7), Keritot (6), Meilá (6), Tamid (7), Midot (5), Kinim (3)</td><td>91</td></tr>
+<tr><th scope="row">Seder Tohorot</th><td>Kelim (30), Ohalot (18), Negaím (14), Pará (12), Tohorot (10), Mikvaot (10), Nidá (10), Majshirín (6), Zavim (5), Tevul Yom (4), Yadayim (4), Uktzín (3)</td><td>126</td></tr>
+</tbody></table>
+<p><button type="button" class="ch-btn line" onclick="window.print()">Imprimir la tabla</button></p>
+
+<h2>Reparto del Shas para los sheloshim y el aniversario</h2>
+<p>De cara a los sheloshim o al aniversario, muchos acostumbran completar juntos los seis órdenes de la Mishná. Para llegar a tiempo, conviene abrir el tablero unas semanas antes y enviar el enlace a toda la familia. Si hay treinta participantes, cada uno estudia en promedio unos 18 capítulos; si hay cien, unos cinco. Se puede tomar una parte, estudiarla, marcarla y tomar otra. Cada uno puede tener hasta tres partes abiertas a la vez, para que el tablero no lo ocupe quien no llegará a estudiar. Tenga en cuenta que el tablero empieza una semana nueva cada Motzaé Shabat, por eso para un siyum largo de un mes es cómodo decidir de antemano un orden para cada semana.</p>
+
+<h2>Reparto del Shas (Guemará), Tanaj y Rambam</h2>
+<p>En el tablero también se puede repartir el Talmud Bavlí por folios (37 tratados), el Tanaj por capítulos (Torá, Neviim y Ketuvim), todo el Mishné Torá del Rambam y las cuatro partes del Shulján Aruj por simanim. Elija un tratado o un libro y después el folio o el capítulo, o pulse el botón y reciba la siguiente parte libre. Cuando un tratado o un libro ya se estudió entero, el tablero muestra que lo completaron juntos.</p>
+
+<h2>Estudio por la elevación del alma del difunto: ¿qué conviene elegir?</h2>
+<p>La Mishná es la elección habitual, porque la palabra <span lang="he" dir="rtl">״משנה״</span> (Mishná) tiene las mismas letras que <span lang="he" dir="rtl">״נשמה״</span> (neshamá, alma). Quien tenga dificultad con la Mishná puede tomar un capítulo de Tehilim o uno de Pirkei Avot; ambos son cortos y aptos también para niños. Los avanzados pueden agregar las Leyes de Teshuvá y las Leyes de Deot del Rambam, y el comentario del Rambam a la Mishná. Cada parte se abre en Sefaria, con el texto completo y gratis, así que no hace falta tener el libro en casa. Al terminar el estudio se acostumbra decir "por la elevación del alma de" con el nombre del difunto y el de su madre o su padre, cada comunidad según su costumbre.</p>
+
+<h2>Reparto de capítulos de Tehilim para un grupo</h2>
+<p>Los 150 capítulos de Tehilim se reparten bien incluso en un grupo pequeño: 30 personas toman cinco capítulos cada una. Se pueden combinar Tehilim y Mishná en el mismo tablero, y así cada uno toma lo que le resulte cómodo. Para completar solo Tehilim, con seguimiento de los 150 capítulos y buenas acciones, está la <a href="/kodesh/tehillim/">completar Tehilim con un enlace</a>.</p>
+
+<h2>Reparto de Pirkei Avot</h2>
+<p>Los seis capítulos de Pirkei Avot son el reparto más fácil para empezar. Cada uno toma un capítulo, lo lee en pocos minutos y lo marca. Cuando se toman los seis capítulos, se abre enseguida una nueva ronda y el contador sigue subiendo.</p>
+
+<h2>Reglas que ordenan el tablero</h2>
+<h3>Semana y ronda</h3>
+<p>La semana comienza el domingo y termina en Motzaé Shabat a medianoche, según la hora de Israel. Entonces Tehilim vuelve a empezar. En los demás estudios la marca se conserva, y la barra de avance muestra cuánto se estudió y cuánto falta para terminar. El mismo enlace se usa semana tras semana.</p>
+<h3>Partes que no se estudiaron</h3>
+<p>El jueves a las 20:00, toda parte que se tomó y no se marcó como "Estudié" vuelve a las disponibles y se marca como urgente. Quien tome una parte después la recibe primero.</p>
+<h3>Privacidad</h3>
+<p>El tablero guarda solo lo que usted eligió escribir: el nombre del tablero, un apodo y lo que se estudió. No hay teléfono ni registro. Puede borrar el apodo y sus partes con un clic, y quien abrió el tablero puede borrarlo entero. Un tablero que no se toca durante medio año se borra solo.</p>
+
+<h2>Estudio semanal en grupo</h2>
+<p>Un solo tablero sirve al grupo toda la semana, y cada Motzaé Shabat empieza una semana nueva en Tehilim, mientras la Mishná y la Guemará siguen desde donde quedaron. Es adecuado para una clase, una sinagoga, compañeros de la yeshivá o una familia. Para un reparto fijo y parejo según nombres está el <a href="/limudim/kvutza/">estudio en común por grupos</a>, y para el seguimiento de una javrutá (pareja de estudio) <a href="/limudim/siyum-masechet/">el tablero para completar un tratado</a>.</p>
+
+<h2>Preguntas y respuestas</h2>
+<details class="ch-q"><summary>¿Cómo se reparten las mishnayot entre varias personas?</summary><p>Abra un tablero, marque "Mishná" y envíe el enlace. Cada uno pulsa "Deme una Mishná" y recibe el siguiente capítulo libre, o elige tratado y capítulo de la lista.</p></details>
+<details class="ch-q"><summary>¿Cuántos tratados y capítulos hay en los seis órdenes de la Mishná?</summary><p>En los seis órdenes hay 63 tratados y 525 capítulos, incluidos el capítulo 6 de Avot y el capítulo 4 de Bikurim.</p></details>
+<details class="ch-q"><summary>¿Hasta cuándo hay que terminar el estudio por la elevación del alma?</summary><p>Se acostumbra terminar antes de los sheloshim, y después también de cara al aniversario. No hay una obligación fija; decide la costumbre de la familia.</p></details>
+<details class="ch-q"><summary>¿Se pueden repartir también Tehilim y Pirkei Avot?</summary><p>Sí. En el mismo tablero se pueden marcar varios tipos de estudio a la vez.</p></details>
+<details class="ch-q"><summary>¿Cómo se abre un tablero para repartir el estudio?</summary><p>Escriba un nombre para el tablero, marque qué se estudia y pulse "Abrir el tablero". Recibirá un solo enlace; envíelo al grupo y cada uno toma una parte desde el celular.</p></details>
+<details class="ch-q"><summary>¿Hay que registrarse o dejar un teléfono?</summary><p>No. No hay registro ni teléfono. Puede escribir un apodo, o no hacerlo.</p></details>
+<details class="ch-q"><summary>¿Qué pasa si dos personas pulsan la misma parte?</summary><p>Solo una la recibe. El reparto se hace en el servidor, por eso no hay duplicados.</p></details>
+<details class="ch-q"><summary>¿Qué pasa con quien tomó una parte y no llegó a estudiarla?</summary><p>Lo que no se marcó como "Estudié" hasta el jueves a las 20:00 vuelve a las disponibles y se marca como urgente, para que otros puedan tomarlo.</p></details>
+<details class="ch-q"><summary>¿Se puede estudiar una parte que otra persona ya tomó?</summary><p>Sí. Elíjala en la lista y se contará como un estudio adicional sin ocupar la parte.</p></details>
+<details class="ch-q"><summary>¿Cuándo se reinicia el tablero?</summary><p>Tehilim vuelve a empezar cada Motzaé Shabat a medianoche. Mishná, Guemará, Rambam y los demás estudios no se reinician: lo estudiado queda marcado, lo no estudiado vuelve a las disponibles, y se continúa hasta terminar. Cuando la ronda se completa se abre una nueva. Los tableros abiertos antes del 20.12.2026 siguen reiniciándose cada semana, y quien abrió el tablero puede pasarlo a estudio acumulativo con un clic al pie del tablero.</p></details>
+<p class="ch-fine">Vea también: <a class="gold" href="/limudim/luach-chiluk/">Tabla de división hasta 100</a></p>
+<p class="ch-fine">Gratis, sin límite, sin registro, sin anuncios. Creado con la herramienta gratuita de <a href="https://hakelim.com/kelim/">hakelim.com</a></p>
+</div>
+<div id="ch-app" hidden></div>

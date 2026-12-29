@@ -1,0 +1,21 @@
+{
+ "page": "/limudim/mishvaa-ribuit/es/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "2"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "-4"
+  },
+  {
+   "fill": "[data-c]",
+   "value": "-6"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "x₁ = -1 , x₂ = 3"
+ }
+}

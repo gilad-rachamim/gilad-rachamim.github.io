@@ -1,0 +1,37 @@
+{
+ "page": "/kelim/halom-krav/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sh-text",
+   "value": "Pergunta de teste"
+  },
+  {
+   "click": "form[data-shaalot] [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-shaalot-done]",
+  "contains": "Sua mensagem foi enviada"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-shaalot*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*kelim-shaalot*",
+   "error": {
+    "selector": "form[data-shaalot] .sh-msg",
+    "matches_pt": "Não foi possível enviar"
+   },
+   "within": 60
+  }
+ ]
+}

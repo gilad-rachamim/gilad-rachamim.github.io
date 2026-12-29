@@ -53,20 +53,20 @@
   function fmt(iso) { try { var d = new Date(iso); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'numeric', year: '2-digit' }) + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function open_(r) { return (r.tasks || []).filter(function (t) { return !t.done; }).length; }
   function card(r) {
-    var o = open_(r), det = (r.who ? 'שיחה עם ' + r.who + '. ' : '') + 'מתוך יומן השיחות: hakelim.com/kelim/android/yoman-sichot/';
-    var h = '<article class="ys-e" data-id="' + esc(r.id) + '"><header><b>' + esc(r.who || 'שיחה בלי שם') + '</b><span class="ys-d">' + fmt(r.when) + '</span>' +
-      (o ? '<span class="ys-open">' + o + ' משימות פתוחות</span>' : '') + '</header>';
+    var o = open_(r), det = (r.who ? 'Conversation avec ' + r.who + '. ' : '') + 'Extrait du journal des appels : hakelim.com/kelim/android/yoman-sichot/';
+    var h = '<article class="ys-e" data-id="' + esc(r.id) + '"><header><b>' + esc(r.who || 'Conversation sans nom') + '</b><span class="ys-d">' + fmt(r.when) + '</span>' +
+      (o ? '<span class="ys-open">' + o + ' tâches ouvertes</span>' : '') + '</header>';
     if (r.tags && r.tags.length) h += '<p class="ys-tags">' + r.tags.map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join(' ') + '</p>';
     if (r.summary && r.summary.length) h += '<ul class="ys-sum">' + r.summary.slice(0, 4).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
     if (r.tasks && r.tasks.length) h += '<ul class="ys-tasks">' + r.tasks.map(function (t, i) {
       return '<li><label><input type="checkbox" data-t="' + i + '"' + (t.done ? ' checked' : '') + '> <span>' + esc(t.t) + '</span></label></li>'; }).join('') + '</ul>';
     if (r.rems && r.rems.length) h += '<p class="ys-rems">' + r.rems.map(function (x, i) {
       var g = ''; try { g = C.gcal ? C.gcal(x, det) : ''; } catch (e) {}
-      return (g ? '<a class="btn btn-line btn-sm" href="' + esc(g) + '" target="_blank" rel="noopener">📅 ' + esc(x.title || 'תזכורת') + ' · ' + esc(x.date) + '</a>' : '');
+      return (g ? '<a class="btn btn-line btn-sm" href="' + esc(g) + '" target="_blank" rel="noopener">📅 ' + esc(x.title || 'Rappel') + ' · ' + esc(x.date) + '</a>' : '');
     }).join(' ') + '</p>';
-    h += '<details class="ys-more"><summary>כל הטקסט' + (r.audio ? ' וההקלטה' : '') + '</summary>' + (r.audio ? '<audio controls preload="none" data-a="' + esc(r.id) + '"></audio>' : '') +
-      '<p class="ys-text">' + esc(r.text || '') + '</p><div class="actions"><button class="btn btn-line btn-sm" type="button" data-copy>להעתיק</button>' +
-      '<button class="btn btn-line btn-sm" type="button" data-edit>לשנות שם ותגיות</button><button class="btn btn-line btn-sm ys-del" type="button" data-del>🗑 למחוק</button></div></details></article>';
+    h += '<details class="ys-more"><summary>Tout le texte' + (r.audio ? ' et l’enregistrement' : '') + '</summary>' + (r.audio ? '<audio controls preload="none" data-a="' + esc(r.id) + '"></audio>' : '') +
+      '<p class="ys-text">' + esc(r.text || '') + '</p><div class="actions"><button class="btn btn-line btn-sm" type="button" data-copy>Copier</button>' +
+      '<button class="btn btn-line btn-sm" type="button" data-edit>Modifier nom et étiquettes</button><button class="btn btn-line btn-sm ys-del" type="button" data-del>🗑 Supprimer</button></div></details></article>';
     return h;
   }
   function draw() {
@@ -79,10 +79,10 @@
     });
     list.innerHTML = show.map(card).join('');
     empty.hidden = rows.length > 0;
-    function n(k) { return k === 1 ? 'שיחה אחת' : k + ' שיחות'; }
-    cnt.textContent = rows.length ? (show.length === rows.length ? n(rows.length) + ' ביומן' : 'מוצגות ' + show.length + ' מתוך ' + n(rows.length)) : '';
+    function n(k) { return k === 1 ? 'Une conversation' : k + ' conversations'; }
+    cnt.textContent = rows.length ? (show.length === rows.length ? n(rows.length) + ' dans le journal' : 'Affichage : ' + show.length + ' sur ' + n(rows.length)) : '';
   }
-  function load() { return DB.all().then(function (a) { rows = a; draw(); }).catch(function () { empty.hidden = false; empty.textContent = 'הדפדפן הזה לא מאפשר לשמור יומן (אולי מצב גלישה בסתר). אפשר עדיין לתמלל ולסכם.'; }); }
+  function load() { return DB.all().then(function (a) { rows = a; draw(); }).catch(function () { empty.hidden = false; empty.textContent = 'Ce navigateur ne permet pas de conserver un journal (peut-être la navigation privée). Vous pouvez quand même transcrire et résumer.'; }); }
   function rowOf(el) { var e = el.closest('.ys-e'); return e && rows.filter(function (r) { return r.id === e.getAttribute('data-id'); })[0]; }
 
   list.addEventListener('change', function (e) {
@@ -96,13 +96,13 @@
   list.addEventListener('click', function (e) {
     var t = e.target, r = rowOf(t); if (!r) return;
     if (t.hasAttribute('data-del')) {
-      if (!confirm('למחוק את השיחה עם ' + (r.who || 'בלי שם') + ' מהיומן? אי אפשר לבטל.')) return;
+      if (!confirm('Supprimer la conversation avec ' + (r.who || 'sans nom') + ' du journal ? Action irréversible.')) return;
       DB.del(r.id).then(load); used('delete');
     } else if (t.hasAttribute('data-copy')) {
-      try { navigator.clipboard.writeText(r.text || ''); t.textContent = 'הועתק ✓'; } catch (x) {}
+      try { navigator.clipboard.writeText(r.text || ''); t.textContent = 'Copié ✓'; } catch (x) {}
     } else if (t.hasAttribute('data-edit')) {
-      var w = prompt('עם מי הייתה השיחה?', r.who || ''); if (w === null) return;
-      var tg = prompt('תגיות, מופרדות בפסיק', (r.tags || []).join(', ')); if (tg === null) return;
+      var w = prompt('Avec qui avez-vous parlé ?', r.who || ''); if (w === null) return;
+      var tg = prompt('Étiquettes, séparées par des virgules', (r.tags || []).join(', ')); if (tg === null) return;
       r.who = w.trim(); r.tags = tg.split(/[,،]/).map(function (s) { return s.trim(); }).filter(Boolean);
       DB.put(r).then(draw);
     }
@@ -122,8 +122,8 @@
   var im = document.getElementById('ys-import');
   if (im) im.onchange = function () {
     var f = im.files && im.files[0]; if (!f) return;
-    f.text().then(DB.importJSON).then(function (n) { cnt.textContent = 'שוחזרו ' + n + ' שיחות מהגיבוי ✓'; im.value = ''; return DB.all(); }).then(function (a) { rows = a; draw(); used('import'); })
-      .catch(function () { cnt.textContent = 'הקובץ הזה לא נראה כמו גיבוי של היומן.'; im.value = ''; });
+    f.text().then(DB.importJSON).then(function (n) { cnt.textContent = 'Restauration : ' + n + ' conversations de la sauvegarde ✓'; im.value = ''; return DB.all(); }).then(function (a) { rows = a; draw(); used('import'); })
+      .catch(function () { cnt.textContent = 'Ce fichier ne ressemble pas à une sauvegarde du journal.'; im.value = ''; });
   };
   load();
 })();

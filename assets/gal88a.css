@@ -1,0 +1,20 @@
+.g88-groups{display:flex;flex-direction:column;gap:10px}
+.g88-groups fieldset{border:1px solid #8885;border-radius:12px;padding:8px;margin:0;min-width:0}
+.g88-chips{display:flex;flex-wrap:wrap;gap:6px}
+.g88-chips label{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:4px 12px;border:1px solid #8886;border-radius:999px;cursor:pointer}
+.g88-chips input{width:20px;height:20px;margin:0}
+.g88-chips label:has(input:checked){border-color:#0a5cff;border-width:2px;font-weight:700}
+.g88-step{border:2px solid #0a5cff;border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.g88-step h3{margin:0 0 4px;font-size:1.05em}
+.g88-step p{margin:4px 0}
+.g88-bracha{font-size:1.2em;font-weight:700}
+.g88-scroll{overflow-x:auto;max-width:100%}
+.g88-plate{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.g88-plate li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #8885;border-radius:12px;padding:6px 10px}
+.g88-plate span{min-width:0;overflow-wrap:anywhere}
+.g88-total{font-size:1.6em;font-weight:800;text-align:center;margin:0}
+.g88-scramble{direction:ltr;text-align:center;font-family:monospace;font-size:1.25em;font-weight:700;line-height:1.7;margin:0;word-spacing:6px}
+.g88-time{display:block;width:100%;direction:ltr;font:inherit;font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;padding:18px 8px;border-radius:16px;border:3px solid #0a5cff;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation}
+.g88-time.g88-run{background:#0a5cff;color:#fff}
+.g88-alg{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:monospace;font-size:1.15em;font-weight:700;border:1px solid #8886;border-radius:10px;padding:8px;margin:6px 0;overflow-wrap:anywhere}
+.g73 select.g73-in option{color:#000;background:#fff}

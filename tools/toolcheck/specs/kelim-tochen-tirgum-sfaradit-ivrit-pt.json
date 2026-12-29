@@ -1,0 +1,51 @@
+{
+ "page": "/kelim/tochen/tirgum/sfaradit-ivrit/pt/",
+ "steps": [
+  {
+   "select": "#tg-from",
+   "value": "en"
+  },
+  {
+   "select": "#tg-to",
+   "value": "he"
+  },
+  {
+   "fill": "#tg-src",
+   "value": "The meeting will start at nine tomorrow."
+  },
+  {
+   "press": "#tg-src",
+   "key": "Control+Enter"
+  }
+ ],
+ "expect": {
+  "selector": "#tg-out",
+  "contains": "toolcheck-9"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*hakelim-media/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "t": "toolcheck-9"
+   }
+  },
+  {
+   "url": "*api.mymemory.translated.net/*",
+   "json": {
+    "responseStatus": 403
+   }
+  }
+ ],
+ "inherit": false
+}

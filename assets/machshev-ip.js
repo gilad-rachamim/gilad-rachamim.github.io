@@ -18,7 +18,10 @@
     EWR: 'ניו ג׳רזי', JFK: 'ניו יורק', IAD: 'וושינגטון', LAX: 'לוס אנג׳לס', BUD: 'בודפשט', WAW: 'ורשה', PRG: 'פראג', MAD: 'מדריד', ZRH: 'ציריך' },
     fr: { TLV: 'Tel-Aviv', HFA: 'Haïfa', FRA: 'Francfort', AMS: 'Amsterdam', LHR: 'Londres', CDG: 'Paris', MRS: 'Marseille', MXP: 'Milan',
     VIE: 'Vienne', ATH: 'Athènes', SOF: 'Sofia', OTP: 'Bucarest', IST: 'Istanbul', LCA: 'Larnaca', AMM: 'Amman', CAI: 'Le Caire', DXB: 'Dubaï',
-    EWR: 'New Jersey', JFK: 'New York', IAD: 'Washington', LAX: 'Los Angeles', BUD: 'Budapest', WAW: 'Varsovie', PRG: 'Prague', MAD: 'Madrid', ZRH: 'Zurich' } });
+    EWR: 'New Jersey', JFK: 'New York', IAD: 'Washington', LAX: 'Los Angeles', BUD: 'Budapest', WAW: 'Varsovie', PRG: 'Prague', MAD: 'Madrid', ZRH: 'Zurich' },
+    es: { TLV: 'Tel Aviv', HFA: 'Haifa', FRA: 'Fráncfort', AMS: 'Ámsterdam', LHR: 'Londres', CDG: 'París', MRS: 'Marsella', MXP: 'Milán',
+    VIE: 'Viena', ATH: 'Atenas', SOF: 'Sofía', OTP: 'Bucarest', IST: 'Estambul', LCA: 'Lárnaca', AMM: 'Amán', CAI: 'El Cairo', DXB: 'Dubái',
+    EWR: 'Nueva Jersey', JFK: 'Nueva York', IAD: 'Washington', LAX: 'Los Ángeles', BUD: 'Budapest', WAW: 'Varsovia', PRG: 'Praga', MAD: 'Madrid', ZRH: 'Zúrich' } });
   var done = {}, main = '';
   function used(x) { if (done[x]) return; done[x] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_ip', { action: x }); }
   function set(id, v) { $(id).textContent = v; }
@@ -38,41 +41,41 @@
   }
   function isV6(ip) { return ip.indexOf(':') >= 0; }
   function browser() {
-    var u = navigator.userAgent, b = T({ he: 'דפדפן', fr: "Navigateur" }), os = '';
+    var u = navigator.userAgent, b = T({ he: 'דפדפן', fr: "Navigateur", es: "Navegador" }), os = '';
     if (/Edg\//.test(u)) b = 'Edge'; else if (/OPR\//.test(u)) b = 'Opera'; else if (/SamsungBrowser/.test(u)) b = 'Samsung Internet';
     else if (/Firefox\//.test(u)) b = 'Firefox'; else if (/Chrome\//.test(u)) b = 'Chrome'; else if (/Safari\//.test(u)) b = 'Safari';
-    if (/Windows/.test(u)) os = 'Windows'; else if (/Android/.test(u)) os = 'Android'; else if (/iPhone|iPad|iPod/.test(u)) os = T({ he: 'iOS (אייפון/אייפד)', fr: "iOS (iPhone/iPad)" });
+    if (/Windows/.test(u)) os = 'Windows'; else if (/Android/.test(u)) os = 'Android'; else if (/iPhone|iPad|iPod/.test(u)) os = T({ he: 'iOS (אייפון/אייפד)', fr: "iOS (iPhone/iPad)", es: "iOS (iPhone/iPad)" });
     else if (/Mac OS X/.test(u)) os = 'macOS'; else if (/Linux/.test(u)) os = 'Linux'; else if (/CrOS/.test(u)) os = 'ChromeOS';
-    return b + (os ? T({ he: ' על ', fr: " sur " }) + os : '');
+    return b + (os ? T({ he: ' על ', fr: " sur ", es: " en " }) + os : '');
   }
   function vpn(o, tz) {
-    if (o.warp && o.warp !== 'off') return T({ he: '🛡️ Cloudflare WARP פעיל – האתרים רואים את הכתובת של WARP ולא את הכתובת של הספקית שלכם.', fr: "🛡️ Cloudflare WARP est actif\u00a0: les sites voient l'adresse de WARP et non celle de votre fournisseur." });
+    if (o.warp && o.warp !== 'off') return T({ he: '🛡️ Cloudflare WARP פעיל – האתרים רואים את הכתובת של WARP ולא את הכתובת של הספקית שלכם.', fr: "🛡️ Cloudflare WARP est actif\u00a0: les sites voient l'adresse de WARP et non celle de votre fournisseur.", es: "🛡️ Cloudflare WARP está activo: los sitios ven la dirección de WARP y no la de su proveedor." });
     if (!o.loc) return '';
     var il = /^Asia\/(Jerusalem|Tel_Aviv)$/.test(tz);
-    if (il && o.loc !== 'IL') return T({ he: '🛡️ נראה שאתם מחוברים דרך VPN או פרוקסי: השעון במכשיר על שעון ישראל, אבל החיבור יוצא מ', fr: "🛡️ Vous semblez connecté via un VPN ou un proxy\u00a0: l'horloge de l'appareil est à l'heure d'Israël, mais la connexion sort d'un autre pays\u00a0: " }) + country(o.loc) + '.';
-    if (il && o.loc === 'IL') return T({ he: '✅ החיבור יוצא מישראל, כמו השעון במכשיר – כנראה בלי VPN (או עם VPN לשרת בישראל).', fr: "✅ La connexion sort d'Israël, comme l'horloge de l'appareil\u00a0: probablement sans VPN (ou avec un VPN vers un serveur en Israël)." });
-    return T({ he: 'החיבור יוצא מ', fr: "Pays de sortie de la connexion\u00a0: " }) + country(o.loc) + T({ he: ', ואזור הזמן במכשיר: ', fr: "\u00a0; fuseau horaire de l'appareil\u00a0: " }) + tz + '.';
+    if (il && o.loc !== 'IL') return T({ he: '🛡️ נראה שאתם מחוברים דרך VPN או פרוקסי: השעון במכשיר על שעון ישראל, אבל החיבור יוצא מ', fr: "🛡️ Vous semblez connecté via un VPN ou un proxy\u00a0: l'horloge de l'appareil est à l'heure d'Israël, mais la connexion sort d'un autre pays\u00a0: ", es: "🛡️ Parece que está conectado mediante una VPN o un proxy: el reloj del dispositivo tiene la hora de Israel, pero la conexión sale desde " }) + country(o.loc) + '.';
+    if (il && o.loc === 'IL') return T({ he: '✅ החיבור יוצא מישראל, כמו השעון במכשיר – כנראה בלי VPN (או עם VPN לשרת בישראל).', fr: "✅ La connexion sort d'Israël, comme l'horloge de l'appareil\u00a0: probablement sans VPN (ou avec un VPN vers un serveur en Israël).", es: "✅ La conexión sale desde Israel, igual que el reloj del dispositivo: probablemente sin VPN (o con una VPN a un servidor en Israel)." });
+    return T({ he: 'החיבור יוצא מ', fr: "Pays de sortie de la connexion\u00a0: ", es: "La conexión sale desde " }) + country(o.loc) + T({ he: ', ואזור הזמן במכשיר: ', fr: "\u00a0; fuseau horaire de l'appareil\u00a0: ", es: ", y la zona horaria del dispositivo es: " }) + tz + '.';
   }
   function row(id, v) { var r = $(id); r.hidden = !v; if (v) r.querySelector('dd').textContent = v; }
   function run() {
-    set('ip-addr', T({ he: 'בודקים…', fr: "Vérification…" })); set('ip-ver', ''); $('ip-err').hidden = true;
+    set('ip-addr', T({ he: 'בודקים…', fr: "Vérification…", es: "Comprobando…" })); set('ip-ver', ''); $('ip-err').hidden = true;
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     row('ip-r-tz', tz);
     row('ip-r-br', browser());
-    row('ip-r-scr', screen.width + '×' + screen.height + T({ he: ' (צפיפות ', fr: " (densité " }) + (window.devicePixelRatio || 1) + ')');
+    row('ip-r-scr', screen.width + '×' + screen.height + T({ he: ' (צפיפות ', fr: " (densité ", es: " (densidad " }) + (window.devicePixelRatio || 1) + ')');
     row('ip-r-lang', (navigator.languages || [navigator.language]).slice(0, 3).join(', '));
     return Promise.all([trace(SRC.any), trace(SRC.v4, 4000), trace(SRC.v6, 4000)]).then(function (r) {
       var o = r[0] || r[1] || r[2];
       if (!o) {
-        set('ip-addr', T({ he: 'לא הצלחנו לבדוק', fr: "Échec de la vérification" }));
+        set('ip-addr', T({ he: 'לא הצלחנו לבדוק', fr: "Échec de la vérification", es: "No fue posible comprobar" }));
         $('ip-err').hidden = false; main = ''; return;
       }
       main = o.ip;
       set('ip-addr', o.ip);
-      set('ip-ver', isV6(o.ip) ? T({ he: 'IPv6 – הכתובת החדשה והארוכה', fr: "IPv6\u00a0: la nouvelle adresse, plus longue" }) : 'IPv4');
+      set('ip-ver', isV6(o.ip) ? T({ he: 'IPv6 – הכתובת החדשה והארוכה', fr: "IPv6\u00a0: la nouvelle adresse, plus longue", es: "IPv6: la dirección nueva y más larga" }) : 'IPv4');
       var v4 = (r[1] && r[1].ip) || (!isV6(o.ip) ? o.ip : ''), v6 = (r[2] && r[2].ip) || (isV6(o.ip) ? o.ip : '');
-      row('ip-r-v4', v4 || T({ he: 'לא נמצאה (החיבור עובד רק ב-IPv6, או שהבדיקה נחסמה)', fr: "Introuvable (la connexion ne fonctionne qu'en IPv6, ou la vérification a été bloquée)" }));
-      row('ip-r-v6', v6 || T({ he: 'אין – הספקית או הרשת לא נותנות IPv6', fr: "Aucune\u00a0: le fournisseur ou le réseau ne donne pas d'IPv6" }));
+      row('ip-r-v4', v4 || T({ he: 'לא נמצאה (החיבור עובד רק ב-IPv6, או שהבדיקה נחסמה)', fr: "Introuvable (la connexion ne fonctionne qu'en IPv6, ou la vérification a été bloquée)", es: "No se encontró (la conexión solo funciona con IPv6, o la comprobación fue bloqueada)" }));
+      row('ip-r-v6', v6 || T({ he: 'אין – הספקית או הרשת לא נותנות IPv6', fr: "Aucune\u00a0: le fournisseur ou le réseau ne donne pas d'IPv6", es: "No hay: el proveedor o la red no ofrecen IPv6" }));
       row('ip-r-loc', o.loc ? country(o.loc) + ' (' + o.loc + ')' : '');
       row('ip-r-colo', o.colo ? (COLO[o.colo] || o.colo) : '');
       set('ip-vpn', vpn(o, tz));
@@ -83,8 +86,8 @@
     if (!main) return;
     var b = this, t = b.textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(main) : Promise.reject()).then(function () {
-      b.textContent = T({ he: '✅ הועתק', fr: "✅ Copié" }); setTimeout(function () { b.textContent = t; }, 1600);
-    }).catch(function () { window.prompt(T({ he: 'להעתקה:', fr: "À copier\u00a0:" }), main); });
+      b.textContent = T({ he: '✅ הועתק', fr: "✅ Copié", es: "✅ Copiado" }); setTimeout(function () { b.textContent = t; }, 1600);
+    }).catch(function () { window.prompt(T({ he: 'להעתקה:', fr: "À copier\u00a0:", es: "Para copiar:" }), main); });
     used('copy');
   });
   $('ip-again').addEventListener('click', function () { used('again'); run(); });

@@ -1,4 +1,6 @@
-"""ארבע שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית.
+"""שש שפות לכל האתר (13.12.2026): עברית, אנגלית, צרפתית, רוסית; ספרדית מ-25.12.2026, פורטוגזית (ברזיל) מ-28.12.2026.
+
+ספרדית ופורטוגזית מופיעות במחליף השפה ובקישורי hreflang רק בדפים שיש להם גרסה בשפה.
 
 - גרסאות של דף מתגלות לבד: דף שפה יושב ב-<תחום>/<lang>/<slug>/ והמקור העברי ב-<תחום>/<slug>/.
   "alt" ידני ב-meta של דף ממשיך לעבוד וגובר.
@@ -13,11 +15,12 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
-FOREIGN = ("en", "fr", "ru")
+FOREIGN = ("en", "fr", "ru", "es", "pt")
+ONLY_REAL = ("es", "pt")  # שפה בהתחלה: בלי כפתור בדפים שאין להם גרסה, ובלי בית שפה ריק
 LANGS = ("he",) + FOREIGN
-NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский"}
+NAMES = {"he": "עברית", "en": "English", "fr": "Français", "ru": "Русский", "es": "Español", "pt": "Português"}
 T = {l: json.loads((ROOT / "src" / "i18n" / f"{l}.json").read_text(encoding="utf-8")) for l in FOREIGN}
-SEG = re.compile(r"/(en|fr|ru)(?=/)")
+SEG = re.compile(r"/(en|fr|ru|es|pt)(?=/)")
 HOME = "@home"
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 
@@ -96,20 +99,22 @@ class Site:
                 if hu in self.pages:
                     continue
                 label = g["domains"].get(dom, dom)
-                body = (f'<section class="k-sec"><h1>{g["hub_h1"].format(domain=label)}</h1><p class="lead">{g["hub_intro"]}</p>'
+                head = (_hero(lang, g["hub_h1"].format(domain=label), g["hub_intro"]) + '<section class="k-sec" id="yk-tools">'
+                        if dom == "kelim" else f'<section class="k-sec"><h1>{g["hub_h1"].format(domain=label)}</h1><p class="lead">{g["hub_intro"]}</p>')
+                body = (head +
                         f'{_cards([r for r in rows if r[0] != hu])}<p class="rel-all"><a class="gold" href="/{lang}/">{g["all_home"]} →</a></p></section>')
                 meta = {"lang": lang, "site": "kelim" if dom in ("mohel", "matana", "mapa", "horim") else dom,
                         "tool": f"i18n_hub_{dom}_{lang}", "title": g["hub_title"].format(domain=label),
                         "description": g["hub_desc"].format(domain=label), "crumbs": [[label, hu]], "no_rel": True}
                 out[hu] = (meta, body, [r[0] for r in rows])
             home = f"/{lang}/"
-            if home not in self.pages:
+            if home not in self.pages and (real or lang not in ONLY_REAL):
                 parts = []
                 for dom, rows in sorted(domains.items(), key=lambda kv: -len(kv[1])):
                     label = g["domains"].get(dom, dom)
                     head = f'<a href="{hubs[dom]}">{label}</a>' if dom in hubs else label
                     parts.append(f'<section class="k-sec"><h2>{head}</h2>{_cards(rows)}</section>')
-                body = (f'<section class="k-sec"><h1>{g["home_h1"]}</h1><p class="lead">{g["home_intro"]}</p></section>'
+                body = (_hero(lang, g["home_h1"], g["home_intro"]) + '<div id="yk-tools"></div>'
                         + "".join(parts)
                         + f'<section class="k-sec"><p><a class="gold" href="/kelim/" hreflang="he">{g["more_hebrew"]} →</a></p></section>')
                 if not real:  # עוד אין דפים בשפה (צרפתית): לא דף ריק אלא הדפים באנגלית, מסומנים
@@ -162,6 +167,8 @@ class Site:
         out = []
         for lang in LANGS:
             real = url if lang == cur else vers.get(lang)
+            if lang in ONLY_REAL and not real:
+                continue
             href = real or self.nearest(url, lang)
             attrs = f' href="{href}" lang="{lang}"'
             if real:
@@ -180,6 +187,15 @@ class Site:
         out = "".join(f'<link rel="alternate" hreflang="{l}" href="{base}{vers[l]}">' for l in LANGS if l in vers)
         x = vers.get("en") or vers.get("he")
         return out + (f'<link rel="alternate" hreflang="x-default" href="{base}{x}">' if x else "")
+
+
+GO = {"en": "Browse the tools", "fr": "Voir les outils", "ru": "Смотреть инструменты", "es": "Ver las herramientas", "pt": "Ver as ferramentas"}
+
+
+def _hero(lang, h1, intro):
+    """כותרת דף הבית בשפה זרה, בעיצוב של דף הבית בעברית (yk-hub ב-assets/yukra.css)."""
+    return (f'<header class="k-hero"><h1>{h1}</h1><p class="sub">{intro}</p>'
+            f'<p class="actions"><a class="btn btn-gold" href="#yk-tools">{GO.get(lang, GO["en"])} ↓</a></p></header>')
 
 
 def _cards(rows):

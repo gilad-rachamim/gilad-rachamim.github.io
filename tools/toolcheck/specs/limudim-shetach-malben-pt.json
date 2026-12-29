@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/shetach-malben/pt/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "12"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "\\b60\\b"
+ },
+ "inherit": false
+}

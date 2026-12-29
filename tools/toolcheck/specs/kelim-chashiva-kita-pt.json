@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/chashiva/kita/pt/",
+ "steps": [
+  {
+   "fill": "#kt-code",
+   "value": "482913"
+  }
+ ],
+ "expect": {
+  "selector": "#kt-code-name",
+  "contains": "✓ 8.º B, matemáticas · Maestra Raquel"
+ },
+ "mock": [
+  {
+   "url": "*/ping",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*/c/482913/info",
+   "json": {
+    "ok": true,
+    "name": "8.º B, matemáticas",
+    "teacher": "Maestra Raquel"
+   }
+  }
+ ],
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/korea/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Israel: 23:45\\. [^:]+: (?:05:45 \\([^)]*seguinte\\)\\.|06:45 \\([^)]*seguinte\\)\\.)"
+ },
+ "inherit": false
+}

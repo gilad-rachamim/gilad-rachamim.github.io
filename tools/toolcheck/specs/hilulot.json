@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hilulot/",
+ "steps": [
+  {
+   "fill": "#g109b-q",
+   "value": "רש\"י"
+  }
+ ],
+ "expect": {
+  "selector": "#g109b-found",
+  "contains": "רש\"י: 29 בתמוז"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,244 @@
+{
+ "readable": true,
+ "question_text": "5. Given the function f(x) = ax * ln(2x), where a is a parameter.\na. Find the domain of the function f(x).\nIt is given that the slope of the tangent to the graph of f(x) at the point where x = e/2 is 6.\nb. Find a.\nSubstitute a = 3 into the function f(x) and answer parts c-f.\nc. Find the coordinates of the point where the graph of f(x) intersects the x-axis.\nd. Find the coordinates of the extremum point of f(x), and determine its type.\ne. Determine which of the graphs I-IV at the end of the question represents the function f(x), and which represents the derivative function f'(x). Justify your answers.\nf. Calculate the area bounded by the graph of the derivative function f'(x), the line x = e and the x-axis.",
+ "topic": "Differential and integral calculus - logarithmic functions",
+ "given": [
+  "f(x) = a * x * ln(2x)",
+  "the slope of the tangent at x = e/2 is 6"
+ ],
+ "parts": [
+  {
+   "label": "a",
+   "steps": [
+    {
+     "say": "The expression inside the natural logarithm must be strictly positive."
+    },
+    {
+     "say": "We apply this condition to the expression 2x:",
+     "math": "2x > 0 \\implies x > 0"
+    }
+   ],
+   "answer": "x > 0",
+   "ask": "Find the domain of the function f(x)."
+  },
+  {
+   "label": "b",
+   "steps": [
+    {
+     "say": "We differentiate f(x) using the product rule:"
+    },
+    {
+     "say": "We compute the derivative:",
+     "math": "f'(x) = a \\cdot \\ln(2x) + ax \\cdot \\frac{2}{2x} = a(\\ln(2x) + 1)"
+    },
+    {
+     "say": "The slope of the tangent at the point where x = e/2 equals 6, so we substitute x = e/2 into the derivative and set it equal to 6:",
+     "math": "f'\\left(\\frac{e}{2}\\right) = a\\left(\\ln\\left(2 \\cdot \\frac{e}{2}\\right) + 1\\right) = a(\\ln(e) + 1) = 2a = 6"
+    },
+    {
+     "say": "We solve the equation for a:",
+     "math": "2a = 6 \\implies a = 3"
+    }
+   ],
+   "answer": "a = 3",
+   "ask": "Find a."
+  },
+  {
+   "label": "c",
+   "steps": [
+    {
+     "say": "We substitute a = 3 into the function and get:",
+     "math": "f(x) = 3x \\ln(2x)"
+    },
+    {
+     "say": "To find the intersection point with the x-axis, we set f(x) = 0:"
+    },
+    {
+     "say": "We solve the equation:",
+     "math": "3x \\ln(2x) = 0"
+    },
+    {
+     "say": "Since x > 0 in the domain, x is not zero, and therefore:",
+     "math": "\\ln(2x) = 0 \\implies 2x = 1 \\implies x = 0.5"
+    }
+   ],
+   "answer": "(0.5, 0)",
+   "ask": "Find the coordinates of the point where the graph of f(x) intersects the x-axis."
+  },
+  {
+   "label": "d",
+   "steps": [
+    {
+     "say": "We set the derivative f'(x) equal to 0 to find the critical points:"
+    },
+    {
+     "say": "For a = 3 the derivative is:",
+     "math": "f'(x) = 3(\\ln(2x) + 1) = 0"
+    },
+    {
+     "say": "We solve the equation:",
+     "math": "\\ln(2x) = -1 \\implies 2x = e^{-1} = \\frac{1}{e} \\implies x = \\frac{1}{2e} \\approx 0.184"
+    },
+    {
+     "say": "We find the y-coordinate of the extremum point:",
+     "math": "f\\left(\\frac{1}{2e}\\right) = 3 \\cdot \\frac{1}{2e} \\cdot \\ln\\left(2 \\cdot \\frac{1}{2e}\\right) = \\frac{3}{2e} \\cdot (-1) = -\\frac{3}{2e} \\approx -0.552"
+    },
+    {
+     "say": "We determine the type of extremum using the second derivative:"
+    },
+    {
+     "say": "We differentiate the derivative once more:",
+     "math": "f''(x) = 3 \\cdot \\frac{2}{2x} = \\frac{3}{x}"
+    },
+    {
+     "say": "For every x > 0 we have f''(x) > 0, so the extremum point is a minimum."
+    }
+   ],
+   "answer": "(1/(2e), -3/(2e)) minimum (or approximately (0.18, -0.55), a minimum)",
+   "ask": "Find the coordinates of the extremum point of f(x), and determine its type."
+  },
+  {
+   "label": "e",
+   "steps": [
+    {
+     "say": "We analyze the function f(x): it is defined for x > 0, has a single minimum point in the fourth quadrant at x = 1/(2e) with a negative y-value, and crosses the x-axis at x = 0.5. It then increases for all x > 0.5. This description matches graph I."
+    },
+    {
+     "say": "We analyze the derivative f'(x) = 3(ln(2x) + 1): it is defined for x > 0, increasing for all x, negative for x < 1/(2e), equal to zero at x = 1/(2e), and positive for x > 1/(2e). This description matches graph IV."
+    }
+   ],
+   "answer": "f(x) is represented by graph I, and f'(x) is represented by graph IV.",
+   "ask": "Determine which of the graphs I-IV at the end of the question represents the function f(x), and which represents the derivative function f'(x). Justify your answers."
+  },
+  {
+   "label": "f",
+   "steps": [
+    {
+     "say": "The area is bounded by f'(x), the x-axis and the line x = e. The point where f'(x) crosses the x-axis is the extremum point of f(x), that is, x = 1/(2e)."
+    },
+    {
+     "say": "On the interval from x = 1/(2e) to x = e we have f'(x) >= 0. The area is given by the integral:"
+    },
+    {
+     "say": "We compute the area using the Fundamental Theorem of Calculus:",
+     "math": "S = \\int_{\\frac{1}{2e}}^{e} f'(x) dx = [f(x)]_{\\frac{1}{2e}}^{e} = f(e) - f\\left(\\frac{1}{2e}\\right)"
+    },
+    {
+     "say": "We evaluate the function at x = e:",
+     "math": "f(e) = 3e \\cdot \\ln(2e) = 3e(\\ln 2 + 1)"
+    },
+    {
+     "say": "We substitute the values and calculate the area:",
+     "math": "S = 3e \\ln(2e) - \\left(-\\frac{3}{2e}\\right) = 3e \\ln(2e) + \\frac{3}{2e} \\approx 14.36"
+    }
+   ],
+   "answer": "3e * ln(2e) + 3/(2e) (approximately 14.36)",
+   "ask": "Calculate the area bounded by the graph of the derivative function f'(x), the line x = e and the x-axis."
+  }
+ ],
+ "tip": "When asked to calculate an area bounded by the graph of the derivative f'(x) and the x-axis, remember that the integral of f'(x) is the antiderivative f(x). The point where f'(x) crosses the x-axis is the point where f'(x) = 0.",
+ "checks": [
+  {
+   "part": "b",
+   "what": "Checking the slope of the tangent at x=e/2 for a=3",
+   "kind": "equal",
+   "pass": true,
+   "got": 6,
+   "want": 6
+  },
+  {
+   "part": "c",
+   "what": "Checking the intersection point with the x-axis",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Checking that the derivative vanishes at the extremum point",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Checking the y-value of the minimum point",
+   "kind": "equal",
+   "pass": true,
+   "got": -0.5518191617571635,
+   "want": -0.5518191617571635
+  },
+  {
+   "part": "f",
+   "what": "Computing the area integral from 1/(2e) to e",
+   "kind": "integral",
+   "pass": true,
+   "got": 14.359172803224608,
+   "want": 14.35917280322546
+  }
+ ],
+ "verdict": {
+  "ok": true,
+  "parts": [
+   {
+    "label": "a",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "b",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "c",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "d",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 2,
+    "checks_bad": 0
+   },
+   {
+    "label": "e",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "f",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "disagree": 0
+ },
+ "rounds": 1,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash"
+ ],
+ "secs": 52
+}

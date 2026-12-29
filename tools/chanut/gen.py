@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # מייצר את דפי החנות מ-products.json אל src/pages/kelim/chanut/ (ואז build.py בונה אותם).
 # הרצה:  python -X utf8 tools/chanut/gen.py
+# כותב רק את דף החנות ואת דפי המוצרים שיש להם "h1", ולא מוחק כלום. שאר הקבצים בתיקייה
+# (תרגומים en/fr, דף תודה, דפים ידניים כמו sefer-halom-krav) נשארים כמו שהם.
+# שינוי בדף שנוצר מכאן עושים ב-products.json או כאן, לא ב-HTML, אחרת ההרצה הבאה דורסת אותו.
 # תמונות המוצרים (שדה image): python tools/chanut/images.py – אחרי שינוי שם, תגית, נתונים או צבעים.
-import json, html, os, urllib.parse, shutil
+import json, html, os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "src", "pages", "kelim", "chanut")
@@ -30,10 +33,18 @@ def price_txt(p):
     return pr + " ₪" if pr.startswith("מ-") is False else pr + " ₪"
 
 
+def print_btn(p, place):
+    """ספר מודפס בבוקפוד, למוצר עם "bookpod" (28.12.2026)."""
+    if not p.get("bookpod"):
+        return ""
+    return (f'<a class="btn" href="https://bookpod.co.il/?sku={p["bookpod"]}" rel="noopener" data-ch="chanut_print" '
+            f'data-p="{p["slug"]}" data-pl="{place}">להזמנת הספר המודפס – {p["print_price"]} ₪</a>')
+
+
 def cover(p, big=False):
     stats = "".join(f"<i>{esc(s)}</i>" for s in p["stats"])
     return (f'<div class="cv{" cv-big" if big else ""}" style="--c1:{p["c1"]};--c2:{p["c2"]}" role="img" aria-label="שער: {esc(p["name"])}">'
-            f'<span class="cv-k">{esc(CATN[p["cat"]])}</span><b>{esc(p["name"])}</b><em>{esc(p["tag"])}</em>'
+            f'<span class="cv-k">{esc(CATN[p["cat"]])}</span><b>{esc(p.get("card_name") or p["name"])}</b><em>{esc(p["tag"])}</em>'
             f'<span class="cv-s">{stats}</span><span class="cv-u">hakelim.com</span></div>')
 
 
@@ -127,8 +138,9 @@ html:not([data-theme="dark"]) body[data-tool^=chanut] .cv-big{box-shadow:0 22px 
 @media(min-width:44rem){html:not([data-theme="dark"]) body[data-tool^=chanut] .card .row .btn{flex-basis:9rem}}
 .ch.ch-top{padding-bottom:0}
 .ch .feat{text-align:center;border-radius:26px;padding:1.8rem 1rem 1.6rem;margin:1rem auto;max-width:44rem;color:#fff;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35)}
-html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>.feat{background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35);padding:1.8rem 1rem 1.6rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>.feat{margin:1.6rem auto;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35);padding:1.8rem 1rem 1.6rem}
 .ch .feat p{margin:.6rem 0;color:#fff}
+.ch .feat-book img{display:block;width:min(19rem,100%);height:auto;margin:1rem auto;border-radius:14px;box-shadow:0 16px 34px #0007}
 html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat p.feat-all,.ch .feat p.feat-all{color:#1c1500}
 html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat h2{color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);margin:.2rem 0}
 .ch .feat h2{font-family:var(--serif);color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.15}
@@ -178,11 +190,15 @@ def card_html(p, wide=False):
         labels = '<span class="lab">מחולק בחינם באהבה למי שקשה לו</span>'
     if p.get("free"):
         labels = '<span class="lab">ספר חינם</span>'
+    if p.get("card_label"):
+        labels = f'<span class="lab">{esc(p["card_label"])}</span>'
     pr = "חינם" if p.get("free") else f'{esc(p["price"])} <small>₪</small>'
+    pr = esc(p["card_price"]) if p.get("card_price") else pr
     row = []
     if page:
         row.append(f'<a class="btn btn-gold" href="{page}" data-ch="chanut_product" data-p="{pid}" data-pl="card">לפרטים</a>')
     row.append(f'<a class="btn" href="{buy_url(p, "card")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="card">{"להורדה" if p.get("free") else "לרכישה"}</a>')
+    row.append(print_btn(p, "card"))
     row.append(f'<a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="card">שאלו אותי בווטסאפ</a>')
     return (f'<article class="card rv{" wide" if wide else ""}" id="p-{pid}">{cover(p)}<div class="cb">{labels}'
             f'<div class="pr">{pr}</div><div class="row">{"".join(row)}</div></div></article>')
@@ -208,6 +224,18 @@ def feature(p):
             f'<p class="feat-q">קשה כלכלית? <a href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="feature">כתבו לי בווטסאפ</a></p></section>')
 
 
+def book_feature(p):
+    """הספר על הלם קרב בראש החנות (23.12.2026)."""
+    pid = p["slug"]
+    return (f'<section class="feat feat-book" id="feat-{pid}" aria-labelledby="h-book"><p class="feat-k">ספר חדש של גילעד רחמים</p>'
+            f'<h2 id="h-book">{esc(p["name"])}</h2>'
+            f'<img src="/assets/sfarim-halom-krav.webp" width="480" height="600" loading="lazy" alt="כריכת הספר אל תגידו לי שזה נגמר">'
+            f'<p class="feat-all">{esc(p["tag"])}</p><p class="feat-t">עדות אישית מבפנים, בשפה פשוטה. שלמו כמה שתרצו, גם 0 ₪.</p>'
+            f'<a class="btn btn-gold" href="{buy_url(p, "feature")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="feature">קבלו את הספר</a>'
+            f'{print_btn(p, "feature")}'
+            f'<a class="btn" href="{p["existing"]}" data-ch="chanut_product" data-p="{pid}" data-pl="feature">קראו על הספר</a></section>')
+
+
 def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
@@ -219,6 +247,7 @@ def build_shop():
     secs = []
     for c in cats:
         ps = [p for p in listed() if p["cat"] == c["id"]]
+        ps = sorted(ps, key=lambda p: p["slug"] != "sefer-halom-krav")
         cards = "".join(card_html(p) for p in ps if p["slug"] != "kurs-claude")
         extra = ""
         if c["id"] == "mohel":
@@ -245,7 +274,7 @@ def build_shop():
   <h1>ספרים וקורסים דיגיטליים בעברית</h1>
   <p class="sub">הספרים, הקורסים והכלים האישיים של מיזם הכלים של גילעד רחמים, במקום אחד. קורס קלוד בעברית, ערכות לעסק קטן וספרים קצרים שנכתבו מניסיון.</p>
 </header>
-<div class="ch ch-top">{feature(next(p for p in D["products"] if p["slug"] == "kurs-claude"))}</div>
+<div class="ch ch-top">{feature(next(p for p in D["products"] if p["slug"] == "kurs-claude"))}{book_feature(next(p for p in D["products"] if p["slug"] == "sefer-halom-krav"))}</div>
 <div class="stage"><p class="hint">בחרו עולם: ספרים, קורסים, ערכות לעסק</p><div class="worlds">{worlds}</div></div>
 <div class="ch">
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות. הכסף לא חוסם אף אחד.</p>
@@ -282,7 +311,8 @@ def build_product(p):
         ld["brand"] = {"@type": "Brand", "name": "מיזם הכלים של גילעד רחמים"}
     m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_" + pid.replace("-", "_"), "title": p["title"], "description": p["desc"],
          "og_title": p["h1"], "priority": "0.8", "no_chesed": True, "no_kurs": True,
-         "crumbs": [["החנות", "/kelim/chanut/"], [p["name"], None]],
+         **({"card_name": p["card_name"]} if p.get("card_name") else {}),
+         "crumbs": [["החנות", "/kelim/chanut/"], [p.get("card_name") or p["name"], None]],
          "head": "<style>" + PAGE_CSS + "</style>" + jsonld(ld) + jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}),
          "foot": "<script>" + JS + "</script>"}
     label = '<p class="lab">מחולק בחינם באהבה למי שקשה לו</p>' if p.get("free_label") else ""
@@ -291,6 +321,7 @@ def build_product(p):
     related = "".join(f'<li><a href="{fix_link(u)}">{esc(t)}</a></li>' for u, t in p["related"] if fix_link(u) not in hid)
     price_line = f'<div class="price">{esc(pr)} ₪</div>'
     pw = '<p class="fine">מחיר מינימום. מי שרוצה לתת יותר, מחזיק את המיזם.</p>' if p.get("pwyw") else ""
+    pitch = p["pitch_html"] + "\n" if p.get("pitch_html") else ""  # HTML חופשי לפני "מה כלול"
     body = f"""
 <header class="k-hero">
   <h1>{esc(p['h1'])}</h1>
@@ -300,33 +331,34 @@ def build_product(p):
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות.</p>
 {cover(p, True)}
 <div class="pbox" id="buy">{label}{price_line}{pw}
-<a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>
+<a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>{print_btn(p, "top")}
 <a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="top">שאלו אותי בווטסאפ</a>
 <span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד רחמים, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
-<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
+{pitch}<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
 <section><h2>למי זה מתאים</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['forwho'])}</ul></section>
 {secs}
 <section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות</h2>
 {"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</section>
 <section><h2>עוד מהחנות</h2><ul class="ok">{related}<li><a href="/kelim/chanut/">כל הספרים והקורסים בחנות</a></li></ul>
-<p class="fine">{esc(cat)} · מאת גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. הרכישה נעשית ב-Payhip ונשלחת למייל.</p></section>
+<p class="fine">{esc(cat)} · מאת גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. הרכישה הדיגיטלית נעשית ב-Payhip ונשלחת למייל.{" הספר המודפס נמכר ונשלח על ידי בוקפוד." if p.get("bookpod") else ""}</p></section>
 </div>
 <div class="sticky"><span>{esc(p['name'])}</span><a class="btn btn-gold" href="{buy_url(p, 'sticky')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="sticky">לרכישה</a></div>
 """
     return meta_block(m) + body
 
 
+def write(folder, text):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build_shop())
+    write(OUT, build_shop())
     n = 1
     for p in D["products"]:
         if p.get("h1"):
-            d = os.path.join(OUT, p["slug"])
-            os.makedirs(d)
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_product(p))
+            write(os.path.join(OUT, p["slug"]), build_product(p))
             n += 1
     print("OK:", n, "pages ->", OUT)
 

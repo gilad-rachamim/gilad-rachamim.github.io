@@ -372,6 +372,7 @@ body[data-site] .newsbar .nb-bell{border-color:var(--brand);color:var(--brand)}
 body[data-site] .install-bar{background:#fff;color:var(--ink);border-top:2px solid var(--brand);box-shadow:0 -6px 20px rgba(15,23,42,.12)}
 body[data-site] .fb-more summary,body[data-site] .shp-line .by{color:var(--brand)}
 body[data-site] .shp-line-h{color:var(--ink)}
+html[data-theme="dark"] body[data-site] .shp-line-h{color:#f6f1e7}
 /* מספרים אמיתיים בלבד */
 body[data-site] .mv-stats li{border-top:4px solid var(--brand);background:#fff}
 body[data-site] .mv-stats li:nth-child(2){border-top-color:#f59e0b}body[data-site] .mv-stats li:nth-child(3){border-top-color:#db2777}body[data-site] .mv-stats li:nth-child(4){border-top-color:#7c3aed}
@@ -474,8 +475,9 @@ body.is-hub .dom>a:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(15,2
 .k-perks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;margin:.6rem auto 0;padding:0;font-size:.95rem}
 .k-perks .k-tag{display:inline-flex;align-items:center;min-height:32px;padding:.1rem .8rem;border-radius:999px;background:var(--brand);color:#fff;font-weight:800;text-decoration:none}
 .k-perks .k-pk{background:#ffe000;color:#111!important;font-weight:900;font-size:1.05rem;padding:.25rem .9rem;border-radius:999px;box-shadow:0 2px 0 #c9a800}
-.k-perks .k-favtop{min-height:44px;padding:.2rem 1rem;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
-.k-perks .k-favtop[aria-pressed="true"]{background:#fff3c4;border-color:#f0c24b;color:#3b2a00}
+/* כפתור המועדפים, אחיד בכל האתר (tools/tool_first.py): ראשון בשורה שמתחת לכותרת */
+body .k-perks button.k-favtop.k-favtop{position:static!important;width:auto!important;height:auto!important;min-height:44px!important;margin:0!important;padding:.2rem 1rem!important;border-radius:999px!important;border:2px solid #f0c24b!important;background:#fff!important;color:#3b2a00!important;font-size:1rem!important;font-weight:700!important;line-height:1.3!important;font-family:inherit!important;cursor:pointer}
+body .k-perks button.k-favtop.k-favtop[aria-pressed="true"]{background:#fff3c4!important}
 @media print{.k-perks{display:none}}
 /* סרגל תחתון בטלפון */
 .hk-bnav{display:none}
@@ -548,6 +550,7 @@ body.is-hub .k-hero .bsd{color:#fff!important}
 body[data-site] #tz-txt{color:#fde68a!important}
 body[data-site] #mb-deg>span{color:#0f172a!important}
 body[data-site] aside.help-strip .in>a{color:#0f172a!important}
+html[data-theme="dark"] body[data-site] aside.help-strip .in>a,html.dark body[data-site] aside.help-strip .in>a{color:#f6f1e7!important}
 body[data-site] :is(.ms-ex pre,#wg-tool){background:#0f172a!important;color:#e9f5e1!important}
 body[data-site] #wg-tool{background:#fff!important;color:#0f172a!important}
 body[data-site] .ts-wd.off input[type=time]{opacity:1;color:#475569}
@@ -574,6 +577,8 @@ body[data-site] .zm-past>th,body[data-site] .zm-past>th>span{color:#4b5563!impor
 body[data-site] span.bad,body[data-site] .mi-lvl.bad{color:#991b1b!important}
 body[data-site] .em-kind.tauto,body[data-site] b.p{color:#166534!important}
 body[data-site] a[data-line]>b{color:#991b1b!important}
+/* מצב כהה: מספרי חירום (a[data-line]) מקבלים את צבע הטקסט של המקום שבו הם יושבים */
+html[data-theme="dark"] body[data-site] a[data-line],html[data-theme="dark"] body[data-site] a[data-line]>b{color:inherit!important}
 body[data-site] :is(div[title]>:is(b,small),button.chip[data-dish],button[data-madd],#mi-list .due,#mi-wait .due,.closed>.top>span,.st.no,.zm-past>*,.zm-past>*>*){opacity:1!important}
 body[data-site] .zm-past{opacity:1!important}
 body[data-site] div[title]>:is(b,small){color:#374151!important}
@@ -810,3 +815,39 @@ body[data-site] main .ch-felt .rv-hand .rv-cat small{color:#e8d6ae}
 
 /* שורות שאלה נוחות ללחיצה בטלפון (17.12.2026) */
 :where(body[data-site] main) summary{min-height:44px;padding-block:.45rem}
+/* טופס ההרשמה לערכת שבת: במקטע דף הבית ובחלון התחתון */
+.erka-form{display:flex;flex-direction:column;gap:.5rem;text-align:start}
+.erka-form[hidden]{display:none}
+.erka-form input[type=email]{font:inherit;font-size:1.1rem;min-height:52px;box-sizing:border-box;width:100%;padding:.4rem .8rem;border-radius:12px;border:2px solid #8a98a8;background:#fff;color:#14202b;text-align:right}
+.erka-form .erka-chk{display:flex;gap:.55rem;align-items:flex-start;font-size:.95rem;line-height:1.4;cursor:pointer}
+.erka-form .erka-chk input{width:24px;height:24px;flex:none;margin:0}
+.erka-form button{font:inherit;font-weight:900;font-size:1.2rem;min-height:54px;border-radius:14px;cursor:pointer;background:#ffc21a;color:#14202b;border:2px solid #ffc21a}
+.erka-form button:disabled{opacity:.6}
+.erka-hp{position:absolute;inset-inline-start:-9999px}
+.erka-msg{margin:0;font-weight:800;text-align:center}.erka-msg:empty{display:none}
+.kurs-pop button.kurs-pop-yes{width:100%}
+.kurs-pop .erka-form{margin-top:.2rem}
+.hk-aa::before{content:"Aא"}
+html[data-theme="dark"] body .badge:not(.soon),html[data-theme="dark"] body .dom span.badge:not(.soon){background:#f0dcae!important;color:#1c1500!important}
+html[data-theme="dark"] body[data-site] .kv-ver-tag{color:#7fd8c9!important}
+html[data-theme="dark"] body fieldset>legend,html[data-theme="dark"] body fieldset>legend .opt{color:#f6f1e7!important}
+main input[type=checkbox],main input[type=radio]{min-width:24px;min-height:24px}
+html:not([data-theme="dark"]) a.gold[href$="bakasha/"]{color:#8a4f30!important}
+html[data-theme="dark"] body .vb-chip[aria-pressed="true"]{color:#06302a!important}
+html[data-theme="dark"] body #vb-logo-st{color:#c3bda9!important}
+html[data-theme="dark"] body .vb-redt{color:#ff9b91!important}
+html[data-theme="dark"] body .vb-note{color:#c3bda9!important}
+html[data-theme="light"] body main a.gold[href$="bakasha/"]{color:#7d452a!important}
+
+/* 28.12.2026: ניגודיות במצב בהיר שעלתה בבדיקת כל הדפים (לוחות משחק כהים, כפתורים מלאים) */
+body[data-site] main :is(.pk2-inf,.pk2-eq,.rv-cat,.yn-top) small{color:#e8d6ae!important}
+body[data-site] main .sb-board .pt small{color:#fff!important}
+body[data-site] main .sb-offb small{color:#dbe6ff!important}
+body[data-site] main .bg-board i{color:#0f1a10!important}
+body[data-site] main .ch-tools button:not([id$="-new"],[id$="-resign"],[class*="btn"]){color:#fff!important}
+body[data-site] main .pk2-acts .bc small{color:#fff!important}
+body[data-site] main p>a.bp-cta{color:#0b1f4a!important}
+body[data-site] main .g4-f button[aria-pressed="true"]{color:#fff!important}
+body[data-site] main .kt-nums :is(li,span){color:#fff!important}
+body[data-tool="apps_home"] main p.no-print>a.gold{color:#ffd23f!important}
+body[data-site] main .bk-top .bk-st.s-done{color:#0b5c45!important}

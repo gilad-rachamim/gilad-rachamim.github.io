@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/olpan/reka/pt/",
+ "steps": [
+  {
+   "click": "#rk-start"
+  }
+ ],
+ "expect": {
+  "selector": "#rk-state",
+  "matches": "המצלמה לא נפתחה|camera did not open|câmera não (se )?abriu|caméra ne s|Камера не открылась"
+ },
+ "timeout": 30,
+ "mock": [
+  {
+   "url": "*/assets/demo/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  }
+ ],
+ "inherit": false
+}

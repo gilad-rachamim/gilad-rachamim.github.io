@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/machzor-hadam/",
+ "steps": [
+  {
+   "click": "button[data-part=\"lungs\"] >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g110c-info",
+  "contains": "4. ריאות: בנימים שליד הנאדיות הפחמן הדו-"
+ },
+ "timeout": 30
+}

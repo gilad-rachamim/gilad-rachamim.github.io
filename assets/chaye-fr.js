@@ -10,7 +10,9 @@
   if (!cv || !form) return;
   var ctx = cv.getContext('2d');
   var VENDOR = '/assets/vendor/onnxruntime-web/';
-  var MODEL = '/assets/vendor/depth-anything/depth-anything-v2-small-q8.onnx';
+  // המנוע והמודל במאגר המדיה (tools/MEDIA.md)
+  var MODEL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/depth-anything/depth-anything-v2-small-q8.onnx';
+  var WASM = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
   var CACHE = 'chaye-v1', KEY = 'chaye-v1';
   var SERIF = '"Frank Ruhl Libre", "David Libre", David, serif';
   var MAX_IMG = 1600;
@@ -87,7 +89,7 @@
       caches.keys().then(function (keys) {
         keys.filter(function (k) { return k !== CACHE && /^kelim-/.test(k); }).forEach(function (k) {
           caches.open(k).then(function (c) {
-            [MODEL, VENDOR + 'ort-wasm-simd-threaded.wasm'].forEach(function (u) {
+            [MODEL, WASM].map(function (u) { return u.slice(u.indexOf('/assets/')); }).forEach(function (u) {
               c.keys().then(function (reqs) { reqs.forEach(function (rq) { if (new URL(rq.url).pathname === u) c.delete(rq); }); });
             });
           });
@@ -114,7 +116,7 @@
       ort.env.wasm.wasmPaths = VENDOR;
       var pw = 0, pm = 0, show = function () { setBusy(true, 'Téléchargement du moteur de profondeur (une seule fois)… ' + Math.round((pw * 15 + pm * 27) / 42 * 100) + '%', (pw * 15 + pm * 27) / 42); };
       return Promise.all([
-        cachedBuf(VENDOR + 'ort-wasm-simd-threaded.wasm', function (p) { pw = p; show(); }),
+        cachedBuf(WASM, function (p) { pw = p; show(); }),
         cachedBuf(MODEL, function (p) { pm = p; show(); })
       ]).then(function (b) {
         ort.env.wasm.wasmBinary = b[0];

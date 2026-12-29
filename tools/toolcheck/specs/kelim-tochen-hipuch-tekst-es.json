@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/tochen/hipuch-tekst/es/",
+ "steps": [
+  {
+   "fill": "#g35-src",
+   "value": "uno dos tres"
+  },
+  {
+   "click": "[data-mode=\"words\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "tres dos uno"
+ }
+}

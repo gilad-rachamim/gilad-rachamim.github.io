@@ -135,7 +135,7 @@
 
   function demo(scroll) {
     showErr(''); used('demo');
-    fetch('/assets/limudim-poter-demo.json').then(function (r) { return r.json(); }).then(function (j) { render(j, true, scroll); }).catch(function () { showErr('L’exemple n’a pas pu être chargé.'); });
+    fetch('/assets/limudim-poter-demo-fr.json').then(function (r) { return r.json(); }).then(function (j) { render(j, true, scroll); }).catch(function () { showErr('L’exemple n’a pas pu être chargé.'); });
   }
   $('pt-demo').addEventListener('click', function () { demo(true); });
   if (/[?&]demo=1/.test(location.search)) demo(false); // קישור ישיר לדוגמה

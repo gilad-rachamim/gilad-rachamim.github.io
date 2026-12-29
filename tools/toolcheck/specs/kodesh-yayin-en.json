@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yayin/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"A non-Jew touched an open bottle\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

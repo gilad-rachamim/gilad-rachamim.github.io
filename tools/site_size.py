@@ -71,7 +71,8 @@ def missing_media():
         if not f.exists():
             continue
         for m in media.REF.finditer(f.read_text(encoding="utf-8", errors="replace")):
-            if m.group(1) not in tracked:
+            # בעץ שבמאגר (בלי בנייה) דפים ישנים עוד מפנים לקובץ שהועבר; הבנייה מפנה אותם למאגר המדיה
+            if m.group(1) not in tracked and (os.environ.get("SITE_SIZE_WORKTREE") == "1" or media.moved_to(m.group(1)) is None):
                 out.append(f"{p} -> /{m.group(1)}")
     return out
 

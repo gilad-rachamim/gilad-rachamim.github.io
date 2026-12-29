@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/hekef-meshulash/pt/",
+ "steps": [
+  {
+   "fill": "[data-g50-v0]",
+   "value": "7"
+  },
+  {
+   "fill": "[data-g50-v1]",
+   "value": "8"
+  },
+  {
+   "fill": "[data-g50-v2]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g50-out]",
+  "matches": "Perímetro: 24 cm"
+ },
+ "inherit": false
+}

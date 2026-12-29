@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/giur/shut/shavua-rishon/ru/",
+ "steps": [
+  {
+   "click": ".gr-tabs [data-cat]:nth-of-type(6)"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-count",
+  "matches": "Показано 5 "
+ }
+}

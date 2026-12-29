@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "mara_en",
+ "title": "Camera and Mic Test – Check Light and Sound Fast | Gilad Rachamim's tools",
+ "description": "Camera and mic test: open your camera and check lighting, face position and background noise, with plain tips on what to fix before you record. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#mr-wrap{position:relative;margin:1rem auto 0;max-width:720px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#mr-video{display:block;width:100%;transform:scaleX(-1);aspect-ratio:3/4;object-fit:cover;max-height:70vh}#mr-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mr-tips{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#mr-tips li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;line-height:1.5}#mr-tips li b{font-size:1.15rem}#mr-tips .ok{border-color:rgba(110,190,130,.5)}#mr-tips .warn{border-color:rgba(230,197,126,.6)}#mr-meter{height:12px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.4rem}#mr-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c9,#e6c57e,#e66);transition:width .1s}.mr-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How can I tell if there is enough light to film?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open the mirror and it tells you if it is too dark, too bright, or if the light is behind you. A window or lamp in front of you is best.\"}}, {\"@type\": \"Question\", \"name\": \"Where should I put the phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At eye level, so your eyes are near the top line and your head is in the middle. The lines on screen help. A phone that is too low films from below.\"}}, {\"@type\": \"Question\", \"name\": \"Does the smart mirror record or send anything?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The check runs on your phone in real time, and nothing is recorded or sent.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the back camera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, you can choose the front or back camera. The back one is usually better quality, but you can't see yourself on it.\"}}, {\"@type\": \"Question\", \"name\": \"How do I reduce noise and echo in a room?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Turn off the air conditioner and fan, close the window, and film in a room with a rug, curtains or books. The \\\"5 seconds of silence\\\" button measures how much noise is left.\"}}, {\"@type\": \"Question\", \"name\": \"The camera won't open. What do I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Allow the browser to use the camera and microphone via the lock icon next to the address. Then refresh the page.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-mara-en.js\" defer></script>",
+ "og_title": "Camera and mic test before recording",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Rabbi's studio",
+   "/kodesh/olpan/en/"
+  ],
+  [
+   "Smart mirror",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Camera and mic test: check lighting, framing and sound</h1>
+  <p class="sub">Open the camera and sit as you would for filming. The mirror checks light, position in the frame and background noise, and tells you what to fix. Nothing is recorded or sent.</p>
+</header>
+<div class="tool">
+  <div class="share-row"><button class="btn btn-gold" type="button" id="mr-start">Open camera and microphone</button>
+    <select id="mr-face" aria-label="Which camera" class="btn btn-line btn-sm"><option value="user">Front camera</option><option value="environment">Back camera</option></select></div>
+  <div id="mr-wrap" hidden>
+    <video id="mr-video" playsinline muted></video>
+    <canvas id="mr-grid"></canvas>
+  </div>
+  <div id="mr-panel" hidden>
+    <p style="margin:.8rem 0 0">Current volume <span id="mr-db"></span></p>
+    <div id="mr-meter"><i></i></div>
+    <ul id="mr-tips" aria-live="polite"></ul>
+    <div class="mr-row"><button class="btn btn-line btn-sm" type="button" id="mr-quiet">Check noise: 5 seconds of silence</button><button class="btn btn-line btn-sm" type="button" id="mr-stop">Close camera</button></div>
+  </div>
+  <p class="disclaimer">The check runs only on your own phone. The lines on screen: eyes near the top line, head in the middle. Best: a window or lamp in front of you, not behind you.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/olpan/en/">the Rabbi's Studio</a>. Ready? <a class="gold" href="/kodesh/olpan/prompter/">To the teleprompter (Hebrew)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Smart mirror: a half-minute check before you film</h2>
+  <p>Open the camera and sit as you would for filming. The smart mirror checks five things in real time and tells you in plain words what to fix. The tool is free, with no sign-up and no ads, and nothing is recorded or sent: the check happens only on your phone.</p>
+  <h3>What the mirror checks</h3>
+  <ul>
+    <li><b>Amount of light:</b> too dark, too bright, or just right.</li>
+    <li><b>Direction of light:</b> whether the light is behind you and your face looks dark, or one side of your face is in shadow.</li>
+    <li><b>"Blown-out" areas:</b> a window or lamp in the picture that turns into a white blotch.</li>
+    <li><b>Phone orientation:</b> portrait for status and Shorts, landscape for YouTube.</li>
+    <li><b>Voice and noise:</b> whether your speech is faint or harsh, and how much noise there is in the room when you are quiet.</li>
+  </ul>
+  <h3>How to run a check, step by step</h3>
+  <p>Tap "Open camera and microphone", and the first time, allow the browser access. Choose the front or back camera. Sit exactly as you would for the lesson and say a few sentences in your normal voice. The mirror updates its notes as you go. Then tap "Check noise: 5 seconds of silence" and don't speak. Finally, tap "Close camera". Camera didn't open? Check the permission behind the lock icon next to the address.</p>
+  <h3>Lighting: what matters most</h3>
+  <p>An ordinary phone camera films nicely when there is enough light on your face. The best spot is facing a window by day, when the light is not direct or glaring. In the evening, one lamp in front of you, a little above eye level, beats a strong ceiling light that casts shadows under your eyes. If one side of your face is dark, turn slightly toward the light or add a small lamp on the dark side. And don't mix: warm yellow bulb light with bluish window light gives an odd skin tone.</p>
+  <h3>Framing: where your head and your phone go</h3>
+  <p>The lines on screen split the picture into thirds. Put your eyes near the top line and your head in the middle, with a little space above it. The phone should be at eye level. A phone lying on the table films from below and shows the ceiling and your chin. A stack of books or a cheap tripod solves this. A calm background works best: a tidy bookcase looks great for a Torah lesson, a pile of laundry less so. Want to blur what is behind you? For that there is <a class="gold" href="/kodesh/olpan/reka/">Background Blur (Hebrew)</a>.</p>
+  <h3>Sound: close, quiet, no echo</h3>
+  <p>People notice bad sound far more than an imperfect picture. Move closer to the phone, about an arm's length. Turn off the air conditioner and fan, close the window to the street, and put your phone on "Do Not Disturb" so no calls or alerts interrupt. An empty room with bare walls echoes. A room with a rug, curtains and books sounds much cleaner. A small clip-on microphone helps a lot, but you can get good results without one. And if noise remains in the recording, you can clean it up afterwards with<a class="gold" href="/kodesh/olpan/kol/en/">Clean Audio for Lessons</a>.</p>
+  <h3>Short checklist before every recording</h3>
+  <ul>
+    <li>Phone is charged and has enough free space for a long video.</li>
+    <li>"Do Not Disturb" is on.</li>
+    <li>The lens is clean. A quick wipe with a soft cloth makes a big difference.</li>
+    <li>The light is in front of you, and the mirror says "Good amount of light".</li>
+    <li>The phone is steady at eye level, portrait or landscape depending on where it will go.</li>
+    <li>The 5-second silence test passed with no noise warning.</li>
+    <li>Record a half-minute test and listen to it with headphones.</li>
+  </ul>
+  <h3>Filming in a synagogue or classroom</h3>
+  <p>In a large hall the phone is far from the rabbi, and the sound fills with echo and whispers from the audience. Place the phone near the lectern rather than at the back of the hall, and test with the mirror from where the rabbi actually stands. Strong lights above the lectern cast shadows over the eyes, and sometimes moving the stand one meter is enough.</p>
+  <h3>Three common mistakes</h3>
+  <p>A window behind you that turns your face into a shadow. A phone that is too low and films from below. And a room with echo or air conditioning that makes you hard to hear. A half-minute check catches all three before you film a whole lesson, not after an hour of recording.</p>
+  <h3>After the check</h3>
+  <p>Once everything is set, don't move. Keep the same position and light for the whole recording. If you read from a script, continue to the<a class="gold" href="/kodesh/olpan/prompter/">teleprompter (Hebrew)</a>, which scrolls the text as you speak. The check works on a phone and on a computer with a camera. All the tools are in<a class="gold" href="/kodesh/olpan/en/">the Rabbi's Studio</a>.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool is offered as a kindness and collects no personal details. Use it as often as you like and send it to a gabbai, a rabbi or friends.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How can I tell if there is enough light to film?</summary><p>Open the mirror and it tells you if it is too dark, too bright, or if the light is behind you. A window or lamp in front of you is best.</p></details>
+  <details><summary>Where should I put the phone?</summary><p>At eye level, so your eyes are near the top line and your head is in the middle. The lines on screen help. A phone that is too low films from below.</p></details>
+  <details><summary>Does the smart mirror record or send anything?</summary><p>No. The check runs on your phone in real time, and nothing is recorded or sent.</p></details>
+  <details><summary>Can I use the back camera?</summary><p>Yes, you can choose the front or back camera. The back one is usually better quality, but you can't see yourself on it.</p></details>
+  <details><summary>How do I reduce noise and echo in a room?</summary><p>Turn off the air conditioner and fan, close the window, and film in a room with a rug, curtains or books. The "5 seconds of silence" button measures how much noise is left.</p></details>
+  <details><summary>The camera won't open. What do I do?</summary><p>Allow the browser to use the camera and microphone via the lock icon next to the address. Then refresh the page.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

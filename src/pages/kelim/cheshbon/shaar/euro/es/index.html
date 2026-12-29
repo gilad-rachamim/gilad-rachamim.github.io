@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "cheshbon_shaar_euro_es",
+ "title": "Euro a shekel hoy: consulte y convierta ya",
+ "description": "Euro a shekel hoy: tasa oficial del Banco de Israel, conversión en ambos sentidos y diferencias de cambio. Gratis, sin registro ni publicidad.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿A cuánto está el euro hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El último tipo representativo del euro aparece arriba de la página, con la fecha en que el Banco de Israel lo publicó. En los días sin publicación (viernes, Shabat y festividades) se muestra el último publicado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo convierto euros a shéqueles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique el monto en euros por el tipo representativo. En el conversor de la página escriba el monto y el resultado en shéqueles aparece al instante. Para el sentido contrario elija \\\"De shéqueles a la moneda\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre el tipo representativo y el del banco?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El tipo representativo es el tipo oficial del Banco de Israel, una vez al día. El banco y las casas de cambio compran y venden con un tipo que incluye margen y comisión, por eso difiere un poco.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo consultar el euro en una fecha pasada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija una fecha en el campo \\\"Según el cambio de la fecha\\\" y la herramienta trae el tipo representativo de ese día, o del último día hábil anterior.\"}}, {\"@type\": \"Question\", \"name\": \"¿De dónde vienen los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Del Banco de Israel, los tipos representativos oficiales. Pasan por un pequeño servidor del sitio que los guarda en caché, porque el Banco de Israel no permite que el navegador los lea directamente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Consultar el euro aquí es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El tipo, el conversor y las diferencias de cambio son gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-es.js\" defer></script><script src=\"/assets/cheshbon-shaar-es.js\" defer></script>",
+ "og_title": "Euro a shekel hoy: consulte y convierta ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Contadores y asesores fiscales",
+   "/kelim/cheshbon/es/"
+  ],
+  [
+   "Tipo de cambio oficial",
+   "/kelim/cheshbon/shaar/es/"
+  ],
+  [
+   "Cambio del euro",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Euro a shekel hoy</h1>
+  <p class="sub">El tipo de cambio representativo del euro según el Banco de Israel, para hoy y para cualquier fecha. Escriba un monto y vea cuánto es en shéqueles, o cuántos euros recibe por sus shéqueles.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="EUR">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Cargando el tipo de cambio representativo<span lang="he" dir="rtl">…</span></p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Qué desea hacer">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un monto</button>
+    <button type="button" data-v="diff" aria-pressed="false">Diferencias de cambio</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista desde Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Monto</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Moneda</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Según el cambio de la fecha</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Sentido</label><select id="sh-dir"><option value="to">De la moneda a shéqueles</option><option value="from">De shéqueles a la moneda</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Diferencias de cambio entre la factura y el pago</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Monto en moneda extranjera</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Moneda</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Fecha de la factura</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Fecha del pago</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Lista de facturas en moneda extranjera</h2>
+    <div class="field"><label for="sm-list">Pegue desde Excel: fecha · monto · moneda (USD, EUR, $, <span lang="he" dir="rtl">€</span>) en cada línea. También puede incluir una descripción.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toda la lista</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Fuente: Banco de Israel, los tipos representativos que publica cada día hábil. En un día sin tipo publicado (viernes, Shabat, festividad o antes de la publicación de hoy) se usa el último tipo representativo publicado antes, y la herramienta indica de qué fecha es. Los tipos llegan a través de un pequeño servidor del sitio, porque el Banco de Israel no permite que el navegador los lea directamente; los montos que usted escribe no se envían a ningún lado.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tipo de cambio oficial del Banco de Israel de hoy y de cualquier fecha, con conversor y diferencias cambiarias – gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">El euro hoy, directo del Banco de Israel</h2>
+  <p>Arriba de la página aparece el tipo representativo del euro tal como lo publicó el Banco de Israel, con su fecha. El tipo representativo es el tipo oficial que el Banco de Israel fija una vez al día, según las operaciones en el mercado de divisas. Con él se calculan facturas, contratos, reembolsos de gastos en el extranjero y declaraciones a la autoridad fiscal. El tipo se actualiza cada día hábil, y en viernes, Shabat y festividades se mantiene el último publicado.</p>
+  <h3>Conversor de euro a shéquel y de shéquel a euro</h3>
+  <p>Escriba un monto en euros y vea cuánto vale en shéqueles según el tipo representativo. ¿Quiere saber cuántos euros recibirá por un monto en shéqueles? Cambie el sentido a "De shéqueles a la moneda". Puede elegir cualquier fecha pasada, por ejemplo el día de la factura, y ver el tipo de ese día. La herramienta recuerda la elección en el celular, así que la próxima vez se abre directo en euros.</p>
+  <h3>¿Por qué en el banco el tipo es distinto?</h3>
+  <p>En el banco, en la casa de cambio o con la tarjeta de crédito se paga según un tipo de compra o de venta, que incluye comisión y margen. Por eso el monto que reciba allí será un poco distinto del tipo representativo. El tipo representativo es el punto de comparación justo: al comparar casas de cambio, conviene ver qué tan lejos está cada una de él.</p>
+  <h3>Para contadores y negocios</h3>
+  <p>Con los botones sobre el conversor también puede calcular diferencias de cambio entre el día de la factura y el del pago, y convertir una lista completa de montos y fechas desde Excel. Todos los cálculos se hacen en su celular. Para el dólar y otras 12 monedas: <a class="gold" href="/kelim/cheshbon/shaar/">El dólar hoy y tipo representativo</a>, y para una conversión rápida desde dólares: <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">Convertir dólar a shéquel</a>.</p>
+  <h3>Ejemplo: ¿cuánto son 100 euros en shéqueles?</h3>
+  <p>Si el tipo representativo del euro es 3.50 <span lang="he" dir="rtl">₪</span>, 100 euros valen 350 <span lang="he" dir="rtl">₪</span> y 1,000 euros valen 3,500 <span lang="he" dir="rtl">₪.</span> En sentido contrario se divide: 1,000 <span lang="he" dir="rtl">₪</span> entre 3.50 son unos 286 euros. En el conversor de arriba escriba el monto y el cálculo se hace con el tipo de hoy.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿A cuánto está el euro hoy?</summary><p>El último tipo representativo del euro aparece arriba de la página, con la fecha en que el Banco de Israel lo publicó. En los días sin publicación (viernes, Shabat y festividades) se muestra el último publicado.</p></details>
+  <details><summary>¿Cómo convierto euros a shéqueles?</summary><p>Multiplique el monto en euros por el tipo representativo. En el conversor de la página escriba el monto y el resultado en shéqueles aparece al instante. Para el sentido contrario elija "De shéqueles a la moneda".</p></details>
+  <details><summary>¿Qué diferencia hay entre el tipo representativo y el del banco?</summary><p>El tipo representativo es el tipo oficial del Banco de Israel, una vez al día. El banco y las casas de cambio compran y venden con un tipo que incluye margen y comisión, por eso difiere un poco.</p></details>
+  <details><summary>¿Puedo consultar el euro en una fecha pasada?</summary><p>Sí. Elija una fecha en el campo "Según el cambio de la fecha" y la herramienta trae el tipo representativo de ese día, o del último día hábil anterior.</p></details>
+  <details><summary>¿De dónde vienen los datos?</summary><p>Del Banco de Israel, los tipos representativos oficiales. Pasan por un pequeño servidor del sitio que los guarda en caché, porque el Banco de Israel no permite que el navegador los lea directamente.</p></details>
+  <details><summary>¿Consultar el euro aquí es gratis?</summary><p>Sí. El tipo, el conversor y las diferencias de cambio son gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

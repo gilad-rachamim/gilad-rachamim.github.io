@@ -1,0 +1,26 @@
+{
+ "page": "/limudim/dimyon-meshulashim/ru/",
+ "steps": [
+  {
+   "fill": "#g108a-a",
+   "value": "3"
+  },
+  {
+   "fill": "#g108a-b",
+   "value": "4"
+  },
+  {
+   "fill": "#g108a-c",
+   "value": "5"
+  },
+  {
+   "fill": "#g108a-d",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "#g108a-out",
+  "contains": "9, 12, 15"
+ },
+ "timeout": 30
+}

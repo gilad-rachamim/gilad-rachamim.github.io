@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ko-copy]');if(!a)return;var t=a.getAttribute('data-ko-copy');try{navigator.clipboard.writeText(t)}catch(_){}var h=document.querySelector('[data-ko-hint]');if(h)h.textContent='שם השיר הועתק: '+t+'. בבוט מדביקים ושולחים.';});

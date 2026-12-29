@@ -75,7 +75,7 @@
       if (how === 'copy') {
         var num = d.getAttribute('data-num') || '0584049049';
         (navigator.clipboard ? navigator.clipboard.writeText(num) : Promise.reject()).then(function () {
-          d.textContent = 'הועתק ✓ עכשיו לפתוח את ביט או פייבוקס';
+          d.textContent = { en: 'Copied ✓ now open Bit or PayBox', es: 'Copiado ✓ ahora abra Bit o PayBox', pt: 'Copiado ✓ agora abra o Bit ou o PayBox', ru: 'Скопировано ✓ теперь откройте Bit или PayBox', fr: 'Copié ✓ ouvrez maintenant Bit ou PayBox' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'הועתק ✓ עכשיו לפתוח את ביט או פייבוקס';
         }).catch(function () { d.textContent = num; });
       }
     }
@@ -92,7 +92,7 @@
       } else if (how === 'copy') {
         e.preventDefault();
         var lgc = (document.documentElement.lang || 'he').slice(0, 2);
-        copyText(text + '\n' + url, s, lgc === 'en' ? 'Link copied ✓ paste it in any message' : lgc === 'ru' ? 'Ссылка скопирована ✓ вставьте в любое сообщение' : 'הקישור הועתק ✓ אפשר להדביק בכל הודעה');
+        copyText(text + '\n' + url, s, lgc === 'en' ? 'Link copied ✓ paste it in any message' : lgc === 'es' ? 'Enlace copiado ✓ péguelo en cualquier mensaje' : lgc === 'pt' ? 'Link copiado ✓ cole em qualquer mensagem' : lgc === 'ru' ? 'Ссылка скопирована ✓ вставьте в любое сообщение' : 'הקישור הועתק ✓ אפשר להדביק בכל הודעה');
       } else if (how === 'sms' && s.tagName === 'A') {
         // אנדרואיד ואייפון מבינים את שתי הצורות; ?&body= עובד בשניהם
         s.href = 'sms:?&body=' + encodeURIComponent(text + '\n' + url);
@@ -105,7 +105,7 @@
     if (cp) {
       e.preventDefault();
       var src = cp.getAttribute('data-copy-from'), el = src && document.querySelector(src);
-      copyText(el ? (el.value || el.textContent).trim() : cp.getAttribute('data-copy'), cp, cp.getAttribute('data-copied') || 'הועתק ✓');
+      copyText(el ? (el.value || el.textContent).trim() : cp.getAttribute('data-copy'), cp, cp.getAttribute('data-copied') || ({ en: 'Copied ✓', es: 'Copiado ✓', pt: 'Copiado ✓', ru: 'Скопировано ✓', fr: 'Copié ✓' }[(document.documentElement.lang || 'he').slice(0, 2)] || 'הועתק ✓'));
       ev('copy_click', { what: cp.getAttribute('data-copy-what') || src || '' });
     }
     // על מה לחצו: link_click לכל קישור (פנימי או יוצא), כדי לדעת מה מושך ולשפר. בלי query string ובלי מידע אישי.
@@ -156,7 +156,7 @@
       var wrap = document.createElement('span');
       wrap.className = 'share-alts';
       var lg = (document.documentElement.lang || 'he').slice(0, 2);
-      var lb = { en: ['SMS', 'Copy link'], fr: ['SMS', 'Copier le lien'], ru: ['SMS', 'Копировать ссылку'] }[lg] || ['ב-SMS', 'להעתיק קישור'];
+      var lb = { en: ['SMS', 'Copy link'], fr: ['SMS', 'Copier le lien'], es: ['SMS', 'Copiar el enlace'], pt: ['SMS', 'Copiar o link'], ru: ['SMS', 'Копировать ссылку'] }[lg] || ['ב-SMS', 'להעתיק קישור'];
       wrap.innerHTML = '<a class="btn btn-line btn-sm" href="sms:" data-share-tool="sms">📱 ' + lb[0] + '</a><button class="btn btn-line btn-sm" type="button" data-share-tool="copy">🔗 ' + lb[1] + '</button>';
       if (t) wrap.querySelectorAll('[data-share-tool]').forEach(function (b) { b.setAttribute('data-text', t); });
       a.insertAdjacentElement('afterend', wrap);
@@ -283,7 +283,7 @@
       if (!pre && !(sc.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) && !(sc.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1)) continue;
       if (el.querySelector(FOC)) continue;
       el.setAttribute('tabindex', '0');
-      if (!el.hasAttribute('aria-label') && !el.hasAttribute('role')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'אזור עם גלילה'); }
+      if (!el.hasAttribute('aria-label') && !el.hasAttribute('role')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', (document.documentElement.lang || '').slice(0, 2) === 'es' ? 'Área desplazable' : (document.documentElement.lang || '').slice(0, 2) === 'pt' ? 'Área de rolagem' : 'אזור עם גלילה'); }
     }
   }
   var t; function later() { clearTimeout(t); t = setTimeout(scan, 400); }
@@ -376,13 +376,14 @@
   function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var P = location.pathname;
   // מועדפים: כפתור ★ בתחתית כל כלי, הרשימה נשמרת בדפדפן בלבד
-  var favBtns = document.querySelectorAll('[data-fav]');
+  var favBtns = document.querySelectorAll('.k-favtop[data-fav]');
   if (favBtns.length) {
     var paintFav = function () {
       var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
       favBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+        var t = { fr: ['★ Dans les favoris', '☆ Ajouter aux favoris'], ru: ['★ В избранном', '☆ В избранное'], es: ['★ En favoritos', '☆ Guardar en favoritos'], pt: ['★ Nos favoritos', '☆ Salvar nos favoritos'], en: ['★ Saved to favorites', '☆ Save to favorites'] }[(document.documentElement.lang || 'he').slice(0, 2)] || ['★ שמור במועדפים', '☆ לשמור במועדפים'];
+        b.textContent = on ? t[0] : t[1];
       });
     };
     paintFav();
@@ -411,8 +412,9 @@
         return l.length ? '<div class="mn-row ' + cls + '"><ul>' + l.map(function (r) { var x = by[r.u]; return '<li><a href="' + escH(x.u) + '" data-mine="' + cls + '">' + escH(x.s || x.n) + '</a></li>'; }).join('') + '</ul></div>' : '';
       };
       var a = row(rc, 4, 'rc'), b = row(fv, 6, 'fav'), h = '';
-      if (a) h += '<p class="mn-h">▶ המשך מאיפה שהפסקת</p>' + a;
-      if (b) h += '<p class="mn-h">★ המועדפים שלי</p>' + b;
+      var T = { en: ['▶ Continue where you left off', '★ My favorites'], fr: ['▶ Reprendre', '★ Mes favoris'], ru: ['▶ Продолжить', '★ Избранное'], es: ['▶ Continuar', '★ Mis favoritos'], pt: ['▶ Continuar', '★ Meus favoritos'] }[(document.documentElement.lang || 'he').slice(0, 2)] || ['▶ המשך מאיפה שהפסקת', '★ המועדפים שלי'];
+      if (a) h += '<p class="mn-h">' + T[0] + '</p>' + a;
+      if (b) h += '<p class="mn-h">' + T[1] + '</p>' + b;
       if (!h) return none();
       mine.querySelector('.mn-body').innerHTML = h;
       document.documentElement.classList.toggle('has-rc', !!a); document.documentElement.classList.toggle('has-fav', !!b);
@@ -489,3 +491,5 @@
     for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { addAlts2(); break; }
   }).observe(document.body, { childList: true, subtree: true });
 })();
+(function(){function f(){[].forEach.call(document.querySelectorAll('pre,.seo-tbl-wrap,[class$="-scroll"]'),function(e){if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)e.setAttribute('tabindex','0')})}
+addEventListener('load',function(){setTimeout(f,400)})})();

@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/machshev/haklatat-masach/pt/",
+ "steps": [
+  {
+   "click": "#rm-sample"
+  }
+ ],
+ "expect": {
+  "selector": "#rm-box",
+  "contains": "Gravando a tela de exemplo… 5 segundos"
+ },
+ "inherit": false
+}

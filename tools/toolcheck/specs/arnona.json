@@ -1,0 +1,10 @@
+{
+ "page": "/kesef/hanacha-bearnona/",
+ "steps": [
+  {"fill": "[data-g108b-n]", "value": "4"},
+  {"fill": "[data-g108b-inc]", "value": "9000"}
+ ],
+ "expect": {"selector": "[data-g108b-res]", "contains": "90%"},
+ "timeout": 30,
+ "mock": [{"url": "*i.ytimg.com/*", "json": {}}]
+}

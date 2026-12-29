@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "chanuka_shiron_ru",
+ "title": "Песенник на Хануку – для печати и чтения",
+ "description": "Песенник на Хануку: благословения, «Анерот алалу», «Маоз цур» и псалом крупными буквами, ночной режим и печать книжки A5. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-shiron.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что говорят после зажигания ханукальных свечей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"«Анерот алалу», а затем поют «Маоз цур». Многие говорят также «Мизмор шир ханукат а-байт». Некоторые добавляют «Ви-ехи ноам» и «Йошев бе-сетер». Все слова есть на странице.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько куплетов в «Маоз цур»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Шесть куплетов. В песеннике есть все, а многие поют только первый.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать песенник?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Книжка A5» готовит маленькую книжечку для печати, удобную для пятничного вечера Хануки.\"}}, {\"@type\": \"Question\", \"name\": \"Почему нет «Бану хошех легареш»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что детские песни защищены авторским правом. В песеннике только то, что читают по сидуру.\"}}, {\"@type\": \"Question\", \"name\": \"Можно увеличить буквы в песеннике?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Вверху страницы можно увеличить буквы, чтобы читал и тот, кто сидит далеко от телефона у ханукии. Есть и ночной режим, не слепящий в тёмной комнате.\"}}, {\"@type\": \"Question\", \"name\": \"Как быстро перейти к нужной песне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вверху страницы есть кнопка для каждой песни: благословения, «Анерот алалу», «Маоз цур», «Мизмор шир ханукат а-байт», «Ви-ехи ноам» и «Йошев бе-сетер». Нажатие сразу переносит к ней, без прокрутки.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-nusach-ru.js\" defer></script><script src=\"/assets/chanuka-shiron-ru.js\" defer></script>",
+ "og_title": "Песенник на Хануку – читать у ханукии",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Благословения Хануки",
+   "/kodesh/chanuka/ru/"
+  ],
+  [
+   "Песенник на Хануку",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">С Б-жьей помощью</span>
+  <h1>Песенник на Хануку: песни у свечей</h1>
+  <p class="sub">Всё, что говорят и поют после зажигания, крупными буквами. Положите телефон рядом с ханукией или распечатайте маленькую книжечку.</p>
+  <nav class="sh-chips" aria-label="Перейти к песне">
+    <a href="#sh-brachot-sec">Благословения</a><a href="#sh-halalu-sec">Анерот алалу</a><a href="#sh-maoz-sec">Маоз цур</a><a href="#sh-mizmor-sec">Мизмор шир</a><a href="#sh-segula-sec">Ви-ехи ноам</a>
+  </nav>
+</header>
+
+<div class="sh-bar no-print" role="toolbar" aria-label="Вид">
+  <button class="btn btn-line sh-az" type="button" id="sh-minus" aria-label="Буквы меньше">A−</button>
+  <button class="btn btn-line sh-az" type="button" id="sh-plus" aria-label="Буквы больше">A+</button>
+  <button class="btn btn-line" type="button" id="sh-night" aria-pressed="false">🌙 Ночной режим</button>
+  <button class="btn btn-line" type="button" id="sh-print">🖨️ Книжка A5</button>
+</div>
+
+<section class="k-sec sh-song" id="sh-brachot-sec" aria-labelledby="sh-brachot-h">
+  <h2 id="sh-brachot-h">Благословения</h2>
+  <div class="sh-txt" id="sh-brachot"></div>
+  <p class="sh-note">Кто привык благословлять «Леадлик нер шель Ханука», продолжает обычай отцов. Время зажигания в вашем городе: <a href="/kodesh/chanuka/nerot/ru/">в таблице восьми свечей</a>.</p>
+</section>
+
+<section class="k-sec sh-song" id="sh-halalu-sec" aria-labelledby="sh-halalu-h">
+  <h2 id="sh-halalu-h">Анерот алалу</h2>
+  <div class="sh-txt" id="sh-halalu"></div>
+</section>
+
+<section class="k-sec sh-song" id="sh-maoz-sec" aria-labelledby="sh-maoz-h">
+  <h2 id="sh-maoz-h">Маоз цур</h2>
+  <p class="sh-siman" id="sh-siman"></p>
+  <div class="sh-txt" id="sh-maoz"></div>
+</section>
+
+<section class="k-sec sh-song" id="sh-mizmor-sec" aria-labelledby="sh-mizmor-h">
+  <h2 id="sh-mizmor-h">Мизмор шир ханукат а-байт</h2>
+  <div class="sh-txt" id="sh-mizmor"></div>
+</section>
+
+<section class="k-sec sh-song" id="sh-segula-sec" aria-labelledby="sh-segula-h">
+  <h2 id="sh-segula-h">Ви-ехи ноам и Йошев бе-сетер</h2>
+  <div class="sh-txt" id="sh-segula"></div>
+</section>
+
+<section class="k-sec" aria-label="Источник текста">
+  <p class="sh-st" id="sh-src"></p>
+  <div id="sh-songs"></div>
+</section>
+
+<section class="k-sec sh-more no-print" aria-labelledby="sh-more-h">
+  <h2 id="sh-more-h">Поделиться и продолжить</h2>
+  <p class="sh-st">Детские ханукальные песни (например «Бану хошех легареш» и «Севивон сов сов сов») защищены авторским правом, поэтому их слов здесь нет. Добавить их в свою книжку можно в разделе<a href="/kelim/tochen/shiron/ru/">Песенник для печати</a>.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="#" id="sh-wa" data-share-tool="wa" data-text="Песенник на Хануку крупными буквами для чтения у ханукии: «Анерот алалу», «Маоз цур» и «Мизмор шир ханукат а-байт». Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a>
+    <a class="btn btn-line" href="/kodesh/chanuka/nerot/ru/">Таблица восьми свечей</a>
+    <a class="btn btn-line" href="/kodesh/chanuka/ru/">К ханукальному набору для семьи</a>
+  </div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Ещё для Хануки">
+  <h2>Ещё для Хануки</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/ru/">Игры на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/ru/">Поделки на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/en/">Ханукальные песни для детей (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/megila/en/">Свиток Антиоха (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/en/">Книги Маккавеев вкратце (на английском)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Что поют после зажигания ханукальных свечей</h2>
+  <p>После зажигания все ищут слова. Песенник собирает всё, что говорят и поют у ханукии, по порядку: благословения, «Анерот алалу», «Маоз цур» со всеми куплетами, «Мизмор шир ханукат а-байт», «Ви-ехи ноам» и «Йошев бе-сетер».</p>
+  <h3>Крупными буквами, у ханукии</h3>
+  <p>Положите телефон рядом со свечами, увеличьте буквы, а в ночном режиме экран не слепит в тёмной комнате. Кнопки вверху страницы ведут прямо к каждой песне.</p>
+  <h3>Книжка A5 для печати</h3>
+  <p>На Хануку всегда бывает пятничный вечер, а в шабат с телефона не читают. Поэтому стоит заранее распечатать маленькую книжечку формата A5, по одной для каждого за столом.</p>
+  <h3>А детские песни?</h3>
+  <p>Такие песни, как «Бану хошех легареш» и «Севивон сов сов сов», защищены авторским правом, поэтому их слова здесь не приводятся. Добавить их в свою книжку можно в разделе<a class="gold" href="/kelim/tochen/shiron/ru/">Песенник для печати</a>. Время зажигания в вашем городе вы найдёте в<a class="gold" href="/kodesh/chanuka/nerot/ru/">Таблица восьми свечей</a>.</p>
+  <h2>«Анерот алалу» и «Маоз цур»: что поют сначала</h2>
+  <p>Принятый порядок: произносят благословения, зажигают, говорят «Анерот алалу», а затем поют «Маоз цур». В песеннике всё идёт в этом порядке, листать не нужно. У «Маоз цур» шесть куплетов, и большинство семей поют только первый. Кто хочет спеть все, найдёт их здесь один за другим.</p>
+  <h2>Песни на Хануку для всей семьи на одной странице</h2>
+  <p>Когда у каждого слова перед глазами, поют все. Можно открыть песенник в нескольких телефонах или распечатать каждому по книжке. У кого есть нусах или обычай отцов, продолжает его.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Песенник – часть ханукального набора для семьи в «Кодеш-инструментах»: без регистрации, без рекламы и без скачивания приложения. Откройте, увеличьте буквы и пойте вместе всей семьёй. Ночной режим не даёт экрану слепить у свечей, а печатная книжка годится для пятничного вечера.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что говорят после зажигания ханукальных свечей?</summary><p>«Анерот алалу», а затем поют «Маоз цур». Многие говорят также «Мизмор шир ханукат а-байт». Некоторые добавляют «Ви-ехи ноам» и «Йошев бе-сетер». Все слова есть на странице.</p></details>
+  <details><summary>Сколько куплетов в «Маоз цур»?</summary><p>Шесть куплетов. В песеннике есть все, а многие поют только первый.</p></details>
+  <details><summary>Можно распечатать песенник?</summary><p>Да. Кнопка «Книжка A5» готовит маленькую книжечку для печати, удобную для пятничного вечера Хануки.</p></details>
+  <details><summary>Почему нет «Бану хошех легареш»?</summary><p>Потому что детские песни защищены авторским правом. В песеннике только то, что читают по сидуру.</p></details>
+  <details><summary>Можно увеличить буквы в песеннике?</summary><p>Да. Вверху страницы можно увеличить буквы, чтобы читал и тот, кто сидит далеко от телефона у ханукии. Есть и ночной режим, не слепящий в тёмной комнате.</p></details>
+  <details><summary>Как быстро перейти к нужной песне?</summary><p>Вверху страницы есть кнопка для каждой песни: благословения, «Анерот алалу», «Маоз цур», «Мизмор шир ханукат а-байт», «Ви-ехи ноам» и «Йошев бе-сетер». Нажатие сразу переносит к ней, без прокрутки.</p></details>
+</section>
+<!--/seo-txt-->

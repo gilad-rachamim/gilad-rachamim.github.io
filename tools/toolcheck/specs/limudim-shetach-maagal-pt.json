@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/shetach-maagal/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "d"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2)",
+  "contains": "Área do círculo: 19.635 (unidades quadradas)"
+ },
+ "inherit": false
+}

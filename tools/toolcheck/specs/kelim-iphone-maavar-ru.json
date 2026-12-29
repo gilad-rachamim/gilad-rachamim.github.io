@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/iphone/maavar/ru/",
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "steps": [
+  {
+   "click": "#mv-a1"
+  },
+  {
+   "click": "#mv-a2"
+  }
+ ],
+ "expect": {
+  "selector": "#ipc-pct",
+  "contains": "Отмечено: 2 из 20 (10%)"
+ }
+}

@@ -33,14 +33,14 @@
         if (!/json/.test(r.headers.get('Content-Type') || '')) throw new Error('net');
         return r.json().then(function (j) {
           clearTimeout(tm); apiOk = API = base;
-          if (!r.ok) { var e = new Error(j.error || ('שגיאה ' + r.status)); e.api = 1; throw e; }
+          if (!r.ok) { var he = j.error || ('שגיאה ' + r.status), e = new Error(FR ? X.err(he, r.status) : he); e.raw = he; e.api = 1; throw e; }
           return j;
         }, function () { throw new Error('net'); });
       }).catch(function (x) {
         clearTimeout(tm);
         if (x && x.api) throw x;
         if (i + 1 < list.length) return at(i + 1);
-        var e = new Error(NET_ERR); e.net = 1; throw e;
+        var e = new Error(T(NET_ERR)); e.net = 1; throw e;
       });
     }
     return at(0);
@@ -704,9 +704,9 @@
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
   // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
   var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://rsvp.hakelim.com';
-  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h'; }
-  function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
-  function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
+  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h' + (FR ? '&l=fr' : ''); }
+  function adminUrl(e) { return location.origin + BASE_PATH + (FR ? 'm/fr/' : 'm/') + '?e=' + e.id + '&t=' + e.tok; }
+  function hashUrl(d) { return location.origin + BASE_PATH + (FR ? 'v/fr/' : 'v/') + '#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
   function placeQuery(d) { d = view(d); return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
   function navQuery(d) { return clean(d.ad) || placeQuery(d); }
@@ -723,7 +723,7 @@
   }
   function utcStamp(x) { return x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z'; }
   function calTimes(d) { var a = israelToUtc(d.dt, d.tm || d.t2); return [a, new Date(a.getTime() + kindOf(d).hours * 3600e3)]; }
-  function calDetails(d) { return kindOf(d).time(view(d)) + (FR ? '' : '\n' + guestUrl(d)) + T('\n\nהזמנה כזאת לשמחה שלכם, בחינם: ') + location.origin + BASE_PATH + (FR ? 'fr/' : ''); }
+  function calDetails(d) { return kindOf(d).time(view(d)) + '\n' + guestUrl(d) + T('\n\nהזמנה כזאת לשמחה שלכם, בחינם: ') + location.origin + BASE_PATH + (FR ? 'fr/' : ''); }
   function gcalUrl(d) {
     var t = calTimes(d);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) +
@@ -752,7 +752,9 @@
     if (d.fr) L.push(clean(d.fr));
     var end = endText(d); if (end) L.push(end);
     L.push('');
-    if (!FR) L.push('ההזמנה המלאה' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(raw)) ? ', אישור הגעה' : '') + ' והוספה ליומן: ' + guestUrl(raw));
+    var canRsvp = d.tel || (evts[d.k] && evts[d.k].sig === sigOf(raw));
+    L.push(FR ? 'L’invitation complète' + (canRsvp ? ', la réponse en ligne' : '') + ' et l’ajout à l’agenda : ' + guestUrl(raw)
+      : 'ההזמנה המלאה' + (canRsvp ? ', אישור הגעה' : '') + ' והוספה ליומן: ' + guestUrl(raw));
     if (d.pl || d.ad) L.push(T('ניווט: ') + navUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
     L.push(''); L.push(T('ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ') + 'https://hakelim.com' + BASE_PATH + (FR ? 'fr/' : ''));
@@ -762,6 +764,8 @@
     var n = (t || '').replace(/[^\d+]/g, '');
     if (!n) return '';
     if (n[0] === '+') return n.slice(1);
+    if (FR && /^00/.test(n)) return n.slice(2);
+    if (FR && /^0[67]\d{8}$/.test(n)) return '33' + n.slice(1); // נייד צרפתי
     if (/^0\d{8,9}$/.test(n)) return '972' + n.slice(1);
     return n;
   }
@@ -794,7 +798,7 @@
     ctx.fillStyle = '#fff'; rr(ctx, qx - 16, qy - 16, qs + 32, qs + 32, 18); ctx.fill();
     var qc = qrCanvas(url, qs);
     if (qc) ctx.drawImage(qc, qx, qy, qs, qs);
-    ctx.font = '600 34px ' + SANS; ctx.fillStyle = th.strong; ctx.fillText(/[?&]e=/.test(url) ? 'סורקים: ניווט, יומן ואישור הגעה' : 'סורקים: ההזמנה, ניווט והוספה ליומן', W / 2, qy + qs + 66);
+    ctx.font = '600 34px ' + SANS; ctx.fillStyle = th.strong; ctx.fillText(T(/[?&]e=/.test(url) ? 'סורקים: ניווט, יומן ואישור הגעה' : 'סורקים: ההזמנה, ניווט והוספה ליומן'), W / 2, qy + qs + 66);
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = th.muted; ctx.globalAlpha = 0.75;
     ctx.fillText(CREDIT, W / 2, PH - (th.creditY ? H - th.creditY : 92));
     ctx.globalAlpha = 1;
@@ -843,7 +847,6 @@
     doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', mx, my, iw, ih);
     doc.link(mx, my + (th.creditY || H - 92) * s - 7, iw, 9, { url: CREDIT_URL });
     var items = [{ label: T('ליומן גוגל'), url: gcalUrl(d) }, { label: T('הקישור לאורחים'), url: guestUrl(d) }];
-    if (FR) items.pop(); // דף האורחים קיים רק בעברית
     if (d.pl || d.ad) items.unshift({ label: T('ניווט ב-Waze'), url: wazeUrl(d) });
     var strip = linkStrip(th, pixelAt(canvas, Math.round(canvas.width / 2), canvas.height - 10 * px), items);
     var sy = my + ih + 4, sh = 130 * s;
@@ -901,10 +904,10 @@
     var K = kindOf(gd), gc = $('#eh-guest-canvas'), slug = KINDS[gd.k] ? gd.k : 'chatuna';
     var bd = parseDate(gd.dt), today = new Date(); today.setHours(0, 0, 0, 0);
     var after = bd && bd < today;
-    document.title = titleOf(gd) + ' – ההזמנה, ניווט והוספה ליומן';
-    gc.setAttribute('aria-label', 'ההזמנה ' + K.of + ': ' + K.big(gd));
+    document.title = titleOf(gd) + T(' – ההזמנה, ניווט והוספה ליומן');
+    gc.setAttribute('aria-label', T('ההזמנה ') + K.of + T(': ') + K.big(gd));
     // תמונה שהועלתה ידנית (או נוסח באנגלית) מוצגת כמו שהיא; אחרת מציירים מהפרטים העדכניים
-    if (pic && pic.auto !== 'he') {
+    if (pic && pic.auto !== (FR ? 'fr' : 'he')) {
       var im = new Image(); im.alt = gc.getAttribute('aria-label'); im.width = pic.w; im.height = pic.h;
       im.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px';
       im.onerror = function () { im.replaceWith(gc); draw(gc, gd); };
@@ -916,14 +919,14 @@
     var tel = telIntl(gd.tel);
     if (eid && !after) rsvpForm(gd, eid);
     else if (tel && !after) {
-      var who = K.big(gd), base = 'שלום! קיבלנו את ההזמנה ' + K.of + (who && who !== K.name ? ' של ' + who : '') + ', ' + whenText(gd) + '. ';
-      $('#g-yes').href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(base + 'מגיעים בשמחה 🎉 נהיה ___ אנשים.');
-      $('#g-no').href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(base + 'לצערנו לא נוכל להגיע. מזל טוב ושמחות!');
+      var who = K.big(gd), base = T('שלום! קיבלנו את ההזמנה ') + K.of + (who && who !== K.name && !(FR && /^(sefer-torah|chanukat-bayit)$/.test(slug)) ? T(' של ') + who : '') + ', ' + whenText(gd) + '. ';
+      $('#g-yes').href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(base + T('מגיעים בשמחה 🎉 נהיה ___ אנשים.'));
+      $('#g-no').href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(base + T('לצערנו לא נוכל להגיע. מזל טוב ושמחות!'));
       $('#g-rsvp').hidden = false;
     }
     if (after) { $('#eh-after').hidden = false; ['#g-nav', '#g-gcal', '#g-ics'].forEach(function (s) { $(s).hidden = true; }); }
-    $('#g-credit').href = BASE_PATH + slug + '/?utm_source=guest&utm_medium=eruim_hazmana';
-    $('#g-credit').textContent = 'הזמנה ' + K.of + ' בחינם ←';
+    $('#g-credit').href = BASE_PATH + slug + (FR ? '/fr/' : '/') + '?utm_source=guest&utm_medium=eruim_hazmana';
+    $('#g-credit').textContent = T('הזמנה ') + K.of + T(' בחינם ←');
     guest.hidden = false;
   }
   // "מגיעים? כמה?" – כשההזמנה נפתחה מהקישור הקצר (יש אירוע בשרת)
@@ -931,20 +934,20 @@
     var gq = new URLSearchParams(location.search), gcode = /^[a-z0-9]{3,10}$/.test(gq.get('g') || '') ? gq.get('g') : '';
     var box = $('#g-form-box'), f = $('#g-form'), done = $('#g-done'), KEY = 'eruim-rsvp-' + eid + (gcode ? '-' + gcode : ''), mine = null;
     try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    var sg = signLines(gd).join(' ו');
-    $('#g-hi').textContent = (sg ? sg + ' ישמחו' : 'בעלי השמחה ישמחו') + ' לדעת אם תגיעו.';
+    var sg = signLines(gd).join(FR ? ' et ' : ' ו');
+    $('#g-hi').textContent = FR ? (sg ? sg + ' : dites-nous' : 'Dites-nous') + ' si vous serez des nôtres.' : (sg ? sg + ' ישמחו' : 'בעלי השמחה ישמחו') + ' לדעת אם תגיעו.';
     function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#g-cwrap').hidden = !!(ok && ok.value === '0'); }
     function fill(a) { f.elements.n.value = a.n || ''; f.elements.note.value = a.note || ''; f.elements.c.value = a.c || 1; var r = f.querySelector('input[name=ok][value="' + (a.ok ? 1 : 0) + '"]'); if (r) r.checked = true; }
-    function showDone(a) { f.hidden = true; done.hidden = false; $('#g-done-txt').textContent = a.ok ? 'תודה! נרשם: ' + (a.c > 1 ? a.c + ' מגיעים' : 'מגיעים') + '. נתראה בשמחה 🎉' : 'תודה שעדכנתם. נתראה בשמחות!'; }
+    function showDone(a) { f.hidden = true; done.hidden = false; $('#g-done-txt').textContent = a.ok ? T('תודה! נרשם: ') + (a.c > 1 ? a.c + T(' מגיעים') : T('מגיעים')) + T('. נתראה בשמחה 🎉') : T('תודה שעדכנתם. נתראה בשמחות!'); }
     f.addEventListener('change', toggle);
     if (mine) { fill(mine); showDone(mine); } else { if (gq.get('n')) f.elements.n.value = gq.get('n').slice(0, 60); toggle(); }
     $('#g-edit').addEventListener('click', function () { done.hidden = true; f.hidden = false; toggle(); f.elements.n.focus(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = f.querySelector('input[name=ok]:checked'), err = $('#g-err');
-      if (!ok) { err.textContent = 'סמנו אם אתם מגיעים'; err.hidden = false; return; }
+      if (!ok) { err.textContent = T('סמנו אם אתם מגיעים'); err.hidden = false; return; }
       if (!f.reportValidity()) return;
-      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח…'; err.hidden = true;
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = T('שולח…'); err.hidden = true;
       var body = { aid: mine && mine.aid, n: f.elements.n.value.trim(), c: f.elements.c.value, ok: ok.value === '1' ? 1 : 0, note: f.elements.note.value.trim(), website: f.elements.website.value };
       if (gcode) body.g = gcode;
       if (/^[12]$/.test(gq.get('s') || '')) body.s = +gq.get('s'); // קישור של צד, מכלי אישורי ההגעה
@@ -952,7 +955,7 @@
         mine = { aid: j.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
         try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
         showDone(mine); used('rsvp_answer', gd.k);
-      }, function (x) { err.textContent = x.net ? 'לא הצלחנו להתחבר לשרת האישורים. נסו שוב, או אשרו לבעלי השמחה בהודעה.' : (x.message || 'לא הצלחנו לשלוח. נסו שוב.'); err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'שליחת התשובה'; });
+      }, function (x) { err.textContent = x.net ? T('לא הצלחנו להתחבר לשרת האישורים. נסו שוב, או אשרו לבעלי השמחה בהודעה.') : (x.message || T('לא הצלחנו לשלוח. נסו שוב.')); err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = T('שליחת התשובה'); });
     });
     box.hidden = false;
   }
@@ -968,25 +971,26 @@
     if (!id || !tok) { $('#ad-missing').hidden = false; return; }
     function load() {
       $('#ad-err').hidden = true;
-      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.message); });
+      return api('/ev/' + id + '/admin?t=' + encodeURIComponent(tok)).then(function (j) { ev = j; show(); }, function (x) { $('#ad-err').textContent = x.message; $('#ad-err').hidden = false; $('#ad-missing').hidden = !/403|404|לא נמצא|לא תקין/.test(x.raw || x.message); });
     }
     function rows() { return Object.keys(ev.answers).map(function (k) { return Object.assign({ id: k }, ev.answers[k]); }).sort(function (a, b) { return a.ts < b.ts ? 1 : -1; }); }
     function show() {
       var d = ev.d, K = kindOf(d), all2 = rows(), yes = all2.filter(function (a) { return a.ok === 1 || a.ok === true; }), no = all2.filter(function (a) { return !a.ok; });
       var people = yes.reduce(function (s, a) { return s + (+a.c || 1); }, 0);
-      document.title = 'לוח המעקב – ' + titleOf(d);
+      document.title = T('לוח המעקב – ') + titleOf(d);
       $('#ad-title').textContent = titleOf(d);
       $('#ad-when').textContent = whenText(d) + ', ' + K.time(d);
       $('#st-people').textContent = people; $('#st-yes').textContent = yes.length; $('#st-no').textContent = no.length; $('#st-all').textContent = all2.length;
       var list = filter === 'yes' ? yes : filter === 'no' ? no : all2, ul = $('#ad-list');
       ul.innerHTML = list.length ? list.map(function (a) {
         var t = new Date(a.ts);
-        return '<li class="eh-row"><span class="who">' + esc(a.n) + '</span><span class="chip ' + (a.ok === 2 ? 'maybe' : a.ok ? 'yes' : 'no') + '">' + (a.ok === 2 ? 'אולי' : a.ok ? 'מגיעים' + (a.c > 1 ? ' · ' + a.c : '') : 'לא מגיעים') + '</span>' +
-          (a.note ? '<span class="meta">💬 ' + esc(a.note) + '</span>' : '') + '<span class="meta">' + t.getDate() + '.' + (t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span></li>';
-      }).join('') : '<li class="eh-empty">' + (all2.length ? 'אין תשובות בסינון הזה.' : 'עוד אין תשובות. שלחו את הקישור לאורחים, והתשובות יופיעו כאן.') + '</li>';
-      $('#ad-ishurim').href = '/kelim/eruim/ishurim/?e=' + id + '&t=' + encodeURIComponent(tok) + '&src=h&ttl=' + encodeURIComponent(titleOf(d));
+        return '<li class="eh-row"><span class="who">' + esc(a.n) + '</span><span class="chip ' + (a.ok === 2 ? 'maybe' : a.ok ? 'yes' : 'no') + '">' + (a.ok === 2 ? T('אולי') : a.ok ? T('מגיעים') + (a.c > 1 ? ' · ' + a.c : '') : T('לא מגיעים')) + '</span>' +
+          (a.note ? '<span class="meta">💬 ' + esc(a.note) + '</span>' : '') + '<span class="meta">' + t.getDate() + (FR ? '/' : '.') + (t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span></li>';
+      }).join('') : '<li class="eh-empty">' + (all2.length ? T('אין תשובות בסינון הזה.') : T('עוד אין תשובות. שלחו את הקישור לאורחים, והתשובות יופיעו כאן.')) + '</li>';
+      if (FR) $('#ad-ishurim').style.display = 'none'; // כלי רשימת המוזמנים בעברית בלבד
+      else $('#ad-ishurim').href = '/kelim/eruim/ishurim/?e=' + id + '&t=' + encodeURIComponent(tok) + '&src=h&ttl=' + encodeURIComponent(titleOf(d));
       $('#ad-guest').href = shortUrl(id); $('#ad-short').textContent = shortUrl(id).replace(/^https?:\/\//, '');
-      $('#ad-remind').href = 'https://wa.me/?text=' + encodeURIComponent('תזכורת ' + K.of + ' ' + K.big(d) + ', ' + whenText(d) + ' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ' + shortUrl(id));
+      $('#ad-remind').href = 'https://wa.me/?text=' + encodeURIComponent(T('תזכורת ') + K.of + (FR ? ' (' + K.big(d) + ')' : ' ' + K.big(d)) + ', ' + whenText(d) + T(' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ') + shortUrl(id));
       adm.hidden = false;
     }
     document.querySelectorAll('#ad-tabs button').forEach(function (b) {
@@ -996,17 +1000,17 @@
     $('#ad-copy-link').addEventListener('click', function (e) { copy(shortUrl(id), e.currentTarget); });
     $('#ad-copy').addEventListener('click', function (e) {
       if (!ev) return;
-      var L = rows().map(function (a) { return a.n + ' – ' + (a.ok === 2 ? 'אולי' : a.ok ? 'מגיעים' + (a.c > 1 ? ' (' + a.c + ')' : '') : 'לא מגיעים') + (a.note ? ' – ' + a.note : ''); });
+      var L = rows().map(function (a) { return a.n + ' – ' + (a.ok === 2 ? T('אולי') : a.ok ? T('מגיעים') + (a.c > 1 ? ' (' + a.c + ')' : '') : T('לא מגיעים')) + (a.note ? ' – ' + a.note : ''); });
       copy(titleOf(ev.d) + '\n' + L.join('\n'), e.currentTarget);
     });
     $('#ad-csv').addEventListener('click', function () {
       if (!ev) return;
       var q2 = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-      var csv = '\ufeff' + ['שם,מגיעים,כמה,הערה,מתי'].concat(rows().map(function (a) { return [a.n, a.ok === 2 ? 'אולי' : a.ok ? 'כן' : 'לא', a.c, a.note, a.ts].map(q2).join(','); })).join('\r\n');
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'ishurim-' + id + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000);
+      var csv = '\ufeff' + [T('שם,מגיעים,כמה,הערה,מתי')].concat(rows().map(function (a) { return [a.n, a.ok === 2 ? T('אולי') : a.ok ? T('כן') : T('לא'), a.c, a.note, a.ts].map(q2).join(FR ? ';' : ','); })).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = (FR ? 'reponses-' : 'ishurim-') + id + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000);
     });
     $('#ad-del').addEventListener('click', function () {
-      if (!confirm('למחוק את האירוע ואת כל התשובות עכשיו? אי אפשר לשחזר.')) return;
+      if (!confirm(T('למחוק את האירוע ואת כל התשובות עכשיו? אי אפשר לשחזר.'))) return;
       api('/ev/' + id + '/delete?t=' + encodeURIComponent(tok), {}).then(function () { adm.hidden = true; $('#ad-deleted').hidden = false; }, function (x) { alert(x.message); });
     });
     load();
@@ -1133,15 +1137,13 @@
     T('<a class="btn btn-line" id="a-tell" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>') +
     '</div>';
 
-  // בצרפתית אין דף אורחים, אז מסתירים קישור לאורחים, אישורי הגעה, מודעת QR ושדה הטלפון
-  if (FR) ['#a-link', '#a-view', '#eh-rsvp-panel', '.eh-poster-box'].forEach(function (q) { $(q).style.display = 'none'; });
+  if (FR) $('#r-ishurim').style.display = 'none'; // כלי רשימת המוזמנים בעברית בלבד
 
   var form = $('#eh-form'), big = $('#eh-canvas'), poster = $('#eh-poster'), data = {}, cached = null, timer = null, softShown = false;
 
   function build() {
     data = Object.assign({}, dataOf(cur), { k: cur });
     form.innerHTML = formHtml(cur, data);
-    if (FR) $('#eh-tel').closest('.field').style.display = 'none';
     if (data.vs !== undefined) form.elements.vs.value = String(data.vs);
     ['fr', 'end', 'tel'].forEach(function (k) { if (data[k] != null && form.elements[k]) form.elements[k].value = data[k]; });
     form.elements.nobsd.checked = !!data.nobsd;
@@ -1268,7 +1270,7 @@
     var e = evts[cur], k = cur;
     if (!e || picBusy || data._demo || !data.dt || e.sig !== sigOf(data) || e.pic === e.sig) return;
     var sig = e.sig; picBusy = true;
-    uploadPic(apiOk || APIS[0], e, data, 'he').then(function () { picBusy = false; if (evts[k]) { evts[k].pic = sig; saveEvts(); } syncPic(); }, function () { picBusy = false; });
+    uploadPic(apiOk || APIS[0], e, data, FR ? 'fr' : 'he').then(function () { picBusy = false; if (evts[k]) { evts[k].pic = sig; saveEvts(); } syncPic(); }, function () { picBusy = false; });
   }
   var evBusy = null, evTimer = null;
   function rsvpUi() {
@@ -1277,8 +1279,8 @@
     if (on2) {
       $('#r-short').textContent = shortUrl(e.id).replace(/^https?:\/\//, '');
       $('#r-dash').href = adminUrl(e);
-      $('#r-ishurim').href = '/kelim/eruim/ishurim/?e=' + e.id + '&t=' + encodeURIComponent(e.tok) + '&src=h&ttl=' + encodeURIComponent(titleOf(data));
-      $('#r-self').href = 'https://wa.me/?text=' + encodeURIComponent('לוח אישורי ההגעה ' + kindOf(data).of + ' (לשמור, לא להעביר): ' + adminUrl(e));
+      if (!FR) $('#r-ishurim').href = '/kelim/eruim/ishurim/?e=' + e.id + '&t=' + encodeURIComponent(e.tok) + '&src=h&ttl=' + encodeURIComponent(titleOf(data));
+      $('#r-self').href = 'https://wa.me/?text=' + encodeURIComponent(T('לוח אישורי ההגעה ') + kindOf(data).of + T(' (לשמור, לא להעביר): ') + adminUrl(e));
     }
   }
   function syncEvent() {
@@ -1288,17 +1290,17 @@
     var k = cur;
     evBusy = api('/ev/' + e.id + '/update?t=' + encodeURIComponent(e.tok), { d: Object.assign(pubOf(data), { tel: undefined }) }).then(function () {
       evts[k].sig = sig; saveEvts(); if (k === cur) { render(true); syncPic(); }
-    }, function (x) { if (/לא נמצא|לא תקין/.test(x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
+    }, function (x) { if (/לא נמצא|לא תקין/.test(x.raw || x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
   }
   $('#r-on').addEventListener('click', function () {
     var err = $('#r-err'); err.hidden = true;
-    if (data._demo) { err.textContent = 'קודם משנים את הפרטים לשמחה שלכם (או "לנקות ולהתחיל"), ואז מפעילים.'; err.hidden = false; return; }
-    if (!data.dt) { err.textContent = 'חסר תאריך. ממלאים תאריך ואז מפעילים.'; err.hidden = false; $('#eh-dt') && $('#eh-dt').focus(); return; }
-    var btn = $('#r-on'), k = cur; btn.disabled = true; btn.textContent = 'רגע…';
+    if (data._demo) { err.textContent = T('קודם משנים את הפרטים לשמחה שלכם (או "לנקות ולהתחיל"), ואז מפעילים.'); err.hidden = false; return; }
+    if (!data.dt) { err.textContent = T('חסר תאריך. ממלאים תאריך ואז מפעילים.'); err.hidden = false; $('#eh-dt') && $('#eh-dt').focus(); return; }
+    var btn = $('#r-on'), k = cur; btn.disabled = true; btn.textContent = T('רגע…');
     var pub = pubOf(data); delete pub.tel;
     api('/ev', { d: pub }).then(function (j) {
       evts[k] = { id: j.id, tok: j.tok, sig: sigOf(data) }; saveEvts(); used('rsvp_on', k); rsvpUi(); render(true); syncPic();
-    }, function (x) { err.textContent = x.message || 'לא הצלחנו להתחבר. בדקו את האינטרנט ונסו שוב.'; err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'להפעיל אישורי הגעה'; });
+    }, function (x) { err.textContent = x.message || T('לא הצלחנו להתחבר. בדקו את האינטרנט ונסו שוב.'); err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = T('להפעיל אישורי הגעה'); });
   });
   $('#r-copy').addEventListener('click', function (e) { if (evts[cur]) { copy(shortUrl(evts[cur].id), e.currentTarget); used('link', cur); } });
   $('#r-dash').addEventListener('click', function () { used('rsvp_dash', cur); });

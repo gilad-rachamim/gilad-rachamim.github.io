@@ -145,7 +145,7 @@ if STORE_ZIP:
     (OK if 'manifest.json' in names else FAIL)('store zip: manifest.json at the zip root')
     zm = json.loads(z.read('manifest.json')) if 'manifest.json' in names else {}
     (OK if zm.get('version') == ver else FAIL)(f'store zip version {zm.get("version")} == {ver}')
-    src = sorted(p.name for p in EXT.iterdir() if p.is_file())
+    src = sorted(p.relative_to(EXT).as_posix() for p in EXT.rglob('*') if p.is_file() and not any(x.startswith('.') for x in p.relative_to(EXT).parts))
     diff = set(src) ^ set(names)
     (FAIL(f'store zip differs from source: {sorted(diff)}') if diff else OK(f'store zip = source ({len(names)} files)'))
     for n in names:

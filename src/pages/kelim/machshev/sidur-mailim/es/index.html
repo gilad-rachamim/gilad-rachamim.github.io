@@ -1,0 +1,165 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "sidur_mailim_es",
+ "title": "Organizar correos Gmail: ordene su bandeja",
+ "description": "Organizar correos Gmail sin abrirlos uno por uno: etiquetas (carpetas), reglas automáticas y resumen cada mañana. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-sikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo organizar los correos de Gmail automáticamente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En esta página elija cuándo recibir el resumen y qué le importa, copie el código y péguelo una sola vez en script.google.com en su cuenta. Desde ese momento el código clasifica los correos nuevos con etiquetas (ventas, esperan respuesta, facturas, envíos, boletines) y le envía un correo de resumen a la hora que eligió.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué se diferencia de los filtros (reglas) de Gmail?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un filtro de Gmail revisa cada correo por separado, según el remitente o una palabra. Aquí el código también sabe cosas que un filtro no sabe: si ya respondió, cuánto lleva esperando alguien, si es un boletín, y qué envió sin recibir respuesta. Y al final llega un solo correo ordenado en lugar de decenas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Alguien lee mis correos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El código se ejecuta dentro de su cuenta de Google, como un archivo suyo en Drive, y envía el resumen solo a usted. No hace ninguna petición al sitio de herramientas ni a otro servidor, y puede leerlo entero antes de instalarlo. El sitio de herramientas no ve ningún correo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué Google dice que la aplicación no está verificada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque es un código que usted mismo creó en su cuenta, y no una aplicación de la tienda. Haga clic en Configuración avanzada → Ir al proyecto → Permitir. El permiso se otorga solo a su código.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo recibir un recordatorio de correos que no respondí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Un correo que espera su respuesta vuelve a aparecer en cada resumen hasta que responda (hasta dos semanas). Y hay también una lista inversa: correos que usted envió hace unos días y a los que aún no le contestaron, para que se acuerde de recordárselo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo lo detengo o cambio la configuración?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para cambiarla: vuelva a la página, cambie, copie el código nuevo, péguelo en lugar del anterior y ejecute setup de nuevo. Para detenerlo: ejecute uninstall o borre el proyecto en script.google.com. Las etiquetas y los correos quedan como están.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se crean reglas en Gmail?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Gmail en la computadora: escriba en la búsqueda el remitente o la palabra, haga clic en el icono de opciones de la barra de búsqueda → Crear filtro → elija una etiqueta o archivar. En esta herramienta se escribe una regla en una línea, por ejemplo \\\"cuota del edificio = casa\\\", y el código marca solo cada correo que coincida, y eso se ve también en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se crean carpetas en Gmail?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Gmail las carpetas se llaman etiquetas. Puede crear una en el menú lateral → Crear etiqueta nueva. La herramienta crea carpetas sola bajo \\\"Resumen\\\": ventas, esperan respuesta, importante, facturas, envíos y boletines, y clasifica en ellas cada correo nuevo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-sikum-es.js\" defer></script>",
+ "og_title": "Organizar correos Gmail: ordene su bandeja",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Organizar correos en Gmail",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Organizar correos Gmail automáticamente</h1>
+  <p class="sub">Una vez al día (o a la semana) le llega un solo correo ordenado: quién quiere comprar, quién espera respuesta, qué facturas llegaron y quién no le contestó. Los propios correos reciben etiquetas solos. Gratis, y todo se ejecuta solo en su cuenta de Google.</p>
+  <ul class="sk-trust" aria-label="Por qué es seguro">
+    <li>🔒 Nadie lee sus correos</li>
+    <li>🆓 Gratis, sin suscripción</li>
+    <li><span lang="he" dir="rtl">⏱</span> Instalación de 3 minutos, una sola vez</li>
+  </ul>
+</header>
+
+<div class="tool">
+  <div class="sk-grid">
+    <form class="k-form" id="sk-form" novalidate>
+      <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-top:0">1. ¿Qué desea recibir?</h2>
+
+      <div class="field"><span class="label" id="sk-freq-l">¿Cuándo enviar el resumen?</span>
+        <div class="sk-freq" role="radiogroup" aria-labelledby="sk-freq-l">
+          <label><input type="radio" name="sk-freq" value="daily" checked><span>Cada mañana</span></label>
+          <label><input type="radio" name="sk-freq" value="weekly"><span>Una vez a la semana</span></label>
+          <label><input type="radio" name="sk-freq" value="every"><span>Cada ciertos días</span></label>
+        </div>
+      </div>
+      <div class="field" id="sk-weekday-f" hidden><label for="sk-weekday">¿Qué día?</label>
+        <select id="sk-weekday"><option value="SUNDAY">Domingo</option><option value="MONDAY">Lunes</option><option value="TUESDAY">Martes</option><option value="WEDNESDAY">Miércoles</option><option value="THURSDAY">Jueves</option><option value="FRIDAY">Viernes</option></select>
+      </div>
+      <div class="field" id="sk-every-f" hidden><label for="sk-every">¿Cada cuántos días?</label><input id="sk-every" type="number" min="2" max="30" value="3" inputmode="numeric"></div>
+      <div class="field"><label for="sk-hour">¿A qué hora aproximadamente?</label>
+        <select id="sk-hour"><option value="5">05:00</option><option value="6">06:00</option><option value="7" selected>07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="14">14:00</option><option value="17">17:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option></select>
+        <p class="note">Google lo envía dentro de la hora que elija (por ejemplo entre las 7 y las 8).</p>
+      </div>
+
+      <fieldset class="field"><legend class="label">¿Qué entra en el resumen?</legend>
+        <div class="sk-cats">
+          <label class="check"><input type="checkbox" id="sk-on-sales" checked><span>💰 Ventas y consultas <small>Clientes que piden un presupuesto, formulario del sitio, pedido</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-reply" checked><span><span lang="he" dir="rtl">✉</span>️ Esperan su respuesta <small>Le escribieron directamente y aún no respondió. Vuelve a aparecer hasta que responda</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-important" checked><span><span lang="he" dir="rtl">⭐</span> Importante <small>Avisos de servicios (cuenta suspendida, pago fallido, servicio que cierra) aunque vengan de noreply, personas de su lista y palabras como "urgente"</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-money" checked><span>🧾 Facturas y pagos <small>Con una línea de resumen: cuántos documentos de cada proveedor y por cuánto dinero</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-follow" checked><span><span lang="he" dir="rtl">⏳</span> Escribió y no le contestaron <small>Correos que usted envió y que aún no tienen respuesta</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-ship" checked><span>📦 Envíos y pedidos</span></label>
+          <label class="check"><input type="checkbox" id="sk-on-promo" checked><span>📣 Boletines y publicidad <small>Solo cuántos llegaron y de dónde, sin una lista larga</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="sk-first">¿Qué aparecerá primero en el correo?</label>
+        <select id="sk-first"><option value="sales">Ventas y consultas de clientes</option><option value="reply">Correos que esperan mi respuesta</option></select>
+      </div>
+
+      <details class="sk-more"><summary>Personalización: personas importantes, palabras y etiquetas propias</summary>
+        <div class="field"><label for="sk-vip">Personas importantes <span class="opt">(una dirección o terminación por línea)</span></label>
+          <textarea id="sk-vip" dir="ltr" placeholder="boss@company.co.il&#10;@my-school.org.il&#10;mom@gmail.com"></textarea>
+        </div>
+        <div class="field"><label for="sk-sales">Palabras que indican una venta en su caso <span class="opt">(además de las habituales: presupuesto, interesado, pedido...)</span></label>
+          <textarea id="sk-sales" placeholder="pedido de pastel
+cita de tratamiento
+clase de prueba"></textarea>
+        </div>
+        <div class="field"><label for="sk-rules">Sus propias etiquetas <span class="opt">(palabra o dirección = nombre de la etiqueta)</span></label>
+          <textarea id="sk-rules" placeholder="cuota del edificio = casa
+@school.org.il = los niños
+seguro nacional = seguro nacional"></textarea>
+        </div>
+        <div class="field"><label for="sk-follow">¿"Escribió y no le contestaron" después de cuántos días?</label>
+          <select id="sk-follow"><option value="2">Dos días</option><option value="3" selected>3 días</option><option value="5">5 días</option><option value="7">Una semana</option></select>
+        </div>
+        <div class="field"><label for="sk-to">¿Enviar el resumen a otra dirección? <span class="opt">(opcional. Vacío = a usted)</span></label>
+          <input id="sk-to" type="email" dir="ltr" autocomplete="off" placeholder="name@gmail.com">
+        </div>
+      </details>
+
+      <fieldset class="field"><legend class="label">¿Y qué más hacer?</legend>
+        <label class="check"><input type="checkbox" id="sk-labels" checked><span>Poner etiquetas en los propios correos (bajo "Resumen" en el panel lateral de Gmail)</span></label>
+        <label class="check"><input type="checkbox" id="sk-tasks"><span>Agregar una tarea en Google Tasks por cada correo que haya que atender (en la lista "Correos por atender")</span></label>
+        <p class="note" id="sk-tasks-help" hidden>Para las tareas hay un pequeño paso más en la instalación (paso 3 abajo).</p>
+        <label class="check"><input type="checkbox" id="sk-archive"><span>Archivar boletines y publicidad (no se borran, solo salen de la bandeja principal)</span></label>
+        <label class="check"><input type="checkbox" id="sk-skip"><span>No enviar resumen el día en que no haya nada importante</span></label>
+      </fieldset>
+      <p class="note" id="sk-summary" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="button" id="sk-copy" disabled>Copiar el código con mi configuración</button>
+      <p class="note sk-msg" id="sk-copy-msg" aria-live="polite"></p>
+      <button class="btn btn-line btn-sm" type="button" id="sk-reset" style="margin-top:.4rem">Volver a la configuración normal</button>
+    </form>
+
+    <section class="sk-prevwrap" aria-labelledby="sk-prev-h">
+      <h2 id="sk-prev-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-top:0">Así se verá el correo de resumen</h2>
+      <p class="note">Ejemplo. Cambia según lo que elija en el formulario.</p>
+      <div class="sk-prev" id="sk-preview" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="k-sec" aria-labelledby="sk-inst-h" style="margin-top:1.6rem">
+    <h2 id="sk-inst-h">2. Instalación, una sola vez, unos 3 minutos (en la computadora)</h2>
+    <ol class="sk-steps">
+      <li>Entre en <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> con la cuenta de Google del correo. Se abre un <b>Proyecto nuevo</b>. Conviene ponerle nombre: haga clic en "Proyecto sin título" y escriba "Organizar correos".</li>
+      <li>Haga clic en <button class="btn btn-gold btn-sm" type="button" id="sk-copy2" disabled>Copiar el código</button>, borre en el editor lo que haya (Ctrl+A y luego Delete) y pegue (Ctrl+V). Guarde: Ctrl+S.
+        <div class="sk-row" style="margin-top:.5rem">
+          <button class="btn btn-line btn-sm" type="button" id="sk-show" aria-pressed="false">👁 Ver el código antes de copiarlo</button>
+          <button class="btn btn-line btn-sm" type="button" id="sk-dl">Descargar como archivo</button>
+        </div>
+        <textarea id="sk-code" class="sk-code" readonly hidden aria-label="El código que se instalará en su cuenta"></textarea>
+      </li>
+      <li><b>Solo si marcó las tareas:</b> en el panel lateral del editor, junto a "Servicios", haga clic en <b>+</b> <span lang="he" dir="rtl">→</span> elija <b>Google Tasks API</b> <span lang="he" dir="rtl">←</span> <b>Agregar</b>.</li>
+      <li>arriba, junto a "Ejecutar", elija la función <code>setup</code> y haga clic en <b>Ejecutar</b> (Run). Google pedirá permiso: <b>Revisar permisos</b> <span lang="he" dir="rtl">→</span> elija la cuenta <span lang="he" dir="rtl">→ "</span>Google no ha verificado esta aplicación" <span lang="he" dir="rtl">→</span> <b>Configuración avanzada</b> <span lang="he" dir="rtl">←</span> <b>Ir a Organizar correos</b> <span lang="he" dir="rtl">→</span> marque <b>"Seleccionar todo"</b> <span lang="he" dir="rtl">←</span> <b>Continuar</b>. Esto ocurre porque es su propio código, no una aplicación de la tienda.</li>
+      <li>Listo. En un minuto llega el primer correo de resumen, y desde ahora llegará solo. En el panel lateral de Gmail aparecerá la etiqueta <b>Resumen</b> con todas las categorías.</li>
+    </ol>
+    <p class="note">Para enviar un resumen ahora: elija <code>runNow</code> y haga clic en Ejecutar. Para detenerlo: <code>uninstall</code>. Para cambiar la configuración: cámbiela aquí, copie el código nuevo, péguelo en lugar del anterior y ejecute de nuevo <code>setup</code>.</p>
+    <p class="note">Los permisos que pide el código: leer y marcar correos de su cuenta, enviar correo (solo el resumen y solo a usted) y programarse a sí mismo. Sin acceso a internet hacia fuera: busque en el código <code>UrlFetchApp</code> y verá que no está.</p>
+  </section>
+
+  <section class="k-sec" aria-labelledby="sk-more-h">
+    <h2 id="sk-more-h">Más herramientas para Gmail</h2>
+    <p><a class="gold" href="/kelim/machshev/gmail/">Limpiar Gmail y liberar espacio</a> · <a class="gold" href="/kelim/machshev/gmail/hasara/">Darse de baja de una lista de correo</a> · <a class="gold" href="/kelim/machshev/gmail/shichzur/">Recuperar un correo borrado</a> · <a class="gold" href="/kelim/machshev/chatima/">Firma para el correo</a> · <a class="gold" href="/kelim/machshev/achsun-google/">Aumentar gratis el almacenamiento de Google</a> · <a class="gold" href="/kelim/machshev/tizkoret/">Recordatorio en el celular</a></p>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" data-share-tool="wa"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo que se ahoga en correos</button></div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo organizar el correo: ordenar y filtrar Gmail sin revisar cada mensaje</h2>
+  <p>La bandeja se llena rápido: publicidad, facturas, avisos de envíos, y en medio de todo el correo del cliente que quería un presupuesto, o la pregunta del trabajo que espera respuesta hace dos días. Esta herramienta hace lo que haría una buena secretaria: revisa todos los correos nuevos, los ordena con etiquetas y le envía por la mañana un solo correo corto con lo que de verdad hay que atender, y un enlace directo a cada correo.</p>
+  <h3>Orden automático según lo que le importa</h3>
+  <p>Cada correo entra en una categoría: ventas y consultas de clientes (presupuesto, formulario del sitio, pedido), correos que esperan su respuesta, importante (personas que usted eligió, palabras como "urgente" y lo que Google marcó como importante), facturas y pagos, envíos y boletines. Los dueños de negocios pueden poner las ventas al inicio del resumen y agregar palabras propias, como "pedido de pastel" o "cita de tratamiento".</p>
+  <h3>Reglas en Gmail y lo que no saben hacer</h3>
+  <p>Los filtros (reglas) de Gmail sirven para una cosa: "todo lo que venga de esta dirección va a esta etiqueta". No saben si usted ya respondió, cuánto lleva esperando alguien, ni si un correo que envió hace tres días sigue sin respuesta. Aquí el orden mira toda la conversación: un correo que lo espera vuelve a aparecer en cada resumen hasta que responda, y un "muchas gracias" no se cuenta como pregunta. También puede agregar reglas propias en una línea sencilla, como "cuota del edificio = casa".</p>
+  <h3>Carpetas y etiquetas en Gmail, sin arrastrar correos</h3>
+  <p>Gmail no tiene carpetas en el sentido habitual: tiene etiquetas, que son las carpetas de Gmail, y un correo puede estar en varias. El código crea solo una etiqueta principal llamada "Resumen" y debajo una carpeta por categoría: ventas y consultas, esperan su respuesta, importante, facturas y pagos, envíos y boletines. Las carpetas aparecen en el menú lateral de Gmail en la computadora y en el menú de la aplicación del celular, y puede darles color. La gestión de etiquetas sigue en sus manos: puede borrar o renombrar una etiqueta como cualquier otra.</p>
+  <h3>Seguimiento de correos: quién no le contestó y qué más le espera</h3>
+  <p>¿Envió una solicitud al banco, al seguro o a un proveedor y no hay respuesta? En la lista "Escribió y no le contestaron" aparecen los correos que envió hace unos días y a los que aún no respondieron, para que se acuerde de insistir. Y si quiere, cada correo que requiera atención entra también como tarea en Google Tasks, con un enlace al correo, y lo ve en el panel lateral de Gmail y en Google Calendar.</p>
+  <h3>Privacidad: el código se ejecuta solo en su cuenta</h3>
+  <p>Otros servicios que resumen correos piden acceso a toda la bandeja y envían los correos a sus servidores. Aquí es al revés: usted copia un código corto a su cuenta de Google (Google Apps Script) y se ejecuta allí, como un archivo suyo en Drive. El resumen se envía desde su cuenta a usted, el sitio de herramientas no ve ningún correo y puede leer cada línea antes de instalarlo. Sin inteligencia artificial que invente cosas: el orden sigue reglas claras y el fragmento de cada correo se toma tal cual.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo organizar los correos de Gmail automáticamente?</summary><p>En esta página elija cuándo recibir el resumen y qué le importa, copie el código y péguelo una sola vez en script.google.com en su cuenta. Desde ese momento el código clasifica los correos nuevos con etiquetas (ventas, esperan respuesta, facturas, envíos, boletines) y le envía un correo de resumen a la hora que eligió.</p></details>
+  <details><summary>¿En qué se diferencia de los filtros (reglas) de Gmail?</summary><p>Un filtro de Gmail revisa cada correo por separado, según el remitente o una palabra. Aquí el código también sabe cosas que un filtro no sabe: si ya respondió, cuánto lleva esperando alguien, si es un boletín, y qué envió sin recibir respuesta. Y al final llega un solo correo ordenado en lugar de decenas.</p></details>
+  <details><summary>¿Alguien lee mis correos?</summary><p>No. El código se ejecuta dentro de su cuenta de Google, como un archivo suyo en Drive, y envía el resumen solo a usted. No hace ninguna petición al sitio de herramientas ni a otro servidor, y puede leerlo entero antes de instalarlo. El sitio de herramientas no ve ningún correo.</p></details>
+  <details><summary>¿Por qué Google dice que la aplicación no está verificada?</summary><p>Porque es un código que usted mismo creó en su cuenta, y no una aplicación de la tienda. Haga clic en Configuración avanzada <span lang="he" dir="rtl">→</span> Ir al proyecto <span lang="he" dir="rtl">→</span> Permitir. El permiso se otorga solo a su código.</p></details>
+  <details><summary>¿Puedo recibir un recordatorio de correos que no respondí?</summary><p>Sí. Un correo que espera su respuesta vuelve a aparecer en cada resumen hasta que responda (hasta dos semanas). Y hay también una lista inversa: correos que usted envió hace unos días y a los que aún no le contestaron, para que se acuerde de recordárselo.</p></details>
+  <details><summary>¿Cómo hago que el resumen deje de repetir el mismo correo, como un cobro mensual?</summary><p>En cada correo del resumen hay un enlace "<span lang="he" dir="rtl">✓</span> Entendido, no lo repita". Al pulsarlo (también desde la aplicación de Gmail en el celular) se abre un mensaje corto dirigido a usted, y lo envía. En la siguiente ejecución el script marca el correo con la etiqueta "Resumen/Entendido" y ya no aparecerá en el resumen. También puede agregar esa etiqueta a un correo a mano, sin enviar nada. La función existe desde la versión 6 del script: quien lo instaló antes debe copiar el código de nuevo y ejecutar <b>setup</b> una vez.</p></details>
+  <details><summary>¿Cómo lo detengo o cambio la configuración?</summary><p>Para cambiarla: vuelva a la página, cambie, copie el código nuevo, péguelo en lugar del anterior y ejecute setup de nuevo. Para detenerlo: ejecute uninstall o borre el proyecto en script.google.com. Las etiquetas y los correos quedan como están.</p></details>
+  <details><summary>¿Cómo se crean reglas en Gmail?</summary><p>En Gmail en la computadora: escriba en la búsqueda el remitente o la palabra, haga clic en el icono de opciones de la barra de búsqueda <span lang="he" dir="rtl">→</span> Crear filtro <span lang="he" dir="rtl">→</span> elija una etiqueta o archivar. En esta herramienta se escribe una regla en una línea, por ejemplo "cuota del edificio = casa", y el código marca solo cada correo que coincida, y eso se ve también en el celular.</p></details>
+  <details><summary>¿Cómo se crean carpetas en Gmail?</summary><p>En Gmail las carpetas se llaman etiquetas. Puede crear una en el menú lateral <span lang="he" dir="rtl">→</span> Crear etiqueta nueva. La herramienta crea carpetas sola bajo "Resumen": ventas, esperan respuesta, importante, facturas, envíos y boletines, y clasifica en ellas cada correo nuevo.</p></details>
+</section>
+<!--/seo-txt-->

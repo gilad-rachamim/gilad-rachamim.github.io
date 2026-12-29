@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "video-parasha_es",
+ "title": "Video de la parashá semanal: créelo gratis para WhatsApp",
+ "description": "Video de la parashá semanal: la herramienta arma la base con el primer versículo y los horarios de Shabat. Pegue su devar Torá y compártalo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.vd-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#vp-body{min-height:10rem}.k-form textarea#vp-pasuk{min-height:4.5rem}.vp-mode{display:flex;gap:.5rem;flex-wrap:wrap}.vp-mode label{flex:1;min-width:7.5rem;display:flex;gap:.45rem;align-items:center;justify-content:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;cursor:pointer}.vp-mode input{width:auto;min-height:0;margin:0;flex:none}.vp-chk input{width:auto;min-height:0;margin:0;flex:none}.vp-mode input:checked+span{color:var(--gold-hi,#e6c57e);font-weight:700}.vp-chk{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}.vp-loc{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.vp-st{color:var(--muted,#9aa6bf);font-size:.9rem}.vp-week{border:1px solid var(--gold-soft,rgba(212,176,98,.4));background:rgba(212,176,98,.07);border-radius:12px;padding:.7rem .9rem;margin:0 0 .9rem;line-height:1.55}.vp-week b{color:var(--gold-hi,#e6c57e)}#vd-stage{display:flex;justify-content:center;margin-top:1rem}#vd-canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;border:1px solid var(--line);background:#000}#vd-info{text-align:center;color:var(--muted,#9aa6bf);font-size:.95rem;margin:.6rem 0 0}#vd-prog{width:100%;height:8px;margin-top:.6rem;accent-color:#d4b062}#vd-slides{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#vd-slides li{display:grid;grid-template-columns:76px 1fr;gap:.7rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.4rem}#vd-slides img{width:76px;height:76px;object-fit:cover;border-radius:9px;cursor:pointer}#vd-slides span{font-size:.9rem;line-height:1.45}#vd-slides small{display:block;opacity:.7;font-size:.78rem}#vd-result{margin-top:1rem;text-align:center}#vd-result video{max-width:100%;max-height:70vh;border-radius:14px;background:#000}.vd-credits{font-size:.8rem;line-height:1.6;opacity:.85}.vd-credits li{margin:.1rem 0}[hidden]{display:none!important}@media(max-width:520px){.vd-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se prepara un video semanal de la parashá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta identifica la parashá de la semana y arma la base. Pegue el devar Torá y toque \\\"Crear el video\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Los horarios de Shabat se actualizan solos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, según la ciudad que eligió o según su ubicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que completar todo cada semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La firma, la unidad y la ciudad se guardan en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿El texto se les envía a ustedes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo queda en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿De dónde sale el versículo inicial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De Sefaria, según la parashá de la semana. Puede cambiarlo si quiere otro versículo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/video-parasha-es.js\" defer></script>",
+ "og_title": "Video semanal de la parashá: para WhatsApp y estados",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Video de la parashá semanal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Video semanal de la parashá</h1>
+  <p class="sub">Cada semana la base ya está lista: una apertura con el nombre de la parashá, su primer versículo y, al final, "Shabat Shalom" con los horarios de Shabat según la ciudad o la base militar. Usted solo pega el devar Torá y obtiene un video para el grupo y para sus estados.</p>
+</header>
+<div class="tool">
+  <p class="vp-week" id="vp-week" aria-live="polite">Identificando la parashá de la semana…</p>
+  <form class="k-form lead-form" id="vp-form" novalidate>
+    <div class="field"><span class="label">¿Para quién es el video?</span>
+      <div class="vp-mode">
+        <label><input type="radio" name="mode" value="kehila" checked><span>Rabino de comunidad</span></label>
+        <label><input type="radio" name="mode" value="tzava"><span>Rabinato militar</span></label>
+      </div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-par">Parashá o festividad</label><select id="vp-par" name="par"></select></div>
+      <div class="field"><label for="vp-title">Título <span class="opt">(opcional)</span></label><input id="vp-title" name="title" type="text" maxlength="60" placeholder="Lej lejá: ir hacia uno mismo"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-pon" name="pon" checked> <span>Diapositiva con el versículo inicial de la parashá</span></label>
+    <div class="field" id="vp-pasuk-f"><label for="vp-pasuk">El versículo <span class="opt">(llega solo desde Sefaria; puede cambiarlo)</span></label><textarea id="vp-pasuk" name="pasuk" maxlength="400"></textarea><small class="vp-st" id="vp-ref"></small></div>
+    <div class="field"><label for="vp-body">El devar Torá de la semana</label><textarea id="vp-body" name="body" required maxlength="5000" placeholder="Pegue aquí el devar Torá. Cada una o dos frases serán una diapositiva. Se recomiendan hasta 8–10 frases, para que el video siga siendo corto."></textarea></div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-rav">Firma</label><input id="vp-rav" name="rav" type="text" maxlength="50" placeholder="Rabino Moshé Cohen · Sinagoga Ohel Itzjak"></div>
+      <div class="field" id="vp-unit-f" hidden><label for="vp-unit">Nombre de la unidad</label><input id="vp-unit" name="unit" type="text" maxlength="50" placeholder="Brigada Guivati · Batallón Tzabar"></div>
+      <div class="field" id="vp-foot-f"><label for="vp-foot">Línea pequeña al final <span class="opt">(opcional)</span></label><input id="vp-foot" name="foot" type="text" maxlength="60" placeholder="Leiluy nishmat... / para unirse al grupo"></div>
+    </div>
+    <label class="vp-chk"><input type="checkbox" id="vp-ton" name="ton" checked> <span>Horarios de entrada y salida de Shabat al final del video</span></label>
+    <div class="field" id="vp-loc-f"><label for="vp-place" id="vp-place-l">Ciudad para los horarios</label>
+      <div class="vp-loc"><select id="vp-place" name="place"></select><button class="btn btn-line btn-sm" type="button" id="vp-gps">📍 Mi ubicación</button><span class="vp-st" id="vp-gps-st"></span></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-size">Formato</label><select id="vp-size" name="size"><option value="story">Vertical (estados)</option><option value="square">Cuadrado (grupo)</option></select></div>
+      <div class="field"><label for="vp-pace">Ritmo</label><select id="vp-pace" name="pace"><option value="1">Normal</option><option value="1.3">Lento, más tiempo para leer</option><option value="0.8">Rápido</option></select></div>
+    </div>
+    <div class="vd-row">
+      <div class="field"><label for="vp-music">Música</label><select id="vp-music" name="music"><option value="soft">Melodía suave</option><option value="none">Sin música</option></select></div>
+      <div class="field"><label for="vp-look">Estilo del texto</label><select id="vp-look" name="look"><option value="gold">Blanco con títulos dorados</option><option value="white">Solo blanco</option></select></div>
+    </div>
+  </form>
+
+  <div id="vd-stage"><canvas id="vd-canvas" width="720" height="1280" role="img" aria-label="Vista previa del video"></canvas></div>
+  <p id="vd-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="vd-play">▶ Ver antes</button>
+    <button class="btn btn-gold btn-sm" type="button" id="vd-make">Crear el video</button>
+    <button class="btn btn-line btn-sm" type="button" id="vd-shuffle">Otras imágenes</button>
+  </div>
+  <progress id="vd-prog" max="1" value="0" hidden></progress>
+
+  <div id="vd-result" hidden>
+    <video id="vd-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="vd-share"><svg class="ic"><use href="#wa"/></svg> Compartir por WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Guardar el video</button>
+    </div>
+    <p class="ios-tip" id="vd-tip" hidden>El video quedó guardado. Ahora abra WhatsApp y adjúntelo desde la galería o desde los archivos.</p>
+    <p class="disclaimer" id="vd-fmt"></p>
+  </div>
+
+  <ol id="vd-slides" aria-label="Las diapositivas"></ol>
+  <p class="disclaimer">La firma, la unidad y la ciudad se guardan en su celular, así que la próxima semana solo tendrá que pegar el devar Torá. El texto no se nos envía. Toque una imagen de la lista para cambiarla. El video se crea en tiempo real, por eso un video de un minuto tarda un minuto: conviene quedarse en la página hasta el final.</p>
+  <p class="disclaimer">La parashá y los horarios se calculan con la biblioteca hebcal según el calendario de Éretz Israel. El encendido de velas sigue la costumbre de la ciudad (en Jerusalén, 40 minutos antes de la puesta del sol; en la mayoría de los lugares, 20), y la salida de Shabat es cuando el sol está 8.5 grados bajo el horizonte. El versículo proviene de Sefaria (sefaria.org), sin vocalización.</p>
+  <details class="disclaimer"><summary>De dónde vienen las imágenes y la música</summary>
+    <p>Todas las imágenes son de Wikimedia Commons, con licencia CC0: libres para cualquier uso, incluso sin mencionar al autor. Aun así, gracias a los fotógrafos:</p>
+    <ul class="vd-credits" id="vd-credits"></ul>
+    <p>La melodía se genera en el propio navegador, con notas sencillas escritas para esta herramienta. No contiene la grabación de nadie y puede usarla libremente.</p>
+  </details>
+  <p class="disclaimer">¿Quiere un video de una clase que no es sobre la parashá? <a class="gold" href="/kodesh/video/">De una clase escrita a un video</a>. Parte de <a class="gold" href="/kodesh/">Herramientas sagradas</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Video de la parashá de la semana, listo cada semana</h2>
+  <p>La base ya está lista: una apertura con el nombre de la parashá, su primer versículo, que llega desde Sefaria, y al final "Shabat Shalom" con los horarios de entrada y salida de Shabat según la ciudad o la base. Usted solo pega el devar Torá de la semana.</p>
+  <h3>Para el rabino de comunidad y el rabinato militar</h3>
+  <p>Elija para quién es el video. La firma, la unidad y la ciudad se guardan en el celular, así que la próxima semana solo tendrá que pegar el devar Torá. Elija el formato, el ritmo y la música, y compártalo por WhatsApp.</p>
+  <p>La parashá y los horarios siguen el calendario de Éretz Israel, y el encendido de velas, la costumbre de la ciudad. Para horarios exactos según la halajá, consulte un calendario local. Un video de otra clase: <a class="gold" href="/kodesh/video/">De una clase escrita a un video</a>.</p>
+  <h3>Cada semana de nuevo</h3>
+  <p>La primera vez usted completa la firma, la unidad o comunidad y la ciudad. La semana siguiente la página ya sabe cuál es la parashá, trae su primer versículo y calcula los horarios de Shabat. Solo queda pegar el devar Torá y tocar crear.</p>
+  <h3>Video de Shabat para la unidad</h3>
+  <p>En el rabinato militar se indica el nombre de la unidad, y los horarios pueden ser según una ciudad o según "Mi ubicación", cuando la unidad está en una base sin nombre de localidad. El video se envía al grupo de la unidad antes de Shabat.</p>
+  <h3>Qué se ve en el video</h3>
+  <p>Una apertura con el nombre de la parashá, una diapositiva con el versículo inicial, su devar Torá repartido en diapositivas y, al final, "Shabat Shalom" con los horarios de entrada y salida de Shabat. Puede elegir formato, ritmo y música. La firma, la unidad y la ciudad se guardan en el celular, por eso cada semana toma solo unos minutos. La parashá y los horarios siguen el calendario de Éretz Israel.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta se creó como un acto de jésed, sin anuncios y sin recopilar datos. Puede usarla todo lo que quiera y enviársela al gabai, al rabino o a sus amigos.</p>
+  <h3>Listo para el jueves</h3>
+  <p>Un video corto antes de Shabat les llega a todos a tiempo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se prepara un video semanal de la parashá?</summary><p>La herramienta identifica la parashá de la semana y arma la base. Pegue el devar Torá y toque "Crear el video".</p></details>
+  <details><summary>¿Los horarios de Shabat se actualizan solos?</summary><p>Sí, según la ciudad que eligió o según su ubicación.</p></details>
+  <details><summary>¿Hay que completar todo cada semana?</summary><p>No. La firma, la unidad y la ciudad se guardan en el celular.</p></details>
+  <details><summary>¿El texto se les envía a ustedes?</summary><p>No. Todo queda en el celular.</p></details>
+  <details><summary>¿De dónde sale el versículo inicial?</summary><p>De Sefaria, según la parashá de la semana. Puede cambiarlo si quiere otro versículo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

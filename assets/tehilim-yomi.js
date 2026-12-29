@@ -16,7 +16,7 @@ function info(d){
  var f=function(dt,o){return new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn',o).format(dt)};
  var dd=+f(d,{day:'numeric'});var n=new Date(d);n.setDate(n.getDate()+1);
  var nd=+f(n,{day:'numeric'});
- return{d:dd,len:nd===1?dd:30,wd:d.getDay(),txt:f(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}}
+ return{d:dd,len:nd===1?dd:30,wd:d.getDay(),txt:hkH(new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),d)}}
 function range(a,b){return a===b?'פרק '+g2(a):'פרקים '+g2(a)+'–'+g2(b)}
 function chips(a,b){var h='';for(var c=a;c<=b;c++)h+='<a href="/kodesh/tehillim/sefer/'+c+'/" aria-label="פרק '+g2(c)+'">'+g2(c)+'</a>';return h}
 function monthPart(d,len){
@@ -54,3 +54,13 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* תאריך עברי באותיות: היום והשנה (בלי האלפים) */
+function hkH(f, d) {
+  var g = function (n) { var o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], h = ['', 'ק', 'ר', 'ש', 'ת'], s = '';
+    while (n >= 400) { s += 'ת'; n -= 400; }
+    s += h[Math.floor(n / 100)]; n %= 100;
+    if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else s += t[Math.floor(n / 10)] + o[n % 10];
+    return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1); };
+  return f.formatToParts(d).map(function (p) { return p.type === 'day' ? g(+p.value) : p.type === 'year' ? g(+p.value % 1000) : p.value; }).join('');
+}

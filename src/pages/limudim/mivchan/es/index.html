@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "mivchan_es",
+ "title": "Calendario de estudio para exámenes: créelo gratis",
+ "description": "Calendario de estudio gratis: indique la fecha del examen y los temas, y reciba un programa día por día con repasos generales al final. Créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se arma un plan de estudio para un examen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba la fecha del examen y los temas, elija cuánto tiempo estudia por día, y el planificador reparte el material en días y deja días de repaso al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede agregar el plan al calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Descargue un archivo y el calendario de Google, del iPhone o de Outlook agrega todos los días de estudio con recordatorio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago si me salté un día?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cambie las fechas y arme el plan de nuevo. Las marcas de lo que ya estudió se conservan.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede no estudiar en Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Marque \\\"Sin estudiar en Shabat\\\" y también puede excluir el viernes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto antes de un examen hay que empezar a estudiar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de la cantidad de material. Para el bagrut o un examen grande conviene empezar dos o tres semanas antes, con días de repaso al final.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script>",
+ "og_title": "Calendario de estudio para exámenes: créelo gratis",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Planificador de examen",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Calendario de estudio para su examen</h1>
+  <p class="sub">Cuántos temas, cuántos días y qué se estudia hoy. El plan reparte el material y deja días para repasar antes del examen.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">Mis exámenes</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ Nuevo examen</button><button class="linkish" type="button" id="mv-del">Eliminar el plan</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="לימוד" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">Agregar al calendario (archivo ics)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">Imprimir / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>El archivo se descargó. Ábralo y su calendario (Google, iPhone u Outlook) le propondrá agregar todos los días de estudio, con un recordatorio 5 minutos antes. En Google Calendar en la computadora: Configuración <span lang="he" dir="rtl">→</span> Importar.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">Marque <span lang="he" dir="rtl">✓</span> cada día que haya estudiado. ¿Se saltó un día? Le pasa a cualquiera. Puede cambiar las fechas y armar el plan de nuevo; las marcas se conservan.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">¿Qué examen?</label><input id="mv-name" type="text" maxlength="50" placeholder="Por ejemplo: bagrut de inglés, examen del rabinato sobre leyes de Shabat"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">Fecha del examen</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">Empiezo a estudiar el</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">Los temas, una línea por tema <span class="opt">(puede pegarlos del temario)</span></label>
+      <textarea id="mv-topics" placeholder="Tiempos en pasado
+Vocabulario unidad 1
+Comprensión de lectura
+Escribir una composición"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">Días de repaso general antes del examen</label><select id="mv-rev"><option value="0">Ninguno</option><option value="1">Un día</option><option value="2" selected>Dos días</option><option value="3">3 días</option><option value="4">4 días</option><option value="5">5 días</option></select></div>
+      <div class="field"><label for="mv-mins">¿Cuántos minutos por día?</label><select id="mv-mins"><option value="30">Media hora</option><option value="45">45 minutos</option><option value="60" selected>Una hora</option><option value="90">Una hora y media</option><option value="120">Dos horas</option><option value="180">3 horas</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">¿A qué hora en el calendario?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> Sin estudiar en Shabat</label><label><input type="checkbox" id="mv-fri"> Tampoco los viernes</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Armar mi plan</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>El plan se guarda solo en este celular.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Planificador de estudio para un examen, gratis: fecha y temas, y recibe un plan diario para su calendario" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer no-print">¿Quiere recordar el material? <a class="gold" href="/limudim/kartisiot/">Tarjetas de repaso</a> · ¿Quiere estudiar concentrado? <a class="gold" href="/limudim/timer/">Temporizador de estudio</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo armar un plan de estudio para un examen</h2>
+  <p>Muchos alumnos saben qué tienen que estudiar, pero no por dónde empezar. El planificador sirve para estudiantes de secundaria antes del bagrut, universitarios en época de exámenes y padres que quieren ayudar a un hijo a repartir el material en lugar de estudiarlo todo la última noche.</p>
+  <h3>Cómo se usa</h3>
+  <p>Escriba qué examen es, su fecha y cuándo empieza a estudiar. Escriba los temas, una línea por tema; puede pegarlos directamente del temario. Elija cuántos días de repaso general quiere antes del examen, cuánto tiempo estudia por día, de media hora a tres horas, y a qué hora. Puede marcar que no estudia en Shabat y, si quiere, tampoco los viernes. Pulse "Armar mi plan" y obtendrá un calendario: qué se estudia cada día.</p>
+  <h3>Al calendario y para imprimir</h3>
+  <p>El plan se puede imprimir o guardar como PDF. También puede descargar un archivo que agrega todos los días de estudio al calendario de Google, del iPhone o de Outlook, con un recordatorio cinco minutos antes. Puede manejar varios exámenes a la vez.</p>
+  <h3>Cuando se saltó un día</h3>
+  <p>Marque <span lang="he" dir="rtl">✓</span> cada día que haya estudiado. ¿Se saltó un día? Le pasa a cualquiera. Cambie las fechas y arme el plan de nuevo; las marcas se conservan. El plan se guarda solo en el celular, gratis y sin registro. Para recordar el material hay tarjetas de repaso y para estudiar concentrado hay un temporizador de estudio.</p>
+  <h3>Cómo se arma un plan de estudio para un examen</h3>
+  <p>Se empieza por el final: cuántos días faltan para el examen y qué temas hay que saber. Reparta los temas en días, ponga los difíciles al principio, cuando hay más energía, y deje al menos uno o dos días para el repaso general y para resolver exámenes anteriores. Un día de estudio rinde más dividido en bloques de 25 a 45 minutos con descansos cortos. Para practicar por su cuenta hay <a class="gold" href="/limudim/kartisiot/">tarjetas de repaso</a>, y para los tiempos de estudio un <a class="gold" href="/limudim/timer/">temporizador</a>.</p>
+  <h3>Día de repaso al final</h3>
+  <p>El último día antes del examen: solo repaso.</p>
+  <p>Antes del examen puede jugar un <a class="gold" href="/limudim/kahoot/">Kahoot ya preparado</a> para toda la clase.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se arma un plan de estudio para un examen?</summary><p>Escriba la fecha del examen y los temas, elija cuánto tiempo estudia por día, y el planificador reparte el material en días y deja días de repaso al final.</p></details>
+  <details><summary>¿Se puede agregar el plan al calendario?</summary><p>Sí. Descargue un archivo y el calendario de Google, del iPhone o de Outlook agrega todos los días de estudio con recordatorio.</p></details>
+  <details><summary>¿Qué hago si me salté un día?</summary><p>Cambie las fechas y arme el plan de nuevo. Las marcas de lo que ya estudió se conservan.</p></details>
+  <details><summary>¿Se puede no estudiar en Shabat?</summary><p>Sí. Marque "Sin estudiar en Shabat" y también puede excluir el viernes.</p></details>
+  <details><summary>¿Cuánto antes de un examen hay que empezar a estudiar?</summary><p>Depende de la cantidad de material. Para el bagrut o un examen grande conviene empezar dos o tres semanas antes, con días de repaso al final.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

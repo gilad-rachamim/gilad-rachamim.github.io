@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/bdikat-chametz/es/",
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"auto\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "Hay que revisar[\\s\\S]*También hay que revisar en el auto"
+ }
+}

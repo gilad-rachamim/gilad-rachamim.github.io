@@ -1,0 +1,5 @@
+.g75-out p{margin:0 0 8px;font-weight:600}
+.g75-out:empty{display:none}
+.g75-sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.g75-sign{border:3px solid #c40000;border-radius:10px;background:#fff;color:#c40000;font-weight:800;font-size:18px;text-align:center;padding:18px 6px;break-inside:avoid}
+@media print{body.g75-printing *{visibility:hidden}body.g75-printing .g75-sheet,body.g75-printing .g75-sheet *{visibility:visible}body.g75-printing .g75-sheet{position:absolute;top:0;right:0;left:0}}

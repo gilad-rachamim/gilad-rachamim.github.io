@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/new-york/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "Israel: 00:15\\. [^:]*: (?:17:15|18:15) \\([^)]*anterior[^)]*\\)\\."
+ },
+ "inherit": false
+}

@@ -30,9 +30,10 @@
 <p class="pdf-ed-link" style="text-align:center;font-weight:700;margin:10px 0">צריכים לכתוב או לחתום על הקובץ? <a href="/kelim/machshev/chatima/">עורך PDF בעברית – בחינם ובלי הגבלה</a></p>
 <div class="tool" data-ky-start data-ky-mode="draw">
   <div class="k-form">
-    <div class="ky-tabs" role="group" aria-label="איך יוצרים">
+    <div class="ky-tabs" role="group" aria-label="איך יוצרים" style="grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))">
       <button type="button" id="ky-tab-draw" aria-pressed="false">✍ לחתום בעצמי</button>
       <button type="button" id="ky-tab-type" aria-pressed="true">Aa להקליד שם ולבחור סגנון</button>
+      <button type="button" id="ky-tab-photo" aria-pressed="false">📷 לצלם חתימה מדף</button>
     </div>
     <div id="ky-draw" hidden>
       <div class="ky-padw">
@@ -45,6 +46,11 @@
         <button type="button" class="ky-small" id="ky-clear">לנקות</button>
         <label style="flex:1;min-width:10rem">עובי העט <input type="range" id="ky-w" min="1.5" max="7" step="0.5" style="width:100%"></label>
       </div>
+    </div>
+    <div id="ky-photo" hidden>
+      <p style="color:var(--body)">חתמו בעט כהה על דף חלק, צלמו מקרוב רק את החתימה, והנייר ייעלם. התמונה לא נשלחת לשום מקום.</p>
+      <label class="btn btn-gold" for="ky-file">📷 לצלם או לבחור תמונה<input type="file" id="ky-file" accept="image/*" hidden></label>
+      <label style="display:block;color:var(--body);margin-top:.6rem">רגישות (כשיש לכלוך או קווים חלשים)<input type="range" id="ky-ink" min="8" max="70" step="2" value="28" style="width:100%"></label>
     </div>
     <div id="ky-type">
       <label style="color:var(--body)">השם שלכם (בעברית או באנגלית)<input type="text" id="ky-name" autocomplete="name"></label>
@@ -96,6 +102,8 @@
   <p>חותמים בכחול – כך רואים שזו חתימה ולא טקסט מודפס. בטלפון חותמים לרוחב המסגרת ולא בקטן, ואם יצא עקום לוחצים "לבטל קו" במקום להתחיל מחדש. עובי עט בינוני (3) נראה הכי טבעי. ואם צריך את החתימה על רקע לבן – למשל לתוכנה שלא מכירה שקיפות – מסמנים "רקע לבן".</p>
   <h3>חתימה דיגיטלית בטלפון</h3>
   <p>בטלפון חותמים באצבע ישר על המסך. כדאי לחתום לאט, בתנועה אחת, ולא בהרבה קווים קטנים. אם קו יצא עקום, כפתור לבטל קו מוחק רק אותו, בלי למחוק את כל החתימה. כשהחתימה מוכנה, שומרים אותה בדפדפן, וכך בפעם הבאה לא צריך לחתום מחדש.</p>
+  <h3>סריקת חתימה מדף: מצילום לחתימה שקופה</h3>
+  <p>מי שמעדיף את החתימה האמיתית שלו על פני ציור באצבע, חותם בעט כחול או שחור על דף לבן וחלק, מצלם בטלפון ובוחר את התמונה בלשונית "לצלם חתימה מדף". הכלי מסיר את הנייר ואת הצללים, משאיר רק את הדיו, וחותך את השוליים. התוצאה היא קובץ PNG שקוף שאפשר לשים על כל מסמך. עדיף לצלם באור יום, בלי צל של היד, ועל דף בלי שורות.</p>
   <h3>חתימה על מסמך Word</h3>
   <p>בכפתור להעתיק כתמונה מעתיקים את החתימה, ובמסמך Word מדביקים אותה במקום שבו צריך לחתום. אפשר גם להוריד את החתימה כקובץ PNG שקוף ולהוסיף אותה דרך הוספה ואז תמונות. בגלל שהרקע שקוף, החתימה יושבת על הקו בלי מלבן לבן מסביב.</p>
   <h3>עוד באותו נושא</h3>

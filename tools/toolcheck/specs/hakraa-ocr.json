@@ -1,0 +1,71 @@
+{
+ "page": "/kelim/tochen/hakraa/",
+ "steps": [
+  {
+   "upload": "#hk-file",
+   "file": "fixtures/hakraa-page.png"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-status",
+  "matches": "כל הדפים נקראו|All pages were read|Se leyeron todas las páginas|Toutes les pages ont été lues|Все страницы прочитаны"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/tesseract/lang/*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент"
+   },
+   "within": 200
+  },
+  {
+   "block": "*/vendor/tesseract/core/*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент"
+   },
+   "within": 200
+  },
+  {
+   "block": "*/vendor/tesseract/worker.min.js*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент"
+   },
+   "within": 200
+  },
+  {
+   "block": "*/vendor/tesseract/tesseract.min.js*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент"
+   },
+   "within": 200
+  }
+ ],
+ "mock": [
+  {
+   "url": "*hakelim-media/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

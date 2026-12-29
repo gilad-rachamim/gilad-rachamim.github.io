@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "esek",
+ "nav": "hazmana",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "esek_hazmana_es",
+ "title": "Crear link de WhatsApp con mensaje: hágalo gratis",
+ "description": "Crear link de WhatsApp con mensaje listo y QR para imprimir: el cliente abre el chat de su negocio. Para pedidos, turnos y consultas. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo crear un enlace de WhatsApp con mensaje listo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba un número y un mensaje, y obtenga un enlace que abre un chat con el negocio y la frase ya escrita.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo hacer un código QR para WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Después de crear el enlace aparece el QR. Imprímalo, y el cliente lo escanea con la cámara del celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué formato se escribe el número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Como siempre, por ejemplo 050-1234567. La herramienta agrega sola el prefijo de Israel.\"}}, {\"@type\": \"Question\", \"name\": \"¿El cliente tiene que guardar el número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El chat se abre directamente, aunque no tenga el número guardado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona con WhatsApp Business?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, el enlace abre un chat tanto en WhatsApp común como en WhatsApp Business.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin registro, sin anuncios, y no guardamos nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden crear varios enlaces para el mismo número?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin límites. Conviene un enlace aparte para cada canal de publicidad y así saber qué funciona.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si el mensaje es demasiado largo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El mensaje está limitado a 300 caracteres, para que el QR siga siendo fácil de escanear.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir un cartel con el QR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Después de crear el enlace hay un botón de impresión que prepara un cartel en el color del negocio.\"}}, {\"@type\": \"Question\", \"name\": \"¿El cliente necesita la aplicación de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El enlace abre WhatsApp en el celular, o WhatsApp Web en la computadora.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-hazmana-es.js\" defer></script>",
+ "og_title": "Crear link de WhatsApp con mensaje: hágalo gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Enlace de pedido por WhatsApp",
+   null
+  ]
+ ]
+} -->
+<div id="hz-build">
+<header class="k-hero">
+  <h1>Crear link de WhatsApp con mensaje listo</h1>
+  <p class="sub">El cliente toca el enlace o escanea el QR y abre un chat con su negocio, con una frase ya escrita: "Hola, quisiera hacer un pedido". Gratis, sin registro.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="hz-form" novalidate>
+    <div class="field"><label for="hz-name">Nombre del negocio <span class="opt">(para el cartel impreso)</span></label><input id="hz-name" type="text" maxlength="60" placeholder="Pizzería de Moshe"></div>
+    <div class="field"><label for="hz-phone">Número de WhatsApp del negocio</label><input id="hz-phone" type="tel" inputmode="tel" maxlength="20" required placeholder="050-1234567"></div>
+    <div class="field"><label for="hz-msg">Mensaje que verá el cliente</label><textarea id="hz-msg" maxlength="300" placeholder="Hola, quisiera pedir:"></textarea>
+      <div class="tf-sw" id="hz-ideas" role="group" aria-label="Mensajes listos">
+        <button type="button" data-m="Hola, quisiera pedir:">Pedido</button>
+        <button type="button" data-m="Hola, quisiera pedir un turno para...">Pedir turno</button>
+        <button type="button" data-m="Hola, quisiera un presupuesto para...">Presupuesto</button>
+        <button type="button" data-m="Hola, vengo del anuncio y me gustaría recibir información">Desde el anuncio</button>
+      </div>
+    </div>
+    <div class="field"><span class="lbl" id="hz-cl">Color del cartel <span class="opt">(opcional)</span></span>
+      <div class="tf-sw" id="hz-colors" role="group" aria-labelledby="hz-cl">
+        <button type="button" data-c="#1f7d4f" style="--sw:#1f7d4f" aria-pressed="true">Verde</button>
+        <button type="button" data-c="#c4361f" style="--sw:#c4361f">Rojo</button>
+        <button type="button" data-c="#e08a00" style="--sw:#e08a00">Naranja</button>
+        <button type="button" data-c="#1d4e89" style="--sw:#1d4e89">Azul</button>
+        <button type="button" data-c="#6a3d9a" style="--sw:#6a3d9a">Morado</button>
+        <label class="tf-pick">Su propio color <input type="color" id="hz-pick" value="#1f7d4f"></label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Crear enlace y QR</button>
+    <p class="privacy">No guardamos nada: el enlace se crea en su celular.</p>
+  </form>
+  <div class="res" id="hz-ready" data-brand-result aria-live="polite" hidden>
+    <h3>¡El enlace está listo!</h3>
+    <div class="field"><input id="hz-link" type="text" readonly aria-label="El enlace de WhatsApp" dir="ltr"></div>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="hz-copy">Copiar el enlace</button>
+      <a class="btn btn-line btn-sm" id="hz-test" href="#" target="_blank" rel="noopener">Probar que funciona</a>
+      <button class="btn btn-line btn-sm" type="button" id="hz-print">🖨️ Imprimir cartel con QR</button>
+    </div>
+    <div style="text-align:center"><div class="tf-qr" id="hz-qr"></div></div>
+    <p class="note">Ponga el enlace en la bio de Instagram, en la ficha del negocio en Google, en la firma del correo y en su publicidad. Imprima el QR para la mesa, la vidriera o la tarjeta de presentación.</p>
+  </div>
+  <p class="disclaimer">Forma parte de <a class="gold" href="/esek/">herramientas para pequeños negocios</a>. Otro uso del enlace: <a class="gold" href="/esek/tafrit/">menú digital con QR</a> y pedidos desde el menú.</p>
+</div>
+</div>
+<div id="hz-sign" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Enlace de WhatsApp con mensaje listo y QR para su negocio</h2>
+  <p>La mayoría de los clientes no quiere llamar. Prefiere escribir. Un enlace de WhatsApp con mensaje listo les ahorra la duda: tocan, y se abre el chat de su negocio con una frase como "Hola, quisiera hacer un pedido". A usted le llega una consulta clara, con contexto, en lugar de un "hola" sin continuación.</p>
+  <h3>Cómo crear el enlace</h3>
+  <p>Escriba el número de WhatsApp del negocio, como suele escribirlo, y la herramienta agrega sola el prefijo de Israel. Escriba un mensaje o elija uno de los listos: pedido, pedir turno, presupuesto o "vengo del anuncio". El enlace se ve como wa.me con el número, y el texto va codificado dentro. Puede probarlo con un toque antes de publicarlo.</p>
+  <h3>Dónde poner el enlace y el QR</h3>
+  <p>En la bio de Instagram y TikTok, en la ficha del negocio en Google, en la firma del correo, en un anuncio de Facebook y en el estado. Imprima el QR en un cartel para la mesa, en la vidriera, en el recibo o en la tarjeta de presentación. Quien lo escanea abre un chat con el negocio, sin guardar el número y sin buscar.</p>
+  <h3>Un mensaje que funciona</h3>
+  <p>Un mensaje corto y claro, que explique qué quiere el cliente. "Hola, quisiera pedir:" sirve para una pizzería, "Quisiera pedir un turno" para una peluquería y un consultorio, y "Vengo del anuncio" ayuda a saber qué publicidad funciona. Si tiene varios lugares de publicidad, puede crear un enlace distinto para cada uno y entender de dónde llegan las consultas.</p>
+  <h3>Más herramientas para el negocio</h3>
+  <p>Después del enlace conviene armar <a class="gold" href="/esek/tafrit/">un menú digital</a> desde el que se pide por WhatsApp, <a class="gold" href="/esek/mivtza/">un anuncio de oferta</a> para el estado, <a class="gold" href="/esek/qr/">un código QR con diseño</a> para cualquier enlace y la <a class="gold" href="/esek/tmchur-mana/">calculadora de precios de platos</a>. Todo gratis: <a class="gold" href="/esek/">todas las herramientas para pequeños negocios</a>.</p>
+  <h3>Redacción de un mensaje que trae buenas consultas</h3>
+  <p>Un buen mensaje dice lo que el cliente quiere y le deja completar un solo dato. "Hola, quisiera pedir:" abre una conversación en la que el cliente sigue escribiendo el pedido. "Hola, quisiera pedir un turno para..." le permite completar el servicio. Conviene evitar un mensaje largo, porque el cliente lo ve antes de enviarlo y, si parece complicado, puede desistir. Una o dos frases bastan.</p>
+  <h3>Cómo saber de dónde llegó la consulta</h3>
+  <p>La forma sencilla es crear un enlace aparte para cada lugar de publicidad y agregar una palabra en el mensaje, por ejemplo "del cartel", "de Instagram" o "del anuncio". Cuando llega la consulta, se ve enseguida qué canal funciona, y puede invertir más en lo que trae clientes.</p>
+  <h3>Cartel para imprimir en el color del negocio</h3>
+  <p>Después de crear el enlace puede imprimir un cartel con el nombre del negocio, un QR grande y una frase de instrucciones, en el color que haya elegido. El cartel sirve para el mostrador, la mesa y la vidriera, y sale en dos copias por hoja.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo crear un enlace de WhatsApp con mensaje listo?</summary><p>Escriba un número y un mensaje, y obtenga un enlace que abre un chat con el negocio y la frase ya escrita.</p></details>
+  <details><summary>¿Cómo hacer un código QR para WhatsApp?</summary><p>Después de crear el enlace aparece el QR. Imprímalo, y el cliente lo escanea con la cámara del celular.</p></details>
+  <details><summary>¿En qué formato se escribe el número?</summary><p>Como siempre, por ejemplo 050-1234567. La herramienta agrega sola el prefijo de Israel.</p></details>
+  <details><summary>¿El cliente tiene que guardar el número?</summary><p>No. El chat se abre directamente, aunque no tenga el número guardado.</p></details>
+  <details><summary>¿Funciona con WhatsApp Business?</summary><p>Sí, el enlace abre un chat tanto en WhatsApp común como en WhatsApp Business.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Sin registro, sin anuncios, y no guardamos nada.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada.</p></details>
+  <details><summary>¿Se pueden crear varios enlaces para el mismo número?</summary><p>Sí, sin límites. Conviene un enlace aparte para cada canal de publicidad y así saber qué funciona.</p></details>
+  <details><summary>¿Qué pasa si el mensaje es demasiado largo?</summary><p>El mensaje está limitado a 300 caracteres, para que el QR siga siendo fácil de escanear.</p></details>
+  <details><summary>¿Se puede imprimir un cartel con el QR?</summary><p>Sí. Después de crear el enlace hay un botón de impresión que prepara un cartel en el color del negocio.</p></details>
+  <details><summary>¿El cliente necesita la aplicación de WhatsApp?</summary><p>Sí. El enlace abre WhatsApp en el celular, o WhatsApp Web en la computadora.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo crear un enlace de WhatsApp con mensaje listo?", "acceptedAnswer": {"@type": "Answer", "text": "Escriba un número y un mensaje, y obtenga un enlace que abre un chat con el negocio y la frase ya escrita."}}, {"@type": "Question", "name": "¿Cómo hacer un código QR para WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Después de crear el enlace aparece el QR. Imprímalo, y el cliente lo escanea con la cámara del celular."}}, {"@type": "Question", "name": "¿En qué formato se escribe el número?", "acceptedAnswer": {"@type": "Answer", "text": "Como siempre, por ejemplo 050-1234567. La herramienta agrega sola el prefijo de Israel."}}, {"@type": "Question", "name": "¿El cliente tiene que guardar el número?", "acceptedAnswer": {"@type": "Answer", "text": "No. El chat se abre directamente, aunque no tenga el número guardado."}}, {"@type": "Question", "name": "¿Funciona con WhatsApp Business?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el enlace abre un chat tanto en WhatsApp común como en WhatsApp Business."}}, {"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Sin registro, sin anuncios, y no guardamos nada."}}, {"@type": "Question", "name": "¿Funciona también en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La página se abre en el navegador del celular y de la computadora, y no hace falta instalar nada."}}, {"@type": "Question", "name": "¿Se pueden crear varios enlaces para el mismo número?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, sin límites. Conviene un enlace aparte para cada canal de publicidad y así saber qué funciona."}}, {"@type": "Question", "name": "¿Qué pasa si el mensaje es demasiado largo?", "acceptedAnswer": {"@type": "Answer", "text": "El mensaje está limitado a 300 caracteres, para que el QR siga siendo fácil de escanear."}}, {"@type": "Question", "name": "¿Se puede imprimir un cartel con el QR?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Después de crear el enlace hay un botón de impresión que prepara un cartel en el color del negocio."}}, {"@type": "Question", "name": "¿El cliente necesita la aplicación de WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El enlace abre WhatsApp en el celular, o WhatsApp Web en la computadora."}}]}</script>
+<!--/seo-txt-->

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/omer-avot/pt/",
+ "steps": [
+  {
+   "click": "#oa-fs"
+  }
+ ],
+ "expect": {
+  "selector": "#oa-all",
+  "matches": "\\d"
+ },
+ "timeout": 30,
+ "inherit": false
+}

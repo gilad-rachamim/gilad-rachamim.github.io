@@ -92,7 +92,8 @@ def dedication_box(d):
     ded = (d.get("dedication") or "").strip()
     if ded:
         long = " long" if len(ded) > 42 else ""
-        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b><small>זכות הלימוד סביב השולחן מוקדשת באהבה</small></div>%s</div>' % (long, CANDLE, E(ded), CANDLE)
+        tail = "" if long else "<small>זכות הלימוד סביב השולחן מוקדשת באהבה</small>"   # בלי display:none – שער התוכן פוסל טקסט מוסתר
+        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b>%s</div>%s</div>' % (long, CANDLE, E(ded), tail, CANDLE)
     return ('<div class="ded free">%s<div><b>לעילוי נשמת · לרפואה · להצלחה</b>'
             '<small>כאן יכולה להופיע ההקדשה שלכם. מקדישים את הערכה של שבוע הבא, בכל סכום: '
             '<a href="%s">hakelim.com/kodesh/parasha/hakdasha</a></small></div>%s</div>') % (CANDLE, E(HAKDASHA), CANDLE)
@@ -206,9 +207,10 @@ body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.6
 header{position:relative;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 62%);color:#fff;border-radius:22px;border-bottom:4px solid var(--gold);text-align:center;padding:8px 14px 10px;overflow:hidden}
 header:before,header:after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,196,0,.28)}
 header:before{width:150px;height:150px;top:-62px;left:-44px}header:after{width:210px;height:210px;bottom:-118px;right:-66px;border-color:rgba(255,255,255,.14)}
-.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--navy);border-radius:99px;padding:4px 6px 4px 14px;font-size:10.5pt;font-weight:800}
+.top{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:99px;padding:4px 10px;font-size:10.5pt;font-weight:800}
 .lgi{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:6px}
-.site{direction:ltr;font-weight:800;color:var(--blue)}
+.top .lgi{justify-self:start}
+.site{justify-self:end;direction:ltr;font-weight:800;color:var(--blue)}
 .bsd{position:relative;margin:5px 0 0;font-size:9pt;text-align:right;color:#cfdcff}
 header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt;font-weight:900;line-height:1.2;color:var(--navy);background:var(--gold);border-radius:99px;padding:2px 16px;box-shadow:0 3px 0 var(--goldd)}
 .sub{position:relative;margin:7px 0 0;font-family:'Frank Ruhl Libre','David',serif;font-size:32pt;font-weight:900;line-height:1.05;color:#fff}.date{position:relative;margin:3px 0 0;font-size:11.5pt;font-weight:600;color:var(--gold2)}
@@ -216,7 +218,7 @@ header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt
 .in span{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:3px 13px;font-size:10.8pt;font-weight:600}.in b{color:var(--gold2);font-weight:900}
 .zm{position:relative;margin:7px auto 0;font-size:9.8pt;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:99px;padding:2px 13px;display:inline-block;font-weight:600}.zm b{color:var(--blue);font-weight:900}
 .ded{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin:10px 0 0;padding:8px 14px;border:3px solid var(--gold);border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--goldd)}
-.ded:not(.free){padding:5px 14px}.ded:not(.free) small{font-size:9pt}.ded.long{margin-top:8px}.ded.long small{display:none}.ded.long b{font-size:12.5pt!important}.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:900;color:var(--navy);line-height:1.25}
+.ded:not(.free){padding:5px 14px}.ded:not(.free) small{font-size:9pt}.ded.long{margin-top:8px}.ded.long b{font-size:12.5pt!important}.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:900;color:var(--navy);line-height:1.25}
 .ded small{display:block;font-size:9.8pt;color:var(--mut)}.ded.free b{font-size:14.5pt}
 .candle{flex:0 0 15px;width:15px;height:26px}
 .intro{background:var(--cream);border-right:6px solid var(--gold);border-radius:12px;padding:5px 14px;margin:8px 0;font-weight:600}.intro b{color:var(--navy);font-weight:900}

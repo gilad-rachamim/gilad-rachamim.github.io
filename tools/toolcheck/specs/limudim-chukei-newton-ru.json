@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/chukei-newton/ru/",
+ "steps": [
+  {
+   "select": "[data-mode]",
+   "value": "m"
+  },
+  {
+   "fill": "[data-x]",
+   "value": "10"
+  },
+  {
+   "fill": "[data-y]",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "contains": "= 5 килограммов"
+ },
+ "timeout": 30
+}

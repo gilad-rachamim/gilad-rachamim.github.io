@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "esek",
+ "nav": "mivtza",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "esek_mivtza_es",
+ "title": "Cartel de ofertas gratis: créelo en un minuto",
+ "description": "Cartel de ofertas con precio y fecha límite: obtenga una imagen lista para estados de WhatsApp, Instagram y Facebook y una hoja para imprimir.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se hace un anuncio de promoción para el estado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Complete qué incluye la promoción, el precio y la vigencia, elija \\\"Vertical\\\" y compártalo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede mostrar el precio antes y después?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Complete también el precio normal (opcional), y el anuncio lo muestra junto al precio de promoción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay versión para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, \\\"Imprimir para la vidriera\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué debe aparecer sí o sí en un anuncio de promoción?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Qué incluye, el precio y hasta cuándo está vigente la promoción. Conviene escribir también las condiciones, como \\\"hasta agotar existencias\\\", para que no haya malentendidos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tamaño sirve para el estado de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija \\\"Vertical\\\". Es el tamaño que llena toda la pantalla en estados e historias.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/esek-mivtza-es.js\" defer></script>",
+ "og_title": "Cartel de ofertas gratis: créelo en un minuto",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Anuncio de promoción",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Anuncio de promoción</h1>
+  <p class="sub">Cuál es la promoción, cuánto cuesta y hasta cuándo. Reciba una imagen para el estado de WhatsApp, Facebook e Instagram, y una hoja para imprimir para la vidriera.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mv-form" novalidate>
+    <div class="field"><label for="mv-biz">Nombre del negocio</label><input id="mv-biz" name="biz" type="text" maxlength="50" placeholder="Pizza de Moshé"></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-head">Título</label><input id="mv-head" name="head" type="text" maxlength="30" value="מבצע!" placeholder="¡Promoción!"></div>
+      <div class="field"><label for="mv-tag">Etiqueta <span class="opt">(opcional)</span></label><input id="mv-tag" name="tag" type="text" maxlength="24" placeholder="Solo esta semana"></div>
+    </div>
+    <div class="field"><label for="mv-what">Qué incluye la promoción</label><textarea id="mv-what" name="what" required maxlength="200" placeholder="Pizza familiar + 2 ingredientes + una bebida"></textarea></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-price">Precio de promoción (<span lang="he" dir="rtl">₪</span>)</label><input id="mv-price" name="price" type="text" inputmode="decimal" maxlength="12" placeholder="59"></div>
+      <div class="field"><label for="mv-old">Precio normal <span class="opt">(opcional)</span></label><input id="mv-old" name="old" type="text" inputmode="decimal" maxlength="12" placeholder="78"></div>
+    </div>
+    <div class="field"><label for="mv-until">Vigencia</label><input id="mv-until" name="until" type="text" maxlength="50" placeholder="Hasta el jueves 12.11 o hasta agotar existencias"></div>
+    <div class="field"><label for="mv-terms">Condiciones en letra chica <span class="opt">(opcional)</span></label><input id="mv-terms" name="terms" type="text" maxlength="90" placeholder="Solo para retirar en el local · no incluye envío"></div>
+    <div class="field"><label for="mv-contact">Teléfono, dirección o sitio web <span class="opt">(línea de abajo)</span></label><input id="mv-contact" name="contact" type="text" maxlength="70" placeholder="Pedidos: 050-0000000 · Herzl 12"></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-theme">Diseño</label><select id="mv-theme" name="theme"><option value="tomato">Rojo pizza</option><option value="sunny">Amarillo sol</option><option value="fresh">Verde fresco</option><option value="coffee">Cafetería</option><option value="sweet">Rosa panadería</option><option value="black">Negro y dorado</option><option value="white">Blanco limpio</option></select></div>
+      <div class="field"><label for="mv-size">Tamaño</label><select id="mv-size" name="size"><option value="story">Vertical (estado, historia)</option><option value="square">Cuadrado (Instagram, grupo)</option><option value="wide">Horizontal (Facebook)</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mv-bsd" value="1"> <span>Agregar <span lang="he" dir="rtl">בס"ד</span> en la esquina</span></label>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="mv-canvas" class="es-canvas" width="1080" height="1920" role="img" aria-label="Vista previa del anuncio de promoción"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mv-share"><svg class="ic"><use href="#wa"/></svg> Compartir la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-dl">Guardar la imagen</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-text">Copiar como texto</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-print">🖨️ Imprimir para la vidriera</button>
+  </div>
+  <p class="ios-tip" id="mv-tip" hidden>La imagen se guardó en el celular. Ahora abra el estado o Facebook y adjúntela desde la galería.</p>
+  <p class="disclaimer">La imagen se crea en su celular y no se guarda en nuestros servidores. Una promoción es un compromiso: conviene escribir con exactitud qué incluye y hasta cuándo.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/esek/">herramientas para el pequeño negocio</a>. ¿Quiere otro diseño? <a class="gold" href="/kelim/bakasha/">Cuéntemelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Anuncio de promoción para un pequeño negocio, en un minuto</h2>
+  <p>Escriba el nombre del negocio, qué incluye la promoción, el precio de promoción y el precio normal, las condiciones en letra chica y los datos de contacto. Elija uno de siete diseños, como rojo pizza, verde fresco, cafetería o negro y dorado, y reciba una imagen lista.</p>
+  <h3>Para cada lugar</h3>
+  <p>Vertical para estados e historias, cuadrado para Instagram y grupos, u horizontal para Facebook. También hay una hoja para imprimir para la vidriera, y puede agregar <span lang="he" dir="rtl">בס"ד</span> en la esquina.</p>
+  <p>La imagen se crea en el celular y no se guarda en nuestros servidores. Una promoción es un compromiso, por eso escriba con exactitud qué incluye y hasta cuándo. Más para su negocio: <a class="gold" href="/esek/ptiha/">Lista para abrir un negocio (en hebreo)</a>, <a class="gold" href="/esek/tafrit/">Menú digital (en hebreo)</a> y <a class="gold" href="/esek/qr/">QR con diseño</a>.</p>
+  <h3>Qué escribir en un anuncio de promoción</h3>
+  <p>Un buen anuncio responde cuatro preguntas en un segundo: qué se recibe, cuánto cuesta, hasta cuándo y cómo llegar. Por eso el título es corto ("2 pizzas familiares por 79 <span lang="he" dir="rtl">₪"</span>), el precio va grande y la vigencia queda clara ("hasta el jueves 20.11"). Si además se muestra el precio normal junto al precio de promoción, el cliente ve enseguida cuánto ahorra. Las condiciones ("solo para retirar en el local", "hasta agotar existencias") van en letra chica, pero sí hay que escribirlas.</p>
+  <h3>Dónde publicar</h3>
+  <p>El estado de WhatsApp llega a todos los contactos del negocio, por eso es el primer lugar para un pequeño negocio. Después vienen los grupos del barrio, las historias de Instagram y una publicación en Facebook. La hoja impresa se cuelga en la vidriera y junto a la caja. ¿Quiere que también lleguen a su menú o sitio web? Agregue <a class="gold" href="/esek/qr/">un código QR con diseño</a> que lleve hasta allí, y para un diseño más libre está <a class="gold" href="/kelim/tochen/studio/">el estudio de diseño (en hebreo)</a>.</p>
+  <h3>Ejemplos de texto para una promoción que funciona</h3>
+  <p>"Solo hasta el jueves: 2x1 en todas las ensaladas", "20% de descuento para quien llegue con el anuncio", "Envío gratis en pedidos de más de 150 <span lang="he" dir="rtl">₪".</span> Una buena promoción es clara, corta y con fecha de fin: la gente actúa cuando sabe que se termina. Conviene escribir el precio anterior y el nuevo, y poner una foto real del producto. Y para calcular cuánto queda exactamente después del descuento: <a class="gold" href="/kesef/achuzim/hanacha/">calculadora de descuentos (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se hace un anuncio de promoción para el estado?</summary><p>Complete qué incluye la promoción, el precio y la vigencia, elija "Vertical" y compártalo.</p></details>
+  <details><summary>¿Se puede mostrar el precio antes y después?</summary><p>Sí. Complete también el precio normal (opcional), y el anuncio lo muestra junto al precio de promoción.</p></details>
+  <details><summary>¿Hay versión para imprimir?</summary><p>Sí, "Imprimir para la vidriera".</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro.</p></details>
+  <details><summary>¿Qué debe aparecer sí o sí en un anuncio de promoción?</summary><p>Qué incluye, el precio y hasta cuándo está vigente la promoción. Conviene escribir también las condiciones, como "hasta agotar existencias", para que no haya malentendidos.</p></details>
+  <details><summary>¿Qué tamaño sirve para el estado de WhatsApp?</summary><p>Elija "Vertical". Es el tamaño que llena toda la pantalla en estados e historias.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_shachmat_pt",
+ "title": "Xadrez online grátis: jogue sozinho ou com um amigo",
+ "description": "Xadrez online grátis, sem anúncios e sem cadastro: você joga contra o computador em 3 níveis, com um amigo pelo WhatsApp ou a dois no mesmo celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Dá para jogar xadrez contra o computador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, em três níveis. Você pode desfazer uma jogada e tentar de novo.\"}}, {\"@type\": \"Question\", \"name\": \"Como jogar com um amigo que não está do meu lado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha «Com um amigo pelo WhatsApp», faça sua jogada e envie o link. Seu amigo responde com a jogada dele em um link novo, quando for melhor para ele.\"}}, {\"@type\": \"Question\", \"name\": \"Como se faz o roque?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque no rei e depois na casa que fica duas casas para o lado.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar ou baixar um aplicativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Você joga no navegador, de graça, e a partida fica salva no celular.\"}}, {\"@type\": \"Question\", \"name\": \"Há xadrez para iniciantes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No nível fácil o computador joga com calma, e cada jogada legal é marcada no tabuleiro. É adequado para crianças e para quem está começando a aprender as regras.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre xeque-mate e afogamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No xeque-mate o rei está ameaçado e não tem como se salvar, e isso é derrota. No afogamento o rei não está ameaçado, mas não há nenhuma jogada legal, e isso é empate.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para jogar xadrez com um amigo que não está do meu lado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha «Com um amigo pelo WhatsApp», e cada jogada é enviada a ele pelo WhatsApp. Ele abre o link, faz a jogada dele e envia de volta.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-shachmat-pt.js\" defer></script>",
+ "og_title": "Xadrez online grátis: jogue sozinho ou com um amigo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Xadrez",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Xadrez online grátis contra o computador ou um amigo</h1>
+  <p class="sub">Contra o computador, contra um amigo pelo WhatsApp (cada um joga quando lhe convém) ou dois em um mesmo celular. Grátis e sem cadastro.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Contra o computador</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Com um amigo pelo WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Dois em um celular</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sm-botopts"><div class="ch-chips" id="sm-levels"></div></div>
+  <div id="sm-fropts" hidden><p class="ch-hint">Cada jogada é enviada ao seu amigo com um link. Ele responde quando quiser, e o link dele devolve o tabuleiro para você.</p><div class="ch-chips"><button type="button" id="sm-fr-me">♔ Começo eu (brancas)</button><button type="button" id="sm-fr-them">♚ Que comece meu amigo</button></div></div>
+  <div class="ch-bar"><span id="sm-status"></span><span id="sm-capt" class="bg-capt"></span></div>
+  <div class="bg-board sm-board" id="sm-board" dir="ltr" aria-label="Tabuleiro de xadrez"></div>
+  <div class="bg-promo" id="sm-promo" hidden></div>
+  <div class="ch-tools"><button type="button" id="sm-undo">↶ Desfazer jogada</button><button type="button" id="sm-flip" hidden>🔄 Girar o tabuleiro a cada turno</button><button type="button" id="sm-new">🎲 Nova partida</button><button type="button" id="sm-resign">🏳️ Desistir</button></div>
+  <p class="ch-msg" id="sm-msg" aria-live="polite"></p>
+  <div id="sm-send"></div>
+  <div id="sm-win"></div>
+  <details class="ch-how"><summary>Como se joga?</summary><ul>
+    <li>Toque em uma peça e depois na casa para onde ela vai. Os pontos mostram para onde ela pode se mover.</li>
+    <li>Com todas as regras habituais: roque (toque no rei e depois na casa que está duas posições para o lado), captura en passant e promoção do peão que chega ao final do tabuleiro.</li>
+    <li><b>Com um amigo pelo WhatsApp:</b> Faça sua jogada, envie o link, e seu amigo responde com a jogada dele em um link novo. Cada um joga quando lhe convém, inclusive por vários dias.</li>
+    <li><b>Contra o computador:</b> Três níveis. Você pode desfazer uma jogada e tentar de novo.</li>
+    <li>Uma vitória por dia conta para a sequência e o desafio semanal dos jogos de raciocínio.</li>
+    <li>A partida fica salva no celular. Você pode fechar e voltar quando quiser.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Xadrez grátis para crianças e adultos</h2>
+  <p>O xadrez desta página é para quem está aprendendo e quer praticar contra o computador no nível fácil, para um pai e seu filho que jogam juntos em um celular, e para amigos que querem uma partida longa pelo WhatsApp, uma jogada por vez. Sem cadastro e sem aplicativo.</p>
+  <h3>As regras do xadrez em resumo</h3>
+  <p>Cada jogador tem 16 peças: rei, dama, duas torres, dois bispos, dois cavalos e oito peões. As brancas começam. A torre anda em linha reta, o bispo na diagonal e a dama das duas maneiras. O cavalo anda duas casas em linha reta e uma para o lado, e pode pular sobre outras peças. O rei anda uma casa em qualquer direção. O peão avança para a frente e captura na diagonal. Quando o rei está ameaçado é xeque, e é preciso salvá-lo. Um xeque sem saída é xeque-mate, e a partida termina. Se um jogador não tem nenhuma jogada legal e seu rei não está ameaçado, é afogamento, e a partida termina empatada.</p>
+  <h3>Como se joga aqui</h3>
+  <p>Toque numa peça e os pontos mostram aonde ela pode ir. Para roque, toque no rei e depois na casa que fica duas casas para o lado. O peão que chega ao fim do tabuleiro é promovido. Contra o computador você escolhe um de três níveis e pode desfazer uma jogada e tentar de novo. Com um amigo pelo WhatsApp, faça sua jogada, envie o link, e seu amigo responde com um link novo, mesmo durante vários dias. Uma vitória por dia conta para a sequência e para o desafio semanal dos jogos de raciocínio.</p>
+  <h3>Jogar com as crianças</h3>
+  <p>O xadrez é uma boa maneira de ensinar as crianças a pensar antes de agir. Convém começar no nível fácil contra o computador, desfazer a jogada quando houver um erro e tentar entender por quê. Em um único celular dá para girar o tabuleiro a cada turno, assim cada jogador o vê do seu lado.</p>
+  <h3>As regras importantes do xadrez</h3>
+  <p>O objetivo é dar xeque-mate no rei do adversário: ameaçá-lo de modo que ele não tenha nenhuma jogada para se salvar. <b>Roque:</b> uma única jogada em que o rei avança duas casas em direção à torre e a torre passa para o outro lado do rei; só é permitido se nenhum dos dois se moveu antes e o rei não está em xeque. <b>Captura en passant:</b> um peão que avançou duas casas e ficou ao lado de um peão adversário pode ser capturado como se tivesse avançado só uma, mas somente na jogada imediatamente seguinte. <b>Promoção:</b> o peão que chega à última fileira se transforma em dama (ou em outra peça). <b>Afogamento:</b> quando um jogador não tem nenhuma jogada legal e seu rei não está em xeque, é empate.</p>
+  <h3>Como melhorar</h3>
+  <p>Comece no nível fácil contra o computador e suba de nível quando vencer três vezes seguidas. Na abertura, tire os cavalos e os bispos, controle o centro e faça o roque logo. E antes de cada jogada pergunte a si mesmo: que ameaça o adversário quer fazer?</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Dá para jogar xadrez contra o computador?</summary><p>Sim, em três níveis. Você pode desfazer uma jogada e tentar de novo.</p></details>
+  <details><summary>Como jogar com um amigo que não está do meu lado?</summary><p>Escolha «Com um amigo pelo WhatsApp», faça sua jogada e envie o link. Seu amigo responde com a jogada dele em um link novo, quando for melhor para ele.</p></details>
+  <details><summary>Como se faz o roque?</summary><p>Toque no rei e depois na casa que fica duas casas para o lado.</p></details>
+  <details><summary>Preciso me cadastrar ou baixar um aplicativo?</summary><p>Não. Você joga no navegador, de graça, e a partida fica salva no celular.</p></details>
+  <details><summary>Há xadrez para iniciantes?</summary><p>Sim. No nível fácil o computador joga com calma, e cada jogada legal é marcada no tabuleiro. É adequado para crianças e para quem está começando a aprender as regras.</p></details>
+  <details><summary>Qual é a diferença entre xeque-mate e afogamento?</summary><p>No xeque-mate o rei está ameaçado e não tem como se salvar, e isso é derrota. No afogamento o rei não está ameaçado, mas não há nenhuma jogada legal, e isso é empate.</p></details>
+  <details><summary>Dá para jogar xadrez com um amigo que não está do meu lado?</summary><p>Sim. Escolha «Com um amigo pelo WhatsApp», e cada jogada é enviada a ele pelo WhatsApp. Ele abre o link, faz a jogada dele e envia de volta.</p></details>
+</section>
+<!--/seo-txt-->

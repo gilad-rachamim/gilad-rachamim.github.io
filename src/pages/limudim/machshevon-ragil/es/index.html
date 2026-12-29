@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshevon_ragil_es",
+ "title": "Calculadora online sencilla: haga sus cuentas gratis",
+ "description": "Calculadora online sencilla, con teclas grandes, porcentajes, memoria, teclado e historial guardado en su equipo. Úsela gratis y sin anuncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshevon-ragil.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo calcular porcentajes en una calculadora simple?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la suma y la resta, el porcentaje se toma del primer número, así que 200+10% es 220. En la multiplicación, el porcentaje es una centésima parte, así que 200×10% es 20.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se agrega el IVA del 18%?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el precio, luego +18% e igual. Por ejemplo, 100+18% da 118. Para sacar el IVA de un precio que lo incluye, divida por 1.18.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar el teclado de la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Dígitos, más, menos, asterisco para multiplicar, barra para dividir, Enter para el resultado, Backspace para borrar un dígito y Esc para limpiar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guardan los cálculos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La cinta y la memoria se guardan solo en el navegador de su dispositivo. El botón \\\"Borrar la cinta\\\" elimina la lista de cálculos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué 2+3×4 es 14 y no 20?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque la calculadora respeta el orden de las operaciones: multiplicar y dividir van antes que sumar y restar. Para sumar primero, pulse igual después de la suma.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límite, sin registro, sin anuncios.\"}}]}</script>",
+ "og_title": "Calculadora online sencilla: haga sus cuentas gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora simple",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero mr-hero">
+  <h1>Calculadora online</h1>
+</header>
+
+<div class="tool mr-wrap">
+  <div id="mr-app" class="mr-app">
+    <div class="mr-screen">
+      <div id="mr-expr" class="mr-expr">&nbsp;</div>
+      <output id="mr-out" class="mr-out" aria-live="polite">0</output>
+      <div class="mr-live"><span id="mr-live"></span><span id="mr-mem"></span></div>
+    </div>
+    <div id="mr-pad" class="mr-pad" dir="ltr" role="group" aria-label="Teclas de la calculadora">
+      <button type="button" data-k="MC" class="m" aria-label="Borrar memoria">MC</button>
+      <button type="button" data-k="MR" class="m" aria-label="Recuperar de la memoria">MR</button>
+      <button type="button" data-k="M−" class="m" aria-label="Restar de la memoria">M<span lang="he" dir="rtl">−</span></button>
+      <button type="button" data-k="M+" class="m" aria-label="Sumar a la memoria">M+</button>
+      <button type="button" data-k="C" class="f" aria-label="Borrar">C</button>
+      <button type="button" data-k="⌫" class="f" aria-label="Borrar el último dígito"><span lang="he" dir="rtl">⌫</span></button>
+      <button type="button" data-k="%" class="f" aria-label="Porcentaje">%</button>
+      <button type="button" data-k="÷" class="o" aria-label="Dividir">÷</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" data-k="×" class="o" aria-label="Multiplicar">×</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="−" class="o" aria-label="Restar"><span lang="he" dir="rtl">−</span></button>
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="+" class="o" aria-label="Sumar">+</button>
+      <button type="button" data-k="±" class="f" aria-label="Cambiar signo, más o menos">±</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k="." aria-label="Punto decimal">.</button>
+      <button type="button" data-k="=" class="eq" aria-label="Igual">=</button>
+    </div>
+  </div>
+  <div class="mr-under no-print">
+    <button type="button" class="btn btn-line" id="mr-copy">Copiar el resultado</button>
+    <p id="mr-msg" class="mr-msg" role="status"></p>
+  </div>
+  <p class="sub">Una calculadora simple y limpia que funciona al instante: pulse las teclas o escriba con el teclado y el resultado aparece en grande. <strong>Gratis, sin límite, sin registro, sin anuncios.</strong></p>
+  <div class="mr-print">
+    <h2>La cinta: los últimos cálculos</h2>
+    <p id="mr-tape-note" class="note"></p>
+    <ol id="mr-tape" class="mr-tape"></ol>
+    <div class="mr-under no-print">
+      <button type="button" class="btn btn-line" id="mr-tape-copy">Copiar la cinta</button>
+      <a class="btn btn-line" id="mr-tape-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button type="button" class="btn btn-line" id="mr-tape-print">Imprimir</button>
+      <button type="button" class="btn btn-line" id="mr-tape-clear">Borrar la cinta</button>
+    </div>
+  </div>
+</div>
+<!--inline-js:machshevon-ragil-es.js-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculadora simple para las cuentas de todos los días</h2>
+  <p>La mayoría de los cálculos diarios son cortos: sumar recibos, dividir una cuenta entre amigos, ver cuánto cuesta un producto con descuento o agregar el IVA a un presupuesto. Para eso no hacen falta teclas de funciones ni logaritmos. Aquí hay una calculadora simple en una sola pantalla: dígitos, cuatro operaciones, porcentaje, cambio de signo y memoria. Las teclas son grandes y cómodas para el dedo incluso en un celular pequeño, y el número en pantalla se lee con claridad.</p>
+  <p>Mientras escribe, la operación se ve arriba del número, así sabe qué ya ingresó. ¿Se equivocó en un dígito? La tecla <span lang="he" dir="rtl">⌫</span> borra solo el último, y la tecla C limpia todo para empezar de nuevo. El botón "Copiar el resultado" pasa el número a un mensaje, una hoja de cálculo o un formulario sin volver a escribirlo.</p>
+
+  <h2>Calculadora online: teclado, memoria y cinta de cálculos</h2>
+  <p>En la computadora se puede trabajar sin ratón. Escriba los dígitos y los signos más, menos, asterisco para multiplicar y barra para dividir. Enter calcula, Backspace borra un dígito y Esc limpia. La coma y el punto cuentan como punto decimal, así que el teclado numérico funciona con normalidad.</p>
+  <h3>Cómo se usa la memoria</h3>
+  <p>M+ suma a la memoria el número en pantalla, M<span lang="he" dir="rtl">−</span> lo resta, MR recupera el total guardado y MC lo borra. Es útil para sumar varios grupos: calcule un grupo, pulse M+, pase al siguiente y al final pulse MR. Cuando hay algo en la memoria, se muestra debajo del resultado.</p>
+  <h3>La cinta: volver a un cálculo anterior</h3>
+  <p>Cada cálculo terminado se anota en la cinta debajo de la calculadora y se guarda en su dispositivo. Al pulsar una línea, su resultado vuelve a la pantalla y puede seguir desde ahí. Puede copiar toda la cinta, enviarla por WhatsApp, imprimirla o borrarla. En la primera visita aparecen cálculos de ejemplo, que se reemplazan con su primer cálculo.</p>
+
+  <h2>Cómo calcular porcentajes, IVA y descuentos</h2>
+  <p>La tecla de porcentaje actúa según la operación anterior. En la suma y la resta, el porcentaje se toma del número que ya está en pantalla: <b>200+10%=220</b>. En la multiplicación y la división, el porcentaje es simplemente una centésima parte: <b>200×10%=20</b>.</p>
+  <h3>Agregar el IVA del 18%</h3>
+  <p>Para agregar el IVA a un precio de 100 séqueles, escriba 100+18% y obtendrá 118. Para saber solo el monto del IVA, escriba 100×18% y obtendrá 18. Para sacar el IVA de un precio que ya lo incluye, divida por 1.18. También está la <a class="gold" href="/kesef/maam/">calculadora de IVA</a> que muestra los dos montos juntos.</p>
+  <h3>Calcular un descuento</h3>
+  <p>Una camisa de 200 séqueles con 10 por ciento de descuento: 200<span lang="he" dir="rtl">−</span>10% da 180. Dos descuentos seguidos no se suman: calcule el primero, pulse igual y luego aplique el segundo al resultado. Para preguntas como "qué porcentaje es esto" o "cuánto subió el precio" conviene más la <a class="gold" href="/kesef/achuzim/">calculadora de porcentajes</a>.</p>
+  <h3>Orden de las operaciones: primero multiplicar y dividir</h3>
+  <p>La calculadora respeta el orden de las operaciones. En 2+3×4 se calcula primero la multiplicación y el resultado es 14 y no 20. Si quiere sumar primero, pulse igual después de la suma y luego siga con la multiplicación.</p>
+
+  <h2>¿Calculadora para descargar? No hace falta instalar nada</h2>
+  <p>Si busca una calculadora para descargar, puede simplemente usar esta página en el navegador, sin instalar ninguna aplicación ni dar permisos. Para tenerla a mano, abra el menú del navegador en el celular y elija "Agregar a la pantalla de inicio", y en la computadora guárdela en favoritos. Una vez cargada la página, el cálculo se hace en su dispositivo y los números que escribe no se envían a ningún lado.</p>
+
+  <h2>Calculadora para multiplicar y qué más se puede calcular</h2>
+  <p>Para multiplicar, pulse el número, × y el segundo número, y puede encadenar varias multiplicaciones, por ejemplo 12×7×3. En las compras es cómodo para calcular cantidad por precio, y en una remodelación para calcular el área de largo por ancho. Quien quiera saber los resultados de memoria encontrará práctica e impresión en la página de <a class="gold" href="/limudim/luach-hakefel/">tablas de multiplicar</a>.</p>
+  <p>¿Necesita raíz, potencia, seno o resolver una ecuación? Para eso está la <a class="gold" href="/limudim/machshevon/">calculadora científica para el bagrut</a> con explicación de cada tecla. Los alumnos que quieran practicar encontrarán <a class="gold" href="/limudim/matematika/">práctica de matemáticas por temas</a>, y quien suma sus notas puede usar la <a class="gold" href="/limudim/memutza-bagrut/">calculadora del promedio del bagrut</a>.</p>
+  <p>La página es parte del proyecto de herramientas de Gilad Rachamim: gratis, sin límite, sin registro, sin anuncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo calcular porcentajes en una calculadora simple?</summary><p>En la suma y la resta, el porcentaje se toma del primer número, así que 200+10% es 220. En la multiplicación, el porcentaje es una centésima parte, así que 200×10% es 20.</p></details>
+  <details><summary>¿Cómo se agrega el IVA del 18%?</summary><p>Escriba el precio, luego +18% e igual. Por ejemplo, 100+18% da 118. Para sacar el IVA de un precio que lo incluye, divida por 1.18.</p></details>
+  <details><summary>¿Se puede usar el teclado de la computadora?</summary><p>Sí. Dígitos, más, menos, asterisco para multiplicar, barra para dividir, Enter para el resultado, Backspace para borrar un dígito y Esc para limpiar.</p></details>
+  <details><summary>¿Se guardan los cálculos?</summary><p>Sí. La cinta y la memoria se guardan solo en el navegador de su dispositivo. El botón "Borrar la cinta" elimina la lista de cálculos.</p></details>
+  <details><summary>¿Por qué 2+3×4 es 14 y no 20?</summary><p>Porque la calculadora respeta el orden de las operaciones: multiplicar y dividir van antes que sumar y restar. Para sumar primero, pulse igual después de la suma.</p></details>
+  <details><summary>¿La calculadora es gratis?</summary><p>Sí. Gratis, sin límite, sin registro, sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,56 @@
+{
+ "page": "/kodesh/giur/mishpacha-melava/sheli/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*giur-mishpacha.gilad4049.workers.dev/*",
+   "json": {
+    "items": [
+     {
+      "no": 1,
+      "fam": "כהן",
+      "city": "ירושלים",
+      "phone": "0500000000",
+      "email": "",
+      "kehila": "",
+      "offer": [],
+      "note": "",
+      "st": "new",
+      "memo": "",
+      "t": 1790000000000
+     },
+     {
+      "no": 2,
+      "fam": "לוי",
+      "city": "חיפה",
+      "phone": "0500000000",
+      "email": "",
+      "kehila": "",
+      "offer": [],
+      "note": "",
+      "st": "new",
+      "memo": "",
+      "t": 1790000000000
+     }
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "fill": "[data-mm-key] [name=\"k\"]",
+   "value": "test-key"
+  },
+  {
+   "click": "[data-mm-key] button[type=\"submit\"]"
+  },
+  {
+   "fill": "[data-mm-q]",
+   "value": "לוי"
+  }
+ ],
+ "expect": {
+  "selector": "[data-mm-sum]",
+  "contains": "2 משפחות ב-2 ערים · מוצגות 1"
+ }
+}

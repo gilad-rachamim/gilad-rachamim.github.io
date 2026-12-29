@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/cyprus/pt/",
+ "steps": [
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Dura[^\\n]*L[aá]rnaca[^\\n]*\\b1\\s*hora[^\\n]*\n[^\\n]*14/0?1[^\\d\\n]*09:30[^\\n]*L[aá]rnaca[^\\n]*\n[^\\n]*([Nn]ão há|[Ss]em|[Nn]enhuma)[^\\n]*(diferença|fuso)[^\\n]*Israel"
+ },
+ "inherit": false
+}

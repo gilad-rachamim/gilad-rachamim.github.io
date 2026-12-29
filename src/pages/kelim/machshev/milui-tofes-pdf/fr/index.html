@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_milui_tofes_pdf_fr",
+ "title": "Remplir un PDF en ligne gratuitement, sans imprimer | Les outils de Gilad Rachamim",
+ "description": "Remplir un PDF en ligne gratuitement : l’outil repère les lignes et cases vides, vous tapez et enregistrez. Sans imprimer, sans envoi à un serveur.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-chatima.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment remplir un PDF où il est impossible de taper ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le fichier sur la page, cliquez sur la ligne vide ou n’importe où sur le formulaire et tapez. L’outil écrit le texte par-dessus la page, même si le fichier est scanné ou n’a pas de champs à remplir.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on remplir un PDF en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le texte en hébreu s’écrit correctement de droite à gauche, sans installation ni réglage de langue.\"}}, {\"@type\": \"Question\", \"name\": \"Comment cocher une case ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Coche » dans la barre d’outils, puis sur la case du formulaire. Vous pouvez faire glisser la coche pour corriger sa position.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on remplir et signer le même fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après avoir rempli, cliquez sur « Signature », signez au doigt et téléchargez un seul fichier contenant le texte et la signature.\"}}, {\"@type\": \"Question\", \"name\": \"Mes données sont-elles envoyées au site ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le fichier et le texte saisi restent dans votre navigateur et ne sont envoyés à aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Le nombre de formulaires est-il limité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est gratuit, sans inscription, sans filigrane et sans limite de fichiers ou de pages.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-chatima-fr.js\" defer></script>",
+ "og_title": "Remplir un PDF en ligne gratuitement, sans imprimer",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Remplir un PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Remplir un PDF en ligne : complétez et signez gratuitement</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de bienfaisance : gratuit, sans limite, sans inscription, sans publicité · <a href="/kelim/" style="color:#fff;text-decoration:underline">Et des centaines d’outils en cadeau (en hébreu)</a></p>
+  <p class="sub">Vous avez reçu un formulaire en PDF à remplir ? Choisissez le fichier, tapez sur les lignes vides, cochez et enregistrez. Sans imprimante ni scanner.</p>
+</header>
+<div class="tool ch-tool" id="ch-app" data-tool="machshev_milui_tofes_pdf" data-start="text">
+  <p class="tm-safe">🔒 Le fichier et la signature ne sont envoyés nulle part : tout se passe dans votre téléphone ou votre ordinateur.</p>
+  <label class="ch-pick" for="ch-file"><b>📄 Choisir un fichier PDF</b>Depuis le téléphone ou l’ordinateur (vous pouvez aussi le glisser ici)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="ch-sample" id="ch-sample" hidden>👀 Voici un formulaire d’exemple pour essayer. Nous y avons déjà saisi un nom et une coche. Choisissez votre fichier ci-dessus.</p>
+  <p class="ch-fname" id="ch-fname"></p>
+  <div class="ch-tools" id="ch-tools">
+    <div class="ch-modes" id="ch-modes" role="group" aria-label="Que voulez-vous ajouter à la page ?">
+      <button type="button" data-m="text" aria-pressed="true"><span aria-hidden="true">✏️</span> Texte</button>
+      <button type="button" data-m="sig" aria-pressed="false"><span aria-hidden="true">✍️</span> Signature</button>
+      <button type="button" data-m="date" aria-pressed="false"><span aria-hidden="true">📅</span> Date</button>
+      <button type="button" data-m="check" aria-pressed="false"><span aria-hidden="true">✔️</span> Coche</button>
+      <button type="button" data-m="white" aria-pressed="false"><span aria-hidden="true">⬜</span> Masquer</button>
+    </div>
+    <div class="ch-row2">
+      <span class="ch-color" id="ch-color" role="group" aria-label="Couleur">
+        <button type="button" data-c="#111111" aria-pressed="true" aria-label="Noir"><i style="background:#111"></i></button>
+        <button type="button" data-c="#1b3a8f" aria-pressed="false" aria-label="Bleu"><i style="background:#1b3a8f"></i></button>
+      </span>
+      <button type="button" id="ch-zout" aria-label="Réduire l’affichage">🔍−</button>
+      <button type="button" id="ch-zin" aria-label="Agrandir l’affichage">🔍+</button>
+      <button type="button" id="ch-undo">↶ Annuler</button>
+      <label class="ch-chk"><input type="checkbox" id="ch-showb" checked> Repérer les champs à remplir</label>
+    </div>
+    <p class="ch-hint" id="ch-hint" aria-live="polite"></p>
+  </div>
+  <div class="ch-pages" id="ch-pages"></div>
+  <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
+  <div class="actions ch-actions">
+    <button class="btn btn-gold" type="button" id="ch-save">💾 Enregistrer le PDF signé</button>
+    <label class="btn btn-line" for="ch-file2">Autre fichier<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+  </div>
+  <div class="share-row ch-out" id="ch-out" hidden>
+    <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ Télécharger le fichier signé</a>
+    <button class="btn btn-line btn-sm" type="button" id="ch-share" hidden>Envoyer (WhatsApp, e-mail…)</button>
+  </div>
+  <p class="disclaimer">L’outil ne modifie pas le texte déjà présent dans le fichier. Il ajoute par-dessus ce que vous avez écrit, la signature, la date et les coches ; tout le reste demeure exactement tel quel. Le fichier d’origine n’est pas modifié.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un formulaire PDF à remplir ? Écrivez directement sur les lignes depuis votre téléphone, sans imprimer ni envoyer le fichier à un site, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<dialog class="ch-dlg" id="ch-sigdlg" aria-labelledby="ch-sig-h">
+  <h2 id="ch-sig-h">Votre signature</h2>
+  <div id="ch-saved-w" hidden><p class="note">Signature enregistrée, en un clic :</p><div class="ch-saved" id="ch-saved"></div></div>
+  <p class="note">Signez au doigt ou à la souris dans le cadre :</p>
+  <canvas class="ch-pad" id="ch-pad" aria-label="Zone de signature : dessinez votre signature"></canvas>
+  <div class="ch-padrow">
+    <span class="ch-color" id="ch-pen" role="group" aria-label="Couleur du stylo">
+      <button type="button" data-c="#1b3a8f" aria-pressed="true" aria-label="Stylo bleu"><i style="background:#1b3a8f"></i></button>
+      <button type="button" data-c="#111111" aria-pressed="false" aria-label="Stylo noir"><i style="background:#111"></i></button>
+    </span>
+    <button type="button" class="btn btn-line btn-sm" id="ch-sig-clear">Effacer</button>
+  </div>
+  <label class="ch-typed-l" for="ch-typed">Ou tapez votre nom au lieu de le dessiner :</label>
+  <input type="text" id="ch-typed" dir="auto" autocomplete="name" placeholder="Exemple : David Cohen">
+  <label class="ch-chk"><input type="checkbox" id="ch-keep" checked> Garder la signature sur cet appareil (chez vous seulement, effaçable)</label>
+  <p class="ch-msg bad" id="ch-sig-msg" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="btn btn-gold" id="ch-sig-ok">Insérer la signature</button><button type="button" class="btn btn-line" id="ch-sig-cancel">Annuler</button></div>
+</dialog>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Remplir un PDF en ligne : écrivez sur les lignes et téléchargez le fichier complété</h2>
+  <p>Formulaire d’inscription, demande à une administration, déclaration, document de la koupat holim ou questionnaire de l’employeur : le plus souvent, il arrive en PDF où l’on ne peut rien taper. On l’imprime alors, on le remplit au stylo et on le scanne. Ici, vous le remplissez directement à l’écran. L’outil parcourt chaque page, détecte les lignes vides et les cases à cocher et les encadre : plus besoin de deviner où écrire.</p>
+  <h3>Comment remplir un formulaire PDF sur téléphone et ordinateur</h3>
+  <p>Choisissez le fichier : le bouton « Texte » est déjà actif. Touchez une ligne vide et tapez. Les lettres s’adaptent à la taille de la ligne, et l’hébreu s’écrit de droite à gauche sans aucun réglage. Vous pouvez aussi cliquer n’importe où ailleurs sur la page pour ajouter du texte, par exemple si le formulaire n’a pas de lignes. Cochez une case avec le bouton « Coche » et ajoutez la date du jour avec le bouton « Date », puis en cliquant à l’endroit voulu. Une erreur ? « Annuler » revient d’un pas en arrière.</p>
+  <h3>Les formulaires longs à remplir</h3>
+  <p>Un long formulaire ne doit pas forcément être rempli d’une traite, mais le fichier n’est pas conservé sur le site, puisqu’il n’y est jamais envoyé. Remplissez, enregistrez, puis, s’il reste des champs, rouvrez le fichier complété et terminez. L’outil écrit par-dessus le formulaire sans modifier le texte d’origine. Une ligne écrite par erreur se couvre d’un rectangle blanc ; ce rectangle masque seulement, il n’efface pas ce qui se trouve dessous.</p>
+  <h3>Que faire après avoir rempli le formulaire</h3>
+  <p>La plupart des formulaires exigent aussi une signature : un clic sur le bouton « Signature » de cette même page suffit. Vous pouvez aussi commencer directement par<a class="gold" href="/kelim/machshev/chatima-pdf/fr/">signer un PDF</a>. Le fichier final est trop lourd pour un site administratif ? <a class="gold" href="/kelim/machshev/pdf/fr/">Compresser un PDF</a> le fait passer sous la limite. Vous n’avez qu’une photo du formulaire ? <a class="gold" href="/kelim/machshev/tzilumim/fr/">Compressez-la et recadrez-la</a> puis convertissez-la en PDF. Toutes les autres options, dont l’ajout de texte n’importe où, se trouvent dans<a class="gold" href="/kelim/machshev/chatima/fr/">l’éditeur PDF gratuit</a>.</p>
+  <h3>Confidentialité : le formulaire contient des données personnelles</h3>
+  <p>Un formulaire rempli contient un nom, un numéro d’identité et une adresse. Il est donc important que personne ne les reçoive par le site qui sert à le remplir. Sur cette page, le fichier s’ouvre et s’enregistre dans le navigateur, sans envoi à un serveur ni compte : vos données restent chez vous jusqu’à ce que vous les envoyiez vous-même.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment remplir un PDF où il est impossible de taper ?</summary><p>Choisissez le fichier sur la page, cliquez sur la ligne vide ou n’importe où sur le formulaire et tapez. L’outil écrit le texte par-dessus la page, même si le fichier est scanné ou n’a pas de champs à remplir.</p></details>
+  <details><summary>Peut-on remplir un PDF en hébreu ?</summary><p>Oui. Le texte en hébreu s’écrit correctement de droite à gauche, sans installation ni réglage de langue.</p></details>
+  <details><summary>Comment cocher une case ?</summary><p>Cliquez sur « Coche » dans la barre d’outils, puis sur la case du formulaire. Vous pouvez faire glisser la coche pour corriger sa position.</p></details>
+  <details><summary>Peut-on remplir et signer le même fichier ?</summary><p>Oui. Après avoir rempli, cliquez sur « Signature », signez au doigt et téléchargez un seul fichier contenant le texte et la signature.</p></details>
+  <details><summary>Mes données sont-elles envoyées au site ?</summary><p>Non. Le fichier et le texte saisi restent dans votre navigateur et ne sont envoyés à aucun serveur.</p></details>
+  <details><summary>Le nombre de formulaires est-il limité ?</summary><p>Non. C’est gratuit, sans inscription, sans filigrane et sans limite de fichiers ou de pages.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mivtza",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "mivtza_es",
+ "title": "Reto de ahorro familiar: empiécelo ahora",
+ "description": "Reto de ahorro familiar: elijan una meta, cada uno decide cuánto pone por semana y los niños llenan la alcancía con un clic. Gratis y en familia.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se enseña a los niños a ahorrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Con una meta en común, un monto fijo por semana y viendo cómo se llena el frasco. La herramienta lo hace fácil.\"}}, {\"@type\": \"Question\", \"name\": \"¿Pasa dinero por la herramienta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El dinero se queda con ustedes y la herramienta solo cuenta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, una hoja para la pared.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en este celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Desde qué edad se puede ahorrar junto con los niños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En cuanto el niño entiende lo que es \\\"un poco más\\\", aproximadamente desde los cuatro años. A los más pequeños les ayuda una meta cercana y ver el dibujo del frasco que se llena.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto pone cada niño por semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un monto pequeño que de verdad pueda poner de su mesada, aunque sean unos pocos shekels. Lo importante es la constancia, no el tamaño.\"}}]}</script>",
+ "og_title": "Reto de ahorro familiar: empiécelo ahora",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "El reto familiar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>El reto familiar</h1>
+  <p class="sub">Una sola meta para toda la familia. Cada uno pone un poco cada semana y los niños ven cómo se llena el frasco.</p>
+</header>
+
+<div class="tool" id="mivtza">
+  <section class="box" id="v-setup">
+    <h2>Nuestra meta</h2>
+    <div class="field" style="margin-top:.6rem"><label for="v-goal">¿Para qué ahorramos?</label><input id="v-goal" type="text" maxlength="40" placeholder="Paseo familiar al norte"></div>
+    <div class="grid2" style="margin-top:.6rem">
+      <div class="field"><label for="v-target">Cuánto se necesita (<span lang="he" dir="rtl">₪</span>)</label><input id="v-target" class="num-in" type="text" inputmode="decimal" placeholder="2,000"></div>
+      <div class="field"><label for="v-start">Ya tenemos (<span lang="he" dir="rtl">₪</span>)</label><input id="v-start" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <h2 style="margin-top:1.1rem">Quién ahorra y cuánto por semana</h2>
+    <div class="lrows" id="v-members"></div>
+    <button class="add" type="button" id="v-add">+ Otro miembro de la familia</button>
+  </section>
+
+  <section class="box" aria-live="polite">
+    <div class="jar-wrap">
+      <div class="jar" aria-hidden="true"><div class="fill" id="v-fill"></div><div class="pct" id="v-pct">0%</div></div>
+      <div class="goal-txt">
+        <div class="what" id="v-what">Nuestra meta</div>
+        <div class="nums">Tenemos <b id="v-have"><span lang="he" dir="rtl">₪</span>0</b> de <b id="v-need"><span lang="he" dir="rtl">₪</span>0</b></div>
+        <div class="nums" id="v-eta"></div>
+      </div>
+    </div>
+    <div class="kids" id="v-kids"></div>
+    <p class="note" style="margin-top:.6rem;text-align:center">Cada toque en "Lo puse" agrega al frasco el monto de la semana. También se puede poner otro monto.</p>
+  </section>
+
+  <details class="years box"><summary>Lo que pusimos hasta ahora</summary><div class="log" id="v-log"></div></details>
+
+  <button class="big-btn soft" type="button" id="v-print">Imprimir una hoja para la pared</button>
+  <p class="saved" id="v-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Idea: un día fijo de la semana (por ejemplo, al terminar Shabat) en que todos se acercan al celular y pulsan "Lo puse". Al llegar al 100%, celebren juntos.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en este celular. El dinero sigue con ustedes, en la alcancía o en la cuenta.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="v-new">Empezar un reto nuevo</button><button class="linkish" type="button" data-wipe="mivtza">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no asesoramiento.</b> Una herramienta familiar para contar y motivar, sin dinero real que pase por ella.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ahorrar junto a los niños para una meta familiar</h2>
+  <p>Elijan una meta en común, como un paseo, un regalo o una bicicleta, cuánto se necesita y cuánto ya hay. Cada uno en la familia decide cuánto ahorra por semana, y los niños pulsan "Lo puse" y ven cómo se llena el frasco.</p>
+  <h3>Una hoja para la pared</h3>
+  <p>Vean lo que se puso hasta ahora e impriman una hoja para la pared. Idea: un día fijo de la semana, por ejemplo al terminar Shabat, en que todos pulsen "Lo puse", y al llegar al 100% celebren juntos.</p>
+  <p>Es una calculadora para contar y motivar, no asesoramiento, y ningún dinero pasa por ella. Se guarda solo en el celular. Más para los niños: <a class="gold" href="/kesef/yeladim/">Dinero para niños</a>.</p>
+  <h3>Por qué funciona con los niños</h3>
+  <p>Los niños entienden el dinero a través de lo que ven. Un número en la cuenta del banco no les dice mucho, pero un frasco que se llena cada semana y una meta que todos esperan enseñan paciencia, planificación y la alegría de llegar juntos. Cuando los padres también ponen su parte, los niños se sienten socios de verdad y no solo que "ahorran porque se lo pidieron".</p>
+  <h3>Ideas para una meta familiar</h3>
+  <p>Un paseo familiar en vacaciones, un día de diversión en un parque acuático, un juego de mesa grande para toda la casa, una bicicleta, un regalo para los abuelos o un donativo conjunto para una causa que elijan los niños. Una buena meta es la que se puede alcanzar en semanas o meses, no en años. Para el ahorro personal de cada niño está <a class="gold" href="/kesef/yeladim/">Dinero para niños</a>, y para la planificación familiar más amplia <a class="gold" href="/kesef/taktziv/">el presupuesto familiar</a>.</p>
+  <h3>Una meta que ve toda la familia</h3>
+  <p>Cuando la meta es concreta (un paseo, una bicicleta o un día de diversión) y los niños ven cada semana cuánto avanzaron, el ahorro se vuelve un juego compartido. Cada niño puede aportar algo: renunciar a una golosina, vender juguetes viejos, ayudar en casa. Es además una primera lección sobre el dinero: esperar, planificar y lograr. Y para el ahorro a largo plazo: <a class="gold" href="/kesef/yeladim/">Ahorro para cada hijo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se enseña a los niños a ahorrar?</summary><p>Con una meta en común, un monto fijo por semana y viendo cómo se llena el frasco. La herramienta lo hace fácil.</p></details>
+  <details><summary>¿Pasa dinero por la herramienta?</summary><p>No. El dinero se queda con ustedes y la herramienta solo cuenta.</p></details>
+  <details><summary>¿Se puede imprimir?</summary><p>Sí, una hoja para la pared.</p></details>
+  <details><summary>¿Se guarda?</summary><p>Sí, en este celular.</p></details>
+  <details><summary>¿Desde qué edad se puede ahorrar junto con los niños?</summary><p>En cuanto el niño entiende lo que es "un poco más", aproximadamente desde los cuatro años. A los más pequeños les ayuda una meta cercana y ver el dibujo del frasco que se llena.</p></details>
+  <details><summary>¿Cuánto pone cada niño por semana?</summary><p>Un monto pequeño que de verdad pueda poner de su mesada, aunque sean unos pocos shekels. Lo importante es la constancia, no el tamaño.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:El reto familiar: ahorren junto a los niños para una meta, y ellos llenan el frasco con un toque. Herramienta gratuita}}

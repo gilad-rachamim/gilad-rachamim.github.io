@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "michtav",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "michtav_en",
+ "title": "Letter to Future Self – Write It on a Good Day | Mind and Daily Life",
+ "description": "Letter to future self: write to yourself on a good day, and when things are hard, open it with one button. Letters stay only on your phone. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do I write in a letter to myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"What helped last time, who loves you and what they would say, and one small thing you can do. There are questions to help.\"}}, {\"@type\": \"Question\", \"name\": \"Where are the letters saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find the letter in a hard moment?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click the button at the top of the page, or open the hard-moment screen.\"}}, {\"@type\": \"Question\", \"name\": \"What if the letter isn't enough?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Contact a professional or a support line, for example ERAN at 1201 (in Israel).\"}}, {\"@type\": \"Question\", \"name\": \"Why write a letter to myself on a good day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because in a hard moment it is hard to remember what helps. A letter you wrote yourself, in your own words, reminds you exactly when you need it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I write several letters?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can write a letter for each situation: when you're overwhelmed, when you feel alone, when you have no strength or can't sleep.\"}}]}</script>",
+ "og_title": "Letter to future self",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Letter to myself",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Letter to future self</h1>
+  <p class="sub">On a good day you know things you forget on a hard one. Write them now, and they will wait for you.</p>
+</header>
+
+<div class="tool" id="michtav">
+  <button class="big-btn calm" type="button" id="m-bad">I'm not OK right now. Show me a letter</button>
+  <p class="note" id="m-count" style="text-align:center;margin-top:.5rem"></p>
+
+  <section id="m-show" hidden style="margin-top:1rem" aria-live="polite">
+    <div class="letter"></div>
+    <div class="btn-row two">
+      <button class="btn btn-line" type="button" id="m-more" hidden>Another letter</button>
+      <a class="btn btn-line" href="/nefesh/rega/en/">To the hard-moment screen</a>
+    </div>
+  </section>
+
+  <form id="m-form" class="panel lead-form" style="margin-top:1.4rem">
+    <div class="field"><label for="m-text">Write a new letter</label>
+      <textarea id="m-text" maxlength="2000" required style="min-height:10rem" placeholder="Hi. I'm writing to you from a good day. I want you to remember that..."></textarea></div>
+    <div class="field"><label for="m-to">For when? <span class="opt">(optional)</span></label>
+      <select id="m-to"><option value="">For any hard moment</option><option>When I'm overwhelmed</option><option>When I feel alone</option><option>When I have no strength</option><option>When I can't sleep</option><option>When I'm angry at myself</option></select></div>
+    <details class="note"><summary style="cursor:pointer;color:var(--gold)">Not sure what to write?</summary>
+      <ul style="padding-inline-start:1.2rem;margin-top:.5rem;display:grid;gap:.3rem">
+        <li>What helped you the last time things were hard?</li>
+        <li>Who loves you, and what would they tell you now?</li>
+        <li>Something you went through, and came through.</li>
+        <li>One small thing to do when it's hard: water, air, make a call.</li>
+      </ul></details>
+    <button class="big-btn" type="submit">Save the letter</button>
+    <p class="saved" id="m-saved" role="status"></p>
+  </form>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;text-align:center">My letters</h2>
+    <div class="entries" id="m-list"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>The letters are saved only on your phone. The latest letter also appears on the<a class="gold" href="/nefesh/rega/en/">hard-moment screen</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="letters" data-name="Letters">Save a copy to a file</button><button class="linkish" type="button" data-wipe="letters">Delete from phone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Rights of disabled IDF veterans – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">on Shikum App</a>, our partner's website (in Hebrew).</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A letter written on a good day, for a hard one</h2>
+  <p>On a good day you know things you forget on a hard one. Write them now, and choose when they are for if you like: when you're overwhelmed, when you feel alone, when you have no strength, when you can't sleep. Not sure what to write? A few small questions help you start.</p>
+  <h3>One button</h3>
+  <p>When things aren't OK, click "I'm not OK right now. Show me a letter", and your letter is waiting. The latest letter also appears on the<a class="gold" href="/nefesh/rega/en/">hard-moment screen</a>.</p>
+  <p>The letters are saved only on your phone. The tool does not replace therapy. More: <a class="gold" href="/nefesh/tmicha/">Support map (Hebrew)</a>.</p>
+</section>
+<section class="k-sec"><h2>How to start your letter to your future self</h2><p>Pick a calm moment and keep it short: a few honest lines are enough. Write the way you would speak to a close friend, and address the person you are on a hard day, not the one you think you should be. Name one thing that is true even when it doesn't feel true, one person you can contact, and one small action that has helped before. Avoid orders such as "snap out of it". When a good day brings something new that helps, write another letter or update what you meant to say.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do I write in a letter to myself?</summary><p>What helped last time, who loves you and what they would say, and one small thing you can do. There are questions to help.</p></details>
+  <details><summary>Where are the letters saved?</summary><p>Only on your phone.</p></details>
+  <details><summary>How do I find the letter in a hard moment?</summary><p>Click the button at the top of the page, or open the hard-moment screen.</p></details>
+  <details><summary>What if the letter isn't enough?</summary><p>Contact a professional or a support line, for example ERAN at 1201 (in Israel).</p></details>
+  <details><summary>Why write a letter to myself on a good day?</summary><p>Because in a hard moment it is hard to remember what helps. A letter you wrote yourself, in your own words, reminds you exactly when you need it.</p></details>
+  <details><summary>Can I write several letters?</summary><p>Yes. You can write a letter for each situation: when you're overwhelmed, when you feel alone, when you have no strength or can't sleep.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Letter to future self: write it on a good day, read it on a hard one. A free tool}}

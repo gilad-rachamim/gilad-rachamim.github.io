@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "hayom",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "hayom_ru",
+ "title": "Как прошёл ваш день: одно главное дело",
+ "description": "Как прошёл ваш день? Запишите одно главное дело и первый маленький шаг, при желании добавьте напоминание в календарь. Бесплатно, всё хранится в телефоне.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Почему только одно дело?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что, когда голова перегружена, длинный список давит. А одно дело можно начать.\"}}, {\"@type\": \"Question\", \"name\": \"Можно получить напоминание?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, одно напоминание в календаре, в выбранное вами время.\"}}, {\"@type\": \"Question\", \"name\": \"Что, если сделать не получилось?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ничего страшного. На следующий день можно продолжить с тем же делом.\"}}, {\"@type\": \"Question\", \"name\": \"Кто-нибудь видит, что я пишу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё хранится только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Что делать, когда в голове слишком много всего?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите на сегодня только одно дело и запишите самый маленький шаг, чтобы за него взяться. Всё остальное подождёт до завтра.\"}}, {\"@type\": \"Question\", \"name\": \"Это подходит и для особенно тяжёлых дней?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. В тяжёлый день главное дело может быть совсем маленьким, например выйти на пять минут подышать воздухом. Если тяжёлые дни не заканчиваются, стоит поговорить со специалистом.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-ru.js\" defer></script>",
+ "og_title": "Как прошёл ваш день: главное дело на сегодня",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Главное дело на сегодня",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Как прошёл ваш день: одно главное дело</h1>
+  <p class="sub">Одно дело. Не десять. Когда голова перегружена, достаточно знать, что важнее всего, и какой первый маленький шаг.</p>
+</header>
+
+<div class="tool" id="focus">
+  <p class="hk-strip" data-hk="hayom" data-gentle="1" data-tool="hayom" hidden></p>
+  <div class="tip" id="f-yesterday" hidden style="margin-bottom:1rem">
+    <p>Вчера главным делом было: <b id="f-yesterday-what"></b>. Ничего страшного, что это пока не получилось.</p>
+    <button class="btn btn-line btn-sm" type="button" id="f-carry" style="margin-top:.5rem">Продолжить с ним сегодня</button>
+  </div>
+
+  <form id="focus-form" class="lead-form panel">
+    <div class="field"><label for="f-in">Какое одно дело сегодня самое важное?</label>
+      <input id="f-in" type="text" maxlength="90" required placeholder="Например: позвонить в больничную кассу"></div>
+    <div class="field"><label for="f-step">Какой самый маленький шаг, чтобы начать? <span class="opt">(необязательно)</span></label>
+      <input id="f-step" type="text" maxlength="90" placeholder="Например: найти номер и положить телефон рядом"></div>
+    <button class="big-btn" type="submit">Это дело на сегодня</button>
+    <p class="note">Только одно дело. Всё остальное подождёт, и это нормально.</p>
+  </form>
+
+  <div class="focus-card" id="focus-card" hidden aria-live="polite">
+    <div class="lbl">🎯 Главное дело на сегодня</div>
+    <div class="what" id="f-what"></div>
+    <div class="next" id="f-next"></div>
+    <div class="btn-row two">
+      <button class="big-btn calm" type="button" id="f-done">Готово ✓</button>
+      <button class="big-btn soft" type="button" id="f-change">Изменить</button>
+    </div>
+    <button class="linkish" type="button" id="f-undo" hidden style="margin-top:.8rem">Пока нет, вернуть</button>
+  </div>
+  <div id="f-hk" hidden></div>
+
+  <div id="f-remind-wrap" class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Мягкое напоминание, один раз</p>
+    <p class="note">Выберите время, и напоминание с уведомлением появится в вашем календаре.</p>
+    <div class="field" style="margin-top:.5rem"><label for="f-time">В котором часу напомнить?</label><input id="f-time" type="time" value="18:00"></div>
+    <div class="btn-row two">
+      <a class="btn btn-gold" href="#" id="f-gcal" target="_blank" rel="noopener">В Google Календарь</a>
+      <button class="btn btn-line" type="button" id="f-ics">В календарь телефона (iPhone и любой календарь)</button>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem;text-align:center">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem">Ваша неделя</h2>
+    <p class="note">✓ — день, когда главное дело получилось. Это не соревнование. Просто чтобы видеть: и тяжёлые дни проходят.</p>
+    <div class="week" id="f-week"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Хранится только в вашем телефоне. Никто не видит, даже я.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="focus,focus-log" data-name="Главное дело">Сохранить копию в файл</button><button class="linkish" type="button" data-wipe="focus,focus-log">Удалить из телефона</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Права инвалидов ЦАХАЛа – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">на Shikum App (на иврите)</a>, сайте нашего партнёра.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Одно главное дело на сегодня и первый маленький шаг</h2>
+  <p>Когда голова перегружена, достаточно знать, что сегодня важнее всего. Запишите одно дело и, если хотите, самый маленький шаг, чтобы начать. Оно останется наверху. Всё остальное подождёт, и это нормально.</p>
+  <h3>Мягкое напоминание</h3>
+  <p>Выберите время и получите одно напоминание в Google Календаре или в календаре телефона. Если вчерашнее дело пока не получилось, можно продолжить с ним сегодня. В обзоре недели отмечен каждый день, когда главное дело получилось. Это не соревнование.</p>
+  <p>Хранится только в телефоне. Никто не видит. Ещё: <a class="gold" href="/nefesh/koach/ru/">Измеритель сил</a> и <a class="gold" href="/nefesh/yoman/ru/">Голосовой дневник</a>.</p>
+</section>
+<section class="k-sec"><h2>Как прошёл ваш день и что взять в завтрашний</h2><p>Вечером легко заметить только то, что не получилось. Попробуйте спросить себя проще: случилось ли сегодня то одно дело, которое вы считали главным? Если да, нажмите кнопку «Готово» и на этом остановитесь. В обзоре недели появится отметка, и ничего другого доказывать не нужно.</p><p>Если дело не получилось, это не провал и не повод ругать себя. Возможно, день оказался тяжелее, чем казалось утром, или первый шаг был слишком большим. На следующий день можно продолжить с тем же делом, а шаг сделать меньше: не «разобраться со всеми бумагами», а «достать одну папку», не «позвонить всем», а «найти один номер».</p></section>
+<section class="k-sec"><h2>Как выбрать одно дело, когда важным кажется всё</h2><p>Задайте себе короткий вопрос: что из списка в голове будет мешать сильнее всего, если останется на завтра? Это и есть кандидат на сегодня. Если сил мало, выбирайте не самое крупное дело, а то, за которое реально взяться прямо сейчас.</p><p>Затем запишите первый маленький шаг так, чтобы его можно было начать без подготовки. Всё остальное не пропадает и не отменяется, оно просто ждёт своей очереди. При желании поставьте одно мягкое напоминание в календаре на удобный час, и тогда не придётся держать это дело в голове весь день. Когда напоминание придёт, не нужно начинать всё сразу: достаточно сделать тот самый первый шаг, который вы записали.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Почему только одно дело?</summary><p>Потому что, когда голова перегружена, длинный список давит. А одно дело можно начать.</p></details>
+  <details><summary>Можно получить напоминание?</summary><p>Да, одно напоминание в календаре, в выбранное вами время.</p></details>
+  <details><summary>Что, если сделать не получилось?</summary><p>Ничего страшного. На следующий день можно продолжить с тем же делом.</p></details>
+  <details><summary>Кто-нибудь видит, что я пишу?</summary><p>Нет. Всё хранится только в вашем телефоне.</p></details>
+  <details><summary>Что делать, когда в голове слишком много всего?</summary><p>Выберите на сегодня только одно дело и запишите самый маленький шаг, чтобы за него взяться. Всё остальное подождёт до завтра.</p></details>
+  <details><summary>Это подходит и для особенно тяжёлых дней?</summary><p>Да. В тяжёлый день главное дело может быть совсем маленьким, например выйти на пять минут подышать воздухом. Если тяжёлые дни не заканчиваются, стоит поговорить со специалистом.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Как прошёл ваш день: одно главное дело без длинных списков и с первым маленьким шагом. Бесплатный инструмент}}  {{N:join}}

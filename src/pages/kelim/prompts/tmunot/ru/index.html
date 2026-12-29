@@ -1,0 +1,65 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "prompts_tmunot_ru",
+ "title": "Промпты для генерации изображений: бесплатно",
+ "description": "Промпты для генерации изображений: выберите тему, стиль, свет и формат и получите готовый промпт для Midjourney, DALL-E и Gemini. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Почему промпт для картинки на английском?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Инструменты генерации изображений обучались в основном на английских описаниях и лучше всего их понимают. Тему можно написать и на иврите, но на английском результат обычно точнее.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое --ar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это обозначение соотношения сторон в Midjourney и похожих инструментах, например 16:9 для горизонтального или 9:16 для сторис. В других инструментах его можно удалить и написать соотношение словами.\"}}, {\"@type\": \"Question\", \"name\": \"С какими инструментами работает промпт?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"С Midjourney, DALL-E в ChatGPT, Gemini, Leonardo, Ideogram и другими. Каждый толкует чуть по-своему, поэтому после первой попытки стоит подправить.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли использовать картинки в коммерческих целях?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Зависит от инструмента и его тарифа. Проверьте условия использования перед публикацией или продажей.\"}}, {\"@type\": \"Question\", \"name\": \"Это платно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Генератор бесплатный, без регистрации. Сами инструменты для создания картинок могут требовать подписку.\"}}, {\"@type\": \"Question\", \"name\": \"В чём разница между промптом для картинки и для текста?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Промпт для текста даёт указания, а промпт для картинки описывает сцену: тему, стиль, освещение, ракурс и соотношение сторон. Поэтому он короче и состоит из выражений, а не из предложений.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-ru.js\" defer></script>",
+ "og_title": "Промпты для генерации изображений – бесплатный генератор",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Генератор промптов",
+   "/kelim/prompts/ru/"
+  ],
+  [
+   "Промпты для картинок",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Промпты для генерации изображений</h1><p class="sub">Инструменты генерации картинок лучше всего работают на английском. Напишите на иврите, что хотите увидеть, выберите стиль и освещение и получите готовый промпт на английском.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Это полный пример, чтобы было понятно, что получится. Меняйте поля – промпт обновится сразу.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-subject">Что на картинке? (на английском или иврите)</label><input id="pg-subject" name="subject" type="text" maxlength="200" value="a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window"></div><div class="field"><label for="pg-style">Стиль</label><select id="pg-style" name="style"><option selected>warm watercolor illustration</option><option>realistic photograph</option><option>flat vector illustration</option><option>3D render, soft clay</option><option>pencil sketch</option><option>cinematic film still</option><option>oil painting</option></select></div><div class="field"><label for="pg-light">Освещение</label><select id="pg-light" name="light"><option selected>golden hour light</option><option>soft morning light</option><option>dramatic evening light</option><option>bright studio lighting</option><option>moody overcast light</option></select></div><div class="field"><label for="pg-mood">Настроение</label><input id="pg-mood" name="mood" type="text" maxlength="200" value="cozy and nostalgic"></div><div class="field"><label for="pg-shot">Ракурс</label><select id="pg-shot" name="shot"><option selected>wide shot</option><option>close-up</option><option>eye-level medium shot</option><option>aerial view</option><option>low angle</option></select></div><div class="field"><label for="pg-ratio">Соотношение сторон</label><select id="pg-ratio" name="ratio"><option>1:1</option><option selected>3:2</option><option>16:9</option><option>9:16</option><option>4:5</option></select></div><div class="field"><label for="pg-avoid">Что не включать</label><input id="pg-avoid" name="avoid" type="text" maxlength="200" value="text, watermark, extra fingers"></div></form>
+<h2 class="pg-h">Готовый промпт</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window, warm watercolor illustration, golden hour light, cozy and nostalgic mood, wide shot, high detail, balanced composition --ar 3:2
+Avoid: text, watermark, extra fingers</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Скопировать промпт</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть в ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть в Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить себе в WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_tmunot", "tpl": "{{subject}}, {{style}}, {{light}}, {{mood}} mood, {{shot}}, high detail, balanced composition --ar {{ratio}}\nAvoid: {{avoid}}", "fields": ["subject", "style", "light", "mood", "shot", "ratio", "avoid"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Промпты для генерации изображений: выберите стиль и освещение и получите готовый промпт бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Как написать промпт для генерации изображения</h2>
+<p>Промпт для картинки отличается от промпта для текста. Вместо указаний вы описываете сцену: что видно, в каком стиле, при каком освещении и с какого ракурса. Такие инструменты, как Midjourney, DALL-E, Gemini и Leonardo, обучались в основном на описаниях на английском, поэтому английский промпт обычно даёт результат ближе к тому, что вы представляли. Генератор здесь собирает промпт в рабочем порядке: тема, стиль, освещение, настроение, ракурс и соотношение сторон.</p>
+<h3>Как пользоваться</h3>
+<p>В примере при входе: маленькая пекарня на тихой улице в Иерусалиме, в тёплой акварели и в свете золотого часа. Замените тему своим описанием, выберите стиль и освещение из списков и скопируйте. В поле «Что не включать» напишите то, что инструменты часто добавляют по ошибке: искажённый текст, водяные знаки или лишние пальцы. Некоторые инструменты, например Midjourney, понимают обозначение <span dir="ltr">--ar</span> для размера картинки. В других уберите его и укажите соотношение словами.</p>
+<h3>Советы, как получить картинку лучше</h3>
+<p>Одна ясная тема лучше пяти. Точное описание стиля («тёплая акварель», а не «красиво») важнее длины промпта. Освещение решает многое: одна и та же сцена в свете золотого часа и под люминесцентной лампой выглядит как два мира. А если картинка нужна для бизнеса, перед публикацией проверьте условия использования инструмента и права на результат.</p>
+<p>Нужен промпт для текста, а не для картинки? <a class="gold" href="/kelim/prompts/ru/">общий генератор промптов</a> и<a class="gold" href="/kelim/prompts/muchanim/ru/">готовая библиотека</a> В них есть письма, уроки, бизнес и карьера. И все инструменты бесплатны, без регистрации.</p>
+<h3>Как исправить неудачную картинку</h3>
+<p>Меняйте что-то одно за попытку: стиль, освещение или ракурс. Если есть искажённый текст, уберите его из промпта и добавьте надпись вручную в редакторе. А если люди выглядят странно, добавьте «natural proportions» и сократите описание.</p>
+<h3>Изображения в бизнесе</h3>
+<p>Прежде чем разместить картинку от ИИ на сайте или в рекламе, проверьте условия лицензии инструмента и подумайте, не указать ли, что она создана ИИ. Изображение реального человека или торгового знака требует особой осторожности.</p>
+</section>
+<section class="k-sec"><h2>Как проверить результат перед использованием</h2><p>Сравните готовую картинку с тем, что вы описали: на месте ли тема, тот ли стиль и то ли освещение. Увеличьте изображение и посмотрите на мелкие детали – руки, надписи и края предметов: именно там чаще всего видны ошибки. Если что-то не так, вернитесь к генератору, измените только один выбор и скопируйте промпт заново. Так понятно, какое изменение помогло.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Вопросы и ответы</h2>
+<details><summary>Почему промпт для картинки на английском?</summary><p>Инструменты генерации изображений обучались в основном на английских описаниях и лучше всего их понимают. Тему можно написать и на иврите, но на английском результат обычно точнее.</p></details>
+<details><summary>Что такое --ar?</summary><p>Это обозначение соотношения сторон в Midjourney и похожих инструментах, например 16:9 для горизонтального или 9:16 для сторис. В других инструментах его можно удалить и написать соотношение словами.</p></details>
+<details><summary>С какими инструментами работает промпт?</summary><p>С Midjourney, DALL-E в ChatGPT, Gemini, Leonardo, Ideogram и другими. Каждый толкует чуть по-своему, поэтому после первой попытки стоит подправить.</p></details>
+<details><summary>Можно ли использовать картинки в коммерческих целях?</summary><p>Зависит от инструмента и его тарифа. Проверьте условия использования перед публикацией или продажей.</p></details>
+<details><summary>Это платно?</summary><p>Генератор бесплатный, без регистрации. Сами инструменты для создания картинок могут требовать подписку.</p></details>
+<details><summary>В чём разница между промптом для картинки и для текста?</summary><p>Промпт для текста даёт указания, а промпт для картинки описывает сцену: тему, стиль, освещение, ракурс и соотношение сторон. Поэтому он короче и состоит из выражений, а не из предложений.</p></details>
+</section>
+<!--/seo-txt-->

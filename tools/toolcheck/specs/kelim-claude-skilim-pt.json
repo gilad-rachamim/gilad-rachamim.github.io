@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/claude/skilim/pt/",
+ "steps": [
+  {
+   "fill": "#sk-q",
+   "value": "Ana"
+  },
+  {
+   "click": "#sk-all"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}

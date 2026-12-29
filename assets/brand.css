@@ -17,6 +17,7 @@ body.hk-gift{--gold:#d8b35f}
 .hk-top img{height:72px;width:auto;max-width:210px;object-fit:contain;display:block;background:#fff;border-radius:10px}
 .hk-top b{font-size:1.2rem;color:var(--cream,#12151b)}
 .hk-top a.hk-tel{margin-inline-start:auto;font-weight:700;direction:ltr;text-decoration:none;color:var(--hk-c,#d8b35f)}
+.hk-top a.hk-tel~a.hk-tel{margin-inline-start:14px}
 .hk-lead{max-width:44rem;margin:1.6rem auto;padding:1.1rem 1.2rem;border:2px solid var(--hk-c);border-radius:16px;background:var(--ink-2,#f4f6f9);text-align:center}
 .hk-lead p{margin:0 0 .8rem;font-size:1.1rem;color:var(--cream,#12151b)}
 .hk-lead .hk-wa{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;background:var(--hk-c);color:var(--hk-on);font-weight:800;font-size:1.1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit}

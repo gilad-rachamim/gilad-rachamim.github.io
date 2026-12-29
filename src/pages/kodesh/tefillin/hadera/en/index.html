@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "tefillin_ir_en",
+ "title": "Tefillin time in Hadera – Check It Today | Kodesh Tools",
+ "description": "Tefillin time in Hadera: see today’s misheyakir and sunset, a full-year table, a countdown and a calendar reminder. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"From what time can you put on tefillin in Hadera today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On 26.11.2026 in Hadera you may put on tefillin from misheyakir at 05:25, and according to some present-day halachic authorities from 05:22. For other days in Hadera there is a table on this page.\"}}, {\"@type\": \"Question\", \"name\": \"Until when can you put on tefillin in Hadera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Until sunset in Hadera: on 26.11.2026 at 16:35, and over the year between 16:34 and 19:51.\"}}, {\"@type\": \"Question\", \"name\": \"When is misheyakir in Hadera earliest and when is it latest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The earliest in Hadera is on 14.6.2027, at 04:32. The latest is on 30.10.2027, at 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"How much time is there in Hadera to put on tefillin on a short winter day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Between misheyakir and sunset in Hadera there are 10 hours and 57 minutes on the shortest day of the year (21.12.2026, from 05:42 to 16:38), and 15 hours and 17 minutes on the longest day (21.6.2027, from 04:33 to 19:50).\"}}, {\"@type\": \"Question\", \"name\": \"How do tefillin times in Hadera differ from Jerusalem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the end of June misheyakir in Hadera falls one minute before Jerusalem, and sunset in Hadera is 3 minutes after Jerusalem. At the end of December misheyakir in Hadera falls 2 minutes after Jerusalem, and sunset in Hadera is at almost the same minute as in Jerusalem.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a tefillin reminder for Hadera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the tool, tap “Half-year calendar for Hadera” and open the file on your phone. Each reminder is calculated from that day’s sunset in Hadera, free and with no sign-up.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-en.js\" defer></script>",
+ "og_title": "Tefillin time in Hadera",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Order of putting on tefillin",
+   "/kodesh/tefillin/en/"
+  ],
+  [
+   "Hadera",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tefillin time in Hadera: from when until when</h1>
+  <p class="sub">Today’s misheyakir and sunset in Hadera, how much time is left, a reminder and a full-year table. Free, no sign-up, no ads.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="32.44,34.92" data-name="Hadera">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Checking sunset in Hadera…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">I put on tefillin ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">I was exempt today</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="The past week. Tap a past day: I put them on / I was exempt"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>points</span><b id="tf-lvl">First step</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Location:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 My location</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Reminder before sunset in Hadera</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Half-year calendar for Hadera</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Turn on phone notifications</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tefillin time in Hadera today, 26.11.2026</h2>
+  <p>In Hadera today tefillin may be put on from <bdi>05:25</bdi> (misheyakir) until <bdi>16:35</bdi> (sunset), and sunrise in Hadera is at <bdi>06:19</bdi>. According to some present-day halachic authorities (66 seasonal minutes before sunrise), the time in Hadera begins at <bdi>05:22</bdi>, and anyone who wishes to rely on this should ask their rabbi.</p>
+  <h3>Year-round tefillin times table for Hadera</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Hadera tefillin times table"><table class="tf-tbl">
+  <caption>Tefillin times in Hadera, December 2026 to November 2027, in Israel time (including daylight saving time).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Early*</th><th scope="col">Misheyakir</th><th scope="col">Sunrise</th><th scope="col">Sunset</th><th scope="col">Stars</th></tr></thead>
+  <tbody>
+<tr><th scope="row">December 1</th><td>05:27</td><td>05:29</td><td>06:23</td><td>16:34</td><td>17:14</td></tr>
+<tr><th scope="row">December 15</th><td>05:39</td><td>05:38</td><td>06:34</td><td>16:36</td><td>17:16</td></tr>
+<tr><th scope="row">January 1</th><td>05:46</td><td>05:46</td><td>06:41</td><td>16:45</td><td>17:25</td></tr>
+<tr><th scope="row">January 15</th><td>05:45</td><td>05:47</td><td>06:42</td><td>16:57</td><td>17:36</td></tr>
+<tr><th scope="row">February 1</th><td>05:36</td><td>05:42</td><td>06:34</td><td>17:13</td><td>17:51</td></tr>
+<tr><th scope="row">February 15</th><td>05:22</td><td>05:31</td><td>06:23</td><td>17:25</td><td>18:03</td></tr>
+<tr><th scope="row">March 1</th><td>05:05</td><td>05:17</td><td>06:08</td><td>17:37</td><td>18:13</td></tr>
+<tr><th scope="row">March 15</th><td>04:45</td><td>05:00</td><td>05:51</td><td>17:47</td><td>18:24</td></tr>
+<tr><th scope="row">April 1</th><td>05:20</td><td>05:37</td><td>06:29</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">April 15</th><td>05:00</td><td>05:19</td><td>06:11</td><td>19:09</td><td>19:47</td></tr>
+<tr><th scope="row">May 1</th><td>04:40</td><td>04:59</td><td>05:54</td><td>19:21</td><td>20:00</td></tr>
+<tr><th scope="row">May 15</th><td>04:26</td><td>04:45</td><td>05:42</td><td>19:31</td><td>20:11</td></tr>
+<tr><th scope="row">June 1</th><td>04:16</td><td>04:34</td><td>05:34</td><td>19:42</td><td>20:24</td></tr>
+<tr><th scope="row">June 15</th><td>04:14</td><td>04:32</td><td>05:32</td><td>19:48</td><td>20:31</td></tr>
+<tr><th scope="row">July 1</th><td>04:18</td><td>04:36</td><td>05:36</td><td>19:51</td><td>20:34</td></tr>
+<tr><th scope="row">July 15</th><td>04:26</td><td>04:44</td><td>05:43</td><td>19:48</td><td>20:30</td></tr>
+<tr><th scope="row">August 1</th><td>04:38</td><td>04:58</td><td>05:54</td><td>19:38</td><td>20:18</td></tr>
+<tr><th scope="row">August 15</th><td>04:50</td><td>05:09</td><td>06:03</td><td>19:25</td><td>20:03</td></tr>
+<tr><th scope="row">September 1</th><td>05:04</td><td>05:22</td><td>06:15</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">September 15</th><td>05:15</td><td>05:32</td><td>06:23</td><td>18:47</td><td>19:23</td></tr>
+<tr><th scope="row">October 1</th><td>05:28</td><td>05:43</td><td>06:34</td><td>18:25</td><td>19:01</td></tr>
+<tr><th scope="row">October 15</th><td>05:41</td><td>05:52</td><td>06:43</td><td>18:08</td><td>18:44</td></tr>
+<tr><th scope="row">November 1</th><td>04:57</td><td>05:05</td><td>05:57</td><td>16:50</td><td>17:27</td></tr>
+<tr><th scope="row">November 15</th><td>05:11</td><td>05:16</td><td>06:09</td><td>16:39</td><td>17:18</td></tr>
+  </tbody></table></div>
+  <p class="note">* Early: according to some present-day halachic authorities. The Hadera table is calculated at sea level.</p>
+  <h3>How the time in Hadera changes over the year</h3>
+  <p>Misheyakir in Hadera ranges between  <bdi>04:32</bdi> (14.6.2027) and <bdi>06:03</bdi> (30.10.2027). The earliest sunset in Hadera is at <bdi>16:34</bdi> (3.12.2026), and the latest is at <bdi>19:51</bdi> (30.6.2027). On the shortest day Hadera has 10 hours and 57 minutes (21.12.2026, from 05:42 to 16:38), and on the longest day 15 hours and 17 minutes (21.6.2027, from 04:33 to 19:50).</p>
+  <p>Sunrise in Hadera also changes: the earliest is at <bdi>05:32</bdi> (7.6.2027) and the latest at <bdi>06:55</bdi> (30.10.2027). Those who pray vatikin (at sunrise) in Hadera put on tefillin before sunrise, from misheyakir onward, and can find both times for every period in the Hadera table.</p>
+  <p>Nightfall (tzeit hakochavim) in Hadera today, 26.11.2026, is at <bdi>17:14</bdi>. The times in Hadera update every day in the tool at the top of the page, where you can also choose another place or your own location.</p>
+  <h3>Hadera: location and sunset</h3>
+  <p>Hadera lies in the northern Sharon, on the coast, midway between Tel Aviv and Haifa. It is north of the Gush Dan area, so Shabbat ends there a little earlier in winter and a little later in summer.</p>
+  <h3>Hadera compared with Jerusalem</h3>
+  <p>In summer, on 21.6.2027, misheyakir in Hadera falls one minute before Jerusalem, and sunset in Hadera is 3 minutes after Jerusalem. In winter, on 21.12.2026, misheyakir in Hadera falls 2 minutes after Jerusalem, and sunset in Hadera is at almost the same minute as in Jerusalem.</p>
+  <h3>Cities near Hadera</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/netanya/">Tefillin time in Netanya (Hebrew)</a>: about 15 km from Hadera, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/kfar-saba/">Tefillin time in Kfar Saba (Hebrew)</a>: about 29 km from Hadera, misheyakir <bdi>05:24</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/raanana/">Tefillin time in Raanana (Hebrew)</a>: about 29 km from Hadera, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/herzliya/">Tefillin time in Herzliya (Hebrew)</a>: about 31 km from Hadera, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/en/">The full order of putting on tefillin</a> · <a href="/kodesh/zmanim/hadera/en/">Today’s zmanim (halachic times) in Hadera</a> · <a href="/kodesh/shabat/hadera/en/">Shabbat candle lighting in Hadera</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>From what time can you put on tefillin in Hadera today?</summary><p>On 26.11.2026 in Hadera you may put on tefillin from misheyakir at 05:25, and according to some present-day halachic authorities from 05:22. For other days in Hadera there is a table on this page.</p></details>
+  <details><summary>Until when can you put on tefillin in Hadera?</summary><p>Until sunset in Hadera: on 26.11.2026 at 16:35, and over the year between 16:34 and 19:51.</p></details>
+  <details><summary>When is misheyakir in Hadera earliest and when is it latest?</summary><p>The earliest in Hadera is on 14.6.2027, at 04:32. The latest is on 30.10.2027, at 06:03.</p></details>
+  <details><summary>How much time is there in Hadera to put on tefillin on a short winter day?</summary><p>Between misheyakir and sunset in Hadera there are 10 hours and 57 minutes on the shortest day of the year (21.12.2026, from 05:42 to 16:38), and 15 hours and 17 minutes on the longest day (21.6.2027, from 04:33 to 19:50).</p></details>
+  <details><summary>How do tefillin times in Hadera differ from Jerusalem?</summary><p>At the end of June misheyakir in Hadera falls one minute before Jerusalem, and sunset in Hadera is 3 minutes after Jerusalem. At the end of December misheyakir in Hadera falls 2 minutes after Jerusalem, and sunset in Hadera is at almost the same minute as in Jerusalem.</p></details>
+  <details><summary>How do I get a tefillin reminder for Hadera?</summary><p>In the tool, tap “Half-year calendar for Hadera” and open the file on your phone. Each reminder is calculated from that day’s sunset in Hadera, free and with no sign-up.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Tefillin times in more cities</h2>
+  <nav class="sb-chips" aria-label="Tefillin times in more cities"><a href="/kodesh/tefillin/yerushalaim/">Jerusalem (Hebrew)</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv (Hebrew)</a><a href="/kodesh/tefillin/haifa/">Haifa (Hebrew)</a><a href="/kodesh/tefillin/beer-sheva/en/">Beersheba</a><a href="/kodesh/tefillin/petah-tikva/">Petah Tikva (Hebrew)</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion (Hebrew)</a><a href="/kodesh/tefillin/netanya/">Netanya (Hebrew)</a><a href="/kodesh/tefillin/ashdod/en/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/en/">Bnei Brak</a><a href="/kodesh/tefillin/holon/">Holon (Hebrew)</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan (Hebrew)</a><a href="/kodesh/tefillin/bat-yam/en/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot (Hebrew)</a><a href="/kodesh/tefillin/ashkelon/en/">Ashkelon</a><a href="/kodesh/tefillin/beit-shemesh/en/">Beit Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiin (Hebrew)</a><a href="/kodesh/tefillin/herzliya/">Herzliya (Hebrew)</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba (Hebrew)</a><a href="/kodesh/tefillin/raanana/">Ra'anana (Hebrew)</a><a href="/kodesh/tefillin/hadera/en/" aria-current="page">Hadera</a><a href="/kodesh/tefillin/lod/">Lod (Hebrew)</a><a href="/kodesh/tefillin/ramla/">Ramla (Hebrew)</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat (Hebrew)</a><a href="/kodesh/tefillin/dimona/en/">Dimona</a><a href="/kodesh/tefillin/eilat/en/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hebron and Kiryat Arba (Hebrew)</a><a href="/kodesh/tefillin/tveria/">Tiberias (Hebrew)</a><a href="/kodesh/tefillin/tzfat/">Safed (Hebrew)</a><a href="/kodesh/tefillin/afula/en/">Afula</a><a href="/kodesh/tefillin/akko/en/">Akko</a><a href="/kodesh/tefillin/nahariya/">Nahariya (Hebrew)</a><a href="/kodesh/tefillin/karmiel/">Karmiel (Hebrew)</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona (Hebrew)</a></nav>
+</section>

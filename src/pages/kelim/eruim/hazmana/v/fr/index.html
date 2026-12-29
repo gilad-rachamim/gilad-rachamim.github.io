@@ -1,0 +1,69 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "fr",
+  "tool": "eruim_hazmana_guest_fr",
+  "title": "Invitation – itinéraire, agenda et réponse",
+  "description": "Votre invitation : quand, où, itinéraire Waze, ajout à l’agenda et réponse.",
+  "og_title": "Vous êtes invités – voir l’invitation",
+  "noindex": true,
+  "guest": true,
+  "body_class": "eh-guest-page",
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-fr.js\" defer></script><script src=\"/assets/eruim-hazmana.js\" defer></script>"
+} -->
+<div class="eh-guest">
+  <div id="eh-guest" hidden>
+    <div id="eh-after" class="panel eh-after" hidden>
+      <h2>La fête a déjà eu lieu. Mazal tov !</h2>
+      <p class="note">Que nous n’ayons à partager que de bonnes nouvelles.</p>
+    </div>
+    <canvas id="eh-guest-canvas" width="1080" height="1350" role="img" aria-label="Invitation"></canvas>
+    <div id="g-rsvp" class="panel eh-rsvp" hidden>
+      <h2>Vous venez ?</h2>
+      <div class="eh-btns">
+        <a class="btn btn-gold" id="g-yes" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Nous venons 🎉</a>
+        <a class="btn btn-line" id="g-no" href="#" target="_blank" rel="noopener">Nous ne pourrons pas venir</a>
+      </div>
+      <p class="eh-hint">Le bouton ouvre un message WhatsApp prêt à envoyer à vos hôtes.</p>
+    </div>
+    <div id="g-form-box" class="panel eh-rsvp" hidden>
+      <h2>Vous venez ?</h2>
+      <p class="note" id="g-hi"></p>
+      <form id="g-form" novalidate>
+        <div class="eh-yesno" role="radiogroup" aria-label="Vous venez ?">
+          <label class="eh-choice"><input type="radio" name="ok" value="1"> Je viens 🎉</label>
+          <label class="eh-choice"><input type="radio" name="ok" value="0"> Je ne peux pas</label>
+        </div>
+        <div class="field"><label for="g-n">Votre nom</label><input id="g-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Famille Lévy"></div>
+        <div class="field" id="g-cwrap"><label for="g-c">Combien serez-vous ? (enfants compris)</label><input id="g-c" name="c" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="g-note">Remarque <span class="opt">(facultatif)</span></label><input id="g-note" name="note" type="text" maxlength="200" placeholder="Ex. : repas végétarien, nous arriverons après la houppa"></div>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="eh-err" id="g-err" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">Envoyer ma réponse</button>
+        <p class="eh-hint">Seuls vos hôtes voient votre nom et votre réponse. Ils sont effacés automatiquement, avec les informations de la fête et l’image de l’invitation, 30 jours après la fête.</p>
+      </form>
+      <div id="g-done" hidden><p class="eh-done" id="g-done-txt"></p><button class="btn btn-line" type="button" id="g-edit">Modifier ma réponse</button></div>
+    </div>
+    <div class="eh-btns">
+      <div class="eh-btns wide" id="g-nav" style="margin:0">
+        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">Itinéraire Waze</a>
+        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> Google Agenda</a>
+      <a class="btn btn-line" id="g-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> Agenda du téléphone</a>
+    </div>
+    <p class="eh-credit">Invitation créée gratuitement avec le projet d’outils de Gilad Rahamim, un projet de hessed à but non lucratif. Créez la vôtre : <a id="g-credit" href="/kelim/eruim/hazmana/fr/">créateur d’invitations →</a></p>
+  </div>
+  <div id="eh-missing" class="panel" hidden>
+    <h2>Lien incomplet</h2>
+    <p class="note">Le lien semble avoir été coupé. Demandez à vos hôtes de le renvoyer, ou copiez-le en entier depuis le message.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/fr/">Créateur d’invitations gratuit</a></p>
+  </div>
+  <div id="eh-down" class="panel" hidden>
+    <h2>Impossible de joindre le service des réponses</h2>
+    <p class="note">Votre connexion est peut-être faible, ou un filtre Internet bloque le serveur des réponses.</p>
+    <p class="note"><b>Vous pouvez simplement répondre à vos hôtes par message</b> (WhatsApp ou SMS), réessayer dans un instant ou passer par les données mobiles.</p>
+    <button class="btn btn-line" type="button" onclick="location.reload()">Réessayer</button>
+  </div>
+</div>

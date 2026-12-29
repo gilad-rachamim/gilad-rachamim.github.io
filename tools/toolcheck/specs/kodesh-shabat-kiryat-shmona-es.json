@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/shabat/kiryat-shmona/es/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "30"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t(?:15:59|16:00)\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t(?:20:34|20:35)\\t)"
+ },
+ "timeout": 30
+}

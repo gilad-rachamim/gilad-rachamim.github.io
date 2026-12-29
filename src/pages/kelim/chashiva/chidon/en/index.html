@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_chidon_en",
+ "title": "Daily trivia quiz: 10 free questions a day | Gilad Rachamim's tools",
+ "description": "Daily trivia quiz, free: ten questions on science, the body, countries, Jewish holidays and Tanakh. Challenge a friend and compare scores. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you score points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Every question has four answers, and one is correct. You get one try. Correct answer: 3 points, plus one more point for answering correctly within 12 seconds. Today's quiz counts toward your day streak and the weekly challenge of the thinking games. \\\"Challenge a friend\\\" sends exactly the same quiz. Everyone who plays adds themselves to the board in the link, so you can send it to a group too. Points are collected in \\\"My points\\\", together with points from the math and English bagrut duels. The questions were written and checked especially for this site. Each question contains only an agreed fact. Found a mistake? Tell me.\"}}, {\"@type\": \"Question\", \"name\": \"How many questions are in the daily quiz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ten questions a day, the same for everyone who plays. There is a new quiz tomorrow.\"}}, {\"@type\": \"Question\", \"name\": \"How do you score points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A correct answer is worth 3 points, plus one more point for answering correctly within 12 seconds. You get one try per question.\"}}, {\"@type\": \"Question\", \"name\": \"How do I compete against a friend?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Challenge a friend\\\" and send the link. Your friend gets the same quiz, and everyone who plays joins the board in the link.\"}}, {\"@type\": \"Question\", \"name\": \"Is the quiz free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, and only a nickname.\"}}, {\"@type\": \"Question\", \"name\": \"Are there answers to the trivia questions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After each question you see the correct answer right away, and at the end of the quiz all the questions with their answers.\"}}, {\"@type\": \"Question\", \"name\": \"What does the trivia cover?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"General knowledge, science, the human body, countries, Jewish holidays and Tanakh, and mental math. You can also pick a free quiz by topic.\"}}, {\"@type\": \"Question\", \"name\": \"How do you play trivia in a group?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open the quiz on one screen and answer together, or send everyone the friend challenge and compare scores at the end.\"}}, {\"@type\": \"Question\", \"name\": \"Is there trivia for kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The questions suit most ages, and children can play with their parents. For a quiz on class material, there is the quiz builder.\"}}, {\"@type\": \"Question\", \"name\": \"Can I project the quiz in class?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Open the page on a computer connected to a projector and let the class answer in teams.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a list of trivia questions and answers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the \\\"Trivia questions and answers\\\" page: all the general knowledge questions by topic, with answers and a print option.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-en.js\"></script><script src=\"/assets/chashiva-chidon-data-en.js\"></script><script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/limudim-nekudot-en.js\" defer></script><script src=\"/assets/limudim-krav-en.js\" defer></script>",
+ "og_title": "Daily trivia quiz – who knows more?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Brain games",
+   "/kelim/chashiva/en/"
+  ],
+  [
+   "Quiz and trivia",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>❓ Daily trivia quiz</h1>
+  <p class="sub">Ten questions a day, the same for everyone. Answer, collect points, and send it to a friend to see who knows more. A new quiz tomorrow.</p>
+</header>
+<div class="tool" id="kv-app" data-subject="trivia">
+  <div class="ch-tabs" id="kv-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Today's quiz</button><button type="button" role="tab" data-m="practice" aria-selected="false">🎲 Free quiz</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <p style="text-align:center"><label class="kv-small" for="kv-cat">Topic for the free quiz: </label><select class="kv-cat" id="kv-cat"></select></p>
+  <div id="kv-home" hidden>
+    <div class="kv-banner" id="kv-banner" hidden></div>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>❓ Question<b id="kv-clock">1/10</b></span><span>⭐ Points<b id="kv-pts">0</b></span><span>✓ Correct<b id="kv-solved">0</b></span></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Next question →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Skip this question</button> <button class="btn btn-line btn-sm" type="button" id="kv-stop" hidden>Finish</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+  <div data-pts></div>
+  <details class="kv-card">
+    <summary><b>How do you score points?</b></summary>
+    <ul class="kv-how">
+      <li>Every question has four answers, and one is correct. You get one try.</li>
+      <li><b>Correct answer: 3 points</b>, plus one more point for answering correctly within 12 seconds.</li>
+      <li>Today's quiz counts toward your day streak and the weekly challenge of the thinking games.</li>
+      <li>"Challenge a friend" sends exactly the same quiz. Everyone who plays adds themselves to the board in the link, so you can send it to a group too.</li>
+      <li>Points are collected in "My points", together with points from the math and English bagrut duels.</li>
+    </ul>
+    <p class="kv-small">The questions were written and checked especially for this site. Each question contains only an agreed fact. Found a mistake? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+  </details>
+</div>
+
+<section class="k-sec">
+  <h2>More games and competitions</h2>
+  <div class="lcards dom">
+    <a href="/limudim/krav/"><span class="badge">New</span><b>⚔️ Math bagrut duel</b><span>Who can solve more exercises in the next hour? 3, 4 and 5 units.</span></a>
+    <a href="/limudim/krav-anglit/"><span class="badge">New</span><b>⚔️ English bagrut duel</b><span>Words, sentences and reading comprehension, against a friend or your class.</span></a>
+    <a href="/kelim/chashiva/"><span class="badge">Open</span><b>🧩 All thinking games</b><span>Word of the day, sudoku, crosswords and Shachor uftor (cross-out puzzle).</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Free daily trivia quiz: ten questions, see if you can score more points than me" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <p class="disclaimer">Part of<a class="gold" href="/kelim/">Gilad Rachamim's tools project (Hebrew)</a> · Free · No sign-up · Just a nickname, no full name · Your points are saved on your phone</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A daily trivia quiz for the whole family</h2>
+  <p>The quiz suits children, teens and adults who enjoy general knowledge. Ten questions take a few minutes, enough to learn something new every day. It also works well at the Shabbat table, in the family WhatsApp group, and as an opener for a class lesson.</p>
+  <h3>How to play</h3>
+  <p>Every day there is a new ten-question quiz, the same for everyone who plays. Each question has four answers, one of them correct, and you get one try. A correct answer is worth 3 points, and answering correctly within 12 seconds earns one more. The questions cover science, the human body, countries, Jewish holidays and Tanakh, general knowledge and mental math. If you want more, switch to the free quiz and pick a topic.</p>
+  <h3>Challenge a friend</h3>
+  <p>"Challenge a friend" sends exactly the same quiz. Everyone who plays joins the board in the link, so you can send it to a group and see who knows more. Today's quiz counts toward your day streak and the weekly challenge of the thinking games, and points are collected in "My points". The questions were written and checked especially for this site, and each one contains only an agreed fact. Found a mistake? You can write to me from the page.</p>
+  <h3>In class and at home</h3>
+  <p>Teachers can send the daily quiz to the class group and see on the board who took part, and the points also count on the board of the class that plays. Parents can play with their children over dinner and talk about the correct answer together after each question. Free, no ads and no sign-up, just a nickname, with no full name or phone number.</p>
+  <h2>Trivia for the whole family</h2>
+  <p>A trivia quiz is a good way to spend time together around one screen: at the Shabbat table, on a long drive, on an evening with friends or on a break at work. Take turns answering, or answer together and compare at the end. The questions are short and suit different ages, so children can guess and adults learn something new too.</p>
+  <h3>Trivia for class and events</h3>
+  <p>Teachers use trivia to open a lesson or to end a long day. Project the quiz on the board, split the class into teams and let each team answer in turn. At events, team-building evenings and class parties you can send everyone the friend challenge and see who finishes with the most points. If you want a quiz on your own material, you can build it with the<a href="/limudim/kahoot/">Class quiz builder (Hebrew)</a>.</p>
+  <h3>How to answer correctly more often: quick tips</h3>
+  <p>When you don't know, first rule out the answers that are surely wrong. An answer with a too-round or too-extreme number is usually not the right one. Read the question to the end, because one word such as "not" or "first" changes everything. And after every mistake, try to remember the right answer: a question you miss today is one you'll get right tomorrow.</p>
+  <h3>Daily challenge: why come back every day</h3>
+  <p>The daily quiz is the same for everyone who visits that day. That lets you compare results in the family group or with coworkers, and start a conversation about one interesting question. Ten questions take three minutes, a nice morning habit.</p>
+  <h3>What the questions are about</h3>
+  <p>The questions cover general knowledge, geography, history, science, sports, nature, the Hebrew language, Jewish holidays, Tanakh and the Land of Israel, plus mental math. All were written especially for the quiz and checked to contain only agreed facts, with no questions on opinions or changing news. That makes the quiz suitable for a religious home and for a classroom.</p>
+  <h3>Free trivia, no app</h3>
+  <p>Many trivia apps require sign-up, show ads between questions or sell extra "lives". Here the quiz opens in the browser, in English, with no sign-up and no ads. You can save it to your home screen and open it like an app.</p>
+<h2>Trivia questions and answers to print</h2>
+  <p>Need ready questions for a trivia night, a class or a trip? The page <a href="/kelim/chashiva/chidon/sheelot/en/">Trivia questions and answers</a> has all the general knowledge questions in the bank, grouped by topic, with the answer next to each and a print button. The questions are updated together with the quiz.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many questions are in the daily quiz?</summary><p>Ten questions a day, the same for everyone who plays. There is a new quiz tomorrow.</p></details>
+  <details><summary>How do you score points?</summary><p>A correct answer is worth 3 points, plus one more point for answering correctly within 12 seconds. You get one try per question.</p></details>
+  <details><summary>How do I compete against a friend?</summary><p>Tap "Challenge a friend" and send the link. Your friend gets the same quiz, and everyone who plays joins the board in the link.</p></details>
+  <details><summary>Is the quiz free?</summary><p>Yes. Free, no sign-up, and only a nickname.</p></details>
+  <details><summary>Are there answers to the trivia questions?</summary><p>Yes. After each question you see the correct answer right away, and at the end of the quiz all the questions with their answers.</p></details>
+  <details><summary>What does the trivia cover?</summary><p>General knowledge, science, the human body, countries, Jewish holidays and Tanakh, and mental math. You can also pick a free quiz by topic.</p></details>
+  <details><summary>How do you play trivia in a group?</summary><p>Open the quiz on one screen and answer together, or send everyone the friend challenge and compare scores at the end.</p></details>
+  <details><summary>Is there trivia for kids?</summary><p>The questions suit most ages, and children can play with their parents. For a quiz on class material, there is the quiz builder.</p></details>
+  <details><summary>Can I project the quiz in class?</summary><p>Yes. Open the page on a computer connected to a projector and let the class answer in teams.</p></details>
+  <details><summary>Is there a list of trivia questions and answers?</summary><p>Yes, on the "Trivia questions and answers" page: all the general knowledge questions by topic, with answers and a print option.</p></details>
+</section>
+<!--/seo-txt-->

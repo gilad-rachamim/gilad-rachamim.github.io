@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/minhagei-avelut/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-date]",
+   "value": "2026-12-01"
+  },
+  {
+   "click": "[data-calc]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

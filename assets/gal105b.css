@@ -1,0 +1,8 @@
+.g105-q{text-align:center;font-size:1.5em;font-weight:700;margin:10px 0}
+.g105-opts [data-right]{background:#0a5cff;color:#fff;font-weight:700}
+.g105-fb{text-align:center;min-height:1.6em}
+[data-g105f] [aria-pressed="true"]{background:#0a5cff;color:#fff;font-weight:700}
+.g105-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;text-align:center}
+.g105-flow>div{border:2px solid #8888;border-radius:12px;padding:8px}
+.g105-flow>.g105-mid{border-color:#0a8a3a}
+@media print{body:has([data-g105sum]) *{visibility:hidden}[data-g105sum],[data-g105sum] *{visibility:visible}[data-g105sum]{position:absolute;top:0;right:0;left:0}}

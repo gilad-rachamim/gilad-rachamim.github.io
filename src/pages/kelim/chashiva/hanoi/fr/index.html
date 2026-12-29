@@ -1,0 +1,56 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_hanoi_fr",
+ "title": "Tour de Hanoï : jouez en ligne avec la solution",
+ "description": "Tour de Hanoï en ligne : de 3 à 8 anneaux, record personnel et solution animée. Jouez maintenant et voyez en combien de coups vous déplacez la tour.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal40.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le nombre minimum de coups ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Deux puissance le nombre d’anneaux, moins un. 7 coups pour trois anneaux, 255 pour huit.\"}}, {\"@type\": \"Question\", \"name\": \"À partir de quel âge ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Trois anneaux conviennent dès cinq ans environ. À partir de cinq anneaux, même les adultes sont mis au défi.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir la solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Cliquez sur « Montrez-moi la solution » et la tour avance coup par coup. Cette partie n’est pas enregistrée comme record.\"}}, {\"@type\": \"Question\", \"name\": \"Le record est-il conservé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, uniquement dans votre navigateur, séparément pour chaque nombre d’anneaux.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi ne peut-on pas poser un grand anneau sur un petit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est la règle qui fait du jeu un casse-tête. Sans elle, on pourrait déplacer les anneaux dans n’importe quel ordre.\"}}, {\"@type\": \"Question\", \"name\": \"D’où vient ce nom ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le casse-tête a été publié par le mathématicien français Édouard Lucas au XIXe siècle, sous le nom de « tour d’Hanoï ».\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal40-fr.js\" defer></script>",
+ "og_title": "Tour de Hanoï : jouez en ligne avec la solution",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/fr/"
+  ],
+  [
+   "Tour de Hanoï",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tour de Hanoï</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Cliquez sur une tige pour prendre un anneau, puis sur une autre pour le poser.</p>
+</header>
+
+<section class="k-sec g40" data-g40="hanoi">
+<div class="g40-card"><p class="g40-label">Nombre d’anneaux :</p><div class="g40-btns" role="group" aria-label="Anneaux"><button type="button" class="g40-b" data-g40-disks="3" aria-pressed="true">3</button><button type="button" class="g40-b" data-g40-disks="4" aria-pressed="false">4</button><button type="button" class="g40-b" data-g40-disks="5" aria-pressed="false">5</button><button type="button" class="g40-b" data-g40-disks="6" aria-pressed="false">6</button><button type="button" class="g40-b" data-g40-disks="7" aria-pressed="false">7</button><button type="button" class="g40-b" data-g40-disks="8" aria-pressed="false">8</button></div><div class="g40-stats"><span>Coups : <b data-g40-moves>0</b></span><span>Minimum : <b data-g40-min>7</b></span><span>Temps : <b data-g40-sec>0</b></span><span>Record : <b data-g40-best>–</b></span></div><div class="g40-pegs" data-g40-pegs><button type="button" class="g40-peg" data-g40-peg="0" aria-label="Tige 1"></button><button type="button" class="g40-peg" data-g40-peg="1" aria-label="Tige 2"></button><button type="button" class="g40-peg" data-g40-peg="2" aria-label="Tige 3"></button></div><div class="g40-btns" role="group" aria-label="Actions"><button type="button" class="g40-b g40-main" data-g40-reset>🔄 Recommencer</button><button type="button" class="g40-b" data-g40-undo>↩️ Annuler le coup</button><button type="button" class="g40-b" data-g40-solve>🤖 Montrez-moi la solution</button></div><p class="g40-status" data-g40-status aria-live="polite"></p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Tour de Hanoï : les règles du jeu</h2>
+  <p>Trois tiges et une pile d’anneaux sur la tige de gauche, le plus grand en bas et le plus petit en haut. Le but : déplacer toute la tour sur la tige de droite.</p><ul><li>On ne déplace qu’un anneau à la fois, celui du sommet d’une tige.</li><li>Il est interdit de poser un grand anneau sur un petit.</li><li>La tige du milieu sert d’étape intermédiaire.</li></ul><p>Cliquez sur la tige de départ, puis sur la tige d’arrivée.</p>
+<h2>Tour de Hanoï : la solution</h2>
+  <p>Pour déplacer une tour de n anneaux, on déplace les n−1 du dessus sur la tige auxiliaire, on met le plus grand à destination, puis on replace les n−1 par-dessus. C’est un exemple classique de récursivité : un grand problème résolu par le même problème en plus petit.</p><p>Une règle pratique : à chaque coup impair, on déplace le plus petit anneau, toujours dans le même sens. Au coup pair, on joue le seul coup autorisé qui ne le concerne pas.</p>
+<h2>Combien de coups faut-il ?</h2>
+  <table class="g36-table"><tr><th scope="col">Anneaux</th><th scope="col">Coups minimum</th><th scope="col">Niveau</th></tr><tr><td>3</td><td>7</td><td>Découverte</td></tr><tr><td>4</td><td>15</td><td>Facile</td></tr><tr><td>5</td><td>31</td><td>Moyen</td></tr><tr><td>6</td><td>63</td><td>Stimulant</td></tr><tr><td>7</td><td>127</td><td>Difficile</td></tr><tr><td>8</td><td>255</td><td>Pour les persévérants</td></tr></table><p>La formule est 2 puissance n moins 1. Chaque anneau ajouté double à peu près le nombre de coups.</p>
+<h2>Ce que le jeu développe</h2>
+  <ul><li>L’anticipation de plusieurs coups.</li><li>La décomposition d’un grand problème en petites parties.</li><li>La patience et la capacité de revenir sur une erreur sans se décourager.</li><li>La compréhension des puissances et des régularités en calcul.</li></ul>
+<h2>D’autres jeux de réflexion</h2>
+  <p>Si cela vous a plu, essayez aussi le<a class="gold" href="/kelim/chashiva/puzzle/fr/">taquin</a> et le <a class="gold" href="/kelim/chashiva/sudoku/fr/">sudoku</a>.</p><p><a class="gold" href="/kelim/chashiva/arba-beshura/fr/">Puissance 4</a> · <a class="gold" href="/kelim/chashiva/kakuro/fr/">Kakuro</a> · <a class="gold" href="/kelim/chashiva/shaon-shachmat/">Pendule d’échecs (en hébreu)</a> · <a class="gold" href="/kelim/chashiva/fr/">Tous les jeux</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quel est le nombre minimum de coups ?</summary><p>Deux puissance le nombre d’anneaux, moins un. 7 coups pour trois anneaux, 255 pour huit.</p></details>
+  <details><summary>À partir de quel âge ?</summary><p>Trois anneaux conviennent dès cinq ans environ. À partir de cinq anneaux, même les adultes sont mis au défi.</p></details>
+  <details><summary>Peut-on voir la solution ?</summary><p>Oui. Cliquez sur « Montrez-moi la solution » et la tour avance coup par coup. Cette partie n’est pas enregistrée comme record.</p></details>
+  <details><summary>Le record est-il conservé ?</summary><p>Oui, uniquement dans votre navigateur, séparément pour chaque nombre d’anneaux.</p></details>
+  <details><summary>Pourquoi ne peut-on pas poser un grand anneau sur un petit ?</summary><p>C’est la règle qui fait du jeu un casse-tête. Sans elle, on pourrait déplacer les anneaux dans n’importe quel ordre.</p></details>
+  <details><summary>D’où vient ce nom ?</summary><p>Le casse-tête a été publié par le mathématicien français Édouard Lucas au XIXe siècle, sous le nom de « tour d’Hanoï ».</p></details>
+</section>
+<!--/seo-txt-->

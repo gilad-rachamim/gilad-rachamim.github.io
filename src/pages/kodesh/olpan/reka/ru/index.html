@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "reka_ru",
+ "title": "Размытие и замена фона камеры без хромакея | Кли кодеш",
+ "description": "Размытие и замена фона камеры прямо в телефоне: снимите урок на фоне Иерусалима, книг или свечей. Без приложения, видео остаётся у вас.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#rk-wrap{position:relative;margin:1rem auto 0;max-width:520px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#rk-view{display:block;width:100%;height:auto}#rk-out{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rk-title{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}.rk-title input{width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}#rk-fps{position:absolute;top:.5rem;inset-inline-start:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:.15rem .5rem;border-radius:8px}#rk-recdot{position:absolute;top:.5rem;inset-inline-end:.5rem;background:#c33;color:#fff;font-size:.85rem;padding:.15rem .55rem;border-radius:8px}.rk-modes{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}.rk-modes button[aria-pressed=true]{background:var(--gold,#e6c57e);color:#111}#rk-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.45rem;margin-top:.8rem}#rk-gal button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;aspect-ratio:3/4;cursor:pointer}#rk-gal button[aria-pressed=true]{border-color:var(--gold,#e6c57e)}#rk-gal img{width:100%;height:100%;object-fit:cover;display:block}#rk-gal label{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;aspect-ratio:3/4;font-size:.8rem;text-align:center;cursor:pointer;padding:.3rem}.rk-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem;align-items:center}#rk-state{text-align:center;margin:.7rem 0 0;min-height:1.4em}#rk-result video{width:100%;max-width:520px;display:block;margin:.8rem auto 0;border-radius:12px}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как размыть фон на видео в телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Открываете камеру, выбираете «Размытие» и его силу и снимаете. Без приложения и без зелёного экрана.\"}}, {\"@type\": \"Question\", \"name\": \"Можно поставить фоном Иерусалим?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Есть фото Иерусалима, Котеля, книг и свечей, а также однотонный фон на выбор.\"}}, {\"@type\": \"Question\", \"name\": \"Видео загружается в интернет?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Видео и фото остаются в телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Нужен зелёный экран?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Телефон сам распознаёт человека и отделяет его от фона. В первый раз загружается модель около 6MB, потом она сохранена.\"}}, {\"@type\": \"Question\", \"name\": \"Что даёт лучший результат?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Свет перед вами, спокойная стена позади и не сидеть вплотную к стене. Короткая пробная запись покажет, чистые ли края.\"}}, {\"@type\": \"Question\", \"name\": \"Можно добавить имя на видео?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Впишите имя и вторую строку, и они появятся внизу кадра.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-reka-ru.js\" defer></script>",
+ "og_title": "«Фон в кармане» — чистый фон для урока на видео",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Студия раввина",
+   "/kodesh/olpan/ru/"
+  ],
+  [
+   "Фон в кармане",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Размытие и замена фона камеры: без зелёного экрана</h1>
+  <p class="sub">Снимаете урок на телефон, а фон за вами размывается или заменяется картинкой, без зелёного экрана. Кухня, стирка и дети остаются за кадром.</p>
+</header>
+<div class="tool">
+  <div class="rk-row" id="rk-pre"><button class="btn btn-gold" type="button" id="rk-start">Открыть камеру</button>
+    <select id="rk-face" aria-label="Какая камера" class="btn btn-line btn-sm"><option value="user">Передняя камера</option><option value="environment">Задняя камера</option></select>
+    <select id="rk-shape" aria-label="Формат съёмки" class="btn btn-line btn-sm"><option value="v">Вертикально (статус)</option><option value="h">Горизонтально (YouTube)</option></select></div>
+  <p id="rk-state" aria-live="polite"></p>
+  <div id="rk-wrap" hidden>
+    <canvas id="rk-view" width="540" height="720" aria-label="Предпросмотр съёмки"></canvas>
+    <canvas id="rk-out" width="540" height="720" aria-hidden="true"></canvas>
+    <span id="rk-fps"></span><span id="rk-recdot" hidden>● Идёт съёмка</span>
+  </div>
+  <video id="rk-cam" playsinline muted hidden></video>
+  <div id="rk-panel" hidden>
+    <div class="rk-modes" role="group" aria-label="Тип фона">
+      <button class="btn btn-line btn-sm" type="button" data-mode="blur" aria-pressed="true">Размытие</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="img" aria-pressed="false">Картинка</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="color" aria-pressed="false">Один цвет</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="none" aria-pressed="false">Без изменений</button>
+    </div>
+    <div class="rk-row" id="rk-blurrow"><label for="rk-blur">Сила размытия</label><input type="range" id="rk-blur" min="4" max="30" value="14"></div>
+    <div class="rk-row" id="rk-colorrow" hidden><label for="rk-color">Цвет</label><input type="color" id="rk-color" value="#1d2b45"></div>
+    <div class="rk-title"><input id="rk-name" maxlength="40" placeholder="Имя (не обязательно)" aria-label="Имя в нижней подписи"><input id="rk-sub" maxlength="50" placeholder="Вторая строка, например: урок по недельной главе" aria-label="Вторая строка подписи"></div>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-rec">● Записать</button><button class="btn btn-line btn-sm" type="button" id="rk-snap">📷 Фото</button><button class="btn btn-line btn-sm" type="button" id="rk-stop">Закрыть</button></div>
+    <div id="rk-gal" hidden></div>
+  </div>
+  <div id="rk-result" hidden>
+    <video id="rk-video" controls playsinline></video>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-share">Поделиться в WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="rk-dl">Скачать</button></div>
+  </div>
+  <p class="disclaimer">Всё происходит в вашем телефоне: видео и фото никуда не загружаются. В первый раз загружается модель около 6 МБ (один раз, потом она сохранена). Лучше всего: свет перед вами и не слишком загромождённая стена за спиной. Перед съёмкой идёт отсчёт 3 секунды. Волосы и быстрые движения могут выглядеть по краям чуть мягкими.</p>
+  <p class="disclaimer">Фотографии: Викисклад, лицензия CC0 (свободно для любого использования). Часть проекта <a class="gold" href="/kodesh/olpan/ru/">Студия для рава</a>. Нужен текст перед глазами? <a class="gold" href="/kodesh/olpan/prompter/ru/">К телесуфлеру</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">«Фон в кармане»: фон размыт или заменён, без зелёного экрана</h2>
+  <p>Снимаете урок или двар-Тору на телефон, а фон за вами размывается, заменяется на фото Иерусалима, Котеля, книг или свечей или на один цвет. Кухня, стирка и дети остаются за кадром. Бесплатно, без регистрации, без рекламы и без скачивания приложения.</p>
+  <h3>Как это работает без зелёного экрана</h3>
+  <p>В первый раз в телефон загружается небольшая модель около 6 МБ, затем она сохраняется. Модель в каждый момент определяет, где человек, а где фон, и заменяет только фон. Всё происходит внутри телефона: видео и фото никуда не загружаются.</p>
+  <h3>Четыре варианта и когда какой выбрать</h3>
+  <ul>
+    <li><b>Размытие:</b> Самый естественный. Видно, что вы дома, но не видно, что у вас дома. Силу размытия выбирают ползунком.</li>
+    <li><b>Фото:</b> Иерусалим, Котель, книги или свечи. Подходит для короткого двар Тора в статус.</li>
+    <li><b>Один цвет:</b> Чисто и спокойно, и есть место для подписи. Хорош для длинного урока.</li>
+    <li><b>Без изменений:</b> Когда фон и так красивый, например аккуратный книжный шкаф.</li>
+  </ul>
+  <h3>Подпись с именем</h3>
+  <p>Внизу можно добавить имя и вторую строку, например «Урок по недельной главе». Это помогает тому, кто получил пересланный ролик и не знает, кто говорит. Не обязательно.</p>
+  <h3>Как получить хороший результат</h3>
+  <p>Сядьте так, чтобы лицо было хорошо освещено, и не вплотную к стене. Спокойная стена позади облегчает отделение. Волосы и быстрые движения рук могут выглядеть по краям чуть мягкими, а книга в руке иногда может размываться, поэтому стоит сделать короткую пробную запись. Перед каждой съёмкой идёт отсчёт 3 секунды, чтобы спокойно усесться и начать. Для проверки света и звука перед съёмкой есть <a class="gold" href="/kodesh/olpan/mara/ru/">«Умное зеркало»</a>.</p>
+  <h3>Вертикально или горизонтально</h3>
+  <p>Вертикальный формат подходит для статуса в WhatsApp и Shorts. Горизонтальный — для YouTube и компьютера. Выбирают до съёмки, потому что кадр зависит от формата. Видео снимают кнопкой «Снять», а фото — кнопкой «Фото», после чего отправляют в WhatsApp или скачивают. Читаете по тексту? Есть <a class="gold" href="/kodesh/olpan/prompter/ru/">телесуфлер</a>.</p>
+  <h3>Кому это подходит</h3>
+  <p>Раввину, который перед шаббатом снимает двар Тора в гостиной, учительнице, записывающей урок для заболевших учеников, габаю, отправляющему общине видеообращение, и всем, кто не хочет показывать дом в статусе. И для видеопривета семье можно сначала записать короткий фрагмент с аккуратным фоном и отправить его роликом. Не нужны оборудование, отдельная комната или навыки монтажа: телефон, хороший свет и минута на пробу.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты «Кли кодеш» делаются как доброе дело (хесед) — для раввинов, габаев, синагог и всей семьи. Фотографии с Викисклада, под лицензией, разрешающей любое использование. Кто хочет помочь, пусть отправит эту страницу раввину или учительнице, которые снимают из дома.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как размыть фон на видео в телефоне?</summary><p>Открываете камеру, выбираете «Размытие» и его силу и снимаете. Без приложения и без зелёного экрана.</p></details>
+  <details><summary>Можно поставить фоном Иерусалим?</summary><p>Да. Есть фото Иерусалима, Котеля, книг и свечей, а также однотонный фон на выбор.</p></details>
+  <details><summary>Видео загружается в интернет?</summary><p>Нет. Видео и фото остаются в телефоне.</p></details>
+  <details><summary>Нужен зелёный экран?</summary><p>Нет. Телефон сам распознаёт человека и отделяет его от фона. В первый раз загружается модель около 6MB, потом она сохранена.</p></details>
+  <details><summary>Что даёт лучший результат?</summary><p>Свет перед вами, спокойная стена позади и не сидеть вплотную к стене. Короткая пробная запись покажет, чистые ли края.</p></details>
+  <details><summary>Можно добавить имя на видео?</summary><p>Да. Впишите имя и вторую строку, и они появятся внизу кадра.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

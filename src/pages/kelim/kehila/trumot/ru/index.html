@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kehila_trumot_ru",
+ "title": "Учет пожертвований в синагоге: кто что должен",
+ "description": "Учет пожертвований в синагоге: записывайте каждый обет (кто, на что, сколько), отмечайте оплаты и смотрите, кто ещё не рассчитался. Бесплатно для габая.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как габай отслеживает обеты?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Записывает каждый обет в список, отмечает оплату и видит, кто ещё не закончил.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли отправить напоминание об оплате?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, мягкое напоминание в WhatsApp с платёжными данными синагоги.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент выдаёт квитанции?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Квитанцию запрашивают у казначея.\"}}, {\"@type\": \"Question\", \"name\": \"Список сохраняется?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, на телефоне габая.\"}}, {\"@type\": \"Question\", \"name\": \"Как напоминать людям об оплате обета?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Возле каждого неоплаченного обета есть кнопка, которая открывает вежливое напоминание в WhatsApp с суммой и способом оплаты.\"}}, {\"@type\": \"Question\", \"name\": \"Как напомнить об оплате обета и никого не смутить?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отправьте из инструмента каждому личное мягкое сообщение в WhatsApp с суммой и поводом, не публикуя ничего в группе.\"}}, {\"@type\": \"Question\", \"name\": \"Считает ли инструмент налоговую льготу за пожертвования?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он только отслеживает обеты и оплаты. По налоговым вопросам обращайтесь к казначею или бухгалтеру амуты.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-trumot-ru.js\" defer></script>",
+ "og_title": "Пожертвования и обеты – габаю не нужно всё держать в голове",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для общины и синагоги",
+   "/kelim/kehila/ru/"
+  ],
+  [
+   "Обеты и пожертвования",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Учет пожертвований в синагоге</h1>
+  <p class="sub">Кто пожертвовал за алию, кто пообещал на строительство и что уже оплачено. Записывается в две строки, отмечается при оплате, а тем, кто ещё не успел, отправляется мягкое напоминание. Не нужно всё помнить и никого не приходится смущать.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="tr-demo" hidden><span>Это пример с вымышленными именами. Когда вы добавите свой первый обет, пример удалится.</span><button class="btn btn-line btn-sm" type="button" id="tr-demo-x">Удалить пример</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Данные синагоги (для напоминания)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="tr-shul">Синагога</label><input id="tr-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="tr-sig">Подпись</label><input id="tr-sig" type="text" maxlength="60" placeholder="Габай, Йоси"></div>
+    </div>
+    <div class="field"><label for="tr-how">Как платят? <span class="opt">(попадёт в напоминание)</span></label><input id="tr-how" type="text" maxlength="120" placeholder="Наличными габаю или Bit на 050-0000000"></div>
+  </details>
+  <form class="k-form" id="tr-form" novalidate>
+    <div class="kh-two">
+      <div class="field"><label for="tr-name">Кто?</label><input id="tr-name" type="text" maxlength="60" list="tr-names" placeholder="Имя прихожанина"><datalist id="tr-names"></datalist></div>
+      <div class="field"><label for="tr-phone">Телефон <span class="opt">(для напоминания, не обязательно)</span></label><input id="tr-phone" type="tel" maxlength="20" inputmode="tel" placeholder="050-0000000"></div>
+    </div>
+    <div class="field"><label for="tr-what">На что?</label><input id="tr-what" type="text" maxlength="80" placeholder="Алия к Торе в шаббат">
+      <div class="kh-chips" id="tr-chips"><button type="button">Алия к Торе</button><button type="button">Мафтир</button><button type="button">Открытие Ковчега</button><button type="button">Кидуш</button><button type="button">Фонд строительства</button><button type="button">Книги для синагоги</button><button type="button">Йорцайт</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="tr-sum">Сколько? <span class="opt">(₪)</span></label><input id="tr-sum" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="tr-date">Когда?</label><input id="tr-date" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Добавить в список</button>
+    <p class="res" id="tr-msg" aria-live="polite"></p>
+  </form>
+  <div class="kh-sum" id="tr-sum-row"></div>
+  <div class="kh-chips" id="tr-filter" style="justify-content:center"><button type="button" data-f="open" class="on">Кто ещё не закончил</button><button type="button" data-f="all">Весь список</button></div>
+  <section class="kh-sec"><div id="tr-list"></div></section>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">Распечатать список</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-copy">Скопировать</button>
+  </div>
+</div>
+<div id="tr-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Список помогает габаю помнить. Он не считает налоги, не выдаёт квитанции и не даёт консультаций. Квитанцию за пожертвование (в том числе для налоговой льготы) запрашивайте у казначея или у амуты синагоги. Напоминание отправляется только по нажатию и только из вашего WhatsApp. Всё хранится только на этом телефоне.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Учет пожертвований в синагоге: кто пообещал, что оплачено, и мягкое напоминание в WhatsApp. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент габаю</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Список обетов и пожертвований для габая и казначея</h2>
+  <p>Кто пожертвовал за алию, кто пообещал на строительство и что уже оплачено. Каждый обет или пожертвование записывается в две строки: кто, на что (алия к Торе, открытие Ковчега, фонд строительства, книги) и сколько. Отмечайте при оплате и смотрите, кто ещё не закончил.</p>
+  <h3>Мягкое напоминание</h3>
+  <p>Один раз заполните название синагоги и способ оплаты и отправляйте в WhatsApp вежливое напоминание тем, кто ещё не заплатил. Весь список можно распечатать.</p>
+  <p>Список помогает габаю помнить. Он не выдаёт квитанции и не даёт консультаций. Квитанцию за пожертвование, в том числе для налоговой льготы, запрашивают у казначея. Ещё для габая: <a class="gold" href="/kelim/kehila/aliyot/ru/">График алиёт</a> и<a class="gold" href="/kelim/kehila/azkarot/ru/">Йорцайты общины</a>.</p>
+  <h3>Как это работает</h3>
+  <p>Для каждого обета записывайте, кто, на что, сколько и когда. На что: алия к Торе, мафтир, открытие Ковчега, кидуш, фонд строительства, книги или йорцайт. Когда платят – отмечайте. «Кто ещё не закончил» показывает только тех, кто ещё должен.</p>
+  <h3>Напомнить, не смущая</h3>
+  <p>Один раз заполните название синагоги, подпись и способ оплаты, например Bit или банковский перевод. Возле каждого, кто ещё не заплатил, есть кнопка, которая открывает в WhatsApp вежливое напоминание с суммой и способом оплаты.</p>
+  <h3>Сводка для казначея и правления</h3>
+  <p>«Распечатать список» и «Скопировать» дают аккуратную сводку для казначея или правления. Список хранится в телефоне габая, а не на сайте.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, нет премиум-версии и нет рекламы. Инструмент сделан как доброе дело, для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому он может сэкономить время, или <a class="gold" href="/kelim/bakasha/ru/">написать нам, чего ещё не хватает</a>.</p>
+  <h3>Как вести обеты в синагоге</h3>
+  <p>После алии к Торе принято давать обет синагоге, а по праздникам и особым дням набирается немалая сумма. Габаю или казначею нужно знать, кто сколько пообещал, на что и кто уже заплатил. Вместо тетради здесь каждый обет записывается за секунду, отмечается оплата, и в любой момент видно, что открыто. Перед праздником отправьте каждому личное мягкое напоминание в WhatsApp. Для алиёт на шаббат есть <a class="gold" href="/kelim/kehila/aliyot/ru/">график алиёт и дежурств</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как габай отслеживает обеты?</summary><p>Записывает каждый обет в список, отмечает оплату и видит, кто ещё не закончил.</p></details>
+  <details><summary>Можно ли отправить напоминание об оплате?</summary><p>Да, мягкое напоминание в WhatsApp с платёжными данными синагоги.</p></details>
+  <details><summary>Инструмент выдаёт квитанции?</summary><p>Нет. Квитанцию запрашивают у казначея.</p></details>
+  <details><summary>Список сохраняется?</summary><p>Да, на телефоне габая.</p></details>
+  <details><summary>Как напоминать людям об оплате обета?</summary><p>Возле каждого неоплаченного обета есть кнопка, которая открывает вежливое напоминание в WhatsApp с суммой и способом оплаты.</p></details>
+  <details><summary>Как напомнить об оплате обета и никого не смутить?</summary><p>Отправьте из инструмента каждому личное мягкое сообщение в WhatsApp с суммой и поводом, не публикуя ничего в группе.</p></details>
+  <details><summary>Считает ли инструмент налоговую льготу за пожертвования?</summary><p>Нет. Он только отслеживает обеты и оплаты. По налоговым вопросам обращайтесь к казначею или бухгалтеру амуты.</p></details>
+</section>
+<!--/seo-txt-->

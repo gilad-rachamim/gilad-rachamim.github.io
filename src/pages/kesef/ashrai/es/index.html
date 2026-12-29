@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "ashrai",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "ashrai_es",
+ "title": "Cargos de tarjeta de crédito en Israel: analícelos",
+ "description": "¿A dónde fue el dinero? Suba el estado de cargos de Isracard, Max o Cal en Israel: se lee en su celular y no sale de él. Pruébelo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo descargo el estado de la tarjeta a Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre en el sitio o la aplicación de la compañía de la tarjeta, y en el detalle de cargos presione \\\"Exportar a Excel\\\" o \\\"Descargar\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encuentro suscripciones que olvidé?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba el estado y la herramienta muestra todos los cargos recurrentes y las suscripciones en una lista aparte.\"}}, {\"@type\": \"Question\", \"name\": \"¿El archivo se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se lee en el propio celular y el número de tarjeta no se guarda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede subir un PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, si contiene texto que se puede seleccionar. Las fotos o los PDF escaneados todavía no son compatibles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se descarga el archivo desde el sitio de la compañía de la tarjeta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el área personal del sitio o de la aplicación de Max, Isracard o Cal hay una opción para exportar el detalle de cargos a Excel. Ese archivo se sube a la herramienta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encuentro suscripciones olvidadas en la tarjeta de crédito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba el archivo del estado y la herramienta marca los cargos que se repiten cada mes por un importe parecido. Así se ve una suscripción que ya no usa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "og_title": "Cargos de tarjeta de crédito en Israel: analícelos",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Análisis del estado de la tarjeta",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cargos de tarjeta en Israel: analice su estado de cuenta</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed: gratis, sin límite, sin registro y sin anuncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">y cientos de herramientas más de regalo</a></p>
+  <p class="sub">Suba el archivo del estado de su tarjeta de crédito y vea a dónde fue el dinero: por categoría, por comercio, y qué cargos se repiten cada mes.</p>
+</header>
+
+<div class="tool" id="ashrai">
+  <section class="box">
+    <h2>Suba el archivo</h2>
+    <ol class="steps">
+      <li>Entre en el sitio o la aplicación de la compañía de la tarjeta (Max, Isracard, Cal, American Express).</li>
+      <li>En el detalle de cargos, presione "Exportar a Excel" o "Descargar".</li>
+      <li>Elija aquí el archivo. Puede subir varios meses juntos (también varios PDF) y entonces verá además una comparación.</li>
+    </ol>
+    <label class="big-btn" for="a-file" style="margin-top:1rem">📄 Elegir archivo (Excel, CSV o PDF)</label>
+    <input type="file" id="a-file" accept=".xlsx,.xls,.csv,.pdf,application/pdf" multiple hidden>
+    <button class="add" type="button" id="a-demo">Ver primero un ejemplo</button>
+    <p class="saved" id="a-msg" role="status"></p>
+    <div class="cancel-box" id="a-pdf-out" hidden role="status"></div>
+  </section>
+
+  <div id="a-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="a-lbl">Total</div>
+      <div class="big" id="a-total"><span lang="he" dir="rtl">₪</span>0</div>
+      <div class="sub2" id="a-sub"></div>
+      <div class="stats">
+        <div><b id="a-n">0</b><span>Cargos</span></div>
+        <div><b id="a-rec"><span lang="he" dir="rtl">₪</span>0</b><span>Se repiten cada mes</span></div>
+        <div><b id="a-pay">0</b><span>En cuotas</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="a-sum5"></section>
+
+    <section class="box">
+      <h2>Por categoría</h2>
+      <div class="ykids" id="a-cats"></div>
+    </section>
+
+    <section class="box">
+      <h2>Cargos recurrentes y suscripciones</h2>
+      <p class="note">Débitos automáticos, suscripciones conocidas y comercios que cobraron el mismo importe en más de un mes. Vale la pena revisarlos y preguntarse: ¿todavía lo uso?</p>
+      <div class="log" id="a-recs"></div>
+      <button class="add" type="button" id="a-send" hidden>Pasar los cargos recurrentes a la herramienta de suscripciones y gastos anuales</button>
+      <p class="saved" id="a-msg2" role="status"></p>
+    </section>
+
+    <section class="box">
+      <h2>Los comercios a los que más dinero fue</h2>
+      <div class="log" id="a-top"></div>
+    </section>
+
+    <section class="box" id="a-months-box" hidden>
+      <h2>Mes contra mes</h2>
+      <div class="log" id="a-months"></div>
+    </section>
+
+    <button class="big-btn" type="button" id="a-csv">Guardar el resumen en un archivo que se abre en Excel</button>
+  </div>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>El archivo se lee en el propio celular y no se envía a ningún lado. En el celular solo se guardan el nombre, el importe y el mes de cada cargo, para comparar con el mes siguiente. El número de tarjeta no se guarda.</span></div>
+  <div class="local-note"><span class="ic2">💡</span><span>El PDF del estado funciona cuando contiene texto (que se puede seleccionar y copiar). Las fotos o los PDF escaneados todavía no son compatibles. Lo más preciso: un archivo Excel del sitio de la compañía de la tarjeta.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="ashrai">Borrar del celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no un asesoramiento.</b> La división en categorías es automática según el nombre del comercio y puede equivocarse.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cargos de tarjeta de crédito: a dónde va el dinero</h2>
+  <p>A fin de mes el cargo es alto y no está claro por qué. Descargue el archivo del estado en el sitio de la compañía de la tarjeta (Max, Isracard, Cal o American Express), súbalo aquí y vea a dónde fue el dinero: por categoría y por comercio.</p>
+  <h3>Cargos recurrentes y suscripciones</h3>
+  <p>La herramienta encuentra débitos automáticos, suscripciones conocidas y comercios que cobraron el mismo importe en más de un mes. Vale la pena revisarlos y preguntarse: ¿todavía lo uso? Los cargos recurrentes se pueden pasar a la <a class="gold" href="/kesef/minuyim/">herramienta de suscripciones</a>.</p>
+  <h3>Mes contra mes</h3>
+  <p>Suba varios meses juntos y verá una comparación. Excel, CSV o PDF con texto. Lo más preciso: un archivo Excel del sitio de la compañía de la tarjeta.</p>
+  <h3>El archivo no sale del celular</h3>
+  <p>El archivo se lee en el propio celular y no se envía a ningún lado. El número de tarjeta no se guarda. Esto es una calculadora, no un asesoramiento, y la división en categorías es automática y puede equivocarse.</p>
+  <h3>Qué se descubre en el estado</h3>
+  <p>Por lo general, tres cosas: suscripciones olvidadas (aplicaciones, streaming, gimnasio), cargos recurrentes que subieron de precio sin avisar y una categoría que se lleva mucho más de lo que pensaba, como los pedidos de comida o las compras pequeñas. La herramienta agrupa por categoría y por comercio y compara con el mes anterior. Las suscripciones que encontró se pueden pasar a <a class="gold" href="/kesef/minuyim/">cuánto me cuesta de verdad</a>, y los gastos fijos al <a class="gold" href="/kesef/taktziv/">presupuesto familiar</a>.</p>
+  <h2>Cómo descargar el detalle de cargos de Isracard, Max y Cal</h2>
+  <p>En el sitio o la aplicación de la compañía de la tarjeta (Max, Isracard, Cal, American Express) entre en el detalle de cargos del mes y elija exportar a Excel. En el banco, en el detalle de la cuenta corriente, suele haber una opción parecida. Suba el archivo aquí; se lee en el propio celular y no se envía a ningún servidor. Y después de encontrar suscripciones que sobran: <a class="gold" href="/kesef/minuyim/">Gestión de suscripciones</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo descargo el estado de la tarjeta a Excel?</summary><p>Entre en el sitio o la aplicación de la compañía de la tarjeta, y en el detalle de cargos presione "Exportar a Excel" o "Descargar".</p></details>
+  <details><summary>¿Cómo encuentro suscripciones que olvidé?</summary><p>Suba el estado y la herramienta muestra todos los cargos recurrentes y las suscripciones en una lista aparte.</p></details>
+  <details><summary>¿El archivo se envía a un servidor?</summary><p>No. Se lee en el propio celular y el número de tarjeta no se guarda.</p></details>
+  <details><summary>¿Se puede subir un PDF?</summary><p>Sí, si contiene texto que se puede seleccionar. Las fotos o los PDF escaneados todavía no son compatibles.</p></details>
+  <details><summary>¿Cómo se descarga el archivo desde el sitio de la compañía de la tarjeta?</summary><p>En el área personal del sitio o de la aplicación de Max, Isracard o Cal hay una opción para exportar el detalle de cargos a Excel. Ese archivo se sube a la herramienta.</p></details>
+  <details><summary>¿Cómo encuentro suscripciones olvidadas en la tarjeta de crédito?</summary><p>Suba el archivo del estado y la herramienta marca los cargos que se repiten cada mes por un importe parecido. Así se ve una suscripción que ya no usa.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Análisis del estado de la tarjeta: a dónde fue el dinero y qué se cobra cada mes. El archivo se queda en el celular. Herramienta gratis}}

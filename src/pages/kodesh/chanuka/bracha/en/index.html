@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "chanuka_bracha_en",
+ "title": "Printable Hanukkah Cards – Make Yours Free | Gilad Rachamim's tools",
+ "description": "Printable Hanukkah cards: pick a greeting, design and picture, add your family name and send it on WhatsApp as an image. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.br-wrap{display:grid;gap:1rem}.br-prev{display:flex;justify-content:center}#br-canvas{width:100%;max-width:22rem;height:auto;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.br-g{border:0;margin:0;padding:0;display:grid;gap:.45rem}.br-g legend{font-weight:700;color:var(--cream);margin-bottom:.35rem;padding:0}.br-ch{display:flex;flex-wrap:wrap;gap:.45rem}.br-ch label{position:relative}.br-ch input{position:absolute;opacity:0;inset:0}.br-ch span{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.br-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.br-ch input:focus-visible+span{outline:2px solid var(--gold)}.br-f{display:grid;gap:.3rem;color:var(--body)}.br-f input{width:100%}.br-sug{display:flex;flex-wrap:wrap;gap:.35rem}.br-sug button{font-size:.88rem;padding:.3rem .7rem;border:1px dashed var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}.br-msg{color:var(--gold);min-height:1.4rem}@media(min-width:760px){.br-wrap{grid-template-columns:1fr 1fr;align-items:start}.br-prev{position:sticky;top:1rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What greeting do people say on Hanukkah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Happy Hanukkah\\\" or \\\"A blessed Hanukkah\\\", and some say \\\"Happy Festival of Lights\\\". You choose the greeting on the card.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add my family name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write a signature, and it appears on the card.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send it on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Send the image\\\", and on a phone choose WhatsApp on the share screen.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up and no watermark.\"}}, {\"@type\": \"Question\", \"name\": \"What should a Hanukkah greeting to staff say?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Something short and respectful: thanks for the year, and a wish for a happy Festival of Lights with health and success. Include the company name, with no inside jokes.\"}}, {\"@type\": \"Question\", \"name\": \"What are the Hanukkah candle lighting blessings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Lehadlik ner Chanukah\\\" and \\\"She'asah nissim la'avoteinu\\\", and on the first night also \\\"Shehecheyanu\\\". The full text is on the Hanukkah candle lighting page.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and there is nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-bracha-en.js\" defer></script>",
+ "og_title": "Printable Hanukkah Cards – Free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hanukkah blessings",
+   "/kodesh/chanuka/en/"
+  ],
+  [
+   "Greeting card",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">B"H</span>
+  <h1>Printable Hanukkah cards: design your greeting</h1>
+  <p class="sub">Choose a greeting and a design, write your family name, and send it as an image on WhatsApp. Free.</p>
+</header>
+
+<section class="k-sec" aria-label="The card">
+  <div class="br-wrap">
+    <div class="br-prev"><canvas id="br-canvas" width="1080" height="1350" role="img" aria-label="Preview of the greeting card"></canvas></div>
+    <div style="display:grid;gap:1rem">
+      <fieldset class="br-g"><legend>The blessing</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-greet" value="Happy Hanukkah!"><span>Happy Hanukkah!</span></label>
+          <label><input type="radio" name="br-greet" value="A blessed Hanukkah!"><span>A blessed Hanukkah!</span></label>
+          <label><input type="radio" name="br-greet" value="Happy Festival of Lights!"><span>Happy Festival of Lights!</span></label>
+        </div>
+      </fieldset>
+      <label class="br-f">Line under the greeting<input type="text" id="br-line" maxlength="90"></label>
+      <div class="br-sug" aria-label="Suggestions for the line">
+        <button type="button" data-line="Wishing you a festival of light, joy and miracles">Light, joy and miracles</button>
+        <button type="button" data-line="May we see miracles and wonders in these days too">Miracles in these days</button>
+        <button type="button" data-line="Adding more and more light, health and joy">Adding more light each night</button>
+      </div>
+      <label class="br-f">Signature<input type="text" id="br-sign" maxlength="40" placeholder="For example: The Cohen family"></label>
+      <fieldset class="br-g"><legend>The picture</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-art" value="chanukiya"><span>Menorah</span></label>
+          <label><input type="radio" name="br-art" value="candles"><span>Colorful candles</span></label>
+          <label><input type="radio" name="br-art" value="sevivon"><span>Dreidel</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="br-g"><legend>Colors</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-theme" value="zahav"><span>Gold at night</span></label>
+          <label><input type="radio" name="br-theme" value="shelleg"><span>White and gold</span></label>
+          <label><input type="radio" name="br-theme" value="tchelet"><span>Light blue</span></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="br-share">📤 Send the image</button>
+        <a class="btn btn-line" href="#" id="br-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Greeting as text</a>
+      </div>
+      <p class="br-msg" id="br-msg" aria-live="polite"></p>
+      <p class="note">On a phone the share screen opens and you choose WhatsApp there. On a computer the image is downloaded.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="br-more-h">
+  <h2 id="br-more-h">More for Hanukkah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/en/">To the family Hanukkah pack</a><a class="btn btn-line" href="/kodesh/chanuka/nerot/en/">The eight-candle board</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="More for Hanukkah">
+  <h2>More for Hanukkah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Hanukkah games (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Hanukkah crafts (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Hanukkah songs for children (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">Megillat Antiochus (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">The Book of Maccabees in brief (Hebrew)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hanukkah greetings to send on WhatsApp</h2>
+  <p>Instead of one more "Happy holiday" text message, send family and friends a designed Hanukkah card with your family name. It takes less than a minute.</p>
+  <h3>Choose and design</h3>
+  <p>The greeting: "Happy Hanukkah", "A blessed Hanukkah" or "Happy Festival of Lights". A line below: "Light, joy and miracles", "Miracles in these days" or "Adding more light each night". A picture of a menorah, colorful candles or a dreidel, and three color sets: gold at night, white and gold, or light blue.</p>
+  <p>On a phone the share screen opens, and you choose WhatsApp. You can also send the greeting as text. More greetings for every occasion: <a class="gold" href="/kodesh/brachot/">Heartfelt greetings (Hebrew)</a>.</p>
+  <h2>Hanukkah greetings: what to write</h2>
+  <p>The common greeting is "Happy Hanukkah" (Chanukah Sameach). Some wish "A blessed Hanukkah" or "Happy Festival of Lights", after the light of the candles. Under the greeting you can add a short line: "Light, joy and miracles", "Miracles in these days", or "Adding more light each night", like the candles added every evening. Sign with your family name, and that is enough. A short greeting gets read to the end.</p>
+  <h2>A Hanukkah card instead of a copied message</h2>
+  <p>On Hanukkah everyone gets many identical messages. A card with your name feels personal, even when you send it to all your contacts. Pick a menorah, colorful candles or a dreidel, and one of three color sets. No design software needed: a few taps and the card is ready. It suits family, friends, the building committee, clients and the preschool parents' group.</p>
+  <h3>When to send</h3>
+  <p>You can send it before the first candle, or on any of the eight days. If you send on Friday, send it before Shabbat begins. The card is sent as a regular image, so you can also post it to your status.</p>
+  <h3>Why it is free</h3>
+  <p>A holiday greeting shouldn't cost money, and shouldn't carry another site's watermark. The card is part of the family Hanukkah pack in our Jewish tools: no sign-up and no ads. Make as many cards as you like, a different one for each group.</p>
+<h2>Hanukkah greetings by recipient</h2>
+  <p>One greeting doesn't suit everyone. Here are a few short ideas you can copy into the card above and reword in your own way.</p>
+  <h3>Hanukkah greetings for family</h3>
+  <p>"May we have a festival of light, of warm sufganiyot and of evenings around the menorah together. Happy Hanukkah, we love you." Or: "Just as we add a candle each evening, may we add light and joy to our home every day. Happy Festival of Lights!"</p>
+  <h3>Hanukkah greetings for staff and clients</h3>
+  <p>"Thank you for a year of working together. We wish you and your families a happy Festival of Lights, full of light, health and success." A greeting to staff is best kept short, with the company name on the card, and without inside jokes that not everyone will understand.</p>
+  <h3>Hanukkah greetings for children and preschool</h3>
+  <p>"Happy Hanukkah! May you spin like a dreidel, shine like a candle and be as sweet as a sufganiyah." For children a colorful card with a picture works well, and you can also send them <a href="/kodesh/chanuka/tzviya/en/">a Hanukkah coloring page</a> to color and send back.</p>
+  <h3>And what blessing is said over the candles?</h3>
+  <p>Some people who search for "Hanukkah blessings" are really looking for <b>the candle lighting blessings</b>: "Lehadlik ner Chanukah", "She'asah nissim la'avoteinu", and on the first night also "Shehecheyanu". The full text, with "Hanerot Halalu" and "Ma'oz Tzur" and lighting times by city, is on the page <a href="/kodesh/chanuka/nerot/en/">Hanukkah candle lighting</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What greeting do people say on Hanukkah?</summary><p>"Happy Hanukkah" or "A blessed Hanukkah", and some say "Happy Festival of Lights". You choose the greeting on the card.</p></details>
+  <details><summary>Can I add my family name?</summary><p>Yes. Write a signature, and it appears on the card.</p></details>
+  <details><summary>How do I send it on WhatsApp?</summary><p>Tap "Send the image", and on a phone choose WhatsApp on the share screen.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up and no watermark.</p></details>
+  <details><summary>What should a Hanukkah greeting to staff say?</summary><p>Something short and respectful: thanks for the year, and a wish for a happy Festival of Lights with health and success. Include the company name, with no inside jokes.</p></details>
+  <details><summary>What are the Hanukkah candle lighting blessings?</summary><p>"Lehadlik ner Chanukah" and "She'asah nissim la'avoteinu", and on the first night also "Shehecheyanu". The full text is on the Hanukkah candle lighting page.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and there is nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

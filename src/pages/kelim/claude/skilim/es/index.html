@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "claude_skilim_es",
+ "title": "Skills de Claude: descárguelas gratis",
+ "description": "Skills de Claude en hebreo: copie o descargue 12 como SKILL.md o zip para claude.ai e instálelas en 3 líneas. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-os{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.ms-os.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.ms-oss{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.ms-barw{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:.4rem 0 1rem}#ms-bar{height:100%;width:0;background:var(--cta,var(--gold));transition:width .25s}.ms-step{padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:.7rem}.ms-step.ok{border-color:var(--gold-soft);background:rgba(216,179,95,.06)}.ms-step label{display:flex;gap:.6rem;align-items:flex-start;color:var(--cream);font-weight:700;font-size:1.05rem;cursor:pointer}.ms-step input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none}.ms-step p{color:var(--parchment);line-height:1.7;margin:.4rem 0 0}.ms-cmd{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;padding:.7rem .85rem;border:1px solid var(--gold-soft);border-radius:12px;background:#14202b;color:#e9f5e1;white-space:pre-wrap;word-break:break-word;margin:.5rem 0;unicode-bidi:plaintext}.sk-grid{display:grid;gap:.8rem}@media(min-width:760px){.sk-grid{grid-template-columns:1fr 1fr}}.sk-card{padding:1rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.sk-card h3{color:var(--cream);margin-bottom:.3rem}.sk-card p{color:var(--parchment);line-height:1.65;margin:.3rem 0}.sk-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sk-pre{direction:rtl;white-space:pre-wrap;word-break:break-word;max-height:20rem;overflow:auto;padding:.7rem;border-radius:10px;background:#14202b;color:#e9f5e1;font-size:.85rem;line-height:1.6;margin-top:.5rem}.mc-tabs{display:flex;gap:.45rem;margin-bottom:1rem}.mc-tab{min-height:44px;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.mc-tab.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.mc-grid{display:grid;gap:1rem}@media(min-width:860px){.mc-grid{grid-template-columns:1fr 1fr}}.mc-grid textarea,.mc-grid input{width:100%;box-sizing:border-box}#mc-out{direction:rtl;white-space:pre-wrap;word-break:break-word;padding:.85rem;border:1px solid var(--gold-soft);border-radius:12px;background:#14202b;color:#e9f5e1;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.65;min-height:14rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es SKILL.md?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un archivo de texto que le enseña a Claude una tarea: un encabezado con la descripción y cuándo activarlo, y luego las instrucciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se coloca el skill?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En ~/.claude/skills/nombre/SKILL.md para todos los proyectos, o en .claude/skills dentro de un proyecto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se sube un skill a claude.ai?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Descargue con el botón zip para claude.ai y suba el archivo en los ajustes, si su plan lo permite.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los skills son gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La descarga es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden editar los skills?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y conviene. Es un archivo de texto común y puede adaptarlo a sus necesidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los skills son seguros?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo incluyen instrucciones de escritura y revisión, sin ejecutar comandos. Aun así, lea cada skill antes de activarlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre un skill y CLAUDE.md?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"CLAUDE.md se lee siempre y describe el proyecto. Un skill se carga solo cuando hace falta y describe una sola tarea.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos skills se pueden tener?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Muchos. Solo la descripción corta se carga siempre, y el contenido se carga cuando el skill es relevante.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo escribo mi propio skill?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En el generador usted completa un formulario y recibe un SKILL.md listo para copiar o descargar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es un sitio oficial de Anthropic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No, es un sitio independiente creado como proyecto de jésed.\"}}]}</script>",
+ "foot": "<script src=\"/assets/claude-core-es.js\" defer></script><script src=\"/assets/claude-skilim-data-es.js\" defer></script><script src=\"/assets/claude-skilim-es.js\" defer></script>",
+ "og_title": "Skills de Claude: descárguelas gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Claude Code",
+   "/kelim/claude/es/"
+  ],
+  [
+   "Skills para Claude",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Skills de Claude para descargar, en hebreo</h1>
+  <p class="sub">Una biblioteca de doce skills en hebreo. Copie, descargue SKILL.md o un zip para claude.ai y colóquelo en la carpeta. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool">
+  <div class="field"><label for="sk-q">Buscar un skill</label><input id="sk-q" type="search" placeholder="Por ejemplo: resumen, Git, prueba"></div>
+  <p><b id="sk-count"></b> skills · <button class="btn btn-gold btn-sm" type="button" id="sk-all">Descargar todos en un zip</button></p>
+  <div class="sk-grid" id="sk-list"></div>
+  <p class="disclaimer">Los skills son generales y editables. Lea cada skill antes de activarlo y adáptelo a su trabajo. Sitio independiente, no es un sitio oficial de Anthropic. Claude es un nombre de producto de Anthropic.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Skills para Claude: qué son y cómo se usan</h2>
+  <h3>Qué es un skill para Claude</h3>
+  <p>Un skill es una carpeta con un solo archivo llamado SKILL.md. El archivo tiene un encabezado corto que explica cuándo activarlo y, debajo, instrucciones en hebreo: qué hacer, en qué orden y qué está prohibido. Claude carga el skill solo cuando el pedido coincide, así que puede tener muchos skills sin desperdiciar espacio.</p>
+  <h3>Cómo usar un skill en tres líneas</h3>
+  <ul>
+  <li>Copie el skill o descargue SKILL.md desde la tarjeta.</li>
+  <li>Guárdelo en<code dir="ltr">~/.claude/skills/nombre-del-skill/SKILL.md</code> (para todos los proyectos), o en<code dir="ltr">.claude/skills/</code> dentro de un proyecto.</li>
+  <li>Abra Claude Code y pida algo que corresponda; él reconocerá el skill solo.</li>
+  </ul>
+  <h3>Uso en claude.ai</h3>
+  <p>En el sitio y en la aplicación de Claude, un skill se sube como archivo zip en los ajustes. Cada tarjeta tiene un botón zip para claude.ai que prepara un zip con la carpeta y el archivo en la estructura correcta. La disponibilidad depende de su plan, así que revise los ajustes.</p>
+  <h3>Qué hay en la biblioteca</h3>
+  <p>Doce skills generales: fecha hebrea y calendario, documentos Word y PDF en hebreo, transcripción y explicación de un video de YouTube, ciclo de pruebas hasta que todo esté en verde, trabajo ordenado con Git, búsqueda sistemática de fallas, diario de trabajo al final de la sesión, resumen del trabajo para alguien no técnico, lista de verificación antes de publicar un sitio, revisión de posicionamiento orgánico de una página, seguimiento de errores que se repiten y mapa de arquitectura de un proyecto. Cada uno empieza con una línea que dice cuándo activarlo.</p>
+  <h3>Cómo editar un skill a su medida</h3>
+  <p>Abra SKILL.md en cualquier editor de texto y cambie las instrucciones a su lenguaje: para quién escribe, en qué tono y con qué extensión. Luego agregue a la línea de descripción las palabras que usted suele decir, para que Claude reconozca cuándo activarlo. Si quiere un skill desde cero, el <a class="gold" href="/kelim/claude/mecholel/">generador de skills</a> le arma uno a partir de un formulario.</p>
+  <h3>Estructura de un buen skill</h3>
+  <ul>
+  <li><b>Nombre</b> corto, en letras latinas o en hebreo, sin espacios.</li>
+  <li><b>Descripción</b> que diga qué hace el skill y cuándo activarlo, incluidas las palabras que usted usa.</li>
+  <li><b>Pasos</b> numerados y cortos, una acción cada uno.</li>
+  <li><b>Qué está prohibido</b>: líneas claras, por ejemplo "no inventar datos".</li>
+  <li><b>Formato del resultado</b> si le importa cómo se ve la respuesta.</li>
+  </ul>
+  <h3>Seguridad: lea antes de instalar</h3>
+  <p>Un skill son instrucciones que Claude va a ejecutar, así que lea cada skill que descargue, de aquí o de cualquier otro lugar, antes de activarlo. Un skill que pide ejecutar comandos, acceder a archivos personales o enviar información hacia afuera merece sospecha. Los skills de aquí solo incluyen instrucciones de escritura y revisión.</p>
+  <h3>¿Skill o CLAUDE.md?</h3>
+  <p>CLAUDE.md describe el proyecto completo y Claude lo lee siempre: idioma, comandos, reglas. Un skill describe una sola tarea que se repite y se carga solo cuando hace falta. Regla práctica: si vale para cada conversación, va en CLAUDE.md; si es una tarea, es un skill. <a class="gold" href="/kelim/claude/mecholel/">el generador</a> sabe armar los dos.</p>
+  <h3>Por qué en hebreo</h3>
+  <p>La mayoría de los skills de internet están escritos en inglés. Un skill en hebreo contiene las palabras que usted realmente dice, por eso se activa cuando hace falta y devuelve respuestas en el tono que quiere. Así también es más fácil compartirlo con colegas a quienes les cuesta leer en inglés.</p>
+  <h3>Descargar toda la biblioteca</h3>
+  <p>El botón en la parte superior de la lista descarga un solo zip con todos los skills, cada uno en su propia carpeta, de modo que puede extraerlo directamente en <code dir="ltr">~/.claude/skills</code>. Si recién empieza, es mejor comenzar con uno o dos skills y ver cómo Claude los usa.</p>
+  <h3>Los siguientes pasos</h3>
+  <p>Si todavía no lo instaló, empiece por la <a class="gold" href="/kelim/claude/kod-lamatchilim/">guía de Claude Code para principiantes (en hebreo)</a>. Además, <a class="gold" href="/kelim/tochen/">herramientas para crear contenido</a> y <a class="gold" href="/kelim/tamlul/">transcripción</a> complementan el trabajo con texto, y la <a class="gold" href="/kelim/claude/">página principal de la sección</a> muestra todas las herramientas.</p>
+  <h3>Skill frente a una instrucción normal en el chat</h3>
+  <p>Puede escribirle a Claude las instrucciones cada vez, pero entonces tiene que copiarlas, olvida una parte y vuelve a explicar. Un skill guarda las instrucciones en un solo lugar y usted solo tiene que decir lo que quiere. Cuando una tarea se repite más de tres veces, conviene convertirla en skill.</p>
+  <h3>Cómo comprobar que el skill funciona</h3>
+  <p>Abra Claude Code, pida una tarea que debería activar el skill y compruebe que la respuesta se vea como usted la definió. Si no, casi siempre el problema está en la descripción: no incluye las palabras que usted dijo. Agréguelas a la línea de descripción y pruebe otra vez. También puede preguntarle a Claude "¿qué skills tiene?" y ver que el skill aparezca en la lista.</p>
+  <h3>Compartir skills en un equipo</h3>
+  <p>Un skill en la carpeta del proyecto, dentro de <bdi dir="ltr">.claude/skills</bdi>, sube con el código a Git, y todos los que trabajan en el proyecto lo reciben. Así todo el equipo escribe con el mismo estilo y revisa con las mismas reglas. <a class="gold" href="/kelim/tichnut/git/">Comandos de Git (en hebreo)</a> explican cómo guardar y subir.</p>
+  <h3>Skills que conviene escribir primero</h3>
+  <ul>
+  <li>Una tarea que hace cada semana, como un resumen o un informe.</li>
+  <li>Su estilo de escritura: extensión, tono y palabras que no le gustan.</li>
+  <li>Una revisión antes de enviar, por ejemplo de hebreo y enlaces.</li>
+  <li>Una explicación de errores en lenguaje sencillo, con los pasos para corregirlos.</li>
+  </ul>
+  <p class="note">Sitio independiente, no es un sitio oficial de Anthropic. Claude es un nombre de producto de Anthropic.</p>
+</section>
+<section class="k-sec" aria-labelledby="kv-h">
+  <h2 id="kv-h">¿Quiere construir herramientas así por su cuenta?</h2>
+  <p class="no-app">Las herramientas y los skills de aquí son gratis y seguirán siendo gratis. Para quien quiera acompañamiento abrí un grupo cerrado de WhatsApp: me preguntan por escrito y respondo, para principiantes y avanzados, y reciben un paquete de 30 pedidos ya preparados. Pago único de 18 <span lang="he" dir="rtl">₪</span>, con reembolso total dentro de los 14 días. Es independiente, no de parte de Anthropic.</p>
+  <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/">Detalles sobre el grupo (en hebreo)</a></p>
+  <p class="no-app">¿Quiere aprender a construir herramientas así por su cuenta? <a class="gold" href="/kelim/claude/kurs/" data-kurs="claude_domain">El curso completo: la herramienta que construye todas las herramientas (en hebreo)</a>.</p>
+  <p class="no-app">¿Ya trabaja con Claude Code? <a class="gold" href="/kelim/claude/chavilat-skilim/" data-kurs="skilim_free_pack">El paquete de skills "Constructor de herramientas" (en hebreo)</a>: 9 skills que funcionan juntos, desde la investigación hasta una herramienta en línea.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es SKILL.md?</summary><p>Un archivo de texto que le enseña a Claude una tarea: un encabezado con la descripción y cuándo activarlo, y luego las instrucciones.</p></details>
+  <details><summary>¿Dónde se coloca el skill?</summary><p>En<bdi dir="ltr">~/.claude/skills/nombre/SKILL.md</bdi> para todos los proyectos, o en<bdi dir="ltr">.claude/skills</bdi> dentro de un proyecto.</p></details>
+  <details><summary>¿Cómo se sube un skill a claude.ai?</summary><p>Descargue con el botón zip para claude.ai y suba el archivo en los ajustes, si su plan lo permite.</p></details>
+  <details><summary>¿Los skills son gratis?</summary><p>Sí. La descarga es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Se pueden editar los skills?</summary><p>Sí, y conviene. Es un archivo de texto común y puede adaptarlo a sus necesidades.</p></details>
+  <details><summary>¿Los skills son seguros?</summary><p>Solo incluyen instrucciones de escritura y revisión, sin ejecutar comandos. Aun así, lea cada skill antes de activarlo.</p></details>
+  <details><summary>¿Cuál es la diferencia entre un skill y CLAUDE.md?</summary><p>CLAUDE.md se lee siempre y describe el proyecto. Un skill se carga solo cuando hace falta y describe una sola tarea.</p></details>
+  <details><summary>¿Cuántos skills se pueden tener?</summary><p>Muchos. Solo la descripción corta se carga siempre, y el contenido se carga cuando el skill es relevante.</p></details>
+  <details><summary>¿Cómo escribo mi propio skill?</summary><p>En el <a class="gold" href="/kelim/claude/mecholel/">generador</a> usted completa un formulario y recibe un SKILL.md listo para copiar o descargar.</p></details>
+  <details><summary>¿Es un sitio oficial de Anthropic?</summary><p>No, es un sitio independiente creado como proyecto de jésed.</p></details>
+</section>
+<!--/seo-txt-->

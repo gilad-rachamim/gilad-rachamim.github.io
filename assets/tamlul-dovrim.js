@@ -3,7 +3,8 @@
 // על onnxruntime-web שכבר באתר); הטביעות מחולקות ל-N קבוצות (spectral clustering), וכל מילה מקבלת את מספר הדובר.
 // הפונקציות הטהורות מיוצאות כדי שאפשר לבדוק אותן ב-node.
 
-const MODEL_URL = '/assets/vendor/speaker/eres2net-sv-16k.onnx';
+const MODEL_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/speaker/eres2net-sv-16k.onnx';
+const WASM_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
 const MODEL_CACHE = 'tamlul-speaker-v1';
 const ORT_DIR = '/assets/vendor/onnxruntime-web/';
 const SR = 16000, FRAME = 400, SHIFT = 160, NFFT = 512, BINS = 80;
@@ -252,13 +253,29 @@ export function poolSize(nav) {
 // ---------- Web Worker ----------
 // אותו קובץ משמש גם כמנהל (מדבר עם הדף) וגם כמנוע חישוב (שהמנהל מפעיל במקביל).
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+  // הורדה עם שומר זמן: נעצרת רק אם 30 שניות לא הגיע כלום, כך שגם רשת איטית מסיימת. alive = סימן חיים לדף
+  const download = async url => {
+    const ac = new AbortController();
+    let timer, told = 0;
+    const kick = () => {
+      clearTimeout(timer); timer = setTimeout(() => ac.abort(), 30000);
+      if (Date.now() - told > 5000) { told = Date.now(); self.postMessage({ type: 'alive' }); }
+    };
+    try {
+      kick();
+      const r = await fetch(url, { signal: ac.signal });
+      // דף חסימה של סינון חוזר כ-200 עם HTML: לא לשמור אותו במטמון כאילו הוא המודל
+      if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) throw new Error('download ' + r.status);
+      const reader = r.body.getReader(), chunks = [];
+      for (;;) { const x = await reader.read(); if (x.done) break; chunks.push(x.value); kick(); }
+      return await new Blob(chunks).arrayBuffer();
+    } finally { clearTimeout(timer); }
+  };
   const getBytes = async url => {
     let c = null;
-    try { c = await caches.open(MODEL_CACHE); const hit = await c.match(url); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
-    const r = await fetch(url);
-    if (!r.ok) throw new Error('download ' + r.status);
-    const copy = r.clone(), buf = await r.arrayBuffer();
-    if (c) c.put(url, copy).catch(() => {});
+    try { c = await caches.open(MODEL_CACHE); const hit = await c.match(url) || await c.match(url.slice(url.indexOf('/assets/'))); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
+    const buf = await download(url);
+    if (c) c.put(url, new Response(buf)).catch(() => {});
     return buf;
   };
   const makeRunner = async (model, wasm) => {
@@ -295,7 +312,7 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   });
   // מביאים את המודל פעם אחת ומקימים מנועים; אם Worker מקונן לא נתמך או נכשל, מחשבים כאן
   const startEngine = async () => {
-    const [model, wasm] = await Promise.all([getBytes(MODEL_URL), getBytes(ORT_DIR + 'ort-wasm-simd-threaded.wasm')]);
+    const [model, wasm] = await Promise.all([getBytes(MODEL_URL), getBytes(WASM_URL)]);
     const want = poolSize(self.navigator), free = [], queue = [];
     if (want > 1 && typeof Worker === 'function') {
       const made = await Promise.allSettled(Array.from({ length: want }, () => helper(model, wasm)));

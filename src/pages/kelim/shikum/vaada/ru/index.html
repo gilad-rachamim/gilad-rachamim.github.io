@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "shikum_vaada_ru",
+ "title": "Подготовка к медкомиссии: лист для печати | Инструменты Гилада Рахамима",
+ "description": "Подготовка к медкомиссии в Битуах леуми или Минобороны: лист о том, что трудно в быту, что помогает, вопросы и что взять. Печать бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что рассказать на медкомиссии?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Что вам трудно в повседневной жизни, в обычный день. Лист упорядочивает это по темам.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли зачитывать с листа на комиссии?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Можно попросить. Можно и оставить копию.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, распечатайте или сохраните в PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент говорит, что мне положено?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Об этом спрашивайте лечащую организацию.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли получить лист фактов из медицинской папки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. В личной медицинской папке, на вкладке «Что просить», выберите 3, 6 или 12 месяцев и получите то, что в ней записано. Это самоотчёт, а не медицинская карта.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-vaada-ru.js\" defer></script>",
+ "og_title": "Подготовка к медкомиссии: не забыть, что хотел сказать",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Права и реабилитация",
+   "/kelim/shikum/ru/"
+  ],
+  [
+   "Подготовка к комиссии",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Подготовка к медкомиссии: Битуах леуми и Министерство обороны</h1>
+  <p class="sub">На комиссии всё забывается, а волнение делает своё. Заполните здесь дома, спокойно, и придите с одним листом: что мне трудно в быту и что я хочу спросить.</p>
+</header>
+<div class="tool no-print">
+  <div class="sk-note" id="va-demo" hidden><span>Это пример, чтобы было понятно, как выглядит лист. Сотрите и напишите своё.</span><button class="btn btn-line btn-sm" type="button" id="va-clear">Очистить пример</button></div>
+  <form class="k-form" id="va-form" novalidate>
+    <div class="field"><label for="va-what">На какую комиссию или встречу и когда?</label><input id="va-what" name="what" type="text" maxlength="80" placeholder="Медкомиссия, понедельник, 9:00"></div>
+    <div class="field"><label for="va-name">Моё имя <span class="opt">(необязательно)</span></label><input id="va-name" name="name" type="text" maxlength="40"></div>
+    <p class="mp-cat" style="color:var(--muted);margin:.6rem 0 .2rem">Что мне трудно в повседневной жизни? Пишите только то, что касается вас. Остальное пропустите.</p>
+    <div class="field"><label for="va-sheina">Сон</label><textarea id="va-sheina" name="sheina" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-avoda">Работа или учёба</label><textarea id="va-avoda" name="avoda" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-bait">Дома и в семье</label><textarea id="va-bait" name="bait" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-yetzia">Выход из дома, вождение, людные места</label><textarea id="va-yetzia" name="yetzia" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-rikuz">Концентрация и память</label><textarea id="va-rikuz" name="rikuz" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-guf">Тело и боли</label><textarea id="va-guf" name="guf" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-yom">Мой обычный день <span class="opt">(не самый лучший день и не самый худший)</span></label><textarea id="va-yom" name="yom" maxlength="600"></textarea></div>
+    <div class="field"><label for="va-ozer">Что и кто мне помогает <span class="opt">(лечение, лекарства, люди — по документам)</span></label><textarea id="va-ozer" name="ozer" maxlength="400"></textarea></div>
+    <div class="field"><label for="va-q">Какие вопросы задать <span class="opt">(по одному вопросу в строке)</span></label><textarea id="va-q" name="q" maxlength="600"></textarea></div>
+    <div class="field"><label for="va-lehavi">Что взять с собой <span class="opt">(необязательно)</span></label><input id="va-lehavi" name="lehavi" type="text" maxlength="160"></div>
+    <div class="field"><label>Оформление листа</label>
+      <div class="sk-chips" id="va-theme"><button type="button" data-t="lavan">Белый (экономит чернила)</button><button type="button" data-t="zayit">Оливковый</button><button type="button" data-t="klaf">Пергамент</button></div></div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="va-print">Распечатать / сохранить PDF</button>
+    <a class="btn btn-line btn-sm" href="#" id="va-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить себе в WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="va-new">Новый лист (очистить)</button>
+  </div>
+  <h2 style="text-align:center;font-family:var(--serif);color:var(--cream);margin-top:1rem">Так будет выглядеть лист</h2>
+</div>
+<div id="va-card" class="sk-card t-lavan"></div>
+<div class="tool no-print">
+  <h2 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">Несколько полезных советов</h2>
+  <ul class="sk-tips">
+    <li>Опишите обычный день, а не самый лучший. Помогает и один пример за последнюю неделю.</li>
+    <li>Если трудно говорить, можно попросить зачитать с листа или оставить копию.</li>
+    <li>Сопровождающий — по возможности заранее спросите об этом у лечащей организации.</li>
+    <li>Документы разложите в<a href="/kelim/shikum/tik/en/">папке документов (на английском)</a>, а после комиссии запишите в<a href="/kelim/shikum/yoman/en/">дневнике обращений (на английском)</a> , что было сказано.</li>
+  </ul>
+  <p class="disclaimer">Инструмент помогает упорядочить, что рассказать и что спросить. Он не даёт медицинских или юридических консультаций и не определяет, что вам положено. Об этом спрашивайте лечащую организацию, врача или сверяйтесь с документами. Написанное хранится только в этом телефоне.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 Сами права — в Shikum App (на иврите)</b><br>Что происходит на комиссии и что там говорить? <a class="gold" href="https://shikum.app/zchuyot/vaada-refuit" target="_blank" rel="noopener">Медкомиссия в отделе реабилитации</a> подробно разобрана в Shikum App, на сайте нашего партнёра (на иврите). Там же есть <a class="gold" href="https://shikum.app/committee/prep" target="_blank" rel="noopener">личная подготовка к комиссии</a>.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Лист подготовки к комиссии: что трудно в быту и что спросить, одна страница для печати. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Прийти на комиссию с одним упорядоченным листом</h2>
+  <p>На комиссии волнение делает своё, и многое забывается. Заполните дома, спокойно, что трудно в быту: сон, работа, дом и семья, выход из дома, концентрация и память, тело и боли. Добавьте обычный день, что и кто помогает, и вопросы, которые хотите задать.</p>
+  <h3>Несколько полезных советов</h3>
+  <p>Опишите обычный день, а не самый лучший. Помогает и один пример за последнюю неделю. Если трудно говорить, можно попросить зачитать с листа или оставить копию.</p>
+  <p>Инструмент не даёт медицинских или юридических консультаций и не определяет, что вам положено. Об этом спрашивайте лечащую организацию. Документы разложите в<a class="gold" href="/kelim/shikum/tik/en/">папке документов (на английском)</a>, а после комиссии запишите в<a class="gold" href="/kelim/shikum/yoman/en/">дневнике обращений (на английском)</a>.</p>
+  <p>Перед комиссией стоит прочитать: <a class="gold" href="/kelim/zchuyot-nechei-tzahal/en/">Права инвалидов ЦАХАЛа и признание в Минобороны (на английском)</a></p>
+  <h2>Подготовка к медкомиссии: что приготовить заранее</h2>
+  <p>Время на комиссии короткое, и всё запомнить трудно. Поэтому стоит прийти с тремя вещами: листом с описанием того, что трудно в быту, свежими медицинскими документами и списком вопросов. На листе пишите только то, что касается вас, остальное пропускайте. Перед комиссией прочтите его один раз спокойно, а на комиссии можно заглядывать в него, чтобы ничего не забыть. Его можно распечатать или сохранить в PDF.</p>
+  <h2>Подготовка к медкомиссии с фактами из дневника</h2>
+  <p>Трудно по памяти восстановить, что происходило в последние месяцы. Тот, кто ведёт записи в<a class="gold" href="/kelim/briut/tik-refui/">личной медицинской папке (на иврите)</a> , может получить из неё <a class="gold" href="/kelim/briut/tik-refui/">лист фактов для комиссии (на иврите)</a>: откройте папку, вкладку «Что просить», и выберите 3, 6 или 12 месяцев. В листе появится только то, что записано в папке: что происходило, записи, а также испробованные методы лечения и лекарства. Это самоотчёт, не медицинская карта и не определение права на выплаты. Просмотрите его перед тем, как отдавать.</p>
+  <h2>Медкомиссия в Битуах леуми или Минобороны</h2>
+  <p>Лист подходит для медкомиссии в Битуах леуми, для комиссии или встречи в отделе реабилитации Министерства обороны, а также для приёма у врача или социального работника. Напишите вверху, на какую комиссию и когда. Хотите прийти с сопровождающим? По возможности заранее спросите об этом у лечащей организации. В Битуах леуми есть и бесплатная служба консультаций и подготовки к комиссиям — центры «Яд мехавенет». Эта страница не заменяет их, а помогает прийти подготовленным.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструмент — часть проекта инструментов Гилада Рахамима, созданного, чтобы облегчить жизнь тем, кто борется с бюрократией. Нет регистрации и рекламы, а написанное хранится только в телефоне и никуда не отправляется.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что рассказать на медкомиссии?</summary><p>Что вам трудно в повседневной жизни, в обычный день. Лист упорядочивает это по темам.</p></details>
+  <details><summary>Можно ли зачитывать с листа на комиссии?</summary><p>Можно попросить. Можно и оставить копию.</p></details>
+  <details><summary>Можно распечатать?</summary><p>Да, распечатайте или сохраните в PDF.</p></details>
+  <details><summary>Инструмент говорит, что мне положено?</summary><p>Нет. Об этом спрашивайте лечащую организацию.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+  <details><summary>Можно ли получить лист фактов из медицинской папки?</summary><p>Да. В личной медицинской папке, на вкладке «Что просить», выберите 3, 6 или 12 месяцев и получите то, что в ней записано. Это самоотчёт, а не медицинская карта.</p></details>
+</section>
+<!--/seo-txt-->

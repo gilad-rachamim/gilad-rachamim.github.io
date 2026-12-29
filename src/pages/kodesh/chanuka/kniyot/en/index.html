@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "chanuka_kniyot_en",
+ "title": "Hanukkah Candle and Oil Calculator – Shop List | Gilad Rachamim's tools",
+ "description": "Hanukkah candle and oil calculator: choose how many menorahs you light and get a ready shopping list of oil, wicks or candles to share or print.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.kn-f{display:grid;gap:.9rem}.kn-num{display:flex;align-items:center;gap:.5rem}.kn-num input{width:5rem;text-align:center;font-size:1.4rem;font-weight:700}.kn-num button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--gold-soft);background:none;color:var(--gold);font-size:1.5rem;cursor:pointer}.kn-lab{font-weight:700;color:var(--cream);margin:0 0 .35rem}.kn-ch{display:flex;flex-wrap:wrap;gap:.45rem}.kn-ch label{position:relative}.kn-ch input{position:absolute;opacity:0;inset:0}.kn-ch span{display:inline-block;padding:.5rem 1rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.kn-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.kn-ch input:focus-visible+span{outline:2px solid var(--gold)}.kn-row{display:grid;gap:.3rem;color:var(--body)}.kn-row input,.kn-row select{max-width:14rem}.kn-tbl{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:1.05rem}.kn-tbl td{padding:.65rem .3rem;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}.kn-tbl td b{color:var(--cream)}.kn-tbl small{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem;line-height:1.5}.kn-tbl td.t{text-align:left;font-family:var(--serif);font-size:1.25rem;color:var(--gold);white-space:nowrap}.kn-sum{color:var(--cream);font-weight:700}.kn-st{color:var(--muted);font-size:.9rem;line-height:1.6}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub{display:none!important}body{background:#fff!important}.kn-tbl td,.kn-tbl td b,.kn-tbl td.t,.kn-sum,h1,h2{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How many candles do I need for Chanukah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 candles per menorah for all eight nights, including the shamash. With several menorahs, multiply. The calculator does it for you.\"}}, {\"@type\": \"Question\", \"name\": \"How much olive oil do I need for Chanukah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the cup size and the number of menorahs. Enter how many ml per cup and see how many bottles you need.\"}}, {\"@type\": \"Question\", \"name\": \"How long does the candle need to burn?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At least half an hour. So check that the cup holds enough oil.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on WhatsApp or by printing.\"}}, {\"@type\": \"Question\", \"name\": \"How many candles should I buy for the whole holiday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 candles per menorah, including the shamash. With several menorahs at home, multiply; the calculator does it for you.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-kniyot-en.js\" defer></script>",
+ "og_title": "Hanukkah candle and oil calculator – shopping list",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hanukkah blessings",
+   "/kodesh/chanuka/en/"
+  ],
+  [
+   "Shopping calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">BS"D</span>
+  <h1>Hanukkah candle and oil calculator – shopping list</h1>
+  <p class="sub">How much oil, how many wicks or candles for all eight nights? Choose, and get a ready list.</p>
+</header>
+
+<section class="k-sec no-print" aria-label="Your home">
+  <div class="kn-f">
+    <div>
+      <p class="kn-lab" id="kn-n-l">How many menorahs are lit at home?</p>
+      <div class="kn-num"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" id="kn-n" min="1" max="30" inputmode="numeric" aria-labelledby="kn-n-l"><button type="button" data-step="1" aria-label="More">+</button></div>
+    </div>
+    <div>
+      <p class="kn-lab">What do you light with?</p>
+      <div class="kn-ch">
+        <label><input type="radio" name="kn-kind" value="oil"><span>Olive oil and wicks</span></label>
+        <label><input type="radio" name="kn-kind" value="candles"><span>Candles</span></label>
+      </div>
+    </div>
+    <label class="kn-row">The shamash
+      <select id="kn-shamash"><option value="candle">Candle</option><option value="oil">Cup of oil</option></select>
+    </label>
+    <label class="kn-row" id="kn-ml-row">Oil per cup (ml)
+      <input type="number" id="kn-ml" min="5" max="200" step="5" inputmode="numeric">
+      <span class="kn-st">The light needs to burn for at least half an hour. Check how much your cup holds.</span>
+    </label>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="kn-res-h">
+  <h2 id="kn-res-h">Shopping list</h2>
+  <p class="kn-sum" id="kn-sum"></p>
+  <table class="kn-tbl"><tbody id="kn-rows"></tbody></table>
+  <p class="kn-st">The figures are approximate. Buy a little extra so you do not run out in the middle of the holiday.</p>
+  <div class="actions no-print">
+    <a class="btn btn-gold" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the list</a>
+    <button class="btn btn-line" type="button" id="kn-print">Print</button>
+  </div>
+</section>
+
+<section class="k-sec no-print" aria-labelledby="kn-more-h">
+  <h2 id="kn-more-h">More for Chanukah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/nerot/en/">Eight-candle schedule</a><a class="btn btn-line" href="/kodesh/chanuka/matkonim/en/">Recipes for sufganiyot and latkes</a><a class="btn btn-line" href="/kodesh/chanuka/en/">To the family Chanukah pack</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="More for Chanukah">
+  <h2>More for Chanukah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/en/">Chanukah games</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/en/">Chanukah crafts</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/en/">Chanukah songs for children</a><a class="btn btn-line" href="/kodesh/chanuka/megila/en/">Scroll of Antiochus</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/en/">The Books of the Maccabees in brief</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How much olive oil and how many candles for Chanukah</h2>
+  <p>Over the eight nights of Chanukah you light 44 candles for each menorah, including the shamash. With several menorahs at home, and with cups of oil, the math gets complicated. Choose how many menorahs you light and with what, and get a ready shopping list.</p>
+  <h3>Olive oil or candles</h3>
+  <p>With oil: how much you need based on the size of your cups, and how many wicks. With candles: how many packs. You can choose whether the shamash is a candle or a cup of oil. The light must burn for at least half an hour, so check how much your cup holds.</p>
+  <p>The figures are approximate, so buy a little extra. Send the list on WhatsApp or print it. Also: <a class="gold" href="/kodesh/chanuka/nerot/en/">candle lighting times</a> and<a class="gold" href="/kodesh/chanuka/matkonim/en/">Recipes for sufganiyot and latkes</a>.</p>
+  <p><p>And for the children during preparations: <a class="gold" href="/kodesh/chanuka/tzviya/en/">Printable Chanukah coloring pages</a>.</p></p>
+  <h3>How many candles for eight nights</h3>
+  <p>On Chanukah you light one more candle each night, from one to eight, plus a shamash. That's 44 candles in total for each menorah. In a family where several people light, multiply by the number of menorahs. The calculator does the math and adds how much oil according to the size of the cups.</p>
+  <h3>How much oil per cup</h3>
+  <p>The lights must burn for at least half an hour. Check how many ml your cup holds and enter it. Those lighting with olive oil also need wicks, and if you light with candles, you'll see how many packs to buy. The shamash can be a candle or a cup of oil. You can print the list and take it to the store.</p>
+  <h3>Free, for the public good</h3>
+  <p>There's no payment, subscription or ads here, and no need to sign up. The page was built so anyone can use it easily, from a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Quick math</h3>
+  <p>44 candles for the whole holiday, including the shamash candles.</p>
+</section>
+<section class="k-sec"><h2>Using the Chanukah shopping list</h2><p>Set the number of menorahs to match your home, then choose oil with wicks or candles, and whether the shamash is a candle or a cup of oil. If you light with oil, measure one of your own cups first, because the amount of oil depends on how many milliliters each cup holds. The light needs to burn for at least half an hour. When the list is ready, send it on WhatsApp to whoever is doing the shopping, or print it and take it with you. The figures are approximate, so buy a little extra.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many candles do I need for Chanukah?</summary><p>44 candles per menorah for all eight nights, including the shamash. With several menorahs, multiply. The calculator does it for you.</p></details>
+  <details><summary>How much olive oil do I need for Chanukah?</summary><p>It depends on the cup size and the number of menorahs. Enter how many ml per cup and see how many bottles you need.</p></details>
+  <details><summary>How long does the candle need to burn?</summary><p>At least half an hour. So check that the cup holds enough oil.</p></details>
+  <details><summary>Can I send the list?</summary><p>Yes, on WhatsApp or by printing.</p></details>
+  <details><summary>How many candles should I buy for the whole holiday?</summary><p>44 candles per menorah, including the shamash. With several menorahs at home, multiply; the calculator does it for you.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

@@ -27,8 +27,8 @@
   "input": "sh-amt",
   "menu": "להמיר לשקלים לפי השער היציג"
  },
- "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"preconnect\" href=\"https://kelim-shaar.gilad4049.workers.dev\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך ממירים דולר לשקל?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"מכפילים את הסכום בדולרים בשער הדולר. בממיר שבדף מקלידים את הסכום, והתוצאה בשקלים מופיעה מיד, לפי השער היציג של בנק ישראל.\"}},{\"@type\":\"Question\",\"name\":\"מה שער הדולר היום?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"השער היציג האחרון מופיע בראש הדף, עם תאריך הפרסום. בשישי, בשבת ובחג נשאר השער האחרון שפורסם.\"}},{\"@type\":\"Question\",\"name\":\"למה בכרטיס האשראי חויבתי ביותר?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"חברות האשראי והבנקים ממירים לפי שער שכולל עמלה ומרווח, ולכן החיוב גבוה מעט מהשער היציג.\"}},{\"@type\":\"Question\",\"name\":\"אפשר להמיר משקלים לדולרים?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. בשדה \\\"כיוון\\\" בוחרים \\\"משקלים למטבע\\\", ומקבלים כמה דולרים שווה הסכום בשקלים.\"}},{\"@type\":\"Question\",\"name\":\"אפשר לבדוק לפי תאריך של חשבונית?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. בוחרים את התאריך, והכלי מביא את השער היציג של אותו יום. לחישוב הפרש בין יום החשבונית ליום התשלום יש כפתור \\\"הפרשי שער\\\".\"}},{\"@type\":\"Question\",\"name\":\"המרת דולר לשקל כאן בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הממיר בחינם, בלי הרשמה ובלי פרסומות, ואין הגבלה על מספר ההמרות.\"}}]}</script>",
- "foot": "<script src=\"/assets/cheshbon.js\" defer></script><script src=\"/assets/cheshbon-shaar.js\" defer></script>"
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"preconnect\" href=\"https://kelim-shaar.gilad4049.workers.dev\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך ממירים דולר לשקל?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"מכפילים את הסכום בדולרים בשער הדולר. בממיר שבדף מקלידים את הסכום, והתוצאה בשקלים מופיעה מיד, לפי השער היציג של בנק ישראל.\"}},{\"@type\":\"Question\",\"name\":\"מה שער הדולר היום?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"השער היציג האחרון מופיע בראש הדף, עם תאריך הפרסום. בשישי, בשבת ובחג נשאר השער האחרון שפורסם.\"}},{\"@type\":\"Question\",\"name\":\"למה בכרטיס האשראי חויבתי ביותר?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"חברות האשראי והבנקים ממירים לפי שער שכולל עמלה ומרווח, ולכן החיוב גבוה מעט מהשער היציג.\"}},{\"@type\":\"Question\",\"name\":\"אפשר להמיר משקלים לדולרים?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. בשדה \\\"כיוון\\\" בוחרים \\\"משקלים למטבע\\\", ומקבלים כמה דולרים שווה הסכום בשקלים.\"}},{\"@type\":\"Question\",\"name\":\"אפשר לבדוק לפי תאריך של חשבונית?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. בוחרים את התאריך, והכלי מביא את השער היציג של אותו יום. לחישוב הפרש בין יום החשבונית ליום התשלום יש כפתור \\\"הפרשי שער\\\".\"}},{\"@type\":\"Question\",\"name\":\"המרת דולר לשקל כאן בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הממיר בחינם, בלי הרשמה ובלי פרסומות, ואין הגבלה על מספר ההמרות.\"}}, {\"@type\": \"Question\", \"name\": \"איך יודעים כמה עמלת המרה גבו ממני?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כותבים ב\\\"כמה עמלה גבו ממני\\\" את הסכום בדולרים, את מה שירד בשקלים ואת התאריך, ומקבלים את ההפרש באחוזים ובשקלים מול השער היציג של אותו יום. תאריך ההמרה בפועל יכול להיות שונה, ולכן זו הערכה.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon.js\" defer></script><script src=\"/assets/cheshbon-shaar.js\" defer></script><script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/shaar-amla.js\" defer></script>"
 } -->
 <header class="k-hero">
   <h1>שער הדולר היום: דולר שקל</h1>
@@ -75,6 +75,19 @@
   </form>
   <div id="sm-out" hidden></div>
 
+  <form class="k-form no-print" id="am-form" novalidate>
+    <h2>כמה עמלה גבו ממני?</h2>
+    <p class="hint">קניתם בדולרים או המרתם? כתבו כמה דולרים, כמה ירד בשקלים ומתי – ותראו את אחוז העמלה והמרווח מול השער היציג של אותו יום.</p>
+    <div class="row2">
+      <div class="field"><label for="am-usd">כמה דולרים</label><input id="am-usd" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="100"></div>
+      <div class="field"><label for="am-ils">כמה ירד בשקלים</label><input id="am-ils" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="330"></div>
+      <div class="field"><label for="am-date">תאריך החיוב או ההמרה</label><input id="am-date" type="date"></div>
+    </div>
+    <div class="btns"><button class="btn btn-line" type="button" id="am-ex" style="min-height:44px">לראות דוגמה</button></div>
+  </form>
+  <div id="am-res" aria-live="polite"></div>
+  <div id="am-bar"></div>
+
   <p class="src">המקור: בנק ישראל – השערים היציגים שהוא מפרסם בכל יום עסקים. ביום בלי שער (שישי, שבת, חג, או לפני הפרסום של היום) משתמשים בשער היציג האחרון שפורסם לפניו, והכלי כותב מאיזה תאריך הוא. השערים מגיעים דרך שרת קטן של האתר, כי בנק ישראל לא מאפשר לדפדפן לקרוא אותם ישירות; הסכומים שמקלידים לא נשלחים לשום מקום.</p>
   <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="שער יציג של בנק ישראל להיום ולכל תאריך, עם ממיר והפרשי שער – בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר</a></div>
 </div>
@@ -108,5 +121,6 @@
   <details><summary>אפשר להמיר משקלים לדולרים?</summary><p>כן. בשדה "כיוון" בוחרים "משקלים למטבע", ומקבלים כמה דולרים שווה הסכום בשקלים.</p></details>
   <details><summary>אפשר לבדוק לפי תאריך של חשבונית?</summary><p>כן. בוחרים את התאריך, והכלי מביא את השער היציג של אותו יום. לחישוב הפרש בין יום החשבונית ליום התשלום יש כפתור "הפרשי שער".</p></details>
   <details><summary>המרת דולר לשקל כאן בחינם?</summary><p>כן. הממיר בחינם, בלי הרשמה ובלי פרסומות, ואין הגבלה על מספר ההמרות.</p></details>
+  <details><summary>איך יודעים כמה עמלת המרה גבו ממני?</summary><p>כותבים ב&quot;כמה עמלה גבו ממני&quot; את הסכום בדולרים, את מה שירד בשקלים ואת התאריך, ומקבלים את ההפרש באחוזים ובשקלים מול השער היציג של אותו יום. תאריך ההמרה בפועל יכול להיות שונה, ולכן זו הערכה.</p></details>
 </section>
 <!--/seo-txt-->

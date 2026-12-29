@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/shikum/vaada/pt/",
+ "steps": [
+  {
+   "fill": "#va-name",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(2) > div:nth-child(14) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#va-card",
+  "contains": "Preparação para a comissão – Ana"
+ },
+ "inherit": false
+}

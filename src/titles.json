@@ -809,7 +809,8 @@
 "title": "Brain Games Online: Sudoku, Chess and Crosswords"
 },
 "kelim/chashiva/eretz-ir": {
-"title": "ארץ עיר אונליין: אות, טיימר וניקוד מיד"
+"description": "ארץ עיר (חי צומח דומם) אונליין: הגרלת אות, שעון, ניקוד, תשובות לדוגמה וטבלה להדפסה. שחקו עכשיו.",
+"title": "ארץ עיר חי צומח דומם אונליין: אות וטיימר מיד"
 },
 "kelim/chashiva/eretz-ir/tshuvot": {
 "description": "ארץ עיר תשובות: בוחרים אות ומוצאים ארצות, ערים, חי ועוד. גם להדפסה.",
@@ -1326,8 +1327,8 @@
 "title": "מד זווית אונליין: מודדים בטלפון או בתמונה"
 },
 "kelim/cheshbon/midot-naalayim": {
-"description": "מידות נעליים: מזינים ס\"מ ומקבלים מידה אירופית, אמריקאית ובריטית.",
-"title": "מידות נעליים: המרה מס\"מ תוך שניות"
+"description": "מידות נעליים אמריקאיות: המירו לאירופה, לס\"מ ולבריטניה. מחשבון וטבלאות לגברים, לנשים ולילדים, כולל נייק.",
+"title": "מידות נעליים אמריקאיות: המירו לאירופיות ולס\"מ"
 },
 "kelim/cheshbon/mikdamot": {
 "description": "מקדמות מס הכנסה ומע״מ: בודקים כמה לשלם החודש ועד מתי. כך לא מפספסים מועד.",
@@ -1341,8 +1342,8 @@
 "title": "Acomptes impôt sur le revenu Israël et TVA : le calcul"
 },
 "kelim/cheshbon/mishvaot": {
-"description": "מחשבון משוואות: כותבים משוואה ומקבלים פתרון עם שלבים. גם ריבועית.",
-"title": "מחשבון משוואות: פתרון מלא עם שלבים"
+"description": "נוסחת השורשים: כותבים משוואה ריבועית ומקבלים פתרון מלא עם כל השלבים והדלתא. גם משוואה ממעלה ראשונה.",
+"title": "נוסחת השורשים: מחשבון משוואות עם שלבים"
 },
 "kelim/cheshbon/moadim": {
 "description": "מועד דיווח מע״מ: כל תאריכי הדיווח והתשלום ל-2026 ו-2027. כולל מקדמות וניכויים."
@@ -1723,8 +1724,8 @@
 "title": "Mesurer son tour de doigt en ligne : tailles de bague"
 },
 "kelim/eruim/mishloach-manot": {
-"description": "משלוח מנות מקורי: בוחרים מ-35 רעיונות ומדפיסים תגיות. מתוק, מלוח ומהבית.",
-"title": "משלוח מנות: 35 רעיונות ותגיות להדפסה"
+"description": "רעיונות למשלוחי מנות: בחרו משלוח מנות לפורים מתוך 35 הצעות. שמרו רשימת קניות והדפיסו תגיות בחינם.",
+"title": "רעיונות למשלוחי מנות: בחרו מתוך 35 והדפיסו תגיות"
 },
 "kelim/eruim/sfira": {
 "description": "ספירה לאחור לכל תאריך, עד הדקה והשנייה: יום הולדת, חתונה ועוד. שולחים בווטסאפ קישור שסופר לבד אצל כל מי שפותח."
@@ -5508,11 +5509,11 @@
 "description": "תקנון ותנאי שימוש באתר הכלים של גילעד רחמים. מי מפעיל, שימוש בכלים, רכישות, ביטול, דיוור ופניות."
 },
 "kelim/tamlul": {
-"description": "תמלול הקלטות בעברית: מעלים הקלטה או הודעה קולית ומקבלים טקסט. שומרים לוורד או ל-PDF, עד 5 שעות ביום.",
-"title": "תמלול הקלטות בעברית בחינם: עד 5 שעות ביום"
+"description": "תמלול הקלטות בעברית: מעלים הקלטה או הודעה קולית ומקבלים טקסט. שמרו לוורד או ל-PDF, בחינם.",
+"title": "תמלול הקלטות בעברית בחינם: העלו וקבלו טקסט"
 },
 "kelim/tamlul/en": {
-"description": "Transcribe audio to text from MP3, M4A, OGG, WAV, video or a recording. Copy the text or download TXT and SRT, with daily limits.",
+"description": "Transcribe audio to text from MP3, M4A, OGG, WAV, video or a recording. Copy the text or download TXT and SRT, free.",
 "title": "Transcribe Audio to Text Free Online: TXT and SRT Download"
 },
 "kelim/tamlul/en/ogg-to-text": {
@@ -5574,16 +5575,16 @@
 "title": "Transcrire une vidéo en texte gratuit depuis le téléphone"
 },
 "kelim/tamlul/telegram": {
-"description": "שולחים הקלטה לבוט תמלול בטלגרם ומקבלים טקסט תוך דקות. הודעה קולית, שמע או סרטון, עד 5 שעות ביום.",
+"description": "שולחים הקלטה לבוט תמלול בטלגרם ומקבלים טקסט תוך דקות. שלחו הודעה קולית, שמע או סרטון, בחינם.",
 "title": "בוט תמלול בטלגרם בעברית, בחינם: תמלול תוך דקות"
 },
 "kelim/tamlul/telegram/en": {
-"description": "Telegram voice to text in Hebrew: send a message and get it typed up. Audio and video work too, up to 5 hours a day.",
+"description": "Telegram voice to text in Hebrew: send a message and get it typed up. Audio and video work too. Send one and try it, free.",
 "title": "Telegram Voice to Text in Hebrew: Typed Up in Minutes"
 },
 "kelim/tamlul/telegram/fr": {
-"description": "Bot Telegram de transcription adapté à l’hébreu : vocal, audio ou vidéo. Envoyez-le et recevez le texte, jusqu’à 5 h par jour.",
-"title": "Bot Telegram de transcription en hébreu : 5 h par jour"
+"description": "Bot Telegram de transcription adapté à l’hébreu : vocal, audio ou vidéo. Envoyez-le et recevez le texte gratuitement.",
+"title": "Bot Telegram de transcription en hébreu : envoyez un vocal"
 },
 "kelim/tamlul/whatsapp": {
 "description": "תמלול הודעות קוליות בוואטסאפ: מעבירים הודעה ומקבלים טקסט. דרך בוט התמלול בטלגרם או הכלי שבאתר, גם בעברית."
@@ -6018,8 +6019,8 @@
 "description": "Livres audio en hébreu à préparer à partir d’un PDF ou d’un Word. Écoutez à voix humaine, avec chapitres et MP3."
 },
 "kelim/tochen/hakraa/tekst-ledibur": {
-"description": "הקראת טקסט בעברית: מדביקים או מעלים קובץ ומקבלים דיבור טבעי. קול גבר או אישה, עד פי 3 והורדה כ-MP3.",
-"title": "הקראת טקסט בעברית: טקסט לדיבור וקובץ MP3"
+"description": "טקסט לדיבור בעברית: מדביקים ומקבלים קובץ MP3 בקול טבעי.",
+"title": "טקסט לדיבור בעברית: קובץ MP3 בקול טבעי"
 },
 "kelim/tochen/hakraa/tekst-ledibur/en": {
 "description": "Hebrew text to speech: paste text or upload a PDF or Word file. Pick a male or female voice and download natural speech as MP3.",
@@ -6463,8 +6464,8 @@
 "title": "Relevé de carte de crédit : voyez où part votre argent"
 },
 "kesef/bruto-neto": {
-"description": "מחשבון ברוטו נטו 2026: כותבים ברוטו ורואים נטו אחרי מס. כך יודעים כמה באמת נכנס לחשבון.",
-"title": "מחשבון ברוטו נטו 2026: שכר נטו מהמשכורת מיד"
+"description": "מחשבון ברוטו נטו 2026: כתבו ברוטו וראו מיד את הנטו.",
+"title": "מחשבון ברוטו נטו 2026: שכר נטו בחינם"
 },
 "kesef/bruto-neto/en": {
 "description": "Israel tax calculator for 2026: enter gross salary and see your net pay. With income tax, Bituach Leumi, health tax and pension."
@@ -6689,8 +6690,8 @@
 "title": "Rachat des congés payés en Israël : solde et somme due"
 },
 "kesef/pitzuyim-pitorin": {
-"description": "חישוב פיצויים ופיטורין לפי שכר חודשי, שעתי או משתנה. כולל התפטרות בדין מפוטר, סעיף 14 והודעה מוקדמת.",
-"title": "חישוב פיצויים: מחשבון פיצויי פיטורין צעד אחר צעד"
+"description": "מחשבון פיצויי פיטורין: כתבו שכר וותק וקבלו חישוב צעד אחר צעד.",
+"title": "חישוב פיצויים בחינם: מחשבון פיצויי פיטורין"
 },
 "kesef/pitzuyim-pitorin/en": {
 "description": "Israel severance pay calculator with step-by-step math shown. Monthly, hourly or variable pay, Section 14 and advance notice."
@@ -6750,8 +6751,8 @@
 "description": "Heures supplémentaires en Israël : calculez la somme due jour par jour. Heures à 125 %, à 150 % et le Chabbat."
 },
 "kesef/taktziv": {
-"description": "ניהול תקציב משפחתי פשוט: רושמים הכנסות והוצאות קבועות. רואים מיד כמה נשאר לחודש, לשבוע וליום.",
-"title": "ניהול תקציב משפחתי בחינם: כמה נשאר לשבוע"
+"description": "ניהול תקציב משפחתי עם טבלת הוצאות והכנסות שמחשבת לבד: כמה נשאר לחודש, לשבוע וליום. בנו תקציב עכשיו!",
+"title": "ניהול תקציב משפחתי: בנו תקציב בדקה"
 },
 "kesef/taktziv/en": {
 "description": "Family budget planner: enter income and fixed expenses, see what is left. Shows the amount for the month, the week and each day."
@@ -6904,7 +6905,7 @@
 "description": "בורא נפשות בניקוד מלא: בוחרים נוסח ורואים מתי מברכים. עדות המזרח, ספרד או אשכנז."
 },
 "kodesh/birkat-hamazon/edot-hamizrach": {
-"description": "ברכת המזון עדות המזרח: קוראים נוסח מלא, מנוקד ובאות גדולה. זימון, תוספות לשבת ולחגים, מעין שלוש ובורא נפשות."
+"description": "ברכת המזון ספרדי: קוראים נוסח עדות המזרח מלא ומנוקד. זימון, תוספות לשבת ולחגים ובורא נפשות."
 },
 "kodesh/birkat-hamazon/en": {
 "description": "Birkat Hamazon in full: Hebrew with vowels, transliteration and English. Grace After Meals in three rites, with Shabbat additions.",
@@ -7352,8 +7353,8 @@
 "description": "Prélèvement de la hallah : calculez selon le poids de farine. Bénédiction vocalisée, déroulement et cas d’oubli."
 },
 "kodesh/havdala": {
-"description": "אומרים הבדלה מנוקדת בנוסח עדות המזרח, ספרד או אשכנז. עם שעת צאת השבת בעיר שלכם והדפסה.",
-"title": "הבדלה – הנוסח המלא מנוקד וצאת השבת בעיר שלך"
+  "description": "הבדלה ספרדי, עדות המזרח ואשכנז, מנוקדת ובאות ברורה. אמרו עם שעת צאת השבת בעיר שלכם, או הדפיסו.",
+  "title": "הבדלה ספרדי: אמרו את הנוסח המלא המנוקד, בחינם"
 },
 "kodesh/havdala/en": {
 "description": "Havdalah blessings for Saturday night, line by line, in large print. With transliteration, English, wine, spices and candle."
@@ -8387,7 +8388,7 @@
 "title": "קריאת שמע שעל המיטה – נוסח מלא וקצר בכתב גדול"
 },
 "kodesh/shema-israel": {
-"description": "שמע ישראל בניקוד מלא ובאות גדולה, שלוש הפרשיות. פסוק בשורה ומצב לילה.",
+"description": "קריאת שמע בניקוד מלא ובאות גדולה, שלוש הפרשיות של שמע ישראל.",
 "title": "שמע ישראל – קריאת שמע המלאה בניקוד ובכתב גדול"
 },
 "kodesh/shema-israel/en": {
@@ -8882,16 +8883,13 @@
 "description": "Compter les 7 jours de propreté : début et examens quotidiens. Avec l’oubli d’un examen, selon le Choul’han Aroukh.",
 "title": "Compter les 7 jours de propreté : calculateur et examens"
 },
-"kodesh/tefila-lechayal": {
-"description": "תפילה לחייל: התפילה לשלום חיילי צה\"ל בנוסח מלא ומנוקד. אפשר להוסיף את שם החייל, להדפיס ולשלוח בווטסאפ."
-},
 "kodesh/tefilat-haderech": {
-"description": "תפילת הדרך מנוקדת בכתב גדול וברור, נפתחת מיד. לנסיעה ולטיסה.",
-"title": "תפילת הדרך – הנוסח המלא בניקוד לנסיעה ולטיסה"
+"description": "ברכת הדרך מנוקדת בכתב גדול: פתחו ואמרו תפילת הדרך. לנסיעה, לטיסה, וגם ברכת הגומל ונוסחים לפי עדה.",
+"title": "ברכת הדרך – תפילת הדרך בניקוד, פתחו ואמרו"
 },
 "kodesh/tefilat-haderech/birkat-hagomel": {
-"description": "ברכת הגומל בניקוד מלא בשלושה נוסחים, עם תשובת הקהל. מי מברך, לפי השולחן ערוך.",
-"title": "ברכת הגומל – הנוסח בניקוד ותשובת הקהל"
+"description": "ברכת הגומל: הנוסח, וכלי לבדיקה אם חייבים. כתבו מה קרה וקראו את פסק הרב.",
+"title": "ברכת הגומל: מי חייב? כתבו מה קרה ובדקו"
 },
 "kodesh/tefilat-haderech/birkat-hagomel/fr": {
 "description": "Bénédiction Hagomel avec voyelles et réponse de l’assemblée. Trois rites et qui la récite selon le Choulhan Aroukh."
@@ -9408,8 +9406,8 @@
 "title": "תהילים פרק קכ – טקסט מלא בניקוד ובאות גדולה"
 },
 "kodesh/tehillim/sefer/121": {
-"description": "תהילים פרק קכא: קוראים בניקוד מלא ובאות גדולה, 8 פסוקים. נקרא ביום כז בחודש ובשבת.",
-"title": "תהילים פרק קכא – טקסט מלא בניקוד ובאות גדולה"
+"description": "שיר למעלות אשא עיני: תהילים קכא המלא בניקוד ובאות גדולה, 8 פסוקים. קראו והעתיקו.",
+"title": "שיר למעלות אשא עיני: קראו תהילים קכא בניקוד"
 },
 "kodesh/tehillim/sefer/122": {
 "description": "תהילים פרק קכב: קוראים בניקוד מלא ובאות גדולה, 9 פסוקים. נקרא ביום כז בחודש ובשבת.",
@@ -9935,7 +9933,7 @@
 "title": "תהילים ליום שלישי – פרקים נא–עב ברצף, בניקוד מלא"
 },
 "kodesh/tehillim/shem": {
-"description": "מקלידים שם ומקבלים תהילים לפי שם מתוך פרק קיט. להדפסה ולשליחה בווטסאפ."
+"description": "תהילים קיט לפי שם: מקלידים שם ומקבלים את הפסוקים, להדפסה ולווטסאפ."
 },
 "kodesh/teuda": {
 "description": "ממלאים שם וחתימות ומקבלים תעודת הוקרה מעוצבת ב-A4. לחתן תורה, סיום מסכת, גבאי, תורם ותלמיד.",
@@ -11286,7 +11284,8 @@
 "description": "Phrases pour se donner du courage et jauge d’énergie de 1 à 5. Voyez ce qui peut attendre et partagez la semaine à deux."
 },
 "nefesh/meditatzia-leshena": {
-"description": "מדיטציה לשינה בשלוש תמונות של דמיון מודרך, בקול שקט. עם הטקסט המלא וטיימר כיבוי."
+"description": "דמיון מודרך בעברית בקול שקט, עם טקסט מלא וטיימר כיבוי.",
+"title": "מדיטציה לשינה בחינם: דמיון מודרך בעברית"
 },
 "nefesh/meditatzia-leshena/fr": {
 "description": "Méditation pour dormir : trois visualisations guidées en français. Texte à l’écran, sons doux et minuterie d’arrêt."
@@ -11305,13 +11304,15 @@
 "description": "Aider un proche en détresse après le combat, avec tact. Signes, ce qui aide, les mots aux enfants et le soutien."
 },
 "nefesh/neshima": {
-"description": "נשימות להרגעה בלחיצה אחת: 4-7-8, נשימת קופסה ונשימה איטית. עם עיגול מנחה, קול ורטט."
+"description": "תרגילי נשימה להרגעה: עקבו אחרי העיגול ותנו לגוף להירגע.",
+"title": "נשימות להרגעה בחינם: תרגיל עם עיגול מנחה"
 },
 "nefesh/neshima/fr": {
 "description": "Exercice de respiration anti stress lancé en un clic, avec guide. 4-7-8, respiration carrée ou rythme lent, voix et vibreur."
 },
 "nefesh/raash-lavan": {
-"description": "רעש לבן לשינה בלחיצה אחת, עם עוצמה וטיימר שנחלש לאט. נפתח גם בלי אינטרנט."
+"description": "רעש לבן, ורוד וחום עם טיימר שנחלש לאט. בחרו צליל ועצמו עיניים.",
+"title": "רעש לבן לשינה בחינם, עם טיימר כיבוי"
 },
 "nefesh/raash-lavan/fr": {
 "description": "Bruit blanc pour dormir en un clic, ainsi que bruit rose et brun. Volume réglable, arrêt progressif et usage sans Internet."
@@ -11347,5 +11348,416 @@
 "nefesh/yoman/fr": {
 "description": "Journal des émotions sans écrire : parlez une demi-minute. La voix devient texte, avec le positif du jour, sur votre téléphone.",
 "title": "Journal des émotions à la voix : parlez, obtenez le texte"
-}
+},
+ "kelim/hadpasa/dapei-tzvia/purim/mesira/en": {
+  "title": "Kids with Mishloach Manot Coloring Page – Print Free"
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/mesira/fr": {
+  "title": "Coloriage enfants et michloah manot à imprimer"
+ },
+ "bait/matkonim/marak-of/ru": {
+  "description": "Куриный суп рецепт прозрачного бульона: вес курицы, список покупок и все шаги."
+ },
+ "bait/matkonim/matbucha/ru": {
+  "description": "Матбуха рецепт по-мароккански: выберите число банок и получите список покупок."
+ },
+ "bait/matkonim/pilpel-memula/ru": {
+  "description": "Фаршированные перцы рецепт с рисом и мясом: список покупок и все шаги."
+ },
+ "bait/mismachim/tofes-yarok/ru": {
+  "description": "Зелёная форма на права теперь подаётся онлайн: список этапов для отметок."
+ },
+ "kelim/bonei-atarim/ru": {
+  "description": "Инструменты для создателей сайтов: проверка SEO, картинки, перевод, WhatsApp и QR."
+ },
+ "kelim/briut/ru": {
+  "description": "Инструменты для здоровья: напоминание о лекарствах, дневник и подготовка к врачу."
+ },
+ "kelim/chashiva/poker/es": {
+  "description": "Poker online: juegue Texas Hold'em solo por puntos, contra la computadora o con amigos."
+ },
+ "kelim/chashiva/shachmat/ru": {
+  "description": "Шахматы онлайн: против компьютера, с другом по ссылке или вдвоём на телефоне."
+ },
+ "kelim/cheshbon/bagrut/ru": {
+  "description": "Калькулятор багрута: взвешенный средний балл по единицам с бонусами."
+ },
+ "kelim/cheshbon/luach-loazi/fr": {
+  "description": "Calendrier 2027 mois par mois avec la date hébraïque, à feuilleter et imprimer."
+ },
+ "kelim/cheshbon/ru": {
+  "description": "Онлайн калькуляторы для бухгалтеров Израиля: НДС, авансы, ח.פ и сроки отчётности."
+ },
+ "kelim/cheshbon/shaar/es": {
+  "description": "Shekel a dólar y a euro con la tasa representativa del Banco de Israel. Calcule aquí."
+ },
+ "kelim/cheshbon/tik/es": {
+  "description": "Organizar facturas de autónomo en Israel y los papeles del informe anual."
+ },
+ "kelim/claude/chavilat-skilim/es": {
+  "description": "Claude skills en hebreo: 9 skills, script y CLAUDE.md por 97 ₪. Conózcalo."
+ },
+ "kelim/dargu/ru": {
+  "description": "Оценка по шкале звёзд: попробуйте сейчас и оцените приложение проекта."
+ },
+ "kelim/hadpasa/dapei-tzvia/chayot/livyatan/fr": {
+  "description": "Coloriage baleine à imprimer : une baleine souriante au-dessus des vagues."
+ },
+ "kelim/hadpasa/dapei-tzvia/chayot/pil/fr": {
+  "description": "Coloriage éléphant à imprimer : un éléphant de profil avec une grande oreille."
+ },
+ "kelim/hadpasa/dapei-tzvia/chayot/tzfardea/fr": {
+  "description": "Coloriage grenouille à imprimer : une grenouille souriante sur un nénuphar."
+ },
+ "kelim/hadpasa/dapei-tzvia/pesach/ma-nishtana/fr": {
+  "description": "Coloriage ma nichtana à imprimer : un enfant pose les quatre questions."
+ },
+ "kelim/hadpasa/dapei-tzvia/pesach/tevat-moshe/fr": {
+  "description": "Coloriage bébé Moïse à imprimer : un berceau sur le Nil, entre les roseaux."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/arye/fr": {
+  "description": "Coloriage déguisement à imprimer : un enfant costumé en lion, pour Pourim."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/balonim/fr": {
+  "description": "Coloriage ballon à imprimer : cinq ballons liés par un ruban, pour les petits."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/chayal/fr": {
+  "description": "Coloriage soldat à imprimer : un enfant au garde-à-vous, pour Pourim."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/keter/en": {
+  "description": "Crown and scepter coloring page: print a royal crown on a cushion for Purim."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/ofe/fr": {
+  "description": "Coloriage cuisinier à imprimer : un jeune pâtissier et ses oreilles d’Haman."
+ },
+ "kelim/hadpasa/dapei-tzvia/purim/ofe/ru": {
+  "description": "Раскраска поваренок с ушами Амана: юный пекарь с противнем на кухне."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/duchifat/fr": {
+  "description": "Coloriage huppe à imprimer : l’oiseau national sur une branche, sous le soleil."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/gefen/fr": {
+  "description": "Coloriage raisin à imprimer : des grappes et des feuilles de vigne, pour les petits."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/meritza/fr": {
+  "description": "Coloriage brouette à imprimer : de jeunes plants à planter."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/seora/en": {
+  "description": "Barley coloring page: color ears of barley, one of the Seven Species, for Tu BiShvat."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/shkedim/fr": {
+  "description": "Coloriage amandes en coque : un bol décoré, des amandes et une fleur à imprimer."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/tabaot/fr": {
+  "description": "Coloriage cernes d’arbre : une grosse souche, un champignon et une jeune pousse."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/tabaot/ru": {
+  "description": "Раскраска ствол дерева с кольцами: широкий пень, гриб и молодая веточка."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/tzalachat/fr": {
+  "description": "Coloriage fruits à imprimer : une assiette des sept espèces pour Tou Bichvat."
+ },
+ "kelim/hadpasa/dapei-tzvia/tu-bishvat/yeled/fr": {
+  "description": "Coloriage jardinage : un enfant plante un jeune arbre pour Tou Bichvat."
+ },
+ "kelim/herayon/shavua-13/ru": {
+  "description": "13 неделя беременности: что происходит с малышом и какие обследования приняты."
+ },
+ "kelim/herayon/shavua-4/ru": {
+  "description": "4 неделя беременности: что происходит с малышом и когда обращаться к врачу."
+ },
+ "kelim/horut/sinun-telefon/ru": {
+  "description": "Фильтр на телефон ребёнка без ссор: как говорить об экранном времени."
+ },
+ "kelim/kesharim/bracha-lechag/rosh-hashana/es": {
+  "description": "Shaná tová: elija entre 9 textos y envíe su felicitación de Rosh Hashaná."
+ },
+ "kelim/kesharim/hodaot/ru": {
+  "description": "Готовые сообщения на все случаи: об опоздании, отмене, благодарности и не только."
+ },
+ "kelim/kesharim/ru": {
+  "description": "Инструменты для общения: дни рождения, подтверждения участия и готовые сообщения."
+ },
+ "kelim/machshev/chadashot/ru": {
+  "description": "Новости Израиля кратко: спокойная сводка на иврите 3 раза в день, с источниками."
+ },
+ "kelim/machshev/dchisat-pdf/ru": {
+  "description": "Сжать PDF прямо в браузере: три уровня сжатия, без загрузки на сервер."
+ },
+ "kelim/machshev/gesher/pratiut/ru": {
+  "description": "Политика конфиденциальности приложения «Гешер а-телефон»."
+ },
+ "kelim/machshev/gibui/es": {
+  "description": "Copia de seguridad de WhatsApp, fotos y contactos con una lista sencilla. Hágala hoy."
+ },
+ "kelim/machshev/pasport-online/es": {
+  "description": "Foto con fondo blanco: cambie el fondo en segundos, sin enviar la foto. Pruébelo ahora."
+ },
+ "kelim/madrichim/color-by-numbers-from-your-photo/ru": {
+  "description": "Раскраска по номерам из фото онлайн: раскрашивайте на экране или печатайте."
+ },
+ "kelim/madrichim/digital-invitation-with-rsvp-whatsapp/ru": {
+  "description": "Онлайн приглашение на свадьбу и праздники: навигация и подтверждения гостей."
+ },
+ "kelim/madrichim/google-lens-chipus-tmuna-bamachshev/ru": {
+  "description": "Поиск по картинке на компьютере через Google Lens: три простых способа."
+ },
+ "kelim/madrichim/hatraot-cherum/ru": {
+  "description": "Экстренные оповещения на айфоне: видео на иврите о настройке звука."
+ },
+ "kelim/madrichim/hebrew-civil-calendar-holidays-print/ru": {
+  "description": "Праздники в Израиле 2027: еврейский календарь в телефоне, йорцайты и печать."
+ },
+ "kelim/madrichim/kod-lamatchilim/ru": {
+  "description": "Claude Code для начинающих: видео на иврите, десять шагов от установки."
+ },
+ "kelim/madrichim/kurs-claude-8/ru": {
+  "description": "Как написать файл CLAUDE.md: видеоурок на иврите о порядке в проекте."
+ },
+ "kelim/madrichim/maarechet-shaot-lehadpasa/ru": {
+  "description": "Расписание уроков распечатать: впишите один раз и отправьте в WhatsApp."
+ },
+ "kelim/madrichim/maslul/ru": {
+  "description": "Как составить маршрут поездки по дням и часам: видео на иврите."
+ },
+ "kelim/madrichim/michtav-piturim-veshimua-lamaasik/ru": {
+  "description": "Образец письма об увольнении в Израиле и приглашения на слушание."
+ },
+ "kelim/madrichim/reka-shakuf-bli-laalot-tmuna/ru": {
+  "description": "Сделать прозрачный фон PNG прямо в браузере, без загрузки фото на сервер."
+ },
+ "kelim/madrichim/siyum-tehillim-lirefuah-bekishur/ru": {
+  "description": "Разделить Теилим на выздоровление по ссылке: берите главы и смотрите, что взято."
+ },
+ "kelim/madrichim/todays-hebrew-date-and-yahrzeit/ru": {
+  "description": "Еврейская дата сегодня и расчет йорцайта за три коротких шага."
+ },
+ "kelim/madrichim/widgetim/ru": {
+  "description": "Как добавить виджет на iPhone: видео на иврите о виджете на экране «Домой»."
+ },
+ "kelim/mishpatim/ru": {
+  "description": "Красивые фразы на иврите из Танаха с переводом и источником, копия в один клик."
+ },
+ "kelim/prompts/korot-chaim/fr": {
+  "description": "CV ChatGPT ou Claude : un prompt qui améliore votre CV sans rien inventer."
+ },
+ "kelim/rechev/bdikat-tav-nache/fr": {
+  "description": "Carte de stationnement handicapé : vérifiez-la avec le numéro du véhicule."
+ },
+ "kelim/rechev/hatzaat-mechir/ru": {
+  "description": "Страховка на машину в Израиле: короткая анкета создаёт запрос компаниям."
+ },
+ "kelim/shir/ru": {
+  "description": "Песня по заказу своими руками: слова, мелодия, запись голоса и клип."
+ },
+ "kelim/tichnut/json/ru": {
+  "description": "Форматирование JSON онлайн: отступы, сжатие, сортировка ключей и поиск ошибки."
+ },
+ "kelim/tochen/gdalim/es": {
+  "description": "Redimensionar imagen online: medidas para Instagram, Facebook, YouTube y A4."
+ },
+ "kelim/tochen/mail/hitpatrut/ru": {
+  "description": "Заявление об увольнении образец: готовое письмо на иврите для почты или Word."
+ },
+ "kelim/tochen/mikledet-ivrit/fr": {
+  "description": "Clavier hébreu virtuel avec nikoud : écrivez en hébreu et copiez en un clic."
+ },
+ "kelim/tochen/tirgum/youtube/ru": {
+  "description": "Перевод видео с YouTube на иврит прямо в плеере: расширение Chrome."
+ },
+ "kesef/dmey-leida/ru": {
+  "description": "Калькулятор декретных 2026: сумма за день, число дней и итог по зарплате."
+ },
+ "kesef/kitzbat-zikna/ru": {
+  "description": "Пособие по старости в Израиле: рассчитайте свою сумму на 2026 год."
+ },
+ "kesef/madregot-mas/ru": {
+  "description": "Налоговые ступени 2026: таблица и калькулятор подоходного налога."
+ },
+ "kesef/nekudot-zikui/es": {
+  "description": "Nekudot zikui 2026, puntos de crédito del impuesto en Israel. Calcule su valor."
+ },
+ "kodesh/arvit/sfarad/fr": {
+  "description": "Prière d’arvit, rite sefarad : texte complet vocalisé en grands caractères."
+ },
+ "kodesh/atar/ru": {
+  "description": "Сайт для раввина: заполните одну форму и получите страницу со своей ссылкой."
+ },
+ "kodesh/birkat-hamazon/ashkenaz/fr": {
+  "description": "Birkat Hamazon ashkénaze en entier, vocalisé et en gros caractères."
+ },
+ "kodesh/birkat-hamazon/ashkenaz/ru": {
+  "description": "Биркат амазон ашкеназ: полный текст с огласовками крупным шрифтом."
+ },
+ "kodesh/birkat-hamazon/edot-hamizrach/ru": {
+  "description": "Биркат амазон сефардский: полный текст на иврите с огласовками."
+ },
+ "kodesh/birkat-hamazon/sefarad/fr": {
+  "description": "Birkat hamazon Sfard : le texte hébreu voyellisé en grands caractères."
+ },
+ "kodesh/birkat-hamazon/sefarad/ru": {
+  "description": "Биркат амазон нусах сфард: полный текст на иврите с огласовками."
+ },
+ "kodesh/boker/ru": {
+  "description": "Утренние благословения, талит и тфилин шаг за шагом, крупным шрифтом."
+ },
+ "kodesh/brachot/levana/fr": {
+  "description": "Birkat halevana : de quand à quand bénir la lune ce mois-ci, avec le texte."
+ },
+ "kodesh/brachot/ma-mevarchim/pasta/fr": {
+  "description": "Bénédiction pâtes : la réponse du rav Chaoul Azriel, Mezonot puis Al Hami’hya."
+ },
+ "kodesh/brachot/ma-mevarchim/popcorn/ru": {
+  "description": "Благословение на попкорн: ответ рава Шауля Азриэля – «борэ при а-адама»."
+ },
+ "kodesh/brachot/nerot-shabat/ru": {
+  "description": "Благословение на субботние свечи и на Йом Тов с огласовками по вашему нусаху."
+ },
+ "kodesh/chanuka/chufsha/en": {
+  "description": "Hanukkah activities for kids: an idea for each of the eight days, by age."
+ },
+ "kodesh/chanuka/shirim/en": {
+  "description": "Hanukkah songs for kids: Maoz Tzur and Hanerot Halalu with transliteration."
+ },
+ "kodesh/chanuka/sipurim/en": {
+  "description": "Hanukkah story for every night: 8 short tales to read aloud after candle lighting."
+ },
+ "kodesh/giur/shut/lekehila/ru": {
+  "description": "Как принять гера в общине: 17 вопросов и ответов по книге «Пниней Галаха»."
+ },
+ "kodesh/giur/shut/shavua-rishon/en": {
+  "description": "Life after Jewish conversion: 30 questions and answers from \"Peninei Halakhah\"."
+ },
+ "kodesh/megilat-eicha/fr": {
+  "description": "Meguilat Eikha complète : cinq chapitres vocalisés en grands caractères."
+ },
+ "kodesh/misheberach/en": {
+  "description": "Mi sheberach for the sick: type the names and get the full Hebrew text."
+ },
+ "kodesh/misheberach/fr": {
+  "description": "Michebérakh malade : le texte complet en hébreu avec les noms déjà insérés."
+ },
+ "kodesh/misheberach/ru": {
+  "description": "Ми шеберах за больного: введите имена и получите полный текст для чтения."
+ },
+ "kodesh/mohalim/es": {
+  "description": "Mohel: herramientas para mohalim y padres en torno al brit milá."
+ },
+ "kodesh/mohalim/hodaot/fr": {
+  "description": "Faire part brit mila : des messages clairs pour les parents, par WhatsApp."
+ },
+ "kodesh/musaf-rosh-chodesh/ashkenaz/ru": {
+  "description": "Мусаф рош ходеш ашкеназ: полный текст молитвы с огласовками крупным шрифтом."
+ },
+ "kodesh/parashat-haman/fr": {
+  "description": "Parachat Haman à lire en entier : texte vocalisé avec la traduction d’Onkelos."
+ },
+ "kodesh/perek-shira/en": {
+  "description": "Perek Shira in full: all six chapters in vocalized Hebrew, with sources."
+ },
+ "kodesh/perek-shira/fr": {
+  "description": "Perek Chira complet : six chapitres vocalisés avec leurs sources."
+ },
+ "kodesh/qr/ru": {
+  "description": "QR-код для синагоги на табличке: WhatsApp, расписание молитв и пожертвование."
+ },
+ "kodesh/sefer-yona/fr": {
+  "description": "Livre de Jonas complet : quatre chapitres vocalisés en grands caractères."
+ },
+ "kodesh/shlichei-tzibur/mi-sheberach/fr": {
+  "description": "Mi chebérakh, rite marocain : le texte vocalisé pour l’officiant."
+ },
+ "kodesh/shlichei-tzibur/pticha-heichal-shabbat/ru": {
+  "description": "Открытие ковчега в Шаббат с «Брих шмей» по нусаху Марокко."
+ },
+ "kodesh/shlichei-tzibur/shabbat-mevarchim/ru": {
+  "description": "Благословение нового месяца по нусаху Марокко с огласовками для хазана."
+ },
+ "kodesh/shlichei-tzibur/shabbat-shacharit/fr": {
+  "description": "Chaharit de Chabbat, rite marocain vocalisé pour l’officiant."
+ },
+ "kodesh/shlichei-tzibur/shani-vachamishi/fr": {
+  "description": "Lecture de la Torah lundi et jeudi, rite marocain vocalisé."
+ },
+ "kodesh/shlichei-tzibur/shani-vachamishi/ru": {
+  "description": "Чтение Торы в понедельник и четверг по нусаху Марокко, с огласовками."
+ },
+ "kodesh/sipurim/ru": {
+  "description": "Сказки на ночь для детей: спокойная история по недельной главе Торы."
+ },
+ "kodesh/sipurim/ru/laila": {
+  "description": "Сказка перед сном на каждый вечер по недельной главе, с ночным режимом."
+ },
+ "kodesh/tefilat-haderech/tisa/en": {
+  "description": "Tefilat HaDerech for flying: the Hebrew prayer with vowels, in three versions."
+ },
+ "kodesh/tefilat-haderech/tisa/fr": {
+  "description": "Prière du voyage en avion : le texte vocalisé en trois rites, même sans internet."
+ },
+ "kodesh/tefilot/akedat-yitzchak/ru": {
+  "description": "Жертвоприношение Исаака: текст из Берешит с огласовками крупным шрифтом."
+ },
+ "kodesh/tefilot/birkat-kohanim/ru": {
+  "description": "Благословение коэнов из главы Насо: крупный текст с огласовками."
+ },
+ "kodesh/teuda/ru": {
+  "description": "Сертификат за изучение Торы и благодарственная грамота для печати на A4."
+ },
+ "kodesh/tzom/tisha-beav/fr": {
+  "description": "Ticha Béav : dates, horaires du jeûne par ville, lecture de la Torah et lois."
+ },
+ "kodesh/zemirot/dror-yikra/fr": {
+  "description": "Dror Yikra lévèn im bat, les paroles complètes vocalisées, pour Chabbat."
+ },
+ "kodesh/zemirot/tzur-mishelo/ru": {
+  "description": "Цур мишело ахальну — полный текст песни с огласовками."
+ },
+ "kodesh/zemirot/yah-ribon/fr": {
+  "description": "Yah Ribon alam ve-almaya, les paroles complètes vocalisées, pour Chabbat."
+ },
+ "kodesh/zemirot/yah-ribon/ru": {
+  "description": "Я рибон олам ве-алмая — полный текст пиюта с огласовками крупным шрифтом."
+ },
+ "limudim/anglit/misparim/ru": {
+  "description": "Числа на английском: таблица от 1 до 100 и перевод чисел в слова с озвучкой."
+ },
+ "limudim/gemara/milim/ru": {
+  "description": "Арамейские слова для Гемары: игра, 233 слова на десяти этапах, с примерами."
+ },
+ "limudim/gemara/tosafot-mivne/ru": {
+  "description": "Структура Тосафот по шагам: отмечайте возражение, доказательство и ответ."
+ },
+ "limudim/haklada/en": {
+  "description": "Hebrew typing practice online: lessons from the home row to full sentences."
+ },
+ "limudim/luach-hamea/ru": {
+  "description": "Сотенный квадрат онлайн для детей: впишите пропущенные числа или распечатайте."
+ },
+ "limudim/maarechet-haikul/ru": {
+  "description": "Пищеварительная система по порядку: путь пищи от станции к станции."
+ },
+ "limudim/mispar-akrai/fr": {
+  "description": "Nombre aléatoire en un clic : un ou plusieurs nombres, un loto ou un code."
+ },
+ "limudim/psychometri/moadim/fr": {
+  "description": "Test psychométrique 2027 : dates, fin des inscriptions, résultats et prix."
+ },
+ "limudim/shaon-olami/boston/fr": {
+  "description": "Heure à Boston : l’horloge du Massachusetts en direct et un convertisseur."
+ },
+ "limudim/shaon-olami/cyprus/fr": {
+  "description": "Heure à Chypre : l'horloge de Larnaca et Paphos en direct."
+ },
+ "limudim/shaon-olami/new-zealand/fr": {
+  "description": "Heure en Nouvelle-Zélande : l’horloge d’Auckland en direct et le décalage."
+ },
+ "limudim/shaon-olami/switzerland/fr": {
+  "description": "Heure en Suisse : l'horloge de Zurich et Genève en direct, avec convertisseur."
+ },
+ "limudim/shaon-olami/toronto/fr": {
+  "description": "Heure à Toronto : l'horloge de l'Ontario en direct, à la minute près."
+ },
+ "kelim/fr": {
+  "description": "Outils gratuits en ligne pour le quotidien, sur téléphone ou ordinateur."
+ }
 }

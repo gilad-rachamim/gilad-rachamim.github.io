@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "kibudim_yechida_es",
+ "title": "Honores para ceremonias de la unidad: prepárelos",
+ "description": "Honores para ceremonias de la unidad: elija el evento, reciba un orden de ejemplo, asigne nombres e imprima. Gratis y sin registro. Prepárelo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es el orden en un siyum masejet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija «Siyum masejet» y recibirá un programa de ejemplo. Cámbielo según su costumbre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden editar los honores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Una línea por cada honor, con el nombre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve para otro acto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hay una opción «Otro acto» con el programa vacío.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar la lista de honores por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. «Copiar como texto» copia el programa y los honores, listos para pegar en el grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kibudim-yechida-es.js\" defer></script><script src=\"/assets/daf-print-es.js\" defer></script>",
+ "og_title": "Honores para ceremonias de la unidad: prepárelos",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Honores para actos en la unidad",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Honores para ceremonias y orden del evento</h1>
+  <p class="sub">Elija el tipo de acto y reciba un programa y honores de ejemplo. Asigne nombres, cambie lo que necesite e imprima una hoja ordenada para quien dirige el acto, o envíela al grupo.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-kibudim-yechida" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="ky-type">Tipo de acto</label><select id="ky-type" name="type"><option value="siyum">Siyum masejet (conclusión de un tratado)</option><option value="azkara">Azkará (conmemoración)</option><option value="sefer">Ingreso de un Séfer Torá</option><option value="mezuza">Inauguración de sinagoga y colocación de mezuzot</option><option value="other">Otro acto</option></select></div>
+      <div class="field"><label for="ky-title">Título</label><input id="ky-title" name="title" data-out="title" type="text" maxlength="70"></div>
+    </div>
+    <div class="field"><label for="ky-when">Cuándo y dónde</label><input id="ky-when" name="when" data-out="when" type="text" maxlength="90" placeholder="Martes, 12 de Kislev, 19:30 · sinagoga del batallón"></div>
+    <div class="field"><label for="ky-for">En honor / en memoria de <span class="opt">(opcional)</span></label><input id="ky-for" name="for" data-out="for" type="text" maxlength="90" placeholder="En memoria del sargento primero ..., que Dios vengue su sangre"></div>
+    <div class="field"><label for="ky-order">Programa del acto, una línea por cada parte</label><textarea id="ky-order" name="order" data-out="order" data-lines="list" rows="6"></textarea></div>
+    <div class="field"><label for="ky-kib">Honores, una línea por cada honor <span class="opt">(honor <span lang="he" dir="rtl">–</span> nombre)</span></label><textarea id="ky-kib" name="kib" data-out="kib" data-lines="pairs" rows="6"></textarea>
+      <button class="btn btn-line btn-sm" type="button" id="kb-reset" style="margin-top:.5rem">Restaurar el ejemplo de este acto</button></div>
+    <div class="dp-row">
+      <div class="field"><label for="ky-sig">Firma</label><input id="ky-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rabino del batallón"></div>
+      <div class="field"><label for="ky-theme">Diseño</label><select id="ky-theme" name="theme"><option value="klaf">Pergamino y oro</option><option value="kachol">Azul</option><option value="zayit">Verde oliva</option><option value="lavan">Blanco (ahorra tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / guardar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span><h2 data-in="title"></h2><p class="dp-sub" data-in="when"></p><p class="dp-kicker" data-opt><span data-in="for"></span></p></div>
+  <div class="dp-sec"><h3>Programa del acto</h3><div data-in="order"></div></div>
+  <div class="dp-sec"><h3>Honores</h3><div data-in="kib"></div></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">El programa y los honores son una propuesta. Cada unidad tiene su costumbre. Todo queda guardado en su celular.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Textos para el siyum masejet y la azkará, en <a class="gold" href="/kodesh/dapei-tefila/">las páginas de rezos para actos</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Programa y honores para el rabino de la unidad</h2>
+  <p>Elija el tipo de acto: siyum masejet, azkará, ingreso de un Séfer Torá, o inauguración de sinagoga y colocación de mezuzot. Recibirá un programa y una lista de honores de ejemplo; asigne los nombres y cambie lo que necesite.</p>
+  <h3>Una hoja para quien dirige el acto</h3>
+  <p>Imprima una hoja ordenada para quien dirige el acto, o envíela al grupo de WhatsApp. Cuatro diseños, incluido uno blanco que ahorra tinta.</p>
+  <p>El programa y los honores son una propuesta, y cada unidad tiene su costumbre. Textos para el siyum masejet y la azkará en <a class="gold" href="/kodesh/dapei-tefila/">las páginas de rezos para actos</a>.</p>
+  <h3>Cómo armar el programa</h3>
+  <p>Elija un tipo de acto y reciba un programa de ejemplo, una línea por cada parte. Cambie, borre o agregue líneas. En la lista de honores escriba en cada línea un honor y un nombre, por ejemplo «Hadrán <span lang="he" dir="rtl">–</span> Yosi». «Restaurar el ejemplo» recupera el programa original si se confundió.</p>
+  <h3>Antes del acto</h3>
+  <p>Imprima una hoja para quien dirige y envíe el texto al grupo para que todos los que recibieron un honor lo sepan de antemano. Conviene asegurarse de que cada homenajeado sepa qué dice y cuándo, y preparar una copia de los textos, como el Hadrán o el Kadish.</p>
+  <h3>Programa de una azkará en la unidad</h3>
+  <p>En una azkará escriba el nombre del difunto en el campo «En memoria de», y aparecerá en el encabezado. El programa de ejemplo incluye las partes habituales, y cada unidad tiene su costumbre.</p>
+  <h3>Gratis, para el mérito de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le ayudó, compártala con su comunidad o su familia.</p>
+  <h3>Un programa preparado de antemano evita momentos incómodos</h3>
+  <p>En un acto de la unidad (siyum masejet, ingreso de un Séfer Torá o azkará) todos quieren honrar a las personas correctas, y no hay lugar para titubeos en el estrado. Una hoja ordenada con nombres, funciones y horarios da seguridad a quien dirige y evita olvidar a alguien importante. Y diplomas de reconocimiento para quien colaboró: <a class="gold" href="/kodesh/teuda/">diploma de reconocimiento para imprimir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es el orden en un siyum masejet?</summary><p>Elija «Siyum masejet» y recibirá un programa de ejemplo. Cámbielo según su costumbre.</p></details>
+  <details><summary>¿Se pueden editar los honores?</summary><p>Sí. Una línea por cada honor, con el nombre.</p></details>
+  <details><summary>¿Sirve para otro acto?</summary><p>Sí, hay una opción «Otro acto» con el programa vacío.</p></details>
+  <details><summary>¿Se guarda?</summary><p>Sí, en su celular.</p></details>
+  <details><summary>¿Se puede enviar la lista de honores por WhatsApp?</summary><p>Sí. «Copiar como texto» copia el programa y los honores, listos para pegar en el grupo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

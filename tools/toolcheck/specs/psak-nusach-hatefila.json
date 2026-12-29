@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/nusach-hatefila/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "יהי שם"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "יהי שם"
+ },
+ "timeout": 30
+}

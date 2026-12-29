@@ -245,7 +245,7 @@
     return '<a class="hk-opt" role="option" id="hk-o' + n + '" href="' + esc(it.u) + '" data-i="' + n + '"><b>' + hlt(it.n) + '</b>' +
       (it.nw && !it.sf ? '<i class="hk-new">חדש</i>' : '') + (it.d ? '<span>' + hlt(it.d) + '</span>' : '') + '</a>';
   }
-  function chipHtml(it) { shown.push(it); return '<li><a class="hk-opt" role="option" id="hk-o' + (shown.length - 1) + '" href="' + esc(it.u) + '" data-i="' + (shown.length - 1) + '">' + esc(it.s || it.n) + '</a></li>'; }
+  function chipHtml(it) { shown.push(it); return '<li role="presentation"><a class="hk-opt" role="option" id="hk-o' + (shown.length - 1) + '" href="' + esc(it.u) + '" data-i="' + (shown.length - 1) + '">' + esc(it.s || it.n) + '</a></li>'; }
   function topicTools(g, n) {
     return curItems().filter(function (it) { return it.g === g && it.ty === 'tool' && it.l === 'he'; })
       .sort(function (a, b) { return (b.p - a.p) || (a.nw ? -1 : 0) - (b.nw ? -1 : 0) || a.u.length - b.u.length; }).slice(0, n || 8);
@@ -277,22 +277,22 @@
       if (!c) { out.innerHTML = ''; return; }
       if (LANG !== 'he') {
         var mine = curItems().filter(function (it) { return it.l === LANG; }).slice(0, 14);
-        out.innerHTML = '<div class="hk-home" role="listbox" aria-label="' + UI.hint + '"><p class="hk-h">' + UI.hint + '</p><ul class="hk-top">' + mine.map(chipHtml).join('') + '</ul></div>';
+        out.innerHTML = '<div class="hk-home" role="group" aria-label="' + UI.hint + '"><p class="hk-h">' + UI.hint + '</p><ul class="hk-top" role="listbox" aria-label="' + UI.hint + '">' + mine.map(chipHtml).join('') + '</ul></div>';
         setOpen(true); return;
       }
-      var h = '<div class="hk-home" role="listbox" aria-label="חיפוש: הצעות">';
+      var h = '<div class="hk-home" role="group" aria-label="חיפוש: הצעות">';
       var pq = prevQ();
       if (pq.length) h += '<p class="hk-h">חיפושים קודמים <button type="button" class="hk-clr">נקה</button></p><ul class="hk-top hk-prevq">' + pq.map(function (t) { return '<li><button type="button" class="hk-prev" data-q="' + esc(t) + '">' + esc(t) + '</button></li>'; }).join('') + '</ul>';
       var ct = curTopic(), ctx = [];
       if (ct && topicName[ct.g]) ctx = topicTools(ct.g, 12).filter(function (it) { return it.u !== ct.u && it.u.indexOf(ct.u) !== 0 && ct.u.indexOf(it.u) !== 0 && !it.sf; }).slice(0, 6);
-      if (ctx.length) h += '<p class="hk-h">עוד בתחום: ' + esc(topicName[ct.g].e + ' ' + topicName[ct.g].n) + '</p><ul class="hk-top hk-ctx">' + ctx.map(chipHtml).join('') + '</ul>';
+      if (ctx.length) h += '<p class="hk-h">עוד בתחום: ' + esc(topicName[ct.g].e + ' ' + topicName[ct.g].n) + '</p><ul class="hk-top hk-ctx" role="listbox" aria-label="עוד בתחום">' + ctx.map(chipHtml).join('') + '</ul>';
       var now = (window.hkNow && window.hkNow()) || [];
-      if (now.length && !ctx.length) h += '<p class="hk-h">מתאים לעכשיו</p><ul class="hk-top hk-now">' + now.map(function (u) { var it = byU(u); return it ? chipHtml(it) : ''; }).join('') + '</ul>';
+      if (now.length && !ctx.length) h += '<p class="hk-h">מתאים לעכשיו</p><ul class="hk-top hk-now" role="listbox" aria-label="מתאים לעכשיו">' + now.map(function (u) { var it = byU(u); return it ? chipHtml(it) : ''; }).join('') + '</ul>';
       var rc = recent();
-      if (rc.length) h += '<p class="hk-h">המשכתם לאחרונה</p><ul class="hk-top">' + rc.map(function (r) { var it = byU(r.u); return it ? chipHtml(it) : ''; }).join('') + '</ul>';
+      if (rc.length) h += '<p class="hk-h">המשכתם לאחרונה</p><ul class="hk-top" role="listbox" aria-label="המשכתם לאחרונה">' + rc.map(function (r) { var it = byU(r.u); return it ? chipHtml(it) : ''; }).join('') + '</ul>';
       var top = curItems().filter(function (it) { return it.p > 0 && it.ty === 'tool' && it.l === 'he' && !it.sf; }).sort(function (a, b) { return b.p - a.p; }).slice(0, ctx.length ? 6 : 8);
       if (!top.length) top = TOP.map(byU).filter(Boolean);
-      h += '<p class="hk-h">הכי שימושיים</p><ul class="hk-top">' + top.map(chipHtml).join('') + '</ul>';
+      h += '<p class="hk-h">הכי שימושיים</p><ul class="hk-top" role="listbox" aria-label="הכי שימושיים">' + top.map(chipHtml).join('') + '</ul>';
       h += '<p class="hk-h" id="hk-th">נושאים</p><ul class="hk-topics" aria-labelledby="hk-th">' + topicList.map(function (t) {
         return '<li><button type="button" class="hk-tp" data-g="' + esc(t.id) + '">' + esc(t.e) + ' ' + esc(t.n) + '</button></li>'; }).join('') + '</ul></div>';
       out.innerHTML = h; setOpen(true);
@@ -301,7 +301,7 @@
   function showTopic(g) {
     var t = topicName[g]; if (!t) return;
     shown = []; hm = null;
-    out.innerHTML = '<div class="hk-home" role="listbox" aria-label="' + esc(t.n) + '"><p class="hk-h">' + esc(t.e) + ' ' + esc(t.n) + '</p><div class="hk-res">' +
+    out.innerHTML = '<div class="hk-home" role="group" aria-label="' + esc(t.n) + '"><p class="hk-h">' + esc(t.e) + ' ' + esc(t.n) + '</p><div class="hk-res" role="listbox" aria-label="' + esc(t.n) + '">' +
       topicTools(g, 8).map(function (it, n) { return itemHtml(it, n); }).join('') + '</div><button type="button" class="hk-back">← חזרה לנושאים</button></div>';
     say(t.n); track('hakelim_search', { how: 'topic', to: g });
   }

@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "chashiva_galgal_ru",
+ "title": "Колесо да или нет: спросите и крутите онлайн",
+ "description": "Колесо да или нет онлайн бесплатно: задайте вопрос и крутите, шансы равны. Можно добавить «может быть», отправить ссылку и играть с друзьями.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Колесо да или нет действительно случайное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. На колесе три сектора «да» и три «нет», и у каждого сектора одинаковый шанс при каждом вращении. Выбор происходит на вашем устройстве.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли добавить на колесо «может быть»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Напишите «может быть» с новой строки в поле, и колесо сразу обновится. Можно добавить любой ответ.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли дать одному ответу больше шансов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Напишите его больше раз. Например, три раза «да» и один раз «нет» дают «да» три четверти шансов.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли отправить колесо другу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Отправить колесо» создаёт ссылку для WhatsApp с теми же ответами, и каждый может крутить сам.\"}}, {\"@type\": \"Question\", \"name\": \"Чем колесо да или нет отличается от подбрасывания монеты?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По результату ничем: пятьдесят на пятьдесят. На колесо можно добавить ответы вроде «может быть», и вращение держит в напряжении сильнее.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно, без регистрации и без рекламы, на телефоне и на компьютере.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-ru.js\" defer></script>",
+ "og_title": "Колесо да или нет — спросите, крутите, и колесо ответит",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Логические игры",
+   "/kelim/chashiva/ru/"
+  ],
+  [
+   "колесом удачи,",
+   "/kelim/chashiva/galgal/ru/"
+  ],
+  [
+   "Колесо «да или нет»",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Колесо да или нет: крутите и решайте</h1>
+  <p class="sub">Задайте вопрос, раскрутите, и колесо ответит: да или нет. У каждого ответа совершенно одинаковый шанс.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel" data-start="yesno" data-key="wheel-yesno">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Колесо"></canvas><button class="gr-hub" type="button" id="gr-spin">Раскрутить</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Раскрутить колесо</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">Что на колесе? <span class="opt">(по одной строке на имя или вариант)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Перемешать</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Очистить</button></div>
+    <div class="field"><label for="gr-title">Название колеса <span class="opt">(необязательно)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Готовые колёса</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">Что поесть?</button><button type="button" data-preset="yesno">Да или нет</button><button type="button" data-preset="nums">Числа 1–10</button><button type="button" data-preset="chores">Дела по дому</button><button type="button" data-preset="prizes">Колесо призов</button><button type="button" data-preset="names">Имена</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Убирать выпавшее из колеса</label><label><input type="checkbox" id="gr-sound"> Звуки</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Кто выпал</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результаты</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Скопировать</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Удалить</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить колесо</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Скопировать ссылку на колесо</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Полный экран</button></div>
+  <p class="gr-fair gr-hide">Выбор полностью случаен и происходит на вашем устройстве. Ничего никуда не отправляется, и мы не можем повлиять на результат.</p>
+  <nav class="gr-links gr-hide" aria-label="Другие способы жеребьёвки"><a href="/kelim/chashiva/galgal/ru/" aria-current="page">🎡 Колесо фортуны</a><a href="/kelim/chashiva/galgal-shemot/en/">👥 Колесо имён (на иврите) (на английском)</a><a href="/kelim/chashiva/hagrala/ru/">🎟 Розыгрыш</a><a href="/kelim/chashiva/kubiya/ru/">🎲 Бросок кубика</a><a href="/kelim/chashiva/matbea/ru/">🌳 Бросок монеты</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Колесо фортуны бесплатно: впишите имена или варианты, крутите, и колесо выберет:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу</a></div>
+</div>
+<nav class="gr-links" aria-label="Другие колёса"><a href="/kelim/chashiva/galgal/ru/">🎡 Колесо фортуны</a><a href="/kelim/chashiva/galgal/ken-o-lo/ru/" aria-current="page">Колесо «да или нет»</a><a href="/kelim/chashiva/galgal/sheelot/ru/">Колесо вопросов</a><a href="/kelim/chashiva/galgal-shemot/en/">Колесо имён (на английском)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Колесо да или нет: когда трудно решиться</h2>
+  <p>Иногда колебания занимают больше времени, чем само решение. Пойти куда-то вечером или остаться дома? Купить или подождать? Колесо «да или нет» заканчивает спор за секунду: задумайте вопрос, нажмите «Раскрутить», и колесо остановится на «да» или на «нет». На колесе шесть секторов — три «да» и три «нет», так что у каждого ответа при каждом вращении ровно половина шансов.</p>
+  <h3>Приём психологов: что вы почувствовали, когда колесо остановилось?</h3>
+  <p>Есть известный способ для небольших решений: доверьте выбор жребию и обратите внимание на чувство в тот момент, когда появляется ответ. Если вы почувствовали облегчение — это и есть ваш ответ. Если разочарование — вероятно, на самом деле вы хотели другого. Колесо не решает за вас, оно помогает понять, чего вы хотели.</p>
+  <h3>Добавьте «может быть» и свои ответы</h3>
+  <p>Всё на колесе можно изменить. Хотите колесо с «да», «нет», «может быть» и «спросите завтра»? Напишите каждый ответ с новой строки в поле, и колесо сразу обновится. Если нужно, чтобы у одного из ответов шанс был выше, просто напишите его дважды.</p>
+  <h3>Игры с колесом да или нет</h3>
+  <p>На вечеринке каждый задаёт колесу смешной вопрос («Даст ли учительница завтра контрольную?»), а друзья угадывают, что выпадет, до вращения. В классе учительница крутит колесо, чтобы решить, читать вслух или про себя. А дома, когда дети спорят, кто начинает, колесо — судья, которого никто не может обвинить.</p>
+  <h3>По-настоящему честно</h3>
+  <p>Выбор происходит на вашем устройстве с помощью генератора случайных чисел браузера, и ничего никуда не отправляется. Чтобы выбрать между именами, есть <a href="/kelim/chashiva/galgal-shemot/en/">Колесо имён (на английском)</a>, а для розыгрыша победителей — <a href="/kelim/chashiva/hagrala/ru/">Жеребьёвка</a>. А если нужны просто орёл или решка, есть <a href="/kelim/chashiva/matbea/ru/">Подбросить монетку</a>.</p>
+  <h3>Какие вопросы стоит задать колесу</h3>
+  <p>Колесо подходит для небольших решений, где нет правильного ответа: поесть в кафе или приготовить дома, посмотреть фильм или пойти гулять, надеть голубую рубашку или белую. В действительно важных решениях — о деньгах, здоровье или работе — колесо лишь игра: там лучше сесть, записать плюсы и минусы и посоветоваться с тем, кто разбирается.</p>
+</section>
+<section class="k-sec"><h2>Как правильно задать вопрос колесу</h2><p>Формулируйте вопрос так, чтобы на него можно было ответить одним словом. Вместо «Что делать вечером?» спросите «Пойти ли вечером на прогулку?». Решите заранее, что вы сделаете при каждом ответе, и только потом крутите.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Колесо да или нет действительно случайное?</summary><p>Да. На колесе три сектора «да» и три «нет», и у каждого сектора одинаковый шанс при каждом вращении. Выбор происходит на вашем устройстве.</p></details>
+  <details><summary>Можно ли добавить на колесо «может быть»?</summary><p>Да. Напишите «может быть» с новой строки в поле, и колесо сразу обновится. Можно добавить любой ответ.</p></details>
+  <details><summary>Можно ли дать одному ответу больше шансов?</summary><p>Да. Напишите его больше раз. Например, три раза «да» и один раз «нет» дают «да» три четверти шансов.</p></details>
+  <details><summary>Можно ли отправить колесо другу?</summary><p>Да. Кнопка «Отправить колесо» создаёт ссылку для WhatsApp с теми же ответами, и каждый может крутить сам.</p></details>
+  <details><summary>Чем колесо да или нет отличается от подбрасывания монеты?</summary><p>По результату ничем: пятьдесят на пятьдесят. На колесо можно добавить ответы вроде «может быть», и вращение держит в напряжении сильнее.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Бесплатно, без регистрации и без рекламы, на телефоне и на компьютере.</p></details>
+</section>
+<!--/seo-txt-->

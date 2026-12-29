@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kehila_azkarot_es",
+ "title": "Yortzait de la comunidad: anótelos y avise a tiempo",
+ "description": "Yortzait de la comunidad, gratis para el gabai: anote a los difuntos con su fecha hebrea (o civil; se convierte). Vea quién toca este mes.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se sabe cuándo es el yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote la fecha hebrea del fallecimiento y la herramienta muestra cuándo cae este año.\"}}, {\"@type\": \"Question\", \"name\": \"Solo tengo una fecha civil. ¿Qué hago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escríbala y marque si el fallecimiento fue después de la puesta del sol. La herramienta la convierte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace en un año bisiesto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta calcula según el calendario, pero en las dudas de Adar I y Adar II se pregunta al rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir para la sinagoga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hay una hoja para colgar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se acostumbra hacer el día del yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se dice kadish, se enciende una vela de recuerdo, se estudian mishnayot por la elevación del alma y muchos visitan la tumba. Los detalles varían entre comunidades, y ante cualquier duda se pregunta al rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se sube a la Torá en honor al yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se acostumbra subir en el Shabat anterior al aniversario, y algunos suben también el mismo día si hay lectura de la Torá. El gabai lo coordina con la familia, y en las dudas sobre la costumbre se pregunta al rabino.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-azkarot-es.js\" defer></script>",
+ "og_title": "Yortzait de la comunidad: anótelos y avise a tiempo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para la comunidad y la sinagoga",
+   "/kelim/kehila/es/"
+  ],
+  [
+   "Yortzait de la comunidad",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Yortzait de la comunidad: tabla de aniversarios para la sinagoga</h1>
+  <p class="sub">Todo gabai conoce ese momento: alguien se acerca después del rezo y dice “ayer tuve yortzait”. Aquí se anota una sola vez a los difuntos de la comunidad, se ve de antemano quién toca esta semana y cuándo es el Shabat anterior, y se envía a la familia un mensaje cálido.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="az-demo" hidden><span>Este es un ejemplo con nombres inventados. Cuando agregue su primer nombre, el ejemplo se borrará.</span><button class="btn btn-line btn-sm" type="button" id="az-demo-x">Borrar el ejemplo</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Datos de la sinagoga (para el mensaje y la hoja)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="az-shul">La sinagoga</label><input id="az-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="az-sig">Firma</label><input id="az-sig" type="text" maxlength="60" placeholder="El gabai, Yosi"></div>
+    </div>
+  </details>
+  <form class="k-form" id="az-form" novalidate>
+    <div class="field"><label for="az-name">Nombre del difunto</label><input id="az-name" type="text" maxlength="80" placeholder="Yaakov ben Sara"></div>
+    <div class="field"><label>La fecha hebrea del fallecimiento</label>
+      <div class="kh-two"><select id="az-d" aria-label="Día del mes"></select><select id="az-m" aria-label="Mes"></select></div>
+      <p class="kh-hint">¿Solo sabe la fecha civil? <input id="az-greg" type="date" aria-label="Fecha civil del fallecimiento" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="az-night"> <span>Después de la puesta del sol</span></label> <button class="btn btn-line btn-sm" type="button" id="az-conv">Convertir</button></p></div>
+    <div class="kh-two">
+      <div class="field"><label for="az-fam">¿Qué familiar? <span class="opt">(opcional)</span></label><input id="az-fam" type="text" maxlength="60" placeholder="El hijo, Moshé"></div>
+      <div class="field"><label for="az-phone">Teléfono <span class="opt">(opcional)</span></label><input id="az-phone" type="tel" maxlength="20" inputmode="tel"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Agregar a la lista</button>
+    <p class="res" id="az-msg" aria-live="polite"></p>
+  </form>
+  <section class="kh-sec" id="az-week-s"><h2>La próxima semana</h2><div id="az-week"></div></section>
+  <section class="kh-sec"><h2>El próximo mes</h2><div id="az-month"></div></section>
+  <section class="kh-sec"><h2>Toda la lista, en orden del año</h2><div id="az-all"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Estilo de la hoja para colgar</label>
+    <div class="kh-chips" id="az-theme"><button type="button" data-t="lavan">Blanco (ahorra tinta)</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergamino</button></div></div>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="az-print">Imprimir para colgar</button>
+    <a class="btn btn-line btn-sm" href="#" id="az-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> La lista del mes al grupo</a>
+  </div>
+</div>
+<div id="az-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Las fechas se calculan en el celular según el calendario hebreo. En un año bisiesto (Adar I y Adar II), cuando este año no hay día 30 en el mes, y ante cualquier duda sobre la costumbre, se pregunta al rabino de la sinagoga. Todo se guarda solo en este celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Yortzait de la comunidad: quién toca esta semana, cuándo es el Shabat anterior y un mensaje para la familia. Para gabaim, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta al gabai</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tabla de yortzait para la sinagoga</h2>
+  <p>Anote una sola vez a los difuntos de la comunidad con la fecha hebrea del fallecimiento. ¿Solo sabe la civil? La herramienta la convierte, incluso si fue después de la puesta del sol. Vea quién toca esta semana y quién este mes, y toda la lista en orden del año.</p>
+  <h3>Para colgar y para la familia</h3>
+  <p>Imprima una hoja para colgar en la sinagoga y envíe al grupo la lista del mes. También puede guardar al familiar y su teléfono, para recordárselo.</p>
+  <p>Las fechas se calculan según el calendario hebreo. En un año bisiesto, cuando este año no hay día 30 en el mes, y ante cualquier duda sobre la costumbre, se pregunta al rabino. Más para el gabai: <a class="gold" href="/kelim/kehila/aliyot/">Tabla de aliyot y turnos</a>. Y para la familia: <a class="gold" href="/kodesh/azkara/">Hoja para la azkará</a>.</p>
+  <h3>El aniversario según el calendario hebreo</h3>
+  <p>El yortzait se fija según la fecha hebrea del fallecimiento. Quien solo sabe la civil, la escribe y marca si el fallecimiento fue después de la puesta del sol, porque entonces la fecha hebrea es la del día siguiente. La herramienta la convierte y muestra la fecha hebrea.</p>
+  <h3>Lo que se ve</h3>
+  <p>La lista está ordenada según los aniversarios hebreos, no según el orden en que se agregaron, así es fácil ver qué se acerca: quién toca esta semana y quién este mes, y toda la lista por orden de aniversarios. Puede guardar el nombre del familiar y su teléfono, y enviarle un mensaje antes del día, por ejemplo para preguntar si vendrá a decir kadish o si quiere una aliyá en el Shabat anterior.</p>
+  <h3>Una hoja para la sinagoga</h3>
+  <p>Imprima una hoja para colgar en la sinagoga con los yortzait del mes y envíela al grupo de la comunidad. Tres estilos, incluido uno blanco que ahorra tinta. Una hoja así junto al librero ayuda a todos: el jazán sabe que hay un doliente que quiere dirigir el rezo, los fieles saben que hay que completar el minián y quien estudia después del rezo puede dedicar su estudio a la elevación del alma de quien se recuerda ese día. Se recomienda cambiar la hoja al comienzo de cada mes hebreo.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El sitio se hizo como un jésed, sin anuncios y sin recoger datos, y no hace falta registrarse. Si la herramienta le ayudó, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos qué herramienta crear</a>.</p>
+  <h3>Un mensaje a la familia, a tiempo</h3>
+  <p>Una semana antes del yortzait se puede enviar a la familia un mensaje corto por WhatsApp, con la fecha y el Shabat en que se sube a la Torá. Por ejemplo: “Hola Moshé, el próximo martes, 15 de Shevat, es el aniversario de su padre, Yaakov ben Sara. Con gusto le daremos una aliyá en el Shabat anterior. Avísenos si viene y nos encargaremos del minián.” Un mensaje así, enviado a tiempo, es un gran jésed. Muestra a la familia que la comunidad recuerda y le da tiempo para organizarse.</p>
+  <h3>Qué se acostumbra en el aniversario</h3>
+  <p>Las costumbres conocidas: se dice kadish en los rezos del día, y algunos dirigen el rezo. Se enciende una vela de recuerdo que arde las 24 horas. Se estudian mishnayot por la elevación del alma del difunto, y algunos estudian capítulos que empiezan con las letras de su nombre. Muchos visitan la tumba, y algunos hacen una comida pequeña o un “tikún” con palabras de Torá. La aliyá a la Torá se acostumbra en el Shabat anterior al yortzait, y algunos suben también el mismo día si hay lectura de la Torá. Los detalles varían entre edot y comunidades, por eso ante cualquier duda se pregunta al rabino.</p>
+  <h3>El primer año y los meses sin día 30</h3>
+  <p>Hay casos en los que la fecha no es sencilla. En el primer año después del fallecimiento hay costumbres especiales, por ejemplo cuando el entierro fue unos días después. Cuando el fallecimiento fue el 30 de Jeshván o el 30 de Kislev y este año el mes tiene solo 29 días, hay distintas costumbres sobre cuándo conmemorarlo. También en un año bisiesto, con Adar I y Adar II, las costumbres varían. La herramienta muestra la fecha según el calendario, y en estos casos se pregunta al rabino de la sinagoga.</p>
+  <h3>Cómo mantiene un gabai una lista ordenada</h3>
+  <p>Anote a cada difunto con su nombre y el de su madre, como se menciona en el rezo: “Yaakov ben Sara”. Agregue un familiar a quien se pueda llamar. Una vez al año, después de las fiestas, revise la lista y actualice los teléfonos que cambiaron. Conviene que la lista la guarde también otro gabai, porque se guarda solo en el celular donde la anotó. Así, aun cuando cambie el gabai, no se olvida a nadie.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se sabe cuándo es el yortzait?</summary><p>Anote la fecha hebrea del fallecimiento y la herramienta muestra cuándo cae este año.</p></details>
+  <details><summary>Solo tengo una fecha civil. ¿Qué hago?</summary><p>Escríbala y marque si el fallecimiento fue después de la puesta del sol. La herramienta la convierte.</p></details>
+  <details><summary>¿Qué se hace en un año bisiesto?</summary><p>La herramienta calcula según el calendario, pero en las dudas de Adar I y Adar II se pregunta al rabino.</p></details>
+  <details><summary>¿Se puede imprimir para la sinagoga?</summary><p>Sí, hay una hoja para colgar.</p></details>
+  <details><summary>¿Qué se acostumbra hacer el día del yortzait?</summary><p>Se dice kadish, se enciende una vela de recuerdo, se estudian mishnayot por la elevación del alma y muchos visitan la tumba. Los detalles varían entre comunidades, y ante cualquier duda se pregunta al rabino.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Cuándo se sube a la Torá en honor al yortzait?</summary><p>Se acostumbra subir en el Shabat anterior al aniversario, y algunos suben también el mismo día si hay lectura de la Torá. El gabai lo coordina con la familia, y en las dudas sobre la costumbre se pregunta al rabino.</p></details>
+</section>
+<!--/seo-txt-->

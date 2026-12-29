@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "prompts_mail_fr",
+ "title": "Prompt pour écrire un mail : générez-le gratuitement | Les outils de Gilad Rachamim",
+ "description": "Prompt pour écrire un mail : indiquez destinataire, but et ton, et copiez un prompt précis pour ChatGPT ou Claude. Exemple complet, gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Peut-on écrire un mail en français avec ChatGPT et Claude ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les deux outils écrivent bien en français. Le prompt de cette page est construit pour que le résultat sonne naturel et non comme une traduction.\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire pour que l’e-mail sonne humain ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On demande un ton précis, on interdit les clichés et l’on donne de vrais détails. Le prompt de la page fait les trois.\"}}, {\"@type\": \"Question\", \"name\": \"Que vaut-il mieux ne pas partager avec l’IA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Numéros d’identité, coordonnées bancaires, mots de passe et secrets d’affaires. Écrivez à la place [nom] ou [montant] et complétez ensuite.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le prompt demande-t-il deux versions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour que vous ayez de quoi comparer. Souvent la version courte est une bonne base, et une demi-phrase de la version chaleureuse l’améliore.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription ni publicité, et le texte que vous saisissez reste dans votre navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Le prompt fonctionne-t-il aussi pour des e-mails en anglais ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez au prompt la ligne « écris l’e-mail en anglais professionnel » ou demandez deux versions, en français et en anglais.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-fr.js\" defer></script>",
+ "og_title": "Prompt pour écrire un mail avec l’IA : le générateur",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Générateur de prompt",
+   "/kelim/prompts/fr/"
+  ],
+  [
+   "Prompt pour écrire un mail",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Prompt pour écrire un mail avec l’IA</h1><p class="sub">Un bon e-mail commence par un bon prompt. Indiquez à qui, à quel sujet et ce que vous voulez obtenir, et recevez un prompt qui fait produire à l’IA un e-mail court, humain et prêt à envoyer.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Voici un exemple complet pour que vous voyiez ce que vous obtenez. Modifiez les champs et le prompt se met à jour aussitôt.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-to">À qui est destiné l’e-mail ?</label><input id="pg-to" name="to" type="text" maxlength="200" value="la responsable des ressources humaines d’une entreprise high-tech qui m’a reçu en entretien il y a une semaine"></div><div class="field"><label for="pg-topic">À quel sujet ?</label><input id="pg-topic" name="topic" type="text" maxlength="200" value="suivi des résultats de l’entretien pour le poste de chef de projet"></div><div class="field"><label for="pg-want">Qu’est-ce que je veux obtenir ?</label><input id="pg-want" name="want" type="text" maxlength="200" value="être informé de la date de la décision, sans mettre de pression"></div><div class="field"><label for="pg-facts">Détails qui doivent figurer</label><textarea id="pg-facts" name="facts" rows="3" maxlength="800">L’entretien a eu lieu dimanche dernier, et nous avons convenu qu’elle me recontacterait sous une semaine</textarea></div><div class="field"><label for="pg-tone">Ton</label><select id="pg-tone" name="tone"><option selected>Poli, chaleureux et direct</option><option>Très formel</option><option>Léger et amical</option><option>Ferme et délicat</option><option>Désolé</option></select></div><div class="field"><label for="pg-len">Longueur</label><select id="pg-len" name="len"><option>50 mots maximum</option><option selected>80 mots maximum</option><option>150 mots maximum</option></select></div></form>
+<h2 class="pg-h">Le prompt prêt</h2>
+<pre class="pg-out" id="pg-out" dir="ltr">Tu es un assistant qui écrit des e-mails en français naturel, comme une vraie personne et pas comme un modèle tout fait.  Écris un e-mail à : la responsable des ressources humaines d’une entreprise high-tech qui m’a reçu en entretien il y a une semaine.  Objet : suivi des résultats de l’entretien pour le poste de chef de projet.  Ce que je veux obtenir avec cet e-mail : être informé de la date de la décision, sans mettre de pression.  Éléments qui doivent figurer : l’entretien a eu lieu dimanche dernier, et nous avons convenu qu’elle me recontacterait sous une semaine.  Ton : poli, chaleureux et direct. Longueur : 80 mots maximum.  Structure : une ligne d’objet courte, une ouverture personnelle, le corps de l’e-mail, une phrase de conclusion avec la prochaine étape, et la signature.  Pas de clichés du type « J’espère que ce message vous trouve en bonne santé ». N’invente aucun détail que je n’ai pas donné. S’il manque un nom, laisse [nom].  Donne-moi deux versions : une plus courte et une plus chaleureuse.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copier le prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir dans ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Ouvrir dans Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Me l’envoyer par WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_mail", "tpl": "Tu es un assistant qui écrit des e-mails en français naturel, comme une vraie personne et pas comme un modèle tout fait.\nÉcris un e-mail à : {{to}}.\nObjet : {{topic}}.\nCe que je veux obtenir avec cet e-mail : {{want}}.\nÉléments qui doivent figurer : {{facts}}.\nTon : {{tone}}. Longueur : {{len}}.\nStructure : une ligne d’objet courte, une ouverture personnelle, le corps de l’e-mail, une phrase de conclusion avec la prochaine étape, et la signature.\nPas de clichés du type « J’espère que ce message vous trouve en bonne santé ». N’invente aucun détail que je n’ai pas donné. S’il manque un nom, laisse [nom].\nDonne-moi deux versions : une plus courte et une plus chaleureuse.", "fields": ["to", "topic", "want", "facts", "tone", "len"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Générateur de prompt pour e-mail : écrire un e-mail avec l’IA en français naturel. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Comment écrire un mail avec l’intelligence artificielle</h2>
+<p>Écrire un e-mail avec l’IA fait gagner du temps, mais seulement si l’on demande correctement. Celui qui écrit « écris-moi un mail à mon chef » reçoit un texte générique un peu ampoulé, qui sent le modèle tout fait. Le prompt construit par le générateur donne à l’IA ce dont elle a besoin : à qui l’on écrit, dans quel but, quels faits doivent figurer, sur quel ton et de quelle longueur. Le résultat sonne comme un texte écrit par une personne et demande en général une seule petite retouche, pas une réécriture complète.</p>
+<h3>Mode d’emploi</h3>
+<p>L’exemple d’ouverture est un e-mail de suivi après un entretien d’embauche. Effacez-le et remplacez-le par le vôtre : le destinataire, le sujet, ce que vous voulez obtenir et les faits indispensables, comme une date, un montant ou un numéro de commande. Choisissez ensuite le ton et la longueur, puis copiez. Le prompt demande deux versions, une courte et une chaleureuse, pour que vous puissiez choisir ou les combiner.</p>
+<h3>Que vérifier avant d’envoyer</h3>
+<p>Relisez toujours l’e-mail à voix haute avant de l’envoyer. Vérifiez les noms, les dates et les montants, car l’IA peut modifier des détails. S’il sonne comme une traduction, demandez « reformule dans un français plus naturel, sans tournures calquées de l’anglais ». Ne collez pas dans un outil d’IA des données sensibles comme des numéros d’identité, des coordonnées bancaires ou des secrets d’affaires, et si vous utilisez une version reliée aux serveurs d’une entreprise, vérifiez la politique de l’organisation.</p>
+<p>Vous cherchez un modèle pour un type d’e-mail précis ? Parmi les<a class="gold" href="/kelim/prompts/muchanim/fr/">prompts prêts à l’emploi</a> vous trouverez un e-mail professionnel court, un rappel de paiement délicat, une lettre de démission et d’autres. Et si vous cherchez un emploi, vous pouvez continuer avec le<a class="gold" href="/kelim/prompts/korot-chaim/fr/">prompt pour le CV</a> et avec la<a class="gold" href="/kelim/avoda/reayon/fr/">préparation à l’entretien</a>.</p>
+<h3>Les types d’e-mails auxquels le prompt convient</h3>
+<p>Suivi après un entretien, demande de devis, rappel de paiement, report d’une réunion, réclamation polie, remerciement à un client et demande de recommandation. Pour chacun, modifiez les champs et gardez la structure du prompt. Pour les e-mails sensibles, comme une réclamation ou un report, choisissez le ton « Ferme et délicat » ou « Désolé ».</p>
+<h3>Un e-mail en français et en anglais</h3>
+<p>Vous pouvez ajouter au prompt la ligne « écris aussi une version en anglais ». Vérifiez que la version anglaise sonne comme un e-mail professionnel et non comme une traduction littérale, et que le nom de l’entreprise et le titre sont bien écrits.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Questions et réponses</h2>
+<details><summary>Peut-on écrire un mail en français avec ChatGPT et Claude ?</summary><p>Oui. Les deux outils écrivent bien en français. Le prompt de cette page est construit pour que le résultat sonne naturel et non comme une traduction.</p></details>
+<details><summary>Comment faire pour que l’e-mail sonne humain ?</summary><p>On demande un ton précis, on interdit les clichés et l’on donne de vrais détails. Le prompt de la page fait les trois.</p></details>
+<details><summary>Que vaut-il mieux ne pas partager avec l’IA ?</summary><p>Numéros d’identité, coordonnées bancaires, mots de passe et secrets d’affaires. Écrivez à la place [nom] ou [montant] et complétez ensuite.</p></details>
+<details><summary>Pourquoi le prompt demande-t-il deux versions ?</summary><p>Pour que vous ayez de quoi comparer. Souvent la version courte est une bonne base, et une demi-phrase de la version chaleureuse l’améliore.</p></details>
+<details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription ni publicité, et le texte que vous saisissez reste dans votre navigateur.</p></details>
+<details><summary>Le prompt fonctionne-t-il aussi pour des e-mails en anglais ?</summary><p>Oui. Ajoutez au prompt la ligne « écris l’e-mail en anglais professionnel » ou demandez deux versions, en français et en anglais.</p></details>
+</section>
+<!--/seo-txt-->

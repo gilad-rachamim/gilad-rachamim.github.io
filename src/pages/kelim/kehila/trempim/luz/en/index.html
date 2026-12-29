@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kehila_trempim_luz_en",
+ "title": "Weekly Schedule to Google Calendar in Minutes | Gilad Rachamim's tools",
+ "description": "Weekly schedule to Google Calendar: enter your regular trips once and get recurring events with addresses, Waze reminders and carpool rides. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I add regular trips to my calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter them once and press \\\"Add all to calendar\\\". You get a file with all the recurring events.\"}}, {\"@type\": \"Question\", \"name\": \"How does Waze know when to leave?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Connect your calendar in Waze, and it checks traffic before every event with an address.\"}}, {\"@type\": \"Question\", \"name\": \"Do I have to publish a carpool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Only if you want to.\"}}, {\"@type\": \"Question\", \"name\": \"Do my addresses stay with me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The list is saved only on your device. Addresses are sent to the open map to calculate drive time.\"}}, {\"@type\": \"Question\", \"name\": \"How do I put regular trips into Waze?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add them to your calendar with the \\\"Add all to calendar\\\" button, and connect your calendar to Waze once. From then on Waze sees the events and alerts you when to leave.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in phone and computer browsers, with nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-luz-en.js\" defer></script>",
+ "og_title": "My weekly schedule – to calendar, Waze and carpools",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Community tools for the synagogue",
+   "/kelim/kehila/en/"
+  ],
+  [
+   "Carpool",
+   "/kelim/kehila/trempim/en/"
+  ],
+  [
+   "My weekly schedule",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Weekly schedule to Google Calendar, with Waze reminders</h1>
+  <p class="sub">Messy calendar? No need. Write once where you drive each week, and the tool puts it in your calendar with the address. From then on Waze plans the drive and reminds you when to leave, and with one click it also becomes a regular carpool ride.</p>
+</header>
+
+<div class="tool">
+  <div class="tp-how">
+    <div><b>1</b><span><strong>Write down your week</strong> Just once: where, on which days, and when you need to arrive.</span></div>
+    <div><b>2</b><span><strong>To your calendar, then to Waze.</strong> Every trip goes in as a recurring event with an address, and Waze tells you when to leave.</span></div>
+    <div><b>3</b><span><strong>To carpools.</strong> People along your way can join you, free or sharing fuel costs.</span></div>
+  </div>
+
+  <!-- נקודת מוצא -->
+  <div class="k-form">
+    <div class="field tp-ac"><label for="lz-home">Where do you leave from? <span class="opt">(home)</span></label>
+      <div class="tp-row"><input id="lz-home" type="text" autocomplete="off" placeholder="Street and number, city"><button class="btn btn-line btn-sm" type="button" id="lz-here">My location</button></div></div>
+    <div class="field"><span class="label">How much spare time before you arrive?</span>
+      <div class="kh-chips" id="lz-margin"><button type="button" data-m="5">5 min</button><button type="button" data-m="10">10 min</button><button type="button" data-m="15">15 min</button><button type="button" data-m="20">20 min</button></div></div>
+    <p class="res" id="lz-home-msg" aria-live="polite"></p>
+  </div>
+
+  <!-- הרשימה -->
+  <div class="kh-sec">
+    <h2>My regular trips</h2>
+    <p class="kh-note lz-sample" id="lz-sample" hidden><span>This is an example to show how it looks. You can edit, delete or add your own.</span><button class="btn btn-line btn-sm" type="button" id="lz-clear">Delete the example</button></p>
+    <div id="lz-list"></div>
+    <button class="btn btn-gold" type="button" id="lz-add">＋ Add a regular trip</button>
+  </div>
+
+  <!-- הוספה / עריכה -->
+  <form class="k-form" id="lz-form" novalidate hidden>
+    <b class="tp-title" id="lz-form-t">New regular trip</b>
+    <div class="field"><label for="lz-name">What is it?</label>
+      <input id="lz-name" type="text" maxlength="40" placeholder="Work, kollel, kindergarten, class...">
+      <div class="kh-chips" id="lz-names"><button type="button">Work</button><button type="button">Kollel</button><button type="button">Kindergarten</button><button type="button">School</button><button type="button">Class</button><button type="button">Studies</button></div></div>
+    <div class="field tp-ac"><label for="lz-place">Address</label><input id="lz-place" type="text" autocomplete="off" placeholder="Street and number, city or place name"></div>
+    <div class="field"><span class="label">Which days?</span>
+      <div class="kh-chips" id="lz-days"><button type="button" data-d="0">Sun</button><button type="button" data-d="1">Mon</button><button type="button" data-d="2">Tue</button><button type="button" data-d="3">Wed</button><button type="button" data-d="4">ה'</button><button type="button" data-d="5">Fri</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="lz-arrive">Need to arrive at</label><input id="lz-arrive" type="time" value="08:00"></div>
+      <div class="field"><label for="lz-back">Heading back at <span class="opt">(optional)</span></label><input id="lz-back" type="time"></div>
+    </div>
+    <div class="lz-formacts"><button class="btn btn-gold" type="submit">Save</button><button class="btn btn-line" type="button" id="lz-cancel">Cancel</button></div>
+    <p class="res" id="lz-form-msg" aria-live="polite"></p>
+  </form>
+
+  <!-- הכול ליומן -->
+  <div class="k-form">
+    <b class="tp-title">Everything into your calendar at once</b>
+    <p class="kh-hint">One file with all your trips as recurring events, with a reminder at departure time. Works on iPhone, Android, Google Calendar and Outlook: open the file and confirm "Add".</p>
+    <button class="btn btn-gold" type="button" id="lz-ics">📅 Add all to calendar</button>
+    <p class="res" id="lz-ics-msg" aria-live="polite"></p>
+    <details class="tp-rules"><summary>How does it get to Waze?</summary>
+      <ul>
+        <li>In Waze you connect your calendar once (in Settings, under "Calendar" or "Planned drives"). From then on Waze sees every event that has an address.</li>
+        <li>Before each event Waze checks traffic and sends you an alert telling you when to leave.</li>
+        <li>The "Add to calendar" button next to each trip opens Google Calendar with a ready recurring event. Press "Save" and you are done.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- לטרמפים -->
+  <div class="k-form">
+    <b class="tp-title">Publish as a carpool</b>
+    <p class="kh-hint">Each trip is published as a regular ride for eight weeks: outbound from home, and if you entered a return time, the way back too. People along the way send a request and you decide.</p>
+    <div class="kh-two">
+      <div class="field"><span class="label">Sharing fuel costs</span>
+        <div class="kh-chips" id="lz-rate"><button type="button" data-r="1">shekel per km</button><button type="button" data-r="0">Free, as a mitzvah</button></div></div>
+      <div class="field"><label for="lz-seats">Free seats</label><select id="lz-seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div id="lz-acc" class="lz-acc"></div>
+    <div id="lz-gbtn" class="tp-gbtn" hidden></div>
+    <p class="res" id="lz-acc-msg" aria-live="polite"></p>
+  </div>
+
+  <p class="disclaimer">The list is saved only in your browser, on this device. Addresses are sent to the open map (OpenStreetMap) to calculate drive time. Drive time is calculated without traffic, so there is a margin, and Waze updates it based on road conditions. <a href="/kelim/kehila/trempim/pratiut/">Privacy and terms of use (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/en/">← To the carpool page</a><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free tool: write your regular weekly trips once and it puts them in your calendar, so Waze reminds you when to leave. One click also offers a ride to people along the way:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Regular trips in your calendar, Waze and carpools</h2>
+  <p>Write once where you drive each week: work, kollel, kindergarten, class. On which days, and when you need to arrive. The tool puts it all in your calendar as recurring events with addresses and a reminder at departure time.</p>
+  <h3>From there to Waze</h3>
+  <p>Connect your calendar to Waze once, and from then on it sees every event with an address, checks traffic and alerts you when to leave. Works on iPhone, Android, Google Calendar and Outlook.</p>
+  <p>Want to pick people up on the way? Each trip is published in<a class="gold" href="/kelim/kehila/trempim/en/">Carpools</a> as a regular ride for eight weeks, free or sharing fuel costs. The list is saved only on your device.</p>
+  <h3>How to set it up</h3>
+  <p>Write where you leave from and add each regular trip: what it is (work, kollel, kindergarten, class), the address, the days and when you need to arrive. You can add a return time too. Choose how many minutes before leaving you want a reminder.</p>
+  <h3>To your calendar and to Waze</h3>
+  <p>"Add all to calendar" downloads a file that adds your trips as recurring events with addresses. Once your calendar is connected to Waze, it sees the events, checks traffic and alerts you when to leave. The page explains how to connect them.</p>
+  <h3>A free seat in your car</h3>
+  <p>If you have a free seat, mark how many and choose: share fuel costs by the rate table, or free as a mitzvah. Your regular trips appear on the carpool board, and people along the way can ask to join.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no payment, no ads and no sign-up, so everyone can use them. To help, send this page to a friend who could use it. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>Set it once and it works by itself</h3>
+  <p>Set your regular weekly trips once. From then on your calendar reminds you, Waze says when to leave, and people along your way can ask to join. When something changes, such as new work hours or a new kindergarten, open the page, fix the trip and press "Add all to calendar" again.</p>
+  <h3>A weekly schedule for the whole family</h3>
+  <p>You can build a regular schedule for everyone at home: the morning kindergarten run, an afternoon activity, an evening class. Each trip goes into the calendar with its address, and everyone gets a reminder before leaving. Send the file to your spouse too, so you all see the same schedule.</p>
+  <h3>What else is in Carpools</h3>
+  <p>On the <a class="gold" href="/kelim/kehila/trempim/en/">carpool page</a> you can see who is driving soon without signing up, ask to join, and get a phone alert when someone drives the route you searched for. What is saved and who can see it are explained in the<a class="gold" href="/kelim/kehila/trempim/pratiut/">safety and privacy rules (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I add regular trips to my calendar?</summary><p>Enter them once and press "Add all to calendar". You get a file with all the recurring events.</p></details>
+  <details><summary>How does Waze know when to leave?</summary><p>Connect your calendar in Waze, and it checks traffic before every event with an address.</p></details>
+  <details><summary>Do I have to publish a carpool?</summary><p>No. Only if you want to.</p></details>
+  <details><summary>Do my addresses stay with me?</summary><p>The list is saved only on your device. Addresses are sent to the open map to calculate drive time.</p></details>
+  <details><summary>How do I put regular trips into Waze?</summary><p>Add them to your calendar with the "Add all to calendar" button, and connect your calendar to Waze once. From then on Waze sees the events and alerts you when to leave.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in phone and computer browsers, with nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

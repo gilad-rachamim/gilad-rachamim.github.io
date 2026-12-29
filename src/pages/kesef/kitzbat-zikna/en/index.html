@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesef_kitzbat_zikna_en",
+ "title": "Israel Old Age Pension Calculator 2026 – See Yours | Gilad Rachamim’s tools",
+ "description": "Israel old age pension calculator 2026: work out your monthly amount with seniority increase, deferral, spouse and children, and the income test. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-kitzbat-zikna.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much old-age pension do you get in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The basic pension for a single person is 1,838 ₪ a month, and for a couple 2,762 ₪. On top of that you add 2% for each insured year, up to 50%, so a single person with 25 insured years or more gets 2,757 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"How is the senior citizen pension calculated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A basic pension, plus the seniority increase, a deferral increase if there was one, and supplements for a spouse and children. Between retirement age and 70, income from work is also checked.\"}}, {\"@type\": \"Question\", \"name\": \"How many years do you need for the full seniority increase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 full insured years. Each year adds 2% of the basic pension, and the maximum increase is 50%.\"}}, {\"@type\": \"Question\", \"name\": \"What is the income test for the old-age pension in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Until age 70: a single person with work income up to 10,113 ₪ gets the full pension, up to 14,402 ₪ a partial pension, and above that nothing. For a couple: 13,484 and 20,082 ₪. From 70 there is no income test.\"}}, {\"@type\": \"Question\", \"name\": \"Does a pension from a pension fund reduce the old-age pension?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The income test counts only income from work. A pension from a pension fund is not counted.\"}}, {\"@type\": \"Question\", \"name\": \"What is a deferral increase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5% of the full pension, including seniority, for each year the pension was not paid because of work income after retirement age.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Free, unlimited, no sign-up and no ads. The calculation is done in your browser and the data is not sent to any server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-kitzbat-zikna-en.js\" defer></script>",
+ "og_title": "How much old-age pension will you get?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Money calculators Israel: budget, loan and tax | Gilad Rachamim's tools",
+   "/kesef/en/"
+  ],
+  [
+   "Old-age pension calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel old age pension calculator 2026</h1>
+  <p class="sub">Choose your family status, age and insured years, and see how much old-age (senior citizen) pension Bituach Leumi pays per month, with a breakdown.</p>
+</header>
+
+<div class="tool" id="kz-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-status">Family status</label><select id="kz-status"><option value="single">Single</option><option value="couple">With a spouse who depends on me</option></select></div>
+    <div class="field"><label for="kz-kids">Children who depend on me</label><select id="kz-kids"><option value="0">None</option><option value="1">One child</option><option value="2">2 children or more</option></select></div>
+  </div>
+  <div class="field"><label for="kz-age">My age</label><select id="kz-age"><option value="u70">Retirement age to 70</option><option value="70" selected>70 to 79</option><option value="80">80 and over</option></select></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-years">Full years of Bituach Leumi insurance</label><input id="kz-years" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr" aria-describedby="kz-years-h"><small id="kz-years-h">A full year = 12 months of insurance, not necessarily consecutive. Each year adds 2%, up to 50%.</small></div>
+    <div class="field"><label for="kz-defer">Years the pension was deferred</label><input id="kz-defer" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-defer-h"><small id="kz-defer-h">Years after retirement age in which the pension was not paid because of income from work.</small></div>
+  </div>
+  <div class="field" id="kz-inc-f" hidden><label for="kz-inc">Gross monthly income from work (₪)</label><input id="kz-inc" type="text" inputmode="decimal" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-inc-h"><small id="kz-inc-h">Only work, salaried or self-employed. A pension from a fund does not count. From age 70 there is no income test.</small></div>
+  <div class="ns-res" aria-live="polite"><span>Estimated old-age pension per month:</span><br><b class="ns-big" id="kz-total"></b><br><span id="kz-note"></span></div>
+  <table class="ns-tbl kz-tbl"><caption>Breakdown of the full pension</caption><tbody id="kz-rows"></tbody><tfoot><tr><th scope="row">Full pension</th><td id="kz-full"></td></tr></tfoot></table>
+  <p class="kz-actions"><button type="button" class="btn btn-line btn-sm" id="kz-copy">Copy the result</button> <span id="kz-copied" role="status"></span></p>
+  <p class="disclaimer">An estimate only, based on the National Insurance Institute website. Actual entitlement and amount are determined by Bituach Leumi. This is not legal advice.</p>
+  <p class="disclaimer">Updated for 2026. We will update the 2027 figures when officially published.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel old age pension calculator 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/tsua/en/">📈 Returns</a> · <a href="/kesef/kranot/">Fund comparison (Hebrew)</a> · <a href="/kesef/taktziv/en/">Budget</a> · <a href="/kesef/hatzmada/en/">Index linking</a> · <a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/en/">All money tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Israel old-age pension calculator 2026: how much Bituach Leumi pays</h2>
+  <p>The old-age pension, which Bituach Leumi (National Insurance) now calls the senior citizen pension, is paid every month to people who have reached retirement age and completed the qualifying insurance period. The amount is not the same for everyone: it starts from a basic pension and rises with your insured years, dependent family members, age and years you deferred it. The calculator above adds up all the parts using the amounts in force from January 1, 2026, and shows the monthly figure with its breakdown. It is free, with no sign-up, no login to a personal account and no ads.</p>
+  <h2>What is the old-age pension amount in 2026</h2>
+  <p>The basic pension for a single person is 1,838 ₪ a month. From age 80 the single amount rises to 1,941 ₪. A couple, meaning the single pension with a spouse supplement, receives 2,762 ₪, and a couple where the recipient is 80 or over receives 2,865 ₪. These are amounts before the seniority and deferral increases, so most recipients get more than the basic amount.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Status</th><th scope="col">Monthly amount from 1.1.2026</th></tr></thead><tbody><tr><td>Single</td><td>1,838 ₪</td></tr><tr><td>Single, age 80 or over</td><td>1,941 ₪</td></tr><tr><td>Couple</td><td>2,762 ₪</td></tr><tr><td>Couple, recipient age 80 or over</td><td>2,865 ₪</td></tr><tr><td>Single with one child</td><td>2,419 ₪</td></tr><tr><td>Couple with one child</td><td>3,343 ₪</td></tr><tr><td>Single with 2 children or more</td><td>3,000 ₪</td></tr><tr><td>Couple with 2 children or more</td><td>3,924 ₪</td></tr></tbody></table>
+  <h2>How the old-age pension is calculated</h2>
+  <p>The calculation goes step by step. Start with the basic single pension. Add the seniority increase according to the number of insured years. If you deferred the pension after retirement age, add the deferral increase. Then add supplements for a spouse and dependent children. If you are between retirement age and 70 and working, income from work is checked, and the result determines whether the pension is full, partial or not paid. The calculator does all these steps at once.</p>
+  <h2>Seniority increase: 2% for each insured year</h2>
+  <p>For every full year you were insured with Bituach Leumi you get an increase of 2% of the basic pension. A full year is 12 months of insurance, even if not consecutive. The maximum increase is 50%, so after 25 insured years it is complete. In a Bituach Leumi example, someone with 15 insured years gets a 30% increase. A single person with the maximum seniority gets 2,757 ₪ a month (1,838 plus 50%).</p>
+  <h2>Deferral increase: 5% per year</h2>
+  <p>Someone who kept working after retirement age and was not paid the pension because of work income receives a deferral increase later. It is 5% of the full pension, including the seniority increase, for every year the pension was deferred. So someone who worked another three years at a high salary receives a higher pension for life from age 70.</p>
+  <h2>Spouse and children supplements</h2>
+  <p>For a dependent spouse you receive a supplement of 924 ₪ a month. For each child you receive 581 ₪, up to two children. These supplements are checked against your spouse’s income and further Bituach Leumi conditions, so mark a spouse in the calculator only if they are really counted as dependent. The seniority increase is calculated on the basic pension only, not on the family supplements.</p>
+  <h2>Age of entitlement to the senior citizen pension</h2>
+  <p>For men the retirement age is 67. For women it is set by date of birth and rises gradually to 65; women born from January 1970 onwards reach retirement age at 65. From retirement age until 70 the pension depends on income from work. From age 70 it is paid without an income test, even to someone who keeps working at a high salary.</p>
+  <h2>2026 income test: when the pension is full, partial or not paid</h2>
+  <p>Between retirement age and 70 only income from work is checked, not a pension from a pension fund:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Status</th><th scope="col">Full pension</th><th scope="col">Partial pension</th><th scope="col">No pension</th></tr></thead><tbody><tr><td>Single</td><td>Up to 10,113 ₪</td><td>10,113 to 14,402 ₪</td><td>Over 14,402 ₪</td></tr><tr><td>With a spouse</td><td>Up to 13,484 ₪</td><td>13,484 to 20,082 ₪</td><td>Over 20,082 ₪</td></tr></tbody></table>
+  <p>For a partial pension, take the income above the threshold and reduce the full pension by 60% of that difference. In a Bituach Leumi example, a single person with an income of 11,113 ₪ and a full pension of 2,757 ₪: the difference is 1,000 ₪, 60% of it is 600 ₪, and the partial pension is 2,157 ₪. The partial pension does not drop below 184 ₪.</p>
+  <h2>Will the old-age pension rise in 2026</h2>
+  <p>Bituach Leumi amounts are usually updated on January 1 each year according to the change in the consumer price index. The amounts in the calculator are those in force from January 1, 2026. When Bituach Leumi publishes new amounts, they will be updated here. To see how much money has lost value over time, you can use the<a href="/kesef/hatzmada/en/">index-linking calculator</a>.</p>
+  <h2>Old-age pension and private pension: two different things</h2>
+  <p>The Bituach Leumi old-age pension is a state benefit, paid in addition to a pension from a pension fund or provident fund. A private pension depends on the money saved, so plan the two together. You can check how savings grow with the<a href="/kesef/tsua/en/">returns calculator</a> and the<a href="/kesef/kranot/">Fund comparison (Hebrew)</a>, and your monthly budget after retirement with the<a href="/kesef/taktziv/en/">budget calculator</a>. If you still work, you can see your net salary with the<a href="/kesef/bruto-neto/en/">Gross to net calculator</a>.</p>
+  <h2>Data sources</h2>
+  <p>The data is from the website of the <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Shum.aspx" rel="noopener" target="_blank">National Insurance Institute: senior citizen pension amount</a>, the page on <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx" rel="noopener" target="_blank">pension supplements</a>, the page on <a href="https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotMewavoda.aspx" rel="noopener" target="_blank">income from work</a> and the seniority increase page. They were checked on December 3, 2026. For an exact personal calculation there is the <a href="https://www.btl.gov.il/Simulators/ziknaCalc/Pages/default.aspx" rel="noopener" target="_blank">Bituach Leumi simulator</a>.</p>
+  <p>The calculator is free, unlimited, with no sign-up and no ads, and the calculation is done in your browser. It is part of Gilad Rachamim’s tools project, a non-profit kindness project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much old-age pension do you get in 2026?</summary><p>The basic pension for a single person is 1,838 ₪ a month, and for a couple 2,762 ₪. On top of that you add 2% for each insured year, up to 50%, so a single person with 25 insured years or more gets 2,757 ₪.</p></details>
+  <details><summary>How is the senior citizen pension calculated?</summary><p>A basic pension, plus the seniority increase, a deferral increase if there was one, and supplements for a spouse and children. Between retirement age and 70, income from work is also checked.</p></details>
+  <details><summary>How many years do you need for the full seniority increase?</summary><p>25 full insured years. Each year adds 2% of the basic pension, and the maximum increase is 50%.</p></details>
+  <details><summary>What is the income test for the old-age pension in 2026?</summary><p>Until age 70: a single person with work income up to 10,113 ₪ gets the full pension, up to 14,402 ₪ a partial pension, and above that nothing. For a couple: 13,484 and 20,082 ₪. From 70 there is no income test.</p></details>
+  <details><summary>Does a pension from a pension fund reduce the old-age pension?</summary><p>No. The income test counts only income from work. A pension from a pension fund is not counted.</p></details>
+  <details><summary>What is a deferral increase?</summary><p>5% of the full pension, including seniority, for each year the pension was not paid because of work income after retirement age.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>Free, unlimited, no sign-up and no ads. The calculation is done in your browser and the data is not sent to any server.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,8 @@
+.f101-q{margin:8px 0;padding:8px 12px;border-inline-start:4px solid #0a5cff;border-radius:8px;background:#0a5cff14;line-height:1.8;overflow-wrap:anywhere}
+.f101-q p{margin:0 0 6px}
+@media print{
+body *{visibility:hidden}
+.f101-print,.f101-print *{visibility:visible;color:#000}
+.f101-print [hidden]{display:none}
+.f101-print{position:absolute;top:0;right:0;left:0;background:#fff}
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hachana-latefila/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "כפכפים לשליח ציבור"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הרב"
+ },
+ "timeout": 30
+}

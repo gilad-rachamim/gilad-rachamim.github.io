@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "shana",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shana_en",
+ "title": "Annual Expense Calendar: See Every Month Ahead | Money tools",
+ "description": "Annual expense calendar: all your fixed monthly and yearly costs in one 12-month view, showing what leaves this month and which month is heaviest.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you know which month is expensive?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write down the fixed expenses with the month they are charged, and the view shows the heaviest month.\"}}, {\"@type\": \"Question\", \"name\": \"Can I enter a yearly expense?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose how often and in which month.\"}}, {\"@type\": \"Question\", \"name\": \"Is this advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a calculator.\"}}, {\"@type\": \"Question\", \"name\": \"Is the information saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What is a fixed expense?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An expense that returns for a similar amount at a known time: rent, arnona, insurance, daycare, subscriptions. A yearly expense like the vehicle test is fixed too, just at another frequency.\"}}, {\"@type\": \"Question\", \"name\": \"How do you prepare for the most expensive month of the year?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Set aside every month the monthly average the tool calculates. When the heavy month arrives, the money is already waiting.\"}}]}</script>",
+ "og_title": "Annual expense calendar",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Expenses across the year",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Annual expense calendar</h1>
+  <p class="sub">Not only what goes out every month, but also what goes out once a year and surprises you. See the whole year ahead.</p>
+</header>
+
+<div class="tool" id="shana">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="s-lbl">Going out this month</div>
+    <div class="big" id="s-now">₪0</div>
+    <div class="sub2" id="s-sub"></div>
+    <div class="months" id="s-chart" aria-label="The next 12 months"></div>
+    <div class="stats">
+      <div><b id="s-year">₪0</b><span>Per year</span></div>
+      <div><b id="s-avg">₪0</b><span>Monthly average</span></div>
+      <div><b id="s-max">-</b><span>Heaviest month</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="s-soon" hidden></section>
+
+  <section class="box">
+    <h2>Fixed expenses</h2>
+    <p class="note">For each expense: how much, how often, and in which month it is charged (for a yearly or quarterly charge).</p>
+    <div class="chips" id="s-chips" aria-label="Quick add">
+      <button type="button" data-f="m">Rent / mortgage</button><button type="button" data-f="2">Arnona (municipal tax)</button><button type="button" data-f="2">Electricity</button><button type="button" data-f="2">Water</button><button type="button" data-f="y">Car insurance</button><button type="button" data-f="y">Vehicle test and license</button><button type="button" data-f="m">Health insurance</button><button type="button" data-f="y">Home insurance</button><button type="button" data-f="m">Daycare / after-school care</button><button type="button" data-f="y">Summer camp</button><button type="button" data-f="y">School books</button><button type="button" data-f="m">Building committee fee</button><button type="button" data-f="y">Holiday gifts</button>
+    </div>
+    <div class="lrows" id="s-list"></div>
+    <button class="add" type="button" id="s-add">+ Another expense</button>
+    <button class="add" type="button" id="s-import" hidden>Import subscriptions from the "What does it really cost me" tool</button>
+    <button class="add" type="button" id="s-import2" hidden>Import recurring charges from the "credit card statement scan"</button>
+  </section>
+
+  <button class="big-btn" type="button" id="s-csv">Save to a file that opens in Excel</button>
+  <p class="saved" id="s-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Idea: you can soften the heaviest month in advance by setting the average aside every month.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved only on your phone.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="shana">Delete from the phone</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> The math is based only on what you entered.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">All your fixed yearly expenses in one view</h2>
+  <p>Write down each fixed expense: how much, how often and in which month it is charged. Rent or mortgage, arnona, electricity, water, insurance, vehicle test, daycare, summer camp, school books, building committee and holiday gifts.</p>
+  <h3>No surprises</h3>
+  <p>See what goes out this month, how much per year, the monthly average and which month is heaviest. That way the yearly car insurance charge or summer camp does not catch you off guard. You can import your subscriptions from<a class="gold" href="/kesef/minuyim/en/">What does it really cost me</a>.</p>
+  <p>This is a calculator, not advice. Everything is saved on your phone. More: <a class="gold" href="/kesef/taktziv/en/">Monthly budget</a> and<a class="gold" href="/kesef/mismachim/en/">Money documents</a>.</p>
+  <h3>The expenses that surprise every year</h3>
+  <p><b>August–September:</b> School books, school supplies and parent payments. <b>Tishrei holidays:</b> Food, gifts and clothes. <b>Once a year:</b> Car insurance, test and license, home insurance, annual subscriptions. <b>Summer:</b> Camps and vacation. <b>Every two months:</b> Arnona, water and electricity, which come out as a larger sum more than once a month. None of these expenses is new, yet it surprises, because it does not appear in the monthly budget.</p>
+  <h3>The trick: set the average aside</h3>
+  <p>The tool calculates the average monthly amount for all fixed expenses, including yearly ones. If you set that sum aside each month (in a separate account or a short-term deposit), the heavy month arrives when the money is already there. For charges hiding on the credit card there is <a class="gold" href="/kesef/ashrai/en/">credit card statement scan</a>, and for subscriptions <a class="gold" href="/kesef/minuyim/en/">What does it really cost me</a>.</p>
+  <h3>A real-life example</h3>
+  <p>Bimonthly arnona, yearly car insurance, the test, school books in September and the holidays in Tishrei: if you divide them all by 12, you know how much to set aside each month, and September no longer throws your budget off. Combine it with <a class="gold" href="/kesef/taktziv/en/">family budget management</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you know which month is expensive?</summary><p>Write down the fixed expenses with the month they are charged, and the view shows the heaviest month.</p></details>
+  <details><summary>Can I enter a yearly expense?</summary><p>Yes. Choose how often and in which month.</p></details>
+  <details><summary>Is this advice?</summary><p>No. It is a calculator.</p></details>
+  <details><summary>Is the information saved?</summary><p>Yes, only on your phone.</p></details>
+  <details><summary>What is a fixed expense?</summary><p>An expense that returns for a similar amount at a known time: rent, arnona, insurance, daycare, subscriptions. A yearly expense like the vehicle test is fixed too, just at another frequency.</p></details>
+  <details><summary>How do you prepare for the most expensive month of the year?</summary><p>Set aside every month the monthly average the tool calculates. When the heavy month arrives, the money is already waiting.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Annual expense calendar: what goes out each month, and when a big charge arrives. A free tool}}

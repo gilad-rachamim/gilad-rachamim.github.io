@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_bits_en",
+ "title": "Binary Converter – Hex, Two’s Complement, Float | Gilad Rachamim's tools",
+ "description": "Binary converter for decimal, binary, hex and octal: see two’s complement bits at 8 to 64 bits with overflow warnings and an IEEE-754 float breakdown.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.tn-ltr{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}.bt-bits{display:flex;flex-wrap:wrap;gap:2px;margin-top:.9rem;justify-content:center}.bt-bits i{font-style:normal;width:1.35rem;height:1.8rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.9rem}.bt-bits i.on{background:rgba(216,179,95,.18);color:var(--cream);border-color:var(--gold-soft)}.bt-bits i.sg{border-color:#f0a39b}.bt-bits i:nth-child(8n){margin-left:.35rem}.bt-bits.fl i:nth-child(8n){margin-left:0}.bt-bits.fl i.s{background:rgba(240,163,155,.25);color:#f8d4cf}.bt-bits.fl i.e{background:rgba(120,180,240,.18);color:#cfe3fa}.bt-bits.fl i.m{background:rgba(160,210,150,.14);color:#d6efd1}.bt-leg{text-align:center;margin-top:.4rem;font-size:.85rem}.bt-leg span{padding:.1rem .45rem;border-radius:4px;margin:0 .2rem}.bt-leg .s{background:rgba(240,163,155,.25)}.bt-leg .e{background:rgba(120,180,240,.18)}.bt-leg .m{background:rgba(160,210,150,.14)}.bt-row{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.5rem .1rem;border-bottom:1px solid var(--line);color:var(--body)}.bt-row code{color:var(--cream);word-break:break-all}.bt-warn{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;background:rgba(240,163,155,.1);color:#f0c2bb}.note.bad{color:#f0a39b}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I convert a decimal number to binary?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the number and choose “Decimal”. The binary, hex and octal forms appear right away.\"}}, {\"@type\": \"Question\", \"name\": \"What is two’s complement?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The way computers store negative numbers. The leftmost bit marks the sign. The tool shows it for every width, from 8 to 64 bits.\"}}, {\"@type\": \"Question\", \"name\": \"What is overflow?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When a number is too big for the chosen width, for example 200 in a signed 8-bit char. The tool warns you and shows what will actually be stored.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool show double too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The display is for a 32-bit float. A double works the same way, with 11 bits for the exponent and 52 for the fraction.\"}}, {\"@type\": \"Question\", \"name\": \"How do I convert binary to decimal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add the powers of 2 in the positions that have a 1. For example 1011 is 8+2+1, which is 11. Or type it into the tool and see the result instantly.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-bits-en.js\" defer></script>",
+ "og_title": "Binary, hex, two’s complement and float – see the bits",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Developer tools (Hebrew)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Bases and bits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Binary converter: binary, hex, two’s complement and IEEE-754</h1>
+  <p class="sub">See how a number is really stored in memory: binary, hex, two’s complement, overflow, and IEEE-754 float. For a computer architecture course, and for the bug you cannot explain.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bt-form" novalidate>
+    <h2 class="tn-h" style="margin-top:0">Integer</h2>
+    <div class="field"><label for="bt-v">Number</label><input id="bt-v" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div class="tn-row">
+      <div class="field"><label for="bt-base">In base</label><select id="bt-base"><option value="10">Decimal</option><option value="2">Binary</option><option value="16">Hex</option><option value="8">Octal</option></select></div>
+      <div class="field" style="grid-column:span 2"><label for="bt-w">Width</label><select id="bt-w"><option value="8">8 bit (char)</option><option value="16">16 bit (short)</option><option value="32">32 bit (int)</option><option value="64">64 bit (long)</option></select></div>
+    </div>
+    <div id="bt-out" aria-live="polite"></div>
+    <h2 class="tn-h">Decimal number (float, IEEE-754)</h2>
+    <div class="field"><label for="bt-f">Number</label><input id="bt-f" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div id="bt-fout" aria-live="polite"></div>
+  </form>
+  <p class="disclaimer">The float is shown in 32 bits (single precision). A double works the same way, with 11 bits for the exponent and 52 for the fraction.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Base and bit converter: binary, hex, two’s complement and float, see every bit. For students, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a classmate</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A binary, hex and two’s complement converter, plus float</h2>
+  <p>Type a number in decimal, binary, hex or octal and see it in all bases at once. Choose a width of 8, 16, 32 or 64 bits and see the two’s complement representation, with a warning when the number does not fit and overflow occurs.</p>
+  <h3>Float in IEEE-754</h3>
+  <p>A decimal number splits into three parts: a sign bit, an exponent and a fraction, in 32 bits. This shows why 0.1 is not stored exactly, and why comparing two floats can fail.</p>
+  <p>For a computer architecture course, for homework and for a bug you cannot figure out. Free, in the browser. More for students: <a class="gold" href="/kelim/tichnut/sibuchiyut/en/">Big-O complexity calculator</a> and<a class="gold" href="/kelim/tichnut/miunim/en/">Animated sorting algorithms</a>.</p>
+  <h3>Binary to decimal</h3>
+  <p>Each binary digit is worth a power of 2, from right to left: 1, 2, 4, 8 and so on. 1011 in binary is 8+0+2+1, which is 11. In hex each digit equals four bits, so it is easy to move between binary and hex.</p>
+  <h3>Two’s complement in short</h3>
+  <p>This is how computers store negative numbers: flip all the bits and add 1. In 8 bits, ‎-1 is 11111111, and the range is from ‎-128 to 127. When a number goes past the range, overflow occurs, and the tool warns you.</p>
+  <h3>IEEE-754: why 0.1 is not stored exactly</h3>
+  <p>0.1 in binary is an infinite fraction, like one third in decimal. A 32-bit float stores only 23 bits of fraction, so the number stored is very close to 0.1 but not exact. The tool shows all three parts: sign, exponent and fraction.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There is no subscription here, no premium version and no ads. The tool is built as a chesed (kindness) project for anyone who needs it, and it runs in your browser. The best way to help is to send the link to someone it can save time for, or <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+  <p><p>And for a logic course: <a class="gold" href="/kelim/tichnut/emet/en/">Online truth table generator</a>.</p></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I convert a decimal number to binary?</summary><p>Type the number and choose “Decimal”. The binary, hex and octal forms appear right away.</p></details>
+  <details><summary>What is two’s complement?</summary><p>The way computers store negative numbers. The leftmost bit marks the sign. The tool shows it for every width, from 8 to 64 bits.</p></details>
+  <details><summary>What is overflow?</summary><p>When a number is too big for the chosen width, for example 200 in a signed 8-bit char. The tool warns you and shows what will actually be stored.</p></details>
+  <details><summary>Does the tool show double too?</summary><p>The display is for a 32-bit float. A double works the same way, with 11 bits for the exponent and 52 for the fraction.</p></details>
+  <details><summary>How do I convert binary to decimal?</summary><p>Add the powers of 2 in the positions that have a 1. For example 1011 is 8+2+1, which is 11. Or type it into the tool and see the result instantly.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

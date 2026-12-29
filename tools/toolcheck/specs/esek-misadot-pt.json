@@ -1,0 +1,29 @@
+{
+ "page": "/esek/misadot/pt/",
+ "steps": [
+  {
+   "fill": "#hs-1",
+   "value": "0"
+  },
+  {
+   "fill": "#hs-2",
+   "value": "0"
+  },
+  {
+   "fill": "#hs-3",
+   "value": "0"
+  },
+  {
+   "fill": "#hs-4",
+   "value": "0"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > form:nth-child(3) > button:nth-child(6)"
+  }
+ ],
+ "expect": {
+  "selector": "#hs-res",
+  "contains": "Informe pelo menos uma assinatura que seja cobrada hoje."
+ },
+ "inherit": false
+}

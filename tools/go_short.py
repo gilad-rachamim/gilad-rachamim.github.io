@@ -6,6 +6,7 @@
 קישורים פנימיים באתר נשארים ישירים (דף noindex באמצע פוגע בגוגל).
 הרצה: python tools/go_short.py   (אחרי build.py)
 """
+import sys
 import hashlib
 import html
 import json
@@ -13,6 +14,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import media  # noqa: E402
 BASE = "https://hakelim.com"
 
 GUIDE = {  # שם קצר -> נתיב היעד
@@ -23,6 +26,7 @@ GUIDE = {  # שם קצר -> נתיב היעד
 }
 SHARE = {  # שליחת המדריך להורים לחבר
     "top": "/kelim/?utm_source=go&utm_medium=short&utm_campaign=top10#top10",  # עשרת הכלים הנפוצים (13.12.2026)
+    "tt": "/kelim/?utm_source=tiktok&utm_medium=bio&utm_campaign=profile#top10",  # הכתובת בפרופיל הטיקטוק של הכלים, מוקלדת ביד (23.12.2026)
     "super-al": "/kelim/sfarim/super-al/?utm_source=go&utm_medium=share&utm_campaign=sefer_super_al",  # דף המכירה של הספר (12.12.2026)
     # ספר "הסופר-על שבך" (12.12.2026): הקישורים וקודי ה-QR שב-PDF
     "sefer-kelim": "/kelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
@@ -101,10 +105,10 @@ OWN = {
                      "עשרה שורטים קצרים להכנה מנטלית לגיבוש, מהערוץ של הספר הסופר-על שבך.", None),
     "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
               "פותחים את הקישור במחשב ומוסיפים לכרום. כפתור ״למלא ולחתום״ ליד כל PDF בג׳ימייל. בחינם, בלי הרשמה ובלי פרסומות.",
-              BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=7"),
+              media.rewrite(BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=7")),
     "hirshama": ("קשר לחיים נפתח! מצטרפים ומעלים כרטיס, בחינם",
                  "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. מצטרפים בחצי דקה, מעלים כרטיס, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
-                 BASE + "/assets/og/kelim-shiduchim.jpg?v=7"),
+                 media.rewrite(BASE + "/assets/og/kelim-shiduchim.jpg?v=7")),
 }
 
 

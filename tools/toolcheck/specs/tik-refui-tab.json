@@ -1,0 +1,20 @@
+{
+ "page": "/kelim/briut/tik-refui/",
+ "steps": [
+  {
+   "click": "[data-act=\"bayit_all\"]"
+  },
+  {
+   "click": "[data-act=\"tab\"][data-id=\"files\"]:visible"
+  }
+ ],
+ "expect": {
+  "selector": "#tr-app h3",
+  "matches": "להוסיף סיכום רפואי|Добавить медицинскую выписку"
+ },
+ "timeout": 30,
+ "unused_vendor": [
+  "assets/vendor/pdfjs/",
+  "assets/vendor/tesseract/"
+ ]
+}

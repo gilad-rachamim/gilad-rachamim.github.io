@@ -1,0 +1,18 @@
+{
+ "page": "/esek/animatzia/es/",
+ "steps": [
+  {
+   "fill": "#an-head",
+   "value": "Prueba"
+  },
+  {
+   "click": "#an-png"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ }
+}

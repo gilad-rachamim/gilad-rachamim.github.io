@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/hafachim/pt/",
+ "steps": [
+  {
+   "fill": "[data-g47-q]",
+   "value": "קטן"
+  },
+  {
+   "click": "[data-g47-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-res]",
+  "matches": "^O contrário de “קטן” é: .*גדול"
+ },
+ "inherit": false
+}

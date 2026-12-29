@@ -155,7 +155,7 @@
       $('ms-st').textContent = 'Voici un exemple complet (en hébreu). Changez le sujet et cliquez sur « Construire le plan ».';
       if (scroll) $('ms-res').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    if (EX) go(); else fetch('/assets/limudim-maarach-ex.json?v=1').then(function (r) { return r.json(); }).then(function (j) { EX = j; go(); }).catch(function () {});
+    if (EX) go(); else fetch('/assets/limudim-maarach-ex-fr.json?v=1').then(function (r) { return r.json(); }).then(function (j) { EX = j; go(); }).catch(function () {});
   }
 
   function init() {

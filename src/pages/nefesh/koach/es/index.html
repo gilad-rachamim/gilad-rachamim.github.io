@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "koach",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "koach_es",
+ "title": "Medidor de energía: márquelo y planee su día",
+ "description": "Medidor de energía inspirado en la teoría de las cucharas: marque de 1 a 5, elija sin culpa qué posponer, vea su semana y compártala. Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es el medidor de energía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una forma sencilla de marcar cuánta energía hay hoy, de 1 a 5, y elegir qué se puede posponer. Al final de la semana se ve un gráfico.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo lo comparto con mi pareja?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envíe un enlace por WhatsApp. Su pareja verá la semana y lo que se pospone hoy, sin cuenta y sin aplicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la información?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Está en su celular y, al compartir, solo dentro del enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se puede posponer en un día sin energía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cosas que también se pueden hacer mañana: responder mensajes, una reunión, mandados, papeleo. En la herramienta usted elige qué se pospone hoy, sin culpa. La comida, la bebida y los medicamentos indicados por el médico no se posponen.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo le explico a mi familia que hoy no tengo energía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envíeles el enlace. Verán la semana y lo que se pospone hoy, y en la página hay además unas palabras para la familia sobre cómo ayudar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Reemplaza un tratamiento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una herramienta para el día a día que ayuda a escucharse y a compartir. El gráfico puede ayudar en una conversación con un médico o terapeuta, pero no los reemplaza.\"}}, {\"@type\": \"Question\", \"name\": \"¿Y si hay muchos días sin energía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conviene hablar con el médico de cabecera o con un profesional. También puede llamar a ERAN al 1201. En una emergencia, MDA 101.\"}}]}</script>",
+ "og_title": "Medidor de energía: márquelo y planee su día",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Medidor de energía",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Medidor de energía</h1>
+  <p class="sub">Hay días con energía y días sin ella. Cuando se sabe cuánta hay hoy, es más fácil elegir, y soltar.</p>
+</header>
+
+<div class="tool" id="koach">
+  <section class="shared-view" id="k-shared" hidden aria-live="polite" style="margin-bottom:1.4rem">
+    <h2 id="k-shared-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem"></h2>
+    <div class="chart" id="k-shared-chart" style="margin-top:.7rem"></div>
+    <p id="k-shared-today" style="margin-top:.7rem;color:var(--parchment)"></p>
+    <p class="note" style="margin-top:.6rem">Cómo ayudar: en los días de 1-2, menos preguntas y menos planes. Puede ofrecer algo concreto ("hoy hago yo las compras", "yo me llevo a los niños") y estar cerca. No hace falta arreglar nada, basta con estar ahí. <a class="gold" href="/nefesh/mishpacha/#zug">Más sobre esto</a></p>
+  </section>
+
+  <div class="panel lead-form">
+    <div class="field"><span class="label">¿Cuánta energía tengo hoy?</span>
+      <div class="scale" id="k-scale" role="group" aria-label="Cuánta energía, de 1 a 5">
+        <button type="button" data-v="1" aria-pressed="false"><b>1</b><span>Casi nada</span></button>
+        <button type="button" data-v="2" aria-pressed="false"><b>2</b><span>Poca</span></button>
+        <button type="button" data-v="3" aria-pressed="false"><b>3</b><span>Media</span></button>
+        <button type="button" data-v="4" aria-pressed="false"><b>4</b><span>Buena</span></button>
+        <button type="button" data-v="5" aria-pressed="false"><b>5</b><span>Mucha</span></button>
+      </div>
+      <p id="k-advice" style="color:var(--parchment);min-height:1.5em"></p>
+    </div>
+    <div id="k-step2" hidden>
+      <div class="field"><span class="label">¿Qué me permito posponer hoy?</span>
+        <div class="chips" id="k-defer">
+          <label><input type="checkbox" value="סידורים"> Mandados</label>
+          <label><input type="checkbox" value="טלפונים"> Llamadas</label>
+          <label><input type="checkbox" value="לענות להודעות"> Responder mensajes</label>
+          <label><input type="checkbox" value="ניקיון"> Limpieza</label>
+          <label><input type="checkbox" value="בישול"> Cocina</label>
+          <label><input type="checkbox" value="אירוע או מפגש"> Evento o reunión</label>
+          <label><input type="checkbox" value="ניירת"> Papeleo</label>
+          <label><input type="checkbox" value="עבודה או לימודים"> Trabajo o estudios</label>
+        </div></div>
+      <div class="field" style="margin-top:.7rem"><label for="k-other">¿Algo más? <span class="opt">(opcional)</span></label><input id="k-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="button" id="k-save" style="margin-top:.9rem">Guardar el día</button>
+      <p class="saved" id="k-saved" role="status"></p>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;text-align:center">Mi semana</h2>
+    <div class="chart" id="k-chart" style="margin-top:.6rem"></div>
+  </section>
+
+  <section class="edit-box" style="margin-top:1.2rem">
+    <p style="font-weight:700;color:var(--cream)">Compartir con su pareja</p>
+    <p class="note">Envíe un enlace por WhatsApp y su pareja verá el gráfico de la semana y lo que se puede posponer hoy. Sin cuenta, sin aplicación. Cada vez que quiera actualizar, envíelo de nuevo.</p>
+    <div class="field" style="margin-top:.5rem"><label for="k-name">Su nombre, como lo verá su pareja <span class="opt">(opcional)</span></label><input id="k-name" type="text" maxlength="30"></div>
+    <a class="btn btn-gold btn-block" href="#" id="k-share" target="_blank" rel="noopener" style="margin-top:.7rem"><svg class="ic"><use href="#wa"/></svg> Enviar mi semana</a>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Se guarda solo en su celular. Al compartir, la semana va dentro del propio enlace, y solo quien lo recibe la ve.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="koach" data-name="מד כוח">Guardar una copia en un archivo</button><button class="linkish" type="button" data-wipe="koach,koach-name">Borrar del celular</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Derechos de los discapacitados del ejército de Israel (Tzáhal): <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">en Shikum App (en hebreo)</a>, el sitio de nuestro socio.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Medidor de energía: ¿cuánta energía tengo hoy?</h2>
+  <p>Marque cuánta energía tiene hoy, de 1 (casi nada) a 5 (mucha), y elija sin culpa qué puede posponer: responder mensajes, un evento o reunión, trabajo o estudios. Al final de la semana verá un gráfico. Gratis, sin registro y sin anuncios.</p>
+  <h3>Para qué medir la energía</h3>
+  <p>Muchas veces nos levantamos con la misma lista, sin importar cuánta energía haya. En un día bueno funciona. En un día difícil termina en sensación de fracaso. Al detenerse un momento y preguntar "¿cuánta tengo hoy?", se puede adaptar el día a la energía, y no al revés. No es un examen ni un diagnóstico. Es solo una forma de escucharse.</p>
+  <h3>Qué puede decir cada número</h3>
+  <ul>
+    <li><b>1 – Casi nada:</b> Un día para lo básico. Comer, beber, descansar. Todo lo demás puede esperar.</li>
+    <li><b>2 – Poca:</b> Una cosa pequeña y no más. Elíjala de antemano.</li>
+    <li><b>3 – Media:</b> Se puede hacer parte de las cosas, con pausas.</li>
+    <li><b>4 – Buena:</b> Un día en el que se puede avanzar, sin cargarlo con todo.</li>
+    <li><b>5 – Mucha:</b> Disfrútela y guarde un poco de energía también para mañana.</li>
+  </ul>
+  <h3>Posponer sin culpa</h3>
+  <p>Posponer no es renunciar. Los mandados, el papeleo y las llamadas esperarán hasta mañana. En la herramienta usted marca qué se pospone hoy, y eso ayuda a soltar: está anotado, no se olvida y no hay que cargarlo en la cabeza. Lo que normalmente no se pospone: comida y bebida, los medicamentos indicados por el médico y pedir ayuda cuando se necesita.</p>
+  <h3>Ver la semana</h3>
+  <p>El gráfico semanal muestra cosas difíciles de ver desde adentro. Quizá los domingos siempre son difíciles. Quizá después de una noche corta la energía baja. Quizá después de ver amigos, en cambio, sube. No hay aquí conclusiones médicas, solo una imagen que puede llevar a una conversación con quien lo acompaña.</p>
+  <h3>Compartir con su pareja</h3>
+  <p>Envíe un enlace por WhatsApp y su pareja verá el gráfico de la semana y lo que se puede posponer hoy. Sin cuenta y sin aplicación. Así no hay que explicar todo cada mañana: su pareja lo sabe sin preguntar. En la página que se abre hay además unas palabras sobre cómo ayudar en los días de poca energía: menos preguntas, algo concreto y estar cerca.</p>
+  <h3>Su privacidad</h3>
+  <p>Todo se guarda solo en su celular. Al compartir, la semana va dentro del propio enlace, y solo quien lo recibe la ve. Puede guardar una copia en un archivo o borrar todo del celular con un clic.</p>
+  <h3>Cuándo buscar ayuda</h3>
+  <p>El medidor de energía es una herramienta para el día a día, no un tratamiento. Si hay muchos días seguidos de 1 y 2, si le cuesta funcionar o si aparecen pensamientos difíciles, no se quede solo con eso. Hable con su médico de cabecera o con un profesional de la salud mental. ERAN, primeros auxilios emocionales, atiende en el teléfono 1201. En una emergencia, llame de inmediato a Maguén David Adom (MDA), 101.</p>
+  <h3>Más herramientas pequeñas para el día a día</h3>
+  <p>En un día de poca energía, <a class="gold" href="/nefesh/hayom/">Lo más importante de hoy</a> ayuda a elegir una sola cosa. Para que la familia entienda, hay una <a class="gold" href="/nefesh/mishpacha/">explicación para la familia</a>. Y para un momento especialmente difícil está <a class="gold" href="/nefesh/rega/">Momento difícil</a>: respiración, sus propias palabras y líneas de apoyo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es el medidor de energía?</summary><p>Una forma sencilla de marcar cuánta energía hay hoy, de 1 a 5, y elegir qué se puede posponer. Al final de la semana se ve un gráfico.</p></details>
+  <details><summary>¿Cómo lo comparto con mi pareja?</summary><p>Envíe un enlace por WhatsApp. Su pareja verá la semana y lo que se pospone hoy, sin cuenta y sin aplicación.</p></details>
+  <details><summary>¿Ustedes guardan la información?</summary><p>No. Está en su celular y, al compartir, solo dentro del enlace.</p></details>
+  <details><summary>¿Qué se puede posponer en un día sin energía?</summary><p>Cosas que también se pueden hacer mañana: responder mensajes, una reunión, mandados, papeleo. En la herramienta usted elige qué se pospone hoy, sin culpa. La comida, la bebida y los medicamentos indicados por el médico no se posponen.</p></details>
+  <details><summary>¿Cómo le explico a mi familia que hoy no tengo energía?</summary><p>Envíeles el enlace. Verán la semana y lo que se pospone hoy, y en la página hay además unas palabras para la familia sobre cómo ayudar.</p></details>
+  <details><summary>¿Reemplaza un tratamiento?</summary><p>No. Es una herramienta para el día a día que ayuda a escucharse y a compartir. El gráfico puede ayudar en una conversación con un médico o terapeuta, pero no los reemplaza.</p></details>
+  <details><summary>¿Y si hay muchos días sin energía?</summary><p>Conviene hablar con el médico de cabecera o con un profesional. También puede llamar a ERAN al 1201. En una emergencia, MDA 101.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Medidor de energía: cuánta energía hay hoy, qué se puede posponer y cómo compartirlo con su pareja. Herramienta gratuita}}
+{{N:join}}

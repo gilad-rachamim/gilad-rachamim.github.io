@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chanuka/sevivon/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#sv-spin"
+  }
+ ],
+ "expect": {
+  "selector": "#sv-res",
+  "matches": "Nes|Gadol|Haia|Po"
+ },
+ "timeout": 60
+}

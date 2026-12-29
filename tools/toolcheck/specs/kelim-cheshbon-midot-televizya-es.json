@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/cheshbon/midot-televizya/es/",
+ "steps": [
+  {
+   "fill": "[data-g50-inch]",
+   "value": "55"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g50-out]",
+  "matches": "55 pulgadas: diagonal 140 cm, ancho de imagen 122 cm, alto 68 cm"
+ }
+}

@@ -6,10 +6,9 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   if (!$('oc-file')) return;
-  var V = location.origin + '/assets/vendor/tesseract/';
   var SAMPLE = '/assets/demo/ocr-dugma.jpg';
   var KEY = 'kelim-machshev-ocr';
-  var files = null, busy = false, done = {}, worker = null, wLang = '', libP = null, prevUrl = null, txtUrl = null;
+  var files = null, busy = false, done = {}, worker = null, wLang = '', prevUrl = null, txtUrl = null;
   function used(x) { if (done[x]) return; done[x] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_ocr', { action: x }); }
   function msg(t, cls) { var m = $('oc-msg'); m.textContent = t; m.className = cls || ''; }
   function lang() { var r = document.querySelector('input[name=oc-lang]:checked'); return r ? r.value : 'heb'; }
@@ -23,14 +22,62 @@
     dl.hidden = !t;
     $('oc-share').hidden = !(t && navigator.share);
   }
+  // PDF: כל עמוד הופך לתמונה בדפדפן (pdf.js מתוך assets/vendor) ונכנס לאותו זיהוי
+  var PDFMAX = 50;
+  function isPdf(f) { return f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '')); }
+  function pdfPages(f) {
+    var P = location.origin + '/assets/vendor/pdfjs/';
+    var lib = window.pdfjsLib ? Promise.resolve() : script(P + 'pdf.min.js');
+    return window.kelimOcr.guard(60000, function (ok, bad) { lib.then(ok, bad); }).then(function () {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = P + 'pdf.worker.min.js';
+      return f.arrayBuffer();
+    }).then(function (buf) {
+      return window.kelimOcr.guard(60000, function (ok, bad) { window.pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise.then(ok, bad); });
+    }).then(function (doc) {
+      var out = [], n = Math.min(doc.numPages, PDFMAX), i = 1;
+      function next() {
+        if (i > n) { var all = doc.numPages; doc.destroy(); return { pages: out, cut: all > PDFMAX ? all : 0 }; }
+        msg('קוראים את ה-PDF – עמוד ' + i + ' מתוך ' + n + '…', '');
+        return window.kelimOcr.guard(90000, function (ok, bad) { doc.getPage(i).then(function (pg) {
+          var v = pg.getViewport({ scale: 1 }), v2 = pg.getViewport({ scale: 2000 / Math.max(v.width, v.height) });
+          var c = document.createElement('canvas'); c.width = Math.round(v2.width); c.height = Math.round(v2.height);
+          return pg.render({ canvasContext: c.getContext('2d'), viewport: v2 }).promise.then(function () {
+            return new Promise(function (ok, bad) { c.toBlob(function (b) { if (b) ok(b); else bad(new Error('blob')); }, 'image/jpeg', 0.92); });
+          });
+        }).then(ok, bad); }).then(function (b) { out.push(new File([b], 'עמוד ' + i + '.jpg', { type: 'image/jpeg' })); i++; return next(); });
+      }
+      return next();
+    });
+  }
+  function isPg(f) { return !!f && /^עמוד \d+\.jpg$/.test(f.name || ''); }
+  function usePdf(all) {
+    var out = [], cut = 0, i = 0;
+    busy = true; $('oc-go').disabled = true; used('pdf'); setText(''); plan(''); msg('קוראים את ה-PDF…', '');
+    function next() {
+      if (i >= all.length) return Promise.resolve();
+      var f = all[i++];
+      if (!isPdf(f)) { out.push(f); return next(); }
+      return pdfPages(f).then(function (r) { out = out.concat(r.pages); cut = cut || r.cut; return next(); });
+    }
+    next().then(function () {
+      busy = false; $('oc-go').disabled = false;
+      useFiles(out, 'file');
+      if (cut) plan('ב-PDF יש ' + cut + ' עמודים – מזהים את ' + PDFMAX + ' הראשונים.', 'warn');
+    }, function (e) {
+      busy = false; $('oc-go').disabled = false;
+      msg(e && e.name === 'PasswordException' ? 'ה-PDF נעול בסיסמה. שומרים עותק בלי סיסמה ומנסים שוב.' : e && (e.message === 'stall' || e.message === 'load') ? 'קריאת ה-PDF נתקעה. מרעננים את הדף ומנסים שוב; אם האינטרנט מסונן, ייתכן שהוא חוסם את hakelim.com/assets/vendor/pdfjs.' : 'לא הצלחנו לקרוא את ה-PDF. בודקים שהקובץ תקין ומנסים שוב.', 'warn');
+    });
+  }
   function useFiles(list, how) {
+    if (busy) return;
+    if ([].some.call(list || [], isPdf)) { usePdf([].slice.call(list)); return; }
     var arr = [].slice.call(list || []).filter(function (f) { return f && f.size && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|bmp|gif|tiff?)$/i.test(f.name || '')); });
-    if (!arr.length) { msg(/heic|heif/i.test(list && list[0] ? list[0].name + list[0].type : '') ? 'תמונת HEIC מהאייפון – קודם ממירים אותה ל-JPG בכלי HEIC ל-JPG שלנו, ואז מזהים כאן.' : 'בוחרים תמונה – JPG, PNG או WEBP.', 'warn'); return; }
+    if (!arr.length) { msg(/heic|heif/i.test(list && list[0] ? list[0].name + list[0].type : '') ? 'תמונת HEIC מהאייפון – קודם ממירים אותה ל-JPG בכלי HEIC ל-JPG שלנו, ואז מזהים כאן.' : 'בוחרים תמונה או PDF – JPG, PNG, WEBP או PDF.', 'warn'); return; }
     files = arr; used(how || 'file');
     if (prevUrl) URL.revokeObjectURL(prevUrl);
     prevUrl = URL.createObjectURL(arr[0]);
     var im = $('oc-img'); im.src = prevUrl; im.alt = 'התמונה שנבחרה';
-    $('oc-info').textContent = arr.length === 1 ? (arr[0].name || 'צילום מסך מודבק') : arr.length + ' תמונות – הטקסט של כולן יופיע ברצף, לפי הסדר';
+    $('oc-info').textContent = arr.length === 1 ? (arr[0].name || 'צילום מסך מודבק') : arr.length + (isPg(arr[0]) ? ' עמודים' : ' תמונות') + ' – הטקסט של כולן יופיע ברצף, לפי הסדר';
     setText(''); msg('לוחצים "לזהות את הטקסט".', ''); plan('');
   }
   $('oc-file').addEventListener('change', function () { useFiles(this.files); this.value = ''; });
@@ -51,17 +98,12 @@
   function script(src) {
     return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); });
   }
+  // הטעינה עצמה, זמני התקיעה וההודעות על כשל – ב-assets/ocr-engine.js
   function getWorker(l, onp) {
     if (worker && wLang === l) return Promise.resolve(worker);
-    if (!libP) { libP = window.Tesseract ? Promise.resolve() : script(V + 'tesseract.min.js'); libP.catch(function () { libP = null; }); }
-    return libP.then(function () {
-      var old = worker; worker = null; wLang = '';
-      if (old) old.terminate();
-      return window.Tesseract.createWorker(l, 1, {
-        workerPath: V + 'worker.min.js', corePath: V + 'core/', langPath: V + 'lang', gzip: true,
-        logger: function (m) { if (m && typeof m.progress === 'number') onp(m.status, m.progress); }
-      });
-    }).then(function (w) { worker = w; wLang = l; return w; }, function (e) { throw (e && e.message === 'load') ? e : new Error('load'); });
+    if (worker) worker.terminate();
+    worker = null; wLang = '';
+    return window.kelimOcr.worker(l, onp).then(function (w) { worker = w; wLang = l; return w; });
   }
   function loadImg(src) {
     return new Promise(function (ok, bad) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { bad(new Error('img')); }; im.src = src; });
@@ -90,22 +132,25 @@
     p.hidden = false; p.value = 0; setText('');
     msg(isSample ? 'מזהים את תמונת הדוגמה…' : 'מזהים…', '');
     plan('בפעם הראשונה נטען רכיב הזיהוי (כמה מגה-בייט) – אחר כך זה מהיר יותר.', '');
+    var t0 = Date.now(), stage = '';
+    var tick = setInterval(function () { var el = $('oc-plan'); if (stage) el.textContent = stage + ' (' + Math.round((Date.now() - t0) / 1000) + ' שנ׳)'; }, 1000);
+    p.removeAttribute('value');
     var onp = function (st, v) {
       var base = i / list.length, part = 1 / list.length;
-      p.value = st === 'recognizing text' ? base + part * v : Math.min(base + part * 0.05, base + 0.02);
-      var t = STAT[st]; if (t) plan(t + (list.length > 1 && st === 'recognizing text' ? ' – תמונה ' + (i + 1) + ' מתוך ' + list.length : '') + '…', '');
+      if (st === 'recognizing text') p.value = base + part * v; else if (st === 'loading language traineddata' && v > 0 && v < 1) p.value = v; else p.removeAttribute('value');
+      var t = STAT[st]; if (t) { stage = t + (list.length > 1 && st === 'recognizing text' ? ' – תמונה ' + (i + 1) + ' מתוך ' + list.length : '') + '…' + (st === 'loading language traineddata' && v > 0 && v < 1 ? ' ' + Math.round(v * 100) + '%' : ''); plan(stage, ''); }
     };
     function next() {
       if (i >= list.length) return Promise.resolve();
       var f = list[i], u = f ? URL.createObjectURL(f) : SAMPLE;
       return getWorker(l, onp).then(function (w) {
-        return loadImg(u).then(function (im) { if (f) URL.revokeObjectURL(u); return w.recognize(prep(im)); });
+        return loadImg(u).then(function (im) { if (f) URL.revokeObjectURL(u); return window.kelimOcr.recognize(w, prep(im), onp); });
       }).then(function (r) {
         var t = (r.data.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-        parts.push(list.length > 1 ? '— תמונה ' + (i + 1) + ' —\n' + (t || '(לא נמצא טקסט)') : t);
+        parts.push(list.length > 1 ? (isPg(f) ? '— עמוד ' : '— תמונה ') + (i + 1) + ' —\n' + (t || '(לא נמצא טקסט)') : t);
         if (t) confs.push(r.data.confidence || 0);
       }, function (e) {
-        if (e && e.message === 'load') throw e;
+        if (e && (e.message === 'load' || e.message === 'stall')) { if (e.message === 'stall') { worker = null; wLang = ''; } throw e; }
         if (list.length === 1) throw e;
         parts.push('— תמונה ' + (i + 1) + ' —\n(לא הצלחנו לפתוח את התמונה)');
       }).then(function () { i++; p.value = i / list.length; return next(); });
@@ -119,10 +164,11 @@
       used(isSample ? 'sample' : 'ocr');
     }).catch(function (e) {
       setText(''); plan('');
-      msg(e && e.message === 'load' ? 'לא הצלחנו לטעון את רכיב הזיהוי. בודקים חיבור לאינטרנט ומנסים שוב.' :
+      msg(e && e.message === 'load' ? 'לא הצלחנו לטעון את רכיב הזיהוי – אחד הקבצים לא ירד או נעצר באמצע. אם יש לכם אינטרנט מסונן (כמו נטפרי או רימון), ייתכן שהסינון חוסם אותו: מבקשים מספק הסינון לאשר את hakelim.com/assets/vendor/tesseract ומנסים שוב.' + (e.where ? ' (לצילום מסך – נעצר ב: ' + e.where + ')' : '') :
+        e && e.message === 'stall' ? 'הזיהוי נעצר ולא התקדם. מרעננים את הדף ומנסים שוב, עם פחות עמודים או תמונה קטנה יותר, או במחשב.' :
         e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'התמונה גדולה מדי לזיכרון של המכשיר. נסו תמונה קטנה יותר, או במחשב.' :
         'לא הצלחנו לקרוא את התמונה. נסו לשמור אותה מחדש כ-JPG או PNG.', 'warn');
-    }).then(function () { busy = false; $('oc-go').disabled = false; p.hidden = true; });
+    }).then(function () { clearInterval(tick); busy = false; $('oc-go').disabled = false; p.hidden = true; });
   });
   $('oc-text').addEventListener('input', function () { var t = this.value; $('oc-copy').disabled = !t; });
   $('oc-copy').addEventListener('click', function () {

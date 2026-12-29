@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/mitzrayim-haatika/",
+ "steps": [
+  {
+   "fill": "#g108g-name",
+   "value": "שלום"
+  }
+ ],
+ "expect": {
+  "selector": ".g108g-out",
+  "contains": "𓈙𓃭𓅱𓅓"
+ },
+ "timeout": 30
+}

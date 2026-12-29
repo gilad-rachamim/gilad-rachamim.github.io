@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/apps/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "button[data-filter=\"kesef\"]"
+  }
+ ],
+ "expect": {
+  "selector": "button[data-filter=\"kesef\"][aria-pressed=\"true\"]",
+  "contains": "Dinheiro e trabalho"
+ },
+ "timeout": 60
+}

@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "cheshbon_mikdamot_ru",
+ "title": "Авансы по подоходному налогу: расчёт онлайн",
+ "description": "Авансы по подоходному налогу и НДС: посчитайте, сколько платить в этом месяце и до какого числа. Проверьте заранее, чтобы не пропустить срок.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как посчитать аванс по подоходному налогу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Умножьте оборот периода без НДС на процент аванса. Например, 5% от 40,000 ₪ – это 2,000 ₪. Вычтите налог, удержанный у источника за тот же период.\"}}, {\"@type\": \"Question\", \"name\": \"Аванс считается до НДС или после?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До НДС. Оборот для аванса – это сумма сделок без НДС, включая освобождённые и с нулевой ставкой.\"}}, {\"@type\": \"Question\", \"name\": \"Что делать с удержанием у источника?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Его вычитают из аванса того же периода. Если оно больше аванса, платежа в этом периоде нет, а разницу учитывают в годовом отчёте.\"}}, {\"@type\": \"Question\", \"name\": \"Как узнать мой процент аванса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Он указан в книжке авансов, в уведомлении Налогового управления и в личном кабинете на сайте управления. Бухгалтер может попросить изменить его.\"}}, {\"@type\": \"Question\", \"name\": \"До какого числа платить НДС и авансы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По закону 15-го числа месяца после периода, но Налоговое управление устанавливает уточнённые даты. Например, за октябрь 2026 срок – 16.11.2026. Инструмент показывает срок для каждого периода.\"}}, {\"@type\": \"Question\", \"name\": \"Чем отличается входной НДС по оборудованию от прочего?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"НДС по оборудованию – это НДС на основные средства: компьютер, машину или станок. Прочий – это НДС на текущие расходы. В отчёте по НДС их указывают в разных строках.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-ru.js\" defer></script><script src=\"/assets/cheshbon-mikdamot-ru.js\" defer></script>",
+ "og_title": "Авансы по подоходному налогу: расчёт онлайн",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Бухгалтеры и налоговые консультанты",
+   "/kelim/cheshbon/ru/"
+  ],
+  [
+   "Авансы и отчёт по НДС",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Авансы по подоходному налогу: калькулятор авансов и отчёт по НДС</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Благотворительный проект: бесплатно, без ограничений, без регистрации, без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">и ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Сделки, входящий НДС, процент аванса и удержание у источника. Вы получите, сколько НДС платить (или вернуть), какой аванс и до какого числа.</p>
+</header>
+
+<div class="tool ch" id="mikdamot">
+  <div class="seg no-print" id="mk-mode" role="group" aria-label="Один клиент или весь офис">
+    <button type="button" data-v="one" aria-pressed="true">Один клиент</button>
+    <button type="button" data-v="many" aria-pressed="false">Все клиенты из Excel (для офиса)</button>
+  </div>
+
+  <form class="k-form" id="mk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="mk-per">Отчетный период</label><select id="mk-per"></select></div>
+      <div class="field"><label for="mk-freq">Отчитываюсь</label><select id="mk-freq"><option value="1">Ежемесячно</option><option value="2">Раз в два месяца</option></select></div>
+    </div>
+    <h2>НДС</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-a">Облагаемые сделки, без НДС</label><input id="mk-a" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-b">Сделки, освобожденные от НДС или по нулевой ставке <span class="opt">(не обязательно)</span></label><input id="mk-b" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-c">Входящий НДС по оборудованию <span class="opt">(не обязательно)</span></label><input id="mk-c" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-d">Прочий входящий НДС</label><input id="mk-d" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="mk-rate">Ставка НДС (%)</label><input id="mk-rate" class="num-in" type="text" inputmode="decimal" autocomplete="off" value="18"></div>
+    <h2>Авансы по подоходному налогу</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-p">Процент аванса (%)</label><input id="mk-p" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-f">Налог, удержанный у источника за период <span class="opt">(не обязательно)</span></label><input id="mk-f" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">Процент аванса устанавливает налоговый инспектор (пакид шума); он указан в книжке авансов или в личном кабинете Налогового управления.</p>
+    <div class="field"><label for="mk-name">Имя клиента <span class="opt">(необязательно, для сообщения)</span></label><input id="mk-name" type="text" maxlength="60" autocomplete="off"></div>
+  </form>
+  <div class="res" id="mk-res" aria-live="polite"></div>
+  <div class="btns no-print" id="mk-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-copy">Скопировать сводку для клиента</button>
+    <a class="btn btn-line btn-sm" id="mk-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Напечатать</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-clear">Очистить</button>
+  </div>
+  <p class="msg" id="mk-msg1" aria-live="polite"></p>
+
+  <form class="k-form" id="mk-many" novalidate hidden>
+    <h2>Все клиенты в одной таблице</h2>
+    <div class="field"><label for="mk-list">Вставьте из Excel в таком порядке: имя клиента · облагаемые сделки без НДС · входной НДС · процент аванса · удержание у источника (необязательно) · освобождённые сделки (необязательно)</label>
+      <textarea id="mk-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="mk-go">Посчитать для всех клиентов</button></div>
+    <p class="msg" id="mk-msg" aria-live="polite"></p>
+  </form>
+  <div id="mk-out"></div>
+
+  <p class="src">Расчёт: НДС к уплате = НДС по сделкам минус входящий НДС. Аванс = все сделки без НДС (облагаемые, освобождённые и с нулевой ставкой), умноженные на процент аванса, минус удержание у источника. Сроки: по объявлениям Налогового управления на 2026 и 2027 годы. Это вспомогательный инструмент для расчёта; сам отчёт подаётся в системах Налогового управления.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный калькулятор авансов по подоходному налогу и отчёта по НДС, с удержанием у источника и сроком оплаты:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как считают авансы по подоходному налогу</h2>
+  <p>Самозанятый и компания платят подоходный налог в течение года платежами, которые называют авансами (микдамот). Каждый месяц или раз в два месяца оборот периода, то есть все доходы от сделок без НДС, умножают на процент аванса, установленный инспектором. Например: оборот 40,000 ₪ и процент аванса 5% дают аванс 2,000 ₪. Если клиенты удержали у вас налог у источника за этот период, его вычитают из аванса. Если удержание больше аванса, в этом периоде платить нечего, а разницу учитывают в годовом отчёте.</p>
+  <h3>Процент аванса: откуда он берётся</h3>
+  <p>Налоговый инспектор определяет процент по отношению налога к доходам за прошлые годы. Он указан в книжке авансов, в уведомлении Налогового управления и в личном кабинете на сайте управления. Новый предприниматель получает начальный процент при открытии дела. Если процент не соответствует доходу этого года, бухгалтер может попросить изменить его.</p>
+  <h3>Периодический отчёт по НДС</h3>
+  <p>В отчёте по НДС указывают сделки и входящий НДС за период. НДС по сделкам составляет 18% от облагаемых сделок (с 1.1.2025). Из него вычитают НДС, уплаченный при покупках для бизнеса: по оборудованию, например компьютеру или станку, и прочий. Если входящий НДС больше НДС по сделкам, получается возврат. Освобождённые сделки и сделки с нулевой ставкой (например, экспорт) входят в оборот и в аванс, но НДС на них нет.</p>
+  <h3>До какого числа платить</h3>
+  <p>По закону срок это 15-е число месяца, следующего за периодом, но Налоговое управление каждый год устанавливает уточнённые даты из-за праздников и выходных. Инструмент показывает срок по официальным объявлениям на 2026 и 2027 годы, а все сроки можно посмотреть в<a class="gold" href="/kelim/cheshbon/moadim/ru/">Календарь сроков отчётности</a>. Офис с большим числом клиентов вставляет таблицу из Excel и получает по каждому клиенту НДС и аванс к уплате, со сводкой и экспортом обратно в Excel.</p>
+  <p>У вас только стопка счетов и вы ещё не подвели итог? <a class="gold" href="/kelim/cheshbon/doch-maam/ru/">Отчёт по НДС из счетов</a> сам их суммирует. Другие инструменты: <a class="gold" href="/kesef/mas-atzmai/ru/">Калькулятор годового налога самозанятого</a>, <a class="gold" href="/kesef/maam/ru/">Калькулятор НДС</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/en/">Проверка номера распределения (на английском)</a>, <a class="gold" href="/kelim/cheshbon/osek/ru/">Проверка ח.פ и номера предпринимателя</a>, и все <a class="gold" href="/kelim/cheshbon/ru/">инструменты для бухгалтеров и налоговых консультантов</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как посчитать аванс по подоходному налогу?</summary><p>Умножьте оборот периода без НДС на процент аванса. Например, 5% от 40,000 ₪ – это 2,000 ₪. Вычтите налог, удержанный у источника за тот же период.</p></details>
+  <details><summary>Аванс считается до НДС или после?</summary><p>До НДС. Оборот для аванса – это сумма сделок без НДС, включая освобождённые и с нулевой ставкой.</p></details>
+  <details><summary>Что делать с удержанием у источника?</summary><p>Его вычитают из аванса того же периода. Если оно больше аванса, платежа в этом периоде нет, а разницу учитывают в годовом отчёте.</p></details>
+  <details><summary>Как узнать мой процент аванса?</summary><p>Он указан в книжке авансов, в уведомлении Налогового управления и в личном кабинете на сайте управления. Бухгалтер может попросить изменить его.</p></details>
+  <details><summary>До какого числа платить НДС и авансы?</summary><p>По закону 15-го числа месяца после периода, но Налоговое управление устанавливает уточнённые даты. Например, за октябрь 2026 срок – 16.11.2026. Инструмент показывает срок для каждого периода.</p></details>
+  <details><summary>Чем отличается входной НДС по оборудованию от прочего?</summary><p>НДС по оборудованию – это НДС на основные средства: компьютер, машину или станок. Прочий – это НДС на текущие расходы. В отчёте по НДС их указывают в разных строках.</p></details>
+</section>
+<!--/seo-txt-->

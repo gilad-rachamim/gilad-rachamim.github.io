@@ -1,0 +1,6 @@
+[data-gal90]{display:flex;flex-direction:column;gap:12px}
+[data-gal90] p{margin:0}
+[data-gal90] .g73-l{display:block;margin-bottom:4px}
+[data-gal90] select.g73-in option{color:#111;background:#fff}
+.gal90-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gal90-out{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:1.1rem;line-height:1.7;margin:0;padding:14px;border:2px solid #0a5cff;border-radius:12px;color:inherit;background:transparent}

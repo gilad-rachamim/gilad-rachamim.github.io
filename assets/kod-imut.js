@@ -40,8 +40,8 @@
   }
 
   // ---- מילות מפתח ----
-  var KEY_RE = /(קוד|סיסמ[הא]|סיסמת|OTP|code|passcode|PIN|verification|verify|אימות|הזדהות|כניסה|זיהוי|הקוד|token|קוד\s*חד)/i;
-  var STRONG_KEY_RE = /(קוד\s*(ה)?אימות|קוד\s*(ה)?כניסה|קוד\s*(ה)?זיהוי|קוד\s*חד[\s-]*פעמי|סיסמ[הא]\s*חד[\s-]*פעמית|קוד\s*אבטחה|הקוד\s*(שלך|שלכם|שלכן|הוא|הינו)|קוד\s*ל?אישור|קוד\s*:|OTP|verification\s*code|security\s*code|login\s*code|sign[-\s]?in\s*code|one[-\s]?time|your\s*code|code\s*is|code\s*:|passcode|PIN)/i;
+  var KEY_RE = /(קוד|סיסמ[הא]|סיסמת|OTP|code|passcode|PIN|verification|verify|אימות|הזדהות|כניסה|זיהוי|הקוד|token|c[oó]digo|clave|contraseña|verificaci[oó]n|קוד\s*חד)/i;
+  var STRONG_KEY_RE = /(קוד\s*(ה)?אימות|קוד\s*(ה)?כניסה|קוד\s*(ה)?זיהוי|קוד\s*חד[\s-]*פעמי|סיסמ[הא]\s*חד[\s-]*פעמית|קוד\s*אבטחה|הקוד\s*(שלך|שלכם|שלכן|הוא|הינו)|קוד\s*ל?אישור|קוד\s*:|OTP|verification\s*code|security\s*code|login\s*code|sign[-\s]?in\s*code|one[-\s]?time|your\s*code|code\s*is|code\s*:|passcode|PIN|c[oó]digo\s*(de\s*(verificaci[oó]n|seguridad|acceso|confirmaci[oó]n)|es\b|:)|(su|tu)\s*c[oó]digo|clave\s*(din[aá]mica|temporal|de\s*(un\s*solo\s*uso|acceso))|contraseña\s*de\s*un\s*solo\s*uso)/i;
 
   var KNOWN_SENDERS = [
     'Google', 'WhatsApp', 'PayPal', 'Microsoft', 'Apple', 'Facebook', 'Instagram', 'Telegram', 'Amazon', 'AliExpress',
@@ -53,7 +53,7 @@
   ];
 
   var URL_RE = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi;
-  var LINK_HINT_RE = /(לאישור|לאמת|אימות|אמת\s|אשר\s|להשלמת|להפעלת|verify|confirm|activate|validate|magic\s*link|sign\s*in)/i;
+  var LINK_HINT_RE = /(לאישור|לאמת|אימות|אמת\s|אשר\s|להשלמת|להפעלת|verify|confirm|activate|validate|magic\s*link|sign\s*in|activar|iniciar\s*sesi[oó]n)/i;
 
   // ---- מה לא קוד ----
   function isExcluded(text, start, end, raw) {
@@ -155,12 +155,12 @@
     var nearB = text.slice(Math.max(0, c.start - 22), c.start);
     if (STRONG_KEY_RE.test(before) || STRONG_KEY_RE.test(after.slice(0, 42))) s += 6;
     else if (KEY_RE.test(before) || KEY_RE.test(after.slice(0, 30))) s += 4;
-    if (/(קוד|code|סיסמ[הא]|OTP|PIN|הוא|is|:)\s*[:\-–]?\s*["'«]?\s*$/i.test(nearB)) s += 3;
+    if (/(קוד|code|c[oó]digo|clave|\bes|סיסמ[הא]|OTP|PIN|הוא|is|:)\s*[:\-–]?\s*["'«]?\s*$/i.test(nearB)) s += 3;
     if (/^\s*(הוא|הינו|is|זה)\s*(קוד|ה?קוד|your|the|code)/i.test(after)) s += 3;
     if (/^\s*[.\n]?\s*$/.test(text.slice(c.end, c.end + 2)) && /[:]\s*$/.test(nearB)) s += 1;
-    if (/(הזמנה|הזמנתך|order|אסמכתא|אסמכתה|לקוח|תיק|חשבונית|invoice|ticket|פנייה|מספר\s*הפנייה|reference|ref\.?|tracking|משלוח)\s*(מס['׳]?|מספר|#|no\.?|number)?\s*:?\s*#?\s*$/i.test(before.slice(-28))) s -= 7;
+    if (/(הזמנה|הזמנתך|order|אסמכתא|אסמכתה|לקוח|תיק|חשבונית|invoice|ticket|פנייה|מספר\s*הפנייה|reference|ref\.?|tracking|pedido|referencia|factura|env[ií]o|משלוח)\s*(מס['׳]?|מספר|#|no\.?|number)?\s*:?\s*#?\s*$/i.test(before.slice(-28))) s -= 7;
     if (/(ת\.?ז|תעודת זהות|ח\.?פ|ת\.ד|מיקוד|zip|רחוב|דירה|קומה|סניף|branch|חשבון מס['׳]?|account)\s*:?\s*$/i.test(before.slice(-20))) s -= 7;
-    if (c.alnum && !/(code|קוד|OTP|PIN|אימות)/i.test(before + after)) s -= 4;
+    if (c.alnum && !/(code|c[oó]digo|clave|קוד|OTP|PIN|אימות)/i.test(before + after)) s -= 4;
     return s;
   }
 

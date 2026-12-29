@@ -142,7 +142,11 @@
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { say('The old Word format (doc) is not supported. Save it in Word as docx and try again.', true); return; }
       else { say('You can upload a PDF, Word (docx), TXT file or photos of pages.', true); return; }
-    } catch (e) { say('I couldn’t read the file. Try another file, or paste the text into the box.', true); return; }
+    } catch (e) {
+      say(e && e.message === 'load' ? 'We couldn’t load the component that reads PDF files. An internet filter may be blocking it, or the connection is slow. Try again, or paste the text into the box.'
+        : 'I couldn’t read the file. Try another file, or paste the text into the box.', true);
+      return;
+    }
     text = text.trim();
     if (text.length < 20) { say('No text was found in the file. You can photograph the pages and upload them as images.', true); return; }
     docName = name.replace(/\.[a-z0-9]+$/i, '');
@@ -253,7 +257,7 @@
       var r;
       try { r = await HKScan.readPage(j.pages[i], j.state); }
       catch (e) {
-        if (e && e.message === 'load') { say('No internet connection, so the pages can’t be read. Try again when the connection is back.', true); failed = true; break; }
+        if (e && e.message === 'load') { say('We couldn’t load the component that reads the pages. An internet filter may be blocking it, or there is no connection. You can try again in a moment.', true); failed = true; break; }
         r = { text: '' };
       }
       if (j.dead) return;
@@ -339,14 +343,19 @@
   // ---------- פענוח הקול מהשרת והמרה ל-MP3 ----------
   var enc = null, waiting = {}, encN = 0;
   function encode(pcm, sr) {
-    return new Promise(function (ok, bad) {
+    var id = ++encN;
+    // אם המקודד לא נטען ולא עונה (סינון אינטרנט) – לא מחכים לנצח
+    return window.kelimOcr.guard(60000, function (ok, bad) {
       if (!enc) {
         enc = new Worker('/assets/tochen-hakraa-enc.js?v=1');
         enc.onmessage = function (e) { var w = waiting[e.data.id]; delete waiting[e.data.id]; if (!w) return; e.data.error ? w[1](new Error(e.data.error)) : w[0](e.data); };
         enc.onerror = function () { Object.keys(waiting).forEach(function (k) { waiting[k][1](new Error('enc')); delete waiting[k]; }); enc = null; };
       }
-      var id = ++encN; waiting[id] = [ok, bad];
+      waiting[id] = [ok, bad];
       enc.postMessage({ id: id, pcm: pcm.buffer, sr: sr }, [pcm.buffer]);
+    }).catch(function (e) {
+      if (e && e.message === 'stall') { delete waiting[id]; if (enc) enc.terminate(); enc = null; throw new Error('enc'); }
+      throw e;
     });
   }
   function b64(s) {
@@ -372,13 +381,23 @@
     return { pcm: pcm, sr: sr };
   }
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // בקשה לשרת הקול עם הגבלת זמן: בלי תשובה נזרקת שגיאה 'stall'
+  function api(path, body, ms) {
+    var ac = window.AbortController ? new AbortController() : null;
+    return window.kelimOcr.guard(ms, function (ok, bad) {
+      fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+        .then(function (r) { return r.json(); }).then(ok, bad);
+    }).catch(function (e) { if (ac) ac.abort(); throw e; });
+  }
   async function tts(text, v) {
     for (var tries = 0; tries < 4; tries++) {
       var j = null;
       try {
-        var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text, voice: v }) });
-        j = await r.json();
-      } catch (e) { j = { error: 'net' }; }
+        j = await api('/tts', { text: text, voice: v }, 60000);
+      } catch (e) {
+        if (e && e.message === 'stall') { if (!tries) continue; throw new Error('slow'); }
+        j = { error: 'net' };
+      }
       if (j && j.error) {
         if (/ 402$/.test(j.why || '')) throw new Error('paused');   // הקרדיט של הקול האנושי נגמר – אין טעם לנסות שוב
         if (j.error === 'busy' || j.error === 'net') { if (tries < 3) { await wait(8000 * (tries + 1)); continue; } }
@@ -409,10 +428,13 @@
     paused: 'The human voice is currently turned off. Press "Read aloud in the device’s voice" and listen right away.',
     no_key: 'The human voice is not connected yet. Meanwhile you can hear the text in the device’s voice.',
     busy: 'The voice server is busy right now. What was converted is saved. Try to continue in a few minutes, or listen in the device’s voice.',
-    net: 'No internet connection. What was converted is saved, and you can continue when the connection returns.',
+    net: 'No connection to the voice server. An internet filter may be blocking it, or there is no internet. What was converted is saved, and you can continue when the connection returns.',
+    slow: 'The voice server is not responding. An internet filter may be blocking it, or the connection is slow. What was converted is saved, and you can try again.',
+    enc: 'We couldn’t load the component that creates the audio file (MP3). An internet filter may be blocking it. What was converted is saved, and you can try again.',
     origin: 'This page is not authorized to contact the voice server.',
     too_long: 'The part is too long. Try again.', empty: 'No audio was received from the server. Try again in a moment.'
   };
+  var skiraNote = '';
   async function convert() {
     if (running || !cur) return;
     running = true; halt = false; lastTen = Math.floor(pct() / 10);
@@ -433,15 +455,17 @@
         if (wantNext === i) { wantNext = -1; load(i, 0, true); }
       }
       if (cur.done >= cur.segs.length) {
-        say('The conversion is finished. You can listen, speed up the voice and download as an MP3 file. The reading was saved on your device.');
+        say('The conversion is finished. You can listen, speed up the voice and download as an MP3 file. The reading was saved on your device.' + skiraNote);
         bDl.textContent = 'Download as MP3'; track('done');
       } else if (halt) say('The conversion stopped. ' + pct() + ' percent are ready and saved. You can continue at any time.');
     } catch (e) {
       say(MSG[e.message] || 'Something went wrong in the conversion. What was converted is saved; you can press again and continue.', true);
       bDevice.hidden = false;
       track('err_' + e.message);
-      if (!cur.done) autoDevice(0);
-      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx);
+      // בתקלת טעינה או רשת ההסבר נשאר על המסך גם כשקול המכשיר נכנס
+      var why = /^(net|slow|enc)$/.test(e.message) ? MSG[e.message] + ' Meanwhile it is being read in the device’s voice, free of charge.' : '';
+      if (!cur.done) autoDevice(0, why);
+      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx, why);
     }
     running = false; stop.hidden = true; go.hidden = false;
     go.textContent = cur && cur.done < cur.segs.length && cur.done ? 'Continue the conversion' : 'Convert to an audio file';
@@ -451,6 +475,7 @@
   async function start() {
     var text = clean(src.value);
     if (text.length < 2) { say('First upload a file or paste text.', true); src.focus(); return; }
+    skiraNote = '';
     if (cur && cur.text === text && cur.voice === voice() && cur.mode === mode() && cur.done < cur.segs.length) { convert(); return; }
     pause(); stopDevice();
     var m = mode(), body = text, name = docName || text.slice(0, 40).replace(/\s+/g, ' ');
@@ -458,11 +483,10 @@
       if (text.length < 200) { say('An audio overview suits a document of at least a few paragraphs. For short text choose "Full reading, word for word".', true); return; }
       say('Preparing a short overview of the document…'); go.disabled = true;
       try {
-        var r = await fetch(API + '/skira', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text.slice(0, 120000) }) });
-        var j = await r.json();
+        var j = await api('/skira', { text: text.slice(0, 120000) }, 60000);
         if (j.error || !j.t) throw new Error(j.error || 'empty');
         body = j.t; name = 'Overview: ' + name;
-      } catch (e) { m = 'full'; body = text; say('The overview is not available right now, so the whole text will be read.'); }
+      } catch (e) { m = 'full'; body = text; skiraNote = ' The overview is not available right now (an internet filter may be blocking it), so the whole text was converted.'; say('The overview is not available right now, so the whole text will be read.'); }
       go.disabled = false;
     }
     var sp = split(body);
@@ -613,7 +637,7 @@
       if (!device || mine !== devToken) return;
       if (n >= bits.length) { speakFrom(i + 1); return; }
       var u = new SpeechSynthesisUtterance(bits[n++]);
-      u.lang = 'en-US'; if (vs[0]) u.voice = vs[0];
+      u.lang = 'he-IL'; if (vs[0]) u.voice = vs[0];
       u.rate = Math.min(+rate.value || 1, 3);
       u.onend = next;
       u.onerror = function () { if (mine === devToken) stopDevice(); };

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/thailand/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv]",
+  "matches": "23:45\\.[\\s\\S]*(?:03:45|04:45) \\([^)]*seguinte\\)\\."
+ },
+ "inherit": false
+}

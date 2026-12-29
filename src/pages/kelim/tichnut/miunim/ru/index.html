@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_miunim_ru",
+ "title": "Сортировка пузырьком: каждый шаг в анимации",
+ "description": "Сортировка пузырьком, Insertion, Selection, Merge и Quick sort в движении: смотрите сравнения и обмены шаг за шагом. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mu-bars{display:flex;align-items:flex-end;gap:2px;height:240px;padding:.5rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);direction:ltr;margin-top:.8rem}.mu-bars i{flex:1;background:var(--gold-soft);border-radius:3px 3px 0 0;transition:height .05s}.mu-bars i.cm{background:#78b4f0}.mu-bars i.sw{background:#f0a39b}.mu-bars i.dn{background:#9fd39b}.mu-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem;font-size:.85rem;color:var(--muted)}.mu-leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-left:.25rem}.mu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.mu-stats div{padding:.6rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mu-stats b{display:block;font-size:1.4rem;color:var(--cream);direction:ltr}.mu-stats span{color:var(--muted);font-size:.85rem}.mu-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.mu-info{margin-top:1rem;padding:.8rem .95rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:8px}.mu-info h2{color:var(--cream);font-size:1.15rem;direction:ltr;text-align:right}.mu-info p{color:var(--parchment);line-height:1.7;margin-top:.25rem}.mu-info small{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Какая сортировка самая быстрая?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В среднем случае Merge sort и Quick sort работают за O(n log n). На почти отсортированном массиве Insertion sort очень быстр. В инструменте это видно в цифрах.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли выполнять по одному шагу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Есть кнопка «Один шаг», и скорость тоже можно менять.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько элементов можно задать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"От 5 до 60 элементов.\"}}, {\"@type\": \"Question\", \"name\": \"В чём разница между сравнением и обменом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сравнение проверяет, какой элемент больше. Обмен или запись перемещает элемент. Каждое действие отмечено своим цветом и считается отдельно.\"}}, {\"@type\": \"Question\", \"name\": \"Как работает сортировка пузырьком?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Алгоритм проходит по массиву снова и снова, сравнивает все пары соседних элементов и меняет их местами, если порядок неверный. На каждом проходе самый большой элемент «всплывает» в конец. Сложность в худшем случае O(n²). Выберите в инструменте Bubble sort и посмотрите на это.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Почему сортировка пузырьком считается медленной?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что в худшем случае она сравнивает почти каждую пару элементов: n(n-1)/2 сравнений. Для 1000 элементов это почти полмиллиона сравнений против примерно 10 000 у сортировки слиянием.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое устойчивая сортировка?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сортировка, которая сохраняет исходный порядок равных элементов. Сортировки пузырьком, вставками и слиянием устойчивы. Сортировка выбором и быстрая сортировка в обычной реализации неустойчивы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-miunim-ru.js\" defer></script>",
+ "og_title": "Сортировка пузырьком: каждый шаг в анимации",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Сортировки в движении",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Сортировка пузырьком и другие сортировки в движении</h1>
+  <p class="sub">Посмотрите, как на самом деле работает каждая сортировка: что она сравнивает, что меняет местами и сколько работы это требует. Попробуйте один и тот же массив с разными сортировками.</p>
+</header>
+<div class="tool">
+  <div class="tn-row">
+    <div class="field"><label for="mu-alg">Сортировка</label><select id="mu-alg"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></div>
+    <div class="field"><label for="mu-start">Начальный массив</label><select id="mu-start"><option value="random">Случайный</option><option value="nearly">Почти отсортированный</option><option value="reversed">В обратном порядке</option><option value="sorted">Уже отсортированный</option></select></div>
+  </div>
+  <div class="tn-row">
+    <div class="field"><label for="mu-n">Число элементов (5–60)</label><input id="mu-n" type="number" min="5" max="60" style="direction:ltr;text-align:left"></div>
+    <div class="field"><label for="mu-speed">Скорость</label><input id="mu-speed" type="range" min="0" max="100"></div>
+  </div>
+  <div class="mu-bars" id="mu-bars" aria-hidden="true"></div>
+  <div class="mu-leg"><span><b style="background:#78b4f0"></b>Сравнение</span><span><b style="background:#f0a39b"></b>Обмен / запись</span><span><b style="background:#9fd39b"></b>На итоговом месте</span></div>
+  <div class="mu-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mu-play">▶ Старт</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-next">Один шаг →</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-new">Новый массив</button>
+  </div>
+  <div class="mu-stats">
+    <div><b id="mu-cmp">0</b><span>Сравнения</span></div>
+    <div><b id="mu-sw">0</b><span>Обмены / записи</span></div>
+    <div><b id="mu-step">0</b><span>Шаг</span></div>
+  </div>
+  <div class="mu-info"><h2 id="mu-name"></h2><p id="mu-desc"></p><small>Сложность: <span id="mu-big" dir="ltr"></span></small></div>
+  <p class="note">Сравните Insertion sort на массивах «Почти отсортированный» и «В обратном порядке»: алгоритм тот же, а разница огромная. Таблица всех сложностей – в <a class="gold" href="/kelim/tichnut/sibuchiyut/ru/">калькуляторе Big-O</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Смотрите, как идут сортировки: Bubble, Insertion, Merge и Quick sort шаг за шагом. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить однокурснику</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Алгоритмы сортировки в движении, шаг за шагом</h2>
+  <p>Выберите сортировку: пузырьком (Bubble sort), вставками (Insertion), выбором (Selection), слиянием (Merge) или быструю (Quick sort). Выберите случайный, обратный, почти отсортированный или уже отсортированный массив и смотрите на каждом шаге, что сравнивается и что меняется местами, со счётчиком сравнений и обменов.</p>
+  <h3>Чтобы понять разницу</h3>
+  <p>Запустите Insertion sort на почти отсортированном массиве, а затем на обратном. Тот же алгоритм, а объём работы различается в разы. Так сложность перестаёт быть формулой и становится тем, что видно глазами.</p>
+  <p>Для курса «Структуры данных и алгоритмы» и подготовки к собеседованию. Бесплатно. Полная таблица – в <a class="gold" href="/kelim/tichnut/sibuchiyut/ru/">калькуляторе Big-O</a>, а чтобы увидеть, как работает ваш собственный код: <a class="gold" href="/kelim/tichnut/tzaad/en/">пошаговое выполнение кода (на английском)</a>.</p>
+  <h2>Сортировка пузырьком (Bubble sort): как она работает</h2>
+  <p>Сортировка пузырьком проходит по массиву снова и снова. На каждом проходе она сравнивает все пары соседних элементов и меняет их местами, если они стоят в неправильном порядке. После первого прохода самый большой элемент оказывается в конце, после второго – следующий за ним и так далее. Это самый простой для понимания алгоритм, но и медленный: в худшем случае число сравнений растёт как n в квадрате.</p>
+  <h3>Сортировка вставками, выбором, слиянием и быстрая сортировка</h3>
+  <p>Сортировка вставками строит отсортированную часть элемент за элементом, как раскладывают карты в руке. Сортировка выбором каждый раз ищет самый маленький элемент и ставит его на место. Сортировка слиянием делит массив пополам, сортирует каждую половину и сливает их. Быстрая сортировка выбирает опорный элемент и располагает меньшие по одну сторону, а большие – по другую.</p>
+  <h3>Почему стоит увидеть, а не только прочитать</h3>
+  <p>В учебнике вы видите псевдокод и формулу. Здесь – как движутся элементы и растёт счётчик сравнений. Запустите один и тот же массив в двух сортировках и сразу поймёте, почему одна быстрее другой. Бесплатно, без регистрации и без рекламы.</p>
+<h3>Сортировка пузырьком в коде</h3>
+  <p>Так выглядит сортировка пузырьком на Python, с небольшим улучшением, о котором важно знать: если за целый проход не было ни одного обмена, массив уже отсортирован и можно остановиться.</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+  <p>Внутренний цикл идёт до <code>n - 1 - i</code>, потому что после каждого прохода ещё один элемент уже стоит на своём окончательном месте в конце массива. Благодаря флагу <code>swapped</code> на уже отсортированном массиве достаточно одного прохода, и сложность в лучшем случае падает до O(n).</p>
+  <h3>Сколько это сравнений на самом деле</h3>
+  <p>В худшем случае сортировка пузырьком делает n(n-1)/2 сравнений. Для 10 элементов это 45 сравнений, для 1000 – уже почти полмиллиона. Сортировке слиянием на 1000 элементов нужно всего около 10 000 сравнений. Это и есть разница между O(n²) и O(n log n), и, увеличив массив в инструменте до 60 элементов, вы увидите её на счётчике.</p>
+  <h3>Частые ошибки при самостоятельном написании сортировки</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Внутренний цикл, который идёт до <code>n</code> вместо <code>n - 1</code>, и тогда <code>a[j + 1]</code> выходит за пределы массива.</li>
+    <li>Забыли сбросить флаг <code>swapped</code> в начале каждого прохода, и тогда цикл никогда не останавливается раньше времени.</li>
+    <li>В быстрой сортировке: выбор первого элемента в качестве опорного. На уже отсортированном массиве это превращает сортировку в O(n²). Случайный или средний опорный элемент решает большую часть проблемы.</li>
+    <li>В сортировке слиянием: использование <code>&lt;</code> вместо <code>&lt;=</code> на этапе слияния, что нарушает устойчивость сортировки.</li>
+  </ul>
+  <h3>Устойчивая и неустойчивая сортировка</h3>
+  <p>Устойчивая сортировка сохраняет исходный порядок равных элементов. Если сортировать список учеников по оценке, ученики с одинаковой оценкой останутся в прежнем порядке. Сортировки пузырьком, вставками и слиянием устойчивы. Сортировка выбором и быстрая сортировка в обычной реализации неустойчивы.</p>
+  <h3>Что на самом деле используют языки программирования</h3>
+  <p>Ни один язык не использует сортировку пузырьком. В Python функция <code>sorted</code> использует Timsort, который объединяет сортировку слиянием и сортировку вставками для маленьких кусков. Функция <code>Array.prototype.sort</code> в движке V8 языка JavaScript тоже перешла на Timsort. В C++ функция <code>std::sort</code> обычно использует Introsort: он начинает как быстрая сортировка и переходит на пирамидальную, если рекурсия уходит слишком глубоко. И всё же сортировку пузырьком преподают, потому что это самый простой способ понять, что такое сравнение, что такое обмен и почему важна сложность. Для подготовки к собеседованию есть также <a class="gold" href="/kelim/tichnut/simulator/en/">симулятор технического собеседования (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Какая сортировка самая быстрая?</summary><p>В среднем случае Merge sort и Quick sort работают за O(n log n). На почти отсортированном массиве Insertion sort очень быстр. В инструменте это видно в цифрах.</p></details>
+  <details><summary>Можно ли выполнять по одному шагу?</summary><p>Да. Есть кнопка «Один шаг», и скорость тоже можно менять.</p></details>
+  <details><summary>Сколько элементов можно задать?</summary><p>От 5 до 60 элементов.</p></details>
+  <details><summary>В чём разница между сравнением и обменом?</summary><p>Сравнение проверяет, какой элемент больше. Обмен или запись перемещает элемент. Каждое действие отмечено своим цветом и считается отдельно.</p></details>
+  <details><summary>Как работает сортировка пузырьком?</summary><p>Алгоритм проходит по массиву снова и снова, сравнивает все пары соседних элементов и меняет их местами, если порядок неверный. На каждом проходе самый большой элемент «всплывает» в конец. Сложность в худшем случае O(n²). Выберите в инструменте Bubble sort и посмотрите на это.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Почему сортировка пузырьком считается медленной?</summary><p>Потому что в худшем случае она сравнивает почти каждую пару элементов: n(n-1)/2 сравнений. Для 1000 элементов это почти полмиллиона сравнений против примерно 10 000 у сортировки слиянием.</p></details>
+  <details><summary>Что такое устойчивая сортировка?</summary><p>Сортировка, которая сохраняет исходный порядок равных элементов. Сортировки пузырьком, вставками и слиянием устойчивы. Сортировка выбором и быстрая сортировка в обычной реализации неустойчивы.</p></details>
+</section>
+<!--/seo-txt-->

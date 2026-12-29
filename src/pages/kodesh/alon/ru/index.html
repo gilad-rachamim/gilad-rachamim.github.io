@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "alon_ru",
+ "title": "Листок с двар Тора – два столбца на A4 | Кодеш-инструменты",
+ "description": "Листок с двар Тора: вставьте урок, отметьте заголовки и цитату и получите оформленный листок A4 для печати с двумя столбцами и логотипом.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/alon.css\"><style>.al-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea.al-body{min-height:13rem;line-height:1.6}.al-marks{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .5rem}.al-marks .btn{padding:.35rem .8rem}.al-marks small{opacity:.8;font-size:.82rem}.al-item{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin:0 0 .7rem}.al-item legend{font-weight:700;padding:0 .3rem}.al-item-acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}.al-item-acts .btn{padding:.25rem .7rem;font-size:.85rem}#al-info{text-align:center;opacity:.85;margin:.8rem 0 0}.al-help{font-size:.9rem;line-height:1.7;border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.2rem 0 .8rem}.al-help code{background:rgba(255,255,255,.08);padding:0 .3rem;border-radius:4px;font-weight:700}.al-logo-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.al-logo-row img{max-height:44px;max-width:90px;background:#fff;border-radius:6px;padding:2px}@media(max-width:520px){.al-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как превратить урок в листок?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте текст, отметьте заголовки и цитату и нажмите «Напечатать или сохранить в PDF».\"}}, {\"@type\": \"Question\", \"name\": \"Можно сделать брошюру из нескольких уроков?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «Брошюра из нескольких уроков», добавьте уроки и получите оглавление.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент меняет слова?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он только оформляет по отметкам.\"}}, {\"@type\": \"Question\", \"name\": \"Как сохранить PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В окне печати выберите «Сохранить как PDF», размер A4.\"}}, {\"@type\": \"Question\", \"name\": \"Как отмечать заголовки в листке?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Строка, начинающаяся с #, становится подзаголовком, строка с > – цитатой в рамке, а слова между двумя звёздочками выделяются. Сами слова не меняются.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/alon-ru.js\" defer></script><script src=\"/assets/alon-page-ru.js\" defer></script>",
+ "og_title": "Листок с двар Тора – оформленный A4 и брошюра уроков",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Из урока – в листок",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Листок с двар Тора к шабату и брошюра уроков</h1>
+  <p class="sub">Вставьте урок или расшифровку, отметьте заголовки и фразу для цитаты и получите оформленный листок A4 для печати. Или целую брошюру из нескольких уроков с оглавлением. Ваши слова остаются точно такими, как вы их написали.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="al-form" novalidate>
+    <div class="al-row">
+      <div class="field"><label for="al-mode">Что готовим</label><select id="al-mode" name="mode"><option value="alon">Листок из одного урока</option><option value="sefer">Брошюра из нескольких уроков</option></select></div>
+      <div class="field"><label for="al-theme">Оформление</label><select id="al-theme" name="theme"><option value="kachol">Синий и золотой</option><option value="zahav">Коричневый и золотой</option><option value="bordo">Бордовый</option><option value="zayit">Оливково-зелёный</option><option value="lavan">Чёрно-белый (экономит краску)</option></select></div>
+    </div>
+    <div class="field" data-for="sefer" hidden><label for="al-btitle">Название брошюры</label><input id="al-btitle" name="btitle" type="text" maxlength="60" placeholder="Уроки по недельной главе"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-name">Название листка или общины <span class="opt">(необязательно)</span></label><input id="al-name" name="name" type="text" maxlength="60" placeholder="Еженедельный листок · община «Оэль Ицхак»"></div>
+      <div class="field"><label for="al-par">Недельная глава, праздник или дата <span class="opt">(необязательно)</span></label><input id="al-par" name="par" type="text" maxlength="50" placeholder="Недельная глава «Лех леха»"></div>
+    </div>
+
+    <div class="al-help">
+      <b>Как отмечать (без изменения слов):</b><br>
+      Строка, начинающаяся с<code>#</code> – это подзаголовок.<br>
+      Строка, начинающаяся с<code>&gt;</code> – это выделенная цитата в рамке.<br>
+      <code>**слова**</code> между двумя звёздочками выделяются жирным. Каждая строка – абзац.<br>
+      <a class="gold" href="#" id="al-demo">Заполнить пример текста</a> · У вас есть запись? <a class="gold" href="/kelim/tamlul/ru/">Расшифруйте её</a>, там есть кнопка «В листок».
+    </div>
+    <div class="al-marks" aria-label="Отметка в строке, где стоит курсор">
+      <button class="btn btn-line btn-sm" type="button" data-mark="#"># Заголовок</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark=">">&gt; Цитата</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark="**">Выделение</button>
+      <small>Встаньте на строку (или выделите слова) и нажмите.</small>
+    </div>
+    <div id="al-items"></div>
+    <button class="btn btn-line btn-sm" type="button" id="al-add" data-for="sefer" hidden>+ Добавить урок в брошюру</button>
+
+    <div class="al-row" style="margin-top:.6rem">
+      <div class="field"><label for="al-rav">Имя раввина или подпись</label><input id="al-rav" name="rav" type="text" maxlength="60" placeholder="Рав Моше Коэн"></div>
+      <div class="field" data-for="alon"><label for="al-issue">Номер выпуска <span class="opt">(необязательно)</span></label><input id="al-issue" name="issue" type="text" maxlength="12" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="al-ded">Посвящение <span class="opt">(необязательно)</span></label><input id="al-ded" name="ded" type="text" maxlength="120" placeholder="Листок посвящён возвышению души... / исцелению..."></div>
+    <div class="field"><label for="al-foot">Строка внизу каждой страницы <span class="opt">(необязательно)</span></label><input id="al-foot" name="foot" type="text" maxlength="80" placeholder="Чтобы присоединиться к группе уроков: 050-0000000"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-cols">Столбцы</label><select id="al-cols" name="cols"><option value="2">Два столбца</option><option value="1">Один столбец</option></select></div>
+      <div class="field"><label for="al-big">Размер букв</label><select id="al-big" name="big"><option value="">Обычный</option><option value="1">Крупный (удобно читать)</option></select></div>
+    </div>
+    <div class="field"><label for="al-logo">Логотип <span class="opt">(необязательно)</span></label>
+      <div class="al-logo-row"><input id="al-logo" type="file" accept="image/*"><img id="al-logo-img" alt="Выбранный логотип" hidden><button class="btn btn-line btn-sm" type="button" id="al-logo-x" hidden>Убрать</button></div>
+    </div>
+  </form>
+
+  <p id="al-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="al-printbtn">Напечатать или сохранить в PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="al-shavua">На неделю контента из этого урока</button>
+  </div>
+  <div class="al-view" id="al-view" aria-label="Просмотр листка"></div>
+  <p class="disclaimer">В окне печати выберите «Сохранить как PDF», чтобы получить файл для отправки. Лучше выбрать размер A4 без дополнительных полей. Текст остаётся на вашем телефоне или компьютере и никуда не отправляется.</p>
+  <p class="disclaimer">Хотите из того же урока ещё картинки для статуса, видео и сообщения на всю неделю? <a class="gold" href="/kodesh/shavua/en/">Один урок – неделя контента (на английском)</a>. Для короткого двар Тора в виде картинки: <a class="gold" href="/kodesh/dvar-torah/en/">Оформленное двар Тора (на английском)</a>.</p>
+  <p class="disclaimer">Часть<a class="gold" href="/kodesh/ru/">Инструменты для раввинов</a>. Хотите другое оформление? <a class="gold" href="/kelim/bakasha/ru/">Расскажите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">От урока к напечатанному листку в два столбца</h2>
+  <p>Вставьте урок или расшифровку и отметьте, не меняя ни слова: строка с # – подзаголовок, строка с &gt; – выделенная цитата в рамке, а слова между двумя звёздочками выделяются жирным. Получаете оформленный листок A4 для печати.</p>
+  <h3>Листок или брошюра</h3>
+  <p>Листок из одного урока или брошюра из нескольких уроков с оглавлением. Добавьте название листка, недельную главу, подпись, номер выпуска, посвящение и логотип. Два столбца или один и три цветовых оформления, а также чёрно-белое, которое экономит краску.</p>
+  <p>Сохраните в PDF из окна печати и отправьте. Есть запись? <a class="gold" href="/kelim/tamlul/ru/">Расшифровка урока</a>. А из того же урока ещё картинки, видео и сообщения: <a class="gold" href="/kodesh/shavua/en/">Один урок – неделя контента (на английском)</a>.</p>
+  <h3>Брошюра к празднику или в память</h3>
+  <p>Выберите «Брошюра из нескольких уроков», дайте ей название и добавляйте уроки кнопкой «Добавить урок в брошюру». Оглавление строится само. Подходит для брошюры к празднику, итогов зман в ешиве или в память о человеке.</p>
+  <h3>Удобное чтение</h3>
+  <p>Крупный шрифт удобен пожилым в синагоге. Строка внизу каждой страницы может содержать посвящение или название общины. Чёрно-белый вариант экономит краску, когда печатаете десятки копий на шабат.</p>
+  <h3>Для печати и отправки</h3>
+  <p>Печатайте со страницы или сохраните в PDF и отправьте в типографию или в группу. Четыре цветовых варианта листка: синий и золотой, коричневый и золотой, бордовый и оливково-зелёный, а также чёрно-белый для экономии. Текст остаётся на вашем телефоне или компьютере. Можно добавить логотип общины, номер выпуска и посвящение, и они появятся в нужном месте листка.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Нисколько. Это сделано как доброе дело (хесед), без рекламы и без сбора данных. Пользуйтесь сколько хотите и отправляйте габаю, раввину или друзьям.</p>
+  <h3>Шрифт и размер</h3>
+  <p>Текст чётким шрифтом, 11–12 пунктов для листка.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как превратить урок в листок?</summary><p>Вставьте текст, отметьте заголовки и цитату и нажмите «Напечатать или сохранить в PDF».</p></details>
+  <details><summary>Можно сделать брошюру из нескольких уроков?</summary><p>Да. Выберите «Брошюра из нескольких уроков», добавьте уроки и получите оглавление.</p></details>
+  <details><summary>Инструмент меняет слова?</summary><p>Нет. Он только оформляет по отметкам.</p></details>
+  <details><summary>Как сохранить PDF?</summary><p>В окне печати выберите «Сохранить как PDF», размер A4.</p></details>
+  <details><summary>Как отмечать заголовки в листке?</summary><p>Строка, начинающаяся с #, становится подзаголовком, строка с &gt; – цитатой в рамке, а слова между двумя звёздочками выделяются. Сами слова не меняются.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

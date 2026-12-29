@@ -1,0 +1,24 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/es/",
+ "steps": [
+  {
+   "select": "[data-g57-dest]",
+   "value": "Tokio"
+  },
+  {
+   "click": "[data-g57-dir=back]"
+  },
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Duración\\ estimada\\ del\\ vuelo\\ desde\\ Tokio\\ hasta\\ Israel:\\ 12\\ horas\\ y\\ 40\\ minutos\\nLlegada estimada: jueves,? 14/0?1[^\\d\\n]*14:10 \\(hora local: Israel\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Tokio\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 7\\ horas"
+ }
+}

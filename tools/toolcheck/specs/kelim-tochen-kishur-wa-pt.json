@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/tochen/kishur-wa/pt/",
+ "steps": [
+  {
+   "fill": "#kw-tel",
+   "value": "050"
+  },
+  {
+   "fill": "#kw-msg",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#kw-msg",
+  "contains": "Olá, gostaria de receber detalhes"
+ },
+ "inherit": false
+}

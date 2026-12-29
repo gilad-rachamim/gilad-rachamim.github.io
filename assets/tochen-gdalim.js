@@ -6,26 +6,26 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'tochen_gdalim_v1';
-  var GROUPS = { ig: L({ he: 'אינסטגרם', fr: 'Instagram' }), story: L({ he: 'סטורי / סטטוס', fr: 'Story / statut' }), fb: L({ he: 'פייסבוק', fr: 'Facebook' }), profile: L({ he: 'תמונת פרופיל', fr: 'Photo de profil' }), video: L({ he: 'יוטיוב ולינקדאין', fr: 'YouTube et LinkedIn' }), print: L({ he: 'הדפסה ועיתון', fr: 'Impression et journal' }), custom: L({ he: 'גודל משלכם', fr: 'Votre taille' }) };
+  var GROUPS = { ig: L({ he: 'אינסטגרם', fr: 'Instagram', es: "Instagram" }), story: L({ he: 'סטורי / סטטוס', fr: 'Story / statut', es: "Historia / estado" }), fb: L({ he: 'פייסבוק', fr: 'Facebook', es: "Facebook" }), profile: L({ he: 'תמונת פרופיל', fr: 'Photo de profil', es: "Foto de perfil" }), video: L({ he: 'יוטיוב ולינקדאין', fr: 'YouTube et LinkedIn', es: "YouTube y LinkedIn" }), print: L({ he: 'הדפסה ועיתון', fr: 'Impression et journal', es: "Impresión y periódico" }), custom: L({ he: 'גודל משלכם', fr: 'Votre taille', es: "Su medida" }) };
   var FORMATS = [
-    { id: 'ig_square', g: 'ig', name: L({ he: 'פוסט מרובע', fr: 'Post carré' }), w: 1080, h: 1080 },
-    { id: 'ig_portrait', g: 'ig', name: L({ he: 'פוסט לאורך (הכי בולט בפיד)', fr: 'Post vertical (le plus visible dans le fil)' }), w: 1080, h: 1350 },
-    { id: 'story', g: 'story', name: L({ he: 'סטורי, רילס, טיקטוק וסטטוס בווטסאפ', fr: 'Story, Reels, TikTok et statut WhatsApp' }), w: 1080, h: 1920 },
-    { id: 'fb_post', g: 'fb', name: L({ he: 'פוסט לרוחב', fr: 'Post horizontal' }), w: 1200, h: 630 },
-    { id: 'fb_cover', g: 'fb', name: L({ he: 'תמונת נושא (קאבר)', fr: 'Photo de couverture' }), w: 1640, h: 624, note: L({ he: 'בטלפון נחתכים הצדדים', fr: 'Sur téléphone, les côtés sont coupés' }) },
-    { id: 'fb_event', g: 'fb', name: L({ he: 'תמונת אירוע', fr: 'Photo d\'événement' }), w: 1920, h: 1005 },
-    { id: 'profile', g: 'profile', name: L({ he: 'פרופיל לכל הרשתות', fr: 'Profil pour tous les réseaux' }), w: 1080, h: 1080, circle: 1, note: L({ he: 'מוצגת בעיגול', fr: 'Affichée en rond' }) },
-    { id: 'wa_profile', g: 'profile', name: L({ he: 'פרופיל בווטסאפ', fr: 'Profil WhatsApp' }), w: 640, h: 640, circle: 1 },
-    { id: 'yt_thumb', g: 'video', name: L({ he: 'תמונה ממוזערת ליוטיוב', fr: 'Miniature YouTube' }), w: 1280, h: 720 },
-    { id: 'li_post', g: 'video', name: L({ he: 'פוסט ללינקדאין ול-X', fr: 'Post LinkedIn et X' }), w: 1200, h: 627 },
-    { id: 'a4', g: 'print', name: L({ he: 'דף A4', fr: 'Feuille A4' }), w: 2480, h: 3508, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression' }) },
-    { id: 'a5', g: 'print', name: L({ he: 'פלאייר A5', fr: 'Flyer A5' }), w: 1748, h: 2480, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression' }) },
-    { id: 'photo', g: 'print', name: L({ he: 'תמונה 10×15', fr: 'Photo 10×15' }), w: 1772, h: 1181, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression' }) }
+    { id: 'ig_square', g: 'ig', name: L({ he: 'פוסט מרובע', fr: 'Post carré', es: "Publicación cuadrada" }), w: 1080, h: 1080 },
+    { id: 'ig_portrait', g: 'ig', name: L({ he: 'פוסט לאורך (הכי בולט בפיד)', fr: 'Post vertical (le plus visible dans le fil)', es: "Publicación vertical (la que más destaca en el feed)" }), w: 1080, h: 1350 },
+    { id: 'story', g: 'story', name: L({ he: 'סטורי, רילס, טיקטוק וסטטוס בווטסאפ', fr: 'Story, Reels, TikTok et statut WhatsApp', es: "Historia, Reels, TikTok y estado de WhatsApp" }), w: 1080, h: 1920 },
+    { id: 'fb_post', g: 'fb', name: L({ he: 'פוסט לרוחב', fr: 'Post horizontal', es: "Publicación horizontal" }), w: 1200, h: 630 },
+    { id: 'fb_cover', g: 'fb', name: L({ he: 'תמונת נושא (קאבר)', fr: 'Photo de couverture', es: "Foto de portada" }), w: 1640, h: 624, note: L({ he: 'בטלפון נחתכים הצדדים', fr: 'Sur téléphone, les côtés sont coupés', es: "En el celular se recortan los lados" }) },
+    { id: 'fb_event', g: 'fb', name: L({ he: 'תמונת אירוע', fr: 'Photo d\'événement', es: "Foto de evento" }), w: 1920, h: 1005 },
+    { id: 'profile', g: 'profile', name: L({ he: 'פרופיל לכל הרשתות', fr: 'Profil pour tous les réseaux', es: "Perfil para todas las redes" }), w: 1080, h: 1080, circle: 1, note: L({ he: 'מוצגת בעיגול', fr: 'Affichée en rond', es: "Se muestra en círculo" }) },
+    { id: 'wa_profile', g: 'profile', name: L({ he: 'פרופיל בווטסאפ', fr: 'Profil WhatsApp', es: "Perfil de WhatsApp" }), w: 640, h: 640, circle: 1 },
+    { id: 'yt_thumb', g: 'video', name: L({ he: 'תמונה ממוזערת ליוטיוב', fr: 'Miniature YouTube', es: "Miniatura de YouTube" }), w: 1280, h: 720 },
+    { id: 'li_post', g: 'video', name: L({ he: 'פוסט ללינקדאין ול-X', fr: 'Post LinkedIn et X', es: "Publicación para LinkedIn y X" }), w: 1200, h: 627 },
+    { id: 'a4', g: 'print', name: L({ he: 'דף A4', fr: 'Feuille A4', es: "Hoja A4" }), w: 2480, h: 3508, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression', es: "Nítido para imprimir" }) },
+    { id: 'a5', g: 'print', name: L({ he: 'פלאייר A5', fr: 'Flyer A5', es: "Volante A5" }), w: 1748, h: 2480, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression', es: "Nítido para imprimir" }) },
+    { id: 'photo', g: 'print', name: L({ he: 'תמונה 10×15', fr: 'Photo 10×15', es: "Foto 10×15" }), w: 1772, h: 1181, note: L({ he: 'חד להדפסה', fr: 'Net pour l\'impression', es: "Nítido para imprimir" }) }
   ];
   var MNOTE = {
-    crop: L({ he: 'התמונה ממלאת את כל המסגרת, והכלי חותך את השוליים הפחות חשובים.', fr: 'La photo remplit tout le cadre, et l\'outil coupe les bords les moins importants.' }),
-    blur: L({ he: 'רואים את כל התמונה בלי לחתוך כלום, ומאחוריה אותה תמונה מטושטשת.', fr: 'Vous voyez toute la photo sans rien couper, avec derrière la même photo en flou.' }),
-    color: L({ he: 'רואים את כל התמונה בלי לחתוך כלום, על רקע בצבע שבוחרים.', fr: 'Vous voyez toute la photo sans rien couper, sur un fond de la couleur de votre choix.' })
+    crop: L({ he: 'התמונה ממלאת את כל המסגרת, והכלי חותך את השוליים הפחות חשובים.', fr: 'La photo remplit tout le cadre, et l\'outil coupe les bords les moins importants.', es: "La foto llena todo el marco y la herramienta recorta los bordes menos importantes." }),
+    blur: L({ he: 'רואים את כל התמונה בלי לחתוך כלום, ומאחוריה אותה תמונה מטושטשת.', fr: 'Vous voyez toute la photo sans rien couper, avec derrière la même photo en flou.', es: "Se ve toda la foto sin recortar nada, y detrás la misma foto desenfocada." }),
+    color: L({ he: 'רואים את כל התמונה בלי לחתוך כלום, על רקע בצבע שבוחרים.', fr: 'Vous voyez toute la photo sans rien couper, sur un fond de la couleur de votre choix.', es: "Se ve toda la foto sin recortar nada, sobre un fondo del color que usted elija." })
   };
   var S = { img: null, name: 'tmuna', sal: null, focus: null, per: {}, smart: {}, demo: true,
     mode: 'crop', bg: '#ffffff', off: [] };
@@ -48,7 +48,7 @@
   });
 
   function load(f, demo) {
-    if (!demo && !/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')) { say(L({ he: 'זה לא קובץ תמונה', fr: 'Ce n\'est pas un fichier image' })); return; }
+    if (!demo && !/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')) { say(L({ he: 'זה לא קובץ תמונה', fr: 'Ce n\'est pas un fichier image', es: "Esto no es un archivo de imagen" })); return; }
     var url = URL.createObjectURL(f), img = new Image();
     img.onload = function () {
       S.img = img; S.demo = !!demo; S.focus = null; S.per = {}; S.smart = {};
@@ -59,7 +59,7 @@
       build();
       if (!demo) { say(''); if (!used) { used = 1; track('load', { w: img.naturalWidth, h: img.naturalHeight }); } }
     };
-    img.onerror = function () { say(L({ he: 'לא הצלחתי לפתוח את התמונה. אם היא מאייפון (HEIC), אפשר לשלוח אותה לעצמכם בווטסאפ ולנסות שוב.', fr: 'Impossible d\'ouvrir la photo. Si elle vient d\'un iPhone (HEIC), envoyez-la-vous par WhatsApp et réessayez.' })); };
+    img.onerror = function () { say(L({ he: 'לא הצלחתי לפתוח את התמונה. אם היא מאייפון (HEIC), אפשר לשלוח אותה לעצמכם בווטסאפ ולנסות שוב.', fr: 'Impossible d\'ouvrir la photo. Si elle vient d\'un iPhone (HEIC), envoyez-la-vous par WhatsApp et réessayez.', es: "No fue posible abrir la foto. Si es de un iPhone (HEIC), envíesela por WhatsApp a usted mismo y vuelva a intentarlo." })); };
     img.src = url;
   }
   function say(t) { $('gd-sum').textContent = t; }
@@ -151,12 +151,12 @@
       var card = document.createElement('div'); card.className = 'gd-card';
       card.innerHTML = '<b>' + f.name + '</b><span class="nt">' + f.w + '×' + f.h + (f.note ? ' · ' + f.note : '') + '</span>' +
         '<div class="gd-st' + (f.circle ? ' circ' : '') + '"><canvas tabindex="0" role="img"></canvas></div>' +
-        '<div class="gd-ctl"><label for="z-' + f.id + '">' + L({ he: 'זום', fr: 'Zoom' }) + '</label><input id="z-' + f.id + '" type="range" min="1" max="3" step="0.05" value="' + ((S.per[f.id] || {}).z || 1) + '">' +
-        '<button class="btn btn-line btn-sm" type="button" data-dl>' + L({ he: 'להוריד', fr: 'Télécharger' }) + '</button>' +
-        (f.g === 'custom' ? '<button class="btn btn-line btn-sm" type="button" data-rm aria-label="' + L({ he: 'להסיר את הגודל', fr: 'Retirer cette taille' }) + '">✕</button>' : '') + '</div>';
+        '<div class="gd-ctl"><label for="z-' + f.id + '">' + L({ he: 'זום', fr: 'Zoom', es: "Zoom" }) + '</label><input id="z-' + f.id + '" type="range" min="1" max="3" step="0.05" value="' + ((S.per[f.id] || {}).z || 1) + '">' +
+        '<button class="btn btn-line btn-sm" type="button" data-dl>' + L({ he: 'להוריד', fr: 'Télécharger', es: "Descargar" }) + '</button>' +
+        (f.g === 'custom' ? '<button class="btn btn-line btn-sm" type="button" data-rm aria-label="' + L({ he: 'להסיר את הגודל', fr: 'Retirer cette taille', es: "Quitar esta medida" }) + '">✕</button>' : '') + '</div>';
       var cv = card.querySelector('canvas'), k = 480 / Math.max(f.w, f.h);
       cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
-      cv.setAttribute('aria-label', L({ he: 'תצוגה של ', fr: 'Aperçu : ' }) + f.name + L({ he: '. אפשר להזיז עם החיצים', fr: '. Vous pouvez la déplacer avec les flèches' }));
+      cv.setAttribute('aria-label', L({ he: 'תצוגה של ', fr: 'Aperçu : ', es: "Vista previa: " }) + f.name + L({ he: '. אפשר להזיז עם החיצים', fr: '. Vous pouvez la déplacer avec les flèches', es: ". Puede moverla con las flechas" }));
       var ctx = cv.getContext('2d');
       f.draw = function () { render(ctx, f, cv.width, cv.height); };
       f.draw();
@@ -223,13 +223,13 @@
 
   $('gd-add').addEventListener('click', function () {
     var w = +$('gd-cw').value, h = +$('gd-ch').value, cm = $('gd-cu').value === 'cm';
-    if (!(w > 0 && h > 0)) { say(L({ he: 'צריך רוחב וגובה', fr: 'Il faut une largeur et une hauteur' })); return; }
-    var name = cm ? w + '×' + h + L({ he: ' ס״מ', fr: ' cm' }) : w + '×' + h + L({ he: ' פיקסלים', fr: ' pixels' });
+    if (!(w > 0 && h > 0)) { say(L({ he: 'צריך רוחב וגובה', fr: 'Il faut une largeur et une hauteur', es: "Se necesitan el ancho y el alto" })); return; }
+    var name = cm ? w + '×' + h + L({ he: ' ס״מ', fr: ' cm', es: " cm" }) : w + '×' + h + L({ he: ' פיקסלים', fr: ' pixels', es: " píxeles" });
     if (cm) { w = Math.round(w / 2.54 * 300); h = Math.round(h / 2.54 * 300); }
-    if (w * h > 40e6) { say(L({ he: 'הגודל גדול מדי לטלפון. נסו מידה קטנה יותר.', fr: 'Taille trop grande pour le téléphone. Essayez une taille plus petite.' })); return; }
-    FORMATS.push({ id: 'custom_' + Date.now(), g: 'custom', name: name, w: w, h: h, note: cm ? L({ he: 'חד להדפסה', fr: 'Net pour l\'impression' }) : '' });
+    if (w * h > 40e6) { say(L({ he: 'הגודל גדול מדי לטלפון. נסו מידה קטנה יותר.', fr: 'Taille trop grande pour le téléphone. Essayez une taille plus petite.', es: "La medida es demasiado grande para el celular. Pruebe con una más pequeña." })); return; }
+    FORMATS.push({ id: 'custom_' + Date.now(), g: 'custom', name: name, w: w, h: h, note: cm ? L({ he: 'חד להדפסה', fr: 'Net pour l\'impression', es: "Nítido para imprimir" }) : '' });
     S.off = S.off.filter(function (x) { return x !== 'custom'; });
-    build(); say(L({ he: 'נוסף גודל: ', fr: 'Taille ajoutée : ' }) + name); track('custom', { cm: cm ? 1 : 0 });
+    build(); say(L({ he: 'נוסף גודל: ', fr: 'Taille ajoutée : ', es: "Medida agregada: " }) + name); track('custom', { cm: cm ? 1 : 0 });
   });
 
   /* ---------- שמירה ---------- */
@@ -249,20 +249,20 @@
   }
   function downloadOne(f) { makeFile(f).then(dl); track('download', { f: f.id, mode: S.mode }); }
   function all() {
-    var list = FORMATS.filter(on); say(L({ he: 'מכין ', fr: 'Préparation de ' }) + list.length + L({ he: ' תמונות…', fr: ' images…' }));
+    var list = FORMATS.filter(on); say(L({ he: 'מכין ', fr: 'Préparation de ', es: "Preparando " }) + list.length + L({ he: ' תמונות…', fr: ' images…', es: " imágenes…" }));
     return list.reduce(function (p, f) { return p.then(function (arr) { return makeFile(f).then(function (x) { arr.push(x); return arr; }); }); }, Promise.resolve([]));
   }
   $('gd-dl').addEventListener('click', function () {
     all().then(function (files) {
       files.forEach(function (x, i) { setTimeout(function () { dl(x); }, i * 400); });
-      say(L({ he: 'ירדו ', fr: 'Téléchargé : ' }) + files.length + L({ he: ' תמונות', fr: ' images' })); track('download_all', { n: files.length, mode: S.mode, demo: S.demo ? 1 : 0 });
+      say(L({ he: 'ירדו ', fr: 'Téléchargé : ', es: "Descargadas: " }) + files.length + L({ he: ' תמונות', fr: ' images', es: " imágenes" })); track('download_all', { n: files.length, mode: S.mode, demo: S.demo ? 1 : 0 });
     });
   });
   $('gd-share').addEventListener('click', function () {
     all().then(function (files) {
       var ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: files })); } catch (e) {}
       if (ok) { navigator.share({ files: files }).then(function () { say(''); }).catch(function () { say(''); }); track('share', { n: files.length, mode: S.mode }); }
-      else { files.forEach(function (x, i) { setTimeout(function () { dl(x); }, i * 400); }); say(L({ he: 'ירדו ', fr: 'Téléchargé : ' }) + files.length + L({ he: ' תמונות', fr: ' images' })); track('download_all', { n: files.length, mode: S.mode }); }
+      else { files.forEach(function (x, i) { setTimeout(function () { dl(x); }, i * 400); }); say(L({ he: 'ירדו ', fr: 'Téléchargé : ', es: "Descargadas: " }) + files.length + L({ he: ' תמונות', fr: ' images', es: " imágenes" })); track('download_all', { n: files.length, mode: S.mode }); }
     });
   });
 

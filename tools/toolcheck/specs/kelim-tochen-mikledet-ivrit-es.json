@@ -1,0 +1,28 @@
+{
+ "page": "/kelim/tochen/mikledet-ivrit/es/",
+ "steps": [
+  {
+   "click": "[data-g35] [data-clear]"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "a"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "k"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "u"
+  },
+  {
+   "press": "[data-g35] [data-text]",
+   "key": "o"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g35] [data-text]",
+  "matches": "^שלום$"
+ }
+}

@@ -128,10 +128,43 @@
     return 'Paracha ' + n.split('-').map(function (x) { return FR_NAMES[x] || x; }).join('-');
   }
 
+  var CITIES_ES = [
+    ['mexico-city', 'Ciudad de México', 'México', 19.4326, -99.1332, 'America/Mexico_City', 18],
+    ['buenos-aires', 'Buenos Aires', 'Argentina', -34.6037, -58.3816, 'America/Argentina/Buenos_Aires', 18],
+    ['santiago', 'Santiago', 'Chile', -33.4489, -70.6693, 'America/Santiago', 18],
+    ['montevideo', 'Montevideo', 'Uruguay', -34.9011, -56.1645, 'America/Montevideo', 18],
+    ['sao-paulo', 'São Paulo', 'Brasil', -23.5505, -46.6333, 'America/Sao_Paulo', 18],
+    ['panama', 'Ciudad de Panamá', 'Panamá', 8.9824, -79.5199, 'America/Panama', 18],
+    ['caracas', 'Caracas', 'Venezuela', 10.4806, -66.9036, 'America/Caracas', 18],
+    ['bogota', 'Bogotá', 'Colombia', 4.711, -74.0721, 'America/Bogota', 18],
+    ['lima', 'Lima', 'Perú', -12.0464, -77.0428, 'America/Lima', 18],
+    ['miami', 'Miami', 'Estados Unidos', 25.77427, -80.19366, 'America/New_York', 18],
+    ['new-york', 'Nueva York', 'Estados Unidos', 40.71427, -74.00597, 'America/New_York', 18],
+    ['madrid', 'Madrid', 'España', 40.4168, -3.7038, 'Europe/Madrid', 18],
+    ['jerusalem', 'Jerusalén', 'Israel', 31.778, 35.235, 'Asia/Jerusalem', 40, true],
+    ['netanya', 'Netanya', 'Israel', 32.32, 34.85, 'Asia/Jerusalem', 20, true],
+    ['ashdod', 'Ashdod', 'Israel', 31.8, 34.65, 'Asia/Jerusalem', 20, true],
+    ['raanana', 'Raanana', 'Israel', 32.18, 34.87, 'Asia/Jerusalem', 20, true],
+    ['tel-aviv', 'Tel Aviv', 'Israel', 32.08, 34.78, 'Asia/Jerusalem', 20, true],
+    ['ashkelon', 'Ashkelon', 'Israel', 31.67, 34.57, 'Asia/Jerusalem', 20, true],
+    ['eilat', 'Eilat', 'Israel', 29.557, 34.952, 'Asia/Jerusalem', 20, true],
+    ['haifa', 'Haifa', 'Israel', 32.79, 34.99, 'Asia/Jerusalem', 30, true]
+  ];
+  // שמות פרשות וחגים בספרדית; המפתח הוא השם האנגלי של hebcal
+  var ES_NAMES = {
+    'Bereshit': 'Bereshit', 'Noach': 'Nóaj', 'Lech-Lecha': 'Lej Lejá', 'Vayera': 'Vayerá', 'Chayei Sara': 'Jayéi Sará', 'Toldot': 'Toldot', 'Vayetzei': 'Vayetzé', 'Vayishlach': 'Vayishlaj', 'Vayeshev': 'Vayéshev', 'Miketz': 'Mikétz', 'Vayigash': 'Vayigash', 'Vayechi': 'Vayejí', 'Shemot': 'Shemot', 'Vaera': 'Vaerá', 'Bo': 'Bo', 'Beshalach': 'Beshalaj', 'Yitro': 'Yitró', 'Mishpatim': 'Mishpatim', 'Terumah': 'Terumá', 'Tetzaveh': 'Tetzavé', 'Ki Tisa': 'Ki Tisá', 'Vayakhel': 'Vayakhel', 'Pekudei': 'Pekudéi', 'Vayikra': 'Vayikrá', 'Tzav': 'Tzav', 'Shmini': 'Sheminí', 'Tazria': 'Tazría', 'Metzora': 'Metzorá', 'Achrei Mot': 'Ajaréi Mot', 'Kedoshim': 'Kedoshim', 'Emor': 'Emor', 'Behar': 'Behar', 'Bechukotai': 'Bejukotái', 'Bamidbar': 'Bamidbar', 'Nasso': 'Nasó', "Beha'alotcha": 'Behaalotjá', "Sh'lach": 'Shelaj Lejá', 'Korach': 'Kóraj', 'Chukat': 'Jukat', 'Balak': 'Balak', 'Pinchas': 'Pinjás', 'Matot': 'Matot', 'Masei': 'Maséi', 'Devarim': 'Devarim', 'Vaetchanan': 'Vaetjanán', 'Eikev': 'Ékev', "Re'eh": 'Reé', 'Shoftim': 'Shoftim', 'Ki Teitzei': 'Ki Tetzé', 'Ki Tavo': 'Ki Tavó', 'Nitzavim': 'Nitzavim', 'Vayeilech': 'Vayélej', "Ha'azinu": 'Haazinu', 'Vezot Haberakhah': 'Vezot Haberajá',
+    'Rosh Hashana': 'Rosh Hashaná', 'Yom Kippur': 'Yom Kipur', 'Sukkot': 'Sucot', 'Shmini Atzeret': 'Sheminí Atzéret', 'Simchat Torah': 'Simjat Torá', 'Pesach': 'Pésaj', 'Shavuot': 'Shavuot'
+  };
+  function esParsha(desc) {
+    var n = desc.replace(/^Parashat /, '');
+    if (ES_NAMES[n]) return 'Parashá ' + ES_NAMES[n];
+    return 'Parashá ' + n.split('-').map(function (x) { return ES_NAMES[x] || x; }).join('-');
+  }
+
   function core(H, lang) {
     lang = lang || LANG;
-    var fr = lang === 'fr';
-    function fmt(tz, o) { return new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-US', Object.assign({ timeZone: tz }, o)); }
+    var fr = lang === 'fr', es = lang === 'es';
+    function fmt(tz, o) { return new Intl.DateTimeFormat(es ? 'es-419' : fr ? 'fr-FR' : 'en-US', Object.assign({ timeZone: tz }, o)); }
     function down(d) { return new Date(Math.floor(d.getTime() / 60000) * 60000); }
     function up(d) { return new Date(Math.ceil(d.getTime() / 60000) * 60000); }
     // רשימת "מועדים": שבת או חג, עם הדלקות הנרות, צאת השבת/החג וצאת לפי רבנו תם (72 דקות אחרי השקיעה)
@@ -147,16 +180,17 @@
           cur.havdala = up(e.eventTime);
           var z = new H.Zmanim(loc, e.getDate().greg(), false);
           cur.rt = up(new Date(z.sunset().getTime() + 72 * 60000));
-          if (!cur.names.length) { cur.names.push(fr ? 'Chabbat' : 'Shabbat'); cur.shab = true; }
+          if (!cur.names.length) { cur.names.push(es ? 'Shabat' : fr ? 'Chabbat' : 'Shabbat'); cur.shab = true; }
           out.push(cur); cur = null;
         } else if (d === 'Candle lighting' && e.eventTime) {
           if (!cur) cur = { lights: [], names: [] };
           cur.lights.push(down(e.eventTime));
         } else if (cur && (fl & H.flags.PARSHA_HASHAVUA)) {
-          cur.names.push(fr ? frParsha(e.getDesc()) : e.render('en')); cur.shab = true;
+          cur.names.push(es ? esParsha(e.getDesc()) : fr ? frParsha(e.getDesc()) : e.render('en')); cur.shab = true;
         } else if (cur && (fl & CHAG) && !(fl & H.flags.EREV)) {
           var n = e.render('en').replace(/ ([IV]+|\d{4})$/, '');
           if (fr) n = FR_NAMES[n] || n;
+          if (es) n = ES_NAMES[n] || n;
           if (cur.names.indexOf(n) < 0) cur.names.push(n);
         }
       });
@@ -165,8 +199,8 @@
     return { occasions: occasions, fmt: fmt };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { CITIES: CITIES, CITIES_FR: CITIES_FR, core: core }; return; }
-  var FR = LANG === 'fr', LIST = FR ? CITIES_FR : CITIES, HOME_CITY = FR ? 'paris' : 'new-york', HOME_TZ = FR ? 'Europe/Paris' : 'America/New_York';
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { CITIES: CITIES, CITIES_FR: CITIES_FR, CITIES_ES: CITIES_ES, core: core }; return; }
+  var FR = LANG === 'fr', ES = LANG === 'es', LIST = ES ? CITIES_ES : FR ? CITIES_FR : CITIES, HOME_CITY = ES ? 'mexico-city' : FR ? 'paris' : 'new-york', HOME_TZ = ES ? 'America/Mexico_City' : FR ? 'Europe/Paris' : 'America/New_York';
   // מנהג ההדלקה לפי מיקום בישראל: העיר הקרובה ברשימה עד 10 ק״מ, אחרת 20 (כמו בדף העברי)
   function nearMins(lat, lon) {
     var best = null, bd = 10;
@@ -177,7 +211,16 @@
     return best ? best[6] : 20;
   }
   root.US_CITIES = LIST; // לשימוש של דף זמני היום (assets/zmanim-en.js) – רשימת הערים לפי שפת הדף
-  var S = FR ? {
+  var S = ES ? {
+    mine: 'Mi ubicación', day: ' día', days: ' días', hour: ' hora', hours: ' horas', soon: 'menos de un minuto',
+    begins: 'Shabat comienza en ', on: '¡Shabat Shalom! Hora de término: ', ytBegins: 'Yom Tov comienza en ', ytOn: '¡Jag Saméaj! Hora de término de la fiesta: ',
+    candle: 'Encendido de velas', before: ' min antes de la puesta del sol', ends: 'Fin de Shabat (Havdalá)', stars: 'anochecer, 3 estrellas', rt: 'Rabenu Tam: ',
+    second: 'Segunda noche: encienda después de ', flame: ', a partir de un fuego ya encendido.', cap: 'Horarios de Shabat y fiestas para ',
+    share: function (n, c, e) { return 'Horarios de Shabat en ' + n + ': encendido de velas ' + c + ', fin de Shabat ' + e + '. Gratis, sin anuncios:'; },
+    noGeo: 'Este navegador no puede compartir la ubicación. Elija su ciudad en la lista.', finding: 'Buscando su ubicación…',
+    denied: 'No se compartió la ubicación. Elija su ciudad en la lista.', head: 'Horarios de Shabat – ', candles: ': velas ', endsAt: ', término ',
+    copied: 'Copiado ✓', failed: 'No se pudo copiar'
+  } : FR ? {
     mine: 'Ma position', day: ' jour', days: ' jours', hour: ' heure', hours: ' heures', soon: 'moins d’une minute',
     begins: 'Chabbat commence dans ', on: 'Chabbat Chalom ! Il se termine à ', ytBegins: 'Yom Tov commence dans ', ytOn: '‘Hag Saméa’h ! La fête se termine à ',
     candle: 'Allumage des bougies', before: ' min avant le coucher du soleil', ends: 'Sortie de Chabbat (Havdala)', stars: 'nuit tombée, 3 étoiles', rt: 'Rabbénou Tam : ',
@@ -200,16 +243,16 @@
   // ---- בדפדפן ----
   var $ = function (id) { return document.getElementById(id); };
   if (!$('sh-place') || !root.hebcal) return;
-  var C = core(root.hebcal), KEY = FR ? 'shabbat-fr' : 'shabbat-en';
-  var st = { city: HOME_CITY, mins: FR ? 'auto' : 18, gps: null };
+  var C = core(root.hebcal), KEY = ES ? 'shabbat-es' : FR ? 'shabbat-fr' : 'shabbat-en';
+  var st = { city: HOME_CITY, mins: FR || ES ? 'auto' : 18, gps: null };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) Object.keys(sv).forEach(function (k) { st[k] = sv[k]; }); } catch (e) {}
   var q = (location.search.match(/[?&]city=([a-z-]+)/) || [])[1];
   if (q && LIST.some(function (c) { return c[0] === q; })) { st.city = q; st.gps = null; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-  function used(how) { if (root.toolUsed) root.toolUsed(FR ? 'shabbat_fr' : 'shabbat_en', { how: how }); }
+  function used(how) { if (root.toolUsed) root.toolUsed(ES ? 'shabbat_es' : FR ? 'shabbat_fr' : 'shabbat_en', { how: how }); }
   function place() {
     if (st.gps) {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || HOME_TZ, il = FR && tz === 'Asia/Jerusalem';
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || HOME_TZ, il = (FR || ES) && tz === 'Asia/Jerusalem';
       return { name: S.mine, lat: st.gps[0], lon: st.gps[1], tz: tz, slug: '', il: il, mins: il ? nearMins(st.gps[0], st.gps[1]) : 18 };
     }
     var c = LIST.filter(function (x) { return x[0] === st.city; })[0] || LIST[0];
@@ -218,7 +261,7 @@
   var sel = $('sh-place'), mins = $('sh-mins');
   sel.innerHTML = LIST.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + ', ' + c[2] + '</option>'; }).join('') + '<option value="gps" hidden>' + S.mine + '</option>';
   sel.value = st.gps ? 'gps' : st.city; mins.value = String(st.mins);
-  if (mins.value !== String(st.mins)) { st.mins = FR ? 'auto' : 18; mins.value = String(st.mins); }
+  if (mins.value !== String(st.mins)) { st.mins = FR || ES ? 'auto' : 18; mins.value = String(st.mins); }
 
   function span(ms) {
     var m = Math.round(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60, a = [];

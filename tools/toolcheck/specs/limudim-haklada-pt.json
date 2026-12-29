@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/haklada/pt/",
+ "steps": [
+  {
+   "select": "#hk-lesson",
+   "value": "1"
+  },
+  {
+   "fill": "#hk-in",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-stat",
+  "contains": "Velocidade: 0 palavras por minuto · Precisão: 0%"
+ },
+ "inherit": false
+}

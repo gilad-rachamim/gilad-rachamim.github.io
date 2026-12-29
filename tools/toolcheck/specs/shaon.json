@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/anglit/shaon/",
+ "steps": [
+  {
+   "click": "button[data-add=\"60\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g110f-en",
+  "contains": "quarter past four"
+ },
+ "timeout": 30
+}

@@ -92,7 +92,7 @@
     $('kh-out').hidden = !S;
     if (!S) return;
     $('kh-example').hidden = !S.example;
-    $('kh-n').value = S.n; $('kh-lvl').value = S.lvl; $('kh-time').value = S.time; setPicked(S.topics); countAvail();
+    if (!S.pasted) $('kh-n').value = S.n; $('kh-lvl').value = S.lvl; $('kh-time').value = S.time; setPicked(S.topics); countAvail();
     $('kh-qtitle').value = S.title;
     $('kh-count').textContent = S.qs.length + ' שאלות · ' + S.time + ' שניות לשאלה';
     var short = S.qs.length < S.n ? ' (ביקשת ' + S.n + ', במאגר היו ' + S.qs.length + ' מתאימות. אפשר להוסיף שאלות משלך.)' : '';
@@ -153,7 +153,7 @@
       var filled = it.a.filter(function (a) { return a.trim(); }).length;
       if (!it.q.trim()) bad.push('בשאלה ' + (i + 1) + ' חסר טקסט');
       else if (filled < 2) bad.push('בשאלה ' + (i + 1) + ' צריך לפחות שתי תשובות');
-      else if (!it.a[it.c].trim()) bad.push('בשאלה ' + (i + 1) + ' התשובה הנכונה ריקה');
+      else if (!(it.a[it.c] || '').trim()) bad.push('בשאלה ' + (i + 1) + ' לא סומנה תשובה נכונה, או שהיא ריקה');
       if (it.q.length > QMAX || it.a.some(function (a) { return a.length > AMAX; })) bad.push('שאלה ' + (i + 1) + ' ארוכה מדי ל-Kahoot');
     });
     if (!S.qs.length) bad.push('אין שאלות');
@@ -245,6 +245,14 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     $('kh-done').hidden = false; used('xlsx');
   });
+  // שאלות שהודבקו (kahoot-paste.js): נכנסות לאותה רשימה ולאותו קובץ
+  window.__khSet = function (qs) {
+    if (S && !S.example && !confirm('להחליף את החידון הקיים בשאלות שהדבקתם?')) return false;
+    S = { title: $('kh-title').value.trim() || 'החידון שלי', topics: [], n: qs.length, lvl: $('kh-lvl').value, time: +$('kh-time').value, pasted: true,
+      qs: qs.map(function (x) { return { src: -1, t: '', q: x.q, a: x.a, c: x.c }; }) };
+    save(); render(); used('paste');
+    return check();
+  };
   window.__khTest = { rows: function () { return kahootRows(); }, xlsx: function () { return xlsx(kahootRows()); }, build: build, bank: BANK };
 
   /* ---------- הצגה בכיתה בלי Kahoot ---------- */
@@ -287,7 +295,7 @@
     var L = 'אבגד';
     $('kh-print').innerHTML = '<h2>' + esc(S.title) + '</h2><ol class="qs">' + S.qs.map(function (it) {
       return '<li><b>' + esc(it.q) + '</b><div class="opts">' + it.a.map(function (a, k) { return a.trim() ? '<span>' + L[k] + '. ' + esc(a) + '</span>' : ''; }).join('') + '</div></li>';
-    }).join('') + '</ol><div class="key"><h2>תשובות למורה</h2><ol>' + S.qs.map(function (it) { return '<li>' + L[it.c] + '. ' + esc(it.a[it.c]) + '</li>'; }).join('') + '</ol></div>';
+    }).join('') + '</ol><div class="key"><h2>תשובות למורה</h2><ol>' + S.qs.map(function (it) { return '<li>' + (it.c < 0 ? '' : L[it.c] + '. ' + esc(it.a[it.c])) + '</li>'; }).join('') + '</ol></div>';
     used('print'); window.print();
   });
 

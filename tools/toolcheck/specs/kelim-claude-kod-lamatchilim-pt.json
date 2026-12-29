@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/claude/kod-lamatchilim/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(5) > div:nth-child(3) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-osname",
+  "contains": "Linux או WSL"
+ },
+ "inherit": false
+}

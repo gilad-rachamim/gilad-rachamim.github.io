@@ -67,6 +67,7 @@ test('סדרה: 4 מיילים משלה, ואז D5-D14 מסדרת kelim, ונג�
     assert(!/10 הכלים|עשרת הכלים/.test(a[1]), 'no kelim gift assumption D' + i);
   }
   t.clear();
+  t.world.props.CONT_ON = '0';
   for (let d = 15; d <= 31; d++) { t.at(day(d)); t.ctx.dailyNurture(); }
   assert.strictEqual(t.sent().length, 10, 'D5-D14');
   t.sent().forEach((m) => assert(m.htmlBody.includes('?u='), 'unsubscribe'));

@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kod_imut_es",
+ "title": "Código de verificación: encuéntrelo y cópielo al instante",
+ "description": "Código de verificación de un SMS, WhatsApp o correo: pegue el mensaje y véalo en grande y ya copiado. Todo queda en su teléfono. Úselo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-kod-imut.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué hago si el código de verificación no llega?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Espere un minuto y pídalo de nuevo una vez. Revise que el número sea correcto, que haya señal, que el operador no bloquee los mensajes de números comerciales (sobre todo en celulares kasher) y que el correo no esté en spam. Si existe la opción de llamada de voz, elíjala.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es seguro pegar aquí el mensaje con el código?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La detección funciona solo en su celular: el mensaje y el código no se envían a ningún lado, no se guardan y no se registran en ninguna estadística.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es OTP?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One Time Password, contraseña de un solo uso: un código corto que se le envía para un solo ingreso y vence a los pocos minutos.\"}}, {\"@type\": \"Question\", \"name\": \"¿El código se puede completar solo, sin hacer clic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Android sí, con la aplicación del proyecto de herramientas (pronto en la tienda): el código de la notificación se escribe solo en el campo del código. En el sitio, con un clic. En iPhone el teclado ya sugiere el código del mensaje sobre las teclas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo funciona aquí el código de verificación por voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga la llamada en altavoz, haga clic en \\\"Escuchar el código\\\" y la herramienta oye los dígitos y los muestra. La voz no se guarda.\"}}, {\"@type\": \"Question\", \"name\": \"¿A quién no hay que darle un código de verificación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A nadie. Tampoco a quien se presente como representante del banco, de WhatsApp o de la policía. Quien le pide el código por teléfono casi siempre intenta robarle la cuenta.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kod-imut.js\" defer></script><script src=\"/assets/machshev-kod-imut.js\" defer></script>",
+ "og_title": "Código de verificación: encuéntrelo y cópielo al instante",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Código de verificación",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Código de verificación: identificado y copiado en un clic</h1>
+  <p class="sub">¿Le llegó un código por SMS, WhatsApp, correo o llamada de voz? Pegue el mensaje y el código ya aparece grande en la pantalla y copiado. Sin memorizar dígitos.</p>
+</header>
+<div class="tool">
+  <div class="ki-actions">
+    <button class="btn btn-gold ki-big" type="button" id="ki-paste">📋 Pegar el mensaje</button>
+    <button class="btn btn-line ki-big" type="button" id="ki-mic" hidden>🎤 Escuchar el código</button>
+  </div>
+  <p class="note ki-mic-note" id="ki-mic-note" hidden></p>
+
+  <div class="field">
+    <label for="ki-text">O pegue aquí el mensaje</label>
+    <textarea id="ki-text" rows="4" autocomplete="off" spellcheck="false" placeholder="Por ejemplo: Su código de verificación es 482913. No lo comparta con nadie"></textarea>
+  </div>
+
+  <div class="ki-result" id="ki-result" aria-live="polite">
+    <p class="ki-label" id="ki-label">Ejemplo, así se ve:</p>
+    <div class="ki-code" id="ki-code" dir="ltr">482913</div>
+    <p class="ki-from" id="ki-from">Del mensaje: "Su código de verificación es 482913"</p>
+    <div class="share-row ki-row">
+      <button class="btn btn-gold" type="button" id="ki-copy">Copiar el código</button>
+      <a class="btn btn-line" id="ki-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir el enlace de verificación</a>
+      <button class="btn btn-line" type="button" id="ki-clear">Borrar</button>
+    </div>
+    <p class="ki-copied" id="ki-copied" role="status"></p>
+  </div>
+
+  <p class="ki-safe">🔒 La detección funciona solo en su celular. El mensaje y el código no se envían a ningún lado, no se guardan y no se registran en ninguna estadística. Y el código no se le da a nadie, ni siquiera a un "representante".</p>
+
+  <div class="app-only ki-app">
+    <b>En la aplicación: el código se completa solo</b>
+    <p>Se activa una sola vez y, desde entonces, cada código que llegue en una notificación (SMS, WhatsApp, correo) se copia, y si hay un campo de código, se escribe y la pantalla avanza.</p>
+    <a class="btn btn-gold" href="intent://kod-imut#Intent;scheme=hakelim;package=com.hakelim.kelim;end">Activar el completado automático</a>
+  </div>
+
+  <h2 class="ki-h2">Tres maneras, según cómo llegó el código</h2>
+  <ol class="ki-ways">
+    <li><b>Mensaje escrito</b> (SMS, WhatsApp, correo, notificación): copie todo el mensaje y haga clic en "Pegar". La herramienta encuentra el código aunque el mensaje tenga un monto, una fecha, un teléfono o 4 dígitos de una tarjeta.</li>
+    <li class="no-ios"><b>Compartir</b> (Android, después de "Agregar a la pantalla de inicio"): mantenga presionado el mensaje <span lang="he" dir="rtl">→</span> Compartir <span lang="he" dir="rtl">→ "</span>Las herramientas". El código ya está en la pantalla.</li>
+    <li><b>Llamada de voz</b>: ponga la llamada en altavoz y haga clic en "Escuchar el código". También "cuatro siete uno nueve" dicho en palabras se convierte en dígitos.</li>
+  </ol>
+
+  <h2 class="ki-h2">Lo que ya tiene en su celular</h2>
+  <div class="ki-os">
+    <div class="ki-os-card">
+      <b>Android</b>
+      <p>En Mensajes de Google y en el teclado Gboard el código se sugiere sobre el teclado. Para comprobarlo: Ajustes <span lang="he" dir="rtl">→</span> Google <span lang="he" dir="rtl">→</span> Autocompletar <span lang="he" dir="rtl">→ "</span>Códigos de verificación por SMS", activado.</p>
+      <p>¿Quiere que el código se escriba solo también desde WhatsApp y el correo, sin hacer clic? Eso es lo que hace la aplicación del proyecto de herramientas. <span class="no-app">La aplicación para Android estará disponible pronto en Google Play.</span></p>
+    </div>
+    <div class="ki-os-card">
+      <b>iPhone</b>
+      <p>Apple ya sugiere el código de los SMS y del correo sobre el teclado: tóquelo y listo. Para que los mensajes con códigos se borren solos después de usarlos: Ajustes <span lang="he" dir="rtl">→</span> General <span lang="he" dir="rtl">→</span> Autorrellenar y contraseñas <span lang="he" dir="rtl">→ "</span>Eliminar después de usar" (en versiones anteriores: Ajustes <span lang="he" dir="rtl">→</span> Contraseñas <span lang="he" dir="rtl">→</span> Opciones de contraseñas).</p>
+      <p>Lo que funciona aquí en iPhone: pegar con un clic y el micrófono. Lo que no: no se puede compartir hacia el sitio ni completar dentro de otras aplicaciones; Apple no lo permite a ningún sitio ni aplicación.</p>
+    </div>
+  </div>
+
+  <details class="ki-dev">
+    <summary>Para creadores de sitios: un campo de código que el celular completa solo</summary>
+    <p>Dos líneas, y todos sus visitantes reciben el código sobre el teclado (Android e iPhone):</p>
+    <pre dir="ltr" id="ki-dev-1">&lt;input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*"&gt;</pre>
+    <p>Y al final del SMS que usted envía, una última línea con este formato: Chrome en Android completará el código solo (WebOTP):</p>
+    <pre dir="ltr" id="ki-dev-2">Your code is 123456.
+
+@your-site.co.il #123456</pre>
+    <button class="btn btn-line btn-sm" type="button" id="ki-dev-copy">Copiar el código</button>
+  </details>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Código de verificación con un clic: pegue el mensaje y el código ya queda copiado. Todo se queda en el celular, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <p class="note"><a href="/kelim/machshev/sisma/">Y después del código: verificador y generador de contraseñas <span lang="he" dir="rtl">→</span></a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">¿No llega el código de verificación? 8 comprobaciones antes de rendirse</h2>
+  <ol>
+    <li><b>Espere un minuto y pídalo de nuevo una vez.</b> Pedirlo muchas veces seguidas bloquea el envío por varios minutos.</li>
+    <li><b>Revise el número.</b> Un error en un dígito, o un número viejo que ya no es suyo, son la causa más común.</li>
+    <li><b>Señal y modo avión.</b> Sin señal, el SMS queda en espera. También una eSIM nueva o un cambio de operador a veces tardan unas horas.</li>
+    <li><b>Celular kasher o filtrado.</b> Muchos operadores bloquean los mensajes de números comerciales o con nombre (como "Google"). Pida al operador que habilite los mensajes de verificación, o elija "llamada de voz".</li>
+    <li><b>Bloqueo de publicidad.</b> Si bloqueó los "mensajes publicitarios" con el operador o en los ajustes de mensajes, revise ahí y también la carpeta "Spam" o "Bloqueados" de los mensajes.</li>
+    <li><b>En el correo:</b> revise la carpeta de spam y la de promociones, y busque la palabra "código".</li>
+    <li><b>En el extranjero:</b> necesita roaming activo para recibir SMS israelíes. Es preferible elegir el código por correo o en una aplicación de autenticación.</li>
+    <li><b>Llamada de voz.</b> En casi todos lados existe "envíenmelo por llamada". Ponga el altavoz y haga clic aquí en "Escuchar el código".</li>
+  </ol>
+  <h2>Qué es OTP, contraseña de un solo uso y código de verificación</h2>
+  <p>Código de verificación, código de un solo uso, contraseña de un solo uso y OTP (One Time Password) son lo mismo: un número corto, por lo general de 4 a 8 dígitos, que el sitio le envía para comprobar que de verdad es usted. Sirve para un solo ingreso y vence a los pocos minutos. El código llega por SMS, WhatsApp, correo, una llamada de voz que lo lee o desde una aplicación de autenticación. Es lo que se llama "verificación en dos pasos": una contraseña que usted sabe y un código del celular que solo usted tiene.</p>
+  <h3>Cómo encuentra la herramienta el código dentro del mensaje</h3>
+  <p>Un mensaje de un banco puede tener un monto, una fecha, un teléfono para consultas, los últimos 4 dígitos de la tarjeta y un número de pedido, además del código. La herramienta busca un número de 4 a 8 dígitos (o letras y dígitos, como G-482913) que esté cerca de palabras como "código", "verificación", "contraseña de un solo uso", code u OTP, y se salta montos, horas, fechas, teléfonos y números de tarjeta. Se probó con más de cien mensajes al estilo de bancos, fondos de salud, gov.il, el Seguro Nacional, Google, WhatsApp, PayPal y operadores de celular, y también con mensajes sin código, para que no invente uno que no existe.</p>
+  <h3>Lo más importante: no le dé el código a nadie</h3>
+  <p>El código de verificación es la llave de la cuenta. Ningún banco, fondo de salud, WhatsApp ni la policía le pedirán que lo lea por teléfono. Quien lo pide está intentando robarle la cuenta. Escriba el código solo en el sitio o la aplicación que usted mismo abrió.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué hago si el código de verificación no llega?</summary><p>Espere un minuto y pídalo de nuevo una vez. Revise que el número sea correcto, que haya señal, que el operador no bloquee los mensajes de números comerciales (sobre todo en celulares kasher) y que el correo no esté en spam. Si existe la opción de llamada de voz, elíjala.</p></details>
+  <details><summary>¿Es seguro pegar aquí el mensaje con el código?</summary><p>Sí. La detección funciona solo en su celular: el mensaje y el código no se envían a ningún lado, no se guardan y no se registran en ninguna estadística.</p></details>
+  <details><summary>¿Qué es OTP?</summary><p>One Time Password, contraseña de un solo uso: un código corto que se le envía para un solo ingreso y vence a los pocos minutos.</p></details>
+  <details><summary>¿El código se puede completar solo, sin hacer clic?</summary><p>En Android sí, con la aplicación del proyecto de herramientas (pronto en la tienda): el código de la notificación se escribe solo en el campo del código. En el sitio, con un clic. En iPhone el teclado ya sugiere el código del mensaje sobre las teclas.</p></details>
+  <details><summary>¿Cómo funciona aquí el código de verificación por voz?</summary><p>Ponga la llamada en altavoz, haga clic en "Escuchar el código" y la herramienta oye los dígitos y los muestra. La voz no se guarda.</p></details>
+  <details><summary>¿A quién no hay que darle un código de verificación?</summary><p>A nadie. Tampoco a quien se presente como representante del banco, de WhatsApp o de la policía. Quien le pide el código por teléfono casi siempre intenta robarle la cuenta.</p></details>
+</section>
+<!--/seo-txt-->

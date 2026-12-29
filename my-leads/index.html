@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b3d91">
+<title>לוח התפוצה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#0b3d91;color:#111;font:17px/1.45 system-ui,Arial,sans-serif}
+main{max-width:520px;margin:auto}
+h1{color:#fff;font-size:22px;margin:4px 0}
+h2{color:#fff;font-size:18px;margin:18px 0 8px}
+.top,.card{background:#fff;border-radius:16px;padding:14px;margin:0 0 10px}
+.top{text-align:center}
+.top b{display:block;font-size:64px;line-height:1.1;color:#0b3d91}
+.small{font-size:14px;color:#555}
+.white{color:#dbe6ff;font-size:14px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row b{font-size:28px;color:#0b3d91}
+.name{font-weight:700}
+.bar{height:8px;background:#e7ecf7;border-radius:8px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#ff8a00}
+ul{margin:8px 0 0;padding:0 18px}
+button,input{font:inherit;border-radius:10px;border:0;padding:10px 14px}
+button{background:#ff8a00;font-weight:700}
+input{width:100%;margin:0 0 8px;border:1px solid #888}
+#msg{color:#fff;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>לוח התפוצה במייל</h1>
+<div id="msg" role="status"></div>
+<div id="out"></div>
+</main>
+<script>
+"use strict";
+var API = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec";
+var NAMES = {claude:"קלוד (בינה מלאכותית)",parasha:"ערכת פרשת השבוע",kelim:"כלים חינמיים","orchei-din":"עורכי דין",sheelot:"30 שאלות לפגישה (שידוכים)",
+  madrich:"המדריך להולדת הבן (מוהל)","mohel-kurs":"קורס מוהלים",kesher:"קשר לחיים",sipur:"סיפורים לילדים",esek:"עסק קטן",roe:"רואי חשבון",family:"משפחת הכלים"};
+var $ = function (id) { return document.getElementById(id); };
+var store = {get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }};
+var m = location.hash.match(/^#k=([\w-]{20,})$/);
+if (m) { store.set("luachKey", m[1]); history.replaceState(null, "", location.pathname); }
+var KEY = m ? m[1] : store.get("luachKey");
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function name(k) { return NAMES[k] || k; }
+function num(n) { return Number(n).toLocaleString("he-IL"); }
+
+function draw(d) {
+  var out = $("out"); out.textContent = "";
+  var top = el("div", "top");
+  top.append(el("div", "name", "אנשים שונים שמקבלים מיילים"), el("b", null, num(d.total)));
+  var several = d.total - (d.mults[1] || 0);
+  top.append(el("div", "small", "מתוכם " + num(several) + " נמצאים ביותר מרשימה אחת"));
+  out.append(top);
+
+  out.append(el("h2", null, "הרשימות (לחיצה מראה חפיפות)"));
+  var max = d.lists.length ? d.lists[0].n : 1;
+  d.lists.forEach(function (l) {
+    var c = el("details", "card"), s = el("summary"), r = el("div", "row"), bar = el("div", "bar"), i = el("i");
+    r.append(el("span", "name", name(l.k)), el("b", null, num(l.n)));
+    i.style.width = Math.max(2, 100 * l.n / max) + "%"; bar.append(i);
+    s.append(r, bar); c.append(s);
+    var ul = el("ul");
+    ul.append(el("li", null, "רק ברשימה הזו: " + num(l.only)));
+    Object.keys(l.shared).sort(function (a, b) { return l.shared[b] - l.shared[a]; }).forEach(function (o) {
+      ul.append(el("li", null, "גם ב" + "־\"" + name(o) + "\": " + num(l.shared[o])));
+    });
+    c.append(ul); out.append(c);
+  });
+
+  out.append(el("h2", null, "בכמה רשימות כל אדם"));
+  var box = el("div", "card");
+  Object.keys(d.mults).sort().forEach(function (k) {
+    box.append(el("div", null, (k === "1" ? "ברשימה אחת" : "ב־" + k + " רשימות") + ": " + num(d.mults[k])));
+  });
+  out.append(box);
+
+  out.append(el("h2", null, "לא נספרים ברשימות"));
+  var no = el("div", "card");
+  no.append(el("div", null, "הסירו את עצמם או חסומים: " + num(d.removed)),
+            el("div", null, "השאירו מייל בלי לאשר דיוור: " + num(d.noConsent)));
+  out.append(no);
+  out.append(el("p", "white", "חפיפה = אותה כתובת מייל ביותר מרשימה אחת, לכן סכום הרשימות גדול ממספר האנשים. לא כולל את ניוזלטר המסע לסופר־על (מנוהל בנפרד)."));
+}
+
+function ask() {
+  var out = $("out"); out.textContent = "";
+  var box = el("div", "card"), inp = el("input"), b = el("button", null, "כניסה");
+  inp.type = "password"; inp.setAttribute("aria-label", "קוד כניסה"); inp.placeholder = "קוד כניסה";
+  b.onclick = function () { KEY = inp.value.trim(); store.set("luachKey", KEY); load(); };
+  box.append(inp, b); out.append(box);
+}
+
+function load() {
+  if (!KEY) return ask();
+  var old = null; try { old = JSON.parse(store.get("luachData")); } catch (e) {}
+  if (old) draw(old);
+  $("msg").textContent = old ? "מעדכן… (כרגע: נכון ל־" + old.at + ")" : "טוען…";
+  fetch(API, {method: "POST", body: new URLSearchParams({_stats: KEY})})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d.error) { store.set("luachKey", ""); store.set("luachData", ""); KEY = ""; $("msg").textContent = "הקוד לא התקבל."; return ask(); }
+      store.set("luachData", JSON.stringify(d)); draw(d); $("msg").textContent = "נכון ל־" + d.at;
+    })
+    .catch(function () { $("msg").textContent = "אין חיבור כרגע" + (old ? ", מוצג מ־" + old.at : "") + "."; });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden && KEY) load(); });
+load();
+</script>
+</body>
+</html>

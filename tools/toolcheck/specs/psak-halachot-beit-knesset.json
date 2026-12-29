@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/halachot-beit-knesset/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "ספר תורה ברכב"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "משתדלים"
+ },
+ "timeout": 30
+}

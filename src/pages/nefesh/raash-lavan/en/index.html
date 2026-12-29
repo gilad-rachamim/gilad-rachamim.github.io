@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "kelim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "raash_en",
+ "title": "White Noise for Sleep – Free Player with a Sleep Timer | Gilad Rachamim's tools",
+ "description": "White noise for sleep in one tap, plus pink and brown noise, volume and a timer that fades out. Works offline. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/rega-core.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.rl{max-width:34rem;margin:0 auto;padding:0 1rem}.rl>h1{font-family:var(--serif);text-align:center;font-size:clamp(1.9rem,8vw,2.6rem);margin:1.1rem 0 .2rem;color:var(--cream)}#rl-tool{padding:14px;scroll-margin-top:8px}.rl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.rl-time{grid-template-columns:repeat(5,1fr);gap:6px}#rl-tool .rl-opt{min-height:48px;padding:6px 2px;border-radius:14px;border:2px solid #7d7798;background:#2a2836;color:#f3eff8;font:700 1rem/1.25 var(--sans);cursor:pointer}#rl-tool .rl-opt[aria-pressed=true]{border-color:#8fd1c2;background:#24433e;color:#fff}#rl-tool .rl-opt small{display:block;font-weight:400;color:#f3eff8!important;font-size:.8rem}.rl-lab{display:flex;justify-content:space-between;margin:14px 0 0;font-weight:700;color:#f3eff8}#rl-vol{width:100%;height:44px;accent-color:#8fd1c2}.rl-info{margin:8px 0 0;min-height:1.5em;font-size:.98rem;color:#c9c2da;text-align:center}#rl-dark{width:100%;margin-top:8px}#rl-dark[hidden],#rl-night[hidden]{display:none}#rl-night{position:fixed;inset:0;z-index:9999;width:100%;height:100%;border:0;background:#000;color:#8a8a8a;font:400 1rem/1.5 var(--sans);cursor:pointer}.rl-save{text-align:center;margin:.9rem 0 0}.rl-try{display:inline-block;min-height:48px;margin:.2rem 0 .6rem;padding:.5rem 1.1rem;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font:700 1rem/1.2 var(--sans);cursor:pointer}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why does white noise help people fall asleep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It isn't a sleep button. What many people describe is cover: a steady, continuous sound fills the background, so a slamming door, a car in the street or a neighbor talking stand out less. When sounds hold no surprises, some people find it easier to let go. For others it doesn't help or even bothers them, and that's fine too.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between white, pink and brown noise?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In white noise all frequencies have a similar strength, so it sounds sharp, like the hiss of a radio between stations. In pink noise the high sounds are weaker, and it resembles rain. In brown noise they are weaker still, and it sounds deep, like a distant waterfall or low thunder. Choose by ear.\"}}, {\"@type\": \"Question\", \"name\": \"Is there white noise on YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, but you don't need it here: the noise is created on your phone, with no ad popping up in the middle of the night, no video that ends and no suggestion for the next one. After one visit the page opens even offline, so you can play it in airplane mode too.\"}}, {\"@type\": \"Question\", \"name\": \"Does the noise keep playing when the screen is off?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the phone and browser, and we haven't tested them all, so we make no promise. Some browsers keep playing and some stop the sound when the screen locks. Before a night you're counting on: start it, lock the screen and wait a minute. If the sound stops, use the \\\"Dark screen\\\" button, which keeps the page open, and plug in the charger.\"}}, {\"@type\": \"Question\", \"name\": \"Which white noise machine is recommended for a baby?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We don't recommend a product. If you use noise near a baby, on a phone or a machine: keep the volume low, keep the device far from the crib and never inside it or close to the head, and preferably use a timer rather than all night. Ask your well-baby clinic (Tipat Halav) or pediatrician whether it suits your baby.\"}}, {\"@type\": \"Question\", \"name\": \"How loud should it be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The lowest level that still covers what bothers you. If you need to raise your voice to talk over it, it's too loud. Start low and go up slowly. Ringing in the ears, pain or reduced hearing: stop and see a doctor.\"}}, {\"@type\": \"Question\", \"name\": \"Can I listen all night?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can choose \\\"no timer\\\", but usually it is enough to let the noise accompany you as you fall asleep and then switch off by itself. In the last minute it fades gradually, so the silence doesn't arrive all at once. If you wake up, one tap starts it again.\"}}, {\"@type\": \"Question\", \"name\": \"Is white noise a treatment for insomnia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is background sound, not treatment or diagnosis, and it doesn't replace any treatment. If it has been hard to fall or stay asleep several nights a week for a long time, or you have recurring nightmares or tiredness that affects your day, talk to your family doctor or a professional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/raash-en.js\" defer></script>",
+ "og_title": "White Noise for Sleep – White, Pink and Brown with a Timer",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "White noise",
+   null
+  ]
+ ]
+} -->
+<div class="rl">
+  <h1>White noise for sleep</h1>
+  <div class="rg-box" id="rl-tool">
+    <button class="rg-btn rg-main-btn" type="button" id="rl-go">▶ Play noise</button>
+    <p class="rl-info" id="rl-say" aria-live="polite">Ready: white noise, 30 minutes. No sound starts on its own.</p>
+    <p class="rl-info" id="rl-left"></p>
+    <div class="rl-row" role="group" aria-label="Noise type">
+      <button class="rl-opt" type="button" data-type="white" aria-pressed="true">White<small>Sharp, hissing</small></button>
+      <button class="rl-opt" type="button" data-type="pink" aria-pressed="false">Pink<small>Soft, like rain</small></button>
+      <button class="rl-opt" type="button" data-type="brown" aria-pressed="false">Brown<small>Deep, like a waterfall</small></button>
+    </div>
+    <label class="rl-lab" for="rl-vol"><span>Volume</span><span id="rl-vol-n">40%</span></label>
+    <input type="range" id="rl-vol" min="0" max="100" step="5" value="40">
+    <p class="rl-lab" id="rl-time-h">Sleep timer (minutes)</p>
+    <div class="rl-row rl-time" role="group" aria-labelledby="rl-time-h">
+      <button class="rl-opt" type="button" data-mins="15" aria-pressed="false">15</button>
+      <button class="rl-opt" type="button" data-mins="30" aria-pressed="true">30</button>
+      <button class="rl-opt" type="button" data-mins="60" aria-pressed="false">60</button>
+      <button class="rl-opt" type="button" data-mins="120" aria-pressed="false">120</button>
+      <button class="rl-opt" type="button" data-mins="0" aria-pressed="false">None</button>
+    </div>
+    <button class="rl-opt" type="button" id="rl-dark" hidden>🌙 Dark screen (the page stays open)</button>
+    <noscript><p class="rl-info">The player needs JavaScript to create the sound.</p></noscript>
+  </div>
+  <button type="button" id="rl-night" hidden>Dark screen · tap to return</button>
+  <p class="rl-save"><a class="btn btn-line btn-sm" href="/kelim/briut/tik-refui/" data-save>Save this in my file (Hebrew)</a></p>
+  <p class="note" style="text-align:center">Your personal health file opens, and there you write in your own words what helps you sleep. This is background sound, not a substitute for treatment. In danger right now: <a class="gold" href="tel:101" data-line="101">Magen David Adom 101</a>.</p>
+</div>
+
+{{N:help}}
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">White noise: what it is and why people play it at night</h2>
+  <p>White noise is a steady sound with no melody, words or rhythm. It sounds like a hiss, a fan or a radio between two stations. The name comes from light: just as white light contains all the colors, white noise contains all the frequencies. There is nothing in it to listen to, and that is exactly the point. Your brain doesn't need to follow it, so it stays in the background.</p>
+  <p>On a quiet night every small noise stands out: an elevator, a dog, a motorbike, someone getting up in the house. A continuous background sound narrows the gap between silence and a sudden noise, so some people feel it helps them fall asleep or not jump at everything. This is not a promise. One person finds it calming, another prefers silence. The way to find out is to try it for a few evenings at a low volume.</p>
+
+  <h2>How to use the player</h2>
+  <p>Press "Play noise". The sound rises gently without a jolt. Choose one of the three types, drag the volume until it covers the background without taking over, and choose when it should turn off: 15, 30, 60 or 120 minutes, or no timer. You can change everything while it plays. Your choice is saved on your phone, so the next night it takes just one tap.</p>
+
+  <h2>A sleep timer that fades out gradually</h2>
+  <p>Noise that cuts off all at once can wake you. So during the last minute of the timer the volume slowly drops to silence, and only then the player stops. The time left appears below the button. If you wake up in the middle of the night and want it again, one tap gives you the same settings, with no searching for a video and no bright screen full of pictures.</p>
+
+  <h2>White noise, pink noise and brown noise: what is the difference?</h2>
+  <h3>White noise</h3>
+  <p>The sharpest of the three. It has a lot of high sounds, so it is good at masking speech, beeps and clicks. Some people find it harsh on the ear; if so, lower the volume or switch to pink.</p>
+  <button class="rl-try" type="button" data-try="white">Listen to white noise</button>
+  <h3>Pink noise</h3>
+  <p>The high sounds are softened, and the result is gentler and more balanced, close to steady rain or wind in the trees. Many people choose it for sleep because it "hisses" less.</p>
+  <button class="rl-try" type="button" data-try="pink">Listen to pink noise</button>
+  <h3>Brown noise</h3>
+  <p>Deep and low, like a distant waterfall or an airplane engine heard from inside the cabin. A phone's small speaker loses some of the depth, so it sounds better on a larger speaker.</p>
+  <button class="rl-try" type="button" data-try="brown">Listen to brown noise</button>
+
+  <h2>White noise to help adults sleep after a hard night</h2>
+  <p>Most of what is written about white noise is about babies. But adults lie awake too: someone back from reserve duty, someone who jumps at every slammed door, someone whose mind won't stop, someone with a snoring partner, someone sleeping by day after a shift. We can offer them one small thing: a steady sound that you choose and control, and switch off whenever you like. If continuous noise brings up a hard memory or puts you on alert, it isn't for you, so just stop. If you need to hear the house, a child calling or a siren, keep the volume low and don't sleep with noise-isolating earphones.</p>
+  <p>You can also add <a class="gold" href="/nefesh/neshima/">calming breathing exercises (Hebrew)</a>: a few rounds with the circle, then turn on the noise and put the phone down. And if the night is harder than that, there is the <a class="gold" href="/nefesh/rega/en/">Hard Moment screen</a>. If you would also like guidance until you fall asleep, there is <a class="gold" href="/nefesh/shena/en/">How to fall asleep fast</a> and <a class="gold" href="/nefesh/meditatzia-leshena/">the sleep meditation (Hebrew)</a>.</p>
+
+  <h2>What happens when the screen is off?</h2>
+  <p>To be honest: it depends on your browser and phone, and we haven't tested screen locking on every device. Some browsers keep playing in the background, and some stop a page that is making sound when the screen locks or when you switch to another app. On an iPhone the silent switch may also affect it. So before you rely on it for a whole night, test it once: start it, lock the screen and listen for a minute.</p>
+  <p>If it stops on your phone, press "Dark screen": the screen turns black and the page asks the phone not to lock (in browsers that support this). Plug in the charger, turn the phone over or set it aside. One tap brings the player back.</p>
+
+  <h2>Safe volume, for your ears and for babies</h2>
+  <p>The simple rule: as low as possible. The noise should stay in the background, not rise above conversation. A speaker at a distance is better than earphones, and a timer is better than a whole night at high volume. Near a baby, keep the phone far from the crib and never inside it, and ask your well-baby clinic (Tipat Halav) or pediatrician. You can get a rough idea of the volume in the room with our <a class="gold" href="/kelim/machshev/mad-raash/en/">noise meter</a> , keeping in mind that a phone microphone is not a calibrated measuring instrument.</p>
+
+  <h2>No internet needed, no ads, no sign-up</h2>
+  <p>No audio file is downloaded here. Your browser generates the noise itself in a smooth loop, so there are no loading gaps and no ad to wake you. After one visit the page opens even offline, and you can add it to your home screen. The site's analytics count visits and names of actions such as "play", with no name and no personal information. This is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads.</p>
+
+  <h2>When the nights get hard again: when to get help</h2>
+  <p>White noise doesn't solve what is keeping you awake, and it doesn't replace treatment. Trouble sleeping that goes on for weeks, recurring nightmares, fear of going to bed, or tiredness that affects your driving and daily functioning: it's time to talk to your family doctor or a professional. If thoughts of harming yourself come up, don't stay alone with them: call now.</p>
+  <div class="lines">
+    <a href="tel:*8944" data-line="8944"><b>*8944</b><span>Nefesh Achat</span><small>The support line for disabled IDF veterans, combat soldiers and people with combat PTSD. 24 hours.</small></a>
+    <a href="tel:1201" data-line="1201"><b>1201</b><span>ERAN</span><small>Emotional first aid. 24 hours.</small></a>
+    <a href="https://wa.me/972528451201" data-line="eran-wa"><b>💬</b><span>ERAN on WhatsApp</span><small>052-845-1201, for when talking is hard right now.</small></a>
+    <a href="tel:*3362" data-line="3362"><b>*3362</b><span>NATAL</span><small>Emotional support for people affected by national trauma, and for their families.</small></a>
+    <a href="https://sahar.org.il" target="_blank" rel="noopener" data-line="sahar"><b>⌨️</b><span>SAHAR</span><small>A written conversation in the website chat, anonymous.</small></a>
+    <a class="urgent" href="tel:101" data-line="101"><b>101</b><span>Magen David Adom</span><small>If there is danger right now, to you or to someone else.</small></a>
+  </div>
+
+  <h2>More quiet tools</h2>
+  <p>In the<a class="gold" href="/nefesh/koach/">Energy meter (Hebrew)</a> you can mark how much energy you have today, and after a sleepless night it helps you decide what to postpone. Family members will find simple words in<a class="gold" href="/nefesh/mishpacha/">Explaining it to family (Hebrew)</a>. In the<a class="gold" href="/kelim/briut/tik-refui/">personal medical file (Hebrew)</a> you can note how your nights went, so you have something to show your doctor. And if a wave of panic comes at night: <a class="gold" href="/nefesh/hetkef-charada/">Panic attack: what to do now (Hebrew)</a>. Everything else is on the page <a class="gold" href="/nefesh/en/">Mind and daily life</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about white noise</h2>
+  <details><summary>Why does white noise help people fall asleep?</summary><p>It isn't a sleep button. What many people describe is cover: a steady, continuous sound fills the background, so a slamming door, a car in the street or a neighbor talking stand out less. When sounds hold no surprises, some people find it easier to let go. For others it doesn't help or even bothers them, and that's fine too.</p></details>
+  <details><summary>What is the difference between white, pink and brown noise?</summary><p>In white noise all frequencies have a similar strength, so it sounds sharp, like the hiss of a radio between stations. In pink noise the high sounds are weaker, and it resembles rain. In brown noise they are weaker still, and it sounds deep, like a distant waterfall or low thunder. Choose by ear.</p></details>
+  <details><summary>Is there white noise on YouTube?</summary><p>Yes, but you don't need it here: the noise is created on your phone, with no ad popping up in the middle of the night, no video that ends and no suggestion for the next one. After one visit the page opens even offline, so you can play it in airplane mode too.</p></details>
+  <details><summary>Does the noise keep playing when the screen is off?</summary><p>It depends on the phone and browser, and we haven't tested them all, so we make no promise. Some browsers keep playing and some stop the sound when the screen locks. Before a night you're counting on: start it, lock the screen and wait a minute. If the sound stops, use the "Dark screen" button, which keeps the page open, and plug in the charger.</p></details>
+  <details><summary>Which white noise machine is recommended for a baby?</summary><p>We don't recommend a product. If you use noise near a baby, on a phone or a machine: keep the volume low, keep the device far from the crib and never inside it or close to the head, and preferably use a timer rather than all night. Ask your well-baby clinic (Tipat Halav) or pediatrician whether it suits your baby.</p></details>
+  <details><summary>How loud should it be?</summary><p>The lowest level that still covers what bothers you. If you need to raise your voice to talk over it, it's too loud. Start low and go up slowly. Ringing in the ears, pain or reduced hearing: stop and see a doctor.</p></details>
+  <details><summary>Can I listen all night?</summary><p>You can choose "no timer", but usually it is enough to let the noise accompany you as you fall asleep and then switch off by itself. In the last minute it fades gradually, so the silence doesn't arrive all at once. If you wake up, one tap starts it again.</p></details>
+  <details><summary>Is white noise a treatment for insomnia?</summary><p>No. It is background sound, not treatment or diagnosis, and it doesn't replace any treatment. If it has been hard to fall or stay asleep several nights a week for a long time, or you have recurring nightmares or tiredness that affects your day, talk to your family doctor or a professional.</p></details>
+</section>
+<!--/seo-txt-->
+
+{{N:foot:White noise for sleep, with a timer that fades out slowly. Free, no sign-up and no ads}}

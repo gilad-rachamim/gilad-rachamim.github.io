@@ -1,0 +1,14 @@
+{
+ "page": "/bait/hamarat-midot-afiya/",
+ "steps": [
+  {
+   "fill": "#g111b-qty",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": ".g111b-res",
+  "contains": "280"
+ },
+ "timeout": 30
+}

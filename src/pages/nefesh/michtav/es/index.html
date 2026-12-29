@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "michtav",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "michtav_es",
+ "title": "Carta a mí mismo: escríbala en un buen momento",
+ "description": "Carta a mí mismo para el próximo momento difícil: escríbala cuando esté bien y léala con un botón. Gratis y guardada solo en su celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué se escribe en una carta para uno mismo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Qué ayudó la vez anterior, quién lo quiere y qué le diría, y una sola cosa pequeña que se puede hacer. Hay preguntas que ayudan.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guardan las cartas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encuentro la carta en un momento difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque el botón de la parte superior de la página, o abra la pantalla de Momento difícil.\"}}, {\"@type\": \"Question\", \"name\": \"¿Y si la carta no alcanza?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Acuda a un profesional o a una línea de apoyo, por ejemplo ERAN 1201.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para qué escribirse una carta cuando uno está bien?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque en un momento difícil cuesta recordar qué ayuda. Una carta que usted escribió, con sus palabras, se lo recuerda justo cuando hace falta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden escribir varias cartas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede escribir una carta para cada situación: cuando todo desborda, cuando hay soledad, cuando no quedan fuerzas o cuando no se logra dormir.\"}}]}</script>",
+ "og_title": "Carta a mí mismo: escríbala en un buen momento",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Carta para mí",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Carta a mí mismo: escríbala en un buen momento</h1>
+  <p class="sub">En un buen momento uno sabe cosas que en un momento difícil olvida. Escríbalas ahora, y lo estarán esperando.</p>
+</header>
+
+<div class="tool" id="michtav">
+  <button class="big-btn calm" type="button" id="m-bad">Ahora no estoy bien. Muéstreme una carta</button>
+  <p class="note" id="m-count" style="text-align:center;margin-top:.5rem"></p>
+
+  <section id="m-show" hidden style="margin-top:1rem" aria-live="polite">
+    <div class="letter"></div>
+    <div class="btn-row two">
+      <button class="btn btn-line" type="button" id="m-more" hidden>Otra carta</button>
+      <a class="btn btn-line" href="/nefesh/rega/">Ir a la pantalla de Momento difícil</a>
+    </div>
+  </section>
+
+  <form id="m-form" class="panel lead-form" style="margin-top:1.4rem">
+    <div class="field"><label for="m-text">Escribir una carta nueva</label>
+      <textarea id="m-text" maxlength="2000" required style="min-height:10rem" placeholder="Hola. Te escribo desde un día bueno. Quiero que recuerdes que..."></textarea></div>
+    <div class="field"><label for="m-to">¿Para cuándo? <span class="opt">(opcional)</span></label>
+      <select id="m-to"><option value="">Para cualquier momento difícil</option><option>Cuando todo me desborda</option><option>Cuando siento soledad</option><option>Cuando no tengo fuerzas</option><option>Cuando no logro dormir</option><option>Cuando siento enojo conmigo</option></select></div>
+    <details class="note"><summary style="cursor:pointer;color:var(--gold)">¿No sabe qué escribir?</summary>
+      <ul style="padding-inline-start:1.2rem;margin-top:.5rem;display:grid;gap:.3rem">
+        <li>¿Qué le ayudó la última vez que fue difícil?</li>
+        <li>¿Quién lo quiere, y qué le diría ahora?</li>
+        <li>Algo que vivió y logró superar.</li>
+        <li>Una sola cosa pequeña que se puede hacer cuando es difícil: agua, aire, llamar a alguien.</li>
+      </ul></details>
+    <button class="big-btn" type="submit">Guardar la carta</button>
+    <p class="saved" id="m-saved" role="status"></p>
+  </form>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;text-align:center">Mis cartas</h2>
+    <div class="entries" id="m-list"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Las cartas se guardan solo en su celular. La última carta aparece también en la <a class="gold" href="/nefesh/rega/">pantalla de Momento difícil</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="letters" data-name="מכתבים">Guardar una copia en un archivo</button><button class="linkish" type="button" data-wipe="letters">Borrar del celular</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Derechos de los veteranos discapacitados de Tzáhal: <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">en Shikum App (en hebreo)</a>, el sitio de nuestro socio.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Una carta que se escribe en un buen momento, para un momento difícil</h2>
+  <p>En un buen momento uno sabe cosas que en un momento difícil olvida. Escríbalas ahora y elija, si quiere, para cuándo son: cuando todo desborda, cuando hay soledad, cuando no quedan fuerzas, cuando no se logra dormir. ¿No sabe qué escribir? Hay preguntas pequeñas que ayudan a empezar.</p>
+  <h3>Un solo botón</h3>
+  <p>Cuando no esté bien, toque "Ahora no estoy bien. Muéstreme una carta", y su carta estará ahí esperándolo. La última carta aparece también en la <a class="gold" href="/nefesh/rega/">pantalla de Momento difícil</a>.</p>
+  <p>Las cartas se guardan solo en el celular. La herramienta no reemplaza un tratamiento. Más: <a class="gold" href="/nefesh/tmicha/">Mapa de apoyo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué se escribe en una carta para uno mismo?</summary><p>Qué ayudó la vez anterior, quién lo quiere y qué le diría, y una sola cosa pequeña que se puede hacer. Hay preguntas que ayudan.</p></details>
+  <details><summary>¿Dónde se guardan las cartas?</summary><p>Solo en su celular.</p></details>
+  <details><summary>¿Cómo encuentro la carta en un momento difícil?</summary><p>Toque el botón de la parte superior de la página, o abra la pantalla de Momento difícil.</p></details>
+  <details><summary>¿Y si la carta no alcanza?</summary><p>Acuda a un profesional o a una línea de apoyo, por ejemplo ERAN 1201.</p></details>
+  <details><summary>¿Para qué escribirse una carta cuando uno está bien?</summary><p>Porque en un momento difícil cuesta recordar qué ayuda. Una carta que usted escribió, con sus palabras, se lo recuerda justo cuando hace falta.</p></details>
+  <details><summary>¿Se pueden escribir varias cartas?</summary><p>Sí. Puede escribir una carta para cada situación: cuando todo desborda, cuando hay soledad, cuando no quedan fuerzas o cuando no se logra dormir.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Carta para mí, para el próximo momento: se escribe cuando uno está bien y se lee cuando es difícil. Herramienta gratis}}
+{{N:join}}

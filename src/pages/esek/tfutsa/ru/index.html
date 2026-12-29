@@ -1,0 +1,239 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tfutsa",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "esek_tfutsa_ru",
+ "title": "Рассылка в WhatsApp из Excel – лично каждому",
+ "description": "Рассылка в WhatsApp: личное сообщение каждому клиенту и лиду, даже без сохранённого номера, и по почте. Бесплатно, прямо из Excel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-tfutsa.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как отправить рассылку в WhatsApp тем, кто не сохранил мой номер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В списке рассылки WhatsApp сообщение получают только те, кто сохранил вас в контактах. Здесь каждое сообщение открывается в личном чате, поэтому оно дойдёт до каждого, даже если он вас не сохранил, и вам не нужно сохранять его.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправлять сообщения WhatsApp из Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выделите в Excel или Google Таблицах столбцы с именем, телефоном, почтой и ссылкой, скопируйте и вставьте. Можно импортировать и файл CSV, включая экспорт контактов Google.\"}}, {\"@type\": \"Question\", \"name\": \"Почему нет автоматической отправки всем в один клик?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WhatsApp запрещает автоматическую отправку с обычного номера, и номера, которые так делают, блокируют. Здесь каждый чат открывается с готовым сообщением, а вы нажимаете «Отправить». Это несколько секунд на человека, и ваш номер остаётся в безопасности.\"}}, {\"@type\": \"Question\", \"name\": \"Как отправить письмо нескольким людям, чтобы они не видели друг друга?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Поместите всех в поле скрытой копии (BCC). Инструмент делит список на группы и открывает Gmail с каждой группой уже в скрытой копии. А если нужно личное имя для каждого, отправьте отдельное письмо каждому получателю.\"}}, {\"@type\": \"Question\", \"name\": \"Что говорит закон о спаме о сообщениях клиентам?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"По статье 30א Закона о связи рекламу отправляют только тем, кто заранее согласился, или действующему клиенту, который дал данные при покупке и не отказался. В начале сообщения или темы письма пишут «Реклама» и дают простой способ отписаться. Это общее объяснение, а не юридическая консультация.\"}}, {\"@type\": \"Question\", \"name\": \"Где хранится список клиентов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Только в вашем браузере, на этом устройстве. Список не отправляется ни на сайт, ни на какой-либо сервер.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tfutsa-ru.js\" defer></script>",
+ "og_title": "Рассылка в WhatsApp и по почте – личное сообщение каждому, бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Рассылка в WhatsApp и по почте",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Рассылка в WhatsApp и по почте, лично каждому клиенту</h1>
+  <p class="sub">Вставьте список клиентов и лидов из Excel, напишите одно сообщение с <b>{שם}</b> и<b>{קישור}</b>, и каждый получит личное сообщение: в WhatsApp, даже если не сохранил ваш номер, и по почте. Бесплатно, без регистрации, а список остаётся только у вас.</p>
+</header>
+
+<div class="tool tp">
+  <ol class="tp-steps no-print" aria-label="Три шага">
+    <li><a href="#tp-list-h">1. Список</a></li>
+    <li><a href="#tp-msg-h">2. Сообщение</a></li>
+    <li><a href="#tp-send-h">3. Отправка</a></li>
+  </ol>
+
+  <section class="tp-box" aria-labelledby="tp-list-h">
+    <h2 id="tp-list-h">1. Клиенты и лиды</h2>
+    <p class="tp-demo" id="tp-demo" hidden>👀 Это пример списка, чтобы показать, как всё работает. Вставьте свой, и пример удалится.</p>
+    <div class="tp-add">
+      <label for="tp-paste">Вставьте из Excel, Google Таблиц или телефона</label>
+      <textarea id="tp-paste" rows="4" dir="auto" placeholder="Моше Коэн	050-1234567	moshe@gmail.com	https://... Рахель Леви	052-7654321	rachel@gmail.com"></textarea>
+      <p class="es-hint">Строка на каждого человека. Столбцы: <b>имя, телефон, почта</b>, а также можно <b>личную ссылку</b> и<b>заметку</b>. Не обязательно все, и порядок не важен: почту и телефон инструмент распознаёт сам.</p>
+      <div class="tp-row">
+        <button class="btn btn-gold btn-sm" type="button" id="tp-add-paste">Добавить в список</button>
+        <label class="btn btn-line btn-sm tp-file">📄 Импортировать файл CSV<input type="file" id="tp-csv" accept=".csv,.txt,text/csv,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="tp-one-open" aria-expanded="false">+ Один человек</button>
+      </div>
+      <form class="tp-one" id="tp-one" hidden novalidate>
+        <div class="es-row">
+          <div class="field"><label for="tp-o-name">Имя</label><input id="tp-o-name" type="text" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="tp-o-phone">Телефон</label><input id="tp-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+        </div>
+        <div class="es-row">
+          <div class="field"><label for="tp-o-email">Почта</label><input id="tp-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+          <div class="field"><label for="tp-o-link">Личная ссылка (необязательно)</label><input id="tp-o-link" type="url" dir="ltr" maxlength="400" autocomplete="off"></div>
+        </div>
+        <button class="btn btn-gold btn-sm" type="submit">Добавить</button>
+      </form>
+      <p class="tp-msg" id="tp-add-msg" role="status" aria-live="polite"></p>
+      <details class="tp-how"><summary>Как выгрузить список из контактов Google?</summary>
+        <p>Зайдите в<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, отметьте ярлык (например, «Клиенты») и в меню ⋮ выберите <b>Экспорт</b> ← <b>Google CSV</b>. Скачанный файл импортируйте здесь кнопкой «Импортировать файл CSV». Имя, телефон и почта подставятся сами.</p>
+      </details>
+    </div>
+
+    <div class="tp-listhead">
+      <p id="tp-count">0 человек</p>
+      <div class="tp-row">
+        <input type="search" id="tp-find" placeholder="Поиск по списку" aria-label="Поиск по списку">
+        <button class="btn btn-line btn-sm" type="button" id="tp-export">⬇ Сохранить CSV</button>
+        <button class="btn btn-line btn-sm" type="button" id="tp-clear">🗑 Очистить</button>
+      </div>
+    </div>
+    <ul class="tp-list" id="tp-list" aria-label="Список получателей"></ul>
+    <p class="es-hint">✖ удаляет из списка. <b>Отписать</b> оставляет человека в списке, но ему больше не отправляют: для тех, кто попросил не получать сообщения.</p>
+  </section>
+
+  <section class="tp-box" aria-labelledby="tp-msg-h">
+    <h2 id="tp-msg-h">2. Сообщение</h2>
+    <div class="field"><label for="tp-biz">Название бизнеса (подставляется вместо {עסק} и в подпись)</label><input id="tp-biz" type="text" maxlength="60" placeholder="Бюро Яакова Зауи · налоговые консультации"></div>
+    <p class="tp-lbl">Готовые шаблоны</p>
+    <div class="es-tabs" id="tp-tpls" role="group" aria-label="Готовые шаблоны"></div>
+    <div class="field"><label for="tp-subj">Тема письма</label><input id="tp-subj" type="text" maxlength="200"></div>
+    <div class="field"><label for="tp-body">Сообщение</label><textarea id="tp-body" rows="10" dir="auto"></textarea></div>
+    <p class="tp-lbl">Вставить туда, где стоит курсор:</p>
+    <div class="tp-chips" id="tp-chips" role="group" aria-label="Переменные">
+      <button type="button" data-v="{שם}">{שם}</button><button type="button" data-v="{שם פרטי}">{שם פרטי}</button><button type="button" data-v="{קישור}">{קישור}</button><button type="button" data-v="{הערה}">{הערה}</button><button type="button" data-v="{עסק}">{עסק}</button><button type="button" data-v="{טלפון}">{טלפון}</button>
+    </div>
+    <label class="tp-check"><input type="checkbox" id="tp-ad"> <span><b>Это рекламное сообщение</b> (акция, скидка, новый товар). Добавляет «Реклама» в начало сообщения и темы и строку отписки в конце, как требует закон.</span></label>
+    <div class="field" id="tp-rm-wrap"><label for="tp-rm">Строка отписки</label><input id="tp-rm" type="text" maxlength="160"></div>
+
+    <div class="tp-prev" aria-labelledby="tp-prev-h">
+      <div class="tp-prev-top">
+        <h3 id="tp-prev-h">Предпросмотр</h3>
+        <div class="tp-row"><button class="btn btn-line btn-sm" type="button" id="tp-pv-prev" aria-label="Предыдущий в списке">→</button><span id="tp-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="tp-pv-next" aria-label="Следующий в списке">←</button></div>
+      </div>
+      <p class="tp-pv-subj" id="tp-pv-subj"></p>
+      <div class="tp-bubble" id="tp-pv-body" dir="auto"></div>
+      <p class="tp-warn" id="tp-pv-warn" hidden></p>
+    </div>
+  </section>
+
+  <section class="tp-box" aria-labelledby="tp-send-h">
+    <h2 id="tp-send-h">3. Отправка</h2>
+    <div class="es-tabs" id="tp-modes" role="group" aria-label="Способ отправки">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="em" aria-pressed="false">Личное письмо</button>
+      <button type="button" data-m="bcc" aria-pressed="false">Одно письмо всем</button>
+      <button type="button" data-m="acc" aria-pressed="false">С вашего аккаунта</button>
+    </div>
+
+    <div class="tp-mode" data-mode="wa">
+      <p class="tp-prog" id="tp-wa-prog"></p>
+      <div class="tp-next" id="tp-wa-next"></div>
+      <p class="tp-note">📌 <b>Почему в каждом чате нужно нажать «Отправить»?</b> WhatsApp запрещает автоматическую отправку с обычного номера, а номера, которые так делают массово, блокируют. Здесь чат открывается с уже готовым личным сообщением, и вам остаётся нажать «Отправить». Несколько секунд на человека, и ваш номер в безопасности. Сообщение доходит и до тех, кто не сохранил ваш номер, и вам не нужно никого сохранять.</p>
+      <details class="tp-all"><summary>Весь список (открывать в любом порядке)</summary><ul class="tp-qlist" id="tp-wa-all"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset="wa">Начать новый круг (сбросить отметки)</button>
+    </div>
+
+    <div class="tp-mode" data-mode="em" hidden>
+      <p class="tp-prog" id="tp-em-prog"></p>
+      <div class="tp-next" id="tp-em-next"></div>
+      <p class="tp-note">📌 Каждое письмо открывается с именем и ссылкой конкретного человека, а отправляете вы со своей почты. <b>Gmail</b> открывает Gmail в браузере; <b>Приложение</b> открывает почтовое приложение телефона или компьютера.</p>
+      <details class="tp-all"><summary>Весь список (открывать в любом порядке)</summary><ul class="tp-qlist" id="tp-em-all"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset="em">Начать новый круг (сбросить отметки)</button>
+    </div>
+
+    <div class="tp-mode" data-mode="bcc" hidden>
+      <p class="tp-note">📌 Одно письмо, а все получатели в<b>скрытой копии (BCC)</b>: никто не видит чужих адресов. Личного имени здесь нет, поэтому {שם}, {קישור} и {הערה} будут пустыми. Нужно имя? Выбирайте «Личное письмо».</p>
+      <div class="es-row">
+        <div class="field"><label for="tp-me">Ваш адрес (в поле «Кому»)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
+        <div class="field"><label for="tp-grp">Сколько в каждом письме</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
+      </div>
+      <p class="es-hint">Обычный Gmail отправляет примерно до 500 получателей в день, а Google Workspace примерно до 2000. Список длинный? Отправьте группу сегодня, а остальных завтра.</p>
+      <div class="tp-groups" id="tp-groups"></div>
+    </div>
+
+    <div class="tp-mode" data-mode="acc" hidden>
+      <div class="tp-partner-in" id="tp-acc-out">
+        <p class="tp-note">✉️ <b>Настоящая отправка с аккаунта бизнеса в один клик:</b> Каждый клиент получает личное письмо со своим именем и ссылкой, оно уходит из вашего Gmail и видно у вас в «Отправленных». Не нужно открывать письмо за письмом. По лимитам Google: примерно до 100 получателей в день в обычном Gmail и примерно до 1500 в Google Workspace.</p>
+        <p class="lead2">Это часть<a class="gold" href="#tp-partner-h">партнёрства в проекте</a>. Отправка работает в вашем аккаунте Google через небольшой код, который устанавливается один раз, и ни одно письмо не проходит через сайт.</p>
+        <form class="tp-pcode" id="tp-pcode" novalidate>
+          <div class="field"><label for="tp-pc">Код партнёрства в проекте, который я получил</label><input id="tp-pc" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Открыть</button>
+          <p class="tp-msg" id="tp-pc-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="tp-acc-in" hidden>
+        <div id="tp-acc-setup">
+          <h3>Установка, один раз (около 5 минут)</h3>
+          <ol class="tp-install">
+            <li>Откройте <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> в аккаунте Google вашего бизнеса. Откроется новый проект.</li>
+            <li>Удалите всё, что там написано, и вставьте код: <button class="btn btn-line btn-sm" type="button" id="tp-copy-code">Скопировать код</button> <span class="tp-msg" id="tp-code-msg" role="status"></span></li>
+            <li>Сохраните (💾), выберите сверху функцию <b>setup</b> и нажмите <b>«Выполнить»</b>. Google попросит разрешить отправку почты от вашего имени: разрешите.</li>
+            <li><b>«Начать развёртывание»</b> ← <b>«Новое развёртывание»</b> ← тип: <b>веб-приложение</b>. «Запуск от имени»: я. «У кого есть доступ»: <b>все</b>. Разверните и скопируйте адрес веб-приложения.</li>
+            <li>Вставьте его сюда:</li>
+          </ol>
+          <textarea id="tp-code" rows="6" dir="ltr" readonly hidden aria-label="Код отправки"></textarea>
+          <form class="tp-pcode" id="tp-conn" novalidate>
+            <div class="field"><label for="tp-url">Адрес веб-приложения</label><input id="tp-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+            <button class="btn btn-gold btn-sm" type="submit">Подключить</button>
+            <p class="tp-msg" id="tp-conn-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="tp-acc-ready" hidden>
+          <p class="tp-ok">✓ Подключено к аккаунту бизнеса. <span id="tp-quota"></span></p>
+          <div class="field"><label for="tp-from">Имя отправителя (что видит клиент)</label><input id="tp-from" type="text" maxlength="60"></div>
+          <p class="tp-prog" id="tp-acc-prog"></p>
+          <button class="btn btn-gold" type="button" id="tp-acc-send">Отправить личные письма</button>
+          <p class="tp-msg" id="tp-acc-msg" role="status" aria-live="polite"></p>
+          <p class="es-hint">Уходит только тем, у кого есть почта, кто не отмечен как отписавшийся и кто ещё не получил письмо в этом круге. Можно остановиться на середине и продолжить завтра с того же места.</p>
+          <button class="btn btn-line btn-sm" type="button" id="tp-acc-off">Отключить этот браузер</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-law" aria-labelledby="tp-law-h">
+    <h2 id="tp-law-h">⚖️ Закон о спаме коротко (статья 30א Закона о связи)</h2>
+    <ul>
+      <li><b>Рекламу</b> (акции, скидки, товары) отправляют только тем, кто заранее согласился получать, или действующему клиенту, который дал свои данные при покупке, знал, что вы будете присылать ему предложения, и не отказался. Предложение должно касаться товаров, похожих на купленные.</li>
+      <li>Пишут <b>«Реклама»</b> в начале сообщения, а в письме в начале темы. Указывают название бизнеса и способ связаться.</li>
+      <li>Дают <b>простой способ отписаться</b>, а тех, кто попросил отписку, отмечают кнопкой «Отписать» и больше им не пишут.</li>
+      <li>Нерекламное сообщение, например напоминание о записи, сообщение об услуге, которую клиент уже получает, или ссылка на его папку, не считается «рекламным материалом».</li>
+    </ul>
+    <p class="es-hint">Это общее объяснение, а не юридическая консультация. Если отметить «Это рекламное сообщение», инструмент сам добавит слово «Реклама» и строку отписки.</p>
+  </section>
+
+  <section class="k-sec partner" aria-labelledby="tp-partner-h">
+    <h2 id="tp-partner-h">Партнёрство в проекте</h2>
+    <p><b>Бесплатно и полностью для любого бизнеса:</b> список, шаблоны, отправка в WhatsApp, личные письма и скрытая копия. Без ограничения числа клиентов, без подписки и без рекламы, сегодня и всегда.</p>
+    <p class="lead2">Платные сервисы рассылок стоят сотни шекелей в год. Здесь инструмент бесплатен благодаря партнёрам проекта. Это благотворительный проект: не покупка, не подписка и не инвестиция, и каждый шекель идёт на развитие бесплатных инструментов сайта. Если инструмент помогает вашему бизнесу продавать, буду рад видеть вас среди партнёров проекта. А то, что входит в уровни, это добавка в знак благодарности:</p>
+    <div class="tp-tiers">
+      <div class="tp-tier">
+        <div class="tp-t-h"><span>«Хай» × 10</span><b>180 ₪</b><small>в год, на бизнес</small></div>
+        <ul>
+          <li><b>Отправка с вашего аккаунта в один клик:</b> личное письмо каждому клиенту прямо из Gmail бизнеса.</li>
+          <li>Код партнёрства в проекте открывает без ограничений и остальные инструменты сайта.</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20180%20%E2%82%AA%20(%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%AA%D7%A4%D7%95%D7%A6%D7%94)" target="_blank" rel="noopener">Выбрать 180 ₪</a>
+      </div>
+      <div class="tp-tier tp-tier-on">
+        <div class="tp-t-tag">Подходит большинству бизнесов</div>
+        <div class="tp-t-h"><span>«Хай» × 20</span><b>360 ₪</b><small>в год, на бизнес</small></div>
+        <ul>
+          <li><b>Всё, что за 180 ₪</b>, и ещё:</li>
+          <li><b>Установка вместе со мной</b> по телефону или в Zoom, пока не уйдёт первое письмо.</li>
+          <li><b>Тексты для вашего бизнеса:</b> напишу вместе с вами сообщения для первого круга.</li>
+          <li>Прямая поддержка в WhatsApp в течение года.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20360%20%E2%82%AA%20(%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%AA%D7%A4%D7%95%D7%A6%D7%94)" target="_blank" rel="noopener">Выбрать 360 ₪</a>
+      </div>
+    </div>
+    <p class="es-hint">Я здесь, чтобы подобрать каждому бизнесу то, что ему подойдёт идеально. Вам нужно что-то другое? <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">Напишите мне</a>.</p>
+  </section>
+
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный инструмент для отправки личного сообщения всем клиентам, в WhatsApp и по почте, прямо из списка в Excel:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу, у которого есть бизнес</a></div>
+  <p class="disclaimer">Список и сообщения хранятся только в вашем браузере, на этом устройстве, и не отправляются на сайт. Часть<a class="gold" href="/esek/ru/">инструментов для малого бизнеса</a>. Чего-то не хватает? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Рассылка в WhatsApp тем, кто не сохранил ваш номер</h2>
+  <p>Обычный список рассылки в WhatsApp кажется решением для бизнеса, но у него есть ограничение, о котором большинство узнаёт поздно: сообщение получают только те, кто сохранил ваш номер в контактах. Новый клиент, лид из формы на сайте или разовый покупатель, скорее всего, не сохранил, и сообщение до него просто не дойдёт. К тому же все получают один и тот же текст без своего имени.</p>
+  <p>Здесь всё иначе. Каждое сообщение открывается в личном чате с человеком через официальную ссылку WhatsApp, поэтому оно доходит до каждого, даже если он вас не сохранил, и вам не нужно сохранять его. И сообщение личное: «Здравствуйте, Моше» с личной ссылкой Моше, а не «Здравствуйте все».</p>
+  <h3>Отправка сообщений WhatsApp из Excel</h3>
+  <p>У большинства бизнесов список уже есть: в Excel, Google Таблицах, бухгалтерской программе или контактах Google. Выделите столбцы, скопируйте и вставьте. Инструмент сам определит, где телефон, а где почта, приведёт номера вроде 050-1234567 в формат WhatsApp и пропустит повторы. Можно импортировать и CSV-файл, включая экспорт контактов Google.</p>
+  <p>Перед праздником, с готовыми поздравлениями к каждому празднику и списком, который сохраняется до следующего: <a class="gold" href="/kelim/kesharim/bracha-lechag/ru/">поздравление с именем каждого клиента (на иврите)</a>. Тот же код отправки с аккаунта работает в обоих инструментах.</p>
+  <h3>Письмо клиентам: личное или со скрытой копией</h3>
+  <p>Писать по почте можно двумя способами. <b>Личное письмо</b> каждому получателю с его именем открывается в Gmail или почтовом приложении, и вы отправляете. <b>Одно письмо всем</b> уходит со всеми получателями в поле скрытой копии (BCC), так что никто не видит чужих адресов. Инструмент делит длинный список на группы, чтобы не превысить лимиты Gmail.<span class="no-app"> Партнёры проекта могут отправлять личные письма в один клик прямо с аккаунта бизнеса.</span></p>
+  <h3>Что писать клиентам</h3>
+  <p>Хорошее сообщение начинается с имени, одной фразой говорит, что нового, предлагает одно ясное действие (ссылка, телефон, «ответьте да») и подписано названием бизнеса. Здесь есть готовые шаблоны для семи случаев: мы обновились, акция, напоминание, приглашение на мероприятие, изменение цен, закрыто на отпуск и поздравление с праздником. Каждый шаблон уже составлен с учётом закона о спаме, и любое слово можно изменить.</p>
+  <p>Ещё для бизнеса: <a class="gold" href="/esek/mivtza/ru/">объявление об акции для статуса</a>, <a class="gold" href="/esek/qr/ru/">стильный QR-код для WhatsApp</a>, <a class="gold" href="/kodesh/kartis/en/">цифровая визитка (на английском)</a>, а для бухгалтеров <a class="gold" href="/kelim/cheshbon/tik/cheder/en/">комната документов для клиентов (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как отправить рассылку в WhatsApp тем, кто не сохранил мой номер?</summary><p>В списке рассылки WhatsApp сообщение получают только те, кто сохранил вас в контактах. Здесь каждое сообщение открывается в личном чате, поэтому оно дойдёт до каждого, даже если он вас не сохранил, и вам не нужно сохранять его.</p></details>
+  <details><summary>Можно отправлять сообщения WhatsApp из Excel?</summary><p>Да. Выделите в Excel или Google Таблицах столбцы с именем, телефоном, почтой и ссылкой, скопируйте и вставьте. Можно импортировать и файл CSV, включая экспорт контактов Google.</p></details>
+  <details><summary>Почему нет автоматической отправки всем в один клик?</summary><p>WhatsApp запрещает автоматическую отправку с обычного номера, и номера, которые так делают, блокируют. Здесь каждый чат открывается с готовым сообщением, а вы нажимаете «Отправить». Это несколько секунд на человека, и ваш номер остаётся в безопасности.</p></details>
+  <details><summary>Как отправить письмо нескольким людям, чтобы они не видели друг друга?</summary><p>Поместите всех в поле скрытой копии (BCC). Инструмент делит список на группы и открывает Gmail с каждой группой уже в скрытой копии. А если нужно личное имя для каждого, отправьте отдельное письмо каждому получателю.</p></details>
+  <details><summary>Что говорит закон о спаме о сообщениях клиентам?</summary><p>По статье 30א Закона о связи рекламу отправляют только тем, кто заранее согласился, или действующему клиенту, который дал данные при покупке и не отказался. В начале сообщения или темы письма пишут «Реклама» и дают простой способ отписаться. Это общее объяснение, а не юридическая консультация.</p></details>
+  <details><summary>Где хранится список клиентов?</summary><p>Только в вашем браузере, на этом устройстве. Список не отправляется ни на сайт, ни на какой-либо сервер.</p></details>
+</section>
+<!--/seo-txt-->

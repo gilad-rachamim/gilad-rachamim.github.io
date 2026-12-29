@@ -232,7 +232,7 @@
         if (hd) hs[HM[hd.m]] = 1;
         if (hd && showHol.checked) { hol = holiday(dt, hd); }
         var wd = dt.getDay();
-        cells += '<td class="' + (wd === 6 ? "g15-sh " : "") + (hol ? "g15-hl" : "") + '"><b>' + d + "</b>" + (showH.checked && hd ? "<i>" + (hd.d === 1 ? "1 " + (HM[hd.m] || "") : gem(hd.d)) + "</i>" : "") + (hol ? "<u>" + hol + "</u>" : "") + "</td>";
+        cells += '<td class="' + (wd === 6 ? "g15-sh " : "") + (hol ? "g15-hl" : "") + '"><b>' + d + "</b>" + (showH.checked && hd ? "<i>" + (hd.d === 1 ? "א׳ " + (HM[hd.m] || "") : gem(hd.d)) + "</i>" : "") + (hol ? "<u>" + hol + "</u>" : "") + "</td>";
         if (wd === 6 && d < days) cells += "</tr><tr>";
       }
       var tail = (lead + days) % 7; if (tail) for (var k = tail; k < 7; k++) cells += '<td class="g15-e"></td>';

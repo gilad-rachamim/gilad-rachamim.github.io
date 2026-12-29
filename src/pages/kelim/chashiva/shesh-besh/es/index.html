@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_shesh_es",
+ "title": "Backgammon online gratis: juegue solo o con un amigo",
+ "description": "Backgammon online gratis y sin anuncios: tome el reto del día, aprenda con el entrenador, elija entre tres niveles o juegue por WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es un mars en el backgammon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando alguien saca todas sus fichas y el rival todavía no sacó ninguna. Es una victoria doble.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa cuando golpean una ficha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La ficha va a la barra. El jugador debe devolverla al tablero antes de mover otra ficha.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede jugar backgammon con un amigo por WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Juegue un turno, envíe el enlace y el amigo responde con su turno. Los dados se fijan de antemano, así que no se puede volver a tirar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es el reto diario del backgammon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una partida al día contra la computadora, con los mismos dados para todos los jugadores. El primer intento es el resultado oficial, y puede enviarlo a sus amigos por WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin anuncios y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede jugar backgammon contra la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en tres niveles. Gratis, sin anuncios, sin límite de partidas y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago si me equivoqué en una jugada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mientras no haya tocado terminar el turno, toque empezar el turno de nuevo y juéguelo otra vez.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-shesh-coach-es.js\" defer></script><script src=\"/assets/chashiva-shesh-es.js\" defer></script>",
+ "og_title": "Backgammon online gratis: juegue solo o con un amigo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Backgammon",
+   null
+  ]
+ ],
+ "og_image": "og/kelim-chashiva-shesh-besh-2.jpg"
+} -->
+<header class="k-hero">
+  <h1>Backgammon online gratis</h1>
+  <p class="sub">Como en la mesa de casa: contra la computadora, contra un amigo por WhatsApp (cada uno juega cuando le conviene), o dos en un solo celular.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sb-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true"><span lang="he" dir="rtl">⭐</span> Reto diario</button><button type="button" role="tab" data-m="bot" aria-selected="false">🤖 Contra la computadora</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Con un amigo por WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Dos en un celular</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sb-botopts"><div class="ch-chips" id="sb-levels"></div></div>
+  <div id="sb-fropts" hidden><p class="ch-hint">Cada turno se envía al amigo en un enlace. Los dados se fijan de antemano para cada turno, así que nadie puede "volver a tirar".</p><div class="ch-chips"><button type="button" id="sb-fr-me"><span lang="he" dir="rtl">⚪</span> Empiezo yo (blancas)</button><button type="button" id="sb-fr-them"><span lang="he" dir="rtl">⚫</span> Que empiece mi amigo</button></div></div>
+  <div id="sb-phopts" hidden><p class="ch-hint">¿Cómo están sentados?</p><div class="ch-chips" id="sb-seats" role="group" aria-label="Cómo se sientan"><button type="button" data-s="face">🔃 Frente a frente (el tablero gira)</button><button type="button" data-s="pass">📱 Pasar de mano en mano</button><button type="button" data-s="same">👫 Lado a lado (tablero fijo)</button></div></div>
+  <div id="sb-play">
+  <p class="sb-turnbar" id="sb-turnbar" hidden></p>
+  <div class="ch-bar"><span id="sb-status" aria-live="polite"></span></div>
+  <div class="sb-wrap">
+    <div class="sb-stage" data-theme="sea">
+      <div class="sb-board" id="sb-board" aria-label="Tablero de backgammon"></div>
+      <div class="sb-mid"><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div><button type="button" id="sb-roll">🎲 Tirar los dados</button><button type="button" id="sb-end" hidden><span lang="he" dir="rtl">✓</span> Terminar el turno</button></div>
+    </div>
+    <div class="sb-side"><div id="sb-off"></div></div>
+    <p class="sb-pips" id="sb-pips"></p>
+  </div>
+  <div class="ch-tools"><button type="button" id="sb-reset" hidden><span lang="he" dir="rtl">↶</span> Empezar el turno de nuevo</button><button type="button" id="sb-coach" hidden>💡 ¿Qué dice el entrenador?</button><button type="button" id="sb-new">🎲 Nueva partida</button></div>
+  <p class="ch-msg" id="sb-msg" aria-live="polite"></p>
+  <div class="sb-tip" id="sb-tip" aria-live="polite" hidden></div>
+  </div>
+  <div class="ch-chips sb-look"><span id="sb-themes" role="group" aria-label="Color del tablero"></span><button type="button" id="sb-mute">🔊 Sonido activado</button></div>
+  <div id="sb-send"></div>
+  <div id="sb-win"></div>
+  <details class="ch-how"><summary>¿Cómo se juega?</summary><ul>
+    <li>Tire los dados, toque un punto donde haya una ficha suya y luego el punto verde al que va. Su casa está abajo a la derecha.</li>
+    <li>Una ficha sola en un punto ("descubierta") puede ser golpeada y va a la barra. Quien tiene una ficha en la barra debe hacerla entrar primero.</li>
+    <li>Hay que usar la mayor cantidad posible de los dados. Si solo se puede usar uno, se juega el mayor. Un doble da cuatro movimientos.</li>
+    <li>Cuando las 15 fichas están en casa, se sacan (toque "🏠 Sacar"). Quien las saca primero gana. Si el rival no sacó ninguna, es mars: victoria doble.</li>
+    <li><b>Reto diario:</b> Los mismos dados para todos, contra la misma computadora. El primer intento del día es el oficial, y puede compartirlo.</li>
+    <li><b>Dos en un celular:</b> Elija "Frente a frente", y el tablero y los botones giran solos hacia quien tiene el turno.</li>
+    <li>¿Se equivocó en medio del turno? "Empezar el turno de nuevo" devuelve las fichas, con los mismos dados.</li>
+    <li><b>Con un amigo por WhatsApp:</b> Juegue un turno, envíe el enlace y el amigo responde con su turno. Una victoria al día cuenta para la racha y para el desafío semanal.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Backgammon gratis, como en la mesa de casa</h2>
+  <p>El backgammon (shesh besh) es un juego de suerte y de mucho pensamiento. Sirve para el abuelo y el nieto en un solo celular, para amigos que juegan por WhatsApp turno a turno y para quien quiere una partida rápida contra la computadora en un descanso.</p>
+  <h3>Reto diario de backgammon: los mismos dados para todos</h3>
+  <p>Cada día hay un reto nuevo. Todo el que entra recibe los mismos dados y juega contra el mismo rival computarizado, así que se pueden comparar resultados con amigos y familia: quién ganó, por cuánta diferencia y en cuántos turnos. No elimina la suerte por completo, pero todos parten de las mismas tiradas. Al final de la partida el entrenador muestra hasta tres turnos en los que había una jugada mejor.</p>
+  <h3>Entrenador de backgammon que explica en español</h3>
+  <p>Al jugar contra la computadora, después de mover y antes de tocar terminar el turno, puede tocar "¿Qué dice el entrenador?". Solo comenta cuando hay una razón clara: una ficha expuesta, un golpe que se dejó pasar o una casa que se podía construir. El entrenador es un programa, no un campeón, y a veces hay más de una buena jugada.</p>
+  <h3>Las reglas del backgammon en breve</h3>
+  <p>Cada jugador tiene 15 fichas. El objetivo es llevarlas todas a casa y luego sacarlas del tablero antes que el rival. En cada turno se tiran dos dados y se mueven fichas según los números. Un doble, dos dados iguales, da cuatro movimientos. Una ficha sola en un punto puede ser golpeada y va a la barra, y quien tiene una ficha en la barra debe primero devolverla al juego. Hay que usar la mayor cantidad posible de los dados, y si solo se puede jugar uno, se juega el mayor. Gana quien saca primero todas las fichas. Si el rival no sacó ninguna, es mars: victoria doble.</p>
+  <h3>Cómo jugar aquí</h3>
+  <p>Tire los dados, toque un punto donde haya una ficha suya y luego el punto verde al que va. Su casa está abajo a la derecha. ¿Se equivocó en medio del turno? "Empezar el turno de nuevo" devuelve las fichas, con los mismos dados. Contra la computadora hay tres niveles. Con un amigo por WhatsApp, los dados se fijan de antemano para cada turno, así que nadie puede volver a tirar.</p>
+  <p>Consejo para principiantes: conviene no dejar fichas solas en puntos que el rival pueda alcanzar, y construir puntos de dos fichas o más, que no se pueden golpear. En un solo celular cada jugador ve el tablero desde su lado. El juego es gratis, sin anuncios ni registro, y se guarda en el celular.</p>
+  <h3>Pequeños consejos para principiantes</h3>
+  <p>No deje una ficha sola cuando el rival está cerca, construya una "casa" de al menos dos fichas y adelante pronto las fichas de atrás. Y sobre los dobles: un doble se juega cuatro veces.</p>
+  <h3>Contra la computadora: qué nivel elegir</h3>
+  <p>Quien recién está aprendiendo las reglas empieza en el nivel fácil, donde se ve con calma cómo se mueven las fichas y qué pasa cuando se golpea. Cuando gane a la computadora la mayoría de las partidas, pase al nivel siguiente. En el nivel alto la computadora juega más fuerte, y por eso cada ficha sola que deje expuesta es más peligrosa.</p>
+  <h3>Con un amigo por WhatsApp, turno a turno</h3>
+  <p>Elija "Con un amigo por WhatsApp", juegue un turno y envíe. El amigo abre el enlace, ve el tablero exactamente como usted lo dejó, juega su turno y se lo devuelve. No hace falta estar conectados al mismo tiempo, así que pueden jugar una sola partida a lo largo de todo el día.</p>
+  <h3>Cuando se equivoca en medio del turno</h3>
+  <p>Mientras no haya tocado terminar el turno, puede tocar empezar el turno de nuevo y jugarlo de otra manera. En dos jugadores en un celular se elige cómo sentarse: frente a frente y el tablero gira, pasar de mano en mano, o tablero fijo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es un mars en el backgammon?</summary><p>Cuando alguien saca todas sus fichas y el rival todavía no sacó ninguna. Es una victoria doble.</p></details>
+  <details><summary>¿Qué pasa cuando golpean una ficha?</summary><p>La ficha va a la barra. El jugador debe devolverla al tablero antes de mover otra ficha.</p></details>
+  <details><summary>¿Se puede jugar backgammon con un amigo por WhatsApp?</summary><p>Sí. Juegue un turno, envíe el enlace y el amigo responde con su turno. Los dados se fijan de antemano, así que no se puede volver a tirar.</p></details>
+  <details><summary>¿Qué es el reto diario del backgammon?</summary><p>Una partida al día contra la computadora, con los mismos dados para todos los jugadores. El primer intento es el resultado oficial, y puede enviarlo a sus amigos por WhatsApp.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Gratis, sin anuncios y sin registro.</p></details>
+  <details><summary>¿Se puede jugar backgammon contra la computadora?</summary><p>Sí, en tres niveles. Gratis, sin anuncios, sin límite de partidas y sin registro.</p></details>
+  <details><summary>¿Qué hago si me equivoqué en una jugada?</summary><p>Mientras no haya tocado terminar el turno, toque empezar el turno de nuevo y juéguelo otra vez.</p></details>
+</section>
+<!--/seo-txt-->

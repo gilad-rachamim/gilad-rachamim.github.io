@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_ichud_pdf_es",
+ "title": "Unir PDF gratis: junte sus archivos sin subirlos",
+ "description": "Unir PDF gratis y sin registro: junte varios archivos PDF e imágenes en uno solo, en su navegador, sin subirlos a ningún servidor.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ip-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.4rem 1rem;cursor:pointer;color:var(--parchment)}.ip-drop.on{background:rgba(216,178,90,.12)}.ip-drop b{display:block;font-size:1.2rem;margin-bottom:.2rem}.ip-list{list-style:none;padding:0;margin:1rem 0 .4rem}.ip-list li{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin-bottom:.45rem}.ip-n{font-weight:800;color:var(--gold);min-width:1.4rem;text-align:center}.ip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ip-name small{display:block;color:var(--muted);font-size:.82rem}.ip-list button{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}.ip-list button:disabled{opacity:.3}.ip-count{color:var(--muted);font-size:.9rem;margin:.2rem 0}.ip-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.ip-big{font-size:1.4rem;font-weight:800;color:var(--gold)}.ip-box .ok{color:#6fd28a}.ip-box .warn{color:#f0a868}.ip-safe{font-size:.92rem;color:var(--muted)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo unir varios PDF en uno solo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Seleccione los archivos (puede elegir varios a la vez), ordénelos con las flechas hacia arriba y hacia abajo y pulse «Unir en un solo archivo». En unos segundos aparece un botón para descargar el archivo unido y, en el celular, también un botón para compartirlo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mis archivos se suben a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La unión se hace en el navegador, en su celular o en su computadora. Los archivos no se envían a ningún servidor, así que también puede unir documentos médicos, recibos de sueldo y documentos personales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden unir PDF con imágenes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Una imagen JPG o PNG se convierte en una página A4, en el lugar donde usted la puso en la lista. Así puede agregar a un formulario en PDF la foto de un documento de identidad o de un comprobante.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un límite de cantidad o de tamaño de los archivos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El sitio no pone ningún límite. El único límite es la memoria del dispositivo: decenas de archivos comunes pasan sin problema. Si el archivo unido pesa demasiado para enviarlo, puede reducirlo con la herramienta Comprimir PDF (en hebreo).\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago con un PDF protegido con contraseña?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los archivos que piden contraseña para abrirse no siempre se pueden leer. La herramienta los omite e indica qué archivo quedó afuera; entonces puede abrirlo, guardar una copia sin contraseña e intentarlo de nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador del celular o de la computadora, sin instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ichud-pdf-es.js\" defer></script>",
+ "og_title": "Unir PDF gratis: varios archivos en uno solo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Unir PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Unir PDF</h1>
+  <p class="sub">Varios PDF, y también imágenes, reunidos en un solo archivo PDF bien ordenado. Elija, ordene y descargue, sin subir nada a un sitio.</p>
+</header>
+<div class="tool">
+  <p class="ip-safe">🔒 Sus archivos no se envían a ningún lado: la unión se hace en su celular o en su computadora.</p>
+  <label class="ip-drop" id="ip-drop" for="ip-file"><b>📄 Elegir archivos PDF</b>Puede seleccionar varios, y también imágenes JPG o PNG. En la computadora puede arrastrarlos aquí.<input id="ip-file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple hidden></label>
+  <p class="ip-count" id="ip-count" aria-live="polite"></p>
+  <ul class="ip-list" id="ip-list"></ul>
+  <div class="field"><label for="ip-name">Nombre del archivo unido</label><input id="ip-name" type="text" placeholder="Documentos del trámite" maxlength="80"></div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="ip-go" disabled>Unir en un solo archivo</button></div>
+  <div class="ip-box" id="ip-box" hidden aria-live="polite">
+    <div class="ip-big" id="ip-size"></div>
+    <p id="ip-msg"></p>
+    <div class="share-row"><a class="btn btn-gold" id="ip-dl" href="#" hidden>⬇️ Descargar el archivo</a> <button type="button" class="btn btn-line" id="ip-share" hidden>Compartir</button></div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">¿Necesita lo contrario, separar páginas? <a href="/kelim/machshev/pitzul-pdf/">Dividir un PDF (en hebreo)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo juntar varios PDF en un solo archivo</h2>
+  <p>Muchos formularios en línea piden «un solo archivo»: Bituaj Leumí (Seguro Nacional), la caja de salud, el banco, una solicitud de beca o la entrega de un trabajo. Si tiene varios PDF separados (formulario, constancia, recibo de sueldo), esta herramienta los reúne en un solo PDF, en el orden que usted elija. Seleccione los archivos, suba o baje cada uno con las flechas, póngale un nombre al archivo y pulse «Unir en un solo archivo». En unos segundos el archivo unido está listo para descargar y, en el celular, puede compartirlo directamente por WhatsApp o por correo.</p>
+  <h3>Sin subir sus archivos a un sitio</h3>
+  <p>La mayoría de los sitios para unir PDF suben sus archivos a un servidor, los procesan allí y a veces limitan la cantidad de archivos o agregan una marca de agua. Aquí la unión se hace en el propio navegador: los archivos no salen de su dispositivo. Por eso puede unir con tranquilidad documentos médicos, recibos de sueldo o documentos con su identificación. El sitio no limita la cantidad de archivos, no agrega marca de agua y no pide registro.</p>
+  <h3>También imágenes, en el orden que usted decida</h3>
+  <p>Puede agregar a la lista una foto JPG o PNG, por ejemplo de un documento de identidad o de un comprobante: se convierte en una página A4 en el lugar donde usted la puso. Las páginas de cada PDF se copian tal como están, con la misma calidad. ¿Solo tiene fotos, sin PDF? Hay una herramienta para eso: <a class="gold" href="/kelim/machshev/tzilumim/">Convertir imágenes a PDF (en hebreo)</a>.</p>
+  <h3>¿El archivo pesa demasiado?</h3>
+  <p>Al unir varios escaneos, el archivo puede superar el límite del formulario (muchas veces 2 o 5 MB). En ese caso pásele la herramienta <a class="gold" href="/kelim/machshev/pdf/">Comprimir PDF (en hebreo)</a>, que lo reduce sin subirlo a un sitio. ¿También necesita firmar o rellenar un formulario? <a class="gold" href="/kelim/machshev/chatima/">Editar y firmar un PDF (en hebreo)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-plus">
+  <h2 id="seo-plus">Juntar PDF: un ejemplo concreto</h2>
+  <p>Imagine una solicitud con tres elementos: un formulario completado de cuatro páginas, una constancia de una página y la foto de un documento de identidad. Agregue los tres archivos, ponga primero el formulario, segundo la constancia y al final la foto, y nombre el archivo, por ejemplo «Solicitud». El resultado es un solo PDF de seis páginas: las cinco páginas de los dos PDF, seguidas de una página A4 con la foto. Así solo tiene que adjuntar un archivo.</p>
+  <h3>Revise la lista antes de unir</h3>
+  <p>Cada línea de la lista muestra un número, el nombre del archivo, su tamaño y, en los PDF, la cantidad de páginas. Es el momento de detectar un archivo repetido, una versión equivocada o una página olvidada. Las dos flechas cambian la posición de un archivo y la cruz lo quita de la lista, sin tocar el original en su dispositivo. Puede agregar más archivos cuando quiera: quedan al final.</p>
+  <h3>¿Qué pasa con las imágenes?</h3>
+  <p>Cada imagen se centra en una página A4 vertical con un pequeño margen blanco. Una foto grande se reduce para que entre en la página; una imagen pequeña no se amplía, para que no se vea borrosa. Se aceptan JPG y PNG. Otros tipos de archivo, como un documento de Word, se omiten con un aviso: guárdelos primero como PDF con su procesador de texto.</p>
+  <h3>Descargar, renombrar y compartir</h3>
+  <p>El nombre que usted escriba será el nombre y el título del archivo unido; los caracteres no permitidos en un nombre de archivo se reemplazan por espacios. Después de unir, la página muestra el tamaño final y el total de páginas. Abra el archivo una vez después de descargarlo para revisar el orden antes de enviarlo. El botón para compartir aparece solo si su navegador puede compartir archivos.</p>
+  <h3>Unir PDF en el celular</h3>
+  <p>Tanto en Android como en iPhone, toque la zona de selección y elija los archivos de sus documentos, descargas o galería. No hay que instalar una aplicación ni crear una cuenta. Con documentos muy pesados, a un celular antiguo le puede faltar memoria: en ese caso una los archivos en dos tandas o use una computadora.</p>
+  <h3>Lo que la herramienta no hace</h3>
+  <p>Junta archivos completos, en el orden de la lista. No permite reordenar las páginas dentro de un mismo PDF, corregir texto ni reconocer los caracteres de un documento escaneado. Tampoco guarda sus documentos: en su navegador solo queda el último nombre de archivo que escribió.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo unir varios PDF en uno solo?</summary><p>Seleccione los archivos (puede elegir varios a la vez), ordénelos con las flechas hacia arriba y hacia abajo y pulse «Unir en un solo archivo». En unos segundos aparece un botón para descargar el archivo unido y, en el celular, también un botón para compartirlo.</p></details>
+  <details><summary>¿Mis archivos se suben a internet?</summary><p>No. La unión se hace en el navegador, en su celular o en su computadora. Los archivos no se envían a ningún servidor, así que también puede unir documentos médicos, recibos de sueldo y documentos personales.</p></details>
+  <details><summary>¿Se pueden unir PDF con imágenes?</summary><p>Sí. Una imagen JPG o PNG se convierte en una página A4, en el lugar donde usted la puso en la lista. Así puede agregar a un formulario en PDF la foto de un documento de identidad o de un comprobante.</p></details>
+  <details><summary>¿Hay un límite de cantidad o de tamaño de los archivos?</summary><p>El sitio no pone ningún límite. El único límite es la memoria del dispositivo: decenas de archivos comunes pasan sin problema. Si el archivo unido pesa demasiado para enviarlo, puede reducirlo con la herramienta <a class="gold" href="/kelim/machshev/pdf/">Comprimir PDF (en hebreo)</a>.</p></details>
+  <details><summary>¿Qué hago con un PDF protegido con contraseña?</summary><p>Los archivos que piden contraseña para abrirse no siempre se pueden leer. La herramienta los omite e indica qué archivo quedó afuera; entonces puede abrirlo, guardar una copia sin contraseña e intentarlo de nuevo.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular o de la computadora, sin instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

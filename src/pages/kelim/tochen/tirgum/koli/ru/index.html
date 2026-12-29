@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_tirgum_voice_ru",
+ "title": "Голосовой переводчик иврит: бесплатно и вслух | Инструменты Гилада Рахамима",
+ "description": "Голосовой переводчик иврит: говорите и слушайте перевод вслух. Режим разговора, голосовые из WhatsApp, 23 языка – без приложения и регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как работает голосовой переводчик?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите на микрофон и говорите. Речь записывается текстом, переводится, и перевод можно послушать кнопкой 🔊. В режиме разговора перевод озвучивается сам.\"}}, {\"@type\": \"Question\", \"name\": \"Можно перевести голосовое сообщение из WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Сохраните сообщение файлом, нажмите 🎧 Запись и выберите его. Оно расшифруется и переведётся на иврит.\"}}, {\"@type\": \"Question\", \"name\": \"Голосовой переводчик бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, без регистрации и без приложения. Работает прямо в браузере.\"}}, {\"@type\": \"Question\", \"name\": \"На каких языках можно говорить?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Иврит, английский, арабский, русский, французский, испанский, амхарский и другие – на любом языке, речь на котором распознаёт браузер.\"}}, {\"@type\": \"Question\", \"name\": \"Почему не работает микрофон?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нужно разрешить браузеру использовать микрофон (значок замка рядом с адресом). В Firefox распознавания речи нет – откройте страницу в Chrome.\"}}, {\"@type\": \"Question\", \"name\": \"Голосовой переводчик здесь действительно бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Переводчик бесплатный, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Переводчик работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно также говорить в микрофон и фотографировать текст.\"}}, {\"@type\": \"Question\", \"name\": \"Мои переводы сохраняются у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли доверять переводу для официального документа?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Перевод хорош, чтобы понять и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-ru.js\" defer></script>",
+ "og_title": "Голосовой переводчик иврит – говорите и слушайте",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента (на иврите)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Переводчик с иврита с озвучкой",
+   "/kelim/tochen/tirgum/ru/"
+  ],
+  [
+   "Голосовой перевод (на иврите)",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Голосовой переводчик иврит – говорите, и перевод звучит вслух</h1>
+  <p class="sub">Нажмите на микрофон и говорите: перевод появится и будет озвучен. В «Режиме разговора» два человека на двух языках общаются через один телефон. Можно перевести и голосовое сообщение из WhatsApp.</p>
+  <p class="tg-free">🔒 Бесплатно · без регистрации · в Chrome на компьютере перевод остаётся на вашем компьютере</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="auto" data-to="he" data-ex-src="Excuse me, how do I get to the train station from here?" data-ex-out="Извините, как отсюда добраться до железнодорожной станции?">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Перевести с</span><select id="tg-from" aria-label="Язык оригинала"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Поменять языки местами" title="Поменять языки местами">⇄</button>
+    <label class="tg-l"><span class="sr">Перевести на</span><select id="tg-to" aria-label="Язык перевода"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Напишите или вставьте сюда текст, нажмите на микрофон и говорите, или сфотографируйте вывеску и письмо кнопкой 📷" aria-label="Текст для перевода"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Говорить вместо того, чтобы печатать">🎙️<span>Говорить</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Перевести с фото или картинки">📷<span>Фото</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Перевести документ: PDF, Word или TXT">📄<span>Документ</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Перевести голосовое сообщение или запись">🎧<span>Запись</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Озвучить оригинал">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Очистить">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Перевод"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Озвучить перевод">🔊<span>Озвучить</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Скорость чтения"><option value="0.75">Медленно</option><option value="1" selected>Обычный</option><option value="1.25">Быстро</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Скопировать">📋<span>Скопировать</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Скачать перевод файлом Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Отправить в WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Перевести</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Чтобы переводить прямо на компьютере, Chrome один раз скачивает модель перевода для этих языков. Потом всё работает быстро и даже без интернета.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Режим разговора</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Личный словарь</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 История</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Крупный шрифт</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Режим разговора">
+    <p class="note">Два человека, два языка, один телефон. Каждый нажимает свою кнопку и говорит, а перевод озвучивается вслух для собеседника.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Иврит</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Личный словарь">
+    <p class="note">Слово или выражение, которое вам важно всегда переводить одинаково: название фирмы, профессиональный термин, прозвище. Переводчик каждый раз будет использовать ваш перевод.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="В оригинале (например: Board)" aria-label="Слово в оригинале" required>
+      <input id="tg-gl-b" placeholder="Мой перевод (например: правление)" aria-label="Предпочтительный перевод" required>
+      <button class="btn btn-gold btn-sm" type="submit">Добавить</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="История">
+    <p class="note">Последние переводы хранятся только на этом устройстве. Нажатие возвращает перевод на экран.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Очистить историю</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Бесплатный голосовой переводчик прямо из браузера</h2>
+  <p>Голосовой переводчик избавляет от набора текста: вы произносите фразу, она переводится и звучит вслух. Это удобно, когда руки заняты, когда вы не знаете раскладку другого языка и когда нужно поговорить прямо сейчас – в магазине, в поликлинике, на улице за границей или с работником.</p>
+  <h3>Режим разговора: один телефон, два языка</h3>
+  <p>Откройте «Режим разговора». Каждая сторона нажимает свою кнопку и говорит на своём языке, а перевод озвучивается другой стороне. Разговор остаётся на экране, так что можно пролистать и посмотреть, кто что сказал.</p>
+  <h3>Перевод голосового сообщения из WhatsApp</h3>
+  <p>Получили голосовое на непонятном языке? Сохраните его из WhatsApp (Поделиться → Сохранить в файлы), нажмите здесь 🎧 Запись и выберите файл. Запись расшифровывается в облаке и переводится на иврит. Это работает и с другими короткими записями.</p>
+  <h3>Медленное озвучивание</h3>
+  <p>Кнопка 🔊 озвучивает перевод. Можно выбрать медленный темп, чтобы собеседник понял, или чтобы повторить произношение и поучиться. Озвучивание использует голоса, установленные на устройстве.</p>
+  <h3>Что нужно, чтобы всё работало</h3>
+  <p>Распознавание речи работает в Chrome, Edge и Safari, на телефоне и на компьютере. В первый раз браузер попросит разрешение на микрофон. Говорите близко к телефону короткими и чёткими фразами и дайте собеседнику договорить, прежде чем отвечать.</p>
+  <h3>Разговор на двух языках</h3>
+  <p>В поездке, в магазине или с соседом: каждая сторона говорит на своём языке, и перевод звучит вслух. Лучше всего работает в тихом месте и с короткими фразами.</p>
+  <h3>Как пользоваться: голосовой перевод за три шага</h3>
+  <p>Напишите, вставьте, продиктуйте или сфотографируйте текст в верхнем поле. Проверьте, что язык оригинала и язык перевода выбраны правильно – на этой странице они уже заданы заранее. Перевод появится во втором поле: оттуда его можно скопировать, прослушать вслух или отправить в WhatsApp. Если что-то получилось не так, исправьте оригинал и переведите ещё раз.</p>
+  <h3>Все инструменты переводчика на одной странице</h3>
+  <p>Рядом с полем текста есть микрофон для диктовки и кнопка 📷 для перевода с фото или картинки. Рядом с переводом – озвучивание, копирование и отправка в WhatsApp. В «Режиме разговора» два человека говорят, каждый на своём языке, и слышат перевод. В «Личном словаре» сохраняются термины и имена, которые у вас повторяются, чтобы они всегда переводились одинаково. А история хранит последние переводы только на вашем устройстве.</p>
+  <h3>Советы для более точного перевода</h3>
+  <p>Пишите полные и короткие предложения с точкой в конце каждого. Избегайте сокращений и сленга, понятного только тем, кто вас знает. Имена людей, названия фирм и мест лучше сохранить в личном словаре. Длинный текст удобнее переводить абзац за абзацем – так легче проверить каждую часть. А для важного документа – договора, медицинского или официального – перевод здесь помогает понять, но для подписи или подачи нужен профессиональный переводчик.</p>
+  <h3>Кому подходит голосовой переводчик</h3>
+  <p>Школьникам и студентам, новым репатриантам и их семьям, владельцам бизнеса, которые пишут клиентам и поставщикам, путешественникам и всем, кто получил сообщение или документ на языке, на котором не читает. Кнопки, пояснения и примеры здесь на русском, так что знать английский, чтобы пользоваться переводчиком, не нужно.</p>
+  <h3>Конфиденциальность, цена и ограничения</h3>
+  <p>Переводчик бесплатный, без регистрации и без рекламы. В Chrome на компьютере перевод выполняется на самом компьютере, и текст его не покидает. На телефоне есть щедрая дневная квота. Приложение устанавливать не нужно: страница работает в браузере телефона и компьютера, её можно добавить в избранное и возвращаться каждый раз, когда понадобится.</p>
+  <h3>Другие страницы перевода</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/ru/">Перевод с английского на иврит (на иврите)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/en/">Перевод с иврита на английский (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/en/">Перевод с арабского на иврит (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/en/">Перевод с иврита на арабский (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/en/">Перевод с русского на иврит (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/ru/">Перевод с камеры</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/en/">Перевод с иврита на русский (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/en/">Перевод с французского на иврит (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/en/">Перевод с испанского на иврит (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/en/">Перевод с амхарского на иврит (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/en/">Перевод документов (на английском)</a>. А чтобы расшифровать запись перед переводом – <a class="gold" href="/kelim/tamlul/ru/">инструмент расшифровки</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как работает голосовой переводчик?</summary><p>Нажмите на микрофон и говорите. Речь записывается текстом, переводится, и перевод можно послушать кнопкой 🔊. В режиме разговора перевод озвучивается сам.</p></details>
+  <details><summary>Можно перевести голосовое сообщение из WhatsApp?</summary><p>Да. Сохраните сообщение файлом, нажмите 🎧 Запись и выберите его. Оно расшифруется и переведётся на иврит.</p></details>
+  <details><summary>Голосовой переводчик бесплатный?</summary><p>Да, без регистрации и без приложения. Работает прямо в браузере.</p></details>
+  <details><summary>На каких языках можно говорить?</summary><p>Иврит, английский, арабский, русский, французский, испанский, амхарский и другие – на любом языке, речь на котором распознаёт браузер.</p></details>
+  <details><summary>Почему не работает микрофон?</summary><p>Нужно разрешить браузеру использовать микрофон (значок замка рядом с адресом). В Firefox распознавания речи нет – откройте страницу в Chrome.</p></details>
+  <details><summary>Голосовой переводчик здесь действительно бесплатный?</summary><p>Да. Переводчик бесплатный, без регистрации и без рекламы.</p></details>
+  <details><summary>Переводчик работает и на телефоне?</summary><p>Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно также говорить в микрофон и фотографировать текст.</p></details>
+  <details><summary>Мои переводы сохраняются у вас?</summary><p>История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.</p></details>
+  <details><summary>Можно ли доверять переводу для официального документа?</summary><p>Перевод хорош, чтобы понять и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.</p></details>
+</section>
+<!--/seo-txt-->

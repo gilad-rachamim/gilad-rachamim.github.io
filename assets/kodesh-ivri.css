@@ -69,6 +69,24 @@
 .iv-tabs a{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;color:var(--body);text-decoration:none;font-size:.95rem}
 .iv-tabs a:hover{border-color:var(--gold-soft);color:var(--cream)}
 #li-printbox{display:none}
+/* הלוח המשפחתי: ימי הולדת ואזכרות (assets/luach-mishpacha.js) */
+.iv-d .k-fam{border:1px solid var(--gold);color:var(--cream);font-weight:700}
+.iv-d .k-fam-y{border-style:dashed}
+.fam-leg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.4rem 0;color:var(--muted);font-size:.9rem}
+.fam-leg span{display:inline-block;width:1rem;height:.8rem;border:2px solid var(--gold);border-radius:3px;margin-inline-end:.3rem;vertical-align:-.1rem}
+.fam-leg .y{border-style:dashed}
+#li-fam{scroll-margin-top:5rem}
+#li-fam .k-form{display:grid;gap:.7rem}
+#li-fam fieldset{border:0;margin:0;padding:0;min-width:0}
+#li-fam legend{color:var(--muted);padding:0;margin-bottom:.2rem}
+#li-fam .radios label,#li-fam .fam-chk{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}
+#li-fam input:not([type=radio]):not([type=checkbox]),#li-fam select,#li-fam .btn,.iv-print a[href="#li-fam"]{min-height:44px}
+#li-fam [hidden]{display:none!important}
+.fam-list{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.45rem}
+.fam-list li{padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.fam-n{display:block;color:var(--parchment);font-weight:700}
+.fam-w{display:block;color:var(--muted);font-size:.95rem}
+.fam-act{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
 @media (max-width:420px){
   .iv-cal{border-spacing:2px}
   .iv-d{min-height:4.2rem;padding:.2rem .05rem}
@@ -93,6 +111,8 @@
   .iv-d{min-height:5.2rem}
   .iv-d .ev{background:none!important;font-size:.72rem;padding:0}
   .iv-d .k-chag{font-weight:700;text-decoration:underline}
+  .iv-d .k-fam{border:1px solid #111;font-weight:700}
+  .iv-d .k-fam-y{border-style:dashed}
   .iv-leg{display:none}
   html.iv-py main>.iv-print{display:none!important}
   html.iv-py #li-printbox{display:block!important}

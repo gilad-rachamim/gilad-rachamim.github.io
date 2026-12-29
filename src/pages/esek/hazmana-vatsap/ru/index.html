@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "esek",
+ "nav": "hazmana",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "esek_hazmana_ru",
+ "title": "Ссылка на WhatsApp с готовым сообщением + QR",
+ "description": "Ссылка на WhatsApp с готовым сообщением и QR: клиент сканирует или нажимает и открывает чат с вашим бизнесом. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как создать ссылку на WhatsApp с готовым сообщением?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Впишите номер и сообщение и получите ссылку, которая открывает чат с бизнесом с уже написанной фразой.\"}}, {\"@type\": \"Question\", \"name\": \"Как сделать QR-код для WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"После создания ссылки появляется QR. Распечатайте его, и клиент отсканирует камерой телефона.\"}}, {\"@type\": \"Question\", \"name\": \"В каком формате писать номер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Как обычно, например 050-1234567. Инструмент сам добавит код Израиля.\"}}, {\"@type\": \"Question\", \"name\": \"Клиенту нужно сохранять номер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Чат открывается сразу, даже если номер у него не сохранён.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает с WhatsApp Business?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, ссылка открывает чат и в обычном WhatsApp, и в WhatsApp Business.\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Без регистрации, без рекламы, и у нас ничего не хранится.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно создать несколько ссылок на один номер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, без ограничений. Лучше отдельная ссылка для каждого рекламного канала, чтобы знать, что работает.\"}}, {\"@type\": \"Question\", \"name\": \"Что если сообщение слишком длинное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сообщение ограничено 300 знаками, чтобы QR легко сканировался.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать табличку с QR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. После создания ссылки есть кнопка печати, которая готовит табличку в цвете бизнеса.\"}}, {\"@type\": \"Question\", \"name\": \"Клиенту нужно приложение WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Ссылка открывает WhatsApp на телефоне или WhatsApp Web на компьютере.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-hazmana-ru.js\" defer></script>",
+ "og_title": "Ссылка на WhatsApp с готовым сообщением и QR для бизнеса: бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ссылка для заказа в WhatsApp",
+   null
+  ]
+ ]
+} -->
+<div id="hz-build">
+<header class="k-hero">
+  <h1>Ссылка на WhatsApp с готовым сообщением</h1>
+  <p class="sub">Клиент нажимает или сканирует QR и открывает чат с вашим бизнесом с уже написанной фразой: «Здравствуйте, хочу сделать заказ». Бесплатно, без регистрации.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="hz-form" novalidate>
+    <div class="field"><label for="hz-name">Название бизнеса <span class="opt">(для таблички на печать)</span></label><input id="hz-name" type="text" maxlength="60" placeholder="Пицца Моше"></div>
+    <div class="field"><label for="hz-phone">Номер WhatsApp бизнеса</label><input id="hz-phone" type="tel" inputmode="tel" maxlength="20" required placeholder="050-1234567"></div>
+    <div class="field"><label for="hz-msg">Сообщение, которое увидит клиент</label><textarea id="hz-msg" maxlength="300" placeholder="Здравствуйте, хочу заказать:"></textarea>
+      <div class="tf-sw" id="hz-ideas" role="group" aria-label="Готовые сообщения">
+        <button type="button" data-m="Здравствуйте, хочу заказать:">Заказ</button>
+        <button type="button" data-m="Здравствуйте, хочу записаться на...">Запись на приём</button>
+        <button type="button" data-m="Здравствуйте, хочу узнать цену на...">Расчёт цены</button>
+        <button type="button" data-m="Здравствуйте, я из рекламы и хочу узнать подробности">Из рекламы</button>
+      </div>
+    </div>
+    <div class="field"><span class="lbl" id="hz-cl">Цвет таблички <span class="opt">(необязательно)</span></span>
+      <div class="tf-sw" id="hz-colors" role="group" aria-labelledby="hz-cl">
+        <button type="button" data-c="#1f7d4f" style="--sw:#1f7d4f" aria-pressed="true">Зелёный</button>
+        <button type="button" data-c="#c4361f" style="--sw:#c4361f">Красный</button>
+        <button type="button" data-c="#e08a00" style="--sw:#e08a00">Оранжевый</button>
+        <button type="button" data-c="#1d4e89" style="--sw:#1d4e89">Синий</button>
+        <button type="button" data-c="#6a3d9a" style="--sw:#6a3d9a">Фиолетовый</button>
+        <label class="tf-pick">Свой цвет <input type="color" id="hz-pick" value="#1f7d4f"></label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Создать ссылку и QR</button>
+    <p class="privacy">У нас ничего не хранится: ссылка создаётся в вашем телефоне.</p>
+  </form>
+  <div class="res" id="hz-ready" data-brand-result aria-live="polite" hidden>
+    <h3>Ссылка готова!</h3>
+    <div class="field"><input id="hz-link" type="text" readonly aria-label="Ссылка на WhatsApp" dir="ltr"></div>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="hz-copy">Скопировать ссылку</button>
+      <a class="btn btn-line btn-sm" id="hz-test" href="#" target="_blank" rel="noopener">Проверить, что работает</a>
+      <button class="btn btn-line btn-sm" type="button" id="hz-print">🖨️ Распечатать табличку с QR</button>
+    </div>
+    <div style="text-align:center"><div class="tf-qr" id="hz-qr"></div></div>
+    <p class="note">Ссылку разместите в шапке профиля Instagram, на странице бизнеса в Google, в подписи письма и в рекламе. QR распечатайте на стол, на окно или на визитку.</p>
+  </div>
+  <p class="disclaimer">Часть раздела<a class="gold" href="/esek/ru/">Инструменты для малого бизнеса</a>. Ещё как использовать ссылку: <a class="gold" href="/esek/tafrit/ru/">Цифровое меню с QR</a> и заказы из меню.</p>
+</div>
+</div>
+<div id="hz-sign" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ссылка на WhatsApp с готовым сообщением и QR для бизнеса</h2>
+  <p>Большинство клиентов не хотят звонить. Им удобнее написать. Ссылка на WhatsApp с готовым сообщением избавляет их от сомнений: нажимают, и открывается чат с бизнесом с фразой вроде «Здравствуйте, хочу сделать заказ». А к вам приходит понятное обращение, с контекстом, вместо «привет» без продолжения.</p>
+  <h3>Как создать ссылку</h3>
+  <p>Впишите номер WhatsApp бизнеса так, как привыкли его писать, а инструмент сам добавит код Израиля. Напишите сообщение или выберите готовое: заказ, запись на приём, расчёт цены или «Я из рекламы». Ссылка выглядит как wa.me с номером, а текст закодирован внутри неё. Перед публикацией её можно проверить нажатием.</p>
+  <h3>Где разместить ссылку и QR</h3>
+  <p>В шапке профиля Instagram и в TikTok, на странице бизнеса в Google, в подписи письма, в рекламе на Facebook и в статусе. QR распечатайте на табличку на столе, в витрине, на кассе или на визитку. Кто отсканирует, откроет чат с бизнесом, не сохраняя номер и не разыскивая его.</p>
+  <h3>Сообщение, которое работает</h3>
+  <p>Короткое и ясное сообщение, объясняющее, чего хочет клиент. «Здравствуйте, хочу заказать:» подходит пиццерии, «Хочу записаться» парикмахерской и клинике, а «Я из рекламы» помогает понять, какая реклама работает. Если рекламных площадок несколько, можно сделать отдельную ссылку для каждой и понять, откуда приходят обращения.</p>
+  <h3>Ещё инструменты для бизнеса</h3>
+  <p>После ссылки стоит сделать <a class="gold" href="/esek/tafrit/ru/">цифровое меню,</a> из которого заказывают в WhatsApp, <a class="gold" href="/esek/mivtza/en/">Объявление об акции (на английском)</a> для статуса, <a class="gold" href="/esek/qr/ru/">красивый QR-код</a> для любой ссылки и<a class="gold" href="/esek/tmchur-mana/ru/">калькулятор себестоимости блюда</a>. Всё бесплатно: <a class="gold" href="/esek/ru/">все инструменты для малого бизнеса</a>.</p>
+  <h3>Текст сообщения, который приносит хорошие обращения</h3>
+  <p>Хорошее сообщение говорит, чего хочет клиент, и оставляет ему дописать одну деталь. «Здравствуйте, хочу заказать:» начинает разговор, в котором клиент продолжает писать заказ. «Здравствуйте, хочу записаться на...» даёт ему вписать услугу. Длинных сообщений лучше избегать: клиент видит текст перед отправкой, и если он кажется сложным, может передумать. Одного-двух предложений достаточно.</p>
+  <h3>Как узнать, откуда пришло обращение</h3>
+  <p>Самый простой способ: создать отдельную ссылку для каждой площадки и добавить в сообщение слово, например «с таблички», «из Instagram» или «из рекламы». Когда приходит обращение, сразу видно, какой канал работает, и можно вложить больше в то, что приводит клиентов.</p>
+  <h3>Табличка для печати в цвете бизнеса</h3>
+  <p>После создания ссылки можно распечатать табличку с названием бизнеса, крупным QR и короткой инструкцией в выбранном вами цвете. Она подходит для стойки, стола и окна, на одном листе помещаются два экземпляра.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как создать ссылку на WhatsApp с готовым сообщением?</summary><p>Впишите номер и сообщение и получите ссылку, которая открывает чат с бизнесом с уже написанной фразой.</p></details>
+  <details><summary>Как сделать QR-код для WhatsApp?</summary><p>После создания ссылки появляется QR. Распечатайте его, и клиент отсканирует камерой телефона.</p></details>
+  <details><summary>В каком формате писать номер?</summary><p>Как обычно, например 050-1234567. Инструмент сам добавит код Израиля.</p></details>
+  <details><summary>Клиенту нужно сохранять номер?</summary><p>Нет. Чат открывается сразу, даже если номер у него не сохранён.</p></details>
+  <details><summary>Это работает с WhatsApp Business?</summary><p>Да, ссылка открывает чат и в обычном WhatsApp, и в WhatsApp Business.</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да. Без регистрации, без рекламы, и у нас ничего не хранится.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно.</p></details>
+  <details><summary>Можно создать несколько ссылок на один номер?</summary><p>Да, без ограничений. Лучше отдельная ссылка для каждого рекламного канала, чтобы знать, что работает.</p></details>
+  <details><summary>Что если сообщение слишком длинное?</summary><p>Сообщение ограничено 300 знаками, чтобы QR легко сканировался.</p></details>
+  <details><summary>Можно распечатать табличку с QR?</summary><p>Да. После создания ссылки есть кнопка печати, которая готовит табличку в цвете бизнеса.</p></details>
+  <details><summary>Клиенту нужно приложение WhatsApp?</summary><p>Да. Ссылка открывает WhatsApp на телефоне или WhatsApp Web на компьютере.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как создать ссылку на WhatsApp с готовым сообщением?", "acceptedAnswer": {"@type": "Answer", "text": "Впишите номер и сообщение и получите ссылку, которая открывает чат с бизнесом с уже написанной фразой."}}, {"@type": "Question", "name": "Как сделать QR-код для WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "После создания ссылки появляется QR. Распечатайте его, и клиент отсканирует камерой телефона."}}, {"@type": "Question", "name": "В каком формате писать номер?", "acceptedAnswer": {"@type": "Answer", "text": "Как обычно, например 050-1234567. Инструмент сам добавит код Израиля."}}, {"@type": "Question", "name": "Клиенту нужно сохранять номер?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Чат открывается сразу, даже если номер у него не сохранён."}}, {"@type": "Question", "name": "Это работает с WhatsApp Business?", "acceptedAnswer": {"@type": "Answer", "text": "Да, ссылка открывает чат и в обычном WhatsApp, и в WhatsApp Business."}}, {"@type": "Question", "name": "Это бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Без регистрации, без рекламы, и у нас ничего не хранится."}}, {"@type": "Question", "name": "Работает ли это на телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Страница открывается в браузере телефона и компьютера, и ничего устанавливать не нужно."}}, {"@type": "Question", "name": "Можно создать несколько ссылок на один номер?", "acceptedAnswer": {"@type": "Answer", "text": "Да, без ограничений. Лучше отдельная ссылка для каждого рекламного канала, чтобы знать, что работает."}}, {"@type": "Question", "name": "Что если сообщение слишком длинное?", "acceptedAnswer": {"@type": "Answer", "text": "Сообщение ограничено 300 знаками, чтобы QR легко сканировался."}}, {"@type": "Question", "name": "Можно распечатать табличку с QR?", "acceptedAnswer": {"@type": "Answer", "text": "Да. После создания ссылки есть кнопка печати, которая готовит табличку в цвете бизнеса."}}, {"@type": "Question", "name": "Клиенту нужно приложение WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Ссылка открывает WhatsApp на телефоне или WhatsApp Web на компьютере."}}]}</script>
+<!--/seo-txt-->

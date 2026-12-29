@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/shiduchim/hodaa-rishona/pt/",
+ "steps": [
+  {
+   "fill": "#sm-name",
+   "value": "Lucía"
+  },
+  {
+   "fill": "#sm-a",
+   "value": "senderismo"
+  },
+  {
+   "click": "#sm-form button[type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-out",
+  "contains": "Lucía"
+ },
+ "inherit": false
+}

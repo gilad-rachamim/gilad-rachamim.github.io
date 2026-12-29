@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kvutza",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kvutza_en",
+ "title": "Group Mishnah Siyum Tracker – Split & Finish | Gilad Rachamim's tools",
+ "description": "Group Mishnah siyum tracker: pick Shas, a seder, tractate or Tanakh book, add names and share one WhatsApp link with equal portions. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why is there no shared checkmark for everyone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A checkmark that everyone sees needs a server to store it, and then people's names and data sit with us too. Here we chose the simple, private way: the whole division lives inside the link, and whoever finishes announces it on WhatsApp with one click. The organizer ticks ✓ on their own phone and sends the group an update whenever they like. For a Tehillim siyum there is a tool with a shared checklist: Tehillim siyum by link (Hebrew) .\"}}, {\"@type\": \"Question\", \"name\": \"How do you divide Mishnayot in someone's memory among the family?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose all the Mishnah or part of it, enter the names, and get a division and a link for the group.\"}}, {\"@type\": \"Question\", \"name\": \"Is the division equal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If you ask not to split a tractate, the portions are less equal.\"}}, {\"@type\": \"Question\", \"name\": \"Why is there no shared checkmark for everyone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"So that no names are stored on a server. The list exists only in the link.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print a siyum page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes.\"}}, {\"@type\": \"Question\", \"name\": \"How many tractates are in the Mishnah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"63 tractates with 523 chapters, in six orders.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take a group to finish the Mishnah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on how many people take part. With thirty people, each learns about two chapters a day for a week, so finishing by the shloshim is comfortable.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-en.js\"></script><script src=\"/assets/limudim-ilui-en.js\"></script>",
+ "og_title": "Group Mishnah Siyum Tracker – Split and Finish Together",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Group Mishnah Siyum Tracker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Group Mishnah Siyum Tracker</h1>
+  <p class="sub">Family, friends or a synagogue divide the Mishnah or Tanakh among themselves, and each person learns their portion. You finish together.</p>
+</header>
+
+<div class="tool">
+  <div id="kv-out" hidden>
+    <div id="kv-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="kv-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to the group</a>
+        <button class="btn btn-line" type="button" id="kv-print">Print siyum page</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="kv-copy">Copy link</button><button class="linkish" type="button" id="kv-again">New division</button></div>
+      <p class="status" id="kv-copy-st" aria-live="polite"></p>
+      <p class="note" id="kv-admin-tip" hidden>Every time you change a name, send it to the group again. The latest message in the group is the updated list.</p>
+    </div>
+    <details class="panel no-print">
+      <summary><b>Why is there no shared checkmark for everyone?</b></summary>
+      <p class="note">A checkmark that everyone sees needs a server to store it, and then people's names and data sit with us too. Here we chose the simple, private way: the whole division lives inside the link, and whoever finishes announces it on WhatsApp with one click. The organizer ticks ✓ on their own phone and sends the group an update whenever they like. For a Tehillim siyum there is a tool with a shared checklist: <a class="gold" href="/kodesh/tehillim/en/">Tehillim siyum by link (Hebrew)</a>.</p>
+    </details>
+  </div>
+
+  <form class="panel no-print" id="kv-new" novalidate>
+    <div id="kv-form" style="display:grid;gap:.9rem">
+      <h2>New division</h2>
+      <div class="row2">
+        <div class="field"><label for="kv-what">What to learn</label><select id="kv-what"><option value="mishnah">Mishnah</option><option value="tanakh">Tanakh</option><option value="other">Another book</option></select></div>
+        <div class="field" id="kv-part-w"><label for="kv-part">Which part</label><select id="kv-part"></select></div>
+      </div>
+      <div id="kv-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="kv-oname">Book name</label><input id="kv-oname" type="text" maxlength="50" placeholder="For example: Zohar, Parashat Bereshit"></div>
+        <div class="row2">
+          <div class="field"><label for="kv-ocount">How much is in it</label><input id="kv-ocount" type="number" min="1" max="5000" inputmode="numeric" placeholder="For example 40"></div>
+          <div class="field"><label for="kv-ounit">Of what</label><select id="kv-ounit"><option>Chapters</option><option>Folios</option><option>Simanim (sections)</option><option>Pages</option></select></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="kv-whole" checked> <span>Don't split a tractate or book in the middle <span class="opt">(the portions will be less equal)</span></span></label>
+      <div class="field"><label for="kv-how">How to divide</label><select id="kv-how"><option value="names">By the learners' names</option><option value="count">Into a number of portions, names later</option></select></div>
+      <div class="field" id="kv-names-w"><label for="kv-names">The names, one per line</label><textarea id="kv-names" rows="5" placeholder="Dad David Michal the Levi family"></textarea></div>
+      <div class="field" id="kv-count-w" hidden><label for="kv-count">How many portions</label><input id="kv-count" type="number" min="1" max="300" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="kv-title">Name for the learning <span class="opt">(optional)</span></label><input id="kv-title" type="text" maxlength="60" placeholder="The synagogue's Mishnah siyum"></div>
+      <details><summary class="gold">Dedicate the learning <span class="opt">(optional)</span></summary>
+        <div style="display:grid;gap:.9rem;margin-top:.7rem">
+          <div class="field"><label for="kv-k">For what</label><select id="kv-k"><option value="niftar">In memory of</option><option value="refua">For the recovery of</option><option value="hatzlacha">For the success of</option><option value="zchut">In the merit of</option></select></div>
+          <div class="field"><label for="kv-n">Name</label><input id="kv-n" type="text" maxlength="50" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="kv-bb">Son / daughter</label><select id="kv-bb"><option>son of</option><option>daughter of</option></select></div>
+            <div class="field"><label for="kv-par">Parent's name</label><input id="kv-par" type="text" maxlength="40" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="kv-goal">Finish by <span class="opt">(optional)</span></label><input id="kv-goal" type="date"></div>
+        <div class="field"><label for="kv-by">Who is organizing <span class="opt">(optional)</span></label><input id="kv-by" type="text" maxlength="40" placeholder="The Cohen family"></div>
+      </div>
+      <p class="status" id="kv-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Divide and get a link</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 No sign-up and no server. The names exist only in the link you send.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Group Mishnah siyum: divide Mishnah or Tanakh among everyone and finish together" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/en/">All learning tools</a> · Free · No sign-up</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Divide Mishnah or Tanakh among everyone and finish together</h2>
+  <p>Choose what to learn: all six orders of the Mishnah, one seder, a tractate, a book of Tanakh or another book. Enter the learners' names, or a number of portions with names later, and get an equal division. You can ask not to split a tractate or book in the middle.</p>
+  <h3>For families and synagogues</h3>
+  <p>Add a name for the learning, a dedication in memory or for recovery, a finish date and who is organizing. Send the link to the group and print a siyum page. Every time you change a name, send it again; the latest message in the group is the updated list.</p>
+  <p>No sign-up and no server: the names exist only in the link you send. For one person's learning: <a class="gold" href="/limudim/ilui/">Mishnayot by the letters of the name (Hebrew)</a>.</p>
+  <h3>When groups divide learning</h3>
+  <p>The most common case: a Mishnah siyum for the shloshim or a yahrzeit, when family and friends divide all of the Mishnah among themselves to finish by the set day. Also: a Tehillim or Tanakh siyum for someone's recovery, learning in the merit of a soldier, finishing a tractate in the synagogue before a holiday, or a yeshiva class learning together. The six orders of the Mishnah have 63 tractates and 523 chapters, so with twenty or thirty people everyone gets a portion that can be finished in a few days.</p>
+  <h3>What you send to the group</h3>
+  <p>One message with the name of the learning, the dedication, the finish date and the division: next to each name, what they are learning. Anyone who wants to swap a portion asks the organizer, who sends the updated list. On the siyum day, print the siyum page with all the names. For one person's learning there is <a class="gold" href="/limudim/ilui/">learning for a soul and for merit (Hebrew)</a>.</p>
+  <h3>Siyum on time (Hebrew)</h3>
+  <p>See who has finished and what's left, and send a reminder.</p>
+  <h3>For the shloshim and yahrzeit (Hebrew)</h3>
+  <p>Divide Mishnayot among the family, so everyone knows their part.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you divide Mishnayot in someone's memory among the family?</summary><p>Choose all the Mishnah or part of it, enter the names, and get a division and a link for the group.</p></details>
+  <details><summary>Is the division equal?</summary><p>Yes. If you ask not to split a tractate, the portions are less equal.</p></details>
+  <details><summary>Why is there no shared checkmark for everyone?</summary><p>So that no names are stored on a server. The list exists only in the link.</p></details>
+  <details><summary>Can I print a siyum page?</summary><p>Yes.</p></details>
+  <details><summary>How many tractates are in the Mishnah?</summary><p>63 tractates with 523 chapters, in six orders.</p></details>
+  <details><summary>How long does it take a group to finish the Mishnah?</summary><p>It depends on how many people take part. With thirty people, each learns about two chapters a day for a week, so finishing by the shloshim is comfortable.</p></details>
+</section>
+<!--/seo-txt-->

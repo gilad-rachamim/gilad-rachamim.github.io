@@ -1,0 +1,31 @@
+{
+ "id": "/kesef/taktziv/",
+ "start_url": "/kesef/taktziv/?utm_source=pwa",
+ "scope": "/kesef/taktziv/",
+ "dir": "rtl",
+ "lang": "he",
+ "name": "ניהול תקציב משפחתי",
+ "short_name": "התקציב שלי",
+ "description": "תקציב, הוצאות ויעדים. נשמר רק במכשיר.",
+ "display": "standalone",
+ "background_color": "#f6f1e7",
+ "theme_color": "#0e3b43",
+ "icons": [
+  {
+   "src": "/assets/icon-kesef-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-kesef-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "הוצאה חדשה",
+   "url": "/kesef/taktziv/?add&utm_source=pwa_shortcut"
+  }
+ ]
+}

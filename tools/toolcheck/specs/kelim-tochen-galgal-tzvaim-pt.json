@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/galgal-tzvaim/pt/",
+ "steps": [
+  {
+   "click": "[data-g48-mode=\"screen\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g48-ratio]",
+  "matches": "8[.,]0\\s*(a|para|:)\\s*1\\b[^\\n]*(Suficiente|Adequado|Bom)[^\\n]*texto normal"
+ },
+ "inherit": false
+}

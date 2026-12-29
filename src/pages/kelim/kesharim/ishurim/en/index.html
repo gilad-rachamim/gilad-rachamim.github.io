@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "ishurim_en",
+ "title": "Free Online RSVP: Who Is Coming, in One List",
+ "description": "Free online RSVP list for small events: mark who is coming and see the head count. A free, unlimited tool with no ads and no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.is-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}.is-sum div{padding:.7rem .4rem;border:1px solid var(--gold-soft);border-radius:12px;text-align:center}.is-sum b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--cream)}.is-sum span{color:var(--body);font-size:.9rem}.is-list{list-style:none;display:grid;gap:.4rem;margin-top:1rem}.is-list li{display:grid;grid-template-columns:1fr auto;gap:.4rem .6rem;align-items:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.is-list .nm{font-size:1.05rem}.is-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.is-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.is-b button{font:inherit;font-size:.92rem;padding:.3rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}.is-b button[aria-pressed=true]{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold);font-weight:700}.is-b input{width:4.2rem;padding:.3rem .4rem}.is-b label{color:var(--muted);font-size:.9rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you collect RSVPs for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the guest list, mark who is coming and how many people, and send a WhatsApp reminder to anyone who did not answer. The tool does the counting.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool send messages to guests by itself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The message opens in your WhatsApp, and you choose who to send it to.\"}}, {\"@type\": \"Question\", \"name\": \"How many guests is it suited for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Small and medium events, where you know your guests and can mark them yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I paste a guest list from WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Paste the list, one name per line, and every name goes into the list.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know how many people are coming?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mark coming or not next to each guest, and you can enter the number of people. The total updates itself.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do about those who did not answer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap the ready reminder and send it to them on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and nothing needs installing.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ishurim-en.js\" defer></script>",
+ "og_title": "Free Online RSVP: Who Is Coming, in One List",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "People and relationships",
+   "/kelim/kesharim/en/"
+  ],
+  [
+   "RSVPs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free online RSVP</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A free tool: unlimited, no sign-up, no ads · <a href="/kelim/" style="color:#fff;text-decoration:underline">And hundreds more free tools (Hebrew)</a></p>
+  <p class="sub">For a small event: a brit, a bar mitzvah, an evening with friends or a Shabbat chatan. One list: who is coming, how many people, and who has not answered yet.</p>
+</header>
+<p class="note" style="text-align:center;margin:0 0 1rem">Want your guests to answer by themselves from a WhatsApp link? <a class="gold" href="/kelim/eruim/ishurim/en/">Go to RSVPs and guest list →</a></p>
+<div class="tool">
+  <form class="k-form" id="is-form" novalidate>
+    <div class="field"><label for="is-event">What is the event?</label><input id="is-event" name="event" type="text" maxlength="60" placeholder="Yossi's Shabbat chatan, Nov 21"></div>
+    <div class="field"><label for="is-names">Add guests <span class="opt">(one name per line, you can paste a list)</span></label><textarea id="is-names" maxlength="3000" placeholder="The Cohen family Danny and Ruti Grandpa and Grandma"></textarea></div>
+    <button class="btn btn-gold btn-block" type="submit">Add to the list</button>
+  </form>
+  <div class="is-sum"><div><b id="is-yes">0</b><span>people coming</span></div><div><b id="is-no">0</b><span>not coming</span></div><div><b id="is-wait">0</b><span>no answer yet</span></div></div>
+  <ul class="is-list" id="is-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="is-remind" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Reminder message for those who did not answer</a>
+    <a class="btn btn-line btn-sm" href="#" id="is-wa" target="_blank" rel="noopener">Send a summary</a>
+    <button class="btn btn-line btn-sm" type="button" id="is-clear">New event (clear)</button>
+  </div>
+  <p class="disclaimer">The message opens in WhatsApp, and there you choose who to send it to. The list is saved only on this phone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="RSVPs for a small event on your phone: who is coming, how many and who has not answered. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free RSVPs, with no system and no call center</h2>
+  <p>For a large event, people hire a paid RSVP system. For a small one, like a brit, a bar mitzvah at home, an evening with friends or a Shabbat chatan, one organized list is enough: who is coming, how many, and who has not answered yet.</p>
+  <h3>Paste your guest list</h3>
+  <p>One name per line, or paste a whole list from WhatsApp. Next to each guest, mark whether they are coming, not coming or have not answered yet, and how many people. The count at the top updates itself.</p>
+  <h3>A reminder for those who did not answer</h3>
+  <p>One tap opens a ready reminder message in WhatsApp, and you choose who to send it to. At the end, send a summary to your spouse, the caterer or the hall.</p>
+  <h3>What comes next</h3>
+  <p>Once you know who is coming, move on to the<a class="gold" href="/kelim/eruim/hoshava/en/">seating plan</a>. Design the invitation itself with the<a class="gold" href="/kelim/eruim/hazmana/en/">invitation maker</a>. The list is saved only on your phone.</p>
+  <h3>How it works</h3>
+  <p>Type the event name and paste the guest list, one name per line. You can paste a whole list from WhatsApp or Excel. Next to each name mark coming, not coming or no answer, and the number of people. The summary at the top updates itself.</p>
+  <h3>For the caterer and the hall</h3>
+  <p>"Send a summary" sends through WhatsApp how many are coming and how many have not answered, to your spouse, the caterer or the hall. As the event gets close, call only those who did not answer.</p>
+  <h3>And for a large event</h3>
+  <p>For a wedding or an event with hundreds of guests, the site has an RSVP system where guests answer by themselves from a link. This manual list is handy for a small event, where you know everyone.</p>
+  <h3>Why it's free</h3>
+  <p>Gilad Rachamim's tools are built as chesed (kindness): no payment, no ads and no sign-up, so that anyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>RSVPs for a small event</h3>
+  <p>For a birthday, a Shabbat with guests, a brit at home or a class reunion, you do not need a paid RSVP system. Paste the guest list and mark for each one whether they are coming, not coming or have not answered. You see at once how many people are coming, and send a ready reminder by WhatsApp to those who did not answer. For a large event with a designed invitation and a guest link there is <a class="gold" href="/kelim/eruim/ishurim/en/">Event RSVPs</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you collect RSVPs for free?</summary><p>Paste the guest list, mark who is coming and how many people, and send a WhatsApp reminder to anyone who did not answer. The tool does the counting.</p></details>
+  <details><summary>Does the tool send messages to guests by itself?</summary><p>No. The message opens in your WhatsApp, and you choose who to send it to.</p></details>
+  <details><summary>How many guests is it suited for?</summary><p>Small and medium events, where you know your guests and can mark them yourself.</p></details>
+  <details><summary>Do you keep my list?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Can I paste a guest list from WhatsApp?</summary><p>Yes. Paste the list, one name per line, and every name goes into the list.</p></details>
+  <details><summary>How do I know how many people are coming?</summary><p>Mark coming or not next to each guest, and you can enter the number of people. The total updates itself.</p></details>
+  <details><summary>What do I do about those who did not answer?</summary><p>Tap the ready reminder and send it to them on WhatsApp.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and nothing needs installing.</p></details>
+</section>
+<!--/seo-txt-->

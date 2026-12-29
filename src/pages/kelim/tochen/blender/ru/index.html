@@ -1,0 +1,221 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_blender_ru",
+ "title": "Уроки Blender на русском: 3D вместе с Claude",
+ "description": "Уроки Blender на русском: напишите Claude одну фразу и получите 3D-сцену. 9 примеров с кодом и файлами можно скачать бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bl-card{margin:0 0 1.6rem}.bl-card img,.bl-card video,.bl-pair img,.bl-hero img,.bl-hero video{display:block;width:100%;height:auto;border-radius:14px}.bl-prompt{border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:.7rem 0;line-height:1.8}.bl-acts{display:flex;flex-wrap:wrap;gap:.5rem}.bl-note{color:var(--body)}.bl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:.6rem 0 1.4rem}.bl-pair figure{margin:0}.bl-pair figcaption{padding:.35rem 0;font-weight:700}.bl-offer{border:2px solid var(--gold);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0;text-align:center;line-height:1.8}.bl-offer .btn{min-height:48px}.bl-steps li{margin:0 0 .5rem;line-height:1.8}.bl-road{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.bl-road a{border:1px solid var(--gold);border-radius:999px;padding:.4rem .9rem;text-decoration:none}.seo-txt p.bl-code{color:#f4f1e8}.bl-code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0e1628;color:#f4f1e8;border-radius:10px;padding:10px 12px;overflow-x:auto}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Нужно ли уметь программировать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Вы словами пишете, чего хотите, а Claude пишет код. Его стоит читать — так быстро понимаешь, какая строка что меняет.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько это стоит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Blender полностью бесплатен. Согласно официальной инструкции, подключение к Claude тоже доступно на любом тарифе, включая бесплатный, где есть ограниченный лимит сообщений. Платить нужно, только если хотите подписку побольше или видеомодель, которая превращает картинку в «живую» съёмку.\"}}, {\"@type\": \"Question\", \"name\": \"Какой нужен компьютер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Построить сцену легко. Тяжёлая часть — рендер (просчёт изображения): без хорошей видеокарты одна картинка может считаться много минут. Во время проб можно снизить сэмплы до 32, а размер — до 50 процентов.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли с телефона?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Установить Blender на телефон нельзя. Здесь можно читать и копировать запросы, но строить нужно на компьютере.\"}}, {\"@type\": \"Question\", \"name\": \"Зачем строить кодом, а не попросить генератор видео?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Когда просишь генератор о мелкой правке, он может перерисовать всё заново. В мире, построенном кодом, меняется одно число, а всё остальное остаётся в точности как было.\"}}, {\"@type\": \"Question\", \"name\": \"Иврит выходит задом наперёд, что делать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Попросите Claude перевернуть порядок букв в коде, как в примере на странице. Строки, где иврит смешан с цифрами или английским, лучше добавлять после рендера в программе монтажа.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли использовать изображения для своего бизнеса?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Скачанные отсюда файлы можно свободно менять и использовать. К самим программам применяются условия Blender и Anthropic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/blender-guide-ru.js\" defer></script>",
+ "og_title": "Уроки Blender на русском: 3D вместе с Claude",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Уроки Blender",
+   null
+  ]
+ ],
+ "og_image": "blender/og.jpg"
+} -->
+<header class="k-hero">
+  <h1>Уроки Blender на русском: 3D и видео вместе с Claude</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Благотворительный проект: бесплатно, без ограничений, без регистрации, без рекламы. Из проекта инструментов Гилада Рахамима.</p>
+  <p class="sub">Вы словами описываете, чего хотите, Claude пишет код, а Blender превращает его в целый мир. Обновлено: 24.12.2026.</p>
+</header>
+
+<section class="k-sec bl-hero">
+  <video controls playsinline preload="none" width="1080" height="1350" style="aspect-ratio:4/5;max-width:22rem;margin-inline:auto" poster="/assets/blender/promo-4x5.jpg" aria-label="Короткий ролик об этом руководстве, 18 секунд" data-promo><source src="/assets/blender/promo-4x5.mp4" type="video/mp4"></video>
+  <p class="bl-note" style="text-align:center">18 секунд, и приступаем. <a href="#p-island">К первому примеру и файлам</a></p>
+</section>
+
+<section class="k-sec"><nav class="bl-road" aria-label="Карта руководства"><a href="#s-install">1. Установка</a><a href="#s-first">2. Первая сцена</a><a href="#bl-p">3. 9 примеров</a><a href="#s-change">4. Меняем строку</a><a href="#s-video">5. Видео</a><a href="#s-bugs">Проблемы</a></nav></section>
+
+<section class="k-sec seo-txt">
+  <h2>Что такое Blender и зачем подключать к нему Claude</h2>
+  <p>Blender — это бесплатная программа для 3D с открытым исходным кодом: сцена, материалы, освещение, камера и анимация. Почти каждая кнопка в ней — это ещё и команда на языке Python, поэтому Claude, который пишет код, может построить в ней целую сцену по описанию на русском. Чтобы начать, не нужно изучать сотни кнопок.</p>
+  <p>Главное преимущество перед генераторами картинок и видео — контроль. Хотите, чтобы солнце на закате стояло ниже? Меняете одно число. Остров, пальмы и камера остаются на месте. За каждую попытку платить не нужно, а результат повторяется в точности.</p>
+  <p>А что хуже: людей, лица и волосы построить кодом очень трудно. Если нужно изображение настоящего человека, лучше взять фотографию или видеомодель.</p>
+
+  <h2 id="s-install">Установка: два способа</h2>
+  <h3>Простой способ: копировать код (советуем для начала)</h3>
+  <ol class="bl-steps">
+    <li>Скачайте Blender с<a href="https://www.blender.org/download/" rel="noopener">blender.org/download</a> и установите. Мы проверяли на версии 5.2 LTS.</li>
+    <li>Откройте Claude на сайте или в приложении и напишите, что нужно построить. Добавьте: «напиши скрипт Python для Blender 5.2».</li>
+    <li>В Blender откройте вкладку Scripting, нажмите New, вставьте код и нажмите Run Script (треугольник).</li>
+    <li>Нажмите F12, чтобы просчитать изображение, а затем Image и Save As, чтобы сохранить его.</li>
+  </ol>
+  <h3>Способ с подключением: Claude работает прямо внутри Blender</h3>
+  <p>Есть официальный коннектор (connector), созданный разработчиками Blender. Согласно <a href="https://claude.com/resources/tutorials/using-the-blender-connector-in-claude" rel="noopener">официальной инструкции</a> нужны Claude Desktop (на любом тарифе, в том числе бесплатном) и Blender 4.2 или новее.</p>
+  <ol class="bl-steps">
+    <li>В Claude Desktop откройте список коннекторов (Connectors), найдите Blender и добавьте его.</li>
+    <li>Откройте <a href="https://www.blender.org/lab/mcp-server/" rel="noopener">страницу расширения на сайте Blender</a>и дважды перетащите ссылку для установки в окно Blender: в первый раз она добавит репозиторий, во второй — установит расширение.</li>
+    <li>В Blender: Edit, затем Preferences, затем Add-ons. Найдите расширение и нажмите запуск сервера (start MCP server).</li>
+    <li>Вернитесь в Claude и попросите, например: «посмотри на открытую сцену и добавь остров с пальмами».</li>
+  </ol>
+  <p>Мы сами проверили подключение с официальным расширением версии 1.0.3: сервер запустился, показал 26 инструментов, а выполнение кода через него добавило объект в сцену. Установку через экраны Claude Desktop и ограничения бесплатного тарифа мы не проверяли.</p>
+  <p><b>Важно:</b> через это подключение Claude выполняет код на вашем компьютере. Сохраняйте файл перед большой просьбой и не подключайте его к единственному файлу, у которого нет копии.</p>
+
+  <h2>Как написать хороший запрос: 5 частей</h2>
+  <ol class="bl-steps">
+    <li><b>Что:</b> «маленький остров с пальмами».</li>
+    <li><b>Детали:</b> цвета, материалы и количество.</li>
+    <li><b>Свет:</b> «оранжевый закат», «студийное освещение».</li>
+    <li><b>Камера:</b> откуда смотрим и движется ли она.</li>
+    <li><b>Что можно будет менять:</b> «высоту солнца вынеси в переменную в начале кода».</li>
+  </ol>
+  <h3>Рабочий лист для печати или заполнения на компьютере</h3>
+  <p>Скачайте <a href="/assets/blender/blender-daf-avoda.pdf" download data-dl>рабочий лист (PDF)</a>, откройте <a href="/kelim/machshev/milui-tofes-pdf/ru/">инструмент заполнения PDF-форм</a>, выберите скачанный файл, нажимайте на каждую строку и пишите. Можно и распечатать и заполнить ручкой.</p>
+
+  <h2 id="s-first">Первая сцена за 10 минут</h2>
+  <p>Вставьте в Claude такой запрос:</p>
+  <p class="bl-prompt" id="t-first">Напиши скрипт Python для Blender 5.2: деревянный стол, на нём оранжевая кружка и синяя книга, тёплый свет сбоку и камера, которая смотрит сверху по диагонали. Движок Cycles. Сначала очисти сцену.</p>
+  <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-first" data-copied="Скопировано ✓">📋 Скопировать запрос</button></p>
+  <p>Запустите код, нажмите F12 — и увидите картинку. Что-то не понравилось? Напишите Claude «кружка слишком высокая» или «свет холоднее» и запустите снова. Если появилась красная ошибка, скопируйте её в Claude как есть. Вот и весь цикл: просим, запускаем, смотрим, исправляем.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="bl-p">
+  <h2 id="bl-p">9 проверенных запросов с результатами</h2>
+  <p>Для каждого запроса Claude написал код, мы запустили его в Blender 5.2 LTS, и вот что получилось. У вас результат выйдет немного другим, и это нормально. Если нужен точно такой же, скачайте код или файл. <a href="/assets/blender/blender-guide.zip" download data-dl>Скачать всё одним файлом</a>.</p>
+  <article class="bl-card" id="p-island">
+    <h3>1. Остров с пальмами на закате</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/island.webp" aria-label="Анимация: остров с пальмами на закате"><source src="/assets/blender/island.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-island">Построй мне в Blender маленький остров с песком и травой, три наклонённые пальмы, море с мягкими волнами и оранжевое заходящее солнце. Высоту солнца вынеси в одну переменную в начале кода. Камера медленно облетает остров, 4 секунды.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-island" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/island.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/island.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Код вычисляет высоту острова в функции и строит одну пальму, которая повторяется три раза в других размерах.</p>
+  </article>
+  <article class="bl-card" id="p-hanukkah">
+    <h3>2. Золотая ханукия со свечами</h3>
+    <img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Результат: золотая ханукия со свечами">
+    <p class="bl-prompt" id="t-hanukkah">Построй золотую ханукию с восемью ветвями и шамашем посередине, свечи с пламенем, которое действительно светит, деревянный стол и тёмно-синий вечерний фон. Количество горящих свечей — в одной переменной.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hanukkah" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Каждое пламя — это ещё и маленький источник света, поэтому золото его отражает.</p>
+  </article>
+  <article class="bl-card" id="p-gift">
+    <h3>3. Подарочная коробка с конфетти</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/gift.webp" aria-label="Анимация: подарочная коробка с конфетти"><source src="/assets/blender/gift.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-gift">Построй красную подарочную коробку с золотой лентой и бантом, разноцветное конфетти в воздухе, три цветных источника света и глубину резкости. Камера вращается вокруг неё.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-gift" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/gift.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/gift.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Подходит для заставки к ролику об акции или к поздравлению.</p>
+  </article>
+  <article class="bl-card" id="p-chart">
+    <h3>4. 3D-диаграмма доходов и расходов</h3>
+    <img src="/assets/blender/chart.webp" width="1200" height="900" loading="lazy" alt="Результат: 3D-диаграмма доходов и расходов">
+    <p class="bl-prompt" id="t-chart">Преврати эти числа в трёхмерную диаграмму: доходы зелёным, расходы красным, шесть месяцев, а перед каждым месяцем стопка монет по размеру прибыли.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-chart" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/chart.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/chart.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Замените две строки с числами своими данными и запустите снова.</p>
+  </article>
+  <article class="bl-card" id="p-hebrew">
+    <h3>5. 3D-надпись на иврите</h3>
+    <img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Результат: 3D-надпись на иврите">
+    <p class="bl-prompt" id="t-hebrew">Напиши в Blender «<span lang="he" dir="rtl">שלום עולם</span>» толстыми золотыми буквами и маленькую белую строчку под ними, на блестящем полу. Учти, что иврит должен идти в правильном направлении.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hebrew" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/hebrew.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/hebrew.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Это самая частая проблема, и исправляется она одной строкой (дальше на странице).</p>
+  </article>
+  <article class="bl-card" id="p-forest">
+    <h3>6. Целый лес из одного дерева</h3>
+    <img src="/assets/blender/forest.webp" width="1200" height="900" loading="lazy" alt="Результат: целый лес из одного дерева">
+    <p class="bl-prompt" id="t-forest">Построй пейзаж с холмами и озером и расставь на нём 1600 хвойных деревьев четырёх оттенков. Построй одно дерево и размножь его, чтобы файл остался лёгким.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-forest" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/forest.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/forest.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Копии используют одну и ту же структуру, поэтому 1600 деревьев не нагружают компьютер.</p>
+  </article>
+  <article class="bl-card" id="p-room">
+    <h3>7. Маленькая комната в изометрии</h3>
+    <img src="/assets/blender/room.webp" width="1200" height="900" loading="lazy" alt="Результат: маленькая комната в изометрии">
+    <p class="bl-prompt" id="t-room">Построй маленькую гостиную с видом сверху по диагонали: синий диван, деревянный стол, полка с разноцветными книгами, цветок в горшке, горящая лампа и картина на стене.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-room" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/room.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/room.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Удобно, чтобы спланировать расстановку мебели или проиллюстрировать урок.</p>
+  </article>
+  <article class="bl-card" id="p-bottle">
+    <h3>8. Предметная съёмка: стеклянная бутылка</h3>
+    <img src="/assets/blender/bottle.webp" width="1200" height="1200" loading="lazy" alt="Результат: предметная съёмка стеклянной бутылки">
+    <p class="bl-prompt" id="t-bottle">Создай роскошную предметную фотографию: стеклянная бутылка янтарного цвета с этикеткой и золотой пробкой на тёмном блестящем полу, вокруг листья, студийный свет.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-bottle" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/bottle.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/bottle.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Стекло просчитывается луч за лучом, поэтому отражения настоящие.</p>
+  </article>
+  <article class="bl-card" id="p-balls">
+    <h3>9. Анимация: прыгающие шары</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/balls.webp" aria-label="Анимация: прыгающие шары"><source src="/assets/blender/balls.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-balls">Создай анимацию из пяти разноцветных шаров, которые прыгают один за другим и слегка сплющиваются при ударе о пол. 3 секунды.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-balls" data-copied="Скопировано ✓">📋 Скопировать запрос</button>
+      <a class="btn btn-line" href="/assets/blender/balls.py" download data-dl>⬇️ Код</a>
+      <a class="btn btn-line" href="/assets/blender/balls.blend" download data-dl>⬇️ Файл Blender</a></p>
+    <p class="bl-note">Первый урок анимации: тайминг и сжатие.</p>
+  </article>
+  <aside class="bl-offer" id="ptiach">
+    <h3>Нужна 3D-заставка для бизнеса? Сделаю за символическую плату</h3>
+    <p>Нет времени устанавливать и пробовать? Напишите мне название бизнеса и что должно появиться, и я сделаю вам короткую заставку. Цену согласуем заранее, до начала работы. Руководство и файлы выше остаются бесплатными.</p>
+    <p><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%AA%D7%99%D7%97%20%D7%AA%D7%9C%D7%AA%20%D7%9E%D7%9E%D7%93%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.%0A%D7%A9%D7%9D%20%D7%94%D7%A2%D7%A1%D7%A7%3A%0A%D7%9E%D7%94%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%95%D7%A4%D7%99%D7%A2%3A" target="_blank" rel="noopener" data-offer>💬 Написать мне в WhatsApp</a></p>
+    <p class="bl-note">Ещё инструменты для ролика о бизнесе: <a href="/kelim/tochen/studio/ru/">Студия для создания контента</a> · <a href="/kelim/tochen/collage/ru/">Коллаж из фото</a> · <a href="/kelim/tochen/ru/">Все инструменты для контента</a></p>
+  </aside>
+</section>
+
+<section class="k-sec seo-txt">
+  <h2 id="s-change">Правка в одну строку: до и после</h2>
+  <h3>Высота солнца</h3>
+  <p class="bl-code">SUN_H = 14 &rarr; SUN_H = 3</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/island_still.webp" width="1200" height="900" loading="lazy" alt="Остров на закате: до"><figcaption>Солнце на высоте 14 градусов</figcaption></figure><figure><img src="/assets/blender/island_low.webp" width="1200" height="900" loading="lazy" alt="Остров на закате: после"><figcaption>Солнце на высоте 3 градуса</figcaption></figure></div>
+  <h3>Сколько свечей горит</h3>
+  <p class="bl-code">LIT = 8 &rarr; LIT = 2</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Ханукия: до"><figcaption>Все свечи</figcaption></figure><figure><img src="/assets/blender/hanukkah_2.webp" width="1200" height="900" loading="lazy" alt="Ханукия: после"><figcaption>Две свечи и шамаш</figcaption></figure></div>
+  <h3>Перевёрнутый иврит</h3>
+  <p class="bl-code">FIX = False &rarr; FIX = True</p>
+  <p>Blender 5.2 в нашем запуске нарисовал буквы слева направо. Переворот в коде выглядит так: <span dir="ltr">t[::-1]</span>.</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hebrew_bad.webp" width="1200" height="900" loading="lazy" alt="Надпись на иврите: до"><figcaption>Без исправления: задом наперёд</figcaption></figure><figure><img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Надпись на иврите: после"><figcaption>С исправлением</figcaption></figure></div>
+
+  <h2 id="s-video">Платный вариант: превратить картинку в «живую» съёмку</h2>
+  <p>Blender даёт контроль: положение, камеру и тайминг. Видеомодель может наложить поверх этого движение и вид настоящей съёмки. Мы взяли изображение острова, отправили его в модель <span dir="ltr">p-video</span> (через RunPod) и попросили добавить движение волн и пальм.</p>
+  <video controls muted loop playsinline preload="none" width="1280" height="704" poster="/assets/blender/island_ai.webp" aria-label="Изображение острова после видеомодели"><source src="/assets/blender/island_ai.mp4" type="video/mp4"></video>
+  <p><b>Фактическая стоимость:</b> 0,10 доллара за 5 секунд — это примерно 0,33 ₪ (курс 3,31 ₪ за доллар, 24.12.2026). Каждая новая попытка оплачивается заново. Поэтому стоит довести всё до ума в Blender и только потом отправлять.</p>
+  <p>Обратите внимание: видеомодель рисует каждый пиксель заново, поэтому мелкий текст и тонкие детали могут измениться. Перед публикацией сравните с исходным изображением. Другие руководства: <a href="/kelim/tochen/studio/ru/">Студия для создания контента</a>.</p>
+
+  <h2 id="s-bugs">Частые проблемы</h2>
+  <h3>«Код упал с ошибкой»</h3>
+  <p>Обычно это код, написанный для старой версии Blender. Скопируйте ошибку в Claude и укажите свою версию.</p>
+  <h3>Картинка чёрная</h3>
+  <p>Не хватает света или камера смотрит в другую сторону. Попросите: «добавь солнце и направь камеру на объект».</p>
+  <h3>Рендер идёт медленно, а компьютер греется</h3>
+  <p>В Render Properties уменьшите количество сэмплов (Samples), а Resolution снизьте до 50 процентов. В Preferences, затем System, включите видеокарту. Изображения на этой странице мы просчитывали на сервере с мощной видеокартой, а не на домашнем компьютере.</p>
+  <h3>Предупреждение о HIP в чёрном окне</h3>
+  <p>У нас появилось предупреждение <span dir="ltr">HIPEW initialization failed</span> на компьютере с видеокартой NVIDIA. Рендер работал как обычно.</p>
+  <h3>Подключение к Claude не работает</h3>
+  <p>Проверьте, что Blender открыт, сервер в расширении запущен и вы работаете в Claude Desktop, а не на сайте.</p>
+
+  <h2>Благодарности</h2>
+  <p>Идея руководства пришла из <a href="https://www.facebook.com/reel/1699314068499643/" rel="noopener">ролика Yuval Avidani</a> о том, как строить мир кодом, прежде чем генерировать. Руководство, сцены и файлы у нас сделаны отдельно.</p>
+  <p>Ещё из проекта: <a href="/kelim/tochen/ru/">Инструменты для контента</a>, <a href="/kelim/tochen/studio/ru/">Студия</a>, <a href="/kelim/tichnut/ru/">Инструменты для программирования</a>, <a href="/kelim/tichnut/gpu/ru/">Калькулятор GPU</a>, <a href="/kelim/tochen/collage/ru/">Коллаж из фото</a>, <a href="/kelim/bakasha/ru/">Попросить недостающий инструмент</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Нужно ли уметь программировать?</summary><p>Нет. Вы словами пишете, чего хотите, а Claude пишет код. Его стоит читать — так быстро понимаешь, какая строка что меняет.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Blender полностью бесплатен. Согласно официальной инструкции, подключение к Claude тоже доступно на любом тарифе, включая бесплатный, где есть ограниченный лимит сообщений. Платить нужно, только если хотите подписку побольше или видеомодель, которая превращает картинку в «живую» съёмку.</p></details>
+  <details><summary>Какой нужен компьютер?</summary><p>Построить сцену легко. Тяжёлая часть — рендер (просчёт изображения): без хорошей видеокарты одна картинка может считаться много минут. Во время проб можно снизить сэмплы до 32, а размер — до 50 процентов.</p></details>
+  <details><summary>Можно ли с телефона?</summary><p>Установить Blender на телефон нельзя. Здесь можно читать и копировать запросы, но строить нужно на компьютере.</p></details>
+  <details><summary>Зачем строить кодом, а не попросить генератор видео?</summary><p>Когда просишь генератор о мелкой правке, он может перерисовать всё заново. В мире, построенном кодом, меняется одно число, а всё остальное остаётся в точности как было.</p></details>
+  <details><summary>Иврит выходит задом наперёд, что делать?</summary><p>Попросите Claude перевернуть порядок букв в коде, как в примере на странице. Строки, где иврит смешан с цифрами или английским, лучше добавлять после рендера в программе монтажа.</p></details>
+  <details><summary>Можно ли использовать изображения для своего бизнеса?</summary><p>Скачанные отсюда файлы можно свободно менять и использовать. К самим программам применяются условия Blender и Anthropic.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" style="text-align:center">
+  <p><button type="button" class="btn btn-gold" data-share-tool="wa">📤 Отправить руководство другу в WhatsApp</button></p>
+</section>

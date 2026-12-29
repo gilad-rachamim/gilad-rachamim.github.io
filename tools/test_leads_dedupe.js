@@ -56,7 +56,8 @@ test('סדרת המתנה: "לא רלוונטי" בשורה אחת עוצר את
 });
 
 test('סדרת המתנה: ארבע שורות – כל שלב פעם אחת, גם אחרי ששורה חדשה סיימה', () => {
-  const t = setup(); for (let i = 0; i < 4; i++) t.gift({ 'מייל': 'g@x.test' });
+  const t = setup(); t.world.props.CONT_ON = '0';                    // השבועי שאחרי הסדרה נבדק ב-test_leads_continue.js
+  for (let i = 0; i < 4; i++) t.gift({ 'מייל': 'g@x.test' });
   for (let d = 2; d <= 31; d++) { t.run(d); t.run(d, 16); }
   assert.strictEqual(t.sent().length, 14);                         // הסדרה היומית D1..D14 (מ-3.12)
   assert.strictEqual(new Set(t.sent().map((m) => m.subject)).size, 14);

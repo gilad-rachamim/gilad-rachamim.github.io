@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "eruim_hachana_ru",
+ "title": "Чек-лист подготовки к свадьбе: бюджет и платежи",
+ "description": "Чек-лист подготовки к свадьбе, бар-мицве или брит-миле: поставщики и расходы с оплаченным и остатком, задачи за месяц и неделю. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как составить бюджет свадьбы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Записывайте каждый расход с поставщиком и ценой, отмечайте оплаченное и сравнивайте с общей суммой, которую вы решили. Инструмент складывает сам и показывает, сколько осталось оплатить.\"}}, {\"@type\": \"Question\", \"name\": \"Что нужно сделать за неделю до свадьбы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В инструменте есть список задач по срокам: за месяц, за неделю, за день и в сам день. Можно добавлять свои задачи.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент даёт финансовые советы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он только складывает то, что вы пишете, и напоминает, что сделать.\"}}, {\"@type\": \"Question\", \"name\": \"Вы храните данные?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё сохраняется только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент показывает, сколько осталось оплатить?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Для каждого расхода вы пишете, сколько он стоит и сколько уже оплачено, а инструмент складывает и показывает остаток.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hachana-ru.js\" defer></script>",
+ "og_title": "Бюджет и задачи мероприятия",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Планирование праздника",
+   "/kelim/eruim/ru/"
+  ],
+  [
+   "Бюджет и задачи",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Чек-лист подготовки к свадьбе: бюджет и задачи до праздника</h1>
+  <p class="sub">Что нужно, у кого, сколько стоит и что уже оплачено. И что делать за месяц, за неделю и за день, чтобы в день праздника не пришлось ничего держать в голове.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hc-demo" hidden><span>Это пример с вымышленными именами и суммами, чтобы было понятно, как это выглядит. Впишите свои или очистите и начните.</span><button class="btn btn-line btn-sm" type="button" id="hc-demo-x">Очистить и начать</button></div>
+  <div class="k-form">
+    <div class="er-two">
+      <div class="field"><label for="hc-title">Какой праздник?</label><input id="hc-title" type="text" maxlength="70" placeholder="Свадьба Ноа и Эвьятара"></div>
+      <div class="field"><label for="hc-date">Дата праздника</label><input id="hc-date" type="date"></div>
+    </div>
+    <div class="field"><label for="hc-budget">Сколько всего вы решили потратить? <span class="opt">(необязательно)</span></label><input id="hc-budget" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 60000"></div>
+  </div>
+  <section class="er-sec"><h2>Расходы и поставщики</h2>
+    <div class="er-sum" id="hc-sum"></div>
+    <form class="k-form" id="hc-form" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-what">Что</label><input id="hc-what" type="text" maxlength="50" placeholder="Фотограф" list="hc-whats"></div>
+        <div class="field"><label for="hc-who">У кого <span class="opt">(поставщик)</span></label><input id="hc-who" type="text" maxlength="50" placeholder="Студия «Ор»"></div>
+      </div>
+      <div class="er-two">
+        <div class="field"><label for="hc-cost">Сколько стоит</label><input id="hc-cost" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="hc-paid">Сколько уже оплачено</label><input id="hc-paid" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <datalist id="hc-whats"><option value="אולם וקייטרינג"><option value="צלם"><option value="די-ג'יי ומוזיקה"><option value="הזמנות"><option value="שמלה וחליפה"><option value="איפור ושיער"><option value="פרחים ועיצוב"><option value="טבעות"><option value="הסעות"><option value="מתנות לאורחים"></datalist>
+      <button class="btn btn-gold btn-block" type="submit">Добавить расход</button>
+      <p class="res" id="hc-msg" aria-live="polite"></p>
+    </form>
+    <div id="hc-list"></div>
+  </section>
+  <section class="er-sec"><h2>Что делаем и когда</h2>
+    <p class="er-hint" id="hc-when"></p>
+    <div id="hc-phases"></div>
+    <form class="k-form" id="hc-tform" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-task">Новая задача</label><input id="hc-task" type="text" maxlength="80" placeholder="Утвердить меню с залом"></div>
+        <div class="field"><label for="hc-phase">Когда</label><select id="hc-phase"><option value="m">За месяц</option><option value="w">За неделю</option><option value="d">За день</option><option value="h">В сам день</option></select></div>
+      </div>
+      <button class="btn btn-line btn-block" type="submit">+ Добавить задачу</button>
+    </form>
+  </section>
+  <div class="er-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить сводку</a>
+    <button class="btn btn-line btn-sm" type="button" id="hc-print">Распечатать</button>
+  </div>
+</div>
+<div id="hc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Все суммы — то, что вы вписываете. Инструмент только складывает и напоминает: он не даёт финансовых советов и не рекомендует поставщиков. Всё сохраняется только в этом телефоне.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бюджет и задачи для праздника: что нужно, сколько стоит, что оплачено и что делать за месяц, за неделю и за день. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Бюджет свадьбы и мероприятия без Excel</h2>
+  <p>Перед свадьбой, бар-мицвой или брит-милой десятки поставщиков, платежей и задач. Инструмент собирает всё на одной странице: что нужно, у кого, сколько стоит, сколько уже оплачено и сколько осталось.</p>
+  <h3>Расходы и поставщики</h3>
+  <p>Записывайте каждый расход: зал, фотограф, диджей, приглашения, платье. Рядом с каждым поставщик, цена и что уже оплачено. Можно указать и общий бюджет, который вы решили. Суммы — то, что пишете вы, и инструмент не рекомендует поставщиков.</p>
+  <h3>Что делаем и когда</h3>
+  <p>Задачи расставлены по срокам: за месяц, за неделю, за день и в сам день, с датами от дня праздника. Так в сам день не нужно ничего помнить.</p>
+  <h3>Делитесь и печатайте</h3>
+  <p>Отправьте сводку в WhatsApp жениху или невесте и родителям или распечатайте. Ещё для праздника: <a class="gold" href="/kelim/eruim/tochnit/ru/">план мероприятия</a>, <a class="gold" href="/kelim/eruim/hoshava/ru/">рассадка гостей</a> и<a class="gold" href="/kelim/eruim/hazmana/ru/">бесплатные приглашения</a>.</p>
+  <h3>Как составить бюджет мероприятия</h3>
+  <p>Начните с общей суммы, которую вы решили, если она есть. Затем добавьте каждый расход с поставщиком и ценой, а при внесении аванса укажите, сколько оплачено. Инструмент всё складывает и показывает, сколько расходы в сумме, сколько уже оплачено и сколько осталось. Всё это можно и распечатать.</p>
+  <h3>Задачи по срокам</h3>
+  <p>Для каждой задачи выберите когда: за месяц, за неделю, за день или в сам день. Дата считается от дня праздника, так что видно, до какого числа нужно всё закрыть. В сам день список на сегодня показывает, что ещё осталось.</p>
+  <h3>Поделитесь с теми, кто помогает</h3>
+  <p>Отправьте сводку в WhatsApp жениху или невесте и родителям или распечатайте. Всё хранится в телефоне, без регистрации, и никто, кроме вас, не видит суммы.</p>
+  <h3>Сколько это стоит?</h3>
+  <p>Ничего. Сайт создан как благотворительный проект, без рекламы и сбора данных, и регистрироваться не нужно. Если инструмент помог, отправьте его другу. А если вам чего-то не хватает, <a class="gold" href="/kelim/bakasha/ru/">напишите, какой инструмент построить</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как составить бюджет свадьбы?</summary><p>Записывайте каждый расход с поставщиком и ценой, отмечайте оплаченное и сравнивайте с общей суммой, которую вы решили. Инструмент складывает сам и показывает, сколько осталось оплатить.</p></details>
+  <details><summary>Что нужно сделать за неделю до свадьбы?</summary><p>В инструменте есть список задач по срокам: за месяц, за неделю, за день и в сам день. Можно добавлять свои задачи.</p></details>
+  <details><summary>Инструмент даёт финансовые советы?</summary><p>Нет. Он только складывает то, что вы пишете, и напоминает, что сделать.</p></details>
+  <details><summary>Вы храните данные?</summary><p>Нет. Всё сохраняется только в вашем телефоне.</p></details>
+  <details><summary>Инструмент показывает, сколько осталось оплатить?</summary><p>Да. Для каждого расхода вы пишете, сколько он стоит и сколько уже оплачено, а инструмент складывает и показывает остаток.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

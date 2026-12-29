@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "tefillin_ir_en",
+ "title": "Tefillin time in Kfar Saba – See It Today | Gilad Rachamim's tools",
+ "description": "Tefillin time in Kfar Saba: today's misheyakir and sunset, a year-round table and reminders. See your window now, free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"From what time can tefillin be put on in Kfar Saba today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On 26.11.2026, in Kfar Saba you can start from misheyakir at 05:24, and according to some contemporary halachic authorities from 05:22. For any other day in Kfar Saba, see the table on this page.\"}}, {\"@type\": \"Question\", \"name\": \"Until what time can tefillin be put on in Kfar Saba?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Until sunset in Kfar Saba: on 26.11.2026 at 16:36, and over the year between 16:35 and 19:50.\"}}, {\"@type\": \"Question\", \"name\": \"When is misheyakir in Kfar Saba earliest, and when is it latest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The earliest in Kfar Saba is on 14.6.2027, at 04:33. The latest is on 30.10.2027, at 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"How much time is there in Kfar Saba to put on tefillin on a short winter day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Between misheyakir and sunset in Kfar Saba, the shortest day of the year has 10 hours and 58 minutes (21.12.2026, 05:41 to 16:39), and the longest has 15 hours and 16 minutes (21.6.2027, 04:34 to 19:49).\"}}, {\"@type\": \"Question\", \"name\": \"How do tefillin times in Kfar Saba differ from Jerusalem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the end of June, misheyakir in Kfar Saba is at almost the same minute as in Jerusalem, and sunset is two minutes after Jerusalem. At the end of December, misheyakir in Kfar Saba is two minutes after Jerusalem, and sunset is at almost the same minute as in Jerusalem.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a tefillin reminder for Kfar Saba?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the tool, tap \\\"Six-month calendar for Kfar Saba\\\" and open the file on your phone. Each reminder is calculated from that day's sunset in Kfar Saba, free and with no sign-up.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-en.js\" defer></script>",
+ "og_title": "Tefillin time in Kfar Saba: misheyakir to sunset",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Order of putting on tefillin",
+   "/kodesh/tefillin/en/"
+  ],
+  [
+   "Kfar Saba",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tefillin time in Kfar Saba: from when until when</h1>
+  <p class="sub">Today's misheyakir and sunset in Kfar Saba, the time left, a reminder and a full-year table. Free, no sign-up, no ads.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="32.18,34.91" data-name="Kfar Saba">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Checking sunset in Kfar Saba…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">I put on tefillin ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">I was exempt today</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="The past week. Tap a past day: I put them on / I was exempt"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>points</span><b id="tf-lvl">First step</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Location:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 My location</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Reminder before sunset in Kfar Saba</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Six-month calendar for Kfar Saba</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Turn on phone notifications</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tefillin time in Kfar Saba today, 26.11.2026</h2>
+  <p>In Kfar Saba today, tefillin can be put on from <bdi>05:24</bdi> (misheyakir) until <bdi>16:36</bdi> (sunset), and netz (sunrise) in Kfar Saba is at <bdi>06:18</bdi>. According to some contemporary halachic authorities (66 proportional minutes before netz), the time in Kfar Saba begins at <bdi>05:22</bdi>, and anyone who wishes to rely on this should ask their rabbi.</p>
+  <h3>Full-year tefillin timetable for Kfar Saba</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Table of tefillin times in Kfar Saba"><table class="tf-tbl">
+  <caption>Tefillin times in Kfar Saba, December 2026 to November 2027, in Israel time (including daylight saving time).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Early*</th><th scope="col">Misheyakir</th><th scope="col">Sunrise</th><th scope="col">Sunset</th><th scope="col">Stars</th></tr></thead>
+  <tbody>
+<tr><th scope="row">December 1</th><td>05:27</td><td>05:28</td><td>06:23</td><td>16:35</td><td>17:14</td></tr>
+<tr><th scope="row">December 15</th><td>05:38</td><td>05:38</td><td>06:33</td><td>16:37</td><td>17:17</td></tr>
+<tr><th scope="row">January 1</th><td>05:45</td><td>05:46</td><td>06:41</td><td>16:46</td><td>17:26</td></tr>
+<tr><th scope="row">January 15</th><td>05:45</td><td>05:47</td><td>06:41</td><td>16:57</td><td>17:37</td></tr>
+<tr><th scope="row">February 1</th><td>05:35</td><td>05:41</td><td>06:34</td><td>17:13</td><td>17:51</td></tr>
+<tr><th scope="row">February 15</th><td>05:22</td><td>05:31</td><td>06:23</td><td>17:26</td><td>18:03</td></tr>
+<tr><th scope="row">March 1</th><td>05:05</td><td>05:17</td><td>06:08</td><td>17:37</td><td>18:14</td></tr>
+<tr><th scope="row">March 15</th><td>04:45</td><td>05:00</td><td>05:51</td><td>17:48</td><td>18:24</td></tr>
+<tr><th scope="row">April 1</th><td>05:20</td><td>05:38</td><td>06:29</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">April 15</th><td>05:00</td><td>05:19</td><td>06:11</td><td>19:09</td><td>19:47</td></tr>
+<tr><th scope="row">May 1</th><td>04:40</td><td>05:00</td><td>05:54</td><td>19:20</td><td>19:59</td></tr>
+<tr><th scope="row">May 15</th><td>04:27</td><td>04:46</td><td>05:43</td><td>19:30</td><td>20:11</td></tr>
+<tr><th scope="row">June 1</th><td>04:17</td><td>04:35</td><td>05:34</td><td>19:41</td><td>20:23</td></tr>
+<tr><th scope="row">June 15</th><td>04:15</td><td>04:33</td><td>05:33</td><td>19:48</td><td>20:30</td></tr>
+<tr><th scope="row">July 1</th><td>04:19</td><td>04:37</td><td>05:37</td><td>19:50</td><td>20:33</td></tr>
+<tr><th scope="row">July 15</th><td>04:26</td><td>04:45</td><td>05:44</td><td>19:48</td><td>20:29</td></tr>
+<tr><th scope="row">August 1</th><td>04:39</td><td>04:58</td><td>05:55</td><td>19:38</td><td>20:17</td></tr>
+<tr><th scope="row">August 15</th><td>04:50</td><td>05:10</td><td>06:04</td><td>19:25</td><td>20:03</td></tr>
+<tr><th scope="row">September 1</th><td>05:04</td><td>05:23</td><td>06:15</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">September 15</th><td>05:15</td><td>05:33</td><td>06:23</td><td>18:46</td><td>19:23</td></tr>
+<tr><th scope="row">October 1</th><td>05:28</td><td>05:43</td><td>06:34</td><td>18:25</td><td>19:01</td></tr>
+<tr><th scope="row">October 15</th><td>05:40</td><td>05:52</td><td>06:43</td><td>18:08</td><td>18:44</td></tr>
+<tr><th scope="row">November 1</th><td>04:56</td><td>05:04</td><td>05:56</td><td>16:50</td><td>17:27</td></tr>
+<tr><th scope="row">November 15</th><td>05:11</td><td>05:15</td><td>06:08</td><td>16:40</td><td>17:18</td></tr>
+  </tbody></table></div>
+  <p class="note">* Early: according to some contemporary halachic authorities. The Kfar Saba table is calculated at sea level.</p>
+  <h3>How the time changes in Kfar Saba over the year</h3>
+  <p>Misheyakir in Kfar Saba ranges between  <bdi>04:33</bdi> (14.6.2027) and <bdi>06:03</bdi> (30.10.2027). The earliest sunset in Kfar Saba is at <bdi>16:35</bdi> (3.12.2026), and the latest is at <bdi>19:50</bdi> (30.6.2027). In Kfar Saba, the shortest day of the year has 10 hours and 58 minutes (21.12.2026, 05:41 to 16:39), and the longest has 15 hours and 16 minutes (21.6.2027, 04:34 to 19:49).</p>
+  <p>Netz in Kfar Saba also changes: the earliest is at <bdi>05:33</bdi> (5.6.2027) and the latest at <bdi>06:55</bdi> (30.10.2027). Those who pray vatikin (at sunrise) in Kfar Saba put on tefillin before netz, from misheyakir onward, and can find both times for each period in the Kfar Saba table.</p>
+  <p>Nightfall (tzeit hakochavim) in Kfar Saba today, 26.11.2026, is at <bdi>17:15</bdi>. The times for Kfar Saba are updated every day in the tool at the top of the page, where you can also choose another place or your own location.</p>
+  <h3>Kfar Saba: location and sunset</h3>
+  <p>Kfar Saba is in the Sharon region, farther east than the coastal cities, so the sun sets there slightly earlier than in Herzliya or Netanya.</p>
+  <h3>Kfar Saba compared with Jerusalem</h3>
+  <p>In summer, on 21.6.2027, misheyakir in Kfar Saba is at almost the same minute as in Jerusalem, and sunset is two minutes after Jerusalem. In winter, on 21.12.2026, misheyakir in Kfar Saba is two minutes after Jerusalem, and sunset is at almost the same minute as in Jerusalem.</p>
+  <h3>Cities near Kfar Saba</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/raanana/">Tefillin time in Raanana (Hebrew)</a>: about 4 km from Kfar Saba, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/herzliya/en/">Tefillin time in Herzliya</a>: about 7 km from Kfar Saba, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/petah-tikva/">Tefillin time in Petah Tikva (Hebrew)</a>: about 10 km from Kfar Saba, misheyakir <bdi>05:24</bdi> and sunset <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/bnei-brak/en/">Tefillin time in Bnei Brak</a>: about 13 km from Kfar Saba, misheyakir <bdi>05:25</bdi> and sunset <bdi>16:36</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/en/">The full order of putting on tefillin</a> · <a href="/kodesh/zmanim/kfar-saba/en/">Today's zmanim in Kfar Saba</a> · <a href="/kodesh/shabat/kfar-saba/en/">Shabbat candle lighting in Kfar Saba</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>From what time can tefillin be put on in Kfar Saba today?</summary><p>On 26.11.2026, in Kfar Saba you can start from misheyakir at 05:24, and according to some contemporary halachic authorities from 05:22. For any other day in Kfar Saba, see the table on this page.</p></details>
+  <details><summary>Until what time can tefillin be put on in Kfar Saba?</summary><p>Until sunset in Kfar Saba: on 26.11.2026 at 16:36, and over the year between 16:35 and 19:50.</p></details>
+  <details><summary>When is misheyakir in Kfar Saba earliest, and when is it latest?</summary><p>The earliest in Kfar Saba is on 14.6.2027, at 04:33. The latest is on 30.10.2027, at 06:03.</p></details>
+  <details><summary>How much time is there in Kfar Saba to put on tefillin on a short winter day?</summary><p>Between misheyakir and sunset in Kfar Saba, the shortest day of the year has 10 hours and 58 minutes (21.12.2026, 05:41 to 16:39), and the longest has 15 hours and 16 minutes (21.6.2027, 04:34 to 19:49).</p></details>
+  <details><summary>How do tefillin times in Kfar Saba differ from Jerusalem?</summary><p>At the end of June, misheyakir in Kfar Saba is at almost the same minute as in Jerusalem, and sunset is two minutes after Jerusalem. At the end of December, misheyakir in Kfar Saba is two minutes after Jerusalem, and sunset is at almost the same minute as in Jerusalem.</p></details>
+  <details><summary>How do I get a tefillin reminder for Kfar Saba?</summary><p>In the tool, tap "Six-month calendar for Kfar Saba" and open the file on your phone. Each reminder is calculated from that day's sunset in Kfar Saba, free and with no sign-up.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Tefillin times in more cities</h2>
+  <nav class="sb-chips" aria-label="Tefillin times in more cities"><a href="/kodesh/tefillin/yerushalaim/">Jerusalem (Hebrew)</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv (Hebrew)</a><a href="/kodesh/tefillin/haifa/en/">Haifa</a><a href="/kodesh/tefillin/beer-sheva/en/">Beersheba</a><a href="/kodesh/tefillin/petah-tikva/">Petah Tikva (Hebrew)</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion (Hebrew)</a><a href="/kodesh/tefillin/netanya/">Netanya (Hebrew)</a><a href="/kodesh/tefillin/ashdod/en/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/en/">Bnei Brak</a><a href="/kodesh/tefillin/holon/en/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan (Hebrew)</a><a href="/kodesh/tefillin/bat-yam/en/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot (Hebrew)</a><a href="/kodesh/tefillin/ashkelon/en/">Ashkelon</a><a href="/kodesh/tefillin/beit-shemesh/en/">Beit Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiin (Hebrew)</a><a href="/kodesh/tefillin/herzliya/en/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/en/" aria-current="page">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana (Hebrew)</a><a href="/kodesh/tefillin/hadera/en/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod (Hebrew)</a><a href="/kodesh/tefillin/ramla/">Ramla (Hebrew)</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat (Hebrew)</a><a href="/kodesh/tefillin/dimona/en/">Dimona</a><a href="/kodesh/tefillin/eilat/en/">Eilat</a><a href="/kodesh/tefillin/hevron/en/">Hebron and Kiryat Arba</a><a href="/kodesh/tefillin/tveria/">Tiberias (Hebrew)</a><a href="/kodesh/tefillin/tzfat/">Safed (Hebrew)</a><a href="/kodesh/tefillin/afula/en/">Afula</a><a href="/kodesh/tefillin/akko/en/">Akko</a><a href="/kodesh/tefillin/nahariya/">Nahariya (Hebrew)</a><a href="/kodesh/tefillin/karmiel/en/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona (Hebrew)</a></nav>
+</section>

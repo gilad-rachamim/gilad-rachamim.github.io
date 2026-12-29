@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_chaye_ru",
+ "title": "Анимировать фото бесплатно: оживите снимок",
+ "description": "Анимировать фото бесплатно: загрузите снимок семьи, дома или пейзажа и получите 3D-видео с движением камеры и музыкой.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chaye.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать из фото видео?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Загрузите фото, выберите, как движется камера, и нажмите «Создать видео».\"}}, {\"@type\": \"Question\", \"name\": \"Фото загружается в интернет?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Для 3D-видео нет. При оживлении, только если на него нажать, оно отправляется на обработку в облако.\"}}, {\"@type\": \"Question\", \"name\": \"Какое фото подходит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Резкое фото с ближним и дальним планом: люди на фоне пейзажа, дом с дорожкой, комната с глубиной.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли анимировать старое фото бабушки и дедушки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Сфотографируйте бумажный снимок прямо и при хорошем свете и загрузите. Для движения камеры выберите малую силу, а для оживления лучше фото, где видны лица.\"}}, {\"@type\": \"Question\", \"name\": \"Почему фото почти не двигается?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вероятно, на нём нет глубины: например, стена, документ или съёмка совсем крупным планом. Попробуйте фото, где есть что-то близкое и что-то далёкое.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько оживлений можно сделать?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"До 2 в день, а партнёрам проекта без ограничений.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатна?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chaye-ru.js\" defer></script>",
+ "og_title": "Оживающее фото: 3D-видео из любого снимка",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Оживающее фото",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Анимировать фото: снимок, который оживает</h1>
+  <p class="sub">Загрузите фото семьи, дома, пейзажа или чего угодно и получите короткое 3D-видео: камера медленно входит в снимок, а ближнее и дальнее движутся каждое в своём темпе, как в кино. Фото не покидает ваш телефон. А ниже есть ещё <a class="gold" href="#ch-ai">оживление</a>: люди на фото улыбаются друг другу и двигаются.</p>
+</header>
+<div class="tool no-print" id="ch-tool">
+  <div class="ch-add">
+    <label class="btn btn-gold" for="ch-file">📷 Выбрать фото</label>
+    <input id="ch-file" type="file" accept="image/*" hidden>
+    <button class="btn btn-line btn-sm" type="button" id="ch-demo">Фото для примера</button>
+  </div>
+  <p class="ch-hint" id="ch-first" hidden>В первый раз инструмент скачивает «движок глубины» (42 МБ, только один раз, потом он хранится в телефоне). Лучше по Wi-Fi.</p>
+
+  <div id="ch-stage" class="ch-stage">
+    <canvas id="ch-canvas" width="1280" height="960" role="img" aria-label="Предпросмотр видео"></canvas>
+    <div id="ch-busy" class="ch-busy" hidden><div class="ch-spin" aria-hidden="true"></div><p id="ch-busy-t">Считаю глубину фото…</p><progress id="ch-busy-p" max="1" value="0"></progress></div>
+  </div>
+  <p id="ch-info" class="ch-info" aria-live="polite"></p>
+
+  <form class="k-form ch-opts" id="ch-form" novalidate>
+    <div class="field"><span class="lbl" id="ch-mv-l">Как движется камера</span>
+      <div class="ch-chips" role="radiogroup" aria-labelledby="ch-mv-l">
+        <label><input type="radio" name="move" value="in" checked><span>Входим внутрь</span></label>
+        <label><input type="radio" name="move" value="side"><span>Из стороны в сторону</span></label>
+        <label><input type="radio" name="move" value="orbit"><span>Лёгкий поворот</span></label>
+        <label><input type="radio" name="move" value="rise"><span>Поднимаемся вверх</span></label>
+        <label><input type="radio" name="move" value="vertigo"><span>Вертиго, как в кино</span></label>
+      </div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-power">Сила 3D</label><select id="ch-power" name="power"><option value="0.7">Мягкая</option><option value="1" selected>Обычная</option><option value="1.4">Сильная</option></select></div>
+      <div class="field"><label for="ch-secs">Длительность</label><select id="ch-secs" name="secs"><option value="5">5 секунд</option><option value="7" selected>7 секунд</option><option value="10">10 секунд, спокойно</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-fx">Атмосфера</label><select id="ch-fx" name="fx"><option value="dust" selected>Парящие частицы света</option><option value="glow">Проходящий луч света</option><option value="warm">Тепло и мягко, как воспоминание</option><option value="none">Чисто, без эффектов</option></select></div>
+      <div class="field"><label for="ch-music">Мелодия</label><select id="ch-music" name="music"><option value="calm" selected>Тихая и мягкая</option><option value="joy">Весёлая</option><option value="none">Без мелодии</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-size">Формат</label><select id="ch-size" name="size"><option value="orig">Как у фото</option><option value="story">Вертикальный (статус)</option><option value="square">Квадрат</option></select></div>
+      <div class="field"><label for="ch-title">Подпись в конце <span class="opt">(необязательно)</span></label><input id="ch-title" name="title" type="text" maxlength="50" placeholder="Семья Коэн · Ханука 5787"></div>
+    </div>
+  </form>
+
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="ch-make">🎬 Создать видео</button>
+  </div>
+  <progress id="ch-prog" max="1" value="0" hidden></progress>
+  <div id="ch-result" hidden>
+    <video id="ch-video" controls playsinline loop></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="ch-share"><svg class="ic"><use href="#wa"/></svg> Поделиться в WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="ch-dl">Сохранить видео</button>
+    </div>
+    <p class="ios-tip" id="ch-tip" hidden>Видео сохранено. Теперь откройте WhatsApp и прикрепите его из галереи или из файлов.</p>
+    <p class="disclaimer" id="ch-fmt"></p>
+  </div>
+  <p class="disclaimer">Видео создаётся в вашем телефоне в реальном времени, поэтому ролик на 7 секунд занимает около 7 секунд. Лучше оставаться на странице с включённым экраном, пока он не будет готов.</p>
+  <p class="disclaimer">Красивее всего: фото, где есть ближнее и дальнее: люди на фоне пейзажа, дом с дорожкой, комната с глубиной. Плоское фото стены или документа почти не сдвинется.</p>
+
+  <section class="ch-ai" id="ch-ai" aria-labelledby="ch-ai-h">
+    <h2 id="ch-ai-h">✨ Оживление: фигуры улыбаются и двигаются</h2>
+    <p class="ch-ai-sub">Здесь искусственный интеллект в облаке делает из фото настоящее видео на 5 секунд: люди улыбаются друг другу, машут или смеются вместе, а в пейзаже шевелятся листья и облака. Это занимает около минуты.</p>
+    <div class="ch-chips" role="radiogroup" aria-label="Что произойдёт в видео">
+      <label><input type="radio" name="aist" value="smile" checked><span>😊 Улыбаются друг другу</span></label>
+      <label><input type="radio" name="aist" value="wave"><span>👋 Машут рукой</span></label>
+      <label><input type="radio" name="aist" value="joy"><span>😄 Смеются вместе</span></label>
+      <label><input type="radio" name="aist" value="nature"><span>🍃 Ветер и движение в пейзаже</span></label>
+    </div>
+    <label class="check ch-ok"><input type="checkbox" id="ch-ok"> <span>У меня есть разрешение использовать это фото, и люди на нём согласны.</span></label>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="ch-ai-go">✨ Оживить фото</button></div>
+    <p id="ch-ai-info" class="ch-info" aria-live="polite"></p>
+    <progress id="ch-ai-prog" max="1" value="0" hidden></progress>
+    <div id="ch-ai-result" hidden>
+      <video id="ch-ai-video" controls playsinline loop></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="ch-ai-share"><svg class="ic"><use href="#wa"/></svg> Поделиться в WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="ch-ai-dl">Сохранить видео</button>
+      </div>
+    </div>
+    <p class="disclaimer no-app">До 2 видео с оживлением в день каждому, а партнёрам проекта без ограничений. Каждое такое видео стоит мне денег в облаке, и я даю его бесплатно и с любовью. 3D-видео выше доступно всем без ограничений.</p>
+    <details class="ch-partner" id="ch-partner"><summary>🤝 Хотите без ограничений? Станьте партнёром облачного сервиса</summary>
+      <p>Кто хочет участвовать в расходах на облако: 20 ₪ через Bit или PayBox на номер <b dir="ltr" style="white-space:nowrap">058-404-9049</b>, и отправьте мне сообщение в WhatsApp. Я пришлю вам личный код партнёра, с ним оживление без ограничений.</p>
+      <div class="actions"><button class="btn btn-gold btn-sm" type="button" data-donate="copy" data-num="0584049049">Скопировать номер</button><a class="btn btn-line btn-sm" href="https://wa.me/972584049049?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%94%D7%A2%D7%91%D7%A8%D7%AA%D7%99%2020%20%E2%82%AA%20%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20%D7%94%D7%A2%D7%A0%D7%9F%20%D7%A9%D7%9C%20%22%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9E%D7%AA%D7%A2%D7%95%D7%A8%D7%A8%D7%AA%22%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%95%D7%93%20%D7%A9%D7%95%D7%AA%D7%A3" target="_blank" rel="noopener">Написать мне</a></div>
+      <div class="field"><label for="ch-code">Есть код партнёра?</label><input id="ch-code" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="000-00000" dir="ltr"></div>
+    </details>
+    <p class="disclaimer"><b>Конфиденциальность при оживлении:</b> только здесь и только при нажатии кнопки фото отправляется на облачный сервер обработки (Runpod), чтобы создать видео. У нас оно не хранится. Готовое видео хранится в облаке по секретной ссылке до 7 дней, затем удаляется.</p>
+  </section>
+</div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Конфиденциальность: что уходит из телефона?</summary>
+    <p><b>Для 3D-видео ничего.</b> (При оживлении, и только если на него нажать, фото отправляется на обработку в облако, см. выше.) Фото открывается только в вашем браузере. «Движок глубины» (небольшая модель искусственного интеллекта Depth Anything) тоже работает внутри самого телефона, и видео создаётся там же. Никакие фото не отправляются на сервер и не хранятся у нас, а при закрытии страницы фото с неё удаляется. В телефоне сохраняются только ваши настройки (движение, длительность, мелодия), чтобы не выбирать их заново.</p>
+    <p>Мелодия создаётся в самом браузере: простые ноты, написанные для инструментов сайта. Фото для примера: переулок в Старом городе Цфата, с сайта PikiWiki, общественное достояние (Викисклад).</p>
+  </details>
+  <p class="disclaimer">Часть раздела<a class="gold" href="/kelim/tochen/ru/">инструменты для создания контента</a>. А также: <a class="gold" href="/kelim/tochen/matzeget/en/">Презентация и альбом для события (на английском)</a> · <a class="gold" href="/kelim/tochen/gdalim/en/">Одна картинка для всех экранов (на английском)</a> · <a class="gold" href="/kelim/tochen/studio/ru/">Дизайн-студия</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Анимировать фото: 3D-видео из обычного снимка</h2>
+  <p>Загрузите фото семьи, дома или пейзажа и получите короткое видео: камера медленно входит в снимок, движется из стороны в сторону или поворачивается. Выбираете движение, силу, длительность, световой эффект и мелодию.</p>
+  <h3>Оживление в облаке</h3>
+  <p>Есть и оживление: искусственный интеллект в облаке делает из фото видео на 5 секунд, где люди улыбаются, машут или смеются. До 2 видео с оживлением в день каждому, а партнёрам проекта без ограничений. Используйте только фото, на которое у вас есть разрешение.</p>
+  <p>Для 3D-видео из телефона ничего не уходит. При оживлении, и только если на него нажать, фото отправляется на обработку в облако. Красивее всего: фото, где есть ближнее и дальнее. Все инструменты для контента: <a class="gold" href="/kelim/">Инструменты Гилада Рахамима (на иврите)</a>.</p>
+  <h2>Как оживить фотографию: два способа</h2>
+  <p>Первый способ: движение камеры. Инструмент определяет, что на фото близко, а что далеко, и камера входит внутрь, движется из стороны в сторону, мягко поворачивается или поднимается вверх, а ближнее и дальнее движутся каждое в своём темпе. Второй способ: оживление. Искусственный интеллект создаёт короткое видео, где люди на фото двигаются и улыбаются. Первый происходит полностью в телефоне, второй в облаке.</p>
+  <h3>Когда выбирать каждый способ</h3>
+  <p>Для пейзажа, дома, комнаты или большого группового фото естественнее всего выглядит движение камеры: снимок остаётся как есть и только получает глубину. Для фото одного человека или пары, когда хочется, чтобы лица «ожили», подходит оживление. Можно сделать и то и другое из одного фото и выбрать, что красивее.</p>
+  <h2>Сделать из фото видео для статуса или для семьи</h2>
+  <p>Выберите длительность 5, 7 или 10 секунд, атмосферу, например частицы света или тёплый мягкий свет, тихую или весёлую мелодию и формат: как у фото, вертикальный для статуса или квадрат. В конце можно добавить подпись, например имя и дату. Видео сохраните в телефоне и отправьте в WhatsApp. Подходит для старого фото бабушки и дедушки, снимка со свадьбы или пейзажа из поездки.</p>
+  <h3>Как выбрать фото, которое красиво задвигается</h3>
+  <ul>
+    <li>На нём есть ближнее и дальнее: люди на фоне пейзажа, дорожка к дому, комната с глубиной.</li>
+    <li>Оно резкое, а не маленький скриншот и не фото, которое несколько раз пересылали в WhatsApp и оно потеряло качество.</li>
+    <li>Лица видны и обращены вперёд, если нужно оживление.</li>
+    <li>Старое бумажное фото? Сфотографируйте его прямо, при дневном свете и без бликов, и обрежьте поля.</li>
+  </ul>
+  <h3>Частые ошибки</h3>
+  <p>Слишком сильное движение растягивает края и искажает людей. Начните с малой силы и увеличивайте только при необходимости. Простое движение, например медленный наезд внутрь, почти всегда выглядит лучше сильного поворота. А для видео в статус лучше выбрать вертикальный формат, чтобы не было чёрных полос.</p>
+  <h3>Полезно знать</h3>
+  <p>В первый раз инструмент скачивает движок глубины размером около 42 МБ, поэтому лучше подключиться к Wi-Fi. Потом он хранится в телефоне. Плоское фото, например стены или документа, почти не сдвинется. Без регистрации и без рекламы. Хотите вставить видео в презентацию для мероприятия? Есть ещё <a class="gold" href="/kelim/tochen/matzeget/en/">презентация на бар-мицву и свадьбу (на английском)</a>, а чтобы подогнать фото под любой экран, <a class="gold" href="/kelim/tochen/gdalim/en/">изменение размера фото (на английском)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать из фото видео?</summary><p>Загрузите фото, выберите, как движется камера, и нажмите «Создать видео».</p></details>
+  <details><summary>Фото загружается в интернет?</summary><p>Для 3D-видео нет. При оживлении, только если на него нажать, оно отправляется на обработку в облако.</p></details>
+  <details><summary>Какое фото подходит?</summary><p>Резкое фото с ближним и дальним планом: люди на фоне пейзажа, дом с дорожкой, комната с глубиной.</p></details>
+  <details><summary>Можно ли анимировать старое фото бабушки и дедушки?</summary><p>Да. Сфотографируйте бумажный снимок прямо и при хорошем свете и загрузите. Для движения камеры выберите малую силу, а для оживления лучше фото, где видны лица.</p></details>
+  <details><summary>Почему фото почти не двигается?</summary><p>Вероятно, на нём нет глубины: например, стена, документ или съёмка совсем крупным планом. Попробуйте фото, где есть что-то близкое и что-то далёкое.</p></details>
+  <details class="no-app"><summary>Сколько оживлений можно сделать?</summary><p>До 2 в день, а партнёрам проекта без ограничений.</p></details>
+  <details><summary>Эта страница бесплатна?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

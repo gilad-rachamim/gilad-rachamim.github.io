@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "chag_basis_ru",
+ "title": "Информационный лист к празднику для базы",
+ "description": "Информационный лист к празднику для базы: впишите время молитв, трапез и занятий и получите оформленный лист и текст для группы WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как подготовить праздничный лист для солдат?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Заполните расписание и то, что их ждёт, и распечатайте или отправьте в группу.\"}}, {\"@type\": \"Question\", \"name\": \"Это подходит для любого праздника?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите праздник из списка.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить в WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, есть кнопки для отправки и копирования текста.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно регистрироваться?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Бесплатно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить сам лист в WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Скопировать как текст» копирует всю информацию в виде аккуратного текста, а ещё можно сохранить PDF и отправить.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-ru.js\" defer></script>",
+ "og_title": "Информационный лист к празднику для базы – для печати и WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Информационный лист к празднику для базы",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Информационный лист к празднику для базы: для военного раввина</h1>
+  <p class="sub">Впишите время молитв, трапез и занятий – и получите оформленный лист, чтобы повесить на базе, а также готовый текст для группы.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-chag-basis" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="cb-chag">Праздник</label><input id="cb-chag" name="chag" data-out="chag" type="text" maxlength="30" list="cb-chagim" placeholder="Суккот"></div>
+      <div class="field"><label for="cb-unit">Подразделение или база</label><input id="cb-unit" name="unit" data-out="unit" type="text" maxlength="50" placeholder="База Нахшоним"></div>
+    </div>
+    <datalist id="cb-chagim"><option value="Рош ха-Шана"><option value="Йом Кипур"><option value="Суккот"><option value="Симхат Тора"><option value="Ханука"><option value="Пурим"><option value="Песах"><option value="Шавуот"><option value="9 ава"><option value="День независимости"></datalist>
+    <div class="field"><label for="cb-place">Где? <span class="opt">(синагога, сукка, столовая)</span></label><input id="cb-place" name="place" data-out="place" type="text" maxlength="80" placeholder="Синагога базы и сукка рядом со столовой"></div>
+    <div class="field"><label for="cb-times">Расписание, по строке на каждый пункт <span class="opt">(время – событие)</span></label><textarea id="cb-times" name="times" data-out="times" data-lines="times" rows="6" placeholder="17:15 – зажигание свечей 17:30 – минха и аравит в синагоге 18:30 – праздничная трапеза в сукке 08:30 – шахарит 12:00 – вторая трапеза 18:20 – аравит и авдала"></textarea></div>
+    <div class="field"><label for="cb-what">Что вас ждёт <span class="opt">(не обязательно, по строке на пункт)</span></label><textarea id="cb-what" name="what" data-out="what" data-lines="list" rows="3" placeholder="Четыре вида растений – всё утро можно сказать благословение у рава Короткий урок и пение после трапезы"></textarea></div>
+    <div class="field"><label for="cb-msg">Слово от рава <span class="opt">(необязательно)</span></label><textarea id="cb-msg" name="msg" data-out="msg" rows="2" placeholder="Даже вдали от дома здесь будет настоящий праздник. «И веселись в праздник твой» – приглашаются все."></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="cb-sig">Подпись</label><input id="cb-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Раввин базы · телефон 050-0000000"></div>
+      <div class="field"><label for="cb-theme">Оформление</label><select id="cb-theme" name="theme"><option value="klaf">Пергамент и золото</option><option value="kachol">Синий</option><option value="zayit">Оливковый</option><option value="lavan">Белый (экономит чернила)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Распечатать / сохранить PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Скопировать текстом</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">С Б-жьей помощью</span><p class="dp-kicker">Весёлого праздника!</p><h2 data-in="chag"></h2><p class="dp-sub" data-in="unit"></p></div>
+  <div class="dp-sec" data-opt><h3>Где</h3><p data-in="place"></p></div>
+  <div class="dp-sec"><h3>Расписание</h3><div data-in="times"></div></div>
+  <div class="dp-sec" data-opt><h3>Что вас ждёт</h3><div data-in="what"></div></div>
+  <div class="dp-sec dp-box" data-opt><p data-in="msg"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">То, что вы пишете, сохраняется у вас в телефоне, и к следующему празднику достаточно обновить время. Время зажигания свечей по местоположению – на странице <a class="gold" href="/kodesh/zmanim/ru/">Зманим для базы</a>.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Хотите что-то ещё на листе? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Праздничный лист для подразделения: на стену и в группу</h2>
+  <p>Раввин подразделения указывает праздник, место и расписание молитв, трапез и занятий и добавляет слово от себя. Получается оформленный лист для стены на базе и готовый текст для группы WhatsApp.</p>
+  <h3>К следующему празднику – только обновить</h3>
+  <p>Всё написанное сохраняется в телефоне, и к следующему празднику достаточно обновить время. Четыре варианта оформления, для печати или PDF.</p>
+  <p>Время зажигания свечей по местоположению: <a class="gold" href="/kodesh/zmanim/ru/">Зманим для базы</a>. Недельное расписание: <a class="gold" href="/kodesh/luach/ru/">Расписание на неделю</a>.</p>
+  <h3>Что писать</h3>
+  <p>Выберите праздник и впишите название подразделения, место молитв и трапез и расписание строками «время – событие»: молитвы, трапеза, зажигание свечей, занятие. Можно добавить, что ждёт солдат, и краткое слово от рава.</p>
+  <h3>Лист для столовой и текст для группы</h3>
+  <p>Лист получается оформленным для печати, чтобы повесить в столовой или синагоге, или для сохранения в PDF. Кнопка «Скопировать как текст» даёт версию для группы WhatsApp подразделения. Четыре варианта оформления: пергамент и золото, синий, оливковый и белый, экономящий чернила.</p>
+  <h3>На следующий праздник</h3>
+  <p>Всё, что вы написали, сохранено в телефоне. К следующему празднику выберите новый и обновите только время, не переписывая всё заново.</p>
+  <h3>Кому это подходит</h3>
+  <p>Военным раввинам, унтер-офицерам по религиозным вопросам и командирам, а также координаторам в мехинах и ешивах, которые организуют праздник для группы вне дома.</p>
+  <h3>Пример расписания</h3>
+  <p>В канун праздника: 16:00 – зажигание свечей, 16:15 – молитва аравит в синагоге, 17:00 – праздничная трапеза в столовой, 19:00 – беседа с равом. В каждой строке указано время и событие, а лист выстраивает их в понятную таблицу.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты «Кодеш» создаются как хесед для раввинов, габаев, синагог и всей семьи: без оплаты, без рекламы и без регистрации. Хотите помочь – перешлите страницу тому, кому она пригодится.</p>
+  <h3>Отправьте перед праздником</h3>
+  <p>Лучше за два дня.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как подготовить праздничный лист для солдат?</summary><p>Заполните расписание и то, что их ждёт, и распечатайте или отправьте в группу.</p></details>
+  <details><summary>Это подходит для любого праздника?</summary><p>Да. Выберите праздник из списка.</p></details>
+  <details><summary>Можно отправить в WhatsApp?</summary><p>Да, есть кнопки для отправки и копирования текста.</p></details>
+  <details><summary>Нужно регистрироваться?</summary><p>Нет. Бесплатно.</p></details>
+  <details><summary>Можно отправить сам лист в WhatsApp?</summary><p>Да. Кнопка «Скопировать как текст» копирует всю информацию в виде аккуратного текста, а ещё можно сохранить PDF и отправить.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Дни рождения и годовщины смерти по еврейской дате: <a href="/kodesh/luach-ivri/ru/">Семейный календарь для печати</a>.</p>

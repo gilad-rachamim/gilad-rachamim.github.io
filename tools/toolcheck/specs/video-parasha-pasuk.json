@@ -1,0 +1,42 @@
+{
+ "page": "/kodesh/video-parasha/",
+ "steps": [
+  {
+   "fill": "#vp-body",
+   "value": "דבר תורה קצר לבדיקה."
+  }
+ ],
+ "expect": {
+  "selector": "#vp-pasuk",
+  "contains": "פסוק לבדיקה"
+ },
+ "timeout": 40,
+ "mock": [
+  {
+   "url": "*www.sefaria.org/*",
+   "json": {
+    "heRef": "בראשית א, א",
+    "versions": [
+     {
+      "text": [
+       "פסוק לבדיקה"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*www.sefaria.org/*",
+   "error": {
+    "selector": "#vp-ref",
+    "matches": "לא הצלחתי להביא את הפסוק",
+    "matches_en": "Could not fetch the verse from Sefaria",
+    "matches_fr": "Impossible de récupérer le verset sur Sefaria",
+    "matches_ru": "Не удалось получить стих из Сефарии"
+   },
+   "within": 60
+  }
+ ]
+}

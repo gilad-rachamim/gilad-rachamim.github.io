@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "trufot_ru",
+ "title": "Напоминание о приёме лекарств – таблица",
+ "description": "Напоминание о приёме лекарств: список по утру, дню, вечеру и ночи с ежедневной отметкой. Распечатайте таблицу или отправьте врачу и близким.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.tf-times{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--body)}.tf-today h3{font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-top:1rem}.tf-slot{margin-top:.6rem}.tf-meds .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.tf-meds li{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem .3rem;border-bottom:1px solid var(--line);color:var(--parchment)}.tf-meds small{display:block;color:var(--muted)}.tf-today li{border:0!important;padding:0!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как не забывать принимать лекарства?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Расположите все лекарства по времени суток и отмечайте каждое после приёма. Отметки сбрасываются каждое утро, так что сразу видно, что ещё не принято.\"}}, {\"@type\": \"Question\", \"name\": \"Можно распечатать список лекарств?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Распечатать лист лекарств» готовит лист в кошелёк или на холодильник.\"}}, {\"@type\": \"Question\", \"name\": \"Можно записать аллергии?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Для аллергий есть поле, и они появляются и на распечатанном листе.\"}}, {\"@type\": \"Question\", \"name\": \"Список хранится у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он хранится только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Отметки сбрасываются каждый день?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Каждое утро отметки сбрасываются сами, а сам список остаётся.\"}}, {\"@type\": \"Question\", \"name\": \"Что писать в списке лекарств?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Название лекарства, дозу и когда принимать: утро, день, вечер или ночь. Можно добавить примечание вроде «с едой».\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить список родственнику?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Отправьте в WhatsApp или распечатайте. Список хранится только в вашем телефоне.\"}}]}</script>",
+ "foot": "<script src=\"/assets/trufot-ru.js\" defer></script>",
+ "og_title": "Напоминание о приёме лекарств – я уже принял сегодня?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Здоровье",
+   "/kelim/briut/ru/"
+  ],
+  [
+   "Мои лекарства",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Напоминание о приёме лекарств: список и отметки на день</h1>
+  <p class="sub">Все лекарства в одном месте, по времени суток. Отмечайте, что уже приняли сегодня, а утром отметки сбрасываются сами.</p>
+</header>
+<div class="tool no-print">
+  <div class="res tf-today" id="tf-today"></div>
+  <form class="k-form" id="tf-form" novalidate style="margin-top:1.2rem">
+    <h3 style="font-family:var(--serif);color:var(--cream)">Добавить лекарство</h3>
+    <div class="field"><label for="tf-name">Название лекарства</label><input id="tf-name" type="text" maxlength="40" required placeholder="Омепразол"></div>
+    <div class="field"><label for="tf-dose">Доза <span class="opt">(необязательно)</span></label><input id="tf-dose" type="text" maxlength="30" placeholder="20 мг, одна таблетка"></div>
+    <div class="field"><span class="label">Когда?</span><div class="tf-times" id="tf-times"></div></div>
+    <div class="field"><label for="tf-note">Примечание <span class="opt">(необязательно)</span></label><input id="tf-note" type="text" maxlength="60" placeholder="До еды / с водой"></div>
+    <button class="btn btn-gold btn-block" type="submit">Добавить в список</button>
+    <p class="note" id="tf-msg" aria-live="polite"></p>
+  </form>
+  <h3 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">Список</h3>
+  <ul class="tf-meds" id="tf-meds" style="list-style:none"></ul>
+  <div class="field" style="margin-top:1rem"><label for="tf-allerg">Аллергии</label><input id="tf-allerg" type="text" maxlength="100" placeholder="Нет / пенициллин"></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="tf-print">Распечатать лист лекарств</button>
+    <a class="btn btn-line btn-sm" href="#" id="tf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить список</a>
+  </div>
+</div>
+<div id="tf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Инструмент помогает помнить и не даёт медицинских советов. Изменять дозу или лекарство – только с врачом или фармацевтом. Всё сохраняется только в этом телефоне.</p>
+  <p class="k-next no-print">⏰ Хотите, чтобы телефон напоминал вовремя, даже когда страница закрыта? <a class="gold" href="/kelim/briut/tizkorot/ru/">Напоминание о лекарствах</a> – переносит этот список в календарь.</p>
+  <p class="k-next no-print">🩺 Записаны к врачу? <a class="gold" href="/kelim/briut/rofe/ru/">Лист подготовки к визиту</a>, с этим списком под рукой.</p>
+  <p class="k-next no-print">🗂 Несколько врачей и документов? <a class="gold" href="/kelim/briut/tik-refui/">Личная медицинская папка (на иврите)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/en/">Как получить выписку медицинской информации (на английском)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Список лекарств в телефоне с ежедневной отметкой уже принятых. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Упорядоченный список лекарств и отметки на день</h2>
+  <p>«Я уже принял утреннюю таблетку?» Все лекарства собраны здесь в одном списке: утро, день, вечер и ночь. Отмечайте принятое сегодня, а утром отметки сбрасываются сами.</p>
+  <h3>Для каждого лекарства: доза, время и примечание</h3>
+  <p>Впишите название лекарства, дозу и когда принимать и добавьте примечание вроде «после еды». Можно записать и аллергии, чтобы они были перед глазами у того, кому нужно.</p>
+  <h3>Лист в кошелёк, врачу и семье</h3>
+  <p>Распечатайте лист лекарств в кошелёк или на холодильник и отправьте список врачу, фармацевту или помогающему родственнику. У нового врача или в приёмном покое список уже готов.</p>
+  <p>Инструмент помогает помнить и не даёт медицинских советов. Изменять дозу или лекарство можно только с врачом или фармацевтом. Всё хранится только в телефоне. Ещё: <a class="gold" href="/kelim/briut/tizkorot/ru/">Напоминание о лекарствах</a> звенящее вовремя, <a class="gold" href="/kelim/briut/rofe/ru/">Подготовка к визиту к врачу</a> и<a class="gold" href="/kelim/briut/madadim/en/">Дневник показателей (на английском)</a>.</p>
+  <h3>Кому это поможет</h3>
+  <p>Тем, кто принимает несколько лекарств в день, пожилым родителям и тем, кто ухаживает за родственником. В доме, где лекарства дают близкому, телефон со списком показывает, что сегодня уже дано, а что ещё нет.</p>
+  <h3>Перед визитом к врачу</h3>
+  <p>Новый врач первым делом спрашивает, какие лекарства вы принимаете. С распечатанным списком или телефоном вы отвечаете сразу, включая дозы и аллергии. Обновляйте список при каждом изменении, которое вносит врач.</p>
+  <h3>Список остаётся у вас</h3>
+  <p>Список сохраняется только в вашем телефоне, без регистрации, и никто не видит, какие лекарства вы принимаете. Инструмент помогает помнить и не даёт медицинских советов: любое изменение дозы или лекарства – только по указанию врача.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты Гилада Рахамима создаются как хесед: без оплаты, без рекламы и без регистрации, чтобы каждый мог ими пользоваться. Кто хочет помочь, отправляет страницу другу, которому она пригодится. Не хватает инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">попросить новый инструмент</a>.</p>
+  <h3>Почему важен распечатанный список лекарств</h3>
+  <p>В приёмном покое, у нового врача или в больнице первый вопрос – «Какие лекарства вы принимаете?». Распечатанный список в кошельке отвечает на него сразу, даже когда трудно вспомнить или говорить. Он помогает и родственникам, ухаживающим за пожилым родителем, и предотвращает дублирование. Обновляйте список при каждом изменении от врача. Для напоминания, звенящего вовремя, есть <a class="gold" href="/kelim/briut/tizkorot/ru/">Напоминание о лекарствах</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как не забывать принимать лекарства?</summary><p>Расположите все лекарства по времени суток и отмечайте каждое после приёма. Отметки сбрасываются каждое утро, так что сразу видно, что ещё не принято.</p></details>
+  <details><summary>Можно распечатать список лекарств?</summary><p>Да. Кнопка «Распечатать лист лекарств» готовит лист в кошелёк или на холодильник.</p></details>
+  <details><summary>Можно записать аллергии?</summary><p>Да. Для аллергий есть поле, и они появляются и на распечатанном листе.</p></details>
+  <details><summary>Список хранится у вас?</summary><p>Нет. Он хранится только в вашем телефоне.</p></details>
+  <details><summary>Отметки сбрасываются каждый день?</summary><p>Да. Каждое утро отметки сбрасываются сами, а сам список остаётся.</p></details>
+  <details><summary>Что писать в списке лекарств?</summary><p>Название лекарства, дозу и когда принимать: утро, день, вечер или ночь. Можно добавить примечание вроде «с едой».</p></details>
+  <details><summary>Можно отправить список родственнику?</summary><p>Да. Отправьте в WhatsApp или распечатайте. Список хранится только в вашем телефоне.</p></details>
+</section>
+<!--/seo-txt-->

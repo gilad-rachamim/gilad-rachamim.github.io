@@ -34,7 +34,7 @@ function load() {
       setFrozenRows() {}, setRightToLeft() {},
       getLastRow: () => rows.length,
       getRange: cell,
-      getDataRange: () => ({ getValues: () => rows.map((r) => Array.from({ length: 18 }, (_, i) => (r[i] === undefined ? '' : r[i]))) })
+      getDataRange: () => ({ getValues: () => rows.map((r) => Array.from({ length: 20 }, (_, i) => (r[i] === undefined ? '' : r[i]))) })
     };
   }
   const ss = {
@@ -138,7 +138,7 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');
   assert(m.htmlBody.includes('בקשו באהבה') && m.htmlBody.includes('זמני השבת'), 'wa gift box');
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
-  assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
+  assert(m.htmlBody.includes('להקדיש את דברי התורה של השבוע הבא') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
   assert(m.htmlBody.includes('קורס חינם: מה אומרים כשהילד לא מקשיב') && m.htmlBody.includes('hadrachat-horim'), 'horut course button');
   assert(m.htmlBody.includes('/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha'), 'share line');
@@ -259,6 +259,17 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
 });
 
+test('מייל מיידי דרך SES כשהוא דולק; 500 נופל ל-Gmail, 400 ותקלת רשת לא', () => {
+  for (const [code, viaSes, viaMail] of [[0, 1, 0], [500, 0, 1], [400, 0, 0], [null, 0, 0]]) {
+    const t = load(); t.at('2026-12-07T12:00:00+02:00');
+    const ses = [];
+    t.ctx.sesOn_ = () => true;
+    t.ctx.sesSend_ = (m) => { if (code === 0) { ses.push(m); return; } const e = new Error('x'); if (code) e.sesCode = code; throw e; };
+    try { t.post('ses@x.test'); } catch (e) {}
+    eq(ses.length, viaSes); eq(t.sent().length, viaMail);
+  }
+});
+
 test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם שנייה', () => {
   const t = load(); t.at('2026-12-10T08:00:00+02:00'); t.post('thu@x.test');
   t.at(THU); t.ctx.dailyNurture(); t.at(THU16); t.ctx.dailyNurture();
@@ -330,6 +341,20 @@ test('"פרסומת": רק עם קישור ישיר לדף מכירה, בלי כ
 });
 
 module.exports = { load };
+test('שדה "ערכה" מהדף: ביום שישי מקבלים את הערכה שבדף, גם במייל שממתין; ערך ישן או רחוק – לפי התאריך', () => {
+  const t = load(); t.at('2026-12-11T12:00:00+02:00');
+  t.post('fri@x.test', { 'ערכה': '2026-12-19' });
+  t.post('old@x.test', { 'ערכה': '2026-12-05' });
+  t.post('far@x.test', { 'ערכה': '2027-01-09' });
+  eq(t.sent().map((m) => /erka\/(\w+)-/.exec(m.htmlBody)[1]), ['vayigash', 'miketz', 'miketz']);
+  eq([2, 3, 4].map((r) => t.cell(r, 'שלב בסדרה')), ['K2026-12-19', 'K2026-12-12', 'K2026-12-12']);
+  t.clear(); t.world.quota = 0;
+  t.post('wait@x.test', { 'ערכה': '2026-12-19' });
+  assert(t.cell(5, 'הערות').includes('ערכה בדף: 2026-12-19'));
+  t.world.quota = 100; t.ctx.startBudget_(); t.ctx.catchUp_();
+  assert(t.sent()[0].htmlBody.includes('vayigash-5787.pdf'));
+  eq(t.cell(5, 'שלב בסדרה'), 'K2026-12-19');
+});
 test('parashaSendOnce_: dryRun סופר בלי לשלוח; שליחה פעם אחת; ריצה שנייה 0; שלב בסדרה לא משתנה', () => {
   const t = load(); t.at('2026-12-03T18:00:00+02:00');
   const a = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });

@@ -142,7 +142,11 @@
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { say('קובץ Word ישן (doc) לא נתמך. שמרו אותו ב-Word כ-docx ונסו שוב.', true); return; }
       else { say('אפשר להעלות קובץ PDF, Word (docx), TXT או תמונות של דפים.', true); return; }
-    } catch (e) { say('לא הצלחתי לקרוא את הקובץ. נסו קובץ אחר, או הדביקו את הטקסט בתיבה.', true); return; }
+    } catch (e) {
+      say(e && e.message === 'load' ? 'לא הצלחנו לטעון את הרכיב שקורא קובצי PDF. ייתכן שסינון האינטרנט חוסם אותו, או שהחיבור איטי. נסו שוב, או הדביקו את הטקסט בתיבה.'
+        : 'לא הצלחתי לקרוא את הקובץ. נסו קובץ אחר, או הדביקו את הטקסט בתיבה.', true);
+      return;
+    }
     text = text.trim();
     if (text.length < 20) { say('לא נמצא טקסט בקובץ. אפשר לצלם את הדפים ולהעלות כתמונות.', true); return; }
     docName = name.replace(/\.[a-z0-9]+$/i, '');
@@ -152,6 +156,50 @@
     say('הקובץ נקרא: ' + words(text) + ' מילים. בוחרים קול ולוחצים "המר לקובץ קול".');
     track('file');
     go.focus();
+  }
+
+  // ---------- קישור מגוגל דרייב (דף הקראת PDF) ----------
+  var driveIn = $('hk-drive'), driveGo = $('hk-drive-go');
+  var DRIVE_ERR = {
+    bad: 'זה לא נראה כמו קישור לקובץ בגוגל דרייב. בדרייב לוחצים "שיתוף" ואז "העתקת קישור".',
+    private: 'הקובץ לא משותף. בדרייב לוחצים "שיתוף", בוחרים "כל מי שיש לו הקישור", ומעתיקים שוב.',
+    too_big: 'הקובץ גדול מ-20 מגה. מורידים אותו ומעלים כאן, או מפצלים אותו.',
+    quota: 'נגמרה מכסת הקבצים מדרייב להיום. אפשר להוריד את הקובץ ולהעלות כאן.',
+    busy: 'גוגל דרייב לא ענה. נסו שוב עוד דקה, או הורידו את הקובץ והעלו אותו כאן.'
+  };
+  function driveLink(s) {
+    var u; try { u = new URL(String(s).trim()); } catch (e) { return null; }
+    if (u.hostname !== 'drive.google.com' && u.hostname !== 'docs.google.com') return null;
+    var m = /\/(document|presentation|file)\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(u.pathname);
+    var id = m ? m[2] : u.searchParams.get('id');
+    if (!id || !/^[\w-]{20,100}$/.test(id)) return null;
+    return { id: id, kind: m ? m[1] : 'file', rk: u.searchParams.get('resourcekey') || '' };
+  }
+  async function fromDrive() {
+    var l = driveLink(driveIn.value);
+    if (!l) { say(DRIVE_ERR.bad, true); return; }
+    if (running) { say('קודם עוצרים את ההמרה שרצה עכשיו.', true); return; }
+    driveGo.disabled = true; say('מביא את הקובץ מדרייב…');
+    var file;
+    try {
+      var r = await fetch(API + '/drive?id=' + l.id + '&kind=' + l.kind + (l.rk ? '&rk=' + encodeURIComponent(l.rk) : ''));
+      if (/json/.test(r.headers.get('content-type') || '')) { say(DRIVE_ERR[(await r.json()).error] || DRIVE_ERR.busy, true); return; }
+      if (!r.ok) throw new Error(r.status);
+      var buf = await r.arrayBuffer(), head = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+      var name = ''; try { name = decodeURIComponent(r.headers.get('x-name') || ''); } catch (e) {}
+      // סוג הקובץ לפי הבתים הראשונים, לא לפי השם
+      var ext = head[0] === 0x25 && head[1] === 0x50 ? 'pdf' : head[0] === 0x50 && head[1] === 0x4b ? 'docx' : head[0] === 0xd0 && head[1] === 0xcf ? 'doc'
+        : (head[0] === 0xff && head[1] === 0xd8) || (head[0] === 0x89 && head[1] === 0x50) ? 'jpg' : 'txt';
+      file = new File([buf], (name.replace(/\.[a-z0-9]+$/i, '') || 'מסמך מדרייב') + '.' + ext,
+        { type: { pdf: 'application/pdf', jpg: 'image/jpeg', txt: 'text/plain' }[ext] || '' });
+    } catch (e) { say(DRIVE_ERR.busy, true); return; }
+    finally { driveGo.disabled = false; }
+    track('drive');
+    fromFiles([file]);
+  }
+  if (driveIn && driveGo) {
+    driveGo.addEventListener('click', function () { wake(); fromDrive(); });
+    driveIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); wake(); fromDrive(); } });
   }
 
   // ---------- סדר התמונות לפני שמתחילים ----------
@@ -253,7 +301,7 @@
       var r;
       try { r = await HKScan.readPage(j.pages[i], j.state); }
       catch (e) {
-        if (e && e.message === 'load') { say('אין חיבור לאינטרנט, ולכן אי אפשר להתחיל לקרוא את הדפים. מנסים שוב כשהחיבור חוזר.', true); failed = true; break; }
+        if (e && e.message === 'load') { say('לא הצלחנו לטעון את הרכיב שקורא את הדפים. ייתכן שסינון האינטרנט חוסם אותו, או שאין חיבור. אפשר לנסות שוב בעוד רגע.', true); failed = true; break; }
         r = { text: '' };
       }
       if (j.dead) return;
@@ -339,14 +387,19 @@
   // ---------- פענוח הקול מהשרת והמרה ל-MP3 ----------
   var enc = null, waiting = {}, encN = 0;
   function encode(pcm, sr) {
-    return new Promise(function (ok, bad) {
+    var id = ++encN;
+    // אם המקודד לא נטען ולא עונה (סינון אינטרנט) – לא מחכים לנצח
+    return window.kelimOcr.guard(60000, function (ok, bad) {
       if (!enc) {
         enc = new Worker('/assets/tochen-hakraa-enc.js?v=1');
         enc.onmessage = function (e) { var w = waiting[e.data.id]; delete waiting[e.data.id]; if (!w) return; e.data.error ? w[1](new Error(e.data.error)) : w[0](e.data); };
         enc.onerror = function () { Object.keys(waiting).forEach(function (k) { waiting[k][1](new Error('enc')); delete waiting[k]; }); enc = null; };
       }
-      var id = ++encN; waiting[id] = [ok, bad];
+      waiting[id] = [ok, bad];
       enc.postMessage({ id: id, pcm: pcm.buffer, sr: sr }, [pcm.buffer]);
+    }).catch(function (e) {
+      if (e && e.message === 'stall') { delete waiting[id]; if (enc) enc.terminate(); enc = null; throw new Error('enc'); }
+      throw e;
     });
   }
   function b64(s) {
@@ -372,13 +425,23 @@
     return { pcm: pcm, sr: sr };
   }
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // בקשה לשרת הקול עם הגבלת זמן: בלי תשובה נזרקת שגיאה 'stall'
+  function api(path, body, ms) {
+    var ac = window.AbortController ? new AbortController() : null;
+    return window.kelimOcr.guard(ms, function (ok, bad) {
+      fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+        .then(function (r) { return r.json(); }).then(ok, bad);
+    }).catch(function (e) { if (ac) ac.abort(); throw e; });
+  }
   async function tts(text, v) {
     for (var tries = 0; tries < 4; tries++) {
       var j = null;
       try {
-        var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text, voice: v }) });
-        j = await r.json();
-      } catch (e) { j = { error: 'net' }; }
+        j = await api('/tts', { text: text, voice: v }, 60000);
+      } catch (e) {
+        if (e && e.message === 'stall') { if (!tries) continue; throw new Error('slow'); }
+        j = { error: 'net' };
+      }
       if (j && j.error) {
         if (/ 402$/.test(j.why || '')) throw new Error('paused');   // הקרדיט של הקול האנושי נגמר – אין טעם לנסות שוב
         if (j.error === 'busy' || j.error === 'net') { if (tries < 3) { await wait(8000 * (tries + 1)); continue; } }
@@ -409,10 +472,13 @@
     paused: 'הקול האנושי מושבת כרגע. לוחצים על "להקריא בקול של המכשיר" ושומעים מיד.',
     no_key: 'הקול האנושי עוד לא מחובר. בינתיים אפשר לשמוע את הטקסט בקול של המכשיר.',
     busy: 'שרת הקול עמוס כרגע. מה שהומר נשמר. נסו להמשיך בעוד כמה דקות, או הקשיבו בקול של המכשיר.',
-    net: 'אין חיבור לאינטרנט. מה שהומר נשמר, ואפשר להמשיך כשהחיבור חוזר.',
+    net: 'אין חיבור לשרת הקול. ייתכן שסינון האינטרנט חוסם אותו, או שאין אינטרנט. מה שהומר נשמר, ואפשר להמשיך כשהחיבור חוזר.',
+    slow: 'שרת הקול לא עונה. ייתכן שסינון האינטרנט חוסם אותו, או שהחיבור איטי. מה שהומר נשמר, ואפשר לנסות שוב.',
+    enc: 'לא הצלחנו לטעון את הרכיב שיוצר את קובץ הקול (MP3). ייתכן שסינון האינטרנט חוסם אותו. מה שהומר נשמר, ואפשר לנסות שוב.',
     origin: 'הדף הזה לא מורשה לפנות לשרת הקול.',
     too_long: 'קטע ארוך מדי. נסו שוב.', empty: 'לא התקבל קול מהשרת. נסו שוב בעוד רגע.'
   };
+  var skiraNote = '';
   async function convert() {
     if (running || !cur) return;
     running = true; halt = false; lastTen = Math.floor(pct() / 10);
@@ -433,15 +499,17 @@
         if (wantNext === i) { wantNext = -1; load(i, 0, true); }
       }
       if (cur.done >= cur.segs.length) {
-        say('ההמרה הסתיימה. אפשר להקשיב, להאיץ את הקול ולהוריד כקובץ MP3. ההקראה נשמרה במכשיר.');
+        say('ההמרה הסתיימה. אפשר להקשיב, להאיץ את הקול ולהוריד כקובץ MP3. ההקראה נשמרה במכשיר.' + skiraNote);
         bDl.textContent = 'להוריד כקובץ MP3'; track('done');
       } else if (halt) say('ההמרה נעצרה. ' + pct() + ' אחוזים מוכנים ונשמרו. אפשר להמשיך בכל רגע.');
     } catch (e) {
       say(MSG[e.message] || 'משהו השתבש בהמרה. מה שהומר נשמר; אפשר ללחוץ שוב ולהמשיך.', true);
       bDevice.hidden = false;
       track('err_' + e.message);
-      if (!cur.done) autoDevice(0);
-      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx);
+      // בתקלת טעינה או רשת ההסבר נשאר על המסך גם כשקול המכשיר נכנס
+      var why = /^(net|slow|enc)$/.test(e.message) ? MSG[e.message] + ' בינתיים ההקראה בקול של המכשיר, בחינם.' : '';
+      if (!cur.done) autoDevice(0, why);
+      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx, why);
     }
     running = false; stop.hidden = true; go.hidden = false;
     go.textContent = cur && cur.done < cur.segs.length && cur.done ? 'להמשיך את ההמרה' : 'המר לקובץ קול';
@@ -451,6 +519,7 @@
   async function start() {
     var text = clean(src.value);
     if (text.length < 2) { say('קודם מעלים קובץ או מדביקים טקסט.', true); src.focus(); return; }
+    skiraNote = '';
     if (cur && cur.text === text && cur.voice === voice() && cur.mode === mode() && cur.done < cur.segs.length) { convert(); return; }
     pause(); stopDevice();
     var m = mode(), body = text, name = docName || text.slice(0, 40).replace(/\s+/g, ' ');
@@ -458,11 +527,10 @@
       if (text.length < 200) { say('סקירה קולית מתאימה למסמך של כמה פסקאות לפחות. לטקסט קצר בחרו "הקראה מלאה".', true); return; }
       say('מכין סקירה קצרה של המסמך…'); go.disabled = true;
       try {
-        var r = await fetch(API + '/skira', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text.slice(0, 120000) }) });
-        var j = await r.json();
+        var j = await api('/skira', { text: text.slice(0, 120000) }, 60000);
         if (j.error || !j.t) throw new Error(j.error || 'empty');
         body = j.t; name = 'סקירה: ' + name;
-      } catch (e) { m = 'full'; body = text; say('הסקירה לא זמינה כרגע, אז מקריאים את כל הטקסט.'); }
+      } catch (e) { m = 'full'; body = text; skiraNote = ' הסקירה לא זמינה כרגע (ייתכן שסינון האינטרנט חוסם אותה), ולכן הומר כל הטקסט.'; say('הסקירה לא זמינה כרגע, אז מקריאים את כל הטקסט.'); }
       go.disabled = false;
     }
     var sp = split(body);

@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_chotemet_en",
+ "title": "Digital Stamp Maker – Free Business Stamps | Gilad Rachamim's tools",
+ "description": "Digital stamp maker: type a business name and number, choose round or rectangular and download a transparent PNG for invoices, quotes or documents. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ct-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.ct-grid{grid-template-columns:1fr 1fr}}.ct-f label{display:block;font-weight:700;margin:8px 0 3px}.ct-f input[type=text],.ct-f select{width:100%;padding:10px;border:1px solid #c9c9c9;border-radius:10px;font:inherit;background:#fff;color:#111}.ct-cv{display:block;max-width:100%;height:auto;margin:0 auto;border:1px dashed #bbb;border-radius:12px;background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 0 0/20px 20px}.ct-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero,.seo-txt,.seo-faq,.ct-f{display:none!important}.ct-cv{border:0;background:none;margin:0}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you make a digital business stamp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the business name, number and description line, choose round or rectangular and a color, and click download. You get a PNG with a transparent background that you can paste into a document.\"}}, {\"@type\": \"Question\", \"name\": \"Is this stamp as valid as an official one?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The stamp is an image designed like a rubber stamp. It suits invoices, quotes and internal documents, but an official body may require a physical stamp or a certified electronic signature, so in that case ask them what is needed.\"}}, {\"@type\": \"Question\", \"name\": \"How do I put the stamp into Word or a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Word: Insert → Picture, then set text wrapping to \\\"In Front of Text\\\" so you can drag it over your signature. In a PDF: paste the image in the editor you use, or print, stamp and scan.\"}}, {\"@type\": \"Question\", \"name\": \"Why is the background transparent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"So the stamp looks like it was pressed onto the page rather than like a white sticker. A transparent background works on any page color.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save the information I type?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything happens in your browser, and the text is saved only on this device so you'll find it next time. You can clear the fields at any time.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Free, no sign-up, unlimited and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-chotemet-en.js\" defer></script>",
+ "og_title": "Digital stamp maker: type your business name and number, pick round or rectangular and download a transparent PNG for invoices. Free, no sign-up.",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Content creation",
+   "/kelim/tochen/en/"
+  ],
+  [
+   "Digital stamp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Digital Stamp Maker: Create a Free Business Stamp</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A kindness project: free, unlimited, no sign-up, no ads · <a href="/kelim/" style="color:#fff;text-decoration:underline">Plus hundreds more tools as a gift (Hebrew)</a></p>
+  <p class="sub">Type your business name and registration number, choose a shape and color, and download a stamp with a transparent background, ready for invoices and quotes.</p>
+</header>
+<div class="tool" id="ct-app">
+  <div class="ct-grid">
+    <div class="ct-f">
+      <label for="ct-shape">Stamp shape</label>
+      <select id="ct-shape"><option value="round">Round</option><option value="rect">Rectangular</option></select>
+      <label for="ct-l1">Top line (business name)</label>
+      <input type="text" id="ct-l1" dir="auto" maxlength="40" value="Sample Studio">
+      <label for="ct-l2">Large middle line</label>
+      <input type="text" id="ct-l2" dir="auto" maxlength="30" value="John Smith">
+      <label for="ct-l3">Small middle line (licensed dealer, phone)</label>
+      <input type="text" id="ct-l3" dir="auto" maxlength="30" value="VAT ID 123456789">
+      <label for="ct-l4">Bottom line (city or address)</label>
+      <input type="text" id="ct-l4" dir="auto" maxlength="40" value="Jerusalem">
+      <label for="ct-color">Color</label>
+      <select id="ct-color"><option value="blue">Blue</option><option value="red">Red</option><option value="black">Black</option></select>
+      <label for="ct-ring">Border</label>
+      <select id="ct-ring"><option value="double">Double</option><option value="single">Unit</option></select>
+      <label class="ct-chk"><input type="checkbox" id="ct-star" checked> Stars on the sides (round stamp)</label>
+    </div>
+    <div>
+      <canvas class="ct-cv" id="ct-cv" width="600" height="600" role="img" aria-label="Stamp preview"></canvas>
+      <div class="ct-row no-print">
+        <a class="btn btn-gold" href="#" id="ct-dl" download>⬇ Download stamp (transparent PNG)</a>
+        <button class="btn btn-line" type="button" id="ct-print">🖨 Print</button>
+      </div>
+      <p class="tm-safe no-print">🔒 The stamp is created inside your browser. Nothing is sent to a server.</p>
+    </div>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Need a stamp for your business? Make a free digital stamp with a transparent background, no sign-up:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A digital business stamp: what it is and why use one</h2>
+  <p>A digital stamp is an image that looks like a rubber stamp, with the business name, registration number and city, which you place on a document on your computer instead of stamping it with ink. An osek patur (exempt dealer) who issues receipts, a freelancer who sends quotes and a nonprofit that produces confirmations usually need the same thing: a professional mark at the bottom of the page, without buying a stamp and waiting for it in the mail.</p>
+  <h3>How to make a digital stamp in three minutes</h3>
+  <p>Fill in the fields above: the top line, the middle line and the small details, and choose between a round and a rectangular stamp. The round stamp writes the business name in an arc along the upper ring and the city in an arc along the bottom, while the rectangular one arranges everything in straight lines. The preview updates as you type. When it looks right, click download and you get a PNG file with a transparent background.</p>
+  <h3>Where to place the stamp</h3>
+  <p>In Word and Google Docs, insert the image as usual and turn off text wrapping restrictions so you can drag it over your signature. In PDF files you can use it in any program that can add an image, or print the page, sign and stamp by hand. If you only need to sign, you don't need a stamp at all: <a class="gold" href="/kelim/machshev/chatima-pdf/en/">Sign a PDF</a> does that in one click, and<a class="gold" href="/kelim/tochen/ktav-yad/digitalit/en/">free digital signature</a> creates a transparent signature file.</p>
+  <h3>What the stamp does not do</h3>
+  <p>This is a stamp design, not proof of identity. It does not replace a certified electronic signature from a licensed company, and if an authority or bank requires an original stamp or an approved signature, a digital stamp will not be accepted. Use it for documents where a tidy look is enough: invoices, quotes, reference letters and internal documents. And never create a stamp in the name of another organization or person.</p>
+  <h3>Which color and shape to choose</h3>
+  <p>Blue is the usual color for business stamps and also looks good in black and white printing. Red suits stamps you want to stand out, such as "Paid" or "Approved". Black is the clean choice for formal documents. A round stamp suits a short business name, and a rectangular one is better for long names or when you want three lines.</p>
+  <h3>More small business tools</h3>
+  <p>Create an email signature with<a class="gold" href="/kelim/tochen/chatimat-mail/en/">Email signature</a>, fill in forms with the<a class="gold" href="/kelim/machshev/milui-tofes-pdf/en/">PDF form filler</a> and shrink a heavy file with PDF compression. To create a handwritten signature, there is <a class="gold" href="/kelim/tochen/ktav-yad/en/">a handwritten signature maker</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you make a digital business stamp?</summary><p>Type the business name, number and description line, choose round or rectangular and a color, and click download. You get a PNG with a transparent background that you can paste into a document.</p></details>
+  <details><summary>Is this stamp as valid as an official one?</summary><p>The stamp is an image designed like a rubber stamp. It suits invoices, quotes and internal documents, but an official body may require a physical stamp or a certified electronic signature, so in that case ask them what is needed.</p></details>
+  <details><summary>How do I put the stamp into Word or a PDF?</summary><p>In Word: Insert → Picture, then set text wrapping to "In Front of Text" so you can drag it over your signature. In a PDF: paste the image in the editor you use, or print, stamp and scan.</p></details>
+  <details><summary>Why is the background transparent?</summary><p>So the stamp looks like it was pressed onto the page rather than like a white sticker. A transparent background works on any page color.</p></details>
+  <details><summary>Do you save the information I type?</summary><p>No. Everything happens in your browser, and the text is saved only on this device so you'll find it next time. You can clear the fields at any time.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. Free, no sign-up, unlimited and no ads.</p></details>
+</section>
+<!--/seo-txt-->

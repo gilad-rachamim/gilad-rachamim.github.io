@@ -1,0 +1,111 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "ru",
+ "crumb_root": "Брит-мила",
+ "tool": "mohel_hachana_achrei_maakav_ru",
+ "title": "Уход после обрезания: дневник первых часов",
+ "description": "Уход после обрезания: отмечайте мочеиспускание, кормление, масло и новимол, смотрите, сколько прошло времени. Всё остаётся только у вас.",
+ "head": "<style>.mk{display:grid;gap:1rem}.mk[hidden],.mk [hidden]{display:none!important}.mk .card-box{padding:1.05rem 1.1rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.mk-clock{font-family:var(--serif);font-size:1.5rem;color:var(--gold);text-align:center}.mk-sub{color:var(--body);text-align:center;margin-top:.2rem}.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mk-grid .btn{min-height:3.4rem;font-size:1.05rem}.mk-grid .btn small{display:block;font-size:.82rem;opacity:.85;font-weight:400}.mk-alert{padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(240,185,160,.5);background:rgba(240,150,90,.1);color:var(--cream)}.mk-alert.strong{border-color:#e8a066;background:rgba(240,150,90,.2)}.mk-alert .btn{margin-top:.6rem}.mk-info{padding:.8rem 1rem;border-radius:12px;background:rgba(201,165,92,.08);color:var(--cream)}.mk-log{list-style:none;display:grid;gap:.35rem;margin:.5rem 0 0;padding:0}.mk-log li{display:flex;justify-content:space-between;gap:.6rem;color:var(--parchment);padding:.3rem .2rem;border-bottom:1px solid var(--line)}.mk-log button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}.mk-start input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(244,237,226,.06);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;color-scheme:dark}.mk-tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}@media(max-width:380px){.mk-grid{grid-template-columns:1fr}}</style>",
+ "foot": "<script src=\"/assets/maakav-ru.js\" defer></script>",
+ "og_title": "Уход после обрезания: спокойные первые часы",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Подготовка к брит-миле",
+   "/mohel/ru/hachana/"
+  ],
+  [
+   "Уход после брит-милы",
+   "/mohel/ru/hachana/achrei/"
+  ],
+  [
+   "Наблюдение после брита",
+   null
+  ]
+ ],
+ "og_image": "og-mohel.jpg",
+ "dock_href": "#mk-app"
+} -->
+<header class="hero">
+  <span class="bsd">С Б-жьей помощью</span>
+  <p class="slogan">Инструмент для родителей</p>
+  <h1>Уход после обрезания: наблюдение после брит-милы</h1>
+  <!--לאישור--><p class="sub">Одним нажатием отмечайте, когда малыш помочился, поел и получил масло, и смотрите, сколько времени прошло. Так можно сохранять спокойствие, даже когда накатывает усталость.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <div class="mk" id="mk-app">
+    <div class="card-box mk-start" id="mk-start">
+      <label for="mk-when" style="font-weight:600;color:var(--cream)">Когда был брит?</label>
+      <input id="mk-when" type="datetime-local">
+      <div style="margin-top:.8rem"><button class="btn btn-gold btn-block" type="button" id="mk-go">Начать наблюдение</button></div>
+    </div>
+
+    <div class="mk" id="mk-main" hidden>
+      <div class="card-box">
+        <div class="mk-clock" id="mk-clock"></div>
+        <div class="mk-sub" id="mk-since"></div>
+      </div>
+      <div id="mk-alerts" class="mk"></div>
+      <div class="mk-grid">
+        <button class="btn btn-gold" type="button" data-k="urine">Помочился</button>
+        <button class="btn btn-gold" type="button" data-k="fed">Поел</button>
+        <button class="btn btn-line" type="button" data-k="oil">Капнули масло</button>
+        <button class="btn btn-line" type="button" data-k="novimol">Дали «Новимол»</button>
+        <button class="btn btn-line" type="button" data-k="bath" id="mk-bath" style="grid-column:1/-1">Обмыли вокруг<small>не намочив повязку</small></button>
+      </div>
+      <div class="card-box">
+        <strong style="color:var(--gold)">Что отмечено</strong>
+        <ul class="mk-log" id="mk-log"></ul>
+      </div>
+      <div class="mk-tools">
+        <button class="btn btn-gold" type="button" id="mk-send" data-maasi-send="maakav"><svg class="ic"><use href="#wa"/></svg> Отправить Гиладу Рахамиму сводку наблюдения (WhatsApp)</button>
+        <button class="btn btn-line" type="button" id="mk-edit">Изменить время брита</button>
+        <button class="btn btn-line" type="button" id="mk-reset">Сбросить</button>
+      </div>
+      <!--לאישור--><p class="note" style="text-align:center">Отметки сохраняются только в этом телефоне, без регистрации и без уведомлений.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Что нормально, а что нет</h2>
+    <ul class="list">
+      <li><!--לאישור--><div><span>Небольшие пятна крови в подгузнике – это нормально.</span></div></li>
+      <li><!--לאישור--><div><span>Малыш много спит после брита – это нормально, и тогда его будят поесть каждые три-четыре часа.</span></div></li>
+      <li><!--לאישור--><div><span>Хотя бы одно мочеиспускание в течение шести-восьми часов. Если его не было, позвоните мне (WhatsApp).</span></div></li>
+      <li><!--לאישור--><div><span>Кровотечение, которое не останавливается, или упавшая повязка – сразу напишите мне.</span></div></li>
+    </ul>
+    <!--לאישור--><p class="note">Все указания день за днём вы найдёте на странице <a class="gold" href="/mohel/hachana/achrei/">«Уход после брита» (на иврите)</a>. Этот инструмент помогает не забыть и не заменяет врача: при любом опасении за здоровье, температуре или кровотечении, которое не останавливается, обратитесь к врачу или в приёмный покой. Если брит проводил другой моэль, его указания важнее.</p>
+    <blockquote class="quote">«Когда мама спокойна, спокоен и малыш»</blockquote>
+  </section>
+
+  <section>
+    <h2>Частые вопросы</h2>
+    <h3>Через сколько после брита ребёнок должен помочиться?</h3>
+    <!--לאישור--><p>Обычно хотя бы раз в течение шести-восьми часов. Если прошло больше, а в подгузнике нет мочи, напишите или позвоните мне.</p>
+    <h3 style="margin-top:1.2rem">Как часто кормить ребёнка после брит-милы?</h3>
+    <!--לאישור--><p>Как обычно. Сонный после брита малыш может пропустить кормление, поэтому его мягко будят поесть каждые три-четыре часа.</p>
+    <h3 style="margin-top:1.2rem">Можно ли мыть ребёнка в день брита?</h3>
+    <!--לאישור--><p>Обмыть его можно примерно через восемь часов после брита, только вокруг и не намочив повязку. Первое полноценное купание – лишь после снятия повязки на следующий день.</p>
+  </section>
+
+  <section>
+    <h2>Читать дальше</h2>
+    <div class="cards c3">
+      <a class="card" href="/mohel/hachana/achrei/"><svg class="ic"><use href="#heart"/></svg><strong>Уход после брита</strong><span>Указания день за днём</span></a>
+      <a class="card" href="/mohel/hachana/keev/"><svg class="ic"><use href="#heart"/></svg><strong>Боль и успокоение на брите</strong><span>Что действительно успокаивает малыша</span></a>
+      <a class="card" href="/mohel/checklist/"><svg class="ic"><use href="#list"/></svg><strong>Список подготовки в телефоне</strong><span>Все пункты: отмечайте и сохраняйте</span></a>
+    </div>
+  </section>
+
+<section class="k-sec"><h2>Уход после обрезания: что отмечать в первые часы</h2><p>Первые часы после брит-милы (обрезания на восьмой день) проходят в волнении, гости расходятся, а родители устали. В такой момент трудно помнить, когда малыш в последний раз ел или когда меняли подгузник. Дневник на этой странице берёт эту часть на себя: вы нажимаете кнопку, а он запоминает время и показывает, сколько его прошло. Отмечать можно мочеиспускание, кормление, нанесение масла на повязку, «Новимол» и обмывание вокруг.</p><p>Сначала укажите, когда был брит. Дальше достаточно одного нажатия после каждого события. Если вы нажали по ошибке, запись можно отменить, а время брита изменить. Всё, что вы отметили, видно в списке «Что отмечено».</p></section>
+<section class="k-sec"><h2>Мочеиспускание, кормление и повязка</h2><p>Главное, за чем следят в этот день, – мочеиспускание: хотя бы один раз в течение шести-восьми часов после брита. Если этого не произошло, позвоните или напишите моэлю. Малыш после брита часто много спит, и это нормально. Но сонный ребёнок может пропустить кормление, поэтому его мягко будят поесть каждые три-четыре часа. Несколько небольших пятен крови в подгузнике – тоже обычное дело. А вот кровотечение, которое не останавливается, или упавшая повязка – повод написать сразу.</p><p>Обмыть малыша можно примерно через восемь часов после брита, только вокруг и не намочив повязку. Первое полноценное купание – лишь после того, как на следующий день снимут повязку.</p></section>
+<section class="k-sec"><h2>Если брит был в пятницу</h2><p>Когда брит приходится на пятницу, дневник напоминает убедиться до наступления Шаббата, что мочеиспускание уже было. Так вы встретите субботу спокойнее.</p></section>
+<section class="k-sec"><h2>Как передать сводку моэлю</h2><p>Внизу страницы есть кнопка отправки сводки Гиладу Рахамиму, дипломированному моэлю, в WhatsApp. Сообщение открывается в вашем WhatsApp, и отправляете его вы сами. Это удобно, когда вы хотите задать вопрос и не пересказывать по памяти, что и когда происходило. Отметки хранятся только в этом телефоне, без регистрации и без уведомлений, поэтому открывайте дневник на том же устройстве.</p></section>
+<section class="k-sec"><h2>Что этот инструмент не делает</h2><p>Дневник помогает не забыть, но не заменяет врача. При любом опасении за здоровье, температуре или кровотечении, которое не останавливается, обратитесь к врачу или в приёмный покой. Если брит проводил другой моэль, выполняйте в первую очередь его указания.</p></section>
+<section class="k-sec"><h2>Полезные страницы на русском</h2><p>Указания по дням собраны на странице <a href="/mohel/ru/hachana/achrei/">уход после брита (на иврите)</a>. О том, что действительно успокаивает малыша, читайте на странице <a href="/mohel/ru/hachana/keev/">боль и успокоение на брите (на иврите)</a>. Для тех, кто ещё готовится, есть <a href="/mohel/ru/checklist/">список подготовки в телефоне (на иврите)</a> и <a href="/mohel/ru/madrich/">руководство для родителей (на иврите)</a>. Срок брита поможет уточнить <a href="/mohel/ru/moed/">калькулятор даты брита (на иврите)</a>.</p></section>
+<section class="k-sec seo-faq"><h2>Вопросы и ответы: уход после обрезания и дневник</h2><details><summary>Через какое время после брита у малыша должно быть мочеиспускание?</summary><p>Обычно хотя бы один раз в течение шести-восьми часов. Если прошло больше времени, а мочи в подгузнике нет, напишите или позвоните мне.</p></details><details><summary>Как часто кормить малыша после брит-милы?</summary><p>Как обычно. Сонный после брита малыш может пропустить кормление, поэтому его мягко будят поесть каждые три-четыре часа.</p></details><details><summary>Можно ли купать малыша в день брита?</summary><p>Обмыть его можно примерно через восемь часов после брита, только вокруг и не намочив повязку. Первое полноценное купание – лишь после того, как на следующий день снимут повязку.</p></details><details><summary>Нужно ли регистрироваться, чтобы вести дневник?</summary><p>Нет. Отметки сохраняются только в вашем телефоне, без регистрации и без уведомлений.</p></details><details><summary>Что делать, если нажали не ту кнопку?</summary><p>Ошибочную запись можно отменить в списке отмеченного. Если неверно указано время брита, его тоже можно изменить или сбросить дневник и начать заново.</p></details><details><summary>Заменяет ли дневник консультацию врача?</summary><p>Нет. Он только помогает помнить, что и когда было. При температуре, любом опасении за здоровье или кровотечении, которое не останавливается, обратитесь к врачу или в приёмный покой.</p></details></section>
+<!--fix26-->
+<section class="k-sec"><h2>Дневник ухода после брита бесплатный</h2><p>Пользоваться дневником можно бесплатно и без регистрации: откройте страницу на телефоне и отмечайте события по мере того, как они происходят. Отметки остаются в вашем телефоне.</p></section>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Через какое время после брита у малыша должно быть мочеиспускание?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно хотя бы один раз в течение шести-восьми часов. Если прошло больше времени, а мочи в подгузнике нет, напишите или позвоните мне."}}, {"@type": "Question", "name": "Как часто кормить малыша после брит-милы?", "acceptedAnswer": {"@type": "Answer", "text": "Как обычно. Сонный после брита малыш может пропустить кормление, поэтому его мягко будят поесть каждые три-четыре часа."}}, {"@type": "Question", "name": "Можно ли купать малыша в день брита?", "acceptedAnswer": {"@type": "Answer", "text": "Обмыть его можно примерно через восемь часов после брита, только вокруг и не намочив повязку. Первое полноценное купание – лишь после того, как на следующий день снимут повязку."}}, {"@type": "Question", "name": "Нужно ли регистрироваться, чтобы вести дневник?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Отметки сохраняются только в вашем телефоне, без регистрации и без уведомлений."}}, {"@type": "Question", "name": "Что делать, если нажали не ту кнопку?", "acceptedAnswer": {"@type": "Answer", "text": "Ошибочную запись можно отменить в списке отмеченного. Если неверно указано время брита, его тоже можно изменить или сбросить дневник и начать заново."}}, {"@type": "Question", "name": "Заменяет ли дневник консультацию врача?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Он только помогает помнить, что и когда было. При температуре, любом опасении за здоровье или кровотечении, которое не останавливается, обратитесь к врачу или в приёмный покой."}}]}</script>

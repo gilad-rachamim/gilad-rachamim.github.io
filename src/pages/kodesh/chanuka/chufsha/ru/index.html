@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "chanuka_chufsha_ru",
+ "title": "Чем заняться с детьми на Хануку: 8 идей",
+ "description": "Чем заняться с детьми на Хануку: идея на каждый из восьми дней каникул, по возрасту, дома и бесплатно. Выберите занятие или распечатайте всю неделю.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>#cf-tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:.8rem}#cf-tabs button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);cursor:pointer;font-size:.98rem}#cf-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}#cf-tabs button.done{color:var(--cream)}.cf-title{font-family:var(--serif);color:var(--cream);text-align:center;margin:.2rem 0 .8rem}#cf-ideas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}#cf-ideas li{padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);line-height:1.65;font-size:1.05rem;color:var(--body)}#cf-ideas b{display:block;color:var(--gold);font-family:var(--serif);margin-bottom:.15rem}.cf-st{color:var(--muted);font-size:.92rem;text-align:center}#cf-all{display:none}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub,#cf-day{display:none!important}body{background:#fff!important;color:#000!important}#cf-all{display:block}.cf-p{break-inside:avoid;margin-bottom:5mm}.cf-p h3{margin:0 0 1mm;font-size:13pt}.cf-p ul{margin:0;padding-inline-start:5mm}.cf-p li{font-size:10.5pt;line-height:1.45}h1{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что делать с детьми на Хануку дома?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На странице есть идея на каждый из восьми дней, по возрасту, дома и бесплатно.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли распечатать план?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Распечатать всю неделю» готовит лист для холодильника.\"}}, {\"@type\": \"Question\", \"name\": \"Идеи требуют расходов?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Все идеи – для дома и бесплатные.\"}}, {\"@type\": \"Question\", \"name\": \"Когда ханукальные каникулы в 2026 году?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ханука начинается вечером 4 декабря 2026 года. Точные даты каникул уточняйте по данным министерства просвещения и вашей школы.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/chanuka-chufsha-ru.js\" defer></script>",
+ "og_title": "Программа занятий на ханукальные каникулы",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Благословения Хануки",
+   "/kodesh/chanuka/ru/"
+  ],
+  [
+   "Программа на каникулы",
+   null
+  ]
+ ]
+} -->
+<style>#cf-ideas:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <span class="bsd">С Б-жьей помощью</span>
+  <h1>Чем заняться с детьми на Хануку: план на каникулы</h1>
+  <p class="sub">Идея на каждый день каникул, дома и бесплатно: для малышей, школьников и старших.</p>
+</header>
+
+<section class="k-sec" id="cf-day" aria-labelledby="cf-title">
+  <div id="cf-tabs" role="tablist" aria-label="Дни праздника"></div>
+  <h2 class="cf-title" id="cf-title"></h2>
+  <p class="cf-st" id="cf-shabbat"></p>
+  <ul id="cf-ideas"></ul>
+  <div class="actions" style="justify-content:center">
+    <button class="btn btn-gold" type="button" id="cf-done">Сделали сегодня ✓</button>
+    <a class="btn btn-line" href="#" id="cf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить идею</a>
+    <button class="btn btn-line" type="button" id="cf-print">Распечатать всю неделю</button>
+  </div>
+  <p class="cf-st" id="cf-count" aria-live="polite"></p>
+  <p class="cf-st" id="cf-when"></p>
+</section>
+
+<section class="k-sec" aria-label="Вся неделя для печати"><div id="cf-all"></div></section>
+
+<section class="k-sec no-print" aria-labelledby="cf-more-h">
+  <h2 id="cf-more-h">Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/tashbetz/ru/">Кроссворд и поиск слов</a><a class="btn btn-line" href="/kodesh/chanuka/sipurim/ru/">Рассказ на каждый вечер</a><a class="btn btn-line" href="/kodesh/chanuka/ru/">К ханукальному набору для семьи</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Ещё к Хануке">
+  <h2>Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/ru/">Игры на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/ru/">Поделки на Хануку</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/ru/">Ханукальные песни для детей</a><a class="btn btn-line" href="/kodesh/chanuka/megila/ru/">Свиток Антиоха</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/ru/">Книги Маккавеев кратко</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Чем занять детей на ханукальных каникулах</h2>
+  <p>Восемь дней каникул, дети дома, а выехать на прогулку или заплатить за аттракцион получается не каждый день. Здесь есть идея на каждый день ханукальных каникул: дома, бесплатно и без сложной подготовки.</p>
+  <h3>Для любого возраста</h3>
+  <p>Идеи для малышей, школьников и старших. Отмечайте «Сделали сегодня», отправляйте идею мужу или жене или распечатайте всю неделю и повесьте на холодильник.</p>
+  <p>Ещё на каникулы: <a class="gold" href="/kodesh/chanuka/tashbetz/ru/">Кроссворд и поиск слов на Хануку</a>, <a class="gold" href="/kodesh/chanuka/tzviya/ru/">Раскраски</a>, <a class="gold" href="/kodesh/chanuka/sipurim/ru/">Рассказ на каждый вечер</a> и <a class="gold" href="/kodesh/chanuka/matkonim/ru/">Ханукальные рецепты</a> — по ним можно готовить вместе.</p>
+  <h2>Занятия на Хануку дома: одна идея в день</h2>
+  <p>Не нужно заполнять каждый час. Одной хорошей идеи в день достаточно, чтобы детям было чего ждать, а у родителей был план. Здесь предложено занятие на каждый из дней каникул: дома, без особых покупок и долгой подготовки. Можно пропускать, менять дни местами и возвращаться к идее, которая удалась.</p>
+  <h2>Ханукальные занятия по возрасту</h2>
+  <p>Для малышей, школьников и старших на один и тот же день предлагаются разные идеи: то, что увлекает четырёхлетнего, неинтересно десятилетнему. Если в семье дети разных возрастов, выберите одну идею, в которой смогут участвовать все, или поручите старшим вести игру для младших.</p>
+  <h3>План на холодильнике</h3>
+  <p>Распечатайте всю неделю и повесьте на холодильник. Дети видят, что их ждёт завтра, и отмечают то, что уже сделано. Сегодняшнюю идею можно также отправить мужу, жене или бабушке, которая сидит с детьми.</p>
+  <h3>А вечером</h3>
+  <p>После зажигания свечей можно продолжить рассказом на каждый вечер, ханукальной викториной или игрой в дрейдл – всё это есть в том же ханукальном наборе.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Ханукальные каникулы могут обойтись очень дорого, и не каждой семье это по силам. Эта программа сделана для того, чтобы было чем заняться, не выходя из дома и не тратя денег. Без регистрации и без рекламы.</p>
+  <p>Хотите отправить поздравление с праздником? <a class="gold" href="/kodesh/chanuka/bracha/ru/">Поздравления с Ханукой на красивой открытке</a>.</p>
+</section>
+<section class="k-sec"><h2>Что входит в ханукальную программу</h2><p>По дням здесь чередуются разные занятия: мы делаем ханукию из теста, пробок или конструктора, рисуем и раскрашиваем, устраиваем день дрейдла и ханукальную кухню. Есть и день маленького доброго дела: нарисовать открытку соседу или бабушке, приготовить записку с благодарностью воспитательнице или учителю, позвонить пожилому или одинокому человеку и пожелать ему радостной Хануки.</p><p>После зажигания свечей можно выйти на короткую прогулку по району и посчитать ханукии в окнах, а в другой вечер спеть вместе у огоньков. В последний день праздника, который называют «Зот Ханука», каждый рассказывает о маленьком чуде, случившемся с ним за год. Если день выпадает на Шаббат, выбирайте только то, что разрешено в Шаббат: без лепки из теста, склеивания, письма, фотографирования и записи.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что делать с детьми на Хануку дома?</summary><p>На странице есть идея на каждый из восьми дней, по возрасту, дома и бесплатно.</p></details>
+  <details><summary>Можно ли распечатать план?</summary><p>Да. Кнопка «Распечатать всю неделю» готовит лист для холодильника.</p></details>
+  <details><summary>Идеи требуют расходов?</summary><p>Нет. Все идеи – для дома и бесплатные.</p></details>
+  <details><summary>Когда ханукальные каникулы в 2026 году?</summary><p>Ханука начинается вечером 4 декабря 2026 года. Точные даты каникул уточняйте по данным министерства просвещения и вашей школы.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+  <details><summary>Какое ханукальное занятие подойдёт взрослым?</summary><p>Вечер вокруг ханукии: каждый рассказывает о маленьком огоньке, который был у него в этом году, короткая викторина об истории Хасмонеев или кулинарный мастер-класс по латкес с разными вкусами. Лучше выбрать одно занятие на полчаса и не заполнять весь вечер.</p></details>
+  <details><summary>Какие занятия для детей можно провести дома в группе или как мастер-класс?</summary><p>Три станции, которые меняются каждые четверть часа: творческая (ханукия из домашних материалов), игровая (дрейдл на очки) и кухонная (украшение суфганийот, то есть пончиков). Так дети разного возраста найдут себе дело.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,1 @@
+{"page":"/kesef/ribit-vehatzmada/","steps":[{"click":"[data-link]"},{"fill":"#g103-sum","value":"10000"},{"fill":"#g103-from","value":"2025-01-01"},{"fill":"#g103-to","value":"2026-01-01"},{"fill":"#g103-rate","value":"5"}],"expect":{"selector":"[data-total]","matches":"10\\D?500"}}

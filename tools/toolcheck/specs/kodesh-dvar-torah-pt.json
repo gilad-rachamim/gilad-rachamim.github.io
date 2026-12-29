@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/dvar-torah/pt/",
+ "steps": [
+  {
+   "fill": "#dt-body",
+   "value": "Um texto curto de Torá para a imagem de teste."
+  },
+  {
+   "click": "#dt-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 20000,
+   "starts": "PNG"
+  }
+ }
+}

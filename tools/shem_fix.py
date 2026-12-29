@@ -11,7 +11,7 @@ DIRS = ["src", "assets", "data", "tools", "go", "docs"]
 TEXT = (".html", ".js", ".json", ".py", ".gs", ".md", ".txt", ".ts", ".csv")
 CODE = (".js", ".py", ".gs", ".ts", ".html")
 # טקסט שממנו מחשבים (גימטריה, חיפוש, השוואה לספריא) – נשאר כמו במקור; התצוגה ממירה בעצמה
-SKIP = ("assets/vendor/", "assets/kodesh-tanach.txt", "assets/kodesh-gimatria.js", "assets/gematria-en.js",
+SKIP = ("assets/vendor/", "assets/kodesh-tanach.txt", "assets/kodesh-gimatria.js", "assets/kodesh-gimatria-ru.js", "assets/gematria-en.js",
         "assets/search.js", "assets/shichva-gim.js", "tools/parasha_erka/shem.py", "tools/shem_fix.py",
         "tools/check_", "tools/test", "tools/fetch_", "assets/gal26-", "go/")
 

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tehilim-slichot/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "סליחות ביחיד"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "ביחיד"
+ },
+ "timeout": 30
+}

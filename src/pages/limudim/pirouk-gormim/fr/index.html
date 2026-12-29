@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_pirouk_gormim_fr",
+ "title": "Décomposition en facteurs premiers : en 1 clic",
+ "description": "Décomposition en facteurs premiers : saisissez un nombre et obtenez l’échelle de division, les diviseurs, le PGCD et le PPCM. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment décomposer un nombre en facteurs premiers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On divise successivement par le plus petit nombre premier possible jusqu’à obtenir 1.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un nombre premier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un nombre supérieur à 1 qui n’est divisible que par 1 et par lui-même.\"}}, {\"@type\": \"Question\", \"name\": \"Le nombre 1 est-il premier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Un nombre premier doit être supérieur à 1.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver le PGCD ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On décompose les deux nombres et on prend les facteurs communs avec le plus petit exposant.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver le PPCM ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On prend tous les facteurs avec le plus grand exposant, ou on multiplie les deux nombres puis on divise par leur PGCD.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu’à quel nombre l’outil fonctionne-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu’à mille milliards.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal20-fr.js\" defer></script>",
+ "og_title": "Décomposition en facteurs premiers : en 1 clic",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Décomposition en facteurs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Décomposition en facteurs premiers : calculatrice</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Une œuvre de bienfaisance : gratuit, sans limite, sans inscription et sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Saisissez un nombre et obtenez sa décomposition avec la méthode. Exemple : 360 = 2³ × 3² × 5.</p>
+</header>
+
+<section class="k-sec g17" data-g20="factor">
+  <div class="g17-f"><label>Que calculer <select data-mode><option value="one">Décomposer un nombre</option><option value="two">PGCD et PPCM de deux nombres</option></select></label></div>
+  <div class="g17-f"><label>Nombre <input type="number" step="1" min="2" inputmode="numeric" data-n value="360"></label><label data-pane="two" hidden>Deuxième nombre <input type="number" step="1" min="2" inputmode="numeric" data-m value="84"></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu’est-ce que la factorisation ?</h2>
+  <p>La décomposition en facteurs premiers consiste à écrire un nombre entier comme un produit de nombres premiers. Un nombre premier est un nombre supérieur à 1 qui n’est divisible que par 1 et par lui-même, comme 2, 3, 5, 7 et 11. Tout entier supérieur à 1 possède une seule décomposition, à l’ordre des facteurs près : c’est le théorème fondamental de l’arithmétique.</p>
+<h2>Comment utiliser l’outil</h2>
+  <p>Saisissez un nombre entier entre 2 et mille milliards : l’outil affiche la décomposition, l’échelle de division étape par étape et tous les diviseurs du nombre. Dans le second mode, saisissez deux nombres pour obtenir le plus grand commun diviseur et le plus petit commun multiple, avec la décomposition de chacun.</p>
+<h2>L’échelle de division</h2>
+  <p>On divise le nombre par le plus petit nombre premier qui le divise, puis on continue avec le quotient jusqu’à obtenir 1. 84 divisé par 2 donne 42, divisé par 2 donne 21, divisé par 3 donne 7, et divisé par 7 donne 1. Donc 84 = 2² × 3 × 7. On note les nombres premiers utilisés : c’est la décomposition.</p>
+<h2>L’arbre des facteurs</h2>
+  <p>Une autre méthode consiste à séparer le nombre en deux facteurs quelconques, puis à séparer chacun d’eux jusqu’à ce que toutes les branches se terminent par des nombres premiers. 60 = 6 × 10, 6 = 2 × 3 et 10 = 2 × 5. On obtient 2² × 3 × 5. Même avec un autre premier découpage, le résultat final est identique.</p>
+<h2>Les critères de divisibilité</h2>
+  <p>Pour aller vite : un nombre est divisible par 2 si son dernier chiffre est pair ; par 3 si la somme de ses chiffres est divisible par 3 ; par 5 s’il se termine par 0 ou 5 ; par 9 si la somme de ses chiffres est divisible par 9 ; par 10 s’il se termine par 0. Ces critères évitent des essais de division inutiles.</p>
+<h2>Jusqu’où faut-il chercher ?</h2>
+  <p>Si un nombre n’a aucun diviseur premier inférieur ou égal à sa racine carrée, il est premier. Par exemple, pour vérifier 97, il suffit d’essayer 2, 3, 5 et 7, car sa racine est inférieure à 10. C’est pourquoi même d’assez grands nombres se décomposent rapidement, tant qu’ils ne contiennent pas deux facteurs premiers gigantesques.</p>
+<h2>Plus grand commun diviseur (PGCD)</h2>
+  <p>Le PGCD est le plus grand nombre qui divise les deux nombres sans reste. On décompose chacun et on prend les facteurs communs, chacun avec le plus petit exposant. Pour 360 et 84, les facteurs communs sont 2² et 3 : la réponse est donc 12. C’est très utile pour simplifier des fractions.</p>
+<h2>Plus petit commun multiple (PPCM)</h2>
+  <p>Le PPCM est le plus petit nombre divisible par les deux. On prend tous les facteurs, chacun avec le plus grand exposant. On peut aussi multiplier les deux nombres et diviser par leur PGCD. Il sert à trouver un dénominateur commun quand on additionne des fractions de dénominateurs différents.</p>
+<h2>Tous les diviseurs et leur nombre</h2>
+  <p>La décomposition permet de compter les diviseurs : on ajoute 1 à chaque exposant et on multiplie. Pour 360, qui vaut 2³ × 3² × 5¹, on a (3+1)(2+1)(1+1), soit 24 diviseurs. L’outil les affiche tous, classés, lorsqu’il y en a 200 au maximum.</p>
+<h2>À quoi cela sert-il ?</h2>
+  <p>La factorisation sert à simplifier des fractions, à trouver un dénominateur commun, à résoudre des équations et des problèmes de partage équitable. Le chiffrement sur Internet repose aussi sur le fait qu’il est facile de multiplier deux grands nombres premiers, mais très difficile de retrouver ensuite les facteurs. Cet outil convient aux nombres des devoirs et de la vie quotidienne.</p>
+<h2>La factorisation d’une expression algébrique</h2>
+  <p>En algèbre, on emploie le même mot quand on met un facteur en évidence ou qu’on factorise un trinôme, par exemple x² - 5x + 6 = (x - 2)(x - 3). C’est le rôle de l’outil d’équation du second degré. Cet outil-ci ne traite que la décomposition des nombres entiers.</p>
+<h2>Simplifier une fraction grâce aux facteurs</h2>
+  <p>Pour simplifier 84/360, on décompose les deux nombres, on barre les facteurs communs et on obtient 7/30. Cela revient à diviser le numérateur et le dénominateur par leur PGCD, 12. En calcul mental, mieux vaut commencer par les petits facteurs, comme 2 et 3, et continuer jusqu’à ce qu’il n’en reste plus de communs.</p>
+<h2>Problèmes de partage équitable</h2>
+  <p>Vous avez 48 pommes et 180 chocolats à répartir dans des sachets identiques, sans reste. Le plus grand nombre de sachets possible est le PGCD, 12 : chaque sachet contient 4 pommes et 15 chocolats. Et le problème inverse : un bus part toutes les 12 minutes et un autre toutes les 18 minutes ; quand repartiront-ils ensemble ? D’après le PPCM, au bout de 36 minutes.</p>
+<h2>Nombres premiers entre eux</h2>
+  <p>Deux nombres sont premiers entre eux lorsque leur PGCD vaut 1, comme 8 et 15, alors qu’aucun des deux n’est premier. Une fraction dont le numérateur et le dénominateur sont premiers entre eux ne peut pas être simplifiée. Leur PPCM est tout simplement leur produit.</p>
+<h2>Carré parfait et cube parfait</h2>
+  <p>La décomposition permet de reconnaître un carré parfait : tous les exposants sont pairs. 144 = 2⁴ × 3², sa racine est donc 2² × 3, soit 12. Un cube parfait est un nombre dont tous les exposants sont divisibles par trois, comme 216 = 2³ × 3³. C’est aussi ainsi qu’on simplifie les racines : on sort les paires de facteurs.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>Écrire un facteur qui n’est pas premier, comme 4 ou 6, et s’arrêter trop tôt. Oublier un facteur qui apparaît plusieurs fois. Considérer 1 comme un nombre premier alors qu’il ne l’est pas. Et confondre le PGCD avec le PPCM.</p>
+<h2>D’autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’apprentissage</a> · <a class="gold" href="/limudim/mispar-rishoni/fr/">Nombres premiers</a> · <a class="gold" href="/limudim/shvarim/fr/">Fractions</a> · <a class="gold" href="/limudim/chaluka/">Division posée (en hébreu)</a> · <a class="gold" href="/limudim/luach-hakefel/fr/">Tables de multiplication</a> · <a class="gold" href="/limudim/mishvaa-ribuit/fr/">Équation du second degré</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment décomposer un nombre en facteurs premiers ?</summary><p>On divise successivement par le plus petit nombre premier possible jusqu’à obtenir 1.</p></details>
+  <details><summary>Qu’est-ce qu’un nombre premier ?</summary><p>Un nombre supérieur à 1 qui n’est divisible que par 1 et par lui-même.</p></details>
+  <details><summary>Le nombre 1 est-il premier ?</summary><p>Non. Un nombre premier doit être supérieur à 1.</p></details>
+  <details><summary>Comment trouver le PGCD ?</summary><p>On décompose les deux nombres et on prend les facteurs communs avec le plus petit exposant.</p></details>
+  <details><summary>Comment trouver le PPCM ?</summary><p>On prend tous les facteurs avec le plus grand exposant, ou on multiplie les deux nombres puis on divise par leur PGCD.</p></details>
+  <details><summary>Jusqu’à quel nombre l’outil fonctionne-t-il ?</summary><p>Jusqu’à mille milliards.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

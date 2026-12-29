@@ -1,0 +1,95 @@
+{
+ "page": "/kelim/iphone/hakltat-sichot/pt/",
+ "steps": [
+  {
+   "upload": "#tl-file",
+   "file": "fixtures/tamlul-speech.wav"
+  }
+ ],
+ "expect": {
+  "selector": "#tl-text",
+  "contains": "שלום"
+ },
+ "timeout": 60,
+ "unused_vendor": [
+  "assets/vendor/onnxruntime-web/",
+  "assets/vendor/speaker/"
+ ],
+ "mock": [
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul/*",
+   "json": {
+    "token": "t"
+   }
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul/status/*",
+   "json": {
+    "status": "COMPLETED",
+    "segments": [
+     {
+      "start": 0,
+      "end": 2,
+      "text": "שלום לכולם",
+      "words": [
+       {
+        "w": "שלום",
+        "s": 0.1,
+        "e": 0.9
+       },
+       {
+        "w": "לכולם",
+        "s": 1.0,
+        "e": 1.9
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul-intl/*",
+   "json": {
+    "token": "t"
+   }
+  },
+  {
+   "url": "*gilad-hub.gilad4049.workers.dev/tamlul-intl/status/*",
+   "json": {
+    "status": "COMPLETED",
+    "segments": [
+     {
+      "start": 0,
+      "end": 2,
+      "text": "שלום לכולם",
+      "words": [
+       {
+        "w": "שלום",
+        "s": 0.1,
+        "e": 0.9
+       },
+       {
+        "w": "לכולם",
+        "s": 1.0,
+        "e": 1.9
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "inherit": false
+}

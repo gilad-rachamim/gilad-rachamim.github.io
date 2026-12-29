@@ -1,0 +1,23 @@
+.g110g-l{display:block;margin:10px 0;font-weight:700}
+.g110g-l input,.g110g-l select{display:block;width:100%;max-width:320px;min-height:44px;margin-top:4px;font-size:1.05rem;padding:6px 10px;box-sizing:border-box}
+.g110g-pick{display:flex;flex-wrap:wrap;gap:4px 18px}
+.g110g-c{display:flex;align-items:center;gap:8px;min-height:44px}
+.g110g-c input{width:22px;height:22px}
+.g110g-sheet{margin-top:12px}
+.g110g-text{font-size:1.35rem;line-height:2}
+.g110g-for{font-size:1.25rem;font-weight:700;text-align:center}
+.g110g-ref{font-size:.9rem;opacity:.8}
+.g110g-line{list-style:none;padding:0;margin:0;border-inline-start:4px solid #0a5cff}
+.g110g-line li{margin:6px 0;padding-inline-start:10px}
+.g110g-ev,.g110g-o{display:block;width:100%;min-height:44px;text-align:start;font:inherit;padding:8px 12px;border:2px solid #0a5cff;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.g110g-o{margin:6px 0}
+.g110g-o.ok{background:#0b7a34;border-color:#0b7a34;color:#fff}
+.g110g-o.no{background:#b3261e;border-color:#b3261e;color:#fff}
+.g110g-q{margin:12px 0;border-radius:10px}
+.g110g-score{font-weight:700;font-size:1.15rem}
+@media print{
+body *{visibility:hidden}
+.g110g-sheet,.g110g-sheet *{visibility:visible}
+.g110g-sheet{position:absolute;top:0;right:0;left:0;margin:0;color:#000}
+.g110g-psalm{break-inside:avoid}
+}

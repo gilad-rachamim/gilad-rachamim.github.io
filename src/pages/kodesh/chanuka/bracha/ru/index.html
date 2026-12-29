@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "chanuka_bracha_ru",
+ "title": "Благословения на Хануку: открытка бесплатно | Кодеш-инструменты",
+ "description": "Благословения на Хануку: открытка для WhatsApp и печати. Выберите пожелание, дизайн и рисунок, добавьте фамилию и отправьте бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.br-wrap{display:grid;gap:1rem}.br-prev{display:flex;justify-content:center}#br-canvas{width:100%;max-width:22rem;height:auto;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.br-g{border:0;margin:0;padding:0;display:grid;gap:.45rem}.br-g legend{font-weight:700;color:var(--cream);margin-bottom:.35rem;padding:0}.br-ch{display:flex;flex-wrap:wrap;gap:.45rem}.br-ch label{position:relative}.br-ch input{position:absolute;opacity:0;inset:0}.br-ch span{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.br-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.br-ch input:focus-visible+span{outline:2px solid var(--gold)}.br-f{display:grid;gap:.3rem;color:var(--body)}.br-f input{width:100%}.br-sug{display:flex;flex-wrap:wrap;gap:.35rem}.br-sug button{font-size:.88rem;padding:.3rem .7rem;border:1px dashed var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}.br-msg{color:var(--gold);min-height:1.4rem}@media(min-width:760px){.br-wrap{grid-template-columns:1fr 1fr;align-items:start}.br-prev{position:sticky;top:1rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что желают на Хануку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"«Счастливой Хануки» или «Благословенной Хануки», некоторые желают «Радостного праздника огней». Пожелание выбирается на открытке.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли добавить фамилию семьи?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Впишите подпись, и она появится на открытке.\"}}, {\"@type\": \"Question\", \"name\": \"Как отправить в WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нажмите «Отправить картинку» и на телефоне выберите WhatsApp в окне «Поделиться».\"}}, {\"@type\": \"Question\", \"name\": \"Это бесплатно?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, без регистрации и без водяного знака.\"}}, {\"@type\": \"Question\", \"name\": \"Что написать в пожелании на Хануку сотрудникам?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Что-то короткое и уважительное: благодарность за год и пожелание радостного праздника огней, здоровья и успехов. С названием компании и без внутренних шуток.\"}}, {\"@type\": \"Question\", \"name\": \"Какие благословения говорят при зажигании ханукальных свечей?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"«Лехадлик нер ханука» и «шеаса нисим лаавотейну», а в первую ночь ещё «шеэхеяну». Полный текст есть на странице зажигания ханукальных свечей.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-bracha-ru.js\" defer></script>",
+ "og_title": "Открытка с пожеланием на Хануку – бесплатно",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Благословения Хануки",
+   "/kodesh/chanuka/ru/"
+  ],
+  [
+   "Открытка",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">С Б-жьей помощью</span>
+  <h1>Благословения на Хануку: оформленная открытка</h1>
+  <p class="sub">Выберите пожелание и дизайн, впишите фамилию семьи и отправьте картинкой в WhatsApp. Бесплатно.</p>
+</header>
+
+<section class="k-sec" aria-label="Открытка">
+  <div class="br-wrap">
+    <div class="br-prev"><canvas id="br-canvas" width="1080" height="1350" role="img" aria-label="Предпросмотр открытки"></canvas></div>
+    <div style="display:grid;gap:1rem">
+      <fieldset class="br-g"><legend>Пожелание</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-greet" value="חנוכה שמח!"><span>Счастливой Хануки!</span></label>
+          <label><input type="radio" name="br-greet" value="חנוכה מבורכת!"><span>Благословенной Хануки!</span></label>
+          <label><input type="radio" name="br-greet" value="חג אורים שמח!"><span>Радостного праздника огней!</span></label>
+        </div>
+      </fieldset>
+      <label class="br-f">Строка под пожеланием<input type="text" id="br-line" maxlength="90"></label>
+      <div class="br-sug" aria-label="Варианты строки">
+        <button type="button" data-line="Пусть у вас будет праздник света, радости и чудес">Свет, радость и чудеса</button>
+        <button type="button" data-line="Да удостоимся мы видеть чудеса и знамения и в наши дни">Чудеса в наши дни</button>
+        <button type="button" data-line="Всё больше и больше – света, здоровья и радости">Всё больше и больше</button>
+      </div>
+      <label class="br-f">Подпись<input type="text" id="br-sign" maxlength="40" placeholder="Например: семья Коэн"></label>
+      <fieldset class="br-g"><legend>Рисунок</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-art" value="chanukiya"><span>Ханукия</span></label>
+          <label><input type="radio" name="br-art" value="candles"><span>Разноцветные свечи</span></label>
+          <label><input type="radio" name="br-art" value="sevivon"><span>Волчок</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="br-g"><legend>Цвета</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-theme" value="zahav"><span>Золото в ночи</span></label>
+          <label><input type="radio" name="br-theme" value="shelleg"><span>Белый с золотом</span></label>
+          <label><input type="radio" name="br-theme" value="tchelet"><span>Голубой</span></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="br-share">📤 Отправить картинку</button>
+        <a class="btn btn-line" href="#" id="br-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Пожелание текстом</a>
+      </div>
+      <p class="br-msg" id="br-msg" aria-live="polite"></p>
+      <p class="note">На телефоне откроется окно «Поделиться», выберите в нём WhatsApp. На компьютере картинка скачается.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="br-more-h">
+  <h2 id="br-more-h">Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/ru/">К ханукальному набору для семьи</a><a class="btn btn-line" href="/kodesh/chanuka/nerot/ru/">Таблица восьми свечей</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Ещё к Хануке">
+  <h2>Ещё к Хануке</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/en/">Игры на Хануку (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/en/">Поделки на Хануку (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/en/">Ханукальные песни для детей (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/megila/en/">Свиток Антиоха (на английском)</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/en/">Книга Маккавеев вкратце (на английском)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Пожелания на Хануку для отправки в WhatsApp</h2>
+  <p>Вместо очередного текстового «С праздником» отправьте родным и друзьям оформленную ханукальную открытку с вашей фамилией. Это меньше минуты.</p>
+  <h3>Выберите и оформите</h3>
+  <p>Пожелание: «Счастливой Хануки», «Благословенной Хануки» или «Радостного праздника огней». Строка под ним: «Свет, радость и чудеса», «Чудеса в наши дни» или «Всё больше и больше». Рисунок ханукии, разноцветных свечей или волчка и три цвета: золото в ночи, белый с золотом или голубой.</p>
+  <p>На телефоне откроется окно «Поделиться», выберите WhatsApp. Можно отправить и пожелание текстом. Ещё пожелания на любой случай: <a class="gold" href="/kodesh/brachot/en/">Благословения от всего сердца (на английском)</a>.</p>
+  <h2>Пожелания на Хануку: что написать</h2>
+  <p>Самое распространённое пожелание – «Ханука самеах», то есть «Счастливой Хануки». Некоторые желают «Благословенной Хануки» или «Радостного праздника огней», по свету свечей. Под пожеланием можно добавить короткую строку: «Свет, радость и чудеса», «Чудеса в наши дни» или «Всё больше и больше», как свечи, которые прибавляются каждую ночь. Подпишитесь фамилией, и этого достаточно. Короткое пожелание дочитывают до конца.</p>
+  <h2>Ханукальная открытка вместо скопированного сообщения</h2>
+  <p>На Хануку все получают множество одинаковых сообщений. Открытка с вашим именем ощущается личной, даже если вы отправляете её всем контактам. Выберите рисунок ханукии, разноцветных свечей или волчка и один из трёх цветов. Программа для дизайна не нужна: несколько нажатий, и открытка готова. Она подойдёт семье, друзьям, домовому комитету, клиентам и родительской группе садика.</p>
+  <h3>Когда отправлять</h3>
+  <p>Можно отправить до первой свечи или в любой из восьми дней. Кто отправляет в пятницу, делает это до наступления шабата. Открытка отправляется как обычная картинка, поэтому её можно поставить и в статус.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Пожелание к празднику не должно стоить денег и не должно нести водяной знак чужого сайта. Открытка входит в ханукальный набор для семьи в «Кодеш-инструментах»: без регистрации и без рекламы. Можно сделать сколько угодно открыток, свою для каждой группы.</p>
+<h2>Пожелания на Хануку в зависимости от получателя</h2>
+  <p>Одно пожелание подходит не всем. Вот несколько коротких вариантов, их можно скопировать в открытку выше и изменить своими словами.</p>
+  <h3>Пожелания на Хануку для семьи</h3>
+  <p>«Пусть у нас будет праздник света, горячих суфганиет и вечеров вместе у ханукии. Счастливой Хануки, мы вас любим». Или: «Как каждый вечер мы прибавляем свечу, так пусть в нашем доме каждый день прибавляются свет и радость. Радостного праздника огней!»</p>
+  <h3>Пожелания на Хануку сотрудникам и клиентам</h3>
+  <p>«Спасибо за год совместной работы. Желаем вам и вашим семьям радостного праздника огней, полного света, здоровья и успехов». Пожелание сотрудникам лучше сделать коротким, с названием компании на открытке и без внутренних шуток, понятных не всем.</p>
+  <h3>Пожелания на Хануку для детей и детского сада</h3>
+  <p>«Счастливой Хануки! Крутитесь, как волчок, светите, как свеча, и будьте сладкими, как суфганийя». Детям подойдёт яркая открытка с рисунком, а ещё им можно отправить <a href="/kodesh/chanuka/tzviya/en/">раскраску к Хануке (на иврите), (на английском)</a> чтобы раскрасить и прислать обратно.</p>
+  <h3>А какие благословения говорят над свечами?</h3>
+  <p>Часть тех, кто ищет «благословения на Хануку», на самом деле ищет <b>благословения при зажигании свечей</b>: «лехадлик нер ханука», «шеаса нисим лаавотейну», а в первую ночь ещё «шеэхеяну». Полный текст с «Анерот алалу», «Маоз цур» и временем зажигания по городам есть на странице <a href="/kodesh/chanuka/nerot/ru/">зажигания ханукальных свечей</a>.</p>
+  <p><b>Что постановляет рав Азриэль (на иврите):</b> Тот, у кого нет своего обычая, говорит «лехадлик нер шель ханука» (<a href="https://ravazriel.co.il/t-05.06.01.10.html#q8435" target="_blank" rel="noopener">к ответу</a>). <b>А что в «Пниней алаха» (на иврите):</b> Рав Меламед пишет слово «шель» в скобках (<a href="https://ph.yhb.org.il/05-12-05/" target="_blank" rel="noopener">к параграфу</a>).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что желают на Хануку?</summary><p>«Счастливой Хануки» или «Благословенной Хануки», некоторые желают «Радостного праздника огней». Пожелание выбирается на открытке.</p></details>
+  <details><summary>Можно ли добавить фамилию семьи?</summary><p>Да. Впишите подпись, и она появится на открытке.</p></details>
+  <details><summary>Как отправить в WhatsApp?</summary><p>Нажмите «Отправить картинку» и на телефоне выберите WhatsApp в окне «Поделиться».</p></details>
+  <details><summary>Это бесплатно?</summary><p>Да, без регистрации и без водяного знака.</p></details>
+  <details><summary>Что написать в пожелании на Хануку сотрудникам?</summary><p>Что-то короткое и уважительное: благодарность за год и пожелание радостного праздника огней, здоровья и успехов. С названием компании и без внутренних шуток.</p></details>
+  <details><summary>Какие благословения говорят при зажигании ханукальных свечей?</summary><p>«Лехадлик нер ханука» и «шеаса нисим лаавотейну», а в первую ночь ещё «шеэхеяну». Полный текст есть на странице зажигания ханукальных свечей.</p></details>
+  <details><summary>Работает ли это и на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->

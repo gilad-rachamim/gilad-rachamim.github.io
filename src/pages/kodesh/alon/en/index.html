@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "alon_en",
+ "title": "Printable Dvar Torah Sheet – A4 in Minutes | Gilad Rachamim's tools",
+ "description": "Printable dvar torah sheet: paste a shiur or transcript, mark headings and a quote, and get a designed two-column A4 handout with a logo and dedication.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/alon.css\"><style>.al-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea.al-body{min-height:13rem;line-height:1.6}.al-marks{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .5rem}.al-marks .btn{padding:.35rem .8rem}.al-marks small{opacity:.8;font-size:.82rem}.al-item{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin:0 0 .7rem}.al-item legend{font-weight:700;padding:0 .3rem}.al-item-acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}.al-item-acts .btn{padding:.25rem .7rem;font-size:.85rem}#al-info{text-align:center;opacity:.85;margin:.8rem 0 0}.al-help{font-size:.9rem;line-height:1.7;border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.2rem 0 .8rem}.al-help code{background:rgba(255,255,255,.08);padding:0 .3rem;border-radius:4px;font-weight:700}.al-logo-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.al-logo-row img{max-height:44px;max-width:90px;background:#fff;border-radius:6px;padding:2px}@media(max-width:520px){.al-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I turn a shiur into a sheet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the text, mark headings and a quote, and tap “Print or save as PDF”.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a booklet from several shiurim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose “A booklet from several shiurim”, add shiurim, and you get a table of contents.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool change my words?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only designs the page according to your marks.\"}}, {\"@type\": \"Question\", \"name\": \"How do I save a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the print window choose “Save as PDF”, in A4 size.\"}}, {\"@type\": \"Question\", \"name\": \"How do I mark headings on the sheet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A line starting with # becomes a subheading, a line with > becomes a quote in a box, and words between two asterisks are bold. The words themselves do not change.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/alon-en.js\" defer></script><script src=\"/assets/alon-page-en.js\" defer></script>",
+ "og_title": "Printable dvar torah sheet – designed A4 pages and booklets",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Shiur to sheet",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Printable dvar torah sheet and shiur booklet maker</h1>
+  <p class="sub">Paste a shiur or transcript, mark the headings and a sentence to quote, and get a designed A4 sheet ready to print. Or a whole booklet from several shiurim, with a table of contents. Your words stay exactly as you wrote them.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="al-form" novalidate>
+    <div class="al-row">
+      <div class="field"><label for="al-mode">What to make</label><select id="al-mode" name="mode"><option value="alon">A sheet from one shiur</option><option value="sefer">A booklet from several shiurim</option></select></div>
+      <div class="field"><label for="al-theme">Design</label><select id="al-theme" name="theme"><option value="kachol">Blue and gold</option><option value="zahav">Brown and gold</option><option value="bordo">Burgundy</option><option value="zayit">Olive green</option><option value="lavan">Black and white (saves ink)</option></select></div>
+    </div>
+    <div class="field" data-for="sefer" hidden><label for="al-btitle">Booklet title</label><input id="al-btitle" name="btitle" type="text" maxlength="60" placeholder="Shiurim on the weekly parashah"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-name">Sheet or community name <span class="opt">(optional)</span></label><input id="al-name" name="name" type="text" maxlength="60" placeholder="Weekly sheet · Ohel Yitzchak community"></div>
+      <div class="field"><label for="al-par">Parashah, holiday or date <span class="opt">(optional)</span></label><input id="al-par" name="par" type="text" maxlength="50" placeholder="Parashat Lech Lecha"></div>
+    </div>
+
+    <div class="al-help">
+      <b>How to mark (without changing any words):</b><br>
+      A line starting with<code>#</code> is a subheading.<br>
+      A line starting with<code>&gt;</code> is a highlighted quote in a box.<br>
+      <code>**words**</code> between two asterisks are bold. Each line is a paragraph.<br>
+      <a class="gold" href="#" id="al-demo">Fill in sample text</a> · Have a recording? <a class="gold" href="/kelim/tamlul/en/">Transcribe it</a>, and there you will find a button that sends it to the sheet.
+    </div>
+    <div class="al-marks" aria-label="Mark the line where the cursor is">
+      <button class="btn btn-line btn-sm" type="button" data-mark="#"># Heading</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark=">">&gt; Quote</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark="**">Bold</button>
+      <small>Place the cursor on a line (or select words) and tap.</small>
+    </div>
+    <div id="al-items"></div>
+    <button class="btn btn-line btn-sm" type="button" id="al-add" data-for="sefer" hidden>+ Add a shiur to the booklet</button>
+
+    <div class="al-row" style="margin-top:.6rem">
+      <div class="field"><label for="al-rav">Rabbi’s name or signature</label><input id="al-rav" name="rav" type="text" maxlength="60" placeholder="Rabbi Moshe Cohen"></div>
+      <div class="field" data-for="alon"><label for="al-issue">Issue number <span class="opt">(optional)</span></label><input id="al-issue" name="issue" type="text" maxlength="12" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="al-ded">Dedication <span class="opt">(optional)</span></label><input id="al-ded" name="ded" type="text" maxlength="120" placeholder="This sheet is dedicated in memory of... / for the recovery of..."></div>
+    <div class="field"><label for="al-foot">Line at the bottom of every page <span class="opt">(optional)</span></label><input id="al-foot" name="foot" type="text" maxlength="80" placeholder="To join the shiur group: 050-0000000"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-cols">Columns</label><select id="al-cols" name="cols"><option value="2">Two columns</option><option value="1">One column</option></select></div>
+      <div class="field"><label for="al-big">Font size</label><select id="al-big" name="big"><option value="">Regular</option><option value="1">Large (easy to read)</option></select></div>
+    </div>
+    <div class="field"><label for="al-logo">Logo <span class="opt">(optional)</span></label>
+      <div class="al-logo-row"><input id="al-logo" type="file" accept="image/*"><img id="al-logo-img" alt="The chosen logo" hidden><button class="btn btn-line btn-sm" type="button" id="al-logo-x" hidden>Remove</button></div>
+    </div>
+  </form>
+
+  <p id="al-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="al-printbtn">Print or save as PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="al-shavua">A week of content from this shiur</button>
+  </div>
+  <div class="al-view" id="al-view" aria-label="Sheet preview"></div>
+  <p class="disclaimer">In the print window choose “Save as PDF” to get a file you can send. It is best to choose A4 size with no extra margins. The text stays on your phone or computer and is not sent anywhere.</p>
+  <p class="disclaimer">Want status images, a video and messages for the whole week from the same shiur too? <a class="gold" href="/kodesh/shavua/">One shiur, a week of content (Hebrew)</a>. For a short dvar Torah as an image: <a class="gold" href="/kodesh/dvar-torah/en/">designed dvar Torah</a>.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Kodesh Tools (Hebrew)</a>. Want another design? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">From a shiur to a printed two-column sheet</h2>
+  <p>Paste a shiur or transcript and mark it without changing a word: a line with # is a subheading, a line with &gt; is a highlighted quote in a box, and words between two asterisks are bold. You get a designed A4 sheet ready to print.</p>
+  <h3>Single sheet or booklet</h3>
+  <p>A sheet from one shiur, or a booklet from several shiurim with a table of contents. Add the sheet name, parashah, signature, issue number, dedication and logo. Two columns or one, and several color designs, including an ink-saving black and white.</p>
+  <p>Save as PDF from the print window and send it. Have a recording? <a class="gold" href="/kelim/tamlul/en/">Transcribe a shiur</a>. And from the same shiur, images, a video and messages too: <a class="gold" href="/kodesh/shavua/">One shiur, a week of content (Hebrew)</a>.</p>
+  <h3>A booklet for a holiday or a memorial</h3>
+  <p>Choose “A booklet from several shiurim”, give it a name, and add shiurim with the “Add a shiur to the booklet” button. The table of contents is built automatically. Good for a holiday booklet, a yeshiva term summary or a memorial.</p>
+  <h3>Comfortable reading</h3>
+  <p>A large font is easier for older people in the synagogue. A line at the bottom of every page can carry a dedication or the community’s name. Black and white saves ink when you print dozens of copies for Shabbat.</p>
+  <h3>Ready to print and share</h3>
+  <p>Print from the page, or save as PDF and send it to a print shop or a group. Four colors for the sheet: blue and gold, brown and gold, burgundy and olive green, plus black and white to save ink. The text stays on your phone or computer. You can add a community logo, issue number and dedication, and they appear in the right place on the sheet.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool is built as an act of chesed, with no ads and no collection of personal details. Use it as much as you like and send it to the gabbai, the rabbi or friends.</p>
+  <h3>Font and size</h3>
+  <p>Text in a clear font, 11–12 points for a sheet.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I turn a shiur into a sheet?</summary><p>Paste the text, mark headings and a quote, and tap “Print or save as PDF”.</p></details>
+  <details><summary>Can I make a booklet from several shiurim?</summary><p>Yes. Choose “A booklet from several shiurim”, add shiurim, and you get a table of contents.</p></details>
+  <details><summary>Does the tool change my words?</summary><p>No. It only designs the page according to your marks.</p></details>
+  <details><summary>How do I save a PDF?</summary><p>In the print window choose “Save as PDF”, in A4 size.</p></details>
+  <details><summary>How do I mark headings on the sheet?</summary><p>A line starting with # becomes a subheading, a line with &gt; becomes a quote in a box, and words between two asterisks are bold. The words themselves do not change.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

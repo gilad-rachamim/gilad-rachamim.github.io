@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/machshevon-leroe-cheshbon/pt/",
+ "steps": [
+  {
+   "click": "input[value=\"מחשבון מקדמות\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-o-sum]",
+  "matches": "2 ferramentas, .*(presente|grátis|gratuit)"
+ },
+ "inherit": false
+}

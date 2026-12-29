@@ -36,6 +36,8 @@
 .ch-text input{all:unset;display:block;box-sizing:border-box;width:100%;height:100%;padding:0 2px;font-family:Assistant,Arial,sans-serif;line-height:1;text-align:start;background:rgba(47,125,225,.07);cursor:text}
 .ch-text input:focus{background:rgba(47,125,225,.13)}
 .ch-text input:focus-visible{outline:2px solid #2f7de1}
+/* בטלפון: בזמן ההקלדה 16px לפחות (בלי זום אוטומטי); התיבה גדלה כלפי מעלה והגודל בקובץ הנשמר לא משתנה */
+@media (pointer:coarse){.ch-text{display:flex;align-items:flex-end}.ch-text input:focus{flex:none;font-size:16px!important;min-height:22px}.ch-text .ch-bar{margin-bottom:14px}}
 .ch-sig,.ch-check,.ch-white{cursor:move;touch-action:none}
 .ch-sig img,.ch-check svg{width:100%;height:100%;display:block;pointer-events:none}
 .ch-white{background:#fff;box-shadow:inset 0 0 0 1px rgba(47,125,225,.35)}

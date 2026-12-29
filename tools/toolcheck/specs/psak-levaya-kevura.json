@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/levaya-kevura/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "הלוויה בחנוכה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "חנוכה"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/masach/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ms-shul-in",
+   "value": "Beit Teste"
+  },
+  {
+   "click": "#ms-open"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-shul",
+  "contains": "Beit Teste"
+ },
+ "timeout": 60
+}

@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "misheberach_es",
+ "title": "Oración por los enfermos (Mi Sheberaj): léala aquí",
+ "description": "Mi Sheberaj en hebreo por enfermos, soldados y recién nacidos, con los nombres ya incluidos. Gratis y sin registro. Léalo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.mb-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}#mb-box{margin-top:1rem;border:1px solid var(--gold-soft);border-radius:16px;padding:1.2rem 1.3rem;background:rgba(216,179,95,.05);font-size:1.4rem;line-height:1.9}#mb-box:fullscreen{background:#0e1628;color:#fbfaf4;padding:4vh 5vw;overflow:auto;font-size:4.2vmin!important}#mb-title{font:700 1.05em var(--serif);color:var(--gold);margin:0 0 .5rem}#mb-text{font-family:var(--serif);color:var(--cream)}#mb-text mark{background:rgba(216,179,95,.28);color:inherit;border-radius:4px;padding:0 .15em;font-weight:700}#mb-after{font-size:.8em;opacity:.85;margin-top:.8rem}@media print{body *{visibility:hidden}#mb-box,#mb-box *{visibility:visible}#mb-box{position:absolute;inset:0;border:0;background:#fff;color:#000;font-size:20pt!important}#mb-text{color:#000}#mb-text mark{background:none;text-decoration:underline}#mb-title{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se escribe un Mi Sheberaj por un enfermo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija «Por un enfermo», hombre o mujer, y escriba el nombre del enfermo y el de su madre. El texto completo aparece con el nombre en el lugar correcto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un Mi Sheberaj para bar mitzvá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en los tres ritos. En el rito marroquí hay también uno para bat mitzvá.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué aparece la letra hei con apóstrofo y no el Nombre completo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque el texto se envía y se imprime, y por eso el nombre de Dios está abreviado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden agrandar las letras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay tres tamaños y un modo de pantalla completa, cómodo para leer junto a la bimá.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Sin pago, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿El nombre de quién se menciona en el Mi Sheberaj por un enfermo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El nombre del enfermo y el nombre de su madre. Complete los nombres en la página y el texto sale entero, listo para leer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/misheberach-maroko-es.js\" defer></script><script src=\"/assets/misheberach-es.js\" defer></script>",
+ "og_title": "Oración por los enfermos (Mi Sheberaj): léala aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi Sheberaj para el gabai",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mi Sheberaj por enfermos y soldados, para el gabai</h1>
+  <p class="sub">Elija el rito, escriba los nombres y reciba el Mi Sheberaj completo en hebreo, con los nombres ya incluidos. Léalo desde el celular junto a la bimá, imprímalo o envíelo.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mb-form" novalidate onsubmit="return false">
+    <div class="mb-row">
+      <div class="field" id="mb-nusach-wrap"><label for="mb-nusach">Rito (nusaj)</label><select id="mb-nusach" name="nusach"><option value="ashkenaz">Ashkenaz</option><option value="sefard">Sefard</option><option value="maroko">Marroquí</option></select></div>
+      <div class="field"><label for="mb-k">¿Qué Mi Sheberaj?</label><select id="mb-k" name="k"><option value="oleh">Para quien sube a la Torá</option><option value="barmitzva">Para un bar mitzvá</option><option value="choleh">Por un enfermo</option><option value="ben">Por la madre de un varón recién nacido</option><option value="bat">Por la madre de una niña y el nombre de la bebé</option><option value="tzahal">Por los soldados de Tzáhal</option><option value="kahal">Por la congregación (Edot HaMizraj)</option></select></div>
+      <div class="field" id="mb-gender-wrap" hidden><label for="mb-gender" id="mb-gender-l">La persona enferma</label><select id="mb-gender" name="gender"><option value="m">Hombre</option><option value="f">Mujer</option></select></div>
+    </div>
+    <div class="field" id="mb-name-wrap"><label for="mb-name" id="mb-name-l">Nombre de quien sube a la Torá</label><input id="mb-name" name="name" type="text" maxlength="50" placeholder="יעקב בן אברהם"></div>
+    <div class="field" id="mb-baby-wrap" hidden><label for="mb-baby">Nombre de la bebé y de su padre</label><input id="mb-baby" name="baby" type="text" maxlength="50" placeholder="מרים בת יעקב"></div>
+    <div class="field" id="mb-donor-wrap" hidden><label for="mb-donor">Quién promete tzedaká</label><input id="mb-donor" name="donor" type="text" maxlength="50" placeholder="Su padre / su esposo / nombre de quien reza"></div>
+    <div class="field" id="mb-occ-wrap"><label>Cuándo <span class="opt">(agrega las palabras que corresponden)</span></label>
+      <div class="mb-checks"><label class="check" id="mb-sh-wrap"><input type="checkbox" name="sh"> <span>Shabat</span></label><label class="check" id="mb-yt-wrap"><input type="checkbox" name="yt"> <span>Yom Tov</span></label><label class="check" id="mb-rh-wrap"><input type="checkbox" name="rh"> <span id="mb-rh-l">Rosh Hashaná y Yom Kipur</span></label><label class="check" id="mb-short-wrap" hidden><input type="checkbox" name="short"> <span>Texto corto</span></label><label class="check" id="mb-yol-wrap" hidden><input type="checkbox" name="yol"> <span>Parturienta</span></label><label class="check" id="mb-gadol-wrap" hidden><input type="checkbox" name="gadol"> <span>Para una persona destacada en sabiduría y temor del Cielo</span></label></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <label class="opt" for="mb-size" style="align-self:center">Tamaño de letra</label>
+    <select id="mb-size" class="btn btn-line btn-sm"><option value="1.2">Normal</option><option value="1.4" selected>Grande</option><option value="1.8">Muy grande</option></select>
+  </div>
+  <div id="mb-box" aria-live="polite"><p id="mb-title"></p><div id="mb-text"></div><p id="mb-after" hidden></p></div>
+  <p class="disclaimer" id="mb-note"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mb-full">Pantalla completa para leer</button>
+    <button class="btn btn-line btn-sm" type="button" id="mb-copy">Copie</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="mb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe por WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mb-print">Imprima</button>
+  </div>
+  <p class="disclaimer">Los nombres entran en el lugar de «<span lang="he" dir="rtl">פלוני בן פלוני</span>» (fulano hijo de fulano), y las demás palabras no cambian. El nombre de Dios se escribe «<span lang="he" dir="rtl">ה'</span>», porque el texto se envía y se imprime. Rito Ashkenaz: sidur «Daat». Rito Sefard: sidur «Torat Emet». Rito marroquí: sidur según la costumbre de Marruecos, «Shaar HaGabai», palabra por palabra (incluye bar y bat mitzvá, hashkavá, Yizkor por los caídos de Tzáhal y Mi Sheberaj por los desaparecidos y los cautivos). Para Edot HaMizraj hay aquí también un Mi Sheberaj por la congregación. En caso de duda, se sigue la costumbre de la sinagoga y del rabino.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Herramientas judías (en hebreo)</a>. Bendiciones breves para enviar (bar mitzvá, boda, nacimiento): <a class="gold" href="/kodesh/brachot/">Brajot para toda ocasión</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mi Sheberaj listo, con los nombres incluidos</h2>
+  <p>El gabai está junto a la bimá, quien subió a la Torá dice el nombre, y no hay tiempo para buscar en el sidur dónde va «<span lang="he" dir="rtl">פלוני בן פלוני</span>». Aquí escriba los nombres de antemano y reciba el Mi Sheberaj completo, escrito y limpio, listo para leer desde el celular.</p>
+  <h3>Para cada situación</h3>
+  <p>Mi Sheberaj para quien sube a la Torá en Shabat, en Yom Tov y en Rosh Hashaná y Yom Kipur, para un bar mitzvá, Mi Sheberaj por un enfermo o una enferma, por la madre de un varón, por la madre de una niña con el nombre de la bebé, y por los soldados de Tzáhal. En el rito de Edot HaMizraj hay también un Mi Sheberaj por la congregación.</p>
+  <h3>Ashkenaz, Sefard y marroquí</h3>
+  <p>Rito Ashkenaz según el sidur «Daat», rito Sefard según el sidur «Torat Emet», y rito marroquí palabra por palabra según «Shaar HaGabai», incluidos bar y bat mitzvá, hashkavá, y Mi Sheberaj por los desaparecidos y los cautivos. En caso de duda, se sigue la costumbre de la sinagoga y del rabino.</p>
+  <h3>Para leer, imprimir y enviar</h3>
+  <p>Tres tamaños de letra y pantalla completa para leer junto a la bimá. También puede imprimirlo, copiarlo o enviarlo por WhatsApp a la familia del enfermo.</p>
+  <h3>Mi Sheberaj por un enfermo: lo que hay que saber</h3>
+  <p>En el Mi Sheberaj por un enfermo se menciona el nombre del enfermo y el nombre de su madre. Elija si es hombre o mujer, y el texto se adapta solo. En Shabat y en Yom Tov hay un agregado especial en el texto, y la página lo suma cuando usted elige «Cuándo». Si alguien promete tzedaká por el mérito del enfermo, escriba su nombre en el campo correspondiente.</p>
+  <h3>Para el gabai que está junto a la bimá</h3>
+  <p>Conviene preparar los nombres antes de la lectura. Abra la página al comienzo de la oración, complete los nombres de quienes suben y de los enfermos, y deje el celular abierto en pantalla completa. Las letras son grandes y claras, así que es fácil leer sin anteojos. Quien prefiera papel imprime el texto de antemano.</p>
+  <p>También hay Mi Sheberaj para quien sube a la Torá, para un bar mitzvá, para una parturienta y para los soldados de Tzáhal, en los tres ritos.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La herramienta está hecha como un acto de jésed, sin anuncios y sin recopilar datos. Puede usarla todo lo que quiera y enviársela al gabai, al rabino o a los amigos.</p>
+  <h3>Prepare los nombres antes de Shabat</h3><p>En Shabat y en Yom Tov no se usa el celular, así que para leer en la sinagoga en Shabat imprima el texto de antemano, el viernes. Muchos gabaim juntan durante la semana los nombres de los enfermos que los asistentes piden mencionar, los completan aquí el viernes e imprimen una sola hoja ordenada que queda sobre la bimá. Así no hay que buscar papelitos en el momento de la lectura, y tampoco se olvida ningún nombre.</p>
+  <p>También puede guardar el enlace a la página en el grupo de WhatsApp de la sinagoga, para que cada asistente pueda sumar a tiempo el nombre de un enfermo y el gabai reciba la lista completa antes de Shabat.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se escribe un Mi Sheberaj por un enfermo?</summary><p>Elija «Por un enfermo», hombre o mujer, y escriba el nombre del enfermo y el de su madre. El texto completo aparece con el nombre en el lugar correcto.</p></details>
+  <details><summary>¿Hay un Mi Sheberaj para bar mitzvá?</summary><p>Sí, en los tres ritos. En el rito marroquí hay también uno para bat mitzvá.</p></details>
+  <details><summary>¿Por qué aparece la letra hei con apóstrofo y no el Nombre completo?</summary><p>Porque el texto se envía y se imprime, y por eso el nombre de Dios está abreviado.</p></details>
+  <details><summary>¿Se pueden agrandar las letras?</summary><p>Sí. Hay tres tamaños y un modo de pantalla completa, cómodo para leer junto a la bimá.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Sin pago, sin registro y sin anuncios.</p></details>
+  <details><summary>¿El nombre de quién se menciona en el Mi Sheberaj por un enfermo?</summary><p>El nombre del enfermo y el nombre de su madre. Complete los nombres en la página y el texto sale entero, listo para leer.</p></details>
+</section>
+<!--/seo-txt-->

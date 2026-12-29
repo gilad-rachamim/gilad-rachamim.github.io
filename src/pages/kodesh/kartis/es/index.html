@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "kartis_rav_es",
+ "title": "Tarjeta de presentación digital para rabino: créela",
+ "description": "Tarjeta de presentación digital para rabino o sinagoga: llamar, WhatsApp, navegar, contacto y horarios en un enlace. Gratis y sin registro. Créela.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kr{margin-top:1rem;padding:1.5rem 1.2rem;border:1px solid var(--gold-soft);border-radius:20px;background:linear-gradient(170deg,rgba(212,176,98,.15),rgba(212,176,98,.03) 60%);text-align:center}.kr h2{font-family:var(--serif);color:var(--cream);font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.2;margin-top:.3rem}.kr-role{color:var(--gold);font-size:1.15rem;margin-top:.2rem}.kr-org{color:var(--body);font-size:1.05rem}.kr-btns{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem}.kr-btns .btn{justify-content:center;font-size:1rem}.kr-addr{margin-top:1rem;color:var(--body)}.kr-times{margin-top:1.1rem;text-align:right;padding:1rem;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line)}.kr-times h3{font-family:var(--serif);color:var(--cream);font-size:1.15rem;margin-bottom:.4rem}.kr-times ul{list-style:none;display:grid;gap:.3rem;color:var(--parchment)}.kr-note{margin-top:1rem;color:var(--body)}.kr-credit{margin-top:1.2rem;color:var(--muted);font-size:.85rem}.kr-credit a{color:var(--gold)}.k-form textarea{min-height:5rem}#kr-link{direction:ltr;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es una tarjeta de presentación digital?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un solo enlace con todos los datos: teléfono, WhatsApp, navegación, guardar el contacto y horarios. Se envía en lugar de la tarjeta de papel.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. Es gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden cambiar los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Llene de nuevo y reciba un enlace nuevo. El anterior sigue funcionando con los datos anteriores.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve también para un negocio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La tarjeta sirve a cualquiera que quiera un solo enlace con todos sus datos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué ve quien recibe la tarjeta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El nombre y los datos, y botones para llamar, escribir por WhatsApp, navegar con Waze y guardar el contacto. También los horarios de rezos y clases, si usted los completó.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kartis-rav.js\" defer></script>",
+ "og_title": "Tarjeta de presentación digital para rabino: créela",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Tarjeta para rabino y sinagoga",
+   null
+  ]
+ ]
+} -->
+<div id="kr-build">
+<header class="k-hero">
+  <h1>Tarjeta de presentación digital para rabino: créela</h1>
+  <p class="sub">Llene los datos una sola vez y reciba un enlace para llamar, escribir por WhatsApp, navegar, guardar el contacto y ver los horarios de los rezos. Envíelo a la comunidad y póngalo en su estado.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kr-form" novalidate>
+    <div class="field"><label for="kr-name">Nombre</label><input id="kr-name" name="name" type="text" required maxlength="60" placeholder="Por ejemplo: Rabino Moshé Cohen"></div>
+    <div class="field"><label for="kr-role">Cargo <span class="opt">(opcional)</span></label><input id="kr-role" name="role" type="text" maxlength="60" placeholder="Rabino de la comunidad · Gabai · Mohel · Rabino militar"></div>
+    <div class="field"><label for="kr-org">Sinagoga o comunidad <span class="opt">(opcional)</span></label><input id="kr-org" name="org" type="text" maxlength="70" placeholder="Sinagoga Ohel Itzjak, Ramot"></div>
+    <div class="field"><label for="kr-phone">Teléfono (también para WhatsApp)</label><input id="kr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-addr">Dirección para llegar <span class="opt">(opcional)</span></label><input id="kr-addr" name="addr" type="text" maxlength="90" placeholder="Calle Harav Pardes 5, Jerusalén"></div>
+    <div class="field"><label for="kr-times">Horarios de rezos y clases <span class="opt">(una línea por horario)</span></label><textarea id="kr-times" name="times" maxlength="500" placeholder="Shajarit: 6:30, 8:00
+Minjá y Arvit: 10 minutos antes de la puesta del sol
+Clase de daf yomí: 20:30"></textarea></div>
+    <div class="field"><label for="kr-email">Correo electrónico <span class="opt">(opcional)</span></label><input id="kr-email" name="email" type="email" maxlength="80" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-site">Sitio web <span class="opt">(opcional)</span></label><input id="kr-site" name="site" type="url" maxlength="120" dir="ltr" style="text-align:right" placeholder="https://"></div>
+    <div class="field"><label for="kr-note">Frase personal <span class="opt">(opcional)</span></label><input id="kr-note" name="note" type="text" maxlength="140" placeholder="Nuestra puerta está abierta para cualquier pregunta, a toda hora"></div>
+    <button class="btn btn-gold btn-block" type="submit">Crear el enlace de la tarjeta</button>
+    <p class="privacy">Usted recibe un enlace corto y cómodo de enviar. Los datos se guardan solo para que el enlace abra la tarjeta, y no se usan para ninguna otra cosa.</p>
+  </form>
+  <div class="res" id="kr-ready" hidden>
+    <h3>¡La tarjeta está lista!</h3>
+    <div class="field"><input id="kr-link" type="text" readonly></div>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="kr-copy">Copiar el enlace</button><a class="btn btn-line btn-sm" id="kr-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a><a class="btn btn-line btn-sm" id="kr-open" href="#">Abrir la tarjeta</a></div>
+    <p class="note">Consejo: abra la tarjeta en el celular y elija "Agregar a la pantalla de inicio", y le quedará como una aplicación. Un cambio en los datos = un enlace nuevo (el anterior sigue funcionando con los datos anteriores).</p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.6rem">Así se verá</h2>
+</div>
+</div>
+<div class="tool"><div id="kr-card" hidden></div>
+  <p id="kr-mine" class="disclaimer" hidden><a class="gold" href="/kodesh/kartis/">¿Quiere una tarjeta así para usted? Créela gratis <span lang="he" dir="rtl">→</span></a></p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. ¿Le falta algo a la tarjeta? <a class="gold" href="/kelim/bakasha/">Cuéntenmelo</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tarjeta de presentación digital gratis</h2>
+  <p>La tarjeta de papel se pierde en la billetera. La tarjeta digital es un solo enlace que se envía por WhatsApp: con un toque se llama, se escribe por WhatsApp, se navega con Waze, se guarda el contacto y se ven los horarios de rezos y clases.</p>
+  <h3>Llene los datos una sola vez</h3>
+  <p>Nombre, cargo, sinagoga o comunidad, teléfono, dirección, horarios de rezos y clases, correo, sitio web y una frase personal. Recibe un enlace corto para poner en el estado y en la firma.</p>
+  <p>Se creó para rabinos y sinagogas, y también sirve para un pequeño negocio. Un cambio en los datos crea un enlace nuevo. Más: <a class="gold" href="/kodesh/beit-knesset/">Página para la sinagoga</a> y <a class="gold" href="/kodesh/atar/">Sitio personal para rabino</a>.</p>
+  <h3>Qué incluye la tarjeta</h3>
+  <p>Quien abre el enlace, en el celular o en la computadora, ve el nombre, el cargo y la sinagoga, y debajo los botones: llamar, escribir por WhatsApp, navegar con Waze hasta la dirección y guardar el contacto en el celular con un toque. Si usted anotó horarios de rezos y clases, aparecen en la tarjeta, una línea por horario. El correo, el sitio web y la frase personal aparecen solo si los completó.</p>
+  <h3>Dónde usarla</h3>
+  <p>Envíe el enlace a quien le pida el teléfono, póngalo en su estado y en la firma del correo, y péguelo en un mensaje a la comunidad. En la sinagoga puede incluirlo en el boletín semanal. La tarjeta digital no se acaba ni se pierde, y no hace falta volver a imprimir cuando algo cambia: llene de nuevo el formulario y envíe a todos el enlace nuevo.</p>
+  <h3>No solo para rabinos</h3>
+  <p>La tarjeta se creó para rabinos y sinagogas, pero sirve a cualquiera que quiera un solo enlace con todos sus datos: un pequeño negocio, una maestra de jardín de infantes, un profesor particular o un profesional. Se abre en el celular sin aplicación y sin registro, y quien la recibe no tiene que instalar nada. Es totalmente gratis.</p>
+  <h3>Gratis, para beneficio de todos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le ayudó, compártala con su comunidad o su familia.</p>
+  <h3>Cómo escribir una buena frase personal</h3><p>La frase personal es lo que distingue su tarjeta de las demás. Conviene que sea corta, de una línea, y que diga a qué se dedica o en qué pueden recurrir a usted. Por ejemplo: «Rabino de la comunidad, encantado de ayudar en cualquier pregunta de halajá y de la vida», «Sinagoga familiar, todos están invitados al rezo y a la clase», o para un negocio: «Electricista matriculado, disponible también por la tarde».</p><h3>Horarios de rezos y clases en la tarjeta</h3><p>Escriba cada horario en una línea aparte, con el nombre del rezo o de la clase y la hora, por ejemplo «Shajarit 6:30» o «Clase de daf yomí 20:00». Cuando los horarios cambian, al pasar al horario de invierno o de verano o antes de las fiestas, llene de nuevo el formulario y envíe el enlace nuevo al grupo de la comunidad, para que todos vean los horarios actualizados.</p><h3>Ejemplo: tarjeta para una sinagoga</h3><p>Nombre: la sinagoga del barrio. Cargo: gabai. Teléfono y WhatsApp del gabai, dirección exacta para navegar con Waze, horarios de los rezos entre semana y en Shabat, y una línea personal que invite a los visitantes. Quien se muda al barrio, o un visitante que llega para Shabat, recibe el enlace y sabe de inmediato dónde está la sinagoga, cuándo se reza y a quién llamar.</p><h3>Por qué guardar el contacto con un toque</h3><p>Muchas veces uno recibe un número en un mensaje y olvida guardarlo, y al mes ya no lo encuentra. Con la tarjeta digital, quien la recibe presiona una vez y todos los datos quedan guardados en su celular con el nombre correcto. Así, cuando busca al rabino o al gabai, aparece de inmediato en sus contactos.</p>
+  <h3>Tarjeta para un pequeño negocio y para quien trabaja desde casa</h3><p>La tarjeta no es solo para rabinos y sinagogas. Un sofer stam (escriba), un profesor particular, una cocinera de comidas para Shabat, un profesional del barrio o quien organiza un guemaj (fondo de préstamos solidarios) pueden crear gratis una tarjeta así. Anote el nombre, el teléfono y una línea que explique lo que hace, y envíe el enlace a todo el que pregunte. En vez de escribir una y otra vez los mismos datos en mensajes, envía un solo enlace, y quien lo recibe lo guarda con un toque.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es una tarjeta de presentación digital?</summary><p>Un solo enlace con todos los datos: teléfono, WhatsApp, navegación, guardar el contacto y horarios. Se envía en lugar de la tarjeta de papel.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratis y sin registro.</p></details>
+  <details><summary>¿Se pueden cambiar los datos?</summary><p>Sí. Llene de nuevo y reciba un enlace nuevo. El anterior sigue funcionando con los datos anteriores.</p></details>
+  <details><summary>¿Sirve también para un negocio?</summary><p>Sí. La tarjeta sirve a cualquiera que quiera un solo enlace con todos sus datos.</p></details>
+  <details><summary>¿Qué ve quien recibe la tarjeta?</summary><p>El nombre y los datos, y botones para llamar, escribir por WhatsApp, navegar con Waze y guardar el contacto. También los horarios de rezos y clases, si usted los completó.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

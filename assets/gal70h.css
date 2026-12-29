@@ -1,0 +1,31 @@
+.g70-card{display:flex;flex-direction:column;gap:12px}
+.g70-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.g70-b,.g70-opt{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #0a5cff;background:transparent;color:inherit}
+.g70-main,.g70-b[aria-pressed=true]{background:#0a5cff;color:#fff;font-weight:700}
+.g70-b:disabled{opacity:.5;cursor:default}
+.g70-list{display:grid;gap:10px}
+.g70-q{margin:0;padding:12px 14px;border:1px solid #8885;border-radius:12px}
+.g70-q p{margin:0 0 8px;line-height:1.7}
+.g70-q h3{margin:0 0 6px}
+.g70-q cite{display:block;font-size:.9em;margin-bottom:8px}
+.g70-pick{font-size:1.3em;text-align:center;min-height:2.4em;font-weight:700}
+.g70-h{margin:14px 0 0;font-size:1.2em}
+.g70-in{font:inherit;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid #8888;width:100%;box-sizing:border-box;background:transparent;color:inherit}
+.g70-in option{color:#000}
+.g70-l{font-weight:700}
+.g70-status{text-align:center;margin:0}
+.g70-big{font-size:1.8em;text-align:center;font-weight:700;margin:0;overflow-wrap:anywhere}
+.g70-vs{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+.g70-opt{font-size:1.25em;min-height:80px}
+.g70-opt[aria-pressed=true]{background:#0a5cff;color:#fff}
+.g70-scroll{overflow-x:auto}
+.g70-t{width:100%;border-collapse:collapse;font-size:.95em}
+.g70-t th,.g70-t td{padding:6px 4px;border-bottom:1px solid #8884;text-align:center}
+.g70-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.g70-chip{border:1px solid #8886;border-radius:99px;padding:4px 12px}
+.g70-meter{position:relative;height:18px;border-radius:9px;background:#8884}
+.g70-meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;background:#16a34a}
+.g70-meter span{position:absolute;left:50%;top:0;width:10px;height:18px;margin-left:-5px;border-radius:5px;background:#0a5cff;transition:left .1s}
+.g70-drop{display:block;text-align:center;border:2px dashed #0a5cff;border-radius:12px;padding:22px 12px;cursor:pointer;font-weight:700}
+.g70-drop input{display:block;margin:10px auto 0;max-width:100%}
+.g70 [hidden]{display:none!important}

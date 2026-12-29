@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/maagal-hashmali/",
+ "steps": [
+  {
+   "click": "#g108e-sw"
+  }
+ ],
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "דולקות 0 מתוך"
+ },
+ "timeout": 30
+}

@@ -42,12 +42,31 @@
     ['rt', 'Rabbénou Tam', '72 minutes après le coucher du soleil', 'up'],
     ['chatzotN', '‘Hatsot Halayla (minuit halakhique)', 'à mi-chemin entre le coucher et le lever', 'near']
   ];
+  var ZMANIM_ES = [
+    ['alot', 'Alot Hashájar (alba)', 'sol 16,1° bajo el horizonte', 'up'],
+    ['alot72', 'Alot Hashájar, 72 min', '72 minutos antes de la salida del sol', 'up'],
+    ['misheyakir', 'Misheyakir (inicio de talit y tefilín)', 'sol 11,5° bajo el horizonte', 'up'],
+    ['sunrise', 'Salida del sol (Netz Hajamá)', 'salida del sol al nivel del mar', 'up'],
+    ['shmaMGA', 'Fin del Shemá (Maguén Avraham)', '3 horas halájicas, día desde 72 min antes de la salida hasta 72 min después de la puesta', 'down'],
+    ['shmaGRA', 'Fin del Shemá (Gra)', '3 horas halájicas, día desde la salida hasta la puesta del sol', 'down'],
+    ['tfilaMGA', 'Fin de Shajarit (Maguén Avraham)', '4 horas halájicas, día según el Maguén Avraham', 'down'],
+    ['tfilaGRA', 'Fin de Shajarit (Gra)', '4 horas halájicas, día según el Gra', 'down'],
+    ['chatzot', 'Jatzot (mediodía)', 'a mitad de camino entre la salida y la puesta del sol', 'near'],
+    ['minchaG', 'Minjá Guedolá (inicio de Minjá)', '6½ horas halájicas', 'up'],
+    ['minchaK', 'Minjá Ketaná', '9½ horas halájicas', 'up'],
+    ['plag', 'Plag Haminjá', '10¾ horas halájicas', 'up'],
+    ['sunset', 'Puesta del sol (Shkiá)', 'puesta del sol al nivel del mar', 'down'],
+    ['tzeit', 'Anochecer (Tzet Hakojavim)', 'tres estrellas, sol 8,5° bajo el horizonte', 'up'],
+    ['rt', 'Rabenu Tam', '72 minutos después de la puesta del sol', 'up'],
+    ['chatzotN', 'Jatzot Halaila (medianoche halájica)', 'a mitad de camino entre la puesta y la salida del sol', 'near']
+  ];
   var LANG = (typeof document !== 'undefined' && document.documentElement && (document.documentElement.getAttribute('lang') || '').slice(0, 2)) || 'en';
   var HM_FR = { 'Nisan': 'Nissan', 'Iyyar': 'Iyar', 'Sivan': 'Sivan', 'Tamuz': 'Tamouz', 'Av': 'Av', 'Elul': 'Eloul', 'Tishrei': 'Tichri', 'Cheshvan': '‘Hechvan', 'Kislev': 'Kislev', 'Tevet': 'Tévet', "Sh'vat": 'Chevat', 'Adar': 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' };
+  var HM_ES = { 'Nisan': 'Nisán', 'Iyyar': 'Iyar', 'Sivan': 'Siván', 'Tamuz': 'Tamuz', 'Av': 'Av', 'Elul': 'Elul', 'Tishrei': 'Tishrei', 'Cheshvan': 'Jeshván', 'Kislev': 'Kislev', 'Tevet': 'Tevet', "Sh'vat": 'Shevat', 'Adar': 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' };
 
   function core(H, lang) {
-    var fr = (lang || LANG) === 'fr';
-    function fmt(tz, o) { return new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-US', Object.assign({ timeZone: tz }, o)); }
+    var fr = (lang || LANG) === 'fr', es = (lang || LANG) === 'es';
+    function fmt(tz, o) { return new Intl.DateTimeFormat(es ? 'es-419' : fr ? 'fr-FR' : 'en-US', Object.assign({ timeZone: tz }, o)); }
     function rnd(d, how) {
       if (!d || isNaN(d.getTime())) return null;
       var f = how === 'up' ? Math.ceil : how === 'down' ? Math.floor : Math.round;
@@ -71,16 +90,23 @@
       var out = {};
       ZMANIM.forEach(function (r) { out[r[0]] = rnd(raw[r[0]], r[3]); });
       var hd = new H.HDate(date);
-      out.hdate = fr ? (hd.getDate() === 1 ? '1er' : hd.getDate()) + ' ' + (HM_FR[hd.getMonthName()] || hd.getMonthName()) + ' ' + hd.getFullYear() : hd.render('en');
+      out.hdate = es ? hd.getDate() + ' de ' + (HM_ES[hd.getMonthName()] || hd.getMonthName()) + ' de ' + hd.getFullYear() : fr ? (hd.getDate() === 1 ? '1er' : hd.getDate()) + ' ' + (HM_FR[hd.getMonthName()] || hd.getMonthName()) + ' ' + hd.getFullYear() : hd.render('en');
       return out;
     }
     return { day: day, fmt: fmt, localDay: localDay };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { ZMANIM: ZMANIM, ZMANIM_FR: ZMANIM_FR, core: core }; return; }
-  var FR = LANG === 'fr', HOME_CITY = FR ? 'paris' : 'new-york', HOME_TZ = FR ? 'Europe/Paris' : 'America/New_York';
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { ZMANIM: ZMANIM, ZMANIM_FR: ZMANIM_FR, ZMANIM_ES: ZMANIM_ES, core: core }; return; }
+  var FR = LANG === 'fr', ES = LANG === 'es', HOME_CITY = ES ? 'mexico-city' : FR ? 'paris' : 'new-york', HOME_TZ = ES ? 'America/Mexico_City' : FR ? 'Europe/Paris' : 'America/New_York';
   if (FR) ZMANIM = ZMANIM_FR;
-  var S = FR ? {
+  if (ES) ZMANIM = ZMANIM_ES;
+  var S = ES ? {
+    mine: 'Mi ubicación', hour: ' hora ', hours: ' horas ', sunrise: 'Salida del sol', shema: 'Fin del Shemá: ', sunset: 'Puesta del sol', night: 'Anochecer: ',
+    next: 'Siguiente: ', at: ' – ', inn: ', en ', cap: 'Zmanim para ',
+    share: function (n, a, b, c, d) { return 'Zmanim de hoy en ' + n + ': salida del sol ' + a + ', fin del Shemá ' + b + ' / ' + c + ', puesta del sol ' + d + '. Gratis, sin anuncios:'; },
+    noGeo: 'Este navegador no puede compartir la ubicación. Elija su ciudad en la lista.', finding: 'Buscando su ubicación…',
+    denied: 'No se compartió la ubicación. Elija su ciudad en la lista.', colon: ': ', copied: 'Copiado ✓', failed: 'No se pudo copiar'
+  } : FR ? {
     mine: 'Ma position', hour: ' heure ', hours: ' heures ', sunrise: 'Lever du soleil', shema: 'Fin du Chema : ', sunset: 'Coucher du soleil', night: 'Nuit : ',
     next: 'Prochain : ', at: ' à ', inn: ', dans ', cap: 'Zmanim pour ',
     share: function (n, a, b, c, d) { return 'Zmanim du jour à ' + n + ' : lever du soleil ' + a + ', fin du Chema ' + b + ' / ' + c + ', coucher ' + d + '. Gratuit, sans publicité :'; },
@@ -98,17 +124,17 @@
   var $ = function (id) { return document.getElementById(id); };
   var CITIES = root.US_CITIES;
   if (!$('zm-place') || !root.hebcal || !CITIES) return;
-  var C = core(root.hebcal), KEY = FR ? 'zmanim-fr' : 'zmanim-en';
+  var C = core(root.hebcal), KEY = ES ? 'zmanim-es' : FR ? 'zmanim-fr' : 'zmanim-en';
   var st = { city: HOME_CITY, gps: null };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { if (sv.city) st.city = sv.city; if (sv.gps) st.gps = sv.gps; } } catch (e) {}
   var q = (location.search.match(/[?&]city=([a-z-]+)/) || [])[1];
   if (q && CITIES.some(function (c) { return c[0] === q; })) { st.city = q; st.gps = null; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-  function used(how) { if (root.toolUsed) root.toolUsed(FR ? 'zmanim_fr' : 'zmanim_en', { how: how }); }
+  function used(how) { if (root.toolUsed) root.toolUsed(ES ? 'zmanim_es' : FR ? 'zmanim_fr' : 'zmanim_en', { how: how }); }
   function place() {
     if (st.gps) {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || HOME_TZ;
-      return { name: S.mine, lat: st.gps[0], lon: st.gps[1], tz: tz, slug: '', il: FR && tz === 'Asia/Jerusalem' };
+      return { name: S.mine, lat: st.gps[0], lon: st.gps[1], tz: tz, slug: '', il: (FR || ES) && tz === 'Asia/Jerusalem' };
     }
     var c = CITIES.filter(function (x) { return x[0] === st.city; })[0] || CITIES[0];
     return { name: c[1] + ', ' + c[2], lat: c[3], lon: c[4], tz: c[5], slug: c[0], il: !!c[7] };
@@ -129,7 +155,7 @@
     var d = chosen || today, isToday = iso(d) === iso(today);
     var z = C.day(p, d);
     var T = C.fmt(p.tz, { hour: 'numeric', minute: '2-digit' }), D = C.fmt(p.tz, { weekday: 'short', month: 'short', day: 'numeric' });
-    var L = new Intl.DateTimeFormat(FR ? 'fr-FR' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    var L = new Intl.DateTimeFormat(ES ? 'es-419' : FR ? 'fr-FR' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     dt.value = iso(d);
     last = { p: p, z: z, d: d, T: T, L: L };
     var next = null;

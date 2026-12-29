@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/giur/fr/mitzvot/",
+ "steps": [
+  {
+   "click": "input[data-k=\"shabat0\"]"
+  },
+  {
+   "click": "input[data-k=\"shabat1\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#mz-pc",
+  "contains": "2 sur 33 (6%)"
+ }
+}

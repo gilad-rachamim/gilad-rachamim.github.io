@@ -1,0 +1,32 @@
+.an-app{margin-top:1rem;text-align:center}
+.an-hud{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-weight:700;margin:.4rem 0}
+.an-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem;margin:1rem 0}
+.an-app button{font:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:#1f2937;padding:.6rem .8rem}
+.an-app button:disabled{cursor:default;opacity:.75}
+.an-app .an-lv{display:flex;flex-direction:column;align-items:center;gap:.15rem;line-height:1.35}
+.an-lv i{font-style:normal;font-size:1.9rem}
+.an-app .done{background:#e6f9e6;border-color:#46a302}
+.an-app .next{border-color:#ff8a00;box-shadow:0 0 0 3px rgba(255,138,0,.3)}
+.an-app .an-go{background:#2e7d00;border-color:#2e7d00;color:#fff;font-weight:800;font-size:1.15rem;padding:.8rem 1.6rem}
+.an-bar{height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden}
+.an-bar b{display:block;height:100%;background:#46a302;transition:width .3s}
+.an-q{font-size:1.15rem;margin:1rem 0 .4rem}
+.an-big{font-size:2rem;font-weight:800;margin:.3rem 0;unicode-bidi:isolate}
+.an-pr{color:var(--muted);font-size:1.05rem}
+.an-opts{display:grid;gap:.6rem;max-width:30rem;margin:.8rem auto}
+.an-app .an-opts button{font-size:1.2rem}
+.an-app .ok{background:#d7f5d7;border-color:#2e7d00}
+.an-app .bad{background:#ffe1de;border-color:#c0392b}
+.an-bank,.an-ans{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;direction:ltr;min-height:3.4rem;margin:.7rem 0}
+.an-ans{border-bottom:3px solid var(--line);padding-bottom:.5rem}
+.an-fb{font-weight:700;margin:.8rem 0;min-height:1.6rem}
+.an-words{list-style:none;padding:0;max-width:32rem;margin:.8rem auto;display:grid;gap:.5rem}
+.an-words li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:14px;padding:.5rem .8rem;text-align:right}
+.an-words b{font-size:1.25rem;unicode-bidi:isolate}
+.an-pairs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;max-width:30rem;margin:.8rem auto}
+.an-app .sel{border-color:#ff8a00;background:#fff1de}
+.an-list details{border:1px solid var(--line);border-radius:14px;padding:.3rem .9rem;margin:.6rem 0}
+.an-list summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.an-list summary h2{font-size:1.15rem;margin:0}
+.an-list table{width:100%;border-collapse:collapse;font-size:1rem}
+.an-list td{border-top:1px solid var(--line);padding:.4rem .3rem;vertical-align:top;overflow-wrap:anywhere}

@@ -6,21 +6,23 @@
   var scripts = {};
   function script(src) {
     if (scripts[src]) return scripts[src];
-    scripts[src] = new Promise(function (ok, bad) {
-      var s = document.createElement('script'); s.src = src; s.onload = ok;
-      s.onerror = function () { delete scripts[src]; s.remove(); bad(new Error('load')); };
+    var s = document.createElement('script');
+    // בלי תשובה מהשרת (סינון אינטרנט) לא מחכים לנצח
+    scripts[src] = window.kelimOcr.guard(90000, function (ok, bad) {
+      s.src = src; s.onload = ok;
+      s.onerror = function () { bad(new Error('load')); };
       document.head.appendChild(s);
-    });
+    }).catch(function () { delete scripts[src]; s.remove(); throw new Error('load'); });
     return scripts[src];
   }
   var workerP = null;
   function worker() {
-    if (!workerP) {
-      workerP = (window.Tesseract ? Promise.resolve() : script(V + 'tesseract.min.js')).then(function () {
-        return window.Tesseract.createWorker('heb', 1, { workerPath: V + 'worker.min.js', corePath: V + 'core/', langPath: V + 'lang', gzip: true });
-      }).catch(function () { workerP = null; throw new Error('load'); });
-    }
+    if (!workerP) workerP = window.kelimOcr.worker('heb').catch(function () { workerP = null; throw new Error('load'); });
     return workerP;
+  }
+  // זיהוי שנתקע לא נשאר תלוי: עוצרים, ובפעם הבאה נפתח worker חדש
+  function recognize(w, img) {
+    return window.kelimOcr.recognize(w, img).catch(function (e) { if (e && e.message === 'stall') { workerP = null; throw new Error('load'); } throw e; });
   }
 
   // ---------- האם שכבת הטקסט של הקובץ אמיתית ----------
@@ -60,7 +62,7 @@
   function score(w, c) {
     
     var part = crop(c, c.width * 0.08, c.height * 0.22, c.width * 0.84, c.height * 0.45);
-    return w.recognize(part).then(function (r) { return String(r.data.text || '').replace(/[^א-ת]/g, '').length < 15 ? r.data.confidence / 2 : r.data.confidence; });
+    return recognize(w, part).then(function (r) { return String(r.data.text || '').replace(/[^א-ת]/g, '').length < 15 ? r.data.confidence / 2 : r.data.confidence; });
   }
   // מנסים את הכיוונים לפי הסדר, ועוצרים בראשון שנקרא טוב
   function orient(w, src, state) {
@@ -129,7 +131,7 @@
       return orient(w, src, state).then(function (deg) {
         var texts = [], confs = [];
         return spread(rotate(src, deg)).reduce(function (chain, part) {
-          return chain.then(function () { return w.recognize(part); }).then(function (r) {
+          return chain.then(function () { return recognize(w, part); }).then(function (r) {
             var t = tidy(r.data, state.heads || (state.heads = {}));
             if (r.data.confidence >= 40 && t.length >= 10) { texts.push(t); confs.push(r.data.confidence); }
           });
@@ -164,6 +166,7 @@
   }
   function pdfLib() {
     return (window.pdfjsLib ? Promise.resolve() : script('/assets/vendor/pdfjs/pdf.min.js')).then(function () {
+      if (!window.pdfjsLib) { delete scripts['/assets/vendor/pdfjs/pdf.min.js']; throw new Error('load'); } // דף חסימה במקום הקובץ
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
       return window.pdfjsLib;
     });
@@ -177,7 +180,12 @@
   // מחזיר לכל עמוד: { text } אם יש טקסט אמיתי, או { scan: true } אם צריך לקרוא את התמונה
   function openPdf(buf, onProgress) {
     return pdfLib().then(function (lib) {
-      return lib.getDocument({ data: buf }).promise.then(function (doc) {
+      var task, kick;
+      return window.kelimOcr.guard(90000, function (ok, bad, k) { // 90 שניות בלי אף עמוד חדש = תקוע
+      kick = k;
+      task = lib.getDocument({ data: buf });
+      task.promise.then(function (doc) {
+        kick();
         var info = [], chain = Promise.resolve();
         function one(i) {
           return doc.getPage(i).then(function (page) {
@@ -186,7 +194,7 @@
               if (!looksFake(t)) { info.push({ text: t }); return; }
               return hasImage(lib, page).then(function (img) { info.push(img ? { scan: true, text: '' } : { text: t }); });
             });
-          }).then(function () { if (onProgress) onProgress(i, doc.numPages); });
+          }).then(function () { kick(); if (onProgress) onProgress(i, doc.numPages); });
         }
         for (var i = 1; i <= doc.numPages; i++) chain = chain.then(one.bind(null, i));
         return chain.then(function () {
@@ -205,6 +213,11 @@
             })
           };
         });
+      }).then(ok, bad);
+      }).catch(function (e) {
+        // תקוע, או שקובץ ה-worker חסום: זה כשל טעינה ולא קובץ פגום
+        if (e && /stall|worker/i.test(e.message)) { if (task) task.destroy().catch(function () {}); throw new Error('load'); }
+        throw e;
       });
     });
   }

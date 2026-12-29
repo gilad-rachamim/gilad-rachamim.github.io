@@ -12,10 +12,10 @@
     { id: 't1', name: 'Table 1 – Close family', seats: 10 }, { id: 't2', name: 'Table 2', seats: 10 },
     { id: 't3', name: 'Table 3', seats: 10 }, { id: 't4', name: 'Table 4 – Friends', seats: 14 }
   ], guests: [
-    g('g1', 'Grandpa and Grandma Ohana', 2, 'משפחה', 't1'), g('g2', 'The Ohana family (Uncle Moshe)', 5, 'משפחה', 't1'), g('g3', 'Aunt Rachel and her husband', 2, 'משפחה', 't1'),
-    g('g4', 'The Bitton family', 4, 'משפחה', 't2'), g('g5', 'The Dahan family', 5, 'משפחה', 't2'),
+    g('g1', 'Grandpa and Grandma Ohana', 2, 'Family', 't1'), g('g2', 'The Ohana family (Uncle Moshe)', 5, 'Family', 't1'), g('g3', 'Aunt Rachel and her husband', 2, 'Family', 't1'),
+    g('g4', 'The Bitton family', 4, 'Family', 't2'), g('g5', 'The Dahan family', 5, 'Family', 't2'),
     g('g6', 'The neighbors – the Levi family', 4, 'Friends', 't3'), g('g7', 'Yaakov and Miriam Peretz', 2, 'Friends', 't3'),
-    g('g8', 'Dad\'s friends from work', 6, 'עבודה', 't4'), g('g9', 'The Shushan family', 4, 'Friends', 't4'),
+    g('g8', 'Dad\'s friends from work', 6, 'Work', 't4'), g('g9', 'The Shushan family', 4, 'Friends', 't4'),
     g('g10', 'The synagogue rabbi and his wife', 2, '', ''), g('g11', 'The Zakai family', 3, 'Friends', ''), g('g12', 'Netanel and Shira', 2, 'Friends', '')
   ] };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && sv.guests) st = sv; } catch (e) {}

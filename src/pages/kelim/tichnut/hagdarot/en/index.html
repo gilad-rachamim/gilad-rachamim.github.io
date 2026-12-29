@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_hagdarot_en",
+ "title": "Ollama Modelfile Generator, plus vLLM & llama.cpp | Gilad Rachamim's tools",
+ "description": "Ollama Modelfile generator: pick a model, NVIDIA card and users, and get ready settings for Ollama, vLLM and llama.cpp, each choice explained. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.hg-eng{display:flex;gap:.35rem;margin:1rem 0 .6rem}.hg-eng button{flex:1;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.hg-eng button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.hg-why{list-style:none;display:grid;gap:.4rem;margin-top:.4rem}.hg-why li{padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:6px;color:var(--parchment);line-height:1.6}.hg-why b{color:var(--cream)}.hg-blk{margin-top:.8rem}.hg-bh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.hg-bh b{color:var(--cream)}.hg-blk pre{margin-top:.4rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.55;padding:.8rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all}.tn-h{margin-top:1.2rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I run a language model on a home computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The simple way is Ollama. Pick a model and a card in the tool, and you get a Modelfile and ready commands.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between Ollama and vLLM?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ollama is simple and convenient for one user. vLLM is built to serve many requests in parallel and is faster under load, but requires Linux.\"}}, {\"@type\": \"Question\", \"name\": \"The model does not fit on the card. What can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool lowers the precision or the context length on its own. If it still does not fit, llama.cpp can move part of the model to the CPU, more slowly.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free, and Ollama, vLLM and llama.cpp are free software too.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser of your phone or computer, and there is nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"How do I connect to the model from another program?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"All three programs open a local server with an OpenAI-compatible interface. In Ollama the address is localhost:11434, in vLLM usually localhost:8000, and in llama-server usually localhost:8080.\"}}, {\"@type\": \"Question\", \"name\": \"What is GGUF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The llama.cpp file format, in which the model is stored already compressed, for example to 4 or 8 bits. Ollama also uses it behind the scenes.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-hagdarot-en.js\" defer></script>",
+ "og_title": "Run an AI model on your own card – ready settings",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Tools for programmers",
+   "/kelim/tichnut/en/"
+  ],
+  [
+   "Settings for running a model",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ollama Modelfile generator, with vLLM and llama.cpp settings</h1>
+  <p class="sub">Pick a model and a card, and the tool decides what fits in memory – then gives you ready-to-copy settings for Ollama, vLLM or llama.cpp.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hg-form" novalidate>
+    <div class="field"><label for="hg-model">Model</label><select id="hg-model"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="hg-gpu">Card</label><select id="hg-gpu"></select></div>
+      <div class="field"><label for="hg-n">Number of cards</label><input id="hg-n" type="number" min="1" max="8" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="hg-u">Who will use it</label><select id="hg-u"><option value="1">Just me</option><option value="4">A few people (up to 4 at once)</option><option value="16">Team server (16 at once)</option></select></div>
+  </form>
+  <h2 class="tn-h">What I chose and why</h2>
+  <ul class="hg-why" id="hg-why"></ul>
+  <div class="hg-eng" id="hg-eng" role="group" aria-label="Software">
+    <button type="button" data-e="ollama">Ollama</button>
+    <button type="button" data-e="vllm">vLLM</button>
+    <button type="button" data-e="llamacpp">llama.cpp</button>
+  </div>
+  <p class="note">Ollama – the easiest way to start. vLLM – the fastest for a server with many users (Linux). llama.cpp – lightweight, works even when part of the model is on the CPU.</p>
+  <div id="hg-out"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the settings to myself</a>
+  </div>
+  <p class="disclaimer">The calculation uses weights + FP16 KV cache for each user + 1 GB overhead, with a 10% margin. Tag and model names change from time to time – if a command does not work, check the name on the model page, or paste the error into the<a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Want to run an AI model on your own card? A tool that picks what fits in memory and gives ready settings for Ollama and vLLM. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Run an AI model on your computer: ready settings</h2>
+  <p>Pick a model, an NVIDIA card, the number of cards, and who will use it: just you, a few people, or a team server. The tool decides which precision and context length fit in memory, and explains every choice.</p>
+  <h3>Ollama, vLLM or llama.cpp</h3>
+  <p>You get ready-to-copy settings for all three. Ollama is the easiest to start with. vLLM is the fastest for a server with many users, on Linux. llama.cpp is lightweight, and works even when part of the model sits on the CPU.</p>
+  <p>The calculation: weights, FP16 KV cache for each user, and 1 GB overhead with a 10% margin. Model names change from time to time. More: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> and<a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>.</p>
+  <h3>Precision and context length</h3>
+  <p>Lower precision, 8-bit or 4-bit, shrinks the model in memory at the cost of a small drop in quality. Context length sets how much text the model remembers in a conversation, and every extra user needs a separate KV cache. That is why a team server needs far more memory than running it alone.</p>
+  <h3>What to choose</h3>
+  <p>Just starting? Ollama: one install and one command. Need a fast server for several users on Linux? vLLM. A small card that cannot hold the whole model? llama.cpp, which can move part of the model to the CPU.</p>
+  <h3>What you get</h3>
+  <p>Ready-to-copy commands and settings for each of the three programs, and a short explanation of why that precision and context length were chosen. The tool picks a precision and context length that fit the memory of your card, and explains every choice in plain words, so you also understand what to change yourself.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The site was built as an act of chesed, with no ads and no data collection, and there is no need to sign up. If a tool helped you, send it to a friend. And if something is missing, <a class="gold" href="/kelim/bakasha/en/">tell us which tool to build</a>.</p>
+  <h3>Before you install</h3>
+  <p>Check how much memory your card has: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
+  <h3>Ollama in three commands</h3>
+  <p>After installing: <code>ollama pull llama3.1:8b</code> downloads the model, <code>ollama run llama3.1:8b</code> opens a chat in the terminal, and<code>ollama ps</code> shows which model is loaded now and how much of it sits on the card. If it says part of the model is on the CPU, it is too big for the memory, and answers will be slow. That is the moment to choose a lower precision or a shorter context, and that is exactly what the tool calculates for you. To change the context length permanently, write <code>PARAMETER num_ctx 8192</code> in a Modelfile and build your own model from it with <code>ollama create</code>. And you can see all the models you have already downloaded, with the size of each, using<code>ollama list</code>.</p>
+  <h3>vLLM: a server for several users</h3>
+  <p>vLLM runs as a server: <code>vllm serve Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90</code>. Three flags matter:</p>
+  <ul>
+  <li><code>--max-model-len</code>: the maximum context length. The longer it is, the less room is left for concurrent users.</li>
+  <li><code>--gpu-memory-utilization</code>: how much of the memory vLLM reserves in advance. 0.90 leaves a little room for the system.</li>
+  <li><code>--tensor-parallel-size 2</code>: splits the model between two cards when it does not fit on one.</li>
+  </ul>
+  <h3>llama.cpp: when the card is small</h3>
+  <p>With llama.cpp you run <code>llama-server -m model.gguf -c 8192 -ngl 99</code>. The flag <code>-c</code> is the context length, and<code>-ngl</code> sets how many layers of the model go onto the card. 99 means "all". If there is not enough memory, lower the number, and the remaining layers run on the CPU. It is slower, but it works even on an 8 GB card with a model that would not fit otherwise.</p>
+  <h3>Common mistakes on a first run</h3>
+  <ul>
+  <li>Setting a very long context "just in case". The KV cache grows with the length, and sometimes it takes more than the model itself.</li>
+  <li>Downloading a full-precision model when your home card cannot hold it. A 4-bit version of a large model usually gives more than a small model at full precision.</li>
+  <li>Running two programs at the same time on the same card, and getting a memory error that looks like a bug.</li>
+  <li>Opening the server to the whole network without a password. The local server is meant for your own computer; if you open it to others, put protection in front of it.</li>
+  </ul>
+  <p>If you are still deciding which card to buy, start with the<a class="gold" href="/kelim/tichnut/gpu/">NVIDIA GPU comparison (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I run a language model on a home computer?</summary><p>The simple way is Ollama. Pick a model and a card in the tool, and you get a Modelfile and ready commands.</p></details>
+  <details><summary>What is the difference between Ollama and vLLM?</summary><p>Ollama is simple and convenient for one user. vLLM is built to serve many requests in parallel and is faster under load, but requires Linux.</p></details>
+  <details><summary>The model does not fit on the card. What can I do?</summary><p>The tool lowers the precision or the context length on its own. If it still does not fit, llama.cpp can move part of the model to the CPU, more slowly.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. The tool is free, and Ollama, vLLM and llama.cpp are free software too.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser of your phone or computer, and there is nothing to install.</p></details>
+  <details><summary>How do I connect to the model from another program?</summary><p>All three programs open a local server with an OpenAI-compatible interface. In Ollama the address is localhost:11434, in vLLM usually localhost:8000, and in llama-server usually localhost:8080.</p></details>
+  <details><summary>What is GGUF?</summary><p>The llama.cpp file format, in which the model is stored already compressed, for example to 4 or 8 bits. Ollama also uses it behind the scenes.</p></details>
+</section>
+<!--/seo-txt-->

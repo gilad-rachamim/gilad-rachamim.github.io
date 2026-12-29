@@ -66,6 +66,40 @@
     if (!f) return;
     if (!/^audio\/|^video\//i.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|3gp|amr|wma)$/i.test(f.name)) { msg('בוחרים קובץ שמע, למשל MP3 או M4A.', 'warn'); return; }
     msg('קוראים את השיר…', ''); used('file');
+    isLongMp3(f).then(function (long) { if (long) toLong(f); else decode(f); });
+  }
+  // MP3 ארוך (שיעור שלם) לא נכנס ל-decodeAudioData – הוא מפוצץ את הזיכרון בטלפון. עוברים לחיתוך לפי פריימים.
+  function isLongMp3(f) {
+    if (!/\.mp3$/i.test(f.name) && f.type !== 'audio/mpeg') return Promise.resolve(false);
+    if (f.size > 30 * 1048576) return Promise.resolve(true);
+    return new Promise(function (ok) {
+      var au = new Audio(), u = URL.createObjectURL(f), t = setTimeout(function () { end(false); }, 4000);
+      function end(v) { clearTimeout(t); au.onloadedmetadata = au.onerror = null; au.removeAttribute('src'); URL.revokeObjectURL(u); ok(v); }
+      au.preload = 'metadata'; au.onloadedmetadata = function () { end(au.duration > 900); }; au.onerror = function () { end(false); }; au.src = u;
+    });
+  }
+  function toLong(f) {
+    stop(); reset(); msg('זו הקלטה ארוכה. חותכים אותה בכלי לקבצים ארוכים, בלי קידוד מחדש ובלי לטעון את כולה לזיכרון. ', 'warn');
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = '✂️ להמשיך עם הקובץ הזה';
+    btn.addEventListener('click', function () {
+      used('long');
+      var go = function (hash) { location.href = '/kelim/shir/pitzul-mp3/' + hash; };
+      try {
+        var rq = indexedDB.open('kelim-handoff', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('f'); };
+        rq.onerror = function () { go(''); };
+        rq.onsuccess = function () {
+          var db = rq.result, tx = db.transaction('f', 'readwrite');
+          tx.objectStore('f').put(f, 'mp3');
+          tx.oncomplete = function () { db.close(); go('#cut'); };
+          tx.onerror = tx.onabort = function () { go(''); };
+        };
+      } catch (e) { go(''); }
+    });
+    $('ch-msg').appendChild(btn);
+  }
+  function decode(f) {
     f.arrayBuffer().then(function (ab) {
       var c = ctx || (ctx = new AC());
       return new Promise(function (ok, bad) { var p = c.decodeAudioData(ab, ok, bad); if (p && p.catch) p.catch(bad); });
@@ -204,11 +238,17 @@
     var p = $('ch-prog'); p.hidden = false; p.value = 0;
     var s = slice(), kbps = +$('ch-q').value || 192;
     if (!worker) worker = new Worker('/assets/shir-chituch-enc.js');
+    // 60 שניות בלי שום הודעה מהמקודד = הקובץ שלו חסום או תקוע
+    var t = null;
+    function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; busy = false; $('ch-go').disabled = false; p.hidden = true; msg('לא הצלחנו לטעון את המקודד. בודקים חיבור לאינטרנט ומנסים שוב.', 'warn'); }
+    function kick() { clearTimeout(t); t = setTimeout(lost, 60000); }
+    kick();
     worker.onmessage = function (e) {
       var d = e.data;
+      kick();
       if (d.p != null) p.value = d.p;
       if (!d.blob && !d.error) return;
-      busy = false; $('ch-go').disabled = false; p.hidden = true;
+      clearTimeout(t); busy = false; $('ch-go').disabled = false; p.hidden = true;
       if (d.error) { msg('לא הצלחנו להכין את הקובץ. נסו קטע קצר יותר או רענון של הדף.', 'warn'); return; }
       blob = d.blob; url = URL.createObjectURL(blob);
       var bn = (isSample ? 'מנגינת דוגמה' : name.replace(/\.[^.]+$/, '')).replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'שיר';
@@ -220,7 +260,7 @@
       try { localStorage.setItem(KEY, JSON.stringify({ q: kbps, fin: fin(), fout: fout() })); } catch (er) {}
       used(isSample ? 'sample' : 'cut');
     };
-    worker.onerror = function () { busy = false; $('ch-go').disabled = false; p.hidden = true; msg('לא הצלחנו לטעון את המקודד. בודקים חיבור לאינטרנט ומנסים שוב.', 'warn'); worker = null; };
+    worker.onerror = lost;
     var tr = [s.l.buffer]; if (s.r) tr.push(s.r.buffer);
     worker.postMessage({ l: s.l.buffer, r: s.r ? s.r.buffer : null, sr: s.sr, kbps: kbps }, tr);
   });

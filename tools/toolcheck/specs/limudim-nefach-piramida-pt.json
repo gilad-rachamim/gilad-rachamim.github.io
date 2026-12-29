@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/nefach-piramida/pt/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "9"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "189 cm³"
+ },
+ "inherit": false
+}

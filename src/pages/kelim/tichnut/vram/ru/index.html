@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_vram_ru",
+ "title": "Калькулятор VRAM: сколько памяти нужно модели ИИ | Инструменты Гилада Рахамима",
+ "description": "Калькулятор VRAM: выберите модель (Llama, Qwen, Mistral...), точность (FP16, 8 бит, 4 бита) и длину контекста и узнайте, сколько ГБ нужно для запуска или LoRA.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}.tn-modes label{position:relative;flex:1;min-width:8rem;border:1px solid var(--line);border-radius:12px;padding:.55rem .6rem;text-align:center;cursor:pointer;color:var(--body)}.tn-modes input{position:absolute;opacity:0;width:1px;height:1px;inset:0}.tn-modes label:has(input:checked){border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.6rem;color:var(--cream);line-height:1.1;direction:ltr}.tn-big span{color:var(--body);font-size:.95rem}.tn-bars{list-style:none;display:grid;gap:.45rem;margin-top:.9rem}.tn-bars li{display:grid;grid-template-columns:1fr auto;gap:.3rem .6rem;color:var(--parchment);font-size:.95rem}.tn-bars b{color:var(--gold);direction:ltr}.tn-bars i{grid-column:1/-1;display:block;height:.45rem;border-radius:99px;background:var(--cta,var(--gold))}.tn-fit{list-style:none;display:grid;gap:.4rem;margin-top:.5rem}.tn-fit li{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.tn-fit span{color:var(--muted);font-size:.9rem}.tn-h{margin-top:1.1rem;color:var(--cream);font-size:1.05rem}.tn-ltr{direction:ltr;text-align:left}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько VRAM нужно модели 7B?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В FP16 около 14 ГБ только на веса и ещё память на контекст. В 4 бита – примерно четверть от этого. Калькулятор даёт число по выбранным вами параметрам.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое KV cache?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Память, в которой модель хранит контекст, пока пишет ответ. Она растёт с длиной контекста и числом параллельных запросов.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько памяти нужно для обучения LoRA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Гораздо меньше, чем для полного обучения, потому что обучается только малая часть весов. Выберите «Обучение LoRA» и посмотрите расчёт.\"}}, {\"@type\": \"Question\", \"name\": \"Насколько точна цифра?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это оценка. На практике всё зависит от библиотеки (vLLM, llama.cpp, Transformers) и настроек.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько VRAM нужно модели 70B?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Около 140 ГБ в FP16 и около 40 ГБ в 4 бита – только на веса. Даже в 4 бита это больше, чем у одной домашней карты, поэтому используют две карты или серверную.\"}}, {\"@type\": \"Question\", \"name\": \"Что будет, если модель не помещается в память?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Либо появится ошибка CUDA out of memory, либо программа перенесёт часть слоёв в оперативную память компьютера. Тогда модель будет работать, но намного медленнее.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько памяти нужно для QLoRA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Гораздо меньше, чем для полного обучения, потому что модель загружается в 4 бита, а обучаются только небольшие добавленные слои. В калькуляторе выберите обучение LoRA с точностью 4 бита – получите близкую оценку.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-vram-ru.js\" defer></script>",
+ "og_title": "Сколько VRAM нужно, чтобы запустить модель?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для разработчиков (на иврите)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Калькулятор VRAM",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Калькулятор VRAM: сколько памяти нужно модели ИИ</h1>
+  <p class="sub">Сколько видеопамяти нужно, чтобы запустить или обучить языковую модель, и какой карты NVIDIA хватит. Выберите параметры – ответ обновляется сразу.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="vr-form" novalidate>
+    <div class="field"><label for="vr-model">Модель</label><select id="vr-model"></select></div>
+    <div id="vr-custom" hidden>
+      <div class="tn-row">
+        <div class="field"><label for="vr-P">Параметры (в миллиардах)</label><input id="vr-P" type="number" min="0.1" step="0.1" class="tn-ltr"></div>
+        <div class="field"><label for="vr-L">Число слоёв</label><input id="vr-L" type="number" min="1" class="tn-ltr"></div>
+      </div>
+      <div class="tn-row">
+        <div class="field"><label for="vr-kvh">KV heads</label><input id="vr-kvh" type="number" min="1" class="tn-ltr"></div>
+        <div class="field"><label for="vr-hd">head dim</label><input id="vr-hd" type="number" min="1" class="tn-ltr"></div>
+      </div>
+      <div class="field"><label for="vr-hid">hidden size</label><input id="vr-hid" type="number" min="1" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label>Что вы делаете с моделью?</label>
+      <div class="tn-modes">
+        <label><input type="radio" name="vr-mode" value="inf">Запуск</label>
+        <label><input type="radio" name="vr-mode" value="lora">Обучение LoRA</label>
+        <label><input type="radio" name="vr-mode" value="full">Полное обучение</label>
+      </div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="vr-prec">Точность весов</label><select id="vr-prec"><option value="4">FP32</option><option value="2">FP16 / BF16</option><option value="1">FP8 / INT8</option><option value="0.5">4 бита (Q4, GPTQ, AWQ)</option></select></div>
+      <div class="field"><label for="vr-kv">Точность KV cache</label><select id="vr-kv"><option value="2">FP16</option><option value="1">FP8</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="vr-ctx">Длина контекста (токенов)</label><input id="vr-ctx" type="number" min="1" step="1024" class="tn-ltr"></div>
+      <div class="field"><label for="vr-batch">Сколько запросов параллельно</label><input id="vr-batch" type="number" min="1" class="tn-ltr"></div>
+    </div>
+  </form>
+  <div class="tn-big"><b id="vr-total">0 GB</b><span id="vr-what"></span></div>
+  <ul class="tn-bars" id="vr-bars"></ul>
+  <p class="tn-h" id="vr-fit-h"></p>
+  <ul class="tn-fit" id="vr-fit"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="vr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результат</a>
+    <button class="btn btn-line btn-sm" type="button" id="vr-reset">Вернуться к примеру</button>
+  </div>
+  <p class="disclaimer">Это оценка, а не измерение. На практике всё зависит от библиотеки (vLLM, llama.cpp, Transformers), от Flash Attention и от настроек обучения. Стоит оставить запас 10–20%. Для полного обучения расчёт предполагает mixed precision с Adam.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Калькулятор VRAM: сколько видеопамяти нужно, чтобы запустить модель ИИ, и какой карты хватит. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Сколько VRAM нужно для запуска языковой модели?</h2>
+  <p>Выберите модель (Llama, Qwen, Mistral и другие) или введите размер, задайте точность FP16, 8 бит или 4 бита, длину контекста и число параллельных запросов. Калькулятор покажет, сколько ГБ видеопамяти нужно и какой карты NVIDIA хватит.</p>
+  <h3>Запуск, LoRA или полное обучение</h3>
+  <p>При запуске считаются веса и KV cache. При обучении добавляются градиенты и состояние оптимизатора. Полное обучение рассчитано для mixed precision с Adam.</p>
+  <p>Это оценка, а не измерение, и стоит оставить запас от 10% до 20%. Когда вы знаете, сколько памяти нужно: <a class="gold" href="/kelim/tichnut/gpu/en/">сравнение карт NVIDIA (на английском)</a>, <a class="gold" href="/kelim/tichnut/mehirut/en/">сколько токенов в секунду (на английском)</a> и <a class="gold" href="/kelim/tichnut/hagdarot/en/">готовые настройки для запуска (на английском)</a>.</p>
+  <h3>Быстрый расчёт в уме</h3>
+  <p>На каждый миллиард параметров: около 2 ГБ в FP16, около 1 ГБ в 8 бит и около 0,5 ГБ в 4 бита. Модели на 7 миллиардов в 4 бита нужно примерно 4 ГБ на веса и ещё память на контекст. Калькулятор добавляет KV cache по длине контекста и числу запросов.</p>
+  <h3>Почему контекст занимает память</h3>
+  <p>На каждый токен в разговоре модель хранит ключи и значения для каждого слоя. При длинном контексте или когда одновременно спрашивают несколько человек, KV cache может занять больше, чем сами веса. Точность FP8 для KV cache экономит половину.</p>
+  <h3>Запуск или обучение</h3>
+  <p>Для запуска нужно место под веса и контекст. При обучении LoRA добавляется немного, а полному обучению нужно гораздо больше: градиенты и состояние оптимизатора. Калькулятор показывает и то, какой карты NVIDIA хватит. Стоит оставить запас от 10% до 20%.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, платной версии и рекламы. Инструмент сделан как доброе дело для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому это сэкономит время, или <a class="gold" href="/kelim/bakasha/ru/">рассказать нам, чего не хватает</a>.</p>
+<h3>Примеры: сколько занимают только веса</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>Модель на 8 миллиардов</strong> (например, Llama 3.1 8B): около 16 ГБ в FP16, около 8 ГБ в 8 бит и около 4,5 ГБ в 4 бита. В 4 бита она свободно помещается в карту на 12 ГБ, например RTX 3060.</li>
+    <li><strong>Модель на 32 миллиарда</strong> (например, Qwen2.5 32B): около 64 ГБ в FP16 и около 18 ГБ в 4 бита. В 4 бита она помещается в карту на 24 ГБ, и остаётся место для среднего контекста.</li>
+    <li><strong>Модель на 70 миллиардов</strong>: около 140 ГБ в FP16 и около 40 ГБ в 4 бита. Даже в 4 бита это больше, чем у одной домашней карты, поэтому нужны две карты по 24 ГБ или серверная карта.</li>
+  </ul>
+  <h3>Сколько памяти занимает контекст – в цифрах</h3>
+  <p>Формула для KV cache: 2 (ключи и значения) × число слоёв × число голов KV × размер головы × байт на значение × число токенов. В Llama 3.1 8B 32 слоя, 8 голов KV и размер головы 128. В FP16 это 128 КБ на каждый токен. Контекст в 8 000 токенов занимает около 1 ГБ, а полный контекст в 128 000 токенов – уже около 16 ГБ, больше, чем веса модели в 8 бит.</p>
+  <h3>Почему полному обучению нужно в разы больше</h3>
+  <p>Для полного обучения с Adam и mixed precision обычно считают около 16 байт на параметр: веса в 16 бит, градиенты, основная копия в 32 бита и два состояния оптимизатора. Модели на 7 миллиардов так нужно около 112 ГБ, ещё до учёта активаций. Поэтому большинство тех, кто обучает дома, использует LoRA или QLoRA, где сама модель загружается в 4 бита, а обучаются только небольшие добавленные к ней слои.</p>
+  <h3>Частые ошибки в расчёте</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Считать только веса и забывать про контекст. Модель, которая успешно загрузилась, может упасть посреди длинного разговора.</li>
+    <li>Забывать, что сам экран занимает часть памяти, когда карта подключена и к монитору.</li>
+    <li>Думать, что две карты по 12 ГБ – это то же самое, что одна на 24 ГБ. Модель делится между ними, но есть накладные расходы, и не всякая программа поддерживает это одинаково.</li>
+  </ul>
+  <p>Калькулятор бесплатный, без регистрации и без рекламы. Если память всё же закончилась, вставьте ошибку в<a class="gold" href="/kelim/tichnut/shgiot/en/">объяснитель ошибок (на английском)</a> и узнайте, что проверить.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сколько VRAM нужно модели 7B?</summary><p>В FP16 около 14 ГБ только на веса и ещё память на контекст. В 4 бита – примерно четверть от этого. Калькулятор даёт число по выбранным вами параметрам.</p></details>
+  <details><summary>Что такое KV cache?</summary><p>Память, в которой модель хранит контекст, пока пишет ответ. Она растёт с длиной контекста и числом параллельных запросов.</p></details>
+  <details><summary>Сколько памяти нужно для обучения LoRA?</summary><p>Гораздо меньше, чем для полного обучения, потому что обучается только малая часть весов. Выберите «Обучение LoRA» и посмотрите расчёт.</p></details>
+  <details><summary>Насколько точна цифра?</summary><p>Это оценка. На практике всё зависит от библиотеки (vLLM, llama.cpp, Transformers) и настроек.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Сколько VRAM нужно модели 70B?</summary><p>Около 140 ГБ в FP16 и около 40 ГБ в 4 бита – только на веса. Даже в 4 бита это больше, чем у одной домашней карты, поэтому используют две карты или серверную.</p></details>
+  <details><summary>Что будет, если модель не помещается в память?</summary><p>Либо появится ошибка CUDA out of memory, либо программа перенесёт часть слоёв в оперативную память компьютера. Тогда модель будет работать, но намного медленнее.</p></details>
+  <details><summary>Сколько памяти нужно для QLoRA?</summary><p>Гораздо меньше, чем для полного обучения, потому что модель загружается в 4 бита, а обучаются только небольшие добавленные слои. В калькуляторе выберите обучение LoRA с точностью 4 бита – получите близкую оценку.</p></details>
+</section>
+<!--/seo-txt-->

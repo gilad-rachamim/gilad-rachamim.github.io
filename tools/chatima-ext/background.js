@@ -3,7 +3,7 @@
 // כך שכלי חדש באתר מופיע בתוסף – בחיפוש, ואם הוא מקבל קבצים גם בלחיצה הימנית – בלי גרסה חדשה בחנות.
 // קבצים: התוסף מביא את הקובץ שהמשתמש בחר, שומר אותו רגע ב-storage ופותח את הכלי. bridge.js מכניס
 // אותו לכלי. שום דבר לא נשלח לשרת: הכלים עצמם עובדים בתוך הדפדפן.
-importScripts('page-tools.js', 'when.js', 'gesher/crypto.js', 'gesher/store.js', 'gesher/link.js', 'gesher/files.js');   // תיקון שפה, צילום עמוד, הקראה, כיוון עברית, מצב כהה, תרגום
+importScripts('page-tools.js', 'when.js', 'gesher/crypto.js', 'gesher/store.js', 'gesher/link.js', 'gesher/direct.js', 'gesher/files.js');   // תיקון שפה, צילום עמוד, הקראה, כיוון עברית, מצב כהה, תרגום
 var SITE = 'https://hakelim.com';
 var LIST_URL = SITE + '/kelim/tools.json';
 var MAX_BYTES = 300 * 1024 * 1024;
@@ -431,6 +431,7 @@ chrome.runtime.onMessage.addListener(function (m, sender, reply) {
   if (!m || m.mailTpl) return;   // mailTpl: מטופל במאזין של ניסוח המייל
   if (typeof m.t === 'string' && m.t.indexOf('gesher-') === 0) return;   // הגשר: מטופל ב-gesher/link.js וב-gesher/files.js (אחרת חלק של קובץ עם data היה נפתח ככלי)
   if (m.waAlarm || 'waAlways' in m) return;   // סידור צ'אטים בוואטסאפ: מטופל במאזין שבסוף הקובץ
+  if (typeof m.cmd === 'string' && m.cmd.indexOf('wat-') === 0) return;   // כפתור "תמלל": מטופל במאזין משלו
   if (m.act || m.tabsManager || m.gmailUnsub) bumpUse();
   if (m.tabsManager) { openTabsManager().then(function () { reply({ ok: true }); }, function () { reply({ ok: false }); }); return true; }
   if (m.gmailUnsub) { gmailUnsub(m.gmailUnsub).then(reply, function () { reply({ ok: false }); }); return true; }
@@ -514,6 +515,91 @@ chrome.runtime.onMessage.addListener(function (m, sender, reply) {
     waBadge(); reply({ ok: true }); return;
   }
   chrome.storage.local.set({ waAlways: !!m.waAlways }).then(waSyncScript).then(function () { reply({ ok: true }); }, function () { reply({ ok: false }); });
+  return true;
+});
+
+// ---------- כפתור "תמלל" על הודעות קוליות (wat.js + wat-page.js) ----------
+// הרישום פעיל רק כשהמשתמש הסכים (watOk) ואישר את שתי ההרשאות. ההקלטה נשלחת רק בלחיצה על "תמלל", ואין "חימום" מראש.
+var WAT_API = 'https://gilad-hub.gilad4049.workers.dev/tamlul';
+var WAT_ORIGINS = [WA_ORIGIN, 'https://gilad-hub.gilad4049.workers.dev/*'];
+function watOn() {
+  return Promise.all([chrome.storage.local.get('watOk'), chrome.permissions.contains({ origins: WAT_ORIGINS })])
+    .then(function (r) { return !!r[0].watOk && r[1]; });
+}
+var watChain = Promise.resolve();
+function watSyncScript() {
+  // אחד אחרי השני: כמה אירועים יחד (הסכמה + הרשאה) היו רושמים פעמיים ונכשלים
+  watChain = watChain.then(watOn).then(function (on) {
+    return chrome.scripting.getRegisteredContentScripts({ ids: ['hk-wat', 'hk-wat-page'] }).then(function (have) {
+      var clear = have.length ? chrome.scripting.unregisterContentScripts({ ids: have.map(function (s) { return s.id; }) }) : Promise.resolve();
+      return clear.then(function () {
+        if (!on) return null;
+        return chrome.scripting.registerContentScripts([
+          { id: 'hk-wat-page', matches: [WA_ORIGIN], js: ['wat-page.js'], world: 'MAIN', runAt: 'document_idle', persistAcrossSessions: true },
+          { id: 'hk-wat', matches: [WA_ORIGIN], js: ['wat.js'], css: ['wat.css'], runAt: 'document_idle', persistAcrossSessions: true }]);
+      });
+    });
+  }).catch(function () {});
+  return watChain;
+}
+chrome.runtime.onStartup.addListener(function () { watSyncScript(); });
+chrome.runtime.onInstalled.addListener(function () { watSyncScript(); });
+chrome.permissions.onAdded.addListener(function () { watSyncScript(); });
+chrome.permissions.onRemoved.addListener(function () { watSyncScript(); });
+chrome.storage.onChanged.addListener(function (ch, area) { if (area === 'local' && ch.watOk) watSyncScript(); });
+
+function watText(segments) {
+  var paras = [], cur = [], end = 0;
+  segments.forEach(function (s) {
+    if (cur.length && (s.start - end > 2 || cur.length >= 6)) { paras.push(cur.join(' ')); cur = []; }
+    cur.push(s.text); end = s.end;
+  });
+  if (cur.length) paras.push(cur.join(' '));
+  return paras.join('\n\n').trim();
+}
+// מזהה אקראי להתקנה, רק לספירת התקרה היומית בשרת. לא קשור לשם, למספר או לחשבון.
+function watCid() {
+  return chrome.storage.local.get('watCid').then(function (o) {
+    if (o.watCid) return o.watCid;
+    var id = crypto.randomUUID();
+    return chrome.storage.local.set({ watCid: id }).then(function () { return id; });
+  });
+}
+function watTranscribe(b64, sec) {
+  if (typeof b64 !== 'string' || b64.length > 9500000 || sec > 600) return Promise.resolve({ error: 'toobig' });
+  return watCid().then(function (cid) {
+    return fetch(WAT_API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ b64: b64, lang: 'he', sec: sec ? Math.round(sec) : undefined, cid: cid }) });
+  }).then(function (r) {
+    if (r.status === 429) return { error: 'limit' };
+    return r.json().then(function (j) { return j.token ? watPoll(j.token, Date.now()) : { error: 'server' }; });
+  });
+}
+function watPoll(token, t0) {
+  if (Date.now() - t0 > 5 * 60000) return Promise.resolve({ error: 'server' });
+  return new Promise(function (res) { setTimeout(res, 1200); }).then(function () {
+    chrome.runtime.getPlatformInfo(function () {});   // משאיר את ה-service worker ער בזמן ההמתנה
+    return fetch(WAT_API + '/status/' + token).then(function (r) { return r.json(); }).catch(function () { return {}; });
+  }).then(function (s) {
+    if (s.status === 'COMPLETED') return { text: watText(s.segments || []) };
+    if (s.status === 'FAILED' || s.status === 'CANCELLED' || s.error) return { error: 'server' };
+    return watPoll(token, t0);
+  });
+}
+chrome.runtime.onMessage.addListener(function (m, sender, reply) {
+  if (!m || (m.cmd !== 'wat-transcribe' && m.cmd !== 'wat-save')) return;
+  if (!sender.tab || String(sender.url || sender.tab.url || '').indexOf('https://web.whatsapp.com/') !== 0) return;
+  if (m.cmd === 'wat-save') {
+    chrome.storage.local.get('watText').then(function (o) {
+      var t = o.watText || {};
+      t[String(m.id)] = String(m.text);
+      Object.keys(t).slice(0, -200).forEach(function (k) { delete t[k]; });   // נשמרים 200 התמלולים האחרונים
+      return chrome.storage.local.set({ watText: t });
+    });
+    return;
+  }
+  watOn().then(function (on) { return on ? watTranscribe(m.b64, Number(m.sec) || 0) : { error: 'consent' }; })
+    .then(reply, function () { reply({ error: 'net' }); });
   return true;
 });
 

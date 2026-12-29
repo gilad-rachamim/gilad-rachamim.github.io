@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/likuy-chama/ru/",
+ "steps": [
+  {
+   "click": "button[data-far=\"1\"]"
+  },
+  {
+   "fill": "#g106a-x",
+   "value": "0"
+  }
+ ],
+ "expect": {
+  "selector": "[data-state]",
+  "contains": "Кольцевое затмение"
+ },
+ "timeout": 30
+}

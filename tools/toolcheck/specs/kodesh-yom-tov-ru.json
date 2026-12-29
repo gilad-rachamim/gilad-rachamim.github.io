@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yom-tov/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Зажечь спичку\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "[А-Яа-я][\\s\\S]{60}"
+ },
+ "timeout": 30
+}

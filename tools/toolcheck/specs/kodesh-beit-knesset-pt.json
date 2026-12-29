@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/beit-knesset/pt/",
+ "steps": [
+  {
+   "fill": "#bk-name",
+   "value": "Sinagoga Ohel Teste"
+  },
+  {
+   "click": "#bk-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#bk-card",
+  "contains": "Sinagoga Ohel Teste"
+ }
+}

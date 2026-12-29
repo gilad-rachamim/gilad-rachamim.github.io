@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_miunim_en",
+ "title": "Bubble sort visualizer – watch it step by step | Gilad Rachamim's tools",
+ "description": "Bubble sort visualizer plus insertion, selection, merge and quick sort: watch every comparison and swap step by step and count them. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mu-bars{display:flex;align-items:flex-end;gap:2px;height:240px;padding:.5rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);direction:ltr;margin-top:.8rem}.mu-bars i{flex:1;background:var(--gold-soft);border-radius:3px 3px 0 0;transition:height .05s}.mu-bars i.cm{background:#78b4f0}.mu-bars i.sw{background:#f0a39b}.mu-bars i.dn{background:#9fd39b}.mu-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem;font-size:.85rem;color:var(--muted)}.mu-leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-left:.25rem}.mu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.mu-stats div{padding:.6rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mu-stats b{display:block;font-size:1.4rem;color:var(--cream);direction:ltr}.mu-stats span{color:var(--muted);font-size:.85rem}.mu-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.mu-info{margin-top:1rem;padding:.8rem .95rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:8px}.mu-info h2{color:var(--cream);font-size:1.15rem;direction:ltr;text-align:right}.mu-info p{color:var(--parchment);line-height:1.7;margin-top:.25rem}.mu-info small{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which sort is fastest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On average, merge sort and quick sort are O(n log n). On a nearly sorted array, insertion sort is very fast. You can see it in the numbers in the tool.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run one step at a time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There is a \\\"One step\\\" button, and you can also change the speed.\"}}, {\"@type\": \"Question\", \"name\": \"How many items can I use?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Between 5 and 60 items.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a comparison and a swap?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A comparison checks which item is larger. A swap or write moves an item. Each is marked in a different color and counted separately.\"}}, {\"@type\": \"Question\", \"name\": \"How does bubble sort work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Go over the array again and again, compare every pair of neighbors and swap them if they are out of order. In each pass the largest item \\\"bubbles\\\" to the end. Worst-case complexity is O(n²). Choose Bubble sort in the tool and watch it happen.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Why is bubble sort considered slow?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because in the worst case it compares almost every pair of items: n(n-1)/2 comparisons. For 1,000 items that is almost half a million, versus about 10,000 with merge sort.\"}}, {\"@type\": \"Question\", \"name\": \"What is a stable sort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A sort that keeps the original order of equal items. Bubble, insertion and merge sort are stable. Selection sort and quick sort in their usual implementations are not.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-miunim-en.js\" defer></script>",
+ "og_title": "Watch sorting happen: 5 algorithms in motion",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Developer tools (Hebrew)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Sorting in motion",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bubble sort visualizer and more sorting algorithms</h1>
+  <p class="sub">See how each sort really works: what it compares, what it swaps and how much work it takes. Try the same array with different sorts.</p>
+</header>
+<div class="tool">
+  <div class="tn-row">
+    <div class="field"><label for="mu-alg">Algorithm</label><select id="mu-alg"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></div>
+    <div class="field"><label for="mu-start">Starting array</label><select id="mu-start"><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="reversed">Reversed</option><option value="sorted">Already sorted</option></select></div>
+  </div>
+  <div class="tn-row">
+    <div class="field"><label for="mu-n">Number of items (5–60)</label><input id="mu-n" type="number" min="5" max="60" style="direction:ltr;text-align:left"></div>
+    <div class="field"><label for="mu-speed">Speed</label><input id="mu-speed" type="range" min="0" max="100"></div>
+  </div>
+  <div class="mu-bars" id="mu-bars" aria-hidden="true"></div>
+  <div class="mu-leg"><span><b style="background:#78b4f0"></b>Comparing</span><span><b style="background:#f0a39b"></b>Swapping / writing</span><span><b style="background:#9fd39b"></b>In final position</span></div>
+  <div class="mu-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mu-play">▶ Start</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-next">One step →</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-new">New array</button>
+  </div>
+  <div class="mu-stats">
+    <div><b id="mu-cmp">0</b><span>Comparisons</span></div>
+    <div><b id="mu-sw">0</b><span>Swaps / writes</span></div>
+    <div><b id="mu-step">0</b><span>Step</span></div>
+  </div>
+  <div class="mu-info"><h2 id="mu-name"></h2><p id="mu-desc"></p><small>Complexity: <span id="mu-big" dir="ltr"></span></small></div>
+  <p class="note">Try: insertion sort on "nearly sorted" versus "reversed" – same algorithm, huge difference. A table of all complexities is in the<a class="gold" href="/kelim/tichnut/sibuchiyut/en/">Big-O calculator</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Watch sorting happen: bubble, insertion, merge and quick sort step by step. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a classmate</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sorting algorithm visualizer, step by step</h2>
+  <p>Choose a sort: bubble, insertion, selection, merge or quick sort. Pick a random, reversed, nearly sorted or already sorted array, and see at every step what is compared and what is swapped, with a counter of comparisons and swaps.</p>
+  <h3>Understanding the difference</h3>
+  <p>Try insertion sort on a nearly sorted array, then on a reversed one. Same algorithm, a huge difference in the amount of work. That is how complexity stops being a formula and becomes something you can see.</p>
+  <p>For data structures and algorithms courses and interview prep. Free. The full table is in the<a class="gold" href="/kelim/tichnut/sibuchiyut/en/">Big-O calculator</a>, and to watch your own code run: <a class="gold" href="/kelim/tichnut/tzaad/">Step-by-step code runner (Hebrew)</a>.</p>
+  <h2>Bubble sort: how it works</h2>
+  <p>Bubble sort goes over the array again and again. In each pass it compares every pair of neighboring items and swaps them if they are in the wrong order. After the first pass the largest item is at the end, after the second, the next largest is in place too, and so on. It is the easiest algorithm to understand, and also slow: in the worst case the number of comparisons grows like n squared.</p>
+  <h3>Insertion sort, selection sort, merge sort and quick sort</h3>
+  <p>Insertion sort builds the sorted part one item at a time, like arranging cards in your hand. Selection sort finds the smallest remaining item each time and puts it in place. Merge sort splits the array into halves, sorts each half and merges them. Quick sort picks a pivot and puts the smaller items on one side and the larger ones on the other.</p>
+  <h3>Why see it and not just read about it</h3>
+  <p>In a book you see pseudocode and a formula. Here you see the items move and the comparison counter climb. Run the same array through two sorts and you understand at once why one is faster than the other. Free, with no sign-up and no ads.</p>
+<h3>Bubble sort code</h3>
+  <p>Here is bubble sort in Python, with a small improvement worth knowing: if a whole pass makes no swap, the array is already sorted and you can stop.</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+  <p>The inner loop runs up to <code>n - 1 - i</code>, because after each pass one more item is already in its final position at the end of the array. Thanks to the flag <code>swapped</code>, a single pass is enough for an array that is already sorted, and the best-case complexity drops to O(n).</p>
+  <h3>How many comparisons is it really</h3>
+  <p>In the worst case bubble sort makes n(n-1)/2 comparisons. For 10 items that is 45 comparisons; for 1,000 items it is already almost half a million. Merge sort on 1,000 items needs only about 10,000. That is the difference between O(n²) and O(n log n), and when you grow the array in the tool to 60 items you can see it on the counter.</p>
+  <h3>Common mistakes when writing a sort yourself</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>An inner loop that runs up to <code>n</code> instead of up to <code>n - 1</code>, so that <code>a[j + 1]</code> goes past the end of the array.</li>
+    <li>Forgetting to reset the flag <code>swapped</code> at the start of each pass, so the loop never stops early.</li>
+    <li>In quick sort: choosing the first item as the pivot. On an already sorted array this turns the sort into O(n²). A random or middle pivot solves most of the problem.</li>
+    <li>In merge sort: using<code>&lt;</code> instead of <code>&lt;=</code> in the merge step, which breaks the stability of the sort.</li>
+  </ul>
+  <h3>Stable and unstable sorting</h3>
+  <p>A stable sort keeps the original order of equal items. If you sort a list of students by grade, students with the same grade stay in the order they were in. Bubble, insertion and merge sort are stable. Selection sort and quick sort in their usual implementations are not.</p>
+  <h3>What programming languages actually use</h3>
+  <p>No language uses bubble sort. In Python the function <code>sorted</code> uses Timsort, which combines merge sort with insertion sort for small chunks. <code>Array.prototype.sort</code> in JavaScript's V8 engine also moved to Timsort. In C++ the function <code>std::sort</code> usually uses Introsort, which starts as quick sort and switches to heap sort if the recursion gets too deep. Still, bubble sort is taught because it is the simplest way to understand what a comparison is, what a swap is and why complexity matters. For interview prep there is also the <a class="gold" href="/kelim/tichnut/simulator/">technical interview simulator (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which sort is fastest?</summary><p>On average, merge sort and quick sort are O(n log n). On a nearly sorted array, insertion sort is very fast. You can see it in the numbers in the tool.</p></details>
+  <details><summary>Can I run one step at a time?</summary><p>Yes. There is a "One step" button, and you can also change the speed.</p></details>
+  <details><summary>How many items can I use?</summary><p>Between 5 and 60 items.</p></details>
+  <details><summary>What is the difference between a comparison and a swap?</summary><p>A comparison checks which item is larger. A swap or write moves an item. Each is marked in a different color and counted separately.</p></details>
+  <details><summary>How does bubble sort work?</summary><p>Go over the array again and again, compare every pair of neighbors and swap them if they are out of order. In each pass the largest item "bubbles" to the end. Worst-case complexity is O(n²). Choose Bubble sort in the tool and watch it happen.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Why is bubble sort considered slow?</summary><p>Because in the worst case it compares almost every pair of items: n(n-1)/2 comparisons. For 1,000 items that is almost half a million, versus about 10,000 with merge sort.</p></details>
+  <details><summary>What is a stable sort?</summary><p>A sort that keeps the original order of equal items. Bubble, insertion and merge sort are stable. Selection sort and quick sort in their usual implementations are not.</p></details>
+</section>
+<!--/seo-txt-->

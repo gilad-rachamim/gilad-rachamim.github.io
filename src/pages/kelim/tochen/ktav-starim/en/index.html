@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_ktav_starim_en",
+ "title": "Secret Code Translator for Hebrew – Try It Free | Gilad Rachamim's tools",
+ "description": "Secret code translator for Hebrew: Atbash, Caesar cipher, numbers and reversed writing. A chesed project: free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal25.css\"><link rel=\"stylesheet\" href=\"/assets/gal28.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you write in secret code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write the message in the box, choose a cipher and copy the result.\"}}, {\"@type\": \"Question\", \"name\": \"How do you decode a message?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste it, choose the same cipher, and for Caesar and numbers click \\\"Decode\\\".\"}}, {\"@type\": \"Question\", \"name\": \"What is Atbash?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A cipher that swaps א with ת, ב with ש and so on.\"}}, {\"@type\": \"Question\", \"name\": \"Is it secure?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. These are ciphers for games, and they are easy to break.\"}}, {\"@type\": \"Question\", \"name\": \"Is the message sent to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The encoding happens on your device.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing. It is unlimited, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal28-en.js\" defer></script>",
+ "og_title": "Secret Code Translator for Hebrew – Try It Free | Gilad Rachamim's tools",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Content creation",
+   "/kelim/tochen/en/"
+  ],
+  [
+   "Secret code",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Secret code translator: encode and decode in Hebrew</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads. And hundreds more tools as a gift.</p>
+  <p class="sub">Write a message, choose a cipher and get a secret code to send. You can also decode a message you received.</p>
+</header>
+
+<section class="k-sec g17" data-g28="starim">
+  <label for="ks-q"><b>Your text</b></label>
+  <textarea id="ks-q" class="g25-in" data-q rows="3" autocomplete="off">נפגשים אחרי בית הספר</textarea>
+  <div class="g25-chips" role="group" aria-label="Cipher type"><button type="button" data-m="atbash" aria-pressed="true">Atbash</button><button type="button" data-m="caesar" aria-pressed="false">Caesar cipher</button><button type="button" data-m="nums" aria-pressed="false">Letters to numbers</button><button type="button" data-m="mirror" aria-pressed="false">Reversed writing</button></div>
+  <div data-dirs hidden><div class="g25-chips" role="group" aria-label="Direction"><button type="button" data-dir="enc" aria-pressed="true">Encode</button><button type="button" data-dir="dec" aria-pressed="false">Decode</button></div></div>
+  <p data-shift hidden><label>Shift: <output>3</output> letters <input type="range" min="1" max="21" value="3" aria-label="How many letters to shift"></label></p>
+  <p><b>Result:</b></p>
+  <div class="g25-res g28-out" data-res role="status"></div>
+  <div class="g25-chips no-print"><button type="button" data-copy>Copy</button><button type="button" data-wa>Send on WhatsApp</button></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Atbash cipher key</h2>
+  <div class="g25-res g28-key"><p><b>א</b> ← ת</p><p><b>ב</b> ← ש</p><p><b>ג</b> ← ר</p><p><b>ד</b> ← ק</p><p><b>ה</b> ← צ</p><p><b>ו</b> ← פ</p><p><b>ז</b> ← ע</p><p><b>ח</b> ← ס</p><p><b>ט</b> ← נ</p><p><b>י</b> ← מ</p><p><b>כ</b> ← ל</p></div>
+  <p>The table works both ways: א becomes ת, and ת becomes א.</p>
+<h2>What is a secret code?</h2>
+  <p>A secret code is a way of writing a message so that only someone who knows the rule can read it. The rule is called the key. Children use it for detective games, youth leaders for riddles and field games, and teachers for learning the order of the alef-bet.</p>
+<h2>The Atbash cipher</h2>
+  <p>In Atbash the first letter is swapped with the last, the second with the second-to-last, and so on: א-ת, ב-ש, ג-ר, ד-ק. The cipher already appears in the Bible, for example "Sheshach" in the book of Jeremiah, which is interpreted as "Babel" (Babylon). The same action both encodes and decodes.</p>
+<h2>Caesar cipher</h2>
+  <p>In the Caesar cipher every letter moves a fixed number of places in the alef-bet. With a shift of 3, א becomes ד and ת wraps around to ג. Whoever receives the message needs to know the number, chooses "Decode" and sets the slider to the same value.</p>
+<h2>Letters to numbers</h2>
+  <p>Each letter gets its place in the alef-bet: א=1, ב=2, up to ת=22. Letters are separated by a hyphen and words by a double space. This is different from<a class="gold" href="/kodesh/gimatria/en/">gematria</a>, where י is 10 and ק is 100.</p>
+<h2>Reversed writing</h2>
+  <p>Each line is written backward, from the last letter to the first. This is the easiest cipher, suitable for young children who have just learned to read. If you write by hand you can also read it in a mirror. And if a word comes out the same, you have found <a class="gold" href="/kelim/tochen/palindrom/">a palindrome (Hebrew)</a>.</p>
+<h2>Game ideas</h2>
+  <p>Split the group in two: each side encodes a clue to where a treasure is hidden, and the other side decodes it against the clock. You can send the encoded message on WhatsApp and reveal the cipher type only after a few minutes. This is a cipher for games, not for protecting sensitive information.</p>
+<h2>More tools</h2>
+  <p><a class="gold" href="/kelim/tochen/palindrom/">a palindrome (Hebrew)</a> · <a class="gold" href="/kodesh/gimatria/en/">gematria</a> · <a class="gold" href="/limudim/sulam-nechashim/en/">Snakes and ladders</a> · <a class="gold" href="/kelim/tochen/akrostichon/en/">Acrostic</a> · <a class="gold" href="/kelim/tochen/rashei-tevot/">Acronyms (Hebrew)</a> · <a class="gold" href="/kelim/tochen/en/">Content tools</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you write in secret code?</summary><p>Write the message in the box, choose a cipher and copy the result.</p></details>
+  <details><summary>How do you decode a message?</summary><p>Paste it, choose the same cipher, and for Caesar and numbers click "Decode".</p></details>
+  <details><summary>What is Atbash?</summary><p>A cipher that swaps א with ת, ב with ש and so on.</p></details>
+  <details><summary>Is it secure?</summary><p>No. These are ciphers for games, and they are easy to break.</p></details>
+  <details><summary>Is the message sent to a server?</summary><p>No. The encoding happens on your device.</p></details>
+  <details><summary>How much does it cost?</summary><p>Nothing. It is unlimited, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

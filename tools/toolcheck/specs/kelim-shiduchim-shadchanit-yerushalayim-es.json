@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/shiduchim/shadchanit-yerushalayim/es/",
+ "steps": [
+  {
+   "fill": "#sy-age",
+   "value": "31"
+  },
+  {
+   "fill": "#sy-place",
+   "value": "Safed"
+  }
+ ],
+ "expect": {
+  "selector": "#sy-out",
+  "matches": "edad: 31, vive en: Safed\\."
+ },
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "area": {}
+   }
+  }
+ ]
+}

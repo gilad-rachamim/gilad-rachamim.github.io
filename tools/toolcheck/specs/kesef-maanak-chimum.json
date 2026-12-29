@@ -1,0 +1,1 @@
+{"page":"/kesef/maanak-chimum/","steps":[{"select":"#g104-age","value":"yes"},{"select":"#g104-benefit","value":"disab"},{"select":"#g104-supp","value":"yes"},{"click":"[data-check]"}],"expect":{"selector":"[data-doc]","matches":"\\*6050"}}

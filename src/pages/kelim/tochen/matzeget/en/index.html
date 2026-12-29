@@ -1,0 +1,171 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "matzeget_en",
+ "title": "Free Slideshow Maker – Photos and Music in Minutes | Gilad Rachamim’s tools",
+ "description": "Free slideshow maker: upload photos from your phone and get a video with zoom, transitions and music, plus a printable album. Your photos stay with you.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/matzeget.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a photo slideshow with music?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Upload photos, choose a shape, time per photo and music, then tap “Create the video”. Save it and send it on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"How many photos can I add?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 60 photos.\"}}, {\"@type\": \"Question\", \"name\": \"Is there quiet music for a memorial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose “Soft and quiet”, or no music.\"}}, {\"@type\": \"Question\", \"name\": \"Are the photos uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. They stay in your browser and are deleted when you close the page.\"}}, {\"@type\": \"Question\", \"name\": \"How do I make a bar mitzvah slideshow?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collect photos from birth until today, up to 60, upload them in order, and choose joyful music and a short caption for each. A landscape video suits the screen at the event.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the photos as an album?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose A4 portrait or a 21 by 21 square, one to four photos per page, then print or save as PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and nothing needs installing.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/sortablejs/Sortable-1.15.2.min.js\" defer></script><script src=\"/assets/matzeget-en.js\" defer></script>",
+ "og_title": "Free photo slideshow and album for your event",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Content creation",
+   "/kelim/tochen/en/"
+  ],
+  [
+   "Event slideshow and album",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Free slideshow maker for bar mitzvahs, weddings and more</h1>
+  <p class="sub">A wedding, bar or bat mitzvah, brit milah, birthday or memorial. Upload photos from your phone and get a slideshow video with music and a printable album. Your photos never leave your phone.</p>
+</header>
+<div class="tool no-print" id="mz-tool">
+  <form class="k-form" id="mz-form" novalidate>
+    <div class="mz-row">
+      <div class="field"><label for="mz-ev">The event</label><select id="mz-ev" name="ev">
+        <option value="chatuna">Wedding</option>
+        <option value="bar">Bar mitzvah</option>
+        <option value="bat">Bat mitzvah</option>
+        <option value="brit">Brit milah</option>
+        <option value="huledet">Birthday</option>
+        <option value="azkara">Memorial, in memory of a loved one</option>
+        <option value="other">Another event</option>
+      </select></div>
+      <div class="field" id="mz-gen-f" hidden><label for="mz-gen">In memory of</label><select id="mz-gen" name="gen"><option value="m">Man</option><option value="f">Woman</option></select></div>
+    </div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-names">Names</label><input id="mz-names" name="names" type="text" maxlength="50" placeholder="Noa and Itai"></div>
+      <div class="field"><label for="mz-date">Date <span class="opt">(optional)</span></label><input id="mz-date" name="date" type="text" maxlength="50" placeholder="18 Kislev 5787 · 1.12.2026"></div>
+    </div>
+    <div class="field"><label for="mz-top">A line above the names</label><input id="mz-top" name="top" type="text" maxlength="40" data-auto="1"></div>
+    <div class="mz-row">
+      <div class="field"><label for="mz-end">Closing sentence</label><input id="mz-end" name="end" type="text" maxlength="90" data-auto="1"></div>
+      <div class="field"><label for="mz-endsub">A small closing line <span class="opt">(optional)</span></label><input id="mz-endsub" name="endsub" type="text" maxlength="60" data-auto="1"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mz-bsd" checked> <span>BS”D in the corner</span></label>
+  </form>
+
+  <section class="mz-photos" aria-labelledby="mz-ph-h">
+    <h2 id="mz-ph-h">Photos</h2>
+    <div class="mz-add">
+      <label class="btn btn-gold" for="mz-files">+ Add photos</label>
+      <input id="mz-files" type="file" accept="image/*" multiple hidden>
+      <button class="btn btn-line btn-sm" type="button" id="mz-demo">Try with sample photos</button>
+      <button class="btn btn-line btn-sm" type="button" id="mz-clear" hidden>Clear all</button>
+    </div>
+    <p class="mz-hint" id="mz-count">Up to 60 photos. You can pick several at once from the gallery.</p>
+    <ol id="mz-list" class="mz-list" aria-label="Photo order"></ol>
+    <p class="mz-hint" id="mz-drag" hidden>Drag a photo to change the order (on a phone: press and hold, then drag), or use the arrows. The first photo is also the cover. You can write a short caption under each photo.</p>
+  </section>
+
+  <div class="mz-tabs" role="tablist" aria-label="What to create">
+    <button type="button" role="tab" id="tab-video" aria-controls="pane-video" aria-selected="true">🎬 Slideshow video</button>
+    <button type="button" role="tab" id="tab-album" aria-controls="pane-album" aria-selected="false">📖 Printable album</button>
+  </div>
+
+  <section id="pane-video" role="tabpanel" aria-labelledby="tab-video">
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="mz-size">Shape</label><select id="mz-size" name="size"><option value="wide">Landscape (event screen, YouTube)</option><option value="story">Portrait (status)</option><option value="square">Square (group)</option></select></div>
+        <div class="field"><label for="mz-pace">Time per photo</label><select id="mz-pace" name="pace"><option value="4">4 seconds</option><option value="5.5" selected>5.5 seconds</option><option value="7">7 seconds, relaxed</option><option value="3">3 seconds, fast</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="mz-music">Music</label><select id="mz-music" name="music"><option value="auto">Match the event</option><option value="joy">Joyful</option><option value="calm">Soft and quiet</option><option value="none">No music</option></select></div>
+        <div class="field"><label for="mz-move">Motion</label><select id="mz-move" name="move"><option value="zoom">Slow zoom and soft transition</option><option value="still">Still photo and soft transition</option></select></div>
+      </div>
+    </div>
+    <div id="mz-stage"><canvas id="mz-canvas" width="1280" height="720" role="img" aria-label="Video preview"></canvas></div>
+    <p id="mz-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="mz-play">▶ Preview</button>
+      <button class="btn btn-gold btn-sm" type="button" id="mz-make">Create the video</button>
+    </div>
+    <progress id="mz-prog" max="1" value="0" hidden></progress>
+    <div id="mz-result" hidden>
+      <video id="mz-video" controls playsinline></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="mz-share"><svg class="ic"><use href="#wa"/></svg> Share on WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="mz-dl">Save the video</button>
+      </div>
+      <p class="ios-tip" id="mz-tip" hidden>The video is saved. Now open WhatsApp and attach it from your gallery or files.</p>
+      <p class="disclaimer" id="mz-fmt"></p>
+    </div>
+    <p class="disclaimer">The video is created on your phone or computer in real time, so a two-minute slideshow takes two minutes. Stay on the page until it finishes, with the screen on.</p>
+  </section>
+
+  <section id="pane-album" role="tabpanel" aria-labelledby="tab-album" hidden>
+    <div class="k-form mz-opts">
+      <div class="mz-row">
+        <div class="field"><label for="al-size">Size</label><select id="al-size" name="asize"><option value="a4">A4 portrait</option><option value="sq">Square 21×21</option></select></div>
+        <div class="field"><label for="al-per">Photos per page</label><select id="al-per" name="per"><option value="auto">Varies (1 to 4)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      </div>
+      <div class="mz-row">
+        <div class="field"><label for="al-fit">Photos</label><select id="al-fit" name="fit"><option value="cover">Fill the frame</option><option value="contain">Whole, no cropping</option></select></div>
+        <div class="field"><label for="al-look">Background</label><select id="al-look" name="look"><option value="paper">Light paper</option><option value="dark">Dark and elegant</option></select></div>
+      </div>
+    </div>
+    <p id="al-info" class="mz-info" aria-live="polite"></p>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="al-print">Print or save as PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="al-phone">Album for viewing on a phone</button>
+    </div>
+    <p class="ios-tip" id="al-tip" hidden></p>
+    <p class="disclaimer">Want just an album, with more styles and a dedication page? There is also a <a class="gold" href="/kodesh/album/">printable photo album (Hebrew)</a>.</p>
+    <p class="disclaimer">In the print window choose “Save as PDF” to get a file, or choose a printer. Tick “Background graphics” and turn off headers and footers. “Album for viewing on a phone” is a single file with all the photos that you send by WhatsApp or email, and it opens in anyone’s browser.</p>
+  </section>
+</div>
+
+<div id="al-book" class="al-book" aria-label="Album preview"></div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Privacy, and where the music and sample photos come from</summary>
+    <p>Your photos open only in your own browser. They are not sent to any server or stored by us, and when you close the page they are removed from it. Only the names and sentences are saved on your phone, so you do not have to type them again.</p>
+    <p>The music is generated in the browser itself: simple notes written for this tool, with no one’s recording. The sample photos are landscapes from Wikimedia Commons under a CC0 license.</p>
+  </details>
+  <p class="disclaimer">Part of the<a class="gold" href="/kelim/tochen/en/">content creation tools</a>. Also: <a class="gold" href="/kodesh/simcha/en/">Invitation to a celebration</a> · <a class="gold" href="/kodesh/brachot/en/">greetings for every occasion</a> · <a class="gold" href="/kelim/kesharim/ishurim/en/">RSVPs</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free photo slideshow with music for your event</h2>
+  <p>For a wedding, bar or bat mitzvah, brit milah, birthday or memorial. Upload up to 60 photos from your phone and get a slideshow video with zoom, soft transitions and music, plus a printable album.</p>
+  <h3>The video</h3>
+  <p>Landscape for an event screen and YouTube, portrait for a status, or square for a group. Choose the time per photo, joyful or quiet music and a short caption under each photo. The video is made in real time, so a two-minute slideshow takes two minutes.</p>
+  <h3>The album</h3>
+  <p>A4 portrait or a 21 by 21 square, one to four photos per page, with a light or dark background. Print it, save it as PDF, or send an album to view on a phone.</p>
+  <h3>Your photos stay with you</h3>
+  <p>The photos are not sent to any server, and the music is generated in the browser, with no one’s recording. Want just an album with a dedication page? <a class="gold" href="/kodesh/album/">printable photo album (Hebrew)</a>.</p>
+  <h2>A bar mitzvah slideshow: how to build it</h2>
+  <p>Pick photos from every year, from birth until today, and arrange them by time. The first photo is also the cover. Type the bar mitzvah boy’s name and the date, a line above the name and a closing sentence. Each photo can have a short caption, such as “First day at kindergarten”. Forty to sixty photos, a few seconds each, make a slideshow of a few minutes, a pleasant length to watch at the event. The same goes for a bat mitzvah, wedding and birthday: choose the event type and the music adapts.</p>
+  <h3>Slideshows for weddings, brit milah and memorials</h3>
+  <p>At a wedding, a two-part slideshow is customary: the groom’s childhood, the bride’s childhood, and then their shared photos. For a brit, a few photos of the baby and family and a short slideshow are enough. For a memorial, choose soft, quiet music or none at all, and a simple caption: name, years and one sentence about who the person was.</p>
+  <h3>How to choose good photos</h3>
+  <ul>
+    <li>Prefer sharp, well-lit photos. Ten good photos are worth more than twenty blurry ones.</li>
+    <li>Variety: photos of one person, of the family, of friends and of funny moments.</li>
+    <li>Do not repeat the same moment in five similar shots. Pick the best one.</li>
+    <li>Photograph old album pictures straight on in daylight, without lamp reflections.</li>
+  </ul>
+  <h3>Before the event</h3>
+  <p>Watch the slideshow once from start to finish. Save the video on your phone and find out in advance at the venue how to connect to the screen or projector, and whether there are speakers. Bring the file on a USB stick too, just in case.</p>
+  <h3>Why it's free</h3>
+  <p>A slideshow for a family event does not have to cost money. Make it yourself here, with no sign-up and no ads, and the family’s photos are not uploaded to any server.</p>
+  <p>Want one photo to move? <a class="gold" href="/kelim/tochen/chaye/en/">Photo animation</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a photo slideshow with music?</summary><p>Upload photos, choose a shape, time per photo and music, then tap “Create the video”. Save it and send it on WhatsApp.</p></details>
+  <details><summary>How many photos can I add?</summary><p>Up to 60 photos.</p></details>
+  <details><summary>Is there quiet music for a memorial?</summary><p>Yes. Choose “Soft and quiet”, or no music.</p></details>
+  <details><summary>Are the photos uploaded to the internet?</summary><p>No. They stay in your browser and are deleted when you close the page.</p></details>
+  <details><summary>How do I make a bar mitzvah slideshow?</summary><p>Collect photos from birth until today, up to 60, upload them in order, and choose joyful music and a short caption for each. A landscape video suits the screen at the event.</p></details>
+  <details><summary>Can I print the photos as an album?</summary><p>Yes. Choose A4 portrait or a 21 by 21 square, one to four photos per page, then print or save as PDF.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and nothing needs installing.</p></details>
+</section>
+<!--/seo-txt-->

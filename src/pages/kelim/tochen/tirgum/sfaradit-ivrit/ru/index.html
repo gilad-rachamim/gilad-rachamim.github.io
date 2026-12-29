@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tochen_tirgum_es_he_ru",
+ "title": "Перевод с испанского на иврит и обратно бесплатно",
+ "description": "Перевод с испанского на иврит и обратно: вставьте, надиктуйте или сфотографируйте меню и получите целые предложения. Бесплатно, без регистрации.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как бесплатно перевести с испанского на иврит?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте текст, сфотографируйте его или дайте испаноязычному собеседнику сказать в микрофон. Перевод на иврит появится сразу, без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Можно перевести с иврита на испанский?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нажмите ⇄, чтобы сменить направление; перевод можно и прослушать по-испански.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает в поездке без интернета?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В Chrome на компьютере – да, после того как модель один раз загрузится. На телефоне нужен интернет.\"}}, {\"@type\": \"Question\", \"name\": \"Можно перевести меню или табличку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Нажмите 📷 «Фото» и сфотографируйте. Текст прочитается и переведётся за несколько секунд.\"}}, {\"@type\": \"Question\", \"name\": \"Переводчик понимает южноамериканский испанский?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, в большинстве случаев. Очень местный сленг иногда переводится менее точно.\"}}, {\"@type\": \"Question\", \"name\": \"Перевод с испанского на иврит здесь действительно бесплатный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Переводчик бесплатный, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Переводчик работает и на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно говорить в микрофон и фотографировать текст.\"}}, {\"@type\": \"Question\", \"name\": \"Мои переводы сохраняются у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли полагаться на перевод для официального документа?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Перевод хорош, чтобы понять текст и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-ru.js\" defer></script>",
+ "og_title": "Перевод с испанского на иврит – бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Создание контента",
+   "/kelim/tochen/ru/"
+  ],
+  [
+   "Переводчик с иврита с озвучкой",
+   "/kelim/tochen/tirgum/ru/"
+  ],
+  [
+   "Перевод с испанского на иврит",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Перевод с испанского на иврит и с иврита на испанский</h1>
+  <p class="sub">Для поездки по Южной Америке, отпуска в Испании или сообщения от родных: говорите, фотографируйте или вставляйте текст и получайте понятный иврит. Нажмите ⇄ и отвечайте по-испански.</p>
+  <p class="tg-free">🔒 Бесплатно · без регистрации · в Chrome на компьютере перевод остаётся на вашем компьютере</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="es" data-to="he" data-ex-src="Hola, ¿a qué hora sale el último autobús hacia Jerusalén?" data-ex-out="שלום, באיזו שעה יוצא האוטובוס האחרון לירושלים?">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Переводим с</span><select id="tg-from" aria-label="Язык оригинала"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Поменять языки местами" title="Поменять языки местами">⇄</button>
+    <label class="tg-l"><span class="sr">Переводим на</span><select id="tg-to" aria-label="Язык перевода"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Напишите или вставьте текст здесь, нажмите на микрофон и говорите или сфотографируйте вывеску и письмо через 📷" aria-label="Текст для перевода"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Говорить вместо набора">🎙️<span>Говорить</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Перевести с картинки или фото">📷<span>Картинка</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Перевести документ: PDF, Word или TXT">📄<span>Документ</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Перевести голосовое сообщение или запись">🎧<span>Запись</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Прочитать оригинал вслух">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Очистить">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Перевод"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Прочитать перевод вслух">🔊<span>Озвучить</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Скорость чтения"><option value="0.75">Медленно</option><option value="1" selected>Обычно</option><option value="1.25">Быстро</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Скопировать">📋<span>Скопировать</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Скачать перевод файлом Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Отправить в WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Перевести</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Чтобы переводить прямо на компьютере, Chrome один раз скачивает модель перевода для этих языков. После этого всё работает быстро и даже без интернета.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Режим разговора</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Личный словарь</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 История</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Аа Крупный шрифт</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Режим разговора">
+    <p class="note">Два человека, два языка, один телефон. Каждый нажимает свою кнопку и говорит, а перевод озвучивается собеседнику.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Иврит</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Личный словарь">
+    <p class="note">Слово или выражение, которое вам важно всегда переводить одинаково: название компании, профессиональный термин, прозвище. Переводчик будет каждый раз использовать ваш вариант.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="В оригинале (например: Board)" aria-label="Слово в оригинале" required>
+      <input id="tg-gl-b" placeholder="Мой перевод (например: правление)" aria-label="Предпочтительный перевод" required>
+      <button class="btn btn-gold btn-sm" type="submit">Добавить</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="История">
+    <p class="note">Последние переводы, сохраняются только на этом устройстве. Нажатие возвращает перевод на экран.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Удалить историю</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Перевод с испанского на иврит в поездке и дома</h2>
+  <p>Израильские путешественники в Южной Америке, семьи с корнями в Аргентине и Мексике и сотрудники, работающие с испаноязычными клиентами, – всем нужен перевод с испанского на иврит, который работает быстро и на телефоне. Здешний переводчик переводит целые предложения, а по нажатию ⇄ – и с иврита на испанский.</p>
+  <h3>В поездке: фотографируйте и говорите</h3>
+  <p>Меню в ресторане, табличка на автобусной остановке или правила в хостеле – нажмите 📷 и сфотографируйте. Чтобы задать вопрос, нажмите на микрофон, произнесите его на иврите и включите водителю или продавцу испанский перевод кнопкой 🔊.</p>
+  <h3>Режим разговора с местными</h3>
+  <p>В «режиме разговора» вы говорите на иврите, собеседник – по-испански, и каждый слышит перевод вслух. Это помогает торговаться о цене, спрашивать дорогу или объясняться у врача за границей.</p>
+  <h3>Испанский Испании и Латинской Америки</h3>
+  <p>Переводчик понимает оба варианта. Очень местные слова (например, аргентинский сленг) могут перевестись менее точно – тогда попросите собеседника сказать проще.</p>
+  <h3>Сохраняйте важное</h3>
+  <p>История сохраняет на устройстве переведённые вами фразы, так что в следующий раз, когда нужно спросить про автобус или счёт в ресторане, фраза уже готова. В Chrome на компьютере перевод работает и без интернета после первой загрузки.</p>
+  <h3>Для поездки и работы</h3>
+  <p>Для поездки по Южной Америке или Испании, сообщения от клиента или песни на испанском, которую хочется понять, – печатайте, говорите или фотографируйте и получайте иврит. А в обратную сторону пишите на иврите и слушайте, как это звучит по-испански.</p>
+  <h3>Как пользоваться: перевод с испанского на иврит в три шага</h3>
+  <p>Напишите, вставьте, надиктуйте или сфотографируйте текст в верхнее поле. Проверьте языки оригинала и перевода – на этой странице они уже заданы. Перевод появится во втором поле: оттуда его можно скопировать, прослушать или отправить в WhatsApp. Если что-то вышло не так, поправьте оригинал и переведите снова.</p>
+  <h3>Все возможности переводчика на одной странице</h3>
+  <p>Рядом с полем текста есть микрофон для диктовки и кнопка 📷 для перевода с картинки или фото. Рядом с переводом – озвучка, копирование и отправка в WhatsApp. В режиме разговора два человека говорят каждый на своём языке и слышат перевод. В личном словаре сохраняются ваши постоянные термины и имена, чтобы они всегда переводились одинаково. А история хранит последние переводы только на вашем устройстве.</p>
+  <h3>Советы для более точного перевода</h3>
+  <p>Пишите целые короткие предложения с точкой в конце каждого. Избегайте сокращений и сленга, понятного только тем, кто вас знает. Имена людей, названия компаний и мест лучше сохранить в личном словаре. Длинный текст удобнее переводить по абзацам – так легче проверить каждую часть. А для важного документа – договора, медицинского или официального – перевод здесь помогает понять смысл, но для подписи или подачи нужен профессиональный переводчик.</p>
+  <h3>Кому подходит перевод с испанского на иврит</h3>
+  <p>Школьникам и студентам, новым репатриантам и их семьям, владельцам бизнеса, которые пишут клиентам и поставщикам, путешественникам и всем, кто получил сообщение или документ на языке, который не читает. Кнопки, пояснения и примеры здесь на русском, так что знать английский для работы с переводчиком не нужно.</p>
+  <h3>Конфиденциальность, цена и ограничения</h3>
+  <p>Переводчик бесплатный, без регистрации и без рекламы. В Chrome на компьютере перевод выполняется прямо на компьютере, и текст никуда не уходит. На телефоне действует щедрая дневная квота. Приложение устанавливать не нужно: страница работает в браузере телефона и компьютера, её можно добавить в закладки и возвращаться в любой момент.</p>
+  <h3>Другие страницы перевода</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/ru/">Перевод с английского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/en/">Перевод с иврита на английский (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/en/">Перевод с арабского на иврит (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/ru/">Перевод с иврита на арабский</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/ru/">Перевод с русского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/ru/">Перевод по фото</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/ru/">Перевод с иврита на русский</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/ru/">Перевод с французского на иврит</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/en/">Перевод с амхарского на иврит (на иврите) (на английском)</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/ru/">Голосовой перевод</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/ru/">Перевод документов</a>. А чтобы расшифровать запись перед переводом, есть <a class="gold" href="/kelim/tamlul/ru/">инструмент расшифровки</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как бесплатно перевести с испанского на иврит?</summary><p>Вставьте текст, сфотографируйте его или дайте испаноязычному собеседнику сказать в микрофон. Перевод на иврит появится сразу, без регистрации.</p></details>
+  <details><summary>Можно перевести с иврита на испанский?</summary><p>Да. Нажмите ⇄, чтобы сменить направление; перевод можно и прослушать по-испански.</p></details>
+  <details><summary>Это работает в поездке без интернета?</summary><p>В Chrome на компьютере – да, после того как модель один раз загрузится. На телефоне нужен интернет.</p></details>
+  <details><summary>Можно перевести меню или табличку?</summary><p>Да. Нажмите 📷 «Фото» и сфотографируйте. Текст прочитается и переведётся за несколько секунд.</p></details>
+  <details><summary>Переводчик понимает южноамериканский испанский?</summary><p>Да, в большинстве случаев. Очень местный сленг иногда переводится менее точно.</p></details>
+  <details><summary>Перевод с испанского на иврит здесь действительно бесплатный?</summary><p>Да. Переводчик бесплатный, без регистрации и без рекламы.</p></details>
+  <details><summary>Переводчик работает и на телефоне?</summary><p>Да. Страница работает в браузере телефона и компьютера, приложение устанавливать не нужно. Можно говорить в микрофон и фотографировать текст.</p></details>
+  <details><summary>Мои переводы сохраняются у вас?</summary><p>История переводов хранится только на вашем устройстве. В Chrome на компьютере и сам перевод выполняется на компьютере.</p></details>
+  <details><summary>Можно ли полагаться на перевод для официального документа?</summary><p>Перевод хорош, чтобы понять текст и переписываться. Для юридического, медицинского или официального документа, который подают или подписывают, нужен профессиональный переводчик.</p></details>
+</section>
+<!--/seo-txt-->

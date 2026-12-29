@@ -75,7 +75,7 @@
 .kv-recent li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment);font-size:.95rem}
 .kv-how{color:var(--parchment);line-height:1.7}
 .kv-how li{margin:.2rem 0}
-.kv-cat{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);max-width:100%}
+.kv-cat{min-height:2.75rem;font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);max-width:100%}
 /* שליחת קישור (בלי .ch-vs: את המחלקה הזאת המנוע מחווט לבד) */
 .kv-vs{border:1px solid var(--accent);border-radius:14px;padding:.8rem;margin:0 0 1rem;background:rgba(95,191,166,.06);display:flex;flex-direction:column;gap:.45rem;text-align:right}
 .kv-vs b{color:var(--cream);font-size:1.08rem}

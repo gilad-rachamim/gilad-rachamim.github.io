@@ -1,0 +1,16 @@
+{
+ "page": "/kelim/negishut/ani-lo-robot/pt/",
+ "steps": [
+  {
+   "click": "input[name=nr-dev][value=win]"
+  },
+  {
+   "click": "input[name=nr-sit][value=box]"
+  }
+ ],
+ "expect": {
+  "selector": "#nr-out",
+  "matches": "Dispositivo: [\\s\\S]*Windows[\\s\\S]*Enter[\\s\\S]*barra de espaço"
+ },
+ "inherit": false
+}

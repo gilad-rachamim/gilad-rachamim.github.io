@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "chanuka_kniyot_es",
+ "title": "Lista de compras de Janucá: calcúlela aquí",
+ "description": "Lista de compras de Janucá: calculadora de aceite y mechas para su janukiá, y una lista para llevar a la tienda. Gratis y sin registro. Calcule.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.kn-f{display:grid;gap:.9rem}.kn-num{display:flex;align-items:center;gap:.5rem}.kn-num input{width:5rem;text-align:center;font-size:1.4rem;font-weight:700}.kn-num button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--gold-soft);background:none;color:var(--gold);font-size:1.5rem;cursor:pointer}.kn-lab{font-weight:700;color:var(--cream);margin:0 0 .35rem}.kn-ch{display:flex;flex-wrap:wrap;gap:.45rem}.kn-ch label{position:relative}.kn-ch input{position:absolute;opacity:0;inset:0}.kn-ch span{display:inline-block;padding:.5rem 1rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.kn-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.kn-ch input:focus-visible+span{outline:2px solid var(--gold)}.kn-row{display:grid;gap:.3rem;color:var(--body)}.kn-row input,.kn-row select{max-width:14rem}.kn-tbl{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:1.05rem}.kn-tbl td{padding:.65rem .3rem;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}.kn-tbl td b{color:var(--cream)}.kn-tbl small{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem;line-height:1.5}.kn-tbl td.t{text-align:left;font-family:var(--serif);font-size:1.25rem;color:var(--gold);white-space:nowrap}.kn-sum{color:var(--cream);font-weight:700}.kn-st{color:var(--muted);font-size:.9rem;line-height:1.6}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub{display:none!important}body{background:#fff!important}.kn-tbl td,.kn-tbl td b,.kn-tbl td.t,.kn-sum,h1,h2{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuántas velas se necesitan para Janucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 velas por janukiá para las ocho noches, incluido el shamash. Con varias janukiot, se multiplica. La calculadora lo hace sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto aceite de oliva se necesita para Janucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende del tamaño de los vasos y de la cantidad de janukiot. Introduzca cuántos ml caben en cada vaso y sabrá cuántas botellas necesita.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo debe arder la vela?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Al menos media hora. Por eso verifique que el vaso tenga aceite suficiente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede enviar la lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, por WhatsApp o impresa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas velas se compran para toda la fiesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 velas por janukiá, incluido el shamash. Con varias janukiot en casa se multiplica, y la calculadora lo hace sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-kniyot-es.js\" defer></script>",
+ "og_title": "Lista de compras de Janucá: calcúlela aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Janucá en familia",
+   "/kodesh/chanuka/es/"
+  ],
+  [
+   "Calculadora de compras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <h1>Calculadora de compras de Janucá</h1>
+  <p class="sub">¿Cuánto aceite y cuántas mechas o velas se necesitan para las ocho noches? Elija y reciba su lista ya preparada.</p>
+</header>
+
+<section class="k-sec no-print" aria-label="Su casa">
+  <div class="kn-f">
+    <div>
+      <p class="kn-lab" id="kn-n-l">¿Cuántas janukiot se encienden en casa?</p>
+      <div class="kn-num"><button type="button" data-step="-1" aria-label="Menos"><span lang="he" dir="rtl">−</span></button><input type="number" id="kn-n" min="1" max="30" inputmode="numeric" aria-labelledby="kn-n-l"><button type="button" data-step="1" aria-label="Más">+</button></div>
+    </div>
+    <div>
+      <p class="kn-lab">¿Con qué encienden?</p>
+      <div class="kn-ch">
+        <label><input type="radio" name="kn-kind" value="oil"><span>Aceite de oliva y mechas</span></label>
+        <label><input type="radio" name="kn-kind" value="candles"><span>Velas</span></label>
+      </div>
+    </div>
+    <label class="kn-row">El shamash
+      <select id="kn-shamash"><option value="candle">Vela</option><option value="oil">Vaso de aceite</option></select>
+    </label>
+    <label class="kn-row" id="kn-ml-row">Cuánto aceite en cada vaso (ml)
+      <input type="number" id="kn-ml" min="5" max="200" step="5" inputmode="numeric">
+      <span class="kn-st">La vela debe arder al menos media hora. Verifique cuánto le cabe a su vaso.</span>
+    </label>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="kn-res-h">
+  <h2 id="kn-res-h">Lista de compras</h2>
+  <p class="kn-sum" id="kn-sum"></p>
+  <table class="kn-tbl"><tbody id="kn-rows"></tbody></table>
+  <p class="kn-st">El cálculo es aproximado. Conviene comprar un poco más, para que no se acabe en medio de la fiesta.</p>
+  <div class="actions no-print">
+    <a class="btn btn-gold" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la lista</a>
+    <button class="btn btn-line" type="button" id="kn-print">Imprimir</button>
+  </div>
+</section>
+
+<section class="k-sec no-print" aria-labelledby="kn-more-h">
+  <h2 id="kn-more-h">Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/nerot/">Tablero de las ocho velas</a><a class="btn btn-line" href="/kodesh/chanuka/matkonim/">Recetas de sufganiot y latkes</a><a class="btn btn-line" href="/kodesh/chanuka/">Ir al paquete de Janucá para la familia</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Más para Janucá">
+  <h2>Más para Janucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Juegos para Janucá</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Manualidades para Janucá</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Canciones de Janucá para niños</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">El Rollo de Antíoco</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">El libro de los Macabeos en breve</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cuánto aceite de oliva y cuántas velas se necesitan para Janucá</h2>
+  <p>En las ocho noches de Janucá se encienden 44 velas por cada janukiá, incluido el shamash. Con varias janukiot en casa y con vasos de aceite, la cuenta se complica. Elija cuántas janukiot enciende y con qué, y reciba una lista de compras ya preparada.</p>
+  <h3>Aceite de oliva o velas</h3>
+  <p>Con aceite: cuánto aceite se necesita según el tamaño de sus vasos, y cuántas mechas. Con velas: cuántos paquetes. Puede elegir si el shamash es una vela o un vaso de aceite. La vela debe arder al menos media hora, así que verifique cuánto le cabe a su vaso.</p>
+  <p>El cálculo es aproximado, y conviene comprar un poco más. Envíe la lista por WhatsApp o imprímala. Más: <a class="gold" href="/kodesh/chanuka/nerot/">horarios de encendido</a> y <a class="gold" href="/kodesh/chanuka/matkonim/">recetas de sufganiot y latkes</a>.</p>
+  <p><p>Y para los niños durante los preparativos: <a class="gold" href="/kodesh/chanuka/tzviya/">dibujos de Janucá para colorear e imprimir</a>.</p></p>
+  <h3>Cuántas velas en ocho noches</h3>
+  <p>En Janucá cada noche se enciende una vela más, de una a ocho, además del shamash. En total son 44 velas por janukiá. En una familia en la que encienden varias personas, multiplique por la cantidad de janukiot. La calculadora hace la cuenta y añade cuánto aceite según el tamaño de los vasos.</p>
+  <h3>Cuánto aceite por vaso</h3>
+  <p>Las velas deben arder al menos media hora. Verifique cuántos ml le caben a su vaso e introdúzcalo. Quien enciende con aceite de oliva necesita además mechas, y quien enciende con velas recibe cuántos paquetes comprar. El shamash puede ser una vela o un vaso de aceite. Puede imprimir la lista y llevarla a la tienda.</p>
+  <h3>Gratis, para el bien de todos</h3>
+  <p>Aquí no hay pago, suscripción ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le ayudó, compártala con la comunidad o con la familia.</p>
+  <h3>Cuenta rápida</h3>
+  <p>44 velas para toda la fiesta, incluidos los shamashim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuántas velas se necesitan para Janucá?</summary><p>44 velas por janukiá para las ocho noches, incluido el shamash. Con varias janukiot, se multiplica. La calculadora lo hace sola.</p></details>
+  <details><summary>¿Cuánto aceite de oliva se necesita para Janucá?</summary><p>Depende del tamaño de los vasos y de la cantidad de janukiot. Introduzca cuántos ml caben en cada vaso y sabrá cuántas botellas necesita.</p></details>
+  <details><summary>¿Cuánto tiempo debe arder la vela?</summary><p>Al menos media hora. Por eso verifique que el vaso tenga aceite suficiente.</p></details>
+  <details><summary>¿Se puede enviar la lista?</summary><p>Sí, por WhatsApp o impresa.</p></details>
+  <details><summary>¿Cuántas velas se compran para toda la fiesta?</summary><p>44 velas por janukiá, incluido el shamash. Con varias janukiot en casa se multiplica, y la calculadora lo hace sola.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

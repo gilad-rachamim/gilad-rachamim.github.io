@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kahoot",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kahoot_ru",
+ "title": "Генератор викторин как Kahoot: бесплатно за минуту",
+ "description": "Генератор викторин как Kahoot: выберите тему и уровень и получите готовую викторину на иврите. Бесплатно, без ограничений и без рекламы.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-kahoot.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как загрузить викторину в Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Скачайте файл. В Kahoot нажмите Create, затем Kahoot, сбоку от вопросов — Add question и затем Import spreadsheet. Выберите скачанный файл и нажмите Add questions.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли играть без Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Показать в классе без Kahoot» выводит вопросы на экран один за другим, с кнопкой для показа ответа. Можно также распечатать лист с вопросами.\"}}, {\"@type\": \"Question\", \"name\": \"Можно добавить свои вопросы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Можно отредактировать любой полученный вопрос и добавить вопросы кнопкой «Добавить свой вопрос».\"}}, {\"@type\": \"Question\", \"name\": \"Генератор платный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Генератор бесплатный и без регистрации. Сам Kahoot — отдельный сервис со своими условиями.\"}}, {\"@type\": \"Question\", \"name\": \"Как сделать викторину Kahoot за несколько минут?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите тему, уровень и число вопросов — генератор подготовит готовую викторину. Вопросы можно просмотреть, а потом загрузить викторину в Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"Нужно ли регистрироваться, чтобы сделать викторину?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Генератор открыт бесплатно и без регистрации. Аккаунт Kahoot нужен только чтобы запустить викторину в самом Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"Как бесплатно сделать Kahoot на иврите?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите здесь тему, уровень и число вопросов и получите готовую викторину на иврите, бесплатно и без регистрации. Затем загрузите её в Kahoot. У самого Kahoot отдельный аккаунт со своими условиями, которые определяет Kahoot.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое код игры Kahoot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Код игры (Game PIN) — это число, которое Kahoot создаёт при запуске игры. Ученики заходят на kahoot.it и вводят его, чтобы присоединиться. Код создаётся в Kahoot, а не в этом генераторе.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли Kahoot о животных или странах мира?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В этом генераторе есть викторины о праздниках, Танахе и Земле Израиля. Викторины о животных или странах пока нет. В любую викторину можно добавить свои вопросы или попросить новую тему.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-ru.js\" defer></script><script src=\"/assets/limudim-kahoot-ru.js\" defer></script>",
+ "og_title": "Генератор викторин как Kahoot: бесплатно за минуту",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Генератор викторин для Kahoot",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Генератор викторин как Kahoot на иврите</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Проект добра: бесплатно, без ограничений, без регистрации, без рекламы · <a href="/kelim/" style="color:#fff;text-decoration:underline">И ещё сотни инструментов в подарок (на иврите)</a></p>
+  <p class="sub">Для учителей и вожатых. Выбираете тему из праздников, Танаха или Земли Израиля и получаете готовую викторину на иврите. Меняете что хотите и скачиваете файл, который загружается прямо в Kahoot.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <form class="panel no-print" id="kh-form" novalidate>
+    <h2>1. О чём викторина?</h2>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="kh-season">Ближайший праздник</button><button class="linkish" type="button" id="kh-all">Все темы</button></div>
+    <div id="kh-topics" style="display:grid;gap:.8rem"></div>
+    <p class="kh-hint" id="kh-avail" aria-live="polite"></p>
+    <div class="kh-row">
+      <div><label for="kh-n">Сколько вопросов</label><select id="kh-n"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div><label for="kh-lvl">Уровень</label><select id="kh-lvl"><option value="easy">Лёгкий (детсад и начальная школа)</option><option value="mid">Средний</option><option value="mix" selected>Смешанный</option><option value="hard">Сложный</option></select></div>
+      <div><label for="kh-time">Время на вопрос</label><select id="kh-time"><option value="10">10 секунд</option><option value="20" selected>20 секунд</option><option value="30">30 секунд</option><option value="60">Минута</option></select></div>
+    </div>
+    <div><label class="kh-lbl" for="kh-title">Название викторины (необязательно)</label><input class="kh-title" id="kh-title" type="text" maxlength="80" placeholder="Например: ханукальная викторина для 5 класса"></div>
+    <button class="btn btn-gold" type="submit">Составить викторину</button>
+  </form>
+
+  <section id="kh-out" hidden style="margin-top:1.4rem">
+    <div class="sum-box">
+      <p class="kh-hint" id="kh-example" hidden>Это пример о ближайшем празднике. Его можно отредактировать или выбрать тему выше и составить новую.</p>
+      <label class="kh-lbl" for="kh-qtitle" style="margin-top:.3rem">Название викторины</label>
+      <input class="kh-title" id="kh-qtitle" type="text" maxlength="80">
+      <p class="big-n" id="kh-count" style="margin-top:.5rem"></p>
+      <p class="kh-hint" id="kh-short"></p>
+      <div class="btns no-print" style="margin-top:.8rem">
+        <button class="btn btn-gold" type="button" id="kh-xlsx">Скачать файл для Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-present">Показать в классе без Kahoot</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-print-btn">Распечатать лист с вопросами</button>
+        <button class="btn btn-line btn-sm" type="button" id="kh-copy">Скопировать текстом</button>
+      </div>
+      <p class="kh-hint" id="kh-msg" aria-live="polite" style="color:var(--no)"></p>
+    </div>
+
+    <div class="kh-how no-print" id="kh-done" hidden style="margin-top:1rem">
+      <b>Файл скачан. Вот как загрузить его в Kahoot:</b>
+      <ol>
+        <li>Заходите на kahoot.com и нажимаете <b>Create</b> ← <b>Kahoot</b>.</li>
+        <li>Сбоку от вопросов нажимаете <b>Add question</b> ← <b>Import spreadsheet</b> (импорт из таблицы).</li>
+        <li>Выбираете скачанный файл и нажимаете <b>Add questions</b>. Вопросы добавятся вместе с ответами и временем.</li>
+      </ol>
+      <p class="kh-hint" style="margin-top:.4rem">Вопросы на иврите: в Kahoot стоит проверить, что первый вопрос отображается нормально, прежде чем начинать игру в классе.</p>
+    </div>
+
+    <div class="kh-list" id="kh-list"></div>
+    <div class="btns no-print" style="margin-top:1rem">
+      <button class="btn btn-line btn-sm" type="button" id="kh-add">+ Добавить свой вопрос</button>
+      <button class="linkish" type="button" id="kh-reset">Начать новую викторину</button>
+    </div>
+  </section>
+
+  <div id="kh-print"></div>
+
+  <div class="kh-show" id="kh-show" hidden role="dialog" aria-label="Показ викторины в классе">
+    <div class="bar"><span id="kh-s-pos"></span><span class="clock" id="kh-s-clock"></span><button class="x" type="button" id="kh-s-x">Выйти ✕</button></div>
+    <div class="mid"><h2 id="kh-s-q"></h2><div class="tiles" id="kh-s-tiles"></div></div>
+    <div class="nav"><button class="sec" type="button" id="kh-s-prev">← Назад</button><button type="button" id="kh-s-rev">Показать ответ</button><button type="button" id="kh-s-next">Следующий вопрос →</button></div>
+  </div>
+
+  <div class="share-row no-print" style="margin-top:1.6rem"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Генератор викторин для Kahoot о праздниках, Танахе и Земле Израиля. Выбираете тему и получаете готовую викторину на иврите, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить учителю или вожатому в WhatsApp</a></div>
+  <p class="disclaimer no-print">В базе больше 200 вопросов, и добавляются новые. Нашли ошибку в вопросе или хотите новую тему? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>. Инструмент не связан с компанией Kahoot. Часть <a class="gold" href="/kelim/">проекта инструментов Гилада Рахамима (на иврите)</a> · Бесплатно · сохраняется только у вас.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Викторина для класса за минуту</h2>
+  <p>Генератор сделан для учителей, воспитателей, вожатых молодёжных движений и родителей, которые готовят викторину к праздничному столу. Вместо того чтобы самому писать двадцать вопросов, выбираете тему и получаете готовую викторину с вариантами ответов, по четыре на каждый вопрос.</p>
+  <h3>Как сделать викторину</h3>
+  <p>Выбираете, о чём викторина: ближайший праздник или тема из праздников, Танаха и Земли Израиля. Выбираете число вопросов, от 5 до 30, уровень от детсада и начальной школы до сложного и время на каждый вопрос. Когда викторина готова, можно отредактировать любой вопрос и добавить свои. Дальше есть четыре способа ею пользоваться: скачать Excel-файл и импортировать в Kahoot, показать в классе прямо со страницы без Kahoot, распечатать лист с вопросами или скопировать текстом и отправить.</p>
+  <h3>Kahoot на иврите: что уже готово и что можно подстроить</h3>
+  <p>Самый короткий путь к Kahoot на иврите — не набирать вопрос за вопросом. Выбираете готовую тему, получаете викторину на иврите с четырьмя ответами на каждый вопрос и просматриваете её. Можно заменить ответ, удалить вопрос, не подходящий классу, или добавить свой. Так викторина точно подходит группе, возрасту и вашему времени. В конце скачиваете один файл и загружаете его в Kahoot в три нажатия или показываете вопросы на экране вообще без Kahoot, когда в классе нет интернета или нужна тихая игра.</p>
+  <p>Совет учителям: перед игрой в классе пройдите викторину один раз сами. Так видно, хорошо ли выглядит первый вопрос и подходит ли время на вопрос этому возрасту. Викторина из 10 вопросов по двадцать секунд занимает около 4 минут — этого хватит для начала или итога урока.</p>
+  <h3>Полезно знать</h3>
+  <p>В базе больше 200 вопросов, и добавляются новые. Инструмент не связан с компанией Kahoot. Он только готовит файл в формате, который Kahoot умеет принимать. Вопросы на иврите, поэтому стоит проверить в Kahoot, что первый вопрос выглядит хорошо, прежде чем начинать игру в классе. Нашли ошибку или хотите новую тему? Можно написать мне прямо со страницы.</p>
+  <h3>Идеи для использования</h3>
+  <p>Короткая викторина о ближайшем празднике в начале урока, повторение недельной главы или книги Танаха перед контрольной, семейный вечер за праздничным столом или занятие в молодёжном движении. На лёгком уровне вопросы подходят детсаду и младшим классам, на сложном — и взрослым. Если нет проектора, можно распечатать лист с вопросами и раздать группам или скопировать викторину текстом и отправить в WhatsApp-группу класса. Всё бесплатно, а ваши викторины сохраняются только у вас.</p>
+  <p>Нужны ещё вопросы на общие знания? <a class="gold" href="/kelim/chashiva/chidon/sheelot/en/">Вопросы для викторины с ответами (на английском)</a>, готовые для копирования и печати.</p>
+  <h3>От Kahoot к игре в классе</h3>
+  <p>Копируете вопросы в Kahoot и продолжаете как обычно.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как загрузить викторину в Kahoot?</summary><p>Скачайте файл. В Kahoot нажмите Create, затем Kahoot, сбоку от вопросов — Add question и затем Import spreadsheet. Выберите скачанный файл и нажмите Add questions.</p></details>
+  <details><summary>Можно ли играть без Kahoot?</summary><p>Да. Кнопка «Показать в классе без Kahoot» выводит вопросы на экран один за другим, с кнопкой для показа ответа. Можно также распечатать лист с вопросами.</p></details>
+  <details><summary>Можно добавить свои вопросы?</summary><p>Да. Можно отредактировать любой полученный вопрос и добавить вопросы кнопкой «Добавить свой вопрос».</p></details>
+  <details><summary>Генератор платный?</summary><p>Нет. Генератор бесплатный и без регистрации. Сам Kahoot — отдельный сервис со своими условиями.</p></details>
+  <details><summary>Как сделать викторину Kahoot за несколько минут?</summary><p>Выберите тему, уровень и число вопросов — генератор подготовит готовую викторину. Вопросы можно просмотреть, а потом загрузить викторину в Kahoot.</p></details>
+  <details><summary>Нужно ли регистрироваться, чтобы сделать викторину?</summary><p>Нет. Генератор открыт бесплатно и без регистрации. Аккаунт Kahoot нужен только чтобы запустить викторину в самом Kahoot.</p></details>
+  <details><summary>Как бесплатно сделать Kahoot на иврите?</summary><p>Выберите здесь тему, уровень и число вопросов и получите готовую викторину на иврите, бесплатно и без регистрации. Затем загрузите её в Kahoot. У самого Kahoot отдельный аккаунт со своими условиями, которые определяет Kahoot.</p></details>
+  <details><summary>Что такое код игры Kahoot?</summary><p>Код игры (Game PIN) — это число, которое Kahoot создаёт при запуске игры. Ученики заходят на kahoot.it и вводят его, чтобы присоединиться. Код создаётся в Kahoot, а не в этом генераторе.</p></details>
+  <details><summary>Есть ли Kahoot о животных или странах мира?</summary><p>В этом генераторе есть викторины о праздниках, Танахе и Земле Израиля. Викторины о животных или странах пока нет. В любую викторину можно добавить свои вопросы или попросить новую тему.</p></details>
+</section>
+<!--/seo-txt-->

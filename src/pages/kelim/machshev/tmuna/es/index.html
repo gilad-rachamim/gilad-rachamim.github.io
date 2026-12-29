@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_tmuna_es",
+ "title": "Comprimir imagen: reduzca su peso ahora",
+ "description": "Comprimir imagen gratis y cambiar su tamaño, incluso por lotes: sin límite ni publicidad, nada se envía a un servidor y se borra el GPS.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tm-q{display:flex;align-items:center;gap:.7rem}.tm-q input{flex:1;accent-color:var(--gold)}.tm-q b{font-family:var(--serif);color:var(--cream);min-width:3ch;text-align:center}.tm-list{list-style:none;display:grid;gap:.6rem;margin-top:1rem}.tm-list li{display:grid;grid-template-columns:4.5rem 1fr;gap:.8rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.tm-list img{width:4.5rem;height:4.5rem;object-fit:cover;border-radius:8px;background:var(--line)}.tm-list .nm{display:block;font-size:.92rem;color:var(--muted);word-break:break-all}.tm-list .sz{font-family:var(--serif);color:var(--cream);font-size:1.12rem}.tm-list .sz s{color:var(--muted);font-size:.95rem}.tm-list .bt{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}.tm-list .err{color:#e8833a}.tm-sum{text-align:center;color:var(--gold);font-family:var(--serif);font-size:1.1rem;margin-top:.9rem}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Mis fotos se suben a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La reducción se hace dentro del celular, y las fotos no se envían a ningún servidor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden reducir varias fotos a la vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija varias fotos juntas y descárguelas o envíelas todas de una vez.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con la ubicación guardada en la foto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se borra. La foto reducida no tiene los datos de ubicación que guardó la cámara.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se borra la foto original?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La foto original queda en la galería sin cambios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se cambia el tamaño de una foto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija el tamaño: pequeña, normal, alta calidad o el tamaño original, y la herramienta reduce las dimensiones de la foto y el peso del archivo. ¿Necesita un tamaño exacto para una red social o para imprimir? Hay una herramienta aparte: Cambiar el tamaño de una foto para todas las pantallas .\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-tmuna-es.js\" defer></script>",
+ "og_title": "Comprimir imagen: reduzca su peso ahora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Reducir una foto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comprimir imagen antes de enviarla</h1>
+  <p class="sub">Una foto del celular a veces pesa 5 MB, y el correo o el formulario no la aceptan. Aquí queda liviana en un segundo, sin subirla a ningún sitio.</p>
+</header>
+<div class="tool">
+  <p class="tm-safe">🔒 Las fotos no se suben a ningún lado: la compresión ocurre dentro del celular. Y además, la ubicación que la cámara guarda dentro de la foto se borra en el camino.</p>
+  <label class="tm-pick" for="tm-file"><b>📷 Elegir fotos</b>Puede elegir varias a la vez<input id="tm-file" type="file" accept="image/*" multiple hidden></label>
+  <div class="field" style="margin-top:1.1rem"><label>Tamaño</label>
+    <div class="tabs" id="tm-size" role="tablist">
+      <button type="button" role="tab" data-w="800">Pequeña</button>
+      <button type="button" role="tab" data-w="1280">Normal</button>
+      <button type="button" role="tab" data-w="1920">Alta calidad</button>
+      <button type="button" role="tab" data-w="0">Tamaño original</button>
+    </div>
+    <p class="note" id="tm-snote"></p>
+  </div>
+  <div class="field"><label>El sitio acepta hasta (por foto)</label>
+    <div class="tabs" id="tm-lim" role="tablist">
+      <button type="button" role="tab" data-l="0.5">½ MB</button>
+      <button type="button" role="tab" data-l="1">1 MB</button>
+      <button type="button" role="tab" data-l="2">2 MB</button>
+      <button type="button" role="tab" data-l="0">Sin límite</button>
+    </div>
+    <p class="note">Elija un límite y la herramienta reduce sola cada foto hasta que quepa.</p>
+  </div>
+  <div class="field tm-q"><label for="tm-q">Calidad</label><input id="tm-q" type="range" min="40" max="95" step="5" value="80"><b id="tm-qv">80</b></div>
+  <ul class="tm-list" id="tm-list"></ul>
+  <p class="tm-sum" id="tm-sum" aria-live="polite"></p>
+  <div class="share-row" id="tm-all" hidden>
+    <button class="btn btn-gold btn-sm" type="button" id="tm-share-all">Enviar todas (WhatsApp, correo<span lang="he" dir="rtl">…</span>)</button>
+    <button class="btn btn-line btn-sm" type="button" id="tm-dl-all">Descargar todas</button>
+  </div>
+  <p class="disclaimer">"Normal" alcanza para casi todo: correo, WhatsApp, un formulario del seguro médico o del seguro nacional. Para un documento con letra pequeña, "Alta calidad". La foto original queda en la galería sin cambios.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Reduzca una imagen pesada antes de enviarla, en el celular, sin subirla a ningún sitio. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<p class="sub" style="text-align:center">¿Una foto de iPhone que no se abre? <a href="/kelim/machshev/heic/">Convertir HEIC a JPG</a> · Para ocultar caras antes de enviar: <a href="/kelim/machshev/tishtush/">Difuminar una foto</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo reducir una foto antes de enviarla</h2>
+  <p>Una foto del celular a veces pesa 5 MB o más, y el correo o el formulario en internet no la aceptan. La herramienta la reduce en un segundo. Sirve a quien envía la foto de un documento al seguro médico o al seguro nacional, a quien sube fotos a un sitio y a quien quiere mandar muchas fotos en un solo correo.</p>
+  <h3>Cómo se usa</h3>
+  <p>Elija una foto o varias a la vez. Elija el tamaño: pequeña, normal, alta calidad o el tamaño original, y también puede cambiar la calidad. Si el sitio limita el tamaño del archivo, elija el límite, medio MB, 1 MB o 2 MB por foto, y la herramienta reduce sola cada foto hasta que quepa. Al final descárguelas todas o envíelas directamente por WhatsApp o por correo.</p>
+  <h3>Privacidad, y una pequeña ventaja</h3>
+  <p>Las fotos no se suben a ningún lado: la compresión ocurre dentro del celular. Y hay otra ventaja: la cámara guarda dentro de cada foto la ubicación donde se tomó, y la herramienta la borra en el camino. Así, quien recibe la foto no sabe dónde la tomó usted. La foto original queda en la galería sin cambios.</p>
+  <h3>Cambiar el tamaño de una foto: qué tamaño elegir</h3>
+  <p>"Normal" alcanza para casi todo: correo, WhatsApp o un formulario en internet. Para un documento con letra pequeña conviene elegir "Alta calidad", para que se pueda leer. ¿Necesita un archivo PDF y no una foto? La herramienta "De fotos a un solo PDF" une varias fotos en un archivo. Todo gratis, sin registro y sin anuncios.</p>
+  <h2>Comprimir una foto para WhatsApp, correo y sitios web</h2>
+  <p>Comprimir una foto reduce el peso del archivo, así que se envía rápido y no ocupa espacio. A simple vista casi no se nota la diferencia, sobre todo en la pantalla de un celular. Es útil al subir fotos a un sitio o a una tienda, cuando el correo limita el tamaño de los adjuntos y cuando un formulario en internet solo acepta un archivo pequeño.</p>
+  <h3>Por qué es gratis</h3>
+  <p>La herramienta forma parte del proyecto de herramientas de Gilad Rachamim: sin límite en la cantidad de fotos, sin registro y sin anuncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Mis fotos se suben a internet?</summary><p>No. La reducción se hace dentro del celular, y las fotos no se envían a ningún servidor.</p></details>
+  <details><summary>¿Se pueden reducir varias fotos a la vez?</summary><p>Sí. Elija varias fotos juntas y descárguelas o envíelas todas de una vez.</p></details>
+  <details><summary>¿Qué pasa con la ubicación guardada en la foto?</summary><p>Se borra. La foto reducida no tiene los datos de ubicación que guardó la cámara.</p></details>
+  <details><summary>¿Se borra la foto original?</summary><p>No. La foto original queda en la galería sin cambios.</p></details>
+  <details><summary>¿Cómo se cambia el tamaño de una foto?</summary><p>Elija el tamaño: pequeña, normal, alta calidad o el tamaño original, y la herramienta reduce las dimensiones de la foto y el peso del archivo. ¿Necesita un tamaño exacto para una red social o para imprimir? Hay una herramienta aparte: <a class="gold" href="/kelim/tochen/gdalim/">Cambiar el tamaño de una foto para todas las pantallas</a>.</p></details>
+  <details><summary>¿Necesita una foto para pasaporte o visa?</summary><p>Sí, hay una herramienta aparte: <a class="gold" href="/kelim/machshev/pasport/">Foto de pasaporte en línea</a> <span lang="he" dir="rtl">–</span> una selfie que se convierte en una foto del tamaño correcto, con fondo blanco y revisión de errores.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

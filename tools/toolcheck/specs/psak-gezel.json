@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/gezel/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "גזל שינה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הרב"
+ },
+ "timeout": 30
+}

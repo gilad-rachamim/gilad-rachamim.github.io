@@ -67,6 +67,27 @@ function write(dir, meta, body) {
 }
 const HEAD = '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/kodesh-shabat.css">';
 const FOOT = '<script src="/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js" data-hebcal defer></script><script src="/assets/kodesh-shabat.js" defer></script>';
+// לוח הזמנים לערב שבת, רק בדף הראשי
+const LUZ_JS = '<script src="/assets/hk-result.js" defer></script><script src="/assets/shabat-luz.js" defer></script>';
+const LUZ = `<section class="k-sec" aria-labelledby="sl-h">
+  <h2 id="sl-h">לוח זמנים לערב שבת: מתי להתחיל כל דבר</h2>
+  <p class="lead2">כתבו כמה זמן לוקחים הבישול, המקלחות והפלטה, ותקבלו מתי להתחיל כל דבר, בספירה לאחור מהדלקת הנרות. למטה לוח לדוגמה, ואפשר לשנות בו הכול. נשמר לבד בטלפון.</p>
+  <div id="sl" hidden>
+    <p class="sl-left" id="sl-left"></p>
+    <p class="sl-sub" id="sl-sub"></p>
+    <ol class="sl-list" id="sl-list"></ol>
+    <details class="sl-ed" id="sl-ed">
+      <summary>לשנות את המשימות ואת הזמנים</summary>
+      <p class="sl-sub">המשימות נעשות לפי הסדר. אם שני דברים נעשים במקביל, מסמנים "יחד עם השורה הבאה", ושניהם מסתיימים באותה שעה.</p>
+      <ol class="sl-rows" id="sl-rows"></ol>
+      <div class="sl-margin"><label for="sl-margin">לסיים כמה דקות לפני ההדלקה</label><input type="number" id="sl-margin" min="0" max="1440" step="5" inputmode="numeric"></div>
+      <div class="sl-acts"><button class="btn btn-line btn-sm" type="button" id="sl-add">להוסיף משימה</button><button class="btn btn-line btn-sm" type="button" id="sl-reset">לחזור ללוח לדוגמה</button></div>
+    </details>
+    <div class="sl-share"><a class="btn btn-gold btn-sm" href="#" id="sl-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח למשפחה בווטסאפ</a></div>
+    <div id="sl-bar"></div>
+  </div>
+</section>
+`;
 const SHARE = '<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מתי נכנסת השבת ומתי יוצאת שבת, לפי עיר. מתעדכן לבד כל שבוע, בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הדף לחבר</a></div>';
 
 // ---------- הדף הראשי ----------
@@ -82,6 +103,7 @@ const SHARE = '<div class="share-row"><a class="btn btn-line btn-sm" href="#" da
     ["למה בירושלים מדליקים נרות 40 דקות לפני השקיעה?", "זה מנהג ותיק של ירושלים, כדי להוסיף מן החול על הקודש. בחיפה נוהגים 30 דקות וברוב הערים 20 דקות."],
     ["מתי נכנסת שבת בחורף ומתי בקיץ?", "בחורף השבת נכנסת בארץ סביב 16:00 עד 16:30, ובקיץ סביב 19:00 עד 19:15. הדף מראה את הזמן המדויק לשבת הקרובה."],
     ["איך יודעים זמני שבת ביישוב שלא ברשימה?", "לוחצים \"המיקום שלי\", והזמנים מחושבים לפי המקום המדויק של הטלפון."],
+    ['איך יודעים מתי להתחיל להתארגן לשבת?', 'בלוח הזמנים לערב שבת שבדף כותבים כמה דקות לוקח כל דבר, כמו בישול, מקלחות ופלטה. הלוח סופר לאחור משעת הדלקת הנרות בעיר שבחרתם, מראה מתי להתחיל כל משימה, ואפשר לשלוח אותו למשפחה.'],
     ['זה בחינם?', 'כן. בחינם, בלי הרשמה ובלי פרסומות.']
   ];
   const fri = C.firstFriday(NOW, CITIES[0][3], CITIES[0][4]);
@@ -93,14 +115,14 @@ const SHARE = '<div class="share-row"><a class="btn btn-line btn-sm" href="#" da
     priority: '0.8',
     crumbs: [[TOOL_NAME, null]],
     alt: { he: '/kodesh/shabat/', en: '/kodesh/shabat/en/', ru: '/kodesh/shabat/ru/' },
-    head: '<link rel="stylesheet" href="/assets/lang-switch.css">' + HEAD + faqLd(qa), foot: FOOT
+    head: '<link rel="stylesheet" href="/assets/lang-switch.css">' + HEAD + faqLd(qa), foot: FOOT + LUZ_JS
   };
   const body = `<header class="k-hero">
   <h1>צאת שבת וכניסת שבת השבוע</h1>
   <p class="sub">מתי נכנסת השבת ומתי יוצאת שבת השבוע, לפי העיר שלכם. מתעדכן לבד בכל שבוע.</p>
 </header>
 <nav class="gr-lang no-print" aria-label="Language / שפה / Язык"><a href="/kodesh/shabat/" lang="he" hreflang="he" aria-current="page">עברית</a><a href="/kodesh/shabat/en/" lang="en" hreflang="en">English</a><a href="/kodesh/shabat/ru/" lang="ru" hreflang="ru">Русский</a></nav>
-${tool(null)}
+${tool(null).replace('<section class="k-sec" aria-labelledby="sb-weeks-h">', LUZ + '$&')}
 <section class="k-sec" aria-labelledby="sb-cities-h">
   <h2 id="sb-cities-h">זמני השבת בכל הערים</h2>
   <p class="lead2">לוחצים על שם העיר ומקבלים את הדף שלה, עם השבתות הבאות.</p>

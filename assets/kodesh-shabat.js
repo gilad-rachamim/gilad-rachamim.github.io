@@ -178,6 +178,8 @@
     lastSay = p.name + ', ' + w.title + ': כניסת שבת ' + C.t(w.candle) + ', צאת שבת ' + C.t(w.havdala) + ', לפי רבנו תם ' + C.t(w.rt);
     $('sb-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lastText);
     diff(p, w, mins);
+    root.sbWeek = { place: p.name, candle: w.candle, next: list[1].candle };
+    document.dispatchEvent(new Event('sb:week'));
   }
   // כמה המיקום המדויק שונה ממרכז העיר הקרובה, בשניות (לפני העיגול לדקה)
   function diff(p, w, mins) {

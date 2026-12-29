@@ -1,0 +1,4 @@
+.g86-answer{font-size:1.5rem;font-weight:700;text-align:center;margin:.6em 0;overflow-wrap:anywhere}
+.g86-quiz{font-size:1.4rem;text-align:center;margin:.4em 0;direction:ltr}
+.g86-abc{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.g86-abc input{width:100%;box-sizing:border-box;text-align:center;direction:ltr}

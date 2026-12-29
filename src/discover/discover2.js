@@ -36,7 +36,7 @@
   function onUse() {
     if (done) return; done = true; remember();
     setTimeout(function () {
-      if (typing()) return;
+      if (typing() || d.querySelector('.gm-opt')) return; // באמצע חידון לא מכסים את התשובות
       var n = nextOf(); if (n) show('סיימתם? הצעד הבא: <a href="' + n[0] + '">' + nm(n[1]) + '</a>', 'next', n[0]);
     }, 1800);
   }

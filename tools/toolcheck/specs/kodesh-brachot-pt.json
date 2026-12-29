@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/brachot/pt/",
+ "steps": [
+  {
+   "fill": "#mk-name",
+   "value": "Noa"
+  }
+ ],
+ "expect": {
+  "selector": "#mk-res pre",
+  "contains": "Noa"
+ }
+}

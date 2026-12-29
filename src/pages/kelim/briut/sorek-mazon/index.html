@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "briut_sorek_mazon",
+ "title": "סורק מזון לפי ברקוד – בדקו עכשיו",
+ "description": "סורק מזון לפי ברקוד: סוכר, נתרן ואלרגנים. בדקו עכשיו.",
+ "og_title": "סורק מזון לפי ברקוד – בחינם, בדקו עכשיו",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים לבריאות",
+   "/kelim/briut/"
+  ],
+  [
+   "סורק מזון לפי ברקוד",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sorek-mazon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"האם הסורק בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. זה מיזם חסד. אין גרסה בתשלום ואין תכונה נעולה: התראות אלרגנים, היסטוריה והשוואה פתוחות לכולם.\"}}, {\"@type\": \"Question\", \"name\": \"צריך להתקין אפליקציה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הסורק עובד בדפדפן של הטלפון או המחשב. אפשר להוסיף את הדף למסך הבית ולפתוח אותו כמו אפליקציה.\"}}, {\"@type\": \"Question\", \"name\": \"מאיפה מגיעים הנתונים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מ-Open Food Facts, מאגר מזון פתוח שמתנדבים ברחבי העולם ממלאים. לכן חלק מהמוצרים מלאים, חלק חלקיים וחלק עדיין לא נמצאים בו. אפשר להוסיף מוצר או לתקן ערך.\"}}, {\"@type\": \"Question\", \"name\": \"למה אין ציון מ-1 עד 100?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כי להרבה מוצרים בארץ חסרים נתונים, וציון כזה היה נראה מדויק בלי להיות מדויק. אנחנו מציגים את מה שכתוב במאגר, את Nutri-Score כשהוא קיים, ואת שלוש ההשוואות לספי הסימון האדום.\"}}, {\"@type\": \"Question\", \"name\": \"מה עושים כשהמוצר לא נמצא?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדקו שהקלדתם את כל הספרות שמתחת לפסים. אם המוצר באמת חסר, לוחצים על הקישור להוספה ב-Open Food Facts, ובינתיים קוראים את התווית על האריזה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לסמוך על התראות האלרגנים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. ההתראה מבוססת על מה שמישהו הקליד למאגר. אם אלרגן לא מופיע, זה לא אומר שהוא לא במוצר. מי שיש לו אלרגיה או צליאק חייב לקרוא את התווית על האריזה בכל קנייה.\"}}, {\"@type\": \"Question\", \"name\": \"הסריקה במצלמה לא עובדת, מה עושים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מאשרים לדפדפן גישה למצלמה, מקרבים את הטלפון עד שהפסים ממלאים את רוב המסך ומחזיקים ביציבות באור טוב. אפשר גם לצלם תמונה של הברקוד ולבחור אותה, או פשוט להקליד את המספר.\"}}, {\"@type\": \"Question\", \"name\": \"מה נשמר ואיפה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"היסטוריית המוצרים וההגדרות נשמרות רק בדפדפן שבמכשיר שלכם. התמונות מהמצלמה לא נשלחות לשום מקום. רק מספר הברקוד נשלח ל-Open Food Facts כדי להביא את המוצר.\"}}, {\"@type\": \"Question\", \"name\": \"זה עובד בלי אינטרנט?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מוצרים שכבר סרקתם נשמרים בהיסטוריה וניתן לפתוח אותם שוב כשהדף כבר טעון. מוצר חדש דורש חיבור.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sorek-mazon.js\" defer></script>"
+} -->
+
+<header class="k-hero">
+  <h1>סורק מזון לפי ברקוד: בדיקת מוצרים בחינם</h1>
+  <p class="sub">סורקים את הפסים או מקלידים את המספר, ורואים סוכר, שומן רווי, נתרן, אלרגנים ורכיבים. בלי התקנה, בלי הרשמה ובלי פרסומות – סרקו.</p>
+</header>
+
+<div class="tool" id="sm-app">
+  <form id="sm-form">
+    <div class="sm-btns">
+      <button type="button" class="btn btn-gold" id="sm-cam">📷 לסרוק במצלמה</button>
+      <label class="sm-file">🖼️ לבחור תמונה של ברקוד <input type="file" id="sm-file" accept="image/*" hidden></label>
+    </div>
+    <div id="sm-view" hidden><video id="sm-video" muted playsinline aria-label="תצוגת המצלמה"></video><div class="sm-btns"><button type="button" class="btn btn-line" id="sm-stop">לעצור את הסריקה</button></div></div>
+    <div class="sm-btns">
+      <label for="sm-code">מספר הברקוד</label>
+      <input id="sm-code" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="7290000066318">
+      <button type="submit" class="btn btn-gold">לבדוק</button>
+    </div>
+    <div class="sm-search">
+      <label for="sm-q">או לחפש לפי שם</label>
+      <input id="sm-q" type="search" autocomplete="off" placeholder="למשל: במבה, קוטג', Nutella">
+      <p class="sm-sub" id="sm-q-info" role="status" aria-live="polite"></p>
+      <ul id="sm-q-list"></ul>
+    </div>
+    <p class="sm-info" id="sm-info" role="status" aria-live="polite">אפשר לנסות:</p>
+    <div class="sm-btns">
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290004131074">חלב תנובה</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290000066318">במבה</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="3017620422003">ממרח שוקולד</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="5449000000996">קולה</button>
+    </div>
+  </form>
+
+  <section id="sm-res" aria-live="polite" aria-label="תוצאה" hidden></section>
+  <section id="sm-cmp" aria-label="השוואה" hidden></section>
+
+  <fieldset>
+    <legend>להזהיר אותי על</legend>
+    <div class="sm-prefs"><label><input type="checkbox" name="sm-pref" value="en:gluten"> <span>גלוטן</span></label><label><input type="checkbox" name="sm-pref" value="en:milk"> <span>חלב</span></label><label><input type="checkbox" name="sm-pref" value="en:eggs"> <span>ביצים</span></label><label><input type="checkbox" name="sm-pref" value="en:peanuts"> <span>בוטנים</span></label><label><input type="checkbox" name="sm-pref" value="en:nuts"> <span>אגוזים</span></label><label><input type="checkbox" name="sm-pref" value="en:soybeans"> <span>סויה</span></label><label><input type="checkbox" name="sm-pref" value="en:sesame-seeds"> <span>שומשום</span></label><label><input type="checkbox" name="sm-pref" value="en:fish"> <span>דגים</span></label><label><input type="checkbox" name="sm-pref" value="vegan"> <span>טבעוני</span></label><label><input type="checkbox" name="sm-pref" value="palm"> <span>בלי שמן דקלים</span></label></div>
+    <p class="sm-sub">ההתראה לפי המאגר בלבד. באלרגיה או צליאק קוראים תמיד את התווית.</p>
+  </fieldset>
+
+  <section id="sm-hist-box" aria-labelledby="sm-hist-h" hidden>
+    <h2 id="sm-hist-h">מוצרים שבדקתם</h2>
+    <ul id="sm-hist"></ul>
+    <div class="sm-btns"><button type="button" class="btn btn-line btn-sm" id="sm-clear">למחוק את ההיסטוריה</button></div>
+  </section>
+  <noscript><p>כדי להפעיל את הסורק צריך לאפשר JavaScript בדפדפן.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>בדיקת מוצר מזון לפי ברקוד – מה רואים בתוצאה</h2>
+<p>כשסורקים את הפסים שעל האריזה, הדף שולח את המספר בלבד ל-Open Food Facts ומציג את מה שרשום שם: שם המוצר והיצרן, ערכים תזונתיים ל-100 גרם או 100 מ"ל, Nutri-Score אם קיים, רמת העיבוד לפי NOVA, אלרגנים, תוספי מזון ורשימת רכיבים. אם ערך חסר, כתוב "אין נתון". אנחנו לא משלימים מהדמיון ולא מנחשים.</p>
+<p>מי שמחפש אפליקציה לבדיקת מוצרים בסופר, או חלופה בחינם ל-Yuka, מקבל כאן את הבסיס בלי להוריד דבר. ההתראות לאלרגנים ולהעדפות, שבאפליקציות מסוימות שמורות למנוי, פתוחות כאן לכולם.</p>
+
+<h2>סימון אדום: סוכר, נתרן ושומן רווי</h2>
+<p>בישראל יש חובה לסמן במדבקה אדומה מוצרים שעוברים ספים מסוימים. הסורק משווה את הערכים שבמאגר לאותם ספים, ומראה את המספר ואת הסף זה לצד זה כדי שתוכלו לבדוק את החישוב:</p>
+<table class="sm-t"><caption>ספי הסימון האדום</caption><thead><tr><th scope="col">רכיב</th><th scope="col">מזון (ל-100 גרם)</th><th scope="col">משקה (ל-100 מ"ל)</th></tr></thead><tbody>
+<tr><th scope="row">סוכרים</th><td>10 גרם</td><td>5 גרם</td></tr>
+<tr><th scope="row">שומן רווי</th><td>4 גרם</td><td>3 גרם</td></tr>
+<tr><th scope="row">נתרן</th><td>400 מ"ג</td><td>300 מ"ג</td></tr>
+</tbody></table>
+<p>זו השוואה לפי נתוני המאגר, ולא קביעה שהאריזה חייבת במדבקה. יש פטורים, למשל למוצרים בני רכיב אחד, והנתון במאגר יכול להיות ישן. המדבקה שעל האריזה היא הקובעת. מוצר בלי אף התראה אינו בהכרח בריא.</p>
+
+<h2>מה זה Nutri-Score ומה זה NOVA</h2>
+<h3>Nutri-Score</h3>
+<p>דירוג אירופי מ-A עד E לפי הרכב תזונתי ל-100 גרם. A הוא הטוב בקבוצה ו-E החלש. הוא לא נמצא על רוב המוצרים בארץ, ולכן כשאין אותו כתוב שאין.</p>
+<h3>NOVA</h3>
+<p>סולם מ-1 עד 4 שמתאר כמה המזון עבר עיבוד תעשייתי. 1 הוא מזון כמעט לא מעובד, כמו חלב או פרי. 4 הוא מזון אולטרה-מעובד, בדרך כלל עם תוספים. זה לא ציון בריאות בפני עצמו.</p>
+
+<h2>חיפוש מוצר לפי שם</h2>
+<p>אין לכם את האריזה ביד? כותבים שם או יצרן בתיבת החיפוש, למשל "קוטג'" או "אסם", ובוחרים מהרשימה. החיפוש עובר על יותר מ-11,000 מוצרים שתויגו בישראל או עם ברקוד ישראלי, ורץ כולו במכשיר שלכם. הרשימה נלקחה מ-Open Food Facts ב-26.12.2026, ברישיון ODbL, ואפשר <a class="gold" href="/assets/sorek-mazon-idx.json">להוריד אותה</a>. חלק מהמוצרים רשומים שם באנגלית בלבד, אז שווה לנסות גם כך.</p>
+
+<h2>איך סורקים נכון</h2>
+<ol>
+<li>לוחצים "לסרוק במצלמה" ומאשרים גישה.</li>
+<li>מחזיקים את הטלפון ישר מול הפסים, באור טוב, בלי השתקפות על הניילון.</li>
+<li>הסריקה אוטומטית, והתוצאה מופיעה מיד.</li>
+<li>אם המצלמה לא קוראת, בוחרים תמונה של הברקוד או מקלידים את הספרות.</li>
+</ol>
+
+<h2>השוואת שני מוצרים</h2>
+<p>סורקים מוצר, לוחצים "להשוות לעוד מוצר", סורקים מוצר שני ולוחצים שוב. מופיעה טבלה זה לצד זה: קלוריות, סוכר, שומן רווי, נתרן וחלבון. כך קל לבחור בין שני יוגורטים או שני דגני בוקר מאותו מדף. משווים תמיד ל-100 גרם, כי גדלי האריזות שונים.</p>
+
+<h2>מה הכלי לא עושה</h2>
+<p>אין כאן ציון משלנו, אין המלצה מה לקנות ואין הצעת מוצר חלופי. בדיקת כשרות לא נעשית כאן: סומכים על ההכשר שעל האריזה. הכלי לא יודע מה המחיר בסופר.</p>
+
+<h2>פרטיות</h2>
+<p>אין חשבון ואין מעקב אחרי מה שאתם אוכלים. ההיסטוריה (עד 30 מוצרים) וההגדרות נשמרות בדפדפן שלכם, ואפשר למחוק אותן בלחיצה. מדידת הכניסות של האתר סופרת שימוש בכלי, בלי הברקודים ובלי ההגדרות. כדי להביא מוצר, מספר הברקוד נשלח ישר מהמכשיר שלכם ל-Open Food Facts, כמו בכל ביקור באתר אחר.</p>
+
+<h2>מקור הנתונים ורישוי</h2>
+<p>הנתונים מ-<a class="gold" href="https://il.openfoodfacts.org/" rel="noopener">Open Food Facts</a>, ברישיון ODbL, והתמונות ברישיון CC BY-SA. כל אחד יכול להוסיף מוצר ולתקן טעות, וזה מה שהופך את המאגר לטוב יותר. התיקון שלכם עוזר לכל מי שיסרוק את המוצר אחריכם.</p>
+
+<h2>עוד כלים לבריאות</h2>
+<ul><li><a class="gold" href="/kelim/briut/kaloriot/">מחשבון קלוריות</a></li><li><a class="gold" href="/kelim/briut/kaloriot/maachalim/">טבלת קלוריות במאכלים</a></li><li><a class="gold" href="/kelim/briut/bmi/">מחשבון BMI</a></li><li><a class="gold" href="/kelim/briut/tzom-lesirugin/">טיימר צום לסירוגין</a></li><li><a class="gold" href="/kelim/briut/mayim/">כמה מים לשתות ביום</a></li><li><a class="gold" href="/kelim/machshev/sorek-qr/">סורק QR וברקוד</a></li><li><a class="gold" href="/kelim/briut/">כל הכלים לבריאות</a></li></ul>
+<p>המידע כללי ואינו ייעוץ רפואי או תזונתי. לתפריט אישי, לאלרגיה או למחלה פונים לדיאטנית או לרופא.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות על סריקת מוצרי מזון</h2>
+  <details><summary>האם הסורק בחינם?</summary><p>כן. בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. זה מיזם חסד. אין גרסה בתשלום ואין תכונה נעולה: התראות אלרגנים, היסטוריה והשוואה פתוחות לכולם.</p></details>
+  <details><summary>צריך להתקין אפליקציה?</summary><p>לא. הסורק עובד בדפדפן של הטלפון או המחשב. אפשר להוסיף את הדף למסך הבית ולפתוח אותו כמו אפליקציה.</p></details>
+  <details><summary>מאיפה מגיעים הנתונים?</summary><p>מ-Open Food Facts, מאגר מזון פתוח שמתנדבים ברחבי העולם ממלאים. לכן חלק מהמוצרים מלאים, חלק חלקיים וחלק עדיין לא נמצאים בו. אפשר להוסיף מוצר או לתקן ערך.</p></details>
+  <details><summary>למה אין ציון מ-1 עד 100?</summary><p>כי להרבה מוצרים בארץ חסרים נתונים, וציון כזה היה נראה מדויק בלי להיות מדויק. אנחנו מציגים את מה שכתוב במאגר, את Nutri-Score כשהוא קיים, ואת שלוש ההשוואות לספי הסימון האדום.</p></details>
+  <details><summary>מה עושים כשהמוצר לא נמצא?</summary><p>בדקו שהקלדתם את כל הספרות שמתחת לפסים. אם המוצר באמת חסר, לוחצים על הקישור להוספה ב-Open Food Facts, ובינתיים קוראים את התווית על האריזה.</p></details>
+  <details><summary>אפשר לסמוך על התראות האלרגנים?</summary><p>לא. ההתראה מבוססת על מה שמישהו הקליד למאגר. אם אלרגן לא מופיע, זה לא אומר שהוא לא במוצר. מי שיש לו אלרגיה או צליאק חייב לקרוא את התווית על האריזה בכל קנייה.</p></details>
+  <details><summary>הסריקה במצלמה לא עובדת, מה עושים?</summary><p>מאשרים לדפדפן גישה למצלמה, מקרבים את הטלפון עד שהפסים ממלאים את רוב המסך ומחזיקים ביציבות באור טוב. אפשר גם לצלם תמונה של הברקוד ולבחור אותה, או פשוט להקליד את המספר.</p></details>
+  <details><summary>מה נשמר ואיפה?</summary><p>היסטוריית המוצרים וההגדרות נשמרות רק בדפדפן שבמכשיר שלכם. התמונות מהמצלמה לא נשלחות לשום מקום. רק מספר הברקוד נשלח ל-Open Food Facts כדי להביא את המוצר.</p></details>
+  <details><summary>זה עובד בלי אינטרנט?</summary><p>מוצרים שכבר סרקתם נשמרים בהיסטוריה וניתן לפתוח אותם שוב כשהדף כבר טעון. מוצר חדש דורש חיבור.</p></details>
+</section>

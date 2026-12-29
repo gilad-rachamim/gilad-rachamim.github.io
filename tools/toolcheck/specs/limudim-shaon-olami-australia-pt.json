@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/australia/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^[^\\n]*Israel: 23:45\\.[^\\d\\n]*(?:06:45 \\([^)]*seguinte\\)\\.|07:45 \\([^)]*seguinte\\)\\.|08:45 \\([^)]*seguinte\\)\\.)\\n+(?:7 horas|8 horas|9 horas)[^\\n]*\\n+(?:7 horas|8 horas)[^\\n]*\\n+(?:6[.,]5 horas|7[.,]5 horas|8[.,]5 horas)[^\\n]*\\n+(?:6[.,]5 horas|7[.,]5 horas)[^\\n]*\\n+(?:5 horas|6 horas)[^\\n]*$"
+ },
+ "inherit": false
+}

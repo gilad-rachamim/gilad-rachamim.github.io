@@ -1,0 +1,225 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesharim_bracha_pesach_en",
+ "title": "Personalized Passover Greetings – Send by Name",
+ "description": "Personalized Passover greetings: add names once, pick from 9 messages in three styles and send by WhatsApp, SMS or email to family and clients. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kesharim-bracha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do you write in a Passover greeting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Chag Pesach kasher v'sameach, [name]! May you have a moving Seder night, full of song and people you love.\\\" For clients: \\\"Wishing you and your family a kosher and happy holiday, a holiday of freedom and renewal.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"When should you send Passover greetings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually a day or two before Seder night, while everyone is still preparing. The calendar reminder from the tool arrives two days before.\"}}, {\"@type\": \"Question\", \"name\": \"Can I email a Passover greeting to all employees?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the \\\"One-click email to all\\\" tab, each employee gets a personal email with their name, from your Gmail, after a short one-time setup.\"}}, {\"@type\": \"Question\", \"name\": \"Are the Passover greetings here free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. All the greetings and sending are free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"When is Passover 2027 (5787)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Erev Pesach 5787 falls on Wednesday, April 21, 2027, and the holiday itself on Thursday, April 22, 2027.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send a Passover greeting to all my contacts with each person's name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the people once, pick a greeting, and each one gets it with their own name: in WhatsApp every chat opens with the greeting written and you tap send, and by email you can send to everyone with one click from your own account. Free.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesharim-bracha-data-en.js\" defer></script><script src=\"/assets/kesharim-bracha-en.js\" defer></script>",
+ "og_title": "Personalized Passover Greetings, With Everyone's Own Name",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "People and relationships",
+   "/kelim/kesharim/en/"
+  ],
+  [
+   "Holiday greetings",
+   "/kelim/kesharim/bracha-lechag/en/"
+  ],
+  [
+   "Passover",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Personalized Passover Greetings, With Everyone's Own Name</h1>
+  <p class="sub">Wish everyone a happy, kosher Passover by name. Enter people once, pick a Passover greeting, and each one gets it with their own name before Seder night. By WhatsApp, SMS or email. Free.</p>
+</header>
+
+<div class="tool bl" data-occ="pesach">
+  <ol class="bl-steps no-print" aria-label="Five steps">
+    <li><a href="#bl-occ-h">1. Holiday</a></li>
+    <li><a href="#bl-ppl-h">2. People</a></li>
+    <li><a href="#bl-msg-h">3. Greeting</a></li>
+    <li><a href="#bl-send-h">4. Send</a></li>
+    <li><a href="#bl-rem-h">5. Reminder</a></li>
+  </ol>
+
+  <section class="bl-box" aria-labelledby="bl-occ-h">
+    <h2 id="bl-occ-h">1. Which holiday?</h2>
+    <div class="bl-occs" id="bl-occs" role="group" aria-label="Choose a holiday"></div>
+    <p class="bl-info" id="bl-occ-info" aria-live="polite"></p>
+    <label class="bl-check" id="bl-sh-wrap"><input type="checkbox" id="bl-sh"> <span>Add "and Shabbat Shalom" to every greeting <small id="bl-sh-why"></small></span></label>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-ppl-h">
+    <h2 id="bl-ppl-h">2. The people close to me</h2>
+    <p class="bl-demo" id="bl-demo" hidden>👀 This is a sample list, to show how it works. Add your own people and the sample is deleted. The list is saved on your phone, and it is here next holiday.</p>
+    <div class="bl-add">
+      <div class="field"><label for="bl-addgrp">Group for the people you are adding now</label><select id="bl-addgrp"><option value="mishpacha">Family</option><option value="chaverim">Friends</option><option value="lekochot">Clients</option><option value="avoda">Work</option></select></div>
+      <label class="bl-lbl" for="bl-paste">Paste names and numbers (from Excel, Google Sheets or your phone)</label>
+      <textarea id="bl-paste" rows="4" dir="auto" placeholder="Grandma Rachel	050-1234567 Moshe Cohen	052-7654321	moshe@gmail.com The Levy family	054-1112233"></textarea>
+      <p class="bl-hint">One line per person: <b>name, phone, email</b>. Not all are required and the order doesn't matter: email and phone are detected automatically. A fourth column = how you address them (for example "Mom").</p>
+      <div class="bl-row">
+        <button class="btn btn-gold btn-sm" type="button" id="bl-add-paste">Add to the list</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-pick" hidden>📱 Pick from contacts</button>
+        <label class="btn btn-line btn-sm bl-file">📄 Contacts file (CSV / VCF)<input type="file" id="bl-file" accept=".csv,.vcf,.txt,text/csv,text/vcard,text/x-vcard,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="bl-one-open" aria-expanded="false">+ One person</button>
+      </div>
+      <form class="bl-one" id="bl-one" hidden novalidate>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-name">Name</label><input id="bl-o-name" type="text" maxlength="60" autocomplete="off" placeholder="Rachel Cohen"></div>
+          <div class="field"><label for="bl-o-call">How to address them (what goes in the greeting)</label><input id="bl-o-call" type="text" maxlength="40" autocomplete="off" placeholder="Mom / Grandma Rachel / Moshe"></div>
+        </div>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-phone">Phone</label><input id="bl-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="bl-o-email">Email</label><input id="bl-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="bl-o-grp">Group</label><select id="bl-o-grp"><option value="mishpacha">Family</option><option value="chaverim">Friends</option><option value="lekochot">Clients</option><option value="avoda">Work</option></select></div>
+        <label class="bl-check"><input type="checkbox" id="bl-o-pl"> <span>A family or couple: address them in the plural</span></label>
+        <div class="bl-row" style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="submit" id="bl-o-save">Add</button><button class="btn btn-line btn-sm" type="button" id="bl-o-cancel">Cancel</button></div>
+        <p class="bl-msg" id="bl-one-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="bl-msg" id="bl-add-msg" role="status" aria-live="polite"></p>
+      <details class="bl-how"><summary>How do I export a contacts file from my phone or Google?</summary>
+        <p><b>Google (Android):</b> Go to<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, optionally select a label (for example "Family"), and choose from the menu <b>Export</b> ← <b>Google CSV</b>. <b>iPhone:</b> On the iCloud website, Contacts → select → <b>Export vCard</b>. Upload the downloaded file here with the "Contacts file" button. Chrome on Android also has a "Pick from contacts" button that picks straight from the phone.</p>
+      </details>
+    </div>
+    <div class="bl-listhead">
+      <p id="bl-count">0 people</p>
+      <div class="bl-row">
+        <input type="search" id="bl-find" placeholder="Search the list" aria-label="Search the list">
+        <button class="btn btn-line btn-sm" type="button" id="bl-export">⬇ CSV backup</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-clear">🗑 Clear</button>
+      </div>
+    </div>
+    <ul class="bl-list" id="bl-list" aria-label="My list"></ul>
+    <p class="bl-lbl" style="margin-top:.9rem">Who are you sending to this time?</p>
+    <div class="bl-sel" id="bl-sel" role="group" aria-label="Groups to send to"></div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-msg-h">
+    <h2 id="bl-msg-h">3. The greeting for<span data-occ-name></span></h2>
+    <p class="bl-lbl">Which style for each group?</p>
+    <div class="bl-gstyle" id="bl-gstyle"></div>
+    <p class="bl-lbl">The text (you can change every word)</p>
+    <div class="bl-tabs" id="bl-stabs" role="group" aria-label="Style to edit"></div>
+    <div class="field"><label for="bl-text" class="vh">Greeting text</label><textarea id="bl-text" rows="6" dir="auto"></textarea></div>
+    <div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-other">↻ Another version</button><button class="btn btn-line btn-sm" type="button" id="bl-reset" hidden>Back to the ready text</button><span class="bl-varn" id="bl-var-n"></span></div>
+    <div class="bl-chips" id="bl-chips" role="group" aria-label="Insert into the text"><button type="button" data-v="{name}">{name}</button><button type="button" data-v="{full name}">{full name}</button><button type="button" data-v="{you}">{you}</button><button type="button" data-v="{signature}">{signature}</button></div>
+    <p class="bl-hint"><b>{name}</b> Changes to each person's name (or what you wrote under "How to address them"). <b>{you}</b> Adapts to a family or couple.</p>
+    <div class="field" style="margin-top:.8rem"><label for="bl-sign">The signature at the end of every greeting</label><input id="bl-sign" type="text" maxlength="80" placeholder="For example: Moshe and Rachel Cohen and the kids"></div>
+    <div class="bl-prev">
+      <div class="bl-prev-top"><h3>This is how it will look</h3><div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-pv-prev" aria-label="Previous">→</button><span id="bl-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="bl-pv-next" aria-label="Next">←</button></div></div>
+      <div class="bl-bubble" id="bl-pv" dir="auto" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-send-h">
+    <h2 id="bl-send-h">4. Send, one after another</h2>
+    <div class="bl-tabs" id="bl-modes" role="group" aria-label="Sending method">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="sms" aria-pressed="false">SMS</button>
+      <button type="button" data-m="em" aria-pressed="false">Email</button>
+      <button type="button" data-m="acc" aria-pressed="false">One-click email to all</button>
+      <button type="button" data-m="copy" aria-pressed="false">Copy all</button>
+    </div>
+    <div class="bl-mode" data-mode="wa">
+      <div id="bl-next-wa"></div>
+      <p class="bl-note">📌 <b>Why tap "Send" in every chat?</b> WhatsApp does not allow automatic messages from a regular phone, and a number that sends many that way may get blocked. Here every chat opens with the personal greeting already written; you just tap send and come back for the next one. A few seconds per person. The greeting also reaches people who haven't saved your number.</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-wa"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="sms" hidden>
+      <div id="bl-next-sms"></div>
+      <p class="bl-note">📌 For those without WhatsApp (grandparents, kosher phones): an SMS opens with the greeting, and you tap send. It costs the same as any SMS in your plan.</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-sms"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="em" hidden>
+      <div id="bl-next-em"></div>
+      <p class="bl-note">📌 Every email opens with that person's name, and you send it from your own email. Want to send to everyone with one click? "One-click email to all".</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-em"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="acc" hidden>
+      <p class="bl-note">✉️ <b>Everyone gets a personal email with their name, with one click.</b> The emails go out from your Gmail and appear in your "Sent" folder. It works through a small piece of code you install once in your Google account, and the list does not pass through the website. Google allows up to about 100 emails a day from a regular Gmail account. Free.</p>
+      <div id="bl-acc-setup">
+        <h3>One-time setup (about 5 minutes)</h3>
+        <ol class="bl-install">
+          <li>Open <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> in your Google account. A new project opens.</li>
+          <li>Delete what is written there and paste the code: <button class="btn btn-line btn-sm" type="button" id="bl-copy-code">Copy the code</button> <span class="bl-msg" id="bl-code-msg" role="status"></span></li>
+          <li>Save (💾), select the function at the top <b>setup</b> and click <b>Run</b>. Google asks you to authorize sending email in your name: approve.</li>
+          <li><b>Deploy</b> ← <b>New deployment</b> → type: <b>Web app</b>. "Execute as": Me. "Who has access": <b>Anyone</b>. Click Deploy, and copy the web app URL.</li>
+          <li>Paste it here:</li>
+        </ol>
+        <textarea id="bl-code" rows="6" dir="ltr" readonly hidden aria-label="Send code"></textarea>
+        <form class="bl-form" id="bl-conn" novalidate>
+          <div class="field"><label for="bl-url">Web app URL</label><input id="bl-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Connect</button>
+          <p class="bl-msg" id="bl-conn-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="bl-hint">Already set up the code in the<a class="gold" href="/esek/tfutsa/">business mailing list (Hebrew)</a> in this browser? It's the same code, and the connection is ready here.</p>
+      </div>
+      <div id="bl-acc-ready" hidden>
+        <p class="bl-okline">✓ Connected to your Google account. <span id="bl-quota"></span></p>
+        <p class="bl-prog" id="bl-acc-prog"></p>
+        <button class="btn btn-gold" type="button" id="bl-acc-send">Send all greetings by email</button>
+        <p class="bl-msg" id="bl-acc-msg" role="status" aria-live="polite"></p>
+        <p class="bl-hint">Sent only to people who have an email, in the groups you ticked, who haven't yet received a greeting for this holiday. Sender name: the first line of the signature.</p>
+        <button class="btn btn-line btn-sm" type="button" id="bl-acc-off">Disconnect this browser</button>
+      </div>
+    </div>
+    <div class="bl-mode" data-mode="copy" hidden>
+      <p class="bl-note">All the greetings, each with its name, in one text. Good for printing, handwritten cards or pasting elsewhere.</p>
+      <button class="btn btn-gold btn-sm" type="button" id="bl-copy">Copy all greetings</button> <span class="bl-msg" id="bl-copy-msg" role="status"></span>
+      <textarea id="bl-copy-ta" rows="10" dir="auto" readonly aria-label="All blessings"></textarea>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-rem-h">
+    <h2 id="bl-rem-h">5. A reminder for the next holiday</h2>
+    <div id="bl-rem-next">
+      <p class="bl-hint" id="bl-rem-txt" style="color:var(--parchment)"></p>
+      <div class="bl-row" style="margin-top:.7rem"><a class="btn btn-gold btn-sm" id="bl-rem-g" href="#" target="_blank" rel="noopener">📅 To Google Calendar</a><button class="btn btn-line btn-sm" type="button" id="bl-rem-ics">Reminders for all the holidays of the year (calendar file)</button></div>
+      <p class="bl-msg" id="bl-rem-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="disclaimer">The tool sends nothing on its own: each greeting goes out only when you tap. The list is saved only in your browser, and no one else sees it. Before switching phones, tap "CSV backup".</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free tool that sends a holiday greeting to everyone close to you, each with their own name:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Personalized Passover greetings with everyone's name</h2>
+  <p>A happy, kosher Passover to everyone by name. Enter people once, pick a Passover greeting, and each one gets it with their own name before Seder night. Erev Pesach 5787 falls on Wednesday, April 21, 2027, and the holiday itself on Thursday, April 22, 2027.</p>
+  <h3>What to write in a Passover greeting</h3>
+  <p>A Passover greeting speaks of freedom, spring and new beginnings, and of Seder night with the family. The tool has warm greetings ("May you have a moving Seder night, full of song and stories"), formal greetings for clients and employees ("a kosher and happy holiday, a holiday of freedom, spring and renewal") and short ones. Your list from earlier holidays is already saved, so sending takes a few minutes. You can also open a new round for the seventh day of Passover, the second festival day.</p>
+  <h3>Passover greetings: warm and personal (for family and friends)</h3>
+  <ul class="bl-ex">
+    <li><b class="bl-nm">[Name]</b>, chag Pesach kasher v'sameach! 🍷<br>May you have a moving Seder night, full of song, stories and people you love.</li>
+    <li><b class="bl-nm">[Name]</b> Ours,<br>A holiday of freedom and new beginnings. Wishing you freedom from all that weighs on you, and a spring of joy and health 🌸<br>Chag sameach!</li>
+    <li><b class="bl-nm">[Name]</b>, happy Passover! 🌸<br>May we merit to sit together around the table, to sing, laugh and give thanks for all the good.</li>
+  </ul>
+  <h3>Passover greetings: formal (for clients and work)</h3>
+  <ul class="bl-ex">
+    <li>Hello <b class="bl-nm">[Name]</b>,<br>As Passover approaches, we wish you and your family a kosher and happy holiday, a holiday of freedom, spring and renewal.<br>Chag sameach,</li>
+    <li><b class="bl-nm">[Name]</b> Hello,<br>Happy Passover! Thank you for the road we share, and we wish you a spring of success and health 🌸</li>
+    <li>Hello <b class="bl-nm">[Name]</b>,<br>Warm Passover wishes: a kosher and happy holiday to you and the whole family.</li>
+  </ul>
+  <h3>Passover greetings: short (one line)</h3>
+  <ul class="bl-ex">
+    <li><b class="bl-nm">[Name]</b>, chag Pesach kasher v'sameach! 🍷</li>
+    <li>A happy holiday of freedom, <b class="bl-nm">[Name]</b>! 🌸</li>
+    <li><b class="bl-nm">[Name]</b>, happy holiday and a moving Seder night to you and the whole family 🍷</li>
+  </ul>
+  <p class="bl-hint">[Name] is replaced by each person's name, or what you wrote under "How to address them" (Mom, Grandma Rachel). For a family or couple, the wording adapts automatically.</p>
+  <h3>Send to everyone, and each one gets it by name</h3>
+  <p>The list is saved in your browser, so it is already here next holiday. In WhatsApp every chat opens with the personal greeting written, and you tap send; WhatsApp does not allow automatic sending from a regular phone, so this is the safe way. SMS works the same way, and by email you can also send to everyone with one click from your Gmail. The tool marks who has already received a greeting, and at the end you add a calendar reminder for the next holiday. All free, no sign-up, and the list never leaves your device.</p>
+  <p>Greetings for more holidays: <a class="gold" href="/kelim/kesharim/bracha-lechag/rosh-hashana/">Rosh Hashanah greeting (Hebrew)</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/sukot/en/">Sukkot greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/chanuka/en/">Chanukah greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/purim/en/">Purim greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/shavuot/en/">Shavuot greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/en/">All holidays</a>. For celebrations and events: <a class="gold" href="/kodesh/brachot/en/">Heartfelt greetings</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do you write in a Passover greeting?</summary><p>"Chag Pesach kasher v'sameach, [name]! May you have a moving Seder night, full of song and people you love." For clients: "Wishing you and your family a kosher and happy holiday, a holiday of freedom and renewal."</p></details>
+  <details><summary>When should you send Passover greetings?</summary><p>Usually a day or two before Seder night, while everyone is still preparing. The calendar reminder from the tool arrives two days before.</p></details>
+  <details><summary>Can I email a Passover greeting to all employees?</summary><p>Yes. In the "One-click email to all" tab, each employee gets a personal email with their name, from your Gmail, after a short one-time setup.</p></details>
+  <details><summary>Are the Passover greetings here free?</summary><p>Yes. All the greetings and sending are free, with no sign-up and no ads.</p></details>
+  <details><summary>When is Passover 2027 (5787)?</summary><p>Erev Pesach 5787 falls on Wednesday, April 21, 2027, and the holiday itself on Thursday, April 22, 2027.</p></details>
+  <details><summary>How do I send a Passover greeting to all my contacts with each person's name?</summary><p>Enter the people once, pick a greeting, and each one gets it with their own name: in WhatsApp every chat opens with the greeting written and you tap send, and by email you can send to everyone with one click from your own account. Free.</p></details>
+</section>
+<!--/seo-txt-->

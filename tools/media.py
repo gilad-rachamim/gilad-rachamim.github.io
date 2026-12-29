@@ -16,7 +16,7 @@ SITE = "https://hakelim.com"
 # True = קובץ שקיים כאן גובר (סרטון חדש עובד מיד, ועובר למאגר המדיה בסבב הבא).
 PREFER_LOCAL = True
 
-PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/")
+PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/", "assets/og/")
 KIT = re.compile(r"^assets/demo/([^/]+?)(\.mp4|\.jpg|-post\.png|-status\.png)$")
 # ה-lookbehind: לא לתפוס את "/assets/..." שבתוך כתובת מלאה אחרת (למשל כתובת שכבר מצביעה למאגר המדיה)
 REF = re.compile(r"(?<![\w.\-/])(?:" + re.escape(SITE) + r")?/((?:" + "|".join(map(re.escape, PREFIXES))
@@ -104,7 +104,8 @@ JS = """// נוצר על ידי build.py מתוך data/media-moved.json. לא ל
 
 def write_js():
     """assets/media-split.js: המפה לסקריפטים שמרכיבים כתובת בדפדפן, והורדה בין דומיינים."""
-    files = {k: v for k, v in sorted(FILES.items()) if not (PREFER_LOCAL and (ROOT / k).exists())}
+    # תמונות שיתוף (assets/og) מופיעות רק בתגיות meta, אף סקריפט לא מרכיב את כתובתן: לא נכנסות למפה (אלפי שורות)
+    files = {k: v for k, v in sorted(FILES.items()) if not k.startswith("assets/og/") and not (PREFER_LOCAL and (ROOT / k).exists())}
     js = (JS.replace("__BASES__", json.dumps(BASES, sort_keys=True))
           .replace("__FILES__", json.dumps(files, ensure_ascii=False, separators=(",", ":"))))
     (ROOT / "assets" / "media-split.js").write_text(js, encoding="utf-8", newline="\n")

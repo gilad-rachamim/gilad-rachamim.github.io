@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/bdikat-chametz/pt/",
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Carro\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "Shaul Azriel"
+ },
+ "inherit": false
+}

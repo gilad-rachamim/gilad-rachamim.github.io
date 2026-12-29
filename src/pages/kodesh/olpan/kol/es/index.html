@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "kol_naki_es",
+ "title": "Mejorar audio y quitar ruido de una clase: súbalo aquí",
+ "description": "Mejorar audio de una clase: menos ruido y zumbido, volumen parejo y comparación del antes y después. Gratis y sin registro. Súbalo aquí.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kn-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kn-time{font:700 2rem Assistant,Arial,sans-serif;text-align:center;margin:.6rem 0 0;color:var(--gold,#e6c57e)}#kn-out{margin-top:1rem}#kn-out audio{width:100%;margin-top:.3rem}#kn-out h3{margin:.9rem 0 0;font-size:1.05rem}#kn-prog{width:100%;accent-color:#d4b062}@media(max-width:520px){.kn-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se quita el ruido de fondo de una grabación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba la grabación, elija el nivel de limpieza y toque «Limpiar el audio». Escuche el antes y el después.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona con una grabación que ya tengo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Suba un archivo desde el celular o grabe directamente en la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿La grabación se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El procesamiento se hace en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué formato se guarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WAV, y también puede compartirlo directamente desde la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué archivo se recibe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un archivo WAV en calidad completa. Puede guardarlo en el celular o compartirlo, y subirlo para transcripción o para un video.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-kol-es.js\" defer></script>",
+ "og_title": "Mejorar audio y quitar ruido de una clase: súbalo aquí",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "אולפן לרב",
+   "/kodesh/olpan/"
+  ],
+  [
+   "Audio limpio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mejorar audio y quitar el ruido de fondo</h1>
+  <p class="sub">Grabe aquí o suba una grabación desde el celular. Recibirá una voz más clara: menos ruido y zumbido, y un volumen parejo y pleno. Escuche el antes y el después, y guarde.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kn-form" novalidate>
+    <div class="kn-row">
+      <div class="field"><label for="kn-file">Grabación existente</label><input id="kn-file" type="file" accept="audio/*,video/*"></div>
+      <div class="field"><label for="kn-strength">Cuánto limpiar</label><select id="kn-strength" name="strength"><option value="1">Suave</option><option value="2" selected>Normal</option><option value="3">Fuerte (sala ruidosa)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="kn-rec"><span lang="he" dir="rtl">●</span> Grabar aquí</button>
+    <button class="btn btn-line" type="button" id="kn-go" disabled>Limpiar el audio</button>
+  </div>
+  <p id="kn-time" hidden>00:00</p>
+  <progress id="kn-prog" max="1" value="0" hidden></progress>
+  <p class="disclaimer" id="kn-msg" aria-live="polite"></p>
+  <div id="kn-out" hidden>
+    <h3>Antes</h3><audio id="kn-before" controls></audio>
+    <h3>Después</h3><audio id="kn-after" controls></audio>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-share"><svg class="ic"><use href="#wa"/></svg> Compartir</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-dl">Guardar (WAV)</button>
+    </div>
+  </div>
+  <p class="disclaimer">Qué hace la herramienta: filtra el zumbido grave (aire acondicionado, auto), baja el ruido entre las frases, empareja las partes fuertes y débiles, y sube el volumen a un nivel pleno. La grabación se queda en el celular y no se sube a ningún lado. Una grabación muy larga (más de una hora) puede resultar pesada para el celular.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/olpan/">Estudio para el rabino (en hebreo)</a>. ¿También quiere el texto? <a class="gold" href="/kelim/tamlul/">Transcripción</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quitar el ruido de la grabación de una clase</h2>
+  <p>Grabe aquí o suba una grabación existente desde el celular. Elija cuánto limpiar: suave, normal o fuerte para una sala ruidosa. Escuche el antes y el después, y guarde un archivo WAV o compártalo.</p>
+  <h3>Qué hace la herramienta</h3>
+  <p>Filtra el zumbido grave del aire acondicionado o de un auto, baja el ruido entre las frases, empareja las partes fuertes y débiles, y sube el volumen a un nivel pleno.</p>
+  <p>La grabación se queda en el celular. ¿También quiere el texto? <a class="gold" href="/kelim/tamlul/">Transcripción de clases</a>. Parte de <a class="gold" href="/kodesh/olpan/">Estudio para el rabino (en hebreo)</a>.</p>
+  <h3>Cómo se usa</h3>
+  <p>Grabe con el botón «Grabar aquí», o elija «Grabación existente» desde el celular. Elija suave, normal o fuerte, y toque «Limpiar el audio». Escuche el original y el resultado, y guarde un archivo WAV.</p>
+  <h3>Qué nivel elegir</h3>
+  <p>Suave: una sala relativamente silenciosa, cuando solo quiere quitar un zumbido. Normal: la mayoría de las grabaciones en casa o en la sinagoga. Fuerte: una sala ruidosa, un aire acondicionado potente o la calle. Una limpieza demasiado fuerte puede cambiar un poco el timbre de la voz, por eso conviene empezar en normal y escuchar.</p>
+  <h3>Un consejo para la próxima grabación</h3>
+  <p>Lo mejor es evitar el ruido antes de que entre: grabe cerca de la boca, apague el aire acondicionado y el ventilador, y evite una sala vacía con eco. Así la limpieza final es más suave y la voz suena natural.</p>
+  <h3>Qué pasa con la grabación</h3>
+  <p>La limpieza se hace en el propio celular. La grabación no se sube a ningún servidor ni se guarda con nosotros. También funciona con la grabación larga de una clase entera, solo que tarda un poco más. Después de limpiarla puede pasar el archivo a transcripción y obtener un texto más preciso, porque el motor de transcripción escucha las palabras sin el ruido.</p>
+  <h3>Gratis, para el bien de muchos</h3>
+  <p>Aquí no hay pagos, suscripciones ni anuncios, y no hace falta registrarse. La página se creó para que cualquiera pueda usarla con facilidad, desde el celular o la computadora. Si le sirvió, compártala con su comunidad o su familia.</p>
+  <h3>Primero, grabar bien</h3>
+  <p>Un micrófono cerca de la boca es mejor que cualquier limpieza.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se quita el ruido de fondo de una grabación?</summary><p>Suba la grabación, elija el nivel de limpieza y toque «Limpiar el audio». Escuche el antes y el después.</p></details>
+  <details><summary>¿Funciona con una grabación que ya tengo?</summary><p>Sí. Suba un archivo desde el celular o grabe directamente en la página.</p></details>
+  <details><summary>¿La grabación se envía a un servidor?</summary><p>No. El procesamiento se hace en su celular.</p></details>
+  <details><summary>¿En qué formato se guarda?</summary><p>WAV, y también puede compartirlo directamente desde la página.</p></details>
+  <details><summary>¿Qué archivo se recibe?</summary><p>Un archivo WAV en calidad completa. Puede guardarlo en el celular o compartirlo, y subirlo para transcripción o para un video.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

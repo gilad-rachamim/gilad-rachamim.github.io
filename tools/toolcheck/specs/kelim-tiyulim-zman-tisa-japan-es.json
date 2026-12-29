@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/japan/es/",
+ "steps": [
+  {
+   "fill": "[data-g57-date]",
+   "value": "2027-01-14"
+  },
+  {
+   "fill": "[data-g57-time]",
+   "value": "08:30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g57-out]",
+  "matches": "Duración\\ estimada\\ del\\ vuelo\\ de\\ Israel\\ a\\ Tokio:\\ 11\\ horas\\ y\\ 30\\ minutos\\nLlegada estimada: viernes,? 15/0?1[^\\d\\n]*03:00 \\(hora local: Tokio\\)\\nDiferencia\\ horaria:\\ la\\ hora\\ en\\ Tokio\\ está\\ adelantada\\ respecto\\ de\\ Israel\\ en\\ 7\\ horas"
+ }
+}

@@ -3,15 +3,15 @@ var L10N = function (d) { return d[(document.documentElement.getAttribute('lang'
 (function () {
   var T = window.TICHNUT, KEY = 'tichnut_sibuchiyut', $ = function (id) { return document.getElementById(id); };
   var C = [
-    ['O(1)', function () { return 1; }, L10N({ he: 'גישה למערך לפי אינדקס, חיפוש ב-hash', fr: 'Accès à un tableau par indice, recherche dans une table de hachage' })],
-    ['O(log n)', function (n) { return Math.log2(Math.max(n, 1)); }, L10N({ he: 'חיפוש בינארי, פעולה בעץ מאוזן', fr: 'Recherche dichotomique, opération dans un arbre équilibré' })],
-    ['O(√n)', function (n) { return Math.sqrt(n); }, L10N({ he: 'בדיקת ראשוניות נאיבית', fr: 'Test de primalité naïf' })],
-    ['O(n)', function (n) { return n; }, L10N({ he: 'מעבר אחד על המערך', fr: 'Un seul parcours du tableau' })],
-    ['O(n log n)', function (n) { return n * Math.log2(Math.max(n, 2)); }, L10N({ he: 'מיון טוב (merge, heap, quick בממוצע)', fr: 'Bon tri (fusion, tas, rapide en moyenne)' })],
-    ['O(n²)', function (n) { return n * n; }, L10N({ he: 'שתי לולאות מקוננות, bubble sort', fr: 'Deux boucles imbriquées, tri à bulles' })],
-    ['O(n³)', function (n) { return n * n * n; }, L10N({ he: 'כפל מטריצות נאיבי, Floyd–Warshall', fr: 'Produit matriciel naïf, Floyd–Warshall' })],
-    ['O(2ⁿ)', function (n) { return Math.pow(2, n); }, L10N({ he: 'כל תת-הקבוצות', fr: 'Tous les sous-ensembles' })],
-    ['O(n!)', function (n) { var r = 1; for (var i = 2; i <= n && r < 1e300; i++) r *= i; return r; }, L10N({ he: 'כל הסידורים (פרמוטציות)', fr: 'Tous les arrangements (permutations)' })]
+    ['O(1)', function () { return 1; }, L10N({ he: 'גישה למערך לפי אינדקס, חיפוש ב-hash', fr: 'Accès à un tableau par indice, recherche dans une table de hachage', es: 'Acceso a un arreglo por índice, búsqueda en una tabla hash' })],
+    ['O(log n)', function (n) { return Math.log2(Math.max(n, 1)); }, L10N({ he: 'חיפוש בינארי, פעולה בעץ מאוזן', fr: 'Recherche dichotomique, opération dans un arbre équilibré', es: 'Búsqueda binaria, operación en un árbol balanceado' })],
+    ['O(√n)', function (n) { return Math.sqrt(n); }, L10N({ he: 'בדיקת ראשוניות נאיבית', fr: 'Test de primalité naïf', es: 'Prueba de primalidad ingenua' })],
+    ['O(n)', function (n) { return n; }, L10N({ he: 'מעבר אחד על המערך', fr: 'Un seul parcours du tableau', es: 'Un solo recorrido del arreglo' })],
+    ['O(n log n)', function (n) { return n * Math.log2(Math.max(n, 2)); }, L10N({ he: 'מיון טוב (merge, heap, quick בממוצע)', fr: 'Bon tri (fusion, tas, rapide en moyenne)', es: 'Buen ordenamiento (merge, heap, quick en promedio)' })],
+    ['O(n²)', function (n) { return n * n; }, L10N({ he: 'שתי לולאות מקוננות, bubble sort', fr: 'Deux boucles imbriquées, tri à bulles', es: 'Dos bucles anidados, bubble sort' })],
+    ['O(n³)', function (n) { return n * n * n; }, L10N({ he: 'כפל מטריצות נאיבי, Floyd–Warshall', fr: 'Produit matriciel naïf, Floyd–Warshall', es: 'Multiplicación ingenua de matrices, Floyd–Warshall' })],
+    ['O(2ⁿ)', function (n) { return Math.pow(2, n); }, L10N({ he: 'כל תת-הקבוצות', fr: 'Tous les sous-ensembles', es: 'Todos los subconjuntos' })],
+    ['O(n!)', function (n) { var r = 1; for (var i = 2; i <= n && r < 1e300; i++) r *= i; return r; }, L10N({ he: 'כל הסידורים (פרמוטציות)', fr: 'Tous les arrangements (permutations)', es: 'Todas las ordenaciones (permutaciones)' })]
   ];
   var st = T.load(KEY, { n: 100000, ops: 1e8, lim: 1 });
   function fmt(x) {
@@ -20,15 +20,15 @@ var L10N = function (d) { return d[(document.documentElement.getAttribute('lang'
     var e = Math.floor(Math.log10(x)); return e < 7 ? Math.round(x).toLocaleString('en') : (x / Math.pow(10, e)).toFixed(1) + '×10^' + e;
   }
   function dur(s) {
-    if (!isFinite(s) || s > 1e15 * 3.15e7) return L10N({ he: 'יותר מגיל היקום', fr: 'Plus que l’âge de l’univers' });
-    if (s < 1e-6) return L10N({ he: 'פחות ממיקרו-שנייה', fr: 'Moins d’une microseconde' });
-    if (s < 1e-3) return Math.round(s * 1e6) + L10N({ he: ' מיקרו-שניות', fr: ' microsecondes' });
-    if (s < 1) return Math.round(s * 1000) + L10N({ he: ' מילי-שניות', fr: ' millisecondes' });
-    if (s < 60) return s.toFixed(1) + L10N({ he: ' שניות', fr: ' secondes' });
-    if (s < 3600) return Math.round(s / 60) + L10N({ he: ' דקות', fr: ' minutes' });
-    if (s < 86400) return Math.round(s / 3600) + L10N({ he: ' שעות', fr: ' heures' });
-    if (s < 3.15e7) return Math.round(s / 86400) + L10N({ he: ' ימים', fr: ' jours' });
-    return fmt(s / 3.15e7) + L10N({ he: ' שנים', fr: ' ans' });
+    if (!isFinite(s) || s > 1e15 * 3.15e7) return L10N({ he: 'יותר מגיל היקום', fr: 'Plus que l’âge de l’univers', es: 'Más que la edad del universo' });
+    if (s < 1e-6) return L10N({ he: 'פחות ממיקרו-שנייה', fr: 'Moins d’une microseconde', es: 'Menos de un microsegundo' });
+    if (s < 1e-3) return Math.round(s * 1e6) + L10N({ he: ' מיקרו-שניות', fr: ' microsecondes', es: ' microsegundos' });
+    if (s < 1) return Math.round(s * 1000) + L10N({ he: ' מילי-שניות', fr: ' millisecondes', es: ' milisegundos' });
+    if (s < 60) return s.toFixed(1) + L10N({ he: ' שניות', fr: ' secondes', es: ' segundos' });
+    if (s < 3600) return Math.round(s / 60) + L10N({ he: ' דקות', fr: ' minutes', es: ' minutos' });
+    if (s < 86400) return Math.round(s / 3600) + L10N({ he: ' שעות', fr: ' heures', es: ' horas' });
+    if (s < 3.15e7) return Math.round(s / 86400) + L10N({ he: ' ימים', fr: ' jours', es: ' días' });
+    return fmt(s / 3.15e7) + L10N({ he: ' שנים', fr: ' ans', es: ' años' });
   }
   function maxN(f) { // חיפוש בינארי על n: הכי גדול שעוד עומד במגבלה
     var budget = st.ops * st.lim; if (f(1) > budget) return 0;

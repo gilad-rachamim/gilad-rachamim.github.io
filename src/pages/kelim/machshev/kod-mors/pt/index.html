@@ -1,0 +1,75 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshev_kod_mors_pt",
+ "title": "Código Morse: tradutor com som, experimente",
+ "description": "Tradutor de código Morse: digite em hebraico ou inglês e obtenha pontos e traços, com som e tabela de letras. Teste você mesmo, grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se escreve em código Morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada letra é convertida em uma sequência de pontos e traços; o espaço separa as letras e a barra diagonal separa as palavras. O tradutor da página faz isso automaticamente.\"}}, {\"@type\": \"Question\", \"name\": \"Existe código Morse em hebraico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Cada letra hebraica tem seu próprio código, e a tabela aparece na página. As letras finais usam o mesmo código da letra normal.\"}}, {\"@type\": \"Question\", \"name\": \"Como se decifra o código Morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha a direção de Morse para hebraico ou para inglês e digite os sinais: pontos, traços, um espaço entre letras e uma barra diagonal entre palavras.\"}}, {\"@type\": \"Question\", \"name\": \"É possível ouvir o código?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão Ouvir reproduz sons curtos e longos, e você pode mudar a velocidade entre cinco e quarenta palavras por minuto.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o código do SOS?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Três pontos, três traços e três pontos: ... --- ... É o sinal internacional de socorro, e na verdade não é a abreviação de algumas palavras.\"}}, {\"@type\": \"Question\", \"name\": \"Como se escrevem os números em Morse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada dígito são cinco sinais. O um é um ponto seguido de quatro traços, o dois são dois pontos e três traços, e assim por diante. A tabela completa está na página.\"}}, {\"@type\": \"Question\", \"name\": \"Por que uma letra aparece como ponto de interrogação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque a sequência não está na tabela. Geralmente falta um espaço entre duas letras ou sobra algum sinal.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, sem cadastro, sem instalação e sem anúncios, como parte de um projeto de chéssed (ajuda desinteressada).\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-pt.js\" defer></script>",
+ "og_title": "Código Morse: tradutor hebraico e inglês, com som",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Código Morse",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Código Morse: tradutor com som</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed (bondade): de graça, sem limites, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Digite um texto e obtenha pontos e traços, ou o contrário. Por exemplo: “<span lang="he" dir="rtl">שלום עולם</span>” vira ... .-.. . -- e mais.</p>
+</header>
+
+<section class="k-sec g15" data-g15="morse">
+  <div class="g15-f"><label>Direção do texto <select data-mode><option value="to">Texto → Morse</option><option value="fromheb">Morse → hebraico</option><option value="fromlat">Morse → inglês</option></select></label><button type="button" data-ex>Exemplo: <span lang="he" dir="rtl">שלום עולם</span></button></div>
+  <label for="ms">Entrada</label>
+  <textarea id="ms" data-src placeholder="Digite aqui um texto, ou pontos e traços"></textarea>
+  <label for="mr">Resultado</label>
+  <textarea id="mr" class="g15-code" data-res readonly></textarea>
+  <div class="g15-f"><button type="button" class="g15-main" data-play>▶ Ouvir</button><button type="button" data-stop>⏹ Parar</button><label>Velocidade (palavras por minuto) <input type="number" min="5" max="40" value="15" inputmode="numeric" data-wpm></label><button type="button" data-copy>Copiar</button><button type="button" data-swap>⇄ Inverter</button></div>
+  <p data-msg aria-live="polite"></p>
+  <h2>Tabela das letras hebraicas</h2>
+  <ul class="g15-tbl" data-table></ul>
+  <h2>Letras em inglês e números</h2>
+  <ul class="g15-tbl" data-table-lat></ul>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Como usar o tradutor</h2>
+  <p>Digite um texto em hebraico ou em inglês no campo acima e logo abaixo aparecem instantaneamente os pontos e traços. Entre uma letra e outra há um espaço, e entre uma palavra e outra, uma barra. Para decifrar Morse, escolha “Morse → hebraico” ou “Morse → inglês” e digite os sinais: ponto para o som curto e traço para o longo. Você também pode colar pontos e traços de um documento ou mensagem.</p>
+<h2>O que é o código Morse</h2>
+  <p>O código Morse é um método para transmitir mensagens por meio de uma sequência de sons curtos e longos. Cada letra é uma combinação única de pontos e traços, e foi desenvolvido na década de 1840 para o telégrafo. Na versão internacional usada hoje, a letra mais comum do inglês, a E, tem o código mais curto: um único ponto.</p>
+<h2>O código Morse em hebraico</h2>
+  <p>As letras hebraicas têm tabela própria, baseada em letras de som parecido em inglês ou na estrutura do alfabeto. As letras finais recebem o mesmo código das letras normais, e ao decifrar a página devolve a forma final ao terminar a palavra. A tabela aparece na página, e quem quiser aprendê-la de cor pode voltar a ela.</p>
+<h2>Como se ensina e se aprende</h2>
+  <p>As crianças dos escoteiros e dos movimentos juvenis aprendem Morse como um jogo: enviam uma mensagem com a luz de uma lanterna ou com batidinhas. Para aprender, comece pelas oito letras mais curtas e depois acrescente outras aos poucos. O som da página permite treinar o ouvido: ajuste a velocidade para dez ou quinze palavras por minuto, ouça e tente decifrar, e no final compare com o resultado.</p>
+<h2>Usos modernos</h2>
+  <p>Os radioamadores continuam usando Morse porque ele atravessa o ruído em que a voz não se entende. Também serve para a acessibilidade: pessoas com deficiência motora se comunicam com o celular por meio de batidas em Morse, e há teclados que o suportam. E há ainda um uso criativo: pulseiras, joias e tatuagens que escondem um nome ou uma frase em código.</p>
+<h2>O som e a velocidade</h2>
+  <p>Ao pressionar Ouvir, toca um tom constante. Um ponto dura uma unidade, um traço dura três, o espaço entre letras é de três unidades e entre palavras de sete. Assim se mantém o ritmo internacional. Você pode ir mais devagar para aprender ou mais rápido para praticar. No celular, às vezes é preciso pressionar mais uma vez antes de ouvir, porque os navegadores exigem a aprovação do usuário antes de emitir som.</p>
+<h2>Dicas para decifrar</h2>
+  <p>Ao colar Morse de outro lugar, convém conferir se há um espaço entre as letras e uma barra diagonal entre as palavras. Se aparecer um ponto de interrogação no resultado, significa que a sequência não está na tabela, e quase sempre é por um espaço esquecido ou um ponto a mais. Os caracteres não suportados, como as vogais hebraicas (nikud), são omitidos.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/kelim/machshev/">Todas as ferramentas de computador</a> · <a class="gold" href="/kelim/machshev/mone-lechitzot/">Contador de cliques</a> · <a class="gold" href="/kelim/machshev/maklit-kol/">Gravador de voz</a> · <a class="gold" href="/kelim/machshev/sorek-qr/">Leitor de código QR</a> · <a class="gold" href="/kelim/machshev/masach-shachor/">Tela preta</a> · <a class="gold" href="/limudim/timer/">Cronômetro</a> · <a class="gold" href="/kelim/bakasha/">Pedir uma ferramenta</a></p>
+<p>Veja também: <a class="gold" href="/kelim/machshev/ascii/">Tabela ASCII</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se escreve em código Morse?</summary><p>Cada letra é convertida em uma sequência de pontos e traços; o espaço separa as letras e a barra diagonal separa as palavras. O tradutor da página faz isso automaticamente.</p></details>
+  <details><summary>Existe código Morse em hebraico?</summary><p>Sim. Cada letra hebraica tem seu próprio código, e a tabela aparece na página. As letras finais usam o mesmo código da letra normal.</p></details>
+  <details><summary>Como se decifra o código Morse?</summary><p>Escolha a direção de Morse para hebraico ou para inglês e digite os sinais: pontos, traços, um espaço entre letras e uma barra diagonal entre palavras.</p></details>
+  <details><summary>É possível ouvir o código?</summary><p>Sim. O botão Ouvir reproduz sons curtos e longos, e você pode mudar a velocidade entre cinco e quarenta palavras por minuto.</p></details>
+  <details><summary>Qual é o código do SOS?</summary><p>Três pontos, três traços e três pontos: ... --- ... É o sinal internacional de socorro, e na verdade não é a abreviação de algumas palavras.</p></details>
+  <details><summary>Como se escrevem os números em Morse?</summary><p>Cada dígito são cinco sinais. O um é um ponto seguido de quatro traços, o dois são dois pontos e três traços, e assim por diante. A tabela completa está na página.</p></details>
+  <details><summary>Por que uma letra aparece como ponto de interrogação?</summary><p>Porque a sequência não está na tabela. Geralmente falta um espaço entre duas letras ou sobra algum sinal.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, sem cadastro, sem instalação e sem anúncios, como parte de um projeto de chéssed (ajuda desinteressada).</p></details>
+</section>
+<!--/seo-txt-->

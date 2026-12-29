@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var API = 'https://gilad-hub.gilad4049.workers.dev/tamlul';
-  var LIMIT_MSG = 'הגעתם לתקרה היומית של הדף: 5 שעות הקלטה ביום. אפשר להמשיך עכשיו <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">בבוט בטלגרם</a>: 5 שעות הקלטה ביום, ולשותפים בלי הגבלה יומית אישית. או לנסות שוב מחר.';
+  var LIMIT_MSG = 'Vous avez atteint le plafond quotidien de la page : 5 heures d’enregistrement par jour. Vous pouvez continuer maintenant <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">avec le bot Telegram</a> : 5 heures d’enregistrement par jour, et sans limite quotidienne personnelle pour les partenaires du projet. Ou réessayez demain.';
   var RAW_MAX = 6.8e6, PIECE = 150, FREE_SEC = 3600;
   var $ = function (id) { return document.getElementById(id); };
   var root = $('tamlul');
@@ -20,7 +20,7 @@
   function save(o) { try { localStorage.setItem('kelim-tamlul', JSON.stringify(o)); } catch (e) {} }
   function showQuota() {
     var o = q();
-    quotaEl.innerHTML = o.free ? 'ממשיכים. בהצלחה 💛' : 'תמלול בחינם, עד 5 שעות הקלטה ביום 💛';
+    quotaEl.innerHTML = o.free ? 'C’est reparti. Bonne chance 💛' : 'Transcription gratuite, jusqu’à 5 heures d’enregistrement par jour 💛';
   }
   root.addEventListener('click', function (e) {
     if (e.target.closest('[data-unlimited]')) {
@@ -77,9 +77,22 @@
     });
   }
   // חיתוך לחלקי WAV
+  // החתך נופל ברגע השקט ביותר ב-15 השניות שלפני סוף החלק, כדי לא לחתוך מילה באמצע (22.12.2026).
+  function cutAt(pcm, end) {
+    var win = 6400, step = 1600, best = end, low = Infinity;   // 0.4 ו-0.1 שניות ב-16kHz
+    for (var p = end - win; p >= end - 240000; p -= step) {
+      var sum = 0;
+      for (var i = p; i < p + win; i++) sum += Math.abs(pcm[i]);
+      if (sum < low) { low = sum; best = p + win / 2; }
+    }
+    return best;
+  }
   function pieces(pcm) {
     var per = PIECE * 16000, outp = [];
-    for (var s = 0; s < pcm.length; s += per) outp.push({ off: s / 16000, blob: wav(pcm.subarray(s, s + per)) });
+    for (var s = 0, e; s < pcm.length; s = e) {
+      e = pcm.length - s > per ? cutAt(pcm, s + per) : pcm.length;
+      outp.push({ off: s / 16000, blob: wav(pcm.subarray(s, e)) });
+    }
     return outp;
   }
   function wav(pcm) {
@@ -113,25 +126,43 @@
   fileIn.addEventListener('click', warm);   // גם לחיצה על התווית "לבחור קובץ" מגיעה לכאן
 
   // ---------- שליחה לענן ----------
+  // שומר זמן (27.12.2026): שרת או סינון שלא עונים לא ישאירו את הדף ב"מתמלל" לנצח
+  var moved = 0;
+  function upload(body) {   // XHR ולא fetch: רואים שההעלאה מתקדמת, וכך קובץ גדול ברשת איטית לא נקטע
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest(), t0 = Date.now();
+      var iv = setInterval(function () { if (Date.now() - Math.max(t0, moved) > 60000) { clearInterval(iv); rej(new Error('net')); x.abort(); } }, 2000);
+      x.open('POST', API + '/run'); x.setRequestHeader('Content-Type', 'application/json');
+      x.upload.onprogress = x.onprogress = function () { moved = Date.now(); };
+      x.onload = function () { clearInterval(iv); if (x.status === 429) return rej(new Error('limit')); try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('net')); } };
+      x.onerror = function () { clearInterval(iv); rej(new Error('net')); };
+      x.send(body);
+    });
+  }
+  function askStatus(token) {
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 20000);
+    return fetch(API + '/status/' + token, ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
   function run(blob, lang, words, sec) {   // sec: אורך קובץ שנשלח כמו שהוא, לחשבון 5 השעות בשרת
     return b64(blob).then(function (data) {
-      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: lang, words: words || undefined, sec: sec > 0 && isFinite(sec) ? Math.round(sec) : undefined }) });
-    }).then(function (r) {
-      if (r.status === 429) throw new Error('limit');
-      return r.json();
+      return upload(JSON.stringify({ b64: data, lang: lang, words: words || undefined, sec: sec > 0 && isFinite(sec) ? Math.round(sec) : undefined }));
     }).then(function (j) { if (!j.token) throw new Error(j.error || 'run'); return j.token; });
   }
   function poll(token, onState) {
-    var t0 = Date.now();
+    var t0 = Date.now(), heard = t0, misses = 0;
     return new Promise(function (res, rej) {
       (function tick() {
-        fetch(API + '/status/' + token).then(function (r) { return r.json(); }).then(function (j) {
+        askStatus(token).then(function (j) {
+          heard = Date.now(); misses = 0;
           if (j.status === 'COMPLETED') return res(j.segments || []);
           if (j.status === 'FAILED' || j.status === 'CANCELLED' || j.error) return rej(new Error('failed'));
           onState(j.status);
           if (Date.now() - t0 > 20 * 60e3) return rej(new Error('timeout'));
           setTimeout(tick, Date.now() - t0 < 120e3 ? 1500 : 3000);   // בהתחלה בודקים כל שנייה וחצי: תמלול קצר חוזר תוך שניות
-        }).catch(function () { if (Date.now() - t0 > 20 * 60e3) rej(new Error('net')); else setTimeout(tick, 5000); });
+        }).catch(function () {   // דקה וחצי בלי תשובה: מפסיקים ומציגים שגיאה
+          if (Date.now() - t0 > 20 * 60e3 || (++misses >= 3 && Date.now() - heard > 90e3)) rej(new Error('net')); else setTimeout(tick, 5000);
+        });
       })();
     });
   }
@@ -146,7 +177,7 @@
     });
     if (cur.length) paras.push(cur);
     return paras.map(function (p) {
-      return (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'דובר ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
+      return (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'Interlocuteur ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
     });
   }
   function render() {
@@ -168,7 +199,7 @@
   function spkStop() { if (spkWorker) spkWorker.terminate(); spkWorker = null; spkSay(''); }
   function spkStart() {   // מתחילים להוריד את המודל כבר בזמן התמלול
     try {
-      spkWorker = new Worker('/assets/tamlul-dovrim.js?v=1', { type: 'module' });
+      spkWorker = new Worker('/assets/tamlul-dovrim.js?v=2', { type: 'module' });
       spkWorker.onerror = function () { this.broken = true; };
       spkWorker.postMessage({ type: 'load' });
     } catch (e) { spkWorker = null; }
@@ -178,28 +209,32 @@
     spkN.disabled = !spkBox.checked;
   }
   function speakers(pcmReady, segs) {
-    var w = spkWorker, k = Number(spkN && spkN.value) || 2;
+    var w = spkWorker, k = Number(spkN && spkN.value) || 2, quiet = null;
+    var alive = function () { clearTimeout(quiet); quiet = setTimeout(function () { failed('stall'); }, 150000); };
     var failed = function (why) {
+      clearTimeout(quiet);
       if (w !== spkWorker) return;
       spkStop();
-      spkSay('⚠️ לא הצלחתי לחלק לפי דוברים במכשיר הזה, ולכן מוצג התמלול הרגיל. אפשר לנסות שוב ממחשב, או בקובץ קצר יותר.');
+      spkSay('⚠️ Impossible de séparer les interlocuteurs sur cet appareil, la transcription normale est donc affichée. Réessayez depuis un ordinateur ou avec un fichier plus court.');
       if (window.kelimEv) window.kelimEv('tamlul_speakers_fail', { why: String(why && why.message || why).slice(0, 80) });
     };
     if (!w || w.broken) return failed('worker');
-    spkSay('מכין את החלוקה לפי דוברים (בפעם הראשונה יורדים כ-40MB)…', true);
+    spkSay('Préparation de la séparation par interlocuteur (la première fois, environ 40 Mo sont téléchargés)…', true);
     w.onerror = function () { failed('load'); };
+    alive();
     w.onmessage = function (ev) {
       var m = ev.data || {};
-      if (w !== spkWorker) return;
+      if (w !== spkWorker) return clearTimeout(quiet);
+      alive();
       if (m.type === 'progress') {
-        spkSay('מחלק לפי דוברים במכשיר שלכם: ' + Math.round(m.p * 100) + '%. בהקלטה ארוכה זה יכול להימשך דקות רבות. התמלול כבר מוכן כאן למטה, ואת הדף משאירים פתוח.', true);
+        spkSay('Séparation des interlocuteurs sur votre appareil : ' + Math.round(m.p * 100) + '%. Pour un long enregistrement, cela peut prendre de nombreuses minutes. La transcription est déjà prête ci-dessous ; laissez la page ouverte.', true);
       } else if (m.type === 'done') {
-        w.terminate(); spkWorker = null;
-        if (!m.turns || !m.turns.length) return spkSay('⚠️ לא הצלחתי לחלק לפי דוברים, ולכן מוצג התמלול הרגיל.');
-        if (m.voices < 2) spkSay('זוהה בהקלטה קול אחד בלבד, ולכן אין חלוקה לדוברים.');
+        clearTimeout(quiet); w.terminate(); spkWorker = null;
+        if (!m.turns || !m.turns.length) return spkSay('⚠️ Impossible de séparer les interlocuteurs, la transcription normale est donc affichée.');
+        if (m.voices < 2) spkSay('Une seule voix a été détectée dans l’enregistrement, il n’y a donc pas de séparation par interlocuteur.');
         else {
           last = m.turns; render();
-          spkSay('✓ החלוקה לפי דוברים מוכנה (' + m.voices + ' דוברים). החלוקה אוטומטית ואפשר שיהיו בה טעויות.');
+          spkSay('✓ La séparation par interlocuteur est prête (' + m.voices + ' interlocuteurs). Elle est automatique et peut contenir des erreurs.');
         }
         if (window.kelimEv) window.kelimEv('tamlul_speakers', { voices: m.voices, asked: k });
       } else if (m.type === 'error') failed(m.error);
@@ -216,31 +251,31 @@
     if (window.kelimEv) window.kelimEv('tamlul_file', { kb: Math.round(blob.size / 1024), type: blob.type || '' });
     var lang = $('tl-lang').value;
     fileIn.disabled = true; recBtn.disabled = true; outBox.hidden = true;
-    var spk = spkOn();
+    var spk = spkOn(), dead = false;   // dead: אחרי שגיאה, חלקים אחרים שעוד רצים לא ידרסו את ההודעה
     spkStop();
-    say('בודק את ההקלטה…', true);
+    say('Vérification de l’enregistrement…', true);
     duration(blob).then(function (sec) {
       var o = q();
       var need = isFinite(sec) ? sec : blob.size / 16000;
       if (!o.free && o.used + need > FREE_SEC) {
         pending = [blob, name];
         $('tl-limit').hidden = false; $('tl-limit').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return fail('עברתם 60 דקות החודש. לחצו "להמשיך לתמלל" והתמלול ימשיך.');
+        return fail('Vous avez dépassé 60 minutes ce mois-ci. Touchez « Continuer la transcription » et la transcription reprendra.');
       }
       var small = blob.size <= RAW_MAX && (!isFinite(sec) || sec <= 40 * 60);
       if (spk) spkStart();
       var kept = null;   // הפענוח של קובץ גדול משמש גם לחלוקה לפי דוברים
-      var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : (say('מכין את ההקלטה (קובץ גדול נחתך לחלקים)…', true), decode(blob).then(function (pcm) {
+      var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : (say('Préparation de l’enregistrement (un gros fichier est découpé en parties)…', true), decode(blob).then(function (pcm) {
         if (spk) kept = pcm;
         return pieces(pcm);
       }));
       return prep.then(function (list) {
         var done = 0, all = [];
-        say(list.length > 1 ? 'שולח לענן ' + list.length + ' חלקים…' : 'שולח לענן…', true);
+        say(list.length > 1 ? 'Envoi vers le cloud de ' + list.length + ' parties…' : 'Envoi vers le cloud…', true);
         return Promise.all(list.map(function (p) {
           return run(p.blob, lang, spk, p.sec).then(function (tok) {
             return poll(tok, function (st) {
-              say((st === 'IN_QUEUE' ? 'בתור בענן. בפעם הראשונה ההתחלה יכולה לקחת דקה-שתיים…' : 'מתמלל…') + (list.length > 1 ? ' (' + done + ' מתוך ' + list.length + ' חלקים מוכנים)' : ''), true);
+              if (!dead) say((st === 'IN_QUEUE' ? 'En file d’attente dans le cloud. La première fois, le démarrage peut prendre une à deux minutes…' : 'Transcription en cours…') + (list.length > 1 ? ' (' + done + ' sur ' + list.length + ' parties prêtes)' : ''), true);
             });
           }).then(function (segs) {
             done++;
@@ -253,12 +288,12 @@
         })).then(function () {
           all.sort(function (a, b) { return a.start - b.start; });
           last = all.filter(function (s) { return s.text; });
-          if (!last.length) { spkStop(); return fail('לא נשמע דיבור בהקלטה. אפשר לנסות קובץ אחר.'); }
+          if (!last.length) { spkStop(); return fail('Aucune parole détectée dans l’enregistrement. Vous pouvez essayer un autre fichier.'); }
           var o2 = q(); o2.used += need; save(o2); showQuota();
           render();
           outBox.hidden = false; status.hidden = true;
           fileIn.disabled = false; recBtn.disabled = false;
-          $('tl-name').textContent = name || 'התמלול';
+          $('tl-name').textContent = name || 'La transcription';
           outBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
           if (window.toolUsed) window.toolUsed('tamlul', { minutes: Math.round(need / 60), lang: lang || 'auto', pieces: list.length });
           if (spk) speakers(kept ? Promise.resolve(kept) : decode(blob), last);
@@ -266,10 +301,11 @@
       });
     }).catch(function (e) {
       var m = String(e && e.message || e);
-      spkStop();
+      spkStop(); dead = true;
       fail(m === 'limit' ? LIMIT_MSG
-        : /decode|EncodingError|Unable/i.test(m) ? 'לא הצלחתי לפתוח את הקובץ בטלפון. אפשר לנסות קובץ שמע אחר (mp3, m4a, ogg).'
-        : 'משהו השתבש בדרך לענן. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כתבו לי בווטסאפ.');
+        : m === 'net' ? 'Nous n’avons pas pu joindre le serveur de transcription, ou il n’a pas répondu à temps. Vous pouvez réessayer dans un instant. Si cela se répète, c’est sans doute que le filtre internet de votre connexion la bloque.'
+        : /decode|EncodingError|Unable/i.test(m) ? 'Impossible d’ouvrir le fichier sur ce téléphone. Essayez un autre fichier audio (mp3, m4a, ogg).'
+        : 'Un problème est survenu pendant l’envoi vers le cloud. Réessayez dans un instant. Si cela se répète, écrivez-moi sur WhatsApp.');
     });
   }
 
@@ -281,11 +317,11 @@
     return p;
   }
   function textOf(r) { return parasOf(r.segs, $('tl-stamps-m').checked).join('\n\n'); }
-  function footLine() { return 'תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/'; }
+  function footLine() { return 'Transcrit avec l’outil de transcription des outils de Gilad Rachamim · hakelim.com/kelim/tamlul/'; }
   function saveDoc(title, paras) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(docx(title, paras, footLine()));
-    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - תמלול.docx';
+    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - transcription.docx';
     document.body.appendChild(a); a.click(); a.remove();
     if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });
   }
@@ -293,30 +329,30 @@
   function fileJob(r, lang) {
     var blob = r.file;
     r.acts.hidden = true; r.more.hidden = true; r.retry.hidden = true;
-    rowSay(r, 'מכין…', true);
+    rowSay(r, 'Préparation…', true);
     if (window.kelimEv) window.kelimEv('tamlul_file', { kb: Math.round(blob.size / 1024), type: blob.type || '', multi: 1 });
     return duration(blob).then(function (sec) {
       var need = isFinite(sec) ? sec : blob.size / 16000;
       var small = blob.size <= RAW_MAX && (!isFinite(sec) || sec <= 40 * 60);
       var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : decodeOne(blob).then(pieces);
       return prep.then(function (list) {
-        var done = 0, all = [];
-        rowSay(r, 'שולח לענן…', true);
+        var done = 0, all = [], dead = false;
+        rowSay(r, 'Envoi vers le cloud…', true);
         return Promise.all(list.map(function (p) {
           return run(p.blob, lang, false, p.sec).then(function (tok) {
             return poll(tok, function (st) {
-              rowSay(r, (st === 'IN_QUEUE' ? 'בתור בענן…' : 'מתמלל…') + (list.length > 1 ? ' (' + done + ' מתוך ' + list.length + ' חלקים מוכנים)' : ''), true);
+              if (!dead) rowSay(r, (st === 'IN_QUEUE' ? 'En file d’attente dans le cloud…' : 'Transcription en cours…') + (list.length > 1 ? ' (' + done + ' sur ' + list.length + ' parties prêtes)' : ''), true);
             });
           }).then(function (segs) {
             done++;
             segs.forEach(function (s) { all.push({ start: s.start + p.off, end: s.end + p.off, text: s.text }); });
-          });
+          }).catch(function (e) { dead = true; throw e; });
         })).then(function () {
           all.sort(function (a, b) { return a.start - b.start; });
           r.segs = all.filter(function (s) { return s.text; });
-          if (!r.segs.length) { r.retry.hidden = false; return rowSay(r, '⚠️ לא נשמע דיבור בהקלטה.'); }
+          if (!r.segs.length) { r.retry.hidden = false; return rowSay(r, '⚠️ Aucune parole détectée dans l’enregistrement.'); }
           var o = q(); o.used += need; save(o); showQuota();
-          rowSay(r, '✓ מוכן');
+          rowSay(r, '✓ Prêt');
           r.text.textContent = textOf(r);
           r.acts.hidden = false; r.more.hidden = false;
           if (window.toolUsed) window.toolUsed('tamlul', { minutes: Math.round(need / 60), lang: lang || 'auto', pieces: list.length });
@@ -327,8 +363,9 @@
       if (window.kelimEv) window.kelimEv('tamlul_fail', { why: m.slice(0, 80) });
       r.retry.hidden = false;
       rowSay(r, m === 'limit' ? '⚠️ ' + LIMIT_MSG
-        : /decode|EncodingError|Unable/i.test(m) ? '⚠️ לא הצלחתי לפתוח את הקובץ. אפשר לנסות קובץ שמע אחר (mp3, m4a, ogg).'
-        : '⚠️ משהו השתבש בדרך לענן. אפשר לנסות שוב.');
+        : m === 'net' ? '⚠️ Nous n’avons pas pu joindre le serveur de transcription, ou il n’a pas répondu à temps. Vous pouvez réessayer dans un instant. Si cela se répète, c’est sans doute que le filtre internet de votre connexion la bloque.'
+        : /decode|EncodingError|Unable/i.test(m) ? '⚠️ Impossible d’ouvrir le fichier. Essayez un autre fichier audio (mp3, m4a, ogg).'
+        : '⚠️ Un problème est survenu pendant l’envoi vers le cloud. Vous pouvez réessayer.');
     });
   }
   var waiting = [], active = 0;
@@ -345,21 +382,21 @@
   function makeRow(file) {
     var r = { file: file, name: file.name.replace(/\.[^.]+$/, ''), segs: null };
     var box = el('div', 'tl-row');
-    var copy = el('button', 'btn btn-gold btn-sm', 'להעתיק'), word = el('button', 'btn btn-line btn-sm', 'לשמור כוורד');
+    var copy = el('button', 'btn btn-gold btn-sm', 'Copier'), word = el('button', 'btn btn-line btn-sm', 'Enregistrer en Word');
     copy.type = word.type = 'button';
     r.state = el('p', 'tl-state'); r.acts = el('div', 'tl-acts'); r.more = el('details'); r.text = el('div', 'tl-rowtext');
-    r.retry = el('button', 'btn btn-line btn-sm', 'לנסות שוב'); r.retry.type = 'button';
+    r.retry = el('button', 'btn btn-line btn-sm', 'Réessayer'); r.retry.type = 'button';
     r.acts.hidden = r.more.hidden = r.retry.hidden = true;
-    r.more.appendChild(el('summary', '', 'להציג את הטקסט')); r.more.appendChild(r.text);
+    r.more.appendChild(el('summary', '', 'Afficher le texte')); r.more.appendChild(r.text);
     r.acts.appendChild(copy); r.acts.appendChild(word);
     [el('h4', '', r.name), r.state, r.acts, r.more, r.retry].forEach(function (x) { box.appendChild(x); });
     copy.addEventListener('click', function () {
-      navigator.clipboard.writeText(textOf(r)).then(function () { copy.textContent = 'הועתק ✓'; setTimeout(function () { copy.textContent = 'להעתיק'; }, 2000); });
+      navigator.clipboard.writeText(textOf(r)).then(function () { copy.textContent = 'Copié ✓'; setTimeout(function () { copy.textContent = 'Copier'; }, 2000); });
     });
     word.addEventListener('click', function () { saveDoc(r.name, textOf(r).split('\n\n')); });
-    r.retry.addEventListener('click', function () { rowSay(r, 'מחכה בתור…'); r.retry.hidden = true; waiting.push(r); pump(); });
+    r.retry.addEventListener('click', function () { rowSay(r, 'En attente…'); r.retry.hidden = true; waiting.push(r); pump(); });
     $('tl-rows').appendChild(box);
-    rowSay(r, 'מחכה בתור…');
+    rowSay(r, 'En attente…');
     return r;
   }
   function goMany(files) {
@@ -370,7 +407,7 @@
       if (!o.free && o.used + total > FREE_SEC) {
         pending = { many: files };
         $('tl-limit').hidden = false; $('tl-limit').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return fail('ביחד זה יותר מ-60 דקות החודש. לחצו "להמשיך לתמלל" והתמלול ימשיך.');
+        return fail('Au total, cela dépasse 60 minutes ce mois-ci. Touchez « Continuer la transcription » et la transcription reprendra.');
       }
       $('tl-rows').textContent = ''; multiBox.hidden = false;
       $('tl-spk-many').hidden = !spkOn();
@@ -385,7 +422,7 @@
     $('tl-all').addEventListener('click', function () {
       var paras = [];
       rows.forEach(function (r) { if (r.segs && r.segs.length) paras = paras.concat(['— ' + r.name + ' —'], textOf(r).split('\n\n')); });
-      saveDoc('כל התמלולים', paras);
+      saveDoc('Toutes les transcriptions', paras);
     });
   }
 
@@ -409,7 +446,7 @@
       history.replaceState(null, '', location.pathname);
       if (!x || !x.blob.size) return;
       if (window.kelimEv) window.kelimEv('tamlul_share_in', { type: x.blob.type || '' });
-      go(new File([x.blob], x.name || 'הקלטה', { type: x.blob.type }), x.name.replace(/\.[^.]+$/, ''));
+      go(new File([x.blob], x.name || 'Enregistrement', { type: x.blob.type }), x.name.replace(/\.[^.]+$/, ''));
     }).catch(function () {});
   }
 
@@ -417,7 +454,7 @@
   var rec = null, chunks = [], t0 = 0, timer = null;
   recBtn.addEventListener('click', function () {
     if (rec && rec.state === 'recording') { rec.stop(); return; }
-    if (!navigator.mediaDevices || !window.MediaRecorder) return fail('הדפדפן הזה לא תומך בהקלטה. אפשר להקליט באפליקציה של הטלפון ולהעלות את הקובץ.');
+    if (!navigator.mediaDevices || !window.MediaRecorder) return fail('Ce navigateur ne permet pas d’enregistrer. Enregistrez avec l’application du téléphone puis importez le fichier.');
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       chunks = [];
       rec = new MediaRecorder(stream);
@@ -425,9 +462,9 @@
       rec.onstop = function () {
         stream.getTracks().forEach(function (t) { t.stop(); });
         clearInterval(timer);
-        recBtn.textContent = '🎙 להקליט עכשיו';
+        recBtn.textContent = '🎙 Enregistrer maintenant';
         recBtn.classList.remove('on');
-        go(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), 'הקלטה ' + new Date().toLocaleDateString('fr-FR'));
+        go(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), 'Enregistrement ' + new Date().toLocaleDateString('fr-FR'));
       };
       rec.start(1000);
       t0 = Date.now();
@@ -437,15 +474,15 @@
         if (warmRoute) warm();
       }, 20000);
       recBtn.classList.add('on');
-      timer = setInterval(function () { recBtn.textContent = '⏹ לעצור ולתמלל (' + mmss((Date.now() - t0) / 1000) + ')'; }, 500);
-      recBtn.textContent = '⏹ לעצור ולתמלל (0:00)';
-    }).catch(function () { fail('צריך לאשר גישה למיקרופון כדי להקליט.'); });
+      timer = setInterval(function () { recBtn.textContent = '⏹ Arrêter et transcrire (' + mmss((Date.now() - t0) / 1000) + ')'; }, 500);
+      recBtn.textContent = '⏹ Arrêter et transcrire (0:00)';
+    }).catch(function () { fail('Autorisez l’accès au micro pour enregistrer.'); });
   });
 
   // ---------- מה עושים עם הטקסט ----------
   $('tl-copy').addEventListener('click', function () {
     var b = this;
-    navigator.clipboard.writeText(plain()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 2000); });
+    navigator.clipboard.writeText(plain()).then(function () { b.textContent = 'Copié ✓'; setTimeout(function () { b.textContent = 'Copier'; }, 2000); });
   });
   // קובץ docx אמיתי (ZIP בלי דחיסה). קובץ HTML עם סיומת doc לא נפתח באפליקציות וורד בטלפון.
   var DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -494,15 +531,15 @@
     var title = $('tl-name').textContent;
     var paras = Array.prototype.map.call(textEl.querySelectorAll('p'), function (p) { return p.textContent; });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(docx(title, paras, 'תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/'));
-    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - תמלול.docx';
+    a.href = URL.createObjectURL(docx(title, paras, 'Transcrit avec l’outil de transcription des outils de Gilad Rachamim · hakelim.com/kelim/tamlul/'));
+    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - transcription.docx';
     document.body.appendChild(a); a.click(); a.remove();
     if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });
   });
   $('tl-pdf').addEventListener('click', function () { if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'pdf' }); window.print(); });
   $('tl-wa').addEventListener('click', function () {
     var t = plain();
-    if (t.length > 3500) t = t.slice(0, 3500) + '…\n(הטקסט המלא ארוך מדי להודעה אחת. אפשר להעתיק או לשמור כקובץ.)';
+    if (t.length > 3500) t = t.slice(0, 3500) + '…\n(Le texte complet est trop long pour un seul message. Copiez-le ou enregistrez-le en fichier.)';
     this.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(t);
     if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'whatsapp' });
   });

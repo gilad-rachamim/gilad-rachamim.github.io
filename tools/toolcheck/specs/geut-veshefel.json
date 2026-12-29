@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/geut-veshefel/",
+ "steps": [
+  {
+   "fill": ".g108f-day",
+   "value": "15"
+  }
+ ],
+ "expect": {
+  "selector": ".g108f-tinfo",
+  "contains": "יום 15 בחודש (ירח מלא)"
+ },
+ "timeout": 30
+}

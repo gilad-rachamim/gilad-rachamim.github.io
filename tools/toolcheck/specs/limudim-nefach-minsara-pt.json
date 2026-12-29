@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/nefach-minsara/pt/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "6"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "8"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "\\b120\\b"
+ },
+ "inherit": false
+}

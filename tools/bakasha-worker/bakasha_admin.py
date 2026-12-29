@@ -5,6 +5,7 @@
   python -I bakasha_admin.py list --all           הכול
   python -I bakasha_admin.py set 12 build         סטטוס: new / build / done / later
   python -I bakasha_admin.py set 12 done /kelim/briut/trufot/     נבנה + קישור (מי שהשאיר מייל מקבל הודעה לבד)
+  python -I bakasha_admin.py quiet 12              כבר קיבל תשובה מלאה: לא יישלח לו מייל \"הכלי מוכן\"
   python -I bakasha_admin.py add "טקסט הבקשה"      בקשה שהגיעה בווטסאפ
   python -I bakasha_admin.py hide 12 | show 12
   python -I bakasha_admin.py digest [--force]     לשלוח עכשיו את הסיכום לבוט הפרטי של גילעד
@@ -95,6 +96,8 @@ def main(a):
         out(json.dumps(call("/admin/set", body), ensure_ascii=False))
     elif cmd in ("hide", "show"):
         out(json.dumps(call("/admin/set", {"no": int(a[1]), "hid": cmd == "hide"}), ensure_ascii=False))
+    elif cmd == "quiet":
+        out(json.dumps(call("/admin/set", {"no": int(a[1]), "quiet": True}), ensure_ascii=False))
     elif cmd == "add":
         out(json.dumps(call("/admin/add", {"what": a[1]}), ensure_ascii=False))
     elif cmd == "digest":

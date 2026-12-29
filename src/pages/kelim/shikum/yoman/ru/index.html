@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "shikum_yoman_ru",
+ "title": "Дневник обращений: кто, что сказал и что дальше",
+ "description": "Дневник обращений в отдел реабилитации, Битуах леуми, больничную кассу и милуим: дата, с кем говорили, номер обращения и следующий шаг. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Зачем записывать каждый разговор с отделом реабилитации или Битуах леуми?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Чтобы помнить, с кем вы говорили, что он сказал и каков следующий шаг.\"}}, {\"@type\": \"Question\", \"name\": \"Есть напоминание?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Впишите срок «до какой даты», и дневник покажет, что вас ждёт.\"}}, {\"@type\": \"Question\", \"name\": \"Чего не писать в дневнике?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Номер удостоверения и пароли.\"}}, {\"@type\": \"Question\", \"name\": \"Дневник куда-то отправляется?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он остаётся в телефоне, пока вы сами его не отправите.\"}}, {\"@type\": \"Question\", \"name\": \"Зачем вести дневник обращений?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Чтобы помнить, кто что сказал и когда, не объяснять всё заново в каждом разговоре и знать, когда проверить снова.\"}}, {\"@type\": \"Question\", \"name\": \"Что записывать после разговора со служащим?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Дату и время, имя служащего, что было сказано или обещано, номер обращения и следующий шаг со сроком.\"}}, {\"@type\": \"Question\", \"name\": \"Чем это помогает при апелляции?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Тем, что есть упорядоченная запись каждого обращения и ответа с датами. Она показывает, что и когда было сделано.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-yoman-ru.js\" defer></script>",
+ "og_title": "Дневник обращений – не потеряйте ни одного разговора",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Права и реабилитация",
+   "/kelim/shikum/ru/"
+  ],
+  [
+   "Дневник обращений",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Дневник обращений: кто что сказал и какой следующий шаг</h1>
+  <p class="sub">«С кем я там говорил? Что он сказал?» После каждого разговора или письма запишите здесь две строчки. Когда позвоните снова, всё будет перед глазами.</p>
+</header>
+<div class="tool">
+  <div class="sk-note" id="yo-demo" hidden><span>Это пример, чтобы было понятно, как выглядит запись. Когда вы добавите первое обращение, пример удалится.</span><button class="btn btn-line btn-sm" type="button" id="yo-demo-x">Удалить пример</button></div>
+  <form class="k-form" id="yo-form" novalidate>
+    <div class="sk-two">
+      <div class="field"><label for="yo-date">Когда?</label><input id="yo-date" type="date"></div>
+      <div class="field"><label for="yo-how">Как?</label><select id="yo-how"><option>Телефон</option><option>письма</option><option>Встреча</option><option>Письмо</option><option>На сайте или в приложении</option><option>WhatsApp</option></select></div>
+    </div>
+    <div class="field"><label for="yo-to">Куда обращались?</label><input id="yo-to" type="text" maxlength="60" placeholder="Отдел реабилитации / Битуах леуми / больничная касса…">
+      <div class="sk-chips" id="yo-chips"><button type="button">Отдел реабилитации</button><button type="button">Битуах леуми</button><button type="button">Больничная касса</button><button type="button">Врач</button><button type="button">Социальный работник</button><button type="button">Милуим</button></div></div>
+    <div class="field"><label for="yo-who">С кем говорили? <span class="opt">(необязательно)</span></label><input id="yo-who" type="text" maxlength="60" placeholder="Дана, телефонный центр"></div>
+    <div class="field"><label for="yo-what">Что было сказано?</label><textarea id="yo-what" maxlength="600" placeholder="Сказали, что бланк получен и ответ придёт по почте"></textarea></div>
+    <div class="field"><label for="yo-ref">Номер обращения <span class="opt">(необязательно, не номер удостоверения)</span></label><input id="yo-ref" type="text" maxlength="40" placeholder="Указан в письме или назван в разговоре"></div>
+    <div class="sk-two">
+      <div class="field"><label for="yo-next">Следующий шаг <span class="opt">(необязательно)</span></label><input id="yo-next" type="text" maxlength="120" placeholder="Проверить, пришло ли письмо"></div>
+      <div class="field"><label for="yo-due">До какой даты? <span class="opt">(необязательно)</span></label><input id="yo-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Сохранить в дневник</button>
+    <p class="res" id="yo-msg" aria-live="polite"></p>
+  </form>
+  <section class="sk-wait" id="yo-wait-s"><h2>Ждёт меня</h2><div id="yo-wait"></div></section>
+  <section class="sk-log"><h2>Все обращения</h2><div id="yo-list"></div></section>
+  <div class="sk-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="yo-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить весь дневник</a>
+    <button class="btn btn-line btn-sm" type="button" id="yo-copy">Скопировать</button>
+  </div>
+  <p class="disclaimer">Дневник помогает помнить и не путаться. Что вам положено и какой шаг правильный – спрашивайте у того, кто ведёт ваше дело. Не пишите здесь номер удостоверения и пароли. Всё хранится только в этом телефоне.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 Сами права – в «Шикум апе»</b><br>На каком вы этапе? <a class="gold" href="https://shikum.app/journey/stages" target="_blank" rel="noopener">Этапы пути в отделе реабилитации</a> объяснены в «Шикум апе» – на сайте нашего партнёра. А если вы получили решение, которое вас не устраивает: <a class="gold" href="https://shikum.app/appeal" target="_blank" rel="noopener">Апелляционное письмо</a>.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Дневник обращений: когда, куда, что сказали и что дальше. Бесплатно, хранится в телефоне:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Дневник обращений: кто что сказал и какой следующий шаг</h2>
+  <p>После каждого разговора или письма запишите две строчки: когда, каким способом (телефон, эл. почта, встреча, письмо, сайт или WhatsApp), куда обращались, с кем говорили, что было сказано, каков следующий шаг и до какого срока.</p>
+  <h3>Ждёт меня</h3>
+  <p>Дневник показывает, что вас ждёт и когда, с напоминанием в календаре. Когда позвоните снова, всё перед глазами. Весь дневник можно отправить в WhatsApp.</p>
+  <p>Не записывайте в дневник номер удостоверения и пароли. Что вам положено и какой шаг правильный, спрашивайте у того, кто ведёт ваше дело. Ещё: <a class="gold" href="/kelim/shikum/tik/ru/">Папка документов</a> и<a class="gold" href="/kelim/shikum/vaada/ru/">Подготовка к комиссии</a>.</p>
+  <h3>Разговор за разговором – всё записано</h3>
+  <p>Обращаясь в крупные организации, каждый раз говоришь с кем-то другим. Когда записано, когда вы говорили, с кем и что было сказано, легко сказать: «3-го числа мне сказали, что...». Это избавляет от повторных объяснений и помогает, когда нужно подать апелляцию или жалобу.</p>
+  <h3>Что записывать</h3>
+  <p>Когда, каким способом (телефон, эл. почта, встреча, письмо, сайт или WhatsApp), куда обращались, с кем говорили, что было сказано, номер обращения, если есть, и следующий шаг с датой. Номер удостоверения не записывайте.</p>
+  <h3>Что меня ждёт</h3>
+  <p>Дневник показывает, что и когда ожидает, и можно добавить напоминание в календарь телефона. Так вы не пропустите срок перезвонить и знаете, когда проверить снова.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Инструменты Гилада Рахамима создаются как доброе дело: без оплаты, рекламы и регистрации, чтобы ими мог пользоваться каждый. Кто хочет помочь, отправляет страницу другу, которому она пригодится. Не хватает инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">запросить новый инструмент</a>.</p>
+  <h3>Зачем записывать каждое обращение</h3>
+  <p>Когда добиваешься своих прав в отделе реабилитации, Битуах леуми или больничной кассе, набирается много разговоров, много служащих и много «мы вам перезвоним». Короткая запись после каждого обращения – дата, имя служащего, что сказано и номер обращения – избавляет от необходимости начинать сначала в каждом разговоре и очень помогает, если нужно подать апелляцию или доказать, что вы обращались. Добавляйте к каждой записи следующий шаг и напоминание в календаре. Чтобы упорядочить все документы, есть <a class="gold" href="/kelim/shikum/tik/ru/">«Моя папка»</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Зачем записывать каждый разговор с отделом реабилитации или Битуах леуми?</summary><p>Чтобы помнить, с кем вы говорили, что он сказал и каков следующий шаг.</p></details>
+  <details><summary>Есть напоминание?</summary><p>Да. Впишите срок «до какой даты», и дневник покажет, что вас ждёт.</p></details>
+  <details><summary>Чего не писать в дневнике?</summary><p>Номер удостоверения и пароли.</p></details>
+  <details><summary>Дневник куда-то отправляется?</summary><p>Нет. Он остаётся в телефоне, пока вы сами его не отправите.</p></details>
+  <details><summary>Зачем вести дневник обращений?</summary><p>Чтобы помнить, кто что сказал и когда, не объяснять всё заново в каждом разговоре и знать, когда проверить снова.</p></details>
+  <details><summary>Что записывать после разговора со служащим?</summary><p>Дату и время, имя служащего, что было сказано или обещано, номер обращения и следующий шаг со сроком.</p></details>
+  <details><summary>Чем это помогает при апелляции?</summary><p>Тем, что есть упорядоченная запись каждого обращения и ответа с датами. Она показывает, что и когда было сделано.</p></details>
+</section>
+<!--/seo-txt-->

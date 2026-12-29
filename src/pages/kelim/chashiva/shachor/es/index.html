@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_nono_es",
+ "title": "Nonograma online gratis: resuelva el reto de hoy",
+ "description": "Nonograma online gratis: pinte casillas según los números y descubra el dibujo. Reto diario, tableros de 5×5 a 15×15 y pistas. Sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es un nonograma?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es un acertijo en el que se pintan casillas según los números al lado del tablero, y al final aparece un dibujo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué indican los números junto a la fila?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuántas casillas pintadas seguidas hay y en qué orden. Entre un grupo y otro hay al menos una casilla vacía.\"}}, {\"@type\": \"Question\", \"name\": \"¿Con qué tamaño se empieza?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los niveles empiezan con un tablero de 5×5 y siguen con 8×8, 10×10 y hasta 15×15. Cada nivel que resuelve abre el siguiente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que adivinar para resolverlo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cada tablero de aquí tiene una sola solución, a la que se llega solo con lógica, paso a paso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre el reto diario y los niveles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El reto diario es un solo tablero igual para todos que cambia cada día. En los niveles se avanza poco a poco, de tableros 5×5 hasta 15×15, y en el tablero libre usted elige el tamaño y juega todo lo que quiera.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo cerrar a la mitad y volver después?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El tablero se guarda en el celular, y puede cerrar la página y volver para seguir desde el mismo punto.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-nono-es.js\" defer></script>",
+ "og_title": "Nonograma online gratis: resuelva el reto de hoy",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Nonograma",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nonograma</h1>
+  <p class="sub">Los números indican cuántas casillas seguidas se pintan en cada fila y columna. Pinte, marque <span lang="he" dir="rtl">✕</span> donde seguro está vacío y poco a poco aparece el dibujo.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="nn-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true"><span lang="he" dir="rtl">⭐</span> Reto diario</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Niveles</button><button type="button" role="tab" data-m="free" aria-selected="false">🎲 Tablero libre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="nn-lvlbox" hidden><div class="ch-chips" id="nn-levels"></div><p class="ch-hint">Niveles 1<span lang="he" dir="rtl">–</span>5: tablero 5×5. Después 8×8, 10×10 y, desde el 31, 15×15. Cada nivel que resuelve abre el siguiente.</p></div>
+  <div id="nn-freebox" hidden><div class="ch-chips" id="nn-sizes"><button type="button" data-n="5">5×5</button><button type="button" data-n="8" class="on">8×8</button><button type="button" data-n="10">10×10</button><button type="button" data-n="15">15×15</button></div></div>
+  <div class="ch-done-today" id="nn-today" hidden></div>
+  <div class="ch-bar"><span id="nn-label"></span><span><span lang="he" dir="rtl">⏱</span> <b id="nn-time">0:00</b></span></div>
+  <div class="nn-wrap"><div class="nn-board" id="nn-board" aria-label="Tablero de nonograma"></div></div>
+  <div class="ch-tools" id="nn-tool"><button type="button" data-t="f" class="on"><span lang="he" dir="rtl">■</span> Pintar</button><button type="button" data-t="x"><span lang="he" dir="rtl">✕</span> Marcar vacía</button></div>
+  <div class="ch-tools"><button type="button" id="nn-undo"><span lang="he" dir="rtl">↶</span> Deshacer</button><button type="button" id="nn-hint">💡 Pista</button><button type="button" id="nn-check"><span lang="he" dir="rtl">✓</span> Comprobar</button><button type="button" id="nn-clear">🧹 Limpiar</button></div>
+  <p class="ch-msg" id="nn-msg" aria-live="polite"></p>
+  <div id="nn-win"></div>
+  <details class="ch-how"><summary>¿Cómo se juega?</summary><ul>
+    <li>«3 1» junto a una fila = tres casillas pintadas seguidas, después al menos una casilla vacía y luego otra pintada. En ese orden, de izquierda a derecha.</li>
+    <li>Un número grande es un buen punto de partida: en una fila de 10 con «8», las seis casillas del centro van pintadas seguro.</li>
+    <li>Puede arrastrar el dedo sobre varias casillas seguidas. Un segundo toque en la misma casilla la borra.</li>
+    <li>Cuando un número queda resuelto, se tacha. El tablero se guarda en el celular; puede cerrar y volver.</li>
+    <li>Cada tablero de aquí tiene una sola solución, y se llega a ella con lógica, sin adivinar.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nonograma: reglas y consejos</h2>
+  <p>El nonograma es un acertijo de lógica que al final revela un dibujo. Sirve para niños a quienes les gusta pintar y descubrir, y para adultos a quienes les gusta el sudoku y buscan algo distinto. No hace falta adivinar: cada tablero de aquí tiene una sola solución y se llega a ella con lógica.</p>
+  <h3>Reglas del juego</h3>
+  <p>Junto a cada fila y encima de cada columna hay números. Indican cuántas casillas seguidas se pintan. Por ejemplo, «3 1» junto a una fila significa: tres casillas pintadas seguidas, después al menos una casilla vacía y luego una casilla pintada más, en ese orden. Pinte las casillas que seguro deben ir pintadas y marque <span lang="he" dir="rtl">✕</span> en las que seguro están vacías. Poco a poco todas las filas y columnas encajan y aparece el dibujo.</p>
+  <h3>Cómo jugar aquí y algunos consejos</h3>
+  <p>Hay un reto diario, igual para todos, niveles que se abren uno tras otro, desde 5×5 para principiantes hasta 15×15, y un tablero libre del tamaño que elija. Puede arrastrar el dedo sobre varias casillas seguidas, y el número ya resuelto se tacha. Consejo: empiece por los números grandes. En una fila de 10 con «8», las seis casillas del centro van pintadas seguro. También hay pista, comprobación y deshacer, y el tablero se guarda en el celular.</p>
+  <h3>Para quién es</h3>
+  <p>El nonograma es para todos los que disfrutan los acertijos de lógica y la calma. Los niños pueden empezar con tableros de 5×5, que se resuelven en pocos minutos, y los adultos pueden avanzar a tableros de 15×15, que toman más tiempo. No hacen falta conocimientos previos ni matemáticas, solo pensar con orden y un poco de paciencia y concentración. Todo gratis, sin anuncios y sin registro.</p>
+  <h3>Cómo resolver un nonograma</h3>
+  <p>Los números al lado de cada fila y encima de cada columna indican cuántas casillas seguidas hay pintadas y en qué orden. «3 1» significa: tres casillas pintadas seguidas, al menos una casilla vacía y después una casilla más. Se resuelve con lógica, sin adivinar: empiece por las filas con un número grande. En una fila de 10 casillas con el número 8, por ejemplo, las seis casillas del centro seguro van pintadas, porque en cualquier posición posible del ocho quedan dentro.</p>
+  <h3>Por dónde seguir</h3>
+  <p>Después de varios tableros pequeños, pase a 10×10 y 15×15. Quien disfrute este tipo de razonamiento también disfrutará del <a class="gold" href="/kelim/chashiva/sudoku/">sudoku</a> y del <a class="gold" href="/kelim/chashiva/mila/">Wordle en hebreo</a>.</p>
+  <h3>Errores comunes y cómo evitarlos</h3>
+  <p>El error más común es pintar una casilla por intuición y no por lógica, y entonces se arruina todo el tablero. Cuando no esté seguro, marque vacías solo las casillas que seguro lo están y deje las demás. Un segundo error es olvidar que entre dos grupos de la misma fila debe haber al menos una casilla vacía. Y si aun así se equivocó, hay un botón de deshacer que retrocede un paso y un botón de comprobación que muestra si hay un error.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es un nonograma?</summary><p>Es un acertijo en el que se pintan casillas según los números al lado del tablero, y al final aparece un dibujo.</p></details>
+  <details><summary>¿Qué indican los números junto a la fila?</summary><p>Cuántas casillas pintadas seguidas hay y en qué orden. Entre un grupo y otro hay al menos una casilla vacía.</p></details>
+  <details><summary>¿Con qué tamaño se empieza?</summary><p>Los niveles empiezan con un tablero de 5×5 y siguen con 8×8, 10×10 y hasta 15×15. Cada nivel que resuelve abre el siguiente.</p></details>
+  <details><summary>¿Hay que adivinar para resolverlo?</summary><p>No. Cada tablero de aquí tiene una sola solución, a la que se llega solo con lógica, paso a paso.</p></details>
+  <details><summary>¿Cuál es la diferencia entre el reto diario y los niveles?</summary><p>El reto diario es un solo tablero igual para todos que cambia cada día. En los niveles se avanza poco a poco, de tableros 5×5 hasta 15×15, y en el tablero libre usted elige el tamaño y juega todo lo que quiera.</p></details>
+  <details><summary>¿Puedo cerrar a la mitad y volver después?</summary><p>Sí. El tablero se guarda en el celular, y puede cerrar la página y volver para seguir desde el mismo punto.</p></details>
+  <details><summary>¿Hay nonograma de 20 por 20?</summary><p>El tablero más grande aquí es de 15×15. Llega en los niveles avanzados y también puede elegirlo en el tablero libre.</p></details>
+</section>
+<!--/seo-txt-->

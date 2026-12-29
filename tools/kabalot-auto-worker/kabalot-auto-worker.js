@@ -146,15 +146,18 @@ async function handlePaid(env, ev) {
 async function trySend(env, id, rec) {
   if (!rec.email) return;
   rec.sends = (rec.sends || 0) + 1;
-  const s = await aluf(env, 'POST', `/documents/${rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}:${rec.sends}`));
-  rec.sent = s.ok;
-  rec.sendNote = s.ok ? '' : `שליחה לא בוצעה: ${errText(s)}`;
-  if (!s.ok) {
-    // מה אלופים אומרים על המסמך עצמו (לאבחון שליחה שנדחתה)
+  // אלופים מחזירים למסמך המופק מזהה משלהם, שונה מזה ששלחנו ב-PUT. שליחה לפי המזהה שלנו נדחית (DOCUMENT_NOT_ISSUED, 22.12.2026).
+  if (!rec.sendId) {
     const g = await aluf(env, 'GET', `/documents/${rec.docId}`);
     const d = (g.data && g.data.data && (g.data.data.document || g.data.data)) || {};
-    rec.doc = `${g.status} id=${d.id === rec.docId ? 'same' : d.id} status=${d.status} number=${d.number} issuedAt=${d.issuedAt} keys=${Object.keys((g.data && g.data.data) || {}).join(',')}`;
+    if (g.ok && d.id && d.number) rec.sendId = d.id;
   }
+  const s = await aluf(env, 'POST', `/documents/${rec.sendId || rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}:${rec.sends}`));
+  rec.sent = s.ok;
+  rec.sendNote = s.ok ? '' : `שליחה לא בוצעה: ${errText(s)}`;
+  // הניסיון החוזר רץ ברקע: החזר שנרשם בינתיים לא נדרס
+  const cur = JSON.parse((await env.KABALOT.get(`tx:${id}`)) || 'null');
+  if (cur && cur.refund) rec.refund = cur.refund;
   await save(env, id, rec);
 }
 
@@ -165,6 +168,70 @@ async function handleRefund(env, ev) {
   prev.refund = { amount: Number(ev.amount_refunded || 0), date: ev.date_refunded || null, handled: false };
   await save(env, id, prev);
   return json({ ok: true, refund: 'manual' });
+}
+
+// ---------- סימון הקונה בגיליון הלידים (28.12.2026) ----------
+// השרת שולח לסקריפט רק nonce חד-פעמי; הסקריפט חוזר אלינו ל-/buycheck ומקבל את המייל והמוצר (בלי סוד משותף).
+// הרישום נשמר במפתח נפרד buy:<עסקה>, כדי לא להתנגש בכתיבות של הקבלה. רק מכירות חדשות: אין השלמה למפרע.
+const NONCE_TTL = 600;
+
+const saveBuy = (env, b) =>
+  env.KABALOT.put(`buy:${b.id}`, JSON.stringify(b), { expirationTtl: KEEP, metadata: { state: b.state } });
+
+export function buyRecord(ev) {
+  const items = Array.isArray(ev.items) ? ev.items : [];
+  const keys = items.map((i) => String(i.product_key || String(i.product_permalink || '').split('/').pop() || '')).filter(Boolean);
+  // Payhip שולח את המחיר באגורות
+  return { id: String(ev.id), email: String(ev.email || '').trim(), keys, price: Number(ev.price || 0) / 100, state: 'pending', tries: 0 };
+}
+
+async function markOne(env, b) {
+  if (!env.LEADS_URL) return false;
+  const n = crypto.randomUUID().replace(/-/g, '');
+  await env.KABALOT.put(`mk:${n}`, b.id, { expirationTtl: NONCE_TTL });
+  b.tries = (b.tries || 0) + 1;
+  b.note = '';
+  try {
+    const r = await fetch(env.LEADS_URL, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `_buy=${n}` });
+    const t = (await r.text()).trim();
+    if (/^(marked:\d+|skip)$/.test(t)) Object.assign(b, { state: 'done', result: t });
+    else b.note = `${r.status} ${t.slice(0, 80)}`;
+  } catch (e) { b.note = String(e && e.message).slice(0, 200); }
+  await saveBuy(env, b);
+  return b.state === 'done';
+}
+
+async function queueBuyer(env, ev) {
+  const old = JSON.parse((await env.KABALOT.get(`buy:${ev.id}`)) || 'null');
+  if (old && old.state === 'done') return;
+  const b = old || buyRecord(ev);
+  if (!b.email) return;
+  if (!old) await saveBuy(env, b);
+  await markOne(env, b);
+}
+
+export async function retryMarks(env, max = 2, skip = '') {
+  const list = await env.KABALOT.list({ prefix: 'buy:', limit: 1000 });
+  let tried = 0;
+  let marked = 0;
+  for (const k of list.keys) {
+    if (tried >= max) break;
+    if ((k.metadata && k.metadata.state) !== 'pending' || k.name === `buy:${skip}`) continue;
+    const b = JSON.parse((await env.KABALOT.get(k.name)) || 'null');
+    if (!b || b.state !== 'pending' || b.tries >= 100) continue;
+    tried++;
+    if (await markOne(env, b)) marked++;
+  }
+  return { tried, marked };
+}
+
+async function buyCheck(env, n) {
+  const id = /^[0-9a-f]{32}$/.test(n) ? await env.KABALOT.get(`mk:${n}`) : null;
+  if (!id) return json({ ok: false }, 404);
+  await env.KABALOT.delete(`mk:${n}`); // חד-פעמי
+  const b = JSON.parse((await env.KABALOT.get(`buy:${id}`)) || 'null');
+  if (!b) return json({ ok: false }, 404);
+  return json({ ok: true, id: b.id, email: b.email, keys: b.keys, price: b.price });
 }
 
 // ניסיון חוזר לעסקאות שנשארו ב-error. אותו מזהה מסמך כמו בניסיון הראשון, כך שלא נוצרת קבלה כפולה;
@@ -258,10 +325,13 @@ export default {
       if (!env.ADMIN_KEY || !safeEq(req.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false }, 403);
       return status(env);
     }
-    // פתוח בלי מפתח: נוגע רק בעסקאות שכבר נכשלו, לכל היותר פעם בשעה לעסקה.
+    // רק עם nonce חד-פעמי שהשרת עצמו שלח לסקריפט הלידים דקות קודם
+    if (req.method === 'GET' && url.pathname === '/buycheck') return buyCheck(env, url.searchParams.get('n') || '');
+    // פתוח בלי מפתח: נוגע רק בעסקאות שכבר נכשלו או שעוד לא סומנו. סקריפט הלידים קורא לזה פעם ביום.
     if (req.method === 'POST' && url.pathname === '/retry') {
       if (!env.ALUFFIM_API_KEY || !env.ALUFFIM_BUSINESS_ID) return json({ ok: false }, 503);
-      return json({ ok: true, ...(await retryPending(env)) });
+      const marks = await retryMarks(env, 10);
+      return json({ ok: true, ...(await retryPending(env)), marks });
     }
     if (req.method !== 'POST' || url.pathname !== '/payhip') return json({ ok: false }, 404);
     if (!env.ALUFFIM_API_KEY || !env.ALUFFIM_BUSINESS_ID || !env.PAYHIP_API_KEY) return json({ ok: false, error: 'not_configured' }, 503);
@@ -272,6 +342,8 @@ export default {
 
     try {
       if (ev.type === 'paid') {
+        // הסימון רץ ברקע גם אם הפקת הקבלה נופלת
+        if (ctx) ctx.waitUntil(queueBuyer(env, ev).then(() => retryMarks(env, 1, String(ev.id))).catch((e) => console.log('buyer mark', e && e.message)));
         const res = await handlePaid(env, ev);
         if (ctx) ctx.waitUntil(retryPending(env, 2).catch(() => {}));
         return res;

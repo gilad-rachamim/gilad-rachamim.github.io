@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_sql_es",
+ "title": "Ejercicios SQL online gratis: practique ya",
+ "description": "Ejercicios SQL online gratis y sin instalar nada: una base SQLite real en su navegador, con estudiantes, cursos y notas. Practique sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.sq-status{color:var(--muted);font-size:.88rem;margin-bottom:.6rem}.sq-schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.45rem;direction:ltr;margin-bottom:.9rem}.sq-schema div{padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;color:var(--body);line-height:1.5}.sq-schema b{color:var(--gold);display:block}.sq-ex{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .8rem}.sq-ex button{padding:.3rem .65rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);font:inherit;font-size:.85rem;cursor:pointer}.sq-ex button[aria-current]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.sq-ex button.ok{color:#9fd39b}.sq-task{padding:.7rem .85rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:8px;color:var(--parchment);line-height:1.6}.sq-task b{color:var(--cream)}.sq-in{width:100%;min-height:7.5rem;margin-top:.7rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.3);color:#e9f5e1;resize:vertical;unicode-bidi:plaintext}.sq-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sq-hint,.sq-sol{padding:.55rem .75rem;border-radius:10px;background:rgba(255,255,255,.03);color:var(--parchment);margin-top:.4rem}.sq-sol{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;white-space:pre-wrap;unicode-bidi:plaintext}.sq-ok{color:#9fd39b;font-weight:600;margin:.5rem 0}.sq-no{color:#f0a39b;margin:.5rem 0}.sq-tw{overflow-x:auto;margin-top:.4rem;max-height:24rem;overflow-y:auto}.sq-t{border-collapse:collapse;width:100%;font-size:.9rem}.sq-t th,.sq-t td{padding:.35rem .55rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:start;white-space:nowrap}.sq-t th{color:var(--gold);position:sticky;top:0;background:var(--bg,#0f1d1c)}.sq-t i{color:var(--muted)}.sq-prog{color:var(--muted);font-size:.88rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Hay que instalar algo para practicar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La base de datos funciona en el navegador, sin instalación y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué temas cubren los ejercicios?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"SELECT, WHERE, GROUP BY, HAVING, JOIN, subconsultas y preguntas de entrevista de trabajo. 12 ejercicios progresivos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se comprueba la respuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según el resultado de la consulta, y no según la forma en que la escribió. Se acepta toda consulta que devuelva el resultado correcto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Lo que se aprende aquí sirve también para MySQL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La mayor parte de lo que aprende aquí funciona también en MySQL y PostgreSQL.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre WHERE y HAVING?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WHERE filtra las filas antes de agrupar, y HAVING filtra los grupos después de GROUP BY, por ejemplo según COUNT o AVG.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre INNER JOIN y LEFT JOIN?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"INNER JOIN devuelve solo las filas que tienen coincidencia en las dos tablas. LEFT JOIN devuelve todas las filas de la tabla izquierda, incluso sin coincidencia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tablas tiene la base de práctica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tres tablas: students (id, name, city, year), courses (id, title, credits, dept) y grades (student_id, course_id, grade), con 10 estudiantes, 6 cursos y 24 calificaciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Tengo que escribir exactamente la misma consulta que la solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La herramienta compara el resultado: la cantidad de columnas y los valores de las filas. Los nombres de columnas no cuentan, y el orden de las filas solo se revisa en los ejercicios Orden, El mejor y Pregunta de entrevista.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda mi avance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en el navegador de su dispositivo, sin cuenta ni registro. Si cambia de dispositivo o de navegador, empieza de cero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si escribo un INSERT, un UPDATE o un CREATE?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada grave: la base funciona en su navegador, y el botón «Restablecer la base» recupera los datos originales. Cuando usa «Comprobar» con una consulta de este tipo, la base también vuelve al estado inicial.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué significa el error «columna ambigua»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La columna existe en varias tablas. Antepóngale el nombre de la tabla o un alias, por ejemplo g.grade.\"}}, {\"@type\": \"Question\", \"name\": \"¿Con qué atajo de teclado compruebo mi consulta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ctrl+Enter (o Cmd+Enter en Mac) comprueba la respuesta, igual que el botón «Comprobar».\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/vendor/sqljs/sql-wasm-1.10.3.js\" defer></script><script src=\"/assets/tichnut-sql-es.js\" defer></script>",
+ "og_title": "Ejercicios SQL online gratis: practique ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Ejercicios SQL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ejercicios SQL online gratis: del SELECT al JOIN</h1>
+  <p class="sub">Una base de datos real funciona en su navegador. Escriba una consulta, vea el resultado y compruébese con 12 ejercicios, desde SELECT hasta preguntas de entrevista.</p>
+</header>
+<div class="tool">
+  <p class="sq-status" id="sq-status"></p>
+  <div class="sq-schema" aria-label="Las tablas">
+    <div><b>students</b>id, name, city, year</div>
+    <div><b>courses</b>id, title, credits, dept</div>
+    <div><b>grades</b>student_id, course_id, grade</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:var(--cream)">Los ejercicios</b><span class="sq-prog" id="sq-prog"></span></div>
+  <div class="sq-ex" id="sq-ex"></div>
+  <p class="sq-task" id="sq-task"></p>
+  <textarea id="sq-in" class="sq-in" spellcheck="false" autocomplete="off" aria-label="La consulta" placeholder="SELECT ..."></textarea>
+  <div class="sq-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="sq-check">Comprobar (Ctrl+Enter)</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-run">Solo ejecutar</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-hint-b">Pista</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-sol-b">Solución</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-reset">Restablecer la base</button>
+  </div>
+  <p class="sq-hint" id="sq-hint" hidden></p>
+  <p class="sq-sol" id="sq-sol" hidden></p>
+  <div id="sq-out" aria-live="polite"></div>
+  <p class="tn-shut">💛 Esta herramienta es gratis y sin anuncios. La construyo solo y la financio de mi bolsillo, con gusto. Si le sirve, <a class="gold" href="/kelim/tichnut/es/#shutafim">puede sumarse como socio del proyecto</a>: con un patrocinio, un ejercicio escrito por usted o un pequeño apoyo.</p>
+  <p class="disclaimer">La base es un SQLite que funciona en su navegador (sql.js): también puede hacer INSERT, UPDATE y CREATE sin romper nada, y «Restablecer la base» lo deja todo como al principio. La mayor parte de lo que aprende aquí funciona también en MySQL y PostgreSQL. La respuesta se comprueba según el resultado, no según la forma en que la escribió.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Ejercicios SQL en el navegador con corrección automática: 12 ejercicios del SELECT al JOIN. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un compañero de curso</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">SQL se aprende practicando, no leyendo</h2>
+  <p>SQL solo se aprende escribiendo consultas. La herramienta sirve a estudiantes de informática e ingeniería que cursan bases de datos, a quienes preparan su primera entrevista de trabajo, a analistas que empiezan y a cualquier persona que quiera aprender a extraer datos sin instalar nada.</p>
+  <h3>Qué incluye la herramienta</h3>
+  <p>Una base de datos real funciona en su navegador, con tres tablas: estudiantes, cursos y calificaciones. Escriba una consulta, haga clic y vea el resultado. Hay 12 ejercicios progresivos, del más simple al más difícil: SELECT y WHERE, luego GROUP BY y HAVING, y por último JOIN, subconsultas y preguntas de entrevista de trabajo. Las explicaciones están en español.</p>
+  <h3>Corrección automática, pista y solución</h3>
+  <p>Cada ejercicio se comprueba automáticamente. La respuesta se juzga por el resultado y no por cómo la escribió, así que se acepta toda consulta correcta. ¿Está trabado? Hay una pista y, si hace falta, la solución. También puede simplemente ejecutar su propia consulta para ver qué devuelve.</p>
+  <h3>No se puede romper nada</h3>
+  <p>La base es un SQLite que funciona en su navegador. También puede probar INSERT, UPDATE y CREATE, y el botón «Restablecer la base» lo devuelve todo al estado inicial. La mayor parte de lo que aprende aquí funciona también en MySQL y PostgreSQL.</p>
+  <p>La herramienta es gratis y sin anuncios, parte de las herramientas para programadores del proyecto de herramientas. Para preparar entrevistas, también hay una preparación para la primera entrevista técnica y un simulador de entrevista con ejercicios de código que se comprueban en el navegador.</p>
+  <h3>El orden en que SQL se ejecuta de verdad</h3>
+  <p>SELECT se escribe al principio, pero la base ejecuta la consulta en otro orden: FROM y JOIN, luego WHERE, GROUP BY, HAVING, y recién después SELECT y ORDER BY. Por eso no se puede usar WHERE sobre el resultado de un COUNT, y por eso existe HAVING. Quien entiende este orden resuelve la mitad de las preguntas de entrevista.</p>
+  <h3>Qué preguntan en las entrevistas</h3>
+  <p>Preguntas frecuentes: el estudiante con el mejor promedio, los estudiantes sin ninguna calificación (LEFT JOIN con IS NULL), la segunda mejor calificación y las subconsultas. Varias de ellas están en los ejercicios de esta página. Para una preparación completa, vea la <a class="gold" href="/kelim/tichnut/reayon-tech/es/">preparación para la entrevista técnica</a> y el <a class="gold" href="/kelim/tichnut/simulator/es/">simulador de entrevista</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-extra-h">
+  <h2 id="seo-extra-h">Cómo funciona la base de práctica</h2>
+  <p>Para practicar SQL hacen falta datos sobre los cuales escribir consultas. La herramienta los trae: una pequeña base universitaria, que se recrea idéntica en cada restablecimiento, con 10 estudiantes, 6 cursos y 24 calificaciones.</p>
+  <h3>Las tres tablas</h3>
+  <p>La tabla <code>students</code> tiene las columnas id, name, city y year. La tabla <code>courses</code> tiene id, title, credits y dept. La tabla <code>grades</code> une a las dos: student_id, course_id y grade. Los nombres de tablas y columnas están en inglés, como en la mayoría de las bases reales. El esquema se muestra arriba, para que no tenga que memorizarlo.</p>
+  <h3>Los 12 ejercicios, en orden</h3>
+  <p>Los ejercicios se llaman: Todo, Filtrado, Orden, Agrupación, Primer JOIN, Tres tablas, Promedio por curso, HAVING, LEFT JOIN, El mejor, Pregunta de entrevista y Subconsulta. Puede pasar de uno a otro en cualquier momento; cada ejercicio resuelto queda marcado, y el contador indica cuántos lleva de 12.</p>
+  <h3>Cómo compara su resultado la corrección</h3>
+  <p>La herramienta ejecuta su consulta y la solución, y compara la cantidad de columnas y los valores de las filas. Los nombres de columnas y los alias no cuentan. El orden de las filas solo se toma en cuenta en tres ejercicios (Orden, El mejor y Pregunta de entrevista); en los demás, sus filas pueden llegar en cualquier orden. Los números se redondean a dos decimales antes de comparar. Si el resultado es distinto, el mensaje indica si no coincide la cantidad de filas o de columnas, o si lo que difiere son los datos.</p>
+  <h3>Mensajes de error explicados en español</h3>
+  <p>Cuando una consulta falla, la herramienta explica en español los errores más comunes de SQLite: tabla inexistente, columna inexistente, error de sintaxis, columna ambigua (está en varias tablas y hay que anteponerle el nombre de la tabla o un alias, como <code>g.grade</code>) y función de agregación mal ubicada (AVG o COUNT dentro de un WHERE en lugar de un HAVING). El mensaje original de SQLite queda visible debajo.</p>
+  <h3>Sus datos quedan en su navegador</h3>
+  <p>No hace falta ninguna cuenta. Sus consultas y su avance se guardan en el navegador de su dispositivo, para que al volver encuentre su ejercicio. Eso significa también que si cambia de dispositivo o de navegador, empieza de cero.</p>
+  <h3>Los botones y el atajo de teclado</h3>
+  <p>El botón «Comprobar» (o Ctrl+Enter) compara su resultado con el de la solución. «Solo ejecutar» muestra el resultado de su consulta sin corregirla. «Pista» le da una orientación, «Solución» muestra la consulta esperada y «Restablecer la base» recupera los datos originales.</p>
+  <h3>¿Y después de SQL?</h3>
+  <p>Para seguir practicando programación, pruebe el <a class="gold" href="/kelim/tichnut/regex/es/">probador de regex</a>, el <a class="gold" href="/kelim/tichnut/json/es/">formateador JSON</a> o la <a class="gold" href="/kelim/tichnut/sibuchiyut/">calculadora de complejidad Big-O (en hebreo)</a>. Todas las herramientas para programadores están reunidas en la <a class="gold" href="/kelim/tichnut/es/">página de herramientas para programadores</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Hay que instalar algo para practicar?</summary><p>No. La base de datos funciona en el navegador, sin instalación y sin registro.</p></details>
+  <details><summary>¿Qué temas cubren los ejercicios?</summary><p>SELECT, WHERE, GROUP BY, HAVING, JOIN, subconsultas y preguntas de entrevista de trabajo. 12 ejercicios progresivos.</p></details>
+  <details><summary>¿Cómo se comprueba la respuesta?</summary><p>Según el resultado de la consulta, y no según la forma en que la escribió. Se acepta toda consulta que devuelva el resultado correcto.</p></details>
+  <details><summary>¿Lo que se aprende aquí sirve también para MySQL?</summary><p>La mayor parte de lo que aprende aquí funciona también en MySQL y PostgreSQL.</p></details>
+  <details><summary>¿Cuál es la diferencia entre WHERE y HAVING?</summary><p>WHERE filtra las filas antes de agrupar, y HAVING filtra los grupos después de GROUP BY, por ejemplo según COUNT o AVG.</p></details>
+  <details><summary>¿Cuál es la diferencia entre INNER JOIN y LEFT JOIN?</summary><p>INNER JOIN devuelve solo las filas que tienen coincidencia en las dos tablas. LEFT JOIN devuelve todas las filas de la tabla izquierda, incluso sin coincidencia.</p></details>
+  <details><summary>¿Qué tablas tiene la base de práctica?</summary><p>Tres tablas: students (id, name, city, year), courses (id, title, credits, dept) y grades (student_id, course_id, grade), con 10 estudiantes, 6 cursos y 24 calificaciones.</p></details>
+  <details><summary>¿Tengo que escribir exactamente la misma consulta que la solución?</summary><p>No. La herramienta compara el resultado: la cantidad de columnas y los valores de las filas. Los nombres de columnas no cuentan, y el orden de las filas solo se revisa en los ejercicios Orden, El mejor y Pregunta de entrevista.</p></details>
+  <details><summary>¿Se guarda mi avance?</summary><p>Sí, en el navegador de su dispositivo, sin cuenta ni registro. Si cambia de dispositivo o de navegador, empieza de cero.</p></details>
+  <details><summary>¿Qué pasa si escribo un INSERT, un UPDATE o un CREATE?</summary><p>Nada grave: la base funciona en su navegador, y el botón «Restablecer la base» recupera los datos originales. Cuando usa «Comprobar» con una consulta de este tipo, la base también vuelve al estado inicial.</p></details>
+  <details><summary>¿Qué significa el error «columna ambigua»?</summary><p>La columna existe en varias tablas. Antepóngale el nombre de la tabla o un alias, por ejemplo g.grade.</p></details>
+  <details><summary>¿Con qué atajo de teclado compruebo mi consulta?</summary><p>Ctrl+Enter (o Cmd+Enter en Mac) comprueba la respuesta, igual que el botón «Comprobar».</p></details>
+</section>
+<!--/seo-txt-->

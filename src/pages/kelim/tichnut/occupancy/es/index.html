@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_occupancy_es",
+ "title": "CUDA Occupancy Calculator: mida el uso de su GPU",
+ "description": "CUDA Occupancy Calculator en español: ingrese Compute Capability, threads, registros y shared memory, y vea la ocupación. Calcúlela gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.tn-big span{color:var(--body);font-size:.95rem}.oc-lims{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.9rem}.oc-lims li{padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--body);font-size:.92rem}.oc-lims li b{display:block;color:var(--parchment)}.oc-lims li.on{border-color:var(--gold);background:rgba(216,179,95,.1)}.oc-lims li.on b{color:var(--gold)}.oc-tip{margin-top:.8rem;color:var(--parchment)}.oc-chart{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:1rem;padding:.4rem;border:1px solid var(--line);border-radius:12px;direction:ltr}.oc-chart i{flex:1;background:var(--gold-soft);border-radius:2px 2px 0 0}.oc-chart i.me{background:var(--cta,var(--gold))}.oc-ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.8rem;margin-top:.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es la ocupación (occupancy) en CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es la relación entre los warps activos en el SM y el máximo que puede mantener. Más warps ayudan a esconder la espera a la memoria.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué limita la ocupación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una de tres cosas: la cantidad de threads por bloque, los registros por thread o la shared memory por bloque. La calculadora muestra cuál la frena.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tamaño de bloque conviene?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La calculadora muestra un gráfico de todos los tamaños y marca el mejor para los datos que ingresó. Conviene también medir, porque no siempre es la opción más rápida.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo en el navegador, gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es un buen tamaño de bloque en CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente un múltiplo de 32, como 128 o 256. La calculadora muestra qué tamaño da la ocupación más alta para su tarjeta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-occ-es.js\" defer></script>",
+ "og_title": "CUDA Occupancy Calculator: mida el uso de su GPU",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Calculadora CUDA Occupancy: mida el uso de su GPU",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>CUDA Occupancy Calculator: calculadora de ocupación</h1>
+  <p class="sub">Cuánto del SM llena de verdad su kernel, qué lo frena y qué tamaño de bloque conviene. Sin Excel, directo desde el celular.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-cc">Compute Capability (generación de la tarjeta)</label><select id="oc-cc"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="oc-t">threads por bloque</label><input id="oc-t" type="number" min="1" max="1024" step="32" class="tn-ltr"></div>
+      <div class="field"><label for="oc-r">Registros por thread</label><input id="oc-r" type="number" min="0" max="255" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="oc-s">shared memory por bloque (bytes)</label><input id="oc-s" type="number" min="0" step="1024" class="tn-ltr"></div>
+    <p class="note">Los registros y la shared memory aparecen en la salida de <code>nvcc --resource-usage</code> o en Nsight Compute.</p>
+  </form>
+  <div class="tn-big"><b id="oc-pct">0%</b><span id="oc-sub"></span></div>
+  <ul class="oc-lims" id="oc-lims"></ul>
+  <p class="oc-tip" id="oc-tip"></p>
+  <div class="oc-chart" id="oc-chart" aria-hidden="true"></div>
+  <div class="oc-ax" aria-hidden="true"><span>32</span><span>threads por bloque</span><span>1024</span></div>
+  <p class="note" id="oc-best"></p>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar el resultado</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">Volver al ejemplo</button>
+  </div>
+  <p class="disclaimer">Una ocupación alta no siempre significa un kernel más rápido. A veces gana el 50% con más registros. La calculadora sigue las tablas de la CUDA Programming Guide; para una medición real, use Nsight Compute.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora CUDA Occupancy en el navegador, sin el Excel de NVIDIA. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculadora de Occupancy para CUDA, sin Excel</h2>
+  <p>Elija la Compute Capability de la tarjeta, cuántos threads hay en el bloque, cuántos registros por thread y cuánta shared memory por bloque. La calculadora muestra cuánto del SM llena el kernel, qué lo limita y qué tamaño de bloque rinde más.</p>
+  <h3>De dónde se sacan los números</h3>
+  <p>Los registros y la shared memory aparecen en la salida de nvcc --resource-usage o en Nsight Compute. El cálculo sigue las tablas de la CUDA Programming Guide y reemplaza la antigua hoja de Excel de NVIDIA.</p>
+  <p>Una ocupación alta no siempre significa un kernel más rápido, y a veces gana el 50% con más registros. Para una medición real: Nsight Compute. Para aprender desde cero: <a class="gold" href="/kelim/tichnut/maslul/">ruta de aprendizaje de GPU y CUDA</a>.</p>
+  <h3>Qué es Occupancy</h3>
+  <p>Cada SM de la tarjeta puede mantener una cantidad limitada de warps a la vez. La ocupación (occupancy) es la relación entre los warps activos y el máximo. Cuando hay muchos warps, la tarjeta esconde el tiempo de espera a la memoria: mientras un warp espera, otro trabaja.</p>
+  <h3>Qué limita el kernel</h3>
+  <p>Tres cosas: la cantidad de threads por bloque, la cantidad de registros por thread y la cantidad de shared memory por bloque. La calculadora muestra cuál de ellas es el cuello de botella, para que sepa qué cambiar.</p>
+  <h3>Cómo se usa</h3>
+  <p>Elija la generación de la tarjeta e ingrese threads por bloque, registros por thread y shared memory por bloque. Obtiene el porcentaje de ocupación, qué lo limita y qué tamaño de bloque rinde más. "Volver al ejemplo" restaura los valores iniciales. El cálculo se hace en el navegador, sin Excel y sin instalar nada.</p>
+  <h3>Gratis y sin registro</h3>
+  <p>Aquí no hay suscripción, ni versión premium, ni anuncios. La herramienta se creó como un acto de jésed (bondad), para todo el que la necesite, y se ejecuta en su navegador. La mejor forma de ayudar es enviar el enlace a quien pueda ahorrar tiempo con ella, o <a class="gold" href="/kelim/bakasha/">contarnos qué más falta</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Qué es la ocupación (occupancy) en CUDA?</summary><p>Es la relación entre los warps activos en el SM y el máximo que puede mantener. Más warps ayudan a esconder la espera a la memoria.</p></details>
+  <details><summary>¿Qué limita la ocupación?</summary><p>Una de tres cosas: la cantidad de threads por bloque, los registros por thread o la shared memory por bloque. La calculadora muestra cuál la frena.</p></details>
+  <details><summary>¿Qué tamaño de bloque conviene?</summary><p>La calculadora muestra un gráfico de todos los tamaños y marca el mejor para los datos que ingresó. Conviene también medir, porque no siempre es la opción más rápida.</p></details>
+  <details><summary>¿Funciona en el celular?</summary><p>Sí. Todo en el navegador, gratis y sin registro.</p></details>
+  <details><summary>¿Cuál es un buen tamaño de bloque en CUDA?</summary><p>Normalmente un múltiplo de 32, como 128 o 256. La calculadora muestra qué tamaño da la ocupación más alta para su tarjeta.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->
