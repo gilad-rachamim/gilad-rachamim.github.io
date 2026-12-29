@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/geut-veshefel/ru/",
+ "steps": [
+  {
+   "fill": ".g108f-day",
+   "value": "15"
+  }
+ ],
+ "expect": {
+  "selector": ".g108f-tinfo",
+  "contains": "День 15 месяца (полнолуние)"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/maagal-hashmali/ru/",
+ "steps": [
+  {
+   "click": "#g108e-sw"
+  }
+ ],
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "Горят 0 из"
+ },
+ "timeout": 30
+}

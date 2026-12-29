@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/atom/ru/",
+ "steps": [
+  {
+   "select": "#g108e-el",
+   "value": "8"
+  }
+ ],
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "Атомный номер 8,"
+ },
+ "timeout": 30
+}
