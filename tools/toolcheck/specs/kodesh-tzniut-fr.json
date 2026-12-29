@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzniut/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Couvre-chef à l’intérieur de la maison\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

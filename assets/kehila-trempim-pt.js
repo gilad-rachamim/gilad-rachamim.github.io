@@ -59,7 +59,7 @@
   function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
   function dayLabel(s) {
     if (s === addDays(0)) return 'hoy';
-    if (s === addDays(1)) return 'mañana';
+    if (s === addDays(1)) return 'manhã';
     var d = new Date(s + 'T12:00:00');
     return 'dia ' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1);
   }

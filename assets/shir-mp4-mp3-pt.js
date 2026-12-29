@@ -34,18 +34,18 @@
     var au = $('mm-audio'); au.hidden = true; au.removeAttribute('src'); try { au.load(); } catch (e) {}
   }
   function info() {
-    $('mm-info').textContent = (isSample ? 'Video de ejemplo (15 segundos): conviértalo ahora o elija el suyo' : file.name + ' · ' + mb(file.size)) +
-      (audio && audioFor === (isSample ? 'sample' : file) ? ' · duración del sonido ' + fmtT(audio.duration) : '');
+    $('mm-info').textContent = (isSample ? 'Vídeo de exemplo (15 segundos): converta agora ou escolha o seu' : file.name + ' · ' + mb(file.size)) +
+      (audio && audioFor === (isSample ? 'sample' : file) ? ' · duração do som ' + fmtT(audio.duration) : '');
   }
 
   // ---- טווח (לא חובה): רק קטע מהסרטון
   function range(d) {
     if (!$('mm-part').checked) return { a: 0, b: d };
     var a = parseT($('mm-from').value), b = parseT($('mm-to').value);
-    if (isNaN(a)) return { error: 'No se entendió la hora de inicio. Escriba, por ejemplo, 0:30 o 1:05:00.' };
-    if (isNaN(b)) return { error: 'No se entendió la hora final. Escriba, por ejemplo, 2:15.' };
-    if (b <= a) return { error: 'El final debe ser posterior al inicio.' };
-    if (d && a >= d) return { error: 'El video termina en ' + fmtT(d) + ' y el inicio es posterior.' };
+    if (isNaN(a)) return { error: 'Não foi possível entender o horário de início. Digite, por exemplo, 0:30 ou 1:05:00.' };
+    if (isNaN(b)) return { error: 'Não foi possível entender o horário final. Digite, por exemplo, 2:15.' };
+    if (b <= a) return { error: 'O final deve ser posterior ao início.' };
+    if (d && a >= d) return { error: 'O vídeo termina em ' + fmtT(d) + ' e o início é posterior.' };
     return { a: a, b: d ? Math.min(b, d) : b };
   }
   function check() {
@@ -53,14 +53,14 @@
     var r = range(audio ? audio.duration : 0), el = $('mm-plan');
     if (r.error) { el.textContent = r.error; el.className = 'kd-plan warn'; }
     else if ($('mm-part').checked) { el.textContent = 'Fragmento conservado: ' + fmtT(r.a) + '–' + fmtT(r.b) + '.'; el.className = 'kd-plan'; }
-    else { el.textContent = 'Se conservará toda la pista de audio del video, en MP3 de calidad ' + $('mm-q').value + '.'; el.className = 'kd-plan'; }
+    else { el.textContent = 'Toda a faixa de áudio do vídeo será mantida, em MP3 de qualidade ' + $('mm-q').value + '.'; el.className = 'kd-plan'; }
     $('mm-go').disabled = busy || !!r.error;
   }
 
   function useFile(f) {
     if (!f) return;
     if (!/^(video|audio)\//.test(f.type) && !/\.(mp4|m4v|mov|webm|mkv|3gp|avi|m4a|aac|wav|ogg|opus|flac|mp3)$/i.test(f.name)) {
-      msg('Esto no parece un video. Elija un archivo de video, por ejemplo un MP4 del teléfono.', 'warn'); return;
+      msg('Isto não parece um vídeo. Escolha um arquivo de vídeo, por exemplo um MP4 do celular.', 'warn'); return;
     }
     file = f; isSample = false; audio = null; audioFor = null; reset(); msg('', ''); info(); check(); used('file');
     var v = $('mm-video'); if (v.src && v.src.indexOf('blob:') === 0) URL.revokeObjectURL(v.src);
@@ -101,26 +101,26 @@
 
   $('mm-go').addEventListener('click', function () {
     if (busy) return;
-    busy = true; reset(); check(); msg(isSample ? 'Cargando el video de ejemplo y extrayendo el sonido…' : 'Extrayendo el sonido del video…', '');
+    busy = true; reset(); check(); msg(isSample ? 'Carregando o vídeo de exemplo e extraindo o som…' : 'Extraindo o som do vídeo…', '');
     var p = $('mm-prog'), kbps = +$('mm-q').value || 192, sec = 0;
     decode().then(function (b) {
       info();
       var r = range(b.duration);
       if (r.error) throw { he: r.error };
       var s = slice(b, r); sec = s.sec;
-      msg('Codificando en MP3…', ''); p.hidden = false; p.value = 0;
+      msg('Codificando em MP3…', ''); p.hidden = false; p.value = 0;
       if (!worker) worker = new Worker('/assets/shir-chituch-enc.js');
       return new Promise(function (ok, bad) {
         // 60 שניות בלי שום הודעה מהמקודד = הקובץ שלו חסום או תקוע
         var t = null;
-        function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; bad({ he: 'No se pudo cargar el codificador. Revise la conexión a Internet e inténtelo de nuevo.' }); }
+        function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; bad({ he: 'Não foi possível carregar o codificador. Verifique a conexão com a Internet e tente de novo.' }); }
         function kick() { clearTimeout(t); t = setTimeout(lost, 60000); }
         kick();
         worker.onmessage = function (e) {
           var d = e.data;
           kick();
           if (d.p != null) p.value = d.p;
-          if (d.error) { clearTimeout(t); bad({ he: 'No se pudo preparar el archivo. Pruebe con un fragmento más corto o recargue la página.' }); }
+          if (d.error) { clearTimeout(t); bad({ he: 'Não foi possível preparar o arquivo. Tente um trecho mais curto ou recarregue a página.' }); }
           else if (d.blob) { clearTimeout(t); ok(d.blob); }
         };
         worker.onerror = lost;
@@ -133,14 +133,14 @@
       var au = $('mm-audio'); au.src = url; au.hidden = false;
       $('mm-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([bl], outName, { type: 'audio/mpeg' })] }));
       $('mm-size').textContent = mb(bl.size) + ' · ' + fmtT(sec) + ' · ' + kbps + ' kbps';
-      msg(isSample ? '¡Listo! Era un ejemplo: ahora elija su propio video arriba.' : '¡Listo! El sonido se extrajo del video en su dispositivo; no se envió nada a Internet.', 'ok');
+      msg(isSample ? 'Pronto! Era um exemplo: agora escolha o seu próprio vídeo acima.' : 'Pronto! O som foi extraído do vídeo no seu dispositivo; nada foi enviado para a Internet.', 'ok');
       try { localStorage.setItem(KEY, JSON.stringify({ q: kbps, ch: $('mm-ch').value })); } catch (e) {}
       used(isSample ? 'sample' : 'convert');
     }).catch(function (e) {
-      var t = e && e.he ? e.he : e && e.message === 'load' ? 'No se pudo cargar el video de ejemplo. Revise la conexión a Internet e inténtelo de nuevo.' :
-        e && e.message === 'old' ? 'Este navegador es demasiado antiguo. Abra la página con una versión reciente de Chrome, Edge, Safari o Firefox.' :
-        e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'El video es demasiado largo para la memoria del dispositivo. Pruebe con «Solo una parte del video», o use una computadora en lugar del teléfono.' :
-        'No se encontró ninguna pista de audio legible en este archivo. Tal vez el video no tiene sonido, o está en un formato que el navegador no reconoce (un AVI antiguo, por ejemplo). Pruebe con un video MP4 o MOV.';
+      var t = e && e.he ? e.he : e && e.message === 'load' ? 'Não foi possível carregar o vídeo de exemplo. Verifique a conexão com a Internet e tente novamente.' :
+        e && e.message === 'old' ? 'Este navegador é antigo demais. Abra a página com uma versão recente do Chrome, Edge, Safari ou Firefox.' :
+        e && /memory|allocation|RangeError/i.test(String(e.name) + String(e.message)) ? 'O vídeo é longo demais para a memória do dispositivo. Tente «Só uma parte do vídeo» ou use um computador em vez do celular.' :
+        'Não foi encontrada nenhuma faixa de áudio legível neste arquivo. Talvez o vídeo não tenha som ou esteja em um formato que o navegador não reconhece (um AVI antigo, por exemplo). Tente um vídeo MP4 ou MOV.';
       msg(t, 'warn');
     }).then(function () { busy = false; $('mm-prog').hidden = true; check(); });
   });

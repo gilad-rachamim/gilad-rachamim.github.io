@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shinui-makom/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"I stepped out to the balcony\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

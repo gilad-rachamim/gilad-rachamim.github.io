@@ -19,7 +19,7 @@
  ],
  "expect": {
   "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3)",
-  "contains": "Duração estimada do voo de Israel para Atenas: 2 horas y 5 m"
+  "contains": "Duração estimada do voo de Israel para Atenas: 2 horas e 5 m"
  },
  "inherit": false
 }

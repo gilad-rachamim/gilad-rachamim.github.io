@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/shir/karaoke/shirim/",
+ "steps": [
+  {
+   "fill": "#ko-find",
+   "value": "אלקנטרה"
+  }
+ ],
+ "expect": {
+  "selector": "#ko-count",
+  "matches": "נמצאו \\d+ שירים"
+ }
+}

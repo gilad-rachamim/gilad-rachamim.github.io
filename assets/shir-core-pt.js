@@ -11,12 +11,12 @@
   // ---------- שיר הדוגמה (מקורי, נכתב לכלי הזה) ----------
   function example() {
     return {
-      id: 'demo', demo: 1, title: 'Una nueva mañana', author: '', topic: 'Una nueva mañana después de un tiempo difícil', forWhom: 'Para mí', mood: 'תקווה', rhyme: 'yes',
-      answers: { what: 'Pasé por un tiempo difícil, noches sin dormir', felt: 'Que estaba estancado, sin avanzar', helped: 'Mamá, y el sol de la mañana', say: 'Que se puede volver a empezar', one: 'Cada mañana es un comienzo' },
+      id: 'demo', demo: 1, title: 'Uma nova manhã', author: '', topic: 'Uma nova manhã depois de um tempo difícil', forWhom: 'Para mí', mood: 'תקווה', rhyme: 'yes',
+      answers: { what: 'Passei por um tempo difícil, noites sem dormir', felt: 'Que eu estava parado, sem avançar', helped: 'Mãe, e o sol da manhã', say: 'Que é possível recomeçar', one: 'Cada manhã é um começo' },
       parts: [
-        { id: 'v1', type: 'verse', lines: [{ t: 'Abro al día mi ventana' }, { t: 'Ya la noche quedó atrás' }, { t: 'Tengo fuerza en la mañana' }, { t: 'Para andar un poco más' }] },
-        { id: 'c', type: 'chorus', lines: [{ t: 'Nace una nueva mañana' }, { t: 'Y el sol me vuelve a llamar' }, { t: 'Lo pasado ya no daña' }, { t: 'Aquí estoy para cantar' }] },
-        { id: 'v2', type: 'verse', lines: [{ t: 'Mamá me da una sonrisa' }, { t: 'Y el café en la mano está' }, { t: 'El camino no da prisa' }, { t: 'Y alguien conmigo va' }] }
+        { id: 'v1', type: 'verse', lines: [{ t: 'Abro al día mi ventana' }, { t: 'Ya la noche quedó atrás' }, { t: 'Tenho força na manhã' }, { t: 'Para andar um pouco mais' }] },
+        { id: 'c', type: 'chorus', lines: [{ t: 'Nasce uma nova manhã' }, { t: 'E o sol me chama de novo' }, { t: 'O passado já não machuca' }, { t: 'Aqui estou para cantar' }] },
+        { id: 'v2', type: 'verse', lines: [{ t: 'Mamãe me dá um sorriso' }, { t: 'E o café está na mão' }, { t: 'O caminho não tem pressa' }, { t: 'E alguém vai comigo' }] }
       ],
       order: ['v1', 'c', 'v2', 'c'],
       updated: Date.now()
@@ -124,7 +124,7 @@
   }
 
   // ---------- העוזר (Workers AI דרך kelim-shir) ----------
-  var REST = 'El asistente está descansando por hoy. Puede seguir escribiendo; volverá mañana.';
+  var REST = 'O assistente está descansando por hoje. Você pode continuar escrevendo; ele voltará amanhã.';
   function songForHelp(song) {
     return { topic: song.topic, forWhom: song.forWhom, mood: song.mood, rhyme: song.rhyme,
       answers: Object.keys(song.answers || {}).map(function (k) { return song.answers[k]; }).filter(Boolean),

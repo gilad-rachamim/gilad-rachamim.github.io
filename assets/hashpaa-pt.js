@@ -64,7 +64,7 @@
   }
 
   /* ---------- 2. "לא רוצה" זה צורך ---------- */
-  var SIT = [['shiurim', 'fazer a lição de casa'], ['miklachat', 'bañarse'], ['lishon', 'ir para a cama'], ['gan', 'ir para a creche ou para a escola'], ['lesader', 'arrumar o quarto'], ['lehitlabesh', 'se vestir de manhã'], ['kita', 'trabalhar em sala de aula (para um aluno)'], ['seuda', 'vir para o almoço em família'], ['other', 'outra coisa (escreva abaixo)']];
+  var SIT = [['shiurim', 'fazer a lição de casa'], ['miklachat', 'tomar banho'], ['lishon', 'ir para a cama'], ['gan', 'ir para a creche ou para a escola'], ['lesader', 'arrumar o quarto'], ['lehitlabesh', 'se vestir de manhã'], ['kita', 'trabalhar em sala de aula (para um aluno)'], ['seuda', 'vir para o almoço em família'], ['other', 'outra coisa (escreva abaixo)']];
   var AGE = [['katan', 'Pequeno (2–6 anos)'], ['yeled', 'Criança (7–11 anos)'], ['naar', 'Adolescente (12 anos ou mais)']];
   var SITN = {}; SIT.forEach(function (x) { SITN[x[0]] = x[1]; });
   function loRotze(d) {

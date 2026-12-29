@@ -110,7 +110,7 @@
       if (finished) return; finished = true;
       var v = T.mode === 'phone' ? -1 : T.me, iWon = ov.w.indexOf(v) >= 0, all = names();
       var wn = ov.w.map(function (s) { return all[s]; }), many = ov.w.length > 1;
-      var head = CH.t({he: (many ? 'Vencedores: ' : 'Vencedor: ') + wn.join(' y '), en: (many ? 'Winners: ' : 'Winner: ') + wn.join(' and '), es: (many ? 'Vencedores: ' : 'Vencedor: ') + wn.join(' y '), ru: (many ? 'Победители: ' : 'Победитель: ') + wn.join(' и ')});
+      var head = CH.t({he: (many ? 'Vencedores: ' : 'Vencedor: ') + wn.join(' e '), en: (many ? 'Winners: ' : 'Winner: ') + wn.join(' and '), es: (many ? 'Vencedores: ' : 'Vencedor: ') + wn.join(' e '), ru: (many ? 'Победители: ' : 'Победитель: ') + wn.join(' и ')});
       if (T.mode === 'phone' || !iWon) {
         if (T.mode !== 'phone' && v >= 0) CH.used(TOOL, 'end', { mode: T.mode, r: 'lose' });
         $('tb-win').innerHTML = '<div class="ch-win"><h2>' + (T.mode === 'phone' ? '🏆 ' + esc(head) + '!' : v < 0 ? '🏁 ' + esc(head) + '!' : CH.t({he: '💪 ', en: '💪 ', es: '💪 ', ru: '💪 '}) + esc(head)) + '</h2><p class="ch-hint">' + (ov.text || '') + CH.t({he: '</p><div class="ch-next"><button class="btn btn-gold" type="button" id="tb-again">Nova partida</button></div></div>', en: '</p><div class="ch-next"><button class="btn btn-gold" type="button" id="tb-again">New game</button></div></div>', es: '</p><div class="ch-next"><button class="btn btn-gold" type="button" id="tb-again">Nova partida</button></div></div>', ru: '</p><div class="ch-next"><button class="btn btn-gold" type="button" id="tb-again">Новая игра</button></div></div>'});

@@ -7,7 +7,7 @@
   var status = function (t) { var e = $('[data-status]'); if (e) e.textContent = t; };
   var on = function (s, ev, f) { var e = $(s); if (e) e.addEventListener(ev, f); };
   var copy = function (text) {
-    var fail = function () { status('Nous n\'avons pas pu le copier. Sélectionnez le texte et copiez-le manuellement.'); };
+    var fail = function () { status('La copie a échoué. Sélectionnez le texte et copiez-le manuellement.'); };
     if (!navigator.clipboard) return fail();
     navigator.clipboard.writeText(text).then(function () { status('Copié.'); }, fail);
   };
@@ -17,11 +17,11 @@
     var R = JSON.parse($('script[data-json]').textContent), n = $('[data-g73-n]'), list = $('[data-items]'), lines = [];
     var FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
     var amount = function (v, unit) {
-      if (unit === 'grammes') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
+      if (unit === 'g' || unit === 'grammes') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
-    var FORMS = [['tasse', 'tasses'], ['cuillère à soupe', 'cuillères à soupe'], ['cuillère à café', 'cuillères à café']];
+    var FORMS = [['verre', 'verres'], ['tasse', 'tasses'], ['cuillère à soupe', 'cuillères à soupe'], ['cuillère à café', 'cuillères à café']];
     var unitFor = function (v, unit) {
       var f = FORMS.filter(function (x) { return x.indexOf(unit) > -1; })[0];
       return f ? f[Math.round(v * 4) / 4 > 1 ? 1 : 0] : unit;
@@ -52,8 +52,8 @@
     var boxes = $$('[data-g73-c]'), KEY = 'g73-' + location.pathname, save = kind === 'check';
     var count = function () {
       var c = boxes.filter(function (b) { return b.checked; }).length;
-      if (save) status('Terminé ' + c + ' sur ' + boxes.length + ' étapes.');
-      else status(c === boxes.length ? 'Vous avez vérifié les sept conditions. Toutefois, dans un cas concret, demandez l\'avis d\'un rabbin avant de parler.' : 'Vérifié ' + c + ' sur ' + boxes.length + '. Tant qu\'il manque ne serait-ce qu\'une condition, ne le dites pas.');
+      if (save) status('Terminé : ' + c + ' sur ' + boxes.length + ' étapes.');
+      else status(c === boxes.length ? 'Vous avez coché les sept conditions. Même ainsi, dans un cas concret, on demande à un rav avant de raconter.' : 'Cochées : ' + c + ' sur ' + boxes.length + '. Tant qu’il manque une seule condition, on ne raconte pas.');
       if (save) try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (b) { return b.checked ? 1 : 0; }))); } catch (e) {}
     };
     if (save) try { JSON.parse(localStorage.getItem(KEY) || '[]').forEach(function (v, i) { if (boxes[i]) boxes[i].checked = !!v; }); } catch (e) {}
@@ -70,16 +70,16 @@
       if (!facts.length) { status('Écrivez au moins un fait.'); doc.textContent = ''; return; }
       doc.textContent = [
         'Déclaration sous serment', '',
-        'Je soussigné(e), ' + val('name') + ', numéro de carte d\'identité ' + val('tz') + ', demeurant à ' + val('addr') + ', ayant été averti(e) que je dois dire la vérité et que je serai passible des sanctions prévues par la loi si je ne le fais pas, déclare par écrit ce qui suit :', '',
-        '1. La présente déclaration est faite dans l\'affaire ' + val('subject') + '.',
+        'Je soussigné(e), ' + val('name') + ', numéro d’identité ' + val('tz') + ', demeurant rue ' + val('addr') + ', après avoir été averti(e) que je dois déclarer la vérité et que je serai passible des peines prévues par la loi si je ne le fais pas, déclare par écrit ce qui suit : ', '',
+        '1. La présente déclaration est faite concernant ' + val('subject') + '.',
         facts.map(function (f, i) { return (i + 2) + '. ' + f; }).join('\n'),
-        (facts.length + 2) + '. Je confirme que ce nom est le mien, que cette signature est la mienne et que le contenu de ma déclaration est vrai.', '',
-        'Date : ______________          Signature du déclarant : ______________', '',
+        (facts.length + 2) + '. Ceci est mon nom, ceci est ma signature et le contenu de ma déclaration est vrai.', '',
+        'Date : ______________          Signature du déclarant / de la déclarante : ______________', '',
         'Attestation',
-        'Je soussigné(e), ______________, avocat (numéro d\'inscription ______________), certifie qu\'à la date du ______________ a comparu devant moi ' + val('name') + ', que j\'ai identifié(e) par son numéro de carte d\'identité ' + val('tz') + ', et qu\'après l\'avoir averti(e) qu\'il/elle doit dire la vérité et qu\'il/elle serait passible des sanctions prévues par la loi en cas de manquement, il/elle a confirmé que sa déclaration est vraie et l\'a signée en ma présence.', '',
+        'Je soussigné(e) ______________, avocat(e) (n° de licence ______________), atteste que le ______________ a comparu devant moi ' + val('name') + ', que j’ai identifié(e) au moyen de la carte d’identité portant le numéro ' + val('tz') + ', et après l’avoir averti(e) qu’il/elle devait déclarer la vérité et qu’il/elle serait passible des peines prévues par la loi s’il/elle ne le faisait pas, il/elle a confirmé l’exactitude de sa déclaration et l’a signée devant moi.', '',
         'Signature et cachet : ______________'
       ].join('\n');
-      status('Le projet est prêt. Ne signez pas avant d\'être face à une personne habilitée à recueillir l\'avertissement.');
+      status('Le brouillon est prêt. Ne signez pas avant d’être devant une personne habilitée à vous avertir.');
     };
     on('[data-g73-make]', 'click', make);
     on('[data-g73-copy]', 'click', function () { if (!doc.textContent) make(); if (doc.textContent) copy(doc.textContent); });

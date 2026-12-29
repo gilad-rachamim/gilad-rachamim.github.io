@@ -235,7 +235,7 @@
     var dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
     var min = (7 - dow) * 1440 - (+p.hour) * 60 - (+p.minute);
     var d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
-    return d ? (d === 1 ? '1 dia' : d + ' dias') + ' y ' + h + ' horas' : h + ' horas e ' + (min % 60) + ' minutos';
+    return d ? (d === 1 ? '1 dia' : d + ' dias') + ' e ' + h + ' horas' : h + ' horas e ' + (min % 60) + ' minutos';
   }
   // לוחות עם כתובת קצרה משלהם: התצוגה המקדימה בווטסאפ מציגה את שם הלוח, ומסך הפעילים פתוח
   var SHORT = { h6rsbwr2: { url: 'https://hakelim.com/tzav/', text: '🔥 O dever da hora! Estudamos até terminar\nEscolha uma parte pequena: Tanach, Mishná, um fólio da Guemará, Halachá ou Rambam. Estude, marque «Estudei» e, juntos, completamos livros inteiros.\nAlguns minutos, cada um no seu ritmo.\nGrátis, sem cadastro, sem anúncios.\nEscolha uma parte e participe:\n' } };

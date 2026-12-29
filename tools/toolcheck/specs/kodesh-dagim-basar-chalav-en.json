@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/dagim-basar-chalav/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Fish with meat\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

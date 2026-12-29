@@ -59,19 +59,19 @@
     if (smp) { a = 4; b = 14; }
     else { a = 0; b = Math.min(d, 30); }
     peaks = null; draw(); sync();
-    $('ch-name').textContent = (smp ? 'Melodía de ejemplo' : nm) + ' · ' + fmtT(d) + (smp ? ' – elija su música arriba' : '');
+    $('ch-name').textContent = (smp ? 'Melodía de ejemplo' : nm) + ' · ' + fmtT(d) + (smp ? ' – escolha sua música acima' : '');
     $('ch-go').disabled = false; $('ch-play').disabled = false;
   }
   function useFile(f) {
     if (!f) return;
-    if (!/^audio\/|^video\//i.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|3gp|amr|wma)$/i.test(f.name)) { msg('Elija un archivo de audio, por ejemplo MP3 o M4A.', 'warn'); return; }
+    if (!/^audio\/|^video\//i.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|3gp|amr|wma)$/i.test(f.name)) { msg('Escolha um arquivo de áudio, por exemplo MP3 ou M4A.', 'warn'); return; }
     msg('Leyendo la música…', ''); used('file');
     f.arrayBuffer().then(function (ab) {
       var c = ctx || (ctx = new AC());
       return new Promise(function (ok, bad) { var p = c.decodeAudioData(ab, ok, bad); if (p && p.catch) p.catch(bad); });
     }).then(function (b2) {
       setBuf(b2, f.name, false); msg('', '');
-    }).catch(function () { msg('No se pudo leer el archivo. El navegador no reconoce este formato: pruebe con MP3, M4A o WAV.', 'warn'); });
+    }).catch(function () { msg('Não foi possível ler o arquivo. O navegador não reconhece este formato: tente MP3, M4A ou WAV.', 'warn'); });
   }
   $('ch-file').addEventListener('change', function () { useFile(this.files[0]); this.value = ''; });
   var drop = $('ch-drop');
@@ -98,7 +98,7 @@
     var dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 320, H = cv.clientHeight || 120;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); peaks = null; }
     g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.clearRect(0, 0, W, H);
-    if (!buf) { g2.fillStyle = css('--muted', '#999'); g2.font = '14px sans-serif'; g2.textAlign = 'center'; g2.fillText('Preparando una melodía de ejemplo…', W / 2, H / 2); return; }
+    if (!buf) { g2.fillStyle = css('--muted', '#999'); g2.font = '14px sans-serif'; g2.textAlign = 'center'; g2.fillText('Preparando uma melodia de exemplo…', W / 2, H / 2); return; }
     if (!peaks || peaks.length !== Math.round(W)) peaks = computePeaks(Math.round(W));
     var d = dur(), xa = a / d * W, xb = b / d * W, gold = css('--gold', '#d8b25a');
     g2.fillStyle = 'rgba(216,178,90,.16)'; g2.fillRect(xa, 0, xb - xa, H);
@@ -134,7 +134,7 @@
 
   function sync() {
     $('ch-start').value = fmtT(a); $('ch-end').value = fmtT(b);
-    $('ch-len').textContent = 'Duración del fragmento: ' + fmtT(b - a).replace(/^0:/, '') + (b - a >= 60 ? '' : ' segundos');
+    $('ch-len').textContent = 'Duração do trecho: ' + fmtT(b - a).replace(/^0:/, '') + (b - a >= 60 ? '' : ' segundos');
     $('ch-start').classList.remove('bad'); $('ch-end').classList.remove('bad');
   }
   function fromInputs() {
@@ -144,7 +144,7 @@
     if (!ok) return;
     a = s; b = Math.min(e, dur()); reset(); draw();
     $('ch-start').classList.remove('bad'); $('ch-end').classList.remove('bad');
-    $('ch-len').textContent = 'Duración del fragmento: ' + fmtT(b - a).replace(/^0:/, '') + (b - a >= 60 ? '' : ' segundos');
+    $('ch-len').textContent = 'Duração do trecho: ' + fmtT(b - a).replace(/^0:/, '') + (b - a >= 60 ? '' : ' segundos');
   }
   $('ch-start').addEventListener('change', fromInputs); $('ch-end').addEventListener('change', fromInputs);
   [].forEach.call(document.querySelectorAll('[data-ch-len]'), function (btn) {
@@ -168,7 +168,7 @@
   // ---- השמעה של הקטע, עם הכניסה והיציאה ההדרגתיות
   function stop() {
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
-    cancelAnimationFrame(raf); $('ch-play').textContent = '▶ Escuchar el fragmento'; draw();
+    cancelAnimationFrame(raf); $('ch-play').textContent = '▶ Ouvir o trecho'; draw();
   }
   $('ch-play').addEventListener('click', function () {
     if (!buf) return;
@@ -200,13 +200,13 @@
   }
   $('ch-go').addEventListener('click', function () {
     if (!buf || busy) return;
-    stop(); reset(); busy = true; $('ch-go').disabled = true; msg('Cortando y preparando el MP3…', '');
+    stop(); reset(); busy = true; $('ch-go').disabled = true; msg('Cortando e preparando o MP3…', '');
     var p = $('ch-prog'); p.hidden = false; p.value = 0;
     var s = slice(), kbps = +$('ch-q').value || 192;
     if (!worker) worker = new Worker('/assets/shir-chituch-enc.js');
     // 60 שניות בלי שום הודעה מהמקודד = הקובץ שלו חסום או תקוע
     var t = null;
-    function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; busy = false; $('ch-go').disabled = false; p.hidden = true; msg('No se pudo cargar el codificador. Revise la conexión a Internet e inténtelo de nuevo.', 'warn'); }
+    function lost() { clearTimeout(t); if (worker) worker.terminate(); worker = null; busy = false; $('ch-go').disabled = false; p.hidden = true; msg('Não foi possível carregar o codificador. Verifique a conexão com a Internet e tente de novo.', 'warn'); }
     function kick() { clearTimeout(t); t = setTimeout(lost, 60000); }
     kick();
     worker.onmessage = function (e) {
@@ -215,14 +215,14 @@
       if (d.p != null) p.value = d.p;
       if (!d.blob && !d.error) return;
       clearTimeout(t); busy = false; $('ch-go').disabled = false; p.hidden = true;
-      if (d.error) { msg('No se pudo preparar el archivo. Pruebe con un fragmento más corto o actualice la página.', 'warn'); return; }
+      if (d.error) { msg('Não foi possível preparar o arquivo. Tente um trecho mais curto ou atualize a página.', 'warn'); return; }
       blob = d.blob; url = URL.createObjectURL(blob);
       var bn = (isSample ? 'Melodía de ejemplo' : name.replace(/\.[^.]+$/, '')).replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Música';
       outName = bn + ' - cortado.mp3';
       var dl = $('ch-dl'); dl.href = url; dl.download = outName; dl.hidden = false;
       $('ch-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], outName, { type: 'audio/mpeg' })] }));
       $('ch-size').textContent = mb(blob.size) + ' · ' + fmtT(b - a).replace(/^0:/, '') + (b - a >= 60 ? '' : ' segundos') + ' · ' + kbps + ' kbps';
-      msg(isSample ? '¡Listo! Era un ejemplo: ahora elija su música arriba.' : '¡Listo! El fragmento se cortó en su dispositivo. Para iPhone, vea la explicación más abajo.', 'ok');
+      msg(isSample ? 'Pronto! Era um exemplo: agora escolha sua música acima.' : 'Pronto! O trecho foi cortado no seu dispositivo. Para iPhone, veja a explicação abaixo.', 'ok');
       try { localStorage.setItem(KEY, JSON.stringify({ q: kbps, fin: fin(), fout: fout() })); } catch (er) {}
       used(isSample ? 'sample' : 'cut');
     };
@@ -241,6 +241,6 @@
     if (sv) { if (sv.q) $('ch-q').value = sv.q; if (sv.fin != null) $('ch-fin').value = sv.fin; if (sv.fout != null) $('ch-fout').value = sv.fout; }
   } catch (e) {}
   draw();
-  var go = function () { sample().then(function (b2) { if (!buf) setBuf(b2, '', true); }).catch(function () { $('ch-name').textContent = 'Elija una música arriba para comenzar'; }); };
+  var go = function () { sample().then(function (b2) { if (!buf) setBuf(b2, '', true); }).catch(function () { $('ch-name').textContent = 'Escolha uma música acima para começar'; }); };
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
 })();

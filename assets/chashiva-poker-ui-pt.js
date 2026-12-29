@@ -329,7 +329,7 @@
     // שורת מצב באמצע
     var hint = '';
     if (show && res) {
-      var who = function (ks) { return ks.map(function (k) { return k === me ? 'Você' : nameOf(ctx, v, k); }).join(' y '); };
+      var who = function (ks) { return ks.map(function (k) { return k === me ? 'Você' : nameOf(ctx, v, k); }).join(' e '); };
       if (!res.show) hint = '<span class="win">🏆 ' + esc(who(res.w)) + ' +' + fmt(res.won[res.w[0]]) + ' – todos os demais desistiram</span>';
       else hint = '<span class="win">' + res.pots.map(function (p, i) { return '🏆 ' + (i ? 'Pote lateral: ' : '') + esc(who(p.w)) + ' +' + fmt(p.amt) + ' · ' + esc(p.cat); }).join('<br>') + '</span>';
     } else if (me >= 0 && !v.fold[me] && v.hole.length) {
