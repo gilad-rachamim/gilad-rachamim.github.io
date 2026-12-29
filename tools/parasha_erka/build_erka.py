@@ -95,9 +95,10 @@ def halacha_box(d):
     h = d.get("halacha")
     if not h:
         return ""
-    rows = "".join('<div class="qa"><p class="q"><b>שאלה:</b> %s</p><p><b>תשובה:</b> %s</p><p class="src">מקור: %s</p></div>'
-                   % (E(q["q"]), E(q["a"]), E(q["source"])) for q in h["items"])
-    return '<section class="hal"><h2 class="sec">שאלות ותשובות בהלכה</h2>%s<p class="rav">%s</p></section>' % (rows, E(HALACHA_END))
+    rows = list(('<div class="qa"><p class="q"><b>שאלה:</b> %s</p><p><b>תשובה:</b> %s</p><p class="src">מקור: %s</p></div>'
+                   % (E(q["q"]), E(q["a"]), E(q["source"])) for q in h["items"]))
+    return ('<section class="hal"><div class="keep"><h2 class="sec">שאלות ותשובות בהלכה</h2>%s</div>%s<p class="rav">%s</p></section>'
+            % (rows[0], "".join(rows[1:]), E(HALACHA_END)))
 
 
 E = html.escape
@@ -185,8 +186,8 @@ def render(d, zm=None):
 <section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>%(dlabel)s</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
 %(halacha)s
 %(story)s
-<section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
-<section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
+<section class="quiz keep"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בסוף הערכה – לא מציצים!</p><div class="lvs">%(quiz)s</div></section>
+<section class="ans keep"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
 <div class="share">%(qr)s<div><b>קיבלתם את הערכה מחבר?</b><br>כל יום חמישי ערכה חדשה למייל, בחינם.<br>סורקים את הקוד או נכנסים: <a href="%(site)s?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></div></div>
 <p class="give"><b>להקדיש את הערכה של שבוע הבא</b>, לעילוי נשמת, לרפואה או להצלחה, בכל סכום<br>ביט / פייבוקס 058-404-9049 · <a href="%(hak)s">לטופס ההקדשה</a></p>
@@ -261,7 +262,9 @@ header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt
 .ask{background:#fff;border:2px solid var(--navy);border-radius:9px;padding:2px 10px}.ask b{display:inline-block;background:var(--navy);color:var(--gold2);border-radius:99px;padding:0 9px;margin-inline-end:4px;font-weight:900}
 .src{font-size:9.5pt;color:var(--mut);margin:3px 0 0!important}
 .sec{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);border-radius:14px;padding:7px 16px;font-family:'Frank Ruhl Libre','David',serif;font-size:19pt;margin:0 0 9px;font-weight:900}
-.quiz,.ans{break-before:page}.dis{break-inside:avoid;margin-top:12px}
+/* 29.12.2026, גילעד: בלי שטחים לבנים ובלי כותרת לבד בתחתית עמוד – אין מעבר עמוד כפוי, הכותרת צמודה לתוכן */
+.lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}.lvs .lv{margin:0;padding:5px 8px 6px}.lvs .lv h3{font-size:12pt;padding:1px 10px}.lvs .lv h3 small{display:block;font-size:9pt}.lvs .lv ol{font-size:10.6pt;padding-right:16px;line-height:1.28}.lvs .lv li{margin:2px 0}
+.keep,.dis{break-inside:avoid}.quiz,.ans{margin-top:12px}.dis{margin-top:12px}
 .dis p{margin:0 0 9px}.dis ol{list-style:none;counter-reset:a;padding:0;margin:0}.dis li{counter-increment:a;position:relative;margin-bottom:9px;background:var(--sky2);border:2px solid var(--line);border-radius:10px;padding:6px 44px 6px 10px}
 .dis li:before{content:counter(a);position:absolute;right:9px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;text-align:center;line-height:26px;box-shadow:0 2px 0 var(--goldd)}
 .hal,.story{margin-top:12px}.qa{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-right:7px solid var(--blue);border-radius:14px;padding:4px 11px 5px;margin-bottom:6px}
@@ -269,7 +272,10 @@ header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt
 .story{break-inside:avoid;background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:6px 12px 8px}
 /* ערכה עם מדורי סיפור/הלכה: צפוף יותר כדי להישאר בתוך 6 עמודים, בלי לוותר על תוכן */
 body.x{font-size:11pt;line-height:1.33}.x .dt{margin-bottom:5px;padding:3px 10px 4px}.x .dt h2{font-size:13pt}.x .verse{font-size:12.6pt}
-.x .quiz{break-before:auto;margin-top:10px}.x .lv{padding:4px 12px 5px;margin-bottom:6px}.x .lv ol{font-size:11.4pt}.x .lv li{margin:2px 0}.x .sec{font-size:16pt;padding:5px 14px;margin-bottom:6px}
+.x .quiz,.x .ans{margin-top:6px}
+.x .lv{padding:3px 12px 4px;margin-bottom:5px}.x .lv h3{font-size:13pt;margin-bottom:2px}.x .lv li{margin:0}.x .note{margin-bottom:4px}
+.x footer{margin-top:6px;padding-top:5px;font-size:9.2pt;line-height:1.25;border-top-width:3px}.x footer p{margin:1px 0}.x .share{padding:3px 10px;gap:10px}.x .qr{flex-basis:60px;width:60px;height:60px;padding:2px}.x .give{padding:2px 8px}.x .gniza{font-size:9pt}
+.x .cols ol{font-size:9.8pt}.x .cols h4{margin:2px 0 1px;font-size:10.5pt}.x .cols{padding:2px 10px 4px}.x .lv{padding:4px 12px 5px;margin-bottom:6px}.x .lv ol{font-size:11.4pt}.x .lv li{margin:2px 0}.x .sec{font-size:16pt;padding:5px 14px;margin-bottom:6px}
 .x .dis li{margin-bottom:6px}.x footer{margin-top:8px;font-size:10pt}.x footer p{margin:3px 0}
 .note{margin:0 0 9px;font-weight:700;color:var(--mut)}
 .lv{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:7px 14px 8px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
@@ -277,7 +283,8 @@ body.x{font-size:11pt;line-height:1.33}.x .dt{margin-bottom:5px;padding:3px 10px
 .lv:nth-of-type(2) h3{background:var(--blue);color:#fff;box-shadow:0 3px 0 #052e82}.lv:nth-of-type(2) h3 small{color:#dbe6ff}
 .lv:nth-of-type(3) h3{background:var(--navy);color:#fff;box-shadow:0 3px 0 #000a2e}.lv:nth-of-type(3) h3 small{color:var(--gold2)}
 .lv ol{margin:0;padding-right:22px;font-size:12.6pt}.lv li{margin:5px 0}.lv li::marker{color:var(--blue);font-weight:900}
-.cols h4{display:inline-block;margin:9px 0 3px;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 14px;font-size:12.5pt;font-weight:900}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}.cols li::marker{color:var(--blue);font-weight:900}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;align-items:start;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:4px 12px 8px}.cols ol{font-size:10.5pt}.cols p{margin:2px 0}
+.cols h4{display:inline-block;margin:5px 0 3px;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 14px;font-size:12.5pt;font-weight:900}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}.cols li::marker{color:var(--blue);font-weight:900}
 footer{margin-top:14px;border-top:4px solid var(--gold);padding-top:10px;text-align:center;font-size:11pt;break-inside:avoid}
 footer p{margin:5px 0}
 .share{display:flex;align-items:center;gap:14px;text-align:right;background:var(--sky2);border:2px solid var(--navy);border-radius:16px;padding:9px 14px;box-shadow:0 3px 0 var(--navy)}

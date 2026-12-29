@@ -19,6 +19,38 @@ sys.path.append(site.getusersitepackages())
 ROOT = Path(__file__).resolve().parents[2]
 MAX_PAGES = 6
 MIN_WORDS_PER_PAGE = 40
+# 29.12.2026, גילעד: "שלא יהיה כותרות בדף קודם" ו"כמה שפחות חלקים לבנים"
+MIN_FILL = 0.85        # כל עמוד חוץ מהאחרון: התוכן מגיע לפחות ל-85% מהגובה
+MIN_FILL_LAST = 0.40   # עמוד אחרון
+FOOT = 40              # נקודות בתחתית ששייכות לכותרת התחתונה של הדף
+HEAD_PT = 14.8         # גודל גופן של כותרת מקטע (.sec)
+MIN_LINES_AFTER_HEAD = 3
+
+
+def layout_problems(doc):
+    out = []
+    for i, page in enumerate(doc, 1):
+        usable = page.rect.height - FOOT
+        lines = []
+        for b in page.get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                y0, y1 = ln["bbox"][1], ln["bbox"][3]
+                text = "".join(s["text"] for s in ln["spans"]).strip()
+                if text and y1 <= usable:
+                    lines.append((y0, y1, max(s["size"] for s in ln["spans"]), text))
+        if not lines:
+            out.append("עמוד %d ריק" % i)
+            continue
+        fill = max(l[1] for l in lines) / usable
+        need = MIN_FILL if i < len(doc) else MIN_FILL_LAST
+        if fill < need:
+            out.append("עמוד %d: שטח לבן – התוכן מגיע רק ל-%d%% (צריך %d%%)" % (i, fill * 100, need * 100))
+        for y0, y1, size, text in lines:
+            if size >= HEAD_PT and not (i == 1 and y0 < usable * 0.35):
+                below = {round(l[0] / 4) for l in lines if l[0] >= y1}
+                if len(below) < MIN_LINES_AFTER_HEAD:
+                    out.append("עמוד %d: כותרת בתחתית בלי התוכן שלה: %s" % (i, text[:40]))
+    return out
 
 
 # שמות קודש בדף מודפס נכתבים בכינוי (21.12.2026, הערת נרשם: הדף טעון גניזה)
@@ -86,6 +118,7 @@ def check(d, pdf_path):
     for i, t in enumerate(pages, 1):
         if len(t.split()) < MIN_WORDS_PER_PAGE:
             problems.append("עמוד %d כמעט ריק (%d מילים)" % (i, len(t.split())))
+    problems += layout_problems(doc)
     have = set(words(full))
     total = covered = 0
     for x in expected_strings(d):
