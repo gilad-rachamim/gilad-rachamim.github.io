@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_sudoku_lehadpasa_pt",
+ "title": "Sudoku para imprimir em PDF grátis: baixe agora",
+ "description": "Sudoku para imprimir grátis em PDF: nível fácil a muito difícil, 1 a 6 jogos por página e gabarito no final. Baixe e imprima já!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Posso baixar sudoku de graça?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pode. Escolha um nível e a quantidade de quebra-cabeças, clique em \\\"Imprimir\\\" e, na janela de impressão, escolha \\\"Salvar como PDF\\\". Você recebe um arquivo de sudoku para baixar, com página de soluções, que pode guardar no celular ou no computador e imprimir quando quiser. Sem cadastro e sem aplicativo para instalar.\"}}, {\"@type\": \"Question\", \"name\": \"Como imprimir sudoku de graça?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha um nível e quantos quebra-cabeças por página, depois clique em \\\"Imprimir ou salvar como PDF\\\". Os quebra-cabeças são novos a cada vez, e há uma página de soluções no final.\"}}, {\"@type\": \"Question\", \"name\": \"Posso salvar os quebra-cabeças como arquivo PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pode. Na janela de impressão, escolha \\\"Salvar como PDF\\\" em vez de uma impressora e depois envie o arquivo por e-mail ou pelo WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Os quebra-cabeças têm soluções?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Quando a caixa \\\"Página de soluções no final\\\" estiver marcada, é impressa uma página extra com a solução de cada quebra-cabeça, pelo número.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos quebra-cabeças posso imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 6 quebra-cabeças por página e até 5 páginas por impressão, num total de 30 quebra-cabeças. Depois, clique em \\\"Novos quebra-cabeças\\\" e imprima de novo, sem limite.\"}}, {\"@type\": \"Question\", \"name\": \"Existe sudoku para imprimir para crianças?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha 4×4 ou 6×6 e você pode trocar os números por figuras de frutas.\"}}, {\"@type\": \"Question\", \"name\": \"Os quebra-cabeças são adequados para idosos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Um quebra-cabeça grande\\\" e um nível fácil, e os números saem grandes e nítidos.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir sudoku muito difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pode. Escolha o nível muito difícil e você pode incluir uma página de soluções no final. Os quebra-cabeças são resolvidos por lógica, sem adivinhar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-kids-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-print-pt.js\" defer></script>",
+ "og_title": "Sudoku para imprimir – jogos novos a cada clique",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/pt/"
+  ],
+  [
+   "Impressão",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku para imprimir em PDF</h1>
+  <p class="sub">Escolha um nível e quantos jogos por página deseja, e imprima. Cada clique cria novos jogos, e cada jogo tem apenas uma solução.</p>
+</header>
+<div class="tool">
+  <div class="pr-ctl">
+    <span class="lbl" id="pr-size-l">Tamanho do tabuleiro</span><div class="ch-chips" id="pr-size" role="group" aria-labelledby="pr-size-l"></div>
+    <span class="lbl" id="pr-lv-l">Nível</span><div class="ch-chips" id="pr-lv" role="group" aria-labelledby="pr-lv-l"></div>
+    <span class="lbl" id="pr-per-l">Jogos por página</span><div class="ch-chips" id="pr-per" role="group" aria-labelledby="pr-per-l"></div>
+    <span class="lbl" id="pr-pages-l">Número de páginas</span><div class="ch-chips" id="pr-pages" role="group" aria-labelledby="pr-pages-l"></div>
+  </div>
+  <div class="pr-checks"><label><input type="checkbox" id="pr-sol" checked> Página de soluções no final</label><label id="pr-pics-row" hidden><input type="checkbox" id="pr-pics"> Figuras em vez de números</label></div>
+  <div class="pr-btns"><button class="btn btn-gold" type="button" id="pr-print">🖨 Imprimir ou salvar como PDF</button><button class="btn btn-line" type="button" id="pr-make">🎲 Novos jogos</button></div>
+  <p class="pr-status" id="pr-status" role="status"></p>
+  <div id="pr-sheets" aria-label="Pré-visualização da página"></div>
+  <p class="ch-hint">Para salvar como PDF: clique em "Imprimir" e, na janela de impressão, escolha "Salvar como PDF" como impressora. No celular: "Compartilhar" e depois "Imprimir".</p>
+</div>
+<nav class="gr-links sd-links" aria-label="Mais tipos de Sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diário</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Médio</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil e muito difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/" aria-current="page">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para crianças</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Solucionador de Sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku para imprimir: jogos novos a cada vez, com soluções</h2>
+  <p>A maioria dos sites oferece algumas dezenas de quebra-cabeças fixos para imprimir. Aqui, o computador gera novos quebra-cabeças a cada clique, então você nunca fica sem eles. Cada quebra-cabeça é verificado antes de ser exibido: ele tem apenas uma solução e, nos níveis fácil e médio, pode ser resolvido por lógica, sem adivinhar. Escolha um nível, quantos quebra-cabeças por página e quantas páginas, e receba no final uma página com as soluções.</p>
+  <h3>Como imprimir ou salvar em PDF</h3>
+  <p>Clique em "Imprimir ou salvar como PDF". Em um computador, abre a janela de impressão: escolha uma impressora ou "Salvar como PDF" para salvar um arquivo e enviá-lo. Em um celular Android, escolha "Salvar como PDF" no topo da janela de impressão; em um iPhone, toque em "Imprimir" e depois você pode compartilhar o arquivo. A página sai limpa, sem menus ou anúncios, e cada quebra-cabeça tem um número, para que a solução seja fácil de encontrar.</p>
+  <h3>Quantos quebra-cabeças por página escolher</h3>
+  <p><b>Um quebra-cabeça grande</b> Ideal para pessoas com baixa visão, para idosos e para quem gosta de escrever pequenas anotações em cada célula. <b>2 por página</b> é do tamanho de um jornal. <b>4 por página</b> é a escolha mais popular para um caderninho de viagem ou de férias. <b>6 por página</b> economiza papel e funciona bem em atividades de sala de aula. Você pode escolher até 5 páginas de uma vez, o que dá até 30 quebra-cabeças em uma só impressão.</p>
+  <h3>Os níveis</h3>
+  <p><b>Fácil</b>: cerca de 40 números dados, resolvidos em etapas simples. <b>Médio</b>: cerca de 32 números, ainda sem precisar adivinhar. <b>Difícil</b>: cerca de 27 números, exige anotações a lápis. <b>Muito difícil</b>: cerca de 22 números, para quebra-cabeças de especialista. Um quebra-cabeça muito difícil leva um pouco mais de tempo para o computador preparar, porque ele verifica se o quebra-cabeça é realmente difícil e se ainda tem uma única solução.</p>
+  <h3>Sudoku para imprimir para crianças</h3>
+  <p>Escolhendo "4×4 para os pequenos" ou "6×6 para crianças", você recebe quebra-cabeças pequenos, e pode marcar "Figuras em vez de números": uma maçã, banana, uvas e morango no lugar de 1 a 4. Isso serve para a educação infantil e o 1º e 2º ano, antes de as crianças conhecerem todos os algarismos. Para os quebra-cabeças infantis há também <a href="/kelim/chashiva/sudoku/yeladim/">uma página para jogar no celular</a>.</p>
+  <h3>Para professores de educação infantil e de ensino fundamental, e para casas de repouso</h3>
+  <p>Os professores imprimem uma página com 6 quebra-cabeças como atividade de aquecimento ou como tarefa para quem termina primeiro. Em casas de repouso e centros de convivência, imprimem um quebra-cabeça grande por página, no nível fácil, como atividade tranquila de concentração. Tudo é grátis e não exige cadastro, e você pode imprimir quantas quiser.</p>
+  <h3>Um caderno de sudoku para férias, viagens e Shabat</h3>
+  <p>Antes de férias ou de uma viagem longa, você pode preparar um caderno inteiro: escolha um nível, quantos quebra-cabeças por página e até 5 páginas. Marque a página de soluções no final, imprima e grampeie. No Shabat, quando não se usa celular, um caderno impresso é uma forma prática de continuar resolvendo. Se quiser guardar para outra hora, salve como PDF e imprima quando precisar.</p>
+  <h3>Quantos quebra-cabeças por página, conforme quem vai resolver</h3>
+  <p>Um quebra-cabeça por página deixa as células grandes e serve para crianças, idosos e para quem tem dificuldade de ler algarismos pequenos. Quatro quebra-cabeças por página são um bom equilíbrio para a maioria das pessoas. Seis por página economizam papel e servem para quem resolve rápido e não precisa de muito espaço para escrever.</p>
+  <h3>Dicas para uma impressão nítida</h3>
+  <p>Na janela de impressão, confira se o tamanho do papel é A4 e se você está imprimindo em tamanho real, sem reduzir. Se os quebra-cabeças saírem pequenos demais, escolha menos quebra-cabeças por página. É uma boa ideia imprimir a página de soluções separadamente e deixá-la com um adulto, para que ninguém espie no meio do caminho.</p>
+  <h3>Novos quebra-cabeças sempre</h3>
+  <p>Cada clique em novos quebra-cabeças cria um conjunto diferente, então você pode imprimir um caderno novo toda semana sem repetir os mesmos quebra-cabeças.</p>
+  <h3>Como usar a página de soluções</h3><p>A página de soluções sai no final, e cada quebra-cabeça tem um número, então é fácil encontrar a solução correspondente. Professores podem separar a página de soluções antes de entregar as folhas e guardá-la para conferir. Em casa, você pode usá-la para conferir apenas uma célula quando travar, sem revelar a grade inteira.</p><h3>Dicas para imprimir gastando menos</h3><p>6 quebra-cabeças por página economizam mais papel e tinta. Se você for imprimir para a turma inteira, vale imprimir uma página e tirar cópias na fotocopiadora, porque cada clique gera quebra-cabeças novos e diferentes. E se salvar como PDF, você pode enviar o arquivo para a família ou para um grupo do WhatsApp, e todos podem imprimir em casa.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Posso baixar sudoku de graça?</summary><p>Pode. Escolha um nível e a quantidade de quebra-cabeças, clique em "Imprimir" e, na janela de impressão, escolha "Salvar como PDF". Você recebe um arquivo de sudoku para baixar, com página de soluções, que pode guardar no celular ou no computador e imprimir quando quiser. Sem cadastro e sem aplicativo para instalar.</p></details>
+  <details><summary>Como imprimir sudoku de graça?</summary><p>Escolha um nível e quantos quebra-cabeças por página, depois clique em "Imprimir ou salvar como PDF". Os quebra-cabeças são novos a cada vez, e há uma página de soluções no final.</p></details>
+  <details><summary>Posso salvar os quebra-cabeças como arquivo PDF?</summary><p>Pode. Na janela de impressão, escolha "Salvar como PDF" em vez de uma impressora e depois envie o arquivo por e-mail ou pelo WhatsApp.</p></details>
+  <details><summary>Os quebra-cabeças têm soluções?</summary><p>Sim. Quando a caixa "Página de soluções no final" estiver marcada, é impressa uma página extra com a solução de cada quebra-cabeça, pelo número.</p></details>
+  <details><summary>Quantos quebra-cabeças posso imprimir?</summary><p>Até 6 quebra-cabeças por página e até 5 páginas por impressão, num total de 30 quebra-cabeças. Depois, clique em "Novos quebra-cabeças" e imprima de novo, sem limite.</p></details>
+  <details><summary>Existe sudoku para imprimir para crianças?</summary><p>Sim. Escolha 4×4 ou 6×6 e você pode trocar os números por figuras de frutas.</p></details>
+  <details><summary>Os quebra-cabeças são adequados para idosos?</summary><p>Sim. Escolha "Um quebra-cabeça grande" e um nível fácil, e os números saem grandes e nítidos.</p></details>
+  <details><summary>Posso imprimir sudoku muito difícil?</summary><p>Pode. Escolha o nível muito difícil e você pode incluir uma página de soluções no final. Os quebra-cabeças são resolvidos por lógica, sem adivinhar.</p></details>
+</section>
+<!--/seo-txt-->
