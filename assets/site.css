@@ -284,6 +284,8 @@ html.hkd-open{scroll-padding-bottom:8.5rem}
 .hk-lang a[aria-current=page]{border-color:currentColor;font-weight:700}
 @media(max-width:400px){.hk-lang{gap:0}.hk-lang a{padding-inline:.5rem}}
 .hk-lang a:hover,.hk-lang a:focus-visible{text-decoration:underline}
+/* 29.12.2026: שש שפות בשורה אחת בטלפון; במסך צר מאוד או גופן מוגדל - יורדת שורה */
+@media(max-width:440px){body nav.hk-lang.hk-lang{gap:0;padding-inline:2px;font-size:.84rem}body nav.hk-lang.hk-lang a{padding-inline:3px}}
 .lang-hint{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:.6rem;align-items:center;justify-content:center;max-width:32rem;margin:0 auto;padding:.5rem .7rem;border-radius:14px;background:#14202b;color:#fff;box-shadow:0 6px 24px #0006;font-size:.95rem}
 .lang-hint a{color:#fff;font-weight:700;text-decoration:underline;min-height:40px;display:inline-flex;align-items:center}
 .lang-hint button{background:none;border:0;color:#fff;font-size:1.4rem;min-width:40px;min-height:40px;cursor:pointer}
