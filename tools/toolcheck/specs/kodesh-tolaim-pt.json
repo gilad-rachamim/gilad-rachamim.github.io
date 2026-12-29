@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tolaim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-to-pick=\"Alface\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-to=res]",
+  "contains": "Alface"
+ },
+ "timeout": 30
+}
