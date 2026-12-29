@@ -43,10 +43,13 @@ def _between(s, a, b):
 
 def registry():
     """המפתחות נקראים מ-art.js ו-engine.js עצמם, כדי שלא תהיה רשימה ידנית שמתיישנת."""
-    art, eng = _read('art.js'), _read('engine.js')
+    art, eng, extra = _read('art.js'), _read('engine.js'), _read('art_vaera.js')
     cast = set(re.findall(r'^\s{4}(\w+):\s+\{', _between(art, 'const CAST = {', '};'), re.M))
     props = set(re.findall(r"case '(\w+)':", _between(eng, 'function item(', 'function scene(')))
     bgs = set(re.findall(r'^    (\w+): \{', _between(art, 'const BG = {', '\n  };'), re.M)) | set(re.findall(r'BG\.(\w+)\s*=', art))
+    cast |= set(re.findall(r'^\s{4}(\w+):\s+\{', _between(extra, 'Object.assign(A.CAST, {', '});'), re.M))
+    props |= set(re.findall(r"^  prop\('(\w+)'", extra, re.M))
+    bgs |= set(re.findall(r'BG\.(\w+)\s*=', extra))
     poses = set(re.findall(r"case '(\w+)':", _between(art, 'function armsFor(', 'function face('))) | {'down'}
     return cast, props, bgs, poses
 

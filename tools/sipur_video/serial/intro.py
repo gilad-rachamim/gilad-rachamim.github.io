@@ -23,7 +23,7 @@ def main(week, ns):
     for n in ns:
         spec = json.load(open(os.path.join(HERE, 'episodes', '%s-%d.json' % (week, n)), encoding='utf-8'))
         text = intro_text(week, spec['cold_open']['q'])
-        raw, _ = voice.tts_raw(text)
+        raw, _ = voice.tts_raw(text.replace('המטה', 'הַמַּטֶּה'))   # ניקוד להגייה בלבד; הכתוביות מ-text
         mp3 = os.path.join(OUT, '%s-%d.mp3' % (week, n))
         # חיתוך שקט בתחילה ובסוף (כדי שהפתיחה תתחיל מיד), נרמול זהה לפרקים המקוריים
         af = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse,'

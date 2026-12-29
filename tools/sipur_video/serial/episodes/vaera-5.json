@@ -1,0 +1,632 @@
+{
+ "week": "vaera",
+ "n": 5,
+ "title": "מי מקשיב",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "מי יקשיב?",
+  "tag": "פרשת וארא · פרק 5",
+  "shot": {
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "a": [
+    {
+     "k": "moshe",
+     "x": -240,
+     "pose": "point",
+     "emotion": "warm"
+    },
+    {
+     "k": "para",
+     "x": 260,
+     "s": 0.9
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "הוא מזהיר אותם מראש?",
+ "recap": "בפרק הקודם באו כינים וערוב, ובארץ גושן היה שקט. ופרעה שוב אמר לא.",
+ "driving_question": {
+  "text": "מי יקשיב?",
+  "asked_at": "אתמול פרעה",
+  "answer_episode": 6,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "את מי אמר משה להכניס הביתה לפני הברד?",
+ "wink_adults": "למבוגרים: יש מי שמכניס כביסה לפני הגשם, ויש מי שאומר שיהיה בסדר. התורה מכירה את שניהם.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "מה ירד",
+  "teaser_line": "מחר: מה ירד מהשמיים?"
+ },
+ "next": {
+  "q": "מחר: מה ירד מהשמיים?",
+  "sub": "פרק 6: אש וברד"
+ },
+ "wows": [
+  "מזהיר אותם מראש"
+ ],
+ "thumb": {
+  "title": [
+   "להכניס",
+   "הביתה!"
+  ],
+  "pill": "פרשת וארא · פרק 5",
+  "free": 1,
+  "shot": {
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.15
+   ],
+   "a": [
+    {
+     "k": "refet",
+     "x": 330,
+     "s": 0.85
+    },
+    {
+     "k": "yoav",
+     "x": -340,
+     "s": 1.3,
+     "emotion": "wow",
+     "pose": "wave"
+    },
+    {
+     "k": "para",
+     "x": -30,
+     "s": 0.95
+    },
+    {
+     "k": "q",
+     "x": -90,
+     "y": -440
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "at": "פרק חמישי",
+   "bg": "shulchan_yom",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -420,
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": -160,
+     "emotion": "warm"
+    },
+    {
+     "k": "ima",
+     "x": 420,
+     "pose": "open",
+     "talk": 1
+    }
+   ],
+   "banner": "פרק 5: מי מקשיב"
+  },
+  {
+   "at": "אתמול פרעה",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": -40,
+     "pose": "shikul",
+     "emotion": "angry",
+     "talk": 1
+    },
+    {
+     "k": "cat",
+     "x": 500,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "השם שלח",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -80,
+     "hold": "staff",
+     "pose": "hold",
+     "emotion": "pray",
+     "from": -500
+    }
+   ]
+  },
+  {
+   "at": "באה מחלה",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "eved",
+     "x": -500,
+     "pose": "cheeks",
+     "emotion": "worry"
+    },
+    {
+     "k": "para",
+     "x": -120,
+     "s": 0.9
+    },
+    {
+     "k": "kivsa",
+     "x": 220,
+     "s": 0.9
+    },
+    {
+     "k": "sus",
+     "x": 540,
+     "s": 0.85,
+     "face": -1
+    }
+   ]
+  },
+  {
+   "at": "ואצל בני",
+   "bg": "goshen",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "child",
+     "x": -480,
+     "emotion": "joy",
+     "pose": "wave"
+    },
+    {
+     "k": "para",
+     "x": -160,
+     "s": 1.0
+    },
+    {
+     "k": "kivsa",
+     "x": 180,
+     "s": 1.0
+    },
+    {
+     "k": "achot",
+     "x": 470,
+     "emotion": "joy",
+     "pose": "open"
+    }
+   ]
+  },
+  {
+   "at": "פרעה שלח",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 300,
+     "pose": "chin",
+     "emotion": "worry"
+    },
+    {
+     "k": "memune",
+     "x": -260,
+     "pose": "gesture",
+     "talk": 1,
+     "look": 0.7
+    }
+   ]
+  },
+  {
+   "at": "אחר כך",
+   "bg": "kir_yom",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "tanur",
+     "x": 320,
+     "s": 0.9
+    },
+    {
+     "k": "moshe",
+     "x": -200,
+     "pose": "raise",
+     "emotion": "warm"
+    },
+    {
+     "k": "avak",
+     "x": -60,
+     "y": -420,
+     "s": 0.8,
+     "col": "90,80,75"
+    }
+   ]
+  },
+  {
+   "at": "לאנשים במצרים",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "eved",
+     "x": -300,
+     "pose": "cheeks",
+     "emotion": "worry"
+    },
+    {
+     "k": "memune",
+     "x": 40,
+     "pose": "heart",
+     "emotion": "worry"
+    },
+    {
+     "k": "yoetz",
+     "x": 360,
+     "pose": "chin",
+     "emotion": "worry"
+    }
+   ]
+  },
+  {
+   "at": "אפילו החרטומים",
+   "bg": "armon_layla",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "chartom",
+     "x": -180,
+     "pose": "cheeks",
+     "emotion": "wow"
+    },
+    {
+     "k": "chartom2",
+     "x": 220,
+     "face": -1,
+     "pose": "down",
+     "emotion": "worry"
+    }
+   ]
+  },
+  {
+   "at": "יואב גירד",
+   "bg": "cheder_yom",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -100,
+     "s": 1.3,
+     "pose": "reach",
+     "emotion": "worry"
+    },
+    {
+     "k": "shira",
+     "x": 260,
+     "s": 1.1,
+     "emotion": "wow",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "ואז משה",
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -180,
+     "pose": "point",
+     "emotion": "warm",
+     "talk": 1,
+     "hold": "staff"
+    },
+    {
+     "k": "anan",
+     "x": 320,
+     "y": -660,
+     "s": 0.8,
+     "barak": 0
+    }
+   ]
+  },
+  {
+   "at": "הכניסו את",
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "refet",
+     "x": 320,
+     "s": 0.8
+    },
+    {
+     "k": "eved",
+     "x": -440,
+     "pose": "open",
+     "emotion": "warm"
+    },
+    {
+     "k": "para",
+     "x": -140,
+     "s": 0.8
+    },
+    {
+     "k": "kivsa",
+     "x": 150,
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "at": "רגע אמרה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -200,
+     "s": 1.2,
+     "pose": "raise",
+     "emotion": "wow",
+     "talk": 1,
+     "look": 0.7
+    },
+    {
+     "k": "ima",
+     "x": 220,
+     "pose": "gesture",
+     "look": -0.7
+    },
+    {
+     "k": "cat",
+     "x": 540,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "היו מעבדי",
+   "bg": "chatzer",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "refet",
+     "x": 340,
+     "s": 0.8
+    },
+    {
+     "k": "eved",
+     "x": -460,
+     "pose": "reach",
+     "emotion": "warm"
+    },
+    {
+     "k": "donkey",
+     "x": -160,
+     "s": 0.85
+    },
+    {
+     "k": "kivsa",
+     "x": 130,
+     "s": 0.8
+    }
+   ],
+   "off": [
+    "paro"
+   ]
+  },
+  {
+   "at": "והיו שלא",
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "eved",
+     "x": -420,
+     "face": -1,
+     "pose": "hips",
+     "emotion": "warm"
+    },
+    {
+     "k": "para",
+     "x": 20,
+     "s": 0.9
+    },
+    {
+     "k": "sus",
+     "x": 420,
+     "s": 0.9
+    }
+   ]
+  },
+  {
+   "at": "יואב הסתכל",
+   "bg": "chatzer",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -180,
+     "s": 1.2,
+     "emotion": "worry",
+     "pose": "reach",
+     "from": -500
+    },
+    {
+     "k": "dubi",
+     "x": 220,
+     "s": 1.0
+    },
+    {
+     "k": "cat",
+     "x": 560,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "בחוץ התקדרו",
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "anan",
+     "x": 0,
+     "y": -650,
+     "s": 1.0
+    },
+    {
+     "k": "yoav",
+     "x": -120,
+     "emotion": "wow",
+     "pose": "hold"
+    },
+    {
+     "k": "dubi",
+     "x": 60,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "מה ירד",
+   "bg": "sade_anan",
+   "cam": [
+    0,
+    1.75,
+    0,
+    1.9
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": 0,
+     "pose": "heart",
+     "emotion": "wow",
+     "tilt": -0.1
+    }
+   ]
+  }
+ ]
+}

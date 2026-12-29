@@ -1,0 +1,4 @@
+{"duration": 4.36, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.58, "text": "פרשת ואירע לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.46, "probability": 0.998}, {"word": " ואירע", "start": 0.46, "end": 0.94, "probability": 0.748}, {"word": " לילדים,", "start": 0.94, "end": 1.58, "probability": 0.987}]}
+{"start": 1.74, "end": 3.16, "text": "סיפור בהמשכים.", "words": [{"word": " סיפור", "start": 1.74, "end": 2.48, "probability": 1.0}, {"word": " בהמשכים.", "start": 2.48, "end": 3.16, "probability": 1.0}]}
+{"start": 3.48, "end": 4.36, "text": "מי יקשיב?", "words": [{"word": " מי", "start": 3.48, "end": 3.98, "probability": 0.998}, {"word": " יקשיב?", "start": 3.98, "end": 4.36, "probability": 0.998}]}

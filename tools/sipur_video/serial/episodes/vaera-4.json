@@ -1,0 +1,646 @@
+{
+ "week": "vaera",
+ "n": 4,
+ "title": "הקטנטנים והגבול",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "מה מדגדג?",
+  "tag": "פרשת וארא · פרק 4",
+  "shot": {
+   "bg": "chadar_boker",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.35
+   ],
+   "a": [
+    {
+     "k": "yoav",
+     "x": 0,
+     "s": 1.2,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "kinim",
+     "x": 0,
+     "y": -40,
+     "w": 520,
+     "h": 360
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "כמה פעמים אפשר להגיד לא?",
+ "recap": "בפרק הקודם הצפרדעים עלו מהיאור, ופרעה שוב שכח את ההבטחה.",
+ "driving_question": {
+  "text": "מה מדגדג?",
+  "asked_at": "אתמול אהרן",
+  "answer_episode": 5,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "מה לא הצליחו החרטומים לעשות?",
+ "wink_adults": "למבוגרים: גבול ברור ושקט בתוכו. נסו להסביר את זה לאח הקטן.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "ומה יקרה",
+  "teaser_line": "מחר: מה יקרה בפעם הבאה?"
+ },
+ "next": {
+  "q": "מחר: מה יקרה בפעם הבאה?",
+  "sub": "פרק 5: מי מקשיב"
+ },
+ "wows": [
+  "אצבע אלוקים"
+ ],
+ "thumb": {
+  "title": [
+   "מי",
+   "מדגדג?"
+  ],
+  "pill": "פרשת וארא · פרק 4",
+  "free": 1,
+  "shot": {
+   "bg": "sade",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.15
+   ],
+   "a": [
+    {
+     "k": "yoav",
+     "x": -240,
+     "s": 1.3,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "kinim",
+     "x": -240,
+     "y": -60,
+     "w": 460,
+     "h": 380
+    },
+    {
+     "k": "para",
+     "x": 300,
+     "s": 1.1,
+     "face": -1
+    },
+    {
+     "k": "q",
+     "x": 20,
+     "y": -430
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "at": "פרק רביעי",
+   "bg": "shulchan_yom",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -420,
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": -160,
+     "emotion": "wow"
+    },
+    {
+     "k": "ima",
+     "x": 420,
+     "pose": "open",
+     "talk": 1
+    }
+   ],
+   "banner": "פרק 4: הקטנטנים והגבול"
+  },
+  {
+   "at": "אתמול אהרן",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "aharon",
+     "x": -120,
+     "hold": "staff",
+     "pose": "hold"
+    },
+    {
+     "k": "avak",
+     "x": 260,
+     "s": 0.8
+    },
+    {
+     "k": "cat",
+     "x": 580,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "ומהעפר יצאו",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "aharon",
+     "x": -600,
+     "s": 0.85,
+     "hold": "staff",
+     "pose": "hold",
+     "emotion": "wow"
+    },
+    {
+     "k": "ach",
+     "x": -200,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "kinim",
+     "x": -200,
+     "y": -60,
+     "w": 420,
+     "h": 380
+    },
+    {
+     "k": "para",
+     "x": 330,
+     "s": 0.95,
+     "face": -1
+    },
+    {
+     "k": "kinim",
+     "x": 330,
+     "y": -40,
+     "w": 340,
+     "h": 260,
+     "seed": 3
+    }
+   ]
+  },
+  {
+   "at": "שוב אהרן",
+   "bg": "cheder_yom",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -200,
+     "s": 1.2,
+     "pose": "chin",
+     "emotion": "wow",
+     "talk": 1,
+     "look": 0.7
+    },
+    {
+     "k": "ima",
+     "x": 220,
+     "pose": "gesture",
+     "look": -0.7
+    }
+   ],
+   "off": [
+    "aharon"
+   ]
+  },
+  {
+   "at": "רש\"י מספר",
+   "bg": "kir_yom",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -160,
+     "pose": "gesture",
+     "emotion": "warm",
+     "talk": 1,
+     "look": 0.6
+    },
+    {
+     "k": "yoav",
+     "x": 220,
+     "s": 1.1,
+     "emotion": "wow",
+     "pose": "chin",
+     "look": -0.6
+    }
+   ],
+   "off": [
+    "moshe"
+   ]
+  },
+  {
+   "at": "החול עזר",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -200,
+     "emotion": "pray",
+     "pose": "heart"
+    },
+    {
+     "k": "avak",
+     "x": 220,
+     "s": 1.1,
+     "w": 520,
+     "h": 200
+    }
+   ]
+  },
+  {
+   "at": "החרטומים ניסו",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "chartom",
+     "x": -240,
+     "pose": "reach",
+     "emotion": "worry"
+    },
+    {
+     "k": "avak",
+     "x": 0,
+     "s": 0.8
+    },
+    {
+     "k": "chartom2",
+     "x": 260,
+     "face": -1,
+     "pose": "open",
+     "emotion": "worry"
+    }
+   ]
+  },
+  {
+   "at": "ואז הם",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "chartom",
+     "x": -480,
+     "pose": "raise",
+     "emotion": "wow"
+    },
+    {
+     "k": "chartom2",
+     "x": -200,
+     "pose": "cheeks",
+     "emotion": "wow"
+    },
+    {
+     "k": "paro",
+     "x": 400,
+     "pose": "hips",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "at": "אבל פרעה",
+   "bg": "armon_layla",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": -60,
+     "pose": "shikul",
+     "emotion": "angry"
+    },
+    {
+     "k": "cat",
+     "x": 420,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "אחר כך",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "arye",
+     "x": -520,
+     "s": 1.0
+    },
+    {
+     "k": "zeev",
+     "x": -200,
+     "s": 0.9
+    },
+    {
+     "k": "ayala",
+     "x": 120,
+     "s": 1.0
+    },
+    {
+     "k": "donkey",
+     "x": 470,
+     "s": 0.9,
+     "face": -1
+    }
+   ]
+  },
+  {
+   "at": "יואב התקרב",
+   "bg": "cheder_yom",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -60,
+     "s": 1.2,
+     "emotion": "worry",
+     "pose": "heart",
+     "from": -400
+    },
+    {
+     "k": "ima",
+     "x": 240,
+     "pose": "open",
+     "emotion": "warm",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "לא השם",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mapa_goshen",
+     "x": 180,
+     "y": -80,
+     "s": 0.9
+    },
+    {
+     "k": "ima",
+     "x": -520,
+     "pose": "point",
+     "emotion": "warm",
+     "talk": 1,
+     "look": 0.8
+    }
+   ]
+  },
+  {
+   "at": "לא יהיה",
+   "bg": "goshen",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -360,
+     "emotion": "joy",
+     "pose": "open"
+    },
+    {
+     "k": "achot",
+     "x": -60,
+     "emotion": "joy",
+     "pose": "heart"
+    },
+    {
+     "k": "child",
+     "x": 220,
+     "emotion": "joy",
+     "pose": "wave"
+    },
+    {
+     "k": "cat",
+     "x": 520,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "פרעה אמר",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 420,
+     "pose": "point",
+     "emotion": "worry",
+     "talk": 1
+    },
+    {
+     "k": "moshe",
+     "x": -380,
+     "hold": "staff",
+     "pose": "hold",
+     "look": 0.8
+    }
+   ]
+  },
+  {
+   "at": "משה התפלל",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -460,
+     "pose": "raise",
+     "emotion": "pray"
+    },
+    {
+     "k": "arye",
+     "x": 20,
+     "s": 0.8
+    },
+    {
+     "k": "zeev",
+     "x": 300,
+     "s": 0.7
+    },
+    {
+     "k": "ayala",
+     "x": 560,
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "at": "ופרעה שוב",
+   "bg": "armon_layla",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 0,
+     "pose": "shikul",
+     "emotion": "angry",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "שירה נאנחה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -120,
+     "s": 1.25,
+     "pose": "cheeks",
+     "emotion": "worry"
+    },
+    {
+     "k": "ima",
+     "x": 260,
+     "pose": "heart",
+     "look": -0.7
+    },
+    {
+     "k": "cat",
+     "x": -480,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "ומה יקרה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.75,
+    0,
+    1.9
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": 0,
+     "pose": "chin",
+     "emotion": "worry"
+    }
+   ]
+  }
+ ]
+}

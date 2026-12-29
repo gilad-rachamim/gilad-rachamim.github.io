@@ -1,0 +1,4 @@
+{"duration": 5.06, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.66, "text": "פרשת וארע לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.48, "probability": 0.996}, {"word": " וארע", "start": 0.48, "end": 0.98, "probability": 0.775}, {"word": " לילדים,", "start": 0.98, "end": 1.66, "probability": 0.973}]}
+{"start": 1.78, "end": 3.26, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.78, "end": 2.56, "probability": 1.0}, {"word": " בהמשכים", "start": 2.56, "end": 3.26, "probability": 0.999}]}
+{"start": 3.82, "end": 5.06, "text": "מי יקפוץ מהיאור?", "words": [{"word": " מי", "start": 3.44, "end": 4.06, "probability": 0.542}, {"word": " יקפוץ", "start": 4.06, "end": 4.44, "probability": 0.994}, {"word": " מהיאור?", "start": 4.44, "end": 5.06, "probability": 0.887}]}

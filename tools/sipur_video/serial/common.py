@@ -12,6 +12,10 @@ MENTION = {'אמא': 'ima', 'שירה': 'shira', 'יואב': 'yoav', 'איתמר
 for _name, _k in (('יעקב', 'yaakov'), ('יוסף', 'yosef'), ('יהודה', 'yehuda'), ('מנשה', 'menashe'), ('אפרים', 'efraim'), ('פרעה', 'paro')):
     for _p in ('', 'ו', 'ל', 'ש', 'ול', 'וש', 'מ', 'ומ', 'כש', 'וכש', 'של'):
         MENTION[_p + _name] = _k
+# וארא (צפרדע: גם עם ה' הידיעה; הרבים «צפרדעים» לא נדרש)
+for _name, _k in (('משה', 'moshe'), ('אהרן', 'aharon'), ('צפרדע', 'tzfardea')):
+    for _p in ('', 'ו', 'ל', 'ש', 'ול', 'וש', 'מ', 'ומ', 'כש', 'וכש', 'של') + (('ה', 'וה') if _k == 'tzfardea' else ()):
+        MENTION[_p + _name] = _k
 
 SONS = ('yehuda', 'ach', 'ach2', 'ach3')
 COMPOSITES = ('mita', 'shikul', 'banim12')
@@ -24,6 +28,10 @@ def present_keys(actors):
     for a in actors:
         k = a.get('k')
         out.add(k)
+        if k == 'tzfardeim':
+            out.add('tzfardea')
+        elif k == 'moshek':
+            out.add('moshe')
         if k == 'mita' and a.get('state', 'sit') != 'empty':
             out.add(a.get('who', 'yaakov'))
         elif k == 'shikul':
@@ -70,6 +78,7 @@ def mention_problems(spec, tokens):
 WEEKS = {
     'shemot': ('שמות', 'פרשת שמות לילדים', '210 בחודש'),
     'vayechi': ('ויחי', 'פרשת ויחי לילדים', '140 בחודש (מתכנן מילות המפתח, research-2026-12-10-sipurim.md)'),
+    'vaera': ('וארא', 'פרשת וארא לילדים', ''),
 }
 
 
@@ -81,14 +90,18 @@ def week_info(week):
 
 
 # --- גיאומטריית הפריים (משותף ל-build, gate, plan)
-NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals'}
+NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals',
+              'tzfardea', 'tzfardeim', 'kinim', 'para', 'kivsa', 'sus', 'tanin', 'matot', 'kubiya', 'migdal', 'yad', 'levenim', 'mapa_goshen', 'tanur', 'avak', 'anan', 'barad', 'chita', 'refet', 'shaar'}
 FEET_MAX = 885   # קו הרצפה המקסימלי (פיקסלים): נשאר רווח של 40+ עד תיבת הכתובית
 TOP_MIN = 16
 
 
 def cast_heights():
-    with open(os.path.join(os.path.dirname(HERE), 'art.js'), encoding='utf-8') as f:
-        return {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", f.read())}
+    out = {}
+    for name in ('art.js', 'art_vaera.js'):
+        with open(os.path.join(os.path.dirname(HERE), name), encoding='utf-8') as f:
+            out.update({m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", f.read())})
+    return out
 
 
 def banim_spots(a):

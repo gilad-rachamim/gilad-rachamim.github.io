@@ -1,0 +1,714 @@
+{
+ "week": "vaera",
+ "n": 2,
+ "title": "המים והמטה",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "מי יקפוץ מהיאור?",
+  "tag": "פרשת וארא · פרק 2",
+  "shot": {
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "a": [
+    {
+     "k": "moshe",
+     "x": -300,
+     "emotion": "wow",
+     "look": 0.7
+    },
+    {
+     "k": "aharon",
+     "x": 260,
+     "hold": "staff",
+     "pose": "hold"
+    },
+    {
+     "k": "reeds",
+     "x": 600,
+     "w": 180,
+     "n": 8
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "מי זה קופץ שם?",
+ "recap": "אתמול משה ואהרן יצאו אל פרעה.",
+ "driving_question": {
+  "text": "מי יקפוץ מהיאור?",
+  "asked_at": "מי זה",
+  "answer_episode": 3,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "מה בלע את כל המטות?",
+ "wink_adults": "למבוגרים: אם משה מכיר טובה ליאור, אולי אפשר להגיד תודה גם למי שהכין את ארוחת הערב.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "מי זה",
+  "teaser_line": "מחר: מי קופץ מהיאור?"
+ },
+ "next": {
+  "q": "מחר: מי קופץ מהיאור?",
+  "sub": "פרק 3: צפרדע אחת"
+ },
+ "wows": [
+  "ובלע את",
+  "ופתאום מתוך"
+ ],
+ "thumb": {
+  "title": [
+   "מטה",
+   "בולע?"
+  ],
+  "pill": "פרשת וארא · פרק 2",
+  "free": 1,
+  "shot": {
+   "bg": "armon",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.15
+   ],
+   "a": [
+    {
+     "k": "aharon",
+     "x": -420,
+     "pose": "raise",
+     "emotion": "joy"
+    },
+    {
+     "k": "tanin",
+     "x": 100,
+     "s": 1.0,
+     "sparkle": 1
+    },
+    {
+     "k": "q",
+     "x": -200,
+     "y": -560
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "at": "פרק שני",
+   "bg": "shulchan_yom",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -420,
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": -160,
+     "emotion": "joy"
+    },
+    {
+     "k": "ima",
+     "x": 420,
+     "pose": "open",
+     "talk": 1
+    }
+   ],
+   "banner": "פרק 2: המים והמטה"
+  },
+  {
+   "at": "אתמול משה",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -440,
+     "hold": "staff",
+     "pose": "hold",
+     "look": 0.8
+    },
+    {
+     "k": "aharon",
+     "x": -160,
+     "pose": "heart",
+     "emotion": "pray",
+     "look": 0.8
+    },
+    {
+     "k": "paro",
+     "x": 420,
+     "pose": "hips",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "at": "משה בן",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -170,
+     "pose": "open",
+     "emotion": "joy",
+     "look": 0.6
+    },
+    {
+     "k": "aharon",
+     "x": 170,
+     "pose": "heart",
+     "emotion": "joy",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "פרעה ביקש",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 260,
+     "pose": "point",
+     "emotion": "warm",
+     "talk": 1,
+     "face": -1
+    },
+    {
+     "k": "aharon",
+     "x": -260,
+     "hold": "staff",
+     "pose": "hold",
+     "look": 0.7
+    }
+   ]
+  },
+  {
+   "at": "אהרן זרק",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "aharon",
+     "x": -380,
+     "pose": "open",
+     "emotion": "joy",
+     "look": 0.7
+    },
+    {
+     "k": "tanin",
+     "x": 100,
+     "s": 1.0
+    },
+    {
+     "k": "cat",
+     "x": 600,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "חרטומי מצרים",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "chartom",
+     "x": -520,
+     "pose": "raise",
+     "emotion": "joy"
+    },
+    {
+     "k": "tanin",
+     "x": -180,
+     "s": 0.6
+    },
+    {
+     "k": "tanin",
+     "x": 240,
+     "s": 0.6,
+     "face": -1
+    },
+    {
+     "k": "chartom2",
+     "x": 560,
+     "pose": "raise",
+     "emotion": "joy"
+    }
+   ]
+  },
+  {
+   "at": "ואז התנין",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "aharon",
+     "x": -520,
+     "pose": "point",
+     "emotion": "joy",
+     "look": 0.8
+    },
+    {
+     "k": "tanin",
+     "x": -60,
+     "s": 1.1,
+     "sparkle": 1
+    },
+    {
+     "k": "chartom",
+     "x": 500,
+     "emotion": "wow",
+     "pose": "cheeks"
+    }
+   ]
+  },
+  {
+   "at": "יואב פתח",
+   "bg": "cheder_yom",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -120,
+     "s": 1.2,
+     "emotion": "joy",
+     "pose": "raise"
+    },
+    {
+     "k": "ima",
+     "x": 300,
+     "emotion": "joy",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "אבל פרעה",
+   "bg": "armon_layla",
+   "cam": [
+    0,
+    1.25,
+    0,
+    1.45
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 0,
+     "pose": "shikul",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "at": "בבוקר הלך",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -320,
+     "pose": "open",
+     "talk": 1,
+     "look": 0.8,
+     "from": -700
+    },
+    {
+     "k": "paro",
+     "x": 300,
+     "pose": "hips",
+     "emotion": "angry",
+     "face": -1
+    },
+    {
+     "k": "reeds",
+     "x": 640,
+     "w": 200,
+     "n": 9
+    }
+   ]
+  },
+  {
+   "at": "אז השם",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -330,
+     "emotion": "warm",
+     "look": 0.7
+    },
+    {
+     "k": "aharon",
+     "x": 110,
+     "hold": "staff",
+     "pose": "hold",
+     "emotion": "pray"
+    },
+    {
+     "k": "reeds",
+     "x": 520,
+     "w": 240,
+     "n": 11
+    }
+   ]
+  },
+  {
+   "at": "והמים השתנו",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "eved",
+     "x": -220,
+     "hold": "cup",
+     "pose": "hold",
+     "emotion": "worry"
+    },
+    {
+     "k": "memune",
+     "x": 220,
+     "pose": "cheeks",
+     "emotion": "wow",
+     "face": -1
+    },
+    {
+     "k": "reeds",
+     "x": 560,
+     "w": 200,
+     "n": 8
+    }
+   ]
+  },
+  {
+   "at": "המצרים חפרו",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "eved",
+     "x": -360,
+     "pose": "reach",
+     "emotion": "worry",
+     "lean": 0.25
+    },
+    {
+     "k": "avak",
+     "x": -60,
+     "w": 360,
+     "h": 160
+    },
+    {
+     "k": "memune",
+     "x": 300,
+     "pose": "reach",
+     "emotion": "worry",
+     "face": -1,
+     "lean": -0.25
+    },
+    {
+     "k": "cat",
+     "x": 580,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "ועכשיו החידה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -260,
+     "pose": "point",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 150,
+     "emotion": "wow",
+     "pose": "chin"
+    },
+    {
+     "k": "yoav",
+     "x": 400,
+     "emotion": "wow",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "כשמשה היה",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "reeds",
+     "x": -400,
+     "w": 280,
+     "n": 12
+    },
+    {
+     "k": "teiva",
+     "x": 0,
+     "s": 1.25,
+     "rock": 1,
+     "baby": 1
+    },
+    {
+     "k": "reeds",
+     "x": 430,
+     "w": 260,
+     "n": 10
+    }
+   ],
+   "means": {
+    "כשמשה": "teiva",
+    "תינוק": "teiva"
+   }
+  },
+  {
+   "at": "לכן לא",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -300,
+     "pose": "heart",
+     "emotion": "pray",
+     "look": 0.6
+    },
+    {
+     "k": "aharon",
+     "x": 160,
+     "hold": "staff",
+     "pose": "hold",
+     "emotion": "warm",
+     "look": -0.6
+    },
+    {
+     "k": "reeds",
+     "x": 540,
+     "w": 220,
+     "n": 10
+    }
+   ]
+  },
+  {
+   "at": "שירה הנהנה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -160,
+     "s": 1.15,
+     "pose": "heart",
+     "talk": 1,
+     "look": 0.6
+    },
+    {
+     "k": "ima",
+     "x": 220,
+     "emotion": "joy",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "יואב מזג",
+   "bg": "shulchan_yom",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -160,
+     "s": 1.15,
+     "hold": "cup",
+     "pose": "hold",
+     "emotion": "joy",
+     "look": 0.7
+    },
+    {
+     "k": "ima",
+     "x": 220,
+     "pose": "heart",
+     "emotion": "joy",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "ופתאום מתוך",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "tzfardea",
+     "x": 60,
+     "y": -40,
+     "s": 0.8,
+     "hop": 1
+    },
+    {
+     "k": "reeds",
+     "x": -60,
+     "w": 300,
+     "n": 9
+    },
+    {
+     "k": "reeds",
+     "x": 460,
+     "w": 280,
+     "n": 12
+    }
+   ]
+  },
+  {
+   "at": "מי זה",
+   "bg": "yeor",
+   "cam": [
+    0,
+    1.75,
+    0,
+    1.9
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "tzfardea",
+     "x": 0,
+     "y": -70,
+     "s": 1.1,
+     "croak": 1
+    }
+   ]
+  }
+ ]
+}
