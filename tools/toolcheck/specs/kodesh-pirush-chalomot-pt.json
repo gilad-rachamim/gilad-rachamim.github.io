@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pirush-chalomot/pt/",
+ "steps": [
+  {
+   "fill": "#g70-f",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(3)",
+  "contains": "Não aparece neste texto. Teste outra palavra."
+ },
+ "inherit": false
+}

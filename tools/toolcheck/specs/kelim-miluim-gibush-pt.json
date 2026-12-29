@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/miluim/gibush/pt/",
+ "steps": [
+  {
+   "fill": "#gb-date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#gb-habit",
+   "value": "20"
+  },
+  {
+   "fill": "#gb-code",
+   "value": "000"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#gb-habit",
+  "contains": "20"
+ },
+ "inherit": false
+}

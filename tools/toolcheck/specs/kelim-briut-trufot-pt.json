@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/briut/trufot/pt/",
+ "steps": [
+  {
+   "fill": "#tf-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-dose",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-note",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-allerg",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(2) > button:nth-child(6)"
+  }
+ ],
+ "expect": {
+  "selector": "#tf-allerg",
+  "contains": "Ana"
+ },
+ "inherit": false
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/shir/metronom/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(7) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#mt-bpm",
+  "contains": "95"
+ },
+ "inherit": false
+}

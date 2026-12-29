@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/tiyulim/zman-tisa/dubai/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "Atenas"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3)",
+  "contains": "Duração estimada do voo de Israel para Atenas: 2 horas y 5 m"
+ },
+ "inherit": false
+}

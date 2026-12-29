@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/tichnut/git/pt/",
+ "steps": [
+  {
+   "fill": "#gt-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#gt-list",
+  "contains": "Sem resultados. Tente outra palavra."
+ },
+ "inherit": false
+}

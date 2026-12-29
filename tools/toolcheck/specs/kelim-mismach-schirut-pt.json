@@ -1,0 +1,50 @@
+{
+ "page": "/kelim/mismach/schirut/pt/",
+ "steps": [
+  {
+   "fill": "#md-ll_id",
+   "value": "9"
+  },
+  {
+   "fill": "#md-tn_id",
+   "value": "9"
+  },
+  {
+   "fill": "#md-tn2_name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-tn2_id",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-sign_date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#md-start",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#md-pay",
+   "value": "12 cheques antecipados"
+  },
+  {
+   "select": "#md-dep_type",
+   "value": "Garantia bancária"
+  },
+  {
+   "fill": "#md-extra",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#md-word"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}
