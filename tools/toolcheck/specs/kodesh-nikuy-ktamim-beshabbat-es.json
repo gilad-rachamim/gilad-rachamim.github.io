@@ -3,7 +3,7 @@
  "inherit": false,
  "steps": [
   {
-   "click": "[data-pk-pick=\"Mancha\"]"
+   "click": "[data-pk-pick=\"Limpiar una mancha en la ropa\"]"
   }
  ],
  "expect": {

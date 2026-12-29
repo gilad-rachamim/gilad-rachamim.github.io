@@ -7,7 +7,7 @@
   var status = function (t) { var e = $('[data-status]'); if (e) e.textContent = t; };
   var on = function (s, ev, f) { var e = $(s); if (e) e.addEventListener(ev, f); };
   var copy = function (text) {
-    var fail = function () { status('No pudimos copiar. Seleccione el texto y cópielo manualmente.'); };
+    var fail = function () { status('No pudimos copiarlo. Seleccione el texto y cópielo manualmente.'); };
     if (!navigator.clipboard) return fail();
     navigator.clipboard.writeText(text).then(function () { status('Copiado.'); }, fail);
   };
@@ -17,7 +17,7 @@
     var R = JSON.parse($('script[data-json]').textContent), n = $('[data-g73-n]'), list = $('[data-items]'), lines = [];
     var FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
     var amount = function (v, unit) {
-      if (unit === 'g') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
+      if (unit === 'gramos') return String(v < 30 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
       var q = Math.max(1, Math.round(v * 4)) / 4, w = Math.floor(q);
       return (w ? String(w) : '') + (FRAC[q - w] || '');
     };
@@ -52,8 +52,8 @@
     var boxes = $$('[data-g73-c]'), KEY = 'g73-' + location.pathname, save = kind === 'check';
     var count = function () {
       var c = boxes.filter(function (b) { return b.checked; }).length;
-      if (save) status('Completados ' + c + ' de ' + boxes.length + ' pasos.');
-      else status(c === boxes.length ? 'Marcó las siete condiciones. Aun así, en un caso práctico se consulta a un rabino antes de contar.' : 'Marcadas ' + c + ' de ' + boxes.length + '. Mientras falte una sola condición, no se cuenta.');
+      if (save) status('Completado ' + c + ' de ' + boxes.length + ' pasos.');
+      else status(c === boxes.length ? 'Ha verificado las siete condiciones. Aun así, en un caso real, consulte a un rabino antes de decirlo.' : 'Verificado ' + c + ' de ' + boxes.length + '. Mientras falte al menos una condición, no lo diga.');
       if (save) try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (b) { return b.checked ? 1 : 0; }))); } catch (e) {}
     };
     if (save) try { JSON.parse(localStorage.getItem(KEY) || '[]').forEach(function (v, i) { if (boxes[i]) boxes[i].checked = !!v; }); } catch (e) {}
@@ -67,19 +67,19 @@
     var val = function (k, blank) { return $('[data-g73-' + k + ']').value.trim() || blank || '______________'; };
     var make = function () {
       var facts = $('[data-g73-facts]').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
-      if (!facts.length) { status('Escriba al menos un hecho.'); doc.textContent = ''; return; }
+      if (!facts.length) { status('Escriba al menos un dato.'); doc.textContent = ''; return; }
       doc.textContent = [
         'Declaración jurada', '',
-        'Yo, el/la abajo firmante, ' + val('name') + ', documento de identidad n.º ' + val('tz') + ', con domicilio en la calle ' + val('addr') + ', habiendo sido advertido/a de que debo declarar la verdad y de que seré pasible de las penas establecidas por la ley si no lo hago, declaro por la presente por escrito lo siguiente:', '',
-        '1. Esta declaración jurada mía se presenta en el asunto de ' + val('subject') + '.',
+        'Yo, el abajo firmante, ' + val('name') + ', documento de identidad n.º ' + val('tz') + ', con domicilio en ' + val('addr') + ', habiendo sido advertido de que debo decir la verdad y de que incurriré en las sanciones previstas por la ley si no lo hago, declaro por escrito lo siguiente:', '',
+        '1. Esta declaración jurada se presta en el asunto de ' + val('subject') + '.',
         facts.map(function (f, i) { return (i + 2) + '. ' + f; }).join('\n'),
-        (facts.length + 2) + '. Este es mi nombre, esta es mi firma y el contenido de mi declaración jurada es verdad.', '',
-        'Fecha: ______________          Firma del/de la declarante: ______________', '',
+        (facts.length + 2) + '. Este es mi nombre, esta es mi firma y el contenido de mi declaración jurada es verdadero.', '',
+        'Fecha: ______________          Firma del declarante: ______________', '',
         'Certificación',
-        'Yo, el/la abajo firmante ______________, abogado/a (matrícula n.º ______________), certifico que el día ______________ compareció ante mí ' + val('name') + ', a quien identifiqué mediante el documento de identidad n.º ' + val('tz') + ', y después de haberle advertido que debe declarar la verdad y que será pasible de las penas establecidas por la ley si no lo hace, confirmó la veracidad de su declaración jurada y la firmó ante mí.', '',
+        'Yo, el abajo firmante, ______________, abogado (matrícula n.º ______________), certifico que el día ______________ compareció ante mí ' + val('name') + ', a quien identifiqué por documento de identidad n.º ' + val('tz') + ', y luego de advertirle que debía decir la verdad y que incurriría en las sanciones previstas por la ley si no lo hacía, confirmó que su declaración jurada es verdadera y la firmó en mi presencia.', '',
         'Firma y sello: ______________'
       ].join('\n');
-      status('El borrador está listo. No firme antes de presentarse ante quien esté autorizado para hacer la advertencia legal.');
+      status('El borrador está listo. No firme hasta estar frente a alguien autorizado para hacerle la advertencia.');
     };
     on('[data-g73-make]', 'click', make);
     on('[data-g73-copy]', 'click', function () { if (!doc.textContent) make(); if (doc.textContent) copy(doc.textContent); });

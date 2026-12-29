@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pankek/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "21"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3¼ cups Flour"
+ },
+ "inherit": false
+}

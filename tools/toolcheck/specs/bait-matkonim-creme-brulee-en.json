@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/creme-brulee/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1083¼ ml Heavy cream (38% fat)"
+ },
+ "inherit": false
+}

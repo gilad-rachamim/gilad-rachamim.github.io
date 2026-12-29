@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/chamin/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2¼ kg Viande à braiser (jarret, collier ou épaule)"
+ },
+ "inherit": false
+}

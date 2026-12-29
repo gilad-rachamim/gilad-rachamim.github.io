@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/burekas/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "41"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1640 grammes Pâte feuilletée (décongelée au réfrigérateur)"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/brownies/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "33"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "415 gramos Chocolate amargo"
+ },
+ "inherit": false
+}

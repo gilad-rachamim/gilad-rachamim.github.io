@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugat-biskvitim/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1200 grammes Biscuits (petit beurre)"
+ },
+ "inherit": false
+}
