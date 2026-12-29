@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/halacha/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hh-q",
+   "value": "Muktzeh"
+  }
+ ],
+ "expect": {
+  "selector": "#hh-results",
+  "contains": "Muktzeh"
+ },
+ "timeout": 30
+}

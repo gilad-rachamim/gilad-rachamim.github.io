@@ -26,11 +26,19 @@
     fd.append("ref", "erka-toda");
     ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) fd.append(k, q.get(k)); });
     btn.disabled = true; msg.textContent = "שולח…";
-    fetch(URL_, { method: "POST", body: fd, mode: "no-cors", keepalive: true }).then(function () {
+    /* 29.12.2026: לא מחכים לתשובת השרת (היא איטית ואטומה) - אחרי שנייה מציגים "נרשמתם"; כשל רשת עדיין מוצג */
+    var sent = fetch(URL_, { method: "POST", body: fd, mode: "no-cors", keepalive: true });
+    var shown = false, ok = function () {
+      if (shown) return;
+      shown = true;
       try { localStorage.setItem("hk-erka-in", String(Date.now())); } catch (x) {}
       if (window.gtag) gtag("event", "generate_lead", { page: "parasha", channel: "erka-toda" });
       btn.hidden = true;
       msg.textContent = "נרשמתם! הערכה בדרך למייל.";
-    }, function () { btn.disabled = false; msg.textContent = "לא נשלח, נסו שוב"; });
+    };
+    var t = setTimeout(ok, 1000);
+    sent.then(function () { clearTimeout(t); ok(); }, function () {
+      clearTimeout(t); shown = true; btn.hidden = false; btn.disabled = false; msg.textContent = "לא נשלח, נסו שוב";
+    });
   });
 })();

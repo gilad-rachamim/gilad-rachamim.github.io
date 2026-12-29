@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tolaim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-to-pick=\"салат\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-to=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

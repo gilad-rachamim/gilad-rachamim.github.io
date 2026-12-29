@@ -98,3 +98,6 @@ html[data-theme="dark"] body[data-site] .hh-card{border-color:#5b6b52;border-inl
 .hh-card h3{margin:0;font-family:var(--serif);font-size:1.3rem;line-height:1.35;color:var(--c)}
 .hh-card .hh-ex{font-size:.95rem!important;border-top:1px solid #dcc79c;padding-top:6px;margin-top:auto}
 html[data-theme="dark"] body[data-site] .hh-card h3{color:#f6f1e7}
+.hh-rav{max-width:760px;margin:1.6rem auto;padding:16px 18px;border:1px solid #c9a46a;border-radius:16px;background:#fbf7ee;color:#1f2a30;box-sizing:border-box}
+.hh-rav h2{margin-top:0;font-size:1.2rem}
+.hh-rav a{color:#0e3b43}
