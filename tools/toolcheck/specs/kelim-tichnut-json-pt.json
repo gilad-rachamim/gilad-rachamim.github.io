@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tichnut/json/pt/",
+ "steps": [
+  {
+   "select": "#js-ind",
+   "value": "4"
+  },
+  {
+   "click": "#js-pretty"
+  }
+ ],
+ "expect": {
+  "selector": "#js-msg",
+  "contains": "✓ JSON válido · 11 chaves · profundidade 3 · 366 bytes"
+ },
+ "inherit": false
+}

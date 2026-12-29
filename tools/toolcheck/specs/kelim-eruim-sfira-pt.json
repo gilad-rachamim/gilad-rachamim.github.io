@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/eruim/sfira/pt/",
+ "steps": [
+  {
+   "fill": "#sf-n",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sf-dt",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#sf-tm",
+   "value": "10:30"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(5) > div:nth-child(3) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#sf-pre",
+  "contains": "Desde"
+ },
+ "inherit": false
+}

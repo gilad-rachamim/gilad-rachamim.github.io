@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tehilim-yomi/pt/",
+ "steps": [
+  {
+   "select": "#ty-day",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "#ty-date",
+  "contains": "Dia 1 do mês hebraico"
+ },
+ "inherit": false
+}

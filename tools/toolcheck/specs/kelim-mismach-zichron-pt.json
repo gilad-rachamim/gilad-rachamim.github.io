@@ -1,0 +1,58 @@
+{
+ "page": "/kelim/mismach/zichron/pt/",
+ "steps": [
+  {
+   "fill": "#md-a_id",
+   "value": "9"
+  },
+  {
+   "fill": "#md-a_phone",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-b_id",
+   "value": "9"
+  },
+  {
+   "fill": "#md-b_phone",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-check_by",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#md-gush",
+   "value": "Ana"
+  },
+  {
+   "select": "#md-pay",
+   "value": "Cheque bancário"
+  },
+  {
+   "fill": "#md-date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#md-contract_by",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#md-sign_date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#md-extra",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#md-word"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}

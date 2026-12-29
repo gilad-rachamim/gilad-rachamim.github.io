@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tichnut/simulator/pt/",
+ "steps": [
+  {
+   "select": "#sm-tag",
+   "value": "Bits"
+  },
+  {
+   "click": "#sm-mockgo"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-time",
+  "contains": "0:01"
+ },
+ "inherit": false
+}

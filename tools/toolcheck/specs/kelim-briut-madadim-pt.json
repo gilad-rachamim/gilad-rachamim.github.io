@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/briut/madadim/pt/",
+ "steps": [
+  {
+   "fill": "#md-a",
+   "value": "57"
+  },
+  {
+   "fill": "#md-b",
+   "value": "37"
+  },
+  {
+   "fill": "#md-p",
+   "value": "37"
+  },
+  {
+   "fill": "#md-note",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#md-note",
+  "contains": "Ana"
+ },
+ "inherit": false
+}

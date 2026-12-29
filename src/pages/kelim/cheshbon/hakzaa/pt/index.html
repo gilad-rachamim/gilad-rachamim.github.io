@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "cheshbon_hakzaa_pt",
+ "title": "Número de alocação de nota fiscal em Israel: confira",
+ "description": "Número de alocação de nota fiscal em Israel: digite valor e data e saiba se é obrigatório (acima de 5.000 ₪ sem IVA desde 1.6.2026). Confira grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"A partir de qual valor é preciso número de alocação em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir de 1.6.2026: para operações que ultrapassem 5.000 ₪ antes do IVA. De 1.1.2026 a 31.5.2026 o limite era de 10.000 ₪ antes do IVA.\"}}, {\"@type\": \"Question\", \"name\": \"Uma nota de exatamente 5.000 ₪ precisa de número de alocação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A obrigação se aplica a operações que ultrapassem 5.000 ₪ antes do IVA, ou seja, a partir de 5.000,01 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"O limite é antes do IVA ou com IVA incluído?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Antes do IVA. Com a alíquota de 18%, uma nota de até 5.900 ₪ com IVA incluído continua abaixo do limite.\"}}, {\"@type\": \"Question\", \"name\": \"Um cliente pessoa física precisa de número de alocação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O número é exigido para que um contribuinte ou uma empresa possa creditar o IVA das suas compras. De um cliente pessoa física ou de um osek patur não se exige.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se eu recebi uma nota sem número de alocação que ultrapassa o limite?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Segundo o aviso da Autoridade Tributária, sem número de alocação não é possível creditar o imposto da compra que consta na nota. Peça ao fornecedor que emita uma nota com número de alocação.\"}}, {\"@type\": \"Question\", \"name\": \"Como se obtém um número de alocação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quem emite a nota pede, normalmente direto pelo programa de faturamento conectado à Autoridade Tributária, ou no serviço online da Autoridade Tributária.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-pt.js\" defer></script><script src=\"/assets/cheshbon-hakzaa-pt.js\" defer></script>",
+ "og_title": "Número de alocação de nota fiscal Israel: confira",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores e consultores tributários",
+   "/kelim/cheshbon/pt/"
+  ],
+  [
+   "Verificador de número de alocação",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Número de alocação de nota fiscal em Israel: precisa ou não?</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed: grátis, sem limite, sem cadastro e sem anúncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">e centenas de ferramentas a mais, de presente</a></p>
+  <p class="sub">Digite o valor e a data da nota fiscal e veja na hora se precisa do número de alocação de «Jeshboniot Israel» (Notas Fiscais Israel). Também serve para uma lista completa de notas a partir do Excel.</p>
+</header>
+
+<div class="tool ch" id="hakzaa">
+  <div class="seg no-print" id="hk-mode" role="group" aria-label="Uma nota ou uma lista">
+    <button type="button" data-v="one" aria-pressed="true">Uma nota fiscal</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista de notas fiscais (para o escritório)</button>
+  </div>
+
+  <form class="k-form" id="hk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="hk-amt">Valor da nota fiscal</label><input id="hk-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="7,500"></div>
+      <div class="field"><label for="hk-date">Data da fatura</label><input id="hk-date" type="date"></div>
+    </div>
+    <div class="field"><span class="label" id="hk-vat-l">O valor é</span>
+      <div class="seg" id="hk-vat" role="group" aria-labelledby="hk-vat-l"><button type="button" data-v="ex" aria-pressed="true">Antes do IVA</button><button type="button" data-v="in" aria-pressed="false">Com IVA incluído</button></div></div>
+    <div class="field"><span class="label" id="hk-buy-l">Quem é o cliente?</span>
+      <div class="seg" id="hk-buy" role="group" aria-labelledby="hk-buy-l"><button type="button" data-v="m" aria-pressed="true">Osek murshé (registrado no IVA) ou empresa</button><button type="button" data-v="p" aria-pressed="false">Cliente pessoa física / osek patur (isento)</button></div></div>
+  </form>
+  <div class="res" id="hk-res" aria-live="polite"></div>
+
+  <form class="k-form" id="hk-many" novalidate hidden>
+    <h2>Lista de notas fiscais</h2>
+    <div class="field"><label for="hk-list">Cole do Excel: data e valor em cada linha (também pode incluir número da nota e nome do cliente)</label>
+      <textarea id="hk-list" spellcheck="false" placeholder="15/06/2026	1043	Cliente A	6.200"></textarea></div>
+    <div class="field"><span class="label" id="hk-mvat-l">Os valores da lista são</span>
+      <div class="seg" id="hk-mvat" role="group" aria-labelledby="hk-mvat-l"><button type="button" data-v="ex" aria-pressed="true">Antes do IVA</button><button type="button" data-v="in" aria-pressed="false">Com IVA incluído</button></div></div>
+    <p class="hint">A revisão supõe que todos os clientes da lista são contribuintes registrados no IVA (osek murshé) ou empresas. Um cliente pessoa física não precisa de número de alocação.</p>
+    <div class="btns"><button class="btn btn-gold" type="button" id="hk-go">Revisar a lista</button></div>
+    <p class="msg" id="hk-msg" aria-live="polite"></p>
+  </form>
+  <div id="hk-out"></div>
+
+  <div class="res" style="margin-top:1.2rem">
+    <h3>O limite conforme a data da nota fiscal</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>A partir de</th><th>Número de alocação obrigatório para operações que ultrapassem</th></tr></thead><tbody>
+      <tr><td>1.6.2026 em diante</td><td class="n">₪ 5.000 antes do IVA</td></tr>
+      <tr><td>1.1.2026 a 31.5.2026</td><td class="n">₪ 10.000 antes do IVA</td></tr>
+      <tr><td>1.1.2025 a 31.12.2025</td><td class="n">₪ 20.000 antes do IVA</td></tr>
+      <tr><td>5.5.2024 a 31.12.2024</td><td class="n">₪ 25.000 antes do IVA</td></tr>
+    </tbody></table></div>
+    <p class="src">Fonte: aviso da Autoridade Tributária de 24.5.2026, <a href="https://www.gov.il/he/pages/pa240525-1" target="_blank" rel="noopener">«A partir de 1º de junho de 2026: o número de alocação será obrigatório a partir de 5.000 ₪» (em hebraico)</a>. Para pedir o número de alocação: <a href="https://www.gov.il/he/service/request-assignment-number-for-tax-invoice" target="_blank" rel="noopener">o serviço da Autoridade Tributária (em hebraico)</a>, ou diretamente pelo programa de faturamento.</p>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Verificador de número de alocação de nota fiscal, grátis – digite o valor e a data e veja se é necessário:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que é o número de alocação e quando uma nota fiscal precisa dele</h2>
+  <p>O número de alocação (mispar haktzaá) é um número que a Autoridade Tributária atribui a uma nota fiscal no âmbito da reforma «Jeshboniot Israel» (Notas Fiscais Israel). O objetivo é conter notas fictícias: um contribuinte que receba uma nota sem número de alocação, quando a operação ultrapassa o limite, não poderá creditar o IVA dessa compra. Por isso, quem emite a nota pede o número, normalmente direto pelo programa de faturamento, e o imprime na nota.</p>
+  <h3>O limite em 2026: 5.000 ₪ antes do IVA</h3>
+  <p>A partir de 1º de junho de 2026 a obrigação se aplica a operações que ultrapassem 5.000 ₪ antes do IVA. Até 31 de maio de 2026 o limite era de 10.000 ₪, em 2025 era de 20.000 ₪ e em 2024 (desde 5 de maio) de 25.000 ₪. A ferramenta escolhe o limite conforme a data da nota, então também pode revisar notas antigas. «Ultrapassar» significa mais do que o limite: uma nota de exatamente 5.000 ₪ antes do IVA ainda não é obrigatória.</p>
+  <h3>Antes do IVA ou com IVA incluído?</h3>
+  <p>O limite é medido antes do IVA. Se você só tem o valor total, escolha «Com IVA incluído» e a ferramenta subtrai o IVA conforme a alíquota vigente no dia da nota: 18% desde 1.1.2025 e 17% antes. Assim, 5.900 ₪ com IVA em 2026 são exatamente 5.000 ₪ antes do IVA e não é preciso número de alocação; 5.901 ₪ já exige.</p>
+  <h3>Quem precisa de número de alocação e quem não precisa</h3>
+  <p>O número de alocação é exigido quando o cliente é um contribuinte que credita o IVA: osek murshé (registrado no IVA) ou uma empresa. Um cliente pessoa física, um osek patur (isento de IVA) ou uma entidade que não credita IVA não precisam. Um escritório contábil pode colar do Excel toda a lista de notas de um cliente, ver na hora quais precisam de número de alocação e baixar a tabela de volta para o Excel para comparar com as notas recebidas.</p>
+  <p>Mais ferramentas para o escritório: <a class="gold" href="/kelim/cheshbon/shaar/">Calculadora da taxa de câmbio representativa</a>, <a class="gold" href="/kelim/cheshbon/tik/">Lista de documentos para a declaração anual</a>, <a class="gold" href="/kelim/cheshbon/osek/">Consulta de número de empresa e de contribuinte</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de declaração de IVA e adiantamentos</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Calendário de prazos de declaração</a>, <a class="gold" href="/kesef/maam/">calculadora de IVA</a>.</p>
+  <h3>Como revisar uma única nota fiscal</h3>
+  <p>Digite o valor da nota fiscal antes do IVA e a sua data. O verificador compara o valor com o limite vigente naquela data e dá uma resposta clara: precisa de número de alocação ou não precisa. Como o limite cai gradualmente, uma nota do mesmo valor pode estar isenta em uma data e obrigatória em uma data posterior; por isso é importante digitar a data que consta na nota e não a data do pagamento.</p>
+  <h3>Revisão de várias notas fiscais, para o escritório</h3>
+  <p>Contadores e guarda-livros que recebem de um cliente dezenas de notas por mês podem revisar aqui cada nota que gere dúvida, conforme o valor e a data, e ver na hora se ultrapassa o limite da sua data e, portanto, se é preciso confirmar que ela tenha número de alocação. A revisão é feita no seu navegador, e a ferramenta é gratuita, sem cadastro e sem anúncios. O verificador dá informação geral; em caso de dúvida consulte um contador ou consultor fiscal.</p>
+  <h3>O que fazer quando a nota ultrapassa o limite</h3>
+  <p>Quem emite a nota pede o número de alocação à Autoridade Tributária pelo seu programa de contabilidade ou na área pessoal do site da Autoridade, e o imprime na nota. Quem recebe uma nota que ultrapassa o limite confere se o número aparece nela antes de lançá-la. O verificador daqui apenas indica se o valor e a data ultrapassam o limite; o número em si só se obtém da Autoridade Tributária, e em caso de dúvida consulte um contador.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>A partir de qual valor é preciso número de alocação em 2026?</summary><p>A partir de 1.6.2026: para operações que ultrapassem 5.000 ₪ antes do IVA. De 1.1.2026 a 31.5.2026 o limite era de 10.000 ₪ antes do IVA.</p></details>
+  <details><summary>Uma nota de exatamente 5.000 ₪ precisa de número de alocação?</summary><p>Não. A obrigação se aplica a operações que ultrapassem 5.000 ₪ antes do IVA, ou seja, a partir de 5.000,01 ₪.</p></details>
+  <details><summary>O limite é antes do IVA ou com IVA incluído?</summary><p>Antes do IVA. Com a alíquota de 18%, uma nota de até 5.900 ₪ com IVA incluído continua abaixo do limite.</p></details>
+  <details><summary>Um cliente pessoa física precisa de número de alocação?</summary><p>Não. O número é exigido para que um contribuinte ou uma empresa possa creditar o IVA das suas compras. De um cliente pessoa física ou de um osek patur não se exige.</p></details>
+  <details><summary>O que acontece se eu recebi uma nota sem número de alocação que ultrapassa o limite?</summary><p>Segundo o aviso da Autoridade Tributária, sem número de alocação não é possível creditar o imposto da compra que consta na nota. Peça ao fornecedor que emita uma nota com número de alocação.</p></details>
+  <details><summary>Como se obtém um número de alocação?</summary><p>Quem emite a nota pede, normalmente direto pelo programa de faturamento conectado à Autoridade Tributária, ou no serviço online da Autoridade Tributária.</p></details>
+</section>
+<!--/seo-txt-->

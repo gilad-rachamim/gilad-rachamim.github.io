@@ -1,0 +1,65 @@
+{
+ "page": "/kelim/eruim/hachana/pt/",
+ "steps": [
+  {
+   "fill": "#hc-date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#hc-budget",
+   "value": "60000"
+  },
+  {
+   "fill": "#hc-what",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hc-who",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hc-cost",
+   "value": "7"
+  },
+  {
+   "fill": "#hc-paid",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(4) > div:nth-child(1) > div:nth-child(3) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(4) > div:nth-child(2) > div:nth-child(3) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(4) > div:nth-child(3) > div:nth-child(3) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(4) > div:nth-child(5) > div:nth-child(3) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(4) > div:nth-child(6) > div:nth-child(3) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "#hc-task",
+   "value": "Ana"
+  },
+  {
+   "select": "#hc-phase",
+   "value": "w"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > form:nth-child(3) > button:nth-child(4)"
+  }
+ ],
+ "expect": {
+  "selector": "#hc-date",
+  "contains": "2026-03-15"
+ },
+ "inherit": false
+}

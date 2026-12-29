@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/chashiva/matbea/pt/",
+ "steps": [
+  {
+   "fill": "#gr-a",
+   "value": "Ana"
+  },
+  {
+   "fill": "#gr-b",
+   "value": "Ana"
+  },
+  {
+   "click": "#gr-coin"
+  }
+ ],
+ "expect": {
+  "selector": "#gr-stats",
+  "contains": "0 Ana"
+ },
+ "inherit": false
+}

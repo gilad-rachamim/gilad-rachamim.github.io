@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "miluim_yamim_pt",
+ "title": "Calculadora de dias de reserva: calcule o seu total",
+ "description": "Calculadora de dias de serviço de reserva militar: registre cada período por data e veja seus dias no ano e no total. Calcule grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ym-sum{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.ym-sum div{padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.ym-sum b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--cream);line-height:1.1}.ym-sum span{color:var(--body);font-size:.95rem}.ym-years{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.ym-years span{border:1px solid var(--line);border-radius:99px;padding:.25rem .8rem;color:var(--body);font-size:.95rem}.ym-years b{color:var(--gold)}.ym-list{list-style:none;display:grid;gap:.5rem;margin-top:1rem}.ym-list li{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.ym-list small{display:block;color:var(--muted);font-size:.88rem}.ym-list .d{font-family:var(--serif);color:var(--gold);font-size:1.2rem;white-space:nowrap}.ym-list .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.ym-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem}.ym-row>*,.ym-row input{min-width:0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como sei quantos dias de miluim fiz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Registre cada rodada no contador e ele soma por ano e no total.\"}}, {\"@type\": \"Question\", \"name\": \"A contagem inclui o dia da apresentação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No contador sim, tanto o dia da apresentação quanto o da liberação.\"}}, {\"@type\": \"Question\", \"name\": \"É a contagem oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É um contador pessoal. A contagem oficial se baseia no registro do exército.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, só no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora calcula a compensação por miluim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela só conta dias. A compensação é calculada pelo Bituaj Leumí segundo o salário e os dias registrados no exército.\"}}, {\"@type\": \"Question\", \"name\": \"Posso ver quantos dias fiz em cada ano?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A calculadora soma os dias por ano do calendário gregoriano e também mostra o total.\"}}, {\"@type\": \"Question\", \"name\": \"O contador substitui o certificado oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A contagem oficial e os direitos são determinados pelos certificados do Tzahal. O contador ajuda você a lembrar e conferir.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar o resumo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Envie um resumo pelo WhatsApp, por exemplo para seu empregador ou seu(sua) companheiro(a).\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-yamim-pt.js\" defer></script>",
+ "og_title": "Calculadora de dias: some seu serviço de reserva",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Exército e reserva",
+   "/kelim/miluim/pt/"
+  ],
+  [
+   "Contador de dias",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de dias de serviço de reserva</h1>
+  <p class="sub">Registre cada rodada e veja quantos dias somou este ano e no total. Tudo fica salvo no seu celular.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="ym-form" novalidate>
+    <div class="ym-row">
+      <div class="field"><label for="ym-from">A partir de</label><input id="ym-from" type="date" required></div>
+      <div class="field"><label for="ym-to">Até</label><input id="ym-to" type="date" required></div>
+    </div>
+    <div class="field"><label for="ym-note">Nota <span class="opt">(opcional)</span></label><input id="ym-note" type="text" maxlength="50" placeholder="Por exemplo: Ordem 8, serviço no norte"></div>
+    <button class="btn btn-gold btn-block" type="submit">Adicionar rodada</button>
+    <p class="note" id="ym-msg" aria-live="polite"></p>
+  </form>
+  <div class="ym-sum"><div><b id="ym-year">0</b><span id="ym-year-l">Dias este ano</span></div><div><b id="ym-total">0</b><span>Dias no total</span></div></div>
+  <div class="ym-years" id="ym-years"></div>
+  <ul class="ym-list" id="ym-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="ym-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar um resumo para mim</a>
+    <button class="btn btn-line btn-sm" type="button" id="ym-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">A contagem inclui o dia da apresentação e o dia da liberação. É um contador pessoal apenas para lembrança: a contagem oficial, e os direitos segundo ela, são determinados pelos certificados de serviço do exército (convém guardar um de cada rodada).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Contador de dias de miluim no celular: registre cada rodada e veja quantos dias você fez este ano. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<p class="sub" style="text-align:center">Quanto você vai receber por esses dias? <a href="/kelim/miluim/tagmul/">calculadora de pagamentos da reserva</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quantos dias de miluim fiz este ano?</h2>
+  <p>Registre cada rodada: de, até e uma nota se quiser. O contador mostra quantos dias somou este ano e no total, por ano.</p>
+  <h3>Resumo com um toque</h3>
+  <p>Envie um resumo para você pelo WhatsApp ou copie. A contagem inclui o dia da apresentação e o da liberação.</p>
+  <p>É um contador pessoal para lembrança. A contagem oficial, e os direitos segundo ela, são determinados pelo registro do exército. Mais: <a class="gold" href="/kelim/miluim/tziyud/">Lista de equipamento (em hebraico)</a> e <a class="gold" href="/kelim/miluim/bait/">Folha para a casa</a>.</p>
+  <h3>Como se contam os dias de miluim</h3>
+  <p>Para cada rodada, registre a data de início e a de fim. A calculadora conta todos os dias, incluindo o da apresentação e o da liberação, e os soma por ano do calendário gregoriano e no total. Você pode acrescentar uma nota a cada rodada, por exemplo o nome da unidade ou a atividade, para lembrar depois o que foi cada uma.</p>
+  <h3>Por que vale a pena anotar por conta própria</h3>
+  <p>Muitos direitos dos reservistas dependem da quantidade de dias: benefícios, bônus e pontos de crédito fiscal. Com uma lista organizada à mão, é fácil conferir se o registro do exército coincide com o que você lembra e perguntar quando algo não bate. A calculadora não calcula pagamentos nem substitui o certificado oficial. Ela ajuda a lembrar e a conferir.</p>
+  <h3>Seus dados ficam com você</h3>
+  <p>As rodadas ficam salvas só no celular, sem cadastro e sem servidor. O botão "Copiar" copia um resumo de todas as rodadas, que você pode colar em uma mensagem, um e-mail ou um arquivo.</p>
+  <h3>Quando é útil</h3>
+  <p>No fim do ano, ao verificar o direito a benefícios para reservistas. Quando um empregador ou uma instituição de ensino pede saber quanto tempo você esteve ausente. Quando quer conferir se o registro do exército está correto. E simplesmente para ver quanto contribuiu. Casais em que ambos servem registram cada um no seu celular.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um chéssed: sem pagamento, sem anúncios e sem cadastro, para que todos possam usá-las. Quem quiser ajudar, envie a página a um amigo que possa se beneficiar. Falta uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma ferramenta nova</a>.</p>
+  <h3>Por que vale a pena contar os dias de miluim</h3>
+  <p>A quantidade de dias no ano influencia coisas como bônus, benefícios e reconhecimento, por isso convém conhecê-la por conta própria e não apenas esperar o certificado. Registre cada rodada de uma data até outra, e o contador calcula os dias de cada ano e o total. A contagem oficial é determinada pelos certificados do Tzahal, e este contador serve para lembrar e conferir. Antes da próxima rodada há uma <a class="gold" href="/kelim/miluim/tziyud/">lista de equipamento para miluim (em hebraico)</a> e <a class="gold" href="/kelim/miluim/bait/">Folha para a casa</a>.</p>
+  <h3>O que registrar em cada rodada</h3>
+  <p>Para cada rodada, registre a data de início e a de fim, e se quiser também uma nota curta, por exemplo o nome da unidade ou o tipo de atividade. Convém registrar a rodada no dia em que termina, enquanto as datas estão frescas, e não esperar o fim do ano. Quem fez várias rodadas curtas, de um ou dois dias cada vez, acrescenta cada uma separadamente, e a calculadora soma tudo.</p>
+  <h3>Quando algo não bate com o certificado oficial</h3>
+  <p>A calculadora conta o que você registrou. Se o seu número difere do que aparece no certificado oficial, revise rodada por rodada onde está a diferença: às vezes uma rodada foi esquecida, e às vezes o dia da apresentação ou o da liberação foi registrado de outra forma. Sua lista ajuda a saber exatamente sobre qual rodada perguntar quando procurar a instância oficial.</p>
+  <h3>Compartilhar com a família ou o empregador</h3>
+  <p>Com o botão "Enviar um resumo para mim" você pode enviar pelo WhatsApp a lista de rodadas e os totais, para seu(sua) companheiro(a), seu chefe ou para você mesmo como cópia de segurança. O resumo é texto simples que você também pode copiar e colar em um e-mail.</p>
+  <h3>Se trocou de celular</h3>
+  <p>A lista fica salva só no celular onde você a registrou. Antes de trocar de celular, envie um resumo para você mesmo e, no novo, acrescente de novo as rodadas segundo o resumo. Assim não perde nenhum dia.</p>
+  <h3>Exemplo: como se contam os dias</h3><p>Suponhamos que você se apresentou no dia 3 do mês e foi liberado no dia 10 do mesmo mês. A calculadora conta os dois extremos, por isso essa rodada são 8 dias e não 7. Se teve três rodadas no mesmo ano, de 8, 12 e 5 dias, verá na linha do ano 25 dias, e no total todos os dias de todos os anos que registrou. Assim você vê logo se a quantidade de dias que lembra coincide com o que tem registrado.</p><h3>Registre ao final de cada rodada</h3><p>O mais fácil é registrar a rodada no dia da liberação, enquanto as datas estão frescas. Quem espera o fim do ano às vezes descobre que já não lembra em que dia se apresentou. Também convém guardar os certificados oficiais que a unidade entrega e fotografá-los com o celular, porque é segundo eles que se determina a contagem oficial.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como sei quantos dias de miluim fiz?</summary><p>Registre cada rodada no contador e ele soma por ano e no total.</p></details>
+  <details><summary>A contagem inclui o dia da apresentação?</summary><p>No contador sim, tanto o dia da apresentação quanto o da liberação.</p></details>
+  <details><summary>É a contagem oficial?</summary><p>Não. É um contador pessoal. A contagem oficial se baseia no registro do exército.</p></details>
+  <details><summary>Os dados são salvos?</summary><p>Sim, só no seu celular.</p></details>
+  <details><summary>A calculadora calcula a compensação por miluim?</summary><p>Não. Ela só conta dias. A compensação é calculada pelo Bituaj Leumí segundo o salário e os dias registrados no exército.</p></details>
+  <details><summary>Posso ver quantos dias fiz em cada ano?</summary><p>Sim. A calculadora soma os dias por ano do calendário gregoriano e também mostra o total.</p></details>
+  <details><summary>O contador substitui o certificado oficial?</summary><p>Não. A contagem oficial e os direitos são determinados pelos certificados do Tzahal. O contador ajuda você a lembrar e conferir.</p></details>
+  <details><summary>Posso enviar o resumo?</summary><p>Sim. Envie um resumo pelo WhatsApp, por exemplo para seu empregador ou seu(sua) companheiro(a).</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">Site privado, não oficial: fontes oficiais</h2>
+  <p><b>O site e o aplicativo não pertencem às FDI (Tzahal), ao Ministério da Defesa, ao Bituach Leumi (seguro nacional) nem a nenhum órgão do governo, e não os representam.</b> São uma ajuda privada criada por um voluntário. Para informações vinculantes sobre direitos, pagamentos e benefícios, recorra às fontes oficiais:</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Bituach Leumi: miluim (em hebraico)</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il: reservistas (em hebraico)</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">Site de miluim das FDI: benefícios (em hebraico)</a></li>
+  </ul>
+</section>

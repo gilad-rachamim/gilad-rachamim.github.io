@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/mehirut-haor/ru/",
+ "steps": [
+  {
+   "fill": "[data-km]",
+   "value": "299792.458"
+  }
+ ],
+ "expect": {
+  "selector": "[data-time]",
+  "contains": "за 1 с."
+ },
+ "timeout": 30
+}

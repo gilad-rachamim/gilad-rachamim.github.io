@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/kesharim/ishurim/pt/",
+ "steps": [
+  {
+   "fill": "#is-event",
+   "value": "21"
+  },
+  {
+   "fill": "#is-names",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(3) > form:nth-child(1) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "#is-event",
+  "contains": "21"
+ },
+ "inherit": false
+}

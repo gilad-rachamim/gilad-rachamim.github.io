@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/stiyat-teken/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "p"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3)",
+  "contains": "Desvio padrão (população): 1.708"
+ },
+ "inherit": false
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/hagrala/pt/",
+ "steps": [
+  {
+   "fill": "#gr-n",
+   "value": "1"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#gr-to",
+  "contains": "100"
+ },
+ "inherit": false
+}

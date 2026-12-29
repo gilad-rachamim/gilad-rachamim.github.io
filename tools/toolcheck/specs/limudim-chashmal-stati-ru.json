@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/chashmal-stati/ru/",
+ "steps": [
+  {
+   "select": "#g110c-b",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": ".g110c-out",
+  "contains": "Одинаковые знаки"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/claude/mecholel/pt/",
+ "steps": [
+  {
+   "click": "#mc-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}
