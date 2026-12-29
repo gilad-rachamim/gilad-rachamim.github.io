@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/hadpasa/luach-yemei-huledet/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g110f-list",
+   "value": "Моше, 1/1/2018"
+  },
+  {
+   "click": ".g110f-make"
+  }
+ ],
+ "expect": {
+  "selector": ".g110f-board",
+  "matches": "Январь[\\s\\S]*Моше"
+ },
+ "timeout": 30
+}

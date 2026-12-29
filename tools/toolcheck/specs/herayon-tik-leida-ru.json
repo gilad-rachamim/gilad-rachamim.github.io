@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/herayon/tik-leida/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g105] input[type=checkbox] >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g105] [data-status]",
+  "matches": "Собрано: 1 из \\d+ вещей"
+ },
+ "timeout": 30
+}

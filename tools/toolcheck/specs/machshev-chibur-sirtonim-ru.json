@@ -1,0 +1,32 @@
+{
+ "page": "/kelim/machshev/chibur-sirtonim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#cb-go"
+  }
+ ],
+ "expect": {
+  "selector": "#cb-msg",
+  "contains": "Готово! Это был пример"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*/vendor/mediabunny/*",
+   "error": {
+    "selector": "#cb-msg",
+    "matches_ru": "Не удалось (загрузить модуль|прочитать или объединить)"
+   },
+   "within": 60
+  },
+  {
+   "block": "*/assets/demo/rega.mp4",
+   "error": {
+    "selector": "#cb-msg",
+    "matches_ru": "Не удалось (загрузить модуль|прочитать или объединить)"
+   },
+   "within": 60
+  }
+ ]
+}
