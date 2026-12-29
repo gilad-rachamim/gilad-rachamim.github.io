@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollama, vLLM y llama.cpp: configure su modelo de IA – gratis, Pruébelo ahora</title>
+<meta name="description" content="Elija modelo, tarjeta NVIDIA y usuarios. Proyecto solidario 100 % gratis: sin registro ni anuncios. Pruébelo gratis.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/hagdarot/es/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Herramientas gratis · hakelim.com">
+<meta property="og:title" content="Ollama, vLLM y llama.cpp: configure su modelo de IA">
+<meta property="og:description" content="Elija modelo, tarjeta NVIDIA y usuarios, y obtenga la configuración lista para Ollama, vLLM y llama.cpp, con cada decisión explicada. Pruébelo gratis.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ollama, vLLM y llama.cpp: configure su modelo de IA">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/hagdarot/es/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Herramientas gratis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5f489c8c">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=abe3b8ed">
+<link rel="stylesheet" href="/assets/theme.css?v=a08027e0">
+<script src="/assets/hk/9aa463b822.js"></script>
+<script src="/assets/track.js?v=7fdb8bd7" defer></script>
+<script src="/assets/hk/ad4676aef4.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=821664ee"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.hg-eng{display:flex;gap:.35rem;margin:1rem 0 .6rem}.hg-eng button{flex:1;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.hg-eng button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.hg-why{list-style:none;display:grid;gap:.4rem;margin-top:.4rem}.hg-why li{padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:6px;color:var(--parchment);line-height:1.6}.hg-why b{color:var(--cream)}.hg-blk{margin-top:.8rem}.hg-bh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.hg-bh b{color:var(--cream)}.hg-blk pre{margin-top:.4rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.55;padding:.8rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all}.tn-h{margin-top:1.2rem;color:var(--cream);font-size:1.15rem}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se ejecuta un modelo de lenguaje en una computadora en casa?", "acceptedAnswer": {"@type": "Answer", "text": "La forma sencilla es Ollama. Elija un modelo y una tarjeta en la herramienta y obtendrá un Modelfile y los comandos listos."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre Ollama y vLLM?", "acceptedAnswer": {"@type": "Answer", "text": "Ollama es sencillo y cómodo para un usuario. vLLM está hecho para atender muchas solicitudes a la vez y es más rápido con carga, pero requiere Linux."}}, {"@type": "Question", "name": "El modelo no cabe en la tarjeta. ¿Qué hago?", "acceptedAnswer": {"@type": "Answer", "text": "La herramienta baja sola la precisión o la longitud de contexto. Si aun así no cabe, llama.cpp puede pasar parte del modelo al procesador, más lento."}}, {"@type": "Question", "name": "¿Cuesta dinero?", "acceptedAnswer": {"@type": "Answer", "text": "No. La herramienta es gratis, y Ollama, vLLM y llama.cpp también son programas gratuitos."}}, {"@type": "Question", "name": "¿Funciona también en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada."}}, {"@type": "Question", "name": "¿Cómo me conecto al modelo desde otro programa?", "acceptedAnswer": {"@type": "Answer", "text": "Los tres programas abren un servidor local con una interfaz compatible con OpenAI. En Ollama la dirección es localhost:11434, en vLLM normalmente localhost:8000, y en llama-server normalmente localhost:8080."}}, {"@type": "Question", "name": "¿Qué es GGUF?", "acceptedAnswer": {"@type": "Answer", "text": "Un formato de archivo de llama.cpp en el que el modelo se guarda ya comprimido, por ejemplo a 4 u 8 bits. Ollama también lo usa por detrás."}}]}</script><link rel="stylesheet" href="/assets/yukra.css?v=3c410f95"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas gratis", "item": "https://hakelim.com/kelim/es/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas para programadores", "item": "https://hakelim.com/kelim/tichnut/es/"}, {"@type": "ListItem", "position": 3, "name": "Configuración de modelos", "item": "https://hakelim.com/kelim/tichnut/hagdarot/es/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ollama, vLLM y llama.cpp: configure su modelo de IA en su equipo", "description": "Elija modelo, tarjeta NVIDIA y usuarios, y obtenga la configuración lista para Ollama, vLLM y llama.cpp, con cada decisión explicada. Pruébelo gratis.", "url": "https://hakelim.com/kelim/tichnut/hagdarot/es/", "inLanguage": "es", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "En cualquier navegador, en el celular o en la computadora, sin instalar nada.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/hagdarot/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/hagdarot/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/hagdarot/fr/"><link rel="alternate" hreflang="ru" href="https://hakelim.com/kelim/tichnut/hagdarot/ru/"><link rel="alternate" hreflang="es" href="https://hakelim.com/kelim/tichnut/hagdarot/es/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/hagdarot/en/">
+<link rel="stylesheet" href="/assets/itzuv.css?v=18ffe7e7"><script src="/assets/itzuv.js?v=fb57c2d8" defer></script><!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim tool-v2 hk-iz" data-site="kelim" data-tool="tichnut_hagdarot_es" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/es/" aria-label="Herramientas gratis – Página principal del proyecto de herramientas gratis"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Herramientas gratis</b></a>
+    <nav class="topnav" aria-label="Navegación principal"><a href="/es/">Todas las herramientas</a><a href="https://wa.me/972584049049?text=Hola%20Gilad%20Rachamim%2C%20uso%20el%20sitio%20de%20herramientas%20y%20quer%C3%ADa%20escribirle%3A%20" rel="noopener">Escribir a Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Elegir idioma"><a href="/kelim/tichnut/hagdarot/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/hagdarot/en/" lang="en" hreflang="en" data-real>English</a><a href="/kelim/tichnut/hagdarot/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/hagdarot/ru/" lang="ru" hreflang="ru" data-real>Русский</a><a href="/kelim/tichnut/hagdarot/es/" lang="es" hreflang="es" data-real aria-current="page">Español</a></nav>
+<script src="/assets/lang-hint.js?v=700b921e" defer></script>
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="/kelim/es/">Herramientas gratis</a><span><a href="/kelim/tichnut/es/">Herramientas para programadores</a></span><span>Configuración de modelos</span></nav>
+<main id="main">
+<header class="k-hero">
+<img class="hk-art no-print" src="/assets/i3d-screen.webp" width="440" height="300" alt="" decoding="async">
+
+  <h1>Ollama, vLLM y llama.cpp: configure su modelo de IA en su equipo</h1><p class="k-perks no-print"><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ Guardar en favoritos</button></p>
+  <p class="sub">Elija un modelo y una tarjeta, y la herramienta decide qué cabe en la memoria y le da la configuración lista para copiar en Ollama, vLLM o llama.cpp.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hg-form" novalidate>
+    <div class="field"><label for="hg-model">Modelo</label><select id="hg-model"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="hg-gpu">Tarjeta</label><select id="hg-gpu"></select></div>
+      <div class="field"><label for="hg-n">Cantidad de tarjetas</label><input id="hg-n" type="number" min="1" max="8" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="hg-u">Quién lo usará</label><select id="hg-u"><option value="1">Solo yo</option><option value="4">Algunas personas (hasta 4 a la vez)</option><option value="16">Servidor para un equipo (16 a la vez)</option></select></div>
+  </form>
+  <h2 class="tn-h">Qué elegí y por qué</h2>
+  <ul class="hg-why" id="hg-why"></ul>
+  <div class="hg-eng" id="hg-eng" role="group" aria-label="Programa">
+    <button type="button" data-e="ollama">Ollama</button>
+    <button type="button" data-e="vllm">vLLM</button>
+    <button type="button" data-e="llamacpp">llama.cpp</button>
+  </div>
+  <p class="note">Ollama: el más sencillo para empezar. vLLM: el más rápido para un servidor con muchos usuarios (Linux). llama.cpp: liviano, funciona incluso cuando parte del modelo está en el procesador.</p>
+  <div id="hg-out"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme la configuración</a>
+  </div>
+  <p class="disclaimer">Cálculo: pesos + KV cache en FP16 por cada usuario + 1 GB de sobrecarga, con 10% de margen. Los nombres de las etiquetas y los modelos cambian de vez en cuando: si un comando no funciona, revise el nombre en la página del modelo, o pegue el error en el <a class="gold" href="/kelim/tichnut/shgiot/">explicador de errores</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="¿Quiere ejecutar un modelo de IA en su tarjeta? Una herramienta que elige qué cabe en la memoria y entrega la configuración lista para Ollama y vLLM. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Gratis</b><b>✓ Sin límites</b><b>✓ Sin anuncios</b></p><p class="chesed-s">Muchas herramientas de este tipo en internet tienen límites y están llenas de anuncios. Aquí no: sin registro y sin anuncios, por el deseo de hacer el bien (jésed).</p></div>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ejecutar un modelo de IA en su computadora: configuración lista</h2>
+  <p>Elija un modelo, una tarjeta NVIDIA, cuántas tarjetas y quién lo usará: solo usted, algunas personas o un servidor para un equipo. La herramienta decide qué precisión y qué longitud de contexto caben en la memoria, y explica cada decisión.</p>
+  <h3>Ollama, vLLM o llama.cpp</h3>
+  <p>Obtiene la configuración lista para copiar para los tres. Ollama es el más sencillo para empezar. vLLM es el más rápido para un servidor con muchos usuarios, en Linux. llama.cpp es liviano y funciona incluso cuando parte del modelo queda en el procesador.</p>
+  <p>El cálculo: pesos, KV cache en FP16 por cada usuario y 1 GB de sobrecarga con 10% de margen. Los nombres de los modelos cambian de vez en cuando. Además: <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM</a> y <a class="gold" href="/kelim/tichnut/pkudot/">generador de comandos para GPU</a>.</p>
+  <h3>Precisión y longitud de contexto</h3>
+  <p>Una precisión más baja, de 8 o 4 bits, reduce el espacio que ocupa el modelo en memoria a cambio de una pequeña pérdida de calidad. La longitud de contexto determina cuánto texto recuerda el modelo en una conversación, y cada usuario adicional necesita su propia KV cache. Por eso un servidor para un equipo necesita mucha más memoria que usarlo solo.</p>
+  <h3>Qué elegir</h3>
+  <p>¿Está empezando? Ollama: una instalación y un comando. ¿Necesita un servidor rápido para varios usuarios en Linux? vLLM. ¿Una tarjeta pequeña donde no cabe todo el modelo? llama.cpp, que sabe pasar parte del modelo al procesador.</p>
+  <h3>Qué obtiene</h3>
+  <p>Comandos y configuración listos para copiar para cada uno de los tres programas, y una breve explicación de por qué se eligió esa precisión y esa longitud de contexto. La herramienta elige sola una precisión y un contexto que caben en la memoria de la tarjeta que usted eligió, y explica cada decisión con palabras sencillas, para que también entienda qué cambiar por su cuenta.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El sitio se creó como un acto de jésed (bondad), sin anuncios y sin recopilar datos, y no hace falta registrarse. Si la herramienta le ayudó, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos qué herramienta crear</a>.</p>
+  <h3>Antes de instalar</h3>
+  <p>Revise cuánta memoria tiene la tarjeta: <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM</a>.</p>
+  <h3>Ollama en tres comandos</h3>
+  <p>Después de instalarlo: <code>ollama pull llama3.1:8b</code> descarga el modelo, <code>ollama run llama3.1:8b</code> abre una conversación en la terminal, y<code>ollama ps</code> muestra qué modelo está cargado ahora y cuánto de él está en la tarjeta. Si allí dice que parte del modelo está en el procesador, es demasiado grande para la memoria y las respuestas serán lentas. Es el momento de elegir una precisión más baja o un contexto más corto, y eso es justamente lo que la herramienta calcula por usted. Para cambiar la longitud de contexto de forma permanente, escriba <code>PARAMETER num_ctx 8192</code> en un archivo Modelfile y cree a partir de él su propio modelo con <code>ollama create</code>. Y todos los modelos que ya descargó, con el tamaño de cada uno, se ven con<code>ollama list</code>.</p>
+  <h3>vLLM: un servidor para varios usuarios</h3>
+  <p>vLLM se ejecuta como servidor: <code>vllm serve Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90</code>. Tres opciones importantes:</p>
+  <ul>
+  <li><code>--max-model-len</code>: la longitud máxima de contexto. Cuanto más larga, menos espacio queda para usuarios simultáneos.</li>
+  <li><code>--gpu-memory-utilization</code>: qué parte de la memoria reserva vLLM de antemano. 0.90 deja un poco de margen para el sistema.</li>
+  <li><code>--tensor-parallel-size 2</code>: divide el modelo entre dos tarjetas cuando no cabe en una.</li>
+  </ul>
+  <h3>llama.cpp: cuando la tarjeta es pequeña</h3>
+  <p>En llama.cpp se ejecuta <code>llama-server -m model.gguf -c 8192 -ngl 99</code>. La opción <code>-c</code> es la longitud de contexto, y<code>-ngl</code> define cuántas capas del modelo se cargan en la tarjeta. 99 significa "todas". Si no hay memoria suficiente, baje el número, y las demás capas se ejecutan en el procesador. Es más lento, pero funciona incluso en una tarjeta de 8 GB con un modelo que de otro modo no habría cabido.</p>
+  <h3>Errores comunes en la primera ejecución</h3>
+  <ul>
+  <li>Configurar un contexto muy largo "por las dudas". La KV cache crece con la longitud y a veces ocupa más que el propio modelo.</li>
+  <li>Descargar un modelo en precisión completa cuando la tarjeta de casa no puede con él. La versión de 4 bits de un modelo grande suele rendir más que un modelo pequeño en precisión completa.</li>
+  <li>Ejecutar dos programas a la vez en la misma tarjeta y obtener un error de memoria que parece una falla.</li>
+  <li>Abrir el servidor a toda la red sin contraseña. El servidor local está pensado para su computadora; si lo abre a otros, ponga una protección delante.</li>
+  </ul>
+  <p>Si todavía duda qué tarjeta comprar, empiece por la <a class="gold" href="/kelim/tichnut/gpu/">comparación de tarjetas NVIDIA</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se ejecuta un modelo de lenguaje en una computadora en casa?</summary><p>La forma sencilla es Ollama. Elija un modelo y una tarjeta en la herramienta y obtendrá un Modelfile y los comandos listos.</p></details>
+  <details><summary>¿Qué diferencia hay entre Ollama y vLLM?</summary><p>Ollama es sencillo y cómodo para un usuario. vLLM está hecho para atender muchas solicitudes a la vez y es más rápido con carga, pero requiere Linux.</p></details>
+  <details><summary>El modelo no cabe en la tarjeta. ¿Qué hago?</summary><p>La herramienta baja sola la precisión o la longitud de contexto. Si aun así no cabe, llama.cpp puede pasar parte del modelo al procesador, más lento.</p></details>
+  <details><summary>¿Cuesta dinero?</summary><p>No. La herramienta es gratis, y Ollama, vLLM y llama.cpp también son programas gratuitos.</p></details>
+  <details><summary>¿Funciona también en el celular?</summary><p>Sí. La página se abre en el navegador del celular y de la computadora, y no hay que instalar nada.</p></details>
+  <details><summary>¿Cómo me conecto al modelo desde otro programa?</summary><p>Los tres programas abren un servidor local con una interfaz compatible con OpenAI. En Ollama la dirección es localhost:11434, en vLLM normalmente localhost:8000, y en llama-server normalmente localhost:8080.</p></details>
+  <details><summary>¿Qué es GGUF?</summary><p>Un formato de archivo de llama.cpp en el que el modelo se guarda ya comprimido, por ejemplo a 4 u 8 bits. Ollama también lo usa por detrás.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">Más herramientas gratis que pueden ayudarle</h2>
+  <div class="dom"><a href="/kelim/machshev/kitzur-kishurim/url/es/"><b>Acortar URL gratis y sin registro</b><span>Acortar URL gratis: convierta una dirección web (URL) larga en una corta con nombre propio, QR…</span></a><a href="/kelim/machshev/kitzur-kishurim/whatsapp/es/"><b>Acortar enlace de WhatsApp gratis</b><span>Acortar enlace de WhatsApp gratis: número y mensaje listo, enlace corto al chat o grupo, con…</span></a><a href="/kelim/machshev/kod-bamachshev/es/"><b>Código de verificación por SMS en la computadora</b><span>Código de verificación por SMS en la computadora: vincule su teléfono una vez con un QR y el…</span></a><a href="/kelim/machshev/kod-imut/es/"><b>Código de verificación: identificado y copiado en un clic</b><span>Código de verificación de un SMS, WhatsApp o correo: pegue el mensaje y véalo en grande y ya…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/es/">Todas las herramientas de la sección “Herramientas del día a día” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">Más sobre este tema</h2><ul><li><a href="/kelim/tichnut/imun/es/">Costo de entrenar un modelo de IA: calculadora de tiempo</a></li><li><a href="/kelim/tichnut/json/es/">JSON Formatter: formatear, minificar y validar JSON</a></li><li><a href="/kelim/tichnut/maslul/es/">Ruta para aprender GPU y CUDA: ¿por dónde empezar?</a></li><li><a href="/kelim/tichnut/mehirut/es/">Tokens por segundo: calculadora de velocidad de modelos</a></li><li><a href="/kelim/tichnut/miunim/es/">Ordenamiento burbuja y otros algoritmos, animados</a></li><li><a href="/kelim/tichnut/occupancy/es/">CUDA Occupancy Calculator: calculadora de ocupación</a></li><li><a href="/kelim/tichnut/pkudot/es/">Comandos nvidia-smi, Docker y PyTorch</a></li><li><a href="/kelim/tichnut/reayon-tech/es/">Preguntas de entrevista técnica junior</a></li><li><a href="/kelim/tichnut/regex/es/">Regex tester: probar expresiones regulares con explicación</a></li><li><a href="/kelim/tichnut/shgiot/es/">CUDA out of memory: entienda y resuelva el error</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Por qué aquí todo es gratis</h2><p>Me llamo Gilad Rachamim. Soy veterano de guerra de Israel y vivo con un trastorno de estrés postraumático grave. Desde que me hirieron en la guerra, hasta lo más sencillo del día a día se me hizo difícil. Con la ayuda de Claude me construí pequeñas herramientas que me devolvieron mi vida cotidiana. Cuando vi cuánto ayudaban, decidí ponerlas al alcance de todos: gratis, sin límites, sin registro y sin anuncios. Un proyecto de jésed, sin fines de lucro.</p><p>Escribí tres libros (en hebreo): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">un testimonio sobre el trauma de guerra</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> (en inglés) y <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a> (en inglés).</p><p>Como parte del proyecto, creé más de 30 aplicaciones como un acto de bondad, gratis y sin anuncios: 20 ya están en Google Play y las demás están en camino.</p><p>Véalo todo: <a class="gold" href="/kelim/">todas las herramientas</a> (en hebreo) · <a class="gold" href="/kelim/apps/">las aplicaciones</a> (en hebreo) · <a class="gold" href="/kelim/chanut/en/">libros y tienda</a> (en inglés)</p><p>Hago todo esto solo. Si quiere apoyar el proyecto y ser parte de él, es bienvenido: <a class="gold" href="/kelim/shutafim/en/">socios del proyecto</a> (en inglés).</p><p>No siempre tengo fuerzas para responder, pero leo cada palabra amable, y me fortalece más de lo que imagina.</p><p class="follow-h">Seguirnos también es ser socio del proyecto, sin pagar nada</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20us%C3%A9%20%C2%ABConfiguraci%C3%B3n%20de%20modelos%C2%BB%20en%20el%20sitio%20de%20herramientas%20y%20quer%C3%ADa%20darle%20las%20gracias.%20Lo%20que%20hace%20por%20todos%2C%20a%20partir%20de%20lo%20que%20ha%20vivido%2C%20emociona%20y%20da%20fuerzas%20%F0%9F%92%9A%20%28%23atar-tichnut_hagdarot_es%29" target="_blank" rel="noopener" data-founder="praise">💚 Enviar unas palabras amables a Gilad Rachamim</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 ¿Le falta una herramienta? Yo la construyo</a></div><p class="founder-note">No hace falta esperar respuesta. Sus palabras ya hicieron su efecto 💚</p><p class="founder-gift">Cada socio del proyecto, con cualquier monto, recibe de mí un buen regalo: envíeme por WhatsApp la palabra <span lang="he" dir="rtl">שותף</span> (socio).</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_hagdarot_es%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_hagdarot_es">🎁 Envíeme: socio</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">¿Conoce a alguien a quien esto le pueda ayudar? Envíele esta página.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=Una%20herramienta%20gratis%2C%20sin%20registro%20y%20sin%20anuncios%3A%20https%3A//hakelim.com/kelim/tichnut/hagdarot/es/" target="_blank" rel="noopener">💬 Compartir por WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Hola%20Gilad%20Rachamim%2C%20tengo%20una%20sugerencia%20sobre%20el%20sitio%20de%20herramientas%3A%20" target="_blank" rel="noopener">¿Falta algo o no está claro? Dígamelo por WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contacto</b><a href="https://wa.me/972584049049?text=Hola%20Gilad%20Rachamim%2C%20uso%20el%20sitio%20de%20herramientas%20y%20quer%C3%ADa%20escribirle%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Enlaces</b><a href="/es/">Todas las herramientas</a><a href="/kelim/" hreflang="he">Todas las herramientas gratis en hebreo</a><a href="/kelim/pratiut/" hreflang="he">Privacidad (en hebreo)</a><a href="/kelim/takanon/" hreflang="he">Condiciones de uso (en hebreo)</a><a href="/kelim/negishut/" hreflang="he">Accesibilidad (en hebreo)</a></div></div><ul class="ft-promise"><li>✓ Gratis</li><li>✓ Sin anuncios</li><li>✓ Sin registro</li><li>✓ Funciona en el celular y en la computadora</li></ul><div class="end"><span>Creado por Gilad Rachamim Aviad, veterano de guerra de Israel con trastorno de estrés postraumático grave. Un proyecto de jésed, sin fines de lucro.</span><span><a class="ft-up" href="#" data-ft="up">Volver arriba ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Instalar como aplicación" hidden><span data-install-text>📲 Agréguela a la pantalla de inicio, como una aplicación.</span><button class="btn btn-gold btn-sm" type="button" data-install>Instalar</button><button class="x" type="button" data-install-close aria-label="Cerrar">×</button></div>
+<script src="/assets/kelim.js?v=333cd0cc" defer></script>
+<script src="/assets/hk-ux.js?v=0af3f552" defer></script>
+<script src="/assets/fx.js?v=f5befef7" defer></script>
+<script src="/assets/tichnut-data-es.js?v=23c519c8" defer></script><script src="/assets/tichnut-hagdarot-es.js?v=2c67bde4" defer></script>
+</body>
+</html>
