@@ -1842,7 +1842,11 @@ var PARASHA_KITS = [
   { date: '2027-01-16', name: 'בא', pdf: 'https://hakelim.com/assets/erka/bo-5787.pdf', dedication: '',
     mekarev: 'יש לך שאלה? אני אשמח לענות.',
     mekarevWhy: 'בפרשה כתוב „והגדת לבנך” (שמות י״ג, ח׳). השבת תנו לילד לשאול שאלה, וענו עליה בסבלנות עד הסוף.',
-    mekarevLink: '/kelim/horut/omanut-hasheela/' }
+    mekarevLink: '/kelim/horut/omanut-hasheela/' },
+  { date: '2027-01-23', name: 'בשלח', pdf: 'https://hakelim.com/assets/erka/beshalach-5787.pdf', dedication: '',
+    mekarev: 'צריך יד? אני איתך.',
+    mekarevWhy: 'בפרשה „ואהרן וחור תמכו בידיו” (שמות י״ז, י״ב). השבת הציעו לילד עזרה קטנה עוד לפני שהוא מבקש.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
 // תאריך השבת של השבוע (ראשון עד שבת). בשבת מ-18:00 – כבר השבת הבאה
