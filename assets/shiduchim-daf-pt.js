@@ -251,7 +251,7 @@
     } else if (it.pid && (it.rel === 'sent' || it.rel === 'open')) {
       var text = it.rel === 'open' ? 'Encerrar com delicadeza' : 'Cancelar a solicitação';
       var end = act('/close', { id: it.pid }, 'Foi encerrado.');
-      row.appendChild(btn('btn btn-line', text, function () { if (window.confirm('¿' + text + '?')) end(); }));
+      row.appendChild(btn('btn btn-line', text, function () { if (window.confirm('' + text + '?')) end(); }));
     } else row.appendChild(el('p', 'sh-msg', REL[it.rel] || ''));
     b.appendChild(row);
     b.appendChild(note);

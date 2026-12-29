@@ -39,7 +39,7 @@
   }
   // כשל טעינה (כולל importScripts של lamejs) מקבל הסבר בשפת הדף
   function why(err, other) {
-    return /^load$|importScripts|NetworkError/.test(err && err.message || '') ? 'No se pudo cargar el codificador. Revise la conexión a Internet (o el filtro) e inténtelo de nuevo.' : other + ' (' + (err && err.message || '') + ')';
+    return /^load$|importScripts|NetworkError/.test(err && err.message || '') ? 'Não foi possível carregar o codificador. Verifique a conexão com a Internet (ou o filtro) e tente novamente.' : other + ' (' + (err && err.message || '') + ')';
   }
 
   // ---------- חלקים ומופעים ----------
@@ -52,19 +52,19 @@
   function units() { var seen = {}, u = []; occs().forEach(function (o) { if (!seen[o.pid]) { seen[o.pid] = 1; u.push(o); } }); return u; }
   function unit(pid) { return units().filter(function (u) { return u.pid === pid; })[0]; }
 
-  function drawSongs() { $('sh-songs').innerHTML = S.list().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === song.id ? ' selected' : '') + '>' + esc(s.title || s.topic || 'Canción sin título') + '</option>'; }).join(''); }
+  function drawSongs() { $('sh-songs').innerHTML = S.list().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === song.id ? ' selected' : '') + '>' + esc(s.title || s.topic || 'Canção sem título') + '</option>'; }).join(''); }
   function drawParts() {
     $('sh-parts').innerHTML = units().map(function (u) {
       var r = recs[u.pid];
-      return '<div class="pr" data-p="' + u.pid + '"><span><b>' + esc(u.name) + '</b> <span class="hint">' + esc(u.lines[0].text) + '…</span><br>' + (r ? '<span class="ok">✓ Grabado</span>' : '<span class="hint">Todavía sin grabar</span>') + '</span>' +
-        '<span><button class="btn ' + (r ? 'btn-line' : 'btn-gold') + ' btn-sm" type="button" data-rec="1">' + (r ? '🎤 Otra vez' : '🎤 Grabar') + '</button> ' + (r ? '<button class="shr-mini" type="button" data-play="1">▶</button>' : '') + '</span></div>';
-    }).join('') || '<p class="shr-msg">Todavía no hay letra ni melodía. Empiece por escribir la letra.</p>';
+      return '<div class="pr" data-p="' + u.pid + '"><span><b>' + esc(u.name) + '</b> <span class="hint">' + esc(u.lines[0].text) + '…</span><br>' + (r ? '<span class="ok">✓ Grabado</span>' : '<span class="hint">Ainda sem gravar</span>') + '</span>' +
+        '<span><button class="btn ' + (r ? 'btn-line' : 'btn-gold') + ' btn-sm" type="button" data-rec="1">' + (r ? '🎤 Otra vez' : '🎤 Gravar') + '</button> ' + (r ? '<button class="shr-mini" type="button" data-play="1">▶</button>' : '') + '</span></div>';
+    }).join('') || '<p class="shr-msg">Ainda não há letra nem melodia. Comece escrevendo a letra.</p>';
   }
   function chips() {
     var s = st();
     [].forEach.call($('sh-phones').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === s.phones); });
     [].forEach.call($('sh-str').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === s.strength); });
-    $('sh-guide').checked = !!s.guide; $('sh-off').value = s.off || 0; $('sh-offv').textContent = (s.off || 0) + ' milisegundos. Escuche y mueva hasta que la voz quede sobre el acompañamiento.';
+    $('sh-guide').checked = !!s.guide; $('sh-off').value = s.off || 0; $('sh-offv').textContent = (s.off || 0) + ' milissegundos. Ouça e mova até a voz ficar sobre o acompanhamento.';
   }
   function load() {
     song = S.cur(); tl = M.timeline(song); recs = {}; fixed = {};
@@ -88,7 +88,7 @@
   function record(pid) {
     if (busy) return; stopAll(); busy = true;
     var u = unit(pid), s = st(), c = M.ctx(), from = Math.max(0, u.tb - tl.bar), to = u.t1 + 0.25;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { busy = false; msg('Este navegador no permite grabar. Puede preparar un MP3 con voz de muestra.'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { busy = false; msg('Este navegador não permite gravar. Você pode preparar um MP3 com voz de exemplo.'); return; }
     var ec = !s.phones;
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: ec, noiseSuppression: ec, autoGainControl: false } }).then(function (stream) {
       mic = stream;
@@ -114,14 +114,14 @@
         });
         var peak = 0; for (var i = 0; i < len; i += 4) peak = Math.max(peak, Math.abs(data[i]));
         busy = false;
-        if (peak < 0.01) { msg('No se escuchó ninguna voz. Verifique que el micrófono esté permitido y vuelva a intentarlo.'); drawParts(); return; }
+        if (peak < 0.01) { msg('Nenhuma voz foi ouvida. Verifique se o microfone está permitido e tente novamente.'); drawParts(); return; }
         if (peak < 0.9) { var g = Math.min(4, 0.9 / peak); for (i = 0; i < len; i++) data[i] *= g; }
         var r = { sr: sr, data: data, t0: segStart, at: Date.now() };
         recs[pid] = r; delete fixed[pid]; lastPart = pid; S.undemo(song); S.save();
         dbPut(rk(pid), r).catch(function () {});
-        used('record'); msg('Grabado. Escuche “Antes / después” o pase a la siguiente parte.'); drawParts();
+        used('record'); msg('Gravado. Ouça “Antes / depois” ou passe para a próxima parte.'); drawParts();
       }
-    }, function () { busy = false; msg('No hay acceso al micrófono. Permítalo en los ajustes del navegador o prepare un MP3 con voz de muestra.'); });
+    }, function () { busy = false; msg('Não há acesso ao microfone. Permita-o nas configurações do navegador ou prepare um MP3 com voz de exemplo.'); });
   }
 
   // ---------- תיקון ומיקס ----------
@@ -196,47 +196,47 @@
     try { file = new File([blob], name, { type: 'audio/mpeg' }); } catch (e) {}
     var canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
     $('sh-file').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start">' +
-      '<a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="sh-dl">⬇ Descargar el MP3</a>' +
-      (canShare ? '<button class="btn btn-line btn-sm" type="button" id="sh-share">Compartir</button>' : '<a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="' + S.wa('Grabé mi canción: "' + (song.title || 'Mi canción') + '". Le envío el archivo aparte 🎵\nEscriba usted también su canción gratis: https://hakelim.com/kelim/shir/') + '"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a>') + '</div>';
+      '<a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="sh-dl">⬇ Baixar o MP3</a>' +
+      (canShare ? '<button class="btn btn-line btn-sm" type="button" id="sh-share">Compartilhar</button>' : '<a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="' + S.wa('Gravei minha canção: "' + (song.title || 'Minha canção') + '". Envio o arquivo em separado 🎵\nEscreva você também sua canção de graça: https://hakelim.com/kelim/shir/') + '"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a>') + '</div>';
     $('sh-dl').onclick = function () { used('download'); };
-    if (canShare) $('sh-share').onclick = function () { used('share'); navigator.share({ files: [file], title: song.title || 'Mi canción' }).catch(function () {}); };
+    if (canShare) $('sh-share').onclick = function () { used('share'); navigator.share({ files: [file], title: song.title || 'Minha canção' }).catch(function () {}); };
   }
-  function fname(kind) { return (song.title || 'Mi canción').replace(/[\\/:*?"<>|]/g, '') + (kind === 'demo' ? ' - voz de muestra' : '') + '.mp3'; }
+  function fname(kind) { return (song.title || 'Minha canção').replace(/[\\/:*?"<>|]/g, '') + (kind === 'demo' ? ' - voz de muestra' : '') + '.mp3'; }
 
   // ---------- אירועים ----------
   $('sh-parts').onclick = function (e) {
     var row = e.target.closest('[data-p]'); if (!row) return; var pid = row.getAttribute('data-p');
     if (e.target.closest('[data-rec]')) record(pid);
-    if (e.target.closest('[data-play]')) { var u = unit(pid); lastPart = pid; corrected(pid, st().strength).then(function (y) { var v = {}; v[pid] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), u.t1, 'Escuchando: ' + u.name + ' (con corrección).'); }); used('play_part'); }
+    if (e.target.closest('[data-play]')) { var u = unit(pid); lastPart = pid; corrected(pid, st().strength).then(function (y) { var v = {}; v[pid] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), u.t1, 'Escuchando: ' + u.name + ' (com correção).'); }); used('play_part'); }
   };
   $('sh-phones').onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b) return; st().phones = +b.getAttribute('data-v'); S.save(); chips(); used('phones'); };
   $('sh-str').onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b) return; st().strength = +b.getAttribute('data-v'); S.save(); chips(); used('strength'); };
   $('sh-guide').onchange = function () { st().guide = this.checked ? 1 : 0; S.save(); };
   $('sh-off').oninput = function () { st().off = +this.value; S.save(); chips(); };
-  $('sh-off').onchange = function () { used('offset'); if (lastPart && recs[lastPart]) { var u = unit(lastPart); corrected(lastPart, st().strength).then(function (y) { var v = {}; v[lastPart] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), Math.min(u.t1, u.tb + 8), 'Escuchando la sincronización…'); }); } };
+  $('sh-off').onchange = function () { used('offset'); if (lastPart && recs[lastPart]) { var u = unit(lastPart); corrected(lastPart, st().strength).then(function (y) { var v = {}; v[lastPart] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), Math.min(u.t1, u.tb + 8), 'Ouvindo a sincronização…'); }); } };
   $('sh-ab').onclick = function () {
-    var pid = lastPart && recs[lastPart] ? lastPart : Object.keys(recs)[0]; if (!pid) { msg('Primero grabe una parte.'); return; }
+    var pid = lastPart && recs[lastPart] ? lastPart : Object.keys(recs)[0]; if (!pid) { msg('Primeiro grave uma parte.'); return; }
     var u = unit(pid); abState = 1 - abState; used('ab');
-    corrected(pid, abState ? 0 : (st().strength || 0.7)).then(function (y) { var v = {}; v[pid] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), u.t1, abState ? 'Antes de la corrección. Toque otra vez para escuchar el después.' : 'Después de la corrección.'); });
-    this.textContent = abState ? '▶ Después de la corrección' : '▶ Antes / después';
+    corrected(pid, abState ? 0 : (st().strength || 0.7)).then(function (y) { var v = {}; v[pid] = y; playMix(v, Math.max(0, u.tb - tl.bar * 0.5), u.t1, abState ? 'Antes da correção. Toque de novo para ouvir o depois.' : 'Depois da correção.'); });
+    this.textContent = abState ? '▶ Depois da correção' : '▶ Antes / depois';
   };
   $('sh-listen').onclick = function () {
     used('listen');
-    if (!anyRec()) { stopAll(); var p = M.play(tl, { lead: true }, karaoke, stopAll); player = p; $('sh-stop').hidden = false; msg('Todavía no hay grabación: se reproduce con la voz de muestra.'); return; }
-    msg('Preparando…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'Reproduciendo la canción con su voz.'); }, function (err) { msg(why(err, 'Ocurrió un error. Vuelva a intentarlo.')); });
+    if (!anyRec()) { stopAll(); var p = M.play(tl, { lead: true }, karaoke, stopAll); player = p; $('sh-stop').hidden = false; msg('Ainda não há gravação: será reproduzido com a voz de exemplo.'); return; }
+    msg('Preparando…'); voicesAll(st().strength).then(function (v) { playMix(v, 0, tl.total, 'Reproduzindo a canção com a sua voz.'); }, function (err) { msg(why(err, 'Ocorreu um erro. Tente novamente.')); });
   };
   $('sh-stop').onclick = function () { stopAll(); if (mic) { mic.getTracks().forEach(function (t) { t.stop(); }); mic = null; busy = false; } msg(''); };
   $('sh-mp3').onclick = function () {
-    if (busy) return; if (!anyRec()) { msg('Todavía no grabó. Grabe al menos una parte o toque “MP3 con voz de muestra”.'); return; }
-    busy = true; msg('Afinando, mezclando y codificando… unos segundos.'); used('mp3');
+    if (busy) return; if (!anyRec()) { msg('Você ainda não gravou. Grave pelo menos uma parte ou toque em “MP3 com voz de exemplo”.'); return; }
+    busy = true; msg('Afinando, mixando e codificando… alguns segundos.'); used('mp3');
     var sr = recs[Object.keys(recs)[0]].sr;
     voicesAll(st().strength).then(function (v) {
       var oc = new OfflineAudioContext(2, Math.ceil((tl.total + 0.5) * sr), sr); buildMix(oc, oc.destination, 0, v, sr, {}); return oc.startRendering();
-    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('¡Listo! Descargue, comparta o pase al videoclip.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'No se pudo crear el archivo. Vuelva a intentarlo.')); });
+    }).then(function (ab) { return encode(ab, fname('voice'), 'voice'); }).then(function () { busy = false; msg('Pronto! Baixe, compartilhe ou passe para o videoclipe.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'Não foi possível criar o arquivo. Tente novamente.')); });
   };
   $('sh-demo-mp3').onclick = function () {
-    if (busy) return; busy = true; msg('Preparando el MP3 con voz de muestra…'); used('mp3_demo');
-    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('¡Listo! Aquí está el archivo con la voz de muestra.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'Ocurrió un error. Vuelva a intentarlo.')); });
+    if (busy) return; busy = true; msg('Preparando o MP3 com voz de exemplo…'); used('mp3_demo');
+    M.renderOffline(tl, { lead: true, volume: 0.85 }, 44100).then(function (ab) { return encode(ab, fname('demo'), 'demo'); }).then(function () { busy = false; msg('Pronto! Aqui está o arquivo com a voz de exemplo.'); }, function (err) { busy = false; $('sh-prog').hidden = true; msg(why(err, 'Ocorreu um erro. Tente novamente.')); });
   };
   $('sh-songs').onchange = function () { stopAll(); S.select(this.value); used('switch'); load(); };
   var go = $('sh-go'); if (go && go.tagName === 'A') go.addEventListener('click', function () { used('next'); });

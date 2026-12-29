@@ -76,7 +76,7 @@
   function render(d) {
     cur = d; var i = d.input || input();
     var h = '<div class="ms-doc" id="ms-doc"><h2 class="ms-title">' + esc(d.title) + '</h2>';
-    h += '<p class="ms-meta">Público: ' + esc(d.audience || AUD[i.aud]) + ' · Tipo: ' + esc(KIND[i.kind] || '') + ' · ' + i.count + ' ' + (i.count > 1 ? 'sesiones' : 'sesión') + ' de ' + i.minutes + ' minutos</p>';
+    h += '<p class="ms-meta">Público: ' + esc(d.audience || AUD[i.aud]) + ' · Tipo: ' + esc(KIND[i.kind] || '') + ' · ' + i.count + ' ' + (i.count > 1 ? 'sesiones' : 'sessão') + ' de ' + i.minutes + ' minutos</p>';
     d.sessions.forEach(function (s) {
       h += '<section class="ms-ses"><h3>' + esc(s.title) + '</h3>';
       if (s.goals.length) h += '<p class="ms-lbl">Objetivos</p><ul>' + s.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';

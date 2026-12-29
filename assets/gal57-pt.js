@@ -25,7 +25,7 @@
     var h = Math.floor(m / 60), r = m % 60;
     var t = h === 1 ? '1 hora' : h === 2 ? '2 horas' : h + ' horas';
     if (!h) return r + ' minutos';
-    return r ? t + ' y ' + r + ' minutos' : t;
+    return r ? t + ' e ' + r + ' minutos' : t;
   }
   function nearShabbat(tz, ms) {
     var d = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms));

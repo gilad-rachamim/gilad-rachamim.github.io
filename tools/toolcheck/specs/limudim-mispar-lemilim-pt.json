@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "[data-out]",
-  "contains": "cuatro mil quinientos sesenta y siete"
+  "contains": "quatro mil quinhentos e sessenta e sete"
  },
  "inherit": false
 }

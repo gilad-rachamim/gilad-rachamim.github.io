@@ -7,7 +7,7 @@
   var st = { to: 'f', me: 'm', variant: 0, no: 'f' };
   function v(id) { return $(id).value.trim().replace(/[.!?,]+$/, ''); }
   function g(who, m, f) { return who === 'f' ? f : m; }
-  function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+  function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; }
 
   function build() {
     var name = v('sm-name'), things = [v('sm-a'), v('sm-b'), v('sm-c')].filter(Boolean), mine = [v('sm-d'), v('sm-e')].filter(Boolean), myName = v('sm-my');
