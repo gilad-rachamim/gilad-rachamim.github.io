@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/machshevon-leorech-din/pt/",
+ "steps": [
+  {
+   "click": "input[value=\"פדיון חופשה\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-o-sum]",
+  "matches": "(no máximo|até) (três|3) ferramentas"
+ },
+ "inherit": false
+}

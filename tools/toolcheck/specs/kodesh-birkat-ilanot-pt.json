@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/birkat-ilanot/pt/",
+ "steps": [
+  {
+   "click": "[data-g52-nikud]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g52-panel=br]",
+  "contains": "ברוך אתה יי, אלהינו מלך העולם"
+ },
+ "inherit": false
+}

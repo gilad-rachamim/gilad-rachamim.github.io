@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/midot-televizya/pt/",
+ "steps": [
+  {
+   "fill": "[data-g50-inch]",
+   "value": "55"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g50-out]",
+  "matches": "55 polegadas[\\s\\S]*140 cm[\\s\\S]*122 cm[\\s\\S]*68 cm"
+ },
+ "inherit": false
+}

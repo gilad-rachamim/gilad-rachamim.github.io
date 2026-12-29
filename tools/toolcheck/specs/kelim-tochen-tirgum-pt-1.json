@@ -1,0 +1,74 @@
+{
+ "page": "/kelim/tochen/tirgum/pt/",
+ "steps": [
+  {
+   "upload": "#tg-docfile",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "#tg-src",
+  "contains": "שלום"
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*kelim-tirgum.gilad4049.workers.dev/*",
+   "json": {
+    "t": "תרגום לדוגמה"
+   }
+  },
+  {
+   "url": "*api.mymemory.translated.net/*",
+   "json": {
+    "responseStatus": 200,
+    "responseData": {
+     "translatedText": "תרגום לדוגמה"
+    }
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*/assets/demo/*",
+   "content_type": "image/svg+xml",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {}
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#tg-status",
+    "matches": "לא הצלחנו לטעון את קורא ה-PDF",
+    "matches_en": "We could not load the PDF reader",
+    "matches_es": "No pudimos cargar el lector de PDF",
+    "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
+    "matches_ru": "Не удалось загрузить программу чтения PDF",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o leitor (de )?PDF"
+   },
+   "within": 80
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker.min.js*",
+   "error": {
+    "selector": "#tg-status",
+    "matches": "לא הצלחנו לטעון את קורא ה-PDF",
+    "matches_en": "We could not load the PDF reader",
+    "matches_es": "No pudimos cargar el lector de PDF",
+    "matches_fr": "Nous n’avons pas pu charger le lecteur PDF",
+    "matches_ru": "Не удалось загрузить программу чтения PDF",
+    "matches_pt": "Não (conseguimos|foi possível) carregar o leitor (de )?PDF"
+   },
+   "within": 100
+  }
+ ],
+ "inherit": false
+}

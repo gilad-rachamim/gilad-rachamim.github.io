@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/kod-mors/pt/",
+ "steps": [
+  {
+   "fill": "[data-src]",
+   "value": "hola a todos"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "contains": ".... --- .-.. .- / .- / - --- -.. --- ..."
+ },
+ "inherit": false
+}

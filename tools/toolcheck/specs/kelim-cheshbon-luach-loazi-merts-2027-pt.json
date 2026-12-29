@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/merts-2027/pt/",
+ "steps": [
+  {
+   "click": "[data-g51-day=\"2027-03-24\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g51-out]",
+  "contains": "15 de Adar II"
+ },
+ "inherit": false
+}

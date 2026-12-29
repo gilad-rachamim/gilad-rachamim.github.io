@@ -1,0 +1,26 @@
+{
+ "page": "/limudim/zaviot-kodkodiot/pt/",
+ "steps": [
+  {
+   "fill": "[data-g50-a]",
+   "value": "5"
+  },
+  {
+   "fill": "[data-g50-b]",
+   "value": "20"
+  },
+  {
+   "fill": "[data-g50-c]",
+   "value": "3"
+  },
+  {
+   "fill": "[data-g50-d]",
+   "value": "60"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g50-steps]",
+  "matches": "x = 20[\\s\\S]*120°"
+ },
+ "inherit": false
+}

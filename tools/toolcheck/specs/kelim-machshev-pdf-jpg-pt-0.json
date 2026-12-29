@@ -1,0 +1,55 @@
+{
+ "page": "/kelim/machshev/pdf-jpg/pt/",
+ "steps": [
+  {
+   "click": "#pj-go"
+  }
+ ],
+ "expect": {
+  "selector": "#pj-msg",
+  "matches": "מוכן|Done!|¡Listo!|C.est prêt !|Готово!|Pronto!"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#pj-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "#pj-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
+   },
+   "within": 120
+  },
+  {
+   "block": "*/vendor/jszip/*",
+   "error": {
+    "selector": "#pj-msg",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn.t load",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не удалось загрузить",
+    "matches_pt": "Não (foi possível|conseguimos) carregar"
+   },
+   "within": 120
+  }
+ ],
+ "inherit": false
+}

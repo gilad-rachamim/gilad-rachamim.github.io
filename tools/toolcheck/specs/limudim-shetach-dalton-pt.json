@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/shetach-dalton/pt/",
+ "steps": [
+  {
+   "fill": "[data-g45-d1]",
+   "value": "14"
+  },
+  {
+   "fill": "[data-g45-d2]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g45-out]",
+  "matches": "Área do deltoide: 63 unidades quadradas"
+ },
+ "inherit": false
+}

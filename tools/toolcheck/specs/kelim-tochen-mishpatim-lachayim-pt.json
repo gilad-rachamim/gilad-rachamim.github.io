@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/mishpatim-lachayim/pt/",
+ "steps": [
+  {
+   "click": "[data-g46-type=\"own\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g46-src]",
+  "matches": "[Ff]rase original do site"
+ },
+ "inherit": false
+}

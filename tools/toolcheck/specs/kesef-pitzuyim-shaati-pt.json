@@ -1,0 +1,26 @@
+{
+ "page": "/kesef/pitzuyim-shaati/pt/",
+ "steps": [
+  {
+   "fill": "#pz-start",
+   "value": "2020-01-01"
+  },
+  {
+   "fill": "#pz-end",
+   "value": "2022-12-31"
+  },
+  {
+   "fill": "#pz-rate",
+   "value": "50"
+  },
+  {
+   "fill": "#pz-hours",
+   "value": "100"
+  }
+ ],
+ "expect": {
+  "selector": "#pz-res",
+  "matches": "15[.,\\s]000"
+ },
+ "inherit": false
+}
