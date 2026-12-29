@@ -177,8 +177,8 @@ test('חג ביום חמישי ושבת: אין משלוח', () => {
 
 test('אין ערכה לשבוע: לא נשלח, התראה אחת לגילעד', () => {
   const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
-  t.at('2027-01-14T10:00:00+02:00'); t.ctx.dailyNurture();
-  t.at('2027-01-14T16:00:00+02:00'); t.ctx.dailyNurture();
+  t.at('2027-03-11T10:00:00+02:00'); t.ctx.dailyNurture();
+  t.at('2027-03-11T16:00:00+02:00'); t.ctx.dailyNurture();
   eq(t.sent().length, 0);
   eq(t.toOwner(/חסרה ערכת פרשה לשבת 16\.01\.2027/).length, 1);
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
@@ -192,14 +192,14 @@ test('אין ערכה, dryRun: בלי התראה', () => {
 
 test('שבוע חדש: נשלח שוב; הקדשה מלאה בראש המייל בלי הזמנה; נ.ב. מתחלף', () => {
   const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12+F' });
-  t.ctx.PARASHA_KITS.push({ date: '2027-01-16', name: 'שבוע בדיקה', pdf: 'https://hakelim.com/assets/erka/test.pdf', dedication: 'לעילוי נשמת <בדיקה>' });
-  t.at('2027-01-14T10:00:00+02:00'); t.ctx.dailyNurture();
+  t.ctx.PARASHA_KITS.push({ date: '2027-03-13', name: 'שבוע בדיקה', pdf: 'https://hakelim.com/assets/erka/test.pdf', dedication: 'לעילוי נשמת <בדיקה>' });
+  t.at('2027-03-11T10:00:00+02:00'); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
   const h = t.sent()[0].htmlBody;
   assert(h.indexOf('הערכה השבוע מוקדשת לעילוי נשמת &lt;בדיקה&gt;') > -1 && h.indexOf('מוקדשת') < h.indexOf('שלום'), 'dedication on top, escaped');
   assert(!h.includes('עוד לא הוקדשה'));
   assert(h.includes('שותפים במיזם') && h.includes('/matana/parasha/toda/'), 'second PS');
-  eq(t.cell(row, 'שלב בסדרה'), 'K2027-01-16+F');
+  eq(t.cell(row, 'שלב בסדרה'), 'K2027-03-13+F');
 });
 
 test('ארבעה נ.ב. שונים ומחזוריים, כולם עם utm', () => {
