@@ -173,13 +173,21 @@
     ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) fd.append(k, q.get(k)); });
     var btn = f.querySelector("button[type=submit]"), msg = f.querySelector(".erka-msg");
     btn.disabled = true; msg.textContent = "שולח…";
-    fetch(f.action, { method: "POST", body: fd, mode: "no-cors", keepalive: true }).then(function () {
+    /* 29.12.2026: לא מחכים לתשובת השרת (היא איטית ואטומה) - אחרי שנייה מציגים "נרשמתם"; כשל רשת עדיין מוצג */
+    var sent = fetch(f.action, { method: "POST", body: fd, mode: "no-cors", keepalive: true });
+    var shown = false, ok = function () {
+      if (shown) return;
+      shown = true;
       try { localStorage.setItem("hk-erka-in", String(Date.now())); } catch (x) {}
       if (window.gtag) gtag("event", "generate_lead", { page: "parasha", channel: ref });
       if (window.fbq) fbq("track", "Lead", { content_name: "parasha" });
       btn.hidden = true;
       msg.innerHTML = 'נרשמתם! הערכה בדרך למייל. <a href="/matana/parasha/toda/" style="color:inherit">להורדה עכשיו ←</a>';
-    }, function () { btn.disabled = false; msg.textContent = "לא נשלח, נסו שוב"; });
+    };
+    var t = setTimeout(ok, 1000);
+    sent.then(function () { clearTimeout(t); ok(); }, function () {
+      clearTimeout(t); shown = true; btn.hidden = false; btn.disabled = false; msg.textContent = "לא נשלח, נסו שוב";
+    });
   });
 })();
 

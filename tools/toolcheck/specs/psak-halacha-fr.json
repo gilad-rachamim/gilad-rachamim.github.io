@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/halacha/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hh-q",
+   "value": "Mouktsé"
+  }
+ ],
+ "expect": {
+  "selector": "#hh-results",
+  "contains": "Mouktsé"
+ },
+ "timeout": 30
+}

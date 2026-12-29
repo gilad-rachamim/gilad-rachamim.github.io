@@ -24,6 +24,8 @@
     return s - name.split(' ').length;
   }
   function find(q) {
+    var same = ITEMS.filter(function (it) { return norm(it[0]) === norm(q); });
+    if (same.length) return same.slice(0, 1);
     var ex = ITEMS.filter(function (it) { return it[0] && norm(it[0]) === norm(q); }); if (ex.length) return ex;
     var all = norm(q).split(' ').filter(function (w) { return w.length > 1; });
     var has = {}, quals = Object.keys(C.qualifiers), r = C.redirect;
