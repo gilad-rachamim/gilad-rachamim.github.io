@@ -38,7 +38,7 @@ TANAKH = {"Genesis": "בראשית", "Exodus": "שמות", "Leviticus": "ויק�
 TALMUD = {"Shabbat": "שבת", "Sotah": "סוטה", "Megillah": "מגילה", "Berakhot": "ברכות", "Pesachim": "פסחים", "Yoma": "יומא",
           "Sanhedrin": "סנהדרין", "Bava Metzia": "בבא מציעא", "Bava Kamma": "בבא קמא", "Ketubot": "כתובות", "Sukkah": "סוכה",
           "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Kiddushin": "קידושין", "Chullin": "חולין", "Makkot": "מכות",
-          "Avodah Zarah": "עבודה זרה", "Bava Batra": "בבא בתרא", "Eruvin": "עירובין", "Beitzah": "ביצה", "Nedarim": "נדרים"}
+          "Avodah Zarah": "עבודה זרה", "Bava Batra": "בבא בתרא", "Eruvin": "עירובין", "Beitzah": "ביצה", "Nedarim": "נדרים", "Menachot": "מנחות"}
 MIDRASH = {"Bereshit Rabbah": "בראשית רבה", "Shemot Rabbah": "שמות רבה", "Exodus Rabbah": "שמות רבה", "Tanchuma": "תנחומא", "Midrash Tanchuma": "תנחומא", "Pirkei Avot": "אבות",
            "Mekhilta d'Rabbi Yishmael": "מכילתא", "Sifrei Devarim": "ספרי"}
 HALACHA = {"Shulchan Arukh, Orach Chayim": "שולחן ערוך אורח חיים", "Mishneh Torah, Scroll of Esther and Hanukkah": "רמבם הלכות חנוכה",
@@ -208,7 +208,8 @@ def strings_of(it, keys):
 
 def all_refs(d):
     refs = []
-    for it in d["items"] + [d["discussion"]]:
+    extra = ([d["story"]] if d.get("story") else []) + list((d.get("halacha") or {}).get("items", []))
+    for it in d["items"] + [d["discussion"]] + extra:
         if it.get("verse"):
             refs.append(it["verse"][0])
         refs += [r for r, _ in it.get("checks", [])] + list(it.get("refs", []))
@@ -299,6 +300,34 @@ def gate(d):
             rishonim.add(k["who"])
         if k["kind"] in ("talmud", "midrash"):
             chazal.add((k["book"], k["n"], k["amud"]))
+
+    # מדורים אופציונליים: סיפור לילדים + שו"ת בהלכה
+    extra = [("סיפור", d["story"], ("title", "body", "riddle", "riddle_answer"))] if d.get("story") else []
+    hal = (d.get("halacha") or {}).get("items", [])
+    extra += [("הלכה %d" % i, q, ("q", "a")) for i, q in enumerate(hal, 1)]
+    if d.get("halacha") and not 2 <= len(hal) <= 3:
+        errs.append("הלכה: צריך 2–3 שאלות (יש %d)" % len(hal))
+    for w, it, keys in extra:
+        refs = item_refs(it)
+        if not it.get("checks"):
+            errs.append("%s: אין checks" % w)
+        for ref, frag in it.get("checks", []):
+            if found_in([ref], frag) is None:
+                errs.append("%s: בדיקה לא נמצאה: %s ← %s" % (w, ref, frag))
+        for k, s in strings_of(it, keys):
+            check_text("%s/%s" % (w, k), s, refs, nq | set(it.get("not_quotes", [])), None, errs)
+        parts = label_parts(it.get("source", ""))
+        for ref in [x for x, _ in it.get("checks", [])]:
+            if not any(covers(p, ref) for p in parts):
+                errs.append("%s: ההפניה %s לא מופיעה ב-source" % (w, ref))
+        for p in parts:
+            if not any(covers(p, ref) for ref in refs):
+                errs.append("%s: המקור '%s' ב-source בלי בדיקה מולו" % (w, p["raw"]))
+        if w.startswith("הלכה"):
+            if any(not r.startswith("Shulchan Arukh, Orach Chayim ") for r in refs):
+                errs.append("%s: המקור להלכה הוא שולחן ערוך אורח חיים (עם הרמ\"א) בלבד" % w)
+            if not QUOTE_RE.findall(it.get("a", "")):
+                errs.append("%s: התשובה חייבת לכלול ציטוט מילה במילה" % w)
 
     # חידון
     for lv in d["quiz"]:
