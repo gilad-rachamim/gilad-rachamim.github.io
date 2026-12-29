@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/hekef-maagal/pt/",
+ "steps": [
+  {
+   "select": "#hm-k",
+   "value": "d"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > input:nth-child(3)",
+   "value": "5"
+  },
+  {
+   "select": "#hm-p",
+   "value": "3.14"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3)",
+  "contains": "Perímetro = 3.14 × 5"
+ },
+ "inherit": false
+}

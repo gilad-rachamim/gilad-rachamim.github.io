@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/machshev/sargel/pt/",
+ "steps": [
+  {
+   "click": "#sr-cal"
+  }
+ ],
+ "expect": {
+  "selector": "#sr-range",
+  "contains": "6.3"
+ },
+ "inherit": false
+}

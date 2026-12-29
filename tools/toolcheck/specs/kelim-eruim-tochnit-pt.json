@@ -1,0 +1,57 @@
+{
+ "page": "/kelim/eruim/tochnit/pt/",
+ "steps": [
+  {
+   "fill": "#tc-date",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(1) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(2) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(3) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(4) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(5) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(6) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(7) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(8) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(8) > input:nth-child(4)",
+   "value": "Ana"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(3) > div:nth-child(3) > div:nth-child(9) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#tc-date",
+  "contains": "2026-03-15"
+ },
+ "inherit": false
+}

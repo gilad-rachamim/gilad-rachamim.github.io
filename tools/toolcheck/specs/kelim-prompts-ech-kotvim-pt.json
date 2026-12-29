@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/prompts/ech-kotvim/pt/",
+ "steps": [
+  {
+   "click": "#pg-go"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-score",
+  "contains": "Elementos encontrados: 0 de 8. É uma estimativa aproximada a"
+ },
+ "inherit": false
+}

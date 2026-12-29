@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "eruim_tochnit_pt",
+ "title": "Programa do evento para casamento e festa: crie o seu",
+ "description": "Programa do evento grátis para casamento e festa: recepção, chupá, dança e discursos, com horário e responsável. Você reúne os telefones da equipe.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a ordem do casamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente recepção, chupá, entrada no salão, dança, jantar, discursos e sobremesa. O modelo da folha começa por aí, e você ajusta conforme a sua festa.\"}}, {\"@type\": \"Question\", \"name\": \"Como compartilhar o programa com o fotógrafo e o DJ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique em «Enviar para a equipe» e mande pelo WhatsApp, ou imprima.\"}}, {\"@type\": \"Question\", \"name\": \"Tem modelo para bar mitzvá e brit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, e também para noivado e jantar em família.\"}}, {\"@type\": \"Question\", \"name\": \"O programa fica salvo com vocês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela fica salva só no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"O que se escreve na ordem do dia de um casamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recepção, chupá, jantar, dança, discursos e encerramento, com horário e responsável por cada etapa. O modelo da folha dá um ponto de partida.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-tochnit-pt.js\" defer></script>",
+ "og_title": "Programa do evento – o que acontece a cada horário",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para eventos",
+   "/kelim/eruim/pt/"
+  ],
+  [
+   "Programa do evento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Programa do evento: ordem do dia para casamento e festa</h1>
+  <p class="sub">O que acontece a cada horário e quem é responsável por cada coisa. Quando todos têm a mesma folha, o fotógrafo sabe quando é a chupá, o DJ sabe quando é o discurso, e os pais podem simplesmente aproveitar.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="tc-demo" hidden><span>Este é um exemplo com nomes fictícios, para ficar claro como funciona. Ajuste para a sua festa, ou limpe e comece do zero.</span><button class="btn btn-line btn-sm" type="button" id="tc-demo-x">Apagar e começar</button></div>
+  <form class="k-form" id="tc-form" novalidate>
+    <div class="field"><label for="tc-title">Qual é a celebração?</label><input id="tc-title" type="text" maxlength="70" placeholder="O casamento de Noa e Eviatar"></div>
+    <div class="er-two">
+      <div class="field"><label for="tc-date">Data</label><input id="tc-date" type="date"></div>
+      <div class="field"><label for="tc-place">Onde</label><input id="tc-place" type="text" maxlength="60" placeholder="Salão do jardim, Netivot"></div>
+    </div>
+    <div class="field"><label>Começar de um modelo <span class="opt">(substitui as etapas da lista)</span></label>
+      <div class="er-chips" id="tc-tpl"><button type="button" data-k="chatuna">Casamento</button><button type="button" data-k="bar">Bar mitzvá</button><button type="button" data-k="brit">Brit</button><button type="button" data-k="erusin">Noivado</button><button type="button" data-k="erev">Jantar em família</button></div></div>
+    <p class="res" id="tc-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>As etapas</h2>
+    <p class="er-hint">Cada etapa: horário, o que acontece e quem é responsável. A lista se organiza sozinha por horário.</p>
+    <div id="tc-list"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-add">+ Adicionar etapa</button></div></section>
+  <section class="er-sec"><h2>Equipe</h2>
+    <p class="er-hint">Quem ligar no próprio dia. Função, nome e telefone.</p>
+    <div id="tc-team"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-tadd">+ Adicionar pessoa da equipe</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Estilo da folha para imprimir</label>
+    <div class="er-chips" id="tc-theme"><button type="button" data-t="lavan">Branco (economiza tinta)</button><button type="button" data-t="zayit">Verde-oliva</button><button type="button" data-t="klaf">Pergaminho</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tc-print">Imprimir</button>
+    <a class="btn btn-line btn-sm" href="#" id="tc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para a equipe</a>
+    <button class="btn btn-line btn-sm" type="button" id="tc-copy">Copiar</button>
+  </div>
+</div>
+<div id="tc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">A folha ajuda todo mundo a saber o que acontece e quando. Tudo fica salvo somente neste celular, e não é enviado a lugar nenhum até você clicar em WhatsApp.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Programa do evento: o que acontece a cada horário e quem é responsável, uma folha para a equipe e a família. De graça:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ordem do dia do casamento, em uma folha</h2>
+  <p>Quando todos têm a mesma folha, o fotógrafo sabe quando é a chupá, o DJ sabe quando é o discurso, e os pais podem simplesmente aproveitar. Aqui você monta o programa do evento: o que acontece a cada horário e quem é responsável.</p>
+  <h3>Começar de um modelo</h3>
+  <p>Casamento, bar mitzvá, brit, noivado ou jantar em família. Cada etapa recebe um horário, o que acontece e quem é responsável, e a lista se organiza sozinha por horário: recepção, chupá, dança, discursos e sobremesa.</p>
+  <h3>Equipe do evento em um só lugar</h3>
+  <p>Função, nome e telefone de quem você liga no próprio dia: salão, fotógrafo, DJ, bufê.</p>
+  <h3>Imprimir e enviar</h3>
+  <p>Uma folha para imprimir em três estilos: branco que economiza tinta, verde oliva ou pergaminho. Ou envie para a equipe no WhatsApp. Mais para o evento: <a class="gold" href="/kelim/eruim/hachana/">orçamento e tarefas</a> e <a class="gold" href="/kelim/eruim/hoshava/">distribuição de mesas</a>.</p>
+  <h3>Cinco modelos prontos</h3>
+  <p>Escolha um modelo: casamento, bar mitzvá, brit, noivado ou jantar em família, e receba uma lista de etapas de exemplo. Ajuste os horários, apague o que não precisa e acrescente etapas. As etapas se organizam sozinhas por horário.</p>
+  <h3>Equipe do evento</h3>
+  <p>Acrescente pessoas da equipe: fotógrafo, DJ, salão, bufê, rabino e familiares. Ao lado de cada etapa, escreva quem é responsável. No dia, cada um sabe qual é a sua função, e ninguém precisa perguntar ao noivo e à noiva.</p>
+  <h3>Imprimir e enviar</h3>
+  <p>Imprima em três estilos, branco que economiza tinta, verde oliva ou pergaminho, e distribua para a equipe. «Copiar» gera o programa como texto para enviar no WhatsApp a todos da equipe.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um chéssed: sem pagamento, sem anúncios e sem cadastro, para que todos possam usá-las. Quem quiser ajudar, envie a página a um amigo que possa se beneficiar. Falta uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma ferramenta nova</a>.</p>
+  <p>E para a parte depois da comida: <a class="gold" href="/kelim/shir/karaoke/erev/">Noite de karaokê</a> – lista de músicas e tela para a televisão, grátis.</p>
+  <h3>Quem deve receber o programa</h3>
+  <p>Fotógrafo, DJ, responsável pelo salão e quem cuida da chupá.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a ordem do casamento?</summary><p>Normalmente recepção, chupá, entrada no salão, dança, jantar, discursos e sobremesa. O modelo da folha começa por aí, e você ajusta conforme a sua festa.</p></details>
+  <details><summary>Como compartilhar o programa com o fotógrafo e o DJ?</summary><p>Clique em «Enviar para a equipe» e mande pelo WhatsApp, ou imprima.</p></details>
+  <details><summary>Tem modelo para bar mitzvá e brit?</summary><p>Sim, e também para noivado e jantar em família.</p></details>
+  <details><summary>O programa fica salvo com vocês?</summary><p>Não. Ela fica salva só no seu celular.</p></details>
+  <details><summary>O que se escreve na ordem do dia de um casamento?</summary><p>Recepção, chupá, jantar, dança, discursos e encerramento, com horário e responsável por cada etapa. O modelo da folha dá um ponto de partida.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

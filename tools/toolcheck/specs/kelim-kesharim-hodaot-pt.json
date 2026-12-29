@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/kesharim/hodaot/pt/",
+ "steps": [
+  {
+   "fill": "#hd-name",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#hd-name",
+  "contains": "Ana"
+ },
+ "inherit": false
+}
