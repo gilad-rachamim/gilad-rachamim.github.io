@@ -33,7 +33,7 @@
   <url><loc>https://hakelim.com/bait/kniyot/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/kniyot/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/kniyot/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/bait/kniyot/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/kniyot/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/kniyot/pesach/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/kniyot/pesach/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/kniyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -54,247 +54,731 @@
   <url><loc>https://hakelim.com/bait/matana/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matana/yom-nisuin/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matana/yom-nisuin/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/asado/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/asado/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/asado/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/asado/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/asado/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/asado/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/batzek-pizza/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/brownies/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/brownies/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/brownies/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/brownies/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/brownies/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/brownies/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burekas/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burekas/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burekas/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/burekas/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burekas/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/burekas/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burgul/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burgul/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burgul/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/burgul/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/burgul/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/burgul/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chamin/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chamin/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chamin/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chamin/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chamin/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chamin/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/charira/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/charira/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/charira/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/charira/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/charira/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/charira/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chocolate-chips/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chraime/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chraime/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chraime/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chraime/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/chraime/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/chraime/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/couscous/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/couscous/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/couscous/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/couscous/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/couscous/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/couscous/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/creme-brulee/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-buri/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-buri/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-buri/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/dag-buri/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-buri/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/dag-buri/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/dag-marokai/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/donuts/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/donuts/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/donuts/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/donuts/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/donuts/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/donuts/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/english-cake/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/english-cake/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/english-cake/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/english-cake/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/english-cake/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/english-cake/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/falafel/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/falafel/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/falafel/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/falafel/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/falafel/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/falafel/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/focaccia/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/focaccia/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/focaccia/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/focaccia/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/focaccia/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/focaccia/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/french-toast/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/french-toast/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/french-toast/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/french-toast/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/french-toast/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/french-toast/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/gnocchi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/gnocchi/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/gnocchi/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/gnocchi/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/gnocchi/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/gnocchi/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/granola/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/granola/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/granola/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/granola/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/granola/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/granola/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hamburger/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hamburger/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hamburger/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/hamburger/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hamburger/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/hamburger/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/haroset/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/haroset/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/haroset/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/haroset/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/haroset/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/haroset/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hummus/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hummus/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hummus/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/hummus/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/hummus/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/hummus/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/jachnun/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/jachnun/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/jachnun/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/jachnun/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/jachnun/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/jachnun/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kadurei-shokolad/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/katzefet/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/katzefet/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/katzefet/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/katzefet/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/katzefet/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/katzefet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinoa/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinoa/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinoa/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinoa/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinoa/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinoa/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuach-parve/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuchei-kosot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kinuchei-perot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kneidlach/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kneidlach/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kneidlach/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kneidlach/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kneidlach/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kneidlach/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/krep/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/krep/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/krep/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/krep/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/krep/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/krep/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-dagim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-of/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ktzitzot-tuna/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kubbeh/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kubbeh/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kubbeh/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kubbeh/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kubbeh/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kubbeh/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kugelhopf/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kusemet/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kusemet/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kusemet/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kusemet/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/kusemet/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/kusemet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lachmaniyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lazanya/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lazanya/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lazanya/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lazanya/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lazanya/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lazanya/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lechem-machmetzet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/lechem-shum/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malabi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malabi/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malabi/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/malabi/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malabi/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/malabi/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malawach/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malawach/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malawach/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/malawach/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/malawach/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/malawach/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-adashim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-afuna/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-agvaniyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-batzal/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-katom/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-katom/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-katom/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-katom/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-katom/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-katom/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-kubbeh-selek/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-of/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-of/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-of/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-of/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-of/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-of/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-tiras/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/marak-yerakot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/matbucha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/matbucha/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/matbucha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/matbucha/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/matbucha/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/matbucha/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mejadra/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mejadra/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mejadra/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mejadra/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mejadra/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mejadra/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/melafefon-chamutz/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mimrach-tmarim/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mufleta/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mufleta/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mufleta/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mufleta/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mufleta/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mufleta/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/mus-shokolad/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-batanur/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-batanur/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-batanur/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/of-batanur/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-batanur/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/of-batanur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-besir/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-besir/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-besir/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/of-besir/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/of-besir/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/of-besir/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/orez/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/orez/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/orez-sushi/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/oznei-haman/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pankek/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pankek/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pankek/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pankek/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pankek/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pankek/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pargiyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pargiyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pargiyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pargiyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pargiyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pargiyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtida/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtida/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtida/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtida/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtida/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtida/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-batzal/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-brokoli/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-kishuim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-pitriyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pashtidat-tiras/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pasta-roza/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pilpel-memula/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pire/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pire/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pire/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pire/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pire/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pire/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pitot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pitot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pitot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pitot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/pitot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/pitot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/popcorn-besir/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ptitim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ptitim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ptitim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ptitim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ptitim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ptitim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rogalach/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rogalach/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rogalach/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/rogalach/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rogalach/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/rogalach/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/rotev-vinaigrette/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-batatot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-beitzim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-caesar/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-gezer/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-kruv/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-selek/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-selek/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-selek/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-selek/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salat-selek/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salat-selek/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salatim-leshabat/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/salmon-batanur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sfinge/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sfinge/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sfinge/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sfinge/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sfinge/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sfinge/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shakshuka/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shakshuka/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shakshuka/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shakshuka/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shakshuka/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shakshuka/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shawarma/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shawarma/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shawarma/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shawarma/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shawarma/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shawarma/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shnitzel/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shnitzel/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shnitzel/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shnitzel/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/shnitzel/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/shnitzel/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sinabon/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sinabon/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sinabon/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sinabon/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sinabon/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sinabon/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/souffle/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/souffle/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/souffle/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/souffle/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/souffle/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/souffle/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sushi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sushi/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sushi/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sushi/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/sushi/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/sushi/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tapuchei-adama-batanur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tavshil-pargiyot/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tiramisu/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tiramisu/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tiramisu/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tiramisu/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tiramisu/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tiramisu/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tofu/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tofu/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tofu/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tofu/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/tofu/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/tofu/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-bananot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-bchusha/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-biskvitim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-dvash/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gezer/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-gvina-perurim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-krembo/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-meyple/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shayish/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shmarim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-shokolad/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuchim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-tapuzim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-vanil/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugat-yom-huledet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot-amsterdam/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/ugiyot-chema/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/vafel-belgi/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/es/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/matkonim/zman-bishul-tiras/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/mazgan/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/bait/mazgan/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -503,8 +987,8 @@
   <url><loc>https://hakelim.com/kelim/android/yoman-sichot/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/android/yoman-sichot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/apps/es/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hakelim.com/kelim/apps/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hakelim.com/kelim/apps/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kelim/apps/fr/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kelim/apps/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/apps/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/apps/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/arvit-medubberet/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
@@ -1146,7 +1630,7 @@
   <url><loc>https://hakelim.com/kelim/chashiva/mi-ani/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/mi-ani/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/mila/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kelim/chashiva/mila/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kelim/chashiva/mila/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/mila/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/milim-randomaliot/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/mischakei-chevra/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -1317,7 +1801,7 @@
   <url><loc>https://hakelim.com/kelim/chashiva/yaniv/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/yaniv/es/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/yaniv/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kelim/chashiva/yaniv/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kelim/chashiva/yaniv/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/yaniv/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/yaniv/ru/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/chashiva/yeladim/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -1452,6 +1936,7 @@
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-naalayim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-naalayim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-niyar/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/cheshbon/midot-niyar/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-televizya/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-televizya/es/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/midot-televizya/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -1601,7 +2086,7 @@
   <url><loc>https://hakelim.com/kelim/dapim-super-al/en/</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/dapim-super-al/</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/dapim-super-al/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kelim/dargu/</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+  <url><loc>https://hakelim.com/kelim/dargu/</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://hakelim.com/kelim/dargu/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.4</priority></url>
   <url><loc>https://hakelim.com/kelim/eich-lachsoch-kesef/en/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/eich-lachsoch-kesef/es/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
@@ -2339,10 +2824,11 @@
   <url><loc>https://hakelim.com/kelim/hadpasa/luach-shana-lehadpasa/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/luach-shana-lehadpasa/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/luach-yemei-huledet/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/hadpasa/luach-yemei-huledet/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/en/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/es/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/maarechet-shaot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/madbekot-shem/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/hadpasa/madbekot-shem/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -2402,6 +2888,7 @@
   <url><loc>https://hakelim.com/kelim/herayon/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/kfitzat-gdila/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/herayon/kfitzat-gdila/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/machzor/en/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/machzor/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/machzor/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -2613,6 +3100,7 @@
   <url><loc>https://hakelim.com/kelim/herayon/shavua-9/</loc><lastmod>2026-11-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/shavua-9/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/tik-leida/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/herayon/tik-leida/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/tizmun-tzirim/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/tizmun-tzirim/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/herayon/tziud-latinok/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -2742,7 +3230,7 @@
   <url><loc>https://hakelim.com/kelim/horut/zugiut/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/horut/zugiut/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/horut/zugiut/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kelim/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
@@ -2951,6 +3439,7 @@
   <url><loc>https://hakelim.com/kelim/machshev/anshei-kesher/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/anshei-kesher/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/ascii/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/ascii/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/barcode/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/barcode/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/bdikat-mikrofon/en/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -3039,6 +3528,7 @@
   <url><loc>https://hakelim.com/kelim/machshev/chatima-pdf/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chatima-pdf/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chibur-sirtonim/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chibur-sirtonim/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chituch-video/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chituch-video/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chituch-video/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
@@ -3218,6 +3708,7 @@
   <url><loc>https://hakelim.com/kelim/machshev/kod-mors/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/kod-mors/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/ktav-yad/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/ktav-yad/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/lens/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/lens/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/lens/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
@@ -4220,7 +4711,7 @@
   <url><loc>https://hakelim.com/kelim/miluim/gibush/pachad/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/gibush/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/gibush/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/miluim/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/miluim/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/maanak/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/maanak/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/maanak-shichrur/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -4622,6 +5113,7 @@
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/adain-yeled/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/ahavt-oti/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/al-tadlik-oti-stam/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/alkantara/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/ani-maamin/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/ani-rotze-od-ahava/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shir/karaoke/shirim/arba-baboker/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -5058,10 +5550,12 @@
   <url><loc>https://hakelim.com/kelim/tipul-post-trauma/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tipul-post-trauma/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/chof-kalia/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/tiyulim/chof-kalia/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/gan-leumi-caesarea/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/tiyulim/gan-leumi-caesarea/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/hotzaot/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/hotzaot/es/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/tiyulim/hotzaot/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
@@ -5236,6 +5730,7 @@
   <url><loc>https://hakelim.com/kelim/tochen/collage/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/collage/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/ech-kotvim-beanglit/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/tochen/ech-kotvim-beanglit/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/emoji/en/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/emoji/es/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/emoji/fr/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -5287,6 +5782,7 @@
   <url><loc>https://hakelim.com/kelim/tochen/hakraa/tekst-ledibur/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/hakraa/tekst-ledibur/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/hasarat-nikud/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/tochen/hasarat-nikud/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/hashvaat-tekstim/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/hashvaat-tekstim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/tochen/hipuch-tekst/en/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -5582,7 +6078,7 @@
   <url><loc>https://hakelim.com/kesef/bruto-neto/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/bruto-neto/es/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/bruto-neto/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kesef/bruto-neto/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kesef/bruto-neto/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/bruto-neto/ru/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/chashmal/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/chashmal/es/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
@@ -5717,7 +6213,7 @@
   <url><loc>https://hakelim.com/kesef/minuyim/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/minuyim/es/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/minuyim/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kesef/minuyim/</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kesef/minuyim/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/minuyim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/mismachim/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/mismachim/es/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
@@ -5774,7 +6270,7 @@
   <url><loc>https://hakelim.com/kesef/shaot-avoda/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/shaot-avoda/es/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/shaot-avoda/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kesef/shaot-avoda/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kesef/shaot-avoda/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/shaot-avoda/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/shaot-nosafot/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/shaot-nosafot/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -5786,7 +6282,7 @@
   <url><loc>https://hakelim.com/kesef/taktziv/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/taktziv/es/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/taktziv/fr/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kesef/taktziv/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kesef/taktziv/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/taktziv/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/tavlat-hotzaot/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/tavlat-hotzaot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
@@ -5823,7 +6319,7 @@
   <url><loc>https://hakelim.com/kesef/yeladim/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/yeladim/es/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/yeladim/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kesef/yeladim/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kesef/yeladim/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/yeladim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/yemei-chufsha/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/yemei-chufsha/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -5849,6 +6345,7 @@
   <url><loc>https://hakelim.com/kodesh/alefbet/fr/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/alefbet/ru/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/aliya-latorah/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/aliya-latorah/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/aliya-latorah/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/aliya-latorah/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/alon/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -5859,10 +6356,13 @@
   <url><loc>https://hakelim.com/kodesh/alon/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/amen/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/amen/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/amen/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/amira-legoy/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/amira-legoy/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/amira-legoy/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/amira-legoy/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/arbaat-haminim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/arbaat-haminim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/arbaat-haminim/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/arbaat-haminim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/arvit/ashkenaz/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -5900,7 +6400,7 @@
   <url><loc>https://hakelim.com/kodesh/azkara/en/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara/es/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/azkara/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/azkara/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -5908,6 +6408,7 @@
   <url><loc>https://hakelim.com/kodesh/azkara-o-hazkara/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/azkara-o-hazkara/ru/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bar-mitzva/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/bar-mitzva/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bar-mitzva/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bar-mitzva/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/basar-vechalav/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -5923,6 +6424,7 @@
   <url><loc>https://hakelim.com/kodesh/bdikat-chametz/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bdikat-chametz/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/beit-kevarot/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/beit-kevarot/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/beit-kevarot/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/beit-kevarot/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/beit-knesset/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -5956,7 +6458,7 @@
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/birkat-hamazon/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/birkat-hamazon/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/meein-shalosh/en/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/meein-shalosh/es/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/meein-shalosh/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
@@ -5987,12 +6489,15 @@
   <url><loc>https://hakelim.com/kodesh/birkat-ilanot/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-ilanot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkot-hareiya/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/birkot-hareiya/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkot-hareiya/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkot-hareiya/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-akum/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/bishul-akum/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-akum/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-akum/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-shabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/bishul-shabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-shabat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/bishul-shabat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/boker/en/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
@@ -6002,6 +6507,7 @@
   <url><loc>https://hakelim.com/kodesh/boker/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/boker/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/borer/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/borer/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/borer/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/borer/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/brachon/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -6230,6 +6736,7 @@
   <url><loc>https://hakelim.com/kodesh/brachot/yom-nisuin/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/brachot/yom-nisuin/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/brit-mila-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/brit-mila-halacha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/brit-mila-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/brit-mila-halacha/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/britot/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -6383,6 +6890,7 @@
   <url><loc>https://hakelim.com/kodesh/chanuka/yetzira/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/chanuka/yetzira/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/chatuna/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/chatuna/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/chatuna/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/chatuna/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/chayal/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -6392,10 +6900,12 @@
   <url><loc>https://hakelim.com/kodesh/chayal/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/chayal/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/chol-hamoed/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/chol-hamoed/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/chol-hamoed/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/chol-hamoed/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dagim-basar-chalav/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dagim-basar-chalav/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/dagim-basar-chalav/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/es/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/fr/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
@@ -6403,6 +6913,7 @@
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/dinei-shliach-tzibur/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/dinei-shliach-tzibur/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dinei-shliach-tzibur/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dinei-shliach-tzibur/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/dvar-torah/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -6419,6 +6930,7 @@
   <url><loc>https://hakelim.com/kodesh/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/erev-shabbat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/erev-shabbat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/erev-shabbat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/eruv-tavshilin/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/eruv-tavshilin/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/eruv-tavshilin/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -6430,6 +6942,7 @@
   <url><loc>https://hakelim.com/kodesh/ester-hamalka/ru/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/geniza/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/geniza/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/geniza/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/geniza/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/gezel/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -6508,10 +7021,12 @@
   <url><loc>https://hakelim.com/kodesh/giur/yedaa/ru/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/goyim-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/goyim-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/goyim-halacha/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachana-latefila/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachana-latefila/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachanat-maachalim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachanat-maachalim/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/hachanat-maachalim/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachlama/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachlama/es/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachlama/fr/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
@@ -6588,14 +7103,18 @@
   <url><loc>https://hakelim.com/kodesh/halacha/tefila/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halacha/tefila/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halachot-beit-knesset/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/halachot-beit-knesset/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halachot-beit-knesset/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halachot-beit-knesset/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halvaa-aveida/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/halvaa-aveida/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halvaa-aveida/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/halvaa-aveida/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hamotzi/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hamotzi/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/hamotzi/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hatarat-nedarim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/hatarat-nedarim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hatarat-nedarim/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hatarat-nedarim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/havdala/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -6642,6 +7161,7 @@
   <url><loc>https://hakelim.com/kodesh/kartis-mohel/</loc><lastmod>2026-11-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/kartis-mohel/ru/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/kasher-lepesach/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/kasher-lepesach/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kasher-lepesach/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kasher-lepesach/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kashrut/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -6651,6 +7171,7 @@
   <url><loc>https://hakelim.com/kodesh/kashrut/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kashrut/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kibud-horim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/kibud-horim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kibud-horim/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kibud-horim/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kibudim-brit/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
@@ -6679,7 +7200,7 @@
   <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohelet/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohelet/es/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -6687,15 +7208,19 @@
   <url><loc>https://hakelim.com/kodesh/kohelet/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohelet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohen-tuma/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/kohen-tuma/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohen-tuma/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/kohen-tuma/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/lag-baomer/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/lag-baomer/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/lashon-hara/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/lashon-hara/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leida/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/leida/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leida/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leida/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leil-haseder/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/leil-haseder/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leil-haseder/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/leil-haseder/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/levaya-kevura/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -6744,6 +7269,7 @@
   <url><loc>https://hakelim.com/kodesh/luach-shana/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-shana/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/maaser/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/maaser/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/maaser/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/maaser/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/machatzit-hashekel/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -6757,6 +7283,7 @@
   <url><loc>https://hakelim.com/kodesh/matai-pesach/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/matai-pesach/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/mechirat-chametz/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/mechirat-chametz/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/mechirat-chametz/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/mechirat-chametz/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/megilat-eicha/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -6780,6 +7307,7 @@
   <url><loc>https://hakelim.com/kodesh/mekorot/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/mekorot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/melachot-shabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/melachot-shabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/melachot-shabat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/melachot-shabat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/melicha-kaved/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -6840,6 +7368,7 @@
   <url><loc>https://hakelim.com/kodesh/mohalim/ru/bli-atar/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/mohalim/ru/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/muktzeh/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/muktzeh/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/muktzeh/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/muktzeh/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/musaf-chol-hamoed/ashkenaz/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -6914,6 +7443,7 @@
   <url><loc>https://hakelim.com/kodesh/olpan/reka/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/olpan/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/omer/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/omer/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/omer/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/omer/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/omer-avot/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -6923,6 +7453,7 @@
   <url><loc>https://hakelim.com/kodesh/omer-avot/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/omer-avot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/orlah/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/orlah/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/orlah/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/orlah/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/acharei-mot/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -7023,7 +7554,7 @@
   <url><loc>https://hakelim.com/kodesh/parasha/hakdasha/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/hakdasha/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/hakdasha/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/parasha/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kodesh/parasha/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/kedoshim/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/kedoshim/es/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/kedoshim/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -7300,6 +7831,7 @@
   <url><loc>https://hakelim.com/kodesh/purim/chidon/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/purim/chidon/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/purim-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/purim-halacha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/purim-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/purim-halacha/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/qr/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -7308,12 +7840,15 @@
   <url><loc>https://hakelim.com/kodesh/qr/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/qr/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/rechitza-beshabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/rechitza-beshabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rechitza-beshabat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rechitza-beshabat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/refua-beshabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/refua-beshabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/refua-beshabat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/refua-beshabat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/ribit-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/ribit-halacha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/ribit-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/ribit-halacha/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rosh-chodesh/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -7323,6 +7858,7 @@
   <url><loc>https://hakelim.com/kodesh/rosh-chodesh/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rosh-chodesh/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rosh-hashana/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/rosh-hashana/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rosh-hashana/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/rosh-hashana/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -7422,7 +7958,7 @@
   <url><loc>https://hakelim.com/kodesh/shabat/holon/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/holon/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/holon/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/shabat/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/shabat/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/karmiel/en/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/karmiel/es/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/karmiel/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -7515,6 +8051,7 @@
   <url><loc>https://hakelim.com/kodesh/shabat/yerushalaim/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat/yerushalaim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat-chashmal/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/shabat-chashmal/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat-chashmal/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shabat-chashmal/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shacharit/ashkenaz/en/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
@@ -7539,6 +8076,7 @@
   <url><loc>https://hakelim.com/kodesh/shavua/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shavua/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shavuot-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/shavuot-halacha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shavuot-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shavuot-halacha/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shema-al-hamita/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -7573,6 +8111,7 @@
   <url><loc>https://hakelim.com/kodesh/shiur/</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shiur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/shiva/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/shiva/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shiva/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shiva/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shlichei-tzibur/mi-sheberach/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -7613,6 +8152,7 @@
   <url><loc>https://hakelim.com/kodesh/shloshim-veshana/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shloshim-veshana/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shmita/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/shmita/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shmita/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shmita/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/shofar/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -7631,7 +8171,7 @@
   <url><loc>https://hakelim.com/kodesh/sipur/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipur/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/sipurim/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/laila/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/midot/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/parasha/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
@@ -7803,8 +8343,9 @@
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ziv-habalon/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/zot-chanuka/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/zot-chanuka/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kodesh/sipurim/shavua/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/shavua/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sukka-halacha/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sukka-halacha/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/sukka-halacha/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/sukka-halacha/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/sukkot/chidot/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -7825,6 +8366,7 @@
   <url><loc>https://hakelim.com/kodesh/taarichim/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/taarichim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tachanun/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tachanun/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tachanun/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tachanun/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/en/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
@@ -7835,7 +8377,7 @@
   <url><loc>https://hakelim.com/kodesh/tahara/hefsek-tahara/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/hefsek-tahara/pt/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/hefsek-tahara/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/tahara/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tahara/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/leil-tevila/es/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/leil-tevila/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/leil-tevila/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -7865,6 +8407,7 @@
   <url><loc>https://hakelim.com/kodesh/tashlich/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tashlich/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/taut-batefila/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/taut-batefila/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/taut-batefila/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/taut-batefila/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tefila-lechayal/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -8494,12 +9037,15 @@
   <url><loc>https://hakelim.com/kodesh/tikun-leil-shavuot/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tikun-leil-shavuot/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tiltul-beshabat/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tiltul-beshabat/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tiltul-beshabat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tiltul-beshabat/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tishat-hayamim/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tishat-hayamim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tishat-hayamim/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tishat-hayamim/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tisporet/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tisporet/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tisporet/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tisporet/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tofes-brit/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -8519,6 +9065,7 @@
   <url><loc>https://hakelim.com/kodesh/tzedaka/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzedaka/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzitzit/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tzitzit/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzitzit/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzitzit/ru/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tziyud/en/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -8527,6 +9074,7 @@
   <url><loc>https://hakelim.com/kodesh/tziyud/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/tziyud/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzniut/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tzniut/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzniut/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzniut/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/asara-betevet/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -8535,6 +9083,7 @@
   <url><loc>https://hakelim.com/kodesh/tzom/asara-betevet/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/asara-betevet/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tzom/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tzom/shiva-asar-betamuz/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -8581,6 +9130,7 @@
   <url><loc>https://hakelim.com/kodesh/yahrzeit/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yahrzeit/ru/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yayin/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/yayin/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yayin/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yayin/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yichud/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -8598,6 +9148,7 @@
   <url><loc>https://hakelim.com/kodesh/yom-kippur/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yom-kippur/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yom-tov/en/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/yom-tov/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yom-tov/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/yom-tov/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/zemirot/dror-yikra/en/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
@@ -10036,15 +10587,16 @@
   <url><loc>https://hakelim.com/nefesh/yoman/fr/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/nefesh/yoman/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/nefesh/yoman/ru/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/bait/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/en/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/es/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/esek/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/fr/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/en/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/es/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kelim/fr/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kelim/fr/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kelim/ru/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kelim/ru/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/limudim/pt/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/es/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
