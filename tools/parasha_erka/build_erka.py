@@ -61,7 +61,7 @@ def verify(d):
                 bad.append("פסוק: %s" % it["title"])
             else:
                 it["verse_text"] = re.sub(r"\s+", " ", v); ok += 1
-    for it in d["items"] + [d["discussion"]]:
+    for it in d["items"] + [d["discussion"]] + extras(d):
         for ref, frag in it["checks"]:
             if find(ref, frag) is None:
                 bad.append("%s ← %s" % (ref, frag))
@@ -73,6 +73,31 @@ def verify(d):
             if ref:
                 sefaria(ref); ok += 1
     return ok, bad
+
+
+def extras(d):
+    """מדורים אופציונליים (29.12.2026, משוב מנויים): סיפור לילדים ושו"ת קצר בהלכה."""
+    return ([d["story"]] if d.get("story") else []) + list((d.get("halacha") or {}).get("items", []))
+
+
+HALACHA_END = "להלכה למעשה – שאלו רב."
+
+
+def story_box(d):
+    s = d.get("story")
+    if not s:
+        return ""
+    return ('<section class="story"><h2 class="sec">%s</h2>%s<p class="ask"><b>חידה:</b> %s</p><p class="src">מקור: %s</p></section>'
+            % (E(s["title"]), "".join("<p>%s</p>" % E(p) for p in s["body"]), E(s["riddle"]), E(s["source"])))
+
+
+def halacha_box(d):
+    h = d.get("halacha")
+    if not h:
+        return ""
+    rows = "".join('<div class="qa"><p class="q"><b>שאלה:</b> %s</p><p><b>תשובה:</b> %s</p><p class="src">מקור: %s</p></div>'
+                   % (E(q["q"]), E(q["a"]), E(q["source"])) for q in h["items"])
+    return '<section class="hal"><h2 class="sec">שאלות ותשובות בהלכה</h2>%s<p class="rav">%s</p></section>' % (rows, E(HALACHA_END))
 
 
 E = html.escape
@@ -140,11 +165,13 @@ def render(d, zm=None):
     for lv in d["quiz"]:
         quiz.append('<div class="lv"><h3>%s <small>%s</small></h3><ol>%s</ol></div>' % (E(lv["level"]), E(lv["ages"]), "".join("<li>%s</li>" % E(q[0]) for q in lv["qs"])))
     answers = "".join('<div><h4>%s</h4><ol>%s</ol></div>' % (E(lv["level"]), "".join("<li>%s</li>" % E(q[1]) for q in lv["qs"])) for lv in d["quiz"])
+    if d.get("story"):
+        answers += '<div><h4>החידה</h4><p>%s</p></div>' % E(d["story"]["riddle_answer"])
     dis = d["discussion"]
     qr = '<img class="qr" alt="קוד QR להרשמה לערכה השבועית" src="%s">' % QR.as_uri() if QR.exists() else ""
     font = lambda name, fam: "@font-face{font-family:'%s';src:url('%s') format('woff');font-weight:100 900}" % (fam, (FONTS / name).as_uri())
     css = font("Assistant-wght.woff", "Assistant") + font("FrankRuhlLibre-wght.woff", "Frank Ruhl Libre") + CSS
-    return """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>%(title)s – %(sub)s</title><style>%(css)s</style></head><body>
+    return """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>%(title)s – %(sub)s</title><style>%(css)s</style></head><body%(bcls)s>
 <header>
 <div class="top">LOGO_IMG_X<span class="brand">מיזם הכלים של גילעד רחמים</span><span class="site">hakelim.com</span></div>
 <p class="bsd">בס״ד</p>
@@ -156,6 +183,8 @@ def render(d, zm=None):
 <p class="intro"><b>איך משתמשים?</b> %(intro)s</p>
 %(cards)s
 <section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>%(dlabel)s</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
+%(halacha)s
+%(story)s
 <section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
 <section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
@@ -166,6 +195,7 @@ def render(d, zm=None):
 <p class="more">עוד כלים בחינם לבית ולשבת: <a href="https://hakelim.com/kelim/?utm_source=pdf&amp;utm_medium=brand&amp;utm_campaign=erka">hakelim.com/kelim</a></p>
 <p class="gniza">הדף מכיל דברי תורה ופסוקים – נא לנהוג בו בכבוד ולהניחו בגניזה.</p>
 </footer></body></html>""".__mod__({
+        "bcls": ' class="x"' if extras(d) else "", "halacha": halacha_box(d), "story": story_box(d),
         "title": E(d["title"]), "sub": E(d["subtitle"]), "date": E(d["date"]), "intro": E(d["intro"]), "css": css,
         "nitems": len(d["items"]), "nlv": len(d["quiz"]), "ded": dedication_box(d), "zm": zmanim_box(zm) if zm else "", "zmu": E(ZMANIM_URL), "qr": qr, "site": SITE, "hak": E(HAKDASHA),
         "cards": "\n".join(cards), "quiz": "".join(quiz), "dtitle": E(dis["title"]), "dlabel": E(dis.get("answers_label", "שלוש התשובות של הבית יוסף:")),"dlead": E(dis["lead"]),
@@ -234,6 +264,13 @@ header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt
 .quiz,.ans{break-before:page}.dis{break-inside:avoid;margin-top:12px}
 .dis p{margin:0 0 9px}.dis ol{list-style:none;counter-reset:a;padding:0;margin:0}.dis li{counter-increment:a;position:relative;margin-bottom:9px;background:var(--sky2);border:2px solid var(--line);border-radius:10px;padding:6px 44px 6px 10px}
 .dis li:before{content:counter(a);position:absolute;right:9px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;text-align:center;line-height:26px;box-shadow:0 2px 0 var(--goldd)}
+.hal,.story{margin-top:12px}.qa{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-right:7px solid var(--blue);border-radius:14px;padding:4px 11px 5px;margin-bottom:6px}
+.qa p,.story p{margin:0 0 3px}.qa b{color:var(--navy);font-weight:900}.hal .sec,.story .sec{break-after:avoid}.rav{font-weight:800;color:var(--navy);text-align:center;margin:3px 0 0}
+.story{break-inside:avoid;background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:6px 12px 8px}
+/* ערכה עם מדורי סיפור/הלכה: צפוף יותר כדי להישאר בתוך 6 עמודים, בלי לוותר על תוכן */
+body.x{font-size:11pt;line-height:1.33}.x .dt{margin-bottom:5px;padding:3px 10px 4px}.x .dt h2{font-size:13pt}.x .verse{font-size:12.6pt}
+.x .quiz{break-before:auto;margin-top:10px}.x .lv{padding:4px 12px 5px;margin-bottom:6px}.x .lv ol{font-size:11.4pt}.x .lv li{margin:2px 0}.x .sec{font-size:16pt;padding:5px 14px;margin-bottom:6px}
+.x .dis li{margin-bottom:6px}.x footer{margin-top:8px;font-size:10pt}.x footer p{margin:3px 0}
 .note{margin:0 0 9px;font-weight:700;color:var(--mut)}
 .lv{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:7px 14px 8px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
 .lv h3{display:inline-block;margin:0 0 4px;color:var(--navy);background:var(--gold);border-radius:99px;padding:1px 16px;font-size:14.5pt;font-weight:900;box-shadow:0 3px 0 var(--goldd)}.lv h3 small{color:var(--navy);font-size:10.5pt;font-weight:700}

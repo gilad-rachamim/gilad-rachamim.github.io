@@ -55,6 +55,14 @@ def expected_strings(d):
             out += [q[0], q[1]]
     dis = d["discussion"]
     out += [dis["title"], dis["lead"], dis.get("answers_label", ""), *dis["answers"], dis["source"]]
+    st = d.get("story")
+    if st:
+        out += [st["title"], *st["body"], st["riddle"], st["riddle_answer"], st["source"]]
+    hal = d.get("halacha")
+    if hal:
+        out += ["שאלות ותשובות בהלכה", "להלכה למעשה – שאלו רב."]
+        for q in hal["items"]:
+            out += [q["q"], q["a"], q["source"]]
     if (d.get("dedication") or "").strip():
         out.append(d["dedication"])
     return [s for s in out if s]
@@ -102,7 +110,7 @@ def check(d, pdf_path):
             problems.append("חסר בכותרת/בתחתית: " + ref)
     # פריט שלא נחתך בין עמודים: מספרים את הפריטים לפי שורת "מקור:" – כל עמוד מתחיל בפריט שלם
     nsrc = sum(p.count("מקור:") for p in pages)
-    want_src = len(d["items"]) + 1
+    want_src = len(d["items"]) + 1 + bool(d.get("story")) + len((d.get("halacha") or {}).get("items", []))
     if nsrc != want_src:
         problems.append("מספר שורות 'מקור:' ב-PDF %d, צפוי %d (פריט נחתך או חסר)" % (nsrc, want_src))
     for i, t in enumerate(pages, 1):
