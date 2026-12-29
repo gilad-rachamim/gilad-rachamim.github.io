@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pargiyot/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 kg Pargiyot (cuisses de poulet désossées)"
+ },
+ "inherit": false
+}

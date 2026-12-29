@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/burekas/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "41"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1640 gramas Massa folhada (descongelada na geladeira)"
+ },
+ "inherit": false
+}

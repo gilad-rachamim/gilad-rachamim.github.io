@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ktzitzot-dagim/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "33"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1240 gramas filé de peixe branco moído"
+ },
+ "inherit": false
+}

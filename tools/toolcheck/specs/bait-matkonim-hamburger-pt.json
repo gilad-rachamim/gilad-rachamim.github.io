@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/hamburger/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1735 gramas Carne moída (15 a 20 por cento de gordura)"
+ },
+ "inherit": false
+}

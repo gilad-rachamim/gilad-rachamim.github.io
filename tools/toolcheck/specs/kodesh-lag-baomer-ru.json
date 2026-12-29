@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/lag-baomer/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": ".g110a-opts button >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g110a-next",
+  "contains": "Следующий вопрос"
+ },
+ "timeout": 30
+}

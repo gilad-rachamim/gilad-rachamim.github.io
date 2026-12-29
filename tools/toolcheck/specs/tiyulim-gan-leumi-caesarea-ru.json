@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tiyulim/gan-leumi-caesarea/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g105c] [data-p=\"46\"]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g105c] [data-status]",
+  "contains": "Билеты: 192 шек."
+ },
+ "timeout": 30
+}

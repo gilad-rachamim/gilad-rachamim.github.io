@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/sushi/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4½ cups Sushi rice (short-grain rice)"
+ },
+ "inherit": false
+}

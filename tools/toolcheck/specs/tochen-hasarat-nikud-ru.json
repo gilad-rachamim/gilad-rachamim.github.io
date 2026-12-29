@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/hasarat-nikud/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g110b-in",
+   "value": "שָׁלוֹם"
+  }
+ ],
+ "expect": {
+  "selector": ".g110b-stat",
+  "matches": "Удалено знаков: [1-9]"
+ },
+ "timeout": 30
+}
