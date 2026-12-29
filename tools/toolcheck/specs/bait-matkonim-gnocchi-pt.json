@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/gnocchi/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2¼ kg Batatas (variedade farinhenta)"
+ },
+ "inherit": false
+}

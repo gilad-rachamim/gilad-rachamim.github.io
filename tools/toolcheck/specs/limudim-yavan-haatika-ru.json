@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/yavan-haatika/ru/",
+ "steps": [
+  {
+   "click": ".g109f-col button >> nth=1"
+  }
+ ],
+ "expect": {
+  "selector": ".g109f-info",
+  "contains": "776 г. до н. э.: Олимпийские и"
+ },
+ "timeout": 30
+}

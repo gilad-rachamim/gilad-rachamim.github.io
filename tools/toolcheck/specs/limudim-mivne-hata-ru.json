@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-hata/ru/",
+ "steps": [
+  {
+   "click": "button[data-part=\"membrane\"] >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g109-info",
+  "contains": "Клеточная мембрана: Мембрана и"
+ },
+ "timeout": 30
+}

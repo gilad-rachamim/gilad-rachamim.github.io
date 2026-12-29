@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/maarechet-hachisun/ru/",
+ "steps": [
+  {
+   "click": ".g109e-next"
+  }
+ ],
+ "expect": {
+  "selector": ".g109e-info",
+  "contains": "Поглощение и воспаление: Фагоц"
+ },
+ "timeout": 30
+}

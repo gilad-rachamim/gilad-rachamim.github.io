@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/tiramisu/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "530 gramas Mascarpone"
+ },
+ "inherit": false
+}

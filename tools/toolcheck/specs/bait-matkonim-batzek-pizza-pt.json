@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/batzek-pizza/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1250 gramas farinha branca"
+ },
+ "inherit": false
+}

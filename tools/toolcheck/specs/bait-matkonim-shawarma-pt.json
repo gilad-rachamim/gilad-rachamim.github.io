@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/shawarma/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2600 gramas Pargiyot (coxas de frango sem osso) ou cortes de"
+ },
+ "inherit": false
+}

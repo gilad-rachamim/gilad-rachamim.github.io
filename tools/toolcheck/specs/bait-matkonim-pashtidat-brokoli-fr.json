@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pashtidat-brokoli/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2100 grammes bouquets de brocoli, frais ou surgelés"
+ },
+ "inherit": false
+}

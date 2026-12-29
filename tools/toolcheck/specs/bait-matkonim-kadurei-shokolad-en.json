@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/kadurei-shokolad/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "61"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "406¾ grams Ground or crumbled biscuits"
+ },
+ "inherit": false
+}

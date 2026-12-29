@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/creme-brulee/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1083¼ ml Crème épaisse (38 % de matières grasses)"
+ },
+ "inherit": false
+}

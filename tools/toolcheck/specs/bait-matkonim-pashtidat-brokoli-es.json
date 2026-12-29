@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pashtidat-brokoli/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2100 gramos ramilletes de brócoli, frescos o congelados"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/haroset/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "7 Maçãs descascadas"
+ },
+ "inherit": false
+}

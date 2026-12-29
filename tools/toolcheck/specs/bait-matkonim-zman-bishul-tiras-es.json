@@ -1,0 +1,13 @@
+{
+ "page": "/bait/matkonim/zman-bishul-tiras/es/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "7:00"
+ },
+ "inherit": false
+}
