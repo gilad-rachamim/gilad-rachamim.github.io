@@ -371,11 +371,16 @@
     // ימי התזכורת שעוד לא עברו. תאריך סיום בשבת → הסדרה מוקדמת ליום שישי.
     function remDays(r) {
       var sh = dayAt(r.end).getDay() === 6 ? -1 : 0;
-      var list = [-14, -7, 0].map(function (n) { return dayAt(r.end, n + sh); }).filter(function (d) { return d >= dayAt(today()); });
+      var step = stepOf(r), offs = [];
+      for (var k = -14; k <= 0; k += step) offs.push(k);
+      // בנודניק (יום או יומיים) מדלגים על שבת
+      var list = offs.map(function (n) { return dayAt(r.end, n + sh); }).filter(function (d) { return d >= dayAt(today()) && (step === 7 || d.getDay() !== 6); });
       // נשארו פחות משבוע: תזכורת אחת כבר מחר (או היום, אם מחר שבת), ולא רק ביום הסיום
       if (list.length < 2 && daysLeft(r.end) > 1) { var t = dayAt(today(), 1); return [t.getDay() === 6 ? dayAt(today()) : t]; }
       return list.length ? list : [dayAt(today())];
     }
+    function stepOf(r) { return r.every === '1' ? 1 : r.every === '2' ? 2 : 7; }
+    function rule(r, n) { var s = stepOf(r); return 'RRULE:FREQ=' + (s === 7 ? 'WEEKLY' : 'DAILY;INTERVAL=' + s + ';BYDAY=SU,MO,TU,WE,TH,FR') + ';COUNT=' + n; }
     function stamp(d, t) { return today(d).replace(/-/g, '') + 'T' + t; }
     function evTitle(r) { return T({ he: 'להחליט על המנוי: ' + (r.n || 'מנוי') + ' (מסתיים ' + nice(dayAt(r.end)) + ')', es: 'Decidir sobre la suscripción: ' + (r.n || 'suscripción') + ' (termina el ' + nice(dayAt(r.end)) + ')' }); }
     function evText(r) {
@@ -390,7 +395,7 @@
       var d = remDays(r);
       return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(r)) +
         '&dates=' + stamp(d[0], '100000') + '/' + stamp(d[0], '103000') + '&details=' + encodeURIComponent(evText(r)) +
-        (d.length > 1 ? '&recur=' + encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT=' + d.length) : '');
+        (d.length > 1 ? '&recur=' + encodeURIComponent(rule(r, d.length)) : '');
     }
     function icsText(r) {
       var d = remDays(r);
@@ -401,7 +406,7 @@
         'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@hakelim.com',
         'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
         'DTSTART:' + stamp(d[0], '100000'), 'DTEND:' + stamp(d[0], '103000')]
-        .concat(d.length > 1 ? ['RRULE:FREQ=WEEKLY;COUNT=' + d.length] : [])
+        .concat(d.length > 1 ? [rule(r, d.length)] : [])
         .concat(['SUMMARY:' + q(evTitle(r)), 'DESCRIPTION:' + q(evText(r)),
           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(evTitle(r)), 'TRIGGER:PT0S', 'END:VALARM',
           'END:VEVENT', 'END:VCALENDAR']).map(fold).join('\r\n') + '\r\n';
@@ -417,7 +422,8 @@
       var n = daysLeft(r.end);
       if (n < 0) return '<p class="rem-hint">' + leftText(n) + '</p>';
       var d = remDays(r);
-      return '<p class="rem-hint"><b>' + leftText(n) + '.</b> ' + T({ he: 'תזכורות ביומן ב-10:00: ', es: 'Recordatorios a las 10:00: ' }) + d.map(nice).join(' · ') + '</p>' +
+      var dates = d.length > 3 ? T({ he: d.length + ' תזכורות, מ-' + nice(d[0]) + ' עד ' + nice(d[d.length - 1]) + ' (בלי שבת)', es: d.length + ' recordatorios, del ' + nice(d[0]) + ' al ' + nice(d[d.length - 1]) }) : d.map(nice).join(' · ');
+      return '<p class="rem-hint"><b>' + leftText(n) + '.</b> ' + T({ he: 'תזכורות ביומן ב-10:00: ', es: 'Recordatorios a las 10:00: ' }) + dates + '</p>' +
         '<div class="rem-acts"><a class="btn btn-gold" data-cal="g" href="' + esc(gcalUrl(r)) + '" target="_blank" rel="noopener">' + T({ he: 'להוסיף ליומן גוגל', es: 'Añadir a Google Calendar' }) + '</a>' +
         '<button class="btn btn-line" type="button" data-cal="ics">' + T({ he: 'ליומן אייפון או אאוטלוק', es: 'Calendario de iPhone u Outlook' }) + '</button></div>';
     }
@@ -428,6 +434,8 @@
         '<div class="rem-box"' + (open ? '' : ' hidden') + '>' +
         '<label>' + T({ he: 'מתי המנוי או ההנחה מסתיימים?', es: '¿Cuándo termina el plan o el descuento?' }) + '<input type="date" data-k="end" min="2000-01-01" max="2099-12-31" value="' + esc(r.end || '') + '"></label>' +
         '<label>' + T({ he: 'פרטי התוכנית וההנחה (לא חובה)', es: 'Detalles del plan y descuento (opcional)' }) + '<input type="text" data-k="note" maxlength="200" placeholder="' + T({ he: 'למשל: 50% הנחה לשנה, אחר כך ₪89', es: 'Ej.: 50% por un año, luego ₪89' }) + '" value="' + esc(r.note || '') + '"></label>' +
+        '<label>' + T({ he: 'כמה להזכיר בשבועיים האחרונים?', es: '¿Con qué frecuencia en las últimas dos semanas?' }) + '<select data-k="every">' +
+        [['7', T({ he: 'פעם בשבוע', es: 'Cada semana' })], ['2', T({ he: 'כל יומיים', es: 'Cada dos días' })], ['1', T({ he: 'כל יום (נודניק)', es: 'Cada día' })]].map(function (o) { return '<option value="' + o[0] + '"' + (String(stepOf(r)) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
         '<div class="rem-out">' + remOut(r) + '</div></div></div>';
     }
     function soon() {
