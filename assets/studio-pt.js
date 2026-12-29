@@ -16,12 +16,12 @@
   // לאן העיצוב מיועד: גודל + "אזור בטוח" (איפה האפליקציה מכסה בכפתורים ובשם) + הסבר לעוזר
   // safe: חלקים מהקנבס שמכוסים – t למעלה, b למטה, r ימין (כפתורי לייק/שיתוף ברילס), circle = פרופיל עגול
   const DEST = [
-    { id: 'wa', n: 'Estado de WhatsApp', ic: '🟢', w: 1080, h: 1920, safe: { t: 0.1, b: 0.12 }, ai: 'Estado de WhatsApp (pantalla completa vertical; arriba aparece el nombre del remitente y abajo el cuadro de respuesta; deje ahí solo el fondo)' },
-    { id: 'igpost', n: 'Publicación de Instagram', ic: '📷', w: 1080, h: 1350, ai: 'Publicación de Instagram vertical 4:5 (la más visible en el feed)' },
-    { id: 'square', n: 'Publicación cuadrada', ic: '⬛', w: 1080, h: 1080, ai: 'Publicación cuadrada para Instagram, Facebook o un grupo de WhatsApp' },
-    { id: 'story', n: 'Historia (Instagram / Facebook)', ic: '⭕', w: 1080, h: 1920, safe: { t: 0.14, b: 0.2 }, ai: 'Historia de Instagram/Facebook (el 14 % superior y el 20 % inferior quedan tapados por el nombre y el cuadro de respuesta: no ponga texto ahí)' },
-    { id: 'reels', n: 'Reels / TikTok / Shorts', ic: '🎬', w: 1080, h: 1920, safe: { t: 0.12, b: 0.26, r: 0.15 }, ai: 'Portada (imagen de apertura) para Reels/TikTok/Shorts, o capa de título sobre un video. El 12 % superior, el 26 % inferior y el 15 % del lado derecho quedan tapados por botones y texto: título en el centro, grande y bien visible' },
-    { id: 'fbpost', n: 'Publicación de Facebook', ic: '👍', w: 1080, h: 1350, ai: 'Publicação de Facebook vertical' },
+    { id: 'wa', n: 'Estado de WhatsApp', ic: '🟢', w: 1080, h: 1920, safe: { t: 0.1, b: 0.12 }, ai: 'Status do WhatsApp (tela cheia vertical; em cima aparece o nome do remetente e embaixo a caixa de resposta; deixe ali apenas o fundo)' },
+    { id: 'igpost', n: 'Publicação do Instagram', ic: '📷', w: 1080, h: 1350, ai: 'Publicação vertical do Instagram 4:5 (a mais visível no feed)' },
+    { id: 'square', n: 'Publicação quadrada', ic: '⬛', w: 1080, h: 1080, ai: 'Publicação quadrada para Instagram, Facebook ou um grupo do WhatsApp' },
+    { id: 'story', n: 'Historia (Instagram / Facebook)', ic: '⭕', w: 1080, h: 1920, safe: { t: 0.14, b: 0.2 }, ai: 'Story do Instagram/Facebook (os 14% superiores e os 20% inferiores ficam cobertos pelo nome e pela caixa de resposta: não coloque texto ali)' },
+    { id: 'reels', n: 'Reels / TikTok / Shorts', ic: '🎬', w: 1080, h: 1920, safe: { t: 0.12, b: 0.26, r: 0.15 }, ai: 'Capa (imagem de abertura) para Reels/TikTok/Shorts, ou capa de título sobre um vídeo. Os 12% superiores, os 26% inferiores e os 15% do lado direito ficam cobertos por botões e texto: título no centro, grande e bem visível' },
+    { id: 'fbpost', n: 'Publicação do Facebook', ic: '👍', w: 1080, h: 1350, ai: 'Publicação de Facebook vertical' },
     { id: 'fblink', n: 'Imagem larga de Facebook / link', ic: '🔗', w: 1200, h: 630, ai: 'Imagem larga para uma publicação de Facebook ou a prévia de um link (texto curto e grande)' },
     { id: 'cover', n: 'Capa de Facebook', ic: '🖼️', w: 1640, h: 624, safe: { b: 0.28, l: 0.24 }, ai: 'Foto de capa de uma página do Facebook (no celular, o canto inferior esquerdo fica coberto pela foto de perfil: coloque o texto no centro e na parte de cima)' },
     { id: 'profile', n: 'Foto de perfil', ic: '👤', w: 1080, h: 1080, safe: { circle: 1 }, ai: 'Foto de perfil redonda (só se vê o círculo central: tudo deve caber ali, com pouco texto ou nenhum)' },

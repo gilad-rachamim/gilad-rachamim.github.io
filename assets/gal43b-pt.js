@@ -24,7 +24,7 @@
     if (!m) return { level: 'unknown', text: 'O registro não informa a data de vencimento da licença do veículo. Verifique no próprio documento.' };
     var days = Math.round((Date.parse(m[0]) - Date.parse(today)) / 864e5);
     if (days < 0) return { level: 'bad', text: 'Atenção: segundo o registro, a licença do veículo (revisão técnica) venceu em ' + date(m[0]) + '. Se você a renovou há pouco, é possível que o registro ainda não esteja atualizado.' };
-    if (days <= 30) return { level: 'soon', text: 'Fique atento: a licença do veículo vence ' + (days === 0 ? 'hoy' : days === 1 ? 'mañana' : 'em ' + days + ' dias') + ' (' + date(m[0]) + ').' };
+    if (days <= 30) return { level: 'soon', text: 'Fique atento: a licença do veículo vence ' + (days === 0 ? 'hoje' : days === 1 ? 'manhã' : 'em ' + days + ' dias') + ' (' + date(m[0]) + ').' };
     return { level: 'ok', text: 'Segundo o registro, a licença do veículo é válida até ' + date(m[0]) + '.' };
   }
   function rows(r) {

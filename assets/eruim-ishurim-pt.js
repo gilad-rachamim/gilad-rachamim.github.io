@@ -71,7 +71,7 @@
     return (dt.getDay() === 6 ? 'Shabat, ' : '' + DAYS[dt.getDay()] + ', ') + (h ? h + ' (' + g + ')' : g) + (d.tm ? ', às ' + d.tm.replace(/^0(\d)/, '$1') : '');
   }
   function isPast(d) { var dt = parseDate(d.dt), t = new Date(); t.setHours(0, 0, 0, 0); return dt && dt < t; }
-  function titleOf(d, ev) { return (ev && ev.t) || d.host || [d.nm1, d.nm2].filter(Boolean).join(' y ') || 'A celebração'; }
+  function titleOf(d, ev) { return (ev && ev.t) || d.host || [d.nm1, d.nm2].filter(Boolean).join(' e ') || 'A celebração'; }
   // קישור Waze / Google Maps שהודבק בכתובת או במקום: הוא הניווט, ולא חלק מהטקסט
   var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/i;
   function navLink(d) { var m = ((d.ad || '') + ' ' + (d.pl || '')).match(NAV_RE); return m ? (/^https?:/i.test(m[0]) ? m[0] : 'https://' + m[0]).replace(/[.,;:)\]]+$/, '') : ''; }
