@@ -221,7 +221,7 @@ def hub_page(data, gates):
             '<h2>%s</h2>\n<ul class="hh-cards">%s</ul>\n'
             '<h2>%s</h2>\n%s<p class="hh-note">%s</p>\n%s</div>\n'
             % (esc(tr("מה קרה? כתבו מילה")), esc(tr("למשל: טלטול, במבה, שכחתי")),
-               "".join(card(t, gates) for t in tools), esc(tr("בחרו שער")), tiles, esc(tr("הכלים המבוקשים")),
+               "".join(card(t, gates) if LANG == "he" else re.sub(r"</b><span>.*?</span></a>", "</b></a>", card(t, gates)) for t in tools), esc(tr("בחרו שער")), tiles, esc(tr("הכלים המבוקשים")),
                "".join(card(t, gates) for t in tools if t.get("popular")),
                esc(tr("איך עובדים עם פסקי ההלכה כאן")), intro(d["intro"]), esc(tr(NOTE)), rav_block())
             + faq_block(d["faq"]))
