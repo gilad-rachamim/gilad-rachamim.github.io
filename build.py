@@ -2171,7 +2171,8 @@ def build_catalog():
             short = keep_name(short[:21]).rstrip() + "…"
         rows.append({"u": u, "meta": _meta, "n": name, "s": short, "t": re.split(r"\s\|\s", _meta["title"])[0].strip(),
                      "d": (_meta.get("description") or "")[:120], "src": "src/pages/" + rel})
-        fam.setdefault(_meta.get("tool"), []).append(u)
+        if _meta.get("tool"):  # דפים בלי tool (מתנות) אינם משפחה
+            fam.setdefault(_meta["tool"], []).append(u)
     heads = {k: min(v, key=lambda x: (x.count("/"), x)) for k, v in fam.items() if len(v) >= 3}
     byu = {r["u"]: r for r in rows}
     _today = datetime.date.today().isoformat()
