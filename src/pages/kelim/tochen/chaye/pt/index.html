@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tochen_chaye_pt",
+ "title": "Animação de foto grátis: transforme uma imagem em vídeo",
+ "description": "Animação de foto grátis: transforme qualquer imagem em um vídeo 3D curto, com luz, legenda e música. Sem cadastro, experimente agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chaye.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como transformar uma foto em vídeo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie uma foto, escolha como a câmera se move e toque em \\\"Criar o vídeo\\\".\"}}, {\"@type\": \"Question\", \"name\": \"A foto é enviada para a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não no vídeo 3D. Para trazer à vida, ela é enviada para processamento na nuvem somente quando você toca nessa opção.\"}}, {\"@type\": \"Question\", \"name\": \"Que tipo de foto funciona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma foto nítida com elementos próximos e distantes: pessoas na frente de uma paisagem, uma casa com um caminho, um cômodo com profundidade.\"}}, {\"@type\": \"Question\", \"name\": \"Posso animar uma foto antiga do vovô e da vovó?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Fotografe a impressão de frente, com boa luz, e envie. Para o movimento da câmera, escolha força baixa; para trazer à vida, o ideal é uma foto com rostos visíveis.\"}}, {\"@type\": \"Question\", \"name\": \"Por que a foto quase não se move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Provavelmente ela não tem profundidade, por exemplo uma parede, um documento ou um close extremo. Tente uma foto com algo perto e algo longe.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas fotos posso trazer à vida?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 2 por dia, e ilimitado para parceiros do projeto.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chaye-pt.js\" defer></script>",
+ "og_title": "Uma foto que ganha vida: um vídeo 3D de qualquer imagem",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "Uma foto que ganha vida",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Animação de foto: uma foto que ganha vida</h1>
+  <p class="sub">Envie uma foto da sua família, da sua casa, de uma paisagem ou de qualquer outra coisa, e receba um vídeo 3D curto: a câmera se aproxima lentamente da imagem, e as partes próximas e distantes se movem, cada uma no seu ritmo, como em um filme. A foto nunca sai do seu celular. E abaixo, também há <a class="gold" href="#ch-ai">Trazer à vida</a>: as pessoas da foto se sorriem e se movem.</p>
+</header>
+<div class="tool no-print" id="ch-tool">
+  <div class="ch-add">
+    <label class="btn btn-gold" for="ch-file">📷 Escolher uma foto</label>
+    <input id="ch-file" type="file" accept="image/*" hidden>
+    <button class="btn btn-line btn-sm" type="button" id="ch-demo">A foto de exemplo</button>
+  </div>
+  <p class="ch-hint" id="ch-first" hidden>Na primeira vez, a ferramenta baixa o "motor de profundidade" (42 MB, só uma vez; depois fica salvo no seu celular). O ideal é fazer no Wi-Fi.</p>
+
+  <div id="ch-stage" class="ch-stage">
+    <canvas id="ch-canvas" width="1280" height="960" role="img" aria-label="Prévia do vídeo"></canvas>
+    <div id="ch-busy" class="ch-busy" hidden><div class="ch-spin" aria-hidden="true"></div><p id="ch-busy-t">Calculando a profundidade da foto…</p><progress id="ch-busy-p" max="1" value="0"></progress></div>
+  </div>
+  <p id="ch-info" class="ch-info" aria-live="polite"></p>
+
+  <form class="k-form ch-opts" id="ch-form" novalidate>
+    <div class="field"><span class="lbl" id="ch-mv-l">Como a câmera se move</span>
+      <div class="ch-chips" role="radiogroup" aria-labelledby="ch-mv-l">
+        <label><input type="radio" name="move" value="in" checked><span>Aproximando-se</span></label>
+        <label><input type="radio" name="move" value="side"><span>De um lado para o outro</span></label>
+        <label><input type="radio" name="move" value="orbit"><span>Rotação suave</span></label>
+        <label><input type="radio" name="move" value="rise"><span>Subindo</span></label>
+        <label><input type="radio" name="move" value="vertigo"><span>Vertigem, como nos filmes</span></label>
+      </div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-power">Força 3D</label><select id="ch-power" name="power"><option value="0.7">Leve</option><option value="1" selected>Média</option><option value="1.4">Forte</option></select></div>
+      <div class="field"><label for="ch-secs">Comprimento</label><select id="ch-secs" name="secs"><option value="5">5 segundos</option><option value="7" selected>7 segundos</option><option value="10">10 segundos, tranquilo</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-fx">Atmosfera</label><select id="ch-fx" name="fx"><option value="dust" selected>Partículas de luz flutuando</option><option value="glow">Um feixe de luz passando</option><option value="warm">Quente e suave, como uma lembrança</option><option value="none">Limpo, sem extras</option></select></div>
+      <div class="field"><label for="ch-music">Música</label><select id="ch-music" name="music"><option value="calm" selected>Calma e suave</option><option value="joy">Alegre</option><option value="none">Sem música</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-size">Forma</label><select id="ch-size" name="size"><option value="orig">Igual à foto</option><option value="story">Vertical (status)</option><option value="square">Quadrado</option></select></div>
+      <div class="field"><label for="ch-title">Legenda final <span class="opt">(opcional)</span></label><input id="ch-title" name="title" type="text" maxlength="50" placeholder="A Família Cohen · Chanucá 5787"></div>
+    </div>
+  </form>
+
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="ch-make">🎬 Criar o vídeo</button>
+  </div>
+  <progress id="ch-prog" max="1" value="0" hidden></progress>
+  <div id="ch-result" hidden>
+    <video id="ch-video" controls playsinline loop></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="ch-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar no WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="ch-dl">Salvar o vídeo</button>
+    </div>
+    <p class="ios-tip" id="ch-tip" hidden>O vídeo foi salvo. Agora abra o WhatsApp e anexe-o da sua galeria ou dos seus arquivos.</p>
+    <p class="disclaimer" id="ch-fmt"></p>
+  </div>
+  <p class="disclaimer">O vídeo é criado no seu celular em tempo real, então um vídeo de 7 segundos leva cerca de 7 segundos. Fique na página, com a tela ligada, até ele ficar pronto.</p>
+  <p class="disclaimer">O que fica melhor: uma foto com elementos próximos e distantes, como pessoas diante de uma paisagem, uma casa com um caminho ou um cômodo com profundidade. Uma foto plana de parede ou de documento quase não se move.</p>
+
+  <section class="ch-ai" id="ch-ai" aria-labelledby="ch-ai-h">
+    <h2 id="ch-ai-h">✨ Trazer à vida: as pessoas sorriem e se movem</h2>
+    <p class="ch-ai-sub">Aqui, a inteligência artificial na nuvem transforma a foto em um vídeo real de 5 segundos: as pessoas sorriem uma para a outra, acenam ou riem juntas, e numa paisagem as folhas e as nuvens se movem. Leva cerca de um minuto.</p>
+    <div class="ch-chips" role="radiogroup" aria-label="O que vai acontecer no vídeo">
+      <label><input type="radio" name="aist" value="smile" checked><span>😊 Sorrindo uma para a outra</span></label>
+      <label><input type="radio" name="aist" value="wave"><span>👋 Acenando um oi</span></label>
+      <label><input type="radio" name="aist" value="joy"><span>😄 Rindo juntos</span></label>
+      <label><input type="radio" name="aist" value="nature"><span>🍃 Vento e movimento no cenário</span></label>
+    </div>
+    <label class="check ch-ok"><input type="checkbox" id="ch-ok"> <span>Tenho permissão para usar a foto, e as pessoas nela concordam.</span></label>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="ch-ai-go">✨ Trazer a foto à vida</button></div>
+    <p id="ch-ai-info" class="ch-info" aria-live="polite"></p>
+    <progress id="ch-ai-prog" max="1" value="0" hidden></progress>
+    <div id="ch-ai-result" hidden>
+      <video id="ch-ai-video" controls playsinline loop></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="ch-ai-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar no WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="ch-ai-dl">Salvar o vídeo</button>
+      </div>
+    </div>
+    <p class="disclaimer no-app">Até 2 vídeos Trazer à vida por dia por pessoa, e ilimitado para parceiros. Cada um desses vídeos me custa dinheiro na nuvem, e eu o ofereço de graça e com carinho. O vídeo 3D acima é ilimitado para todos.</p>
+    <details class="ch-partner" id="ch-partner"><summary>🤝 Quer ilimitado? Torne-se parceiro do serviço na nuvem</summary>
+      <p>Se quiser dividir os custos da nuvem: envie ₪20 por Bit ou PayBox para o número <b dir="ltr" style="white-space:nowrap">058-404-9049</b>, e me mande uma mensagem no WhatsApp. Eu envio um código pessoal de parceiro e, com ele, Trazer à vida fica ilimitado.</p>
+      <div class="actions"><button class="btn btn-gold btn-sm" type="button" data-donate="copy" data-num="0584049049">Copiar o número</button><a class="btn btn-line btn-sm" href="https://wa.me/972584049049?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%94%D7%A2%D7%91%D7%A8%D7%AA%D7%99%2020%20%E2%82%AA%20%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20%D7%94%D7%A2%D7%A0%D7%9F%20%D7%A9%D7%9C%20%22%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9E%D7%AA%D7%A2%D7%95%D7%A8%D7%A8%D7%AA%22%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%95%D7%93%20%D7%A9%D7%95%D7%AA%D7%A3" target="_blank" rel="noopener">Me envie uma mensagem</a></div>
+      <div class="field"><label for="ch-code">Tem um código de parceiro?</label><input id="ch-code" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="000-00000" dir="ltr"></div>
+    </details>
+    <p class="disclaimer"><b>Privacidade no Trazer à vida:</b> Somente aqui, e somente quando você toca no botão, a foto é enviada a um servidor de processamento na nuvem (Runpod) para criar o vídeo. Não a guardamos. O vídeo pronto fica armazenado na nuvem sob um link secreto por até 7 dias e, depois, é apagado.</p>
+  </section>
+</div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Privacidade: o que sai do seu celular?</summary>
+    <p><b>Com o vídeo 3D – nada.</b> (Ao trazer uma foto à vida, e somente quando você toca nessa opção, a foto é enviada para processamento na nuvem – veja acima.) A foto abre apenas no seu navegador. O "motor de profundidade" (um pequeno modelo de IA chamado Depth Anything) também roda dentro do próprio celular, e o vídeo é criado ali. Nenhuma foto é enviada a um servidor nem guardada por nós, e, quando você fecha a página, ela é removida de lá. Somente as suas escolhas (movimento, duração, música) são salvas no celular, para que você não precise escolhê-las de novo.</p>
+    <p>A música é gerada no próprio navegador, a partir de notas simples escritas para as ferramentas deste site. Foto de exemplo: um beco na Cidade Velha de Safed, do site PikiWiki, domínio público (Wikimedia Commons).</p>
+  </details>
+  <p class="disclaimer">Parte de <a class="gold" href="/kelim/tochen/">as ferramentas de criação de conteúdo</a>. Também: <a class="gold" href="/kelim/tochen/matzeget/">Apresentação de slides e álbum de eventos</a> · <a class="gold" href="/kelim/tochen/gdalim/">Uma foto para cada tela</a> · <a class="gold" href="/kelim/tochen/studio/">Estúdio de design</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Animação de foto: um vídeo 3D a partir de uma foto comum</h2>
+  <p>Envie uma foto da sua família, da sua casa ou de uma paisagem e receba um vídeo curto: a câmera se aproxima lentamente da imagem, desliza de um lado para o outro ou gira. Escolha o movimento, a força, a duração, o efeito de luz e a música.</p>
+  <h3>Trazer à vida na nuvem</h3>
+  <p>Você também pode trazer uma foto à vida: a IA na nuvem a transforma em um vídeo de 5 segundos em que as pessoas sorriem, acenam ou riem. Até 2 desses vídeos por dia por pessoa, sem limite para parceiros do projeto. Use somente uma foto que você tem permissão para usar.</p>
+  <p>Com o vídeo 3D, nada sai do seu celular. Ao trazer uma foto à vida, e somente quando você toca nessa opção, a foto é enviada para processamento na nuvem. O que fica melhor: uma foto com elementos próximos e distantes. Todas as ferramentas de conteúdo: <a class="gold" href="/kelim/">Ferramentas de Gilad Rachamim</a>.</p>
+  <h2>Animação de foto: duas formas</h2>
+  <p>A primeira forma é o movimento da câmera. A ferramenta identifica o que está perto e o que está longe na foto; então a câmera se aproxima, desliza de um lado para o outro, gira suavemente ou sobe, e as partes próximas e distantes se movem, cada uma no seu ritmo. A segunda forma é trazer a foto à vida: a IA cria um vídeo curto em que as pessoas da imagem se movem e sorriem. A primeira acontece inteiramente no seu celular, e a segunda, na nuvem.</p>
+  <h3>Quando escolher cada forma</h3>
+  <p>Para uma paisagem, uma casa, um cômodo ou uma foto de grupo grande, o movimento da câmera fica mais natural: a imagem continua como está e apenas ganha profundidade. Para a foto de uma pessoa ou de um casal, quando você quer que os rostos "acordem", trazer à vida é a opção certa. Você também pode fazer as duas coisas com a mesma foto e escolher a que preferir.</p>
+  <h2>Transforme uma foto em vídeo para o seu status ou para a família</h2>
+  <p>Escolha uma duração de 5, 7 ou 10 segundos, um clima como partículas de luz ou luz quente e suave, uma música calma ou alegre, e um formato: igual à foto, vertical para status ou quadrado. Você pode adicionar uma legenda no final, como nome e data. Salve o vídeo no celular e envie pelo WhatsApp. É ótimo para uma foto antiga do vovô e da vovó, uma foto de casamento ou uma vista de viagem.</p>
+  <h3>Como escolher uma foto que se mova bem</h3>
+  <ul>
+    <li>Tem elementos próximos e distantes: pessoas na frente de uma paisagem, um caminho que leva a uma casa, um cômodo com profundidade.</li>
+    <li>Está nítida, e não é uma captura de tela pequena nem uma imagem que foi encaminhada várias vezes no WhatsApp e perdeu qualidade.</li>
+    <li>Os rostos estão visíveis e de frente, se você quiser trazê-la à vida.</li>
+    <li>Uma foto impressa antiga? Fotografe-a de frente, à luz do dia e sem reflexos, e recorte as bordas.</li>
+  </ul>
+  <h3>Erros comuns</h3>
+  <p>Uma força de movimento alta demais estica as bordas e deixa as pessoas distorcidas. Comece com pouca força e aumente só se for preciso. Um movimento simples, como uma aproximação lenta, quase sempre fica melhor do que uma rotação forte. E, para um vídeo de status, escolha o formato vertical para não aparecerem tarjas pretas.</p>
+  <h3>Bom saber</h3>
+  <p>Na primeira vez, a ferramenta baixa um motor de profundidade de cerca de 42 MB, então é melhor estar no Wi-Fi. Depois ele fica salvo no seu celular. Uma imagem plana, como uma parede ou um documento, quase não se move. Sem cadastro e sem anúncios. Quer colocar o vídeo em uma apresentação de evento? Também há <a class="gold" href="/kelim/tochen/matzeget/">uma apresentação de slides para Bar Mitzvah e casamento</a>, e para ajustar a foto a qualquer tela <a class="gold" href="/kelim/tochen/gdalim/">redimensionamento de imagens</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como transformar uma foto em vídeo?</summary><p>Envie uma foto, escolha como a câmera se move e toque em "Criar o vídeo".</p></details>
+  <details><summary>A foto é enviada para a internet?</summary><p>Não no vídeo 3D. Para trazer à vida, ela é enviada para processamento na nuvem somente quando você toca nessa opção.</p></details>
+  <details><summary>Que tipo de foto funciona?</summary><p>Uma foto nítida com elementos próximos e distantes: pessoas na frente de uma paisagem, uma casa com um caminho, um cômodo com profundidade.</p></details>
+  <details><summary>Posso animar uma foto antiga do vovô e da vovó?</summary><p>Sim. Fotografe a impressão de frente, com boa luz, e envie. Para o movimento da câmera, escolha força baixa; para trazer à vida, o ideal é uma foto com rostos visíveis.</p></details>
+  <details><summary>Por que a foto quase não se move?</summary><p>Provavelmente ela não tem profundidade, por exemplo uma parede, um documento ou um close extremo. Tente uma foto com algo perto e algo longe.</p></details>
+  <details class="no-app"><summary>Quantas fotos posso trazer à vida?</summary><p>Até 2 por dia, e ilimitado para parceiros do projeto.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

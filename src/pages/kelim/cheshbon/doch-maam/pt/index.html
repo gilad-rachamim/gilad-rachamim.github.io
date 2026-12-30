@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "cheshbon_doch_maam_pt",
+ "title": "Calculadora de IVA mensal/bimestral | Gilad Rachamim",
+ "description": "Calculadora grátis de IVA: prepare sua declaração a partir das notas fiscais. Valor a pagar ou a restituir, prazo e Excel. Teste agora, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como calcular quanto de IVA pagar na declaração periódica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Some o IVA que você cobrou nas notas de venda (IVA de saída) e subtraia o IVA pago nas notas fiscais de despesas do negócio (IVA de entrada, de equipamentos e outros). Se o resultado for positivo, você paga. Se for negativo, você tem direito a restituição.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre IVA de saída e IVA de entrada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"IVA de saída é o IVA sobre as suas vendas, que você cobrou dos clientes e que pertence ao Estado. IVA de entrada é o IVA que você pagou aos fornecedores nas compras do negócio, e você tem direito a deduzi-lo. O IVA de entrada sobre equipamentos é o IVA sobre ativos fixos, como um computador ou uma máquina, e é informado em uma linha separada.\"}}, {\"@type\": \"Question\", \"name\": \"Declaração de IVA mensal ou bimestral?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A maioria dos pequenos contribuintes licenciados declara a cada dois meses, em janeiro–fevereiro, março–abril e assim por diante. Um contribuinte com faturamento alto declara todo mês. A periodicidade é definida no momento do cadastro para o IVA, e aparece na sua área pessoal no site da Autoridade Tributária.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o prazo para declarar e pagar o IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pela lei, o dia 15 do mês seguinte ao período, mas a cada ano a Autoridade Tributária define datas atualizadas por causa de feriados e fins de semana. Por exemplo, para novembro–dezembro de 2026 o prazo é 18 de janeiro de 2027. A ferramenta mostra o prazo de cada período, e todas as datas estão em Calendário de prazos de entrega .\"}}, {\"@type\": \"Question\", \"name\": \"Quando preciso de um número de alocação para deduzir o IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir de 1º de junho de 2026, uma nota fiscal cujo valor antes do IVA seja superior a ₪ 5.000 deve mostrar um número de alocação da Autoridade Tributária para que você possa deduzir o seu IVA. A ferramenta sinaliza essas notas e pede o número.\"}}, {\"@type\": \"Question\", \"name\": \"Um osek patur (contribuinte isento) precisa declarar o IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não há declaração periódica. Um contribuinte isento não cobra nem deduz IVA, e entrega uma declaração de faturamento uma vez por ano. Esta calculadora é feita para contribuintes licenciados e empresas.\"}}, {\"@type\": \"Question\", \"name\": \"Como pagar o IVA online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie a declaração e pague no site da Autoridade Tributária, pelo serviço de envio e pagamento de declarações de IVA, com cartão de crédito ou transferência bancária. Você também pode pagar no banco com o comprovante de pagamento. Esta ferramenta apenas calcula os valores.\"}}, {\"@type\": \"Question\", \"name\": \"Como enviar a declaração de IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Primeiro calcule os valores: IVA de saída, IVA de entrada e o valor a pagar ou a restituir (a ferramenta aqui calcula tudo). Depois envie o relatório e pague pelo serviço online de declaração da Autoridade Tributária de Israel, antes do prazo daquele período. O envio em si é feito lá, não aqui.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-pt.js\" defer></script><script src=\"/assets/cheshbon-tik-pt.js\" defer></script><script src=\"/assets/cheshbon-maam-pt.js\" defer></script>",
+ "og_title": "Declaração de IVA a partir das notas fiscais",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores e consultores tributários",
+   "/kelim/cheshbon/pt/"
+  ],
+  [
+   "Declaração de IVA a partir das notas fiscais",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Declaração de IVA online: uma calculadora que a prepara a partir das notas fiscais</h1>
+  <p class="sub">Adicione as notas fiscais do período, de receita ou de despesa, e obtenha os campos da declaração exatamente como no formulário online: quanto de IVA pagar ou receber de volta, e até quando. Cada nota fiscal é verificada antes de você enviar.</p>
+</header>
+
+<div class="tool ch" id="maam">
+  <div class="row2 no-print">
+    <div class="field"><span class="lbl" id="mm-freq-l">Entrego</span>
+      <div class="seg" id="mm-freq" role="group" aria-labelledby="mm-freq-l">
+        <button type="button" data-v="2" aria-pressed="true">Bimestral</button>
+        <button type="button" data-v="1" aria-pressed="false">Mensal</button>
+      </div></div>
+    <div class="field"><label for="mm-per">Período de referência</label><select id="mm-per"></select></div>
+  </div>
+
+  <form class="k-form mm-form no-print" id="mm-form" novalidate>
+    <h2>Nota fiscal</h2>
+    <div class="seg" id="mm-kind" role="group" aria-label="Tipo de nota fiscal">
+      <button type="button" data-v="sale" aria-pressed="true">Receita</button>
+      <button type="button" data-v="exp" aria-pressed="false">Despesa</button>
+      <button type="button" data-v="eq" aria-pressed="false">Equipamento</button>
+      <button type="button" data-v="zero" aria-pressed="false">Isenta / alíquota zero</button>
+    </div>
+    <p class="hint" id="mm-kh"></p>
+    <div class="mm-photo" id="mm-photo-box" hidden><label class="btn btn-line btn-sm tk-file">📷 Fotografe uma nota fiscal e leia automaticamente<input type="file" accept="image/*,application/pdf" id="mm-photo"></label></div>
+    <div class="row2">
+      <div class="field"><label for="mm-tot">Total com IVA</label><input id="mm-tot" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-d">Data da nota fiscal</label><input id="mm-d" type="date"></div>
+      <div class="field" id="mm-vat-box"><label for="mm-vat">IVA da nota fiscal <span class="opt">(em branco = automático)</span></label><input id="mm-vat" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-who">Fornecedor ou cliente</label><input id="mm-who" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="mm-osek">Nº de empresa / de revendedor <span class="opt">(obrigatório para despesas)</span></label><input id="mm-osek" type="text" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label for="mm-no">Número da nota fiscal <span class="opt">(opcional)</span></label><input id="mm-no" type="text" maxlength="20" autocomplete="off" dir="ltr"></div>
+    </div>
+    <div class="field" id="mm-hk-box" hidden><label for="mm-hk">Número de alocação (9 dígitos) – necessário para deduzir o IVA</label><input id="mm-hk" type="text" inputmode="numeric" maxlength="9" autocomplete="off" dir="ltr"></div>
+    <div class="btns"><button class="btn btn-gold" type="submit" id="mm-add-btn">+ Adicionar nota fiscal</button><button class="btn btn-line btn-sm" type="button" id="mm-cancel" hidden>Cancelar</button></div>
+    <p class="msg" id="mm-msg" aria-live="polite"></p>
+    <p class="hint" id="mm-photo-note">📷 Fotos de notas fiscais com leitura automática do valor, da data e do fornecedor – para sócios de projeto, pelo <a class="gold" href="/kelim/cheshbon/tik/cheder/#cd-partner-h">portal do cliente</a>.</p>
+  </form>
+
+  <details class="mm-paste no-print">
+    <summary>Muitas notas fiscais? Cole uma lista do Excel</summary>
+    <div class="field"><label for="mm-paste">Uma linha por nota fiscal, nesta ordem: tipo (receita / despesa / equipamento / isenta) · data · fornecedor ou cliente · nº de empresa · número da nota · total com IVA · IVA (opcional)</label>
+      <textarea id="mm-paste" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="mm-paste-go">Adicionar todas</button></div>
+    <p class="msg" id="mm-pmsg" aria-live="polite"></p>
+  </details>
+
+  <div id="mm-list"></div>
+  <div class="field no-print"><label for="mm-name">Razão social <span class="opt">(opcional, para o resumo e a impressão)</span></label><input id="mm-name" type="text" maxlength="60" autocomplete="off"></div>
+  <div class="res" id="mm-res" aria-live="polite"></div>
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="mm-csv">⬇ Para Excel, para o seu contador</button>
+    <a class="btn btn-line btn-sm" id="mm-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar resumo pelo WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mm-copy">Copiar resumo</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-clear">Limpar o período</button>
+  </div>
+  <p class="msg" id="mm-msg2" aria-live="polite"></p>
+  <p class="tk-lock">🔒 As notas fiscais são salvas somente neste navegador. Nenhum número é enviado ao site. Esta é uma ferramenta auxiliar para preparar a declaração; o envio e o pagamento são feitos no site da Autoridade Tributária.</p>
+
+  <section class="k-sec no-print" aria-labelledby="mm-cpa-h" style="margin-top:1.4rem">
+    <h2 id="mm-cpa-h">Contador? Seus clientes tiram fotos e você recebe um relatório pronto</h2>
+    <p class="lead2">O portal gratuito do cliente tem uma área para a declaração de IVA: cada cliente escolhe um período, fotografa as notas fiscais e as marca como receita ou despesa. Os arquivos vão para o seu Google Drive, e para cada cliente você vê o resumo do período – a pagar ou a receber – o que falta, o que precisa ser conferido, um arquivo Excel e um pacote ZIP para lançamento no seu sistema.</p>
+    <div class="actions"><a class="btn btn-gold" href="/kelim/cheshbon/tik/cheder/">Abrir um portal de clientes para o seu escritório</a><a class="btn btn-line" href="/kelim/cheshbon/moadim/">Prazos de entrega do IVA</a></div>
+  </section>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de declaração de IVA a partir das notas fiscais – quanto pagar ou receber e até quando, grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como preparar a declaração periódica de IVA antes de enviar online</h2>
+  <p>Um contribuinte autorizado (osek murshe) ou uma empresa entrega a declaração de IVA todo mês ou a cada dois meses. A declaração tem apenas alguns campos, mas para preenchê-los é preciso passar por todas as notas fiscais do período: somar as receitas, separar o IVA e saber quais despesas podem ser deduzidas. Esta calculadora faz isso a partir das próprias notas fiscais. Adicione cada nota com seu total; o IVA é calculado automaticamente (18% a partir de 1º de janeiro de 2025, e 17% para notas mais antigas), e os campos da declaração são preenchidos conforme você avança.</p>
+  <h3>Os campos do envio online</h3>
+  <p><b>Operações tributáveis</b> – total das receitas antes do IVA, e<b>IVA de saída</b> – o IVA que você cobrou sobre elas. <b>Operações isentas ou de alíquota zero</b> – por exemplo, exportação de serviços ao exterior ou operações em Eilat: contam para o faturamento, sem IVA. <b>IVA de entrada sobre equipamentos</b> – o IVA sobre bens do ativo imobilizado, como computador, máquina ou móveis. <b>Outro IVA de entrada</b> – o IVA sobre todas as outras despesas: materiais, telefone, aluguel, combustível. Por fim: IVA de saída menos todo o IVA de entrada. Se o resultado for positivo, você paga. Se for negativo, você tem direito a restituição.</p>
+  <h3>Conferência de cada nota fiscal antes de enviar</h3>
+  <p>A ferramenta sinaliza em vermelho qualquer nota fiscal que valha a pena conferir: data fora do período, nota de despesa sem o número da empresa do fornecedor, número de contribuinte com dígito verificador inválido, IVA que não corresponde à alíquota (possivelmente IVA parcial, como em carro ou telefone), a mesma nota duas vezes, e nota acima do limite para <a class="gold" href="/kelim/cheshbon/hakzaa/">número de alocação</a> – a partir de 1º de junho de 2026, qualquer nota fiscal de imposto acima de ₪ 5.000 antes do IVA, sem número. São exatamente os pontos que o seu contador procura antes de lançar.</p>
+  <h3>Um simulador de declaração: antes mesmo de enviar</h3>
+  <p>Muita gente pesquisa por "simulador de IVA" para ver o resultado antes de enviar no site da Autoridade Tributária. Aqui você vê os mesmos campos, com o prazo do período conforme os comunicados oficiais para 2026 e 2027, e pode enviar o resumo ao seu contador pelo WhatsApp ou como arquivo Excel com todas as notas fiscais. Se você envia por conta própria, copie os números para o formulário online.</p>
+  <h3>Para escritórios de contabilidade: notas fiscais dos clientes, direto para o Drive</h3>
+  <p>No fim de cada período, o contador cobra notas fiscais pelo WhatsApp e e-mail. No <a class="gold" href="/kelim/cheshbon/tik/cheder/">portal do cliente</a> cada cliente recebe um link pessoal, escolhe o período, fotografa cada nota fiscal e marca se é receita, despesa ou equipamento. Os arquivos vão para o Google Drive do escritório, não para o site, e para cada cliente o escritório vê o resumo do período, quem ainda não enviou e o que precisa ser conferido.</p>
+  <p>Mais ferramentas: <a class="gold" href="/kelim/cheshbon/mikdamot/">Calculadora de adiantamento de imposto e de IVA</a> (quando os valores já estão totalizados), <a class="gold" href="/kesef/maam/">Calculadora de IVA</a> para somar IVA a um preço ou removê-lo, <a class="gold" href="/kelim/cheshbon/osek/">Conferência de número de empresa e de revendedor</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Calendário de prazos de entrega</a>, e todas as <a class="gold" href="/kelim/cheshbon/">ferramentas para contadores e consultores tributários</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas sobre a declaração de IVA</h2>
+  <details><summary>Como calcular quanto de IVA pagar na declaração periódica?</summary><p>Some o IVA que você cobrou nas notas de venda (IVA de saída) e subtraia o IVA pago nas notas fiscais de despesas do negócio (IVA de entrada, de equipamentos e outros). Se o resultado for positivo, você paga. Se for negativo, você tem direito a restituição.</p></details>
+  <details><summary>Qual é a diferença entre IVA de saída e IVA de entrada?</summary><p>IVA de saída é o IVA sobre as suas vendas, que você cobrou dos clientes e que pertence ao Estado. IVA de entrada é o IVA que você pagou aos fornecedores nas compras do negócio, e você tem direito a deduzi-lo. O IVA de entrada sobre equipamentos é o IVA sobre ativos fixos, como um computador ou uma máquina, e é informado em uma linha separada.</p></details>
+  <details><summary>Declaração de IVA mensal ou bimestral?</summary><p>A maioria dos pequenos contribuintes licenciados declara a cada dois meses, em janeiro–fevereiro, março–abril e assim por diante. Um contribuinte com faturamento alto declara todo mês. A periodicidade é definida no momento do cadastro para o IVA, e aparece na sua área pessoal no site da Autoridade Tributária.</p></details>
+  <details><summary>Qual é o prazo para declarar e pagar o IVA?</summary><p>Pela lei, o dia 15 do mês seguinte ao período, mas a cada ano a Autoridade Tributária define datas atualizadas por causa de feriados e fins de semana. Por exemplo, para novembro–dezembro de 2026 o prazo é 18 de janeiro de 2027. A ferramenta mostra o prazo de cada período, e todas as datas estão em <a class="gold" href="/kelim/cheshbon/moadim/">Calendário de prazos de entrega</a>.</p></details>
+  <details><summary>Quando preciso de um número de alocação para deduzir o IVA?</summary><p>A partir de 1º de junho de 2026, uma nota fiscal cujo valor antes do IVA seja superior a ₪ 5.000 deve mostrar um número de alocação da Autoridade Tributária para que você possa deduzir o seu IVA. A ferramenta sinaliza essas notas e pede o número.</p></details>
+  <details><summary>Um osek patur (contribuinte isento) precisa declarar o IVA?</summary><p>Não há declaração periódica. Um contribuinte isento não cobra nem deduz IVA, e entrega uma declaração de faturamento uma vez por ano. Esta calculadora é feita para contribuintes licenciados e empresas.</p></details>
+  <details><summary>Como pagar o IVA online?</summary><p>Envie a declaração e pague no site da Autoridade Tributária, pelo serviço de envio e pagamento de declarações de IVA, com cartão de crédito ou transferência bancária. Você também pode pagar no banco com o comprovante de pagamento. Esta ferramenta apenas calcula os valores.</p></details>
+  <details><summary>Como enviar a declaração de IVA?</summary><p>Primeiro calcule os valores: IVA de saída, IVA de entrada e o valor a pagar ou a restituir (a ferramenta aqui calcula tudo). Depois envie o relatório e pague pelo serviço online de declaração da Autoridade Tributária de Israel, antes do prazo daquele período. O envio em si é feito lá, não aqui.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,158 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kishur_babio_en",
+ "title": "Link in Bio: Free Link Page, Create One Now",
+ "description": "Link in bio: a personal page with WhatsApp, Bit and Waze buttons that you download as a single file. Free to build with a live preview. Create yours now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kishur-babio.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a link in bio on Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It's the link that appears on your profile, below the short description (the bio). It's where followers can tap to leave Instagram for a website, WhatsApp or a links page. That's why so many posts say \\\"link in bio\\\".\"}}, {\"@type\": \"Question\", \"name\": \"How do you add a link in bio on Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the app: go to your profile, tap Edit profile, choose Links, then Add external link. Paste the full address and save. Menu names may vary slightly between versions.\"}}, {\"@type\": \"Question\", \"name\": \"How do you put a link in bio on TikTok?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On your profile, tap Edit profile and look for the link or website field. The field isn't open to every account. If it doesn't appear, check TikTok's terms to see what your account needs.\"}}, {\"@type\": \"Question\", \"name\": \"Where is the page I created saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With you. Click \\\"Download the page\\\" and you get a single index.html file. We don't host users' pages, so you publish the file on your own free hosting, such as Netlify Drop or GitHub Pages.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not for this tool. To publish the file online you need an account with the hosting service you choose: GitHub requires an account, and on Netlify you have to claim the site to an account so that it stays up.\"}}, {\"@type\": \"Question\", \"name\": \"How do I update a link after publishing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Change it here in the form, which is saved as a draft in your browser, download a new file and upload it to the same site. The address in your bio stays the same. It's also a good idea to save a backup file, so you can update from another device.\"}}, {\"@type\": \"Question\", \"name\": \"How does Shabbat mode know when it's Shabbat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The finished page calculates sunset in the city you chose and hides the buttons you marked, from the number of minutes you set before sunset on Friday until the number of minutes you set after sunset on Shabbat. The calculation is approximate, Jewish holidays are not included, and it relies on the device's clock.\"}}, {\"@type\": \"Question\", \"name\": \"Is my information sent to you?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The name, numbers, links and image stay in your browser. We only count general events such as \\\"download\\\", without any value you typed.\"}}, {\"@type\": \"Question\", \"name\": \"Can I create a page in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose English as the page language, and the finished page is built left to right with the fixed texts in English. You write the text on the buttons yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no limit on the number of buttons, no sign-up and no ads. A chesed (kindness) project, not for profit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kishur-babio-en.js\" defer></script>",
+ "og_title": "Link in bio: your own link page",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Content creation",
+   "/kelim/tochen/en/"
+  ],
+  [
+   "Link in bio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Link in bio</h1>
+  <p class="sub">Build a personal link page with a live preview, download one file and publish it for free. WhatsApp, phone, Waze, Bit and save contact.</p>
+</header>
+
+<div class="tool" id="kb-tool">
+<div id="kb">
+  <noscript><p>This tool needs JavaScript to work.</p></noscript>
+  <p class="kb-note">The form is filled with an example (the numbers in it aren't real). Change the details, or click "Start blank" at the bottom of the form.</p>
+
+  <section class="k-form" aria-labelledby="kb-h1">
+    <h2 id="kb-h1">1. Your details</h2>
+    <div class="field"><label for="kb-name">Name or business name</label><input id="kb-name" type="text" maxlength="80"></div>
+    <div class="field"><label for="kb-bio">A line or two about you</label><textarea id="kb-bio" maxlength="300" rows="2"></textarea></div>
+    <div class="field"><label for="kb-img">Profile picture (optional)</label><input id="kb-img" type="file" accept="image/*"></div>
+    <div><button type="button" class="btn btn-line btn-sm" id="kb-img-del" hidden>Remove picture</button></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="kb-theme">Color theme</label><select id="kb-theme"></select></div>
+      <div class="field"><label for="kb-lang">Page language</label><select id="kb-lang"><option value="he">Hebrew, right to left</option><option value="en">English, left to right</option></select></div>
+    </div>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h2">
+    <h2 id="kb-h2">2. Buttons</h2>
+    <ul class="kb-items" id="kb-items"></ul>
+    <button type="button" class="btn btn-gold" id="kb-add">+ Add button</button>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h3">
+    <h2 id="kb-h3">3. Shabbat, opening hours and countdown</h2>
+    <details>
+      <summary>Shabbat and opening hours</summary>
+      <p class="kb-note">Affects only buttons you set to "Hidden on Shabbat" or to opening hours. Times follow Israel time, and Yom Tov holidays aren't included.</p>
+      <div class="field"><label for="kb-city">City for calculating sunset</label><select id="kb-city"></select></div>
+      <div class="ns-grid2">
+        <div class="field"><label for="kb-before">Minutes before sunset on Friday</label><input id="kb-before" type="text" inputmode="numeric" maxlength="2"></div>
+        <div class="field"><label for="kb-after">Minutes after sunset on Shabbat</label><input id="kb-after" type="text" inputmode="numeric" maxlength="2"></div>
+      </div>
+      <h3>Opening hours (empty = closed)</h3>
+      <div class="kb-hours" id="kb-hours"></div>
+    </details>
+    <details>
+      <summary>Countdown to an event</summary>
+      <div class="field"><label for="kb-cdtitle">Event name</label><input id="kb-cdtitle" type="text" maxlength="80" placeholder="Registration opens"></div>
+      <div class="field"><label for="kb-cdat">Date and time</label><input id="kb-cdat" type="datetime-local"></div>
+    </details>
+    <label class="check"><input type="checkbox" id="kb-credit"><span>Add a small link to this tool at the bottom of the page</span></label>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h4">
+    <h2 id="kb-h4">4. How the page will look</h2>
+    <iframe class="kb-frame" id="kb-frame" title="Link page preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <button type="button" class="btn btn-gold btn-block" id="kb-download">⬇ Download the page (index.html)</button>
+    <p id="kb-status" role="status" class="kb-note"></p>
+    <div class="kb-row">
+      <button type="button" class="btn btn-line btn-sm" id="kb-export">Save backup file</button>
+      <label class="kb-note" for="kb-import">Load backup file:</label><input id="kb-import" type="file" accept=".json,application/json">
+      <button type="button" class="btn btn-line btn-sm" id="kb-new">Start blank</button>
+      <button type="button" class="btn btn-line btn-sm" id="kb-example">Restore the example</button>
+    </div>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h5">
+    <h2 id="kb-h5">5. Publish and get a QR code</h2>
+    <h3>The quick way: Netlify Drop</h3>
+    <ol>
+      <li>Create a new folder on your computer and put the index.html file in it.</li>
+      <li>Go to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> and drag the folder into the window.</li>
+      <li>Sign up for free and claim the site to your account. Without this it's protected by a temporary password and is deleted after a short time.</li>
+      <li>Copy the address you got and paste it into your bio.</li>
+    </ol>
+    <h3>The permanent way: GitHub Pages</h3>
+    <ol>
+      <li>Open an account on <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> and create a public repository named <span dir="ltr">username.github.io</span>, using your username.</li>
+      <li>Choose Add file and then Upload files, upload index.html and save (Commit changes).</li>
+      <li>In Settings, on the Pages tab, choose Deploy from a branch, select the main branch and save.</li>
+      <li>Wait up to ten minutes. The page will be at <span dir="ltr">https://username.github.io</span>.</li>
+    </ol>
+    <div class="field"><label for="kb-url">Paste the address of the page you published here</label><input id="kb-url" type="url" dir="ltr" placeholder="https://"></div>
+    <div class="kb-row">
+      <button type="button" class="btn btn-gold btn-sm" id="kb-qr-make">Create QR code</button>
+      <button type="button" class="btn btn-line btn-sm" id="kb-qr-save" hidden>Download the code as an image</button>
+    </div>
+    <div id="kb-qr" role="img" aria-label="QR code for the link page"></div>
+  </section>
+
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/tochen/bio-instagram/">✍️ Instagram bio</a> · <a href="/kelim/tochen/kishur-wa/">🔗 WhatsApp link</a> · <a href="/esek/qr/">▦ QR generator</a> · <a href="/esek/tmunat-profil/">🖼️ Profile picture</a> · <a href="/kelim/tochen/moda/">📣 Flyer</a> · <a href="/mapa/">Sitemap</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Link in bio: build a free link page:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Link in bio: one page for all your links</h2>
+  <p>Most social networks have limited room for links, and in a post itself a web address usually isn't clickable. That's why people write "link in bio" and send followers to their profile. When there's more than one destination, you put in your profile the address of a small page that gathers them all: booking an appointment, a WhatsApp chat, a catalog, directions to your business. Here you build such a page, see it as you type, and download it as a file that belongs to you.</p>
+  <h2>Free Linktree: what's the difference</h2>
+  <p>Linktree is the well-known service in this field. According to <a href="https://linktr.ee/s/pricing" target="_blank" rel="noopener">its pricing page</a>, as of December 26, 2026, even the free plan includes unlimited links, basic design and basic view analytics. There you open an account, and the page lives with Linktree. Here the approach is different: there's no account with us, and you get an HTML file you can upload to any hosting and move from place to place.</p>
+  <p>The difference works both ways. This tool has no visit analytics and no direct editing of the live site: every change requires downloading the file and uploading it again. If you want statistics and sales inside the page, you'll prefer a managed service. If you want a simple page in Hebrew that doesn't depend on an account with anyone and costs nothing, you'll find what you need here.</p>
+  <h2>How to build the page</h2>
+  <h3>Name, description and picture</h3>
+  <p>Write a name people recognize, and one line saying what they get from you. The picture is cropped to a square, shrunk and embedded in the file, so you don't need to host it separately. No picture ready? You can make a <a href="/esek/tmunat-profil/">round profile picture</a>. Looking for wording for the description? There are <a href="/kelim/tochen/bio-instagram/">hundreds of Instagram bio ideas</a>.</p>
+  <h3>Which buttons to add</h3>
+  <p>Start with the action you most want to happen, and move it to the top with the arrows. Four to six clear buttons are better than a long list, even though there's no limit here. Text like "Book an appointment" says more than "Click here".</p>
+  <h3>WhatsApp with a ready-made message</h3>
+  <p>In a WhatsApp button you enter a number and a message, and whoever clicks lands in a chat with the text already typed. They still need to send it themselves. Need just the link, without a whole page? There's a <a href="/kelim/tochen/kishur-wa/">WhatsApp link generator</a>.</p>
+  <h3>Phone, email, Waze and Bit</h3>
+  <p>A phone button opens the dialer, and an email button opens a new message. For Waze, type a regular address or paste a share link from the app. For Bit, you can paste a payment link you copied from the app, or type a phone number, and then clicking copies the number. Don't enter credit card or bank account details in any field.</p>
+  <h3>Save contact</h3>
+  <p>The contact button downloads a vCard with the name and phone number, and if you added an email button, the email address too. Behavior varies between phones and in Instagram's in-app browser, so it's worth checking after you publish.</p>
+  <h3>Shabbat, opening hours and countdown</h3>
+  <p>For each button you can set when it appears. A business that doesn't answer on Shabbat can hide the WhatsApp and phone buttons, and visitors see a Shabbat Shalom greeting instead. You can also show a button only during opening hours, and another one, such as a contact form, only when you're closed. Before an event, add a countdown that updates every second.</p>
+  <h2>How to put the link in your profile</h2>
+  <h3>On Instagram</h3>
+  <p>Once the page is live, go to your profile, tap Edit profile, choose Links and add an external link. Instagram lets you add several links (up to five, according to guides we checked on December 26, 2026). If those are all your destinations, you may not need a page at all. A page pays off when you have more, when you want order and design, or when the same address appears on several networks.</p>
+  <h3>On TikTok, in signatures and in print</h3>
+  <p>The same address works for your TikTok profile, your Facebook business page, your WhatsApp status and your <a href="/kelim/tochen/chatimat-mail/">email signature</a>. For a sign, business card or packaging, paste the address in step five and download a QR code. For other codes, such as a Wi-Fi network, there's a <a href="/esek/qr/">QR generator</a>.</p>
+  <h2>Privacy and safety</h2>
+  <p>The page is built entirely in your browser. No name, number, link or image is sent to our server, and the draft is saved only on your device. The finished file allows only https, tel and mailto links (plus the contact card the tool creates itself), and any text you write is shown as text, not as code. Remember that everything on the page is visible to anyone who has its address, so include only numbers and addresses you're comfortable publishing.</p>
+  <h2>Free, no sign-up</h2>
+  <p>This tool is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads. A chesed (kindness) project, not for profit. More tools for business and social media: <a href="/kelim/tochen/moda/">Create an ad</a>, <a href="/kelim/tochen/wa/">Format text for WhatsApp</a> And the other  <a href="/kelim/tochen/">content tools</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is a link in bio on Instagram?</summary><p>It's the link that appears on your profile, below the short description (the bio). It's where followers can tap to leave Instagram for a website, WhatsApp or a links page. That's why so many posts say "link in bio".</p></details>
+  <details><summary>How do you add a link in bio on Instagram?</summary><p>In the app: go to your profile, tap Edit profile, choose Links, then Add external link. Paste the full address and save. Menu names may vary slightly between versions.</p></details>
+  <details><summary>How do you put a link in bio on TikTok?</summary><p>On your profile, tap Edit profile and look for the link or website field. The field isn't open to every account. If it doesn't appear, check TikTok's terms to see what your account needs.</p></details>
+  <details><summary>Where is the page I created saved?</summary><p>With you. Click "Download the page" and you get a single index.html file. We don't host users' pages, so you publish the file on your own free hosting, such as Netlify Drop or GitHub Pages.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>Not for this tool. To publish the file online you need an account with the hosting service you choose: GitHub requires an account, and on Netlify you have to claim the site to an account so that it stays up.</p></details>
+  <details><summary>How do I update a link after publishing?</summary><p>Change it here in the form, which is saved as a draft in your browser, download a new file and upload it to the same site. The address in your bio stays the same. It's also a good idea to save a backup file, so you can update from another device.</p></details>
+  <details><summary>How does Shabbat mode know when it's Shabbat?</summary><p>The finished page calculates sunset in the city you chose and hides the buttons you marked, from the number of minutes you set before sunset on Friday until the number of minutes you set after sunset on Shabbat. The calculation is approximate, Jewish holidays are not included, and it relies on the device's clock.</p></details>
+  <details><summary>Is my information sent to you?</summary><p>No. The name, numbers, links and image stay in your browser. We only count general events such as "download", without any value you typed.</p></details>
+  <details><summary>Can I create a page in English?</summary><p>Yes. Choose English as the page language, and the finished page is built left to right with the fixed texts in English. You write the text on the buttons yourself.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no limit on the number of buttons, no sign-up and no ads. A chesed (kindness) project, not for profit.</p></details>
+</section>
+<!--/seo-txt-->

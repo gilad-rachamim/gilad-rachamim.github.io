@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "cheshbon_shaar_usd_pt",
+ "title": "Cotação do dólar hoje: USD para shekel oficial",
+ "description": "Dólar para shekel hoje: veja quanto vale o dólar agora na cotação representativa do Banco de Israel e converta qualquer valor em segundos. Experimente grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como converter dólares em shekels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique o valor em dólares pela cotação do dólar. No conversor desta página você digita o valor, e o resultado em shekels aparece na hora, na cotação representativa do Banco de Israel.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a cotação do dólar hoje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A cotação representativa mais recente aparece no topo da página, com a data de publicação. Na sexta-feira, no Shabat e nos feriados, a última cotação publicada continua valendo.\"}}, {\"@type\": \"Question\", \"name\": \"Por que me cobraram mais no cartão de crédito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As empresas de cartão de crédito e os bancos convertem por uma cotação que inclui taxa e spread, então a cobrança fica um pouco acima da cotação representativa.\"}}, {\"@type\": \"Question\", \"name\": \"Posso converter shekels em dólares?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No campo \\\"Direção\\\", escolha \\\"Shekels para moeda\\\", e você verá quantos dólares o valor em shekels equivale.\"}}, {\"@type\": \"Question\", \"name\": \"Posso consultar pela data de uma fatura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha a data, e a ferramenta traz a cotação representativa daquele dia. Para calcular a diferença entre a data da fatura e a data do pagamento, há o botão \\\"Diferenças cambiais\\\".\"}}, {\"@type\": \"Question\", \"name\": \"A conversão de dólar para shekel aqui é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O conversor é grátis, sem cadastro e sem anúncios, e não há limite de número de conversões.\"}}, {\"@type\": \"Question\", \"name\": \"Como saber qual taxa de conversão me cobraram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em \\\"Quanto de comissão me cobraram?\\\" informe o valor em dólares, os shekels cobrados e a data, e você verá a diferença em percentual e em shekels em relação à cotação representativa daquele dia. A data real da conversão pode ser diferente, então este é um cálculo estimado.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-pt.js\" defer></script><script src=\"/assets/cheshbon-shaar-pt.js\" defer></script><script src=\"/assets/hk-result-pt.js\" defer></script><script src=\"/assets/shaar-amla-pt.js\" defer></script>",
+ "og_title": "Conversão de dólar para shekel – na cotação representativa",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Contadores e consultores tributários",
+   "/kelim/cheshbon/pt/"
+  ],
+  [
+   "Taxa representativa",
+   "/kelim/cheshbon/shaar/pt/"
+  ],
+  [
+   "Conversão de dólar para shekel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cotação do dólar hoje: USD para shekel</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">e centenas de outras ferramentas grátis</a></p>
+  <p class="sub">Digite um valor em dólares e veja o equivalente em shekels, na cotação representativa do Banco de Israel de hoje ou de qualquer outra data.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="USD">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Carregando a taxa representativa…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="O que você quer fazer">
+    <button type="button" data-v="conv" aria-pressed="true">Converter um valor</button>
+    <button type="button" data-v="diff" aria-pressed="false">Diferenças cambiais</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista do Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Valor</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Moeda</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Pela taxa da data</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Direção</label><select id="sh-dir"><option value="to">Moeda para shekels</option><option value="from">Shekels para moeda</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Diferenças cambiais entre nota fiscal e pagamento</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Valor em moeda</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Moeda</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Data da nota fiscal</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Data do pagamento</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Lista de notas fiscais em moeda estrangeira</h2>
+    <div class="field"><label for="sm-list">Cole do Excel: data · valor · moeda (USD, EUR, $, €) em cada linha. A descrição é opcional.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Converter a lista inteira</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <form class="k-form no-print" id="am-form" novalidate>
+    <h2>Quanto de comissão me cobraram?</h2>
+    <p class="hint">Comprou em dólares ou trocou por dólares? Informe quantos dólares, quantos shekels foram cobrados e quando – e veja o percentual de comissão e de spread em relação à cotação representativa daquele dia.</p>
+    <div class="row2">
+      <div class="field"><label for="am-usd">Quantos dólares</label><input id="am-usd" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="100"></div>
+      <div class="field"><label for="am-ils">Shekels cobrados</label><input id="am-ils" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="330"></div>
+      <div class="field"><label for="am-date">Data da cobrança ou da conversão</label><input id="am-date" type="date"></div>
+    </div>
+    <div class="btns"><button class="btn btn-line" type="button" id="am-ex" style="min-height:44px">Veja um exemplo</button></div>
+  </form>
+  <div id="am-res" aria-live="polite"></div>
+  <div id="am-bar"></div>
+
+  <p class="src">Fonte: Banco de Israel – as taxas representativas que ele publica em cada dia útil. Em um dia sem taxa (sexta-feira, Shabat, feriado ou antes da publicação de hoje), usa-se a última taxa representativa publicada antes dele, e a ferramenta mostra de que data ela é. As taxas chegam por um pequeno servidor do próprio site, porque o Banco de Israel não permite que o navegador as leia diretamente; os valores que você digita não são enviados para lugar nenhum.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Taxa representativa do Banco de Israel para hoje e qualquer data, com conversor e diferenças cambiais – grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Conversor de dólar para shekel na cotação representativa</h2>
+  <p>Converter dólares em shekels é um dos cálculos mais comuns: uma compra em um site estrangeiro, um salário ou uma fatura em dólares, uma viagem ou um aluguel. Aqui você digita o valor em dólares, e o conversor o multiplica pela cotação representativa do Banco de Israel e mostra o resultado em shekels, junto com a cotação e a data usadas. A cotação representativa é atualizada em todo dia útil.</p>
+  <h3>Shekels para dólares, e para qualquer data</h3>
+  <p>Quer saber quantos dólares você receberia por um valor em shekels? Escolha "Shekels para moeda". E se precisar da cotação de um dia específico, como a data da fatura ou do pagamento, escolha a data, e a ferramenta traz a cotação daquele dia, ou a do último dia útil anterior a ele.</p>
+  <h3>Quanto é realmente cobrado no seu cartão?</h3>
+  <p>Ao comprar com cartão de crédito ou trocar no banco, a cotação costuma incluir uma taxa de conversão e spread, então o valor real fica um pouco acima do resultado aqui. A cotação representativa é o parâmetro oficial: é a usada nas declarações à Receita Federal de Israel e vale a pena para verificar quanto de comissão está sendo cobrado de você.</p>
+  <h3>Mais moedas e cálculos</h3>
+  <p>O mesmo conversor também funciona com euros, libras esterlinas e outras 11 moedas: <a class="gold" href="/kelim/cheshbon/shaar/">Cotação do dólar hoje e taxa representativa</a> e <a class="gold" href="/kelim/cheshbon/shaar/euro/">Cotação do euro hoje</a>. Empresas também têm cálculo de diferença cambial entre a fatura e o pagamento, e conversão de uma lista inteira a partir do Excel. E cálculos de percentual e IVA: <a class="gold" href="/kesef/achuzim/">Calculadora de porcentagem</a> e <a class="gold" href="/kesef/maam/">Calculadora de IVA</a>.</p>
+  <h3>Exemplo: quanto são 100 dólares em shekels?</h3>
+  <p>Se a cotação representativa for ₪3,20 por dólar, 100 dólares valem ₪320, e 1.000 dólares valem ₪3.200. No sentido inverso você divide: ₪500 divididos por 3,20 dá cerca de 156 dólares. Com o conversor acima você não precisa calcular – digite o valor, e o resultado aparece na cotação real de hoje, com a data.</p>
+  <h3>Quando você precisa converter dólares em shekels</h3>
+  <p>Quando compra em um site estrangeiro e quer saber quanto o produto custa em shekels. Quando recebe um pagamento em dólares de um cliente do exterior e precisa registrar em shekels. Quando aluga um apartamento com preço atrelado ao dólar. Quando planeja uma viagem e quer entender quanto vale o seu orçamento. E na contabilidade, quando uma fatura em dólares é registrada pela cotação representativa da data da fatura.</p>
+  <h3>Cotação representativa, cotação de transferência e cotação de câmbio em espécie</h3>
+  <p>Existem várias cotações do dólar. A cotação representativa é uma média publicada pelo Banco de Israel, e é a aceita em contratos e na contabilidade. Um banco tem uma cotação de compra e uma de venda para transferências e cheques, e outra diferente para dinheiro em espécie. Em casas de câmbio e nas empresas de cartão de crédito a cotação é outra ainda. O conversor aqui trabalha com a cotação representativa, então o resultado serve como bom ponto de comparação: se lhe oferecerem uma cotação muito distante dela, pergunte quanto de comissão está sendo cobrado. Em valores altos, até uma pequena diferença de cotação soma muitos shekels, então vale verificar antes de trocar.</p>
+  <h3>Dicas antes de trocar um valor alto</h3>
+  <p>Compare vários lugares e sempre pergunte sobre a cotação e a comissão juntas. Confira aqui a cotação representativa daquele dia, para saber o quanto a oferta se afasta dela. E anote a cotação e a data da troca, para consultá-las depois com facilidade.</p>
+  <h3>Como interpretar o resultado</h3>
+  <p>O resultado mostra quantos shekels o valor em dólares equivale na cotação representativa. É um ponto de comparação, não um orçamento: o valor que você efetivamente receberá ou pagará depende da cotação e da comissão de quem faz a troca.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como converter dólares em shekels?</summary><p>Multiplique o valor em dólares pela cotação do dólar. No conversor desta página você digita o valor, e o resultado em shekels aparece na hora, na cotação representativa do Banco de Israel.</p></details>
+  <details><summary>Qual é a cotação do dólar hoje?</summary><p>A cotação representativa mais recente aparece no topo da página, com a data de publicação. Na sexta-feira, no Shabat e nos feriados, a última cotação publicada continua valendo.</p></details>
+  <details><summary>Por que me cobraram mais no cartão de crédito?</summary><p>As empresas de cartão de crédito e os bancos convertem por uma cotação que inclui taxa e spread, então a cobrança fica um pouco acima da cotação representativa.</p></details>
+  <details><summary>Posso converter shekels em dólares?</summary><p>Sim. No campo "Direção", escolha "Shekels para moeda", e você verá quantos dólares o valor em shekels equivale.</p></details>
+  <details><summary>Posso consultar pela data de uma fatura?</summary><p>Sim. Escolha a data, e a ferramenta traz a cotação representativa daquele dia. Para calcular a diferença entre a data da fatura e a data do pagamento, há o botão "Diferenças cambiais".</p></details>
+  <details><summary>A conversão de dólar para shekel aqui é grátis?</summary><p>Sim. O conversor é grátis, sem cadastro e sem anúncios, e não há limite de número de conversões.</p></details>
+  <details><summary>Como saber qual taxa de conversão me cobraram?</summary><p>Em "Quanto de comissão me cobraram?" informe o valor em dólares, os shekels cobrados e a data, e você verá a diferença em percentual e em shekels em relação à cotação representativa daquele dia. A data real da conversão pode ser diferente, então este é um cálculo estimado.</p></details>
+</section>
+<!--/seo-txt-->

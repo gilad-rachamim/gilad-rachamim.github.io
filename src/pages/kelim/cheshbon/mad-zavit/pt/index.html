@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "cheshbon_mad_zavit_pt",
+ "title": "Transferidor online: pelo celular ou em uma foto",
+ "description": "Experimente o transferidor online grátis: meça um ângulo em uma foto com três pontos ou com o sensor do seu celular, e veja a inclinação em porcentagem. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como medir um ângulo sem transferidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fotografe o ângulo e marque três pontos sobre ele, ou calcule a partir da altura e do comprimento.\"}}, {\"@type\": \"Question\", \"name\": \"A foto é enviada para algum servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A medição é feita no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Por que não aparece nenhuma leitura do sensor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Computadores não têm sensor de inclinação, e no iPhone é preciso conceder permissão.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos graus tem uma inclinação de 100%?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"45 graus.\"}}, {\"@type\": \"Question\", \"name\": \"Qual ponto é o vértice do ângulo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O ponto vermelho do meio.\"}}, {\"@type\": \"Question\", \"name\": \"O transferidor é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, sem cadastro, sem anúncios e sem limites.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal22-pt.js\" defer></script>",
+ "og_title": "Transferidor online: pelo celular ou em uma foto",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores e consultores tributários",
+   "/kelim/cheshbon/pt/"
+  ],
+  [
+   "Transferidor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Transferidor online</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios. E mais centenas de ferramentas de presente.</p>
+  <p class="sub">Arraste três pontos e veja o ângulo. Você pode enviar uma foto, e ela fica no seu dispositivo.</p>
+</header>
+
+<section class="k-sec g17" data-g22="angle">
+  <div class="g17-f"><label>Como medir <select data-mode><option value="photo">Em uma foto ou desenho</option><option value="phone">Com o sensor do celular</option><option value="slope">Por altura e comprimento</option></select></label></div>
+  <div data-pane="photo"><div class="g17-f"><label>Foto do seu dispositivo <input type="file" accept="image/*" data-file></label><button type="button" data-reset>Redefinir</button></div><canvas width="640" height="420" style="width:100%;height:auto;touch-action:none;border:2px solid #0a5cff;border-radius:12px" role="img" aria-label="Área de medição: arraste os três pontos; o vermelho é o vértice do ângulo"></canvas></div>
+  <div data-pane="phone" class="g17-f"><button type="button" data-start>📐 Ative o sensor</button><button type="button" data-zero>Zerar aqui</button></div>
+  <div data-pane="slope" class="g17-f"><label>Altura <input type="number" step="any" inputmode="decimal" data-h value="1"></label><label>Comprimento horizontal <input type="number" step="any" inputmode="decimal" data-w value="1"></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Tabela de graus e porcentagens de inclinação</h2>
+  <table class="g17-tb"><thead><tr><th>Ângulo</th><th>Inclinação</th></tr></thead><tbody><tr><td>1°</td><td>1.7%</td></tr><tr><td>2°</td><td>3.5%</td></tr><tr><td>5°</td><td>8.7%</td></tr><tr><td>10°</td><td>17.6%</td></tr><tr><td>15°</td><td>26.8%</td></tr><tr><td>30°</td><td>57.7%</td></tr><tr><td>45°</td><td>100%</td></tr><tr><td>60°</td><td>173.2%</td></tr></tbody></table>
+<h2>Como medir um ângulo em uma foto</h2>
+  <p>Clique para escolher um arquivo e enviar uma foto. Arraste o ponto vermelho até o vértice do ângulo, e os dois pontos amarelos até os dois lados dele. O número é atualizado enquanto você arrasta. A foto não é enviada a nenhum servidor e desaparece quando você fecha a página.</p>
+<h2>Por que medir em uma foto</h2>
+  <p>Quando um canto é difícil de alcançar com um transferidor comum, tire uma foto dele e meça na tela. Assim você pode verificar o ângulo de um telhado visto da rua, a inclinação de uma escada, um canto entre duas paredes visto de cima, um ângulo em um diagrama de apostila ou um problema de geometria.</p>
+<h2>Como tirar a foto para que a medição seja precisa</h2>
+  <p>Fotografe o ângulo de frente, com a câmera perpendicular ao plano dele. Fotografar de lado altera o ângulo visto na foto, e essa é a maior fonte de erro nesse tipo de medição. É melhor se afastar e usar zoom do que fotografar de perto, para reduzir a distorção da lente.</p>
+<h2>Medindo com o sensor do celular</h2>
+  <p>No modo sensor, encoste a borda do celular em uma superfície para obter a inclinação em relação ao horizonte. Ao clicar em Zerar aqui, a posição atual vira o ponto de partida, para que você meça a diferença entre duas superfícies. Computadores não têm esse sensor, então use a foto nesse caso.</p>
+<h2>Calculando por altura e comprimento</h2>
+  <p>Quando você sabe quanto uma superfície sobe e em que comprimento, obtém o ângulo sem precisar medi-lo. Uma subida de um metro em um comprimento horizontal de um metro dá 45 graus. Do mesmo modo, também se obtém a porcentagem de inclinação e o comprimento da diagonal. Certifique-se de que os dois números estejam na mesma unidade.</p>
+<h2>Graus versus porcentagem de inclinação</h2>
+  <p>A porcentagem de inclinação é a altura dividida pelo comprimento horizontal, vezes cem. Um ângulo de 45 graus é uma inclinação de 100%, não de 50%. Em drenagem, costuma-se falar de 1% a 2%, o que equivale a menos de dois graus.</p>
+<h2>Tipos de ângulos</h2>
+  <p>Um ângulo agudo é menor que 90 graus, um ângulo reto tem exatamente 90, um ângulo obtuso fica entre 90 e 180, e um ângulo raso é uma linha reta de 180. A ferramenta também mostra o suplemento para 180, o que é útil ao medir pelo lado de fora de um canto.</p>
+<h2>Usos em carpintaria e reforma</h2>
+  <p>Ao cortar um canto de batente de porta ou painel, divide-se o ângulo ao meio; assim, um canto de 90 graus é cortado duas vezes em 45. Quando a parede não é perfeitamente reta e o canto tem 93 graus, cada peça é cortada em 46,5. Medir antes de cortar economiza material.</p>
+<h2>Usos na escola</h2>
+  <p>Os alunos podem conferir uma resposta de geometria: desenhe a figura, fotografe e meça. Os três ângulos de um triângulo devem somar 180 graus, e um desvio de um ou dois graus vem da precisão com que os pontos foram marcados.</p>
+<h2>Qual é a precisão</h2>
+  <p>Ao medir em uma foto, a precisão depende do ângulo da foto e de onde você posiciona os pontos; em geral, é possível chegar a um grau ou menos. Um bom sensor de celular tem precisão de cerca de meio grau. Para trabalhos profissionais que exigem alta precisão, use um transferidor calibrado.</p>
+<h2>A diferença entre transferidor e nível</h2>
+  <p>O nível diz se algo está reto, e o transferidor diz quantos graus existem entre dois lados. Se você só precisa pendurar uma prateleira reta, o site também tem um nível digital separado.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/kelim/cheshbon/">Todas as calculadoras</a> · <a class="gold" href="/kelim/cheshbon/peles/">Nível digital</a> · <a class="gold" href="/kelim/machshev/sargel/">Régua online</a> · <a class="gold" href="/limudim/pitagoras/">Teorema de Pitágoras</a> · <a class="gold" href="/kelim/cheshbon/hamara/midot/">Conversor de unidades</a> · <a class="gold" href="/kelim/cheshbon/midot-naalayim/">Números de sapato</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como medir um ângulo sem transferidor?</summary><p>Fotografe o ângulo e marque três pontos sobre ele, ou calcule a partir da altura e do comprimento.</p></details>
+  <details><summary>A foto é enviada para algum servidor?</summary><p>Não. A medição é feita no seu navegador.</p></details>
+  <details><summary>Por que não aparece nenhuma leitura do sensor?</summary><p>Computadores não têm sensor de inclinação, e no iPhone é preciso conceder permissão.</p></details>
+  <details><summary>Quantos graus tem uma inclinação de 100%?</summary><p>45 graus.</p></details>
+  <details><summary>Qual ponto é o vértice do ângulo?</summary><p>O ponto vermelho do meio.</p></details>
+  <details><summary>O transferidor é grátis?</summary><p>Sim, sem cadastro, sem anúncios e sem limites.</p></details>
+</section>
+<!--/seo-txt-->

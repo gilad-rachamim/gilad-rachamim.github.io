@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshev_video_pt",
+ "title": "Compressor de vídeo grátis, sem envio a nenhum site",
+ "description": "Reduza vídeo grande de graça, sem anúncios, limites ou envio: escolha 10, 25 ou 50 MB e veja tempo e tamanho antes. Melhor no PC e no Android.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.pd-box{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:1rem;color:var(--parchment)}.pd-box .nm{color:var(--muted);font-size:.92rem;word-break:break-all}.pd-big{font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin:.3rem 0}.pd-big s{color:var(--muted);font-size:1.05rem}.pd-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0}.pd-bar i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.pd-err{color:#e8833a}.pd-ok{color:var(--gold)}.pd-note{border-inline-start:3px solid var(--gold);padding:.2rem .8rem;margin:1rem 0;color:var(--parchment)}.vd-est{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.7rem 0}.vd-est div{border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;text-align:center}.vd-est span{display:block;color:var(--muted);font-size:.9rem}.vd-est b{font-family:var(--serif);color:var(--cream);font-size:1.2rem}#vd-cv{display:block;max-width:100%;max-height:260px;margin:.6rem auto 0;border-radius:10px;background:#000}.vd-no{border:1px solid #e8833a;border-radius:12px;padding:.8rem 1rem;color:var(--parchment);margin-bottom:1rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Meu vídeo é enviado para a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A redução acontece no seu computador ou celular, e o vídeo não é enviado para nenhum servidor.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para reduzir um vídeo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mais ou menos o mesmo tempo que a duração do vídeo. Um vídeo de três minutos leva cerca de três minutos, e você precisa manter a página aberta.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona no iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Apenas em versões recentes, e nem sempre. Funciona melhor no computador (Chrome ou Edge) e no Android. Se não funcionar, a página vai avisar.\"}}, {\"@type\": \"Question\", \"name\": \"Como enviar por e-mail um vídeo grande demais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha o limite \\\"25 MB (Gmail)\\\", e a ferramenta calcula uma qualidade que caiba dentro dele.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para comprimir um vídeo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do tamanho e do dispositivo: um vídeo de um minuto costuma levar menos de um minuto no computador. No celular é mais lento, porque tudo é feito no próprio celular.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-video-pt.js\" defer></script>",
+ "og_title": "Um vídeo de 200 MB? Reduza sem enviá-lo para nenhum site",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Compactador de vídeo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Compactador de vídeo</h1>
+  <p class="sub">Um vídeo do celular pode pesar centenas de MB, e o e-mail ou o formulário não aceita. Aqui ele fica leve, sem ser enviado para nenhum site.</p>
+</header>
+<div class="tool">
+  <p class="vd-no" id="vd-no" hidden></p>
+  <p class="tm-safe">🔒 O vídeo não é enviado para lugar nenhum: a compressão acontece no seu computador ou celular.</p>
+  <label class="tm-pick" for="vd-file"><b>🎬 Escolha um vídeo</b>Do seu celular ou computador<input id="vd-file" type="file" accept="video/*" hidden></label>
+  <div class="field" style="margin-top:1.1rem"><label>Tamanho</label>
+    <div class="tabs" id="vd-size" role="tablist">
+      <button type="button" role="tab" data-h="480">Pequeno</button>
+      <button type="button" role="tab" data-h="720">Comum</button>
+    </div>
+    <p class="note" id="vd-snote"></p>
+  </div>
+  <div class="field"><label>O site ou o e-mail aceita até</label>
+    <div class="tabs" id="vd-lim" role="tablist">
+      <button type="button" role="tab" data-l="10">10 MB</button>
+      <button type="button" role="tab" data-l="25">25 MB (Gmail)</button>
+      <button type="button" role="tab" data-l="50">50 MB</button>
+      <button type="button" role="tab" data-l="0">Sem limite</button>
+    </div>
+    <p class="note">Escolha um limite, e a ferramenta calcula antecipadamente uma qualidade que caiba dentro dele. Um vídeo longo com um limite pequeno fica mais borrado.</p>
+  </div>
+  <div class="pd-box" id="vd-box" hidden aria-live="polite">
+    <span class="nm" id="vd-name"></span>
+    <div class="pd-big" id="vd-now"></div>
+    <div class="vd-est"><div><span>Vai levar cerca de</span><b id="vd-time">–</b></div><div><span>Vai pesar cerca de</span><b id="vd-sz">–</b></div></div>
+    <div class="actions"><button class="btn btn-gold" type="button" id="vd-go">Reduzir</button><button class="btn btn-line" type="button" id="vd-stop" hidden>Parar</button></div>
+    <div class="pd-bar" id="vd-barw" hidden><i id="vd-bar"></i></div>
+    <p id="vd-msg"></p>
+    <canvas id="vd-cv" hidden></canvas>
+    <div class="share-row" id="vd-out" hidden>
+      <a class="btn btn-gold btn-sm" id="vd-dl" href="#" download>Baixar o vídeo reduzido</a>
+      <button class="btn btn-line btn-sm" type="button" id="vd-share" hidden>Enviar (WhatsApp, e-mail…)</button>
+    </div>
+  </div>
+  <p class="pd-note"><b>Como funciona, e por que leva tempo:</b> A página reproduz o vídeo em silêncio do início ao fim e o regrava em um tamanho menor. Por isso leva quase o mesmo tempo que o próprio vídeo: um vídeo de 3 minutos leva cerca de 3 minutos. Enquanto isso, mantenha a página aberta e a tela ligada.</p>
+  <p class="disclaimer"><b>Onde funciona:</b> Melhor no computador (Chrome ou Edge) e no Android. No iPhone, funciona apenas em versões recentes, e nem sempre – não consegui testar em um iPhone real. Se não funcionar para você, a página vai avisar. Uma dica para todos: não é preciso reduzir para o WhatsApp – quando você envia um vídeo comum (não como "documento"), o WhatsApp o reduz sozinho. O vídeo original continua com você, sem alterações.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Reduza um vídeo grande antes de enviá-lo por e-mail ou para um formulário, sem enviá-lo para nenhum site. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie esta ferramenta para um amigo</a></div>
+</div>
+
+<p class="sub" style="text-align:center">Quer apenas o áudio do vídeo? <a href="/kelim/shir/mp4-mp3/">Conversor de MP4 para MP3</a> · Gravar a sua tela: <a href="/kelim/machshev/haklatat-masach/">Gravação de tela</a></p>
+<p class="sub" style="text-align:center">Precisa de apenas uma parte do vídeo? <a href="/kelim/machshev/chituch-video/">corte de vídeo</a> · Dois arquivos? <a href="/kelim/machshev/chibur-sirtonim/">Juntador de vídeos</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como reduzir um vídeo grande</h2>
+  <p>Um vídeo do celular pode pesar centenas de MB, e o e-mail ou o formulário online não aceita. A ferramenta o reduz sem enviá-lo para nenhum site. É para quem envia um vídeo por e-mail, faz upload em um formulário ou quer liberar espaço.</p>
+  <h3>Como usar</h3>
+  <p>Escolha um vídeo do celular ou do computador. Selecione um tamanho, pequeno ou normal, ou o limite do lugar para onde você está enviando: 10 MB, 25 MB, que é o limite do Gmail, ou 50 MB. A ferramenta calcula antecipadamente uma qualidade que caiba dentro do limite, e mostra quanto tempo vai levar e aproximadamente quanto o vídeo vai pesar. Toque em "Reduzir" e, no final, baixe ou envie.</p>
+  <h3>Por que leva tempo</h3>
+  <p>A página reproduz o vídeo em silêncio do início ao fim e o regrava em um tamanho menor. Por isso a redução leva quase o mesmo tempo que o próprio vídeo: um vídeo de três minutos leva cerca de três minutos. Enquanto isso, mantenha a página aberta e a tela ligada. Um vídeo longo com um limite pequeno fica mais borrado.</p>
+  <h3>Onde funciona</h3>
+  <p>Melhor no computador, no Chrome ou Edge, e no Android. No iPhone, funciona apenas em versões recentes, e nem sempre. Se não funcionar para você, a página vai avisar. Dica: não é preciso reduzir para o WhatsApp, porque quando você envia um vídeo comum, o WhatsApp o reduz sozinho. O vídeo original continua com você sem alterações, e tudo é grátis, sem cadastro.</p>
+  <h3>Quanto o vídeo vai diminuir</h3>
+  <p>Um vídeo de alta qualidade gravado no celular pode cair para um quinto do tamanho ou menos quando você reduz a resolução para 720 e diminui o bitrate. Isso é mais que suficiente para o WhatsApp. Um vídeo longo leva mais tempo, porque a compressão acontece no seu dispositivo e não em um servidor – o que também protege a sua privacidade.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Meu vídeo é enviado para a internet?</summary><p>Não. A redução acontece no seu computador ou celular, e o vídeo não é enviado para nenhum servidor.</p></details>
+  <details><summary>Quanto tempo leva para reduzir um vídeo?</summary><p>Mais ou menos o mesmo tempo que a duração do vídeo. Um vídeo de três minutos leva cerca de três minutos, e você precisa manter a página aberta.</p></details>
+  <details><summary>Funciona no iPhone?</summary><p>Apenas em versões recentes, e nem sempre. Funciona melhor no computador (Chrome ou Edge) e no Android. Se não funcionar, a página vai avisar.</p></details>
+  <details><summary>Como enviar por e-mail um vídeo grande demais?</summary><p>Escolha o limite "25 MB (Gmail)", e a ferramenta calcula uma qualidade que caiba dentro dele.</p></details>
+  <details><summary>Quanto tempo leva para comprimir um vídeo?</summary><p>Depende do tamanho e do dispositivo: um vídeo de um minuto costuma levar menos de um minuto no computador. No celular é mais lento, porque tudo é feito no próprio celular.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
