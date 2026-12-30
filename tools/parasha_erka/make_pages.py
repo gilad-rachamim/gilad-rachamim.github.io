@@ -10,6 +10,7 @@ e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
 SCRIPT = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"
 JS = '<script src="/assets/matana.js?v=2612" defer></script>'
+KURS_JS = '<script src="/assets/kurs.js" defer></script>'  # הצעת קורס Claude (30.12.2026): src/partials/kurs-*-parasha.html
 
 CSS = """<style>
 .mt h1{font-size:1.8rem;text-wrap:balance}.mt h1 .free{display:inline-block;background:#ffc400;color:#001a5c;border-radius:10px;padding:0 10px;font-size:2.1rem;transform:rotate(-2deg)}
@@ -102,6 +103,7 @@ landing = f"""
 </form>
 <img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
 <p class="pr-by">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
+<!--include:kurs-mini-parasha-->
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
@@ -203,6 +205,7 @@ thanks = f"""
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
+<!--include:kurs-toda-parasha-->
 <section class="pr-card" aria-labelledby="bn-h" style="background:#ffc400;border:5px solid #08672f;text-align:center">
 <p style="margin:0;font-size:2.6rem;line-height:1">🎁</p>
 <h2 id="bn-h" style="font-size:1.75rem;margin:.2rem 0">מתנה קטנה לשולחן השבת שלכם</h2>
@@ -287,7 +290,7 @@ shutil.copyfile(ROOT / "assets" / "erka" / f"{d['slug']}-preview.webp", ROOT / "
 
 page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
      "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
-     **common, "head": CSS, "foot": JS}, landing)
+     **common, "head": CSS, "foot": JS + KURS_JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
-     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>'}, thanks)
+     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>' + KURS_JS}, thanks)
 print("ok", len(landing.split()), "words")
