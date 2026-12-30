@@ -1,7 +1,11 @@
 {
  "page": "/kodesh/havdala/pt/",
  "inherit": false,
- "steps": [],
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Esqueci a Havdalá\"]"
+  }
+ ],
  "expect": {
   "selector": "#hv-res",
   "matches": "Saída do Shabat"
