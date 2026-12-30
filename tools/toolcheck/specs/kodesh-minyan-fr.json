@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/minyan/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Compléter le minian avec un mineur\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
