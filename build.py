@@ -388,7 +388,7 @@ LEADFORM = """<form class="lead-form" data-lead data-next="/mohel/todah/" action
   <div class="field"><label for="{p}-name">שם</label><input id="{p}-name" name="שם" type="text" autocomplete="name" required placeholder="איך קוראים לכם?"></div>
   <div class="field"><label for="{p}-email">מייל <span class="opt">(לכאן נשלח המדריך)</span></label><input id="{p}-email" name="email" type="email" autocomplete="email" required placeholder="name@gmail.com" dir="ltr" style="text-align:right"></div>
   <div class="field"><label for="{p}-phone">טלפון <span class="opt">(לא חובה, אם תרצו גם בווטסאפ)</span></label><input id="{p}-phone" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" pattern="[0-9\\-\\+\\s]{{9,15}}" dir="ltr" style="text-align:right"></div>
-  <label class="check"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן"> <span>אשמח לקבל עוד כמה טיפים קצרים במייל. אפשר להפסיק בכל רגע.</span></label>
+  <label class="check"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required oninvalid="this.setCustomValidity('כדי לקבל את המתנה צריך לסמן את תיבת האישור')" onchange="this.setCustomValidity('')"> <span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
   <button class="btn btn-gold btn-block" type="submit">שלח לי את המדריך (חינם)</button>
   <p class="privacy">נפתח מיד, נשלח למייל, ואם תרצו – גם לווטסאפ.<br>הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. הם משמשים רק כדי לשלוח את המדריך ולענות לכם, ואפשר לבקש לראות, לתקן או למחוק אותם בכל רגע. <a href="/mohel/privacy/">פרטיות</a></p>
 </form>"""
@@ -1397,7 +1397,7 @@ def cta_word(p, title, text, lang):
 def add_cta(p, meta, title, desc):
     """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex") or _has_cta(meta, desc):
+    if lang not in _LANGS or meta.get("noindex") or meta.get("own_cta") or _has_cta(meta, desc):
         return desc
     cta = CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, desc, lang)
     marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
@@ -1473,7 +1473,7 @@ def page_desc(p, meta, title, raw_desc):
 def cta_title(p, meta, title):
     """קריאה לפעולה בסוף הכותרת. הביטוי נשאר בהתחלה, כך שאם גוגל חותך – נחתכת רק הקריאה."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex"):
+    if lang not in _LANGS or meta.get("noindex") or meta.get("own_cta"):
         return title
     base, sep, suffix = title.rpartition(" | ")
     if not sep:
@@ -2158,7 +2158,7 @@ def build_catalog():
             continue
         rel = _p.relative_to(SRC).as_posix()
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
-        if u in ("/mapa/", "/") or u.startswith("/mohel/"):
+        if u in ("/mapa/", "/") or u.startswith(("/mohel/", "/matana/")):
             continue
         if any(i18n.he_of(u).startswith(i) for i in tp["info"]):  # גם הגרסאות בשפות (פרטיות, תקנון, נגישות)
             continue
@@ -2171,7 +2171,8 @@ def build_catalog():
             short = keep_name(short[:21]).rstrip() + "…"
         rows.append({"u": u, "meta": _meta, "n": name, "s": short, "t": re.split(r"\s\|\s", _meta["title"])[0].strip(),
                      "d": (_meta.get("description") or "")[:120], "src": "src/pages/" + rel})
-        fam.setdefault(_meta.get("tool"), []).append(u)
+        if _meta.get("tool"):  # דפים בלי tool (מתנות) אינם משפחה
+            fam.setdefault(_meta["tool"], []).append(u)
     heads = {k: min(v, key=lambda x: (x.count("/"), x)) for k, v in fam.items() if len(v) >= 3}
     byu = {r["u"]: r for r in rows}
     _today = datetime.date.today().isoformat()
@@ -2480,7 +2481,7 @@ def latest_pages(n=10):
         meta = json.loads(_m.group(1))
         rel = _p.relative_to(SRC).as_posix()
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
-        if (not in_sitemap(meta) or meta.get("no_mapa") or meta.get("lang") or u.startswith("/mohel/") or "/chadashot/archion/" in u
+        if (not in_sitemap(meta) or meta.get("no_mapa") or meta.get("lang") or u.startswith(("/mohel/", "/matana/")) or "/chadashot/archion/" in u
                 or re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", u)):
             continue
         rows.append((added.get("src/pages/" + rel, today), u, meta))
@@ -2494,9 +2495,16 @@ def latest_pages(n=10):
             break
     return out
 
+MATANOT = (("kelim", "10 כלים שימושיים במתנה", "השאירו מייל ונשלח לכם באהבה, בחינם."),
+           ("claude", "12 בקשות ל-Claude במתנה", "בקשות מוכנות להעתקה. השאירו מייל ונשלח לכם, בחינם."),
+           ("parasha", "ערכת שולחן שבת במתנה", "דברי תורה של דקה וחידון לילדים, למייל ובחינם."))
+
+
 def chadash_html():
     cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (u, html_lib.escape(name, quote=False), html_lib.escape(d[:100], quote=False)) for u, name, d in latest_pages())
-    return '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>'
+    gifts = "".join('<a href="/matana/%s/?utm_source=atar"><span class="badge">מתנה</span><b>%s</b><span>%s</span></a>' % x for x in MATANOT)
+    return ('<p class="lead2">מתנות בחינם בהרשמה:</p><div class="dom">' + gifts + '</div>'
+            '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>')
 
 MAAMARIM = maamarim.load(SRC)
 pages = []

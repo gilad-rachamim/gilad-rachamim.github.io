@@ -7,6 +7,8 @@
   var stage = leaf === 'toda' ? 'toda' : leaf === 'shidrug' ? 'shidrug' : (leaf === 'toda-shidrug' || leaf === 'toda-kurs') ? 'toda-shidrug' : leaf === 'toda-kniya' ? 'toda-kniya' : leaf === 'asara' ? 'asara' : 'landing';
   function fb(type, data) { try { if (window.fbq) fbq('track', type, data || {}); } catch (e) {} }
   function ga(name, data) { try { if (window.gtag) gtag('event', name, data || {}); } catch (e) {} }
+  // מי שכבר נרשם למתנה: החלון התחתון באתר (kurs.js) לא יציע לו אותה שוב
+  if (stage === 'toda' && (slug === 'claude' || slug === 'kelim')) { try { localStorage.setItem('hk-matana-in', String(Date.now())); } catch (e) {} }
   // 25.11.2026: תג Google Ads (חשבון 329-093-3309) – המרה 'ליד - מתנת קלוד' בשליחת הטופס בדף /matana/claude/
   var AW = 'AW-649545728';
   try { if (window.gtag) gtag('config', AW); } catch (e) {}
