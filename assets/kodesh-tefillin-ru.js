@@ -31,7 +31,7 @@
 
   // יום בלי תפילין: שבת ויום טוב. חול המועד – לפי המנהג (בארץ רוב הנוהגים לא מניחים). תשעה באב – רק במנחה.
   function dayKind(d) {
-    if (d.getDay() === 6) return { off: true, why: 'Шаббат' };
+    if (d.getDay() === 6) return { off: true, why: 'Шабат' };
     try {
       var ev = H.HebrewCalendar.getHolidaysOnDate(new H.HDate(noon(d)), true) || [];
       for (var i = 0; i < ev.length; i++) {
@@ -122,7 +122,7 @@
     var x = today(), now = new Date(), box = $('tf-status'), tm = $('tf-times'), btn = $('tf-done');
     box.className = 'tf-status';
     if (x.k.off) {
-      box.classList.add('off'); box.innerHTML = '<b>Сегодня ' + x.k.why + '</b><span>тфилин не накладывают. Шаббат шалом, хаг самеах.</span>';
+      box.classList.add('off'); box.innerHTML = '<b>Сегодня ' + x.k.why + '</b><span>тфилин не накладывают. Шабат шалом, хаг самеах.</span>';
       btn.hidden = true;
     } else if (x.ptur) {
       box.classList.add('off'); box.innerHTML = '<b>Сегодня вы освобождены, и это совершенно нормально</b><span>Тот, кто освобождён, тоже исполняет волю Всевышнего. Ваша серия сохранена. Завтра, с Б-жьей помощью, продолжим.</span>';
@@ -155,7 +155,7 @@
     $('tf-ptur').hidden = !!(x.k.off || x.done || x.ptur);
     if ($('tf-quick')) $('tf-quick').hidden = !!(x.k.off || x.done || new Date() > x.tz);
     var s = streak();
-    $('tf-streak').textContent = s ? 'Серия: ' + s + (s === 1 ? ' дн.' : ' дн.') + ' (шаббаты, праздники и дни освобождения не прерывают серию)' : 'Каждый отмеченный день идёт в серию. Шаббаты, праздники и дни освобождения её не прерывают.';
+    $('tf-streak').textContent = s ? 'Серия: ' + s + (s === 1 ? ' дн.' : ' дн.') + ' (шабаты, праздники и дни освобождения не прерывают серию)' : 'Каждый отмеченный день идёт в серию. Шабаты, праздники и дни освобождения её не прерывают.';
     lockCheck();
   }
   // מדידה: מי שקורא את הסדר עצמו (15 שניות על המסך) משתמש בכלי, גם בלי ללחוץ על שום כפתור

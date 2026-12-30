@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/chashiva/mischakei-chevra/en/",
+ "steps": [
+  {
+   "fill": "#g72-n",
+   "value": "12"
+  },
+  {
+   "select": "#g72-age",
+   "value": "5"
+  },
+  {
+   "select": "#g72-gear",
+   "value": "none"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(7) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(8)",
+  "contains": "Found 7 matching games."
+ },
+ "inherit": false
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/chashiva/ish-taluy/pt/",
+ "steps": [
+  {
+   "fill": "#g4-own",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > div:nth-child(2) > div:nth-child(2) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Digite uma palavra em hebraico"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,56 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_hanoi_pt",
+ "title": "Torre de Hanói online: jogue agora e veja a solução",
+ "description": "Torre de Hanói online, de 3 a 8 discos, com seu recorde e solução animada. Descubra quantas jogadas você precisa para mover a torre. Jogue agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal40.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é o número mínimo de jogadas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dois elevado ao número de discos, menos um. São 7 jogadas para três discos e 255 para oito.\"}}, {\"@type\": \"Question\", \"name\": \"Para qual idade o jogo é indicado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Três discos são indicados a partir de cerca de cinco anos. Cinco discos ou mais desafiam os adultos também.\"}}, {\"@type\": \"Question\", \"name\": \"Posso ver a solução?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Clique em \\\"Mostre a solução\\\" e a torre se move um passo por vez. Essa partida não é registrada como recorde.\"}}, {\"@type\": \"Question\", \"name\": \"Meu melhor resultado fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, apenas no seu navegador, separadamente para cada número de discos.\"}}, {\"@type\": \"Question\", \"name\": \"Por que um disco maior não pode ficar sobre um menor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É essa regra que transforma o jogo em quebra-cabeça. Sem ela, você poderia mover os discos em qualquer ordem.\"}}, {\"@type\": \"Question\", \"name\": \"De onde vem o nome?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O quebra-cabeça foi publicado pelo matemático francês Édouard Lucas no século XIX, e ele o chamou de \\\"A Torre de Hanói\\\".\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal40-pt.js\" defer></script>",
+ "og_title": "Torre de Hanói: jogo online com solução, jogue agora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Torre de Hanói",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Torre de Hanói</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, ilimitado, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Clique em um pino para pegar e em outro pino para soltar.</p>
+</header>
+
+<section class="k-sec g40" data-g40="hanoi">
+<div class="g40-card"><p class="g40-label">Quantos discos:</p><div class="g40-btns" role="group" aria-label="discos"><button type="button" class="g40-b" data-g40-disks="3" aria-pressed="true">3</button><button type="button" class="g40-b" data-g40-disks="4" aria-pressed="false">4</button><button type="button" class="g40-b" data-g40-disks="5" aria-pressed="false">5</button><button type="button" class="g40-b" data-g40-disks="6" aria-pressed="false">6</button><button type="button" class="g40-b" data-g40-disks="7" aria-pressed="false">7</button><button type="button" class="g40-b" data-g40-disks="8" aria-pressed="false">8</button></div><div class="g40-stats"><span>Jogadas: <b data-g40-moves>0</b></span><span>Mínimo: <b data-g40-min>7</b></span><span>Tempo: <b data-g40-sec>0</b></span><span>Melhor: <b data-g40-best>–</b></span></div><div class="g40-pegs" data-g40-pegs><button type="button" class="g40-peg" data-g40-peg="0" aria-label="Pino 1"></button><button type="button" class="g40-peg" data-g40-peg="1" aria-label="Pino 2"></button><button type="button" class="g40-peg" data-g40-peg="2" aria-label="Pino 3"></button></div><div class="g40-btns" role="group" aria-label="Ações"><button type="button" class="g40-b g40-main" data-g40-reset>🔄 Reiniciar</button><button type="button" class="g40-b" data-g40-undo>↩️ Desfazer jogada</button><button type="button" class="g40-b" data-g40-solve>🤖 Mostre a solução</button></div><p class="g40-status" data-g40-status aria-live="polite"></p></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Torre de Hanói: regras do jogo</h2>
+  <p>Três pinos, e uma pilha de discos no primeiro pino, com o maior embaixo e o menor em cima. O objetivo: mover a torre inteira para o terceiro pino.</p><ul><li>Mova apenas um disco por vez, o de cima de um pino.</li><li>Você não pode colocar um disco maior sobre um menor.</li><li>Use o pino do meio como ponto de passagem.</li></ul><p>Clique no pino de onde você tira o disco e depois no pino onde você o coloca.</p>
+<h2>Torre de Hanói: a solução</h2>
+  <p>Para mover uma torre de n discos, mova os n−1 de cima para o pino auxiliar, mova o maior para o destino e depois mova os n−1 de volta por cima dele. Este é um exemplo clássico de recursão: um problema grande resolvido pelo mesmo problema em escala menor.</p><p>Uma regra prática: em cada jogada de número ímpar, mova o menor disco, sempre na mesma direção. Na jogada de número par, faça a única jogada legal que não envolva o menor disco.</p>
+<h2>Quantas jogadas você precisa</h2>
+  <table class="g36-table"><tr><th scope="col">discos</th><th scope="col">Jogadas mínimas</th><th scope="col">Nível</th></tr><tr><td>3</td><td>7</td><td>Para começar</td></tr><tr><td>4</td><td>15</td><td>Fácil</td></tr><tr><td>5</td><td>31</td><td>Médio</td></tr><tr><td>6</td><td>63</td><td>Desafiador</td></tr><tr><td>7</td><td>127</td><td>Difícil</td></tr><tr><td>8</td><td>255</td><td>Para os persistentes</td></tr></table><p>A fórmula é 2 elevado a n, menos 1. Cada disco a mais aproximadamente dobra o número de jogadas.</p>
+<h2>O que o jogo desenvolve</h2>
+  <ul><li>Planejar alguns passos à frente.</li><li>Dividir um problema grande em partes pequenas.</li><li>Paciência, e se recuperar de um erro sem desistir.</li><li>Compreender potências e padrões na matemática.</li></ul>
+<h2>Mais jogos de raciocínio</h2>
+  <p>Se você gostou, experimente também o <a class="gold" href="/kelim/chashiva/puzzle/">quebra-cabeça deslizante</a> e <a class="gold" href="/kelim/chashiva/sudoku/">Sudoku</a>.</p><p><a class="gold" href="/kelim/chashiva/arba-beshura/">Quatro em Linha</a> · <a class="gold" href="/kelim/chashiva/kakuro/">Kakuro</a> · <a class="gold" href="/kelim/chashiva/shaon-shachmat/">Relógio de xadrez</a> · <a class="gold" href="/kelim/chashiva/">Todos os jogos</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é o número mínimo de jogadas?</summary><p>Dois elevado ao número de discos, menos um. São 7 jogadas para três discos e 255 para oito.</p></details>
+  <details><summary>Para qual idade o jogo é indicado?</summary><p>Três discos são indicados a partir de cerca de cinco anos. Cinco discos ou mais desafiam os adultos também.</p></details>
+  <details><summary>Posso ver a solução?</summary><p>Sim. Clique em "Mostre a solução" e a torre se move um passo por vez. Essa partida não é registrada como recorde.</p></details>
+  <details><summary>Meu melhor resultado fica salvo?</summary><p>Sim, apenas no seu navegador, separadamente para cada número de discos.</p></details>
+  <details><summary>Por que um disco maior não pode ficar sobre um menor?</summary><p>É essa regra que transforma o jogo em quebra-cabeça. Sem ela, você poderia mover os discos em qualquer ordem.</p></details>
+  <details><summary>De onde vem o nome?</summary><p>O quebra-cabeça foi publicado pelo matemático francês Édouard Lucas no século XIX, e ele o chamou de "A Torre de Hanói".</p></details>
+</section>
+<!--/seo-txt-->

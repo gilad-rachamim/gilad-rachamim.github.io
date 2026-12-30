@@ -7,7 +7,7 @@
   var form = $('lv-form'), board = $('lv-board');
   if (!form || !board) return;
   var H = window.hebcal;
-  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
   var ZM = [
     ['alot', 'Рассвет', function (z) { return z.alotHaShachar(); }],
     ['netz', 'Восход', function (z) { return z.sunrise(); }],
@@ -131,7 +131,7 @@
         if (ed.getFullYear() !== d.getFullYear() || ed.getMonth() !== d.getMonth() || ed.getDate() !== d.getDate()) return;
         var desc = e.getDesc();
         if (desc === 'Candle lighting') notes.push('<b>Зажигание свечей ' + t(e.eventTime) + '</b>');
-        else if (desc === 'Havdalah') notes.push('<b>Исход ' + (i === 6 ? 'шаббата' : 'праздника') + ' ' + t(e.eventTime) + '</b>');
+        else if (desc === 'Havdalah') notes.push('<b>Исход ' + (i === 6 ? 'шабата' : 'праздника') + ' ' + t(e.eventTime) + '</b>');
         else if (/^Parashat/.test(desc)) return;
         else notes.push(esc(e.render('he-x-NoNikud')));
       });
@@ -148,7 +148,7 @@
       '<header class="b-head"><span class="b-bsd">בס״ד</span><h2>' + esc(st.title || 'Недельный лист') + '</h2>' +
       (st.unit ? '<p class="b-unit">' + esc(st.unit) + '</p>' : '') +
       '<p class="b-week">' + (parsha ? '<b>' + parsha + '</b> · ' : '') + hebShort(sun) + ' – ' + heb(sat) + ' · ' + sun.getDate() + '.' + (sun.getMonth() + 1) + '–' + sat.getDate() + '.' + (sat.getMonth() + 1) + '.' + sat.getFullYear() + '</p></header>' +
-      '<table class="b-zm"><thead><tr><th>День</th>' + zmOn.map(function (z) { return '<th>' + z[1] + '</th>'; }).join('') + '<th>Шаббат и праздник</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="b-zm"><thead><tr><th>День</th>' + zmOn.map(function (z) { return '<th>' + z[1] + '</th>'; }).join('') + '<th>Шабат и праздник</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="b-place">Зманим для: ' + esc(st.placeName || 'Иерусалим') + ' · Зажигание свечей за ' + mins + ' минут до захода · Выход звёзд 8,5°</p>' +
       (cols ? '<div class="b-cols">' + cols + '</div>' : '<p class="b-empty">Здесь появятся ваши колонки: слово Торы, укрепление, алаха на каждый день и другое.</p>') +
       '<footer class="b-foot"><p class="b-pasuk">״' + esc(ps[0]) + '״' + (ps[1] ? '<small>' + ps[1] + '</small>' : '') + '</p>' +

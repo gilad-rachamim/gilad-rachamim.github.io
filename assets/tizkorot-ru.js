@@ -41,7 +41,7 @@
     var t0 = today(), nx = function (dow) { var n = dnum(t0); while (new Date(n * 864e5).getUTCDay() !== dow) n++; return fromNum(n); };
     st.items = GEN ? [
       { id: 'ex1', k: '📋', n: L10N({ he: 'Вынести мусор', fr: 'Sortir les poubelles' }), w: '', times: ['20:00'], r: 'w', days: [0, 3], every: 2, s: t0, e: '', o: '', ex: 1 },
-      { id: 'ex2', k: '📞', n: L10N({ he: 'Позвонить маме', fr: 'Appeler maman' }), w: '', times: ['12:00'], r: 'w', days: [5], every: 2, s: nx(5), e: '', o: L10N({ he: 'Перед шаббатом', fr: 'avant Chabbat' }), ex: 1 },
+      { id: 'ex2', k: '📞', n: L10N({ he: 'Позвонить маме', fr: 'Appeler maman' }), w: '', times: ['12:00'], r: 'w', days: [5], every: 2, s: nx(5), e: '', o: L10N({ he: 'Перед шабатом', fr: 'avant Chabbat' }), ex: 1 },
       { id: 'ex3', k: '💳', n: L10N({ he: 'Заплатить за домовой комитет', fr: 'Payer les charges de l\'immeuble' }), w: '', times: ['09:00'], r: 'm', days: [], every: 2, s: t0.slice(0, 8) + '10', e: '', o: '', pre: 'P1D', ex: 1 },
       { id: 'ex4', k: '💧', n: L10N({ he: 'Выпить стакан воды', fr: 'Boire un verre d\'eau' }), w: '', times: ['10:00', '13:00', '16:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: '', ex: 1 }
     ] : [

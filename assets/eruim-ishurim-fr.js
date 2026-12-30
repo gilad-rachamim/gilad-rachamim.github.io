@@ -238,7 +238,8 @@
   // ---------- הלוח ----------
   function openEv() {
     var ev = cur(); if (!ev) { newForm(); return; }
-    data = null; filter = 'all';
+    data = null; filter = 'all'; pic = { key: '', file: null }; picMsg('');
+    $('#pic-prev').removeAttribute('src'); $('#pic-prev').hidden = true; $('#ev-pic-wa').hidden = true;
     document.querySelectorAll('#ev-tabs [data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-f') === 'all' ? 'true' : 'false'); });
     $('#ev-title').textContent = ev.t || ev.title || 'Chargement…'; $('#ev-when').textContent = ev.when || '';
     $('#ev-list').innerHTML = '<li class="eh-empty">Chargement…</li>';
@@ -285,6 +286,84 @@
     return '<span class="chip no">Absents</span>';
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // ---------- image de l’invitation ----------
+  function imgUrl(id, img) { return API + '/img/' + id + '.jpg?v=' + encodeURIComponent(img.v); }
+  // avec image : le lien passe par le serveur, qui affiche l’image dans l’aperçu WhatsApp
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? API : 'https://rsvp.hakelim.com';
+  function linkOf(ev) { return data && data.img ? SHARE + '/i/' + ev.id + (ev.src === 'h' ? '?v=h' : '') : guestBase(ev); }
+  function inviteMsg(ev, d) { return titleOf(d, ev) + '\n' + whenText(d) + (noNav(d.pl) ? '\n' + noNav(d.pl) : '') + '\n\nDites-nous si vous venez. La page de réponse est en hébreu (מגיעים = oui, אולי = peut-être, לא נוכל = non). Confirmez en un clic :\n' + linkOf(ev); }
+  var pic = { key: '', file: null }; // הקובץ מוכן מראש: navigator.share דורש לחיצה טרייה
+  function canFiles() { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } }
+  function drawPic(ev) {
+    var img = data && data.img, key = img ? ev.id + ':' + img.v : '';
+    $('#pic-prev').hidden = !img; $('#pic-del').hidden = !img;
+    $('#pic-pick-t').textContent = img ? 'Changer l’image' : '🖼 Ajouter une image d’invitation';
+    if (img && $('#pic-prev').getAttribute('src') !== imgUrl(ev.id, img)) $('#pic-prev').src = imgUrl(ev.id, img);
+    if (pic.key !== key) {
+      pic = { key: key, file: null };
+      if (img && canFiles()) fetch(imgUrl(ev.id, img)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        if (pic.key !== key) return;
+        pic.file = new File([b], 'hazmana.jpg', { type: 'image/jpeg' }); show();
+      }).catch(function () { if (pic.key === key) pic.key = ''; });
+    }
+    $('#ev-pic-wa').hidden = !pic.file;
+    $('#pic-share-hint').hidden = !pic.file;
+  }
+  function sharePic(text, done) {
+    if (!pic.file) return;
+    navigator.share({ files: [pic.file], text: text }).then(function () { used('share_pic'); if (done) done(); }, function (x) {
+      if (x && x.name !== 'AbortError') alert('Le partage n’a pas fonctionné dans ce navigateur. Utilisez le bouton WhatsApp habituel.');
+    });
+  }
+  // הקטנה בטלפון לפני ההעלאה: JPEG עד 300KB בערך
+  function shrink(file, square) { // square: תמונה ריבועית עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error('Impossible de lire l’image. Choisissez un fichier JPG ou PNG.')); };
+      im.onload = function () {
+        URL.revokeObjectURL(u);
+        var max = square ? 1080 : 1350, q = 0.9;
+        (function draw() {
+          var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          var w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+          c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          if (square) { // השוליים בצבע הרקע של ההזמנה (לפי הפינה שלה)
+            x.drawImage(im, 2, 2, 1, 1, 0, 0, c.width, c.height);
+          }
+          x.drawImage(im, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+          c.toBlob(function (b) {
+            if (!b) return no(new Error('Impossible de traiter l’image'));
+            if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+            if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+            draw();
+          }, 'image/jpeg', q);
+        })();
+      };
+      im.src = u;
+    });
+  }
+  function picMsg(t) { var m = $('#pic-msg'); m.textContent = t; m.hidden = !t; }
+  $('#pic-file').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0], ev = cur(); e.target.value = '';
+    if (!file || !ev || !data) return;
+    picMsg('Envoi de l’image…');
+    var up = function (b, og) {
+      return fetch(API + '/ev/' + ev.id + '/image?t=' + encodeURIComponent(ev.tok) + (og ? '&og=1' : ''), { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.img) throw new Error(j.error || 'L’envoi de l’image a échoué'); return j; }); }, function () { throw new Error(NET_ERR); });
+    };
+    Promise.all([shrink(file), shrink(file, true)]).then(function (b) {
+      return up(b[0]).then(function () { return up(b[1], true); });
+    }).then(function (j) {
+      if (cur() !== ev) return;
+      data.img = j.img; picMsg('Image enregistrée ✓ Elle apparaîtra dans l’aperçu du lien et sur la page des invités.'); show(); used('image_up');
+    }, function (x) { picMsg((x && x.message) || 'L’envoi de l’image a échoué'); });
+  });
+  $('#pic-del').addEventListener('click', function () {
+    var ev = cur(); if (!ev || !data || !confirm('Retirer l’image de l’invitation ?')) return;
+    api('/ev/' + ev.id + '/noimage?t=' + encodeURIComponent(ev.tok), {}).then(function () { data.img = null; picMsg('Image retirée'); show(); }, function (x) { picMsg(x.message); });
+  });
+  $('#ev-pic-wa').addEventListener('click', function () { if (data) sharePic(inviteMsg(cur(), data.d)); });
   function show() {
     var ev = cur(), d = data.d, A = answers();
     var yes = A.filter(function (a) { return a.ok === 1; }), maybe = A.filter(function (a) { return a.ok === 2; }), no = A.filter(function (a) { return !a.ok; });
@@ -295,10 +374,11 @@
     $('#ev-edit').hidden = ev.src === 'h'; // הזמנה מהמחולל: עורכים שם, כדי לא לדרוס את פרטי ההזמנה
     $('#st-people').textContent = people; $('#st-yes').textContent = yes.length; $('#st-maybe').textContent = maybe.length; $('#st-no').textContent = no.length;
     $('#st-wait').textContent = wait.length; $('#st-wait-box').hidden = !(ev.g && ev.g.length); $('#tab-wait').hidden = !(ev.g && ev.g.length);
-    var link = guestBase(ev), ul = $('#ev-list'), list;
+    var link = linkOf(ev), ul = $('#ev-list'), list;
+    drawPic(ev);
     $('#ev-short').textContent = link.replace(/^https?:\/\//, '');
-    $('#ev-view').href = link;
-    var msg = titleOf(d, ev) + '\n' + whenText(d) + (noNav(d.pl) ? '\n' + noNav(d.pl) : '') + '\n\nDites-nous si vous venez. La page de réponse est en hébreu (מגיעים = oui, אולי = peut-être, לא נוכל = non). Confirmez en un clic :\n' + link;
+    $('#ev-view').href = guestBase(ev);
+    var msg = inviteMsg(ev, d);
     $('#ev-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     $('#ev-remind').href = 'https://wa.me/?text=' + encodeURIComponent('Rappel : ' + titleOf(d, ev) + ', ' + whenText(d) + ' 🎉\nPas encore répondu ? La page de réponse est en hébreu (מגיעים = oui, אולי = peut-être, לא נוכל = non). Confirmez ici en un clic : ' + link);
     $('#ev-self').href = 'https://wa.me/?text=' + encodeURIComponent('Tableau des confirmations – ' + titleOf(d, ev) + ' (à garder, ne pas transmettre aux invités) : ' + adminUrl(ev));
@@ -325,7 +405,7 @@
   });
   $('#ev-refresh').addEventListener('click', function () { load(); used('refresh'); });
   $('#ev-edit').addEventListener('click', function () { if (data) newForm(cur()); });
-  $('#ev-copy').addEventListener('click', function (e) { copy(guestBase(cur()), e.currentTarget); used('copy_link'); });
+  $('#ev-copy').addEventListener('click', function (e) { copy(linkOf(cur()), e.currentTarget); used('copy_link'); });
   $('#ev-wa').addEventListener('click', function () { used('share_wa'); });
   $('#ev-remind').addEventListener('click', function () { used('remind_all'); });
   $('#ev-self').addEventListener('click', function () { used('self'); });

@@ -89,7 +89,7 @@
   }
   function metricOptions() { return M.metrics(state).map(function (m) { return [m.id, m.name]; }); }
   function inDays(date) { var n = M.num(date) - M.num(today()); return n === 0 ? 'Сегодня' : n === 1 ? 'Завтра' : n > 1 ? 'Через ' + n + ' дн.' : 'Прошло ' + (-n) + ' дн.'; }
-  var WEEK = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
+  var WEEK = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
   function weekday(date) { return WEEK[new Date(date + 'T12:00').getDay()]; }
   function nextDoctors() {
     return state.doctors.filter(function (d) { return d.next && d.next.slice(0, 10) >= today(); }).sort(function (a, b) { return a.next < b.next ? -1 : 1; });

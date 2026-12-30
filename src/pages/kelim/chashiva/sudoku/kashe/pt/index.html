@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_sudoku_pt",
+ "title": "Sudoku difícil grátis: teste sua lógica agora",
+ "description": "Sudoku difícil online grátis: cerca de 27 números dados, solução única, sem adivinhar. Técnicas avançadas explicadas, notas a lápis e dica. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual a diferença entre Sudoku difícil e muito difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O difícil tem cerca de 27 números dados, e o muito difícil (especialista) cerca de 22. Ambos exigem técnicas avançadas, e o muito difícil às vezes exige cadeias.\"}}, {\"@type\": \"Question\", \"name\": \"Precisa adivinhar no Sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Todo quebra-cabeça tem uma única solução, e você sempre consegue chegar a ela por lógica, mesmo que precise verificar dois casos.\"}}, {\"@type\": \"Question\", \"name\": \"Como resolver um Sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva anotações a lápis em todas as células e procure pares nus, pointing e X-Wing. A explicação completa está nesta página.\"}}, {\"@type\": \"Question\", \"name\": \"O que é X-Wing no Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um número que, em duas linhas, só pode estar nas mesmas duas colunas. Ele então precisa estar em dois desses quatro cantos, por isso você pode eliminá-lo do resto das colunas.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir Sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, na página de Sudoku para imprimir: escolha \\\"Difícil\\\" ou \\\"Muito difícil\\\", com uma página de soluções.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva um quebra-cabeça muito difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jogadores experientes levam de 20 a 45 minutos, às vezes mais. O cronômetro para quando você fecha a página, e o quebra-cabeça fica salvo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-pt.js\" defer></script>",
+ "og_title": "Sudoku difícil e muito difícil – para especialistas",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/pt/"
+  ],
+  [
+   "Difícil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku difícil</h1>
+  <p class="sub">Um quebra-cabeça difícil com cerca de 27 números dados e um quebra-cabeça "Muito difícil" com cerca de 22. Você precisa de lápis e de pensar alguns passos à frente.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatro níveis</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kashe" dir="ltr" aria-label="Tabuleiro de Sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Lápis</button><button type="button" id="sd-erase">⌫ Apagar</button><button type="button" id="sd-undo">↶ Desfazer</button><button type="button" id="sd-hint">💡 Dica</button><button type="button" id="sd-check">✓ Verificar</button><button type="button" id="sd-new" hidden>🎲 Novo tabuleiro</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>Toque em uma casa vazia e depois em um algarismo abaixo. O número pequeno sob cada algarismo mostra quantos deles ainda faltam.</li>
+    <li>"Lápis": anote pequenos números candidatos em uma casa. Ao preencher um algarismo, ele é removido automaticamente das anotações das casas relacionadas.</li>
+    <li>Um algarismo que aparece duas vezes na mesma linha, coluna ou quadrante fica vermelho.</li>
+    <li>Fácil e Médio podem ser resolvidos sem adivinhar. Difícil e Especialista têm menos algarismos, e você precisa pensar alguns passos à frente.</li>
+    <li>O tabuleiro fica salvo no celular. Você pode fechar e voltar quando quiser.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Mais tipos de Sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diário</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/">Médio</a><a href="/kelim/chashiva/sudoku/kashe/" aria-current="page">Difícil e muito difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para crianças</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Solucionador de Sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku difícil e muito difícil: quebra-cabeças que passos simples não resolvem</h2>
+  <p>Um quebra-cabeça difícil aqui não é apenas aquele com menos números. O computador verifica cada quebra-cabeça difícil: se ele puder ser resolvido usando somente "número único" e "posição única", ele é descartado e outro é criado. Assim, você recebe um quebra-cabeça que realmente exige técnicas avançadas, mas que ainda tem exatamente uma solução, alcançável sem adivinhar. No nível <b>Difícil</b> difícil há cerca de 27 números, e no nível <b>Muito difícil</b> (Especialista) há cerca de 22. Escolha "Especialista" na linha de níveis acima.</p>
+  <h3>A ferramenta mais importante: o lápis</h3>
+  <p>No quebra-cabeça difícil é quase impossível guardar tudo de cabeça. Ative o "Lápis" e escreva todos os números possíveis em cada célula vazia. Quando você preencher um algarismo, ele é removido automaticamente das anotações de todas as células relacionadas, então há muito pouco trabalho manual.</p>
+  <h3>Técnicas do nível difícil</h3>
+  <p><b>Par nu e trio nu:</b> Se duas células da mesma linha só podem ser 4 ou 7, então 4 e 7 não podem ir em nenhuma outra célula daquela linha. O mesmo vale para três células e três números. <b>Pointing:</b> Se em determinado bloco o número 3 só puder estar em uma linha, você pode eliminar o 3 do resto daquela linha fora do bloco. <b>X-Wing:</b> Um número que, em duas linhas, só pode estar nas mesmas duas colunas pode, por isso, ser eliminado do resto dessas duas colunas.</p>
+  <h3>E para o muito difícil</h3>
+  <p>No nível especialista há momentos em que nenhuma técnica simples funciona. É aí que você recorre às <b>cadeias</b>: observe uma célula com apenas duas opções e siga para onde cada uma leva. Se os dois caminhos chegarem à mesma conclusão em outra célula, essa conclusão está correta. Não é adivinhação, é uma prova por dois casos.</p>
+  <h3>Desafiando amigos e imprimindo</h3>
+  <p>Ao terminar, você pode enviar exatamente o mesmo quebra-cabeça para um amigo e ver quem resolve mais rápido. Se preferir resolver no papel, você pode imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/">Sudoku difícil para imprimir</a>. E se o quebra-cabeça estiver difícil demais por enquanto, <a href="/kelim/chashiva/sudoku/beinoni/">Sudoku Médio</a> é o passo anterior.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual a diferença entre Sudoku difícil e muito difícil?</summary><p>O difícil tem cerca de 27 números dados, e o muito difícil (especialista) cerca de 22. Ambos exigem técnicas avançadas, e o muito difícil às vezes exige cadeias.</p></details>
+  <details><summary>Precisa adivinhar no Sudoku difícil?</summary><p>Não. Todo quebra-cabeça tem uma única solução, e você sempre consegue chegar a ela por lógica, mesmo que precise verificar dois casos.</p></details>
+  <details><summary>Como resolver um Sudoku difícil?</summary><p>Escreva anotações a lápis em todas as células e procure pares nus, pointing e X-Wing. A explicação completa está nesta página.</p></details>
+  <details><summary>O que é X-Wing no Sudoku?</summary><p>Um número que, em duas linhas, só pode estar nas mesmas duas colunas. Ele então precisa estar em dois desses quatro cantos, por isso você pode eliminá-lo do resto das colunas.</p></details>
+  <details><summary>Posso imprimir Sudoku difícil?</summary><p>Sim, na página de Sudoku para imprimir: escolha "Difícil" ou "Muito difícil", com uma página de soluções.</p></details>
+  <details><summary>Quanto tempo leva um quebra-cabeça muito difícil?</summary><p>Jogadores experientes levam de 20 a 45 minutos, às vezes mais. O cronômetro para quando você fecha a página, e o quebra-cabeça fica salvo.</p></details>
+</section>
+<!--/seo-txt-->

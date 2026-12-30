@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_mila_fr",
+ "title": "Wordle hébreu gratuit : un mot par jour, jouez",
+ "description": "Jouez au Wordle hébreu : devinez un mot hébreu de 5 lettres en 6 essais. Un mot par jour pour tous, avec partage sur WhatsApp. Essayez-le !",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/maarechet-yom.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que signifient les couleurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Or : la lettre est dans le mot et à la bonne place. Turquoise : la lettre est dans le mot mais à un autre endroit. Foncé : la lettre n'est pas dans le mot.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de fois par jour puis-je jouer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il y a un seul mot du jour, le même pour tout le monde. En mode entraînement, vous pouvez jouer sans limite.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je obtenir un indice ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Indice » affiche une courte définition du mot, et votre résultat indiquera que vous avez utilisé un indice.\"}}, {\"@type\": \"Question\", \"name\": \"Le jeu est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans publicité et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce comparable à Wordle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, c'est un jeu dans le style de Wordle, en hébreu : un mot de cinq lettres, six essais, et les lettres sont colorées après chaque essai. Tout le monde reçoit le même mot chaque jour.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je jouer au Wordle hébreu sans limite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans l'onglet « Illimité », chaque clic affiche un nouveau mot, parmi plus de 200 mots, sans attendre le lendemain.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le meilleur mot d'ouverture au Wordle hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un mot composé de cinq lettres différentes et courantes, comme yod, vav, he, mem, lamed et resh. Par exemple : milon ou shmura. Au deuxième essai, essayez cinq lettres totalement nouvelles.\"}}, {\"@type\": \"Question\", \"name\": \"Les lettres finales sont-elles traitées différemment ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Les formes finales de mem, nun, kaf, pe et tsadi comptent comme les formes ordinaires, il n'est donc pas nécessaire de deviner si le mot se termine par une lettre finale.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je envoyer mon résultat sans révéler le mot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. À la fin de la partie, un bouton permet de l'envoyer sur WhatsApp : seuls les carrés colorés et le nombre d'essais sont envoyés.\"}}, {\"@type\": \"Question\", \"name\": \"Le mot du jour est-il le même pour tout le monde ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tous ceux qui jouent le même jour reçoivent le même mot, et vous pouvez comparer vos résultats sur WhatsApp sans révéler le mot.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-mila-fr.js\" defer></script>",
+ "og_title": "Wordle hébreu : un mot par jour, et aussi en illimité",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/fr/"
+  ],
+  [
+   "Wordle hébreu",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Wordle hébreu</h1>
+  <p class="sub">Mot du jour : un mot hébreu de cinq lettres, six essais. Après chaque proposition, les lettres sont colorées pour montrer à quel point vous êtes proche. Un nouveau mot demain.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ml-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Mot du jour</button><button type="button" role="tab" data-m="practice" aria-selected="false">♾️ Illimité</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="ml-label"></span><button class="btn btn-line btn-sm" type="button" id="ml-hint">💡 Indice : que signifie le mot ?</button></div>
+  <p class="ml-clue" id="ml-clue" hidden></p>
+  <div class="ml-grid" id="ml-grid" dir="rtl" role="group" aria-label="Grille de jeu" aria-live="polite"></div>
+  <p class="ch-msg" id="ml-msg" aria-live="polite"></p>
+  <div class="ml-legend"><span><i class="ok"></i>Bonne place</span><span><i class="in"></i>Dans le mot, mauvaise place</span><span><i class="no"></i>Pas dans le mot</span></div>
+  <div class="ms-rem" id="ml-rem" hidden><label><input type="checkbox" id="ml-rem-on"> Notification quotidienne : le mot du jour vous attend</label><label>À <input type="time" id="ml-rem-time" value="20:00"></label></div>
+  <div class="ts-kb ml-kb" id="ml-kb" dir="rtl">
+    <div><button type="button" data-l="Kof">Kof</button><button type="button" data-l="R">R</button><button type="button" data-l="A">A</button><button type="button" data-l="Tet">Tet</button><button type="button" data-l="et le">et le</button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="Pé">Pé</button></div>
+    <div><button type="button" data-l="Chin">Chin</button><button type="button" data-l="Dalet">Dalet</button><button type="button" data-l="Guimel">Guimel</button><button type="button" data-l="Kaf">Kaf</button><button type="button" data-l="Ayin">Ayin</button><button type="button" data-l="Y">Y</button><button type="button" data-l="Het">Het</button><button type="button" data-l="Lamed">Lamed</button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" class="wide" data-l="enter">Vérifier</button><button type="button" data-l="Zayin">Zayin</button><button type="button" data-l="Samekh">Samekh</button><button type="button" data-l="Bet">Bet</button><button type="button" data-l="H">H</button><button type="button" data-l="Noun">Noun</button><button type="button" data-l="Mem">Mem</button><button type="button" data-l="Tsadi">Tsadi</button><button type="button" data-l="Tav">Tav</button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Suppression">⌫</button></div>
+  </div>
+  <div id="ml-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Tapez un mot hébreu de cinq lettres et cliquez sur « Vérifier ».</li>
+    <li><b>Or :</b> La lettre est dans le mot, exactement à cette place. <b>Turquoise :</b> La lettre est dans le mot, mais à une autre place. <b>Foncé :</b> La lettre n'est pas dans le mot.</li>
+    <li>Les lettres finales (<span lang="he" dir="rtl">ם, ן, ך, ף, ץ</span>) comptent comme les lettres ordinaires.</li>
+    <li>Bloqué ? « Indice » affiche une courte définition du mot. Votre résultat indiquera que vous avez utilisé un indice, et c'est tout à fait normal.</li>
+    <li>Le mot du jour est le même pour tout le monde. En « Illimité », vous pouvez jouer autant de mots que vous voulez, les uns après les autres.</li>
+  </ul></details>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Wordle hébreu : une application Android, gratuite au téléchargement</h2>
+  <div class="ap-card ap-one" style="--ap:#4d7c0f">
+    <img src="/assets/apps/icon-mila-96.webp" srcset="/assets/apps/icon-mila-96.webp 1x, /assets/apps/icon-mila-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Icône de l'application Wordle hébreu">
+    <p>Un mot chaque jour, le même pour tous, avec séries et partage</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.mila&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dmila_app" target="_blank" rel="noopener" data-app-dl="mila" data-mv="app_mila_tool" aria-label="Télécharger sur Google Play : Wordle hébreu"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-mila">À propos de l'application</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Autres applications"><a href="/kelim/apps/#app-parasha" data-mv="apps_prev">← Paracha de la semaine</a><a href="/kelim/apps/" data-mv="apps_all">Toutes les applications</a><a href="/kelim/apps/#app-shabat" data-mv="apps_next">Horaires de Chabbat →</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Wordle hébreu : un mot par jour, un jeu de mots pour la famille</h2>
+  <p>Mot du jour est un court jeu de devinette de mots pour tous les amoureux de l'hébreu : les enfants qui enrichissent leur vocabulaire, les adultes qui veulent un petit casse-tête avec leur café, et les familles qui comparent leurs résultats sur WhatsApp. Le mot du jour est le même pour tout le monde, et demain il y en aura un nouveau.</p>
+  <h3>Règles du jeu</h3>
+  <p>Vous devez deviner un mot hébreu de cinq lettres, et vous avez six essais. Tapez un mot et cliquez sur « Vérifier ». Après chaque essai, les lettres sont colorées : or signifie que la lettre est dans le mot, à cette place exacte ; turquoise signifie que la lettre est dans le mot mais à un autre endroit ; et foncé signifie que la lettre n'est pas du tout dans le mot. Les lettres finales comptent comme les lettres ordinaires. Chaque essai vous rapproche de la réponse.</p>
+  <h3>Conseils et entraînement</h3>
+  <p>Le mieux est de commencer par un mot composé de lettres courantes et toutes différentes, puis de suivre les couleurs. Bloqué ? « Indice » affiche une courte définition du mot. Votre résultat indiquera que vous avez utilisé un indice, ce qui est tout à fait normal. Si vous voulez en faire davantage, passez en mode entraînement et jouez autant que vous le souhaitez. Vous pouvez envoyer votre résultat sur WhatsApp sans révéler le mot, et votre série quotidienne est enregistrée sur votre téléphone.</p>
+  <h3>Pourquoi jouer chaque jour</h3>
+  <p>Un court jeu de mots chaque jour enrichit le vocabulaire et aiguise la réflexion, et ne prend que quelques minutes. Lorsque la famille ou des amis jouent le même mot, une petite conversation se noue autour des résultats. Les parents peuvent jouer avec leurs enfants et expliquer les mots qu'ils ne connaissent pas, et les enseignants peuvent commencer une leçon d'hébreu avec ce jeu. Le jeu est gratuit, sans publicité et sans inscription, et fonctionne sur téléphone et ordinateur sans téléchargement d'application.</p>
+<h2>Wordle hébreu illimité</h2>
+  <p>Le jeu original propose un mot par jour, et une fois la partie terminée, il faut attendre le lendemain. Ici, il existe deux modes : <b>Mot du jour</b>, qui est le même pour tous les joueurs et permet de comparer les résultats sur WhatsApp, et <b>Illimité</b>, où chaque clic affiche un nouveau mot parmi plus de 200 mots. En mode illimité, il n'y a ni série ni pression, et c'est l'endroit idéal pour s'entraîner à la stratégie ou jouer avec les enfants.</p>
+  <h3>Comment gagner au Wordle hébreu : mot d'ouverture et méthode</h3>
+  <p>En hébreu, les lettres les plus fréquentes sont <span lang="he" dir="rtl">י, ו, ה, מ, ל, ר, א, ת, ש</span> et <span lang="he" dir="rtl">נ.</span> Un bon mot d'ouverture comporte cinq lettres différentes tirées de cette liste, par exemple <b>milon</b> ou en <b>shmura</b>. Pour votre deuxième essai, il est préférable de choisir un mot avec cinq lettres totalement nouvelles, même si ce ne peut pas être la réponse : vous testez ainsi dix lettres en deux essais. À partir du troisième essai, utilisez tout ce qui a été coloré : une lettre or reste à sa place, une lettre turquoise se déplace à un autre endroit, et une lettre foncée ne revient pas.</p>
+  <h3>Erreurs courantes</h3>
+  <p>Oublier qu'une lettre peut apparaître deux fois (par exemple le chin dans shoshana ou le tav dans tola'at), replacer une lettre turquoise au même endroit où elle a déjà été colorée, et proposer un mot sans aucune lettre nouvelle. Les formes finales (mem, nun, kaf, pe et tsadi) comptent ici comme les formes ordinaires, il n'est donc pas nécessaire de deviner quelle forme du mem termine le mot.</p>
+  <h3>À qui s'adresse-t-il</h3>
+  <p>Le Wordle hébreu convient aux enfants à partir de 9 ans environ, ainsi qu'à toute personne qui lit l'hébreu sans voyelles. En classe, c'est un échauffement de cinq minutes : l'enseignant projette le tableau, la classe propose des essais et explique ses choix. Pour les adultes, c'est une petite habitude prise avec le café, et pour les apprenants de l'hébreu, c'est un moyen amusant de découvrir de nouveaux mots, car chaque partie se termine par une courte définition du mot. Les amateurs de jeux de mots trouveront aussi <a href="/kelim/chashiva/tashchetz/">une grille de mots croisés en hébreu</a> et le <a href="/kelim/chashiva/chidon/">un quiz quotidien</a>.</p>
+  <h3>Stratégie du Wordle hébreu</h3>
+  <p>Un bon mot d'ouverture comporte cinq lettres différentes et courantes en hébreu, comme yod, vav, he, resh, mem, lamed, tav et chin, pour révéler le maximum dès le premier essai. Au deuxième essai, utilisez de nouvelles lettres, même si vous en connaissez déjà certaines. Ce n'est qu'à partir du troisième essai que vous commencez à construire le mot lui-même. Et quand vous êtes bloqué, l'indice de définition vous met sur la bonne voie sans révéler le mot.</p>
+  <p>Et pour une autre sorte de pause : <a class="gold" href="/kelim/chashiva/tzviya-misparim/">coloriage magique à imprimer</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Que signifient les couleurs ?</summary><p>Or : la lettre est dans le mot et à la bonne place. Turquoise : la lettre est dans le mot mais à un autre endroit. Foncé : la lettre n'est pas dans le mot.</p></details>
+  <details><summary>Combien de fois par jour puis-je jouer ?</summary><p>Il y a un seul mot du jour, le même pour tout le monde. En mode entraînement, vous pouvez jouer sans limite.</p></details>
+  <details><summary>Puis-je obtenir un indice ?</summary><p>Oui. « Indice » affiche une courte définition du mot, et votre résultat indiquera que vous avez utilisé un indice.</p></details>
+  <details><summary>Le jeu est-il gratuit ?</summary><p>Oui. Gratuit, sans publicité et sans inscription.</p></details>
+  <details><summary>Est-ce comparable à Wordle ?</summary><p>Oui, c'est un jeu dans le style de Wordle, en hébreu : un mot de cinq lettres, six essais, et les lettres sont colorées après chaque essai. Tout le monde reçoit le même mot chaque jour.</p></details>
+  <details><summary>Puis-je jouer au Wordle hébreu sans limite ?</summary><p>Oui. Dans l'onglet « Illimité », chaque clic affiche un nouveau mot, parmi plus de 200 mots, sans attendre le lendemain.</p></details>
+  <details><summary>Quel est le meilleur mot d'ouverture au Wordle hébreu ?</summary><p>Un mot composé de cinq lettres différentes et courantes, comme yod, vav, he, mem, lamed et resh. Par exemple : milon ou shmura. Au deuxième essai, essayez cinq lettres totalement nouvelles.</p></details>
+  <details><summary>Les lettres finales sont-elles traitées différemment ?</summary><p>Non. Les formes finales de mem, nun, kaf, pe et tsadi comptent comme les formes ordinaires, il n'est donc pas nécessaire de deviner si le mot se termine par une lettre finale.</p></details>
+  <details><summary>Puis-je envoyer mon résultat sans révéler le mot ?</summary><p>Oui. À la fin de la partie, un bouton permet de l'envoyer sur WhatsApp : seuls les carrés colorés et le nombre d'essais sont envoyés.</p></details>
+  <details><summary>Le mot du jour est-il le même pour tout le monde ?</summary><p>Oui. Tous ceux qui jouent le même jour reçoivent le même mot, et vous pouvez comparer vos résultats sur WhatsApp sans révéler le mot.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_nono_pt",
+ "title": "Nonograma online grátis: desafio diário, jogue agora",
+ "description": "Nonograma online grátis: preencha quadrados pelos números e revele a imagem. Desafio diário, níveis de 5×5 a 15×15, dica e desfazer. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é um nonograma?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É um quebra-cabeça em que você preenche quadrados de acordo com os números ao lado do tabuleiro, e no final uma imagem é revelada.\"}}, {\"@type\": \"Question\", \"name\": \"O que significam os números ao lado de uma linha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quantos quadrados preenchidos seguidos há e em que ordem. Há pelo menos um quadrado vazio entre um grupo e o seguinte.\"}}, {\"@type\": \"Question\", \"name\": \"Com qual tamanho eu começo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Os níveis começam com um tabuleiro 5×5 e continuam com 8×8, 10×10 e até 15×15. Cada nível que você resolver desbloqueia o próximo.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso adivinhar para resolver?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Cada tabuleiro aqui tem uma única solução, que você alcança apenas por lógica, passo a passo.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre o desafio diário e os níveis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O desafio diário é um único tabuleiro, igual para todos, que muda a cada dia. Nos níveis você avança gradualmente, de tabuleiros 5×5 até 15×15, e no tabuleiro livre escolhe um tamanho e joga quanto quiser.\"}}, {\"@type\": \"Question\", \"name\": \"Posso fechar no meio e voltar depois?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O tabuleiro fica salvo no seu celular, então você pode fechar a página e voltar para continuar do mesmo ponto.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-nono-pt.js\" defer></script>",
+ "og_title": "Nonograma – desafio diário grátis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Nonograma",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nonograma online</h1>
+  <p class="sub">Os números nas laterais indicam quantos quadrados seguidos preencher em cada linha e coluna. Preencha, marque ✕ onde está certamente vazio, e a imagem aparece aos poucos.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="nn-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Níveis</button><button type="button" role="tab" data-m="free" aria-selected="false">🎲 Tabuleiro livre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="nn-lvlbox" hidden><div class="ch-chips" id="nn-levels"></div><p class="ch-hint">Níveis 1–5: tabuleiro 5×5. Depois 8×8, 10×10 e, a partir do nível 31, 15×15. Cada nível que você resolver desbloqueia o próximo.</p></div>
+  <div id="nn-freebox" hidden><div class="ch-chips" id="nn-sizes"><button type="button" data-n="5">5×5</button><button type="button" data-n="8" class="on">8×8</button><button type="button" data-n="10">10×10</button><button type="button" data-n="15">15×15</button></div></div>
+  <div class="ch-done-today" id="nn-today" hidden></div>
+  <div class="ch-bar"><span id="nn-label"></span><span>⏱ <b id="nn-time">0:00</b></span></div>
+  <div class="nn-wrap"><div class="nn-board" id="nn-board" aria-label="Tabuleiro de nonograma"></div></div>
+  <div class="ch-tools" id="nn-tool"><button type="button" data-t="f" class="on">■ Preencher</button><button type="button" data-t="x">✕ Marcar vazio</button></div>
+  <div class="ch-tools"><button type="button" id="nn-undo">↶ Desfazer</button><button type="button" id="nn-hint">💡 Dica</button><button type="button" id="nn-check">✓ Verificar</button><button type="button" id="nn-clear">🧹 Limpar</button></div>
+  <p class="ch-msg" id="nn-msg" aria-live="polite"></p>
+  <div id="nn-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>"3 1" ao lado de uma linha = três quadrados preenchidos seguidos, depois pelo menos um quadrado vazio, e então mais um quadrado preenchido. Nessa ordem, da esquerda para a direita.</li>
+    <li>Um número grande é um bom ponto de partida: em uma linha de 10 com um "8", os seis quadrados do meio estão certamente preenchidos.</li>
+    <li>Você pode arrastar o dedo por vários quadrados seguidos. Tocar de novo no mesmo quadrado o limpa.</li>
+    <li>Quando um número é concluído, ele fica riscado. O tabuleiro é salvo no seu celular, então você pode fechar e voltar depois.</li>
+    <li>Cada tabuleiro aqui tem uma única solução, e você chega a ela por lógica, sem chutar.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nonograma: regras e dicas</h2>
+  <p>Um nonograma é um quebra-cabeça de lógica que revela uma imagem no final. Serve para crianças que adoram colorir e descobrir, e para adultos que gostam de sudoku e procuram algo diferente. Não é preciso adivinhar: cada tabuleiro aqui tem uma única solução, e você chega a ela por lógica.</p>
+  <h3>Regras do jogo</h3>
+  <p>Há números ao lado de cada linha e acima de cada coluna. Eles indicam quantos quadrados seguidos preencher. Por exemplo, "3 1" ao lado de uma linha significa: três quadrados preenchidos seguidos, depois pelo menos um quadrado vazio, e então mais um quadrado preenchido, nessa ordem. Preencha os quadrados que devem ser preenchidos e marque ✕ nos que devem ficar vazios. Aos poucos, todas as linhas e colunas se encaixam e a imagem aparece.</p>
+  <h3>Como jogar aqui, e algumas dicas</h3>
+  <p>Há um desafio diário igual para todos, níveis que se desbloqueiam um após o outro, de 5×5 para iniciantes até 15×15, e um tabuleiro livre no tamanho que você escolher. Você pode arrastar o dedo por vários quadrados seguidos, e um número concluído fica riscado. Dica: comece pelos números grandes. Em uma linha de 10 com um "8", os seis quadrados do meio estão certamente preenchidos. Há também as opções de dica, verificar e desfazer, e o tabuleiro fica salvo no seu celular.</p>
+  <h3>Para quem é</h3>
+  <p>Os nonogramas são para quem gosta de quebra-cabeças de lógica tranquilos. As crianças podem começar com tabuleiros 5×5, que levam alguns minutos para resolver, e os adultos podem passar para tabuleiros 15×15, que levam mais tempo. Não é preciso conhecimento prévio nem matemática, apenas raciocínio organizado, um pouco de paciência e concentração. Tudo é grátis, sem anúncios e sem cadastro.</p>
+  <h3>Como resolver um nonograma</h3>
+  <p>Os números ao lado de cada linha e acima de cada coluna indicam quantos quadrados preenchidos seguidos há e em que ordem. "3 1" significa: três quadrados preenchidos seguidos, pelo menos um quadrado vazio e depois mais um quadrado. Resolva por lógica, sem chutar: comece pelas linhas que têm um número grande. Em uma linha de 10 quadrados com o número 8, por exemplo, os seis quadrados do meio estão certamente preenchidos, porque o 8 os cobre em todas as posições possíveis.</p>
+  <h3>E depois?</h3>
+  <p>Depois de alguns tabuleiros pequenos, passe para os de 10×10 e 15×15. Se você gosta desse tipo de raciocínio, também vai gostar de <a class="gold" href="/kelim/chashiva/sudoku/">Sudoku</a> e <a class="gold" href="/kelim/chashiva/mila/">Wordle em Hebraico</a>.</p>
+  <h3>Erros comuns e como evitá-los</h3>
+  <p>O erro mais comum é preencher um quadrado por palpite e não por lógica, o que estraga o tabuleiro inteiro. Quando não tiver certeza, marque como vazios apenas os quadrados que estão certamente vazios e deixe o resto em branco. Outro erro é esquecer que deve haver pelo menos um quadrado vazio entre dois grupos na mesma linha. E, se você errar, há um botão de desfazer que volta um passo, e um botão de verificar que mostra se há algum erro.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é um nonograma?</summary><p>É um quebra-cabeça em que você preenche quadrados de acordo com os números ao lado do tabuleiro, e no final uma imagem é revelada.</p></details>
+  <details><summary>O que significam os números ao lado de uma linha?</summary><p>Quantos quadrados preenchidos seguidos há e em que ordem. Há pelo menos um quadrado vazio entre um grupo e o seguinte.</p></details>
+  <details><summary>Com qual tamanho eu começo?</summary><p>Os níveis começam com um tabuleiro 5×5 e continuam com 8×8, 10×10 e até 15×15. Cada nível que você resolver desbloqueia o próximo.</p></details>
+  <details><summary>Preciso adivinhar para resolver?</summary><p>Não. Cada tabuleiro aqui tem uma única solução, que você alcança apenas por lógica, passo a passo.</p></details>
+  <details><summary>Qual é a diferença entre o desafio diário e os níveis?</summary><p>O desafio diário é um único tabuleiro, igual para todos, que muda a cada dia. Nos níveis você avança gradualmente, de tabuleiros 5×5 até 15×15, e no tabuleiro livre escolhe um tamanho e joga quanto quiser.</p></details>
+  <details><summary>Posso fechar no meio e voltar depois?</summary><p>Sim. O tabuleiro fica salvo no seu celular, então você pode fechar a página e voltar para continuar do mesmo ponto.</p></details>
+  <details><summary>Existe um nonograma 20×20?</summary><p>O maior tabuleiro aqui é 15×15. Ele aparece nos níveis avançados, e você também pode escolhê-lo no tabuleiro livre.</p></details>
+</section>
+<!--/seo-txt-->

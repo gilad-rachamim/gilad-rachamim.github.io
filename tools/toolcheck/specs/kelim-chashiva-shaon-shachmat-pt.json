@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/shaon-shachmat/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "04:59"
+ },
+ "inherit": false
+}

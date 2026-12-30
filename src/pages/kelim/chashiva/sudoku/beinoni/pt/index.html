@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_sudoku_pt",
+ "title": "Sudoku médio online grátis: resolva sem adivinhar",
+ "description": "Sudoku médio online grátis: cerca de 32 números dados, resolvido só por lógica. Notas a lápis, dica, desfazer e verificação. Jogue agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quantos números há em um Sudoku médio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 32 de 81. Um tabuleiro fácil tem cerca de 40, e um difícil, cerca de 27.\"}}, {\"@type\": \"Question\", \"name\": \"Precisa adivinhar no Sudoku médio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Cada tabuleiro médio aqui é verificado e pode ser resolvido do início ao fim usando apenas passos lógicos.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para resolver um Sudoku médio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A maioria dos jogadores leva de 10 a 25 minutos. Seu melhor tempo fica salvo no celular.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir o Sudoku médio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, na página de Sudoku para imprimir: escolha \\\"Médio\\\" e até 6 quebra-cabeças por página, com uma página de soluções.\"}}, {\"@type\": \"Question\", \"name\": \"O jogo fica salvo se eu sair da página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O quebra-cabeça fica salvo no celular, e quando você voltar ele estará esperando exatamente onde parou.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-pt.js\" defer></script>",
+ "og_title": "Sudoku Médio – um tabuleiro novo a cada vez",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/pt/"
+  ],
+  [
+   "Médio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku médio</h1>
+  <p class="sub">Um tabuleiro médio com cerca de 32 números dados. Continua sem adivinhação, mas você precisa pensar. Um tabuleiro novo a cada toque.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatro níveis</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="beinoni" dir="ltr" aria-label="Tabuleiro de Sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Lápis</button><button type="button" id="sd-erase">⌫ Apagar</button><button type="button" id="sd-undo">↶ Desfazer</button><button type="button" id="sd-hint">💡 Dica</button><button type="button" id="sd-check">✓ Verificar</button><button type="button" id="sd-new" hidden>🎲 Novo tabuleiro</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>Toque em uma casa vazia e depois em um algarismo abaixo. O número pequeno sob cada algarismo mostra quantos deles ainda faltam.</li>
+    <li>"Lápis": anote pequenos números candidatos em uma casa. Ao preencher um algarismo, ele é removido automaticamente das anotações das casas relacionadas.</li>
+    <li>Um algarismo que aparece duas vezes na mesma linha, coluna ou quadrante fica vermelho.</li>
+    <li>Fácil e Médio podem ser resolvidos sem adivinhar. Difícil e Especialista têm menos algarismos, e você precisa pensar alguns passos à frente.</li>
+    <li>O tabuleiro fica salvo no celular. Você pode fechar e voltar quando quiser.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Mais tipos de Sudoku"><a href="/kelim/chashiva/sudoku/">🔢 Sudoku diário</a><a href="/kelim/chashiva/sudoku/kal/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/" aria-current="page">Médio</a><a href="/kelim/chashiva/sudoku/kashe/">Difícil e muito difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Para crianças</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Solucionador de Sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku Médio: o nível mais popular</h2>
+  <p>O Sudoku médio é o nível que a maioria das pessoas procura: desafiador o suficiente para ser interessante, mas ainda resolvível sem adivinhar. Um tabuleiro médio aqui tem cerca de 32 números dados. Cada tabuleiro é verificado antes de ser mostrado: tem exatamente uma solução e pode ser resolvido do início ao fim com passos lógicos, sem "vamos tentar e ver".</p>
+  <h3>Em que se diferencia do Sudoku fácil</h3>
+  <p>Em um tabuleiro fácil quase sempre há uma casa que você pode preencher de imediato. No médio há momentos em que é preciso procurar mais: escolher um número, percorrer quadrante por quadrante e perguntar "Onde mais ele pode ir?" Este método, "só há um lugar para um número", é a chave do nível médio.</p>
+  <h3>Quando usar o lápis</h3>
+  <p>Quando estiver travado, ative o "Lápis" e anote os candidatos em várias casas da mesma linha ou quadrante. Às vezes você descobre um <b>par nu</b>: duas casas em que só são possíveis os mesmos dois números, então você pode apagar esses dois números das outras casas da linha. Ao preencher um algarismo, ele é removido automaticamente das anotações das casas relacionadas.</p>
+  <h3>Quanto tempo leva</h3>
+  <p>Um tabuleiro médio leva a maioria dos jogadores de 10–25 minutos. O cronômetro no topo marca o tempo, e o seu melhor tempo em cada nível fica salvo no celular. O desafio diário na <a href="/kelim/chashiva/sudoku/">Sudoku</a> página principal é de nível médio e igual para todos que jogam, assim você pode comparar tempos com amigos.</p>
+  <h3>Imprimir ou trocar de nível</h3>
+  <p>Você pode imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/">Sudoku médio para imprimir</a>, até 6 tabuleiros por página, com soluções. Quando você estiver resolvendo o médio em menos de 10 minutos, experimente <a href="/kelim/chashiva/sudoku/kashe/">Sudoku difícil</a>.</p>
+  <h3>Um erro comum no nível médio</h3>
+  <p>O erro mais comum é preencher um algarismo que parece "quase certo". No médio você nunca precisa adivinhar; então, se estiver em dúvida entre duas opções, provavelmente há outra casa que você já consegue resolver. Passe para outra linha ou quadrante e volte a esta casa depois. Um algarismo errado no começo estraga o tabuleiro inteiro, e consertar leva mais tempo do que procurar.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quantos números há em um Sudoku médio?</summary><p>Cerca de 32 de 81. Um tabuleiro fácil tem cerca de 40, e um difícil, cerca de 27.</p></details>
+  <details><summary>Precisa adivinhar no Sudoku médio?</summary><p>Não. Cada tabuleiro médio aqui é verificado e pode ser resolvido do início ao fim usando apenas passos lógicos.</p></details>
+  <details><summary>Quanto tempo leva para resolver um Sudoku médio?</summary><p>A maioria dos jogadores leva de 10 a 25 minutos. Seu melhor tempo fica salvo no celular.</p></details>
+  <details><summary>Posso imprimir o Sudoku médio?</summary><p>Sim, na página de Sudoku para imprimir: escolha "Médio" e até 6 quebra-cabeças por página, com uma página de soluções.</p></details>
+  <details><summary>O jogo fica salvo se eu sair da página?</summary><p>Sim. O quebra-cabeça fica salvo no celular, e quando você voltar ele estará esperando exatamente onde parou.</p></details>
+</section>
+<!--/seo-txt-->

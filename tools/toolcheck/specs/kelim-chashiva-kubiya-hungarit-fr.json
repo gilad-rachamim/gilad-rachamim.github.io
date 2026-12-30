@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/kubiya-hungarit/fr/",
+ "steps": [
+  {
+   "click": ".g88-time"
+  },
+  {
+   "click": ".g88-time"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Résolus : 1"
+ },
+ "inherit": false,
+ "timeout": 20
+}

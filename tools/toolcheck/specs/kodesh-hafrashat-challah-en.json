@@ -1,0 +1,33 @@
+{
+ "page": "/kodesh/hafrashat-challah/en/",
+ "steps": [
+  {
+   "select": "#ch-posek",
+   "value": "ma"
+  },
+  {
+   "select": "#ch-flour",
+   "value": "whole"
+  },
+  {
+   "fill": "#ch-kg",
+   "value": "4"
+  },
+  {
+   "fill": "#ch-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ch-for",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(3) > div:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-other",
+  "contains": "Sephard siddur: with a blessing from 1560 grams; as an act o"
+ },
+ "inherit": false
+}

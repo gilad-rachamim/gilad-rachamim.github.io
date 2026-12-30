@@ -130,7 +130,7 @@
     steps.push(T({ he: 'Дневной порог: ' + (week === 5 ? '8,6 часа (8:36)' : '8 часов, а в пятницу 7') + '; недельный порог: ' + CONST.WEEK_HOURS + ' ч.', fr: 'Seuil journalier : ' + (week === 5 ? '8,6 heures (8 h 36)' : '8 heures, et 7 le vendredi') + ' ; seuil hebdomadaire : ' + CONST.WEEK_HOURS + ' heures.' }));
     steps.push(T({ he: 'Сверхурочные в будни: ' + r2(t125) + ' по 125% и ' + r2(t150) + ' по 150%.', fr: 'Heures supplémentaires en semaine : ' + N(r2(t125)) + ' à 125 % et ' + N(r2(t150)) + ' à 150 %.' }));
     if (wExtra > 0) steps.push(T({ he: 'Недельные сверхурочные (свыше ' + CONST.WEEK_HOURS + ' ч. и не учтённые по дням): ' + r2(wExtra) + '.', fr: 'Heures supplémentaires hebdomadaires (au-delà de ' + CONST.WEEK_HOURS + ' heures et non déjà comptées à la journée) : ' + N(r2(wExtra)) + '.' }));
-    if (s150 + s175 + s200 > 0) steps.push(T({ he: 'Работа в шаббат: ' + r2(s150) + ' ч. по 150%, ' + r2(s175) + ' по 175%, ' + r2(s200) + ' по 200%.', fr: 'Travail de Chabbat : ' + N(r2(s150)) + ' heures à 150 %, ' + N(r2(s175)) + ' à 175 %, ' + N(r2(s200)) + ' à 200 %.' }));
+    if (s150 + s175 + s200 > 0) steps.push(T({ he: 'Работа в шабат: ' + r2(s150) + ' ч. по 150%, ' + r2(s175) + ' по 175%, ' + r2(s200) + ' по 200%.', fr: 'Travail de Chabbat : ' + N(r2(s150)) + ' heures à 150 %, ' + N(r2(s175)) + ' à 175 %, ' + N(r2(s200)) + ' à 200 %.' }));
     out.ok = rate > 0;
     if (!(rate > 0)) out.error = T({ he: 'Не указана почасовая ставка', fr: 'Salaire horaire manquant' });
     return out;
@@ -196,9 +196,9 @@
     h += '<table class="ns-tbl"><tbody>';
     if (r.h125) h += T({ he: '<tr><td>Часы по 125%</td><td>' + r.h125 + '</td></tr>', fr: '<tr><td>Heures à 125 %</td><td>' + N(r.h125) + '</td></tr>' });
     if (r.h150) h += T({ he: '<tr><td>Часы по 150%</td><td>' + r.h150 + '</td></tr>', fr: '<tr><td>Heures à 150 %</td><td>' + N(r.h150) + '</td></tr>' });
-    if (r.s150) h += T({ he: '<tr><td>Шаббат до дневного порога (150%)</td><td>' + r.s150 + '</td></tr>', fr: '<tr><td>Chabbat jusqu’au seuil journalier (150 %)</td><td>' + N(r.s150) + '</td></tr>' });
-    if (r.s175) h += T({ he: '<tr><td>Шаббат по 175%</td><td>' + r.s175 + '</td></tr>', fr: '<tr><td>Chabbat à 175 %</td><td>' + N(r.s175) + '</td></tr>' });
-    if (r.s200) h += T({ he: '<tr><td>Шаббат по 200%</td><td>' + r.s200 + '</td></tr>', fr: '<tr><td>Chabbat à 200 %</td><td>' + N(r.s200) + '</td></tr>' });
+    if (r.s150) h += T({ he: '<tr><td>Шабат до дневного порога (150%)</td><td>' + r.s150 + '</td></tr>', fr: '<tr><td>Chabbat jusqu’au seuil journalier (150 %)</td><td>' + N(r.s150) + '</td></tr>' });
+    if (r.s175) h += T({ he: '<tr><td>Шабат по 175%</td><td>' + r.s175 + '</td></tr>', fr: '<tr><td>Chabbat à 175 %</td><td>' + N(r.s175) + '</td></tr>' });
+    if (r.s200) h += T({ he: '<tr><td>Шабат по 200%</td><td>' + r.s200 + '</td></tr>', fr: '<tr><td>Chabbat à 200 %</td><td>' + N(r.s200) + '</td></tr>' });
     h += T({ he: '<tr class="pz-strong"><td>Надбавка сверх обычной оплаты</td><td>' + nis(r.premium) + '</td></tr>', fr: '<tr class="pz-strong"><td>Majoration au-delà du salaire normal</td><td>' + nis(r.premium) + '</td></tr>' });
     h += T({ he: '<tr><td>Оценка за месяц (× 4,33 недели)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>', fr: '<tr><td>Estimation mensuelle (× 4,33 semaines)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>' });
     h += steps(r.steps) + HINT;

@@ -245,6 +245,14 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     $('kh-done').hidden = false; used('xlsx');
   });
+  // שאלות שהודבקו (kahoot-paste.js): נכנסות לאותה רשימה ולאותו קובץ
+  window.__khSet = function (qs) {
+    if (S && !S.example && !confirm('Заменить текущую викторину вставленными вопросами?')) return false;
+    S = { title: $('kh-title').value.trim() || 'Моя викторина', topics: [], n: qs.length, lvl: $('kh-lvl').value, time: +$('kh-time').value, pasted: true,
+      qs: qs.map(function (x) { return { src: -1, t: '', q: x.q, a: x.a, c: x.c }; }) };
+    save(); render(); used('paste');
+    return check();
+  };
   window.__khTest = { rows: function () { return kahootRows(); }, xlsx: function () { return xlsx(kahootRows()); }, build: build, bank: BANK };
 
   /* ---------- הצגה בכיתה בלי Kahoot ---------- */

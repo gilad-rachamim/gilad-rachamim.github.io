@@ -15,6 +15,12 @@
    "json": {
     "name": "giur-shaal"
    }
+  },
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
   }
  ],
  "inherit": false

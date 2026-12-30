@@ -49,7 +49,7 @@
       var diff = Math.round((offset(tz, dep) - offset(IL, dep)) / 60000);
       var gap = dur(Math.abs(diff));
       lines.push(diff === 0 ? 'Разницы во времени с Израилем нет' : 'Разница во времени: в пункте «' + name + (diff > 0 ? '» часы впереди израильских на ' : '» часы отстают от израильских на ') + (/^\d/.test(gap) ? '-' : '') + gap);
-      if (nearShabbat(from, dep) || nearShabbat(to, arr)) warn = 'Обратите внимание: рейс близко к шаббату. Проверьте время начала и окончания шаббата, прежде чем бронировать.';
+      if (nearShabbat(from, dep) || nearShabbat(to, arr)) warn = 'Обратите внимание: рейс близко к шабату. Проверьте время начала и окончания шабата, прежде чем бронировать.';
     }
     out.textContent = lines.join('\n');
     el('warn').textContent = warn;

@@ -51,7 +51,7 @@
     if (b.classList.contains('pr-tw')) send(topic(b.closest('.pr-t')), 'share_dt');
     else if (b.id === 'pr-all-share') {
       var a = [].map.call(root.querySelectorAll('.pr-t h3'), function (h) { return h.textContent.trim(); });
-      send('Шаббат главы ' + name + '\n\nТемы главы:\n• ' + a.join('\n• ') + '\n\nДвар Тора по каждой теме: ' + url + '?utm_source=share', 'share');
+      send('Шабат главы ' + name + '\n\nТемы главы:\n• ' + a.join('\n• ') + '\n\nДвар Тора по каждой теме: ' + url + '?utm_source=share', 'share');
     }
   });
   function openHash() {

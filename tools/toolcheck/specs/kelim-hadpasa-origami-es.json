@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/hadpasa/origami/es/",
+ "steps": [
+  {
+   "select": "#h-model",
+   "value": "daon"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(4) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Doble hacia arriba la pequeña "
+ },
+ "inherit": false,
+ "timeout": 20
+}

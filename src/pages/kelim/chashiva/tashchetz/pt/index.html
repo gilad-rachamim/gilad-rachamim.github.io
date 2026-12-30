@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_tash_pt",
+ "title": "Palavras cruzadas enigmáticas diárias: resolva hoje",
+ "description": "Palavras cruzadas enigmáticas diárias: uma palavra por dia em hebraico e, depois de cada solução, a explicação de como a pista funciona. Experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a diferença entre palavras cruzadas cifradas e comuns?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em palavras cruzadas comuns, a definição é um simples significado da palavra. Em uma cifrada, a definição é um enigma: uma parte dá o sentido, e outra brinca com as letras.\"}}, {\"@type\": \"Question\", \"name\": \"O que significa \\\"embaralhado\\\" em palavras cruzadas cifradas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É sinal de anagrama: reorganize as letras de uma palavra que aparece na definição, e você obtém a resposta.\"}}, {\"@type\": \"Question\", \"name\": \"Existe explicação da solução?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Após cada solução há uma explicação de como a definição funcionou, para que você aprenda a resolver sozinho.\"}}, {\"@type\": \"Question\", \"name\": \"As palavras cruzadas são grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem anúncios e sem cadastro, com uma nova palavra cruzada cifrada todos os dias.\"}}, {\"@type\": \"Question\", \"name\": \"O que é um tashbetz higayon (palavras cruzadas cifradas)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É outro nome para tashchetz: uma palavra cruzada cujas definições são enigmas com jogos de palavras, e não definições de dicionário.\"}}, {\"@type\": \"Question\", \"name\": \"Como começar a resolver uma palavra cruzada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Comece pelas palavras curtas, procure uma divisão ou um anagrama na definição e use as letras das palavras que cruzam.\"}}, {\"@type\": \"Question\", \"name\": \"Há uma nova palavra cruzada diária?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há uma nova palavra cruzada todos os dias, igual para todos que resolvem, para que você possa comparar tempos com amigos. Também há palavras cruzadas por nível.\"}}, {\"@type\": \"Question\", \"name\": \"Há uma palavra cruzada fácil para iniciantes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Comece no nível fácil e, para cada definição, você pode ver uma explicação de como a resposta foi encontrada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-tashchetz-pt.js\" defer></script>",
+ "og_title": "Palavras cruzadas enigmáticas diárias grátis (em hebraico)",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Palavras cruzadas enigmáticas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Palavras cruzadas enigmáticas diárias</h1>
+  <p class="sub">Uma palavra cruzada enigmática: cada pista esconde um pequeno quebra-cabeça. Uma parte dá o significado, e outra brinca com as letras. Depois que você resolve, uma explicação mostra como ela funcionou.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ts-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ O enigma diário</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Enigmas em ordem</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="ts-lvlbox" hidden><div class="ch-chips" id="ts-levels"></div><p class="ch-hint">Cada enigma que você resolve libera o próximo.</p></div>
+  <div class="ch-done-today" id="ts-today" hidden></div>
+  <div class="ch-bar"><span id="ts-label"></span><span>⏱ <b id="ts-time">0:00</b></span></div>
+  <div class="ts-cur" id="ts-cur" aria-live="polite"></div>
+  <div class="ts-grid" id="ts-grid" aria-label="Grade de palavras cruzadas"></div>
+  <div class="ts-kb" id="ts-kb" dir="rtl">
+    <div><button type="button" data-l="Qof">Qof</button><button type="button" data-l="R">R</button><button type="button" data-l="A">A</button><button type="button" data-l="Tet">Tet</button><button type="button" data-l="e o">e o</button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="Pe">Pe</button></div>
+    <div><button type="button" data-l="Shin">Shin</button><button type="button" data-l="Dalet">Dalet</button><button type="button" data-l="Gimel">Gimel</button><button type="button" data-l="Kaf">Kaf</button><button type="button" data-l="Ayin">Ayin</button><button type="button" data-l="Y">Y</button><button type="button" data-l="Chet">Chet</button><button type="button" data-l="Lamed">Lamed</button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" data-l="Zayin">Zayin</button><button type="button" data-l="Samech">Samech</button><button type="button" data-l="Bet">Bet</button><button type="button" data-l="H">H</button><button type="button" data-l="Nun">Nun</button><button type="button" data-l="Mem">Mem</button><button type="button" data-l="Tsadi">Tsadi</button><button type="button" data-l="Tav">Tav</button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Exclusão">⌫</button></div>
+  </div>
+  <div class="ch-tools"><button type="button" id="ts-hint">💡 Uma letra</button><button type="button" id="ts-reveal">👁 Revelar uma palavra</button><button type="button" id="ts-check">✓ Verificar</button></div>
+  <p class="ch-msg" id="ts-msg" aria-live="polite"></p>
+  <div id="ts-win"></div>
+  <div class="ts-clues"><div><h3>Horizontais</h3><ol id="ts-across"></ol></div><div><h3 id="ts-down-h">Verticais</h3><ol id="ts-down"></ol></div></div>
+  <details class="ch-how"><summary>Como você resolve uma palavra cruzada enigmática?</summary><ul>
+    <li><b>Definição dupla:</b> Duas dicas para a mesma palavra, e ambas estão corretas.</li>
+    <li><b>Embaralhado:</b> Reorganize as letras de uma palavra da pista (um anagrama).</li>
+    <li><b>Invertido / ao contrário:</b> Leia uma palavra do fim para o começo.</li>
+    <li><b>Encadeado:</b> Junte partes para formar a palavra. "Como" às vezes é apenas a letra hebraica kaf.</li>
+    <li><b>Envolvendo / dentro:</b> Uma palavra fica dentro de outra.</li>
+    <li>O número entre parênteses = quantas letras tem a resposta. As letras finais do hebraico (mem, nun, kaf...) contam igual às normais.</li>
+    <li>Toque em um quadrado ou em uma pista e digite no teclado da tela. Tocar de novo em um quadrado compartilhado alterna entre horizontal e vertical.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Palavras cruzadas enigmáticas em hebraico: como resolvê-las</h2>
+  <p>Um tashchetz é uma palavra cruzada enigmática em hebraico, em que cada pista é um pequeno quebra-cabeça. É ideal para quem ama palavras e jogos de linguagem, e para quem quer aprender a resolver enigmáticas do zero, porque, após cada resolução, uma explicação mostra como a pista funcionou. Todas as pistas aqui (em hebraico) são originais.</p>
+  <h3>Tipos de pistas</h3>
+  <p>Em uma pista enigmática, uma parte dá o significado e outra brinca com as letras. Definição dupla: duas dicas para a mesma palavra, e ambas estão corretas. Embaralhado: reorganize as letras de uma palavra da pista, o que é um anagrama. Invertido ou ao contrário: leia uma palavra do fim para o começo. Encadeado: junte várias partes em uma só palavra, e às vezes "como" é apenas a letra hebraica kaf. Envolvendo ou dentro: uma palavra fica dentro de outra. O número entre parênteses indica quantas letras tem a resposta.</p>
+  <h3>Como jogar aqui</h3>
+  <p>Escolha entre o enigma diário, que é o mesmo para todos que jogam, e os enigmas em ordem, em que cada um que você resolve libera o próximo. Toque em um quadrado ou em uma pista e digite no teclado da tela. Tocar de novo em um quadrado compartilhado alterna entre horizontal e vertical. Travou? Você pode receber uma letra, revelar a palavra inteira ou conferir o que escreveu. As letras finais do hebraico contam igual às normais.</p>
+  <h3>Para quem é</h3>
+  <p>As palavras cruzadas enigmáticas daqui (em hebraico) servem tanto para quem nunca resolveu uma quanto para quem já conhece o método. Nos enigmas em ordem, você avança um de cada vez, e a explicação após cada resolução ensina os truques. É também uma forma agradável de enriquecer seu hebraico. Grátis, sem anúncios e sem cadastro.</p>
+  <h2>Palavra cruzada enigmática x comum: qual é a diferença?</h2>
+  <p>Em uma palavra cruzada hebraica comum (tashbetz), a pista diz exatamente qual é a palavra: "uma cidade no norte" é Tzfat (Safed). Em um tashchetz, também chamado de palavra cruzada enigmática, a pista é um enigma: contém um jogo de palavras, e só quem percebe o truque chega à resposta. Por isso uma enigmática leva mais tempo, mas o momento em que a resposta "cai" é o que prende as pessoas.</p>
+  <h3>As cinco formas mais comuns de dicas</h3>
+  <p><b>Dividir uma palavra:</b> Divida a resposta em duas palavrinhas, por exemplo "mikhtav" (carta) lida como "mi-ktav" (de escrita). <b>Embaralhar letras:</b> Reorganize as letras de uma palavra da pista. <b>Palavra escondida:</b> A resposta está escondida dentro de um trecho de várias palavras da pista. <b>Duplo sentido:</b> Uma palavra com dois significados, por exemplo "sha'ar", que é ao mesmo tempo portão de cidade e página de rosto de um livro. <b>Som parecido:</b> Palavras que soam igual, mas se escrevem de forma diferente. Toda pista da ferramenta tem uma explicação mostrando qual truque ela usou.</p>
+  <h3>Dicas de palavras cruzadas enigmáticas para iniciantes</h3>
+  <p>Comece pelas palavras curtas, pois têm menos possibilidades. Observe o número de letras entre parênteses e veja se a pista sugere dividir a palavra. Uma letra que você já conhece por causa de uma palavra cruzada ajuda muito, então alterne entre horizontal e vertical. E se travar, peça uma dica em vez de revelar a palavra inteira.</p>
+  <h3>Palavras cruzadas enigmáticas online em vez de no jornal</h3>
+  <p>O palavras cruzadas cifradas do jornal de fim de semana é uma tradição antiga em Israel. Aqui você pode resolver no celular, sem esperar pelo jornal, com verificação de cada palavra e explicação de cada definição.</p>
+  <h3>Exemplos de definições cifradas</h3>
+  <p>Uma definição como "Não tem fim, mas tem início" aponta para uma palavra sem a última letra. Uma definição como "Dono de casa sem telhado" pode sugerir a remoção de uma letra do início da palavra. E palavras como "embaralhado", "quebrado" ou "novo" na definição costumam indicar um anagrama. Quanto mais você resolve, mais rápido aprende a reconhecer esses sinais, e cada solução na ferramenta explica exatamente como a definição foi construída.</p>
+  <h3>Palavras cruzadas cifradas como exercício para o cérebro</h3>
+  <p>Resolver palavras cruzadas cifradas exercita o vocabulário, a memória e o raciocínio flexível: você precisa manter na cabeça vários sentidos de uma palavra ao mesmo tempo. É um bom exercício para idosos, para quem estuda hebraico em nível avançado e para quem gosta de jogos de palavras.</p>
+<h2>Uma cifrada diária para resolver: por que voltar todo dia</h2>
+  <p>A cifrada diária é a mesma para todos que a resolvem naquele dia, então você pode comparar tempos e comentar a definição mais inteligente. Resolver uma cifrada por dia ensina, com regularidade, a reconhecer os "truques" dos criadores: uma palavra escondida dentro de uma frase, letras embaralhadas, siglas e jogos de sons. Depois de algumas semanas, você vai perceber que definições que pareciam impossíveis são resolvidas em um segundo. Se quiser mais depois da diária, passe para as cifradas por nível.</p>
+  <h3>Palavras cruzadas cifradas fáceis para iniciantes</h3>
+  <p>Está começando? Comece pelas definições curtas e pelas que têm uma palavra como "embaralhado", "sem" ou "dentro": elas quase sempre indicam o que fazer com as letras. Quando travar, a explicação de cada definição mostra como a resposta foi encontrada, e essa é a forma mais rápida de aprender.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a diferença entre palavras cruzadas cifradas e comuns?</summary><p>Em palavras cruzadas comuns, a definição é um simples significado da palavra. Em uma cifrada, a definição é um enigma: uma parte dá o sentido, e outra brinca com as letras.</p></details>
+  <details><summary>O que significa "embaralhado" em palavras cruzadas cifradas?</summary><p>É sinal de anagrama: reorganize as letras de uma palavra que aparece na definição, e você obtém a resposta.</p></details>
+  <details><summary>Existe explicação da solução?</summary><p>Sim. Após cada solução há uma explicação de como a definição funcionou, para que você aprenda a resolver sozinho.</p></details>
+  <details><summary>As palavras cruzadas são grátis?</summary><p>Sim. Grátis, sem anúncios e sem cadastro, com uma nova palavra cruzada cifrada todos os dias.</p></details>
+  <details><summary>O que é um tashbetz higayon (palavras cruzadas cifradas)?</summary><p>É outro nome para tashchetz: uma palavra cruzada cujas definições são enigmas com jogos de palavras, e não definições de dicionário.</p></details>
+  <details><summary>Como começar a resolver uma palavra cruzada?</summary><p>Comece pelas palavras curtas, procure uma divisão ou um anagrama na definição e use as letras das palavras que cruzam.</p></details>
+  <details><summary>Há uma nova palavra cruzada diária?</summary><p>Sim. Há uma nova palavra cruzada todos os dias, igual para todos que resolvem, para que você possa comparar tempos com amigos. Também há palavras cruzadas por nível.</p></details>
+  <details><summary>Há uma palavra cruzada fácil para iniciantes?</summary><p>Sim. Comece no nível fácil e, para cada definição, você pode ver uma explicação de como a resposta foi encontrada.</p></details>
+</section>
+<!--/seo-txt-->

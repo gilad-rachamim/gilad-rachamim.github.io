@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/chashiva/mi-ani/pt/",
+ "steps": [
+  {
+   "select": "#g94a-cat",
+   "value": "1"
+  },
+  {
+   "select": "#g94a-time",
+   "value": "60"
+  },
+  {
+   "select": "#g94a-team",
+   "value": "1"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(8) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(6)",
+  "contains": "Na testa! 2"
+ },
+ "inherit": false
+}

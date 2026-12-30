@@ -95,7 +95,7 @@
       return 'מִי שֶׁבֵּרַךְ אֲבוֹתֵינוּ אַבְרָהָם יִצְחָק וְיַעֲקֹב וּמֹשֶׁה וְאַהֲרֹן וְדָוִד וּשְׁלֹמֹה, וְכָל הַקְּהִלּוֹת הַקְּדוֹשׁוֹת וְהַטְּהוֹרוֹת, הוּא יְבָרֵךְ אֶת־כָּל־הַקָּהָל הַקָּדוֹשׁ הַזֶּה, גְּדוֹלִים וּקְטַנִּים, הֵם וּנְשֵׁיהֶם וּבְנֵיהֶם וְתַלְמִידֵיהֶם, וְכָל־אֲשֶׁר לָהֶם. מַלְכָּא דְעָלְמָא הוּא יְבָרֵךְ יַתְכוֹן, וִיזַכֶּה יַתְכוֹן, וְיִשְׁמַע בְּקָל צְלוֹתְכוֹן, תִּתְפָּרְקוּן וְתִשְׁתֵּזְבוּן מִכָּל צָרָה וְעַקְתָּא, וִיהֵא מֵימְרָא דַּה\' בְּסַעְדְכֶם, וְיָגֵן בַּעַדְכֶם, וְיִפְרוֹשׂ סֻכַּת שְׁלוֹמוֹ עֲלֵיכֶם, וְיִטַּע בֵּינֵיכֶם אַהֲבָה וְאַחְוָה, שָׁלוֹם וְרֵעוּת, וִיסַלֵּק שִׂנְאַת חִנָּם מִבֵּינֵיכֶם, וְיִשְׁבּוֹר עֹל הַגּוֹיִם מֵעַל צַוָּארֵיכֶם, וִיקַיֵּם בָּכֶם מִקְרָא שֶׁכָּתוּב ה\' אֱלֹהֵי אֲבוֹתֵכֶם יֹסֵף עֲלֵיכֶם כָּכֶם אֶלֶף פְּעָמִים וִיבָרֵךְ אֶתְכֶם כַּאֲשֶׁר דִּבֶּר לָכֶם:' +
         (v('rh') ? ' וְיִכְתָּבְכֶם הָאֵל בְּסֵפֶר חַיִּים טוֹבִים.' : '') + ' וְכֵן יְהִי רָצוֹן וְנֹאמַר אָמֵן:';
     },
-    note: 'Нусах восточных общин, издание Шлейсбо. Отметка «Рош ха-Шана и Йом Кипур» добавляет фразу шаббата Шува.'
+    note: 'Нусах восточных общин, издание Шлейсбо. Отметка «Рош ха-Шана и Йом Кипур» добавляет фразу шабата Шува.'
   };
   // נוסח מרוקאי: מילה במילה מהסידור ששלח גילעד (assets/misheberach-maroko.js, נבנה מ-tools/maroko-misheberach-source.txt).
   // השם נכנס במקום "(שם ושם משפחה)", והתוספות שבסוגריים (שבת, שבת שובה, יולדת) נכנסות רק כשמסמנים אותן.
@@ -107,7 +107,7 @@
     batmitzva: { label: 'на бат-мицву', checks: [], name: 'Имя и фамилия девушки', build: function () { return mt('batmitzva'); } },
     choleh: { label: 'за больного', gender: true, checks: ['sh'], name: 'Имя и фамилия больного', build: function () { return mt(v('gender') === 'f' ? 'choleh_f' : 'choleh_m'); } },
     isha: { label: 'за женщину и роженицу', checks: ['yol'], name: 'Имя и фамилия женщины', build: function () { return mt('isha'); } },
-    chatan: { label: 'жениху (шаббат хатан)', checks: ['rh'], name: 'Имя и фамилия жениха', build: function () { return mt('chatan'); }, after: function () { return 'Когда жених возвращается на своё место, хазан говорит ему: ' + MR.lech_leshalom; } },
+    chatan: { label: 'жениху (шабат хатан)', checks: ['rh'], name: 'Имя и фамилия жениха', build: function () { return mt('chatan'); }, after: function () { return 'Когда жених возвращается на своё место, хазан говорит ему: ' + MR.lech_leshalom; } },
     kallah: { label: 'невесте', checks: [], name: 'Имя и фамилия невесты', build: function () { return mt('kallah'); } },
     tzahal: { label: 'за солдат ЦАХАЛа', checks: [], build: function () { return mt('tzahal'); } },
     kahal: { label: 'за общину', checks: ['rh'], build: function () { return mt('kahal'); } },
@@ -163,7 +163,7 @@
       $('mb-donor-wrap').hidden = $('mb-baby-wrap').hidden = true;
       $('mb-gender-wrap').hidden = !m.gender; $('mb-gender-l').textContent = k === 'hashkava' ? 'Умерший / умершая' : 'Больной';
       ['sh', 'yt', 'rh', 'short', 'yol', 'gadol'].forEach(function (c) { $('mb-' + c + '-wrap').hidden = ch.indexOf(c) < 0; });
-      $('mb-occ-wrap').hidden = !ch.length; $('mb-rh-l').textContent = 'Шаббат Шува';
+      $('mb-occ-wrap').hidden = !ch.length; $('mb-rh-l').textContent = 'Шабат Шува';
     }
     $('mb-title').textContent = title(kk);
     $('mb-text').innerHTML = esc(kk.build()).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>').replace(/\n/g, '<br>');

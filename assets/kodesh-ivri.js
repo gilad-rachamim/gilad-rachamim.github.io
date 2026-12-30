@@ -659,8 +659,13 @@
       if (ex) d = C.noon(t.civ.getFullYear() - 12, t.civ.getMonth(), t.civ.getDate());
       $('ti-bm-res').innerHTML = V.bmHtml(d, !ex && ba.checked, girl(), t.civ, ex);
       if ($('ti-bm-inv')) {
-        $('ti-bm-inv').href = girl() ? '/kelim/eruim/hazmana/bat-mitzva/' : '/kelim/eruim/hazmana/bar-mitzva/';
-        $('ti-bm-inv').textContent = girl() ? 'להכין הזמנה לבת המצווה' : 'להכין הזמנה לבר המצווה';
+        var lg = (document.documentElement.lang || 'he').slice(0, 2), kind = girl() ? 'bat-mitzva' : 'bar-mitzva';
+        var IT = { he: ['להכין הזמנה לבר המצווה', 'להכין הזמנה לבת המצווה'],
+          en: ['Make a Bar Mitzvah invitation', 'Make a Bat Mitzvah invitation'],
+          fr: ['Créer une invitation de bar-mitsva', 'Créer une invitation de bat-mitsva'],
+          ru: ['Сделать приглашение на бар-мицву', 'Сделать приглашение на бат-мицву'] };
+        $('ti-bm-inv').href = '/kelim/eruim/hazmana/' + kind + '/' + (lg !== 'he' && IT[lg] ? lg + '/' : '');
+        $('ti-bm-inv').textContent = (IT[lg] || IT.he)[girl() ? 1 : 0];
       }
       btxt = '';
       if (!ex && C.inRange(d)) { try { btxt = V.bmText(d, ba.checked, girl()) + '\n\n' + M.shareB + url; } catch (e) {} }

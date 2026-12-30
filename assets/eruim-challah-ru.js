@@ -4,7 +4,7 @@
   'use strict';
   var W = 1080, H = 1350, STORE = 'eruim-hafrashat-challah';
   var SERIF = '"Frank Ruhl Libre", "David Libre", serif', SANS = '"Assistant", Arial, sans-serif';
-  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
   var MONTHS = { tishri: 'Тишрей', tishrei: 'Тишрей', heshvan: 'Хешван', cheshvan: 'Хешван', kislev: 'Кислев', tevet: 'Тевет', shevat: 'Шват', 'adar i': 'Адар I', 'adar ii': 'Адар II', adar: 'Адар', nisan: 'Нисан', iyar: 'Ияр', sivan: 'Сиван', tamuz: 'Таммуз', tammuz: 'Таммуз', av: 'Ав', elul: 'Элул' };
 
   // ---------- תאריך עברי ----------

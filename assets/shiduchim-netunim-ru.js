@@ -4,7 +4,7 @@
   function $(id) { return document.getElementById(id); }
   function el(tag, text) { var n = document.createElement(tag); n.textContent = text; return n; }
   var show = function (v) { return v === '<5' ? 'меньше 5' : String(v); };
-  var NAMES = { gender: { m: 'Мужчины', f: 'Женщины' }, shabbat: { shomer: 'Соблюдают шаббат', masorti: 'Традиционные', lo: 'Не соблюдают', none: 'Не ответили' } };
+  var NAMES = { gender: { m: 'Мужчины', f: 'Женщины' }, shabbat: { shomer: 'Соблюдают шабат', masorti: 'Традиционные', lo: 'Не соблюдают', none: 'Не ответили' } };
   var share = $('nt-share');
   if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent('«Кешер ле-хаим» – бесплатные шидухи для тех, кто хочет вступить в брак. Вот настоящие числа списка: ' + (window.shInvite ? window.shInvite('netunim') : 'https://hakelim.com/kelim/shiduchim/netunim/ru/?utm_source=whatsapp'));
   if (!window.shApi) return;

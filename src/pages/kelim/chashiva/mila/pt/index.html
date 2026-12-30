@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_mila_pt",
+ "title": "Wordle em hebraico grátis: palavra diária",
+ "description": "Jogue Wordle em hebraico: adivinhe uma palavra de 5 letras em 6 tentativas. Uma palavra diária para todos, com compartilhamento no WhatsApp. Jogue agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/maarechet-yom.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que significam as cores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dourado: a letra está na palavra e no lugar certo. Turquesa: a letra está na palavra, mas em outro lugar. Escuro: a letra não está na palavra.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas vezes por dia posso jogar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Há uma palavra do dia, a mesma para todos. No modo prática você pode jogar sem limite.\"}}, {\"@type\": \"Question\", \"name\": \"Posso pedir uma dica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. \\\"Dica\\\" mostra uma definição curta da palavra, e seu resultado vai indicar que você usou uma dica.\"}}, {\"@type\": \"Question\", \"name\": \"O jogo é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem anúncios e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"É parecido com o Wordle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, é um jogo no estilo Wordle em hebraico: uma palavra de cinco letras, seis tentativas, e as letras são coloridas após cada palpite. Todos recebem a mesma palavra por dia.\"}}, {\"@type\": \"Question\", \"name\": \"Posso jogar Wordle em hebraico sem limite?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Na aba \\\"Ilimitado\\\", cada clique traz uma palavra nova, entre mais de 200 palavras, sem precisar esperar até amanhã.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a melhor palavra inicial no Wordle em hebraico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma palavra com cinco letras diferentes e comuns, como yud, vav, he, mem, lamed e resh. Por exemplo: milon ou shmura. No segundo palpite, tente cinco letras totalmente novas.\"}}, {\"@type\": \"Question\", \"name\": \"As letras finais são tratadas de forma diferente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. As formas finais de mem, nun, kaf, pe e tsadi contam igual às formas normais, então não é preciso adivinhar se a palavra termina em letra final.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar meu resultado sem revelar a palavra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No fim do jogo há um botão para enviar pelo WhatsApp: são enviados apenas os quadradinhos coloridos e o número de tentativas.\"}}, {\"@type\": \"Question\", \"name\": \"A palavra do dia é a mesma para todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Todos que jogam no mesmo dia recebem a mesma palavra, e você pode comparar resultados no WhatsApp sem revelar a palavra.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-mila-pt.js\" defer></script>",
+ "og_title": "Wordle em Hebraico – uma palavra por dia, e ilimitado também",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Wordle em Hebraico",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Wordle em hebraico</h1>
+  <p class="sub">Palavra do dia: uma palavra hebraica de cinco letras, seis tentativas. Depois de cada chute, as letras ficam coloridas para mostrar o quanto você se aproximou. Uma nova palavra amanhã.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ml-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Palavra de hoje</button><button type="button" role="tab" data-m="practice" aria-selected="false">♾️ Ilimitado</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="ml-label"></span><button class="btn btn-line btn-sm" type="button" id="ml-hint">💡 Dica: o que a palavra significa?</button></div>
+  <p class="ml-clue" id="ml-clue" hidden></p>
+  <div class="ml-grid" id="ml-grid" dir="rtl" role="group" aria-label="Tabuleiro de tentativas" aria-live="polite"></div>
+  <p class="ch-msg" id="ml-msg" aria-live="polite"></p>
+  <div class="ml-legend"><span><i class="ok"></i>Posição certa</span><span><i class="in"></i>Na palavra, posição errada</span><span><i class="no"></i>Não está na palavra</span></div>
+  <div class="ms-rem" id="ml-rem" hidden><label><input type="checkbox" id="ml-rem-on"> Notificação diária: a palavra de hoje está esperando</label><label>Às <input type="time" id="ml-rem-time" value="20:00"></label></div>
+  <div class="ts-kb ml-kb" id="ml-kb" dir="rtl">
+    <div><button type="button" data-l="Qof">Qof</button><button type="button" data-l="R">R</button><button type="button" data-l="A">A</button><button type="button" data-l="Tet">Tet</button><button type="button" data-l="e o">e o</button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="Pe">Pe</button></div>
+    <div><button type="button" data-l="Shin">Shin</button><button type="button" data-l="Dalet">Dalet</button><button type="button" data-l="Gimel">Gimel</button><button type="button" data-l="Kaf">Kaf</button><button type="button" data-l="Ayin">Ayin</button><button type="button" data-l="Y">Y</button><button type="button" data-l="Chet">Chet</button><button type="button" data-l="Lamed">Lamed</button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" class="wide" data-l="enter">Verificar</button><button type="button" data-l="Zayin">Zayin</button><button type="button" data-l="Samech">Samech</button><button type="button" data-l="Bet">Bet</button><button type="button" data-l="H">H</button><button type="button" data-l="Nun">Nun</button><button type="button" data-l="Mem">Mem</button><button type="button" data-l="Tsadi">Tsadi</button><button type="button" data-l="Tav">Tav</button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Exclusão">⌫</button></div>
+  </div>
+  <div id="ml-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>Digite uma palavra hebraica de cinco letras e clique em "Verificar".</li>
+    <li><b>Dourado:</b> A letra está na palavra, exatamente nessa posição. <b>Turquesa:</b> A letra está na palavra, mas em outra posição. <b>Escuro:</b> A letra não está na palavra.</li>
+    <li>As letras finais (<span lang="he" dir="rtl">ם, ן, ך, ף, ץ</span>) contam do mesmo modo que as comuns.</li>
+    <li>Empacou? "Dica" mostra uma definição curta da palavra. Seu resultado vai indicar que você usou uma dica, e não tem problema nenhum.</li>
+    <li>A palavra do dia é a mesma para todos. No modo "Ilimitado" você pode jogar quantas palavras quiser, uma após a outra.</li>
+  </ul></details>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Wordle em Hebraico: um aplicativo Android, grátis para baixar</h2>
+  <div class="ap-card ap-one" style="--ap:#4d7c0f">
+    <img src="/assets/apps/icon-mila-96.webp" srcset="/assets/apps/icon-mila-96.webp 1x, /assets/apps/icon-mila-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do aplicativo Wordle em Hebraico">
+    <p>Uma palavra por dia, a mesma para todos, com sequências e compartilhamento</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.mila&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dmila_app" target="_blank" rel="noopener" data-app-dl="mila" data-mv="app_mila_tool" aria-label="Baixe no Google Play: Wordle em Hebraico"><span aria-hidden="true">▶</span> Baixar no Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-mila">Sobre o aplicativo</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-parasha" data-mv="apps_prev">← Parashá da semana</a><a href="/kelim/apps/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-shabat" data-mv="apps_next">Horários de Shabat →</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Wordle em Hebraico: uma palavra por dia, um jogo de palavras para a família</h2>
+  <p>A Palavra do Dia é um jogo curto de adivinhação de palavras para quem ama o hebraico: crianças ampliando o vocabulário, adultos que querem um pequeno desafio junto com o café e famílias comparando resultados no WhatsApp. A palavra de hoje é a mesma para todos, e amanhã há uma nova.</p>
+  <h3>Regras do jogo</h3>
+  <p>Você precisa adivinhar uma palavra de cinco letras em hebraico, e tem seis tentativas. Digite uma palavra e clique em "Verificar". Depois de cada palpite, as letras ganham cores: dourado significa que a letra está na palavra, exatamente nesta posição; turquesa significa que a letra está na palavra, mas em outra posição; e escuro significa que a letra não está na palavra. Letras finais contam igual às normais. Cada palpite aproxima você da resposta.</p>
+  <h3>Dicas e prática</h3>
+  <p>O melhor é começar com uma palavra feita de letras comuns e todas diferentes, e depois seguir as cores. Travou? "Dica" mostra uma definição curta da palavra. Seu resultado vai indicar que você usou uma dica, e tudo bem. Se quiser mais, você pode passar para a prática e jogar quantas vezes quiser. Você pode enviar seu resultado no WhatsApp sem revelar a palavra, e sua sequência diária fica salva no seu celular.</p>
+  <h3>Por que jogar todos os dias</h3>
+  <p>Um jogo curto de palavras por dia desenvolve o vocabulário e afia o raciocínio, e leva só alguns minutos. Quando família ou amigos jogam a mesma palavra, surge uma pequena conversa em torno dos resultados. Pais podem jogar com os filhos e explicar palavras que eles não conhecem, e professores podem abrir uma aula de hebraico com ele. O jogo é grátis, sem anúncios e sem cadastro, e funciona em celulares e computadores sem baixar aplicativo.</p>
+<h2>Wordle em hebraico ilimitado</h2>
+  <p>O jogo original tem uma palavra por dia, e quando você termina precisa esperar até amanhã. Aqui existem dois modos: <b>Palavra do dia</b>, que é a mesma para todos que jogam e permite comparar resultados no WhatsApp, e <b>Ilimitado</b>, em que cada clique traz uma palavra nova entre mais de 200 palavras. No modo Ilimitado não há sequência nem pressão, e é o lugar para praticar estratégia ou jogar com as crianças.</p>
+  <h3>Como ganhar no Wordle em hebraico: palavra inicial e método</h3>
+  <p>Em hebraico, as letras mais comuns são yud, vav, he, mem, lamed, resh, alef, tav, shin e nun. Uma boa palavra inicial tem cinco letras diferentes dessa lista, por exemplo <b>milon</b> ou em um <b>shmura</b>. Para o segundo palpite, o ideal é escolher uma palavra com cinco letras totalmente novas, mesmo que ela não possa ser a resposta: assim você testa dez letras em duas tentativas. A partir do terceiro palpite, use tudo o que foi colorido: uma letra dourada continua no mesmo lugar, uma letra turquesa muda para outra posição, e uma letra escura não volta.</p>
+  <h3>Erros comuns</h3>
+  <p>esquecer que uma letra pode aparecer duas vezes (por exemplo, shin em shoshana ou tav em tola'at), colocar uma letra turquesa de volta no mesmo lugar onde ela já tinha sido colorida, e dar um palpite com uma palavra sem letras novas. As formas finais (mem, nun, kaf, pe e tsadi) contam igual às formas normais aqui, então não é preciso adivinhar com qual forma de mem a palavra termina.</p>
+  <h3>Para quem é</h3>
+  <p>O Wordle em hebraico serve para quem tem a partir de uns 9 anos e lê sem pontos vocálicos. Em sala de aula é um aquecimento de cinco minutos: o professor projeta o tabuleiro, e a turma sugere palpites e explica o porquê. Para adultos é um pequeno hábito com o café, e para quem está aprendendo hebraico é uma forma divertida de descobrir palavras novas, porque cada jogo termina com uma definição curta da palavra. Quem gosta de jogos de palavras também vai encontrar <a href="/kelim/chashiva/tashchetz/">uma palavra cruzada em hebraico</a> e o <a href="/kelim/chashiva/chidon/">um quiz diário</a>.</p>
+  <h3>Estratégia no Wordle em hebraico</h3>
+  <p>Uma boa palavra inicial tem cinco letras diferentes e comuns em hebraico, como yud, vav, he, resh, mem, lamed, tav e shin, para revelar o máximo possível no primeiro palpite. No segundo palpite, use letras novas, mesmo que você já conheça algumas. Só a partir do terceiro palpite você começa a montar a palavra em si. E quando travar, a dica de definição aponta na direção certa sem revelar a palavra.</p>
+  <p>E para uma pausa diferente: <a class="gold" href="/kelim/chashiva/tzviya-misparim/">desenho de colorir por números para imprimir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que significam as cores?</summary><p>Dourado: a letra está na palavra e no lugar certo. Turquesa: a letra está na palavra, mas em outro lugar. Escuro: a letra não está na palavra.</p></details>
+  <details><summary>Quantas vezes por dia posso jogar?</summary><p>Há uma palavra do dia, a mesma para todos. No modo prática você pode jogar sem limite.</p></details>
+  <details><summary>Posso pedir uma dica?</summary><p>Sim. "Dica" mostra uma definição curta da palavra, e seu resultado vai indicar que você usou uma dica.</p></details>
+  <details><summary>O jogo é grátis?</summary><p>Sim. Grátis, sem anúncios e sem cadastro.</p></details>
+  <details><summary>É parecido com o Wordle?</summary><p>Sim, é um jogo no estilo Wordle em hebraico: uma palavra de cinco letras, seis tentativas, e as letras são coloridas após cada palpite. Todos recebem a mesma palavra por dia.</p></details>
+  <details><summary>Posso jogar Wordle em hebraico sem limite?</summary><p>Sim. Na aba "Ilimitado", cada clique traz uma palavra nova, entre mais de 200 palavras, sem precisar esperar até amanhã.</p></details>
+  <details><summary>Qual é a melhor palavra inicial no Wordle em hebraico?</summary><p>Uma palavra com cinco letras diferentes e comuns, como yud, vav, he, mem, lamed e resh. Por exemplo: milon ou shmura. No segundo palpite, tente cinco letras totalmente novas.</p></details>
+  <details><summary>As letras finais são tratadas de forma diferente?</summary><p>Não. As formas finais de mem, nun, kaf, pe e tsadi contam igual às formas normais, então não é preciso adivinhar se a palavra termina em letra final.</p></details>
+  <details><summary>Posso enviar meu resultado sem revelar a palavra?</summary><p>Sim. No fim do jogo há um botão para enviar pelo WhatsApp: são enviados apenas os quadradinhos coloridos e o número de tentativas.</p></details>
+  <details><summary>A palavra do dia é a mesma para todos?</summary><p>Sim. Todos que jogam no mesmo dia recebem a mesma palavra, e você pode comparar resultados no WhatsApp sem revelar a palavra.</p></details>
+</section>
+<!--/seo-txt-->

@@ -50,7 +50,7 @@
     } catch (e) {}
     return '<div class="bk-today"><h3>Времена дня</h3><p class="d">' + esc(hd.renderGematriya(true)) + ' · ' + now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear() + '</p><dl>' +
       '<dt>Восход (нец)</dt><dd>' + hm(z.sunrise()) + '</dd><dt>Конец времени Шма (ГРА)</dt><dd>' + hm(z.sofZmanShma()) + '</dd><dt>Заход солнца</dt><dd>' + hm(z.sunset()) + '</dd><dt>Выход звёзд</dt><dd>' + relTime('при выходе звёзд', z) + '</dd></dl>' +
-      (candle ? '<p class="sh">Шаббат' + (parsha ? ' ' + parsha : '') + ': зажигание свечей <b>' + candle + '</b>' + (havdala ? ' · исход шаббата <b>' + havdala + '</b>' : '') + '</p>' : '') +
+      (candle ? '<p class="sh">Шабат' + (parsha ? ' ' + parsha : '') + ': зажигание свечей <b>' + candle + '</b>' + (havdala ? ' · исход шабата <b>' + havdala + '</b>' : '') + '</p>' : '') +
       '<small>По данным: ' + esc(o.pname || 'местоположение') + ' · обновляется само каждый день · зажигание свечей за ' + mins + ' минут до захода солнца · выход звёзд 8,5°</small></div>';
   }
 

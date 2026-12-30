@@ -101,7 +101,7 @@
   function whenOf(s, fm) {
     var dt = parseDate(s);
     if (!dt) return '';
-    return (dt.getDay() === 6 ? 'в святой шаббат, ' : '' + DAYS[dt.getDay()] + ', ') + dateText(dt, fm);
+    return (dt.getDay() === 6 ? 'в святой шабат, ' : '' + DAYS[dt.getDay()] + ', ') + dateText(dt, fm);
   }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -238,7 +238,7 @@
     },
     'sheva-brachot': {
       name: 'Шева брахот', of: 'на шева брахот', the: 'шева брахот', hours: 3,
-      vr: ['Трапеза шева брахот', 'Шаббат жениха', 'Шаббат невесты', 'Шаббат шева брахот'],
+      vr: ['Трапеза шева брахот', 'Шабат жениха', 'Шабат невесты', 'Шабат шева брахот'],
       f: ['nm1', 'nm2', 'host', 'dt', 'tm', 'pl', 'ad'],
       lab: { nm1: 'Имя жениха', nm2: 'Имя невесты', host: 'Хозяева', vr: 'Какой праздник?' },
       ph: { host: 'Семья Авраам' },

@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/chashiva/milim-randomaliot/pt/",
+ "steps": [
+  {
+   "select": "#g112-cat",
+   "value": "chai"
+  },
+  {
+   "select": "#g112-n",
+   "value": "3"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(6) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(8)",
+  "contains": "Palavras sorteadas: 3. Restam nesta rodada: 35."
+ },
+ "inherit": false
+}

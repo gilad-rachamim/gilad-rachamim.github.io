@@ -178,6 +178,7 @@
     var wa = 'https://wa.me/?text=' + encodeURIComponent(waText());
     document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa; });
     renderProg(); renderGrid(); renderMine(); renderChesed();
+    if (window.TehillimTeuda) window.TehillimTeuda.render(S, titleOf(S.m), link());
   }
   function renderProg() {
     var pd = S.done / S.total * 100, pt = (S.taken - S.done) / S.total * 100, free = S.total - S.taken;

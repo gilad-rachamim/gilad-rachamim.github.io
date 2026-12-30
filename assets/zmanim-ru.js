@@ -84,7 +84,7 @@
   function ts(d) { return d && !isNaN(d) ? tfs.format(d) : '—'; }
   function km(a, b) { var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; }
   function secs(n) { var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' мин' + (s ? ' и ' : '') : '') + (s || !m ? s + ' сек' : ''); }
-  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шаббат'];
+  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шабат'];
   var lastText = '';
 
   // השקיעה בדיוק של שניות, וההבדל מהמקום הקרוב ברשימה: כל מקום מקבל זמן משלו.
@@ -134,11 +134,11 @@
     }).join('');
     res.innerHTML = '<h2>День: ' + DAYS[d.getDay()] + ', ' + hd + '</h2><p class="zm-st">' + where + '</p>' +
       '<table class="zm-tbl">' + rows + '</table>' + exact(gl, d, ll, city) +
-      '<h2 style="margin-top:1.2rem">Шаббат' + (parsha ? ' ' + parsha : '') + '</h2>' +
-      '<div class="zm-shab"><div><b>' + t(candle) + '</b><span>Зажигание свечей, пятница<br>(за ' + mins + ' мин до захода)</span></div><div><b>' + t(havdala) + '</b><span>Исход шаббата</span></div></div>';
+      '<h2 style="margin-top:1.2rem">Шабат' + (parsha ? ' ' + parsha : '') + '</h2>' +
+      '<div class="zm-shab"><div><b>' + t(candle) + '</b><span>Зажигание свечей, пятница<br>(за ' + mins + ' мин до захода)</span></div><div><b>' + t(havdala) + '</b><span>Исход шабата</span></div></div>';
     lastText = 'Зманим – день: ' + DAYS[d.getDay()] + ', ' + hd + '\n' + where + '\n\n' +
       ZM.map(function (x) { return x[0] + ': ' + t(x[1](z)); }).join('\n') +
-      '\n\nШаббат' + (parsha ? ' ' + parsha : '') + ':\nЗажигание свечей: ' + t(candle) + '\nИсход шаббата: ' + t(havdala) +
+      '\n\nШабат' + (parsha ? ' ' + parsha : '') + ':\nЗажигание свечей: ' + t(candle) + '\nИсход шабата: ' + t(havdala) +
       '\n\nИз «Инструментов для раввинов»: ' + location.origin + '/kodesh/zmanim/';
     $('zm-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lastText);
   }
@@ -153,7 +153,7 @@
     var c = CITIES.filter(function (x) { return x[3] === FIXED; })[0];
     if (!tb || !c) return;
     var ll = c[0].split(',').map(Number), gl = new H.GeoLocation('', ll[0], ll[1], 0, 'Asia/Jerusalem');
-    var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шаббат'], d0 = parse(iso(new Date())), rows = [tb.rows[0].outerHTML];
+    var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шабат'], d0 = parse(iso(new Date())), rows = [tb.rows[0].outerHTML];
     for (var i = 0; i < 30; i++) {
       var d = add(d0, i), z = new H.Zmanim(gl, d, false);
       rows.push('<tr><td>День: ' + days[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '</td><td class="t">' + t(z.sunset()) + '</td><td class="t">' + t(z.tzeit(8.5)) + '</td></tr>');

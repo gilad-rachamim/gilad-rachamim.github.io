@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/domino/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(4) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "O computador tem: 6 peças · monte: 14 · vitórias: você 0, co"
+ },
+ "inherit": false
+}

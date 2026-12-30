@@ -1,0 +1,34 @@
+{
+ "page": "/kelim/hadpasa/madbekot-shem/pt/",
+ "steps": [
+  {
+   "fill": "#g73-names",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#g73-sub",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-copies",
+   "value": "24"
+  },
+  {
+   "select": "#g74-size",
+   "value": "2"
+  },
+  {
+   "select": "#g74-icon",
+   "value": "⭐"
+  },
+  {
+   "select": "#g74-color",
+   "value": "#d6336c"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(14)",
+  "contains": "72 adesivos prontos para imprimir."
+ },
+ "inherit": false
+}

@@ -2695,7 +2695,8 @@ function sesFetch_(method, path, query, payload) {
 function sesSend_(m) {
   var mime = buildMime_(m, SES_FROM);
   var r = sesFetch_('POST', '/v2/email/outbound-emails', '', JSON.stringify({
-    FromEmailAddress: SES_FROM, Destination: { ToAddresses: [oneLine_(m.to)] },
+    // 30.12.2026: הפרמטר הזה דורס את כותרת From, ולכן השם חייב להיות גם בו (אחרת מוצג רק "gilad")
+    FromEmailAddress: mimeWord_(m.name || CFG.OWNER_NAME).replace(/\r\n /g, ' ') + ' <' + SES_FROM + '>', Destination: { ToAddresses: [oneLine_(m.to)] },
     Content: { Raw: { Data: Utilities.base64Encode(mime, Utilities.Charset.UTF_8) } } }));
   var code = r.getResponseCode();
   if (code < 200 || code > 299) { var e = new Error('SES ' + code + ' ' + String(r.getContentText()).slice(0, 200)); e.sesCode = code; throw e; }

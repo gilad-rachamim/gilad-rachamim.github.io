@@ -67,18 +67,18 @@
         candle: down(new Date(new H.Zmanim(gl, fri, false).sunset().getTime() - mins * 60000)),
         havdala: up(new H.Zmanim(gl, sat, false).tzeit(8.5)),
         rt: up(new Date(new H.Zmanim(gl, sat, false).sunset().getTime() + 72 * 60000)),
-        hdate: hd.renderGematriya(true), name: '', title: 'Шаббат', notes: []
+        hdate: hd.renderGematriya(true), name: '', title: 'Шабат', notes: []
       };
       try {
         var sd = H.getSedra(hd.getFullYear(), true).lookup(hd);
-        if (!sd.chag) { w.name = sd.parsha.map(he).join('-'); w.title = 'Шаббат, глава ' + w.name; }
+        if (!sd.chag) { w.name = sd.parsha.map(he).join('-'); w.title = 'Шабат, глава ' + w.name; }
         else {
           var e = chagOn(sat);
-          if (e) { w.name = ((e.getFlags() & H.flags.CHOL_HAMOED) ? 'Холь а-моэд ' : '') + he(e.basename()); w.title = 'Шаббат ' + w.name; }
+          if (e) { w.name = ((e.getFlags() & H.flags.CHOL_HAMOED) ? 'Холь а-моэд ' : '') + he(e.basename()); w.title = 'Шабат ' + w.name; }
         }
         var ef = chagOn(fri), es = chagOn(add(sat, 1));
         if (ef && (ef.getFlags() & H.flags.CHAG)) w.notes.push('Эта пятница – праздничный день (' + he(ef.basename()) + ').');
-        if (es && (es.getFlags() & H.flags.CHAG)) w.notes.push('На исходе этого шаббата начинается праздник (' + he(es.basename()) + ').');
+        if (es && (es.getFlags() & H.flags.CHAG)) w.notes.push('На исходе этого шабата начинается праздник (' + he(es.basename()) + ').');
       } catch (x) {}
       return w;
     }
@@ -99,36 +99,36 @@
     }
     function countText(w, now) {
       if (!now) return '';
-      if (now < w.candle) return 'Шаббат наступает через ' + span(w.candle - now);
-      if (now < w.havdala) return 'Шаббат шалом! Шаббат выходит через ' + t(w.havdala);
+      if (now < w.candle) return 'Шабат наступает через ' + span(w.candle - now);
+      if (now < w.havdala) return 'Шабат шалом! Шабат выходит через ' + t(w.havdala);
       return '';
     }
     // ---- HTML (משמש גם את הדף החי וגם את המחולל) ----
     function heroHtml(w, where, now) {
       var c = countText(w, now);
       return '<h2 class="sb-h">' + w.title + '</h2>' +
-        '<p class="sb-st">' + where + ' · Шаббат, ' + w.hdate + ' (' + dm(w.sat) + '.' + w.sat.getFullYear() + ')</p>' +
-        '<div class="sb-two"><div><strong>Начало шаббата</strong><b>' + t(w.candle) + '</b><span>Зажигание свечей, пятница ' + dm(w.fri) + '<br>' + w.mins + ' мин до заката</span></div>' +
-        '<div><strong>Исход шаббата</strong><b>' + t(w.havdala) + '</b><span>Моцаэй шаббат ' + dm(w.sat) + '<br>выход звёзд</span><span class="sb-rt">по рабейну Таму: <bdi>' + t(w.rt) + '</bdi></span></div></div>' +
+        '<p class="sb-st">' + where + ' · Шабат, ' + w.hdate + ' (' + dm(w.sat) + '.' + w.sat.getFullYear() + ')</p>' +
+        '<div class="sb-two"><div><strong>Начало шабата</strong><b>' + t(w.candle) + '</b><span>Зажигание свечей, пятница ' + dm(w.fri) + '<br>' + w.mins + ' мин до заката</span></div>' +
+        '<div><strong>Исход шабата</strong><b>' + t(w.havdala) + '</b><span>Моцаэй шабат ' + dm(w.sat) + '<br>выход звёзд</span><span class="sb-rt">по рабейну Таму: <bdi>' + t(w.rt) + '</bdi></span></div></div>' +
         (c ? '<p class="sb-count">' + c + '</p>' : '') +
         w.notes.map(function (n) { return '<p class="sb-note">' + n + '</p>'; }).join('');
     }
     function weeksHtml(list) {
-      return '<table class="sb-tbl"><thead><tr><th scope="col">Шаббат</th><th scope="col" class="c">Начало</th><th scope="col" class="c">Исход</th><th scope="col" class="c rt"><abbr title="по рабейну Таму">Р. Там</abbr></th></tr></thead><tbody>' +
+      return '<table class="sb-tbl"><thead><tr><th scope="col">Шабат</th><th scope="col" class="c">Начало</th><th scope="col" class="c">Исход</th><th scope="col" class="c rt"><abbr title="по рабейну Таму">Р. Там</abbr></th></tr></thead><tbody>' +
         list.map(function (w, i) {
-          return '<tr' + (i === 0 ? ' class="now"' : '') + '><th scope="row">' + (w.name || 'Шаббат') + '<small>' + w.hdate + ' · ' + dm(w.sat) + '</small></th><td class="t">' + t(w.candle) + '</td><td class="t">' + t(w.havdala) + '</td><td class="t rt">' + t(w.rt) + '</td></tr>';
+          return '<tr' + (i === 0 ? ' class="now"' : '') + '><th scope="row">' + (w.name || 'Шабат') + '<small>' + w.hdate + ' · ' + dm(w.sat) + '</small></th><td class="t">' + t(w.candle) + '</td><td class="t">' + t(w.havdala) + '</td><td class="t rt">' + t(w.rt) + '</td></tr>';
         }).join('') + '</tbody></table>';
     }
     function citiesHtml(fri) {
-      return '<table class="sb-tbl"><thead><tr><th scope="col">Город</th><th scope="col" class="c">Начало шаббата</th><th scope="col" class="c">Исход шаббата</th><th scope="col" class="c rt">Рабейну Там</th></tr></thead><tbody>' +
+      return '<table class="sb-tbl"><thead><tr><th scope="col">Город</th><th scope="col" class="c">Начало шабата</th><th scope="col" class="c">Исход шабата</th><th scope="col" class="c rt">Рабейну Там</th></tr></thead><tbody>' +
         CITIES.map(function (c) {
           var w = week(c[3], c[4], fri, c[5]);
           return '<tr><th scope="row"><a href="' + HOME + c[0] + '/">' + c[1] + '</a></th><td class="t">' + t(w.candle) + '</td><td class="t">' + t(w.havdala) + '</td><td class="t rt">' + t(w.rt) + '</td></tr>';
         }).join('') + '</tbody></table>';
     }
     function shareText(w, where, url) {
-      return w.title + ' (' + w.hdate + ')\n' + where + '\n\nНачало шаббата (зажигание свечей): ' + t(w.candle) + '\nИсход шаббата: ' + t(w.havdala) + '\nИсход шаббата по рабейну Таму: ' + t(w.rt) +
-        (w.notes.length ? '\n' + w.notes.join('\n') : '') + '\n\nВремя шаббата по городам: ' + url;
+      return w.title + ' (' + w.hdate + ')\n' + where + '\n\nНачало шабата (зажигание свечей): ' + t(w.candle) + '\nИсход шабата: ' + t(w.havdala) + '\nИсход шабата по рабейну Таму: ' + t(w.rt) +
+        (w.notes.length ? '\n' + w.notes.join('\n') : '') + '\n\nВремя шабата по городам: ' + url;
     }
     return { t: t, dm: dm, add: add, week: week, weeks: weeks, firstFriday: firstFriday, heroHtml: heroHtml, weeksHtml: weeksHtml, citiesHtml: citiesHtml, shareText: shareText, countText: countText };
   }
@@ -173,9 +173,9 @@
     $('sb-res').innerHTML = C.heroHtml(w, p.name, now);
     $('sb-weeks').innerHTML = C.weeksHtml(list);
     $('sb-more').hidden = shown >= 60;
-    if ($('sb-cities')) { $('sb-cities').innerHTML = C.citiesHtml(fri); var cap = $('sb-cities-h'); if (cap) cap.textContent = 'Время шаббата во всех городах, ' + w.title.replace(/^שבת /, '') + ' (' + C.dm(w.sat) + ')'; }
+    if ($('sb-cities')) { $('sb-cities').innerHTML = C.citiesHtml(fri); var cap = $('sb-cities-h'); if (cap) cap.textContent = 'Время шабата во всех городах, ' + w.title.replace(/^שבת /, '') + ' (' + C.dm(w.sat) + ')'; }
     lastText = C.shareText(w, p.name, location.origin + p.url);
-    lastSay = p.name + ', ' + w.title + ': начало шаббата ' + C.t(w.candle) + ', исход шаббата ' + C.t(w.havdala) + ', по рабейну Таму ' + C.t(w.rt);
+    lastSay = p.name + ', ' + w.title + ': начало шабата ' + C.t(w.candle) + ', исход шабата ' + C.t(w.havdala) + ', по рабейну Таму ' + C.t(w.rt);
     $('sb-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lastText);
     diff(p, w, mins);
   }
@@ -191,7 +191,7 @@
     var dOut = Math.round((z(p.lat, p.lon, w.sat).tzeit(8.5) - z(c[3], c[4], w.sat).tzeit(8.5)) / 1000);
     var cw = C.week(c[3], c[4], w.fri, mins);
     function sec(n) { if (n === 0) return 'в ту же секунду'; var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' мин' + (s ? ' и ' + s + ' с' : '') : s + ' сек.') + (n < 0 ? ' раньше' : ' позже'); }
-    el.innerHTML = 'По сравнению с центром города ' + c[1] + ': закат в пятницу у вас ' + sec(dSet) + ', а исход шаббата ' + sec(dOut) + '. В центре города: зажигание <bdi>' + C.t(cw.candle) + '</bdi>, исход <bdi>' + C.t(cw.havdala) + '</bdi>.' +
+    el.innerHTML = 'По сравнению с центром города ' + c[1] + ': закат в пятницу у вас ' + sec(dSet) + ', а исход шабата ' + sec(dOut) + '. В центре города: зажигание <bdi>' + C.t(cw.candle) + '</bdi>, исход <bdi>' + C.t(cw.havdala) + '</bdi>.' +
       (C.t(cw.candle) !== C.t(w.candle) || C.t(cw.havdala) !== C.t(w.havdala) ? ' <b>У вас время получается на другой минуте.</b>' : ' По минутам время совпадает.') +
       (p.ref[1] > 10 ? ' (вы примерно в ' + Math.round(p.ref[1]) + ' км от города ' + c[1] + ', поэтому зажигание – за 20 минут. Можно изменить ниже.)' : '');
     el.hidden = false;

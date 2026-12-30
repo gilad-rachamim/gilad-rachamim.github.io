@@ -1,0 +1,17 @@
+{
+ "steps": [
+  {
+   "select": "#g101i-level",
+   "value": "7"
+  },
+  {
+   "click": "[data-gal101i-new]"
+  }
+ ],
+ "page": "/kelim/chashiva/hevdelim/en/",
+ "expect": {
+  "selector": "[data-gal101i-left]",
+  "contains": "Found 0 out of 7"
+ },
+ "inherit": false
+}
