@@ -7,8 +7,8 @@
   }
  ],
  "expect": {
-  "selector": "main",
-  "matches": "[Tt]rum|[Mm]aasr"
+  "selector": "[data-tm=\"res\"]",
+  "matches": "\\S[\\s\\S]{40}"
  },
  "timeout": 30
 }

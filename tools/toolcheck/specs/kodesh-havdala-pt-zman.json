@@ -1,0 +1,20 @@
+{
+ "page": "/kodesh/havdala/pt/",
+ "inherit": false,
+ "steps": [],
+ "expect": {
+  "selector": "#hv-res",
+  "matches": "Saída do Shabat"
+ },
+ "heavy": [
+  {
+   "block": "*/kodesh-havdala-worker.js*",
+   "error": {
+    "selector": "#hv-res",
+    "matches_pt": "Carregando o horário"
+   },
+   "within": 60
+  }
+ ],
+ "timeout": 60
+}
