@@ -50,8 +50,8 @@ test('דלוק: יוצא דרך SES עם Raw, שולח מהתת-דומיין ו�
   t.out();
   assert.strictEqual(t.world.gmail.length, 0);
   const body = JSON.parse(t.world.calls[0].o.payload), mime = Buffer.from(body.Content.Raw.Data, 'base64').toString('utf8');
-  assert.strictEqual(body.FromEmailAddress, 'gilad@mail.hakelim.com');
-  assert.ok(mime.includes('<gilad@mail.hakelim.com>') && mime.includes('List-Unsubscribe-Post') && mime.includes('Reply-To: gilad4049@gmail.com'));
+  assert.ok(/^(=\?UTF-8\?B\?[A-Za-z0-9+\/=]+\?= )+<gilad@mail\.hakelim\.com>$/.test(body.FromEmailAddress), body.FromEmailAddress);
+  assert.ok(mime.includes('<gilad@mail.hakelim.com>') && mime.includes('List-Unsubscribe-Post') && mime.includes('Reply-To: gilad@hakelim.com'));
   assert.strictEqual(t.world.props['ses-days'], '1');
 });
 
