@@ -1,0 +1,24 @@
+{
+ "page": "/kodesh/parasha/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pb-d",
+   "value": "2015-03-10"
+  },
+  {
+   "click": "#pb-go"
+  }
+ ],
+ "expect": {
+  "selector": "#pb-out",
+  "matches": "20\\d\\d"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}
