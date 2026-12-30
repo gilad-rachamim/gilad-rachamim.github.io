@@ -16,11 +16,29 @@
  },
  "mock": [
   {
+   "url": "*127.0.0.1:8796/*",
+   "json": {
+    "ok": false,
+    "error": "Test server reply"
+   }
+  },
+  {
    "url": "*workers.dev/*",
    "json": {
     "ok": false,
     "error": "Test server reply"
    }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*127.0.0.1:8796/*",
+   "error": {
+    "selector": "#kp-cerr",
+    "matches": "No connection",
+    "matches_en": "No connection to the server"
+   },
+   "within": 30
   }
  ]
 }
