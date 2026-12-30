@@ -6,7 +6,7 @@
   if (!C) return;
   var M = TR.m, DB = TR.db, acts = TR.acts, esc = C.esc, btn = C.btn;
   var PAGE = 'https://hakelim.com/kelim/briut/tik-refui/';
-  var WEEK = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
+  var WEEK = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
   var LATE = 30; // כמה דקות אחרי השעה עוד מזכירים
 
   function st() { return TR.state; }

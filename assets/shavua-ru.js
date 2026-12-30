@@ -101,7 +101,7 @@
     var src = 'из урока "' + title + '"' + (par ? ' (' + par + ')' : '');
     if (d === 0) lines.push('Хорошей недели! 🌱', 'На этой неделе учимся вместе: каждый день по фразе ' + src + '. ' + (idxs.length > 1 ? 'Первые:' : 'Первая:'));
     else if (d < 5) lines.push('Доброе утро! ☀️', (idxs.length > 1 ? 'Фразы на сегодня ' : 'Фраза на сегодня ') + src + ':');
-    else lines.push('Шабат шалом! 🕯️', 'В честь шабата: урок "' + title + '" полностью – в листке для печати и в коротком видео с фразами недели.');
+    else lines.push('Шаббат шалом! 🕯️', 'В честь шаббата: урок "' + title + '" полностью – в листке для печати и в коротком видео с фразами недели.');
     lines.push('');
     idxs.forEach(function (i) { lines.push('*' + q(sel[i]) + '*'); });
     if (idxs.length) lines.push('');
@@ -200,7 +200,7 @@
     if (!eng) return;
     var list = [{ kind: 'title', text: val('title') || 'Двар Тора', sub: val('par') }];
     sel.forEach(function (t) { list.push({ kind: 'text', text: t }); });
-    list.push({ kind: 'end', text: val('rav') || 'Шабат шалом', sub: val('foot') });
+    list.push({ kind: 'end', text: val('rav') || 'Шаббат шалом', sub: val('foot') });
     eng.setSlides(list, { extra: val('par') });
     $('sv-vinfo').textContent = list.length + ' слайдов · ≈' + Math.round(eng.total()) + ' секунд';
   }

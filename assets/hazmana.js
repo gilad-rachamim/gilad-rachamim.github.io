@@ -213,7 +213,7 @@
   // מחרוזות של נוסח ההזמנה עצמה לפי שפת הנוסח (ולא לפי שפת הדף)
   function TL(d, o) { return o[lgOf(d)] || o.he; }
   var DAYS_X = {
-    ru: ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в шабат'],
+    ru: ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в шаббат'],
     en: ['on Sunday', 'on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Shabbat'],
     fr: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'Chabbat']
   };

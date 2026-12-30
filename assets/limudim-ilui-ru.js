@@ -15,8 +15,8 @@
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function today() { return ymd(new Date()); }
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
-  var DAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'шабат'];
-  function dayLabel(s) { var d = parse(s); var w = d.getDay(); return (w === 6 ? 'шабат' : '' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
+  var DAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'шаббат'];
+  function dayLabel(s) { var d = parse(s); var w = d.getDay(); return (w === 6 ? 'шаббат' : '' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
   function gem(n) {
     var ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
     var s = '';

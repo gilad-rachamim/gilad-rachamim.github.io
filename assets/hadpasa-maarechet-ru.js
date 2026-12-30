@@ -5,7 +5,7 @@
   var OLD = 'kelim_maarechet_shaot', KEY = 'kelim_maarechet_v2';
   var LG = (document.documentElement.lang || 'he').slice(0, 2);
   function tx(d) { return d[LG] !== undefined ? d[LG] : d.he; }
-  var DAYS = tx({ he: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'],
+  var DAYS = tx({ he: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'],
     en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     fr: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
     ru: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"] });
