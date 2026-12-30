@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hatarat-nedarim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Neder na hora da raiva\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
