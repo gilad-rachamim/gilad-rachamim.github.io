@@ -30,6 +30,7 @@ CSS = """<style>
 .pr-hkform input,.pr-hkform select{width:100%;min-height:48px;border-radius:10px;border:2px solid #8fa3d9;background:#fff;color:#0b1330;padding:0 12px;font-size:1rem}
 .pr-micro{font-size:.9rem;text-align:center}.pr-ok{font-weight:800;font-size:1.1rem}.pr-hkbig a.pr-line{background:#fff}.pr-hkbig .pr-copy{background:#ffc400;color:#001a5c}
 .pr-gifts{font-size:1.25rem;font-weight:900;margin:1.2rem 0 .3rem}
+.pr-quote{border:4px solid #ffc400;background:#001a5c;color:#fff;text-align:center}.pr-quote blockquote{border:0;background:#fff6d6;color:#0b1330;font-size:1.15rem;line-height:1.5;margin:0;padding:12px}.pr-quote mark{background:#ffc400;color:#001a5c;font-weight:900}.pr-quote p{color:#ffc400;font-weight:700;margin:.5rem 0 0}
 .pr-by{text-align:center;font-weight:700;margin:.6rem 0 .2rem}.pr-ded{border:2px solid #c9a227;background:#fffaf0}
 </style>"""
 
@@ -103,6 +104,10 @@ landing = f"""
 </form>
 <img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
 <p class="pr-by">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
+<section class="pr-card pr-quote" aria-label="המלצה על הערכה">
+<blockquote>“אני רוצה לציין שקיבלתי לפני שבוע את הדפים של הפרשה <mark>וכל המשפחה נהנת מאד</mark>, היו  חידושים מענינים.<br>יישר כוח ותודה”</blockquote>
+<p>מתוך הודעה שקיבלנו</p>
+</section>
 <!--include:kurs-mini-parasha-->
 
 <section class="pr-card" aria-labelledby="in-h">
