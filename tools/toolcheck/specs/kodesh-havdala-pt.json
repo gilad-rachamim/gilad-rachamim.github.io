@@ -10,5 +10,15 @@
   "selector": "[data-pk=\"res\"]",
   "matches": "\\S[\\s\\S]{60}"
  },
- "timeout": 30
+ "timeout": 30,
+ "heavy": [
+  {
+   "block": "*/kodesh-havdala-worker.js*",
+   "error": {
+    "selector": "#hv-res",
+    "matches_pt": "Carregando|Não foi possível"
+   },
+   "within": 60
+  }
+ ]
 }

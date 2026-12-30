@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/brachot/bracha-acharona/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g54-q]",
+   "value": "arroz"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g54-res], .g54-res, main",
+  "matches": "[Bb]rach|[Bb]ênção"
+ },
+ "timeout": 30
+}

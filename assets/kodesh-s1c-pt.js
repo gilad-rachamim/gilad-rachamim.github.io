@@ -189,6 +189,7 @@
     // החישוב רץ ב-Worker, כדי שספריית הלוח (כבדה) לא תחסום את הדף בטעינה
     var wk = null;
     try { wk = new Worker("/assets/kodesh-havdala-worker.js"); } catch (e) {}
+    if (wk) wk.onerror = function () { res.textContent = "Não foi possível calcular o horário. Atualize a página."; };
     if (wk) wk.onmessage = function (m) {
       var r = m.data, c = CITIES.filter(function (x) { return x[0] === r.id; })[0];
       if (!c || r.id !== sel.value) return;
