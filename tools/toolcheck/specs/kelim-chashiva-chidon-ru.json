@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/chidon/ru/",
+ "steps": [
+  {
+   "click": "[data-m=practice]"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-q",
+  "matches": "(?i)вопрос"
+ },
+ "timeout": 40,
+ "inherit": false
+}

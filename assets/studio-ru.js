@@ -198,7 +198,7 @@
       T({ x: 80, w: 890, y: 250, h: 50, text: 'Фотограф мероприятий', size: 40, weight: 400, color: '#efe6d2', font: 'Assistant', align: 'right' }),
       T({ x: 80, w: 890, y: 360, h: 100, text: '050-0000000\nexample@mail.com', size: 34, weight: 400, color: '#efe6d2', font: 'Assistant', align: 'right', lh: 1.4 })] },
     // ---- חגים ----
-    { g: 'Праздники и шабат', n: 'Рош а-Шана', w: 1080, h: 1350, bg: BG('#5a0f1c', '#8e1b2c'), els: () => [
+    { g: 'Праздники и шабат', n: 'Рош ха-Шана', w: 1080, h: 1350, bg: BG('#5a0f1c', '#8e1b2c'), els: () => [
       S('rect', { x: 50, y: 50, w: 980, h: 1250, fill: null, stroke: '#dcbb74', sw: 3, radius: 30 }),
       I('pomegranate', { x: 440, y: 140, w: 200, h: 200, fill: '#dcbb74' }),
       T({ y: 390, text: 'Хорошего и сладкого\nгода', size: 150, weight: 400, color: '#fbf5e7', font: 'Suez One', lh: 1.05 }),

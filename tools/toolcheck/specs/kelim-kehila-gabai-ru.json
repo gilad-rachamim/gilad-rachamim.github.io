@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/kehila/gabai/ru/",
+ "steps": [
+  {
+   "fill": "#gb-new",
+   "value": "проверка: пригласить хазана"
+  },
+  {
+   "click": "#gb-add button"
+  }
+ ],
+ "expect": {
+  "selector": "#gb-list",
+  "matches": "пригласить хазана"
+ },
+ "timeout": 40,
+ "inherit": false
+}

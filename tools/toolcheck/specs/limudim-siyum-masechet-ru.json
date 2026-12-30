@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/siyum-masechet/ru/",
+ "steps": [
+  {
+   "fill": "#sm-names",
+   "value": "Шмуэль\nДавид"
+  },
+  {
+   "click": "#sm-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-view",
+  "matches": "Шмуэль"
+ },
+ "timeout": 40,
+ "inherit": false
+}

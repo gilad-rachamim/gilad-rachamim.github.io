@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/ilui/ru/",
+ "steps": [
+  {
+   "fill": "#il-n",
+   "value": "יעקב"
+  },
+  {
+   "fill": "#il-par",
+   "value": "שרה"
+  },
+  {
+   "click": "button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#il-out",
+  "matches": "[а-я]{4}"
+ },
+ "timeout": 40,
+ "inherit": false
+}
