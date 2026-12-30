@@ -2262,7 +2262,7 @@ def tool_perks(html, url_path, meta, site):
     """דף כלי נקי: תגית תחום, שלושת היתרונות וכפתור מועדפים מתחת לכותרת (בבנייה, כדי שלא תהיה קפיצה)"""
     if (not site or site == "kelim" and url_path == "/kelim/") or meta.get("lang") or meta.get("bare") or meta.get("noindex") or seo_is_hub(url_path):
         return html
-    if "<main" not in html or "k-perks" in html or 'data-tool$="_home"' in html or str(meta.get("tool", "")).endswith("_home"):
+    if meta.get("no_perks") or "<main" not in html or "k-perks" in html or 'data-tool$="_home"' in html or str(meta.get("tool", "")).endswith("_home"):
         return html
     if url_path.rstrip("/").rsplit("/", 1)[-1] in SEO_SKIP or url_path.startswith(("/nefesh/rega/", "/kelim/pratiut", "/kelim/takanon", "/kelim/negishut")):
         return html
