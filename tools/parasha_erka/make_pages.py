@@ -68,7 +68,7 @@ data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן
 
 # הקדשת השבוע בראש הדף, בנפרד ממדור ההקדשה לעילוי נשמת שבהמשך
 ded = (d.get("dedication") or "").strip()
-ded_html = f'<p class="pr-card pr-ded pr-by">{e(ded)}</p>' if ded else ""
+ded_html = f'<p class="pr-card pr-ded pr-by">{e(" · ".join(x.strip() for x in ded.split(";")))}</p>' if ded else ""
 
 def kit_date():
     """תאריך השבת של הערכה שבדף, לפי שם ה-PDF ב-PARASHA_KITS. נשלח בטופס, כדי שהנרשם יקבל את מה שראה."""
@@ -221,8 +221,9 @@ thanks = f"""
 </section>
 
 <section class="pr-card pr-hkbig" aria-labelledby="hk-h">
-<h2 id="hk-h">🕯️ הקדישו את העלון הקרוב ליקיריכם</h2>
-<p>לעילוי נשמת, לרפואה או להצלחה. השם שלכם יופיע במסגרת בראש הערכה, במייל שנשלח לכל המשפחות ובדפי פרשת השבוע באתר.</p>
+<h2 id="hk-h">🕯️ ליל שבת, המשפחה סביב השולחן</h2>
+<p>פותחים את הערכה, ובראשה השם שיקר לכם: לעילוי נשמת, לרפואה או להצלחה. והלימוד, בכל בית שקיבל אותה, מוקדש לשם הזה.</p>
+<p><b>רוצים להקדיש גם אתם? הצטרפו כשותפים במיזם, בכל סכום שמתאים לכם.</b></p>
 <p class="pr-hkprev" aria-live="polite">דברי התורה השבוע מוקדשים<br><b id="hk-prev">לעילוי נשמת …</b></p>
 <form id="hk-form" class="pr-hkform" action="{SCRIPT}" method="POST">
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
@@ -231,7 +232,7 @@ thanks = f"""
 <label>איזה עלון?<select name="week">{weeks()}</select></label>
 <label>השם שלכם<input name="name" type="text" maxlength="60" required autocomplete="name"></label>
 <label>טלפון, לאישור הנוסח<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
-<button class="mt-btn mt-gold" type="submit">הקדישו את העלון</button>
+<button class="mt-btn mt-gold" type="submit">הקדישו את השבת הקרובה</button>
 <p class="pr-micro">בכל סכום, למשל 18 ₪ או 36 ₪. הערכה נשארת בחינם לכולם. מיזם חסד, בלי כוונת רווח.</p>
 </form>
 <div id="hk-pay" hidden tabindex="-1">
