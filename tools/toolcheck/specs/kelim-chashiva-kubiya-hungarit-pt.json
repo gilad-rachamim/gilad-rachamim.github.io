@@ -2,12 +2,16 @@
  "page": "/kelim/chashiva/kubiya-hungarit/pt/",
  "steps": [
   {
-   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > button:nth-child(3)"
+   "click": ".g88-time"
+  },
+  {
+   "click": ".g88-time"
   }
  ],
  "expect": {
-  "selector": "#main",
-  "contains": "1.31"
+  "selector": "main",
+  "contains": "Resolveu: 1"
  },
- "inherit": false
+ "inherit": false,
+ "timeout": 20
 }
