@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/chashiva/tzviya-misparim/pt/",
+ "steps": [
+  {
+   "select": "#cz-det",
+   "value": "2"
+  },
+  {
+   "fill": "#cz-title",
+   "value": "Ana"
+  },
+  {
+   "click": "#cz-srcs > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,38 @@
+{
+ "page": "/kelim/hadpasa/maarechet-shaot/pt/",
+ "steps": [
+  {
+   "select": "#ms-rows",
+   "value": "6"
+  },
+  {
+   "fill": "#ms-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-host > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-host > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-host > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(4) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-host > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(5) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "#ms-profiles > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

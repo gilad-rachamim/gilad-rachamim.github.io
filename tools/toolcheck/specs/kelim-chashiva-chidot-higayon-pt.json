@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/chashiva/chidot/higayon/pt/",
+ "steps": [
+  {
+   "fill": "#g4-q",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O que é um enigma de lógica"
+ },
+ "inherit": false,
+ "timeout": 20
+}

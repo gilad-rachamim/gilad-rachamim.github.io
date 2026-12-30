@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_tash_fr",
+ "title": "Mots croisés cryptiques en hébreu : résolvez-la",
+ "description": "Une grille de mots croisés cryptiques en hébreu chaque jour. Après chaque résolution, une explication du fonctionnement de la définition. Résolvez-la !",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre un cryptique et des mots croisés classiques ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans des mots croisés classiques, la définition est une simple explication du mot. Dans un cryptique, la définition est une énigme : une partie donne le sens, et une autre joue avec les lettres.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifie « mélangé » dans un mot croisé cryptique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est le signe d'un anagramme : réorganisez les lettres d'un mot qui figure dans la définition, et vous obtenez la réponse.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une explication de la solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après chaque solution, une explication montre comment la définition fonctionne, pour que vous appreniez à résoudre seul.\"}}, {\"@type\": \"Question\", \"name\": \"Les mots croisés sont-ils gratuits ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuits, sans publicité et sans inscription, avec un nouveau mots croisés chaque jour.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un tashbetz higayon (mots croisés cryptique) ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est un autre nom du tashchetz : des mots croisés dont les définitions sont des énigmes à jeux de mots plutôt que des définitions de dictionnaire.\"}}, {\"@type\": \"Question\", \"name\": \"Comment commencer à résoudre une grille de mots croisés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Commencez par les mots courts, cherchez une décomposition ou un anagramme dans la définition, et utilisez les lettres des mots croisés.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une nouvelle grille quotidienne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Une nouvelle grille paraît chaque jour, la même pour tous les solveurs, pour que vous puissiez comparer vos temps avec vos amis. Il existe aussi des grilles par niveau.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une grille facile pour débutants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Commencez au niveau facile, et pour chaque définition vous pouvez voir une explication de la manière dont la réponse a été trouvée.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-tashchetz-fr.js\" defer></script>",
+ "og_title": "Mots croisés cryptiques quotidiens (en hébreu)",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/fr/"
+  ],
+  [
+   "Mots croisés cryptiques",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mots croisés cryptiques en hébreu</h1>
+  <p class="sub">Une grille cryptique : chaque définition cache une petite énigme. Une partie donne le sens, et l'autre joue avec les lettres. Une fois la grille résolue, une explication montre comment elle fonctionnait.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ts-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ La cryptique du jour</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Grilles dans l'ordre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="ts-lvlbox" hidden><div class="ch-chips" id="ts-levels"></div><p class="ch-hint">Chaque grille résolue débloque la suivante.</p></div>
+  <div class="ch-done-today" id="ts-today" hidden></div>
+  <div class="ch-bar"><span id="ts-label"></span><span>⏱ <b id="ts-time">0:00</b></span></div>
+  <div class="ts-cur" id="ts-cur" aria-live="polite"></div>
+  <div class="ts-grid" id="ts-grid" aria-label="Grille de mots croisés"></div>
+  <div class="ts-kb" id="ts-kb" dir="rtl">
+    <div><button type="button" data-l="Kof">Kof</button><button type="button" data-l="R">R</button><button type="button" data-l="A">A</button><button type="button" data-l="Tet">Tet</button><button type="button" data-l="et le">et le</button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="Pé">Pé</button></div>
+    <div><button type="button" data-l="Chin">Chin</button><button type="button" data-l="Dalet">Dalet</button><button type="button" data-l="Guimel">Guimel</button><button type="button" data-l="Kaf">Kaf</button><button type="button" data-l="Ayin">Ayin</button><button type="button" data-l="Y">Y</button><button type="button" data-l="Het">Het</button><button type="button" data-l="Lamed">Lamed</button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" data-l="Zayin">Zayin</button><button type="button" data-l="Samekh">Samekh</button><button type="button" data-l="Bet">Bet</button><button type="button" data-l="H">H</button><button type="button" data-l="Noun">Noun</button><button type="button" data-l="Mem">Mem</button><button type="button" data-l="Tsadi">Tsadi</button><button type="button" data-l="Tav">Tav</button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Suppression">⌫</button></div>
+  </div>
+  <div class="ch-tools"><button type="button" id="ts-hint">💡 Une lettre</button><button type="button" id="ts-reveal">👁 Révéler un mot</button><button type="button" id="ts-check">✓ Vérifier</button></div>
+  <p class="ch-msg" id="ts-msg" aria-live="polite"></p>
+  <div id="ts-win"></div>
+  <div class="ts-clues"><div><h3>Horizontal</h3><ol id="ts-across"></ol></div><div><h3 id="ts-down-h">Vertical</h3><ol id="ts-down"></ol></div></div>
+  <details class="ch-how"><summary>Comment résoudre une grille cryptique ?</summary><ul>
+    <li><b>Double définition :</b> Deux indices pour le même mot, et les deux sont justes.</li>
+    <li><b>Anagramme :</b> Réarrangez les lettres d'un mot de la définition (un anagramme).</li>
+    <li><b>Renversé / à rebours :</b> Lisez un mot de la fin vers le début.</li>
+    <li><b>Charade :</b> Assemblez des morceaux. « Comme » se réduit parfois à la lettre hébraïque kaf.</li>
+    <li><b>Enveloppe / à l'intérieur :</b> Un mot se place à l'intérieur d'un autre.</li>
+    <li>Le nombre entre parenthèses indique le nombre de lettres de la réponse. Les lettres finales de l'hébreu (mem, noun, kaf...) se comptent comme les lettres ordinaires.</li>
+    <li>Touchez une case ou une définition, puis tapez sur le clavier à l'écran. Toucher de nouveau une case commune permet de passer de l'horizontal au vertical.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mots croisés cryptiques en hébreu : comment les résoudre</h2>
+  <p>Le tashchetz est une grille de mots croisés cryptiques en hébreu, où chaque définition est une petite énigme. Il convient à ceux qui aiment les mots et les jeux de langage, et à quiconque veut apprendre à résoudre les cryptiques depuis le début, car après chaque grille une explication montre comment fonctionnait la définition. Toutes les définitions proposées ici (en hébreu) sont originales.</p>
+  <h3>Types d'indices</h3>
+  <p>Dans une définition cryptique, une partie donne le sens et une autre joue avec les lettres. Double définition : deux indices pour le même mot, et les deux sont justes. Anagramme : réarrangez les lettres d'un mot de la définition. Renversé : lisez un mot de la fin vers le début. Charade : assemblez plusieurs morceaux en un seul mot, et « comme » se réduit parfois à la lettre hébraïque kaf. Enveloppe : un mot se place à l'intérieur d'un autre. Le nombre entre parenthèses indique le nombre de lettres de la réponse.</p>
+  <h3>Comment jouer ici</h3>
+  <p>Choisissez la cryptique du jour, identique pour tous les joueurs, ou les grilles dans l'ordre, où chaque grille résolue débloque la suivante. Touchez une case ou une définition et tapez sur le clavier à l'écran. Toucher de nouveau une case commune permet de passer de l'horizontal au vertical. Bloqué ? Vous pouvez obtenir une lettre, révéler un mot entier ou vérifier ce que vous avez écrit. Les lettres finales de l'hébreu se comptent comme les lettres ordinaires.</p>
+  <h3>À qui s'adresse-t-il</h3>
+  <p>Les mots croisés cryptiques proposés ici (en hébreu) conviennent à ceux qui n'en ont jamais résolu, comme à ceux qui connaissent déjà la méthode. Dans les grilles dans l'ordre, vous avancez une grille à la fois, et l'explication après chaque résolution vous apprend les astuces. C'est aussi une façon agréable d'enrichir votre hébreu. Gratuit, sans publicité et sans inscription.</p>
+  <h2>Mots croisés cryptiques et mots croisés classiques : quelle différence ?</h2>
+  <p>Dans une grille classique en hébreu (tashbetz), la définition dit exactement ce qu'est le mot : « une ville du nord » est Tzfat (Safed). Dans un tashchetz, appelé aussi mots croisés cryptiques, la définition est une énigme : elle contient un jeu de langage, et seul celui qui trouve l'astuce atteint la réponse. Une cryptique prend donc plus de temps, mais le moment où la réponse « tombe » est ce qui accroche les joueurs.</p>
+  <h3>Les cinq types d'indices les plus courants</h3>
+  <p><b>Découper un mot :</b> Divisez la réponse en deux petits mots, par exemple « mikhtav » (lettre) lu « mi-ktav » (depuis l'écriture). <b>Mélange de lettres :</b> Réarrangez les lettres d'un mot de la définition. <b>Mot caché :</b> La réponse se cache dans une suite de plusieurs mots de la définition. <b>Double sens :</b> Un mot à deux sens, par exemple « cha'ar », qui désigne à la fois une porte de ville et la page de titre d'un livre. <b>Son semblable :</b> Des mots qui se prononcent de la même façon mais s'écrivent différemment. Chaque définition de l'outil comporte une explication indiquant l'astuce utilisée.</p>
+  <h3>Conseils de mots croisés cryptiques pour débutants</h3>
+  <p>Commencez par les mots courts, qui offrent moins de possibilités. Regardez le nombre de lettres entre parenthèses, et vérifiez si la définition suggère de découper le mot. Une lettre déjà connue grâce à un mot croisé aide beaucoup, alors alternez entre horizontal et vertical. Et si vous bloquez, prenez un indice plutôt que de révéler le mot entier.</p>
+  <h3>Mots croisés cryptiques en ligne plutôt que dans le journal</h3>
+  <p>Les mots croisés cryptiques du journal du week-end sont une tradition israélienne bien ancrée. Ici, vous pouvez les résoudre sur votre téléphone, sans attendre le journal, avec une vérification pour chaque mot et une explication pour chaque définition.</p>
+  <h3>Exemples de définitions cryptiques</h3>
+  <p>Une définition comme « Il n'a pas de fin, mais il a un commencement » indique un mot auquel il manque sa dernière lettre. Une définition comme « Un propriétaire sans toit » peut suggérer de retirer une lettre au début d'un mot. Et des mots comme « mélangé », « cassé » ou « nouveau » dans une définition sont généralement le signe d'une anagramme. Plus vous résolvez de grilles, plus vite vous repérerez ces indices, et chaque solution de l'outil explique précisément comment la définition est construite.</p>
+  <h3>Les mots croisés cryptiques comme exercice cérébral</h3>
+  <p>Résoudre une grille de mots croisés cryptiques entraîne le vocabulaire, la mémoire et la pensée souple : il faut garder en tête plusieurs sens d'un même mot à la fois. C'est un bon exercice pour les seniors, pour les apprenants avancés de l'hébreu et pour tous ceux qui aiment les jeux de mots.</p>
+<h2>Un cryptique quotidien à résoudre : pourquoi revenir chaque jour</h2>
+  <p>Le cryptique du jour est le même pour tous ceux qui le résolvent ce jour-là, vous pouvez donc comparer vos temps et discuter de la définition la plus astucieuse. Résoudre un cryptique par jour vous apprend régulièrement à repérer les « astuces » des concepteurs : un mot caché dans une phrase, des lettres mélangées, des sigles et des jeux de sonorités. Au bout de quelques semaines, vous verrez que des définitions qui paraissaient impossibles se résolvent en une seconde. Si vous en voulez davantage après celui du jour, passez aux cryptiques par niveau.</p>
+  <h3>Mots croisés cryptiques faciles pour débutants</h3>
+  <p>Vous débutez ? Commencez par les définitions courtes, et par celles qui contiennent un mot comme « mélangé », « sans » ou « dans » : elles vous indiquent presque toujours quoi faire des lettres. Quand vous bloquez, l'explication de chaque définition montre comment la réponse a été trouvée, et c'est le moyen le plus rapide d'apprendre.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la différence entre un cryptique et des mots croisés classiques ?</summary><p>Dans des mots croisés classiques, la définition est une simple explication du mot. Dans un cryptique, la définition est une énigme : une partie donne le sens, et une autre joue avec les lettres.</p></details>
+  <details><summary>Que signifie « mélangé » dans un mot croisé cryptique ?</summary><p>C'est le signe d'un anagramme : réorganisez les lettres d'un mot qui figure dans la définition, et vous obtenez la réponse.</p></details>
+  <details><summary>Y a-t-il une explication de la solution ?</summary><p>Oui. Après chaque solution, une explication montre comment la définition fonctionne, pour que vous appreniez à résoudre seul.</p></details>
+  <details><summary>Les mots croisés sont-ils gratuits ?</summary><p>Oui. Gratuits, sans publicité et sans inscription, avec un nouveau mots croisés chaque jour.</p></details>
+  <details><summary>Qu'est-ce qu'un tashbetz higayon (mots croisés cryptique) ?</summary><p>C'est un autre nom du tashchetz : des mots croisés dont les définitions sont des énigmes à jeux de mots plutôt que des définitions de dictionnaire.</p></details>
+  <details><summary>Comment commencer à résoudre une grille de mots croisés ?</summary><p>Commencez par les mots courts, cherchez une décomposition ou un anagramme dans la définition, et utilisez les lettres des mots croisés.</p></details>
+  <details><summary>Y a-t-il une nouvelle grille quotidienne ?</summary><p>Oui. Une nouvelle grille paraît chaque jour, la même pour tous les solveurs, pour que vous puissiez comparer vos temps avec vos amis. Il existe aussi des grilles par niveau.</p></details>
+  <details><summary>Y a-t-il une grille facile pour débutants ?</summary><p>Oui. Commencez au niveau facile, et pour chaque définition vous pouvez voir une explication de la manière dont la réponse a été trouvée.</p></details>
+</section>
+<!--/seo-txt-->

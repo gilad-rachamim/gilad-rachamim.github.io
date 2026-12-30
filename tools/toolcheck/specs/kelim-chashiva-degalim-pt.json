@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/degalim/pt/",
+ "steps": [
+  {
+   "click": ".g39-opts button >> nth=0"
+  },
+  {
+   "click": "text=Próxima"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Pergunta: 2/10"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/luach-tziur/pt/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(2) > button:nth-child(5)"
+  }
+ ],
+ "expect": {
+  "download": true
+ },
+ "inherit": false,
+ "timeout": 20
+}

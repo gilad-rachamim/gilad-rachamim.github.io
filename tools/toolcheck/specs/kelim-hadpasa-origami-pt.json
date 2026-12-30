@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/hadpasa/origami/pt/",
+ "steps": [
+  {
+   "select": "#h-model",
+   "value": "daon"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Dobre a pequena ponta para cim"
+ },
+ "inherit": false,
+ "timeout": 20
+}

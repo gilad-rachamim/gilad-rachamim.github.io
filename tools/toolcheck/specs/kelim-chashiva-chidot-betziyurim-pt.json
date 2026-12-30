@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/chashiva/chidot/betziyurim/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > label:nth-child(1) > select:nth-child(1)",
+   "value": "words"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > form:nth-child(6) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > form:nth-child(6) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(7)",
+  "contains": "Não é isso. Tente novamente ou peça uma dica."
+ },
+ "inherit": false
+}
