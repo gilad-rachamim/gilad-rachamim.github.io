@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/birkat-hamazon/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-set-n=\"ash\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-set-n=\"ash\"][aria-pressed=\"true\"]",
+  "contains": "Ашкеназ"
+ }
+}

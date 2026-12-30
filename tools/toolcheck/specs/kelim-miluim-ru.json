@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/miluim/ru/",
+ "steps": [
+  {
+   "fill": "#ml-inc",
+   "value": "12000"
+  },
+  {
+   "fill": "#ml-days",
+   "value": "20"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#ml-total",
+  "contains": "8 400 ₪"
+ },
+ "inherit": false
+}
