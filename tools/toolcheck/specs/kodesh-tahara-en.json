@@ -1,0 +1,42 @@
+{
+ "page": "/kodesh/tahara/en/",
+ "steps": [
+  {
+   "fill": "#tm-start",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tm-method",
+   "value": "morocco"
+  },
+  {
+   "fill": "#tm-hefsek",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#tv-last",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tv-last-onah",
+   "value": "night"
+  },
+  {
+   "fill": "#tv-prev",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tv-prev-onah",
+   "value": "night"
+  },
+  {
+   "select": "#tv-method",
+   "value": "morocco"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(1) > div:nth-child(4) > dl:nth-child(1)",
+  "contains": "Thursday, Mar 19, 2026"
+ },
+ "inherit": false
+}

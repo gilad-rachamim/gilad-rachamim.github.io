@@ -1,0 +1,59 @@
+{
+ "page": "/kelim/eruim/ishurim/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#f-ttl",
+   "value": "Fete 77"
+  },
+  {
+   "fill": "#f-dt",
+   "value": "2027-01-05"
+  },
+  {
+   "click": "#f-go"
+  }
+ ],
+ "expect": {
+  "selector": "#ev-title",
+  "contains": "Fete 77"
+ },
+ "mock": [
+  {
+   "url": "*localhost:8788/*",
+   "json": {
+    "ok": true,
+    "id": "abc123",
+    "tok": "tok",
+    "d": {
+     "host": "Fete 77",
+     "dt": "2027-01-05",
+     "tm": "",
+     "pl": "",
+     "ad": ""
+    },
+    "rsvps": [],
+    "r": [],
+    "list": []
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "ok": true,
+    "id": "abc123",
+    "tok": "tok",
+    "d": {
+     "host": "Fete 77",
+     "dt": "2027-01-05",
+     "tm": "",
+     "pl": "",
+     "ad": ""
+    },
+    "rsvps": [],
+    "r": [],
+    "list": []
+   }
+  }
+ ]
+}
