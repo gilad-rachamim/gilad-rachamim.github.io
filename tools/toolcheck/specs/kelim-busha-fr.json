@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/busha/fr/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*kelim-shaalot*/send*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*kelim-shaalot*/public*",
+   "json": {}
+  }
+ ],
+ "steps": [
+  {
+   "fill": "#sh-text",
+   "value": "Test question for the form 123"
+  },
+  {
+   "click": "[data-shaalot] button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-shaalot-done]",
+  "matches": ".{5,}"
+ }
+}
