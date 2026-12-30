@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/brachot/mora/en/",
+ "steps": [
+  {
+   "fill": "[data-g47-name]",
+   "value": "Moshe"
+  },
+  {
+   "click": "[data-g47-next]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-out]",
+  "matches": "^(?![\\s\\S]*<span)[\\s\\S]*Moshe"
+ }
+}
