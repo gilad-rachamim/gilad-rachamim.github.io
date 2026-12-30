@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 PLANS = Path(os.path.expanduser('~')) / 'OneDrive - Michlelet Orot Israel' / 'Documents' / 'claude-plans'
 STAGE = Path('C:/tmp/sipur-series-wt/tools/sipur_video/stage.html')
 MIN_PICTURE_MM = 70  # פחות מזה: הטקסט ארוך מדי והציור מתכווץ
-HOLY = re.compile(r'(?<![א-ת])[ובלמכשה]{0,2}(יהוה|אלהים|אלוהים|אדני)(?![א-ת])')
+HOLY = re.compile(r'(?<![א-ת])[ובלמכשה]{0,2}(יה[ו]ה|אלה[י]ם|אלוה[י]ם|אדנ[י])(?![א-ת])')
 
 CSS = '''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#111}
 section{width:210mm;height:296.8mm;padding:12mm 14mm;page-break-after:always;overflow:hidden;position:relative;display:flex;flex-direction:column}
