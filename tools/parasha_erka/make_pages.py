@@ -95,9 +95,9 @@ landing = f"""
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" autocomplete="email" placeholder="מייל (לכאן תגיע הערכה)" aria-label="מייל" dir="ltr" style="text-align:right" required>
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את המתנה צריך לסמן את תיבת האישור"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
 <p class="mt-micro">מגיעה למייל תוך דקות, ומיד אחרי ההרשמה מחכות עוד מתנות לילדים. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>

@@ -12,7 +12,7 @@
     '<form style="display:flex;flex-direction:column;gap:.6rem;text-align:right">' +
     '<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
     '<input type="email" name="email" required autocomplete="email" placeholder="המייל שלכם" aria-label="מייל" dir="ltr" style="font:inherit;font-size:1.1rem;min-height:52px;box-sizing:border-box;width:100%;padding:.4rem .8rem;border-radius:12px;border:2px solid #8a98a8;background:#fff;color:#14202b;text-align:right">' +
-    '<label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;line-height:1.4;color:#fff"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required style="width:24px;height:24px;flex:none;margin:0"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>' +
+    '<label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;line-height:1.4;color:#fff"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required oninvalid="this.setCustomValidity(\'כדי לקבל את המתנה צריך לסמן את תיבת האישור\')" onchange="this.setCustomValidity(\'\')" style="width:24px;height:24px;flex:none;margin:0"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>' +
     '<button type="submit" style="font:inherit;font-weight:900;font-size:1.2rem;min-height:54px;border-radius:14px;cursor:pointer;background:#ffc21a;color:#14202b;border:0">שלחו לי את הערכה</button>' +
     '<p role="status" style="margin:0;color:#fff;font-weight:bold"></p></form>';
   host.appendChild(box);

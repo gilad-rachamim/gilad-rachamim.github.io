@@ -1109,6 +1109,9 @@
   reg.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!detailsOk()) return;
+    var ok = $('#r-ok', reg), em = $('#r-email', reg).value.trim();
+    if (ok) ok.setCustomValidity(em && !ok.checked ? ok.getAttribute('data-must') : '');   // מייל בלי אישור דיוור – לא נשלח
+    if (ok) ok.onchange = function () { ok.setCustomValidity(''); };
     if (!reg.reportValidity()) return;
     if ($('.hp input', reg).value) return; // בוט
     var btn = $('button[type=submit]', reg);
@@ -1117,6 +1120,7 @@
     var dt = parseDate(data.dt);
     fd.set('מקור', K.lead);
     fd.set('מועד הלידה', K.born + ' – ' + K.name + ' ' + (dt ? greg(dt) + ' ' + hm(data.tm) : ''));
+    if (ok && ok.checked && em) fd.set('מועד הלידה', fd.get('מועד הלידה') + ' · אישר/ה דיוור במייל');   // לא בעמודת ההסכמה: 'כן' שם מתחיל את סדרת ההריון
     fd.set('עיר', placeQuery(data));
     fd.set('_page', location.pathname);
     Object.keys(utm).forEach(function (k) { fd.set(k, utm[k]); });

@@ -119,7 +119,7 @@
       '<input type="hidden" name="מקור" value="מתנה: parasha">' +
       '<div class="erka-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>' +
       '<input type="email" name="email" required autocomplete="email" placeholder="המייל שלכם" aria-label="מייל" dir="ltr">' +
-      '<label class="erka-chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>' +
+      '<label class="erka-chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>' +
       '<button type="submit">שלחו לי את הערכה</button><p class="erka-msg" role="status"></p></form>'
   };
   function show() {
@@ -170,6 +170,9 @@
 
 /* הרשמה לערכת שולחן השבת מדף הבית ומהחלון: אותם שדות כמו בדף /matana/parasha/. ref אומר מאיפה נרשמו. */
 (function () {
+  /* הודעה ברורה כשלא סימנו את תיבת האישור */
+  document.addEventListener("invalid", function (e) { if (e.target.closest && e.target.closest(".erka-form") && e.target.type === "checkbox") e.target.setCustomValidity("כדי לקבל את המתנה צריך לסמן את תיבת האישור"); }, true);
+  document.addEventListener("change", function (e) { if (e.target.type === "checkbox" && e.target.closest(".erka-form")) e.target.setCustomValidity(""); });
   document.addEventListener("submit", function (e) {
     var f = e.target;
     if (!f.classList || !f.classList.contains("erka-form")) return;
