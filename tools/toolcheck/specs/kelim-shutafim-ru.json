@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/shutafim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#madregot [data-donate=\"copy\"][data-shutaf=\"any\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#madregot",
+  "contains": "0584049049"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/hadpasa/maarechet-shaot/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "input[data-k=\"0_0\"]",
+   "value": "Math 101"
+  }
+ ],
+ "expect": {
+  "selector": "input[data-k=\"0_0\"]",
+  "contains": "Math 101"
+ }
+}
