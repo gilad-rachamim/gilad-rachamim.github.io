@@ -60,29 +60,68 @@
   var out = $('hr-ch-out'), ex = $('hr-ch-ex'), C = root.hrCalc, H = root.HKResult;
   if (!out || !C) return;
 
-  function wk(x) { return 'שבוע ' + x.w + (x.d ? '+' + x.d : ''); }
+  var LANG = (document.documentElement.lang || 'he').slice(0, 2);
+  // שמות החגים לפי השפה; בעברית (ובכל שפה אחרת) השם נשאר כמו שהוא
+  var NAMES = {
+    en: ['Rosh Hashanah', 'Fast of Gedaliah', 'Yom Kippur', 'Sukkot and Simchat Torah', 'Hanukkah', 'Fast of the 10th of Tevet', 'Fast of Esther', 'Purim and Shushan Purim', 'Passover (Pesach)', 'Shavuot', 'Fast of the 17th of Tammuz', 'Tisha B’Av'],
+    fr: ['Roch Hachana', 'Jeûne de Guedalia', 'Yom Kippour', 'Souccot et Sim’hat Torah', 'Hanoucca', 'Jeûne du 10 Tévet', 'Jeûne d’Esther', 'Pourim et Chouchan Pourim', 'Pessah', 'Chavouot', 'Jeûne du 17 Tamouz', 'Ticha Béav'],
+    ru: ['Рош ха-Шана', 'Пост Гедальи', 'Йом Кипур', 'Суккот и Симхат Тора', 'Ханука', 'Пост 10 тевета', 'Пост Эстер', 'Пурим и Шушан Пурим', 'Песах', 'Шавуот', 'Пост 17 тамуза', 'Девятое ава'],
+    es: ['Rosh Hashaná', 'Ayuno de Guedaliá', 'Yom Kipur', 'Sucot y Simjat Torá', 'Janucá', 'Ayuno del 10 de Tevet', 'Ayuno de Ester', 'Purim y Shushán Purim', 'Pésaj', 'Shavuot', 'Ayuno del 17 de Tamuz', 'Tishá BeAv']
+  };
+  var HE = ['ראש השנה', 'צום גדליה', 'יום כיפור', 'סוכות ושמחת תורה', 'חנוכה', 'צום עשרה בטבת', 'תענית אסתר', 'פורים ושושן פורים', 'פסח', 'שבועות', 'צום י״ז בתמוז', 'תשעה באב'];
+  var I18N = {
+    he: { wk: function (x) { return 'שבוע ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'הדפדפן הזה לא תומך בלוח העברי. נסי בדפדפן מעודכן.',
+      range: 'טווח הלידה (שבוע 37 עד 42): ', edd: ' (גם התאריך המשוער עצמו)', inRange: 'בטווח הזה נופלים: ', none: 'אין בטווח הזה חג או צום מהרשימה.',
+      example: 'דוגמה: מי שהיום בשבוע 12. לתאריכים שלך – מלאי את המחשבון למעלה.', birth: 'בטווח הלידה',
+      note: 'התאריך הוא של היום עצמו; החג או הצום מתחילים לרוב בערב שלפניו (ימי החג – לפי ארץ ישראל). זה מידע בלבד: על צום, נסיעה או לידה בחג שואלים רופא/ה ורב.',
+      title: 'החגים בהריון שלי', tail: 'מידע בלבד, לא פסיקה.', url: '' },
+    en: { wk: function (x) { return 'week ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'This browser does not support the Hebrew calendar. Please try an up-to-date browser.',
+      range: 'Birth window (weeks 37 to 42): ', edd: ' (the due date itself too)', inRange: 'Falling in this window: ', none: 'No holiday or fast from the list falls in this window.',
+      example: 'Example: someone who is in week 12 today. For your own dates, fill in the calculator above.', birth: 'in the birth window',
+      note: 'The date is that of the day itself; a holiday or fast usually begins the evening before (holiday days follow the custom in Israel). Information only: ask your doctor and your rabbi about fasting, travelling or giving birth on a holiday.',
+      title: 'The holidays in my pregnancy', tail: 'Information only, not a halakhic ruling.', url: 'en/' },
+    fr: { wk: function (x) { return 'semaine ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'Ce navigateur ne gère pas le calendrier hébraïque. Essayez avec un navigateur à jour.',
+      range: 'Période de l’accouchement (semaines 37 à 42) : ', edd: ' (aussi la date prévue elle-même)', inRange: 'Dans cette période tombent : ', none: 'Aucune fête ni aucun jeûne de la liste ne tombe dans cette période.',
+      example: 'Exemple : une femme qui est aujourd’hui à la semaine 12. Pour vos dates, remplissez le calculateur ci-dessus.', birth: 'période de l’accouchement',
+      note: 'La date est celle du jour même ; la fête ou le jeûne commence en général la veille au soir (jours de fête selon l’usage d’Israël). Information uniquement : pour un jeûne, un trajet ou un accouchement pendant une fête, demandez à votre médecin et à votre rav.',
+      title: 'Les fêtes de ma grossesse', tail: 'Information uniquement, pas une décision halakhique.', url: 'fr/' },
+    ru: { wk: function (x) { return 'неделя ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'Этот браузер не поддерживает еврейский календарь. Попробуйте обновлённый браузер.',
+      range: 'Период родов (с 37-й по 42-ю неделю): ', edd: ' (и сама предполагаемая дата)', inRange: 'На этот период выпадают: ', none: 'Ни один праздник или пост из списка не выпадает на этот период.',
+      example: 'Пример: сегодня 12-я неделя. Чтобы увидеть свои даты, заполните калькулятор выше.', birth: 'в период родов',
+      note: 'Указана дата самого дня; праздник или пост обычно начинается накануне вечером (дни праздников — по обычаю Земли Израиля). Только информация: о посте, поездке или родах в праздник спрашивайте врача и раввина.',
+      title: 'Праздники во время моей беременности', tail: 'Только информация, не галахическое решение.', url: 'ru/' },
+    es: { wk: function (x) { return 'semana ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'Este navegador no admite el calendario hebreo. Pruebe con un navegador actualizado.',
+      range: 'Período del parto (semanas 37 a 42): ', edd: ' (también la fecha probable misma)', inRange: 'En este período caen: ', none: 'En este período no cae ninguna festividad ni ayuno de la lista.',
+      example: 'Ejemplo: alguien que hoy está en la semana 12. Para sus fechas, complete la calculadora de arriba.', birth: 'en el período del parto',
+      note: 'La fecha es la del día mismo; la festividad o el ayuno suele empezar la víspera (los días de fiesta, según la costumbre de la Tierra de Israel). Solo es información: sobre ayunar, viajar o dar a luz en una festividad, consulte a su médico y a su rabino.',
+      title: 'Las festividades en mi embarazo', tail: 'Solo información, no es un fallo halájico.', url: 'es/' }
+  };
+  var T = I18N[LANG] || I18N.he, tool = 'herayon' + (T.url ? '_' + LANG : '');
+  function nm(x) { return NAMES[LANG] ? NAMES[LANG][HE.indexOf(x)] : x; }
+
+  var wk = T.wk;
   function dates(x) { return C.g(x.a) + (diff(x.a, x.b) ? ' – ' + C.g(x.b) : ''); }
   function show(L, example) {
     var t = new Date(), today = D(t.getFullYear(), t.getMonth(), t.getDate());
     var list = holidays(L, today), from = add(L, 259), to = add(L, 294);
-    if (!fmt) { out.innerHTML = '<p class="note">הדפדפן הזה לא תומך בלוח העברי. נסי בדפדפן מעודכן.</p>'; return; }
+    if (!fmt) { out.innerHTML = '<p class="note">' + T.noCal + '</p>'; return; }
     var inBirth = list.filter(function (x) { return x.birth; });
-    var range = 'טווח הלידה (שבוע 37 עד 42): ' + C.g(from) + ' – ' + C.g(to) + '.';
-    var sum = inBirth.length ? 'בטווח הזה נופלים: ' + inBirth.map(function (x) { return x.name + (x.edd ? ' (גם התאריך המשוער עצמו)' : ''); }).join(', ') + '.' : 'אין בטווח הזה חג או צום מהרשימה.';
-    var h = (example ? '<p class="note">דוגמה: מי שהיום בשבוע 12. לתאריכים שלך – מלאי את המחשבון למעלה.</p>' : '') +
+    var range = T.range + C.g(from) + ' – ' + C.g(to) + '.';
+    var sum = inBirth.length ? T.inRange + inBirth.map(function (x) { return nm(x.name) + (x.edd ? T.edd : ''); }).join(', ') + '.' : T.none;
+    var h = (example ? '<p class="note">' + T.example + '</p>' : '') +
       '<p class="hr-now">' + range + ' <b>' + sum + '</b></p><ul class="hr-miles">' +
       list.map(function (x) {
-        return '<li' + (x.birth ? ' style="border-color:var(--gold)"' : '') + '><b>' + x.name + '</b><span>' + dates(x) + '</span><small>' +
-          wk(x) + ' · ' + C.heb(x.a) + (x.birth ? ' · <strong>בטווח הלידה</strong>' : '') + '</small></li>';
-      }).join('') + '</ul><p class="note">התאריך הוא של היום עצמו; החג או הצום מתחילים לרוב בערב שלפניו (ימי החג – לפי ארץ ישראל). זה מידע בלבד: על צום, נסיעה או לידה בחג שואלים רופא/ה ורב.</p><div id="hr-ch-bar"></div>';
+        return '<li' + (x.birth ? ' style="border-color:var(--gold)"' : '') + '><b>' + nm(x.name) + '</b><span>' + dates(x) + '</span><small>' +
+          wk(x) + ' · ' + C.heb(x.a) + (x.birth ? ' · <strong>' + T.birth + '</strong>' : '') + '</small></li>';
+      }).join('') + '</ul><p class="note">' + T.note + '</p><div id="hr-ch-bar"></div>';
     out.innerHTML = h;
     if (H && !example) {
       var text = function () {
-        return 'החגים בהריון שלי\n' + list.map(function (x) { return x.name + ' – ' + wk(x) + ' (' + dates(x) + ')' + (x.birth ? ' · בטווח הלידה' : ''); }).join('\n') +
-          '\n' + range + '\nמידע בלבד, לא פסיקה.\nhttps://hakelim.com/kelim/herayon/';
+        return T.title + '\n' + list.map(function (x) { return nm(x.name) + ' – ' + wk(x) + ' (' + dates(x) + ')' + (x.birth ? ' · ' + T.birth : ''); }).join('\n') +
+          '\n' + range + '\n' + T.tail + '\nhttps://hakelim.com/kelim/herayon/' + T.url;
       };
       H.bar($('hr-ch-bar'), {
-        id: 'herayon-chagim', tool: 'herayon', title: 'החגים בהריון שלי', text: text,
+        id: 'herayon-chagim', tool: tool, title: T.title, text: text,
         sheet: function () { var p = document.createElement('div'); p.style.whiteSpace = 'pre-line'; p.textContent = text(); return p; }
       });
     }
@@ -103,7 +142,7 @@
   ex.addEventListener('click', function () {
     var t = new Date();
     show(D(t.getFullYear(), t.getMonth(), t.getDate() - 84), true);
-    if (root.toolUsed) root.toolUsed('herayon', { how: 'chagim_ex' });
+    if (root.toolUsed) root.toolUsed(tool, { how: 'chagim_ex' });
   });
   fromForm();
 })(typeof window !== 'undefined' ? window : this);

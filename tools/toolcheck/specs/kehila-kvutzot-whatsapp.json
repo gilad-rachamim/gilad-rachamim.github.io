@@ -1,0 +1,44 @@
+{
+ "page": "/kelim/kehila/kvutzot-whatsapp/",
+ "steps": [
+  {
+   "click": "#hb-demo"
+  },
+  {
+   "click": "#hb-go"
+  }
+ ],
+ "expect": {
+  "selector": "#hb-res",
+  "matches": "whatsapp-vip-group|[א-ת]{4}|[A-Za-zÀ-ÿА-я]{4}"
+ },
+ "mock": [
+  {
+   "url": "*kelim-kvutzot.gilad4049.workers.dev/meta",
+   "json": {
+    "interests": [
+     "ספורט"
+    ],
+    "tags": [],
+    "regions": [
+     "ירושלים"
+    ],
+    "ages": [
+     "18+"
+    ],
+    "kinds": []
+   }
+  },
+  {
+   "url": "*kelim-kvutzot.gilad4049.workers.dev/groups",
+   "json": {
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

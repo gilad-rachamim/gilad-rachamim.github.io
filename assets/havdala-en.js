@@ -5,8 +5,8 @@
   var L = /^es/i.test(document.documentElement.lang)
     ? { key: 'havdala-es', tool: 'havdala_es', share: 'La Havdalá en hebreo y en fonética: https://hakelim.com/kodesh/havdala/es/' }
     : /^fr/i.test(document.documentElement.lang)
-    ? { key: 'havdala-fr', tool: 'havdala_fr', share: 'La Havdala en hébreu et en phonétique : https://hakelim.com/kodesh/havdala/fr/' }
-    : { key: 'havdala-en', tool: 'havdala_en', share: 'Havdalah blessings in Hebrew, transliteration and English: https://hakelim.com/kodesh/havdala/en/' };
+    ? { key: 'havdala-fr', tool: 'havdala_fr', locale: 'fr-FR', ends: 'Sortie de Chabbat à ', colon: ' : ', fail: 'Impossible de calculer l’heure pour cette ville.', share: 'La Havdala en hébreu et en phonétique : https://hakelim.com/kodesh/havdala/fr/' }
+    : { key: 'havdala-en', tool: 'havdala_en', locale: 'en-US', ends: 'Shabbat ends in ', colon: ': ', fail: 'We could not work out the time for this city.', share: 'Havdalah blessings in Hebrew, transliteration and English: https://hakelim.com/kodesh/havdala/en/' };
   var usedOnce = false;
   function used(how) { if (!usedOnce && window.toolUsed) { usedOnce = true; window.toolUsed(L.tool, { how: how }); } }
   var MODES = { all: [], tr: ['kd-nohe', 'kd-noen'], he: ['kd-notr', 'kd-noen'], en: ['kd-nohe', 'kd-notr'] };
@@ -19,7 +19,32 @@
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-m') === m));
     try { localStorage.setItem(L.key + '-mode', m); } catch (e) {}
   }
+  // צאת השבת לפי עיר (כמו #hv-box בדף העברי): 8.5°, מעוגל לדקה למעלה
+  function havdalaTime() {
+    var sel = $('hv-city'), res = $('hv-res'), H = window.hebcal, list = window.US_CITIES;
+    if (!sel || !res || !H || !list) return;
+    var KEY = L.key + '-city';
+    sel.innerHTML = list.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + ', ' + c[2] + '</option>'; }).join('');
+    try { var v = localStorage.getItem(KEY); if (v && list.some(function (c) { return c[0] === v; })) sel.value = v; } catch (e) {}
+    function calc() {
+      var c = list.filter(function (x) { return x[0] === sel.value; })[0] || list[0], tz = c[5];
+      var gl = new H.GeoLocation('', c[3], c[4], 0, tz), now = new Date();
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now).split('-');
+      var sat = new Date(+p[0], +p[1] - 1, +p[2], 12);
+      sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7));
+      function end() { return new Date(Math.ceil(new H.Zmanim(gl, sat, false).tzeit(8.5).getTime() / 60000) * 60000); }
+      var t = end();
+      if (now > t) { sat.setDate(sat.getDate() + 7); t = end(); }
+      if (isNaN(t)) { res.textContent = L.fail; return; }
+      var time = new Intl.DateTimeFormat(L.locale, { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(t);
+      var date = new Intl.DateTimeFormat(L.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(t);
+      res.textContent = L.ends + sel.options[sel.selectedIndex].text + L.colon + time + ', ' + date;
+    }
+    sel.addEventListener('change', function () { try { localStorage.setItem(KEY, sel.value); } catch (e) {} calc(); used('city'); });
+    calc();
+  }
   function init() {
+    havdalaTime();
     var mode = $('kd-mode');
     if (mode) mode.addEventListener('click', function (e) {
       var b = e.target.closest('[data-m]'); if (!b) return;

@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/shabat/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#sh-place",
+   "value": "sarcelles"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-cap",
+  "matches": "Sarcelles"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

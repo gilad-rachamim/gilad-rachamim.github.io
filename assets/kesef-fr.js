@@ -362,6 +362,89 @@
     var box = $('m-list');
     var USE = [['a', 'J’utilise beaucoup'], ['s', 'Parfois'], ['n', 'Presque jamais']];
     function monthly(r) { var p = num(r.p); return r.per === 'y' ? p / 12 : r.per === 'w' ? p * 52 / 12 : p; }
+    // ---- תזכורת לפני שמנוי או הנחה מסתיימים: תאריך סיום + אירוע ביומן (שבועיים לפני, שבוע לפני וביום עצמו) ----
+    var opened = new WeakSet();
+    function dayAt(iso, plus) { var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + (plus || 0)); }
+    function daysLeft(iso) { return Math.round((dayAt(iso) - dayAt(today())) / 86400000); }
+    function nice(d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    function validEnd(r) { return /^20\d\d-\d\d-\d\d$/.test(r.end || ''); }
+    // ימי התזכורת שעוד לא עברו. תאריך סיום בשבת → הסדרה מוקדמת ליום שישי.
+    function remDays(r) {
+      var sh = dayAt(r.end).getDay() === 6 ? -1 : 0;
+      var step = stepOf(r), offs = [];
+      for (var k = -14; k <= 0; k += step) offs.push(k);
+      // בנודניק (יום או יומיים) מדלגים על שבת
+      var list = offs.map(function (n) { return dayAt(r.end, n + sh); }).filter(function (d) { return d >= dayAt(today()) && (step === 7 || d.getDay() !== 6); });
+      // נשארו פחות משבוע: תזכורת אחת כבר מחר (או היום, אם מחר שבת), ולא רק ביום הסיום
+      if (list.length < 2 && daysLeft(r.end) > 1) { var t = dayAt(today(), 1); return [t.getDay() === 6 ? dayAt(today()) : t]; }
+      return list.length ? list : [dayAt(today())];
+    }
+    function stepOf(r) { return r.every === '1' ? 1 : r.every === '2' ? 2 : 7; }
+    function rule(r, n) { var s = stepOf(r); return 'RRULE:FREQ=' + (s === 7 ? 'WEEKLY' : 'DAILY;INTERVAL=' + s + ';BYDAY=SU,MO,TU,WE,TH,FR') + ';COUNT=' + n; }
+    function stamp(d, t) { return today(d).replace(/-/g, '') + 'T' + t; }
+    function evTitle(r) { return 'Décider pour l’abonnement : ' + (r.n || 'abonnement') + ' (se termine le ' + nice(dayAt(r.end)) + ')'; }
+    function evText(r) {
+      var out = [];
+      if (r.note) out.push('Détails de l’offre et de la remise : ' + r.note);
+      if (num(r.p)) out.push('Prix actuel : ' + ils(num(r.p), 2) + ' ' + (r.per === 'y' ? 'par an' : r.per === 'w' ? 'par semaine' : 'par mois'));
+      out.push('Résilier, négocier ou garder ?');
+      out.push('https://hakelim.com/kesef/minuyim/fr/');
+      return out.join('\n');
+    }
+    function gcalUrl(r) {
+      var d = remDays(r);
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(r)) +
+        '&dates=' + stamp(d[0], '100000') + '/' + stamp(d[0], '103000') + '&details=' + encodeURIComponent(evText(r)) +
+        (d.length > 1 ? '&recur=' + encodeURIComponent(rule(r, d.length)) : '');
+    }
+    function icsText(r) {
+      var d = remDays(r);
+      var q = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+      // שורה בקובץ ics עד 75 בתים; אות לא לטינית = 2 בתים, לכן מקפלים כל 35 תווים
+      var fold = function (l) { return (Array.from(l).join('').match(/.{1,35}/gu) || ['']).join('\r\n '); };
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//minuyim//FR', 'BEGIN:VEVENT',
+        'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@hakelim.com',
+        'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+        'DTSTART:' + stamp(d[0], '100000'), 'DTEND:' + stamp(d[0], '103000')]
+        .concat(d.length > 1 ? [rule(r, d.length)] : [])
+        .concat(['SUMMARY:' + q(evTitle(r)), 'DESCRIPTION:' + q(evText(r)),
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(evTitle(r)), 'TRIGGER:PT0S', 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR']).map(fold).join('\r\n') + '\r\n';
+    }
+    function leftText(n) {
+      return n < 0 ? 'La date est passée. Si l’abonnement a été renouvelé, saisissez une nouvelle date.'
+        : n === 0 ? 'Se termine aujourd’hui'
+        : n === 1 ? 'Se termine demain'
+        : 'Se termine dans ' + n + ' jours';
+    }
+    function remOut(r) {
+      if (!validEnd(r)) return '<p class="rem-hint">' + 'Choisissez une date et les boutons de rappel apparaîtront.' + '</p>';
+      var n = daysLeft(r.end);
+      if (n < 0) return '<p class="rem-hint">' + leftText(n) + '</p>';
+      var d = remDays(r);
+      var dates = d.length > 3 ? d.length + ' rappels, du ' + nice(d[0]) + ' au ' + nice(d[d.length - 1]) + ' (sauf Chabbat)' : d.map(nice).join(' · ');
+      return '<p class="rem-hint"><b>' + leftText(n) + '.</b> ' + 'Rappels dans l’agenda à 10:00 : ' + dates + '</p>' +
+        '<div class="rem-acts"><a class="btn btn-gold" data-cal="g" href="' + esc(gcalUrl(r)) + '" target="_blank" rel="noopener">' + 'Ajouter à Google Agenda' + '</a>' +
+        '<button class="btn btn-line" type="button" data-cal="ics">' + 'Agenda iPhone ou Outlook' + '</button></div>';
+    }
+    function remHtml(r) {
+      var open = opened.has(r);
+      var label = validEnd(r) ? '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, '') : '📅 Me le rappeler avant la fin';
+      return '<div class="rem"><button type="button" class="linkish rem-tg" data-rem aria-expanded="' + open + '">' + label + '</button>' +
+        '<div class="rem-box"' + (open ? '' : ' hidden') + '>' +
+        '<label>' + 'Quand se termine l’abonnement ou la remise ?' + '<input type="date" data-k="end" min="2000-01-01" max="2099-12-31" value="' + esc(r.end || '') + '"></label>' +
+        '<label>' + 'Détails de l’offre et de la remise (facultatif)' + '<input type="text" data-k="note" maxlength="200" placeholder="' + 'Par exemple : 50 % de remise pendant un an, puis ₪89' + '" value="' + esc(r.note || '') + '"></label>' +
+        '<label>' + 'À quelle fréquence pendant les deux dernières semaines ?' + '<select data-k="every">' +
+        [['7', 'Une fois par semaine'], ['2', 'Tous les deux jours'], ['1', 'Tous les jours (insistant)']].map(function (o) { return '<option value="' + o[0] + '"' + (String(stepOf(r)) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<div class="rem-out">' + remOut(r) + '</div></div></div>';
+    }
+    function soon() {
+      var near = st.list.filter(function (r) { return validEnd(r) && daysLeft(r.end) >= 0 && daysLeft(r.end) <= 30; })
+        .sort(function (a, b) { return a.end < b.end ? -1 : 1; });
+      var el = $('m-soon'); if (!el) return;
+      el.hidden = !near.length;
+      el.innerHTML = near.length ? '<p><b>' + 'Se terminent dans le mois qui vient' + '</b></p>' + near.map(function (r) { return '<p>' + esc(r.n || 'Abonnement') + ': ' + leftText(daysLeft(r.end)) + (r.note ? ' · ' + esc(r.note) : '') + '</p>'; }).join('') : '';
+    }
     function draw() {
       box.innerHTML = st.list.map(function (r) {
         return '<div class="sub-item' + (r.cut ? ' cut' : '') + '"><div class="lrow sub">' +
@@ -371,7 +454,7 @@
           '<button class="del" type="button" data-del aria-label="Supprimer">×</button>' +
           '<div class="use">' + USE.map(function (u) { return '<button type="button" data-use="' + u[0] + '" aria-pressed="' + (r.use === u[0]) + '">' + u[1] + '</button>'; }).join('') +
           '<button type="button" data-cut aria-pressed="' + !!r.cut + '">' + (r.cut ? 'À résilier ✓' : 'Résilier ?') + '</button></div>' +
-          '</div></div>';
+          '</div>' + remHtml(r) + '</div>';
       }).join('') || '<p class="note" style="text-align:center">Aucun abonnement dans la liste. Touchez un nom ci-dessus, ou « Autre abonnement ».</p>';
     }
     function calc() {
@@ -394,20 +477,43 @@
       }
       if (!html && st.list.length > 1) html = '<p>Indiquez à côté de chaque abonnement à quel point vous l’utilisez, ou touchez « Résilier ? », et vous verrez ici ce que vous économisez.</p>';
       $('m-cancel').innerHTML = html; $('m-cancel').hidden = !html;
+      soon();
       if (m) used('calc');
     }
     function store() { save('minuyim', st); }
     function idx(el) { return $$('.sub-item', box).indexOf(el.closest('.sub-item')); }
     box.addEventListener('input', function (e) {
       var k = e.target.getAttribute('data-k'); if (!k) return;
-      st.list[idx(e.target)][k] = e.target.value; store(); calc();
+      var r = st.list[idx(e.target)]; r[k] = e.target.value; store(); calc();
+      var item = e.target.closest('.sub-item');
+      item.querySelector('.rem-out').innerHTML = remOut(r);
+      if (k === 'end' && validEnd(r)) { item.querySelector('.rem-tg').textContent = '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, ''); used('end_date'); }
     });
     box.addEventListener('change', function (e) {
       if (e.target.getAttribute('data-k') === 'per') { st.list[idx(e.target)].per = e.target.value; store(); calc(); }
     });
     box.addEventListener('click', function (e) {
+      var cal = e.target.closest('[data-cal]');
+      if (cal) {
+        var rc = st.list[idx(cal)];
+        if (cal.getAttribute('data-cal') === 'ics') {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([icsText(rc)], { type: 'text/calendar;charset=utf-8' }));
+          a.download = 'tizkoret-minuy.ics';
+          document.body.appendChild(a); a.click(); a.remove();
+          flash($('m-saved'), 'Fichier d’agenda enregistré. Ouvrez-le et confirmez « Ajouter à l’agenda ».');
+        }
+        used('calendar');
+        return;
+      }
       var b = e.target.closest('button'); if (!b) return;
       var i = idx(b), r = st.list[i];
+      if (b.hasAttribute('data-rem')) {
+        var rb = b.parentNode.querySelector('.rem-box'); rb.hidden = !rb.hidden;
+        b.setAttribute('aria-expanded', String(!rb.hidden));
+        if (rb.hidden) opened.delete(r); else opened.add(r);
+        return;
+      }
       if (b.hasAttribute('data-del')) st.list.splice(i, 1);
       else if (b.hasAttribute('data-use')) r.use = r.use === b.getAttribute('data-use') ? '' : b.getAttribute('data-use');
       else if (b.hasAttribute('data-cut')) { r.cut = !r.cut; used('cut'); }

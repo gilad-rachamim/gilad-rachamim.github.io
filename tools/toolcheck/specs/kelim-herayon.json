@@ -1,0 +1,26 @@
+{
+ "page": "/kelim/herayon/",
+ "steps": [
+  {
+   "click": "#hr-mode [data-m=\"edd\"]"
+  },
+  {
+   "fill": "#hr-date",
+   "value": "2035-10-08"
+  },
+  {
+   "click": "#hr-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#hr-res",
+  "matches": "2035"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

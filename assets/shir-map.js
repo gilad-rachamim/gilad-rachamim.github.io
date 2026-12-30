@@ -1,9 +1,13 @@
 // "מפת השיר" בכלי כתיבת המילים: צבע לפי חרוז (2 האותיות האחרונות), וסימון שורה שאורכה חורג מהשאר.
 (function () {
   'use strict';
-  var HARD = 'כאן יהיה קשה לשיר';
+  var EN = typeof document !== 'undefined' && (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var HARD = EN ? 'This line will be hard to sing' : 'כאן יהיה קשה לשיר';
+  var TITLE = EN ? 'Song map' : 'מפת השיר';
+  var SYL = EN ? ' syl.' : ' הבר\'';
+  var RHYME = EN ? 'rhyme ' : 'חרוז ';
   var COLORS = ['232,170,40', '60,150,230', '70,180,90', '220,90,110', '150,110,220', '30,175,175'];
-  var ABC = 'אבגדהוזחטיכלמנסעפצקרשת';
+  var ABC = EN ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'אבגדהוזחטיכלמנסעפצקרשת';
 
   // לוגיקה בלבד: כל חלק פעם אחת, לפי סדר השירה
   function build(S, song) {
@@ -11,7 +15,7 @@
     (song.order || []).forEach(function (id) {
       var p = S.part(song, id); if (!p || seen[id]) return; seen[id] = 1;
       var lines = p.lines.filter(function (l) { return l.t && l.t.trim() && S.lineSyl(l) > 0; }).map(function (l) {
-        var w = S.norm(S.lastWord(l.t));
+        var w = EN ? S.lastWord(l.t).toLowerCase().replace(/[^a-z]/g, '') : S.norm(S.lastWord(l.t));
         return { t: l.t.trim(), n: S.lineSyl(l), key: w.length < 2 ? '' : w.slice(-2) };
       });
       if (lines.length) { parts.push({ name: S.partName(song, p), lines: lines }); all = all.concat(lines); }
@@ -31,7 +35,7 @@
   function text(map) {
     return map.parts.map(function (p) {
       return '[' + p.name + ']\n' + p.lines.map(function (l) {
-        return l.t + '  (' + l.n + ' הבר\'' + (l.group < 0 ? '' : ', חרוז ' + letter(l.group)) + ')' + (l.hard ? ' – ' + HARD : '');
+        return l.t + '  (' + l.n + SYL + (l.group < 0 ? '' : ', ' + RHYME + letter(l.group)) + ')' + (l.hard ? ' – ' + HARD : '');
       }).join('\n');
     }).join('\n\n');
   }
@@ -46,21 +50,21 @@
   function draw() {
     var map = build(S, S.cur());
     host.hidden = !map.total;
-    body.innerHTML = '<p class="hint">' + (map.hard ? 'שורות שיהיה קשה לשיר: ' + map.hard + '.' : 'לא נמצאו שורות שחורגות באורך.') + ' שורות עם אותו צבע ואותה אות מתחרזות (בערך).</p>' +
+    body.innerHTML = '<p class="hint">' + (map.hard ? (EN ? 'Lines that will be hard to sing: ' : 'שורות שיהיה קשה לשיר: ') + map.hard + '.' : (EN ? 'No lines of unusual length were found.' : 'לא נמצאו שורות שחורגות באורך.')) + (EN ? ' Lines with the same color and letter rhyme (roughly).</p>' : ' שורות עם אותו צבע ואותה אות מתחרזות (בערך).</p>') +
       map.parts.map(function (p) {
         return '<h4 style="margin:.7rem 0 .3rem">' + esc(p.name) + '</h4>' + p.lines.map(function (l) {
           var c = l.group < 0 ? '' : COLORS[l.group % COLORS.length];
           return '<div style="padding:.35rem .6rem;margin:.2rem 0;border-radius:8px;border-inline-start:6px solid ' + (c ? 'rgb(' + c + ')' : 'transparent') + (c ? ';background:rgba(' + c + ',.18)' : '') + '">' +
-            esc(l.t) + ' <small>(' + l.n + ' הבר\'' + (c ? ' · חרוז ' + letter(l.group) : '') + ')</small>' +
+            esc(l.t) + ' <small>(' + l.n + SYL + (c ? ' · ' + RHYME + letter(l.group) : '') + ')</small>' +
             (l.hard ? '<br><strong>⚠️ ' + HARD + '</strong>' : '') + '</div>';
         }).join('');
       }).join('');
   }
 
   if (window.HKResult) window.HKResult.bar(document.getElementById('sm-map-bar'), {
-    id: 'shir-map', tool: 'shir_milim', title: 'מפת השיר',
-    text: function () { return 'מפת השיר\n\n' + text(build(S, S.cur())); },
-    sheet: function () { var d = document.createElement('div'); d.innerHTML = '<h1>מפת השיר</h1>' + body.innerHTML; return d; }
+    id: 'shir-map', tool: 'shir_milim', title: TITLE,
+    text: function () { return TITLE + '\n\n' + text(build(S, S.cur())); },
+    sheet: function () { var d = document.createElement('div'); d.innerHTML = '<h1>' + TITLE + '</h1>' + body.innerHTML; return d; }
   });
   // העורך מתעדכן בכל הקלדה, שינוי הברות או החלפת שיר
   if (window.MutationObserver) new MutationObserver(draw).observe(editor, { childList: true, subtree: true });

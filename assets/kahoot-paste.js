@@ -1,12 +1,69 @@
 // "מדביקים שאלות, מקבלים קובץ Kahoot" (/limudim/kahoot/): טקסט מוורד או מווטסאפ -> אותה רשימת שאלות ואותו קובץ אקסל.
 (function () {
   'use strict';
-  var MARK = '(?:\\*|✓|✔|✅|☑|\\(נכון\\)|\\(התשובה הנכונה\\))';
-  var HEAD = new RegExp('^\\s*' + MARK + '\\s*'), TAIL = new RegExp('\\s*' + MARK + '\\s*$');
-  var BULLET = /^(?:[-–—•▪●○◦·]\s*|\(?([א-ו]|[a-fA-F]|\d{1,2})\s*[.)\]:]\s+|([א-ו]|[a-fA-F])\s*-\s+)/;
-  var QWORD = /^שאלה(?:\s*(?:מס(?:פר|')\s*)?\d+)?\s*[.):\-]\s*/;
+  // דפים בשפות en/fr/ru/es: סימונים, מילים והודעות בשפת הדף. עברית (וכל שפה אחרת) – כמו שהיה.
+  var LANG = typeof document !== 'undefined' ? (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) : 'he';
+  var F = {
+    en: {
+      mark: '\\(correct\\)|\\(correct answer\\)', flags: 'i', letters: 'abcd',
+      qword: /^question(?:\s*(?:no\.?|#)?\s*\d+)?\s*[.):\-]\s*/i,
+      ans: /^(?:the\s+)?(?:correct\s+)?answer\s*[:\-]\s*(.+)$/i,
+      demo: '1. What is the capital of Israel?\nA. Tel Aviv\nB. Jerusalem *\nC. Haifa\nD. Eilat\n\n2. How many days does Hanukkah last?\n✓ Eight\nSeven\nThree',
+      demoMsg: 'This is an example. Press "Turn into a Kahoot file".',
+      many: function (n, c) { return 'Question ' + n + ' has ' + c + ' answers, and Kahoot accepts up to 4. 4 were kept, including the correct one.'; },
+      multi: function (n) { return 'Several answers were marked in question ' + n + '. The first one was used.'; },
+      empty: 'No questions yet. Paste them into the box.',
+      head: function (c) { return c === 1 ? '1 question was read. ' : c + ' questions were read. '; },
+      done: 'The file was downloaded.',
+      fix: 'Check and fix them in the list below, then press "Download file for Kahoot".'
+    },
+    fr: {
+      mark: '\\(correct\\)|\\(correcte\\)|\\(bonne réponse\\)', flags: 'i', letters: 'abcd',
+      qword: /^question(?:\s*(?:n[o°]\.?)?\s*\d+)?\s*[.):\-]\s*/i,
+      ans: /^(?:la\s+)?(?:bonne\s+)?réponse(?:\s+correcte)?\s*[:\-]\s*(.+)$/i,
+      demo: '1. Quelle est la capitale d’Israël ?\nA. Tel Aviv\nB. Jérusalem *\nC. Haïfa\nD. Eilat\n\n2. Combien de jours dure Hanoucca ?\n✓ Huit\nSept\nTrois',
+      demoMsg: 'Ceci est un exemple. Appuyez sur « Créer le fichier Kahoot ».',
+      many: function (n, c) { return 'La question ' + n + ' a ' + c + ' réponses, et Kahoot en accepte 4 au maximum. 4 ont été gardées, dont la bonne.'; },
+      multi: function (n) { return 'Plusieurs réponses sont marquées dans la question ' + n + '. La première a été retenue.'; },
+      empty: 'Il n’y a pas encore de questions. Collez-les dans la case.',
+      head: function (c) { return c === 1 ? '1 question a été lue. ' : c + ' questions ont été lues. '; },
+      done: 'Le fichier a été téléchargé.',
+      fix: 'Vérifiez et corrigez dans la liste ci-dessous, puis appuyez sur « Télécharger le fichier pour Kahoot ».'
+    },
+    es: {
+      mark: '\\(correct[ao]\\)|\\(respuesta correcta\\)', flags: 'i', letters: 'abcd',
+      qword: /^pregunta(?:\s*(?:n[o°º]\.?|#)?\s*\d+)?\s*[.):\-]\s*/i,
+      ans: /^(?:la\s+)?(?:respuesta(?:\s+correcta)?)\s*[:\-]\s*(.+)$/i,
+      demo: '1. ¿Cuál es la capital de Israel?\nA. Tel Aviv\nB. Jerusalén *\nC. Haifa\nD. Eilat\n\n2. ¿Cuántos días dura Janucá?\n✓ Ocho\nSiete\nTres',
+      demoMsg: 'Esto es un ejemplo. Pulse «Convertir en archivo de Kahoot».',
+      many: function (n, c) { return 'La pregunta ' + n + ' tiene ' + c + ' respuestas, y Kahoot acepta hasta 4. Se conservaron 4, incluida la correcta.'; },
+      multi: function (n) { return 'En la pregunta ' + n + ' se marcaron varias respuestas. Se tomó la primera.'; },
+      empty: 'Todavía no hay preguntas. Péguelas en el recuadro.',
+      head: function (c) { return c === 1 ? 'Se leyó 1 pregunta. ' : 'Se leyeron ' + c + ' preguntas. '; },
+      done: 'El archivo se descargó.',
+      fix: 'Revíselas y corríjalas en la lista de abajo, y luego pulse «Descargar archivo para Kahoot».'
+    },
+    ru: {
+      mark: '\\(верно\\)|\\(правильно\\)|\\(правильный ответ\\)', flags: 'i', letters: 'абвг', bullet: 'а-еА-Е',
+      qword: /^вопрос(?:\s*№?\s*\d+)?\s*[.):\-]\s*/i,
+      ans: /^(?:правильный\s+)?ответ\s*[:\-]\s*(.+)$/i,
+      demo: '1. Какой город является столицей Израиля?\nА. Тель-Авив\nБ. Иерусалим *\nВ. Хайфа\nГ. Эйлат\n\n2. Сколько дней длится Ханука?\n✓ Восемь\nСемь\nТри',
+      demoMsg: 'Это пример. Нажмите «Сделать файл Kahoot».',
+      many: function (n, c) { return 'Вариантов ответа в вопросе ' + n + ': ' + c + ', а Kahoot принимает не больше 4. Оставлены 4, включая правильный.'; },
+      multi: function (n) { return 'В вопросе ' + n + ' отмечено несколько ответов. Взят первый.'; },
+      empty: 'Вопросов пока нет. Вставьте их в поле.',
+      head: function (c) { return 'Прочитано вопросов: ' + c + '. '; },
+      done: 'Файл скачан.',
+      fix: 'Проверьте и исправьте их в списке ниже, затем нажмите «Скачать файл для Kahoot».'
+    }
+  }[LANG];
+  var MARK = '(?:\\*|✓|✔|✅|☑|\\(נכון\\)|\\(התשובה הנכונה\\)' + (F ? '|' + F.mark : '') + ')';
+  var HEAD = new RegExp('^\\s*' + MARK + '\\s*', F ? F.flags : ''), TAIL = new RegExp('\\s*' + MARK + '\\s*$', F ? F.flags : '');
+  var LET = '[א-ו]|[a-fA-F]' + (F && F.bullet ? '|[' + F.bullet + ']' : '');
+  var BULLET = new RegExp('^(?:[-–—•▪●○◦·]\\s*|\\(?(' + LET + '|\\d{1,2})\\s*[.)\\]:]\\s+|(' + LET + ')\\s*-\\s+)');
+  var QWORD = F ? F.qword : /^שאלה(?:\s*(?:מס(?:פר|')\s*)?\d+)?\s*[.):\-]\s*/;
   var NUM = /^(\d{1,3})\s*[.)\-:]\s+/;
-  var ANSLINE = /^(?:ה?תשובה(?:\s+ה?נכונה)?)\s*[:\-]\s*(.+)$/;
+  var ANSLINE = F ? F.ans : /^(?:ה?תשובה(?:\s+ה?נכונה)?)\s*[:\-]\s*(.+)$/;
 
   function clean(l) {
     return l.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFE0F\uFEFF]/g, '').replace(/\u00A0/g, ' ')
@@ -58,16 +115,16 @@
     var out = qs.map(function (it, i) {
       var n = i + 1, c = it.ok.indexOf(true);
       if (c < 0 && it.key) {
-        var k = it.key.replace(/[.)\s]+$/, ''), at = 'אבגד'.indexOf(k); if (at < 0 || k.length !== 1) at = /^[1-4]$/.test(k) ? +k - 1 : it.a.indexOf(k);
+        var k = it.key.replace(/[.)\s]+$/, ''), at = F ? F.letters.indexOf(k.toLowerCase()) : 'אבגד'.indexOf(k); if (at < 0 || k.length !== 1) at = /^[1-4]$/.test(k) ? +k - 1 : it.a.indexOf(k);
         if (at >= 0 && at < it.a.length) c = at;
       }
       var a = it.a.slice(), many = it.ok.filter(Boolean).length > 1;
       if (a.length > 4) {
-        notes.push('בשאלה ' + n + ' יש ' + a.length + ' תשובות, ו-Kahoot מקבל עד 4. נשארו 4, כולל הנכונה.');
+        notes.push(F ? F.many(n, a.length) : 'בשאלה ' + n + ' יש ' + a.length + ' תשובות, ו-Kahoot מקבל עד 4. נשארו 4, כולל הנכונה.');
         var right = c >= 0 ? a[c] : null; a = a.slice(0, 4);
         if (c >= 4) { a[3] = right; c = 3; }
       }
-      if (many) notes.push('בשאלה ' + n + ' סומנו כמה תשובות. נלקחה הראשונה.');
+      if (many) notes.push(F ? F.multi(n) : 'בשאלה ' + n + ' סומנו כמה תשובות. נלקחה הראשונה.');
       while (a.length < 4) a.push('');
       return { q: it.q, a: a, c: c };
     });
@@ -79,15 +136,15 @@
   var $ = function (id) { return document.getElementById(id); };
   var ta = $('kh-paste-t'); if (!ta) return;
   var DEMO = '1. מהי בירת ישראל?\nא. תל אביב\nב. ירושלים *\nג. חיפה\nד. אילת\n\n2. כמה ימים נמשך חג החנוכה?\n✓ שמונה\nשבעה\nשלושה';
-  $('kh-paste-demo').addEventListener('click', function () { ta.value = DEMO; $('kh-paste-msg').textContent = 'זו דוגמה. לוחצים "להפוך לקובץ Kahoot".'; });
+  $('kh-paste-demo').addEventListener('click', function () { ta.value = F ? F.demo : DEMO; $('kh-paste-msg').textContent = F ? F.demoMsg : 'זו דוגמה. לוחצים "להפוך לקובץ Kahoot".'; });
   $('kh-paste-go').addEventListener('click', function () {
     var msg = $('kh-paste-msg'), r = parse(ta.value);
-    if (!r.qs.length) { msg.textContent = 'עוד אין שאלות. הדביקו אותן בתיבה.'; return; }
+    if (!r.qs.length) { msg.textContent = F ? F.empty : 'עוד אין שאלות. הדביקו אותן בתיבה.'; return; }
     if (!window.__khSet) return;
     var ok = window.__khSet(r.qs);
-    var head = (r.qs.length === 1 ? 'נקלטה שאלה אחת. ' : 'נקלטו ' + r.qs.length + ' שאלות. ');
+    var head = F ? F.head(r.qs.length) : (r.qs.length === 1 ? 'נקלטה שאלה אחת. ' : 'נקלטו ' + r.qs.length + ' שאלות. ');
     var clean0 = ok && !r.notes.length;
-    msg.textContent = head + (r.notes.length ? r.notes.slice(0, 4).join(' ') + ' ' : '') + (clean0 ? 'הקובץ ירד.' : 'בדקו ותקנו ברשימה שלמטה, ואז לחצו "להוריד קובץ ל-Kahoot".');
+    msg.textContent = head + (r.notes.length ? r.notes.slice(0, 4).join(' ') + ' ' : '') + (clean0 ? (F ? F.done : 'הקובץ ירד.') : F ? F.fix : 'בדקו ותקנו ברשימה שלמטה, ואז לחצו "להוריד קובץ ל-Kahoot".');
     if (clean0) $('kh-xlsx').click();
     $('kh-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });

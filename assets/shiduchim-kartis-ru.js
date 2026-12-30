@@ -239,10 +239,10 @@
   function dl(blob, n) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000); }
   function png() { return new Promise(function (r) { cv.toBlob(r, 'image/png'); }); }
   // PDF של עמוד אחד: תמונת JPEG בגודל העמוד
-  function pdf() {
-    var bin = atob(cv.toDataURL('image/jpeg', .92).split(',')[1]), img = new Uint8Array(bin.length);
+  function pdf(src) {
+    var cv2 = src || cv, bin = atob(cv2.toDataURL('image/jpeg', .92).split(',')[1]), img = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
-    var pw = 595, ph = Math.round(595 * cv.height / cv.width), enc = new TextEncoder(), parts = [], len = 0, off = [];
+    var pw = 595, ph = Math.round(595 * cv2.height / cv2.width), enc = new TextEncoder(), parts = [], len = 0, off = [];
     function add(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }
     function obj(n, head, stream) { off[n] = len; add(n + ' 0 obj\n' + head + '\n'); if (stream) { add('stream\n'); add(stream); add('\nendstream\n'); } add('endobj\n'); }
     var content = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /I Do Q';
@@ -250,7 +250,7 @@
     obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
     obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
     obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>');
-    obj(4, '<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>', img);
+    obj(4, '<< /Type /XObject /Subtype /Image /Width ' + cv2.width + ' /Height ' + cv2.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>', img);
     obj(5, '<< /Length ' + content.length + ' >>', content);
     var xref = len; add('xref\n0 6\n0000000000 65535 f \n');
     for (var n = 1; n <= 5; n++) add(('000000000' + off[n]).slice(-10) + ' 00000 n \n');
@@ -258,6 +258,24 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
   window.shKartisPdf = pdf;
+  // כרטיס ריק להדפסה (A4): שורות למילוי ביד, בלי תלות בפרטים שנשמרו
+  function blank() {
+    var c = document.createElement('canvas'); c.width = W; c.height = 1527;
+    var x = c.getContext('2d'), y = 230;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, c.height);
+    x.direction = 'ltr'; x.textAlign = 'center'; x.fillStyle = '#1f63b5'; x.font = '800 70px ' + F; x.fillText("Анкета для шидуха", W / 2, 130);
+    x.textAlign = 'left'; x.strokeStyle = '#9aa7b8'; x.lineWidth = 2;
+    function line(at) { x.beginPath(); x.moveTo(80, at); x.lineTo(W - 80, at); x.stroke(); }
+    [["Имя", 1], ["Возраст", 1], ["Место жительства", 1], ["Рост", 1], ["Семейное положение", 1], ["Образ жизни / община", 1], ["Работа или учёба", 1], ["О семье", 2], ["Немного обо мне", 4], ["Кого я ищу", 4], ["Диапазон возраста", 1], ["Для связи", 1]].forEach(function (f) {
+      x.fillStyle = '#17253a'; x.font = '700 30px ' + F; x.fillText(f[0] + ':', 80, y);
+      if (f[1] === 1) { line(y + 12); y += 64; return; }
+      for (var i = 0; i < f[1]; i++) { y += 46; line(y + 12); }
+      y += 64;
+    });
+    x.textAlign = 'center'; x.fillStyle = '#5b6778'; x.font = '500 24px ' + F; x.fillText('hakelim.com/kelim/shiduchim/kartis/ru', W / 2, c.height - 30);
+    return c;
+  }
+  $('sk-blank').onclick = function () { dl(pdf(blank()), 'anketa-shiduch-pustaya.pdf'); used('blank'); };
   function ready() { if (touched) return true; $('sk-msg2').textContent = 'Это пример. Сначала впишите своё имя и данные, и тогда ваша анкета будет готова к скачиванию.'; return false; }
   $('sk-png').onclick = function () { if (ready()) png().then(function (b) { dl(b, name('png')); used('png'); if (window.shEv) window.shEv('card_download', true); }); };
   $('sk-pdf').onclick = function () { if (ready()) { dl(pdf(), name('pdf')); used('pdf'); if (window.shEv) window.shEv('card_download', true); } };

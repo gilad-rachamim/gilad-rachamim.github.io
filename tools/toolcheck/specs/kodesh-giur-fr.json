@@ -11,5 +11,13 @@
  "expect": {
   "selector": "#gr-pc",
   "contains": "2 sur 7 (29%)"
- }
+ },
+ "mock": [
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
 }
