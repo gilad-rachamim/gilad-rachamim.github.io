@@ -10,6 +10,7 @@ e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
 SCRIPT = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"
 JS = '<script src="/assets/matana.js?v=2612" defer></script>'
+KURS_JS = '<script src="/assets/kurs.js" defer></script>'  # הצעת קורס Claude (30.12.2026): src/partials/kurs-*-parasha.html
 
 CSS = """<style>
 .mt h1{font-size:1.8rem;text-wrap:balance}.mt h1 .free{display:inline-block;background:#ffc400;color:#001a5c;border-radius:10px;padding:0 10px;font-size:2.1rem;transform:rotate(-2deg)}
@@ -29,6 +30,7 @@ CSS = """<style>
 .pr-hkform input,.pr-hkform select{width:100%;min-height:48px;border-radius:10px;border:2px solid #8fa3d9;background:#fff;color:#0b1330;padding:0 12px;font-size:1rem}
 .pr-micro{font-size:.9rem;text-align:center}.pr-ok{font-weight:800;font-size:1.1rem}.pr-hkbig a.pr-line{background:#fff}.pr-hkbig .pr-copy{background:#ffc400;color:#001a5c}
 .pr-gifts{font-size:1.25rem;font-weight:900;margin:1.2rem 0 .3rem}
+.pr-quote{border:4px solid #ffc400;background:#001a5c;color:#fff;text-align:center}.pr-quote blockquote{border:0;background:#fff6d6;color:#0b1330;font-size:1.15rem;line-height:1.5;margin:0;padding:12px}.pr-quote mark{background:#ffc400;color:#001a5c;font-weight:900}.pr-quote p{color:#ffc400;font-weight:700;margin:.5rem 0 0}
 .pr-by{text-align:center;font-weight:700;margin:.6rem 0 .2rem}.pr-ded{border:2px solid #c9a227;background:#fffaf0}
 </style>"""
 
@@ -67,7 +69,7 @@ data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן
 
 # הקדשת השבוע בראש הדף, בנפרד ממדור ההקדשה לעילוי נשמת שבהמשך
 ded = (d.get("dedication") or "").strip()
-ded_html = f'<p class="pr-card pr-ded pr-by">{e(ded)}</p>' if ded else ""
+ded_html = f'<p class="pr-card pr-ded pr-by">{e(" · ".join(x.strip() for x in ded.split(";")))}</p>' if ded else ""
 
 def kit_date():
     """תאריך השבת של הערכה שבדף, לפי שם ה-PDF ב-PARASHA_KITS. נשלח בטופס, כדי שהנרשם יקבל את מה שראה."""
@@ -94,14 +96,19 @@ landing = f"""
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" autocomplete="email" placeholder="מייל (לכאן תגיע הערכה)" aria-label="מייל" dir="ltr" style="text-align:right" required>
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את המתנה צריך לסמן את תיבת האישור"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
 <p class="mt-micro">מגיעה למייל תוך דקות, ומיד אחרי ההרשמה מחכות עוד מתנות לילדים. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>
 <img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
 <p class="pr-by">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
+<section class="pr-card pr-quote" aria-label="המלצה על הערכה">
+<blockquote>“אני רוצה לציין שקיבלתי לפני שבוע את הדפים של הפרשה <mark>וכל המשפחה נהנת מאד</mark>, היו  חידושים מענינים.<br>יישר כוח ותודה”</blockquote>
+<p>מתוך הודעה שקיבלנו</p>
+</section>
+<!--include:kurs-mini-parasha-->
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
@@ -203,6 +210,7 @@ thanks = f"""
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
+<!--include:kurs-toda-parasha-->
 <section class="pr-card" aria-labelledby="bn-h" style="background:#ffc400;border:5px solid #08672f;text-align:center">
 <p style="margin:0;font-size:2.6rem;line-height:1">🎁</p>
 <h2 id="bn-h" style="font-size:1.75rem;margin:.2rem 0">מתנה קטנה לשולחן השבת שלכם</h2>
@@ -218,8 +226,9 @@ thanks = f"""
 </section>
 
 <section class="pr-card pr-hkbig" aria-labelledby="hk-h">
-<h2 id="hk-h">🕯️ הקדישו את העלון הקרוב ליקיריכם</h2>
-<p>לעילוי נשמת, לרפואה או להצלחה. השם שלכם יופיע במסגרת בראש הערכה, במייל שנשלח לכל המשפחות ובדפי פרשת השבוע באתר.</p>
+<h2 id="hk-h">🕯️ ליל שבת, המשפחה סביב השולחן</h2>
+<p>פותחים את הערכה, ובראשה השם שיקר לכם: לעילוי נשמת, לרפואה או להצלחה. והלימוד, בכל בית שקיבל אותה, מוקדש לשם הזה.</p>
+<p><b>רוצים להקדיש גם אתם? הצטרפו כשותפים במיזם, בכל סכום שמתאים לכם.</b></p>
 <p class="pr-hkprev" aria-live="polite">דברי התורה השבוע מוקדשים<br><b id="hk-prev">לעילוי נשמת …</b></p>
 <form id="hk-form" class="pr-hkform" action="{SCRIPT}" method="POST">
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
@@ -228,7 +237,7 @@ thanks = f"""
 <label>איזה עלון?<select name="week">{weeks()}</select></label>
 <label>השם שלכם<input name="name" type="text" maxlength="60" required autocomplete="name"></label>
 <label>טלפון, לאישור הנוסח<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
-<button class="mt-btn mt-gold" type="submit">הקדישו את העלון</button>
+<button class="mt-btn mt-gold" type="submit">הקדישו את השבת הקרובה</button>
 <p class="pr-micro">בכל סכום, למשל 18 ₪ או 36 ₪. הערכה נשארת בחינם לכולם. מיזם חסד, בלי כוונת רווח.</p>
 </form>
 <div id="hk-pay" hidden tabindex="-1">
@@ -285,9 +294,12 @@ common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-
 import shutil
 shutil.copyfile(ROOT / "assets" / "erka" / f"{d['slug']}-preview.webp", ROOT / "assets" / "erka" / "latest-preview.webp")
 
-page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
-     "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
-     **common, "head": CSS, "foot": JS}, landing)
+# דף הנחיתה פתוח לגוגל (30.12.2026): כותרת ותיאור קבועים לפי נפחי חיפוש, בלי שם פרשה; og:title כמו קודם (המודעות)
+page("matana/parasha", {"title": "חידון לפרשת השבוע לשולחן שבת: קבלו בחינם",
+     "og_title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
+     "description": "השאירו מייל וקבלו חידון לילדים ו-10 דברי תורה לשולחן שבת, להדפסה.",
+     "bare": True, "no_cta": True, "no_chesed": True, "own_cta": True, "og_image": common["og_image"],
+     "head": '<link rel="canonical" href="https://hakelim.com/matana/parasha/">' + CSS, "foot": JS + KURS_JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
-     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>'}, thanks)
+     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>' + KURS_JS}, thanks)
 print("ok", len(landing.split()), "words")

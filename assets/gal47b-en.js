@@ -70,8 +70,8 @@
       ['tefila', 'Prayer style', 'm', [
         'May the year and its curses end, and the year and its blessings begin. May you be inscribed for a good year.',
         'May it be God’s will that a good and sweet year be renewed for you, from its start to its end.',
-        '<span lang="he" dir="rtl">"עטרת שנת טובתך"</span> (Psalms 65). May your year be crowned with all good.',
-        '<span lang="he" dir="rtl">"יברכך יי וישמרך"</span> (Numbers 6). Blessing and protection to you and your home all year.',
+        '"עטרת שנת טובתך" (Psalms 65). May your year be crowned with all good.',
+        '"יברכך יי וישמרך" (Numbers 6). Blessing and protection to you and your home all year.',
         'May it be God’s will that a gate of light, of blessing and of livelihood be opened for you.',
         'May your prayer be accepted, and your name be written in the Book of good life and peace.',
         'May we all merit a year of redemption, of peace in the land and of protection for our soldiers.'
@@ -134,7 +134,7 @@
         'We hope to hear soon that all is well. The door is open and your chair is waiting.'
       ]],
       ['tefila', 'Prayer and verses', 'm', [
-        '<span lang="he" dir="rtl">המקום ירחם עליך בתוך חולי ישראל</span>, and may He send you a complete recovery.',
+        'המקום ירחם עליך בתוך חולי ישראל, and may He send you a complete recovery.',
         '"רפאני יי וארפא, הושיעני ואושעה" (Jeremiah 17). Amen.',
         '"יי יסעדנו על ערש דוי" (Psalms 41). May He support you at every hour.',
         '"כי אעלה ארכה לך וממכותיך ארפאך נאם יי" (Jeremiah 30).',

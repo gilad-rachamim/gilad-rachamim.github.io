@@ -5,6 +5,74 @@
 (function (root) {
   'use strict';
 
+  // מילים לדפים בשפה אחרת (לפי <html lang>); בעברית אין כאן כלום והטקסט נשאר כמו בקוד
+  function ord(n) { var b = n % 100, a = n % 10; return n + (b > 10 && b < 14 ? 'th' : a === 1 ? 'st' : a === 2 ? 'nd' : a === 3 ? 'rd' : 'th'); }
+  function ru(n, a, b, c) { var x = n % 100, y = n % 10; return n + ' ' + (x > 10 && x < 20 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c); }
+  var LANGS = {
+    en: {
+      thirty: 'This month has no 30th day. Choose another day.',
+      wasLeap: 'That year was a leap year. Choose Adar I or Adar II.',
+      oneAdar: 'That year had only one Adar. Choose “Adar (regular year)”.',
+      noDay: 'That year the month did not have this day. Check the day.',
+      regular: ' (regular year)',
+      bday: function (n, name) { return 'Hebrew birthday' + (n > 0 ? ' (age ' + n + ')' : '') + ' – ' + name; },
+      azk: function (n, name) { return 'Yahrzeit – ' + name + (n > 0 ? ' (' + ord(n) + ' year)' : ''); },
+      when: function (n) { return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; },
+      pickG: 'Choose a Gregorian date.', checkY: 'Check the year.',
+      badY: 'Type a Hebrew year, for example 5750 or תש״נ, or leave it empty.',
+      next: 'Next date: ', listH: 'Birthdays and yahrzeits by the Hebrew date:', eve: 'The Hebrew day begins the evening before.',
+      url: 'hakelim.com/kodesh/luach-ivri/en', see: 'View in calendar', del: 'Delete', of: ': ',
+      name: 'Type a name.', added: function (n) { return n + ' is on the calendar.'; },
+      noSave: ' Your browser does not allow saving, so the list will be erased when you close the page.',
+      exName: 'Grandma Rachel', example: 'This is an example. To add it, tap “Add to calendar”.',
+      gone: function (n) { return n + ' was removed from the list.'; },
+      ask: 'Delete the whole list from this phone?', cleared: 'The list was deleted.',
+      barTitle: 'Birthdays and yahrzeits', sheetH: 'Birthdays and yahrzeits by the Hebrew date', thE: 'Event', thN: 'Next date'
+    },
+    fr: {
+      thirty: 'Ce mois n’a pas de 30e jour. Choisissez un autre jour.',
+      wasLeap: 'Cette année était embolismique. Choisissez Adar I ou Adar II.',
+      oneAdar: 'Cette année n’avait qu’un seul Adar. Choisissez « Adar (année ordinaire) ».',
+      noDay: 'Cette année-là, le mois n’avait pas ce jour. Vérifiez le jour.',
+      regular: ' (année ordinaire)',
+      bday: function (n, name) { return 'Anniversaire hébraïque' + (n > 0 ? ' (' + n + (n > 1 ? ' ans' : ' an') + ')' : '') + ' – ' + name; },
+      azk: function (n, name) { return 'Azkara – ' + name + (n > 0 ? ' (' + (n === 1 ? '1re' : n + 'e') + ' année)' : ''); },
+      when: function (n) { return n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : 'dans ' + n + ' jours'; },
+      pickG: 'Choisissez une date grégorienne.', checkY: 'Vérifiez l’année.',
+      badY: 'Écrivez une année hébraïque, par exemple 5750 ou תש״נ, ou laissez vide.',
+      next: 'Prochaine date\u00a0: ', listH: 'Anniversaires et azkarot selon la date hébraïque\u00a0:', eve: 'Le jour hébraïque commence la veille au soir.',
+      url: 'hakelim.com/kodesh/luach-ivri/fr', see: 'Voir dans le calendrier', del: 'Supprimer', of: '\u00a0: ',
+      name: 'Écrivez un nom.', added: function (n) { return n + ' est dans le calendrier.'; },
+      noSave: ' Le navigateur ne permet pas d’enregistrer\u00a0: la liste sera effacée quand vous fermerez la page.',
+      exName: 'Grand-mère Rachel', example: 'Ceci est un exemple. Pour l’ajouter, touchez « Ajouter au calendrier ».',
+      gone: function (n) { return n + ' a été retiré de la liste.'; },
+      ask: 'Supprimer toute la liste de ce téléphone\u00a0?', cleared: 'La liste a été supprimée.',
+      barTitle: 'Anniversaires et azkarot', sheetH: 'Anniversaires et azkarot selon la date hébraïque', thE: 'Événement', thN: 'Prochaine date'
+    },
+    ru: {
+      thirty: 'В этом месяце нет 30-го числа. Выберите другой день.',
+      wasLeap: 'Тот год был високосным. Выберите Адар I или Адар II.',
+      oneAdar: 'В том году был только один Адар. Выберите «Адар (обычный год)».',
+      noDay: 'В том году в этом месяце не было такого дня. Проверьте день.',
+      regular: ' (обычный год)',
+      bday: function (n, name) { return 'День рождения по еврейскому календарю' + (n > 0 ? ' (' + ru(n, 'год', 'года', 'лет') + ')' : '') + ' – ' + name; },
+      azk: function (n, name) { return 'Йорцайт – ' + name + (n > 0 ? ' (' + n + '-й год)' : ''); },
+      when: function (n) { return n === 0 ? 'сегодня' : n === 1 ? 'завтра' : 'через ' + ru(n, 'день', 'дня', 'дней'); },
+      pickG: 'Выберите григорианскую дату.', checkY: 'Проверьте год.',
+      badY: 'Напишите еврейский год, например 5750 или תש״נ, или оставьте поле пустым.',
+      next: 'Ближайшая дата: ', listH: 'Дни рождения и йорцайты по еврейской дате:', eve: 'Еврейский день начинается накануне вечером.',
+      url: 'hakelim.com/kodesh/luach-ivri/ru', see: 'Показать в календаре', del: 'Удалить', of: ': ',
+      name: 'Напишите имя.', added: function (n) { return 'Добавлено в календарь: ' + n + '.'; },
+      noSave: ' Браузер не разрешает сохранять, поэтому список сотрётся, когда вы закроете страницу.',
+      exName: 'Бабушка Рахель', example: 'Это пример. Чтобы добавить его, нажмите «Добавить в календарь».',
+      gone: function (n) { return 'Удалено из списка: ' + n + '.'; },
+      ask: 'Удалить весь список из телефона?', cleared: 'Список удалён.',
+      barTitle: 'Дни рождения и йорцайты', sheetH: 'Дни рождения и йорцайты по еврейской дате', thE: 'Событие', thN: 'Ближайшая дата'
+    }
+  };
+  var LG = typeof document === 'undefined' ? '' : (document.documentElement.lang || 'he').slice(0, 2);
+  var W = LANGS[LG] || null;
+
   // ---------- חישוב ----------
   // פריט: { n: שם, t: 'b' יום הולדת / 'y' אזכרה, d, m: מספר חודש ב-hebcal או 'A' (אדר של שנה רגילה), y: שנה עברית או 0, a: '2' / '1' / 'b' }
   // מחזיר את הימים (HDate) שבהם חל האירוע בשנה העברית hy.
@@ -30,11 +98,11 @@
   // '' כשהתאריך אפשרי, אחרת הסבר
   function check(H, it) {
     var HD = H.HDate, leap;
-    if (!it.y) return it.d > 29 && [1, 3, 5, 7, 8, 9, 11, 12].indexOf(it.m) < 0 ? 'בחודש הזה אין ל׳. בחרו יום אחר.' : '';
+    if (!it.y) return it.d > 29 && [1, 3, 5, 7, 8, 9, 11, 12].indexOf(it.m) < 0 ? (W ? W.thirty : 'בחודש הזה אין ל׳. בחרו יום אחר.') : '';
     leap = HD.isLeapYear(it.y);
-    if (it.m === 'A' && leap) return 'השנה הזו הייתה מעוברת. בחרו אדר א׳ או אדר ב׳.';
-    if ((it.m === 12 || it.m === 13) && !leap) return 'בשנה הזו היה רק אדר אחד. בחרו "אדר (שנה רגילה)".';
-    if (it.d > HD.daysInMonth(it.m === 'A' ? 12 : it.m, it.y)) return 'בשנה הזו לא היה היום הזה בחודש. בדקו את היום.';
+    if (it.m === 'A' && leap) return W ? W.wasLeap : 'השנה הזו הייתה מעוברת. בחרו אדר א׳ או אדר ב׳.';
+    if ((it.m === 12 || it.m === 13) && !leap) return W ? W.oneAdar : 'בשנה הזו היה רק אדר אחד. בחרו "אדר (שנה רגילה)".';
+    if (it.d > HD.daysInMonth(it.m === 'A' ? 12 : it.m, it.y)) return W ? W.noDay : 'בשנה הזו לא היה היום הזה בחודש. בדקו את היום.';
     return '';
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { occ: occ, check: check };
@@ -45,6 +113,7 @@
 
   function init() {
     var H = root.hebcal, HD = H.HDate, R = root.HKResult, ID = 'luach-fam';
+    var L = W ? root.KODESH_IVRI_L : null, TOOL = 'luach_ivri' + (W ? '_' + LG : '');
     var WD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
     var MONTHS = [[7, 'תשרי'], [8, 'חשוון'], [9, 'כסלו'], [10, 'טבת'], [11, 'שבט'], ['A', 'אדר (שנה רגילה)'], [12, 'אדר א׳'], [13, 'אדר ב׳'], [1, 'ניסן'], [2, 'אייר'], [3, 'סיוון'], [4, 'תמוז'], [5, 'אב'], [6, 'אלול']];
     var stored = R && R.load(ID), items = stored && Array.isArray(stored.d) ? stored.d.filter(valid) : [], cache = {}, shownDay = '';
@@ -52,12 +121,14 @@
     function valid(it) { return !!(it && typeof it.n === 'string' && (it.t === 'b' || it.t === 'y') && it.d >= 1 && it.d <= 30 && (it.m === 'A' || (it.m >= 1 && it.m <= 13))); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function gem(n) { return H.gematriya(n); }
+    function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
     function monthName(m, y) {
+      if (L) return L.mon(m === 'A' ? 12 : m, m === 'A' ? false : y ? HD.isLeapYear(y) : true);
       if (m === 'A') return 'אדר';
       if (y && m === 12 && !HD.isLeapYear(y)) return 'אדר';
       return MONTHS.filter(function (x) { return x[0] === m; })[0][1];
     }
-    function hlabel(hd) { return gem(hd.getDate()) + ' ב' + monthName(hd.getMonth(), hd.getFullYear()) + ' ' + gem(hd.getFullYear()); }
+    function hlabel(hd) { if (L) return L.heb(hd.getDate(), hd.getMonth(), HD.isLeapYear(hd.getFullYear()), hd.getFullYear()); return gem(hd.getDate()) + ' ב' + monthName(hd.getMonth(), hd.getFullYear()) + ' ' + gem(hd.getFullYear()); }
     function noon(g) { return new Date(g.getFullYear(), g.getMonth(), g.getDate(), 12); }
     function p2(n) { return (n < 10 ? '0' : '') + n; }
     function key(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
@@ -65,6 +136,7 @@
     function save() { cache = {}; if (R) return R.save(ID, items); return false; }
     function title(it, hy) {
       var n = it.y ? hy - it.y : 0;
+      if (W) return (it.t === 'b' ? W.bday : W.azk)(n, it.n);
       if (it.t === 'b') return 'יום הולדת' + (n > 0 ? ' ' + n : '') + ' – ' + it.n;
       return 'אזכרה – ' + it.n + (n > 0 ? ' (שנה ' + n + ')' : '');
     }
@@ -117,9 +189,9 @@
     // ---------- טופס ----------
     var form = $('fam-form'), name = $('fam-name'), day = $('fam-d'), mon = $('fam-m'), year = $('fam-y'), gd = $('fam-g'), after = $('fam-after'), adar = $('fam-adar');
     var dayOpts = '';
-    for (var i = 1; i <= 30; i++) dayOpts += '<option value="' + i + '">' + gem(i) + '</option>';
+    for (var i = 1; i <= 30; i++) dayOpts += '<option value="' + i + '">' + (W ? i : gem(i)) + '</option>';
     day.innerHTML = dayOpts;
-    mon.innerHTML = MONTHS.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+    mon.innerHTML = MONTHS.map(function (x) { return '<option value="' + x[0] + '">' + (L ? L.mon(x[0] === 'A' ? 12 : x[0], x[0] !== 'A') + (x[0] === 'A' ? W.regular : '') : x[1]) + '</option>'; }).join('');
     function radio(n) { var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
     function parseYear(v) {
       v = v.trim();
@@ -141,15 +213,15 @@
       var it = { n: name.value.trim(), t: radio('fam-t'), a: radio('fam-a') || 'b' };
       if (radio('fam-src') === 'g') {
         var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(gd.value);
-        if (!p) return { err: 'בחרו תאריך לועזי.' };
+        if (!p) return { err: W ? W.pickG : 'בחרו תאריך לועזי.' };
         var hd = new HD(new Date(+p[1], +p[2] - 1, +p[3], 12));
         if (after.checked) hd = new HD(hd.abs() + 1);
         it.d = hd.getDate(); it.y = hd.getFullYear();
         it.m = hd.getMonth() === 12 && !HD.isLeapYear(it.y) ? 'A' : hd.getMonth();
-        if (it.y < 5001 || it.y > 5999) return { err: 'בדקו את השנה.' };
+        if (it.y < 5001 || it.y > 5999) return { err: W ? W.checkY : 'בדקו את השנה.' };
       } else {
         it.d = +day.value; it.m = mon.value === 'A' ? 'A' : +mon.value; it.y = parseYear(year.value);
-        if (isNaN(it.y)) return { err: 'כתבו שנה עברית, למשל תש״נ או 5750, או השאירו ריק.' };
+        if (isNaN(it.y)) return { err: W ? W.badY : 'כתבו שנה עברית, למשל תש״נ או 5750, או השאירו ריק.' };
         var bad = check(H, it);
         if (bad) return { err: bad };
       }
@@ -165,11 +237,13 @@
       }
       return null;
     }
+    function gLabel(g) { return W ? cap(L.WD[g.getDay()]) + ', ' + L.greg(g) : 'יום ' + WD[g.getDay()] + ', ' + dmy(g); }
     function whenText(hd) {
       var g = hd.greg(), n = hd.abs() - todayAbs();
+      if (W) return gLabel(g) + ' · ' + hlabel(hd) + ' · ' + W.when(n);
       return 'יום ' + WD[g.getDay()] + ', ' + dmy(g) + ' · ' + hlabel(hd) + ' · ' + (n === 0 ? 'היום' : n === 1 ? 'מחר' : 'בעוד ' + n + ' ימים');
     }
-    function deathDate(it) { return gem(it.d) + ' ב' + monthName(it.m, it.y) + (it.y ? ' ' + gem(it.y) : ''); }
+    function deathDate(it) { if (L) return L.heb(it.d, it.m === 'A' ? 12 : it.m, it.m === 'A' ? false : it.y ? HD.isLeapYear(it.y) : true, it.y, !it.y); return gem(it.d) + ' ב' + monthName(it.m, it.y) + (it.y ? ' ' + gem(it.y) : ''); }
     function preview() {
       var g = radio('fam-src') === 'g';
       $('fam-heb').hidden = g; $('fam-greg').hidden = !g;
@@ -178,7 +252,7 @@
       var out = $('fam-prev');
       if (r.err) { out.textContent = g && !gd.value ? '' : r.err; return; }
       var nx = nextOf(r.it);
-      out.textContent = nx ? 'המועד הקרוב: ' + whenText(nx.hd) : '';
+      out.textContent = nx ? (W ? W.next : 'המועד הקרוב: ') + whenText(nx.hd) : '';
     }
 
     // ---------- רשימה ----------
@@ -188,60 +262,60 @@
         .sort(function (a, b) { return (a.nx ? a.nx.hd.abs() : 1e9) - (b.nx ? b.nx.hd.abs() : 1e9); });
     }
     function textList() {
-      return 'ימי הולדת ואזכרות לפי התאריך העברי:\n' + rows().map(function (x) {
-        return x.nx ? '• ' + title(x.it, x.nx.hy) + ': ' + dmy(x.nx.hd.greg()) + ' (' + hlabel(x.nx.hd) + ')' : '• ' + x.it.n;
-      }).join('\n') + '\nהיום העברי מתחיל בערב שלפני.\nhakelim.com/kodesh/luach-ivri';
+      return (W ? W.listH : 'ימי הולדת ואזכרות לפי התאריך העברי:') + '\n' + rows().map(function (x) {
+        return x.nx ? '• ' + title(x.it, x.nx.hy) + (W ? W.of : ': ') + (W ? L.greg(x.nx.hd.greg()) : dmy(x.nx.hd.greg())) + ' (' + hlabel(x.nx.hd) + ')' : '• ' + x.it.n;
+      }).join('\n') + '\n' + (W ? W.eve + '\n' + W.url : 'היום העברי מתחיל בערב שלפני.\nhakelim.com/kodesh/luach-ivri');
     }
     function draw() {
       list.innerHTML = rows().map(function (x) {
         var g = x.nx && x.nx.hd.greg();
         return '<li><span class="fam-n">' + esc(x.nx ? title(x.it, x.nx.hy) : x.it.n) + '</span>' +
           '<span class="fam-w">' + esc(x.nx ? whenText(x.nx.hd) : deathDate(x.it)) + '</span>' +
-          '<span class="fam-act">' + (g ? '<a class="btn btn-line btn-sm" href="#g' + g.getFullYear() + '-' + (g.getMonth() + 1) + '">לראות בלוח<span class="vh"> את ' + esc(x.it.n) + '</span></a>' : '') +
-          '<button type="button" class="btn btn-line btn-sm" data-del="' + x.i + '">למחוק<span class="vh"> את ' + esc(x.it.n) + '</span></button></span></li>';
+          '<span class="fam-act">' + (g ? '<a class="btn btn-line btn-sm" href="#g' + g.getFullYear() + '-' + (g.getMonth() + 1) + '">' + (W ? W.see + '<span class="vh">' + W.of : 'לראות בלוח<span class="vh"> את ') + esc(x.it.n) + '</span></a>' : '') +
+          '<button type="button" class="btn btn-line btn-sm" data-del="' + x.i + '">' + (W ? W.del + '<span class="vh">' + W.of : 'למחוק<span class="vh"> את ') + esc(x.it.n) + '</span></button></span></li>';
       }).join('');
       foot.hidden = !items.length;
       decorate($('li-grid')); decorateDay();
     }
-    function used(how) { if (root.toolUsed) root.toolUsed('luach_ivri', { how: how }); }
+    function used(how) { if (root.toolUsed) root.toolUsed(TOOL, { how: how }); }
 
     form.addEventListener('input', preview);
     form.addEventListener('change', preview);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = read(), msg = $('fam-msg');
-      if (!name.value.trim()) { msg.textContent = 'כתבו שם.'; name.focus(); return; }
+      if (!name.value.trim()) { msg.textContent = W ? W.name : 'כתבו שם.'; name.focus(); return; }
       if (r.err) { msg.textContent = r.err; return; }
       items.push(r.it);
       var ok = save();
-      msg.textContent = r.it.n + ' בלוח.' + (ok ? '' : ' הדפדפן לא מאפשר לשמור, ולכן הרשימה תימחק כשתסגרו את הדף.');
+      msg.textContent = (W ? W.added(r.it.n) : r.it.n + ' בלוח.') + (ok ? '' : W ? W.noSave : ' הדפדפן לא מאפשר לשמור, ולכן הרשימה תימחק כשתסגרו את הדף.');
       name.value = ''; draw(); preview(); used('fam_add');
     });
     $('fam-example').addEventListener('click', function () {
-      name.value = 'סבתא רחל';
+      name.value = W ? W.exName : 'סבתא רחל';
       form.querySelector('input[name="fam-t"][value="y"]').checked = true;
       form.querySelector('input[name="fam-src"][value="h"]').checked = true;
-      day.value = '10'; mon.value = 'A'; year.value = 'תשנ״ה';
-      $('fam-msg').textContent = 'זו דוגמה. כדי להוסיף אותה לוחצים "להוסיף ללוח".';
+      day.value = '10'; mon.value = 'A'; year.value = W ? '5756' : 'תשנ״ו';
+      $('fam-msg').textContent = W ? W.example : 'זו דוגמה. כדי להוסיף אותה לוחצים "להוסיף ללוח".';
       preview();
     });
     list.addEventListener('click', function (e) {
       var b = e.target.closest('[data-del]');
       if (!b) return;
       var gone = items.splice(+b.getAttribute('data-del'), 1)[0];
-      save(); draw(); $('fam-msg').textContent = gone.n + ' נמחק מהרשימה.'; used('fam_del');
+      save(); draw(); $('fam-msg').textContent = W ? W.gone(gone.n) : gone.n + ' נמחק מהרשימה.'; used('fam_del');
     });
     $('fam-clear').addEventListener('click', function () {
-      if (!root.confirm('למחוק את כל הרשימה מהטלפון?')) return;
+      if (!root.confirm(W ? W.ask : 'למחוק את כל הרשימה מהטלפון?')) return;
       items = []; cache = {}; if (R) R.remove(ID);
-      draw(); $('fam-msg').textContent = 'הרשימה נמחקה.'; used('fam_clear');
+      draw(); $('fam-msg').textContent = W ? W.cleared : 'הרשימה נמחקה.'; used('fam_clear');
     });
     if (R) R.bar($('fam-share'), {
-      tool: 'luach_ivri', title: 'ימי הולדת ואזכרות', text: textList,
+      tool: TOOL, title: W ? W.barTitle : 'ימי הולדת ואזכרות', text: textList,
       sheet: function () {
-        return '<h1>ימי הולדת ואזכרות לפי התאריך העברי</h1><table><tr><th>אירוע</th><th>המועד הקרוב</th></tr>' + rows().map(function (x) {
-          return '<tr><td>' + esc(x.nx ? title(x.it, x.nx.hy) : x.it.n) + '</td><td>' + (x.nx ? esc('יום ' + WD[x.nx.hd.greg().getDay()] + ', ' + dmy(x.nx.hd.greg()) + ' · ' + hlabel(x.nx.hd)) : '') + '</td></tr>';
-        }).join('') + '</table><p>היום העברי מתחיל בערב שלפני. hakelim.com/kodesh/luach-ivri</p>';
+        return '<h1>' + (W ? W.sheetH : 'ימי הולדת ואזכרות לפי התאריך העברי') + '</h1><table><tr><th>' + (W ? W.thE : 'אירוע') + '</th><th>' + (W ? W.thN : 'המועד הקרוב') + '</th></tr>' + rows().map(function (x) {
+          return '<tr><td>' + esc(x.nx ? title(x.it, x.nx.hy) : x.it.n) + '</td><td>' + (x.nx ? esc(gLabel(x.nx.hd.greg()) + ' · ' + hlabel(x.nx.hd)) : '') + '</td></tr>';
+        }).join('') + '</table><p>' + (W ? W.eve + ' ' + W.url : 'היום העברי מתחיל בערב שלפני. hakelim.com/kodesh/luach-ivri') + '</p>';
       }
     });
     draw(); preview();

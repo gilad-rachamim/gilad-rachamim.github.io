@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yichud/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Ночная поездка\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

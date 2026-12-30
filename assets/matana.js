@@ -7,6 +7,8 @@
   var stage = leaf === 'toda' ? 'toda' : leaf === 'shidrug' ? 'shidrug' : (leaf === 'toda-shidrug' || leaf === 'toda-kurs') ? 'toda-shidrug' : leaf === 'toda-kniya' ? 'toda-kniya' : leaf === 'asara' ? 'asara' : 'landing';
   function fb(type, data) { try { if (window.fbq) fbq('track', type, data || {}); } catch (e) {} }
   function ga(name, data) { try { if (window.gtag) gtag('event', name, data || {}); } catch (e) {} }
+  // מי שכבר נרשם למתנה: החלון התחתון באתר (kurs.js) לא יציע לו אותה שוב
+  if (stage === 'toda' && (slug === 'claude' || slug === 'kelim')) { try { localStorage.setItem('hk-matana-in', String(Date.now())); } catch (e) {} }
   // 25.11.2026: תג Google Ads (חשבון 329-093-3309) – המרה 'ליד - מתנת קלוד' בשליחת הטופס בדף /matana/claude/
   var AW = 'AW-649545728';
   try { if (window.gtag) gtag('config', AW); } catch (e) {}
@@ -113,9 +115,11 @@
     if (c) {
       if (/^https:\/\/payhip\.com\//.test(c.href)) { try { var pu = new URL(c.href); UT.forEach(function (k) { if (saved[k]) pu.searchParams.set(k, saved[k]); }); c.href = pu.toString(); } catch (x) {} }
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';
-      fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
+      var kurs = c.href.indexOf('mXida') > -1; // כוונת קנייה נספרת רק בקורס
+      if (kurs) fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
+      else try { if (window.fbq) window.fbq('trackCustom', 'CheckoutClick', { value: val, currency: 'ILS', content_name: nm }); } catch (x) {}
       try { localStorage.setItem('mt_co', JSON.stringify({ price: val, name: nm, ts: Date.now() })); } catch (e) {}
-      ga('begin_checkout', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug, stage: stage, placement: c.getAttribute('data-kurs') || '' });
+      ga(kurs ? 'begin_checkout' : 'checkout_click', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug, stage: stage, placement: c.getAttribute('data-kurs') || '' });
     }
   });
   var v = $('.mt-vid[data-src]');

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/rosh-hashana/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"La mujer y escuchar el shofar\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

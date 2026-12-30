@@ -59,12 +59,22 @@
     </header>
 
     <div class="panel ish-send">
+      <div class="ish-pic">
+        <h3>Image de l’invitation <span class="opt">(facultatif)</span></h3>
+        <img id="pic-prev" alt="L’image de l’invitation que vous avez ajoutée" hidden>
+        <label class="btn btn-line btn-block ish-file"><span id="pic-pick-t">🖼 Ajouter une image d’invitation</span><input type="file" id="pic-file" accept="image/*"></label>
+        <button class="ish-link" type="button" id="pic-del" hidden>Retirer l’image</button>
+        <p class="eh-hint" id="pic-msg" role="status" hidden></p>
+        <p class="eh-hint">L’image apparaît dans l’aperçu WhatsApp du lien et sur la page des invités. Elle est enregistrée sur le serveur, visible par toute personne qui reçoit le lien, et supprimée 30 jours après l’événement.</p>
+      </div>
       <h3>1. Envoyez le lien aux invités</h3>
       <p class="eh-short"><bdi dir="ltr" id="ev-short"></bdi> <button class="btn btn-line" type="button" id="ev-copy">Copier</button></p>
       <div class="eh-btns">
         <a class="btn btn-gold wide" id="ev-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+        <button class="btn btn-gold wide" type="button" id="ev-pic-wa" hidden>🖼 Envoyer avec l’image de l’invitation</button>
         <a class="btn btn-line wide" id="ev-view" href="#" target="_blank" rel="noopener">Ce que voient les invités</a>
       </div>
+      <p class="eh-hint" id="pic-share-hint" hidden>« Envoyer avec l’image de l’invitation » ouvre la fenêtre de partage du téléphone : choisissez WhatsApp et un contact, et l’image part avec le message.</p>
       <p class="eh-hint">Le même lien peut être envoyé à un groupe ou à chacun séparément. Vous voulez savoir exactement qui n’a pas répondu ? Collez la liste des invités ci-dessous.</p>
     </div>
 
@@ -117,7 +127,7 @@
 <!--seo-txt-->
 <section class="k-sec seo-txt" aria-labelledby="seo-h">
   <h2 id="seo-h">Confirmation de présence sans centre d’appels et sans frais</h2>
-  <p>Avant un mariage, une bar mitsva ou toute grande fête, il faut savoir combien de personnes viendront : pour la salle, le traiteur et le plan de table. Les sociétés de confirmation de présence font payer ce service et appellent les invités. Ici, vous le faites vous-même, gratuitement, avec le WhatsApp que vous avez déjà.</p>
+  <p>Avant un mariage, une bar-mitsva ou toute grande fête, il faut savoir combien de personnes viendront : pour la salle, le traiteur et le plan de table. Les sociétés de confirmation de présence font payer ce service et appellent les invités. Ici, vous le faites vous-même, gratuitement, avec le WhatsApp que vous avez déjà.</p>
   <h3>Un seul lien, et les invités répondent en un clic</h3>
   <p>Vous créez un événement : nom, date, heure et lieu. Vous recevez un lien court et l’envoyez sur WhatsApp. L’invité l’ouvre, choisit présent, peut-être ou absent, indique combien ils seront et ajoute une remarque si besoin, par exemple un repas végétarien. La réponse apparaît aussitôt sur le tableau de suivi et le compte se met à jour tout seul.</p>
   <h3>Liste des invités : sachez exactement qui n’a pas répondu</h3>

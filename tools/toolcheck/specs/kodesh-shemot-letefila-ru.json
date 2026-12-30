@@ -1,0 +1,53 @@
+{
+ "page": "/kodesh/shemot-letefila/ru/",
+ "steps": [
+  {
+   "fill": "#sh-title",
+   "value": "Тест"
+  },
+  {
+   "click": "#sh-create"
+  },
+  {
+   "click": "#sh-h"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-h",
+  "matches": "Тест"
+ },
+ "timeout": 40,
+ "mock": [
+  {
+   "url": "*:8788/*",
+   "json": {
+    "id": "abcdefgh",
+    "a": "abcdefghjkmnpq",
+    "n": "Тест",
+    "sid": "",
+    "names": []
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "id": "abcdefgh",
+    "a": "abcdefghjkmnpq",
+    "n": "Тест",
+    "sid": "",
+    "names": []
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*:8788/*",
+   "error": {
+    "selector": "#sh-err",
+    "matches_ru": "Нет связи"
+   },
+   "within": 40
+  }
+ ],
+ "inherit": false
+}

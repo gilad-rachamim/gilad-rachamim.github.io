@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/brachot/bracha-acharona/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g54-q]",
+   "value": "zzzzqq"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g54-none]:not([hidden])",
+  "matches": "\\S{3}"
+ },
+ "timeout": 30
+}

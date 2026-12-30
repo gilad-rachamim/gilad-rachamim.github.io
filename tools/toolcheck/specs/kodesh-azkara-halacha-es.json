@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/azkara-halacha/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Azkará en Shabat\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

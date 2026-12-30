@@ -553,6 +553,67 @@ def fr_free(live):
 </section>"""
 
 
+FR_FILTERS = (("all", "Tout"), ("kodesh", "Judaïsme et étude"), ("kesef", "Argent et travail"),
+              ("mishpacha", "Maison et famille"), ("kehila", "Communauté et pratique"))
+FR_CALL_H = "Si une application vous coûte de l’argent aujourd’hui, écrivez-moi et j’essaierai d’en préparer une partie pour vous dans le cadre du projet"
+FR_CALL_WA = "https://wa.me/972584049049?text=" + urllib.parse.quote("Bonjour Gilad Rachamim, il y a une application que je paie, et je voudrais vous en parler : ")
+
+
+def fr_open(a):
+    label = "À propos de l’application"
+    return f'<a class="ap-more" href="#app-{a["slug"]}" data-app-open="{a["slug"]}" aria-label="{esc(label + " : " + a["fr"]["name"])}">{label}</a>'
+
+
+def fr_show(apps):
+    items = "\n".join(
+        f'    <li data-cat="{a["cat"]}" style="--ap:{a["color"]}"><a href="#app-{a["slug"]}" data-app-open="{a["slug"]}">'
+        f'{shot_tag(a, "ap-phone", "Capture d’écran de l’application " + a["fr"]["name"])}<b>{fesc(a["fr"]["name"])}</b></a></li>'
+        for a in apps if shot_path(a).is_file())
+    return f'''<section class="ap-show ap-wide" aria-labelledby="ap-show-h">
+  <h2 id="ap-show-h">Faites glisser et choisissez une application</h2>
+  <ul class="ap-strip-shots" tabindex="0" aria-label="Aperçu des applications, défilement horizontal">
+{items}
+  </ul>
+</section>'''
+
+
+def fr_call():
+    return f'''<section class="ap-call ap-wide no-print" aria-labelledby="ap-call-h">
+  <h2 id="ap-call-h">{FR_CALL_H}</h2>
+  <p>Écrivez de quelle application il s’agit et ce qu’il vous y faut. Un projet de bienfaisance, à but non lucratif.</p>
+  <a class="ap-call-btn" href="{FR_CALL_WA}" target="_blank" rel="noopener" data-mv="apps_call_wa">M’écrire sur WhatsApp</a>
+  <a class="ap-call-alt" href="/kelim/bakasha/en/" data-mv="apps_call_form">ou écrire dans le formulaire de demandes (en anglais)</a>
+</section>'''
+
+
+def fr_filters():
+    buttons = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{v}</button>' for k, v in FR_FILTERS)
+    return (f'<nav class="ap-filters no-print" aria-label="Filtrer les applications par thème">{buttons}</nav>\n'
+            '<p class="ap-status" id="ap-status" role="status"></p>')
+
+
+def fr_screen(apps):
+    data = []
+    for a in apps:
+        f = a["fr"]
+        d = {"s": a["slug"], "n": f["name"], "l": f["line"], "c": a["color"], "a": f.get("about", ""),
+             "t": re.findall(r"<li>(.*?)</li>", fr_tags(a)), "site": f.get("site") or a["tool"],
+             "shot": shot_path(a).is_file(), "note": f.get("limit_note", "")}
+        if a["status"] == "live":
+            d["dl"] = play_url(a, "apps_screen")
+        elif is_testing(a):
+            d["join"] = join_url(a)
+        data.append(d)
+    data = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    dialog = SCREEN
+    for he, fr in (("✕ לכל האפליקציות", "✕ Toutes les applications"), (">אפליקציה</h2>", ">Application</h2>"), (">להורדה</a>", ">Télécharger</a>"),
+                   (">לגרסה באתר</a>", ">Vers la version web</a>"),
+                   ("מיזם הכלים של גילעד רחמים. מיזם חסד, בלי כוונת רווח.", "Le projet d’outils de Gilad Rachamim. Un projet de bienfaisance, à but non lucratif."),
+                   ('data-ap="prev">→ ', 'data-ap="prev">← '), ('<span id="ap-s-next"></span> ←', '<span id="ap-s-next"></span> →')):
+        dialog = dialog.replace(he, fr)
+    return f'<script type="application/json" id="ap-data">{data}</script>\n{dialog}'
+
+
 def fr_card(a):
     f = a["fr"]
     name = fesc(f["name"])
@@ -561,12 +622,13 @@ def fr_card(a):
         if f.get("site"):
             site = f'\n      <a class="ap-site" href="{f["site"]}">Vers la version web{FR_SITE[f.get("site_lang", "he")]}</a>'
         new = '\n      <span class="ap-new">Nouveau !</span>' if is_new(a) else ""
-        return f"""    <li class="ap-card" style="--ap:{a["color"]}">{new}
+        return f"""    <li class="ap-card" style="--ap:{a["color"]}" data-cat="{a["cat"]}">{new}
       {icon(a, 72, "Icône de l’application " + f["name"])}
       <h3>{name}</h3>
       <p>{fesc(f["line"])}</p>
       {fr_tags(a)}
-      <a class="ap-dl" {dl_attrs(a, "apps_page", "apps")} aria-label="Télécharger sur Google Play : {name}"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>{site}
+      <a class="ap-dl" {dl_attrs(a, "apps_page", "apps")} aria-label="Télécharger sur Google Play : {name}"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+      <div class="ap-links">{fr_open(a)}{site}</div>
     </li>"""
     # לפני החנות: הקישור לגרסה באתר לפי השדה fr, ואם אין אז לפי tool
     url = f.get("site") or a["tool"]
@@ -574,11 +636,12 @@ def fr_card(a):
         lang = f.get("site_lang", "he")
         label = "En attendant, sur le site" + ("" if url.startswith("https://") else FR_SITE[lang])
         site = f'\n      <a class="ap-site" href="{url}" aria-label="En attendant, sur le site : {name}">{label}</a>'
-    return f"""    <li class="ap-card is-soon" style="--ap:{a["color"]}">
+    return f"""    <li class="ap-card is-soon" style="--ap:{a["color"]}" data-cat="{a["cat"]}">
       <span class="ap-new">{"En test" if is_testing(a) else "Bientôt"}</span>
       {icon(a, 56, "Icône de l’application " + f["name"])}
       <h3>{name}</h3>
-      <p>{fesc(f["line"])}</p>{site}
+      <p>{fesc(f["line"])}</p>
+      <div class="ap-links">{fr_open(a)}{site}</div>
     </li>"""
 
 
@@ -647,6 +710,7 @@ def fr_page(apps):
         "STOCK": stock + ".", "SLOGAN": slogan, "SLOGAN_F": slogan.replace("Gratuit", "Gratuites", 1), "FREE": fr_free(live),
         "LIVE_CARDS": "\n".join(fr_card(a) for a in live),
         "SOON_CARDS": "\n".join(fr_card(a) for a in coming),
+        "SHOW": fr_show(live + coming), "CALL": fr_call(), "FILTERS": fr_filters(), "SCREEN": fr_screen(live + coming),
         "JOIN_LINKS": join, "ABOUTS": "\n\n".join(groups), "PRIVACY": privacy,
         "FAQS": "\n".join(f"  <details><summary>{fesc(a)}</summary><p>{fesc(b)}</p></details>" for a, b in q),
     }
@@ -658,7 +722,7 @@ def fr_page(apps):
     meta = {"site": "kelim", "nav": "tchumim", "lang": "fr", "crumb_root": "Outils gratuits", "tool": "apps_home_fr",
             "title": f"Applications gratuites sans publicité : {n} en hébreu",
             "description": f"Applications gratuites sans publicité pour Android : {n} applis israéliennes en hébreu, sans limite{signup}. À télécharger sur Google Play.",
-            "head": '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/apps.css">' + ld(
+            "head": '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/apps.css"><script src="/assets/apps-hub-fr.js" defer></script>' + ld(
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}),
             "og_title": "Applications gratuites sans publicité : les nôtres sont sur Google Play", "priority": "0.9",

@@ -1,0 +1,28 @@
+{
+ "page": "/kodesh/gimatria/fr/",
+ "steps": [
+  {
+   "fill": "#gm-n",
+   "value": "26"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > section:nth-child(1) > div:nth-child(5) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#gm-big",
+  "contains": "937"
+ },
+ "inherit": false,
+ "heavy": [
+  {
+   "block": "*kodesh-tanach.txt*",
+   "error": {
+    "selector": ".gm-load",
+    "matches_fr": "pas pu|pas été|charg",
+    "matches": "pas pu|pas été|charg"
+   },
+   "within": 60
+  }
+ ]
+}

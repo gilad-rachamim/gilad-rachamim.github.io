@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/azkara-halacha/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Azkara le Chabbat\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

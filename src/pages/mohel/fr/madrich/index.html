@@ -1,4 +1,4 @@
-<!--meta {
+<!--meta {"no_tool": "טופס הרשמה למתנה",
  "nav": "madrich",
  "lang": "fr",
  "crumb_root": "Brit mila",
@@ -54,7 +54,7 @@
       <div class="field"><label for="f-name">Nom</label><input id="f-name" name="שם" type="text" autocomplete="name" required placeholder="Comment vous appelez-vous ?"></div>
       <div class="field"><label for="f-email">E-mail <span class="opt">(le guide y est envoyé)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="nom@gmail.com" dir="ltr" style="text-align:right"></div>
       <div class="field"><label for="f-phone">Téléphone <span class="opt">(facultatif, pour le recevoir aussi sur WhatsApp)</span></label><input id="f-phone" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" pattern="[0-9\-\+\s]{9,15}" dir="ltr" style="text-align:right"></div>
-      <label class="check"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" lang="he"> <span>Je souhaite recevoir quelques conseils supplémentaires par e-mail. Je peux arrêter à tout moment.</span></label>
+      <label class="check"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" lang="he" required oninvalid="this.setCustomValidity('Pour recevoir le cadeau, cochez la case de consentement')" onchange="this.setCustomValidity('')"> <span>J’accepte de recevoir le cadeau par e-mail, ainsi que des actualités et des offres (y compris publicitaires). Je peux me désinscrire à tout moment.</span></label>
       <button class="btn btn-gold btn-block" type="submit">Envoyez-moi le guide (gratuit)</button>
       <p class="privacy">Il s’ouvre tout de suite, arrive par e-mail, et aussi sur WhatsApp si vous le souhaitez.<br>Vos coordonnées restent chez moi uniquement et ne sont jamais transmises. Elles servent seulement à vous envoyer le guide et à vous répondre, et vous pouvez demander à les consulter, les corriger ou les effacer à tout moment. <a href="/mohel/privacy/">Confidentialité (en hébreu)</a></p>
     </form>

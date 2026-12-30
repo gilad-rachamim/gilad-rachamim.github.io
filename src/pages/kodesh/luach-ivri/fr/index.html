@@ -15,7 +15,7 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-ivri.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle date hébraïque sommes-nous aujourd’hui ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La date hébraïque du jour est écrite au-dessus du calendrier, et le jour est encadré en doré. Le jour hébraïque commence au coucher du soleil : le soir, la page indique donc aussi la date qui a déjà commencé.\"}},{\"@type\":\"Question\",\"name\":\"Quels sont les 12 mois hébreux ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"À partir du nouvel an : Tichri, ‘Hechvan, Kislev, Tévet, Chevat, Adar, Nissan, Iyar, Sivan, Tamouz, Av et Eloul. Dans une année embolismique, Adar est doublé (Adar I et Adar II) et l’année compte 13 mois. Dans la Torah, les mois se comptent à partir de Nissan, le mois de la sortie d’Égypte.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est l’année hébraïque en 2026 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’année 2026 couvre deux années hébraïques : 5786 jusqu’à Roch Hachana, puis 5787. L’année 5787 va du 12 septembre 2026 au 1er octobre 2027.\"}},{\"@type\":\"Question\",\"name\":\"Quand commence le calendrier hébraïque ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les années se comptent depuis la création du monde et changent à Roch Hachana, le 1er Tichri, en automne. La prochaine année, 5788, commence le 2 octobre 2027.\"}},{\"@type\":\"Question\",\"name\":\"Le calendrier juif est-il solaire ou lunaire ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il est luni-solaire : les mois suivent la lune, et certaines années reçoivent un treizième mois pour que les fêtes restent dans leur saison, qui dépend du soleil.\"}},{\"@type\":\"Question\",\"name\":\"Comment convertir une date de naissance en date hébraïque ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez le convertisseur de cette page : choisissez la date et cochez « après le coucher du soleil » si la naissance a eu lieu le soir. La date hébraïque s’affiche aussitôt.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi Roch Hodech dure-t-il parfois deux jours ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quand le mois précédent a 30 jours, son 30e jour est le premier jour de Roch Hodech et le 1er du nouveau mois est le second. Quand le mois précédent a 29 jours, Roch Hodech dure un seul jour.\"}},{\"@type\":\"Question\",\"name\":\"Ce calendrier suit-il Israël ou la diaspora ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Par défaut la diaspora (France, Belgique, Suisse…) : deux jours de Yom Tov et les parachiot lues hors d’Israël. Un bouton au-dessus du calendrier permet de passer au calendrier d’Israël.\"}},{\"@type\":\"Question\",\"name\":\"Le calendrier est-il gratuit ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Le calendrier, le convertisseur et l’impression sont gratuits, sans inscription ni publicité.\"}}]}</script>",
-  "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-ivri-fr.js\" defer></script><script src=\"/assets/kodesh-taarich-l.js\" defer></script><script src=\"/assets/kodesh-ivri.js\" defer></script>"
+  "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-ivri-fr.js\" defer></script><script src=\"/assets/kodesh-taarich-l.js\" defer></script><script src=\"/assets/kodesh-ivri.js\" defer></script><script src=\"/assets/hk-result.js\" defer></script><script src=\"/assets/luach-mishpacha.js\" defer></script>"
 } -->
 <header class="k-hero no-print">
   <h1>Calendrier hébraïque : date du jour, mois, fêtes et parachiot</h1>
@@ -43,6 +43,7 @@
   <p class="disclaimer no-print">Touchez un jour pour voir sa date hébraïque complète, la fête et la paracha.</p>
   <div class="res iv-day no-print" id="li-day" aria-live="polite" hidden></div>
   <div class="share-row no-print">
+    <a class="btn btn-line btn-sm" href="#li-fam">Ajouter anniversaires et azkarot</a>
     <button class="btn btn-gold btn-sm" type="button" data-iv-print="m">Imprimer le mois</button>
     <a class="btn btn-line btn-sm" href="/kodesh/luach-ivri/fr/holidays/">Fêtes juives 2027</a>
     <button class="btn btn-line btn-sm" type="button" data-iv-print="y">Imprimer l’année <bdi data-iv-yr>2026</bdi></button>
@@ -50,6 +51,36 @@
   </div>
 </div>
 <div id="li-printbox" aria-hidden="true"></div>
+
+<section class="k-sec no-print" id="li-fam" aria-labelledby="fam-h">
+  <h2 id="fam-h">Calendrier familial : anniversaires et azkarot selon la date hébraïque</h2>
+  <p class="lead2">Écrivez la date une seule fois, et le nom apparaît dans le calendrier chaque année, aussi à l’impression. La liste est enregistrée uniquement sur votre téléphone.</p>
+  <form class="k-form" id="fam-form" novalidate>
+    <div class="field"><label for="fam-name">Nom</label><input id="fam-name" type="text" maxlength="40" autocomplete="off" placeholder="Par exemple : Grand-mère Rachel"></div>
+    <fieldset class="radios"><legend>Type</legend><label><input type="radio" name="fam-t" value="b" checked> Anniversaire</label> <label><input type="radio" name="fam-t" value="y"> Azkara</label></fieldset>
+    <fieldset class="radios"><legend>Quelle date connaissez-vous ?</legend><label><input type="radio" name="fam-src" value="h" checked> Date hébraïque</label> <label><input type="radio" name="fam-src" value="g"> Date grégorienne</label></fieldset>
+    <div class="iv-row" id="fam-heb">
+      <div class="field"><label for="fam-d">Jour du mois</label><select id="fam-d"></select></div>
+      <div class="field"><label for="fam-m">Mois hébreu</label><select id="fam-m"></select></div>
+      <div class="field"><label for="fam-y">Année (facultatif)</label><input id="fam-y" type="text" autocomplete="off" placeholder="5750"></div>
+    </div>
+    <div id="fam-greg" hidden>
+      <div class="field"><label for="fam-g">Date grégorienne</label><input id="fam-g" type="date"></div>
+      <label class="fam-chk"><input type="checkbox" id="fam-after"> C’était après le coucher du soleil</label>
+    </div>
+    <fieldset class="radios" id="fam-adar" hidden><legend>En année embolismique, la marquer en</legend><label><input type="radio" name="fam-a" value="2"> Adar II</label> <label><input type="radio" name="fam-a" value="1"> Adar I</label> <label><input type="radio" name="fam-a" value="b" checked> Les deux</label><p class="iv-sub">Les coutumes varient. Demandez à un rav.</p></fieldset>
+    <p class="iv-sub" id="fam-prev" aria-live="polite"></p>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="submit">Ajouter au calendrier</button><button class="btn btn-line btn-sm" type="button" id="fam-example">Voir un exemple</button></div>
+    <p class="iv-sub" id="fam-msg" role="status"></p>
+  </form>
+  <p class="fam-leg"><span aria-hidden="true"></span>Dans le calendrier : cadre plein = anniversaire <span class="y" aria-hidden="true"></span>cadre en pointillés = azkara</p>
+  <ul class="fam-list" id="fam-list"></ul>
+  <div id="fam-foot" hidden>
+    <div id="fam-share"></div>
+    <button class="btn btn-line btn-sm" type="button" id="fam-clear">Supprimer toute la liste</button>
+  </div>
+  <p class="iv-sub">Le jour hébraïque commence la veille au soir. Pour le déroulement de l’azkara et les coutumes : <a href="/kodesh/yahrzeit/fr/">Calcul de l’azkara</a>.</p>
+</section>
 
 <section class="k-sec tool no-print" id="li-cv" aria-labelledby="li-cv-t">
   <h2 id="li-cv-t">Convertisseur de date hébraïque</h2>

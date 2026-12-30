@@ -1,0 +1,43 @@
+{
+ "page": "/mohel/hazmana/v/",
+ "query": "?e=abc123",
+ "mock": [
+  {
+   "url": "*/ev/abc123/rsvp",
+   "json": {
+    "aid": "a1"
+   }
+  },
+  {
+   "url": "*/ev/abc123",
+   "json": {
+    "d": {
+     "k": "brit",
+     "dt": "2099-06-15",
+     "tm": "09:00",
+     "pl": "אולם השמחות"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "click": "#r-form input[name=ok][value=\"1\"]"
+  },
+  {
+   "fill": "#r-n",
+   "value": "משפחת כהן"
+  },
+  {
+   "select": "#r-c",
+   "value": "7"
+  },
+  {
+   "click": "#r-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#r-done-txt",
+  "contains": "7 מגיעים"
+ }
+}

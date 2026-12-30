@@ -117,9 +117,10 @@ def dedication_box(d):
     """שורת ההקדשה: שדה "dedication" בקובץ התוכן (למשל "לעילוי נשמת פלוני בן פלוני"). ריק = הזמנה להקדיש."""
     ded = (d.get("dedication") or "").strip()
     if ded:
-        long = " long" if len(ded) > 42 else ""
+        names = [x.strip() for x in ded.split(";") if x.strip()]   # כמה הקדשות: מופרדות ב-;
+        long = " long" if len(names) > 1 or len(ded) > 42 else ""
         tail = "" if long else "<small>זכות הלימוד סביב השולחן מוקדשת באהבה</small>"   # בלי display:none – שער התוכן פוסל טקסט מוסתר
-        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b>%s</div>%s</div>' % (long, CANDLE, E(ded), tail, CANDLE)
+        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b>%s</div>%s</div>' % (long, CANDLE, " · ".join('<span style="white-space:nowrap">%s</span>' % E(x) for x in names), tail, CANDLE)
     return ('<div class="ded free">%s<div><b>לעילוי נשמת · לרפואה · להצלחה</b>'
             '<small>כאן יכולה להופיע ההקדשה שלכם. מקדישים את הערכה של שבוע הבא, בכל סכום: '
             '<a href="%s">hakelim.com/kodesh/parasha/hakdasha</a></small></div>%s</div>') % (CANDLE, E(HAKDASHA), CANDLE)
@@ -295,6 +296,15 @@ footer p{margin:5px 0}
 """
 
 
+def _dens(fs, lh, verse, pad):
+    return ("body.x{font-size:%spt;line-height:%s}.x .dt{padding:%dpx 10px %dpx;margin-bottom:%dpx}.x .verse{font-size:%spt}"
+            % (fs, lh, pad, pad + 1, pad + 2, verse))
+
+
+# הראשון: העיצוב הרגיל. אחריו: צפוף (5 עמודים), ואז מרווח (6 עמודים)
+DENSITY = ["", _dens(10.9, 1.28, 12.2, 2), _dens(10.8, 1.28, 12.2, 2), _dens(11.7, 1.42, 13.4, 5), _dens(11.15, 1.29, 12.2, 2)]
+
+
 def main():
     src = Path(sys.argv[1])
     d = json.loads(src.read_text(encoding="utf-8"))
@@ -324,9 +334,14 @@ def main():
             return 1
         if "--html" in sys.argv:
             Path(sys.argv[sys.argv.index("--html") + 1]).write_text(render(d, zm), encoding="utf-8")
-        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
-                        "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
-    problems, pages, want, have = erka_parity.check(d, out)
+        # 29.12.2026: כששער הפריסה נכשל (שטח לבן / כותרת יתומה) מנסים דרגות צפיפות אחרות – בלי לקצץ תוכן ובלי להקל בשער
+        for extra in DENSITY:
+            page.write_text(render(d, zm).replace("</style>", extra + "</style>"), encoding="utf-8")
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
+                            "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
+            problems, pages, want, have = erka_parity.check(d, out)
+            if not problems:
+                break
     print("שער תוכן (PDF): %d עמודים · כיסוי מילים %d/%d" % (pages, have, want))
     if problems:
         print("שער התוכן נכשל – ה-PDF נמחק:\n  ✗ " + "\n  ✗ ".join(problems))

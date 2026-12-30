@@ -1,0 +1,26 @@
+{
+ "page": "/mohel/hazmana/p/",
+ "query": "?e=abc123",
+ "mock": [
+  {
+   "url": "*/ev/abc123",
+   "json": {
+    "d": {
+     "k": "brit",
+     "dt": "2099-06-15",
+     "tm": "09:00",
+     "pl": "אולם השמחות"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "click": "#p-print"
+  }
+ ],
+ "expect": {
+  "selector": "#p-url",
+  "contains": "abc123"
+ }
+}

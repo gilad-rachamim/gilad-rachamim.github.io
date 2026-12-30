@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/hamlatzot/en/",
+ "steps": [
+  {
+   "fill": "#hm-find",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hm-t",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#hm-n",
+   "value": "Ana"
+  },
+  {
+   "select": "#hm-s",
+   "value": "First name only"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#hm-count",
+  "contains": "Showing 0 of 0 reviews"
+ },
+ "inherit": false
+}

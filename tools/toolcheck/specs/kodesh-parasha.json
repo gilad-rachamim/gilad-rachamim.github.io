@@ -1,0 +1,20 @@
+{
+ "page": "/kodesh/parasha/",
+ "steps": [
+  {
+   "click": "#pr-next"
+  }
+ ],
+ "expect": {
+  "selector": "#pr-next",
+  "matches": "\\d{1,2}\\.\\d{1,2}\\.20\\d\\d"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "inherit": true
+}

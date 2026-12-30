@@ -137,9 +137,9 @@ def landing(p):
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את המתנה צריך לסמן את תיבת האישור"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
 <button class="mt-btn mt-gold" type="submit">{esc(p['btn_mail'])}</button>
 <p class="mt-micro">מגיע למייל תוך דקות. בלי תשלום ובלי כרטיס אשראי.</p>
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן"><span>{esc(C['consent'])}</span></label>
 </form>
 <p class="mt-or">או</p>
 <a class="mt-btn mt-green" data-wa="main" href="{wa_gift(p, 'wa_text')}" rel="noopener">{esc(p['wa_label'])}</a>
@@ -154,7 +154,7 @@ def landing(p):
 {vid}{trust(mode="free")}
 <p class="mt-trust">{esc(C['chesed'])}</p>
 <p class="mt-micro">הפרטים מגיעים לגילעד רחמים אביעד כדי לשלוח לכם את המתנות. אין חובה למסור. אפשר לבקש לעיין, לתקן או למחוק. <a href="/kelim/pratiut/">פרטיות</a></p>
-<p class="mt-priv">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. המתנה נשלחת גם בלי לסמן את התיבה. <a href="/kelim/pratiut/">פרטיות</a>.{note}</p>{CLAUDE_TM if p['slug'] == 'claude' else ''}
+<p class="mt-priv">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. <a href="/kelim/pratiut/">פרטיות</a>.{note}</p>{CLAUDE_TM if p['slug'] == 'claude' else ''}
 <div class="mt-dock"><a class="mt-btn mt-gold" href="#form">למייל</a><a class="mt-btn mt-green" data-wa="dock" href="{wa_gift(p, 'wa_text')}" rel="noopener">{esc(p['dock_wa'])}</a></div>
 """
 

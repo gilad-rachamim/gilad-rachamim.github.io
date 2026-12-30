@@ -179,8 +179,8 @@
   function loadPhoto(file) {
     if (!file) return;
     var url = URL.createObjectURL(file), im = new Image();
-    im.onload = function () { photoImg = im; fromPhoto(); URL.revokeObjectURL(url); out(); msg(photo && trim(photo) ? '✓ החתימה נחתכה מהצילום. אפשר להוריד אותה או לחתום איתה על PDF.' : 'לא מצאתי דיו בצילום. נסו להזיז את מחוון הרגישות, או לצלם באור טוב.'); used('photo'); };
-    im.onerror = function () { URL.revokeObjectURL(url); msg('לא הצלחתי לפתוח את התמונה. נסו צילום JPG או PNG.'); };
+    im.onload = function () { photoImg = im; fromPhoto(); URL.revokeObjectURL(url); out(); msg(photo && trim(photo) ? L({ he: '✓ החתימה נחתכה מהצילום. אפשר להוריד אותה או לחתום איתה על PDF.', fr: '✓ La signature a été découpée dans la photo. Vous pouvez la télécharger ou signer un PDF avec.' }) : L({ he: 'לא מצאתי דיו בצילום. נסו להזיז את מחוון הרגישות, או לצלם באור טוב.', fr: 'Je n’ai pas trouvé d’encre sur la photo. Déplacez le curseur de sensibilité ou reprenez la photo avec un bon éclairage.' })); used('photo'); };
+    im.onerror = function () { URL.revokeObjectURL(url); msg(L({ he: 'לא הצלחתי לפתוח את התמונה. נסו צילום JPG או PNG.', fr: 'Impossible d’ouvrir l’image. Essayez une photo JPG ou PNG.' })); };
     im.src = url;
   }
   function out() {
@@ -188,7 +188,7 @@
     var c = render(2);
     lastOut = c;
     box.innerHTML = '';
-    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'photo' ? 'מצלמים את החתימה למעלה' : st.mode === 'draw' ? L({ he: 'חותמים בתוך המסגרת למעלה', fr: 'Signez dans le cadre ci-dessus' }) : L({ he: 'כותבים שם למעלה', fr: 'Écrivez un nom ci-dessus' })) + L({ he: ' – והחתימה תופיע כאן.</p>', fr: ' : la signature apparaîtra ici.</p>' }); return; }
+    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'photo' ? L({ he: 'מצלמים את החתימה למעלה', fr: 'Photographiez la signature ci-dessus' }) : st.mode === 'draw' ? L({ he: 'חותמים בתוך המסגרת למעלה', fr: 'Signez dans le cadre ci-dessus' }) : L({ he: 'כותבים שם למעלה', fr: 'Écrivez un nom ci-dessus' })) + L({ he: ' – והחתימה תופיע כאן.</p>', fr: ' : la signature apparaîtra ici.</p>' }); return; }
     var im = new Image(); im.alt = L({ he: 'החתימה שלכם', fr: 'Votre signature' }); im.src = c.toDataURL('image/png'); box.appendChild(im);
     box.classList.toggle('ky-white', !!st.white);
   }
@@ -266,7 +266,7 @@
     $('ky-white').addEventListener('change', function () { st.white = this.checked; saveSt(); out(); });
     $('ky-undo').addEventListener('click', function () { strokes.pop(); redraw(); out(); });
     $('ky-clear').addEventListener('click', function () { strokes = []; redraw(); out(); });
-    function need() { var c = render(3); if (!c) msg(st.mode === 'photo' ? 'קודם מצלמים או בוחרים תמונה של החתימה.' : st.mode === 'draw' ? L({ he: 'קודם חותמים בתוך המסגרת.', fr: 'Signez d\'abord dans le cadre.' }) : L({ he: 'קודם כותבים שם.', fr: 'Écrivez d\'abord un nom.' })); return c; }
+    function need() { var c = render(3); if (!c) msg(st.mode === 'photo' ? L({ he: 'קודם מצלמים או בוחרים תמונה של החתימה.', fr: 'Prenez ou choisissez d’abord une photo de la signature.' }) : st.mode === 'draw' ? L({ he: 'קודם חותמים בתוך המסגרת.', fr: 'Signez d\'abord dans le cadre.' }) : L({ he: 'קודם כותבים שם.', fr: 'Écrivez d\'abord un nom.' })); return c; }
     $('ky-png').addEventListener('click', function () {
       var c = need(); if (!c) return;
       var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = st.white ? 'chatima.png' : 'chatima-shkufa.png';

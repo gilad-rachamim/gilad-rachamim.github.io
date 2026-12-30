@@ -1,0 +1,31 @@
+{
+ "page": "/kelim/briut/kaloriot/",
+ "steps": [
+  {
+   "fill": "#kl-age",
+   "value": "35"
+  },
+  {
+   "fill": "#kl-h",
+   "value": "170"
+  },
+  {
+   "fill": "#kl-w",
+   "value": "70"
+  },
+  {
+   "click": "#kl-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kl-res",
+  "matches": "\\d[,.\\s  ]?\\d{3}"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/chidon/es/",
+ "steps": [
+  {
+   "select": "#kv-cat",
+   "value": "kodesh"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-cat",
+  "contains": "kodesh"
+ },
+ "inherit": false
+}

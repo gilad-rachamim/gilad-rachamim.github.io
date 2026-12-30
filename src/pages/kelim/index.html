@@ -1,4 +1,4 @@
-<!--meta {
+<!--meta {"no_tool": "דף הבית: קישורים וטפסי הרשמה בלבד",
   "body_class": "home-v2",
  "site": "kelim",
  "title": "הכלים של גילעד רחמים – כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
@@ -55,7 +55,7 @@
 <input type="hidden" name="מקור" value="מתנה: parasha">
 <div class="erka-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" required autocomplete="email" placeholder="המייל שלכם" aria-label="מייל" dir="ltr">
-<label class="erka-chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
+<label class="erka-chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" required oninvalid="this.setCustomValidity('כדי לקבל את המתנה צריך לסמן את תיבת האישור')" onchange="this.setCustomValidity('')"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
 <button type="submit">הירשמו לערכה</button>
 <p class="erka-msg" role="status"></p>
 </form>
