@@ -4,6 +4,7 @@
 
 קלט (בתיקיית claude-plans/sipur-shavui-<week>):
   perakim.json   6 פרקים: day, title, text[]
+  art_<week>.js  אופציונלי: ציורים מיוחדים לפרשה (נטען אחרי ה-stage)
   choveret.json  {"questions": [6], "shots": [6], "cover": אופציונלי}
                  shot = אובייקט כמו ב-shots של tools/sipur_video/serial/episodes
                  cover = מספר פרק 1-6 (ברירת מחדל 2) או אובייקט shot
@@ -58,10 +59,13 @@ def load(week):
     return chapters, cfg
 
 
-def stills(page, shots):
+def stills(page, shots, art=None):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(STAGE.as_uri())
+    if art and art.exists():  # ציורים מיוחדים לפרשה; הקובץ מוסיף ל-ART.EXTRA ול-ART.CAST
+        page.add_script_tag(content=art.read_text(encoding='utf-8-sig'))
+        page.wait_for_timeout(100)
     images = []
     for shot in shots:
         shot = dict(shot, a=[a for a in shot.get('a', []) if a['k'] != 'q'])
@@ -143,7 +147,8 @@ def main():
     cover_shot = cfg['shots'][cover - 1] if isinstance(cover, int) else cover
     with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         browser = pw.chromium.launch(channel='chrome')
-        images = stills(browser.new_page(), cfg['shots'] + [cover_shot])
+        images = stills(browser.new_page(), cfg['shots'] + [cover_shot],
+                        PLANS / f'sipur-shavui-{week}' / f'art_{week}.js')
         source = Path(tmp) / 'book.html'
         lines = [coloring(im) for im in images[:6]]
         source.write_text(document(week, chapters, cfg['questions'], lines, images[6]), encoding='utf-8')
