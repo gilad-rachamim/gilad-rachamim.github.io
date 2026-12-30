@@ -1553,8 +1553,20 @@ SHUTAF_GIFT = {
 }
 
 
-def shutaf_wa(code):
-    return "https://wa.me/972584049049?text=" + quote(f"שותף 💚 הצטרפתי כשותף במיזם הכלים (#shutaf-{code})")
+# הודעת הווטסאפ בשפת הדף (30.12.2026). הזיהוי ב-lead_reply.py הוא לפי הקוד #shutaf-.
+SHUTAF_WA_TEXT = {
+    "he": "שותף 💚 הצטרפתי כשותף במיזם הכלים",
+    "en": "Partner 💚 I have joined the tools project as a partner",
+    "fr": "Partenaire 💚 J'ai rejoint le projet des outils comme partenaire",
+    "es": "Socio 💚 Me he unido como socio al proyecto de herramientas",
+    "pt": "Parceiro 💚 Entrei como parceiro no projeto de ferramentas",
+    "ru": "Партнёр 💚 Я присоединяюсь к проекту инструментов как партнёр",
+}
+
+
+def shutaf_wa(code, lang="he"):
+    msg = SHUTAF_WA_TEXT.get(lang, SHUTAF_WA_TEXT["en"])
+    return "https://wa.me/972584049049?text=" + quote(f"{msg} (#shutaf-{code})")
 
 
 # "קשר לחיים": סולם ההכנסה בתחתית כל דף שידוכים (7.12.2026) - כלי האירועים ("מהכרטיס עד החופה") ושותפים במיזם.
@@ -1573,7 +1585,7 @@ def kesher_band(p, meta):
                 '<div class="sh-note">Chaque partenaire du projet, quel que soit le montant, reçoit de moi un cadeau de même valeur : écrivez-moi sur WhatsApp le mot <span lang="he" dir="rtl">שותף</span> (partenaire). '
                 'Ainsi le site reste gratuit pour tous ceux qui souhaitent se marier. Une œuvre de bienfaisance, sans but lucratif.</div><div class="actions">'
                 '<a class="btn btn-gold" href="/kelim/shutafim/fr/" data-sh="shutaf">Devenir partenaire du projet</a>'
-                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher", "fr")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
     if "/es/" in p or "/pt/" in p:  # ספרדית ופורטוגזית: עוד אין דפי שידוכים
         return ""
     if "/ru/" in p:
@@ -1588,7 +1600,7 @@ def kesher_band(p, meta):
                 '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Партнёры проекта получают равный подарок</h2>'
                 f'<div class="sh-note">{g["t"]} Так сайт остаётся бесплатным для всех, кто хочет создать семью. Благотворительный проект без цели наживы.</div><div class="actions">'
                 f'<a class="btn btn-gold" href="{u}" data-sh="shutaf">Стать партнёром проекта</a>'
-                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">{g["btn"]}</a></div></section>')
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher", "ru")}" target="_blank" rel="noopener" data-sh="shutaf">{g["btn"]}</a></div></section>')
     if "/en/" in p:
         return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">From the card to the wedding</h2>'
                 '<p>When the yes comes, the event tools are already waiting (the pages are in Hebrew):</p><div class="actions">'
@@ -1600,7 +1612,7 @@ def kesher_band(p, meta):
                 '<div class="sh-note">Every partner in the project, at any amount, gets an equal gift from me: message me on WhatsApp with the word <span lang="he" dir="rtl">שותף</span> (partner). '
                 'That is how the site stays free for everyone looking to get married. A non-profit project of kindness (chesed).</div><div class="actions">'
                 '<a class="btn btn-gold" href="/kelim/shutafim/en/" data-sh="shutaf">Become a partner in the project</a>'
-                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Message me: <span lang="he" dir="rtl">שותף</span></a></div></section>')
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher", "en")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Message me: <span lang="he" dir="rtl">שותף</span></a></div></section>')
     return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">מהכרטיס עד החופה</h2>'
             '<p>כשיגיע ה"כן", הכלים לאירוע כבר מחכים:</p><div class="actions">'
             '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a>'
@@ -1647,7 +1659,8 @@ def founder_block(p, meta):
               f'data-founder="praise">{t["praise"]}</a>')
     ask = "" if p.startswith("/kelim/bakasha/") else f'<a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">{t["ask"]}</a>'
     g = SHUTAF_GIFT[meta.get("lang") or "he"]
-    gift = (f'<p class="founder-gift">{g["t"]}</p><div class="founder-btns"><a class="btn btn-line" href="{shutaf_wa(code)}" '
+    gift_wa = shutaf_wa(code, meta.get("lang") or "he")
+    gift = (f'<p class="founder-gift">{g["t"]}</p><div class="founder-btns"><a class="btn btn-line" href="{gift_wa}" '
             f'target="_blank" rel="noopener" data-shutaf-wa="{code}">{g["btn"]}</a></div>')
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
