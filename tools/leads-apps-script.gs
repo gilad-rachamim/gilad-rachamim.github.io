@@ -686,7 +686,7 @@ function waGiftReady_(name, slug, when) {
   first = heName_(firstPlain_(first));
   if (/[A-Za-z]/.test(first)) first = '';
   var motzash = Utilities.formatDate(when || new Date(), CFG.TZ, 'u') === '6';
-  var g = GIFT_WA_LINK[slug];
+  var g = slug === 'sipur' ? [GIFT_WA_LINK.sipur[0], sipurWeek_().pdf.replace(CFG.SITE, '')] : GIFT_WA_LINK[slug];
   return (motzash ? 'שבוע טוב ומבורך! היי' : 'שלום') + (first ? ' ' + first : '') + ', כאן גילעד רחמים ממיזם הכלים 🙂\n' +
     // פרשה (21.12.2026): הערכה כבר יצאה למייל, וקישור לדף ההרשמה מבלבל – בלי קישור
     (slug === 'parasha' ? 'ערכת שולחן השבת שביקשת נשלחה אליך למייל. לא מוצאים? בדקו בספאם, או כתבו לי "ערכה" ואשלח לכאן.\n' :
@@ -1838,6 +1838,18 @@ var PARASHA_KITS = [
   { date: '2027-01-09', name: 'וארא', pdf: 'https://hakelim.com/assets/erka/vaera-5787.pdf', dedication: '',
     mekarev: 'נראה שהיה לך יום ארוך. אני פה כשתרצה לדבר.',
     mekarevWhy: 'בפרשה העם לא שומע את משה „מקצר רוח ומעבדה קשה” (שמות ו׳, ט׳). גם ילד שלא מקשיב אולי פשוט עייף – אפשר לחכות לו.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2027-01-16', name: 'בא', pdf: 'https://hakelim.com/assets/erka/bo-5787.pdf', dedication: '',
+    mekarev: 'יש לך שאלה? אני אשמח לענות.',
+    mekarevWhy: 'בפרשה כתוב „והגדת לבנך” (שמות י״ג, ח׳). השבת תנו לילד לשאול שאלה, וענו עליה בסבלנות עד הסוף.',
+    mekarevLink: '/kelim/horut/omanut-hasheela/' },
+  { date: '2027-01-23', name: 'בשלח', pdf: 'https://hakelim.com/assets/erka/beshalach-5787.pdf', dedication: '',
+    mekarev: 'צריך יד? אני איתך.',
+    mekarevWhy: 'בפרשה „ואהרן וחור תמכו בידיו” (שמות י״ז, י״ב). השבת הציעו לילד עזרה קטנה עוד לפני שהוא מבקש.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2027-01-30', name: 'יתרו', pdf: 'https://hakelim.com/assets/erka/yitro-5787.pdf', dedication: '',
+    mekarev: 'מה שלומך? אני רוצה לשמוע.',
+    mekarevWhy: 'בפרשה משה ויתרו „וישאלו איש לרעהו לשלום” (שמות י״ח, ז׳). השבת שאלו כל ילד בשולחן מה שלומו, וחכו לתשובה.',
     mekarevLink: '/kelim/horut/hadrachat-horim/' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
@@ -3603,8 +3615,21 @@ function mailStats_() {
 var SIPUR_SLUG = 'sipur';
 var SIPUR_WEEKS = [
   { start: '2026-12-27', name: 'שמות', pdf: 'https://hakelim.com/assets/sipur/shemot-5787.pdf', dedication: '',
-    titles: ['החידה של פועה', 'התיבה הקטנה', 'אחות בין הקנים', 'הביתה, ובחזרה', 'הגדי והסנה', 'שמחה בלב'] }
+    titles: ['החידה של פועה', 'התיבה הקטנה', 'אחות בין הקנים', 'הביתה, ובחזרה', 'הגדי והסנה', 'שמחה בלב'] },
+  { start: '2027-01-03', name: 'וארא', pdf: 'https://hakelim.com/assets/sipur/vaera-5787.pdf', dedication: '',
+    titles: ['ארבע הבטחות', 'המים והמטה', 'צפרדע אחת', 'הקטנטנים והגבול', 'מי מקשיב', 'אש וברד עושים שלום'] },
+  { start: '2027-01-10', name: 'בא', pdf: 'https://hakelim.com/assets/sipur/bo-5787.pdf', dedication: '',
+    titles: ['כולנו הולכים', 'אור בבית', 'הלבנה החדשה', 'הדלת והמשקוף', 'הבצק על הכתף', 'השאלה של שירה'] },
+  { start: '2027-01-17', name: 'בשלח', pdf: 'https://hakelim.com/assets/sipur/beshalach-5787.pdf', dedication: '',
+    titles: ['מה משה לקח איתו', 'אור בלילה', 'הראשון במים', 'התופים של מרים', 'המים המתוקים', 'מתנה כפולה'] },
+  { start: '2027-01-24', name: 'יתרו', pdf: 'https://hakelim.com/assets/sipur/yitro-5787.pdf', dedication: '',
+    titles: ['אורח בדרך', 'התור הארוך', 'על כנפי נשרים', 'נעשה!', 'ההר הקטן', 'כל העולם מקשיב'] }
 ];
+// השבוע להרשמה חדשה: זה שעוד לא נגמר (ראשון–שישי), ואם עברו כולם – האחרון
+function sipurWeek_() {
+  var today = today_();
+  return SIPUR_WEEKS.filter(function (k) { return (Date.parse(today) - Date.parse(k.start)) / 864e5 <= 5; })[0] || SIPUR_WEEKS[SIPUR_WEEKS.length - 1];
+}
 function isSipur_(src) { return isGift_(src) && giftSlug_(src) === SIPUR_SLUG; }
 function sipurLink_(path, code, label) { return gBtn(pUrl(CFG.SITE + path, SIPUR_SLUG, code), label); }
 function sipurDedication_(w) {
@@ -3619,11 +3644,11 @@ function sipurSend_(email, subject, inner, unsub) {
   deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM });
 }
 function sendSipurGift_(name, email, token, consent) {
-  var BR = '<br><br>', w = SIPUR_WEEKS[SIPUR_WEEKS.length - 1], yes = consent === 'כן';
+  var BR = '<br><br>', w = sipurWeek_(), yes = consent === 'כן';
   var inner = gHello(name) + ',' + BR + 'החוברת שלכם מוכנה: 6 סיפורים קצרים לפרשת ' + w.name + ', שאלה לפני השינה ודף צביעה לכל ערב.' + BR +
     gBtn(w.pdf, 'להורדת החוברת (PDF)') + BR +
     '<b>טיפ:</b> הדפיסו את כולה עכשיו, והשאירו ליד המיטה.' + BR +
-    (yes ? 'ממוצאי שבת אשלח לכם בכל ערב את הסיפור של אותו ערב, גם להאזנה.' + BR : '') +
+    (yes ? 'מעכשיו אשלח לכם בכל ערב את הסיפור של אותו ערב, גם להאזנה.' + BR : '') +
     sipurAsk_('G0') + BR + 'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'לילה טוב,<br>גילעד רחמים';
   sipurSend_(email, 'החוברת שלכם בפנים 🌙 סיפור לכל ערב, פרשת ' + w.name, inner, yes ? unsubLink(token) : '');
 }

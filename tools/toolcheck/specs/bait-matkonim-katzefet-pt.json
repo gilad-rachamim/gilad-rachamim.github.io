@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/katzefet/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 embalagem Creme de leite para bater (250 ml) ou creme para"
+ },
+ "inherit": false
+}

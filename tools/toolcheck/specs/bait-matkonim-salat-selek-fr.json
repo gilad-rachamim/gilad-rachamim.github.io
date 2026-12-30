@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/salat-selek/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2400 grammes betteraves fraîches (environ quatre moyennes)"
+ },
+ "inherit": false
+}

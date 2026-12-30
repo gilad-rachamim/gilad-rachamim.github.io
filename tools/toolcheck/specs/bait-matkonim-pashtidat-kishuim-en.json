@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pashtidat-kishuim/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3000 grams Light-green squash or zucchini"
+ },
+ "inherit": false
+}

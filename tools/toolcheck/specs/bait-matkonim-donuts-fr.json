@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/donuts/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "25"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1040 grammes farine blanche"
+ },
+ "inherit": false
+}

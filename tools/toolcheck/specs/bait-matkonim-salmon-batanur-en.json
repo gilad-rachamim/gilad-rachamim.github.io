@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/salmon-batanur/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1800 grams Salmon fillet"
+ },
+ "inherit": false
+}

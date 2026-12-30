@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/mejadra/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2¼ xícaras Lentilha verde ou marrom"
+ },
+ "inherit": false
+}

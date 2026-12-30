@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/herayon/kfitzat-gdila/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g105-birth",
+   "value": "2024-01-01"
+  },
+  {
+   "click": "[data-g105] [data-calc]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-doc]",
+  "matches": "10 дней: 11\\.01\\.2024[\\s\\S]*6 месяцев: 01\\.07\\.2024"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/gnocchi/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2¼ kg Potatoes (starchy variety)"
+ },
+ "inherit": false
+}

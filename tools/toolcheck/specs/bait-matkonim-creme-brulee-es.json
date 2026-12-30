@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/creme-brulee/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1083¼ ml Crema para batir (38% de grasa)"
+ },
+ "inherit": false
+}

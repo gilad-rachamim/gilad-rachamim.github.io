@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/marak-yerakot/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4¼ Onions"
+ },
+ "inherit": false
+}

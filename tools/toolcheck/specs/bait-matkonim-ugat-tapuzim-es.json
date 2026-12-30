@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugat-tapuzim/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "29"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "6¼ Huevos"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pilpel-memula/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "17"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "17 Pimentões"
+ },
+ "inherit": false
+}

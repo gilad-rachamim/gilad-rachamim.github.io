@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/tavshil-pargiyot/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2600 grams Boneless chicken thighs"
+ },
+ "inherit": false
+}
