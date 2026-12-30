@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/levaya-kevura/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Reporter les obsèques pour un proche venant de l’étranger\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}
