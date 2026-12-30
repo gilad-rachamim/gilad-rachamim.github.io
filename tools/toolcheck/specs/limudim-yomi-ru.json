@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/yomi/ru/",
+ "steps": [
+  {
+   "click": "[data-preset=\"tanakh|all|y1\"]"
+  },
+  {
+   "click": "#ly-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#ly-out:not([hidden])",
+  "matches": "Что добавить"
+ },
+ "timeout": 40,
+ "inherit": false
+}
