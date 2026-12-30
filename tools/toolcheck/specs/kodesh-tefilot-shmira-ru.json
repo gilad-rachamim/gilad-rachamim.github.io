@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/tefilot/shmira/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g110g-name",
+   "value": "Моше"
+  }
+ ],
+ "expect": {
+  "selector": ".g110g-for",
+  "contains": "За сохранение Моше"
+ },
+ "timeout": 30
+}
