@@ -12,7 +12,8 @@
   var usedOnce = {};
   function used(a, again) { if (usedOnce[a] && !again) return; usedOnce[a] = 1; if (window.toolUsed) window.toolUsed('kita_portal', { action: a }); }
   function call(path, body) {
-    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) })
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 20000);
+    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().then(function (d) { d._s = r.status; return d; }); })
       .catch(function () { return { _s: 0, error: 'No connection to the server right now. Check your internet and try again.' }; });
   }
