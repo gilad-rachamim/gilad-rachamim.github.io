@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/hadpasa/luach-yemei-huledet/fr/",
+ "steps": [
+  {
+   "select": "#g110f-cal",
+   "value": "h"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(6)",
+  "contains": "Le calendrier compte 4 prénoms. Au moins deux sont nés le mê"
+ },
+ "inherit": false
+}

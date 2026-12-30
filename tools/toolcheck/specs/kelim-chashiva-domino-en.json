@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/domino/en/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(4) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "Computer: 6 tiles · Boneyard: 14 · Wins: you 0, computer 0"
+ },
+ "inherit": false
+}

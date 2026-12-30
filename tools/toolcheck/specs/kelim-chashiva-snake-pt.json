@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/snake/pt/",
+ "steps": [
+  {
+   "click": "#sn-go"
+  }
+ ],
+ "expect": {
+  "selector": "#sn-go",
+  "contains": "⏸ Pausar"
+ },
+ "inherit": false
+}

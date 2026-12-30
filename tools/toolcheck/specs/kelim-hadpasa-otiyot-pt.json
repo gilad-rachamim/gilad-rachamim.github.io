@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/hadpasa/otiyot/pt/",
+ "steps": [
+  {
+   "click": "text=Números de 0 a 20"
+  }
+ ],
+ "expect": {
+  "selector": ".g40-card",
+  "contains": "19"
+ },
+ "inherit": false,
+ "timeout": 20
+}
