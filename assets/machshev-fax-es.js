@@ -62,7 +62,8 @@
   function script(src) {
     return new Promise(function (ok, bad) {
       if (window.PDFLib) { ok(); return; }
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); };
+      var s = document.createElement('script'); s.src = src; s.onload = function () { if (window.PDFLib) ok(); else bad(new Error('load')); }; s.onerror = function () { bad(new Error('load')); };
+      setTimeout(function () { if (!window.PDFLib) bad(new Error('load')); }, 20000);
       document.head.appendChild(s);
     });
   }

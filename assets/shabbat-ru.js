@@ -99,6 +99,7 @@
 
   // ---- в браузере ----
   var $ = function (id) { return document.getElementById(id); };
+  root.RU_CITIES = CITIES; // לשימוש של דף ההבדלה (assets/havdala-ru.js)
   if (!$('sh-place') || !root.hebcal) return;
   var C = core(root.hebcal, root.KODESH_IVRI_L), KEY = 'shabbat-ru', MINS = [18, 20, 22, 30, 40];
   var st = { city: 'yerushalaim', mins: 40, gps: null };
