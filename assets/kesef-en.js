@@ -362,6 +362,89 @@
     var box = $('m-list');
     var USE = [['a', 'Use it a lot'], ['s', 'Sometimes'], ['n', 'Hardly ever']];
     function monthly(r) { var p = num(r.p); return r.per === 'y' ? p / 12 : r.per === 'w' ? p * 52 / 12 : p; }
+    // ---- תזכורת לפני שמנוי או הנחה מסתיימים: תאריך סיום + אירוע ביומן (שבועיים לפני, שבוע לפני וביום עצמו) ----
+    var opened = new WeakSet();
+    function dayAt(iso, plus) { var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + (plus || 0)); }
+    function daysLeft(iso) { return Math.round((dayAt(iso) - dayAt(today())) / 86400000); }
+    function nice(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    function validEnd(r) { return /^20\d\d-\d\d-\d\d$/.test(r.end || ''); }
+    // ימי התזכורת שעוד לא עברו. תאריך סיום בשבת → הסדרה מוקדמת ליום שישי.
+    function remDays(r) {
+      var sh = dayAt(r.end).getDay() === 6 ? -1 : 0;
+      var step = stepOf(r), offs = [];
+      for (var k = -14; k <= 0; k += step) offs.push(k);
+      // בנודניק (יום או יומיים) מדלגים על שבת
+      var list = offs.map(function (n) { return dayAt(r.end, n + sh); }).filter(function (d) { return d >= dayAt(today()) && (step === 7 || d.getDay() !== 6); });
+      // נשארו פחות משבוע: תזכורת אחת כבר מחר (או היום, אם מחר שבת), ולא רק ביום הסיום
+      if (list.length < 2 && daysLeft(r.end) > 1) { var t = dayAt(today(), 1); return [t.getDay() === 6 ? dayAt(today()) : t]; }
+      return list.length ? list : [dayAt(today())];
+    }
+    function stepOf(r) { return r.every === '1' ? 1 : r.every === '2' ? 2 : 7; }
+    function rule(r, n) { var s = stepOf(r); return 'RRULE:FREQ=' + (s === 7 ? 'WEEKLY' : 'DAILY;INTERVAL=' + s + ';BYDAY=SU,MO,TU,WE,TH,FR') + ';COUNT=' + n; }
+    function stamp(d, t) { return today(d).replace(/-/g, '') + 'T' + t; }
+    function evTitle(r) { return 'Decide about the subscription: ' + (r.n || 'subscription') + ' (ends ' + nice(dayAt(r.end)) + ')'; }
+    function evText(r) {
+      var out = [];
+      if (r.note) out.push('Plan and discount details: ' + r.note);
+      if (num(r.p)) out.push('Current price: ' + ils(num(r.p), 2) + ' ' + (r.per === 'y' ? 'per year' : r.per === 'w' ? 'per week' : 'per month'));
+      out.push('Cancel, negotiate or keep?');
+      out.push('https://hakelim.com/kesef/minuyim/en/');
+      return out.join('\n');
+    }
+    function gcalUrl(r) {
+      var d = remDays(r);
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(r)) +
+        '&dates=' + stamp(d[0], '100000') + '/' + stamp(d[0], '103000') + '&details=' + encodeURIComponent(evText(r)) +
+        (d.length > 1 ? '&recur=' + encodeURIComponent(rule(r, d.length)) : '');
+    }
+    function icsText(r) {
+      var d = remDays(r);
+      var q = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+      // שורה בקובץ ics עד 75 בתים; אות לא לטינית = 2 בתים, לכן מקפלים כל 35 תווים
+      var fold = function (l) { return (Array.from(l).join('').match(/.{1,35}/gu) || ['']).join('\r\n '); };
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//minuyim//EN', 'BEGIN:VEVENT',
+        'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@hakelim.com',
+        'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+        'DTSTART:' + stamp(d[0], '100000'), 'DTEND:' + stamp(d[0], '103000')]
+        .concat(d.length > 1 ? [rule(r, d.length)] : [])
+        .concat(['SUMMARY:' + q(evTitle(r)), 'DESCRIPTION:' + q(evText(r)),
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(evTitle(r)), 'TRIGGER:PT0S', 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR']).map(fold).join('\r\n') + '\r\n';
+    }
+    function leftText(n) {
+      return n < 0 ? 'The date has passed. If the subscription renewed, enter a new date.'
+        : n === 0 ? 'Ends today'
+        : n === 1 ? 'Ends tomorrow'
+        : 'Ends in ' + n + ' days';
+    }
+    function remOut(r) {
+      if (!validEnd(r)) return '<p class="rem-hint">' + 'Choose a date and the reminder buttons will appear.' + '</p>';
+      var n = daysLeft(r.end);
+      if (n < 0) return '<p class="rem-hint">' + leftText(n) + '</p>';
+      var d = remDays(r);
+      var dates = d.length > 3 ? d.length + ' reminders, from ' + nice(d[0]) + ' to ' + nice(d[d.length - 1]) + ' (not on Shabbat)' : d.map(nice).join(' · ');
+      return '<p class="rem-hint"><b>' + leftText(n) + '.</b> ' + 'Calendar reminders at 10:00: ' + dates + '</p>' +
+        '<div class="rem-acts"><a class="btn btn-gold" data-cal="g" href="' + esc(gcalUrl(r)) + '" target="_blank" rel="noopener">' + 'Add to Google Calendar' + '</a>' +
+        '<button class="btn btn-line" type="button" data-cal="ics">' + 'iPhone or Outlook calendar' + '</button></div>';
+    }
+    function remHtml(r) {
+      var open = opened.has(r);
+      var label = validEnd(r) ? '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, '') : '📅 Remind me before it ends';
+      return '<div class="rem"><button type="button" class="linkish rem-tg" data-rem aria-expanded="' + open + '">' + label + '</button>' +
+        '<div class="rem-box"' + (open ? '' : ' hidden') + '>' +
+        '<label>' + 'When does the subscription or discount end?' + '<input type="date" data-k="end" min="2000-01-01" max="2099-12-31" value="' + esc(r.end || '') + '"></label>' +
+        '<label>' + 'Plan and discount details (optional)' + '<input type="text" data-k="note" maxlength="200" placeholder="' + 'For example: 50% off for a year, then ₪89' + '" value="' + esc(r.note || '') + '"></label>' +
+        '<label>' + 'How often to remind in the last two weeks?' + '<select data-k="every">' +
+        [['7', 'Once a week'], ['2', 'Every two days'], ['1', 'Every day (nagging)']].map(function (o) { return '<option value="' + o[0] + '"' + (String(stepOf(r)) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<div class="rem-out">' + remOut(r) + '</div></div></div>';
+    }
+    function soon() {
+      var near = st.list.filter(function (r) { return validEnd(r) && daysLeft(r.end) >= 0 && daysLeft(r.end) <= 30; })
+        .sort(function (a, b) { return a.end < b.end ? -1 : 1; });
+      var el = $('m-soon'); if (!el) return;
+      el.hidden = !near.length;
+      el.innerHTML = near.length ? '<p><b>' + 'Ending in the coming month' + '</b></p>' + near.map(function (r) { return '<p>' + esc(r.n || 'Subscription') + ': ' + leftText(daysLeft(r.end)) + (r.note ? ' · ' + esc(r.note) : '') + '</p>'; }).join('') : '';
+    }
     function draw() {
       box.innerHTML = st.list.map(function (r) {
         return '<div class="sub-item' + (r.cut ? ' cut' : '') + '"><div class="lrow sub">' +
@@ -371,7 +454,7 @@
           '<button class="del" type="button" data-del aria-label="Delete">×</button>' +
           '<div class="use">' + USE.map(function (u) { return '<button type="button" data-use="' + u[0] + '" aria-pressed="' + (r.use === u[0]) + '">' + u[1] + '</button>'; }).join('') +
           '<button type="button" data-cut aria-pressed="' + !!r.cut + '">' + (r.cut ? 'Cancel ✓' : 'Cancel?') + '</button></div>' +
-          '</div></div>';
+          '</div>' + remHtml(r) + '</div>';
       }).join('') || '<p class="note" style="text-align:center">No subscriptions in the list yet. Tap a name above, or “Other subscription”.</p>';
     }
     function calc() {
@@ -394,20 +477,43 @@
       }
       if (!html && st.list.length > 1) html = '<p>Mark how much you use each subscription, or “Cancel?”, and see here how much you save.</p>';
       $('m-cancel').innerHTML = html; $('m-cancel').hidden = !html;
+      soon();
       if (m) used('calc');
     }
     function store() { save('minuyim', st); }
     function idx(el) { return $$('.sub-item', box).indexOf(el.closest('.sub-item')); }
     box.addEventListener('input', function (e) {
       var k = e.target.getAttribute('data-k'); if (!k) return;
-      st.list[idx(e.target)][k] = e.target.value; store(); calc();
+      var r = st.list[idx(e.target)]; r[k] = e.target.value; store(); calc();
+      var item = e.target.closest('.sub-item');
+      item.querySelector('.rem-out').innerHTML = remOut(r);
+      if (k === 'end' && validEnd(r)) { item.querySelector('.rem-tg').textContent = '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, ''); used('end_date'); }
     });
     box.addEventListener('change', function (e) {
       if (e.target.getAttribute('data-k') === 'per') { st.list[idx(e.target)].per = e.target.value; store(); calc(); }
     });
     box.addEventListener('click', function (e) {
+      var cal = e.target.closest('[data-cal]');
+      if (cal) {
+        var rc = st.list[idx(cal)];
+        if (cal.getAttribute('data-cal') === 'ics') {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([icsText(rc)], { type: 'text/calendar;charset=utf-8' }));
+          a.download = 'tizkoret-minuy.ics';
+          document.body.appendChild(a); a.click(); a.remove();
+          flash($('m-saved'), 'Calendar file saved. Open it and confirm “Add to calendar”.');
+        }
+        used('calendar');
+        return;
+      }
       var b = e.target.closest('button'); if (!b) return;
       var i = idx(b), r = st.list[i];
+      if (b.hasAttribute('data-rem')) {
+        var rb = b.parentNode.querySelector('.rem-box'); rb.hidden = !rb.hidden;
+        b.setAttribute('aria-expanded', String(!rb.hidden));
+        if (rb.hidden) opened.delete(r); else opened.add(r);
+        return;
+      }
       if (b.hasAttribute('data-del')) st.list.splice(i, 1);
       else if (b.hasAttribute('data-use')) r.use = r.use === b.getAttribute('data-use') ? '' : b.getAttribute('data-use');
       else if (b.hasAttribute('data-cut')) { r.cut = !r.cut; used('cut'); }

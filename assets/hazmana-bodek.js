@@ -16,7 +16,7 @@
     ['warn', /apk|התקינ|להתקין|הורידו את האפליקציה/i, 'מבקשים להתקין משהו. לא מתקינים קובץ או אפליקציה מקישור בהודעה.']
   ];
 
-  /* en / fr / ru לפי <html lang>. הסדר של TEXT למעלה נשמר; שפה אחרת: עברית, כמו שהיה. */
+  /* en / fr / ru / es לפי <html lang>. הסדר של TEXT למעלה נשמר; שפה אחרת: עברית, כמו שהיה. */
   var LANG = typeof document !== 'undefined' ? (document.documentElement.lang || 'he').slice(0, 2) : 'he';
   var MORE = {
     en: [
@@ -29,6 +29,17 @@
       /hurry|today only|within (\d+ )?(hours?|minutes?)|only \d+ (spots?|places?) left|before it closes|urgent/i,
       /you('ve| have)? won|winner|prize|free gift|grant waiting|refund (you are|is) (owed|waiting)/i,
       /install (the|this|our) app|download (the|this|our) app/i
+    ],
+    es: [
+      /(env[ií]|reenv[ií]|manda|p[aá]s[ae]|d[ií]game|dime|comparta|comparte|lee)[^.\n]{0,30}(c[oó]digo|d[ií]gitos)|c[oó]digo (de verificaci[oó]n|de 6 d[ií]gitos|sms|que (recibi[oó]|recibiste|le lleg[oó]|te lleg[oó]))/i,
+      /(ganancia|beneficio|rendimiento|ingreso|rentabilidad)s? (garantizad|asegurad|diari|fij)[oa]|duplicar? (su|tu) dinero|sin (ning[uú]n )?riesgo/i,
+      /(env[ií]|transfi|deposit|pag[au])[^.\n]{0,25}(dinero|pago|dep[oó]sito|anticipo|cuota|usd|\$|€)|(cuota|tarifa|costo|gastos) de (inscripci[oó]n|registro|gesti[oó]n|env[ií]o)/i,
+      /documento de identidad|n[uú]mero de (identidad|pasaporte|cuenta)|tarjeta de (cr[eé]dito|d[eé]bito)|datos bancarios|contraseña|clave bancaria/i,
+      /forex|se[nñ]ales de (trading|inversi[oó]n)|bolsa en l[ií]nea/i,
+      /trabajo (desde|en) casa|gane \$?\d|gana \$?\d|(\$|€|₪)\s?\d+ (al|por) (d[ií]a|hora)|por (cada )?like|calificar (hoteles|productos|videos)|empleo (desde|con) (el|su|tu) (celular|tel[eé]fono|m[oó]vil)/i,
+      /ap[uú]r[ae]|d[eé] prisa|solo (por )?hoy|en (\d+ )?(horas?|minutos?)|quedan (solo )?\d+|antes de que cierre|urgente/i,
+      /(usted |t[uú] )?(ha|has) ganado|ganaste|gan[oó] un|¡gan[oó]|ganador|premio|regalo gratis|subsidio que (le|te) espera|reembolso (pendiente|que (le|te) corresponde)/i,
+      /instal[ae] (la|esta|nuestra) (app|aplicaci[oó]n)|descarg[ue][ea]? (la|esta|nuestra) (app|aplicaci[oó]n)/i
     ],
     fr: [
       /(envoy|transf[ée]r|communiqu|donne|partage)[^.\n]{0,30}(code|chiffres)|code (de v[ée]rification|[àa] 6 chiffres|re[çc]u|sms)/i,
@@ -105,6 +116,32 @@
       note: 'La vérification repère seulement des signes. Avant de rejoindre : demandez à l’expéditeur si c’est bien lui qui a envoyé, et ne transmettez ni code ni argent.',
       title: 'Vérificateur d’invitation', sheet: 'Vérification d’une invitation à un groupe',
       demo: 'Vous avez gagné ! Groupe d’investissement fermé, gain garanti de 800 ₪ par jour. Dépêchez-vous, plus que 3 places : https://whatsapp-vip-group.top/join'
+    },
+    es: {
+      text: [
+        'Le piden un código. Nunca pase a nadie un código que llega por SMS: así se apoderan de las cuentas de WhatsApp.',
+        'Prometen ganancias. En las inversiones no hay ganancia garantizada.',
+        'Le piden dinero. No pague antes de saber con certeza quién está del otro lado.',
+        'Le piden datos personales, datos bancarios o una contraseña.',
+        'Se trata de inversiones o criptomonedas. Muchos grupos así son una estafa.',
+        'Ofrecen dinero fácil o trabajo desde el celular. Es una estafa común.',
+        'Lo están apurando. Quien apura no quiere que usted revise.',
+        'Prometen un premio o dinero que lo está esperando.',
+        'Piden instalar algo. No instale un archivo o una aplicación desde un enlace de un mensaje.'
+      ],
+      wa: function (h) { return 'El enlace ' + h + ' tiene la forma de un enlace real de grupo de WhatsApp. Eso no significa que el grupo o quien lo creó sean de confianza.'; },
+      channel: ': enlace a un canal de WhatsApp, no a un grupo.', direct: ': abre un chat privado con una persona, no un grupo.', official: ': una dirección de WhatsApp.',
+      fake: ' imita una dirección de WhatsApp. No lo toque.',
+      short: ' es un enlace acortado: no se ve a dónde lleva en realidad.',
+      tg: function (h) { return 'Un enlace de Telegram (' + h + '). Pasar a otra aplicación es un paso frecuente en las estafas.'; },
+      apk: 'El enlace descarga un archivo de instalación (APK). No lo descargue.',
+      other: ' no es un enlace de grupo de WhatsApp. Una invitación real a un grupo empieza con chat.whatsapp.com.',
+      bad: '🚫 Señales muy sospechosas', warn: '⚠️ Hay señales sospechosas', none: 'No encontramos señales conocidas. Eso no significa que la invitación sea segura',
+      foot: 'Revísela también usted, gratis: ',
+      empty: 'Pegue aquí el mensaje o el enlace y pulse «Revisar».',
+      note: 'La revisión solo detecta señales. Antes de unirse: pregunte a quien lo envió si de verdad lo envió, y no pase ningún código ni dinero.',
+      title: 'Revisor de invitaciones', sheet: 'Revisión de una invitación a un grupo',
+      demo: '¡Ganó! Grupo de inversión cerrado, ganancia garantizada de 800 ₪ al día. Apúrese, quedan solo 3 lugares: https://whatsapp-vip-group.top/join'
     },
     ru: {
       text: [

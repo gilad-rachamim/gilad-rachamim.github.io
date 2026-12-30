@@ -295,7 +295,7 @@
       name.value = W ? W.exName : 'סבתא רחל';
       form.querySelector('input[name="fam-t"][value="y"]').checked = true;
       form.querySelector('input[name="fam-src"][value="h"]').checked = true;
-      day.value = '10'; mon.value = 'A'; year.value = W ? '5756' : 'תשנ״ה';
+      day.value = '10'; mon.value = 'A'; year.value = W ? '5756' : 'תשנ״ו';
       $('fam-msg').textContent = W ? W.example : 'זו דוגמה. כדי להוסיף אותה לוחצים "להוסיף ללוח".';
       preview();
     });

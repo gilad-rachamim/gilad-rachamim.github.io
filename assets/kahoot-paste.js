@@ -1,7 +1,7 @@
 // "מדביקים שאלות, מקבלים קובץ Kahoot" (/limudim/kahoot/): טקסט מוורד או מווטסאפ -> אותה רשימת שאלות ואותו קובץ אקסל.
 (function () {
   'use strict';
-  // דפים בשפות en/fr/ru: סימונים, מילים והודעות בשפת הדף. עברית (וכל שפה אחרת) – כמו שהיה.
+  // דפים בשפות en/fr/ru/es: סימונים, מילים והודעות בשפת הדף. עברית (וכל שפה אחרת) – כמו שהיה.
   var LANG = typeof document !== 'undefined' ? (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) : 'he';
   var F = {
     en: {
@@ -29,6 +29,19 @@
       head: function (c) { return c === 1 ? '1 question a été lue. ' : c + ' questions ont été lues. '; },
       done: 'Le fichier a été téléchargé.',
       fix: 'Vérifiez et corrigez dans la liste ci-dessous, puis appuyez sur « Télécharger le fichier pour Kahoot ».'
+    },
+    es: {
+      mark: '\\(correct[ao]\\)|\\(respuesta correcta\\)', flags: 'i', letters: 'abcd',
+      qword: /^pregunta(?:\s*(?:n[o°º]\.?|#)?\s*\d+)?\s*[.):\-]\s*/i,
+      ans: /^(?:la\s+)?(?:respuesta(?:\s+correcta)?)\s*[:\-]\s*(.+)$/i,
+      demo: '1. ¿Cuál es la capital de Israel?\nA. Tel Aviv\nB. Jerusalén *\nC. Haifa\nD. Eilat\n\n2. ¿Cuántos días dura Janucá?\n✓ Ocho\nSiete\nTres',
+      demoMsg: 'Esto es un ejemplo. Pulse «Convertir en archivo de Kahoot».',
+      many: function (n, c) { return 'La pregunta ' + n + ' tiene ' + c + ' respuestas, y Kahoot acepta hasta 4. Se conservaron 4, incluida la correcta.'; },
+      multi: function (n) { return 'En la pregunta ' + n + ' se marcaron varias respuestas. Se tomó la primera.'; },
+      empty: 'Todavía no hay preguntas. Péguelas en el recuadro.',
+      head: function (c) { return c === 1 ? 'Se leyó 1 pregunta. ' : 'Se leyeron ' + c + ' preguntas. '; },
+      done: 'El archivo se descargó.',
+      fix: 'Revíselas y corríjalas en la lista de abajo, y luego pulse «Descargar archivo para Kahoot».'
     },
     ru: {
       mark: '\\(верно\\)|\\(правильно\\)|\\(правильный ответ\\)', flags: 'i', letters: 'абвг', bullet: 'а-еА-Е',

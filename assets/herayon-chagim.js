@@ -65,7 +65,8 @@
   var NAMES = {
     en: ['Rosh Hashanah', 'Fast of Gedaliah', 'Yom Kippur', 'Sukkot and Simchat Torah', 'Hanukkah', 'Fast of the 10th of Tevet', 'Fast of Esther', 'Purim and Shushan Purim', 'Passover (Pesach)', 'Shavuot', 'Fast of the 17th of Tammuz', 'Tisha B’Av'],
     fr: ['Roch Hachana', 'Jeûne de Guedalia', 'Yom Kippour', 'Souccot et Sim’hat Torah', 'Hanoucca', 'Jeûne du 10 Tévet', 'Jeûne d’Esther', 'Pourim et Chouchan Pourim', 'Pessah', 'Chavouot', 'Jeûne du 17 Tamouz', 'Ticha Béav'],
-    ru: ['Рош ха-Шана', 'Пост Гедальи', 'Йом Кипур', 'Суккот и Симхат Тора', 'Ханука', 'Пост 10 тевета', 'Пост Эстер', 'Пурим и Шушан Пурим', 'Песах', 'Шавуот', 'Пост 17 тамуза', 'Девятое ава']
+    ru: ['Рош ха-Шана', 'Пост Гедальи', 'Йом Кипур', 'Суккот и Симхат Тора', 'Ханука', 'Пост 10 тевета', 'Пост Эстер', 'Пурим и Шушан Пурим', 'Песах', 'Шавуот', 'Пост 17 тамуза', 'Девятое ава'],
+    es: ['Rosh Hashaná', 'Ayuno de Guedaliá', 'Yom Kipur', 'Sucot y Simjat Torá', 'Janucá', 'Ayuno del 10 de Tevet', 'Ayuno de Ester', 'Purim y Shushán Purim', 'Pésaj', 'Shavuot', 'Ayuno del 17 de Tamuz', 'Tishá BeAv']
   };
   var HE = ['ראש השנה', 'צום גדליה', 'יום כיפור', 'סוכות ושמחת תורה', 'חנוכה', 'צום עשרה בטבת', 'תענית אסתר', 'פורים ושושן פורים', 'פסח', 'שבועות', 'צום י״ז בתמוז', 'תשעה באב'];
   var I18N = {
@@ -88,7 +89,12 @@
       range: 'Период родов (с 37-й по 42-ю неделю): ', edd: ' (и сама предполагаемая дата)', inRange: 'На этот период выпадают: ', none: 'Ни один праздник или пост из списка не выпадает на этот период.',
       example: 'Пример: сегодня 12-я неделя. Чтобы увидеть свои даты, заполните калькулятор выше.', birth: 'в период родов',
       note: 'Указана дата самого дня; праздник или пост обычно начинается накануне вечером (дни праздников — по обычаю Земли Израиля). Только информация: о посте, поездке или родах в праздник спрашивайте врача и раввина.',
-      title: 'Праздники во время моей беременности', tail: 'Только информация, не галахическое решение.', url: 'ru/' }
+      title: 'Праздники во время моей беременности', tail: 'Только информация, не галахическое решение.', url: 'ru/' },
+    es: { wk: function (x) { return 'semana ' + x.w + (x.d ? '+' + x.d : ''); }, noCal: 'Este navegador no admite el calendario hebreo. Pruebe con un navegador actualizado.',
+      range: 'Período del parto (semanas 37 a 42): ', edd: ' (también la fecha probable misma)', inRange: 'En este período caen: ', none: 'En este período no cae ninguna festividad ni ayuno de la lista.',
+      example: 'Ejemplo: alguien que hoy está en la semana 12. Para sus fechas, complete la calculadora de arriba.', birth: 'en el período del parto',
+      note: 'La fecha es la del día mismo; la festividad o el ayuno suele empezar la víspera (los días de fiesta, según la costumbre de la Tierra de Israel). Solo es información: sobre ayunar, viajar o dar a luz en una festividad, consulte a su médico y a su rabino.',
+      title: 'Las festividades en mi embarazo', tail: 'Solo información, no es un fallo halájico.', url: 'es/' }
   };
   var T = I18N[LANG] || I18N.he, tool = 'herayon' + (T.url ? '_' + LANG : '');
   function nm(x) { return NAMES[LANG] ? NAMES[LANG][HE.indexOf(x)] : x; }
