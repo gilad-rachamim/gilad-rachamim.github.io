@@ -1134,6 +1134,13 @@
 
   // ---------- פעולות ----------
   function PDF_ERR() { return T({ he: 'ה-PDF לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.', ru: 'PDF не загрузился. Проверьте подключение к интернету и попробуйте ещё раз.', en: 'The PDF did not load. Check your internet connection and try again.', fr: 'Le PDF ne s’est pas chargé. Vérifiez votre connexion internet et réessayez.' }); }
+  // ההודעה נשארת גם על המסך, לא רק בחלון קופץ
+  function pdfFail() {
+    var p = $('#hz-pdf-err');
+    if (!p) { p = document.createElement('p'); p.id = 'hz-pdf-err'; p.className = 'note hz-err'; p.setAttribute('role', 'alert'); $('#hz-acts').appendChild(p); }
+    p.textContent = PDF_ERR();
+    alert(p.textContent);
+  }
   function blob() { return cached ? Promise.resolve(cached) : new Promise(function (res) { big.toBlob(res, 'image/png'); }); }
   function download(b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fileName(data); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
   function act(id, fn) { $(id).addEventListener('click', function (e) { if (!detailsOk()) { e.preventDefault(); return; } fn(e); }); }
@@ -1156,12 +1163,12 @@
   act('#a-pdf', function () {
     ev('hazmana_pdf', { style: data.st, kind: data.k });
     var doc = messagePdf(big, data);
-    if (doc) doc.save(kindOf(data).slug + '-' + (data.dt || 'hazmana') + '.pdf'); else alert(PDF_ERR());
+    if (doc) doc.save(kindOf(data).slug + '-' + (data.dt || 'hazmana') + '.pdf'); else pdfFail();
   });
   act('#a-poster', function () {
     ev('hazmana_print', { style: data.st, kind: data.k });
     var doc = posterPdf(data, guestUrl(data));
-    if (doc) doc.save('modaa-' + kindOf(data).slug + '-' + (data.dt || 'hazmana') + '.pdf'); else alert(PDF_ERR());
+    if (doc) doc.save('modaa-' + kindOf(data).slug + '-' + (data.dt || 'hazmana') + '.pdf'); else pdfFail();
   });
   act('#a-text', function (e) { ev('hazmana_copy_text'); copy(waText(data), e.currentTarget); });
   act('#a-wa', function (e) { ev('hazmana_wa_text'); e.currentTarget.href = 'https://wa.me/?text=' + encodeURIComponent(waText(data)); });

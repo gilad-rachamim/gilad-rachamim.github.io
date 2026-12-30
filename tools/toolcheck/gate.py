@@ -329,11 +329,12 @@ def check(browser, base, url, spec, seen, tested=()):
     heavy = spec.get("heavy", [])
     lang = url.strip("/").split("/")[-1]
     limit = spec.get("timeout", 60)
+    query = spec.get("query", "")   # דף אורחים / לוח: נטען עם ?e=... (התשובה מהשרת מדומה ב-mock)
 
     # 1. ריצה תקינה: טעינה נקייה, קלט לדוגמה, פלט צפוי
     r = Run(browser, base, spec)
     try:
-        r.go(url)
+        r.go(url + query)
         r.overflow()
         r.steps()
         if not r.wait(r.passed, limit):
@@ -361,7 +362,7 @@ def check(browser, base, url, spec, seen, tested=()):
     # 2. בקרה שלילית: בלי JavaScript המפרט חייב להיכשל, אחרת הוא לא בודק את הכלי
     r = Run(browser, base, spec, js=False)
     try:
-        r.go(url)
+        r.go(url + query)
         r.steps(timeout=3_000)
         if r.wait(r.passed, 2):
             fails.append("המפרט ריק: הוא עובר גם כשהכלי כבוי (בלי JavaScript)")
@@ -378,7 +379,7 @@ def check(browser, base, url, spec, seen, tested=()):
             label = f"כש-{h['block']} {name}"
             r = Run(browser, base, spec, block=h["block"], mode=mode)
             try:
-                r.page.goto(base + url, wait_until="domcontentloaded", timeout=60_000)
+                r.page.goto(base + url + query, wait_until="domcontentloaded", timeout=60_000)
                 r.page.wait_for_timeout(500)
                 rx = h["error"].get("matches_" + lang) if lang in LANGS else h["error"]["matches"]
                 sec = h.get("within", 120)
