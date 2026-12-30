@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/yutub-bli-pirsomot/",
+ "steps": [
+  {
+   "click": "#yt-dev [data-dev=\"iphone\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#yt-iphone .yt-steps",
+  "contains": "youtube.com"
+ }
+}

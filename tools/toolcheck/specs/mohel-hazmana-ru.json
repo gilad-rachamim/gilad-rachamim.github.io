@@ -1,0 +1,78 @@
+{
+ "page": "/mohel/ru/hazmana/",
+ "mock": [
+  {
+   "url": "*script.google.com/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*rsvp.hakelim.com/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*localhost:8787/*",
+   "json": {
+    "id": "abc123",
+    "tok": "t"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "fill": "#hz-dt",
+   "value": "2099-06-15"
+  },
+  {
+   "fill": "#hz-tm",
+   "value": "09:00"
+  },
+  {
+   "fill": "#hz-pl",
+   "value": "אולם השמחות"
+  },
+  {
+   "fill": "#hz-par",
+   "value": "שירה ויוסי"
+  },
+  {
+   "fill": "#r-name",
+   "value": "בדיקה"
+  },
+  {
+   "fill": "#r-phone",
+   "value": "0500000000"
+  },
+  {
+   "click": "#hz-reg button[type=submit]"
+  },
+  {
+   "click": "#a-pdf"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 10000,
+   "starts": "%PDF"
+  }
+ },
+ "heavy": [
+  {
+   "block": "*/vendor/jspdf/*",
+   "error": {
+    "selector": "#hz-pdf-err",
+    "matches": "PDF|לא נטען"
+   },
+   "within": 30
+  }
+ ]
+}

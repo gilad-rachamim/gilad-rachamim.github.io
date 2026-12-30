@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pidyon-haben/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Quand\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

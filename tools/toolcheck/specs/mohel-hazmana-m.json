@@ -1,0 +1,42 @@
+{
+ "page": "/mohel/hazmana/m/",
+ "query": "?e=abc123&t=tok",
+ "mock": [
+  {
+   "url": "*/ev/abc123/admin*",
+   "json": {
+    "d": {
+     "k": "brit",
+     "dt": "2099-06-15",
+     "tm": "09:00",
+     "pl": "אולם השמחות"
+    },
+    "guests": {},
+    "answers": {
+     "a1": {
+      "n": "משפחת לוי",
+      "ok": 1,
+      "c": 17,
+      "ts": 1
+     }
+    },
+    "brachot": {}
+   }
+  },
+  {
+   "url": "*kartis.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "steps": [
+  {
+   "click": "#m-stats [data-f=\"yes\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#s-yes",
+  "contains": "17"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/matana/esek/",
+ "steps": [
+  {
+   "fill": "#mc-main",
+   "value": "100"
+  },
+  {
+   "fill": "#mc-price",
+   "value": "100"
+  }
+ ],
+ "expect": {
+  "selector": "#mc-cost",
+  "matches": "1\\d\\d\\.\\d\\d"
+ }
+}

@@ -95,9 +95,9 @@ landing = f"""
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" autocomplete="email" placeholder="מייל (לכאן תגיע הערכה)" aria-label="מייל" dir="ltr" style="text-align:right" required>
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את המתנה צריך לסמן את תיבת האישור"><span>אני מאשר/ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></label>
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
 <p class="mt-micro">מגיעה למייל תוך דקות, ומיד אחרי ההרשמה מחכות עוד מתנות לילדים. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>
@@ -288,9 +288,12 @@ common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-
 import shutil
 shutil.copyfile(ROOT / "assets" / "erka" / f"{d['slug']}-preview.webp", ROOT / "assets" / "erka" / "latest-preview.webp")
 
-page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
-     "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
-     **common, "head": CSS, "foot": JS + KURS_JS}, landing)
+# דף הנחיתה פתוח לגוגל (30.12.2026): כותרת ותיאור קבועים לפי נפחי חיפוש, בלי שם פרשה; og:title כמו קודם (המודעות)
+page("matana/parasha", {"title": "חידון לפרשת השבוע לשולחן שבת: קבלו בחינם",
+     "og_title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
+     "description": "השאירו מייל וקבלו חידון לילדים ו-10 דברי תורה לשולחן שבת, להדפסה.",
+     "bare": True, "no_cta": True, "no_chesed": True, "own_cta": True, "og_image": common["og_image"],
+     "head": '<link rel="canonical" href="https://hakelim.com/matana/parasha/">' + CSS, "foot": JS + KURS_JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
      **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>' + KURS_JS}, thanks)
 print("ok", len(landing.split()), "words")
