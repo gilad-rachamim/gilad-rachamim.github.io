@@ -15,6 +15,10 @@
   "contains": "Zerem 77"
  },
  "unused_vendor": [
-  "assets/vendor/frequencywords-he/"
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
  ]
 }
