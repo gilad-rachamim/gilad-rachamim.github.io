@@ -33,6 +33,13 @@
    "url": "*i.ytimg.com/*",
    "body": "",
    "content_type": "image/jpeg"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
   }
  ]
 }
