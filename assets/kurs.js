@@ -51,13 +51,15 @@
    רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה. לכל היותר חלון אחד בביקור,
    כל אחד פעם ב-30 יום, יום לפחות ביניהם, וסגירה משתיקה את שניהם לשבוע.
    רק בדפים שיש בהם פס הקורס (kurs-band) ובדף הבית, כך שהחרגות המצוקה, התפילה, האבל, השפות והאפליקציה חלות גם כאן.
-   אירועים: kurs_pop (show / yes / no / gift / wa), sefer_pop (show / yes / no), erka_pop (show / open / no).
+   אירועים: matana_pop (show / yes / no), kurs_pop (show / yes / no / gift / wa), sefer_pop (show / yes / no), erka_pop (show / open / no).
    ערכת שולחן שבת (25.12.2026): סוג שלישי בתור, ובקדימות מרביעי עד שישי בצהריים ובדפי הפרשה והסיפורים.
    לא מוצגת משישי 14:00 עד מוצאי שבת, לא בחג, ולא למי שכבר נרשם. */
 (function () {
   var DAY = 864e5, EVERY = 30 * DAY, orig = window.toolUsed, touched = false, queued = false;
   var path = location.pathname, home = document.body.getAttribute("data-tool") === "kelim_home";
-  var K = { kurs: "hk-kurs-pop", sefer: "hk-sefer-pop", erka: "hk-erka-pop" };
+  var K = { matana: "hk-matana-pop", kurs: "hk-kurs-pop", sefer: "hk-sefer-pop", erka: "hk-erka-pop" };
+  /* 30.12.2026: מתנה בהרשמה, לפי תחום הדף */
+  var matanaTo = /^\/kelim\/(claude|tichnut|atarim)\//.test(path) ? "claude" : "kelim";
   /* דפי הפרשה והסיפורים בעברית: שם מוצעת רק הערכה. לא בדף השינה ולא בדף ההקדשה. */
   var kodesh = /^\/kodesh\/(sipurim|parasha)\//.test(path) && !/laila|hakdasha|\/(en|ru|fr|es)\//.test(path);
   /* שעון ישראל: שבת (משישי 14:00 עד שבת 21:00) וימים טובים, כולל ערביהם */
@@ -83,16 +85,22 @@
   function pick() {
     try {
       var now = Date.now();
-      if (sessionStorage.getItem("hk-pop") || now - at("hk-pop-off") < 7 * DAY || now - Math.max(at(K.kurs), at(K.sefer), at(K.erka)) < DAY) return "";
+      if (sessionStorage.getItem("hk-pop") || now - at("hk-pop-off") < 7 * DAY || now - Math.max(at(K.matana), at(K.kurs), at(K.sefer), at(K.erka)) < DAY) return "";
       var t = il(), erka = now - at(K.erka) >= EVERY && !at("hk-erka-in") && !t.rest;
       if (erka && (t.before || kodesh)) return "erka";
       /* הספר על כסף לא מוצע למי שנמצא בדף על חוב, הלוואה או אבטלה */
-      var ok = { kurs: now - at(K.kurs) >= EVERY, sefer: now - at(K.sefer) >= EVERY && !/halva|chov|avtala|minus|pitur|hotzaa-lapoal/.test(path), erka: erka };
+      var matana = now - at(K.matana) >= EVERY && !at("hk-matana-in") && !t.rest;
+      /* המתנה קודמת לחלון הקורס */
+      var ok = { matana: matana, kurs: !matana && now - at(K.kurs) >= EVERY, sefer: now - at(K.sefer) >= EVERY && !/halva|chov|avtala|minus|pitur|hotzaa-lapoal/.test(path), erka: erka };
       if (kodesh && !document.querySelector(".kurs-band")) return "";
       return Object.keys(ok).filter(function (k) { return ok[k]; }).sort(function (a, b) { return at(K[a]) - at(K[b]); })[0] || "";
     } catch (e) { return ""; }
   }
   var HTML = {
+    matana: '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+      '<b id="kurs-pop-h">מתנה בחינם, באהבה</b>' +
+      '<p>' + (matanaTo === "claude" ? "12 בקשות מוכנות ל-Claude" : "מתנת הכלים") + ' – השאירו מייל ונשלח לכם.</p>' +
+      '<a class="kurs-pop-yes" data-p="yes" href="/matana/' + matanaTo + '/?utm_source=atar">שלחו לי</a>',
     kurs: '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
       '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
       '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +

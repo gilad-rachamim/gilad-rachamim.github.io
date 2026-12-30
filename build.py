@@ -1397,7 +1397,7 @@ def cta_word(p, title, text, lang):
 def add_cta(p, meta, title, desc):
     """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex") or _has_cta(meta, desc):
+    if lang not in _LANGS or meta.get("noindex") or meta.get("own_cta") or _has_cta(meta, desc):
         return desc
     cta = CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, desc, lang)
     marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
@@ -1473,7 +1473,7 @@ def page_desc(p, meta, title, raw_desc):
 def cta_title(p, meta, title):
     """קריאה לפעולה בסוף הכותרת. הביטוי נשאר בהתחלה, כך שאם גוגל חותך – נחתכת רק הקריאה."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex"):
+    if lang not in _LANGS or meta.get("noindex") or meta.get("own_cta"):
         return title
     base, sep, suffix = title.rpartition(" | ")
     if not sep:
@@ -2480,7 +2480,7 @@ def latest_pages(n=10):
         meta = json.loads(_m.group(1))
         rel = _p.relative_to(SRC).as_posix()
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
-        if (not in_sitemap(meta) or meta.get("no_mapa") or meta.get("lang") or u.startswith("/mohel/") or "/chadashot/archion/" in u
+        if (not in_sitemap(meta) or meta.get("no_mapa") or meta.get("lang") or u.startswith(("/mohel/", "/matana/")) or "/chadashot/archion/" in u
                 or re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", u)):
             continue
         rows.append((added.get("src/pages/" + rel, today), u, meta))
@@ -2494,9 +2494,16 @@ def latest_pages(n=10):
             break
     return out
 
+MATANOT = (("kelim", "10 כלים שימושיים במתנה", "השאירו מייל ונשלח לכם באהבה, בחינם."),
+           ("claude", "12 בקשות ל-Claude במתנה", "בקשות מוכנות להעתקה. השאירו מייל ונשלח לכם, בחינם."),
+           ("parasha", "ערכת שולחן שבת במתנה", "דברי תורה של דקה וחידון לילדים, למייל ובחינם."))
+
+
 def chadash_html():
     cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (u, html_lib.escape(name, quote=False), html_lib.escape(d[:100], quote=False)) for u, name, d in latest_pages())
-    return '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>'
+    gifts = "".join('<a href="/matana/%s/?utm_source=atar"><span class="badge">מתנה</span><b>%s</b><span>%s</span></a>' % x for x in MATANOT)
+    return ('<p class="lead2">מתנות בחינם בהרשמה:</p><div class="dom">' + gifts + '</div>'
+            '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>')
 
 MAAMARIM = maamarim.load(SRC)
 pages = []

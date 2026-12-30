@@ -288,9 +288,12 @@ common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-
 import shutil
 shutil.copyfile(ROOT / "assets" / "erka" / f"{d['slug']}-preview.webp", ROOT / "assets" / "erka" / "latest-preview.webp")
 
-page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
-     "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
-     **common, "head": CSS, "foot": JS + KURS_JS}, landing)
+# דף הנחיתה פתוח לגוגל (30.12.2026): כותרת ותיאור קבועים לפי נפחי חיפוש, בלי שם פרשה; og:title כמו קודם (המודעות)
+page("matana/parasha", {"title": "חידון לפרשת השבוע לשולחן שבת: קבלו בחינם",
+     "og_title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
+     "description": "השאירו מייל וקבלו חידון לילדים ו-10 דברי תורה לשולחן שבת, להדפסה.",
+     "bare": True, "no_cta": True, "no_chesed": True, "own_cta": True, "og_image": common["og_image"],
+     "head": '<link rel="canonical" href="https://hakelim.com/matana/parasha/">' + CSS, "foot": JS + KURS_JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
      **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=2512" defer></script>' + KURS_JS}, thanks)
 print("ok", len(landing.split()), "words")
