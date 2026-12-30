@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/trumot-maasrot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-tm-pick=\"Tomates\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-tm=\"res\"]",
+  "matches": "\\S[\\s\\S]{40}"
+ },
+ "timeout": 30
+}
