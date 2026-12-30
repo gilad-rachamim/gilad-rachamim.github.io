@@ -12,6 +12,7 @@
 <p>גם לכם יש רעיון שיושב בראש? התחילו הערב.<br>
 (Claude דורש מנוי בתשלום. הבקשות בחינם.)</p>
 <a id="art-cta" class="mt-btn mt-gold" href="/matana/claude/?utm_source=maamar&amp;utm_campaign=katzar1">שלחו לי את 12 הבקשות – במתנה</a>
+<a id="art-wa" class="mt-btn" style="background:#128c4a;color:#fff;margin-top:.6rem" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%90%D7%9E%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A7%D7%95%D7%A8%D7%A1%20Claude%20%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA%20%F0%9F%99%82" target="_blank" rel="noopener">שאלו אותי בוואטסאפ</a>
 <p><b>גילעד רחמים</b></p>
 <p class="mt-priv"><a href="/kelim/pratiut/">פרטיות</a> · <a href="mailto:gilad@hakelim.com">gilad@hakelim.com</a></p>
 </article>
@@ -21,5 +22,7 @@
   new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf('utm_') === 0 && v) u.searchParams.set(k, v); });
   a.href = u.pathname + u.search;
   a.addEventListener('click', function () { try { gtag('event', 'maamar_cta', { page: 'bniti' }); } catch (e) {} });
+  var w = document.getElementById('art-wa');
+  w.addEventListener('click', function () { try { gtag('event', 'maamar_wa', { page: 'bniti' }); } catch (e) {} });
 })();
 </script>
