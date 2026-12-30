@@ -16,12 +16,12 @@
       }
     } catch (e) {}
   };
-  // לחיצה על ההצעה הממותגת: כוונת קנייה (מטא InitiateCheckout + אירוע GA4)
+  // לחיצה על ההצעה הממותגת: כוונת קנייה (אירוע מותאם במטא + אירוע GA4)
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('a[href*="/kelim/bniyat-machshevon"],a[href*="/kelim/hatmaat-machshevon"]');
     if (!l) return;
     ev('brand_offer_click', { href: l.getAttribute('href'), from: location.pathname });
-    try { if (window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: 'brand-offer', currency: 'ILS' }); } catch (x) {}
+    try { if (window.fbq) window.fbq('trackCustom', 'BrandOfferClick', { content_name: 'brand-offer' }); } catch (x) {}
   }, true);
 
   // ---------- אפליקציה לטלפון ----------

@@ -115,9 +115,11 @@
     if (c) {
       if (/^https:\/\/payhip\.com\//.test(c.href)) { try { var pu = new URL(c.href); UT.forEach(function (k) { if (saved[k]) pu.searchParams.set(k, saved[k]); }); c.href = pu.toString(); } catch (x) {} }
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';
-      fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
+      var kurs = c.href.indexOf('mXida') > -1; // כוונת קנייה נספרת רק בקורס
+      if (kurs) fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
+      else try { if (window.fbq) window.fbq('trackCustom', 'CheckoutClick', { value: val, currency: 'ILS', content_name: nm }); } catch (x) {}
       try { localStorage.setItem('mt_co', JSON.stringify({ price: val, name: nm, ts: Date.now() })); } catch (e) {}
-      ga('begin_checkout', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug, stage: stage, placement: c.getAttribute('data-kurs') || '' });
+      ga(kurs ? 'begin_checkout' : 'checkout_click', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug, stage: stage, placement: c.getAttribute('data-kurs') || '' });
     }
   });
   var v = $('.mt-vid[data-src]');
