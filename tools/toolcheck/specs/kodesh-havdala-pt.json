@@ -16,7 +16,7 @@
    "block": "*/kodesh-havdala-worker.js*",
    "error": {
     "selector": "#hv-res",
-    "matches_pt": "Carregando|Não foi possível"
+    "matches_pt": "Carregando|horário"
    },
    "within": 60
   }
