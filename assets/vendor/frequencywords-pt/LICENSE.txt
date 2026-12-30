@@ -1,0 +1,4 @@
+pt-20k.txt – the 20,000 most frequent portuguese words (filtered), used for rhyme search in the songwriting tool.
+Source: FrequencyWords by Hermit Dave – https://github.com/hermitdave/FrequencyWords (content/2018/pt/pt_50k.txt)
+Content license: CC BY-SA 4.0 – https://creativecommons.org/licenses/by-sa/4.0/
+Changes: numbers, words with other characters and coarse words removed; the first 20,000 by frequency kept.
