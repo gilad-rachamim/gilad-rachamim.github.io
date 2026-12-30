@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzitzit/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Brajá sobre el tzitzit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

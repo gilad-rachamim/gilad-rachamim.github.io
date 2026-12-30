@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/sushi/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "9"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4½ tazas Arroz para sushi (arroz de grano corto)"
+ },
+ "inherit": false
+}

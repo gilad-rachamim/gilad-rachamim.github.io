@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugiyot-amsterdam/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "25"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "240 gramas Manteiga em temperatura ambiente (ou margarina de"
+ },
+ "inherit": false
+}

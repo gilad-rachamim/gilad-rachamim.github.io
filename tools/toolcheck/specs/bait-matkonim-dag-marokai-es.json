@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/dag-marokai/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 kg Rodajas de pescado (lubina del Nilo, mero, mero blanco "
+ },
+ "inherit": false
+}

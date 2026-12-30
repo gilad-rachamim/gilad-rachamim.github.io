@@ -61,7 +61,7 @@ def verify(d):
                 bad.append("פסוק: %s" % it["title"])
             else:
                 it["verse_text"] = re.sub(r"\s+", " ", v); ok += 1
-    for it in d["items"] + [d["discussion"]]:
+    for it in d["items"] + [d["discussion"]] + extras(d):
         for ref, frag in it["checks"]:
             if find(ref, frag) is None:
                 bad.append("%s ← %s" % (ref, frag))
@@ -73,6 +73,32 @@ def verify(d):
             if ref:
                 sefaria(ref); ok += 1
     return ok, bad
+
+
+def extras(d):
+    """מדורים אופציונליים (29.12.2026, משוב מנויים): סיפור לילדים ושו"ת קצר בהלכה."""
+    return ([d["story"]] if d.get("story") else []) + list((d.get("halacha") or {}).get("items", []))
+
+
+HALACHA_END = "להלכה למעשה – שאלו רב."
+
+
+def story_box(d):
+    s = d.get("story")
+    if not s:
+        return ""
+    return ('<section class="story"><h2 class="sec">%s</h2>%s<p class="ask"><b>חידה:</b> %s</p><p class="src">מקור: %s</p></section>'
+            % (E(s["title"]), "".join("<p>%s</p>" % E(p) for p in s["body"]), E(s["riddle"]), E(s["source"])))
+
+
+def halacha_box(d):
+    h = d.get("halacha")
+    if not h:
+        return ""
+    rows = list(('<div class="qa"><p class="q"><b>שאלה:</b> %s</p><p><b>תשובה:</b> %s</p><p class="src">מקור: %s</p></div>'
+                   % (E(q["q"]), E(q["a"]), E(q["source"])) for q in h["items"]))
+    return ('<section class="hal"><div class="keep"><h2 class="sec">שאלות ותשובות בהלכה</h2>%s</div>%s<p class="rav">%s</p></section>'
+            % (rows[0], "".join(rows[1:]), E(HALACHA_END)))
 
 
 E = html.escape
@@ -140,11 +166,13 @@ def render(d, zm=None):
     for lv in d["quiz"]:
         quiz.append('<div class="lv"><h3>%s <small>%s</small></h3><ol>%s</ol></div>' % (E(lv["level"]), E(lv["ages"]), "".join("<li>%s</li>" % E(q[0]) for q in lv["qs"])))
     answers = "".join('<div><h4>%s</h4><ol>%s</ol></div>' % (E(lv["level"]), "".join("<li>%s</li>" % E(q[1]) for q in lv["qs"])) for lv in d["quiz"])
+    if d.get("story"):
+        answers += '<div><h4>החידה</h4><p>%s</p></div>' % E(d["story"]["riddle_answer"])
     dis = d["discussion"]
     qr = '<img class="qr" alt="קוד QR להרשמה לערכה השבועית" src="%s">' % QR.as_uri() if QR.exists() else ""
     font = lambda name, fam: "@font-face{font-family:'%s';src:url('%s') format('woff');font-weight:100 900}" % (fam, (FONTS / name).as_uri())
     css = font("Assistant-wght.woff", "Assistant") + font("FrankRuhlLibre-wght.woff", "Frank Ruhl Libre") + CSS
-    return """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>%(title)s – %(sub)s</title><style>%(css)s</style></head><body>
+    return """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>%(title)s – %(sub)s</title><style>%(css)s</style></head><body%(bcls)s>
 <header>
 <div class="top">LOGO_IMG_X<span class="brand">מיזם הכלים של גילעד רחמים</span><span class="site">hakelim.com</span></div>
 <p class="bsd">בס״ד</p>
@@ -156,8 +184,10 @@ def render(d, zm=None):
 <p class="intro"><b>איך משתמשים?</b> %(intro)s</p>
 %(cards)s
 <section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>%(dlabel)s</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
-<section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
-<section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
+%(halacha)s
+%(story)s
+<section class="quiz keep"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בסוף הערכה – לא מציצים!</p><div class="lvs">%(quiz)s</div></section>
+<section class="ans keep"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
 <div class="share">%(qr)s<div><b>קיבלתם את הערכה מחבר?</b><br>כל יום חמישי ערכה חדשה למייל, בחינם.<br>סורקים את הקוד או נכנסים: <a href="%(site)s?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></div></div>
 <p class="give"><b>להקדיש את הערכה של שבוע הבא</b>, לעילוי נשמת, לרפואה או להצלחה, בכל סכום<br>ביט / פייבוקס 058-404-9049 · <a href="%(hak)s">לטופס ההקדשה</a></p>
@@ -166,6 +196,7 @@ def render(d, zm=None):
 <p class="more">עוד כלים בחינם לבית ולשבת: <a href="https://hakelim.com/kelim/?utm_source=pdf&amp;utm_medium=brand&amp;utm_campaign=erka">hakelim.com/kelim</a></p>
 <p class="gniza">הדף מכיל דברי תורה ופסוקים – נא לנהוג בו בכבוד ולהניחו בגניזה.</p>
 </footer></body></html>""".__mod__({
+        "bcls": ' class="x"' if extras(d) else "", "halacha": halacha_box(d), "story": story_box(d),
         "title": E(d["title"]), "sub": E(d["subtitle"]), "date": E(d["date"]), "intro": E(d["intro"]), "css": css,
         "nitems": len(d["items"]), "nlv": len(d["quiz"]), "ded": dedication_box(d), "zm": zmanim_box(zm) if zm else "", "zmu": E(ZMANIM_URL), "qr": qr, "site": SITE, "hak": E(HAKDASHA),
         "cards": "\n".join(cards), "quiz": "".join(quiz), "dtitle": E(dis["title"]), "dlabel": E(dis.get("answers_label", "שלוש התשובות של הבית יוסף:")),"dlead": E(dis["lead"]),
@@ -231,16 +262,29 @@ header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt
 .ask{background:#fff;border:2px solid var(--navy);border-radius:9px;padding:2px 10px}.ask b{display:inline-block;background:var(--navy);color:var(--gold2);border-radius:99px;padding:0 9px;margin-inline-end:4px;font-weight:900}
 .src{font-size:9.5pt;color:var(--mut);margin:3px 0 0!important}
 .sec{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);border-radius:14px;padding:7px 16px;font-family:'Frank Ruhl Libre','David',serif;font-size:19pt;margin:0 0 9px;font-weight:900}
-.quiz,.ans{break-before:page}.dis{break-inside:avoid;margin-top:12px}
+/* 29.12.2026, גילעד: בלי שטחים לבנים ובלי כותרת לבד בתחתית עמוד – אין מעבר עמוד כפוי, הכותרת צמודה לתוכן */
+.lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}.lvs .lv{margin:0;padding:5px 8px 6px}.lvs .lv h3{font-size:12pt;padding:1px 10px}.lvs .lv h3 small{display:block;font-size:9pt}.lvs .lv ol{font-size:10.6pt;padding-right:16px;line-height:1.28}.lvs .lv li{margin:2px 0}
+.keep,.dis{break-inside:avoid}.quiz,.ans{margin-top:12px}.dis{margin-top:12px}
 .dis p{margin:0 0 9px}.dis ol{list-style:none;counter-reset:a;padding:0;margin:0}.dis li{counter-increment:a;position:relative;margin-bottom:9px;background:var(--sky2);border:2px solid var(--line);border-radius:10px;padding:6px 44px 6px 10px}
 .dis li:before{content:counter(a);position:absolute;right:9px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;text-align:center;line-height:26px;box-shadow:0 2px 0 var(--goldd)}
+.hal,.story{margin-top:12px}.qa{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-right:7px solid var(--blue);border-radius:14px;padding:4px 11px 5px;margin-bottom:6px}
+.qa p,.story p{margin:0 0 3px}.qa b{color:var(--navy);font-weight:900}.hal .sec,.story .sec{break-after:avoid}.rav{font-weight:800;color:var(--navy);text-align:center;margin:3px 0 0}
+.story{break-inside:avoid;background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:6px 12px 8px}
+/* ערכה עם מדורי סיפור/הלכה: צפוף יותר כדי להישאר בתוך 6 עמודים, בלי לוותר על תוכן */
+body.x{font-size:11pt;line-height:1.33}.x .dt{margin-bottom:5px;padding:3px 10px 4px}.x .dt h2{font-size:13pt}.x .verse{font-size:12.6pt}
+.x .quiz,.x .ans{margin-top:6px}
+.x .lv{padding:3px 12px 4px;margin-bottom:5px}.x .lv h3{font-size:13pt;margin-bottom:2px}.x .lv li{margin:0}.x .note{margin-bottom:4px}
+.x footer{margin-top:6px;padding-top:5px;font-size:9.2pt;line-height:1.25;border-top-width:3px}.x footer p{margin:1px 0}.x .share{padding:3px 10px;gap:10px}.x .qr{flex-basis:60px;width:60px;height:60px;padding:2px}.x .give{padding:2px 8px}.x .gniza{font-size:9pt}
+.x .cols ol{font-size:9.8pt}.x .cols h4{margin:2px 0 1px;font-size:10.5pt}.x .cols{padding:2px 10px 4px}.x .lv{padding:4px 12px 5px;margin-bottom:6px}.x .lv ol{font-size:11.4pt}.x .lv li{margin:2px 0}.x .sec{font-size:16pt;padding:5px 14px;margin-bottom:6px}
+.x .dis li{margin-bottom:6px}.x footer{margin-top:8px;font-size:10pt}.x footer p{margin:3px 0}
 .note{margin:0 0 9px;font-weight:700;color:var(--mut)}
 .lv{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:7px 14px 8px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
 .lv h3{display:inline-block;margin:0 0 4px;color:var(--navy);background:var(--gold);border-radius:99px;padding:1px 16px;font-size:14.5pt;font-weight:900;box-shadow:0 3px 0 var(--goldd)}.lv h3 small{color:var(--navy);font-size:10.5pt;font-weight:700}
 .lv:nth-of-type(2) h3{background:var(--blue);color:#fff;box-shadow:0 3px 0 #052e82}.lv:nth-of-type(2) h3 small{color:#dbe6ff}
 .lv:nth-of-type(3) h3{background:var(--navy);color:#fff;box-shadow:0 3px 0 #000a2e}.lv:nth-of-type(3) h3 small{color:var(--gold2)}
 .lv ol{margin:0;padding-right:22px;font-size:12.6pt}.lv li{margin:5px 0}.lv li::marker{color:var(--blue);font-weight:900}
-.cols h4{display:inline-block;margin:9px 0 3px;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 14px;font-size:12.5pt;font-weight:900}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}.cols li::marker{color:var(--blue);font-weight:900}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;align-items:start;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:4px 12px 8px}.cols ol{font-size:10.5pt}.cols p{margin:2px 0}
+.cols h4{display:inline-block;margin:5px 0 3px;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 14px;font-size:12.5pt;font-weight:900}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}.cols li::marker{color:var(--blue);font-weight:900}
 footer{margin-top:14px;border-top:4px solid var(--gold);padding-top:10px;text-align:center;font-size:11pt;break-inside:avoid}
 footer p{margin:5px 0}
 .share{display:flex;align-items:center;gap:14px;text-align:right;background:var(--sky2);border:2px solid var(--navy);border-radius:16px;padding:9px 14px;box-shadow:0 3px 0 var(--navy)}
@@ -249,6 +293,15 @@ footer p{margin:5px 0}
 .give{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 10px}
 .by{font-weight:800;color:var(--navy)}a{color:var(--blue);font-weight:800}.gniza{font-size:9pt;color:var(--mut)}
 """
+
+
+def _dens(fs, lh, verse, pad):
+    return ("body.x{font-size:%spt;line-height:%s}.x .dt{padding:%dpx 10px %dpx;margin-bottom:%dpx}.x .verse{font-size:%spt}"
+            % (fs, lh, pad, pad + 1, pad + 2, verse))
+
+
+# הראשון: העיצוב הרגיל. אחריו: צפוף (5 עמודים), ואז מרווח (6 עמודים)
+DENSITY = ["", _dens(10.9, 1.28, 12.2, 2), _dens(10.8, 1.28, 12.2, 2), _dens(11.7, 1.42, 13.4, 5), _dens(11.15, 1.29, 12.2, 2)]
 
 
 def main():
@@ -280,9 +333,14 @@ def main():
             return 1
         if "--html" in sys.argv:
             Path(sys.argv[sys.argv.index("--html") + 1]).write_text(render(d, zm), encoding="utf-8")
-        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
-                        "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
-    problems, pages, want, have = erka_parity.check(d, out)
+        # 29.12.2026: כששער הפריסה נכשל (שטח לבן / כותרת יתומה) מנסים דרגות צפיפות אחרות – בלי לקצץ תוכן ובלי להקל בשער
+        for extra in DENSITY:
+            page.write_text(render(d, zm).replace("</style>", extra + "</style>"), encoding="utf-8")
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
+                            "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
+            problems, pages, want, have = erka_parity.check(d, out)
+            if not problems:
+                break
     print("שער תוכן (PDF): %d עמודים · כיסוי מילים %d/%d" % (pages, have, want))
     if problems:
         print("שער התוכן נכשל – ה-PDF נמחק:\n  ✗ " + "\n  ✗ ".join(problems))

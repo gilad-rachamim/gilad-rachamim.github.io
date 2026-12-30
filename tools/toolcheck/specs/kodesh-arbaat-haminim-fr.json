@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/arbaat-haminim/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Vérifier un loulav\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

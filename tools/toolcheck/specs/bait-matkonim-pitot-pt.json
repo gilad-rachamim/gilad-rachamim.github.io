@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pitot/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "21"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1050 gramas farinha branca"
+ },
+ "inherit": false
+}

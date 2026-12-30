@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tiyulim/chof-kalia/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g105c] [data-ad]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g105c] [data-status]",
+  "contains": "Итого: 205 шек. (всё включено)"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/pankek/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "21"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3¼ tasses Farine"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugat-shayish/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "12 Eggs"
+ },
+ "inherit": false
+}

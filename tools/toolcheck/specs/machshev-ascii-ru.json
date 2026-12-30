@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/machshev/ascii/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g110b-q",
+   "value": "65"
+  }
+ ],
+ "expect": {
+  "selector": "#g110b-count",
+  "contains": "2 симв."
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/kinuach-parve/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "1200 ml Leche de coco"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/of-besir/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "6 coxas de frango"
+ },
+ "inherit": false
+}

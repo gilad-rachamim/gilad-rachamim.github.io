@@ -362,6 +362,89 @@
     var box = $('m-list');
     var USE = [['a', T({ he: 'משתמש הרבה', es: 'Lo uso mucho' })], ['s', T({ he: 'לפעמים', es: 'A veces' })], ['n', T({ he: 'כמעט לא', es: 'Casi nunca' })]];
     function monthly(r) { var p = num(r.p); return r.per === 'y' ? p / 12 : r.per === 'w' ? p * 52 / 12 : p; }
+    // ---- תזכורת לפני שמנוי או הנחה מסתיימים: תאריך סיום + אירוע ביומן (שבועיים לפני, שבוע לפני וביום עצמו) ----
+    var opened = new WeakSet();
+    function dayAt(iso, plus) { var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + (plus || 0)); }
+    function daysLeft(iso) { return Math.round((dayAt(iso) - dayAt(today())) / 86400000); }
+    function nice(d) { return d.toLocaleDateString(LG === 'es' ? 'es' : 'he-IL', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    function validEnd(r) { return /^20\d\d-\d\d-\d\d$/.test(r.end || ''); }
+    // ימי התזכורת שעוד לא עברו. תאריך סיום בשבת → הסדרה מוקדמת ליום שישי.
+    function remDays(r) {
+      var sh = dayAt(r.end).getDay() === 6 ? -1 : 0;
+      var step = stepOf(r), offs = [];
+      for (var k = -14; k <= 0; k += step) offs.push(k);
+      // בנודניק (יום או יומיים) מדלגים על שבת
+      var list = offs.map(function (n) { return dayAt(r.end, n + sh); }).filter(function (d) { return d >= dayAt(today()) && (step === 7 || d.getDay() !== 6); });
+      // נשארו פחות משבוע: תזכורת אחת כבר מחר (או היום, אם מחר שבת), ולא רק ביום הסיום
+      if (list.length < 2 && daysLeft(r.end) > 1) { var t = dayAt(today(), 1); return [t.getDay() === 6 ? dayAt(today()) : t]; }
+      return list.length ? list : [dayAt(today())];
+    }
+    function stepOf(r) { return r.every === '1' ? 1 : r.every === '2' ? 2 : 7; }
+    function rule(r, n) { var s = stepOf(r); return 'RRULE:FREQ=' + (s === 7 ? 'WEEKLY' : 'DAILY;INTERVAL=' + s + ';BYDAY=SU,MO,TU,WE,TH,FR') + ';COUNT=' + n; }
+    function stamp(d, t) { return today(d).replace(/-/g, '') + 'T' + t; }
+    function evTitle(r) { return T({ he: 'להחליט על המנוי: ' + (r.n || 'מנוי') + ' (מסתיים ' + nice(dayAt(r.end)) + ')', es: 'Decidir sobre la suscripción: ' + (r.n || 'suscripción') + ' (termina el ' + nice(dayAt(r.end)) + ')' }); }
+    function evText(r) {
+      var out = [];
+      if (r.note) out.push(T({ he: 'פרטי התוכנית וההנחה: ', es: 'Plan y descuento: ' }) + r.note);
+      if (num(r.p)) out.push(T({ he: 'מחיר היום: ', es: 'Precio actual: ' }) + ils(num(r.p), 2) + ' ' + (r.per === 'y' ? T({ he: 'בשנה', es: 'al año' }) : r.per === 'w' ? T({ he: 'בשבוע', es: 'a la semana' }) : T({ he: 'בחודש', es: 'al mes' })));
+      out.push(T({ he: 'לבטל, להתמקח או להשאיר?', es: '¿Cancelar, negociar o seguir?' }));
+      out.push('https://hakelim.com/kesef/minuyim/' + (LG === 'es' ? 'es/' : ''));
+      return out.join('\n');
+    }
+    function gcalUrl(r) {
+      var d = remDays(r);
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(r)) +
+        '&dates=' + stamp(d[0], '100000') + '/' + stamp(d[0], '103000') + '&details=' + encodeURIComponent(evText(r)) +
+        (d.length > 1 ? '&recur=' + encodeURIComponent(rule(r, d.length)) : '');
+    }
+    function icsText(r) {
+      var d = remDays(r);
+      var q = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+      // שורה בקובץ ics עד 75 בתים; עברית = 2 בתים לאות, לכן מקפלים כל 35 תווים
+      var fold = function (l) { return (Array.from(l).join('').match(/.{1,35}/gu) || ['']).join('\r\n '); };
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//minuyim//HE', 'BEGIN:VEVENT',
+        'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@hakelim.com',
+        'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+        'DTSTART:' + stamp(d[0], '100000'), 'DTEND:' + stamp(d[0], '103000')]
+        .concat(d.length > 1 ? [rule(r, d.length)] : [])
+        .concat(['SUMMARY:' + q(evTitle(r)), 'DESCRIPTION:' + q(evText(r)),
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(evTitle(r)), 'TRIGGER:PT0S', 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR']).map(fold).join('\r\n') + '\r\n';
+    }
+    function leftText(n) {
+      return n < 0 ? T({ he: 'התאריך עבר. אם המנוי התחדש, מעדכנים תאריך חדש.', es: 'La fecha ya pasó. Si se renovó, ponga una fecha nueva.' })
+        : n === 0 ? T({ he: 'מסתיים היום', es: 'Termina hoy' })
+        : n === 1 ? T({ he: 'מסתיים מחר', es: 'Termina mañana' })
+        : T({ he: 'מסתיים בעוד ' + n + ' ימים', es: 'Termina en ' + n + ' días' });
+    }
+    function remOut(r) {
+      if (!validEnd(r)) return '<p class="rem-hint">' + T({ he: 'בוחרים תאריך, ויופיעו כפתורי התזכורת.', es: 'Elija una fecha y aparecerán los botones del recordatorio.' }) + '</p>';
+      var n = daysLeft(r.end);
+      if (n < 0) return '<p class="rem-hint">' + leftText(n) + '</p>';
+      var d = remDays(r);
+      var dates = d.length > 3 ? T({ he: d.length + ' תזכורות, מ-' + nice(d[0]) + ' עד ' + nice(d[d.length - 1]) + ' (בלי שבת)', es: d.length + ' recordatorios, del ' + nice(d[0]) + ' al ' + nice(d[d.length - 1]) }) : d.map(nice).join(' · ');
+      return '<p class="rem-hint"><b>' + leftText(n) + '.</b> ' + T({ he: 'תזכורות ביומן ב-10:00: ', es: 'Recordatorios a las 10:00: ' }) + dates + '</p>' +
+        '<div class="rem-acts"><a class="btn btn-gold" data-cal="g" href="' + esc(gcalUrl(r)) + '" target="_blank" rel="noopener">' + T({ he: 'להוסיף ליומן גוגל', es: 'Añadir a Google Calendar' }) + '</a>' +
+        '<button class="btn btn-line" type="button" data-cal="ics">' + T({ he: 'ליומן אייפון או אאוטלוק', es: 'Calendario de iPhone u Outlook' }) + '</button></div>';
+    }
+    function remHtml(r) {
+      var open = opened.has(r);
+      var label = validEnd(r) ? '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, '') : T({ he: '📅 להזכיר לי לפני שזה מסתיים', es: '📅 Recordarme antes de que termine' });
+      return '<div class="rem"><button type="button" class="linkish rem-tg" data-rem aria-expanded="' + open + '">' + label + '</button>' +
+        '<div class="rem-box"' + (open ? '' : ' hidden') + '>' +
+        '<label>' + T({ he: 'מתי המנוי או ההנחה מסתיימים?', es: '¿Cuándo termina el plan o el descuento?' }) + '<input type="date" data-k="end" min="2000-01-01" max="2099-12-31" value="' + esc(r.end || '') + '"></label>' +
+        '<label>' + T({ he: 'פרטי התוכנית וההנחה (לא חובה)', es: 'Detalles del plan y descuento (opcional)' }) + '<input type="text" data-k="note" maxlength="200" placeholder="' + T({ he: 'למשל: 50% הנחה לשנה, אחר כך ₪89', es: 'Ej.: 50% por un año, luego ₪89' }) + '" value="' + esc(r.note || '') + '"></label>' +
+        '<label>' + T({ he: 'כמה להזכיר בשבועיים האחרונים?', es: '¿Con qué frecuencia en las últimas dos semanas?' }) + '<select data-k="every">' +
+        [['7', T({ he: 'פעם בשבוע', es: 'Cada semana' })], ['2', T({ he: 'כל יומיים', es: 'Cada dos días' })], ['1', T({ he: 'כל יום (נודניק)', es: 'Cada día' })]].map(function (o) { return '<option value="' + o[0] + '"' + (String(stepOf(r)) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<div class="rem-out">' + remOut(r) + '</div></div></div>';
+    }
+    function soon() {
+      var near = st.list.filter(function (r) { return validEnd(r) && daysLeft(r.end) >= 0 && daysLeft(r.end) <= 30; })
+        .sort(function (a, b) { return a.end < b.end ? -1 : 1; });
+      var el = $('m-soon'); if (!el) return;
+      el.hidden = !near.length;
+      el.innerHTML = near.length ? '<p><b>' + T({ he: 'מסתיימים בחודש הקרוב', es: 'Terminan este mes' }) + '</b></p>' + near.map(function (r) { return '<p>' + esc(r.n || T({ he: 'מנוי', es: 'Suscripción' })) + ': ' + leftText(daysLeft(r.end)) + (r.note ? ' · ' + esc(r.note) : '') + '</p>'; }).join('') : '';
+    }
     function draw() {
       box.innerHTML = st.list.map(function (r) {
         return '<div class="sub-item' + (r.cut ? ' cut' : '') + '"><div class="lrow sub">' +
@@ -371,7 +454,7 @@
           '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק', es: 'Borrar' }) + '">×</button>' +
           '<div class="use">' + USE.map(function (u) { return '<button type="button" data-use="' + u[0] + '" aria-pressed="' + (r.use === u[0]) + '">' + u[1] + '</button>'; }).join('') +
           '<button type="button" data-cut aria-pressed="' + !!r.cut + '">' + (r.cut ? T({ he: 'לבטל ✓', es: 'Cancelar ✓' }) : T({ he: 'לבטל?', es: '¿Cancelar?' })) + '</button></div>' +
-          '</div></div>';
+          '</div>' + remHtml(r) + '</div>';
       }).join('') || T({ he: '<p class="note" style="text-align:center">עוד אין מנויים ברשימה. לוחצים על שם למעלה, או על "מנוי אחר".</p>', es: '<p class="note" style="text-align:center">Todavía no hay suscripciones en la lista. Toque un nombre arriba, o “Otra suscripción”.</p>' });
     }
     function calc() {
@@ -394,20 +477,43 @@
       }
       if (!html && st.list.length > 1) html = T({ he: '<p>מסמנים ליד כל מנוי כמה משתמשים בו, או "לבטל?", ורואים כאן כמה חוסכים.</p>', es: '<p>Marque en cada suscripción cuánto la usa, o “¿Cancelar?”, y verá aquí cuánto ahorra.</p>' });
       $('m-cancel').innerHTML = html; $('m-cancel').hidden = !html;
+      soon();
       if (m) used('calc');
     }
     function store() { save('minuyim', st); }
     function idx(el) { return $$('.sub-item', box).indexOf(el.closest('.sub-item')); }
     box.addEventListener('input', function (e) {
       var k = e.target.getAttribute('data-k'); if (!k) return;
-      st.list[idx(e.target)][k] = e.target.value; store(); calc();
+      var r = st.list[idx(e.target)]; r[k] = e.target.value; store(); calc();
+      var item = e.target.closest('.sub-item');
+      item.querySelector('.rem-out').innerHTML = remOut(r);
+      if (k === 'end' && validEnd(r)) { item.querySelector('.rem-tg').textContent = '📅 ' + leftText(daysLeft(r.end)).replace(/\. .*/, ''); used('end_date'); }
     });
     box.addEventListener('change', function (e) {
       if (e.target.getAttribute('data-k') === 'per') { st.list[idx(e.target)].per = e.target.value; store(); calc(); }
     });
     box.addEventListener('click', function (e) {
+      var cal = e.target.closest('[data-cal]');
+      if (cal) {
+        var rc = st.list[idx(cal)];
+        if (cal.getAttribute('data-cal') === 'ics') {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([icsText(rc)], { type: 'text/calendar;charset=utf-8' }));
+          a.download = 'tizkoret-minuy.ics';
+          document.body.appendChild(a); a.click(); a.remove();
+          flash($('m-saved'), T({ he: 'נשמר קובץ יומן. פותחים אותו ומאשרים "הוספה ליומן".', es: 'Archivo de calendario guardado. Ábralo y confirme “Añadir al calendario”.' }));
+        }
+        used('calendar');
+        return;
+      }
       var b = e.target.closest('button'); if (!b) return;
       var i = idx(b), r = st.list[i];
+      if (b.hasAttribute('data-rem')) {
+        var rb = b.parentNode.querySelector('.rem-box'); rb.hidden = !rb.hidden;
+        b.setAttribute('aria-expanded', String(!rb.hidden));
+        if (rb.hidden) opened.delete(r); else opened.add(r);
+        return;
+      }
       if (b.hasAttribute('data-del')) st.list.splice(i, 1);
       else if (b.hasAttribute('data-use')) r.use = r.use === b.getAttribute('data-use') ? '' : b.getAttribute('data-use');
       else if (b.hasAttribute('data-cut')) { r.cut = !r.cut; used('cut'); }
@@ -437,8 +543,8 @@
     });
     $('m-csv').addEventListener('click', function () {
       var names = { m: T({ he: 'בחודש', es: 'al mes' }), y: T({ he: 'בשנה', es: 'al año' }), w: T({ he: 'בשבוע', es: 'a la semana' }) }, u = { a: T({ he: 'הרבה', es: 'mucho' }), s: T({ he: 'לפעמים', es: 'a veces' }), n: T({ he: 'כמעט לא', es: 'casi nunca' }) };
-      var rows = [T({ he: ['מנוי', 'מחיר (₪)', 'כל כמה', 'בחודש (₪)', 'בשנה (₪)', 'כמה משתמשים', 'לבטל'], es: ['Suscripción', 'Precio (₪)', 'Frecuencia', 'Al mes (₪)', 'Al año (₪)', 'Cuánto lo usa', 'Cancelar'] })];
-      st.list.forEach(function (r) { var m = monthly(r); rows.push([r.n, num(r.p), names[r.per] || '', Math.round(m), Math.round(m * 12), u[r.use] || '', r.cut ? T({ he: 'כן', es: 'Sí' }) : '']); });
+      var rows = [T({ he: ['מנוי', 'מחיר (₪)', 'כל כמה', 'בחודש (₪)', 'בשנה (₪)', 'כמה משתמשים', 'לבטל', 'מסתיים בתאריך', 'פרטי התוכנית'], es: ['Suscripción', 'Precio (₪)', 'Frecuencia', 'Al mes (₪)', 'Al año (₪)', 'Cuánto lo usa', 'Cancelar', 'Termina el', 'Detalles'] })];
+      st.list.forEach(function (r) { var m = monthly(r); rows.push([r.n, num(r.p), names[r.per] || '', Math.round(m), Math.round(m * 12), u[r.use] || '', r.cut ? T({ he: 'כן', es: 'Sí' }) : '', r.end || '', r.note || '']); });
       var tm = st.list.reduce(function (s, r) { return s + monthly(r); }, 0);
       rows.push([], [T({ he: 'סך הכול', es: 'Total' }), '', '', Math.round(tm), Math.round(tm * 12)]);
       csvDownload(T({ he: 'המנויים שלי', es: 'Mis suscripciones' }), rows);
