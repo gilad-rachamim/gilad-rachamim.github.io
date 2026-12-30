@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/chashiva/degalim/afrika/en/",
+ "steps": [
+  {
+   "select": "#g93-mode",
+   "value": "cap"
+  },
+  {
+   "fill": "#g93-find",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "What is the capital of the cou"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "mock": [
+  {
+   "url": "https://flagcdn.com/*",
+   "body": "<svg xmlns='http://www.w3.org/2000/svg'/>",
+   "content_type": "image/svg+xml"
+  }
+ ]
+}

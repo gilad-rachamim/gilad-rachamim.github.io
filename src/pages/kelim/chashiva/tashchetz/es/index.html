@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_tash_es",
+ "title": "Crucigrama críptico diario en hebreo, ¡resuelva hoy!",
+ "description": "Crucigrama críptico diario en hebreo. Resuélvalo y después lea la explicación de cómo funciona cada pista. Gratis, hoy mismo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre un crucigrama enigmático y uno común?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En un crucigrama común, la pista es una definición simple de la palabra. En uno enigmático, la pista es un acertijo: una parte da el significado y otra juega con las letras.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué significa «desordenado» en un crucigrama enigmático?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una señal de anagrama: reordene las letras de una palabra que aparece en la pista y obtendrá la respuesta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una explicación de la solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Después de cada solución hay una explicación de cómo funcionó la pista, para que aprenda a resolver por su cuenta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los crucigramas son gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Son gratuitos, sin anuncios y sin registro, con un crucigrama diario nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un tashbetz higayon (crucigrama enigmático)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es otro nombre para un tashchetz: un crucigrama cuyas pistas son acertijos con juegos de palabras en lugar de definiciones de diccionario.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se empieza a resolver un crucigrama?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Comience con las palabras cortas, busque en la pista una descomposición o un anagrama, y use las letras de los cruces.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un crucigrama diario nuevo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay un crucigrama nuevo cada día, igual para todos los que lo resuelven, para que pueda comparar tiempos con amigos. También hay crucigramas por nivel.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay un crucigrama fácil para principiantes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Comience por el nivel fácil, y en cada pista puede ver una explicación de cómo se llegó a la respuesta.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-tashchetz-es.js\" defer></script>",
+ "og_title": "Crucigrama críptico diario gratis (en hebreo)",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Crucigramas crípticos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Crucigrama críptico diario</h1>
+  <p class="sub">Un crucigrama críptico: cada pista esconde un pequeño acertijo. Una parte da el significado y otra juega con las letras. Al resolverlo, una explicación muestra cómo funcionó.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ts-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ El críptico del día</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Rompecabezas en orden</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="ts-lvlbox" hidden><div class="ch-chips" id="ts-levels"></div><p class="ch-hint">Cada rompecabezas que resuelva desbloquea el siguiente.</p></div>
+  <div class="ch-done-today" id="ts-today" hidden></div>
+  <div class="ch-bar"><span id="ts-label"></span><span>⏱ <b id="ts-time">0:00</b></span></div>
+  <div class="ts-cur" id="ts-cur" aria-live="polite"></div>
+  <div class="ts-grid" id="ts-grid" aria-label="Cuadrícula del crucigrama"></div>
+  <div class="ts-kb" id="ts-kb" dir="rtl">
+    <div><button type="button" data-l="Qof">Qof</button><button type="button" data-l="R">R</button><button type="button" data-l="A">A</button><button type="button" data-l="Tet">Tet</button><button type="button" data-l="y el">y el</button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="Pe">Pe</button></div>
+    <div><button type="button" data-l="Shin">Shin</button><button type="button" data-l="Dalet">Dalet</button><button type="button" data-l="Gimel">Gimel</button><button type="button" data-l="Kaf">Kaf</button><button type="button" data-l="Ayin">Ayin</button><button type="button" data-l="Y">Y</button><button type="button" data-l="Jet">Jet</button><button type="button" data-l="Lámed">Lámed</button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" data-l="Zayin">Zayin</button><button type="button" data-l="Sámej">Sámej</button><button type="button" data-l="Bet">Bet</button><button type="button" data-l="H">H</button><button type="button" data-l="Nun">Nun</button><button type="button" data-l="Mem">Mem</button><button type="button" data-l="Tsadi">Tsadi</button><button type="button" data-l="Tav">Tav</button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Eliminación">⌫</button></div>
+  </div>
+  <div class="ch-tools"><button type="button" id="ts-hint">💡 Una letra</button><button type="button" id="ts-reveal">👁 Revelar una palabra</button><button type="button" id="ts-check">✓ Verificar</button></div>
+  <p class="ch-msg" id="ts-msg" aria-live="polite"></p>
+  <div id="ts-win"></div>
+  <div class="ts-clues"><div><h3>Horizontales</h3><ol id="ts-across"></ol></div><div><h3 id="ts-down-h">Verticales</h3><ol id="ts-down"></ol></div></div>
+  <details class="ch-how"><summary>¿Cómo se resuelve un crucigrama críptico?</summary><ul>
+    <li><b>Doble definición:</b> Dos pistas para la misma palabra, y ambas son correctas.</li>
+    <li><b>Desordenada:</b> Reordene las letras de una palabra de la pista (un anagrama).</li>
+    <li><b>Invertida / al revés:</b> Lea una palabra del final hacia el principio.</li>
+    <li><b>Encadenada:</b> Una las partes para formar la respuesta. "Como" a veces es solo la letra hebrea kaf.</li>
+    <li><b>Envolvente / interior:</b> Una palabra va dentro de otra.</li>
+    <li>El número entre paréntesis indica cuántas letras tiene la respuesta. Las letras finales del hebreo (mem, nun, kaf...) cuentan igual que las normales.</li>
+    <li>Toque una casilla o una pista, y escriba con el teclado en pantalla. Al tocar de nuevo una casilla compartida, cambia entre horizontal y vertical.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Crucigramas crípticos en hebreo: cómo resolverlos</h2>
+  <p>Un tashchetz es un crucigrama críptico en hebreo, en el que cada pista es un pequeño acertijo. Es ideal para quienes aman las palabras y los juegos de palabras, y para cualquiera que quiera aprender a resolver crípticos desde cero, porque después de cada solución una explicación muestra cómo funcionó la pista. Todas las pistas de aquí (en hebreo) son originales.</p>
+  <h3>Tipos de pistas</h3>
+  <p>En una pista críptica, una parte da el significado y otra juega con las letras. Doble definición: dos pistas para la misma palabra, y ambas son correctas. Desordenada: reordene las letras de una palabra de la pista, que es un anagrama. Invertida o al revés: lea una palabra del final hacia el principio. Encadenada: una las partes para formar una sola palabra, y a veces "como" es solo la letra hebrea kaf. Envolvente o interior: una palabra va dentro de otra. El número entre paréntesis indica cuántas letras tiene la respuesta.</p>
+  <h3>Cómo jugar aquí</h3>
+  <p>Elija entre el críptico del día, que es el mismo para todos los que juegan, y los rompecabezas en orden, donde cada uno que resuelva desbloquea el siguiente. Toque una casilla o una pista y escriba con el teclado en pantalla. Al tocar de nuevo una casilla compartida, cambia entre horizontal y vertical. ¿Se atasca? Puede obtener una letra, revelar una palabra completa o verificar lo que escribió. Las letras finales del hebreo cuentan igual que las normales.</p>
+  <h3>Para quién es</h3>
+  <p>Los crucigramas crípticos de aquí (en hebreo) sirven tanto a quienes nunca resolvieron uno como a quienes ya conocen el método. En los rompecabezas en orden avanza de uno en uno, y la explicación después de cada solución le enseña los trucos. También es una forma agradable de enriquecer su hebreo. Gratis, sin anuncios y sin registro.</p>
+  <h2>Críptico vs. crucigrama común: ¿cuál es la diferencia?</h2>
+  <p>En un crucigrama común en hebreo (tashbetz), la pista dice exactamente qué es la palabra: "una ciudad del norte" es Tzfat (Safed). En un tashchetz, también llamado crucigrama críptico, la pista es un acertijo: contiene un juego de palabras, y solo quien descubre el truco llega a la respuesta. Por eso un críptico lleva más tiempo, pero el momento en que la respuesta "cae" es lo que engancha a la gente.</p>
+  <h3>Los cinco tipos de pistas más comunes</h3>
+  <p><b>Partir una palabra:</b> Divida la respuesta en dos palabras pequeñas, por ejemplo "mikhtav" (carta) leída como "mi-ktav" (de escritura). <b>Reordenar letras:</b> Reordene las letras de una palabra de la pista. <b>Palabra escondida:</b> La respuesta se oculta dentro de varias palabras seguidas de la pista. <b>Doble sentido:</b> Una palabra con dos significados, por ejemplo "sha'ar", que es tanto una puerta de ciudad como la portada de un libro. <b>Sonido parecido:</b> Palabras que suenan igual pero se escriben de forma distinta. Cada pista de la herramienta tiene una explicación que muestra qué truco usó.</p>
+  <h3>Consejos de crucigramas crípticos para principiantes</h3>
+  <p>Empiece por las palabras cortas, porque tienen menos posibilidades. Mire el número de letras entre paréntesis y revise si la pista sugiere partir la palabra. Una letra que ya conoce por una palabra cruzada ayuda mucho, así que cambie entre horizontal y vertical. Y si se atasca, pida una pista en lugar de revelar la palabra completa.</p>
+  <h3>Crucigramas crípticos en línea en lugar del periódico</h3>
+  <p>El crucigrama enigmático del periódico del fin de semana es una tradición israelí de larga data. Aquí puede resolverlo en su celular, sin esperar al periódico, con verificación de cada palabra y explicación de cada pista.</p>
+  <h3>Ejemplos de pistas enigmáticas</h3>
+  <p>Una pista como «No tiene fin, pero sí tiene principio» apunta a una palabra a la que le falta la última letra. Una pista como «Un propietario sin techo» puede sugerir que se quite una letra al inicio de una palabra. Y palabras como «desordenado», «roto» o «nuevo» en una pista suelen indicar un anagrama. Cuantos más crucigramas resuelva, más rápido aprenderá a reconocer estas señales, y cada solución en la herramienta explica exactamente cómo está construida la pista.</p>
+  <h3>Los crucigramas enigmáticos como ejercicio mental</h3>
+  <p>Resolver un crucigrama enigmático ejercita el vocabulario, la memoria y el pensamiento flexible: hay que sostener varios significados de una palabra a la vez. Es un buen ejercicio para personas mayores, para quienes estudian hebreo avanzado y para cualquiera que disfrute de los juegos de palabras.</p>
+<h2>Un enigma diario para resolver: por qué volver cada día</h2>
+  <p>El enigma diario es el mismo para todos los que lo resuelven ese día, así que puede comparar tiempos y comentar la pista más ingeniosa. Resolver uno al día le enseña a reconocer los «trucos» de los creadores: una palabra escondida dentro de una frase, letras desordenadas, siglas y juegos de sonidos. Después de unas semanas, verá que pistas que parecían imposibles se resuelven en un segundo. Si quiere más después del diario, pase a los enigmas por nivel.</p>
+  <h3>Crucigramas enigmáticos fáciles para principiantes</h3>
+  <p>¿Recién empieza? Comience con las pistas cortas y con las que contienen una palabra como «desordenado», «sin» o «dentro»: casi siempre indican qué hacer con las letras. Cuando se atasque, la explicación de cada pista muestra cómo se llegó a la respuesta, y esa es la forma más rápida de aprender.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es la diferencia entre un crucigrama enigmático y uno común?</summary><p>En un crucigrama común, la pista es una definición simple de la palabra. En uno enigmático, la pista es un acertijo: una parte da el significado y otra juega con las letras.</p></details>
+  <details><summary>¿Qué significa «desordenado» en un crucigrama enigmático?</summary><p>Es una señal de anagrama: reordene las letras de una palabra que aparece en la pista y obtendrá la respuesta.</p></details>
+  <details><summary>¿Hay una explicación de la solución?</summary><p>Sí. Después de cada solución hay una explicación de cómo funcionó la pista, para que aprenda a resolver por su cuenta.</p></details>
+  <details><summary>¿Los crucigramas son gratis?</summary><p>Sí. Son gratuitos, sin anuncios y sin registro, con un crucigrama diario nuevo.</p></details>
+  <details><summary>¿Qué es un tashbetz higayon (crucigrama enigmático)?</summary><p>Es otro nombre para un tashchetz: un crucigrama cuyas pistas son acertijos con juegos de palabras en lugar de definiciones de diccionario.</p></details>
+  <details><summary>¿Cómo se empieza a resolver un crucigrama?</summary><p>Comience con las palabras cortas, busque en la pista una descomposición o un anagrama, y use las letras de los cruces.</p></details>
+  <details><summary>¿Hay un crucigrama diario nuevo?</summary><p>Sí. Hay un crucigrama nuevo cada día, igual para todos los que lo resuelven, para que pueda comparar tiempos con amigos. También hay crucigramas por nivel.</p></details>
+  <details><summary>¿Hay un crucigrama fácil para principiantes?</summary><p>Sí. Comience por el nivel fácil, y en cada pista puede ver una explicación de cómo se llegó a la respuesta.</p></details>
+</section>
+<!--/seo-txt-->

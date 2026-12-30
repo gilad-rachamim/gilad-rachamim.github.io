@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/mazalot/gdi/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1)",
+  "contains": "Para hoje: Saia para tomar ar, respire fundo e contemple a c"
+ },
+ "inherit": false
+}

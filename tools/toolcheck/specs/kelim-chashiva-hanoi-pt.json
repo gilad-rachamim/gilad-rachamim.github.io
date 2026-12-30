@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/hanoi/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "Mínimo: 15"
+ },
+ "inherit": false
+}
