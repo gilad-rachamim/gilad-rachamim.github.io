@@ -70,13 +70,13 @@
   }
 
   // ---------- הברות (בערך – בלי ניקוד) ----------
-  function words(t) { return String(t || '').replace(/[^א-תA-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9'״"\s-]/g, ' ').split(/[\s-]+/).filter(function (w) { return /[א-תA-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/.test(w); }); }
+  function words(t) { return String(t || '').replace(/[^א-תA-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F0-9'״"\s-]/g, ' ').split(/[\s-]+/).filter(function (w) { return /[א-תA-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F0-9]/.test(w); }); }
   function wordSyl(w) {
     w = w.replace(/['״"]/g, '');
     var n = w.length; if (!n) return 0;
     if (/^[0-9]+$/.test(w)) return Math.max(1, n);
     // en español: cada grupo de vocales (diptongo incluido) es una sílaba; í y ú con tilde rompen el diptongo
-    if (/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/.test(w)) { var v = w.toLowerCase().replace(/([qg])u(?=[eéií])/g, '$1').match(/[iuü]*[aeoáéó][iuü]?|[íú]|[iuü]+/g); return v ? v.length : 1; }
+    if (/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/.test(w)) { var v = w.toLowerCase().replace(/([qg])u(?=[eéií])/g, '$1').match(/[iuü]*[aeoáéóâêôãõà][iuü]?|[íú]|[iuü]+/g); return v ? v.length : 1; }
     return Math.max(1, Math.ceil(n / 2));
   }
   function syllables(t) { return words(t).reduce(function (a, w) { return a + wordSyl(w); }, 0); }
@@ -97,12 +97,11 @@
   }
 
   // ---------- חרוזים (מילון בדפדפן, FrequencyWords CC BY-SA 4.0) ----------
-  var FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
-  function norm(w) { return String(w || '').replace(/[^א-ת]/g, '').replace(/[ךםןףץ]/g, function (c) { return FIN[c]; }); }
+  function norm(w) { return String(w || '').toLowerCase().replace(/[^a-z\u00df-\u00f6\u00f8-\u024f]/g, ''); }
   var dict = null, dictP = null;
   function loadDict() {
     if (dict) return Promise.resolve(dict);
-    if (!dictP) dictP = fetch('/assets/vendor/frequencywords-he/he-20k.txt').then(function (r) { return r.text(); }).then(function (t) { dict = t.split('\n').filter(Boolean); return dict; });
+    if (!dictP) dictP = fetch('/assets/vendor/frequencywords-pt/pt-20k.txt').then(function (r) { return r.text(); }).then(function (t) { dict = t.split('\n').filter(Boolean); return dict; });
     return dictP;
   }
   function lastWord(t) { var w = words(t); return w.length ? w[w.length - 1] : ''; }
