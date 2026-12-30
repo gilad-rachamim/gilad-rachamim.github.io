@@ -38,3 +38,7 @@
   .pa-hero{border:1px solid #999;background:none}
   .pa-tbl th,.pa-tbl td{color:#000!important}
 }
+.pr-hk{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .5em;min-height:3.2em;margin:0 0 1rem;padding:.6em .9em;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:rgba(212,175,55,.1);font-size:.98rem;line-height:1.45}
+.pr-hk b{font-weight:800}
+.pr-hk a{margin-inline-start:auto;font-weight:700;white-space:nowrap;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+@media print{.pr-hk{display:none}}
