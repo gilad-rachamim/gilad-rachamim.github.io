@@ -1,0 +1,26 @@
+{
+ "page": "/limudim/kita/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#kp-cname",
+   "value": "Grade 9 group A"
+  },
+  {
+   "click": "#kp-create"
+  }
+ ],
+ "expect": {
+  "selector": "#kp-cerr",
+  "contains": "Test server reply"
+ },
+ "mock": [
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "ok": false,
+    "error": "Test server reply"
+   }
+  }
+ ]
+}
