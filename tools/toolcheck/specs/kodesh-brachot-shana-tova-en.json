@@ -1,0 +1,22 @@
+{
+ "page": "/kodesh/brachot/shana-tova/en/",
+ "steps": [
+  {
+   "fill": "[data-g47-name]",
+   "value": "Moshe"
+  },
+  {
+   "click": "[data-g47-style=tefila]"
+  },
+  {
+   "click": "[data-g47-next]"
+  },
+  {
+   "click": "[data-g47-next]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-out]",
+  "matches": "^(?![\\s\\S]*<span)[\\s\\S]*Moshe"
+ }
+}
