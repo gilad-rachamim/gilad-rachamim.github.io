@@ -1900,10 +1900,10 @@ function parashaAlert_(week) {
 }
 function parashaButton_(kit) { return gBtn(kit.pdf, 'להורדת הערכה לפרשת ' + kit.name + ' (PDF)') + '<br>'; }
 function parashaDedicate_(code, label) {
-  return gBtn(pUrl(CFG.SITE + '/matana/parasha/toda/', PARASHA_SLUG, code) + '#hk-h', label || 'להקדשת דברי התורה של השבוע');
+  return gBtn(pUrl(CFG.SITE + '/matana/parasha/toda/', PARASHA_SLUG, code) + '#hk-h', label || 'הקדישו את השבת הקרובה');
 }
 function parashaDedication_(kit) {
-  return kit && kit.dedication ? '<div style="background:#fff3a6;border-radius:8px;padding:10px 12px;font-weight:bold">🕯️ הערכה השבוע מוקדשת ' + esc(kit.dedication) + '</div><br>' : '';
+  return kit && kit.dedication ? '<div style="background:#fff3a6;border-radius:8px;padding:10px 12px;font-weight:bold">🕯️ הערכה השבוע מוקדשת ' + esc(String(kit.dedication).replace(/\s*;\s*/g, ' · ')) + '</div><br>' : '';
 }
 function parashaLink_(path, code, label) { return '<a href="' + pUrl(CFG.SITE + path, PARASHA_SLUG, code) + '">' + label + '</a>'; }
 // נ.ב. מתחלף לפי שבוע הערכה (מקץ = הראשון)
@@ -1956,7 +1956,7 @@ function sendParashaGift_(name, email, token, consent, asked) {
   } else {
     inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
   }
-  inner += (kit && kit.dedication ? 'רוצים להקדיש את אחד השבועות הבאים' : 'רוצים להקדיש את דברי התורה של השבוע') + ', לעילוי נשמת, לרפואה או להצלחה? בכל סכום, ורק אם מתאים לכם:<br>' + parashaDedicate_('G0') + BR +
+  inner += '<b>ליל שבת, המשפחה סביב השולחן.</b><br>פותחים את הערכה, ובראשה השם שיקר לכם: לעילוי נשמת, לרפואה או להצלחה. והלימוד, בכל בית שקיבל אותה, מוקדש לשם הזה.<br>רוצים להקדיש גם אתם? הצטרפו כשותפים במיזם, בכל סכום שמתאים לכם.<br>מיזם חסד, בלי כוונת רווח.<br>' + parashaDedicate_('G0') + BR +
     parashaWa_(kit) +
     'מכירים משפחה שתשמח? ' + parashaShare_() + BR +
     'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד רחמים';
@@ -1965,15 +1965,10 @@ function sendParashaGift_(name, email, token, consent, asked) {
 }
 function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '.' + Number(p[1]); }
 // המייל השבועי: [נושא, גוף]. ההקדשה בראש; כשאין – הזמנה להקדיש את השבוע הבא; ובסוף נ.ב. מתחלף
-// מסגרת ההקדשה של השבוע הבא (23.12.2026): עולה למעלה, מתחת לכפתור ההורדה; לא מוצגת כשהשבוע או הבא כבר הוקדשו
+// מסגרת ההקדשה של השבוע הבא (23.12.2026): עולה למעלה, מתחת לכפתור ההורדה; מוצגת תמיד – אין הגבלה על מספר ההקדשות (30.12.2026)
 function parashaNextBox_(kit) {
-  var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
-  var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
-  if (kit.dedication || (next && next.dedication)) return '';
-  return '<div style="border:1px dashed #ccc;border-radius:8px;padding:10px 12px"><b>רוצים להקדיש את דברי התורה של השבוע הבא?</b><br>' +
-    'לעילוי נשמת, לרפואה או להצלחה, והשם יופיע בראש הערכה.<br>' +
-    'ב-18 ₪ או בכל סכום. הערכה בחינם לכולם, והשותפות שלכם מכסה את העלויות שלה.<br>מיזם חסד, בלי כוונת רווח.<br>' +
-    parashaDedicate_('W', 'להקדשת השבוע הבא') + '</div><br>';
+  return '<div style="border:1px dashed #ccc;border-radius:8px;padding:10px 12px"><b>ליל שבת, המשפחה סביב השולחן.</b><br>פותחים את הערכה, ובראשה השם שיקר לכם: לעילוי נשמת, לרפואה או להצלחה. והלימוד, בכל בית שקיבל אותה, מוקדש לשם הזה.<br>רוצים להקדיש גם אתם? הצטרפו כשותפים במיזם, בכל סכום שמתאים לכם.<br>מיזם חסד, בלי כוונת רווח.<br>' +
+    parashaDedicate_('W', 'הקדישו את השבת הבאה') + '</div><br>';
 }
 function parashaMail_(name, kit) {
   var BR = '<br><br>';
@@ -2161,7 +2156,7 @@ function parashaFeedback_(dryRun) {
     done[em] = 1;
     todo.push(i);
   }
-  var next = parashaKit_(today), taken = !!(next && next.dedication), BR = '<br><br>', answered = bridgeOn_() ? replyDone_(data) : null;
+  var BR = '<br><br>', answered = bridgeOn_() ? replyDone_(data) : null;
   for (var j = 0; j < todo.length; j++) {
     var n = todo[j], row = data[n];
     if (dryRun) { sent.push((n + 1) + ':parasha:F'); continue; }
@@ -2169,8 +2164,7 @@ function parashaFeedback_(dryRun) {
     try {
       var inner = gHello(row[C['שם']]) + ',' + BR + '<b>איזה דבר תורה תפס?</b> פשוט השיבו למייל, אני קורא הכול.' + BR +
         'אני גילעד רחמים, ואת הערכות והכלים אני בונה כמיזם חסד.<br>הכול בחינם ובלי פרסומות.<br>מי שרוצה, יכול להיות שותף במיזם.' + BR +
-        'בכל שבוע יש מקום להקדשה אחת: לעילוי נשמת, לרפואה או להצלחה, והשם מופיע בראש המייל עם הערכה, שנשלח לכל המשפחות. ' +
-        (taken ? 'השבוע הקרוב כבר הוקדש, ואפשר להקדיש את אחד הבאים.' : 'השבוע הקרוב עוד פנוי.') + ' בכל סכום שמתאים לכם.<br>' +
+        '<b>ליל שבת, המשפחה סביב השולחן.</b><br>פותחים את הערכה, ובראשה השם שיקר לכם: לעילוי נשמת, לרפואה או להצלחה. והלימוד, בכל בית שקיבל אותה, מוקדש לשם הזה.<br>רוצים להקדיש גם אתם? הצטרפו כשותפים במיזם, בכל סכום שמתאים לכם.<br>מיזם חסד, בלי כוונת רווח.<br>' +
         parashaDedicate_('F') + BR + 'גילעד רחמים<br>מיזם חסד, בלי כוונת רווח';
       parashaSend_(String(row[C['מייל']]).trim(), 'איך היה בשולחן השבת?', inner, unsubLink(row[C['טוקן']]), !!answered && !answered[key(row)]);
       sent.push((n + 1) + ':parasha:F');

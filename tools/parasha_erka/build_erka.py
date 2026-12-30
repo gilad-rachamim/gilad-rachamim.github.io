@@ -117,9 +117,10 @@ def dedication_box(d):
     """שורת ההקדשה: שדה "dedication" בקובץ התוכן (למשל "לעילוי נשמת פלוני בן פלוני"). ריק = הזמנה להקדיש."""
     ded = (d.get("dedication") or "").strip()
     if ded:
-        long = " long" if len(ded) > 42 else ""
+        names = [x.strip() for x in ded.split(";") if x.strip()]   # כמה הקדשות: מופרדות ב-;
+        long = " long" if len(names) > 1 or len(ded) > 42 else ""
         tail = "" if long else "<small>זכות הלימוד סביב השולחן מוקדשת באהבה</small>"   # בלי display:none – שער התוכן פוסל טקסט מוסתר
-        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b>%s</div>%s</div>' % (long, CANDLE, E(ded), tail, CANDLE)
+        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b>%s</div>%s</div>' % (long, CANDLE, " · ".join('<span style="white-space:nowrap">%s</span>' % E(x) for x in names), tail, CANDLE)
     return ('<div class="ded free">%s<div><b>לעילוי נשמת · לרפואה · להצלחה</b>'
             '<small>כאן יכולה להופיע ההקדשה שלכם. מקדישים את הערכה של שבוע הבא, בכל סכום: '
             '<a href="%s">hakelim.com/kodesh/parasha/hakdasha</a></small></div>%s</div>') % (CANDLE, E(HAKDASHA), CANDLE)

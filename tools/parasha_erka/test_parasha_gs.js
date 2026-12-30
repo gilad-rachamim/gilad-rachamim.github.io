@@ -138,7 +138,7 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');
   assert(m.htmlBody.includes('בקשו באהבה') && m.htmlBody.includes('זמני השבת'), 'wa gift box');
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
-  assert(m.htmlBody.includes('להקדיש את דברי התורה של השבוע הבא') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
+  assert(m.htmlBody.includes('רוצים להקדיש גם אתם?') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
   assert(m.htmlBody.includes('קורס חינם: מה אומרים כשהילד לא מקשיב') && m.htmlBody.includes('hadrachat-horim'), 'horut course button');
   assert(m.htmlBody.includes('/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha'), 'share line');
@@ -232,7 +232,7 @@ test('"איך היה?": רק בראשון שאחרי שבת הערכה, פעם �
   eq(t.sent().length, 1);
   const m = t.sent()[0];
   eq(m.subject, 'איך היה בשולחן השבת?');
-  ['אני קורא הכול', 'השבוע הקרוב עוד פנוי', '/matana/parasha/toda/?utm_source=email', 'מיזם חסד, בלי כוונת רווח', '?u=tok'].forEach((x) => assert(m.htmlBody.includes(x), x));
+  ['אני קורא הכול', 'רוצים להקדיש גם אתם?', '/matana/parasha/toda/?utm_source=email', 'מיזם חסד, בלי כוונת רווח', '?u=tok'].forEach((x) => assert(m.htmlBody.includes(x), x));
   t.at('2026-12-20T10:00:00+02:00'); t.ctx.parashaFeedback_(false); eq(t.sent().length, 1);
 });
 
