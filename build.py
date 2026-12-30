@@ -2158,7 +2158,7 @@ def build_catalog():
             continue
         rel = _p.relative_to(SRC).as_posix()
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
-        if u in ("/mapa/", "/") or u.startswith("/mohel/"):
+        if u in ("/mapa/", "/") or u.startswith(("/mohel/", "/matana/")):
             continue
         if any(i18n.he_of(u).startswith(i) for i in tp["info"]):  # גם הגרסאות בשפות (פרטיות, תקנון, נגישות)
             continue
