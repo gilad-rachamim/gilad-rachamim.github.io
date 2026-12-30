@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/kehila/aliyot/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#al-auto"
+  }
+ ],
+ "expect": {
+  "selector": "#al-msg",
+  "contains": "Распределено заново ✓"
+ }
+}

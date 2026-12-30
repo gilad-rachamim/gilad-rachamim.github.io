@@ -7,7 +7,7 @@
   var H = window.hebcal, KEY = 'kodesh-chanuka-nerot';
   if (!$('cn-place')) return;
   var CITIES = [['31.778,35.235', 'Иерусалим', 40], ['32.08,34.78', 'Тель-Авив', 20], ['32.79,34.99', 'Хайфа', 30], ['31.25,34.79', 'Беэр-Шева', 20], ['32.965,35.496', 'Цфат', 20], ['32.79,35.53', 'Тверия', 20], ['29.557,34.952', 'Эйлат', 20], ['31.8,34.65', 'Ашдод', 20], ['31.67,34.57', 'Ашкелон', 20], ['31.9,35.0', 'Модиин', 20], ['32.18,34.87', 'Нетания и Шарон', 20], ['32.08,34.83', 'Бней-Брак и Петах-Тиква', 20], ['31.53,35.1', 'Хеврон и Кирьят-Арба', 20], ['32.3,35.2', 'Самария', 20], ['32.9,35.75', 'Голанские высоты', 20]];
-  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шабат'];
+  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'Шаббат'];
   var NUM = ['', 'первая', 'вторая', 'третья', 'четвёртая', 'пятая', 'шестая', 'седьмой', 'восьмой'];
   var st = { place: CITIES[0][0], name: 'Иерусалим' };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { st.place = sv.place || st.place; st.name = sv.name || st.name; } } catch (e) {}
@@ -63,8 +63,8 @@
     return { list: out, where: city ? city[1] : 'Моё местоположение', first: f };
   }
   function when(o) {
-    if (o.kind === 'erev') return { big: 'до ' + t(o.candle), small: 'Канун шабата: ханукальные свечи зажигают раньше субботних (' + t(o.candle) + ')' };
-    if (o.kind === 'motzash') return { big: 'после ' + t(o.havdala), small: 'Исход шабата: зажигают после окончания шабата (' + t(o.havdala) + ')' };
+    if (o.kind === 'erev') return { big: 'до ' + t(o.candle), small: 'Канун шаббата: ханукальные свечи зажигают раньше субботних (' + t(o.candle) + ')' };
+    if (o.kind === 'motzash') return { big: 'после ' + t(o.havdala), small: 'Исход шаббата: зажигают после окончания шаббата (' + t(o.havdala) + ')' };
     return { big: t(o.tzeit), small: 'Выход звёзд · заход солнца ' + t(o.sunset) };
   }
   function candles(n) {
@@ -127,8 +127,8 @@
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//kodesh//chanuka//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Зажигание ханукальных свечей', 'X-WR-TIMEZONE:Asia/Jerusalem'];
     data.list.forEach(function (o) {
       var at, title, desc = 'Зажигаем ' + (o.n === 1 ? 'одну свечу' : o.n + ' св.') + ' и шамаш.' + (o.n === 1 ? ' Сегодня вечером произносят также «шеэхеяну».' : '');
-      if (o.kind === 'erev') { at = new Date(o.candle.getTime() - 30 * 60000); title = 'Свеча ' + NUM[o.n] + ' Хануки – перед наступлением шабата'; desc += '\nВ канун шабата ханукальные свечи зажигают раньше субботних (' + t(o.candle) + ').'; }
-      else if (o.kind === 'motzash') { at = o.havdala; title = 'Свеча ' + NUM[o.n] + ' Хануки – исход шабата'; desc += '\nЗажигают после окончания шабата.'; }
+      if (o.kind === 'erev') { at = new Date(o.candle.getTime() - 30 * 60000); title = 'Свеча ' + NUM[o.n] + ' Хануки – перед наступлением шаббата'; desc += '\nВ канун шаббата ханукальные свечи зажигают раньше субботних (' + t(o.candle) + ').'; }
+      else if (o.kind === 'motzash') { at = o.havdala; title = 'Свеча ' + NUM[o.n] + ' Хануки – исход шаббата'; desc += '\nЗажигают после окончания шаббата.'; }
       else { at = o.tzeit; title = 'Зажигание: свеча ' + NUM[o.n] + ' Хануки'; }
       var end = new Date(at.getTime() + 15 * 60000);
       L.push('BEGIN:VEVENT', 'UID:chanuka-' + o.n + '-' + data.first.getFullYear() + '@kodesh', 'DTSTAMP:' + dst, 'DTSTART:' + stamp(at), 'DTEND:' + stamp(end),

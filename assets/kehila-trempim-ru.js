@@ -54,7 +54,7 @@
 
   /* ---------- תאריכים ---------- */
   var LET = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'шабат'];
+  var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'шаббат'];
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
   function dayLabel(s) {

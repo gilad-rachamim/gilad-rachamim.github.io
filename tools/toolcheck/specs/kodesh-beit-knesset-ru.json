@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/beit-knesset/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#bk-name",
+   "value": "Синагога Тестовый Шатер"
+  }
+ ],
+ "expect": {
+  "selector": "#bk-card",
+  "contains": "Синагога Тестовый Шатер"
+ },
+ "timeout": 40
+}

@@ -32,7 +32,7 @@
     try { if (big && localStorage.getItem('kiddush-ru-big') === '1') { document.body.classList.add('kd-big'); big.setAttribute('aria-pressed', 'true'); } } catch (e) {}
     var wa = $('kd-wa');
     if (wa) wa.addEventListener('click', function () {
-      wa.href = 'https://wa.me/?text=' + encodeURIComponent('Кидуш на шабат на иврите с транслитерацией русскими буквами, строка за строкой: https://hakelim.com/kodesh/kiddush/ru/');
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent('Кидуш на шаббат на иврите с транслитерацией русскими буквами, строка за строкой: https://hakelim.com/kodesh/kiddush/ru/');
       used('wa');
     });
     var pr = $('kd-print');

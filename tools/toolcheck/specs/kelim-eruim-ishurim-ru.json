@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/eruim/ishurim/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {"fill": "#f-ttl", "value": "Свадьба 77"},
+  {"fill": "#f-dt", "value": "2027-01-05"},
+  {"click": "#f-go"}
+ ],
+ "expect": {"selector": "#ev-title", "contains": "Свадьба 77"},
+ "mock": [
+  {"url": "*localhost:8788/*", "json": {"ok": true, "id": "abc123", "tok": "tok", "d": {"host": "Свадьба 77", "dt": "2027-01-05", "tm": "", "pl": "", "ad": ""}, "answers": [], "v": 1, "sides": ["", ""], "g": []}},
+  {"url": "*workers.dev/*", "json": {"ok": true, "id": "abc123", "tok": "tok", "d": {"host": "Свадьба 77", "dt": "2027-01-05", "tm": "", "pl": "", "ad": ""}, "answers": [], "v": 1, "sides": ["", ""], "g": []}}
+ ]
+}

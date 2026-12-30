@@ -193,7 +193,7 @@
       var r = m.data, c = CITIES.filter(function (x) { return x[0] === r.id; })[0];
       if (!c || r.id !== sel.value) return;
       if (!r.tz) { res.textContent = "Не удалось рассчитать время для этого города."; return; }
-      var line = "Исход шабата в городе " + c[1] + ": " + tf.format(new Date(r.tz)) + ", " + df.format(new Date(r.sat));
+      var line = "Исход шаббата в городе " + c[1] + ": " + tf.format(new Date(r.tz)) + ", " + df.format(new Date(r.sat));
       res.textContent = line;
       paper.setAttribute("data-print", "Авдала. " + line);
     };

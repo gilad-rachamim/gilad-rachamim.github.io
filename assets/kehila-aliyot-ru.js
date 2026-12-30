@@ -82,7 +82,7 @@
   }
   function wtext(wk) {
     var a = st.w[wk] || {}, h = hdate(wk);
-    return 'Шабат ' + dm(wk) + (h ? ' (' + h + ')' : '') + '\n' + roles().map(function (r) { return r + ': ' + (a[r] || '—'); }).join('\n');
+    return 'Шаббат ' + dm(wk) + (h ? ' (' + h + ')' : '') + '\n' + roles().map(function (r) { return r + ': ' + (a[r] || '—'); }).join('\n');
   }
   function head() { return 'График алиёт и дежурств' + (st.shul ? ' – ' + st.shul : ''); }
   function draw() {
@@ -91,7 +91,7 @@
     var names = ps.map(function (p) { return p.n; });
     $('al-weeks').innerHTML = ws.map(function (wk, wi) {
       var a = st.w[wk] || {}, h = hdate(wk);
-      return '<div class="kh-week"><h3>' + (wi === 0 ? 'Ближайший шабат' : 'Шабат ' + dm(wk)) + '<span>' + dm(wk) + (h ? ' · ' + h : '') + '</span></h3>' +
+      return '<div class="kh-week"><h3>' + (wi === 0 ? 'Ближайший шаббат' : 'Шаббат ' + dm(wk)) + '<span>' + dm(wk) + (h ? ' · ' + h : '') + '</span></h3>' +
         rs.map(function (r, ri) {
           var cur = a[r] || '', opts = names.slice();
           if (cur && opts.indexOf(cur) < 0) opts.unshift(cur);
@@ -103,12 +103,12 @@
     var th = st.theme || 'lavan';
     [].forEach.call($('al-theme').children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === th); });
     var card = $('al-card'); card.className = 'kh-card t-' + th;
-    card.innerHTML = '<h3>' + esc(head()) + '</h3><p class="s2">' + ws.length + ' ближайших шабатов</p><table><thead><tr><th></th>' +
-      ws.map(function (wk) { var h = hdate(wk); return '<th>Шабат ' + dm(wk) + (h ? '<br><small>' + h + '</small>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    card.innerHTML = '<h3>' + esc(head()) + '</h3><p class="s2">' + ws.length + ' ближайших шаббатов</p><table><thead><tr><th></th>' +
+      ws.map(function (wk) { var h = hdate(wk); return '<th>Шаббат ' + dm(wk) + (h ? '<br><small>' + h + '</small>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rs.map(function (r) { return '<tr><td class="rl">' + esc(r) + '</td>' + ws.map(function (wk) { return '<td>' + esc((st.w[wk] || {})[r] || '') + '</td>'; }).join('') + '</tr>'; }).join('') +
-      '</tbody></table><p class="ft">Изменить или поменяться – говорите с габбаем. Шабат шалом!</p>';
-    $('al-wa1').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(head() + '\n\n' + wtext(ws[0]) + '\n\nШабат шалом!');
-    $('al-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(head() + '\n\n' + ws.map(wtext).join('\n\n') + '\n\nШабат шалом!');
+      '</tbody></table><p class="ft">Изменить или поменяться – говорите с габбаем. Шаббат шалом!</p>';
+    $('al-wa1').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(head() + '\n\n' + wtext(ws[0]) + '\n\nШаббат шалом!');
+    $('al-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(head() + '\n\n' + ws.map(wtext).join('\n\n') + '\n\nШаббат шалом!');
   }
   function fill() { $('al-shul').value = st.shul || ''; $('al-people').value = st.people; $('al-roles').value = st.roles; $('al-n').value = String(st.n); }
   // בכניסה הראשונה: דוגמה מלאה

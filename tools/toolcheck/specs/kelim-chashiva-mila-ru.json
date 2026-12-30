@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/mila/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#ml-hint"
+  }
+ ],
+ "expect": {
+  "selector": "#ml-clue",
+  "matches": "💡 \\S+"
+ }
+}

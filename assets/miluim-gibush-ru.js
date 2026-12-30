@@ -24,7 +24,7 @@
   function today() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
   function iso(n) { return new Date(n * DAY).toISOString().slice(0, 10); }
   function heb(n) { var d = new Date(n * DAY); return d.getUTCDate() + '.' + (d.getUTCMonth() + 1); }
-  var WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'шабат'];
+  var WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'шаббат'];
   function wday(n) { return ' ' + WD[new Date(n * DAY).getUTCDay()]; }
 
   // ---------- המסלול ----------

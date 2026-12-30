@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/gibui/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#tz-list .tz-g:first-child li:first-child input"
+  }
+ ],
+ "expect": {
+  "selector": "#tz-txt",
+  "matches": "^1 из 23 в порядке"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/tziyud/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#tz-new",
+   "value": "Запасной талит"
+  },
+  {
+   "click": "#tz-add button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#tz-list",
+  "contains": "Запасной талит"
+ },
+ "timeout": 40
+}

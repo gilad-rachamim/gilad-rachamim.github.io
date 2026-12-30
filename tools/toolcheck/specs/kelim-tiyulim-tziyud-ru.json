@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tiyulim/tziyud/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#ty-demo-x"
+  },
+  {
+   "click": "#ty-list .ty-grp:first-child li:first-child input"
+  }
+ ],
+ "expect": {
+  "selector": "#ty-txt",
+  "matches": "^1 из \\d+ собрано"
+ }
+}

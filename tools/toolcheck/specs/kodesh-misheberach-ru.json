@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/misheberach/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#mb-name",
+   "value": "Давид бен Сара"
+  }
+ ],
+ "expect": {
+  "selector": "#mb-text",
+  "contains": "Давид бен Сара"
+ },
+ "timeout": 40
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/bingo/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#bg-nextc"
+  }
+ ],
+ "expect": {
+  "selector": "#bg-pos",
+  "contains": "Карточка 2 из 30"
+ }
+}

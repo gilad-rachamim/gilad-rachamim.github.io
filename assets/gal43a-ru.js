@@ -12,7 +12,7 @@
   function today() { var n = new Date(); return mk(n.getFullYear(), n.getMonth(), n.getDate()); }
   function fmtDate(dt) { return dt.getUTCDate() + ' ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear(); }
   function num(dt) { return dt.getUTCDate() + '.' + (dt.getUTCMonth() + 1) + '.' + dt.getUTCFullYear(); }
-  function dayName(dt) { var w = dt.getUTCDay(); return w === 6 ? 'Шабат' : '' + WD[w]; }
+  function dayName(dt) { var w = dt.getUTCDay(); return w === 6 ? 'Шаббат' : '' + WD[w]; }
   function heb(dt) {
     if (!heFmt) heFmt = new Intl.DateTimeFormat('ru-RU-u-ca-hebrew', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
     var o = {};
@@ -96,11 +96,11 @@
     var eve = add(r.dates[0], -1);
     return '<p class="g43-out">Рош ходеш ' + r.month + ' ' + heYear(r.year) + ': ' + list + '</p>' +
       '<p class="g43-note"><b>' + when + '</b>. ' + (two ? 'Двухдневный рош ходеш.' : 'Однодневный рош ходеш.') +
-      ' Начинается ' + (eve.getUTCDay() === 6 ? 'на исходе субботы' : 'вечером, ' + dayName(eve)) + ', ' + num(eve) + ', ' + (eve.getUTCDay() === 6 ? 'по окончании шабата.' : 'с заходом солнца.') + '</p>';
+      ' Начинается ' + (eve.getUTCDay() === 6 ? 'на исходе субботы' : 'вечером, ' + dayName(eve)) + ', ' + num(eve) + ', ' + (eve.getUTCDay() === 6 ? 'по окончании шаббата.' : 'с заходом солнца.') + '</p>';
   }
   function roshRows(list) {
     return list.map(function (r) {
-      return ['Рош ходеш ' + r.month + ' ' + heYear(r.year), r.dates.map(num).join(' и '), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'Шабат' : WD[w]; }).join(' и '), r.dates.length === 2 ? 'два' : 'один'];
+      return ['Рош ходеш ' + r.month + ' ' + heYear(r.year), r.dates.map(num).join(' и '), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'Шаббат' : WD[w]; }).join(' и '), r.dates.length === 2 ? 'два' : 'один'];
     });
   }
   function roshTable(list) {

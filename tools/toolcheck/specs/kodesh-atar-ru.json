@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/atar/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ra-name",
+   "value": "Рав Тестовый Леви"
+  }
+ ],
+ "expect": {
+  "selector": "#ra-prev",
+  "contains": "Рав Тестовый Леви"
+ },
+ "timeout": 40
+}
