@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/hatzharat-balfour/pt/",
+ "steps": [
+  {
+   "select": "#f-part",
+   "value": "home"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A declaração fala de um lar na"
+ },
+ "inherit": false,
+ "timeout": 20
+}

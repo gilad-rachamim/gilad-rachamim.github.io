@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/psychometri/milim/es/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "def"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(2) > p:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "✅ La sabía 🔁 Repasar"
+ },
+ "inherit": false,
+ "timeout": 20
+}

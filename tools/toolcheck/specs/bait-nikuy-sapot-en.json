@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/nikuy-sapot/en/",
+ "steps": [
+  {
+   "select": "#h101",
+   "value": "s"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "No water. Only a solvent-based"
+ },
+ "inherit": false,
+ "timeout": 20
+}

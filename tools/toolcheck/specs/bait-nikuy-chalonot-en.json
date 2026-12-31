@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/nikuy-chalonot/en/",
+ "steps": [
+  {
+   "select": "#h101",
+   "value": "ground"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "You can, from outside, with a "
+ },
+ "inherit": false,
+ "timeout": 20
+}

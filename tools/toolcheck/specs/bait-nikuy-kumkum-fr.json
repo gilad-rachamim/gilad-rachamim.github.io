@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/nikuy-kumkum/fr/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "3"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(2) > select:nth-child(1)",
+   "value": "vinegar"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Pour une bouilloire de 3 litres : 1130 ml de vinaigre blanc"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/shetach-israel/en/",
+ "steps": [
+  {
+   "select": "#g96-unit",
+   "value": "d"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Bare ground, rocks, shrubs and"
+ },
+ "inherit": false,
+ "timeout": 20
+}

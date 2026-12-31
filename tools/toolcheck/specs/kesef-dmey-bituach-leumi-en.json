@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/dmey-bituach-leumi/en/",
+ "steps": [
+  {
+   "fill": "#g94-gross",
+   "value": "10002"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Employee deduction: 608.71 ₪ per month"
+ },
+ "inherit": false,
+ "timeout": 20
+}

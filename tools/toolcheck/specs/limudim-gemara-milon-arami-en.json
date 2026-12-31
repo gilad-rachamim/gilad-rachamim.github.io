@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/gemara/milon-arami/en/",
+ "steps": [
+  {
+   "fill": "#ar-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Found 2"
+ },
+ "inherit": false,
+ "timeout": 20
+}

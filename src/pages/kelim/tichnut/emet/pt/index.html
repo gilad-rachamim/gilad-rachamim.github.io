@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_emet_pt",
+ "title": "Tabela-verdade online: tautologia e DNF",
+ "description": "Digite uma expressão lógica (¬, ∧, ∨, ⊕, →, ↔) e veja a tabela-verdade completa, se é tautologia ou contradição, e a DNF. Teste grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.em-in{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--cream)}.em-keys{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;direction:ltr}.em-keys button,.em-ex button{border:1px solid var(--line);border-radius:8px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.em-keys button{min-width:2.6rem;padding:.35rem .5rem;font-family:ui-monospace,Consolas,monospace}.em-ex{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.em-ex button{padding:.3rem .7rem;font-size:.85rem;direction:ltr}.em-ex button:hover,.em-keys button:hover{border-color:var(--gold)}.em-kind{margin-top:1rem;padding:.7rem .9rem;border-radius:12px;font-size:1.05rem}.em-kind.tauto{background:rgba(159,211,155,.12);color:#b8e4b4}.em-kind.contra,.em-kind.bad{background:rgba(240,163,155,.1);color:#f0c2bb}.em-kind.sat{background:rgba(216,179,95,.1);color:var(--cream)}.em-tw{overflow-x:auto;margin-top:.7rem}.em-t{border-collapse:collapse;margin:0 auto;font-family:ui-monospace,Consolas,monospace}.em-t th,.em-t td{padding:.3rem .8rem;border:1px solid var(--line);text-align:center;color:var(--body)}.em-t th{color:var(--gold)}.em-t td.r,.em-t th.r{border-left:2px solid var(--gold-soft);font-weight:700}.em-t tr.t td.r{color:#9fd39b}.em-t tr.t{background:rgba(159,211,155,.05)}.em-h{color:var(--cream);margin-top:1rem;font-size:1.05rem}.em-dnf{font-family:ui-monospace,Consolas,monospace;color:var(--parchment);word-break:break-word;margin-top:.3rem;text-align:left}.em-help{margin-top:.6rem;color:var(--muted);font-size:.88rem;line-height:1.7}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como montar uma tabela-verdade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liste todas as combinações das variáveis (2 elevado ao número de variáveis) e avalie a expressão em cada linha. A ferramenta faz isso para você.\"}}, {\"@type\": \"Question\", \"name\": \"O que é uma tautologia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma expressão verdadeira em todas as linhas da tabela, por exemplo A ou não A.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a ordem de precedência?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Negação, depois E, depois XOR, depois OU, depois implicação, depois equivalência.\"}}, {\"@type\": \"Question\", \"name\": \"O que é DNF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Forma normal disjuntiva: um \\\"OU\\\" de vários \\\"E\\\"s. Cada linha em que a expressão é verdadeira vira um termo.\"}}, {\"@type\": \"Question\", \"name\": \"Como verificar se duas expressões são equivalentes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva as duas com ↔ entre elas. Se o resultado for uma tautologia, elas são equivalentes.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas linhas tem uma tabela-verdade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2 elevado ao número de variáveis: 4 linhas para duas variáveis, 8 para três, 16 para quatro.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre tautologia e contradição?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma tautologia é verdadeira em todas as linhas da tabela-verdade, e uma contradição é falsa em todas elas.\"}}, {\"@type\": \"Question\", \"name\": \"Por que uma implicação é verdadeira quando a premissa é falsa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque uma implicação só é quebrada quando a premissa é verdadeira e a conclusão é falsa. Quando a premissa é falsa, a promessa nunca foi testada, então a expressão é verdadeira. Por isso p→q é equivalente a não p ou q.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-emet-pt.js\" defer></script>",
+ "og_title": "Tabela-verdade: digite uma expressão e veja a resposta",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Tabela verdade",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tabela-verdade online: uma calculadora lógica em hebraico</h1>
+  <p class="sub">Digite uma expressão lógica e obtenha a tabela completa, se é tautologia e a DNF. Para lógica, matemática discreta e sistemas digitais.</p>
+</header>
+<div class="tool">
+  <label for="em-in" class="tn-lab" style="display:block;margin-bottom:.35rem;color:var(--cream);font-weight:600">Expressão</label>
+  <input id="em-in" class="em-in" type="text" spellcheck="false" autocomplete="off">
+  <div class="em-ex" id="em-ex">
+    <div class="em-keys" style="width:100%"><button type="button" data-k="¬">¬</button><button type="button" data-k=" ∧ ">∧</button><button type="button" data-k=" ∨ ">∨</button><button type="button" data-k=" ⊕ ">⊕</button><button type="button" data-k=" → ">→</button><button type="button" data-k=" ↔ ">↔</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button></div>
+    <span class="note">Exemplos:</span>
+    <button type="button" data-e="(A -> B) <-> (!B -> !A)">Contrapositiva</button>
+    <button type="button" data-e="!(A & B) <-> (!A | !B)">De Morgan</button>
+    <button type="button" data-e="A & !A">Contradição</button>
+    <button type="button" data-e="(A ^ B) ^ C">XOR de 3 entradas</button>
+    <button type="button" data-e="(A & B) | (C & !A)">Multiplexador</button>
+  </div>
+  <p class="em-help">Você também pode digitar com um teclado comum: <code>!</code> ou NÃO, <code>&amp;</code> ou E, <code>|</code> ou OU, <code>^</code> XOR, <code>-&gt;</code> implicação, <code>&lt;-&gt;</code> equivalência, com 0 e 1 como constantes. Ordem de precedência: ¬, depois ∧, depois ⊕, depois ∨, depois →, depois ↔.</p>
+  <div id="em-out" aria-live="polite"></div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tabela-verdade online em hebraico: tautologia, contradição e DNF. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um colega</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculadora de tabela-verdade para lógica</h2>
+  <p>Em um curso de lógica, matemática discreta ou sistemas digitais, a tabela-verdade é a ferramenta básica. Digite uma expressão lógica e obtenha na hora a tabela completa, para todas as combinações das variáveis.</p>
+  <h3>Tautologia, contradição ou satisfatível</h3>
+  <p>A ferramenta informa se a expressão é sempre verdadeira (tautologia), sempre falsa (contradição) ou às vezes verdadeira (satisfatível). Também gera a forma normal disjuntiva, DNF.</p>
+  <h3>Digite do jeito que for mais prático</h3>
+  <p>Com os botões: ¬, ∧, ∨, ⊕, →, ↔. Ou com um teclado comum: ! ou NOT, &amp; ou AND, | ou OR, ^ para XOR, -&gt; para implicação e &lt;-&gt; para equivalência. Há exemplos prontos: De Morgan, contrapositiva, um XOR de três variáveis e um multiplexador. Mais: <a class="gold" href="/kelim/tichnut/bits/">conversor de base e de bits</a>.</p>
+  <h3>Como ler uma tabela-verdade</h3>
+  <p>Cada linha contém uma combinação de valores para as variáveis, verdadeiro ou falso. Com duas variáveis há quatro linhas, com três há oito, e com n variáveis, 2 elevado a n. A última coluna mostra o valor da expressão para cada combinação. Se a coluna inteira for verdadeira, a expressão é uma tautologia. Os parênteses definem a ordem das operações, como na aritmética.</p>
+  <h3>DNF: forma normal disjuntiva</h3>
+  <p>Para cada linha em que a expressão é verdadeira, monta-se uma combinação das variáveis (E), e todas as combinações são unidas com OU. O resultado é uma expressão equivalente à original. É assim que você confere um exercício ou monta um circuito lógico a partir de uma tabela. É muito útil para as tarefas de casa.</p>
+  <h3>Para cursos de lógica e sistemas digitais</h3>
+  <p>Em matemática discreta, você pode verificar aqui se duas expressões são equivalentes, por exemplo as leis de De Morgan. Em sistemas digitais, pode conferir XOR e multiplexadores. A ferramenta não substitui resolver os passos, mas mostra na hora se sua resposta está correta. Há também exemplos prontos para clicar.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma nova ferramenta</a>.</p>
+  <h3>O que é uma tabela-verdade</h3>
+  <p>Uma tabela-verdade mostra o valor de uma expressão lógica para cada combinação possível de suas variáveis. Duas variáveis geram quatro linhas, três geram oito, e cada variável adicional dobra o número de linhas. <b>Tautologia</b> é uma expressão verdadeira em todas as linhas, por exemplo p∨¬p. <b>Contradição</b> é falsa em todas as linhas, por exemplo p∧¬p. Uma <b>satisfatível</b> expressão é verdadeira em pelo menos uma linha.</p>
+  <h3>DNF e uso em trabalhos acadêmicos</h3>
+  <p>A forma normal disjuntiva (DNF) é um "OU" de "Es": pegue cada linha em que a expressão é verdadeira e monte uma combinação a partir dela. É a base para projetar circuitos digitais e simplificar expressões em lógica e matemática discreta. Se você está avançando para a programação de verdade, há <a class="gold" href="/kelim/tichnut/bits/">conversor de base e de bits</a>.</p>
+  <h3>Um exemplo completo: a tabela-verdade da implicação</h3>
+  <p>A implicação p→q ("se p, então q") é onde a maioria dos estudantes erra. Aqui estão suas quatro linhas:</p>
+  <ul>
+  <li>p verdadeiro, q verdadeiro: a implicação é verdadeira.</li>
+  <li>p verdadeiro, q falso: a implicação é <b>falsa</b>. Este é o único caso assim.</li>
+  <li>p falso, q verdadeiro: a implicação é verdadeira.</li>
+  <li>p falso, q falso: a implicação é verdadeira.</li>
+  </ul>
+  <p>Por que ela é verdadeira quando p é falso? Porque a promessa "se chover, eu levo guarda-chuva" não é quebrada em um dia sem chuva, mesmo que eu não tenha levado guarda-chuva. Isso também dá uma equivalência importante: p→q é equivalente a ¬p∨q. Digite na ferramenta <code>(p-&gt;q)&lt;-&gt;(!p|q)</code> e você verá uma tautologia.</p>
+  <h3>Equivalências que vale conferir sozinho</h3>
+  <ul>
+  <li><b>De Morgan</b>: ¬(p∧q) é equivalente a ¬p∨¬q, e ¬(p∨q) é equivalente a ¬p∧¬q.</li>
+  <li><b>Contrapositiva</b>: p→q é equivalente a ¬q→¬p.</li>
+  <li><b>Lei distributiva</b>: p∧(q∨r) é equivalente a (p∧q)∨(p∧r).</li>
+  <li><b>XOR</b>: p⊕q é equivalente a (p∨q)∧¬(p∧q), ou seja, "um deles, mas não os dois".</li>
+  </ul>
+  <p>Você pode conferir cada uma delas aqui em uma linha: coloque ↔ entre os dois lados, e, se a última coluna inteira for verdadeira, a equivalência se mantém.</p>
+  <h3>Erros comuns em provas</h3>
+  <ul>
+  <li>Confundir a recíproca q→p com a contrapositiva ¬q→¬p. Só a segunda é equivalente à implicação original.</li>
+  <li>Achar que "ou" em lógica significa "apenas um dos dois". ∨ também é verdadeiro quando os dois são verdadeiros; o que exclui os dois se chama XOR.</li>
+  <li>Esquecer os parênteses. ¬p∧q não é o mesmo que ¬(p∧q), porque a negação tem precedência.</li>
+  <li>Pular linhas. Com três variáveis devem existir oito linhas, e um método consistente (como contar em binário) evita que você deixe alguma de fora.</li>
+  </ul>
+  <h3>Da lógica ao código</h3>
+  <p>As mesmas leis valem em qualquer linguagem de programação: <code>&amp;&amp;</code> é "E", <code>||</code> é "OU", e<code>!</code> é a negação. De Morgan ajuda a simplificar uma condição complicada como <code>!(a &amp;&amp; b)</code> em<code>!a || !b</code>. Esse tipo de questão também aparece em entrevistas de emprego, então vale praticá-las antes da sua <a class="gold" href="/kelim/tichnut/reayon-tech/">primeira entrevista técnica</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como montar uma tabela-verdade?</summary><p>Liste todas as combinações das variáveis (2 elevado ao número de variáveis) e avalie a expressão em cada linha. A ferramenta faz isso para você.</p></details>
+  <details><summary>O que é uma tautologia?</summary><p>Uma expressão verdadeira em todas as linhas da tabela, por exemplo A ou não A.</p></details>
+  <details><summary>Qual é a ordem de precedência?</summary><p>Negação, depois E, depois XOR, depois OU, depois implicação, depois equivalência.</p></details>
+  <details><summary>O que é DNF?</summary><p>Forma normal disjuntiva: um "OU" de vários "E"s. Cada linha em que a expressão é verdadeira vira um termo.</p></details>
+  <details><summary>Como verificar se duas expressões são equivalentes?</summary><p>Escreva as duas com ↔ entre elas. Se o resultado for uma tautologia, elas são equivalentes.</p></details>
+  <details><summary>Quantas linhas tem uma tabela-verdade?</summary><p>2 elevado ao número de variáveis: 4 linhas para duas variáveis, 8 para três, 16 para quatro.</p></details>
+  <details><summary>Qual é a diferença entre tautologia e contradição?</summary><p>Uma tautologia é verdadeira em todas as linhas da tabela-verdade, e uma contradição é falsa em todas elas.</p></details>
+  <details><summary>Por que uma implicação é verdadeira quando a premissa é falsa?</summary><p>Porque uma implicação só é quebrada quando a premissa é verdadeira e a conclusão é falsa. Quando a premissa é falsa, a promessa nunca foi testada, então a expressão é verdadeira. Por isso p→q é equivalente a não p ou q.</p></details>
+</section>
+<!--/seo-txt-->

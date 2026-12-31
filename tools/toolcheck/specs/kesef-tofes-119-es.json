@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tofes-119/es/",
+ "steps": [
+  {
+   "select": "#g101e-deg",
+   "value": "ma"
+  },
+  {
+   "select": "#g101e-len",
+   "value": "2"
+  },
+  {
+   "select": "#g101e-end",
+   "value": "2015"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Maestría, termina en"
+ },
+ "inherit": false,
+ "timeout": 20
+}

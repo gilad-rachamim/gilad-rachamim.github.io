@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "select": "#g108e-el",
+   "value": "8"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/atom/es/",
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "Oxígeno (O). Número atómico"
+ },
+ "inherit": false
+}

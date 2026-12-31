@@ -1,0 +1,25 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/herayon/machzor/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(2) > label:nth-child(1) > input:nth-child(1)",
+   "value": "30"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(2) > label:nth-child(2) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Escolha o primeiro dia da sua "
+ },
+ "inherit": false,
+ "timeout": 20
+}

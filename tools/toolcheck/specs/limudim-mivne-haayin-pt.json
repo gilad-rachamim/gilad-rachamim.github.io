@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mivne-haayin/pt/",
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "Adasha: Fica atrás da íris e f"
+ },
+ "inherit": false
+}

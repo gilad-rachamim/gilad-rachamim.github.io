@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chaluka_pt",
+ "title": "Mishnayot em memória de um ente querido, por link e grátis",
+ "description": "Divida Mishnayot em memória de um ente querido: abra um quadro, envie o link e escolha partes da Mishná, Tehilim, Avot ou Rambam. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chaluka.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como dividir as Mishnayot entre várias pessoas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra um quadro, marque \\\"Mishná\\\" e envie o link. Cada pessoa toca em \\\"Me dê uma Mishná\\\" e recebe o próximo capítulo livre, ou escolhe um tratado e um capítulo da lista.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos tratados e capítulos há nas Seis Ordens da Mishná?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As Seis Ordens contêm 63 tratados e 525 capítulos, incluindo o capítulo 6 de Avot e o capítulo 4 de Bikurim.\"}}, {\"@type\": \"Question\", \"name\": \"Até quando o estudo em memória do falecido deve ser concluído?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É costume concluir até o sheloshim, e depois também antes do yahrzeit. Não há obrigação fixa; o costume da família decide.\"}}, {\"@type\": \"Question\", \"name\": \"Tehilim e Pirkei Avot também podem ser divididos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você pode marcar vários tipos de estudo juntos no mesmo quadro.\"}}, {\"@type\": \"Question\", \"name\": \"Como abrir um quadro para compartilhar o estudo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dê um nome ao quadro, marque o que vocês vão estudar e toque em \\\"Abrir um quadro\\\". Você recebe um único link, envie ao grupo, e cada pessoa pega uma parte pelo celular.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar ou deixar um número de telefone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Não há cadastro e não há número de telefone. Você pode escrever um apelido ou pular essa etapa.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se duas pessoas tocarem na mesma parte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Só uma delas fica com a parte. As partes são atribuídas no servidor, então não há duplicatas.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se alguém pegou uma parte e não conseguiu estudá-la?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tudo o que não for marcado como \\\"Estudei\\\" até quinta-feira às 20h volta para o conjunto disponível e fica marcado como urgente, para que outros possam pegar.\"}}, {\"@type\": \"Question\", \"name\": \"Posso estudar uma parte que outra pessoa já pegou?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha na lista, e isso conta como estudo adicional, sem reivindicar a parte.\"}}, {\"@type\": \"Question\", \"name\": \"Quando o quadro é reiniciado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tehilim recomeça toda Motzei Shabat à meia-noite. Mishná, Guemará, Rambam e os demais estudos não são reiniciados: o que foi estudado continua marcado, o que não foi estudado volta para o conjunto disponível, e você continua até a conclusão. Quando a rodada for concluída, uma nova se abre. Os quadros abertos antes de 20 de dezembro de 2026 continuam sendo reiniciados toda semana, e quem abriu o quadro pode mudá-lo para estudo cumulativo com um toque no final do quadro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-pt.js\"></script><script src=\"/assets/chaluka-pt.js\"></script><script src=\"/assets/tzav-hero-pt.js\"></script>",
+ "og_title": "Divisão da Mishná em grupo: cada um fica com uma parte",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Divisão de Mishnayot",
+   null
+  ]
+ ],
+ "og_image": "og-chaluka.jpg"
+} -->
+<div id="ch-home">
+<h1>Divisão de Mishnayot em memória de um ente querido e estudo em grupo, tudo em um link</h1>
+<p class="ch-sub">Abra um quadro, envie o link e cada um escolhe uma parte. Juntos, vocês terminam.</p>
+
+<section id="ch-demo" class="ch-card" aria-label="Quadro de exemplo">
+<h2 style="margin-top:0">Assim é um quadro</h2>
+<p><b>Pela recuperação de todos os doentes de Israel</b> (exemplo)</p>
+<p class="ch-count"><b>84</b><span>partes escolhidas esta semana</span></p>
+<div class="ch-bar" role="img" aria-label="61 de 84 estudadas"><i style="width:73%"></i></div>
+<p class="ch-stats">61 estudadas · 37 participantes</p>
+<button type="button" class="ch-btn big" data-demo>Quero Pirkei Avot</button>
+<p id="ch-demomsg" role="status"></p>
+</section>
+
+<h2>Abra um quadro para dividir a Mishná, o Tehilim ou o Avot</h2>
+<form id="ch-new" class="ch-card">
+<label class="ch-field">Nome do quadro<input name="title_" required maxlength="60" placeholder="Por exemplo: Em memória do vovô"></label>
+<label class="ch-field">Uma frase curta (opcional)<input name="sub" maxlength="140" placeholder="Por exemplo: até o shloshim (30º dia)"></label>
+<label class="ch-field">Quem está abrindo (opcional)<input name="by" maxlength="40"></label>
+<fieldset class="ch-checks"><legend>O que você está estudando?</legend>
+<label><input type="checkbox" id="ch-all"> Selecione tudo (Tanakh, Shas, Mishná e Halachá)</label>
+<details open><summary>Tanakh</summary>
+<label><input type="checkbox" name="set" value="tehillim" checked> Tehilim (150 capítulos)</label>
+<label><input type="checkbox" name="set" value="torah"> Torá (187 capítulos)</label>
+<label><input type="checkbox" name="set" value="neviim"> Nevi'im (380 capítulos)</label>
+<label><input type="checkbox" name="set" value="ketuvim"> Ketuvim (362 capítulos)</label>
+</details>
+<details><summary>Shas</summary>
+<label><input type="checkbox" name="set" value="bavli"> Talmud Babilônico por daf (2.684 dapim)</label>
+</details>
+<details open><summary>Mishná</summary>
+<label><input type="checkbox" name="set" value="mishnah" checked> Mishná (525 capítulos)</label>
+<label><input type="checkbox" name="set" value="avot" checked> Pirkei Avot (6 capítulos)</label>
+<label><input type="checkbox" name="set" value="peirush"> Comentário de Rambam à Mishná</label>
+</details>
+<details><summary>Halachá e Rambam</summary>
+<label><input type="checkbox" name="set" value="rambam"> Mishneh Torá de Rambam (1.006 capítulos)</label>
+<label><input type="checkbox" name="set" value="teshuva"> Hilchot Teshuvá de Rambam</label>
+<label><input type="checkbox" name="set" value="deot"> Hilchot De'ot de Rambam</label>
+<label><input type="checkbox" name="set" value="orach"> Shulchan Aruch, Orach Chayim (697 simanim)</label>
+<label><input type="checkbox" name="set" value="yoreh"> Shulchan Aruch, Yoreh De'ah (403 simanim)</label>
+<label><input type="checkbox" name="set" value="ezer"> Shulchan Aruch, Even HaEzer (178 simanim)</label>
+<label><input type="checkbox" name="set" value="choshen"> Shulchan Aruch, Choshen Mishpat (427 simanim)</label>
+</details>
+</fieldset>
+<button type="submit" class="ch-btn big">Abrir um quadro</button>
+<p id="ch-newmsg" role="alert"></p>
+</form>
+<div id="ch-mine"></div>
+
+<h2>Como funciona a divisão de estudo?</h2>
+<p>Em vez de administrar uma lista num grupo de conversa, respondendo "Eu fico com o capítulo 3", apagando e reorganizando, você abre um único quadro. Quem seguir o link vê quantas partes já foram escolhidas, toca no botão e recebe a próxima parte livre. Cada parte tem um link para lê-la no Sefaria, então você pode começar a estudar na mesma hora, até no ônibus. Ao terminar, toque em "Já estudei", e o contador de todos avança. Se quiser uma parte específica, como um tratado de que você gosta, escolha-a na lista.</p>
+
+<h2>Divisão de Mishnayot em memória de um ente querido</h2>
+<p>Durante a shivá, antes do shloshim ou no yahrzeit, a família e os amigos dividem as Mishnayot entre si. Coloque o nome da pessoa falecida no nome do quadro, marque "Mishná" e envie o link. A divisão é por capítulo, 525 capítulos de Mishná ao todo, incluindo o Tratado Avot. Se você procura um plano pessoal baseado nas letras do nome, há o <a href="/limudim/ilui/">Gerador de Mishnayot em memória de um ente querido</a>.</p>
+
+<h2>Divisão de Tehilim pela cura e pelo sucesso</h2>
+<p>Você pode abrir um quadro pela recuperação de uma pessoa doente, pelo sucesso ou por qualquer boa causa, e dividir os 150 capítulos de Tehilim nele. Para apenas completar o Tehilim, com a opção de aceitar boas ações, há também o <a href="/kodesh/tehillim/">Conclusão do Tehilim por link</a>.</p>
+
+<h2>Tabela para imprimir da divisão das Mishnayot</h2>
+<p>As Seis Ordens da Mishná contêm 63 tratados e 525 capítulos (incluindo o capítulo 6 de Avot e o capítulo 4 de Bikkurim). A tabela lista cada tratado e seu número de capítulos, para você planejar a divisão também no papel. Se quiser um quadro marcado na geladeira, imprima a página. Se preferir que ele se atualize sozinho, abra um quadro.</p>
+<table class="ch-table"><thead><tr><th scope="col">Ordem</th><th scope="col">Tratados (capítulos)</th><th scope="col">Total de capítulos</th></tr></thead><tbody>
+<tr><th scope="row">Seder Zeraim</th><td>Berakhot (9), Peah (8), Demai (7), Kilayim (9), Sheviit (10), Terumot (11), Maasrot (5), Maaser Sheni (5), Challah (4), Orlah (3), Bikkurim (4)</td><td>75</td></tr>
+<tr><th scope="row">Seder Moed</th><td>Shabbat (24), Eruvin (10), Pesachim (10), Shekalim (8), Yoma (8), Sukkah (5), Beitzah (5), Rosh Hashanah (4), Taanit (4), Megillah (4), Moed Katan (3), Chagigah (3)</td><td>88</td></tr>
+<tr><th scope="row">Seder Nashim</th><td>Yevamot (16), Ketubot (13), Nedarim (11), Nazir (9), Sotah (9), Gittin (9), Kiddushin (4)</td><td>71</td></tr>
+<tr><th scope="row">Seder Nezikin</th><td>Bava Kamma (10), Bava Metzia (10), Bava Batra (10), Sanhedrin (11), Makkot (3), Shevuot (8), Eduyot (8), Avodah Zarah (5), Avot (6), Horayot (3)</td><td>74</td></tr>
+<tr><th scope="row">Seder Kodashim</th><td>Zevachim (14), Menachot (13), Chullin (12), Bekhorot (9), Arakhin (9), Temurah (7), Keritot (6), Meilah (6), Tamid (7), Middot (5), Kinnim (3)</td><td>91</td></tr>
+<tr><th scope="row">Seder Tohorot</th><td>Kelim (30), Ohalot (18), Negaim (14), Parah (12), Tohorot (10), Mikvaot (10), Niddah (10), Makhshirin (6), Zavim (5), Tevul Yom (4), Yadayim (4), Uktzin (3)</td><td>126</td></tr>
+</tbody></table>
+<p><button type="button" class="ch-btn line" onclick="window.print()">Imprimir a tabela</button></p>
+
+<h2>Dividindo o Shas para o shloshim e a memória</h2>
+<p>Antes do shloshim ou do yahrzeit, muitos têm o costume de completar juntos todas as Seis Ordens da Mishná. Para chegar a tempo, é bom abrir o quadro algumas semanas antes e enviar o link para toda a família. Com trinta participantes, cada um estuda cerca de 18 capítulos em média; com cem, cerca de cinco. Você pode pegar uma parte, estudá-la, marcá-la e pegar outra. Cada pessoa pode ter até três partes abertas ao mesmo tempo, para que o quadro não fique travado por quem não vai conseguir estudá-las. Observe que o quadro começa uma nova semana todo Motzaei Shabat, então, para uma conclusão de um mês, convém decidir antecipadamente uma Ordem para cada semana.</p>
+
+<h2>Dividindo Shas Guemará, Tanakh e Rambam</h2>
+<p>No quadro, você também pode dividir o Talmud Babilônico por dáf (37 tratados), o Tanakh por capítulo (Torá, Nevi'im e Ketuvim), todo o Mishné Torá de Rambam e as quatro partes do Shulchan Aruch por siman. Escolha um tratado ou livro e depois o dáf ou capítulo, ou toque no botão e receba a próxima parte livre. Quando um tratado ou livro inteiro tiver sido estudado, o quadro mostra que vocês o completaram juntos.</p>
+
+<h2>Estudo em memória do falecido: o que escolher?</h2>
+<p>A Mishná é a escolha mais comum, porque a palavra hebraica "mishná" tem as mesmas letras de "neshamá" (alma). Se a Mishná for difícil para você, pode estudar um capítulo de Tehilim ou de Pirkei Avot; ambos são curtos e servem também para as crianças. Quem tem mais experiência pode acrescentar Hilchot Teshuvá e Hilchot De'ot de Rambam, e o Comentário de Rambam à Mishná. Cada parte abre no Sefaria, com o texto completo, de graça, então você não precisa ter um livro em casa. Ao terminar, é costume dizer "l'iluy nishmat" (para a elevação da alma de) com o nome do falecido e o de sua mãe ou de seu pai, cada comunidade segundo o seu costume.</p>
+
+<h2>Dividindo capítulos de Tehilim em grupo</h2>
+<p>Os 150 capítulos de Tehilim se dividem bem, mesmo em um grupo pequeno: 30 pessoas estudam cinco capítulos cada uma. Você pode combinar Tehilim e Mishná no mesmo quadro, para que cada um pegue o que for mais confortável. Para completar apenas Tehilim, com acompanhamento dos 150 capítulos e das boas ações, há <a href="/kodesh/tehillim/">Conclusão do Tehilim por link</a>.</p>
+
+<h2>Dividindo Pirkei Avot</h2>
+<p>Os seis capítulos de Pirkei Avot são a divisão mais fácil para começar. Cada pessoa pega um capítulo, lê em poucos minutos e marca. Quando os seis capítulos forem pegos, uma nova rodada se abre imediatamente, e o contador continua subindo.</p>
+
+<h2>Regras que mantêm o quadro organizado</h2>
+<h3>Semana e rodada</h3>
+<p>A semana começa no domingo e termina à meia-noite de Motzei Shabat, no horário de Israel. Depois disso, Tehilim recomeça. Para os outros estudos, as marcações permanecem, e a barra de progresso mostra quanto já foi estudado e quanto falta para concluir. O mesmo link é usado semana após semana.</p>
+<h3>Partes que não foram estudadas</h3>
+<p>Na quinta-feira às 20h, toda parte que foi pega e não foi marcada como "Estudei" volta para o conjunto disponível e fica marcada como urgente. Quem pegar uma parte em seguida fica com ela em primeiro lugar.</p>
+<h3>Privacidade</h3>
+<p>O quadro guarda apenas o que você escolheu escrever: o nome do quadro, um apelido e o que foi estudado. Sem número de telefone e sem cadastro. Você pode apagar seu apelido e suas partes com um toque, e quem abriu o quadro pode apagar o quadro inteiro. Um quadro sem atividade por seis meses é apagado automaticamente.</p>
+
+<h2>Estudo semanal em grupo</h2>
+<p>Um único quadro atende o grupo durante toda a semana, e a cada Motzei Shabat começa uma nova semana para Tehilim, enquanto a Mishná e o Guemará continuam de onde vocês pararam. Isso serve para uma turma, uma sinagoga, amigos da yeshivá ou uma família. Para uma divisão fixa e igualitária por nomes, há <a href="/limudim/kvutza/">Estudo em Grupo</a>, e para acompanhar o estudo em chavruta, <a href="/limudim/siyum-masechet/">Quadro para siyum de masechet</a>.</p>
+
+<h2>Perguntas e respostas</h2>
+<details class="ch-q"><summary>Como dividir as Mishnayot entre várias pessoas?</summary><p>Abra um quadro, marque "Mishná" e envie o link. Cada pessoa toca em "Me dê uma Mishná" e recebe o próximo capítulo livre, ou escolhe um tratado e um capítulo da lista.</p></details>
+<details class="ch-q"><summary>Quantos tratados e capítulos há nas Seis Ordens da Mishná?</summary><p>As Seis Ordens contêm 63 tratados e 525 capítulos, incluindo o capítulo 6 de Avot e o capítulo 4 de Bikurim.</p></details>
+<details class="ch-q"><summary>Até quando o estudo em memória do falecido deve ser concluído?</summary><p>É costume concluir até o sheloshim, e depois também antes do yahrzeit. Não há obrigação fixa; o costume da família decide.</p></details>
+<details class="ch-q"><summary>Tehilim e Pirkei Avot também podem ser divididos?</summary><p>Sim. Você pode marcar vários tipos de estudo juntos no mesmo quadro.</p></details>
+<details class="ch-q"><summary>Como abrir um quadro para compartilhar o estudo?</summary><p>Dê um nome ao quadro, marque o que vocês vão estudar e toque em "Abrir um quadro". Você recebe um único link, envie ao grupo, e cada pessoa pega uma parte pelo celular.</p></details>
+<details class="ch-q"><summary>Preciso me cadastrar ou deixar um número de telefone?</summary><p>Não. Não há cadastro e não há número de telefone. Você pode escrever um apelido ou pular essa etapa.</p></details>
+<details class="ch-q"><summary>O que acontece se duas pessoas tocarem na mesma parte?</summary><p>Só uma delas fica com a parte. As partes são atribuídas no servidor, então não há duplicatas.</p></details>
+<details class="ch-q"><summary>O que acontece se alguém pegou uma parte e não conseguiu estudá-la?</summary><p>Tudo o que não for marcado como "Estudei" até quinta-feira às 20h volta para o conjunto disponível e fica marcado como urgente, para que outros possam pegar.</p></details>
+<details class="ch-q"><summary>Posso estudar uma parte que outra pessoa já pegou?</summary><p>Sim. Escolha na lista, e isso conta como estudo adicional, sem reivindicar a parte.</p></details>
+<details class="ch-q"><summary>Quando o quadro é reiniciado?</summary><p>Tehilim recomeça toda Motzei Shabat à meia-noite. Mishná, Guemará, Rambam e os demais estudos não são reiniciados: o que foi estudado continua marcado, o que não foi estudado volta para o conjunto disponível, e você continua até a conclusão. Quando a rodada for concluída, uma nova se abre. Os quadros abertos antes de 20 de dezembro de 2026 continuam sendo reiniciados toda semana, e quem abriu o quadro pode mudá-lo para estudo cumulativo com um toque no final do quadro.</p></details>
+<p class="ch-fine">Veja também: <a class="gold" href="/limudim/luach-chiluk/">Tabela de divisão até 100</a></p>
+<p class="ch-fine">Grátis, ilimitado, sem cadastro, sem anúncios. Criado com a ferramenta gratuita de <a href="https://hakelim.com/kelim/">hakelim.com</a></p>
+</div>
+<div id="ch-app" hidden></div>

@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "asakim_shaon_pt",
+ "title": "Relógio de ponto online grátis: entrada, saída e relatório",
+ "description": "Relógio de ponto grátis no navegador: entrada e saída com um toque, vários funcionários e exportação para Excel. Sem cadastro, dados com você.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal24.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O relógio de ponto é realmente grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Sem pagamento, sem cadastro, sem anúncios e sem limite de tempo ou de funcionários.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso instalar alguma coisa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Funciona no navegador, em celulares e computadores.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos funcionários posso cadastrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quantos forem necessários. Cada nome tem seu próprio relatório mensal.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados sincronizam entre dois dispositivos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Cada dispositivo guarda os próprios dados. Você pode transferi-los usando backup e restauração.\"}}, {\"@type\": \"Question\", \"name\": \"Posso corrigir um horário registrado errado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, tocando no lápis ao lado da linha.\"}}, {\"@type\": \"Question\", \"name\": \"O relatório serve para entregar ao contador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ele inclui data, entrada, saída e total de horas, além de um arquivo CSV. Confirme com seu contador se isso é suficiente para o que ele precisa.\"}}, {\"@type\": \"Question\", \"name\": \"Existe relógio de ponto para computador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, a mesma página funciona também no computador, sem instalação.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal24-pt.js\" defer></script>",
+ "og_title": "Relógio de ponto online grátis: entrada, saída e relatório",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para pequenos negócios",
+   "/kelim/asakim/pt/"
+  ],
+  [
+   "Relógio de ponto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Relógio de ponto grátis</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Toque ao chegar e toque ao sair. No fim do mês, você tem um relatório de horas pronto para o Excel e para impressão. Sem cadastro, sem instalação e sem pagamento.</p>
+</header>
+
+<section class="k-sec g17" data-g24="shaon">
+  <div class="g17-f g24-noprint"><label>Quem está batendo o ponto? <select data-emp></select></label><input type="text" data-newemp maxlength="30" placeholder="Nome do novo funcionário" aria-label="Nome do novo funcionário"><button type="button" data-addemp>Adicionar</button><button type="button" data-delemp>Excluir nome</button></div>
+  <div class="g24-noprint"><div class="g24-clock" data-now></div>
+  <button type="button" data-punch class="g24-punch">▶ Registrar entrada</button>
+  <p class="g24-state" data-state aria-live="polite"></p></div>
+  <div class="g17-out g24-noprint" data-msg role="status" hidden></div>
+  <h2>Relatório mensal de presença</h2>
+  <div class="g17-f g24-noprint"><label>Mês <input type="month" data-month></label></div>
+  <div class="g17-out" data-sum></div>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Registrar saída</th><th>Horas</th><th>Observação</th><th class="g24-act">Editar</th></tr></thead><tbody data-list></tbody></table></div>
+  <div class="g17-f g24-noprint"><button type="button" data-csv>⬇ Exportar para Excel</button><button type="button" data-print>🖨 Imprimir / PDF</button><button type="button" data-backup>Fazer backup em arquivo</button><label>Restaurar do backup <input type="file" accept=".json,application/json" data-restore></label></div>
+  <div class="g24-noprint"><h2>Esqueceu de bater o ponto? Adicione ou corrija manualmente</h2>
+  <div class="g17-f"><label>Data <input type="date" data-fd></label><label>Entrada <input type="time" data-fi></label><label>Registrar saída <input type="time" data-fo></label><input type="text" data-fn maxlength="60" placeholder="Observação" aria-label="Observação"><button type="button" data-fsave>Adicionar registro</button></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Para quem este relógio de ponto serve</h2>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>Para quem</th><th>Como usar</th></tr></thead><tbody><tr><td>Um funcionário que quer controlar as próprias horas</td><td>Bate o ponto no celular e compara com o contracheque no fim do mês</td></tr><tr><td>Um pequeno negócio com alguns funcionários</td><td>Um aparelho na entrada, e cada funcionário escolhe o próprio nome</td></tr><tr><td>Um cuidador, faxineiro ou professor particular</td><td>Registra as horas a cada visita e envia um relatório</td></tr><tr><td>Um freelancer que cobra por hora</td><td>Anota o nome do cliente na observação e exporta</td></tr></tbody></table></div>
+<h2>Primeiros passos</h2>
+  <p>Se você trabalha sozinho, basta tocar em Registrar entrada. Se há várias pessoas, adicione os nomes, e cada uma escolhe o próprio nome antes de tocar. O botão verde registra uma entrada e fica vermelho até você registrar a saída. Você pode registrar saída e entrada várias vezes no mesmo dia, por exemplo para um intervalo, e cada período é contado separadamente.</p>
+<h2>Onde os dados são guardados</h2>
+  <p>Tudo fica guardado somente no navegador do seu aparelho. Nada é enviado a um servidor, e não vemos nomes nem horas. Isso significa que quem apagar os dados de navegação, navegar em modo privado ou trocar de celular perderá os registros. Por isso, é bom tocar em Fazer backup em arquivo uma vez por semana e guardar o arquivo.</p>
+<h2>Um turno que passa da meia-noite</h2>
+  <p>Se você registrou a entrada à noite e a saída depois da meia-noite, registre normalmente e as horas serão calculadas corretamente. O período é registrado na data da entrada. No lançamento manual também, um horário de saída anterior ao horário de entrada é contado como o dia seguinte.</p>
+<h2>Esqueci de registrar a entrada</h2>
+  <p>Adicione um lançamento manual com data, entrada e saída, ou toque no lápis ao lado de um registro existente e corrija-o. Um registro com mais de dezesseis horas é sinalizado com uma observação, para que você não conte uma noite inteira por engano.</p>
+<h2>Exportação para Excel e impressão</h2>
+  <p>O botão de exportar baixa um arquivo CSV que abre no Excel e no Google Planilhas em hebraico, com uma coluna de horas em decimal para o cálculo do pagamento e uma linha de resumo. O botão de imprimir imprime somente o relatório mensal, e você pode salvá-lo como PDF e enviá-lo.</p>
+<h2>Cálculo de pagamento e horas extras</h2>
+  <p>O relatório conta as horas e não calcula o pagamento. Para calcular os adicionais de horas extras de 125% e 150%, o site tem a calculadora de horas extras, além de uma calculadora de horas de trabalho para a semana inteira. Vale a pena comparar os valores do seu holerite com o relatório.</p>
+<h2>O que diz a lei</h2>
+  <p>Pela Lei das Horas de Trabalho e Descanso, o empregador deve manter um registro das horas trabalhadas. Como esses registros são feitos, e se um determinado registro é suficiente, depende das circunstâncias, por isso o empregador deve verificar isso com um consultor ou contador. Esta ferramenta serve para um controle simples e não substitui uma orientação profissional. Ela não tem identificação biométrica nem bloqueio contra edições.</p>
+<h2>Em que se diferencia de um sistema de ponto pago</h2>
+  <p>Os sistemas comerciais oferecem relógio de parede, registro de localização, aprovações de gerentes e integração com software de folha de pagamento. Se você precisa disso, vale a pena pagar. Se precisa saber quantas horas trabalhou neste mês, ou gerenciar três funcionários sem contrato e sem assinatura, esta página basta.</p>
+<h2>Dicas para usar bem</h2>
+  <p>Adicione a página à tela inicial do seu celular para abri-la com um toque. Em uma empresa, deixe um tablet ou um celular antigo aberto na entrada. Defina um dia por mês em que cada funcionário revise o próprio relatório e confirme, e envie o arquivo a ele. Assim, as divergências são resolvidas enquanto as lembranças ainda estão frescas.</p>
+<h2>E se você trabalha em mais de um lugar</h2>
+  <p>Você pode cadastrar cada local de trabalho como um nome separado, por exemplo escritório e aulas particulares, e obter um relatório para cada um.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/kesef/shaot-avoda/">Calculadora de horas de trabalho</a> · <a class="gold" href="/kesef/shaot-nosafot/">Calculadora de horas extras</a> · <a class="gold" href="/kesef/tlush/">Conferidor de holerite</a> · <a class="gold" href="/kelim/shikum/shaot/">Relatório de horas de cuidador</a> · <a class="gold" href="/kelim/asakim/">Todas as ferramentas para empresas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O relógio de ponto é realmente grátis?</summary><p>Sim. Sem pagamento, sem cadastro, sem anúncios e sem limite de tempo ou de funcionários.</p></details>
+  <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona no navegador, em celulares e computadores.</p></details>
+  <details><summary>Quantos funcionários posso cadastrar?</summary><p>Quantos forem necessários. Cada nome tem seu próprio relatório mensal.</p></details>
+  <details><summary>Os dados sincronizam entre dois dispositivos?</summary><p>Não. Cada dispositivo guarda os próprios dados. Você pode transferi-los usando backup e restauração.</p></details>
+  <details><summary>Posso corrigir um horário registrado errado?</summary><p>Sim, tocando no lápis ao lado da linha.</p></details>
+  <details><summary>O relatório serve para entregar ao contador?</summary><p>Ele inclui data, entrada, saída e total de horas, além de um arquivo CSV. Confirme com seu contador se isso é suficiente para o que ele precisa.</p></details>
+  <details><summary>Existe relógio de ponto para computador?</summary><p>Sim, a mesma página funciona também no computador, sem instalação.</p></details>
+</section>
+<!--/seo-txt-->

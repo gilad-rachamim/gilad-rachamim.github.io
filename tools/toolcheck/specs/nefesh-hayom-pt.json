@@ -1,0 +1,33 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/nefesh/hayom/pt/",
+ "steps": [
+  {
+   "fill": "#f-in",
+   "value": "Ana"
+  },
+  {
+   "fill": "#f-step",
+   "value": "Ana"
+  },
+  {
+   "fill": "#join-form > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#j-name",
+   "value": "Ana"
+  },
+  {
+   "click": "#focus-form > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "🌱 Você já veio"
+ },
+ "inherit": false,
+ "timeout": 20
+}

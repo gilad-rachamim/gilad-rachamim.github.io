@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mevi/pt/",
+ "steps": [
+  {
+   "fill": "#mv-t",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mv-w",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mv-new",
+   "value": "Ana"
+  },
+  {
+   "click": "#mv-add > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "esek",
+ "nav": "prospekt",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "esek_prospekt_pt",
+ "title": "Criador de Folhetos Grátis | Ferramentas para Negócios",
+ "description": "Crie folhetos grátis para seu negócio ou projeto: preencha um formulário curto e baixe a arte com QR code em PDF ou imagem. Sem cadastro, experimente agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como faço um folheto sozinho e de graça?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha um nome, uma descrição e os benefícios, escolha as cores e baixe uma imagem ou PDF. Sem cadastro e sem pagamento.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto custa fazer o design de um folheto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aqui é grátis. Com um designer, o preço depende do escopo, e vale pedir um orçamento antes.\"}}, {\"@type\": \"Question\", \"name\": \"Posso salvar como PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Clique em imprimir e escolha \\\"Salvar como PDF\\\" na janela.\"}}, {\"@type\": \"Question\", \"name\": \"Posso adicionar logo e QR code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Você pode escolher um ícone e acrescentar um link que vira QR code no rodapé da página.\"}}, {\"@type\": \"Question\", \"name\": \"Também serve para uma ONG ou um projeto de chéssed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O primeiro exemplo da página é exatamente esse tipo de projeto.\"}}, {\"@type\": \"Question\", \"name\": \"Você guarda as informações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Tudo fica no seu navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-pt.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/mizam-core-pt.js\" defer></script><script src=\"/assets/mizam-prospekt-pt.js\" defer></script>",
+ "og_title": "Design de folheto grátis em hebraico",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Design de folheto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Design Grátis de Panfleto e Folheto para Seu Negócio</h1>
+  <p class="sub">Preencha um formulário curto e veja sua página tomar forma. Baixe, publique como status ou imprima.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pr-tpl-l">Comece com um modelo pronto</span><div class="mz-picks" id="pr-tpl" role="group" aria-labelledby="pr-tpl-l"></div>
+<div class="field"><label for="pr-logo">Tem um logo? Envie (ele fica com você)</label><input id="pr-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="pr-logo-x" hidden>Remover o logo</button></div>
+<div class="es-row"><div class="field"><label for="pr-name">Nome do negócio ou projeto</label><input id="pr-name" type="text" maxlength="30" placeholder="" value="הבית הפתוח"></div><div class="field"><label for="pr-slogan">Linha abaixo do nome</label><input id="pr-slogan" type="text" maxlength="60" placeholder="" value="מקום חם לכל אחד ואחת"></div></div>
+<div class="field"><label for="pr-about">Sobre o projeto em algumas frases</label><textarea id="pr-about" rows="3" maxlength="260" placeholder="">Estamos abrindo um lar comunitário no bairro para quem precisa de uma refeição quente, de um ouvido atento e de boa companhia. Voluntários de todas as idades são bem-vindos para participar.</textarea></div>
+<div class="es-row"><div class="field"><label for="pr-b1">Benefício 1</label><input id="pr-b1" type="text" maxlength="60" placeholder="" value="ארוחה חמה פעמיים בשבוע"></div><div class="field"><label for="pr-b2">Benefício 2</label><input id="pr-b2" type="text" maxlength="60" placeholder="" value="בלי הרשמה ובלי תשלום"></div></div><div class="es-row"><div class="field"><label for="pr-b3">Benefício 3</label><input id="pr-b3" type="text" maxlength="60" placeholder="" value="צוות מתנדבים מלווה"></div><div class="field"><label for="pr-b4">Benefício 4</label><input id="pr-b4" type="text" maxlength="60" placeholder="" value="כניסה נגישה לכולם"></div></div>
+<div class="es-row"><div class="field"><label for="pr-cta">Chamada para ação</label><input id="pr-cta" type="text" maxlength="30" placeholder="" value="בואו להצטרף!"></div><div class="field"><label for="pr-contact">Telefone, endereço ou e-mail</label><input id="pr-contact" type="text" maxlength="70" placeholder="" value="050-0000000 · רחוב הגפן 3"></div></div>
+<div class="field"><label for="pr-link">Link (aparecerá como QR code)</label><input id="pr-link" type="url" maxlength="200" placeholder="https://" dir="ltr"></div>
+<div class="field"><label for="pr-size">Tamanho</label><select id="pr-size"><option value="a4">Página A4 (para impressão)</option><option value="story">Vertical (status)</option><option value="square">Quadrado (grupos, post)</option></select></div>
+<span class="mz-label" id="pr-pals-l">Cores</span><div class="mz-picks" id="pr-pals" role="group" aria-labelledby="pr-pals-l"></div>
+<span class="mz-label" id="pr-icons-l">Símbolo</span><div class="mz-picks" id="pr-icons" role="group" aria-labelledby="pr-icons-l"></div>
+<span class="mz-label" id="pr-look-l">Layout dos benefícios</span><div class="mz-picks" id="pr-look" role="group" aria-labelledby="pr-look-l"></div>
+</form>
+<canvas id="pr-canvas" class="mz-canvas" width="1240" height="1754" role="img" aria-label="Prévia do folheto"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pr-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar</button> <button type="button" class="btn btn-gold btn-sm" id="pr-dl">Baixar imagem</button> <button type="button" class="btn btn-line btn-sm" id="pr-print">🖨️ Imprimir / PDF</button></div>
+<p class="mz-label">Mesmo nome e cores, continue com um toque:</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/">🎬 Vídeo animado</a><a class="btn btn-line" href="/esek/status/">📱 Post de status</a><a class="btn btn-line" href="/esek/logo/">✒️ Logo</a><a class="btn btn-line" href="/esek/tmunat-profil/">🙂 Foto de perfil</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Um folheto para seu negócio ou projeto: como fazer direito</h2>
+<h3>Como criar um folheto para negócio</h3>
+<p>Preencha o formulário e a página se monta enquanto você digita: um nome grande no topo, uma linha explicando o que você faz, algumas frases, até quatro benefícios, um botão de chamada para ação, dados de contato e um QR code. Baixe como imagem, compartilhe no WhatsApp ou imprima e salve como PDF. Criar um folheto assim leva alguns minutos em vez de alguns dias.</p>
+<h3>O que um folheto deve ter</h3>
+<ul><li><b>Um título claro</b>: o nome do negócio e o que as pessoas ganham, entendido em três segundos.</li><li><b>Três ou quatro benefícios</b>, curtos e na linguagem do cliente.</li><li><b>Prova</b>: anos de atuação, número de clientes ou um depoimento curto na linha de descrição.</li><li><b>Uma ação</b>: ligar, cadastrar-se ou visitar.</li><li><b>Uma forma de contato</b>: telefone, endereço e QR code.</li></ul>
+<h3>Folheto, panfleto, folder e anúncio: qual é a diferença</h3>
+<p><b>Um folheto</b> apresenta um negócio, projeto ou produto com certo detalhe, em uma página ou em um caderno. <b>Um panfleto</b> é uma página curta para distribuir, com uma mensagem e uma oferta especial. <b>Um folder</b> tem mais conteúdo para ler. <b>Um anúncio</b> é uma imagem para publicar na internet ou em jornal.</p>
+<p>Nesta ferramenta, o mesmo conteúdo serve para três formatos: A4 para um folheto impresso, vertical para status e quadrado para grupos. Para um anúncio de promoção com preço, existe o <a class="gold" href="/esek/mivtza/">Anúncio de promoção</a>.</p>
+<h3>Dicas de escrita</h3>
+<p>Escreva na segunda pessoa e fale com quem lê: "Você vai receber", "Venha". Comece pelo problema ou pelo benefício, não pela história do negócio. Use frases curtas. Um bom benefício é algo que pode ser verificado: "Entrega em até um dia" vale mais do que "Atendimento excelente".</p>
+<p>Antes de imprimir, leia a página em voz alta, ligue para o número que você escreveu e escaneie o QR code com o celular.</p>
+<h3>Exemplo: um folheto para um pequeno negócio que começa do zero</h3>
+<p>Digamos que você abriu uma padaria caseira. No topo da página, você escreve o nome da padaria e, abaixo, uma linha: "Chalá fresca e doces, assados na mesma manhã". Na descrição, você explica em três frases quem você é, como começou e para quem é: famílias do bairro, quem recebe em Shabat e pequenos eventos. Nos benefícios, escreva coisas que podem ser verificadas: pedidos até quarta à noite, entrega no bairro na sexta-feira, opção sem açúcar e preço conhecido de antemão.</p>
+<p>Na chamada para ação, escreva "Peça pelo WhatsApp" e acrescente o número e um link que vira QR code. Assim, quem receber a página pode escanear e enviar uma mensagem sem digitar nada. Depois de uma semana, vale perguntar aos novos clientes como conheceram você e atualizar o texto com base no que eles lembram da página.</p>
+<h3>Como imprimir</h3>
+<p>Clique em "Imprimir / PDF" e, na janela de impressão, escolha uma impressora ou "Salvar como PDF" para enviar a uma gráfica ou por e-mail. O arquivo tem tamanho A4 a 150 dpi, o suficiente para panfletos e para pendurar em um quadro de avisos.</p>
+<h3>Complete o kit do seu projeto</h3>
+<p>Comece com <a class="gold" href="/esek/logo/">criação de logo grátis</a>, continue com <a class="gold" href="/esek/animatzia/">um vídeo promocional</a> e para um <a class="gold" href="/esek/tmunat-profil/">Foto de perfil</a>. Para os clientes, há <a class="gold" href="/kelim/mismach/hatzaat-mechir/">Orçamento</a>, <a class="gold" href="/esek/qr/">QR code personalizado</a> e <a class="gold" href="/esek/tfutsa/">uma lista de e-mails</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Perguntas e respostas</h2>
+<details><summary>Como faço um folheto sozinho e de graça?</summary><p>Preencha um nome, uma descrição e os benefícios, escolha as cores e baixe uma imagem ou PDF. Sem cadastro e sem pagamento.</p></details>
+<details><summary>Quanto custa fazer o design de um folheto?</summary><p>Aqui é grátis. Com um designer, o preço depende do escopo, e vale pedir um orçamento antes.</p></details>
+<details><summary>Posso salvar como PDF?</summary><p>Sim. Clique em imprimir e escolha "Salvar como PDF" na janela.</p></details>
+<details><summary>Posso adicionar logo e QR code?</summary><p>Você pode escolher um ícone e acrescentar um link que vira QR code no rodapé da página.</p></details>
+<details><summary>Também serve para uma ONG ou um projeto de chéssed?</summary><p>Sim. O primeiro exemplo da página é exatamente esse tipo de projeto.</p></details>
+<details><summary>Você guarda as informações?</summary><p>Não. Tudo fica no seu navegador.</p></details>
+</section>
+<!--/seo-txt-->

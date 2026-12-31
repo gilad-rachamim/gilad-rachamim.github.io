@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/miunim/pt/",
+ "steps": [
+  {
+   "select": "#mu-alg",
+   "value": "insertion"
+  },
+  {
+   "select": "#mu-start",
+   "value": "nearly"
+  },
+  {
+   "fill": "#mu-n",
+   "value": "26"
+  },
+  {
+   "click": "#mu-play"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "⏸ Pausar"
+ },
+ "inherit": false,
+ "timeout": 20
+}

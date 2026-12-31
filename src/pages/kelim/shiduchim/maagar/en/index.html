@@ -1,0 +1,146 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kelim_shiduchim_maagar_en",
+ "title": "Free Marriage Database, No Matchmaker Fee | Kesher LaChaim",
+ "description": "Free shidduch database for marriage: every card is approved, contact opens only on a mutual yes. No subscription, matchmaker fees or ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the shidduch database free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Signing up, uploading a card, viewing and requesting a conversation are free. There's no subscription, no matchmaker fees and no ads. Anyone who wants can be a partner in the project, and that gives no advantage in the database.\"}}, {\"@type\": \"Question\", \"name\": \"Who sees my card?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only people whose own card has been approved, of the opposite sex, after logging in from their email. No card appears on the public page, in the sitemap or on Google. Your email and contact details are not shown.\"}}, {\"@type\": \"Question\", \"name\": \"Can I upload a card without a photo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can choose a photo visible to everyone who sees the card, a photo that opens only after you've both said yes, or a card with no photo.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get the other side's phone number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"I'd be happy to talk\\\". If the other side says yes, you each receive the contact details the other wrote on their card: phone, email, a parent or a matchmaker. Before that, they aren't revealed.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if I don't get a reply?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"After ten days without an answer the request closes, and you see only \\\"It didn't move forward this time\\\". There's no rejection message and no reason given, so that no one gets hurt.\"}}, {\"@type\": \"Question\", \"name\": \"How do I delete my details?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On your personal page you can delete the card and photo, and in your personal area you can remove yourself from the list completely. Deletion is immediate. The data disappears from the server provider's automatic backups a short while later.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-en.js\" defer></script><script src=\"/assets/shiduchim-maagar-en.js\" defer></script><script src=\"/assets/shiduchim-daf-en.js\" defer></script>",
+ "og_title": "Free Marriage Database, No Matchmaker Fee | Kesher LaChaim",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Shidduchim – a link to life",
+   "/kelim/shiduchim/"
+  ],
+  [
+   "The shidduch database",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>A free shidduch database for those looking to get married</h1>
+  <p class="sub">Cards that go through approval, and contact details that open only when you both say yes. No subscription, no matchmaker fees and no ads.</p>
+  <nav class="sh-go no-print" aria-label="Log in and sign up"><a class="sh-go-a" href="/kelim/shiduchim/kartis/?utm_source=maagar_top#sk-q">💍 Upload a card and join, free</a><a class="sh-go-b" href="#ma-login">Already registered? Enter the database</a></nav></header>
+
+<div class="mg">
+<section class="k-sec" id="mg-app" aria-label="My database" hidden>
+  <p class="sh-msg" id="mg-msg" role="status" aria-live="polite"></p>
+  <div class="sh-note" id="mg-state" aria-live="polite" hidden></div>
+  <div id="mg-main" hidden>
+    <div class="mg-tabs" id="mg-tabs" role="tablist" aria-label="Database sections">
+      <button type="button" role="tab" value="grid" aria-selected="true">Database</button>
+      <button type="button" role="tab" value="offers" aria-selected="false">My suggestions and conversations</button>
+      <button type="button" role="tab" value="card" aria-selected="false">My card</button>
+    </div>
+    <div id="mg-p-grid" role="tabpanel">
+      <details id="mg-filterbox"><summary>Filter: age, area and marital status</summary>
+        <form class="k-form" id="mg-filter" novalidate>
+          <div class="sh-two">
+            <label class="sh-f">From age<input name="ageMin" type="number" min="18" max="99" inputmode="numeric"></label>
+            <label class="sh-f">To age<input name="ageMax" type="number" min="18" max="99" inputmode="numeric"></label>
+          </div>
+          <div class="sh-f" role="group" aria-label="Area"><span>Area (you can pick several)</span><div class="sh-chips" data-f="areas"><button type="button" value="North" aria-pressed="false">North</button><button type="button" value="Haifa and the Krayot" aria-pressed="false">Haifa and the Krayot</button><button type="button" value="Sharon" aria-pressed="false">Sharon</button><button type="button" value="Center" aria-pressed="false">Center</button><button type="button" value="Jerusalem area" aria-pressed="false">Jerusalem area</button><button type="button" value="Judea and Samaria" aria-pressed="false">Judea and Samaria</button><button type="button" value="Shfela" aria-pressed="false">Shfela</button><button type="button" value="South" aria-pressed="false">South</button><button type="button" value="Outside Israel" aria-pressed="false">Outside Israel</button></div></div>
+          <div class="sh-f" role="group" aria-label="Marital status"><span>Marital status</span><div class="sh-chips" data-f="marital"><button type="button" value="Single,Single" aria-pressed="false">Single</button><button type="button" value="Divorced,Divorced" aria-pressed="false">Divorced</button><button type="button" value="Widowed,Widowed" aria-pressed="false">Widowed</button></div></div>
+          <div class="sh-row"><button type="submit" class="sh-big">Show</button><button type="button" class="sh-link" id="mg-clear">Clear filters</button></div>
+        </form>
+      </details>
+      <p class="sh-demo" id="mg-small" hidden></p>
+      <p class="sh-demo">We're just getting started. Every card is checked personally, and more people are joining. It's worth coming back.</p>
+      <div class="mg-grid" id="mg-grid"></div>
+      <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">Clear filters</button></div></div>
+      <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>More cards</button></div>
+      <div class="sh-note" style="margin-top:1rem"><b>Haven't found them yet?</b> The person who's missing here is among your friends.<div data-sh-invite="maagar" style="margin-top:.6rem"></div></div>
+      <p class="sh-demo">☕ Met through the database? 50 ₪ for coffee on your first date is on me, plus a personal gift for each of you. Write to me.</p>
+    </div>
+    <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
+    <div id="mg-p-card" role="tabpanel" hidden>
+      <div class="k-form">
+        <p>You can edit the card, hide the photo or delete them on your personal page.</p>
+        <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/sheli/#mycard">To my personal page</a><button type="button" class="btn btn-line" id="mg-taken">I'm taken at the moment, hide me</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="mg-sheet" id="mg-sheet" aria-labelledby="mg-sheet-h"><div id="mg-sheet-body"></div></dialog>
+
+<section class="k-sec" id="mg-out" aria-labelledby="mg-in-h">
+  <h2 id="mg-in-h">Log in to the shidduch database</h2>
+  <form class="k-form" id="ma-login" novalidate>
+    <label class="sh-f">Already signed up? We'll send a login link, no password needed<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com"></label>
+    <div class="sh-row"><button type="submit" class="sh-big">Send me a login link</button></div>
+    <p class="sh-msg" id="ma-login-msg" role="status"></p>
+  </form>
+  <div class="sh-row" style="margin-top:.7rem"><a class="btn btn-line" id="mg-join" href="/kelim/shiduchim/#join">Not on the list yet? Join for free</a></div>
+</section>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/review/" lang="en" dir="ltr" rel="nofollow">For reviewers</a></p>
+
+<section class="k-sec" aria-labelledby="mg-how-h">
+  <h2 id="mg-how-h">How it works, in four steps</h2>
+  <ol class="sh-steps">
+    <li><b>Join the list</b> Email, age and area. Ages 18 and up, and only those looking to get married.</li>
+    <li><b>Build a card and upload it</b> In the <a class="gold" href="/kelim/shiduchim/kartis/">Shidduch card builder</a> Answer one question per screen. The card is approved before anyone sees it.</li>
+    <li><b>View cards and filter</b> By age, area and marital status. You see only approved cards of the opposite sex.</li>
+    <li><b>Tap "I'd be happy to talk"</b> If the other side says yes too, the contact details open to you both. Until then they stay hidden.</li>
+  </ol>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-ex-h">
+  <h2 id="mg-ex-h">This is what a shidduch card looks like in the database</h2>
+  <div class="mg-sample"><div class="mg-tile">
+    <div class="mg-ph">Photo after mutual approval</div>
+    <span class="mg-tx"><b>Noa</b><span>26 · Modiin</span><span>Religious Zionist · Single</span><span class="mg-tag">Example only</span></span>
+  </div></div>
+  <p class="sh-demo">This is an example, not a real person. Tapping a real card also shows occupation, family, a bit about me and what they're looking for.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-safe-h">
+  <h2 id="mg-safe-h">Safe here: what protects you</h2>
+  <ul class="sh-q" style="columns:1">
+    <li>Ages 18 and up only, and for the purpose of marriage only.</li>
+    <li>Every card and every photo is approved before being shown.</li>
+    <li>You can report or block on every card. Two reports from different people hide the card until it's reviewed.</li>
+    <li>The photo is shown with the viewer's code, to deter passing it on. Screenshots can't be prevented, so upload only what you're comfortable having seen.</li>
+    <li>There's no chat on the site and no payment, and we don't verify ID cards. Check before you meet.</li>
+    <li>Delete with one tap, at any moment.</li>
+    <li>First date – in a public place, and tell someone close where you're going.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-diff-h">
+  <h2 id="mg-diff-h">What's different from other shidduch databases</h2>
+  <p>Some shidduch databases charge a subscription, and some matchmakers charge matchmaking fees. This is a chesed project, not for profit: no payment at any stage and no ads. The database is open to everyone looking for a relationship that leads to marriage: religious, traditional and secular, single, divorced and widowed, including those on their second time around.</p>
+  <p>The database is just getting started, and we say so openly. It has been open since December 13, 2026. Everyone who joins and invites a friend improves everyone's chances.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-faq-h">
+  <h2 id="mg-faq-h">Questions and answers about the shidduch database</h2>
+  <details><summary>Is the shidduch database free?</summary><p>Yes. Signing up, uploading a card, viewing and requesting a conversation are free. There's no subscription, no matchmaker fees and no ads. Anyone who wants can be a partner in the project, and that gives no advantage in the database.</p></details>
+  <details><summary>Who sees my card?</summary><p>Only people whose own card has been approved, of the opposite sex, after logging in from their email. No card appears on the public page, in the sitemap or on Google. Your email and contact details are not shown.</p></details>
+  <details><summary>Can I upload a card without a photo?</summary><p>Yes. You can choose a photo visible to everyone who sees the card, a photo that opens only after you've both said yes, or a card with no photo.</p></details>
+  <details><summary>How do I get the other side's phone number?</summary><p>Tap "I'd be happy to talk". If the other side says yes, you each receive the contact details the other wrote on their card: phone, email, a parent or a matchmaker. Before that, they aren't revealed.</p></details>
+  <details><summary>What happens if I don't get a reply?</summary><p>After ten days without an answer the request closes, and you see only "It didn't move forward this time". There's no rejection message and no reason given, so that no one gets hurt.</p></details>
+  <details><summary>How do I delete my details?</summary><p>On your personal page you can delete the card and photo, and in your personal area you can remove yourself from the list completely. Deletion is immediate. The data disappears from the server provider's automatic backups a short while later.</p></details>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-more-h">
+  <h2 id="mg-more-h">More shidduch tools</h2>
+  <div class="sh-row">
+    <a class="btn btn-line" href="/kelim/shiduchim/">Kesher LaChaim shidduch site</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/kartis/">Shidduch card to fill in</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/tmuna/">Photo for your shidduch card</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/hodaa-rishona/">First message</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/livui/">Dating guidance: questions for a date</a>
+  </div>
+</section>
+</div>
+
+
+<ol class="sh-steps"><li><b>1</b>Fill in a card</li><li><b>2</b>Submit it for approval</li><li><b>3</b>Once approved, you enter the database</li></ol>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">Kesher LaChaim terms of use</a> · <a class="gold" href="/kelim/pratiut/#kesher">Privacy</a></p>

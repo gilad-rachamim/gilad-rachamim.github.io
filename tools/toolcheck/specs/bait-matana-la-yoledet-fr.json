@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/la-yoledet/fr/",
+ "steps": [
+  {
+   "select": "#g101g-who",
+   "value": "b"
+  },
+  {
+   "select": "#g101g-bud",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Emmener les aînés au parc pend"
+ },
+ "inherit": false,
+ "timeout": 20
+}

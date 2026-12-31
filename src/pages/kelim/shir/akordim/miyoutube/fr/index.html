@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_akordim_yt_fr",
+ "title": "Accords de chansons et YouTube, essayez | Gilad Rachamim",
+ "description": "Trouvez les accords d'une chanson : collez un lien YouTube et obtenez un brouillon de paroles et d'accords à corriger. Essayez maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir-akordim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment trouver les accords d'une chanson sur YouTube ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le lien YouTube dans la zone en haut de la page et cliquez sur « Trouver les accords ». La page envoie le lien au serveur, prépare la chanson, puis affiche les paroles avec les accords dans un éditeur, où vous pouvez corriger, changer la tonalité et imprimer.\"}}, {\"@type\": \"Question\", \"name\": \"Les accords sont-ils précis ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le résultat est un brouillon. Environ 70 % des accords sont justes, et moins dans certaines chansons. Il est conseillé de jouer avec l'enregistrement et de corriger ce qui ne sonne pas juste, directement dans la zone de texte.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps cela prend-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour une chanson déjà dans la base, la reconnaissance des accords prend généralement 2 à 4 minutes. Une nouvelle chanson doit d'abord être préparée, ce qui prend généralement 3 à 6 minutes, puis vient la reconnaissance des accords.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de chansons puis-je reconnaître par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 3 nouvelles reconnaissances par jour et par appareil. Il existe aussi une limite quotidienne par réseau internet et pour l'ensemble du site. Une chanson déjà reconnue une fois s'ouvre à nouveau sans compter dans la limite.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qui est envoyé au serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nom de la chanson ou le lien que vous avez saisi est envoyé au serveur, car c'est là que la préparation et la reconnaissance ont lieu. Les corrections de paroles, si vous en envoyez, sont aussi transmises au serveur. Les modifications d'accords faites dans l'éditeur après le résultat sont enregistrées dans votre navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le message indique-t-il qu'aucune parole n'a été trouvée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La reconnaissance associe les accords à des paroles synchronisées. Dans une section instrumentale, ou un enregistrement où le chant n'est pas clair, cela est impossible. Essayez une autre interprétation de la même chanson.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription ni publicité, dans la limite quotidienne. Cela fait partie du projet d'outils de Gilad Rachamim, un projet de chessed (bonté) à but non lucratif.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-akordim-fr.js\" defer></script><script src=\"/assets/shir-akordim-miyoutube-fr.js\" defer></script>",
+ "og_title": "Trouver les accords d'une chanson – essayez maintenant",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Accords guitare",
+   "/kelim/shir/akordim/fr/"
+  ],
+  [
+   "Trouver les accords d'une chanson",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Recherche d'accords pour chansons et YouTube</h1>
+  <p class="sub">Tapez le nom d'une chanson ou collez un lien YouTube : obtenez paroles et accords en brouillon à corriger. Gratuit, sans inscription ni publicité.</p>
+</header>
+
+<div class="tool ak-yt" id="yt">
+  <form id="yt-form" class="ak-edit" novalidate>
+    <label for="yt-q">Nom de la chanson et chanteur, ou lien YouTube</label>
+    <input id="yt-q" type="text" maxlength="300" autocomplete="off" dir="auto" placeholder="Lien YouTube, ou nom de la chanson et chanteur">
+    <div class="ak-row"><button type="submit" class="btn btn-gold">🎸 Trouver les accords</button></div>
+  </form>
+  <p class="ak-note">Le résultat est un brouillon : environ 70 % des accords sont justes. Jusqu'à 3 nouvelles reconnaissances par jour et par appareil. Le nom ou le lien est envoyé au serveur pour la reconnaissance.</p>
+  <div id="yt-status" aria-live="polite"></div>
+</div>
+
+<div id="yt-result" hidden>
+  <p class="ak-note"><b>Ceci est un brouillon.</b> Jouez avec l'enregistrement et corrigez les accords dans la zone située sous la chanson. La même chanson est aussi ouverte dans <a href="/kelim/shir/akordim/">Accords de chansons</a>, où vous pouvez continuer à modifier, imprimer et sauvegarder.</p>
+  <div class="tool ak-tool" id="yt-ed" data-akordim data-editable data-id="miyoutube" data-note="Vos modifications sont enregistrées uniquement dans votre navigateur."></div>
+</div>
+
+<section class="k-sec" aria-labelledby="yt-ex-h">
+  <h2 id="yt-ex-h">Exemple complet : accords de Hatikvah</h2>
+  <p class="lead2">Voici à quoi ressemble une chanson avec les accords en place. Vous pouvez changer la tonalité, demander une version facile et écouter. Les accords de cet exemple ont été écrits à la main, et non par reconnaissance automatique.</p>
+  <div class="tool ak-tool" data-akordim data-id="miyt-ex" data-title="Hatikvah">
+<pre class="ak-src" dir="rtl">[Dm]Kol od balevav p[Gm]eni[Dm]mah
+[Gm]Nefesh y[Dm]ehudi [A]homi[Dm]yah
+Ul[Dm]fa'atei mizrach k[Gm]adi[Dm]mah
+[Gm]Ayin l[Dm]etziyon [A]tzofi[Dm]yah
+
+[Dm]Od lo avdah [C]tikvat[F]enu
+[Dm]Hatikvah bat [C]shnot alpa[F]yim
+[C]Lihyot am [F]chofshi [Gm]be'ar[Dm]tzenu
+[Gm]Eretz [Dm]tziyon vi[A]yerushala[Dm]yim</pre>
+<p class="ak-src-note">Chanson d'exemple : Hatikvah. Paroles : Naftali Herz Imber (mort en 1909), mélodie traditionnelle arrangée par Shmuel Cohen (mort en 1940) – domaine public. Texte des paroles d'après <a href="https://he.wikisource.org/wiki/%D7%94%D7%AA%D7%A7%D7%95%D7%95%D7%94" rel="noopener" target="_blank">Wikisource hébreu (en hébreu)</a>. Les accords ont été écrits ici et vérifiés sur la partition de la mélodie.</p>
+  </div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Trouver les accords d'une chanson : le fonctionnement</h2>
+  <p>Vous avez entendu une chanson et voulez la jouer, mais vous n'avez pas les accords. Au lieu de passer une heure à les trouver à l'oreille avec votre guitare, tapez le nom de la chanson ou collez un lien, et l'outil écoute l'enregistrement et propose des accords. Le résultat se présente sous forme de lignes de paroles avec les accords intégrés, chaque accord placé à côté du mot où l'on change. Cela vous fait gagner l'essentiel du travail et vous laisse la partie agréable : jouer, écouter et corriger.</p>
+  <h3>Trois étapes</h3>
+  <p>D'abord, tapez le nom d'une chanson dans la zone en haut de la page, de préférence avec le nom du chanteur, ou collez un lien YouTube. Ensuite, si la chanson est dans la base, cliquez sur le bouton pour trouver les accords. Si elle est nouvelle, cliquez pour la préparer et patientez quelques minutes. Parfois, le serveur demande quel chanteur ou quelle vidéo vous voulez, ou vous demande de vérifier les paroles. À la fin, la chanson s'ouvre dans l'éditeur.</p>
+  <h3>Pourquoi la préparation d'une nouvelle chanson prend du temps</h3>
+  <p>Pour entendre les accords, la voix du chanteur doit d'abord être séparée des instruments, et les paroles doivent être alignées sur une ligne de temps. Ce sont deux opérations lourdes, réalisées sur le serveur. Une chanson déjà demandée par quelqu'un est dans la base, donc l'étape longue est évitée. Vous pouvez fermer la page en cours de route et revenir plus tard depuis le même navigateur : la demande reprendra au même point.</p>
+<h2 id="seo-yt">Accords d'une chanson YouTube : du lien à la partition</h2>
+  <p>Un lien YouTube est la façon la plus précise de demander, car il est clair quelle interprétation vous voulez. Copiez l'adresse dans la barre du navigateur, ou appuyez sur « Partager » puis « Copier le lien » dans l'application, et collez-la. Différentes interprétations d'une même chanson sont parfois dans des tonalités différentes, choisissez donc l'enregistrement avec lequel vous voulez jouer. Un enregistrement studio propre donnera généralement un meilleur résultat qu'un concert avec public.</p>
+  <h3>Quelles chansons donnent de bons résultats</h3>
+  <p>Les chansons avec un accompagnement clair à la guitare ou au piano, un rythme régulier et une progression simple donnent les meilleurs résultats. Les enregistrements avec de nombreux instruments en même temps, des chœurs puissants, des changements de tonalité ou de longues ornementations vocales sont moins précis. Les accords étendus comme maj7 ou add9 peuvent aussi apparaître sous forme d'accord plus simple. C'est acceptable pour commencer, et vous pouvez les ajouter à la main.</p>
+<h2 id="seo-fix">Comment corriger le brouillon</h2>
+  <p>Environ 70 % des accords sont justes, il vaut donc la peine de consacrer quelques minutes à la vérification. Sous la chanson, une zone de texte affiche chaque accord entre crochets, par exemple [Am]. Modifiez la lettre, supprimez un accord en trop ou déplacez-le vers un autre mot, et la chanson au-dessus se met à jour immédiatement. Si vous ne savez pas à quoi ressemble un accord, cliquez dessus pour l'entendre, et vous pouvez aussi ouvrir le <a href="/kelim/shir/akordim/milon/">Dictionnaire des accords</a>.</p>
+  <h3>Signes qu'un accord est faux</h3>
+  <p>Un accord qui sonne faux au moment du changement, un accord sans rapport qui n'apparaît qu'une seule fois dans toute la chanson, ou un changement au milieu d'un mot au lieu du début d'une mesure. Dans un refrain répété, comparez les répétitions : si à un moment il indique Fa et à un autre Rém, l'une des deux est probablement une erreur. Corrigez selon ce que vous entendez.</p>
+<h2 id="seo-easy">Version facile, capo et transposition</h2>
+  <p>Après la correction, vous pouvez adapter la chanson à vos besoins. Le bouton « Version facile » simplifie les accords et choisit une case de capo, pour que la plus grande partie de la chanson se joue avec des accords ouverts. Les boutons de demi-ton déplacent toute la chanson vers le haut ou vers le bas. Pour comprendre les cases, il y a le <a href="/kelim/shir/kapo/">Calculateur de capo</a>.</p>
+  <h3>Impression, sauvegarde et modifications</h3>
+  <p>Vous pouvez nommer la chanson, l'enregistrer dans « Mes chansons », imprimer une page propre et faire défiler automatiquement pendant que vous jouez. La même chanson est aussi ouverte sur la page <a href="/kelim/shir/akordim/">Accords de chansons</a>, et si une autre chanson s'y trouvait, elle est d'abord enregistrée dans votre liste, pour que rien ne soit écrasé.</p>
+<h2 id="seo-limits">Limite quotidienne, confidentialité et droits</h2>
+  <p>Chaque nouvelle reconnaissance fait tourner un serveur et coûte de l'argent, il y a donc une limite : jusqu'à 3 nouvelles reconnaissances par jour et par appareil, plus un plafond quotidien par réseau et pour le site. Une chanson déjà reconnue s'ouvre sans être comptée dans la limite. La reconnaissance ne fonctionne pas le Chabbat.</p>
+  <h3>Ce qui est envoyé au serveur</h3>
+  <p>Le nom de la chanson ou le lien que vous avez tapé, et aussi les corrections de paroles si vous les envoyez, sont transmis au serveur. Le navigateur garde un identifiant aléatoire pour savoir quelle chanson vous avez demandée et pour compter la limite. Aucun nom, e-mail ni inscription n'est nécessaire.</p>
+  <h3>Droits d'auteur</h3>
+  <p>Les paroles et les mélodies de nombreuses chansons sont protégées par le droit d'auteur. Le résultat est destiné à votre apprentissage et à votre pratique personnels, et ne peut pas être publié sans l'autorisation des ayants droit.</p>
+  <h3>Plus d'outils pour les musiciens</h3>
+  <p>Avant de jouer, accordez avec <a href="/kelim/shir/kivun-gitara/">l'Accordeur de guitare</a>. Pour vous entraîner à un tempo régulier, il y a le <a href="/kelim/shir/metronom/">Métronome</a>. Vous voulez chanter la même chanson ? <a href="/kelim/shir/karaoke/">Karaoké</a> affiche les paroles au bon rythme. Et vous avez écrit votre propre chanson ? <a href="/kelim/shir/lachan/">Le Compositeur</a> suggère une mélodie et des accords pour celle-ci.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment trouver les accords d'une chanson sur YouTube ?</summary><p>Collez le lien YouTube dans la zone en haut de la page et cliquez sur « Trouver les accords ». La page envoie le lien au serveur, prépare la chanson, puis affiche les paroles avec les accords dans un éditeur, où vous pouvez corriger, changer la tonalité et imprimer.</p></details>
+  <details><summary>Les accords sont-ils précis ?</summary><p>Le résultat est un brouillon. Environ 70 % des accords sont justes, et moins dans certaines chansons. Il est conseillé de jouer avec l'enregistrement et de corriger ce qui ne sonne pas juste, directement dans la zone de texte.</p></details>
+  <details><summary>Combien de temps cela prend-il ?</summary><p>Pour une chanson déjà dans la base, la reconnaissance des accords prend généralement 2 à 4 minutes. Une nouvelle chanson doit d'abord être préparée, ce qui prend généralement 3 à 6 minutes, puis vient la reconnaissance des accords.</p></details>
+  <details><summary>Combien de chansons puis-je reconnaître par jour ?</summary><p>Jusqu'à 3 nouvelles reconnaissances par jour et par appareil. Il existe aussi une limite quotidienne par réseau internet et pour l'ensemble du site. Une chanson déjà reconnue une fois s'ouvre à nouveau sans compter dans la limite.</p></details>
+  <details><summary>Qu'est-ce qui est envoyé au serveur ?</summary><p>Le nom de la chanson ou le lien que vous avez saisi est envoyé au serveur, car c'est là que la préparation et la reconnaissance ont lieu. Les corrections de paroles, si vous en envoyez, sont aussi transmises au serveur. Les modifications d'accords faites dans l'éditeur après le résultat sont enregistrées dans votre navigateur.</p></details>
+  <details><summary>Pourquoi le message indique-t-il qu'aucune parole n'a été trouvée ?</summary><p>La reconnaissance associe les accords à des paroles synchronisées. Dans une section instrumentale, ou un enregistrement où le chant n'est pas clair, cela est impossible. Essayez une autre interprétation de la même chanson.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription ni publicité, dans la limite quotidienne. Cela fait partie du projet d'outils de Gilad Rachamim, un projet de chessed (bonté) à but non lucratif.</p></details>
+</section>
+<!--/seo-txt-->

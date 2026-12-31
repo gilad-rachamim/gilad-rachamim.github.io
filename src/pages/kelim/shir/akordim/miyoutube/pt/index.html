@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shir_akordim_yt_pt",
+ "title": "Buscador de acordes de músicas e YouTube | Gilad Rachamim",
+ "description": "Encontre os acordes de uma música: cole um link do YouTube e receba um rascunho da letra e dos acordes para você corrigir. Experimente agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir-akordim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como encontro os acordes de uma música do YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cole o link do YouTube na caixa no topo da página e clique em “Encontrar acordes”. A página envia o link ao servidor, prepara a música e depois devolve a letra com os acordes em um editor, onde você pode corrigir, mudar o tom e imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"Quão precisos são os acordes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O resultado é um rascunho. Cerca de 70% dos acordes saem certos, e menos em algumas músicas. Vale a pena tocar junto com a gravação e corrigir o que não soar bem, diretamente na caixa de texto.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para uma música que já está no banco de dados, o reconhecimento dos acordes costuma levar de 2 a 4 minutos. Uma música nova precisa ser preparada primeiro, o que costuma levar de 3 a 6 minutos, e depois vem o reconhecimento dos acordes.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas músicas posso reconhecer por dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 3 novos reconhecimentos por dia por dispositivo. Também há um limite diário por rede de internet e para o site inteiro. Uma música já reconhecida abre de novo sem contar no limite.\"}}, {\"@type\": \"Question\", \"name\": \"O que é enviado ao servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O nome da música ou o link que você digitou é enviado ao servidor, pois é lá que a preparação e o reconhecimento acontecem. As correções de letra, se você enviar, também vão ao servidor. As edições de acordes feitas no editor depois do resultado ficam salvas no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Por que aparece que não foram encontradas letras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O reconhecimento associa os acordes a letras sincronizadas. Em uma parte instrumental, ou em uma gravação em que o canto não está claro, isso não é possível. Tente outra interpretação da mesma música.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios, dentro do limite diário. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade) sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-akordim-pt.js\" defer></script><script src=\"/assets/shir-akordim-miyoutube-pt.js\" defer></script>",
+ "og_title": "Encontre os acordes de uma música – experimente agora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Minha música",
+   "/kelim/shir/"
+  ],
+  [
+   "Acordes de músicas",
+   "/kelim/shir/akordim/pt/"
+  ],
+  [
+   "Encontre os acordes de uma música",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Buscador de acordes para músicas e YouTube</h1>
+  <p class="sub">Digite o nome de uma música ou cole um link do YouTube e receba a letra com os acordes como rascunho para você corrigir. Grátis, sem cadastro e sem anúncios.</p>
+</header>
+
+<div class="tool ak-yt" id="yt">
+  <form id="yt-form" class="ak-edit" novalidate>
+    <label for="yt-q">Nome da música e do cantor, ou um link do YouTube</label>
+    <input id="yt-q" type="text" maxlength="300" autocomplete="off" dir="auto" placeholder="Link do YouTube, ou nome da música e do cantor">
+    <div class="ak-row"><button type="submit" class="btn btn-gold">🎸 Encontrar acordes</button></div>
+  </form>
+  <p class="ak-note">O resultado é um rascunho: cerca de 70% dos acordes estão corretos. Até 3 novos reconhecimentos por dia por dispositivo. O nome ou o link é enviado ao servidor para o reconhecimento.</p>
+  <div id="yt-status" aria-live="polite"></div>
+</div>
+
+<div id="yt-result" hidden>
+  <p class="ak-note"><b>Isto é um rascunho.</b> Toque junto com a gravação e corrija os acordes na caixa abaixo da música. A mesma música também fica aberta em <a href="/kelim/shir/akordim/">Acordes de Músicas</a>, onde você pode continuar editando, imprimir e salvar.</p>
+  <div class="tool ak-tool" id="yt-ed" data-akordim data-editable data-id="miyoutube" data-note="Suas edições ficam salvas apenas no seu navegador."></div>
+</div>
+
+<section class="k-sec" aria-labelledby="yt-ex-h">
+  <h2 id="yt-ex-h">Exemplo completo: acordes de Hatikvá</h2>
+  <p class="lead2">É assim que uma música fica com os acordes no lugar. Você pode mudar o tom, pedir uma versão fácil e ouvir. Os acordes deste exemplo foram escritos à mão, e não pelo reconhecimento automático.</p>
+  <div class="tool ak-tool" data-akordim data-id="miyt-ex" data-title="Hatikvah">
+<pre class="ak-src" dir="rtl">[Dm]Kol od balevav p[Gm]eni[Dm]mah
+[Gm]Nefesh y[Dm]ehudi [A]homi[Dm]yah
+Ul[Dm]fa'atei mizrach k[Gm]adi[Dm]mah
+[Gm]Ayin l[Dm]etziyon [A]tzofi[Dm]yah
+
+[Dm]Od lo avdah [C]tikvat[F]enu
+[Dm]Hatikvah bat [C]shnot alpa[F]yim
+[C]Lihyot am [F]chofshi [Gm]be'ar[Dm]tzenu
+[Gm]Eretz [Dm]tziyon vi[A]yerushala[Dm]yim</pre>
+<p class="ak-src-note">Música de exemplo: Hatikvá. Letra: Naftali Herz Imber (falecido em 1909), melodia popular arranjada por Shmuel Cohen (falecido em 1940) – domínio público. Texto da letra segundo <a href="https://he.wikisource.org/wiki/%D7%94%D7%AA%D7%A7%D7%95%D7%95%D7%94" rel="noopener" target="_blank">Wikisource em hebraico</a>. Os acordes foram escritos aqui e conferidos com a partitura da melodia.</p>
+  </div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Encontrar acordes de uma música: como funciona</h2>
+  <p>Você ouviu uma música e quer tocá-la, mas não tem os acordes. Em vez de passar uma hora descobrindo de ouvido com o violão, digite o nome da música ou cole um link, e a ferramenta ouve a gravação e sugere os acordes. O resultado vem em linhas de letra com os acordes dentro, cada acorde ao lado da palavra em que você muda. Isso poupa a maior parte do trabalho e deixa a parte divertida para você: tocar, ouvir e corrigir.</p>
+  <h3>Três passos</h3>
+  <p>Primeiro, digite o nome de uma música na caixa no topo da página, de preferência com o nome do cantor, ou cole um link do YouTube. Depois, se a música estiver no banco de dados, clique no botão para encontrar os acordes. Se for nova, clique para prepará-la e aguarde alguns minutos. Às vezes o servidor pergunta de qual cantor ou de qual vídeo você está falando, ou pede para você conferir a letra. No final, a música abre no editor.</p>
+  <h3>Por que preparar uma música nova leva tempo</h3>
+  <p>Para ouvir os acordes, a voz do cantor primeiro precisa ser separada dos instrumentos, e a letra precisa ser alinhada em uma linha do tempo. As duas são operações pesadas, feitas no servidor. Uma música que alguém já pediu está no banco de dados, então a etapa longa é pulada. Você pode fechar a página no meio do caminho e voltar depois pelo mesmo navegador, e o pedido continuará do mesmo ponto.</p>
+<h2 id="seo-yt">Acordes de uma música do YouTube: do link à partitura para tocar</h2>
+  <p>Um link do YouTube é a forma mais precisa de pedir, porque fica claro exatamente qual apresentação você quer. Copie o endereço da barra do navegador, ou toque em “Compartilhar” e “Copiar link” no aplicativo, e cole. Diferentes apresentações da mesma música às vezes estão em tons diferentes, então escolha a gravação com a qual você quer tocar. Uma gravação de estúdio limpa costuma dar um resultado melhor do que um show ao vivo com plateia.</p>
+  <h3>Quais músicas saem bem</h3>
+  <p>Músicas com acompanhamento claro de violão ou piano, um ritmo constante e uma progressão simples são as que saem melhor. Gravações com muitos instrumentos ao mesmo tempo, vocais de apoio fortes, mudanças de tom ou longos ornamentos vocais saem menos precisas. Acordes estendidos, como maj7 ou add9, também podem aparecer como um acorde mais simples. Para começar, tudo bem, e você pode acrescentá-los à mão.</p>
+<h2 id="seo-fix">Como corrigir o rascunho</h2>
+  <p>Cerca de 70% dos acordes saem certos, então vale gastar alguns minutos conferindo. Abaixo da música há uma caixa de texto em que cada acorde está escrito entre colchetes, por exemplo [Am]. Troque a letra, apague um acorde extra ou mova-o para outra palavra, e a música acima se atualiza na hora. Se não tiver certeza de como um acorde soa, clique nele para ouvi-lo, e você também pode abrir o <a href="/kelim/shir/akordim/milon/">Dicionário de Acordes</a>.</p>
+  <h3>Sinais de que um acorde está errado</h3>
+  <p>Um acorde que soa dissonante no momento da troca, um acorde sem relação com o resto que aparece só uma vez na música inteira, ou uma troca no meio de uma palavra em vez de no início de um compasso. Em um refrão que se repete, compare as repetições: se numa vez aparece F e noutra Dm, provavelmente um deles está errado. Corrija de acordo com o que você ouve.</p>
+<h2 id="seo-easy">Versão fácil, capotraste e transposição</h2>
+  <p>Depois de corrigir, você pode adaptar a música como quiser. O botão “Versão fácil” simplifica os acordes e escolhe uma casa para o capotraste, então a maior parte da música é tocada com acordes abertos. Os botões de meio tom sobem e descem a música inteira de uma vez. Para entender as casas do braço, há a <a href="/kelim/shir/kapo/">Calculadora de Capotraste</a>.</p>
+  <h3>Impressão, salvamento e edição</h3>
+  <p>Você pode dar um nome à música, salvá-la em “Minhas Músicas”, imprimir uma página limpa e ativar a rolagem automática enquanto toca. A mesma música também fica aberta na página <a href="/kelim/shir/akordim/">Acordes de Músicas</a>, e se houver outra música ali, ela é salva na sua lista de músicas antes, para que nada seja sobrescrito.</p>
+<h2 id="seo-limits">Limite diário, privacidade e direitos</h2>
+  <p>Cada novo reconhecimento usa um servidor e tem custo, por isso há um limite: até 3 novos reconhecimentos por dia por dispositivo, além de um teto diário por rede e para o site. Uma música já reconhecida abre sem contar no limite. O reconhecimento não funciona no Shabat.</p>
+  <h3>O que é enviado ao servidor</h3>
+  <p>O nome da música ou o link que você digitou, e também as correções da letra, caso você as envie, vão para o servidor. O navegador guarda um identificador aleatório para saber qual música você pediu e contar o limite. Não é preciso nome, e-mail nem cadastro.</p>
+  <h3>Direitos autorais</h3>
+  <p>A letra e as melodias de muitas músicas são protegidas por direitos autorais. O resultado serve para o seu próprio estudo e para tocar, e não pode ser publicado sem a permissão dos detentores dos direitos.</p>
+  <h3>Mais ferramentas para músicos</h3>
+  <p>Antes de tocar, afine com o <a href="/kelim/shir/kivun-gitara/">Afinador de Guitarra</a>. Para praticar em um andamento constante, há o <a href="/kelim/shir/metronom/">Metrônomo</a>. Quer cantar a mesma música? <a href="/kelim/shir/karaoke/">Karaokê</a> mostra a letra no tempo certo. E escreveu uma música própria? <a href="/kelim/shir/lachan/">O Compositor</a> sugere uma melodia e acordes para ela.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como encontro os acordes de uma música do YouTube?</summary><p>Cole o link do YouTube na caixa no topo da página e clique em “Encontrar acordes”. A página envia o link ao servidor, prepara a música e depois devolve a letra com os acordes em um editor, onde você pode corrigir, mudar o tom e imprimir.</p></details>
+  <details><summary>Quão precisos são os acordes?</summary><p>O resultado é um rascunho. Cerca de 70% dos acordes saem certos, e menos em algumas músicas. Vale a pena tocar junto com a gravação e corrigir o que não soar bem, diretamente na caixa de texto.</p></details>
+  <details><summary>Quanto tempo leva?</summary><p>Para uma música que já está no banco de dados, o reconhecimento dos acordes costuma levar de 2 a 4 minutos. Uma música nova precisa ser preparada primeiro, o que costuma levar de 3 a 6 minutos, e depois vem o reconhecimento dos acordes.</p></details>
+  <details><summary>Quantas músicas posso reconhecer por dia?</summary><p>Até 3 novos reconhecimentos por dia por dispositivo. Também há um limite diário por rede de internet e para o site inteiro. Uma música já reconhecida abre de novo sem contar no limite.</p></details>
+  <details><summary>O que é enviado ao servidor?</summary><p>O nome da música ou o link que você digitou é enviado ao servidor, pois é lá que a preparação e o reconhecimento acontecem. As correções de letra, se você enviar, também vão ao servidor. As edições de acordes feitas no editor depois do resultado ficam salvas no seu navegador.</p></details>
+  <details><summary>Por que aparece que não foram encontradas letras?</summary><p>O reconhecimento associa os acordes a letras sincronizadas. Em uma parte instrumental, ou em uma gravação em que o canto não está claro, isso não é possível. Tente outra interpretação da mesma música.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios, dentro do limite diário. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade) sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->

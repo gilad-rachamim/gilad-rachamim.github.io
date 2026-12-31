@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/esek/seo/pt/",
+ "steps": [
+  {
+   "click": "#sx-go"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "É preciso informar o endereço "
+ },
+ "inherit": false,
+ "timeout": 20
+}

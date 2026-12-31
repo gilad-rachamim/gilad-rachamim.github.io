@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "mismach_bitul_iska_fr",
+ "title": "Lettre d'annulation : formulation prête avec le délai",
+ "description": "Une lettre prête à l'emploi pour annuler un achat ou un abonnement : la date limite, les frais d'annulation autorisés et un rappel en l'absence de réponse.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/bitul-iska-fr.js\" defer></script><script src=\"/assets/mismach-fr.js\" defer></script>",
+ "og_title": "Lettre d'annulation – prête en une minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documents et contrats",
+   "/kelim/mismach/fr/"
+  ],
+  [
+   "Lettre d'annulation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lettre d'annulation – prête en une minute, avec le délai</h1>
+  <p class="sub">Choisissez le type de transaction, remplissez quelques informations et obtenez une lettre d'annulation, les frais d'annulation autorisés et la dernière date pour annuler. Gratuit.</p>
+</header>
+
+<div class="tool" id="ba-tool">
+  <p class="kd-safe">Un exemple est déjà rempli : l'annulation d'un abonnement à une salle de sport. Cliquez sur ce que vous annulez, ou modifiez les informations.</p>
+  <div class="md-btns no-print" role="group" aria-label="Remplissage rapide"><button class="btn btn-line" type="button" data-quick="gym">🏋️ Salle de sport</button><button class="btn btn-line" type="button" data-quick="cell">📱 Téléphonie mobile</button><button class="btn btn-line" type="button" data-quick="net">📺 Internet et télévision</button><button class="btn btn-line" type="button" data-quick="app">💳 Application</button><button class="btn btn-line" type="button" data-quick="course">🎓 Cours périscolaire</button><button class="btn btn-line" type="button" data-quick="online">🛒 Achat en ligne</button><button class="btn btn-line" type="button" data-quick="phone">☎️ Achat conclu par téléphone</button></div>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>Type de transaction</legend><div class="md-checks" role="radiogroup" aria-label="Type de transaction"><label><input type="radio" name="type" value="ongoing" checked> 🔁 Abonnement ou service continu</label><label><input type="radio" name="type" value="remote"> 🌐 J'ai acheté en ligne ou par téléphone</label><label><input type="radio" name="type" value="store"> 🏬 J'ai acheté en magasin</label></div></fieldset>
+  <fieldset><legend>Quelle lettre</legend><div class="md-checks" role="radiogroup" aria-label="Quelle lettre"><label><input type="radio" name="mode" value="cancel" checked> ✉️ Annulation</label><label><input type="radio" name="mode" value="remind"> ⏳ Rappel – sans réponse</label><label><input type="radio" name="mode" value="over"> 💸 On continue de me prélever</label></div></fieldset>
+<div class="field"><label for="md-biz">Nom du commerce</label><input id="md-biz" name="biz" type="text" value="מועדון הכושר"></div><div class="field"><label for="md-what">Ce que vous annulez</label><input id="md-what" name="what" type="text" value="מנוי לחדר כושר"></div><div class="field"><label for="md-deal">Date de la transaction</label><input id="md-deal" name="deal" type="date" value="2026-12-15"></div><div class="field" data-k="remote store"><label for="md-got">Date de réception du produit ou du document d'information</label><input id="md-got" name="got" type="date" value=""><p class="md-hint">Peut être laissé vide</p></div><div class="field"><label for="md-price">Montant de la transaction en shekels</label><input id="md-price" name="price" type="number" inputmode="decimal" min="0" step="any" value="250"></div><div class="field" data-k="store"><label for="md-kind">Ce que vous avez acheté</label><select id="md-kind" name="kind"><option value="other" selected>Électroménager, meubles, électronique et autres</option><option value="cloth">Vêtements, chaussures ou bijoux</option></select></div><div class="field" data-k="ongoing"><label for="md-how">Mode d'envoi</label><select id="md-how" name="how"><option value="net" selected>E-mail, site web, téléphone ou WhatsApp</option><option value="mail">Lettre recommandée</option></select></div><div class="field" data-k="remind over"><label for="md-sent">Lorsque vous avez déjà notifié l'annulation</label><input id="md-sent" name="sent" type="date" value=""></div><div class="field" data-k="over"><label for="md-over">Montant encore prélevé après l'annulation</label><input id="md-over" name="over" type="text" value=""></div><fieldset><legend>Circonstances particulières</legend><div class="md-checks"><label><input type="checkbox" name="prot"> J'ai 65 ans ou plus, je suis une personne handicapée ou un nouvel immigrant</label><label><input type="checkbox" name="talk"> Il y a eu un échange avec l'entreprise avant la transaction</label><label><input type="checkbox" name="defect"> Le produit est défectueux, non conforme à la description ou n'a pas été livré</label><label><input type="checkbox" name="travel"> Vacances, hôtel, événement ou divertissement</label></div></fieldset>
+  <fieldset><legend>Vos informations</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Nom complet</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-pid">Carte d'identité</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Téléphone</label><input id="md-phone" name="phone" type="text" value=""></div><div class="field"><label for="md-addr">Adresse</label><input id="md-addr" name="addr" type="text" value=""></div><div class="field"><label for="md-num">Numéro de client ou de commande</label><input id="md-num" name="num" type="text" value=""></div><div class="field"><label for="md-to">E-mail ou adresse de l'entreprise</label><input id="md-to" name="to" type="text" value=""></div><div class="field wide"><label for="md-reason">Motif (facultatif)</label><input id="md-reason" name="reason" type="text" value=""></div></div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Imprimer ou enregistrer en PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Télécharger le fichier Word</button><button class="btn btn-line" type="button" id="md-copy">📋 Copier et envoyer</button><button class="btn btn-line" type="button" id="md-clear">🧹 Effacer l'exemple</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Votre lettre"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="ba-ics">📅 Rappel dans l'agenda pour vérifier le remboursement</button></p>
+</div>
+
+<div class="seo-txt no-print">
+<h2>Comment annuler une transaction selon la loi sur la protection du consommateur</h2>
+<p>Envoyez à l'entreprise un avis d'annulation clair. Vous pouvez le faire par téléphone, lettre recommandée, e-mail, fax ou site web (pour une transaction en ligne), et en magasin aussi oralement. Il est toujours préférable de le faire par écrit, afin de garder une preuve. L'avis doit comporter vos nom et prénom complets, votre numéro de carte d'identité et ce que vous annulez.</p>
+<h2>Annulation sous 14 jours : achat en ligne ou par téléphone</h2>
+<p>Dans le cas d'un achat à distance, un produit peut être annulé à compter de la date de la transaction jusqu'à 14 jours après la réception du produit ou du document d'information, la date la plus tardive étant retenue. Pour un service – 14 jours à compter de la transaction. Le remboursement est effectué sous 14 jours.</p>
+<h2>Frais d'annulation : montant maximal</h2>
+<p>5 % du prix de la transaction ou 100 ₪ – <b>le montant le moins élevé</b>. Lorsque vous annulez en raison d'un défaut, d'une non-conformité ou d'une non-livraison, aucun frais d'annulation n'est dû.</p>
+<h2>Annuler un abonnement à une salle de sport, à la téléphonie mobile ou à une application</h2>
+<p>Une transaction continue peut être annulée à tout moment. Les prélèvements cessent dans les 3 jours ouvrables suivant l'avis, ou dans les 6 jours en cas d'envoi en lettre recommandée. L'argent versé d'avance pour une période non utilisée est remboursé. Une pénalité de sortie n'est autorisée que si le contrat la prévoit et qu'elle est raisonnable, et les contrats de télécommunications conclus à partir d'août 2011 ne prévoient aucune pénalité.</p>
+<h2>Personnes âgées, personnes handicapées et nouveaux immigrants</h2>
+<p>Les personnes âgées de 65 ans et plus, les personnes handicapées et les nouveaux immigrants (certificat datant des cinq dernières années) peuvent annuler dans un délai de 4 mois. Dans le cas d'une vente à distance, cela ne s'applique que s'il y a eu un échange avec le vendeur, et le vendeur peut demander à voir un certificat.</p>
+<h2>Retourner un produit acheté en magasin</h2>
+<p>Selon la réglementation, un produit d'une valeur supérieure à 50 ₪ qui n'a pas été endommagé ni utilisé : vêtements, chaussures et bijoux jusqu'à 3 000 ₪ – dans les deux jours ; meubles, électroménager, électronique et montres – dans les 14 jours. Aucun retour pour les aliments, les compléments alimentaires, les sous-vêtements, les vacances à l'étranger et les produits sur mesure.</p>
+<h2>Ce qui ne peut pas être annulé</h2>
+<ul><li>Denrées périssables (produits frais, fleurs).</li><li>Un produit fabriqué spécialement pour vous.</li><li>Un produit copiable (disque, logiciel) dont l'emballage a été ouvert.</li><li>Contenu numérique déjà livré.</li></ul>
+<h2>L'entreprise refuse d'annuler ? Étapes suivantes</h2>
+<ol><li>Envoyez la lettre de rappel depuis cet outil, avec la date du premier avis.</li><li>Si les prélèvements continuent – envoyez une demande de remboursement et contactez l'organisme de votre carte bancaire.</li><li>Contactez l'Autorité de protection du consommateur et de la concurrence loyale.</li><li>Vous pouvez déposer une plainte <a href="/bait/mismachim/tvia-ktana/">Petite créance</a>. Une infraction donne lieu à des dommages-intérêts punitifs pouvant aller jusqu'à 10 000 ₪, et en général il faut d'abord adresser une mise en demeure écrite.</li></ol>
+<h2>Outils utiles</h2>
+<ul><li><a href="/kelim/mismach/pitzui-tisa/">Indemnisation en cas de vol retardé ou annulé</a>.</li><li><a href="/kesef/minuyim/">Gestion des abonnements</a> : le coût annuel de l'ensemble de vos abonnements.</li><li><a href="/bait/mismachim/tvia-ktana/">Petite créance : frais et projet</a>.</li><li><a href="/kelim/tochen/mail/">Rédaction d'e-mails</a> à toute fin.</li><li><a href="/kelim/mismach/">Tous les générateurs de documents</a>.</li><li><a href="/kelim/machshev/chatima/">Signer un PDF</a>.</li></ul>
+<p class="md-hint">Sources : loi sur la protection du consommateur, 5741-1981 (articles 13D, 14C, 14C1, 14E, 31A) et réglementation sur l'annulation des transactions. Vérifié le 26 décembre 2026. Il s'agit d'un modèle de lettre et non d'un avis juridique.</p>
+
+<h2>Questions et réponses</h2>
+<h3>Combien de temps avez-vous pour annuler une transaction ?</h3>
+<p>Pour un achat en ligne ou par téléphone : 14 jours. Pour un abonnement ou un service continu : à tout moment. Personnes âgées de 65 ans et plus, personnes handicapées et nouveaux immigrants : 4 mois, selon les conditions fixées par la loi.</p>
+<h3>Quels frais d'annulation peut-on réclamer ?</h3>
+<p>Jusqu'à 5 % du prix ou 100 ₪, le montant le plus bas étant retenu. En cas d'annulation pour défaut ou non-livraison : aucuns frais d'annulation.</p>
+<h3>Peut-on résilier un abonnement à une salle de sport ?</h3>
+<p>Oui. Il s'agit d'une transaction continue : notifiez par écrit, et les prélèvements cessent dans un délai de 3 jours ouvrables (6 par lettre recommandée).</p>
+<h3>Dois-je envoyer cela par lettre recommandée ?</h3>
+<p>Non. L'email, le téléphone ou le site internet sont également acceptés. Conservez une preuve : une capture d'écran ou un accusé de réception.</p>
+<h3>L'entreprise continue de prélever après mon annulation. Que faire ?</h3>
+<p>Envoyez une demande de remboursement (un modèle de texte est disponible ici), demandez à votre société de carte de crédit de contester le prélèvement et, si nécessaire, saisissez le tribunal des petites créances.</p>
+<h3>Peut-on annuler une transaction effectuée par téléphone ?</h3>
+<p>Oui. Une transaction effectuée par téléphone ou en ligne peut être annulée dans un délai de 14 jours. Pour un produit, le délai court à partir de la réception du produit ou du document d'information, selon la date la plus tardive ; pour un service, à partir de la date de la transaction. Il existe des exceptions, et les frais d'annulation sont de 5 % maximum ou 100 ₪, le montant le plus bas étant retenu.</p>
+<h3>Peut-on annuler un achat effectué en magasin ?</h3>
+<p>Pour de nombreux produits, oui, selon les conditions de la réglementation sur l'annulation des transactions : un produit non endommagé et non utilisé, dans un délai de deux jours ou de 14 jours selon le type de produit.</p>
+<h3>Mes coordonnées sont-elles envoyées au site internet ?</h3>
+<p>Non. La lettre est rédigée dans votre navigateur, et aucune coordonnée n'est envoyée ni enregistrée.</p>
+</div>

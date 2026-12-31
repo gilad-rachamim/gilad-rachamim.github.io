@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mismach_bitul_iska_en",
+ "title": "Cancellation Letter: Ready Wording With the Deadline",
+ "description": "A ready letter to cancel a purchase or subscription: the final deadline, permitted cancellation fees and a reminder if there's no reply.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/bitul-iska-en.js\" defer></script><script src=\"/assets/mismach-en.js\" defer></script>",
+ "og_title": "Cancellation Letter – Ready in a Minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documents and contracts",
+   "/kelim/mismach/en/"
+  ],
+  [
+   "Cancellation letter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cancellation letter – ready in a minute, with the deadline</h1>
+  <p class="sub">Choose the type of transaction, fill in a few details, and get a cancellation letter, the permitted cancellation fee and the last date to cancel. Free.</p>
+</header>
+
+<div class="tool" id="ba-tool">
+  <p class="kd-safe">An example is already filled in: canceling a gym membership. Click what you're canceling, or change the details.</p>
+  <div class="md-btns no-print" role="group" aria-label="Quick fill"><button class="btn btn-line" type="button" data-quick="gym">🏋️ Gym</button><button class="btn btn-line" type="button" data-quick="cell">📱 Cellular</button><button class="btn btn-line" type="button" data-quick="net">📺 Internet and TV</button><button class="btn btn-line" type="button" data-quick="app">💳 App</button><button class="btn btn-line" type="button" data-quick="course">🎓 After-school class</button><button class="btn btn-line" type="button" data-quick="online">🛒 Online purchase</button><button class="btn btn-line" type="button" data-quick="phone">☎️ Deal made by phone</button></div>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>Type of transaction</legend><div class="md-checks" role="radiogroup" aria-label="Type of transaction"><label><input type="radio" name="type" value="ongoing" checked> 🔁 Subscription or ongoing service</label><label><input type="radio" name="type" value="remote"> 🌐 I bought online or by phone</label><label><input type="radio" name="type" value="store"> 🏬 I bought in a store</label></div></fieldset>
+  <fieldset><legend>Which letter</legend><div class="md-checks" role="radiogroup" aria-label="Which letter"><label><input type="radio" name="mode" value="cancel" checked> ✉️ Cancellation</label><label><input type="radio" name="mode" value="remind"> ⏳ Reminder – no reply</label><label><input type="radio" name="mode" value="over"> 💸 They kept charging</label></div></fieldset>
+<div class="field"><label for="md-biz">Business name</label><input id="md-biz" name="biz" type="text" value="מועדון הכושר"></div><div class="field"><label for="md-what">What you're canceling</label><input id="md-what" name="what" type="text" value="מנוי לחדר כושר"></div><div class="field"><label for="md-deal">Transaction date</label><input id="md-deal" name="deal" type="date" value="2026-12-15"></div><div class="field" data-k="remote store"><label for="md-got">When you received the product or the disclosure document</label><input id="md-got" name="got" type="date" value=""><p class="md-hint">Can be left blank</p></div><div class="field"><label for="md-price">Transaction amount in shekels</label><input id="md-price" name="price" type="number" inputmode="decimal" min="0" step="any" value="250"></div><div class="field" data-k="store"><label for="md-kind">What you bought</label><select id="md-kind" name="kind"><option value="other" selected>Appliances, furniture, electronics and other</option><option value="cloth">Clothing, footwear or jewelry</option></select></div><div class="field" data-k="ongoing"><label for="md-how">How you'll send it</label><select id="md-how" name="how"><option value="net" selected>Email, website, phone or WhatsApp</option><option value="mail">Registered mail</option></select></div><div class="field" data-k="remind over"><label for="md-sent">When you already gave notice of cancellation</label><input id="md-sent" name="sent" type="date" value=""></div><div class="field" data-k="over"><label for="md-over">How much you were charged after canceling</label><input id="md-over" name="over" type="text" value=""></div><fieldset><legend>Special circumstances</legend><div class="md-checks"><label><input type="checkbox" name="prot"> I'm 65+, a person with a disability or a new immigrant</label><label><input type="checkbox" name="talk"> There was a conversation with the business before the transaction</label><label><input type="checkbox" name="defect"> The product is defective, not as described or wasn't supplied</label><label><input type="checkbox" name="travel"> Vacation, hotel, event or entertainment</label></div></fieldset>
+  <fieldset><legend>Your details</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Full name</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-pid">ID card</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Phone</label><input id="md-phone" name="phone" type="text" value=""></div><div class="field"><label for="md-addr">Address</label><input id="md-addr" name="addr" type="text" value=""></div><div class="field"><label for="md-num">Customer or order number</label><input id="md-num" name="num" type="text" value=""></div><div class="field"><label for="md-to">Business email or address</label><input id="md-to" name="to" type="text" value=""></div><div class="field wide"><label for="md-reason">Reason (optional)</label><input id="md-reason" name="reason" type="text" value=""></div></div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Print or save as PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Download Word file</button><button class="btn btn-line" type="button" id="md-copy">📋 Copy and send</button><button class="btn btn-line" type="button" id="md-clear">🧹 Clear the example</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Your letter"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="ba-ics">📅 Calendar reminder to check the refund</button></p>
+</div>
+
+<div class="seo-txt no-print">
+<h2>How to cancel a transaction under the Consumer Protection Law</h2>
+<p>Send the business a clear cancellation notice. You can do it by phone, registered mail, email, fax or website (for an online transaction), and in a store also orally. It's always best in writing, so you have proof. The notice should include your full name and ID number, and what you're canceling.</p>
+<h2>Canceling within 14 days: buying online or by phone</h2>
+<p>In a remote purchase, a product can be canceled from the transaction date until 14 days after you receive the product or the disclosure document, whichever is later. For a service – 14 days from the transaction. The refund is given within 14 days.</p>
+<h2>Cancellation fee: how much can be charged</h2>
+<p>5% of the transaction price or ₪100 – <b>whichever is lower</b>. When you cancel because of a defect, a mismatch or non-delivery, there is no cancellation fee at all.</p>
+<h2>Canceling a gym, cellular or app subscription</h2>
+<p>An ongoing transaction can be canceled at any time. Charges stop within 3 business days of the notice, or within 6 by registered mail. Money paid in advance for a period you didn't use is refunded. An exit penalty is allowed only if the contract sets one and it is reasonable, and telecom contracts from August 2011 carry no penalty.</p>
+<h2>Senior citizens, people with disabilities and new immigrants</h2>
+<p>People aged 65 and over, people with disabilities and new immigrants (certificate from the last five years) can cancel within 4 months. In a remote sale this applies only if there was a conversation with the dealer, and the dealer may ask to see a certificate.</p>
+<h2>Returning a product bought in a store</h2>
+<p>Under the regulations, a product over ₪50 that hasn't been damaged or used: clothing, footwear and jewelry up to ₪3,000 – within two days; furniture, appliances, electronics and watches – within 14 days. No returns for food, supplements, underwear, vacations abroad and custom-made products.</p>
+<h2>What can't be canceled</h2>
+<ul><li>Perishable goods (fresh food, flowers).</li><li>A product made especially for you.</li><li>A copyable product (disc, software) whose packaging was opened.</li><li>Digital content that has already been delivered.</li></ul>
+<h2>The business won't cancel? Next steps</h2>
+<ol><li>Send the reminder letter in this tool, with the date of the first notice.</li><li>If they keep charging – send the refund demand and contact your credit card company.</li><li>Contact the Consumer Protection and Fair Trade Authority.</li><li>You can file <a href="/bait/mismachim/tvia-ktana/">Small claim</a>. A violation carries exemplary damages of up to ₪10,000, and usually you first have to make a written demand.</li></ol>
+<h2>More helpful tools</h2>
+<ul><li><a href="/kelim/mismach/pitzui-tisa/">Compensation for a delayed or canceled flight</a>.</li><li><a href="/kesef/minuyim/">Subscription management</a>: how much all your subscriptions cost you per year.</li><li><a href="/bait/mismachim/tvia-ktana/">Small claim: fee and draft</a>.</li><li><a href="/kelim/tochen/mail/">Email drafting</a> for any purpose.</li><li><a href="/kelim/mismach/">All document generators</a>.</li><li><a href="/kelim/machshev/chatima/">Sign a PDF</a>.</li></ul>
+<p class="md-hint">Sources: Consumer Protection Law, 5741-1981 (sections 13D, 14C, 14C1, 14E, 31A) and the Cancellation of Transaction Regulations. Checked on December 26, 2026. This is a sample letter and not legal advice.</p>
+
+<h2>Questions and answers</h2>
+<h3>How long do you have to cancel a transaction?</h3>
+<p>For a purchase online or by phone – 14 days. A subscription or ongoing service – at any time. People aged 65+, people with disabilities and new immigrants – 4 months, under the conditions set by law.</p>
+<h3>How much can be charged as a cancellation fee?</h3>
+<p>Up to 5% of the price or ₪100, whichever is lower. When canceling because of a defect or non-delivery – no cancellation fee.</p>
+<h3>Can you cancel a gym membership?</h3>
+<p>Yes. It's an ongoing transaction: give notice in writing, and charges stop within 3 business days (6 by registered mail).</p>
+<h3>Do I have to send it by registered mail?</h3>
+<p>No. Email, phone or the website also work. Keep proof: a screenshot or a confirmation of receipt.</p>
+<h3>The business keeps charging after I canceled. What do I do?</h3>
+<p>Send a refund demand (there's wording for it here), ask your credit card company to dispute the charge, and if needed file a small claim.</p>
+<h3>Can you cancel a transaction made by phone?</h3>
+<p>Yes. A transaction made by phone or online can be canceled within 14 days. For a product, count from receiving the product or the disclosure document, whichever is later; for a service, from the transaction date. There are exceptions, and the cancellation fee is up to 5% or ₪100, whichever is lower.</p>
+<h3>Can you cancel a purchase made in a store?</h3>
+<p>For many products yes, under the conditions of the Cancellation of Transaction Regulations: a product that hasn't been damaged or used, within two days or 14 days depending on the product type.</p>
+<h3>Are my details sent to the website?</h3>
+<p>No. The letter is written in your browser, and no details are sent or saved.</p>
+</div>

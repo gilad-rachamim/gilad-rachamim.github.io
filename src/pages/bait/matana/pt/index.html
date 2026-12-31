@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "bait",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_matana_pt",
+ "title": "Presente em grupo: quem deu e quanto | Family Tools",
+ "description": "Presente em grupo para professor, amigo ou avó: inicie uma vaquinha, envie ao grupo e cada pessoa adiciona nome e valor. Veja quanto já foi arrecadado e o que falta.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como organizar um presente para a professora da pré-escola?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra uma arrecadação com o valor e a forma de pagamento, envie o link para o grupo dos pais e cada um se inscreve. Todos veem quanto já foi arrecadado.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para esconder quanto cada pessoa deu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Marque \\\"Mostrar só os nomes\\\".\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta transfere o dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela só faz o controle. Você paga do jeito que o organizador escreveu.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Tudo está no link, sem precisar de aplicativo.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto cada pai ou mãe dá para o presente da professora da pré-escola?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não existe uma regra fixa. Muitos grupos escolhem de 20 a 30 ₪ por família, para que todos possam participar. Na ferramenta, você pode deixar o valor em aberto e esconder quanto cada pessoa deu.\"}}, {\"@type\": \"Question\", \"name\": \"Como lembrar quem ainda não pagou sem constranger ninguém?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie para o grupo a atualização da ferramenta, mostrando quanto já foi arrecadado e quanto ainda falta. É um lembrete geral para todos, sem citar ninguém pelo nome.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para arrecadar com Bit ou PayBox?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No campo \\\"Como pagar\\\", escreva o número de telefone do Bit ou o link do grupo do PayBox. A ferramenta em si não transfere dinheiro; ela só acompanha quem já contribuiu.\"}}]}</script>",
+ "og_title": "Presente em grupo: quanto já foi arrecadado?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Presente coletivo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Presente coletivo</h1>
+  <p class="sub">Inicie uma vaquinha, envie para o grupo e cada pessoa anota quanto vai dar. Todos veem quanto já foi arrecadado e quanto ainda falta.</p>
+</header>
+<div class="tool bt" id="mt-root">
+  <div id="mt-edit" hidden>
+    <h2>A vaquinha</h2>
+    <div class="ms-form">
+      <label>Para quem é o presente? <input id="mt-t" type="text" maxlength="60" placeholder="Presente de fim de ano para a Michal, a professora da pré-escola"></label>
+      <label>Quanto você quer arrecadar? <span>(₪, opcional)</span> <input id="mt-g" type="number" inputmode="numeric" min="0" placeholder="600"></label>
+      <label>Como as pessoas pagam? <span>(opcional)</span> <input id="mt-p" type="text" maxlength="80" placeholder="Bit ou PayBox para o Dani, ou em dinheiro na pré-escola"></label>
+      <label>Até quando? <span>(opcional)</span> <input id="mt-d" type="text" maxlength="60" placeholder="Até quinta-feira"></label>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input id="mt-h" type="checkbox" style="width:1.3rem;height:1.3rem;accent-color:var(--gold)"> Mostrar só os nomes, sem o valor de cada pessoa</label>
+    </div>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mt-go">Iniciar a arrecadação →</button></div>
+  </div>
+
+  <div id="mt-view" hidden>
+    <div class="mv-head"><h2 id="mt-title"></h2><p id="mt-when"></p></div>
+    <div class="mt-meter"><div class="track"><div class="fill" id="mt-bar"></div></div><p id="mt-sum" aria-live="polite"></p></div>
+    <div class="mv-banner" id="mt-pay" hidden><b>Como pagar:</b> <span id="mt-pay-t"></span></div>
+    <form class="box" id="mt-join">
+      <b style="color:var(--cream)">Pode me incluir</b>
+      <div class="row" style="margin-top:.5rem"><input id="mt-me" type="text" maxlength="25" placeholder="Meu nome" autocomplete="given-name" aria-label="Meu nome"><input id="mt-amt" type="number" inputmode="decimal" min="1" placeholder="₪" aria-label="Valor" style="flex:0 0 5.5rem"></div>
+      <div class="mt-amts"><button type="button" class="chip" data-amt="20">20 ₪</button><button type="button" class="chip" data-amt="30">30 ₪</button><button type="button" class="chip" data-amt="50">50 ₪</button><button type="button" class="chip" data-amt="100">100 ₪</button></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.6rem"><button class="btn btn-gold btn-sm" type="submit">Quero participar</button></div>
+    </form>
+    <h2>Quem já participou</h2>
+    <ul class="mv-list" id="mt-list"></ul>
+    <div class="mv-banner" id="mt-nudge" hidden>Para que todos vejam a atualização, envie a mensagem para o grupo.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar uma atualização para o grupo</a>
+      <button class="btn btn-line btn-sm" type="button" id="mt-copy">Copiar link</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-editbtn">Editar</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-new">Nova arrecadação</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">Bom saber</b>
+    <p class="muted" style="margin-top:.3rem">Esta ferramenta não transfere dinheiro; ela só ajuda você a acompanhar quem já contribuiu. O pagamento em si é feito do jeito que o organizador escreveu. A lista inteira está dentro do link, então sempre abra o link pela <b>última mensagem</b> no grupo.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Um presente coletivo sem confusão: cada um escreve quanto vai dar, e todos veem quanto já foi arrecadado. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Arrecade dinheiro para um presente coletivo, sem complicação</h2>
+  <p>Um presente para a professora da pré-escola, um presente de fim de ano para um professor, para um amigo que vai se casar ou para a vovó. Em vez de ficar controlando no grupo do WhatsApp quem já pagou, crie uma arrecadação, envie para o grupo e cada pessoa escreve seu nome e valor.</p>
+  <h3>Todos veem quanto já foi arrecadado</h3>
+  <p>Escreva para quem é o presente, quanto você quer arrecadar, como pagar e até quando. Todos veem quanto já foi arrecadado e quanto ainda falta. Você pode mostrar só os nomes, sem o valor de cada pessoa.</p>
+  <h3>A ferramenta não transfere dinheiro</h3>
+  <p>Ela só ajuda a acompanhar quem já contribuiu. O pagamento em si é feito do jeito que o organizador escreveu, por exemplo pelo Bit ou PayBox. A lista inteira está dentro do link, então sempre abra o link pela última mensagem.</p>
+  <p>Mais para o grupo: <a class="gold" href="/bait/mevi/">Quem traz o quê</a>.</p>
+  <h3>Ideias de presentes coletivos</h3>
+  <p>Um presente de fim de ano para a professora da pré-escola ou de uma escola, um presente para um colega de trabalho que vai se casar ou acabou de ter um bebê, um presente de despedida para um funcionário que está saindo, um presente para o aniversário redondo do vovô ou uma ajuda para o tratamento de um amigo que precisa. Em todos esses casos, o problema não é o presente, e sim o controle: quem já pagou, quanto já foi arrecadado e quem ainda não respondeu. Aqui está tudo em uma única lista que todos podem ver.</p>
+  <h3>Quanto cada pessoa dá?</h3>
+  <p>A maioria dos grupos escolhe um valor fixo pequeno, como 20 ou 30 ₪ por família, para que todos possam participar sem constrangimento. Você também pode deixar o valor em aberto e marcar "Mostrar só os nomes", para que ninguém sinta que está sendo cobrado. Quando você define uma meta ("Queremos arrecadar 600 ₪"), todos veem quanto falta, e isso geralmente faz quem ainda não participou entrar na jogada.</p>
+  <h3>Uma mensagem que lembra com delicadeza</h3>
+  <p>Em vez de falar com cada pessoa em particular, envie para o grupo a atualização gerada pela ferramenta: "420 ₪ de 600 arrecadados, mais três dias até o presente." É um lembrete que não constrange ninguém. Se quiser escrever a mensagem de um jeito mais bonito, com negrito e lista, você pode usar o <a class="gold" href="/kelim/tochen/wa/">editor de mensagens do WhatsApp</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como organizar um presente para a professora da pré-escola?</summary><p>Abra uma arrecadação com o valor e a forma de pagamento, envie o link para o grupo dos pais e cada um se inscreve. Todos veem quanto já foi arrecadado.</p></details>
+  <details><summary>Dá para esconder quanto cada pessoa deu?</summary><p>Sim. Marque "Mostrar só os nomes".</p></details>
+  <details><summary>A ferramenta transfere o dinheiro?</summary><p>Não. Ela só faz o controle. Você paga do jeito que o organizador escreveu.</p></details>
+  <details><summary>Preciso me cadastrar?</summary><p>Não. Tudo está no link, sem precisar de aplicativo.</p></details>
+  <details><summary>Quanto cada pai ou mãe dá para o presente da professora da pré-escola?</summary><p>Não existe uma regra fixa. Muitos grupos escolhem de 20 a 30 ₪ por família, para que todos possam participar. Na ferramenta, você pode deixar o valor em aberto e esconder quanto cada pessoa deu.</p></details>
+  <details><summary>Como lembrar quem ainda não pagou sem constranger ninguém?</summary><p>Envie para o grupo a atualização da ferramenta, mostrando quanto já foi arrecadado e quanto ainda falta. É um lembrete geral para todos, sem citar ninguém pelo nome.</p></details>
+  <details><summary>Dá para arrecadar com Bit ou PayBox?</summary><p>Sim. No campo "Como pagar", escreva o número de telefone do Bit ou o link do grupo do PayBox. A ferramenta em si não transfere dinheiro; ela só acompanha quem já contribuiu.</p></details>
+  <p>Veja também: <a class="gold" href="/bait/matana/la-yoledet/">Presente para uma mãe de recém-nascido</a></p>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mivne-haayin/es/",
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "Adasha: Está detrás del iris y"
+ },
+ "inherit": false
+}

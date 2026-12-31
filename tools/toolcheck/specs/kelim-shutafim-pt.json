@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shutafim/pt/",
+ "steps": [
+  {
+   "click": "#madregot > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "0584049049"
+ },
+ "inherit": false,
+ "timeout": 20
+}

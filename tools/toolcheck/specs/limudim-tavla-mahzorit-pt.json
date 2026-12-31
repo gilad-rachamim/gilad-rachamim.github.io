@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/tavla-mahzorit/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(4) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Hidrogênio (H), número atômico"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/charuzim/pt/",
+ "steps": [
+  {
+   "fill": "#rh-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Não encontramos uma palavra co"
+ },
+ "inherit": false,
+ "timeout": 20
+}

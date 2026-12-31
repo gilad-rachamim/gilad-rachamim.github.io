@@ -1,0 +1,20 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/ktav-ivri-kadum/es/",
+ "steps": [
+  {
+   "select": "#g110a-bg",
+   "value": "white"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(7) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "download": true
+ },
+ "inherit": false,
+ "timeout": 20
+}

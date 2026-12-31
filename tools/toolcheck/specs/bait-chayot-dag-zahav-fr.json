@@ -1,0 +1,19 @@
+{
+ "steps": [
+  {
+   "fill": "[data-len]",
+   "value": "20"
+  },
+  {
+   "fill": "[data-num]",
+   "value": "2"
+  }
+ ],
+ "timeout": 30,
+ "page": "/bait/chayot/dag-zahav/fr/",
+ "expect": {
+  "selector": "[data-res]",
+  "contains": "le-2 poissons sur 20 cm : au m"
+ },
+ "inherit": false
+}

@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tofes-135/fr/",
+ "steps": [
+  {
+   "select": "#g99-year",
+   "value": "2024"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Le formulaire 135 ne convient pas : toute personne ayant des"
+ },
+ "inherit": false,
+ "timeout": 20
+}

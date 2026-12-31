@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/prompts/muchanim/pt/",
+ "steps": [
+  {
+   "fill": "#pg-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Como usar os prompts prontos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

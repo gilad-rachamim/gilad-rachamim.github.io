@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-g112=ref] [data-example]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/ech-kotvim-reflektzia/en/",
+ "expect": {
+  "selector": "[data-g112=ref] [data-status]",
+  "contains": "The outline is ready. Edit it "
+ },
+ "inherit": false
+}

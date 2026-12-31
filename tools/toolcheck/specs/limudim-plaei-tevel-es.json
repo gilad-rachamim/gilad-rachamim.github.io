@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/plaei-tevel/es/",
+ "steps": [
+  {
+   "select": "#g100e-w",
+   "value": "ganim"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Dónde: Babilonia, a orillas de"
+ },
+ "inherit": false,
+ "timeout": 20
+}

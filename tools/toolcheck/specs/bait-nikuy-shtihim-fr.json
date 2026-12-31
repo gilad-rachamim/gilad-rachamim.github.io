@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/nikuy-shtihim/fr/",
+ "steps": [
+  {
+   "select": "#h101",
+   "value": "food"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Raclez avec une cuillère depui"
+ },
+ "inherit": false,
+ "timeout": 20
+}

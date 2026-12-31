@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/yemei-chufsha/es/",
+ "steps": [
+  {
+   "select": "#g102b-week",
+   "value": "6"
+  },
+  {
+   "select": "#g102b-year",
+   "value": "2"
+  },
+  {
+   "select": "#g102b-order",
+   "value": "no"
+  },
+  {
+   "select": "#g102b-part",
+   "value": "part"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Usted tiene derecho a 14 días de vacaciones efectivos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

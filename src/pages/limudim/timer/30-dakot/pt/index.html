@@ -1,0 +1,165 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "timer_pt",
+ "title": "Cronômetro de 30 Minutos (Meia Hora) – Um Clique",
+ "description": "Cronômetro de 30 minutos com um clique e alarme no final. Projeto de chéssed (bondade): grátis, sem limite e sem anúncios. E mais centenas de ferramentas de presente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quantos segundos há em meia hora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"1.800 segundos: 30 minutos vezes 60.\"}}, {\"@type\": \"Question\", \"name\": \"Como dividir meia hora para estudar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 minutos de estudo e 5 de pausa, ou duas partes de um quarto de hora com uma pausa curta entre elas.\"}}, {\"@type\": \"Question\", \"name\": \"Como inicio um cronômetro de meia hora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O cronômetro desta página já está configurado para 30 minutos. Clique em \\\"Iniciar\\\", e um alarme toca no final.\"}}, {\"@type\": \"Question\", \"name\": \"Posso usar para praticar a redação do Psicométrico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A redação costuma durar cerca de meia hora; confira o tempo exato nas instruções em vigor.\"}}, {\"@type\": \"Question\", \"name\": \"Como posso ajudar meu filho a se concentrar na lição de casa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Combine antecipadamente meia hora com um fim claro, ligue o cronômetro na frente dele e dê uma pausa no final.\"}}, {\"@type\": \"Question\", \"name\": \"O temporizador continua funcionando com a tela desligada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as \\\"Notificações\\\" nas configurações.\"}}, {\"@type\": \"Question\", \"name\": \"O timer é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.\"}}, {\"@type\": \"Question\", \"name\": \"Posso mudar o tempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Use os botões de tempo no topo, \\\"+ min\\\", ou os campos de horas, minutos e segundos nas configurações.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-pt.js\" defer></script><script src=\"/assets/limudim-shaon-pt.js\" defer></script>",
+ "og_title": "Cronômetro de 30 Minutos (Meia Hora) – Um Clique",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Cronômetro",
+   "/limudim/timer/pt/"
+  ],
+  [
+   "Timer de 30 minutos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cronômetro de meia hora (30 minutos)</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, sem limites, sem cadastro e sem anúncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Mais centenas de ferramentas grátis</a></p>
+  <p class="sub">Meia hora, já configurada. Clique em "Iniciar" e ouça um alarme no final.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Qual relógio">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Timer</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Cronômetro</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro de estudo</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Cronômetro">
+    <div class="modes hide-focus" role="group" aria-label="Por quanto tempo">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">Horário</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="1800" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Cronômetro</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Horas</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutos</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">segundos</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Para que é o timer? <span class="opt">(opcional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Por exemplo: o bolo no forno"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Tocar quando o tempo acabar</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">O timer calcula pelo relógio, então o tempo fica certo mesmo se você fechar a página e voltar. Para ouvir o alarme na hora, o mais seguro é deixar a tela ligada. Enquanto o timer está rodando, a página pede para a tela não desligar.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Cronômetro" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Cronômetro</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Volta</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar os resultados</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copiar</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Volta" salva um tempo parcial sem parar o cronômetro. O cronômetro continua correndo mesmo se você fechar a página e voltar.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro de estudo" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Por que estou estudando? <span class="opt">(Uma frase sua, mostrada bem na sua frente)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Por exemplo: para ir bem na prova e ajudar as pessoas"></div>
+      <div class="modes" role="group" aria-label="Duração do ciclo">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (dia difícil)</button><button type="button" data-mode="custom">Outro</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutos de estudo</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutos de pausa</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Tempo de estudo</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Ciclos"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Começar a estudar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Pular ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Começar de novo</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Tela de foco (esconde o resto)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Configurações</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Tocar no fim de cada etapa</label>
+        <label><input type="checkbox" id="tm-wake"> Manter a tela ligada enquanto estuda</label>
+        <label><input type="checkbox" id="tm-noise"> Ruído de fundo suave para concentração</label>
+        <label><input type="checkbox" id="tm-auto"> Depois da pausa, começar a estudar automaticamente</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">Com a tela desligada, o celular às vezes "adormece" a página. O timer calcula pelo relógio, então o tempo fica sempre certo quando você volta. Para ouvir um alarme mesmo com a tela desligada: ative as notificações, e no Android o ruído de fundo também ajuda a manter a página acordada. O mais seguro de tudo: deixe a tela ligada.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Quanto você estudou</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="limud (estudo)" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>Minutos hoje</span></div><div><b id="tm-s-n">0</b><span>Ciclos hoje</span></div><div><b id="tm-s-week">0</b><span>Minutos nesta semana</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Tudo é salvo somente neste dispositivo.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Timer online grátis: qualquer duração, cronômetro, Pomodoro de estudo" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas as ferramentas de estudo</a> · Grátis · Sem cadastro</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Mais timers"><a href="/limudim/timer/">⏲ Timer de qualquer duração</a><a href="/limudim/timer/daka/">Timer de 1 minuto</a><a href="/limudim/timer/2-dakot/">Timer de 2 minutos</a><a href="/limudim/timer/3-dakot/">Timer de 3 minutos</a><a href="/limudim/timer/5-dakot/">Timer de 5 minutos</a><a href="/limudim/timer/10-dakot/">Timer de 10 minutos</a><a href="/limudim/timer/15-dakot/">Timer de 15 minutos</a><a href="/limudim/timer/20-dakot/">temporizador de 20 minutos</a><a href="/limudim/timer/30-dakot/" aria-current="page">Timer de 30 minutos</a><a href="/limudim/shaon-etzer/">⏱ Cronômetro</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cronômetro de 30 minutos: meia hora de foco</h2>
+  <p>Meia hora é o tempo de "vamos fazer isso agora": lição de casa, uma prova de treino, um treino ou uma limpeza. O cronômetro desta página está configurado para 30:00 e começa com um clique. O círculo mostra quanto tempo já passou, e um alarme toca no final. O tempo continua preciso mesmo com a tela desligada.</p>
+  <h3>Como dividir meia hora</h3>
+  <p>Meia hora são 30 minutos, ou 1.800 segundos. Você pode fazer tudo de uma vez ou dividir o tempo conforme a tarefa:</p>
+  <ul>
+    <li><b>25 mais 5</b> – uma rodada de Pomodoro: 25 minutos de estudo e 5 de pausa. Exatamente meia hora.</li>
+    <li><b>15 duas vezes</b> – um quarto de hora cada, por exemplo quando duas crianças dividem um jogo ou o computador.</li>
+    <li><b>10 três vezes</b> – três matérias curtas, ou três cômodos para arrumar.</li>
+    <li><b>5, 20 e 5</b> – aquecimento, treino principal e desaquecimento.</li>
+  </ul>
+  <p>Na metade, quando o relógio marcar 15:00, o círculo estará meio cheio. É um bom momento para checar se o ritmo está adequado ou se você precisa deixar parte da tarefa de lado.</p>
+  <h3>Lição de casa sem discussão</h3>
+  <p>As crianças se concentram melhor quando há um fim claro. Combine antes: meia hora de trabalho, depois uma pausa. Inicie o cronômetro na frente delas e não olhe o celular enquanto isso. Para uma criança que tem dificuldade de se concentrar por meia hora seguida, <a href="/limudim/timer/">O temporizador Pomodoro</a> a técnica Pomodoro divide o tempo em rodadas curtas com pausas.</p>
+  <h3>Escrita e treino de provas</h3>
+  <p>Muitas provas têm uma tarefa de redação cronometrada, e no Exame Psicométrico de Admissão a redação costuma durar cerca de meia hora (confira as instruções atuais do National Institute for Testing and Evaluation). Escreva com um cronômetro real e aprenda quanto tempo planejar, quanto escrever e quanto tempo reservar para revisar.</p>
+  <h3>Meia hora de movimento</h3>
+  <p>Muitas diretrizes de saúde mencionam cerca de meia hora de atividade física moderada por dia, como caminhada em ritmo acelerado. Inicie o cronômetro e saia: 15 minutos para ir e 15 para voltar. Esta é uma recomendação geral; se você tem alguma limitação médica, consulte seu médico.</p>
+  <h3>Na cozinha e em casa</h3>
+  <p>Meia hora é cerca do tempo para assar um bolo de forma grande, cozinhar uma sopa de legumes ou assar um peito de frango no forno. Também é uma boa quantidade de tempo para arrumar bem um cômodo. Para outros tempos, há um <a href="/limudim/timer/20-dakot/">temporizador de 20 minutos</a> e <a href="/limudim/timer/">cronômetro para qualquer duração</a>, de até 99 horas.</p>
+  <h3>Meia hora sem telas</h3>
+  <p>Muitas famílias reservam meia hora por dia sem telas para todos, inclusive os pais. O cronômetro na tela é a última coisa que você vê antes de colocar os celulares na cesta, e o alarme é o sinal de que podem voltar. Nesse tempo, vocês podem ler, jogar um jogo de tabuleiro ou simplesmente conversar.</p>
+  <h3>Meia hora para uma refeição tranquila</h3>
+  <p>Comer depressa diante de uma tela é um hábito comum. Reservar meia hora para a refeição, sem levantar no meio, ajuda a comer devagar e aproveitar. Esta é uma sugestão geral, não uma orientação nutricional.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quantos segundos há em meia hora?</summary><p>1.800 segundos: 30 minutos vezes 60.</p></details>
+  <details><summary>Como dividir meia hora para estudar?</summary><p>25 minutos de estudo e 5 de pausa, ou duas partes de um quarto de hora com uma pausa curta entre elas.</p></details>
+  <details><summary>Como inicio um cronômetro de meia hora?</summary><p>O cronômetro desta página já está configurado para 30 minutos. Clique em "Iniciar", e um alarme toca no final.</p></details>
+  <details><summary>Posso usar para praticar a redação do Psicométrico?</summary><p>Sim. A redação costuma durar cerca de meia hora; confira o tempo exato nas instruções em vigor.</p></details>
+  <details><summary>Como posso ajudar meu filho a se concentrar na lição de casa?</summary><p>Combine antecipadamente meia hora com um fim claro, ligue o cronômetro na frente dele e dê uma pausa no final.</p></details>
+  <details><summary>O temporizador continua funcionando com a tela desligada?</summary><p>Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as "Notificações" nas configurações.</p></details>
+  <details><summary>O timer é grátis?</summary><p>Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.</p></details>
+  <details><summary>Posso mudar o tempo?</summary><p>Sim. Use os botões de tempo no topo, "+ min", ou os campos de horas, minutos e segundos nas configurações.</p></details>
+</section>
+<!--/seo-txt-->

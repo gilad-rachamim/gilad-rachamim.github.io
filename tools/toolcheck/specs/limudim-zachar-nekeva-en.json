@@ -1,0 +1,18 @@
+{
+ "steps": [
+  {
+   "fill": "#g111a-q",
+   "value": "שמש"
+  },
+  {
+   "click": ".g111a-form button"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/zachar-nekeva/en/",
+ "expect": {
+  "selector": ".g111a-res",
+  "contains": "This word isn't in our verifie"
+ },
+ "inherit": false
+}

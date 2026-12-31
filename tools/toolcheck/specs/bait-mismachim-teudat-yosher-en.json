@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/teudat-yosher/en/",
+ "steps": [
+  {
+   "select": "#g97-ask",
+   "value": "boss"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "The law forbids demanding crim"
+ },
+ "inherit": false,
+ "timeout": 20
+}

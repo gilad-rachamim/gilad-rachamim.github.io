@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/imun/pt/",
+ "steps": [
+  {
+   "select": "#im-model",
+   "value": "1"
+  },
+  {
+   "fill": "#im-ex",
+   "value": "20002"
+  },
+  {
+   "fill": "#im-len",
+   "value": "514"
+  },
+  {
+   "fill": "#im-ep",
+   "value": "5"
+  },
+  {
+   "select": "#im-gpu",
+   "value": "1"
+  },
+  {
+   "fill": "#im-n",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "55 minutos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

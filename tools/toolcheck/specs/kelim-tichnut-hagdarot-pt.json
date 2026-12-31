@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/hagdarot/pt/",
+ "steps": [
+  {
+   "select": "#hg-model",
+   "value": "1"
+  },
+  {
+   "select": "#hg-gpu",
+   "value": "RTX 3060"
+  },
+  {
+   "fill": "#hg-n",
+   "value": "3"
+  },
+  {
+   "select": "#hg-u",
+   "value": "4"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Contexto: 32K tokens para cada um dos 4 usuários – o maior q"
+ },
+ "inherit": false,
+ "timeout": 20
+}

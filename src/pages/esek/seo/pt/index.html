@@ -1,0 +1,138 @@
+<!--meta {
+ "site": "esek",
+ "nav": "seo",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "esek_seo_pt",
+ "title": "Verificação de SEO de site grátis: nota e correções",
+ "description": "Verificação de SEO do seu site em hebraico: nota, velocidade e correções por ordem de importância, com o passo a passo. Teste seu site grátis agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-seo.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como verificar o SEO de um site de graça?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o endereço na caixa acima e clique em \\\"Verificar o site\\\". Depois de 20 a 60 segundos, você recebe as notas de SEO, velocidade, acessibilidade e segurança, além de uma lista de correções em hebraico, em ordem de importância. Sem cadastro, sem e-mail e sem limite.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a nota de SEO e qual é uma boa nota?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A nota de SEO vem do Lighthouse, a ferramenta do Google, e verifica os fundamentos técnicos da página. 90 ou mais é bom, de 50 a 89 precisa melhorar, e abaixo de 50 há um problema que vale corrigir logo. Nota 100 significa que a base está sólida, não que a página vai ficar em primeiro lugar no Google.\"}}, {\"@type\": \"Question\", \"name\": \"Como verificar a velocidade do site com o Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A verificação usa o PageSpeed Insights do Google e mostra os Core Web Vitals: LCP, INP e CLS. Escolha \\\"No celular\\\" para ver o que o Google considera no ranqueamento, ou \\\"No computador\\\" para comparar.\"}}, {\"@type\": \"Question\", \"name\": \"A verificação vai colocar meu site em primeiro lugar no Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ninguém consegue garantir uma posição no Google. A verificação encontra problemas técnicos que atrapalham o Google, e corrigi-los remove obstáculos. Sua posição no Google também depende do conteúdo, de quão bem a página responde à busca e de links de outros sites.\"}}, {\"@type\": \"Question\", \"name\": \"Por que a nota muda um pouco de uma verificação para outra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A nota de velocidade é medida de novo a cada vez, e é afetada pela carga do servidor e pela rede. Diferenças de alguns pontos são normais. Para comparar antes e depois de uma correção, verifique o mesmo endereço no mesmo modo (celular ou computador).\"}}, {\"@type\": \"Question\", \"name\": \"Posso verificar o site inteiro e não só uma página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aqui cada verificação cobre uma página, e você pode verificar várias páginas uma após a outra. Para uma análise do site inteiro, de até 50 páginas, incluindo títulos duplicados, links quebrados e páginas órfãs, você pode pedir para Gilad Rachamim pelo WhatsApp, de graça.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece com o endereço que eu verifico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ele é enviado somente ao PageSpeed Insights do Google para a verificação. Nosso site não o salva. A lista \\\"Minhas verificações\\\" fica salva somente no seu navegador, e você pode apagá-la com um clique.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-seo-pt.js\" defer></script>",
+ "og_title": "Verificação de SEO do site: grátis, em hebraico, com como corrigir",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Verificação de SEO do site",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Verificação gratuita de SEO do site (em hebraico)</h1>
+  <p class="sub">Digite o endereço de um site e o próprio Google faz a análise: nota de SEO, velocidade no celular, acessibilidade e segurança. Você recebe uma lista de correções por ordem de importância, cada uma com uma explicação simples do porquê importa e como corrigir, inclusive no Wix e no WordPress. Sem cadastro e sem e-mail.</p>
+</header>
+
+<div class="tool sx">
+  <form class="sx-box no-print" id="sx-form" novalidate aria-labelledby="sx-form-h">
+    <h2 id="sx-form-h" class="vh">Verificação do site</h2>
+    <label for="sx-url">O endereço do site ou de uma página específica</label>
+    <div class="sx-in">
+      <input id="sx-url" type="url" inputmode="url" dir="ltr" autocomplete="url" spellcheck="false" placeholder="example.co.il" required>
+      <button class="btn btn-gold" id="sx-go" type="submit">Verificar o site</button>
+    </div>
+    <div class="es-tabs" id="sx-strat" role="group" aria-label="Verificar no celular ou no computador">
+      <button type="button" data-s="mobile" aria-pressed="true">📱 No celular (o que o Google ranqueia)</button>
+      <button type="button" data-s="desktop" aria-pressed="false">💻 No computador</button>
+    </div>
+    <div class="sx-prog" id="sx-prog" hidden role="status" aria-live="polite"><span class="sx-spin" aria-hidden="true"></span><span id="sx-step"></span></div>
+    <p class="sx-msg" id="sx-msg" role="alert"></p>
+    <p class="sx-small">A verificação leva de 20 a 60 segundos e roda nos servidores do Google (PageSpeed Insights). O endereço é enviado apenas ao Google, e suas verificações anteriores ficam salvas somente neste navegador.</p>
+  </form>
+
+  <section class="sx-out" id="sx-out" hidden aria-labelledby="sx-rep-h" aria-live="polite"></section>
+
+  <section class="sx-hist no-print" id="sx-hist" hidden aria-labelledby="sx-hist-h">
+    <h2 id="sx-hist-h">Minhas verificações</h2>
+    <p class="sx-small" style="margin:0 0 .5rem">Ao verificar novamente, mostra o que melhorou desde então.</p>
+    <ul id="sx-hlist"></ul>
+    <button class="sx-hclear" type="button" id="sx-hclear">Apagar a lista</button>
+  </section>
+
+  <section class="k-sec sx-partner no-print" aria-labelledby="sx-partner-h" style="padding-inline:0">
+    <h2 id="sx-partner-h">Quer mais do que uma verificação? Seja parceiro do projeto</h2>
+    <div class="sx-value">
+      <p><b>A verificação aqui é grátis para todos, sem limite.</b> Faz parte do projeto de ferramentas de Gilad Rachamim: ferramentas digitais grátis, para que o mundo seja de fato acessível.</p>
+      <p>Quem quiser que seu site chegue o mais longe possível pode entrar como parceiro do projeto. Os valores são múltiplos de chai (18), e cada shekel vai para a continuidade das ferramentas grátis do site.</p>
+    </div>
+    <div class="sx-tiers">
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Uma análise de todo o site</span><b>Grátis</b><small>Até 50 páginas, relatório completo em hebraico</small></div>
+        <ul>
+          <li>Todas as páginas do site, não apenas uma: títulos duplicados, páginas sem H1, links quebrados, páginas órfãs e um mapa do site (sitemap).</li>
+          <li>Cada problema por ordem de importância, e como corrigi-lo.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Quero uma análise gratuita do site inteiro (verificação de SEO no site de ferramentas)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Solicitar análise</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai</span><b>18 ₪</b><small>Parceria no projeto</small></div>
+        <ul>
+          <li>O relatório, mais <b>As 5 correções mais importantes para o seu site</b>, explicadas passo a passo para você corrigir por conta própria.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Quero ser parceiro no projeto no nível de 18 ₪ (verificação de SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Escolher ₪18</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai x10</span><b>180 ₪</b><small>Parceria no projeto</small></div>
+        <ul>
+          <li><b>Verificação especializada:</b> o que as pessoas pesquisam na sua área, e quem são os 5 concorrentes que aparecem à sua frente no Google.</li>
+          <li>Um plano de trabalho página por página, para até 5 páginas principais.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Quero ser parceiro no projeto no nível de 180 ₪ (revisão de SEO com especialista)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Escolher ₪180</a>
+      </div>
+      <div class="sx-tier sx-tier-on">
+        <div class="sx-t-tag">Ideal para o site de um pequeno negócio</div>
+        <div class="sx-t-h"><span>Chai x20</span><b>360 ₪</b><small>Parceria no projeto, site de até 15 páginas</small></div>
+        <ul>
+          <li><b>Correção completa:</b> todas as correções técnicas, títulos, descrições, H1, Schema e links internos.</li>
+          <li>Uma nova análise após 30 dias, com relatório de antes e depois.</li>
+        </ul>
+        <a class="btn btn-gold" data-sx-tier="Quero ser parceiro no projeto no nível de 360 ₪ (correção completa de SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Escolher ₪360</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai x50</span><b>900 ₪</b><small>Parceria fundadora no projeto, site de até 50 páginas</small></div>
+        <ul>
+          <li><b>Tudo o que está em ₪360</b>, para um site de até 50 páginas.</li>
+          <li>Configuração do perfil da sua empresa no Google (Google Business).</li>
+          <li><b>2 páginas novas</b> para frases que as pessoas pesquisam e que estão faltando no site.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Quero uma parceria fundadora no projeto, 900 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Escolher ₪900</a>
+      </div>
+      <div class="sx-tier sx-tier-vip">
+        <div class="sx-t-tag">VIP</div>
+        <div class="sx-t-h"><span>Chai x100</span><b>1,800 ₪</b><small>Parceria VIP no projeto, um ano de acompanhamento</small></div>
+        <ul>
+          <li><b>Todas</b>, mais um ano de acompanhamento: uma análise por mês e um relatório de antes e depois.</li>
+          <li>Uma landing page voltada à principal frase de busca do seu negócio.</li>
+          <li>O nome da sua empresa na página de parceiros do projeto.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Quero uma parceria VIP no projeto, 1.800 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Escolher VIP</a>
+      </div>
+    </div>
+    <p class="sx-chesed"><b>Gilad Rachamim está aqui para descobrir, para cada pessoa, o que será perfeito para ela.</b> Um site maior ou um pedido especial? Vamos conversar e adaptar juntos. Isto é <b>Um projeto de chéssed (bondade) – não um investimento, uma compra ou uma assinatura</b>.</p>
+    <p class="sx-small">Ninguém pode garantir uma posição no Google, e nós também não. O que é garantido: tudo o que está escrito no plano será feito, e você recebe um relatório mostrando o que mudou.</p>
+    <div class="actions"><a class="btn btn-gold" data-sx-tier="Quero conversar sobre uma parceria no projeto (verificação de SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Fale com Gilad Rachamim no WhatsApp</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Verificação de SEO grátis para o seu site, em hebraico, com explicação de como corrigir cada problema:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo que tem um site</a></div>
+  </section>
+</div>
+<script type="application/json" id="sx-demo-data">{"url":"https://hakelim.com/esek/","final":"https://hakelim.com/esek/","strategy":"mobile","t":1794674865379,"lh":"13.6.0","s":{"seo":100,"performance":90,"accessibility":100,"best-practices":100},"issues":[{"id":"render-blocking-insight","cat":"performance","sev":3,"ti":"Arquivos que impedem a página de ser exibida","why":"O navegador espera os arquivos CSS e JavaScript antes de mostrar qualquer coisa.","fix":"Carregue os scripts com defer e mantenha só o CSS essencial no cabeçalho da página.","wix":"","wp":"","dv":"Economia estimada de 150 ms","it":["https://hakelim.com/assets/esek.css?v=57a23893","https://hakelim.com/assets/kelim.css?v=fc6db9fc","https://hakelim.com/assets/site.css?v=416f172f","https://hakelim.com/assets/seo-txt.css?v=821664ee"],"lt":"Requisições que bloqueiam a renderização"},{"id":"unused-javascript","cat":"performance","sev":3,"ti":"JavaScript não utilizado","why":"O celular baixa e processa um código que não faz nada nesta página.","fix":"Remova plugins e scripts desnecessários e carregue o código somente nas páginas que precisam dele.","wix":"","wp":"","dv":"Economia estimada de 74 KiB","it":["https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"],"lt":"Reduzir o JavaScript não utilizado"}],"pass":["A página não está bloqueada para indexação","O documento tem um elemento <title>","O documento tem uma meta description","A página tem um código de status HTTP de sucesso","Os links têm texto descritivo","Os links podem ser rastreados","O robots.txt é válido","Os elementos de imagem têm atributos [alt]","O documento tem um hreflang válido","O documento tem um rel=canonical válido"],"field":null,"lab":{"largest-contentful-paint":{"v":"2,6 s","sc":0.86},"cumulative-layout-shift":{"v":"0","sc":1},"total-blocking-time":{"v":"90 ms","sc":0.99},"first-contentful-paint":{"v":"2,6 s","sc":0.62},"speed-index":{"v":"4,4 s","sc":0.73}},"stack":[]}</script>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Verificação de SEO do site: o que é analisado e por que importa</h2>
+  <p>SEO (promoção orgânica) é tudo o que ajuda o Google a entender seu site e mostrá-lo para as pessoas que estão pesquisando. Uma verificação de SEO encontra o que atrapalha: uma página bloqueada para o Google por engano, um título faltando, uma descrição que não convida ao clique, imagens pesadas que deixam o celular lento ou links que o Google não consegue seguir. A verificação aqui usa o PageSpeed Insights e o Lighthouse, as próprias ferramentas do Google, e traduz os resultados para um hebraico simples, com uma ordem clara de trabalho.</p>
+  <h3>Verificação de SEO do Google: quatro notas</h3>
+  <p><b>SEO</b> Verifica o básico técnico: se a página está aberta ao Google, com título e descrição, links funcionando, um canonical correto e um robots.txt válido. <b>Velocidade</b> Mede a velocidade de carregamento da página em um celular comum, em rede móvel. <b>Acessibilidade</b> Verifica se o site é confortável para todos, inclusive para quem usa leitor de tela. Em Israel, a maioria dos sites de empresas e prestadores de serviços é obrigada por regulamentação a ser acessível. <b>Confiabilidade e segurança</b> Verifica HTTPS, erros na página e boas práticas. Nota 90 ou mais é boa, de 50 a 89 precisa de melhorias, e abaixo de 50 deve ser tratada o quanto antes.</p>
+  <h3>Teste de velocidade do site: Core Web Vitals</h3>
+  <p>O Google mede três coisas que os visitantes sentem: LCP, o tempo até o conteúdo principal aparecer (bom: até 2,5 segundos); INP, a rapidez com que a página responde a um toque (bom: até 200 milissegundos); e CLS, o quanto a página se desloca durante o carregamento (bom: até 0,1). Quando há visitantes suficientes, o relatório mostra os dados reais deles do Chrome nos últimos 28 dias. Para um site pequeno, aparecerão as medições de laboratório do Google.</p>
+  <h3>O que fazer com o relatório</h3>
+  <p>Comece pelo topo da lista. Um problema crítico (por exemplo, uma página bloqueada para o Google) é mais importante do que todos os outros juntos. Depois de corrigir, verifique o mesmo endereço de novo, e o relatório mostra o que melhorou desde a verificação anterior. Vale verificar tanto a página inicial quanto as páginas que trazem clientes: uma página de serviço, a lista de preços ou a página de contato. A verificação técnica é o começo; para aparecer bem no Google, você também precisa de conteúdo que responda exatamente ao que as pessoas pesquisam, e de links de outros sites. Mais ferramentas para o seu negócio: <a class="gold" href="/esek/qr/">QR code personalizado</a>, <a class="gold" href="/esek/tfutsa/">Uma lista de e-mails de clientes</a> e <a class="gold" href="/esek/ptiha/">Checklist para abrir o seu negócio</a>, com um passo para o Perfil da Empresa no Google.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como verificar o SEO de um site de graça?</summary><p>Digite o endereço na caixa acima e clique em "Verificar o site". Depois de 20 a 60 segundos, você recebe as notas de SEO, velocidade, acessibilidade e segurança, além de uma lista de correções em hebraico, em ordem de importância. Sem cadastro, sem e-mail e sem limite.</p></details>
+  <details><summary>O que é a nota de SEO e qual é uma boa nota?</summary><p>A nota de SEO vem do Lighthouse, a ferramenta do Google, e verifica os fundamentos técnicos da página. 90 ou mais é bom, de 50 a 89 precisa melhorar, e abaixo de 50 há um problema que vale corrigir logo. Nota 100 significa que a base está sólida, não que a página vai ficar em primeiro lugar no Google.</p></details>
+  <details><summary>Como verificar a velocidade do site com o Google?</summary><p>A verificação usa o PageSpeed Insights do Google e mostra os Core Web Vitals: LCP, INP e CLS. Escolha "No celular" para ver o que o Google considera no ranqueamento, ou "No computador" para comparar.</p></details>
+  <details><summary>A verificação vai colocar meu site em primeiro lugar no Google?</summary><p>Não. Ninguém consegue garantir uma posição no Google. A verificação encontra problemas técnicos que atrapalham o Google, e corrigi-los remove obstáculos. Sua posição no Google também depende do conteúdo, de quão bem a página responde à busca e de links de outros sites.</p></details>
+  <details><summary>Por que a nota muda um pouco de uma verificação para outra?</summary><p>A nota de velocidade é medida de novo a cada vez, e é afetada pela carga do servidor e pela rede. Diferenças de alguns pontos são normais. Para comparar antes e depois de uma correção, verifique o mesmo endereço no mesmo modo (celular ou computador).</p></details>
+  <details><summary>Posso verificar o site inteiro e não só uma página?</summary><p>Aqui cada verificação cobre uma página, e você pode verificar várias páginas uma após a outra. Para uma análise do site inteiro, de até 50 páginas, incluindo títulos duplicados, links quebrados e páginas órfãs, você pode pedir para Gilad Rachamim pelo WhatsApp, de graça.</p></details>
+  <details><summary>O que acontece com o endereço que eu verifico?</summary><p>Ele é enviado somente ao PageSpeed Insights do Google para a verificação. Nosso site não o salva. A lista "Minhas verificações" fica salva somente no seu navegador, e você pode apagá-la com um clique.</p></details>
+</section>
+<!--/seo-txt-->

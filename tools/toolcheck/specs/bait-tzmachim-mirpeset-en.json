@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/tzmachim-mirpeset/en/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "part"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(2) > select:nth-child(1)",
+   "value": "low"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(3) > select:nth-child(1)",
+   "value": "big"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Found 1 suitable plants"
+ },
+ "inherit": false,
+ "timeout": 20
+}

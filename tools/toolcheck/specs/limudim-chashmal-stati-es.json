@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "select": "#g110c-b",
+   "value": "1"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/chashmal-stati/es/",
+ "expect": {
+  "selector": ".g110c-out",
+  "contains": "Cargas iguales: las esferas se"
+ },
+ "inherit": false
+}

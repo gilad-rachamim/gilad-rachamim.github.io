@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/kesharim/sidur/pt/",
+ "steps": [
+  {
+   "fill": "#sd-tag",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sd-sfx-old",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sd-sfx-new",
+   "value": "Ana"
+  },
+  {
+   "click": "#sd-demo"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Carregadas"
+ },
+ "inherit": false,
+ "timeout": 20
+}

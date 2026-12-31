@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/shvarim/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(2) > input:nth-child(2)",
+   "value": "Ana"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > select:nth-child(2)",
+   "value": "-"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > span:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Nas caixas das frações, digite"
+ },
+ "inherit": false,
+ "timeout": 20
+}

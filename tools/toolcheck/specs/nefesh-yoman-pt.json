@@ -1,0 +1,33 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/nefesh/yoman/pt/",
+ "steps": [
+  {
+   "fill": "#y-text",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#y-good",
+   "value": "Ana"
+  },
+  {
+   "fill": "#join-form > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#j-name",
+   "value": "Ana"
+  },
+  {
+   "click": "#y-save"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "🌱 Você escreveu no diário"
+ },
+ "inherit": false,
+ "timeout": 20
+}

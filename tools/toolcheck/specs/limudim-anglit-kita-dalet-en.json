@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/anglit/kita-dalet/en/",
+ "steps": [
+  {
+   "click": "#g102-s0 > ol:nth-child(4) > li:nth-child(1) > div:nth-child(2) > button:nth-child(4)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Type or choose an answer, then"
+ },
+ "inherit": false,
+ "timeout": 20
+}
