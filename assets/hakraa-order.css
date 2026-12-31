@@ -20,6 +20,8 @@
 #ho .res:empty{display:none}
 #ho [hidden]{display:none}
 
+.ho-code-box{width:100%;box-sizing:border-box;font-size:.85rem}
+.ho-demo{width:100%;height:320px;border:1px solid var(--gold-soft);border-radius:14px}
 .ha-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
 .ha-text{white-space:pre-wrap;max-height:18rem;overflow:auto;border:1px solid var(--gold-soft);border-radius:10px;padding:.6rem}
 #ha [hidden]{display:none}

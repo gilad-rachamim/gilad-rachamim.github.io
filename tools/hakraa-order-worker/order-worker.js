@@ -2,6 +2,7 @@
 // תשלום ידני (ביט), כל טקסט באישור, ההפקה במחשב של גילעד. ה-Worker לא מקריא כלום.
 //
 // ציבורי:
+//   GET  /p/<token>                       -> נגן להטמעה באתר הלקוח; /m/<token>/a.mp3|srt|mp4 הקבצים (R2)
 //   GET  /config                          -> מחירים, מפתח Turnstile
 //   POST /order  {kind,title,text,name,phone,use,partner,coupon,code,agree,ts}  -> {no,code,pages,price,...}
 //   POST /status {code}                   -> {balance,expires,partner,orders}   בלי טקסטים ובלי טלפון
@@ -15,13 +16,16 @@
 //   POST /admin/act {no, do, ...}         do: approve | reject{reason} | paid | unpaid | url{url} | price{price}
 //                                             | partner{on} | balance{balance,expires?} | newcode | delete
 // cron יומי: מחיקת טקסטים 90 יום אחרי שההזמנה נסגרה, ניקוי מוני קצב.
+import { playerPage } from './player.js';
+import { textIsClean } from './moderate.js';
+
 export const CFG = {
-  pageWords: 250, trialPages: 2, page: 12, pagePartner: 6,
-  pack: 400, packPartner: 200, packPages: 40, packDays: 365,
+  pageWords: 250, trialPages: 2, page: 5, pagePartner: 3,
+  pack: 180, packPartner: 90, packPages: 120, packDays: 365,
   maxChars: 60000, keepDays: 90, apiCap: 40, apiCapMax: 500,
 };
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
-const LIM = { orderIp: 8, orderAll: 150, statusIp: 120, adminFailIp: 20, apiOrder: 20, apiGet: 500, keyIp: 5 };   // ליום
+const LIM = { autoAll: 40, orderIp: 8, orderAll: 150, statusIp: 120, adminFailIp: 20, apiOrder: 20, apiGet: 500, keyIp: 5 };   // ליום
 const DAY = 86400000;
 
 export function countWords(text) {
@@ -49,18 +53,24 @@ export default {
     for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
     return res;
   },
-  async scheduled(ev, env) {
-    const old = Date.now() - CFG.keepDays * DAY;
-    await env.DB.batch([
-      env.DB.prepare("UPDATE orders SET text='' WHERE status IN ('done','rejected') AND closed>0 AND closed<?").bind(old),
-      env.DB.prepare('DELETE FROM limits WHERE day<?').bind(day(Date.now() - 2 * DAY)),
-    ]);
-  },
 };
+
+// בלי cron (מכסת החשבון מלאה): רץ עם רשימת הניהול, שסקריפט ההפקה קורא כל כמה דקות
+async function cleanup(env) {
+  const old = Date.now() - CFG.keepDays * DAY;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE orders SET text='' WHERE text!='' AND status IN ('done','rejected') AND closed>0 AND closed<?").bind(old),
+    env.DB.prepare('DELETE FROM limits WHERE day<?').bind(day(Date.now() - 2 * DAY)),
+  ]);
+}
 
 async function route(req, env) {
   const url = new URL(req.url), p = url.pathname, m = req.method;
   if (p === '/' || p === '/ping') return json({ ok: true, name: 'kelim-hakraa-order' });
+  const media = p.match(/^\/m\/([a-f0-9]{32})\/a\.(mp3|srt|mp4)$/);
+  if (media && (m === 'GET' || m === 'HEAD')) return serveMedia(req, env, media[1], media[2], url.searchParams.has('dl'));
+  const play = p.match(/^\/p\/([a-f0-9]{32})$/);
+  if (play && m === 'GET') return servePlayer(env, play[1]);
   if (p === '/config' && m === 'GET') return json({ ...CFG, turnstile: env.TURNSTILE_SITEKEY || '' });
   const ip = req.headers.get('CF-Connecting-IP') || 'x';
   const iph = (await sha(ip + '|' + day() + '|' + (env.ADMIN_KEY || 'salt'))).slice(0, 16);   // לא שומרים כתובת רשת
@@ -69,6 +79,7 @@ async function route(req, env) {
       if (!(await hit(env, 'admin:' + iph, LIM.adminFailIp))) return json({ error: 'יותר מדי ניסיונות' }, 429);
       return json({ error: 'forbidden' }, 403);
     }
+    if (p === '/admin/upload' && m === 'PUT') return adminUpload(req, env, url);
     if (p === '/admin/list' && m === 'GET') return adminList(env, url.searchParams.get('all') === '1');
     if (p === '/admin/text' && m === 'GET') {
       const r = await env.DB.prepare('SELECT title,text FROM orders WHERE id=?').bind(+url.searchParams.get('no')).first();
@@ -122,17 +133,18 @@ async function order(env, b, iph, ip) {
       .bind(await sha(code), Date.now()).run();
     cust = await customer(env, code);
   }
-  // ניסיון: פעם אחת לכל מספר טלפון (נשמרת רק טביעה שלו), רק בהזמנה לפי עמוד
+  // מכסת חינם: פעם בחודש לכל מספר טלפון (נשמרת רק טביעה שלו), רק בהזמנה לפי עמוד
   const phash = await hmac(env.ADMIN_KEY || 'salt', phone);
   let free = 0;
   if (kind === 'page') {
-    const r = await env.DB.prepare('INSERT OR IGNORE INTO trials(phone_hash,created) VALUES(?,?)').bind(phash, Date.now()).run();
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO trials(phone_hash,created) VALUES(?,?)').bind(phash + '|' + day().slice(0, 7), Date.now()).run();
     if (r.meta.changes) free = Math.min(pages, CFG.trialPages);
   }
   const price = priceOf(kind, pages, cust.partner, free);
   const no = await insertOrder(env, { code_hash: cust.code_hash, kind, title, text, words, pages, free, price, name, phone, phash, use,
-    askPartner: b.partner, askCoupon: b.coupon });
-  await notify(env, `🎙️ הזמנת הקראה #${no}: ${kind === 'package' ? 'חבילה' : kind === 'balance' ? 'מהחבילה' : 'לפי עמוד'}, ${pages} עמ', ${price} ₪${b.partner ? ', מבקש מחיר שותף' : ''}${b.coupon ? ', מבקש קופון' : ''}`);
+    askPartner: b.partner, askCoupon: b.coupon, askVideo: b.video });
+  const auto = await autoApprove(env, no);
+  await notify(env, `🎙️ הזמנת הקראה #${no}: ${kind === 'package' ? 'חבילה' : kind === 'balance' ? 'מהחבילה' : 'לפי עמוד'}, ${pages} עמ', ${price} ₪${b.partner ? ', מבקש מחיר שותף' : ''}${b.coupon ? ', מבקש קופון' : ''}${b.video ? ', מבקש סרטון' : ''}${state(auto, words)}`);
   return json({ no, code, kind, words, pages, free, price });
 }
 
@@ -145,7 +157,7 @@ async function status(env, b) {
     orders: r.results.map(o => ({
       no: o.id, created: o.created, kind: o.kind, title: o.title, pages: o.pages, free: o.free, price: o.price,
       status: o.status, paid: !!o.paid, reason: o.reason,
-      url: released(o) ? o.url : '', srt: released(o) ? o.srt : '',
+      ...links(o),
     })),
   });
 }
@@ -179,7 +191,7 @@ async function api(req, env, p, m, iph) {
     const o = await env.DB.prepare('SELECT * FROM orders WHERE id=? AND code_hash=?').bind(+one[1], k.code_hash).first();
     if (!o) return json({ error: 'not found' }, 404);
     return json({ no: o.id, status: o.status, pages: o.pages, price: o.price, paid: !!o.paid, reason: o.reason,
-      url: released(o) ? o.url : '', srt: released(o) ? o.srt : '' });
+      ...links(o) });
   }
   if (p !== '/api/orders' || m !== 'POST') return json({ error: 'not found' }, 404);
   const b = await readJson(req);
@@ -196,25 +208,37 @@ async function api(req, env, p, m, iph) {
   const price = priceOf(kind, pages, cust.partner, 0);
   const no = await insertOrder(env, { code_hash: k.code_hash, kind, title: String(b.title || '').slice(0, 80), text, words, pages, free: 0, price,
     name: who?.name || '', phone: who?.phone || '', phash: who?.phone_hash || '', use: ['private', 'content', 'commercial'].includes(b.use) ? b.use : 'content' });
-  await notify(env, `🤖 הזמנת הקראה #${no} דרך API: ${pages} עמ', ${price} ₪`);
-  return json({ no, status: 'new', kind, pages, price });
+  const auto = await autoApprove(env, no);
+  await notify(env, `🤖 הזמנת הקראה #${no} דרך API: ${pages} עמ', ${price} ₪${state(auto, words)}`);
+  return json({ no, status: auto ? 'approved' : 'new', kind, pages, price });
 }
+
+// טקסט נקי מאושר לבד ועובר להפקה. כל ספק (או תקלה) – נשאר 'new' ומחכה לגילעד.
+async function autoApprove(env, no) {
+  if (!env.AI || env.AUTO === '0') return false;
+  const o = await env.DB.prepare('SELECT text,status FROM orders WHERE id=?').bind(no).first();
+  if (!o || o.status !== 'new' || !o.text) return false;
+  if (!(await hit(env, 'auto:all', LIM.autoAll)) || !(await textIsClean(env.AI, o.text))) return false;
+  return (await adminAct(env, { no, do: 'approve' })).ok;
+}
+const state = (auto, words) => !words ? '' : auto ? ' · ✅ אושר לבד' : ' · ⚠️ מחכה לאישור שלך: https://hakelim.com/kelim/tochen/hakraa/hazmana/nihul/';
 
 async function insertOrder(env, o) {
   const r = await env.DB.prepare(
-    `INSERT INTO orders(code_hash,created,kind,title,text,words,pages,free,price,status,paid,url,srt,name,phone,phone_hash,use,ask_partner,ask_coupon,reason,credited,closed)
-     VALUES(?,?,?,?,?,?,?,?,?,'new',0,'','',?,?,?,?,?,?,'',0,0)`)
+    `INSERT INTO orders(code_hash,created,kind,title,text,words,pages,free,price,status,paid,url,srt,name,phone,phone_hash,use,ask_partner,ask_coupon,reason,credited,closed,token,video,ask_video)
+     VALUES(?,?,?,?,?,?,?,?,?,'new',0,'','',?,?,?,?,?,?,'',0,0,?,'',?)`)
     .bind(o.code_hash, Date.now(), o.kind, o.title, o.text, o.words, o.pages, o.free, o.price, o.name, o.phone, o.phash, o.use,
-      o.askPartner ? 1 : 0, o.askCoupon ? 1 : 0).run();
+      o.askPartner ? 1 : 0, o.askCoupon ? 1 : 0, newToken(), o.askVideo ? 1 : 0).run();
   return r.meta.last_row_id;
 }
 
 const released = o => o.status === 'done' && !!o.url && (o.price === 0 || !!o.paid);
 
 async function adminList(env, all) {
+  await cleanup(env);
   const r = await env.DB.prepare(
     `SELECT o.id AS no,o.created,o.kind,o.title,o.words,o.pages,o.free,o.price,o.status,o.paid,o.url,o.name,o.phone,o.use,
-            o.ask_partner,o.ask_coupon,o.reason,o.srt,c.partner,c.balance,c.expires, length(o.text) AS len
+            o.ask_partner,o.ask_coupon,o.ask_video,o.reason,o.srt,o.video,o.token,c.partner,c.balance,c.expires, length(o.text) AS len
      FROM orders o JOIN customers c ON c.code_hash=o.code_hash
      ${all ? '' : "WHERE o.status IN ('new','approved') OR (o.paid=0 AND o.price>0 AND o.status!='rejected')"}
      ORDER BY o.id DESC LIMIT 300`).all();
@@ -243,7 +267,7 @@ async function adminAct(env, b) {
     if (!c.meta.changes || o.status === 'rejected') return no('ההזמנה כבר טופלה');
     if (o.status !== 'new' && o.kind !== 'page' && o.pages > 0)
       await run('UPDATE customers SET balance=balance+? WHERE code_hash=?', o.pages, o.code_hash);
-    if (o.free > 0) await run('DELETE FROM trials WHERE phone_hash=?', o.phone_hash);   // הניסיון לא נוצל
+    if (o.free > 0) await run('DELETE FROM trials WHERE phone_hash=?', o.phone_hash + '|' + day(o.created).slice(0, 7));   // מכסת החודש לא נוצלה
   } else if (b.do === 'paid') {
     await run('UPDATE orders SET paid=1 WHERE id=?', o.id);
     if (o.kind === 'package') {
@@ -252,6 +276,7 @@ async function adminAct(env, b) {
         await run('UPDATE customers SET balance=(CASE WHEN expires>? THEN balance ELSE 0 END)+?, expires=? WHERE code_hash=?',
           now, CFG.packPages, now + CFG.packDays * DAY, o.code_hash);
       if (!o.pages) await run("UPDATE orders SET status='done', closed=? WHERE id=? AND status='new'", now, o.id);   // חבילה בלי טקסט: אין מה להפיק
+      else await autoApprove(env, o.id);
     }
   } else if (b.do === 'unpaid') {
     if (o.credited) return no('החבילה כבר זוכתה. תקנו את היתרה ידנית');
@@ -288,11 +313,74 @@ async function adminAct(env, b) {
     await log(env, o.id, b.do);
     return json({ ok: true, code });
   } else if (b.do === 'delete') {   // לבקשת הלקוח: הטקסט והפרטים נמחקים, נשאר רק רישום הסכום
-    await run("UPDATE orders SET text='', title='', name='', phone='', srt='', url='' WHERE id=?", o.id);
+    if (o.token) await env.MEDIA.delete(Object.keys(TYPES).map(x => `${o.token}/a.${x}`));
+    await run("UPDATE orders SET text='', title='', name='', phone='', srt='', url='', video='', token='' WHERE id=?", o.id);
   } else return bad();
   await log(env, o.id, b.do);
   return json({ ok: true });
 }
+
+const TYPES = { mp3: 'audio/mpeg', srt: 'text/plain; charset=utf-8', mp4: 'video/mp4' };
+const COL = { mp3: 'url', srt: 'srt', mp4: 'video' };
+const MAX_UPLOAD = 95 * 1024 * 1024;
+
+// מה שהלקוח רואה: רק אחרי שההזמנה שוחררה. הנגן קיים רק לקובץ שיושב אצלנו.
+function links(o) {
+  if (!released(o)) return { url: '', srt: '', video: '', embed: '' };
+  const own = !!o.token && o.url.endsWith(`/m/${o.token}/a.mp3`);
+  return { url: o.url, srt: o.srt, video: o.video || '', embed: own ? o.url.replace(`/m/${o.token}/a.mp3`, `/p/${o.token}`) : '' };
+}
+
+async function adminUpload(req, env, url) {
+  const type = url.searchParams.get('type');
+  const o = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(+url.searchParams.get('no')).first();
+  if (!o) return json({ error: 'אין הזמנה כזאת' }, 404);
+  if (!Object.hasOwn(TYPES, type) || !o.token) return bad();
+  if (o.status !== 'approved' && o.status !== 'done') return json({ error: 'קודם מאשרים את הטקסט' }, 409);
+  const size = +req.headers.get('Content-Length');
+  if (!size || size > MAX_UPLOAD) return json({ error: 'קובץ ריק או גדול מ-95MB' }, 413);
+  await env.MEDIA.put(`${o.token}/a.${type}`, req.body, { httpMetadata: { contentType: TYPES[type] } });
+  const link = `${url.origin}/m/${o.token}/a.${type}`;
+  // רק קובץ השמע סוגר את ההזמנה
+  await env.DB.prepare(`UPDATE orders SET ${COL[type]}=?${type === 'mp3' ? ", status='done', closed=?" : ''} WHERE id=?`)
+    .bind(...(type === 'mp3' ? [link, Date.now(), o.id] : [link, o.id])).run();
+  await log(env, o.id, 'upload-' + type);
+  return json({ ok: true, url: link });
+}
+
+const byToken = (env, token) => env.DB.prepare('SELECT * FROM orders WHERE token=?').bind(token).first();
+
+async function serveMedia(req, env, token, type, dl) {
+  const o = await byToken(env, token);
+  if (!o || !released(o)) return json({ error: 'not found' }, 404);
+  const asked = req.headers.get('Range');
+  const obj = await env.MEDIA.get(`${token}/a.${type}`, asked ? { range: req.headers } : {});
+  if (!obj) return json({ error: 'not found' }, 404);
+  const h = new Headers({ 'Content-Type': TYPES[type], 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600',
+    'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' });
+  if (dl) h.set('Content-Disposition', `attachment; filename="hakraa-${o.id}.${type}"`);
+  let status = 200, length = obj.size;
+  if (asked && obj.range) {
+    const from = obj.range.suffix !== undefined ? Math.max(0, obj.size - obj.range.suffix) : obj.range.offset || 0;
+    length = obj.range.suffix !== undefined ? obj.size - from : obj.range.length ?? obj.size - from;
+    h.set('Content-Range', `bytes ${from}-${from + length - 1}/${obj.size}`);
+    status = 206;
+  }
+  h.set('Content-Length', String(length));
+  return new Response(req.method === 'HEAD' ? null : obj.body, { status, headers: h });
+}
+
+async function servePlayer(env, token) {
+  const o = await byToken(env, token);
+  const ok = o && released(o) && o.url.endsWith(`/m/${token}/a.mp3`);
+  return new Response(playerPage(ok ? { title: o.title, token, srt: !!o.srt } : null), {
+    status: ok ? 200 : 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; connect-src 'self'" },
+  });
+}
+
+const newToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
 
 const log = (env, no, act) => env.DB.prepare('INSERT INTO actions(t,order_id,act) VALUES(?,?,?)').bind(Date.now(), no, act).run();
 const customer = async (env, code) => env.DB.prepare('SELECT * FROM customers WHERE code_hash=?').bind(await sha(code)).first();
@@ -348,6 +436,6 @@ async function readJson(req) {
 }
 function corsHeaders(origin, env) {
   const ok = ORIGINS.includes(origin) || (env.DEV === '1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
-  return { 'Access-Control-Allow-Origin': ok ? origin : ORIGINS[0], 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  return { 'Access-Control-Allow-Origin': ok ? origin : ORIGINS[0], 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type,X-Admin-Key,Authorization', 'Vary': 'Origin' };
 }

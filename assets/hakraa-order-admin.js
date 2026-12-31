@@ -40,9 +40,9 @@
   function card(o) {
     var c = el('li', '', 'ho-order');
     c.appendChild(el('b', '#' + o.no + ' · ' + KIND[o.kind] + ' · ' + LABEL[o.status] + (o.title ? ' · ' + o.title : '')));
-    c.appendChild(el('span', o.name + ' · ' + o.pages + ' עמ׳ (' + o.words + ' מילים, ' + o.free + ' לניסיון) · ' + o.price + ' ₪ · ' + (o.paid ? 'שולם' : 'לא שולם') + ' · ' + USE[o.use]));
+    c.appendChild(el('span', o.name + ' · ' + o.pages + ' עמ׳ (' + o.words + ' מילים, ' + o.free + ' חינם) · ' + o.price + ' ₪ · ' + (o.paid ? 'שולם' : 'לא שולם') + ' · ' + USE[o.use]));
     c.appendChild(el('span', new Date(o.created).toLocaleString('he-IL') + (o.partner ? ' · שותף' : o.ask_partner ? ' · ביקש מחיר שותף' : '') +
-      (o.ask_coupon ? ' · ביקש קופון' : '') + (o.balance ? ' · יתרה ' + o.balance : '')));
+      (o.ask_coupon ? ' · ביקש קופון' : '') + (o.ask_video ? ' · ביקש סרטון' : '') + (o.balance ? ' · יתרה ' + o.balance : '')));
     if (o.phone) {
       var a = el('a', 'ווטסאפ ' + o.phone);
       a.href = 'https://wa.me/' + o.phone.replace(/^0/, '972'); a.target = '_blank'; a.rel = 'noopener';
@@ -79,12 +79,36 @@
       var u = window.prompt('קישור לקובץ SRT (https://…):', o.srt || '');
       if (u !== null) act(o.no, 'srt', { url: u });
     }));
+    if (o.status === 'approved' || o.status === 'done' && o.kind !== 'package') {
+      row.appendChild(btn('⬆ להעלות קבצים (MP3, SRT, MP4)', function () { pick(o.no); }, 'btn-gold'));
+      if (o.url && o.token && o.url.indexOf('/m/' + o.token + '/') > 0) {
+        var pl = el('a', 'לנגן'); pl.href = o.url.replace('/m/' + o.token + '/a.mp3', '/p/' + o.token); pl.target = '_blank'; pl.rel = 'noopener';
+        row.appendChild(pl);
+      }
+    }
     row.appendChild(btn(o.partner ? 'לבטל שותף' : 'לסמן כשותף', function () { act(o.no, 'partner', { on: !o.partner }); }));
     row.appendChild(btn('יתרה', function () { var n = window.prompt('יתרת עמודים:', o.balance); if (n !== null && n !== '') act(o.no, 'balance', { balance: n }); }));
     row.appendChild(btn('קוד חדש', function () { if (window.confirm('להחליף את הקוד? הקוד הישן יפסיק לעבוד.')) act(o.no, 'newcode'); }));
     row.appendChild(btn('למחוק פרטים', function () { if (window.confirm('למחוק לצמיתות את הטקסט, השם והטלפון של הזמנה ' + o.no + '?')) act(o.no, 'delete'); }));
     c.appendChild(row); c.appendChild(pre);
     return c;
+  }
+
+  function pick(no) {
+    var i = el('input'); i.type = 'file'; i.multiple = true; i.accept = '.mp3,.srt,.mp4';
+    i.addEventListener('change', function () {
+      // השמע ראשון: הוא סוגר את ההזמנה
+      var files = Array.prototype.slice.call(i.files).sort(function (a) { return /\.mp3$/i.test(a.name) ? -1 : 1; });
+      files.reduce(function (p, f) {
+        var type = f.name.split('.').pop().toLowerCase();
+        return p.then(function () {
+          say('מעלה ' + f.name + '…');
+          return fetch(API + '/admin/upload?no=' + no + '&type=' + type, { method: 'PUT', headers: { 'X-Admin-Key': key }, body: f })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'שגיאה'); }); });
+        });
+      }, Promise.resolve()).then(load).catch(function (e) { say(e.message); });
+    });
+    i.click();
   }
 
   function load() {

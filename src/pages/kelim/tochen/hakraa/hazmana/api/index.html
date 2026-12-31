@@ -27,13 +27,17 @@ Authorization: Bearer hk_...</pre>
   <pre dir="ltr">GET /api/orders/12
 
 -> {"no": 12, "status": "done", "pages": 2, "price": 0, "paid": false,
-    "url": "https://... .mp3", "srt": "https://... .srt"}</pre>
+    "url": "https://... .mp3", "srt": "https://... .srt",
+    "video": "", "embed": "https://kelim-hakraa-order.gilad4049.workers.dev/p/..."}</pre>
+  <h2>השמעה באתר</h2>
+  <p><code>embed</code> הוא נגן מוכן עם הטקסט. מטמיעים אותו ב-<code>iframe</code>:</p>
+  <pre dir="ltr">&lt;iframe src="EMBED" title="הקראה" style="width:100%;height:320px;border:0"&gt;&lt;/iframe&gt;</pre>
   <p>הערכים של <code>status</code>: ‏<code>new</code> ממתינה לאישור, <code>approved</code> בהפקה, <code>done</code> מוכנה, <code>rejected</code> לא אושרה (הסיבה ב-<code>reason</code>). ההפקה לא מיידית, ולכן מספיק לבדוק פעם בשעה.</p>
   <h2>הוראות לסוכן</h2>
   <ul>
     <li>לבקש מהאדם אישור לפני הגשה: ההזמנה עשויה לעלות כסף.</li>
     <li>לא להגיש את אותו טקסט פעמיים. שומרים את מספר ההזמנה.</li>
-    <li>מילה עם הגייה מיוחדת: מוסיפים אחריה בסוגריים איך אומרים אותה, או מנקדים.</li>
+    <li>מילה עם הגייה מיוחדת: מנקדים אותה, או כותבים אותה כמו ששומעים.</li>
     <li>בסרטון שמשתמשים בו בהקלטה כותבים "קריינות ממוחשבת בקולו של גילעד רחמים".</li>
     <li>שאר התנאים: <a href="/kelim/tochen/hakraa/hazmana/#ho-terms">תנאי השימוש</a>.</li>
   </ul>

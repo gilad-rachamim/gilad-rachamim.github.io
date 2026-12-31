@@ -11,14 +11,19 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "kelim-hakraa-order"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "06c1edf6-bf24-41bc-9d6a-b0960c9db7a8"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "kelim-hakraa-media"
+
+[ai]
+binding = "AI"
+remote = true
 
 [[services]]
 binding = "HUB"
 service = "gilad-hub"
 
 [vars]
-TURNSTILE_SITEKEY = ""
-
-[triggers]
-crons = ["30 2 * * *"]
+TURNSTILE_SITEKEY = "0x4AAAAAAHKzwVcxCHZgk0Wx"

@@ -5,7 +5,7 @@
   if (!root) return;
   var API = window.HAKRAA_ORDER_API || 'https://kelim-hakraa-order.gilad4049.workers.dev';
   var BIT = '0584049049', KEY = 'kelim-hakraa-order-code';
-  var CFG = { pageWords: 250, trialPages: 2, page: 12, pagePartner: 6, pack: 400, packPartner: 200, packPages: 40, turnstile: '' };
+  var CFG = { pageWords: 250, trialPages: 2, page: 5, pagePartner: 3, pack: 180, packPartner: 90, packPages: 120, turnstile: '' };
   var $ = function (id) { return document.getElementById(id); };
   var form = $('ho-form'), text = $('ho-text'), res = $('ho-res'), me = null, widget = null;
 
@@ -28,7 +28,7 @@
     } else {
       var rate = partner ? CFG.pagePartner : CFG.page;
       main = p * rate + ' ₪';
-      if (p && !me) note = 'אם זו ההזמנה הראשונה שלכם: ' + CFG.trialPages + ' העמודים הראשונים חינם, ואז ' + Math.max(0, p - CFG.trialPages) * rate + ' ₪.';
+      if (p && !me) note = 'אם עוד לא ניצלתם החודש: ' + CFG.trialPages + ' העמודים הראשונים חינם, ואז ' + Math.max(0, p - CFG.trialPages) * rate + ' ₪.';
     }
     $('ho-words').textContent = w.toLocaleString('he-IL');
     $('ho-pages').textContent = p;
@@ -58,7 +58,7 @@
   function say(msg, err) { res.textContent = msg; res.classList.toggle('err', !!err); }
   function el(tag, txt, cls) { var e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
 
-  var LABEL = { new: 'ממתינה לאישור הטקסט', approved: 'אושרה, בהפקה', done: 'מוכנה', rejected: 'לא אושרה' };
+  var LABEL = { new: 'ממתינה לבדיקה שלי', approved: 'אושרה, בהפקה', done: 'מוכנה', rejected: 'לא אושרה' };
   function card(o) {
     var c = el('li', '', 'ho-order');
     c.appendChild(el('b', 'הזמנה ' + o.no + (o.title ? ' – ' + o.title : '')));
@@ -75,10 +75,31 @@
     }
     if (o.url && /^https:\/\//.test(o.url)) {
       var a = el('a', '⬇ להורדת ההקלטה', 'btn btn-gold btn-block');
-      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      a.href = o.embed ? o.url + '?dl=1' : o.url; a.target = '_blank'; a.rel = 'noopener';
       c.appendChild(a);
     }
+    if (o.video && /^https:\/\//.test(o.video)) {
+      var v = el('a', '⬇ להורדת הסרטון (MP4)', 'btn btn-gold btn-block');
+      v.href = o.video + '?dl=1'; v.target = '_blank'; v.rel = 'noopener';
+      c.appendChild(v);
+    }
+    if (o.embed && /^https:\/\//.test(o.embed)) embedBox(c, o);
     return c;
+  }
+
+  function embedBox(c, o) {
+    var code = '<iframe src="' + o.embed + '" title="הקראה" loading="lazy" style="width:100%;height:320px;border:1px solid #ddd;border-radius:12px"></iframe>';
+    var d = el('details'), area = el('textarea', '', 'ho-code-box'), b = el('button', 'להעתיק את קוד ההטמעה', 'btn btn-line');
+    d.appendChild(el('summary', '🔊 להשמיע באתר שלכם'));
+    var open = el('a', 'לפתוח את הנגן (קישור לשיתוף)'); open.href = o.embed; open.target = '_blank'; open.rel = 'noopener';
+    area.readOnly = true; area.dir = 'ltr'; area.rows = 3; area.value = code; area.setAttribute('aria-label', 'קוד ההטמעה');
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(code).then(function () { b.textContent = '✓ הקוד הועתק'; }, function () { area.select(); });
+    });
+    d.appendChild(el('p', 'מדביקים את הקוד בדף שלכם (בוורדפרס: בלוק HTML).'));
+    d.appendChild(area); d.appendChild(b); d.appendChild(open);
+    c.appendChild(d);
   }
 
   function loadStatus(code, quiet) {
@@ -112,7 +133,7 @@
     btn.disabled = true; say('שולח…');
     call('/order', {
       kind: k, title: $('ho-title').value, text: text.value, name: $('ho-name').value, phone: $('ho-phone').value,
-      use: $('ho-use').value, partner: $('ho-partner').checked, coupon: $('ho-coupon').checked,
+      use: $('ho-use').value, partner: $('ho-partner').checked, coupon: $('ho-coupon').checked, video: $('ho-video').checked,
       code: me ? $('ho-code').value : '', agree: true, ts: ts
     }).then(function (j) {
       say('');
@@ -120,7 +141,7 @@
       $('ho-done-no').textContent = j.no;
       $('ho-done-code').textContent = j.code;
       $('ho-done-sum').textContent = j.kind === 'package' ? 'לתשלום עכשיו: ' + j.price + ' ₪ בביט למספר ' + BIT + ', ובהערה: הזמנה ' + j.no + '.'
-        : j.pages + ' עמודים' + (j.free ? ', מהם ' + j.free + ' חינם' : '') + '. ' + (j.price ? 'אחרי שאאשר את הטקסט: ' + j.price + ' ₪ בביט.' : 'בלי תשלום.');
+        : j.pages + ' עמודים' + (j.free ? ', מהם ' + j.free + ' חינם' : '') + '. ' + (j.price ? 'לתשלום: ' + j.price + ' ₪ בביט (הפרטים מופיעים למטה אחרי שהטקסט אושר).' : 'בלי תשלום. ההקלטה תופיע למטה כשתהיה מוכנה.');
       text.value = ''; $('ho-title').value = '';
       loadStatus(j.code, true);
       $('ho-done').focus();
