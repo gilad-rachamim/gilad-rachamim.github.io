@@ -1,0 +1,14 @@
+{
+ "page": "/claude-kvutza/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": ".pk-copy"
+  }
+ ],
+ "expect": {
+  "selector": ".pk-copy",
+  "contains": "Copiado"
+ },
+ "timeout": 20
+}

@@ -44,7 +44,7 @@
 
   /* ---------- אגרת הרמב"ן ---------- */
   if (TOOL === "igeret_haramban") {
-    var DN = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "Shabat"];
+    var DN = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "Shabat"];
     var K = "kodesh-igeret", st = load(K, { week: "", done: [], total: 0 });
     function sunday(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x; }
     function wkey(d) { var s = sunday(d); return s.getFullYear() + "-" + (s.getMonth() + 1) + "-" + s.getDate(); }

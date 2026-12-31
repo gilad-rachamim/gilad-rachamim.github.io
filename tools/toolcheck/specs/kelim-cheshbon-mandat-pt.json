@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/mandat/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g46-demo]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "Partido A[\\s\\S]*Uma cadeira equivale a|Uma cadeira equivale a [\\s\\S]*Partido A"
+ },
+ "timeout": 30
+}

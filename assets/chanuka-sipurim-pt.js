@@ -170,7 +170,7 @@ window.CHANUKA_SIPURIM = [
   var S = window.CHANUKA_SIPURIM, box = $('cs-story');
   if (!box || !S) return;
   var NUM = ['', '1', '2', '3', '4', '5', '6', '7', '8'], NUM_SRC = ['', '1.ª', '2.ª', '3.ª', '4.ª', '5.ª', '6.ª', '7.ª', '8.ª'];
-  var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], DAYS_SRC = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var DAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], DAYS_SRC = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
   function used(how, n) { if (window.toolUsed) window.toolUsed('chanuka_sipurim', { how: how, night: n }); }
   function noon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
   function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); }
@@ -198,7 +198,7 @@ window.CHANUKA_SIPURIM = [
   function head() {
     var days = Math.round((first - noon(ref)) / 864e5);
     if (state === 'before') return '<p class="cs-k">' + (days === 1 ? 'Amanhã à noite' : 'Em ' + days + ' dias') + ': primeira vela de Chanucá</p>' +
-      '<p class="cs-sm">A ' + DAYS[first.getDay()] + ', ' + dm(first) + ' à noite. Enquanto isso, você pode conhecer o primeiro conto.</p>';
+      '<p class="cs-sm">' + (first.getDay() % 6 ? 'Na ' : 'No ') + DAYS[first.getDay()] + ', ' + dm(first) + ' à noite. Enquanto isso, você pode conhecer o primeiro conto.</p>';
     if (state === 'last') return '<p class="cs-k">Oitavo dia de Chanucá: «Zot Chanucá»</p><p class="cs-sm">Esta noite já não se acendem velas, mas você pode reler todos os contos.</p>';
     if (state === 'after') return '<p class="cs-k">Chanucá terminou</p><p class="cs-sm">Você pode reler todos os contos, e nos vemos aqui no próximo Chanucá.</p>';
     return '<p class="cs-k">' + (cur === tonight ? 'Esta noite: ' : 'Esta noite, vela ' + NUM[tonight] + '. Aqui: ') + 'vela ' + NUM[cur] + ' de Chanucá</p>';

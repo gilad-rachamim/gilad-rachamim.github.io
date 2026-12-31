@@ -85,7 +85,7 @@
       ['17.6.2027', '17.6.2027', '23.6.2027'], ['15.7.2027', '19.7.2027', '26.7.2027'], ['16.8.2027', '16.8.2027', '23.8.2027'], ['15.9.2027', '16.9.2027', '23.9.2027'],
       ['28.10.2027', '28.10.2027', '28.10.2027'], ['15.11.2027', '16.11.2027', '23.11.2027'], ['15.12.2027', '16.12.2027', '23.12.2027'], ['17.1.2028', '17.1.2028', '24.1.2028']]
   };
-  CH.MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  CH.MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   CH.TYPES = [{ k: 'vat', i: 0, t: 'IVA e antecipações do imposto de renda' }, { k: 'nik', i: 1, t: 'Retenções de imposto na fonte (102)' }, { k: 'mef', i: 2, t: 'Declaração detalhada de IVA (874)' }];
   // כל המועדים מתאריך מסוים: type = vat/nik/mef, freq = 1 (חודשי) או 2 (דו-חודשי, על החודש הזוגי)
   CH.deadlines = function (type, freq, from) {

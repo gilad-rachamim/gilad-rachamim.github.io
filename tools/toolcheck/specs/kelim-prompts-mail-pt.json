@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/prompts/mail/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#pg-to",
+   "value": "o diretor Zq77"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "o diretor Zq77\\."
+ }
+}

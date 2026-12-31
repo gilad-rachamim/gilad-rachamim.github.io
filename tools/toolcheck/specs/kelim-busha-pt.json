@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/busha/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#sh-text",
+   "value": "Pergunta de teste para o formulario 123"
+  },
+  {
+   "click": "[data-shaalot] button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-shaalot-done]",
+  "matches": ".{5,}"
+ },
+ "mock": [
+  {
+   "url": "*kelim-shaalot*/send*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*kelim-shaalot*/public*",
+   "json": {}
+  }
+ ]
+}

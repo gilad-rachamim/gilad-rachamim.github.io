@@ -13,7 +13,7 @@
   var OCC = {}; D.occ.forEach(function (o) { OCC[o.id] = o; });
   var GRP = {}; D.groups.forEach(function (g) { GRP[g[0]] = g; });
   var STY = {}; D.styles.forEach(function (s) { STY[s[0]] = s; });
-  var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var DAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
 
   // ---------- מצב ----------
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -93,7 +93,7 @@
     var eve = addD(d, -1), w = d.getUTCDay();
     if (o.greg) return 'dia ' + fmtD(d) + ' (' + DAYS[w] + ') · ' + whenText(o);
     var first = o.id === 'chanuka' ? 'primeira vela' : 'véspera da festa';
-    return first + ': ' + (eve.getUTCDay() === 5 ? 'viernes' : '' + DAYS[eve.getUTCDay()]) + ' ' + fmtD(eve) + ' à noite · ' + whenText(o);
+    return first + ': ' + (eve.getUTCDay() === 5 ? 'sexta-feira' : '' + DAYS[eve.getUTCDay()]) + ' ' + fmtD(eve) + ' à noite · ' + whenText(o);
   }
   // החג נכנס בשבת או ביום שישי -> מציעים להוסיף "ושבת שלום"
   function nearShabbat(o) { var d = occDate(o); if (!d) return false; var w = d.getUTCDay(); return w === 6 || w === 5; }

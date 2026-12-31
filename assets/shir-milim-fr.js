@@ -100,17 +100,20 @@
       S.save(); used('pick_' + task); drawEditor();
     };
     var line = { text: l.t, section: S.partName(song, p), syllables: S.lineSyl(l), rhymeWith: rhymeTarget(p, i), word: S.lastWord(l.t) };
-    var local = task === 'rhymes' ? S.rhymes(S.lastWord(l.t), 14) : null;
+    var local = task === 'rhymes' ? S.rhymes(S.lastWord(l.t), 14).catch(function () { return null; }) : null;
     var ai = S.ask(task, song, line);
     Promise.all([local || Promise.resolve([]), ai.catch(function (e) { return { err: e && e.msg || S.REST }; })]).then(function (r) {
       busy = false;
       var aiOpts = Array.isArray(r[1]) ? r[1] : [];
+      if (r[0] === null) { sugBox(row, title, aiOpts, pick, 'Impossible de charger le dictionnaire de rimes. Vérifiez votre connexion et réessayez.'); return; }
       if (task === 'rhymes') { sugBox(row, title, aiOpts.concat(r[0]).slice(0, 16), pick, aiOpts.length ? '' : (r[1].err || '')); used('rhymes'); return; }
       if (aiOpts.length) { sugBox(row, title, aiOpts, pick); used('ai_' + task); return; }
       localIdeas(task, p, i).then(function (ideas) {
         sugBox(row, task === 'next_line' && rhymeTarget(p, i) ? 'La ligne suivante doit rimer avec « ' + rhymeTarget(p, i) + '». Mots qui conviennent :' : 'Idées tirées de ce que vous avez partagé :', ideas,
           task === 'next_line' && rhymeTarget(p, i) ? function (o) { touch(); p.lines.splice(i + 1, 0, { t: '' }); S.save(); drawEditor(); var inp = document.querySelector('[data-p="' + p.id + '"] [data-i="' + (i + 1) + '"] input'); if (inp) { inp.placeholder = 'Une ligne se terminant par « ' + o + '"'; inp.focus(); } } : pick,
           r[1].err || S.REST);
+      }, function () {
+        sugBox(row, title, [], pick, 'Impossible de charger le dictionnaire de rimes. Vérifiez votre connexion et réessayez.');
       });
     });
   }

@@ -1,0 +1,14 @@
+{
+ "page": "/mohel/kibudim/en/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#kb-send"
+  }
+ ],
+ "expect": {
+  "selector": "#kb-err",
+  "matches": "(?i)not (yet )?(filled|entered)|haven.t|fill"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/briut/sorek-mazon/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#sm-file",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-info",
+  "contains": "No se encontró un código de barras"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/zxing/*",
+   "error": {
+    "selector": "#sm-info",
+    "matches_es": "No se cargó el escáner"
+   },
+   "within": 60
+  }
+ ]
+}

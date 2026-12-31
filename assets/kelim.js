@@ -283,7 +283,7 @@
       if (!pre && !(sc.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) && !(sc.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1)) continue;
       if (el.querySelector(FOC)) continue;
       el.setAttribute('tabindex', '0');
-      if (!el.hasAttribute('aria-label') && !el.hasAttribute('role')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', (document.documentElement.lang || '').slice(0, 2) === 'es' ? 'Área desplazable' : (document.documentElement.lang || '').slice(0, 2) === 'pt' ? 'Área de rolagem' : 'אזור עם גלילה'); }
+      if (!el.hasAttribute('aria-label') && !el.hasAttribute('role')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', (document.documentElement.lang || '').slice(0, 2) === 'es' ? 'Área desplazable' : (document.documentElement.lang || '').slice(0, 2) === 'pt' ? 'Área de rolagem' : (document.documentElement.lang || '').slice(0, 2) === 'fr' ? 'Zone déroulante' : 'אזור עם גלילה'); }
     }
   }
   var t; function later() { clearTimeout(t); t = setTimeout(scan, 400); }

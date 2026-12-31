@@ -1,0 +1,46 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/machberet/en/",
+ "steps": [
+  {
+   "upload": "#mb-camf",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "fill": "#mb-rows > li:nth-child(1) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mb-rows > li:nth-child(2) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "📷 Photograph an exercise from "
+ },
+ "inherit": false,
+ "timeout": 20,
+ "heavy": [
+  {
+   "block": "https://limudim-poter.gilad4049.workers.dev/ping*",
+   "error": {
+    "selector": "main",
+    "matches": "✓\\ Saved\\ on\\ your\\ phone",
+    "matches_en": "✓\\ Saved\\ on\\ your\\ phone"
+   },
+   "within": 60
+  },
+  {
+   "block": "https://limudim-poter.gilad4049.workers.dev/read*",
+   "error": {
+    "selector": "main",
+    "matches": "✓\\ Saved\\ on\\ your\\ phone",
+    "matches_en": "✓\\ Saved\\ on\\ your\\ phone"
+   },
+   "within": 60
+  }
+ ]
+}

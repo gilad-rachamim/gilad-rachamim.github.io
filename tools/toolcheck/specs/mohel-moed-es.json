@@ -1,0 +1,25 @@
+{
+ "page": "/mohel/moed/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#m-place",
+   "value": "32.08,34.78"
+  },
+  {
+   "fill": "#m-date",
+   "value": "2027-01-05"
+  },
+  {
+   "click": "#moed-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#moed-out",
+  "contains": "El brit, con la ayuda"
+ },
+ "timeout": 20,
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ]
+}

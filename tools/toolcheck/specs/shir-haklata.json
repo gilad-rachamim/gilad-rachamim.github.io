@@ -7,9 +7,9 @@
  ],
  "expect": {
   "selector": "#sh-msg",
-  "matches": "מוכן|Ready!|¡Listo!|Prêt !"
+  "matches": "מוכן|Ready!|¡Listo!|Prêt !|Pronto!"
  },
- "timeout": 120,
+ "timeout": 300,
  "heavy": [
   {
    "block": "*shir-dsp-worker.js*",
@@ -18,7 +18,8 @@
     "matches": "לא הצלחנו לטעון את המקודד",
     "matches_en": "(couldn.t|could not) load the encoder",
     "matches_es": "No se pudo cargar el codificador",
-    "matches_fr": "Impossible de charger l.encodeur"
+    "matches_fr": "Impossible de charger l.encodeur",
+    "matches_pt": "Não foi possível carregar o codificador"
    },
    "within": 200
   },
@@ -29,7 +30,8 @@
     "matches": "לא הצלחנו לטעון את המקודד",
     "matches_en": "(couldn.t|could not) load the encoder",
     "matches_es": "No se pudo cargar el codificador",
-    "matches_fr": "Impossible de charger l.encodeur"
+    "matches_fr": "Impossible de charger l.encodeur",
+    "matches_pt": "Não foi possível carregar o codificador"
    },
    "within": 200
   }

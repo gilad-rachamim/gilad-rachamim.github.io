@@ -12,7 +12,9 @@
   var usedOnce = {};
   function used(a) { if (usedOnce[a]) return; usedOnce[a] = 1; if (window.toolUsed) window.toolUsed('machberet_kita', { action: a }); }
   function call(path, body) {
-    return fetch(API + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 30000);
+    var opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}; if (ctl) opt.signal = ctl.signal;
+    return fetch(API + path, opt)
       .then(function (r) { return r.json().then(function (d) { d._s = r.status; if (/פעולה לא מוכרת/.test(d.error || '') || (r.status === 404 && d.error === 'Não encontrado')) d.error = 'A lição de casa no caderno chega em breve. Enquanto isso, você pode abrir uma turma e enviar aos seus alunos o link.'; return d; }); })
       .catch(function () { return { _s: 0, error: 'Não foi possível conectar ao servidor agora. Verifique sua conexão com a internet e tente novamente.' }; });
   }

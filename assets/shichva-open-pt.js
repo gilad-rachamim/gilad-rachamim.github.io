@@ -15,8 +15,10 @@
   }
   var ERR = { code: 'Código não encontrado. Verifique com o coordenador.', name: 'Falta o nome.', too_many: 'Muitas tentativas hoje. Você pode tentar novamente amanhã.', hachtara: 'Falta a data da coroação.', rakaz_name: 'Falta o seu nome.', origin: 'A página foi aberta a partir de um endereço não reconhecido.' };
   function post(path, body) {
-    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'net'); return j; }); });
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000);
+    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: c.signal })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.token) throw new Error(j.error || 'net'); return j; }); })
+      .finally(function () { clearTimeout(t); });
   }
   function errText(e) { return ERR[e.message] || 'Algo deu errado. Tente novamente em instantes.'; }
   function busy(f, on) { var b = f.querySelector('button'); if (b) { b.disabled = on; b.setAttribute('aria-busy', on ? 'true' : 'false'); } }

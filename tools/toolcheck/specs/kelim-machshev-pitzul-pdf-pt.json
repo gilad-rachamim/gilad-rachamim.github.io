@@ -1,0 +1,44 @@
+{
+ "page": "/kelim/machshev/pitzul-pdf/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#pz-file",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "hebrew.pdf · uma página"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "#pz-msg",
+    "matches": "Não foi possível (carregar|ler)",
+    "matches_pt": "Não foi possível (carregar|ler)"
+   },
+   "within": 60
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#pz-msg",
+    "matches": "Não foi possível (carregar|ler)",
+    "matches_pt": "Não foi possível (carregar|ler)"
+   },
+   "within": 60
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker*",
+   "error": {
+    "selector": "#pz-msg",
+    "matches": "Não foi possível (carregar|ler)",
+    "matches_pt": "Não foi possível (carregar|ler)"
+   },
+   "within": 60
+  }
+ ]
+}

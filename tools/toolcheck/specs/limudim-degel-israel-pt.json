@@ -1,0 +1,15 @@
+{
+ "page": "/limudim/degel-israel/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "select": "#h-n",
+   "value": "4"
+  }
+ ],
+ "expect": {
+  "selector": "[data-h-grid] > .h-cell",
+  "matches": "^\\n\\n\\n$"
+ }
+}

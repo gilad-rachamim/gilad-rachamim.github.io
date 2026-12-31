@@ -1,0 +1,25 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/shvarim/kita-dalet/fr/",
+ "steps": [
+  {
+   "select": "#g93-kind",
+   "value": "add"
+  },
+  {
+   "select": "#g93-n",
+   "value": "10"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Vous avez répondu correctement"
+ },
+ "inherit": false,
+ "timeout": 20
+}

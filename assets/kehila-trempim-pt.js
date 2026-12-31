@@ -54,14 +54,14 @@
 
   /* ---------- תאריכים ---------- */
   var LET = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Shab'];
-  var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var DAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
   function dayLabel(s) {
     if (s === addDays(0)) return 'hoy';
     if (s === addDays(1)) return 'manhã';
     var d = new Date(s + 'T12:00:00');
-    return 'dia ' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1);
+    return DAYS[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1);
   }
   function price(km, rate) { return rate ? Math.max(5, Math.round(km * rate)) : 0; }
   // מונית: אותו תעריף מונה כמו בשרת (משרד התחבורה, בתוקף מ-01.04.2026). א' ביום חול, ב' בערב ובשבת, ג' בלילה של שישי ושבת.

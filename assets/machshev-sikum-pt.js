@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var KEY = 'sk-set-v1';
-  var SRC_URL = '/assets/machshev-sikum-script.txt';
+  var SRC_URL = '/assets/machshev-sikum-script-pt.txt';
   var $ = function (id) { return document.getElementById(id); };
   var src = '';
   var api = null;

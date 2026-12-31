@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/briut/tizkorot/pt/",
+ "steps": [
+  {
+   "fill": "#tz-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tz-who",
+   "value": "Ana"
+  },
+  {
+   "select": "#tz-rep",
+   "value": "w"
+  },
+  {
+   "fill": "#tz-note",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Em quais dias?"
+ },
+ "inherit": false,
+ "timeout": 20
+}

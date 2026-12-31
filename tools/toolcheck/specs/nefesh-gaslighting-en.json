@@ -1,0 +1,38 @@
+{
+ "page": "/nefesh/gaslighting/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[name=q0][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q1][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q2][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q3][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q4][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q5][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q6][value=\"1\"]"
+  },
+  {
+   "click": "input[name=q7][value=\"1\"]"
+  },
+  {
+   "click": "[data-gal91-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-gal91-out]",
+  "contains": "Amount: 8 of 24"
+ },
+ "timeout": 20
+}

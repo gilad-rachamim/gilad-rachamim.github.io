@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/tzaad/pt/",
+ "steps": [
+  {
+   "select": "#tz-speed",
+   "value": "600"
+  },
+  {
+   "click": "#tz-next"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Passo 2 de 16 · linha 1"
+ },
+ "inherit": false,
+ "timeout": 20
+}

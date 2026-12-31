@@ -1,0 +1,22 @@
+{
+ "page": "/esek/hazmana-vatsap/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hz-phone",
+   "value": "0501234567"
+  },
+  {
+   "fill": "#hz-msg",
+   "value": "Oi"
+  },
+  {
+   "click": "#hz-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#hz-link",
+  "contains": "https://wa.me/972501234567?text=Oi"
+ },
+ "timeout": 20
+}

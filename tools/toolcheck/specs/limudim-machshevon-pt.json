@@ -1,0 +1,36 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/machshevon/pt/",
+ "steps": [
+  {
+   "fill": "#cx-in",
+   "value": "Ana"
+  },
+  {
+   "select": "#cx-fix",
+   "value": "1"
+  },
+  {
+   "click": "#cx-exam-on"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "🎓 Modo prova"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "heavy": [
+  {
+   "block": "https://limudim-calc.gilad4049.workers.dev/fixes*",
+   "error": {
+    "selector": "main",
+    "matches": "0:03",
+    "matches_pt": "0:03"
+   },
+   "within": 60
+  }
+ ]
+}

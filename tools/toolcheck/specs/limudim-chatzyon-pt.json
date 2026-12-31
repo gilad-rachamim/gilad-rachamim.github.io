@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/chatzyon/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-nums]",
+   "value": "3, 9, 4, 15, 20"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Mediana: 9"
+ }
+}

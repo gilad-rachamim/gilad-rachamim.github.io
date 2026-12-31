@@ -1,0 +1,28 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/clip/fr/",
+ "steps": [
+  {
+   "upload": "#sc-files",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "click": "#sc-make"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Un instant, préparation de la "
+ },
+ "inherit": false,
+ "timeout": 20,
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
+ ]
+}

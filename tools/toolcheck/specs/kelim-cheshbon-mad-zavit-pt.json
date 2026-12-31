@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/cheshbon/mad-zavit/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "[data-mode]",
+   "value": "slope"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "45.00°"
+ },
+ "timeout": 30
+}

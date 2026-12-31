@@ -1,0 +1,139 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shichva_pt",
+ "title": "Ideias de Hachtara e portal da turma | Gilad Rachamim",
+ "description": "Ideias para a Hachtara e portal de turma grátis: comissões com aprovação, tarefas com contagem regressiva, memes e editor de vídeo. Sem cadastro, experimente já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shichva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quando é a Hachtara?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na maioria das yeshivot e ulpanot, a Hachtara da 12ª série acontece por volta de Purim, no mês de Adar. Você define a data no portal, e cada tarefa recebe um prazo contado de trás para frente a partir dela.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece em uma Hachtara?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente, uma peça ou espetáculo escrito pela série, um vídeo de abertura e trailer, uma apresentação de fotos da 9ª à 12ª série, um clipe de paródia, a música da turma, prêmios humorísticos para a equipe e um segmento sério de agradecimento no final.\"}}, {\"@type\": \"Question\", \"name\": \"Como fazer um vídeo da Hachtara?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha fotos, descreva com suas próprias palavras como o vídeo deve ser, e o editor monta um roteiro de edição e cria o vídeo no navegador. As fotos nunca saem do seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Como fazer piadas com a equipe sem magoar ninguém?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mire em situações, não em pessoas: nada sobre aparência, família, deficiência ou dinheiro. Se houver qualquer dúvida, deixe de fora. Cada texto no portal recebe um semáforo de respeito, e um meme sobre um membro da equipe vai automaticamente para o responsável, para aprovação.\"}}, {\"@type\": \"Question\", \"name\": \"Como dividir as comissões da Hachtara?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O coordenador abre as comissões (roteiro, vídeos, memes, palco, finanças, patrocinadores e outras), nomeia um líder para cada uma e envia a cada comissão um link de entrada pelo WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis? E quanto à privacidade das fotos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Totalmente grátis, sem anúncios e sem cadastro por e-mail. Você entra com um nome e código da série, o espaço não aparece no Google, e as fotos não são enviadas a nenhum serviço externo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shichva-open-pt.js\" defer></script>",
+ "og_title": "Ideias de Hachtara – e o portal que prepara toda a Hachtara",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Hachtara e portal da turma",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ideias de Hachtara e um portal que prepara toda a Hachtara</h1>
+  <p class="sub">Comissões com fluxo de aprovação, tarefas com contagem regressiva, memes, trailer a partir de uma música existente e vídeo a partir de fotos. Tudo em um só lugar, protegido por código, grátis.</p>
+  <div class="actions"><button class="btn btn-gold" type="button" data-demo="rakaz">Experimente a demonstração</button> <a class="btn btn-line" href="#pticha">Abrir um espaço da turma</a></div>
+</header>
+
+<div class="tool sh-open">
+  <div class="sh-back" id="shBack" hidden><a class="btn btn-gold btn-block" href="/kelim/shichva/merchav/">Voltar ao meu espaço da turma</a></div>
+
+  <section class="sh-card" id="knisa">
+    <h2>Entrar com um código</h2>
+    <p class="msg">Recebeu um código do coordenador? Basta seu nome e sua turma. Sem e-mail e sem senha.</p>
+    <form class="k-form" id="fJoin" autocomplete="off">
+      <label class="field">Código da turma<input name="code" inputmode="numeric" required maxlength="10" placeholder="6 dígitos"></label>
+      <label class="field">Seu primeiro nome<input name="name" required maxlength="30"></label>
+      <label class="field">Turma (opcional)<input name="klass" maxlength="10" placeholder="12-2"></label>
+      <input type="hidden" name="committee">
+      <p class="msg" id="joinV" hidden></p>
+      <button class="btn btn-gold btn-block">Entrada</button>
+      <p class="msg sh-err" id="joinErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card" id="pticha">
+    <h2>Abrir um novo espaço da turma</h2>
+    <p class="msg">Quem abrir é o coordenador. Depois de aberto, você recebe três códigos: para os alunos, para o coordenador e para o membro da equipe responsável.</p>
+    <form class="k-form" id="fNew" autocomplete="off">
+      <label class="field">Nome do ano ou da turma<input name="name" required maxlength="40" placeholder="Turma 25"></label>
+      <label class="field">Seu nome<input name="rakaz_name" required maxlength="30"></label>
+      <label class="field">Turma (opcional)<input name="klass" maxlength="10"></label>
+      <label class="field">Data da Hachtara<input name="hachtara" type="date" required></label>
+      <label class="field">Membro da equipe responsável (quem aprova o material)<input name="melave_name" maxlength="40" placeholder="Rosh ieshivá"></label>
+      <button class="btn btn-gold btn-block">Abrir o espaço da turma</button>
+      <p class="msg sh-err" id="newErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card">
+    <h2>Demonstração sem código</h2>
+    <p class="msg">Uma turma fictícia com comissões, memes e tarefas. Ela é reiniciada todas as noites. Escolha de que lado quer vê-la:</p>
+    <div class="sh-row">
+      <button class="btn btn-line" type="button" data-demo="rakaz">Como coordenador da turma</button>
+      <button class="btn btn-line" type="button" data-demo="chaver">Como aluno em uma comissão</button>
+      <button class="btn btn-line" type="button" data-demo="melave">Como membro da equipe responsável</button>
+    </div>
+    <p class="msg">Código de demonstração: <b>Demo</b></p>
+  </section>
+</div>
+
+<section class="k-sec seo-txt">
+  <h2>O que há no portal da turma</h2>
+  <p>A Hachtara (noite de coroação) é a grande noite do 12º ano: uma peça escrita pela turma, vídeos, memes, uma música da turma e um agradecimento à equipe. Normalmente tudo acontece nas últimas duas semanas, em um grupo de WhatsApp sobrecarregado, e sempre algo escapa. O portal organiza tudo a partir de agora:</p>
+  <ul>
+    <li><b>Comissões com fluxo de aprovação.</b> Cada peça é criada em uma comissão, vai para votação, chega ao líder principal e só então ao membro da equipe responsável.</li>
+    <li><b>Quadro de tarefas da Hachtara.</b> 14 tarefas prontas com prazos contados a partir da data da Hachtara: salão, sistema de som, assinaturas, ensaios e mais. Um visto, um responsável e uma contagem regressiva.</li>
+    <li><b>Criador de memes.</b> Uma foto, uma linha de cima e uma de baixo, adesivos de Adar, e exportação para story ou formato quadrado.</li>
+    <li><b>Trailer a partir de uma música existente.</b> Cole a letra da música, escreva sobre o que quer brincar, e receba uma nova letra verso a verso.</li>
+    <li><b>Editor de vídeo para fotos.</b> Descreva com suas palavras como o vídeo deve ser, e o editor o monta no seu celular.</li>
+    <li><b>O Gabbai.</b> Um personagem que orienta sobre esquetes, paródias e prêmios da equipe, e dá a cada texto um semáforo de respeito.</li>
+    <li><b>Quiosque e dinheiro.</b> Caixa, estoque e lista de compras, um livro-caixa com fotos de recibos quando necessário, um relatório mensal, arrecadação para toda a turma por meio de um grupo no Bit (o site não guarda dinheiro) e até 20 patrocinadores com uma carta pessoal e um anúncio desenhado. Você envia tudo por conta própria com um toque; nada é enviado automaticamente.</li>
+    <li><b>Shabat Zachor e Purim Torá.</b> Um quadro de tarefas separado para o Shabat (orações, refeições, oneg, conteúdo, decoração e comida), um auxiliar para um dvar Torá humorístico com uma kushya (pergunta), um terutz (resposta) e gematria, uma página de Guemará montada como uma verdadeira, com “Rashi” e “Tosafot”, para impressão em A4, e um cancioneiro com letras novas. Todo o humor é sobre situações, sem nomes sagrados.</li>
+  </ul>
+
+  <h2>Ideias para a Hachtara: o que entra na noite</h2>
+  <p>Em quase toda ieshivá e ulpana, a noite é construída a partir de algumas partes fixas. Estas são as ideias que mais aparecem, e cada uma pode ser entregue a uma comissão:</p>
+  <ul>
+    <li><b>Nome e lema da turma.</b> Uma frase curta que acompanha a noite inteira, as camisetas e o folheto.</li>
+    <li><b>Peça ou espetáculo.</b> Um enredo que atravessa todos os anos escolares, com personagens da turma e da vida escolar.</li>
+    <li><b>Vídeo de abertura.</b> Um trailer curto que apresenta a noite, geralmente inspirado em um filme ou série conhecida.</li>
+    <li><b>Apresentação de fotos do 9º ao 12º ano.</b> O momento que todos esperam. Comece a juntar fotos agora, não na última semana.</li>
+    <li><b>Clipe de paródia.</b> Uma música conhecida com nova letra sobre a turma, acordar para o Shacharit e as viagens da turma.</li>
+    <li><b>Música da turma.</b> Uma música original ou reelaborada que a turma canta junta no final.</li>
+    <li><b>Prêmios humorísticos para a equipe.</b> “O Prêmio dos Cinco Minutinhos a Mais”, “O Prêmio do Relógio Adiantado”. Brincadeiras sobre situações, com carinho.</li>
+    <li><b>Um bloco de agradecimento sério.</b> O encerramento que todos lembram: uma palavra calorosa para todos que acompanharam a turma.</li>
+  </ul>
+
+  <h2>Ideias de peça para a Hachtara</h2>
+  <p>Uma boa peça é construída sobre uma história simples que toda a turma conhece. Algumas direções que funcionam: viagem no tempo do 9º ano até hoje, um reality show em que a equipe são os jurados, um telejornal da noite sobre os “acontecimentos da semana” na escola, ou um filme conhecido cujos personagens são alunos da turma. O melhor é escrevê-la em uma comissão de roteiro, lê-la em voz alta antes de encenar e reservar espaço para todos que quiserem participar.</p>
+
+  <h2>Vídeo da Hachtara: como fazer sem estresse</h2>
+  <p>O vídeo mais forte é aquele em que aparece a turma inteira. Por isso o editor tem um contador de “Quem ainda falta”: você marca quem está em cada foto e vê com clareza quem ainda precisa ser incluído. Escolha um modelo (trailer, “do 9º ao 12º ano”, um clipe com os rostos da turma inteira, agradecimento à equipe), escreva o que quer com suas palavras, e o editor monta um roteiro: qual foto, qual legenda, quantos segundos e qual transição. Depois o vídeo é montado no seu celular e baixado como arquivo. O recorte em volta dos rostos é feito somente no navegador, e as fotos não são enviadas para lugar nenhum.</p>
+
+  <h2>Trailer a partir de música existente: como mudar a letra de uma música</h2>
+  <p>O trailer mais popular é uma música que todos conhecem com a letra da própria turma. Cole a letra original, escreva o que quer brincar, e o Gabbai sugere novas palavras para cada verso, com o mesmo número de sílabas e a mesma rima. Não gostou de um verso? “Outra versão”. Depois envie uma base instrumental ou sua própria gravação, toque no ritmo durante a reprodução para marcar os versos, e o editor monta um clipe com legendas. Atenção: a música original é protegida por direitos autorais. O uso é interno, somente para a noite da Hachtara, e você precisa verificar os direitos antes de enviá-la online.</p>
+
+  <h2>Memes para a Hachtara e o mês de Adar</h2>
+  <p>Começa em Rosh Chôdesh Adar: um meme por dia sobre as manhãs, as provas, a cozinha e os Shabatot. No gerador, você escreve uma breve descrição da foto, e o Gabbai sugere cinco legendas. A foto em si não é enviada para a IA, apenas a descrição em palavras. Um meme marcado como "sobre um membro da equipe" vai automaticamente para o membro da equipe responsável, para aprovação, antes que alguém o veja. O portal também tem um quadro "Meme do dia" de Rosh Chôdesh Adar até Purim.</p>
+
+  <h2>Como fazer piadas com a equipe sem magoar ninguém</h2>
+  <p>Já houve noites de Hachtara interrompidas no meio por causa de uma impressão que ultrapassou o limite. As regras são simples: mire em situações, não em pessoas. Nada sobre aparência, família, deficiência ou dinheiro. Se houver qualquer dúvida, não há dúvida: deixe de fora. E nenhuma piada vale uma única lágrima. Cada texto no portal recebe um semáforo de respeito: verde, amarelo ou vermelho, com uma breve explicação do motivo. E toda boa piada termina com uma frase de respeito, porque no fim ninguém fez nada por ódio, e você está rindo junto com a equipe de todos esses anos.</p>
+
+  <h2>Comissões e trilha de aprovação: para que nada chegue de surpresa</h2>
+  <p>Em yeshivot onde a equipe é parceira desde o início, a Hachtara corre bem. Por isso, a trilha funciona assim: um rascunho na comissão, uma votação dos membros da comissão (maioria simples ou o líder da comissão), o líder geral da série decide se envia para o membro da equipe ou devolve para revisões com uma nota, e o membro da equipe responsável marca como "Aprovado" ou "Substituir". O membro da equipe vê apenas o que foi enviado a ele, não os rascunhos. Um histórico de comentários é salvo para cada peça.</p>
+
+  <h2>Tudo pelo WhatsApp, sem bot</h2>
+  <p>Cada comissão tem seu próprio link de entrada: envie para o grupo, o aluno digita um nome e entra direto na comissão. Ao lado de cada peça há os botões "Enviar para a comissão" e "Enviar ao líder geral", que abrem o WhatsApp com uma mensagem pronta e um link direto. O portal abre como um aplicativo: adicione-o à tela inicial com um toque.</p>
+
+  <h2>Privacidade: um espaço fechado para a série</h2>
+  <p>A entrada é só por código. São salvos apenas o primeiro nome e a turma, sem e-mail, telefone ou foto de perfil. O espaço da série não aparece no Google. Só texto é enviado para a IA, nunca uma foto ou um rosto. Tudo isso é grátis, sem anúncios e sem cadastro. Um projeto de chéssed, sem fins lucrativos.</p>
+
+  <h2>Mais ferramentas para ajudar na Hachtara</h2>
+  <ul>
+    <li><a href="/kelim/shir/milim/pt/">Escrever letras de música</a>, para a música da turma.</li>
+    <li><a href="/kelim/shir/karaoke/pt/">Karaokê</a>, para os ensaios das músicas.</li>
+    <li><a href="/kelim/shir/clip/pt/">Clipe musical</a>.</li>
+    <li><a href="/kelim/tochen/matzeget/pt/">Apresentação de slides</a>, para as fotos da 9ª à 12ª série.</li>
+    <li><a href="/kelim/eruim/hazmana/">um convite de evento</a>, para pais e equipe.</li>
+    <li><a href="/kelim/tochen/studio/pt/">Estúdio de fotos</a>.</li>
+  </ul>
+</section>
+
+<section class="k-sec seo-faq">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Quando é a Hachtara?</summary><p>Na maioria das yeshivot e ulpanot, a Hachtara da 12ª série acontece por volta de Purim, no mês de Adar. Você define a data no portal, e cada tarefa recebe um prazo contado de trás para frente a partir dela.</p></details>
+  <details><summary>O que acontece em uma Hachtara?</summary><p>Normalmente, uma peça ou espetáculo escrito pela série, um vídeo de abertura e trailer, uma apresentação de fotos da 9ª à 12ª série, um clipe de paródia, a música da turma, prêmios humorísticos para a equipe e um segmento sério de agradecimento no final.</p></details>
+  <details><summary>Como fazer um vídeo da Hachtara?</summary><p>Escolha fotos, descreva com suas próprias palavras como o vídeo deve ser, e o editor monta um roteiro de edição e cria o vídeo no navegador. As fotos nunca saem do seu celular.</p></details>
+  <details><summary>Como fazer piadas com a equipe sem magoar ninguém?</summary><p>Mire em situações, não em pessoas: nada sobre aparência, família, deficiência ou dinheiro. Se houver qualquer dúvida, deixe de fora. Cada texto no portal recebe um semáforo de respeito, e um meme sobre um membro da equipe vai automaticamente para o responsável, para aprovação.</p></details>
+  <details><summary>Como dividir as comissões da Hachtara?</summary><p>O coordenador abre as comissões (roteiro, vídeos, memes, palco, finanças, patrocinadores e outras), nomeia um líder para cada uma e envia a cada comissão um link de entrada pelo WhatsApp.</p></details>
+  <details><summary>É grátis? E quanto à privacidade das fotos?</summary><p>Totalmente grátis, sem anúncios e sem cadastro por e-mail. Você entra com um nome e código da série, o espaço não aparece no Google, e as fotos não são enviadas a nenhum serviço externo.</p></details>
+</section>

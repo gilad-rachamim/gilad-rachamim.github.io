@@ -1,0 +1,37 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/tavim/pt/",
+ "steps": [
+  {
+   "upload": "#tv-file",
+   "file": "fixtures/tamlul-speech.wav"
+  },
+  {
+   "select": "#tv-tone",
+   "value": "48"
+  },
+  {
+   "fill": "#tv-title",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "107"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "heavy": [
+  {
+   "block": "https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js*",
+   "error": {
+    "selector": "main",
+    "matches": "Carregando\\ a\\ partitura…",
+    "matches_pt": "Carregando\\ a\\ partitura…"
+   },
+   "within": 60
+  }
+ ]
+}

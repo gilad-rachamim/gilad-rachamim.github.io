@@ -178,7 +178,7 @@
       else if (b.hasAttribute('data-tag')) { tag = tag === b.dataset.tag ? '' : b.dataset.tag; press(r, '[data-tag]', tag ? b : null); paint(); }
       else if (b.hasAttribute('data-rand') || b.hasAttribute('data-week')) {
         var pool = shuffle(vis()); if (!pool.length) return;
-        var days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves'];
+        var days = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira'];
         var list = b.hasAttribute('data-rand') ? [['', pool[0]]] : pool.slice(0, 5).map(function (l, i) { return [days[i], l]; });
         text = list.map(function (x) { return (x[0] ? 'O ' + x[0] + ': ' : '') + nm(x[1]) + ' (' + need(x[1]) + ')'; }).join('\n');
         box.textContent = text; box.style.whiteSpace = 'pre-line'; box.hidden = false;

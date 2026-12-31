@@ -89,7 +89,7 @@
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(g) { return g.getFullYear() + '-' + p2(g.getMonth() + 1) + '-' + p2(g.getDate()); }
   function absFromYmd(s) { var a = s.split('-'); return new H.HDate(new Date(+a[0], +a[1] - 1, +a[2], 12)).abs(); }
-  var DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var DOW = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
   function describe(abs, onah) {
     var hd = new H.HDate(abs), g = hd.greg();
     // עונת לילה של יום עברי abs מתחילה בערב היום הלועזי הקודם

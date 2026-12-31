@@ -1,0 +1,45 @@
+{
+ "page": "/kelim/tochen/chaye/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#ch-file",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-info",
+  "contains": "Pronto! Escolha um movimento"
+ },
+ "timeout": 240,
+ "unused_vendor": [],
+ "heavy": [
+  {
+   "block": "*ort.wasm.min.js*",
+   "error": {
+    "selector": "#ch-info",
+    "matches": "Algo deu errado ao calcular a profundidade",
+    "matches_pt": "Algo deu errado ao calcular a profundidade"
+   },
+   "within": 120
+  },
+  {
+   "block": "*ort-wasm-simd-threaded.wasm*",
+   "error": {
+    "selector": "#ch-info",
+    "matches": "Algo deu errado ao calcular a profundidade",
+    "matches_pt": "Algo deu errado ao calcular a profundidade"
+   },
+   "within": 120
+  },
+  {
+   "block": "*depth-anything*",
+   "error": {
+    "selector": "#ch-info",
+    "matches": "Algo deu errado ao calcular a profundidade",
+    "matches_pt": "Algo deu errado ao calcular a profundidade"
+   },
+   "within": 120
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "page": "/kelim/shichva/pt/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*/join",
+   "status": 404,
+   "json": {
+    "error": "code"
+   }
+  }
+ ],
+ "allow_console": [
+  "status of 404"
+ ],
+ "steps": [
+  {
+   "fill": "#fJoin [name=code]",
+   "value": "123456"
+  },
+  {
+   "fill": "#fJoin [name=name]",
+   "value": "Ana"
+  },
+  {
+   "click": "#fJoin [type=submit], #fJoin button.btn-gold"
+  }
+ ],
+ "expect": {
+  "selector": "#joinErr",
+  "contains": "Código não encontrado"
+ },
+ "timeout": 30,
+ "heavy": [
+  {
+   "block": "*/join",
+   "error": {
+    "selector": "#joinErr",
+    "matches_pt": "Algo deu errado"
+   },
+   "within": 40
+  }
+ ]
+}

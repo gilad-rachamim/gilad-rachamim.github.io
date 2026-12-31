@@ -1,0 +1,44 @@
+{
+ "page": "/limudim/machberet/kita/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#kh-cname",
+   "value": "Grupo 9A"
+  },
+  {
+   "click": "#kh-create"
+  }
+ ],
+ "expect": {
+  "selector": "#kh-cerr",
+  "contains": "Test server reply"
+ },
+ "mock": [
+  {
+   "url": "*127.0.0.1:8796/*",
+   "json": {
+    "ok": false,
+    "error": "Test server reply"
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "ok": false,
+    "error": "Test server reply"
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*127.0.0.1:8796/*",
+   "error": {
+    "selector": "#kh-cerr",
+    "matches": "Não foi possível conectar",
+    "matches_pt": "Não foi possível conectar"
+   },
+   "within": 45
+  }
+ ]
+}

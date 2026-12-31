@@ -44,6 +44,8 @@
     if (loaded[src]) return loaded[src];
     loaded[src] = new Promise(function (ok, bad) {
       var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { delete loaded[src]; bad(new Error('load')); };
+      // קובץ תקוע: אחרי 30 שניות מציגים הודעת שגיאה
+      setTimeout(function () { delete loaded[src]; bad(new Error('load')); }, 30000);
       document.head.appendChild(s);
     });
     return loaded[src];

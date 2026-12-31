@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "#hk-status",
-  "matches": "ההמרה הסתיימה|The conversion is finished|Conversión terminada|Conversion terminée|Преобразование завершено"
+  "matches": "ההמרה הסתיימה|The conversion is finished|Conversión terminada|Conversion terminée|Преобразование завершено|Conversão concluída"
  },
  "timeout": 60,
  "heavy": [
@@ -23,7 +23,8 @@
     "matches_en": "voice server",
     "matches_es": "servidor de voz",
     "matches_fr": "serveur vocal",
-    "matches_ru": "[Гг]олосов\\S+ сервер"
+    "matches_ru": "[Гг]олосов\\S+ сервер",
+    "matches_pt": "servidor de voz"
    },
    "within": 150
   },
@@ -35,7 +36,8 @@
     "matches_en": "couldn’t load the component|Something went wrong",
     "matches_es": "No pudimos cargar el componente|Hubo un problema durante",
     "matches_fr": "Impossible de charger le composant|Un problème est survenu",
-    "matches_ru": "Не удалось загрузить компонент|Что-то пошло не так"
+    "matches_ru": "Не удалось загрузить компонент|Что-то пошло не так",
+    "matches_pt": "componente que cria|Houve um problema durante"
    },
    "within": 100
   }

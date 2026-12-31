@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "briut_sorek_mazon_en",
+ "title": "Barcode Food Scanner – Check Now",
+ "description": "Barcode food scanner: check sugar, sodium and allergens in packaged food. Scan the barcode and see the details. Check now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sorek-mazon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the scanner free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, no signup and no ads. This is a chesed (kindness) project. There is no paid version and no locked feature: allergen warnings, history and comparison are open to everyone.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to install an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The scanner works in your phone's or computer's browser. You can add the page to your home screen and open it like an app.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the data come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Open Food Facts, an open food database filled in by volunteers around the world. That's why some products are complete, some are partial and some aren't in it yet. You can add a product or correct a value.\"}}, {\"@type\": \"Question\", \"name\": \"Why is there no score from 1 to 100?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because many products in Israel are missing data, and a score like that would look precise without being precise. We show what's written in the database, the Nutri-Score when it exists, and the three comparisons to the red label thresholds.\"}}, {\"@type\": \"Question\", \"name\": \"What if the product isn't found?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check that you typed all the digits under the barcode. If the product really is missing, tap the link to add it on Open Food Facts, and in the meantime read the label on the package.\"}}, {\"@type\": \"Question\", \"name\": \"Can I rely on the allergen warnings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The warning is based on what someone typed into the database. If an allergen doesn't appear, that doesn't mean it isn't in the product. Anyone with an allergy or celiac disease must read the label on the package with every purchase.\"}}, {\"@type\": \"Question\", \"name\": \"Camera scanning isn't working. What should I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Allow the browser to access the camera, bring the phone closer until the barcode fills most of the screen, and hold it steady in good light. You can also take a picture of the barcode and select it, or simply type the number.\"}}, {\"@type\": \"Question\", \"name\": \"What is saved, and where?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Your product history and settings are saved only in the browser on your device. Camera images are not sent anywhere. Only the barcode number is sent to Open Food Facts to fetch the product.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work without internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Products you've already scanned are saved in your history and can be opened again once the page is loaded. A new product requires a connection.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sorek-mazon-en.js\" defer></script>",
+ "og_title": "Barcode Food Scanner – Free, Check Now",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Health",
+   "/kelim/briut/en/"
+  ],
+  [
+   "Barcode Food Scanner",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Barcode Food Scanner: Free Product Check</h1>
+  <p class="sub">Scan the barcode or type the number to see sugar, saturated fat, sodium, allergens and ingredients. No install, no signup, no ads – scan now.</p>
+</header>
+
+<div class="tool" id="sm-app">
+  <form id="sm-form">
+    <div class="sm-btns">
+      <button type="button" class="btn btn-gold" id="sm-cam">📷 Scan with camera</button>
+      <label class="sm-file">🖼️ Choose a barcode picture <input type="file" id="sm-file" accept="image/*" hidden></label>
+    </div>
+    <div id="sm-view" hidden><video id="sm-video" muted playsinline aria-label="Camera view"></video><div class="sm-btns"><button type="button" class="btn btn-line" id="sm-stop">Stop scanning</button></div></div>
+    <div class="sm-btns">
+      <label for="sm-code">Barcode number</label>
+      <input id="sm-code" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="7290000066318">
+      <button type="submit" class="btn btn-gold">Check</button>
+    </div>
+    <div class="sm-search">
+      <label for="sm-q">Or search by name</label>
+      <input id="sm-q" type="search" autocomplete="off" placeholder="For example: Bamba, cottage cheese, Nutella">
+      <p class="sm-sub" id="sm-q-info" role="status" aria-live="polite"></p>
+      <ul id="sm-q-list"></ul>
+    </div>
+    <p class="sm-info" id="sm-info" role="status" aria-live="polite">You can try:</p>
+    <div class="sm-btns">
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290004131074">Tnuva milk</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290000066318">Bamba</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="3017620422003">Chocolate spread</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="5449000000996">Cola</button>
+    </div>
+  </form>
+
+  <section id="sm-res" aria-live="polite" aria-label="Result" hidden></section>
+  <section id="sm-cmp" aria-label="Comparison" hidden></section>
+
+  <fieldset>
+    <legend>Warn me about</legend>
+    <div class="sm-prefs"><label><input type="checkbox" name="sm-pref" value="en:gluten"> <span>Gluten</span></label><label><input type="checkbox" name="sm-pref" value="en:milk"> <span>Milk</span></label><label><input type="checkbox" name="sm-pref" value="en:eggs"> <span>Eggs</span></label><label><input type="checkbox" name="sm-pref" value="en:peanuts"> <span>Peanuts</span></label><label><input type="checkbox" name="sm-pref" value="en:nuts"> <span>Nuts</span></label><label><input type="checkbox" name="sm-pref" value="en:soybeans"> <span>Soy</span></label><label><input type="checkbox" name="sm-pref" value="en:sesame-seeds"> <span>Sesame</span></label><label><input type="checkbox" name="sm-pref" value="en:fish"> <span>Fish</span></label><label><input type="checkbox" name="sm-pref" value="vegan"> <span>Vegan</span></label><label><input type="checkbox" name="sm-pref" value="palm"> <span>No palm oil</span></label></div>
+    <p class="sm-sub">Warnings are based on the database only. With an allergy or celiac disease, always read the label.</p>
+  </fieldset>
+
+  <section id="sm-hist-box" aria-labelledby="sm-hist-h" hidden>
+    <h2 id="sm-hist-h">Products you've checked</h2>
+    <ul id="sm-hist"></ul>
+    <div class="sm-btns"><button type="button" class="btn btn-line btn-sm" id="sm-clear">Delete history</button></div>
+  </section>
+  <noscript><p>To use the scanner, you need to enable JavaScript in your browser.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Checking a food product by barcode – what the results show</h2>
+<p>When you scan the barcode on the package, the page sends only the number to Open Food Facts and shows what is listed there: product name and manufacturer, nutrition values per 100 g or 100 ml, Nutri-Score if available, NOVA processing level, allergens, food additives and the ingredient list. If a value is missing, it says "No data". We don't fill in from imagination and we don't guess.</p>
+<p>If you're looking for an app to check products at the supermarket, or a free alternative to Yuka, you get the basics here without downloading anything. Allergen and preference warnings, which some apps reserve for subscribers, are open to everyone here.</p>
+
+<h2>Red label: sugar, sodium and saturated fat</h2>
+<p>In Israel, products that exceed certain thresholds must carry a red warning label. The scanner compares the values in the database to those thresholds, and shows the number and the threshold side by side so you can check the calculation:</p>
+<table class="sm-t"><caption>Red label thresholds</caption><thead><tr><th scope="col">Component</th><th scope="col">Food (per 100 g)</th><th scope="col">Drink (per 100 ml)</th></tr></thead><tbody>
+<tr><th scope="row">Sugars</th><td>10 g</td><td>5 g</td></tr>
+<tr><th scope="row">Saturated fat</th><td>4 g</td><td>3 g</td></tr>
+<tr><th scope="row">Sodium</th><td>400 mg</td><td>300 mg</td></tr>
+</tbody></table>
+<p>This is a comparison based on database figures, not a determination that the package requires a label. There are exemptions, for example for single-ingredient products, and the data in the database may be out of date. The label on the package is what counts. A product with no warning at all is not necessarily healthy.</p>
+
+<h2>What is Nutri-Score and what is NOVA</h2>
+<h3>Nutri-Score</h3>
+<p>A European rating from A to E based on nutritional composition per 100 g. A is the best in the group and E the weakest. Most products in Israel don't have it, so when it's missing, the page says so.</p>
+<h3>NOVA</h3>
+<p>A scale from 1 to 4 that describes how much industrial processing a food has gone through. 1 is unprocessed or minimally processed food, such as milk or fruit. 4 is ultra-processed food, usually with additives. It is not a health score in itself.</p>
+
+<h2>Search for a product by name</h2>
+<p>Don't have the package handy? Type a name or manufacturer in the search box, for example "cottage" or "Osem", and choose from the list. The search covers more than 11,000 products tagged in Israel or with an Israeli barcode, and runs entirely on your device. The list was taken from Open Food Facts on December 26, 2026, under the ODbL license, and you can <a class="gold" href="/assets/sorek-mazon-idx.json">download it</a>. Some products are listed there in English only, so it's worth trying that too.</p>
+
+<h2>How to scan properly</h2>
+<ol>
+<li>Tap "Scan with camera" and allow access.</li>
+<li>Hold the phone straight in front of the barcode, in good light, with no glare on the plastic.</li>
+<li>Scanning is automatic, and the result appears right away.</li>
+<li>If the camera can't read it, choose a picture of the barcode or type in the digits.</li>
+</ol>
+
+<h2>Comparing two products</h2>
+<p>Scan a product, tap "Compare with another product", scan a second product and tap again. A side-by-side table appears: calories, sugar, saturated fat, sodium and protein. That makes it easy to choose between two yogurts or two breakfast cereals from the same shelf. Always compare per 100 g, because package sizes differ.</p>
+
+<h2>What the tool doesn't do</h2>
+<p>There is no score of our own, no recommendation on what to buy and no suggested substitute product. Kosher status is not checked here: rely on the certification on the package. The tool doesn't know the price at the supermarket.</p>
+
+<h2>Privacy</h2>
+<p>There is no account and no tracking of what you eat. Your history (up to 30 products) and settings are saved in your browser, and you can delete them with one tap. The site's visit statistics count use of the tool, without the barcodes or the settings. To fetch a product, the barcode number is sent directly from your device to Open Food Facts, as with any visit to another website.</p>
+
+<h2>Data source and licensing</h2>
+<p>The data comes from <a class="gold" href="https://il.openfoodfacts.org/" rel="noopener">Open Food Facts</a>, under the ODbL license, and the images are under the CC BY-SA license. Anyone can add a product and fix a mistake, and that's what makes the database better. Your correction helps everyone who scans the product after you.</p>
+
+<h2>More health tools</h2>
+<ul><li><a class="gold" href="/kelim/briut/kaloriot/en/">Calorie calculator</a></li><li><a class="gold" href="/kelim/briut/kaloriot/maachalim/en/">Food calorie chart</a></li><li><a class="gold" href="/kelim/briut/bmi/en/">BMI calculator</a></li><li><a class="gold" href="/kelim/briut/tzom-lesirugin/en/">Intermittent fasting timer</a></li><li><a class="gold" href="/kelim/briut/mayim/en/">How much water to drink a day</a></li><li><a class="gold" href="/kelim/machshev/sorek-qr/en/">QR and barcode scanner</a></li><li><a class="gold" href="/kelim/briut/en/">All health tools</a></li></ul>
+<p>This is general information and not medical or nutritional advice. For a personal meal plan, an allergy or an illness, see a dietitian or doctor.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about scanning food products</h2>
+  <details><summary>Is the scanner free?</summary><p>Yes. Free, unlimited, no signup and no ads. This is a chesed (kindness) project. There is no paid version and no locked feature: allergen warnings, history and comparison are open to everyone.</p></details>
+  <details><summary>Do I need to install an app?</summary><p>No. The scanner works in your phone's or computer's browser. You can add the page to your home screen and open it like an app.</p></details>
+  <details><summary>Where does the data come from?</summary><p>From Open Food Facts, an open food database filled in by volunteers around the world. That's why some products are complete, some are partial and some aren't in it yet. You can add a product or correct a value.</p></details>
+  <details><summary>Why is there no score from 1 to 100?</summary><p>Because many products in Israel are missing data, and a score like that would look precise without being precise. We show what's written in the database, the Nutri-Score when it exists, and the three comparisons to the red label thresholds.</p></details>
+  <details><summary>What if the product isn't found?</summary><p>Check that you typed all the digits under the barcode. If the product really is missing, tap the link to add it on Open Food Facts, and in the meantime read the label on the package.</p></details>
+  <details><summary>Can I rely on the allergen warnings?</summary><p>No. The warning is based on what someone typed into the database. If an allergen doesn't appear, that doesn't mean it isn't in the product. Anyone with an allergy or celiac disease must read the label on the package with every purchase.</p></details>
+  <details><summary>Camera scanning isn't working. What should I do?</summary><p>Allow the browser to access the camera, bring the phone closer until the barcode fills most of the screen, and hold it steady in good light. You can also take a picture of the barcode and select it, or simply type the number.</p></details>
+  <details><summary>What is saved, and where?</summary><p>Your product history and settings are saved only in the browser on your device. Camera images are not sent anywhere. Only the barcode number is sent to Open Food Facts to fetch the product.</p></details>
+  <details><summary>Does it work without internet?</summary><p>Products you've already scanned are saved in your history and can be opened again once the page is loaded. A new product requires a connection.</p></details>
+</section>

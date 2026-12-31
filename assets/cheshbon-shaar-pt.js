@@ -17,9 +17,13 @@
   function today() { var d = new Date(); return CH.iso(new Date(d.getFullYear(), d.getMonth(), d.getDate())); }
   function getDay(d) {
     d = d || today();
-    if (!cache[d]) cache[d] = fetch(API + '?date=' + d).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (!cache[d]) {
+      var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000);
+      cache[d] = fetch(API + '?date=' + d, { signal: c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { var m = {}; (j.rates || []).forEach(function (x) { m[x.c] = x; }); return m; })
-      .catch(function (e) { delete cache[d]; throw e; });
+      .catch(function (e) { delete cache[d]; throw e; })
+      .finally(function () { clearTimeout(t); });
+    }
     return cache[d];
   }
   function per1(x) { return x.v / x.u; } // שקלים ליחידה אחת

@@ -1,0 +1,15 @@
+{
+ "page": "/limudim/anglit/misparim/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#g70-n",
+   "value": "8316"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "eight thousand three hundred sixteen"
+ },
+ "timeout": 30
+}
