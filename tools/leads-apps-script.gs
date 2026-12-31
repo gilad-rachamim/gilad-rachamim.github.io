@@ -3571,6 +3571,8 @@ var MAILS = {
 var MAILS_DYN = [
   [/^פרשת .+: שולחן השבת מוכן 🕯️$/, "parasha-week", "10 דברי תורה וחידון, בקובץ אחד להדפסה לפני שבת"],
   [/^הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת /, "parasha-now", "10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה"],
+  [/– סיפור לפני השינה$/, "sipur-night", "הסיפור של הערב מחכה, לקריאה או להאזנה"],
+  [/^החוברת שלכם בפנים 🌙 /, "sipur-gift", "6 סיפורים קצרים, שאלה ודף צביעה לכל ערב"],
   [/^אנחנו כבר \d+, /, "kesher-once", "שלחו לחברים: על כל 3 שמצטרפים דרככם מגיעה מתנה"],
   [/^הבקשה שלכם נרשמה \(מספר \d+\)$/, 'bakasha-new', 'קיבלנו! הנה מספר הבקשה והקישור ללוח. אכתוב שוב רק כשהכלי מוכן.'],
   [/^הכלי שביקשתם מוכן /, 'bakasha-done', 'הכלי שלכם באוויר, בחינם. לחיצה אחת ואתם בפנים, ואפשר להציע שיפור.']
@@ -3586,10 +3588,12 @@ function dress_(m) {
   var x = mailInfo_(m.subject);
   if (!x || !m.htmlBody) return '';
   var owner = String(m.to).toLowerCase() === String(CFG.OWNER_EMAIL).toLowerCase();
+  // 31.12.2026: פרשה וסיפורים נספרים לפי יום השליחה (parasha-week-0107), כדי להשוות בין שבועות וערבים
+  var code = /^(parasha|sipur)-/.test(x[0]) ? x[0] + '-' + today_().slice(5).replace('-', '') : x[0];
   var html = String(m.htmlBody).replace(/^<div style="display:none;max-height:0[^"]*">[\s\S]*?<\/div>/, '');
   m.htmlBody = '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + x[1] + new Array(61).join('&zwnj;&nbsp;') + '</div>' + html +
-    (owner ? '' : '<img src="' + OPEN_BASE + '/p/' + x[0] + '.gif?n=' + Math.random().toString(36).slice(2, 12) + '" width="1" height="1" alt="" style="display:block;border:0">');
-  return owner ? '' : x[0];
+    (owner ? '' : '<img src="' + OPEN_BASE + '/p/' + code + '.gif?n=' + Math.random().toString(36).slice(2, 12) + '" width="1" height="1" alt="" style="display:block;border:0">');
+  return owner ? '' : code;
 }
 function countSent_(code) {
   if (!code) return;
