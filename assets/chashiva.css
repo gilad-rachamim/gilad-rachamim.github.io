@@ -260,6 +260,7 @@
 .yn-deck,.yn-tk,.yn-c{all:unset;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center}
 .yn-deck:disabled,.yn-c:disabled{cursor:default}
 .yn-deck small,.yn-top small{font-size:.78rem;color:#e8d6ae;margin-top:.2rem}
+body[data-site] .yn-deck small{color:#f6f1e7!important}
 .yn-top{display:flex;flex-direction:column;align-items:center}
 .yn-top>div{display:flex;direction:ltr;padding:0 8px}
 .yn-tk .cd{box-shadow:0 0 0 3px #e8c87c,0 2px 5px rgba(0,0,0,.4)}

@@ -33,10 +33,12 @@
     <h2>Tools that send information to a server</h2>
     <div class="story"><p>Some tools need a server in order to work: to share between people, to transcribe or to calculate. These are small servers of mine, running on Cloudflare. This is what each one stores:</p></div>
     <ul class="pr-list">
+      <li><b>Short share link:</b> when you share a long link, it is shortened on the server. Whatever follows the # (the content you entered) is sent only encrypted, and the key stays in the link itself, so I have no way to read it. In the family purity calendar, the mind tools, the medical file, the rehabilitation tools and the matchmaking, such a link is not sent to the server at all.</li>
       <li><b>“Describe it in your own words” search:</b> only if you pressed the button, the sentence you wrote is sent to a small server of mine on Cloudflare in order to find a suitable tool. No IP address and no identifying details are stored. Only the text that was sent is stored, to learn which tools are missing. Do not write names, phone numbers or personal details there.</li>
       <li><b>Transcription, subtitles for a lesson video, and transcription in the mind tools:</b> the file is sent for cloud transcription (RunPod) and comes back as text. The text stays with you on your phone.</li>
       <li><b>The transcription bot on Telegram and WhatsApp:</b> the recording you send is forwarded for cloud transcription (RunPod), and the transcript comes back to you in the chat. I do not keep the recordings or the transcripts. Only these are stored: an identifier (on Telegram the account number, on WhatsApp the phone number), the name shown on your account, how many recordings you transcribed, and a partnership or dedication if you chose them. On WhatsApp the messages pass through Meta’s servers, under WhatsApp’s privacy terms. You can ask me at any time to delete your details.</li>
       <li><b>The karaoke bot on Telegram and WhatsApp:</b> the name of the song you asked for is sent to the cloud to make the video. Stored: an identifier (on Telegram the account number, on WhatsApp the phone number), the name shown on your account, how many songs you made, and a partnership if you chose one. What you wrote to the bot is kept for a week, so that I can read questions and comments and improve, and is then deleted automatically. The videos are kept in the song library so that a repeat request is answered instantly. You can ask me at any time to delete your details.</li>
+      <li><b>A question or comment under the articles:</b> what you wrote, and also a nickname and email if you left them, is stored on a small server of mine on Cloudflare, and only I see it. Nothing is published unless you marked that it may be, and even then anonymously. To request deletion, just write to me.</li>
       <li><b>Link shortening:</b> what is stored is the URL you shortened, the short code, the number of clicks per day, and an encrypted hash of the IP address (the address cannot be recovered from it), used only to limit spam. There is no account and there are no tracking cookies. You can delete the link at any time from its management page.</li>
       <li><b>“Who called me?” in the bot:</b> a phone number you sent to the bot to check is not stored anywhere. Only the number of checks each day is counted.</li>
       <li><b>Business card for a rabbi and a mohel, and short links:</b> the card details you filled in are stored so that the short link works. These are details you chose to publish.</li>
@@ -60,6 +62,7 @@
       <li><b>Kesher LaChaim, dedication request:</b> the name for the dedication, the type of dedication, the date, day or week, the contact details you left, the note, and an encrypted hash of the IP address. The dedication is published on the page only after I approve it, and the contact details are not published.</li>
       <li><b>Forms sent to me</b> (a suggestion for improvement, joining for updates, a donation and partnership): what you wrote reaches a private Google Sheet of Gilad Rachamim’s, in order to reply and improve.</li>
       <li><b>“A question I didn’t find” in the Q&amp;A for converts:</b> the question, and a way to get back to you if you chose to leave one, are stored on a private server that only Gilad Rachamim can access, to see which topics are missing from the page. You do not have to leave any identifying details, and a question containing a phone number or email is rejected. This is not an inquiry to a rabbi, and no answer is promised. No IP address is stored. You can request deletion by email.</li>
+      <li><b>Signing up for a gift by email:</b> the email, and if you wrote them also name and phone, together with the page and how you got there, are stored by me in a Google service and are used to send the gift, the updates and the offers (including advertisements) that you approved in the checkbox. You can unsubscribe at any time.</li>
       <li><b>Purchase of a course or product:</b> the payment itself is made on the checkout site, and the payment details do not reach me. After a purchase, your email, the product name and the amount pass to my server and to the receipts system, only to issue you a receipt as required by law. The record is kept as the law requires receipts to be kept.</li>
     </ul>
   </section>
@@ -92,6 +95,45 @@
     </ul>
   </section>
 
+  <section class="kh-sec" id="ulpan">
+    <h2>The “My Song Studio” app – songwriting and recording</h2>
+    <div class="story"><p>The app “Songwriting and Recording Studio” helps you write a song and record it on your phone. This is what it stores and sends:</p></div>
+    <ul class="pr-list">
+      <li><b>Microphone:</b> works only from the moment you press “Record” (<span lang="he" dir="rtl">"הקלטה"</span>), and stops when you stop or leave the screen.</li>
+      <li><b>The recordings and songs:</b> stored on your phone only. No data collection, no sharing and nothing sent to any server.</li>
+      <li><b>Permissions:</b> the app asks only for access to the microphone, and it has no internet permission. There is no account, no sign-up and no ads. Uninstall the app and everything is deleted.</li>
+    </ul>
+    <h2>The “Price Quotes and Client Management” app</h2>
+    <div class="story"><p>The app helps a business prepare price quotes and keep track of orders. This is what it stores and sends:</p></div>
+    <ul class="pr-list">
+      <li><b>Business, client and order details:</b> stored only on your phone. If Android backup is on for you, they may be backed up to your Google account.</li>
+      <li><b>Sending:</b> nothing is sent on its own. A quote, picture or backup file leaves only when you choose to share it.</li>
+      <li><b>Permissions:</b> notifications only, for the daily reminder. The app has no internet permission, no account, no sign-up and no ads.</li>
+    </ul>
+  </section>
+
+  <section class="kh-sec">
+    <h2>The “RSVPs and Invitations” app for Android</h2>
+    <div class="story"><p>The app designs invitations and keeps track of guests. This is what it stores and sends:</p></div>
+    <ul class="pr-list">
+      <li><b>Invitation design:</b> the details are stored on your phone. A picture or file is saved and shared only when you tap.</li>
+      <li><b>RSVPs</b> (only if you create a link): the event name, date, place and the names in the invitation, and the name, number attending and note of every guest who replied, are sent over an encrypted connection to our server. Everything is deleted automatically 30 days after the event, or immediately with one tap on the board.</li>
+      <li><b>Guest list and phone numbers:</b> stay on the phone only.</li>
+      <li><b>Permissions:</b> internet and network state only. There is no account, no sign-up, no ads, and the app has no measurement tools.</li>
+    </ul>
+  </section>
+  <section class="kh-sec">
+    <h2>The “PDF Editor” app for Android</h2>
+    <p>The app “PDF Editor: Sign, Merge and Compress” (including video editing) does not collect information. This is what happens in it:</p>
+    <ul>
+      <li>Files, pictures and videos: opened and processed only on your phone, and not uploaded to any server.</li>
+      <li>Sending: nothing is sent on its own. A file leaves only when you choose to save or share it.</li>
+      <li>Permissions: none. The app has no internet permission, no account, no sign-up, no ads and no measurement tools.</li>
+      <li>Deletion: uninstall the app and the temporary copies inside it are deleted. Files you saved on the phone stay with you.</li>
+    </ul>
+
+  </section>
+
   <section class="kh-sec" id="tosaf-tamlul">
     <h2>The Chrome extension: the "transcribe" button in WhatsApp Web</h2>
     <ul class="pr-list">
@@ -103,12 +145,85 @@
       <li>The information is not sold, not used for advertising and not passed to anyone other than the server providers named here.</li>
     </ul>
   </section>
+  <section class="kh-sec" id="kol-ios">
+    <h2>The “Transcription and Read-Aloud” app for iPhone</h2>
+    <div class="story">
+      <p>The app turns a recording into text and reads text aloud. This is what it sends and stores:</p>
+    </div>
+    <ul class="pr-list">
+      <li><b>Transcription:</b> only a file that you chose, or shared into the app, is sent over an encrypted connection to my server, and from there to cloud transcription (RunPod). The text comes back to you. I do not keep the recording or the text, and the transcription provider keeps them only for a short time for processing.</li>
+      <li><b>Context-based correction, speakers and summary (from version 1.1):</b> the recording and the text are also sent to Google’s Gemini artificial intelligence, in a paid service that does not use the content for training. When you ask for a summary, the text is sent to it. Google keeps them only for a limited time, for processing and to prevent abuse.</li>
+      <li><b>Daily limit:</b> the server counts, by internet address (IP), how many requests and transcription minutes there were that day. The count is deleted automatically after two days.</li>
+      <li><b>Read-aloud:</b> done with the device’s own voice. The text is not sent anywhere.</li>
+      <li><b>Without:</b> account, sign-up, ads, measurement or tracking tools.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="tehillim-ios">
+    <h2>The “Daily Tehillim” app for iPhone</h2>
+    <div class="story"><p>Reading Tehillim (Psalms) by day, by name and for a memorial. This is what it stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads and no measurement tools.</li>
+      <li><b>Internet:</b> the app works without internet and sends nothing from the device.</li>
+      <li><b>What is stored:</b> which chapters you read, the font size and the reminder, on the phone only. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> notifications, and only if you asked for a daily reminder.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="zmanim-ios">
+    <h2>The “Today’s Zmanim” app for iPhone</h2>
+    <div class="story"><p>The halachic times of the day and Shabbat times according to location. This is what it stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads and no measurement tools.</li>
+      <li><b>Location:</b> only if you tap “My location” (<span lang="he" dir="rtl">"המיקום שלי"</span>). It is used to calculate the times on the phone, is stored only there and is not sent anywhere.</li>
+      <li><b>What is stored:</b> the city you chose and the reminders, on the phone only. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> location and notifications, and both are up to you.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="sipurim-ios">
+    <h2>The “Children’s Stories and Parasha” app for iPhone</h2>
+    <div class="story"><p>Bedtime stories for children and serialized stories on the weekly Torah portion. This is what it sends and stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads, no measurement tools and no outgoing links.</li>
+      <li><b>Internet:</b> used only to download the new weekly episodes from the hakelim.com site. No detail is sent from the device. The site’s server (GitHub Pages) sees the internet address of whoever is connecting, as with any visit to a website.</li>
+      <li><b>What is stored:</b> which episodes were played, the font size, the version of the text and the week’s recordings, on the phone only. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> none. Playback continues even when the screen is off.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="arvit-ios">
+    <h2>The “Spoken Arabic” app for iPhone</h2>
+    <div class="story"><p>Phrases in spoken Arabic with recordings and games. This is what it stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads and no measurement tools.</li>
+      <li><b>Internet:</b> not required. The recordings are inside the app.</li>
+      <li><b>What is stored:</b> the phrases you saved, your progress and the reminder, on the phone only. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> notifications, only if you choose a daily phrase.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="azkara-ios">
+    <h2>The “Azkara: Yahrzeit Reminder” app for iPhone</h2>
+    <div class="story"><p>The date of the yahrzeit according to the Hebrew calendar. This is what it stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads and no measurement tools.</li>
+      <li><b>Internet:</b> not required. No detail is sent from the phone.</li>
+      <li><b>What is stored:</b> the names, dates and reminders you typed, on the phone only. A memorial notice is sent only if you choose to share it. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> notifications, only if you turn on a reminder.</li>
+    </ul>
+  </section>
+  <section class="kh-sec" id="maarechet-ios">
+    <h2>The “Colorful Timetable” app for iPhone</h2>
+    <div class="story"><p>A colorful timetable for children and classes. This is what it stores:</p></div>
+    <ul class="pr-list">
+      <li><b>No information is collected:</b> there is no account, no sign-up, no ads and no measurement tools.</li>
+      <li><b>Internet:</b> not required. No detail is sent from the phone.</li>
+      <li><b>What is stored:</b> the names, subjects and hours you typed, on the phone only. The timetable is sent only if you choose to share it. Uninstall the app and everything is deleted.</li>
+      <li><b>Permissions:</b> notifications, only if you turn on a morning reminder.</li>
+    </ul>
+  </section>
 
   <section class="kh-sec">
     <h2>Visit counter</h2>
     <div class="story">
       <p>The site uses Google Analytics (ID <span dir="ltr">G-4QR4583VST</span>). It counts visits and use of the tools, for example how many people entered a tool and which button helped, to learn what to improve. It does not know who you are, and I do not see names.</p>
-      <p>Pages on the tools site also have the Meta pixel (Facebook and Instagram, ID <span dir="ltr">4627297074222937</span>). It counts how many people arrived from paid advertising and what they did afterwards, for example a click on “Buy”. It does not receive what you wrote in the tools, or names. There is no pixel on the “Mind” pages, the Kesher LaChaim matchmaking pages, the post-trauma treatment page and the medical information tools. You can block it in Facebook’s privacy settings or with an ad blocker, and the tools will keep working.</p>
+      <p>Pages on the tools site also have the Meta pixel (Facebook and Instagram, ID <span dir="ltr">4627297074222937</span>). It counts how many people arrived from paid advertising and what they did afterwards, for example a click on “Buy”. It does not receive what you wrote in the tools, or names. There is no pixel on the “Mind” pages, the Kesher LaChaim matchmaking pages, the post-trauma treatment page and the medical information tools. You can block it in Facebook’s privacy settings or with an ad blocker, and the tools will keep working. There is also no pixel on the family purity calendar or on the rehabilitation, health and pregnancy tools.</p>
       <p>Some tools use external services for content: fonts from Google, texts from Sefaria, and a Hebrew calendar from Hebcal.</p>
     </div>
   </section>
@@ -116,7 +231,7 @@
   <section class="kh-sec">
     <h2>Cookies and measurement</h2>
     <div class="story">
-      <p>The measurement by Google and Meta described above uses cookies in your browser. You can change your choice at any time.</p>
+      <p>The measurement by Google and Meta described above uses cookies in your browser. You can refuse or change your choice at any time, with the button here. Visitors from Europe are measured only if they approved.</p>
       <p><button type="button" class="btn btn-line" data-hk-consent>Change cookie choice</button></p>
     </div>
   </section>
@@ -160,6 +275,6 @@
     </ul>
   </section>
 
-  <p class="pr-upd">Updated: 11 December 2026</p>
+  <p class="pr-upd">Updated: 30 December 2026</p>
   <div class="actions" style="justify-content:center;margin-top:1rem"><a class="btn btn-gold" href="/kelim/en/">All tools</a></div>
 </div>

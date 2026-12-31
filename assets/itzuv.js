@@ -163,9 +163,9 @@
   function bgOf(el, seen) {
     if (!el) return [255, 255, 255, 1];
     if (seen.has(el)) return seen.get(el);
-    var s = getComputedStyle(el), c = rgb(s.backgroundColor), img = s.backgroundImage, res, p;
+    var s = getComputedStyle(el), c = rgb(s.backgroundColor), img = s.backgroundImage, res, p, all;
     if (/url\(/.test(img)) res = null;
-    else if (/gradient/.test(img) && (p = (img.match(/rgba?\([^)]+\)/g) || []).map(rgb).filter(function (x) { return x[3] > .5; })).length) {
+    else if (/gradient/.test(img) && (all = img.match(/rgba?\([^)]+\)/g) || []) && (p = all.map(rgb).filter(function (x) { return x[3] > .5; })).length && (p.length === all.length || !c || c[3] < .99)) {
       res = [0, 1, 2].map(function (i) { return p.reduce(function (a, x) { return a + x[i]; }, 0) / p.length; }).concat(1);
     } else if (c && c[3] >= .99) res = c;
     else { p = bgOf(el.parentElement, seen); res = p && c && c[3] > 0 ? mix(c, p) : p; }
@@ -204,6 +204,9 @@
     if (!mo && 'MutationObserver' in window) { mo = new MutationObserver(later); mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'aria-pressed'] }); }
     later();
   }
-  if ('MutationObserver' in window) new MutationObserver(sync).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  // בהחלפת ערכה מסירים מיד את הצבעים הקודמים, ומחשבים מחדש גם כשגיליון עיצוב מגיע באיחור
+  if ('MutationObserver' in window) new MutationObserver(function () { undo(); sync(); }).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('load', function (e) { if (mo && e.target.tagName === 'LINK') later(); }, true);
+  if ('MutationObserver' in window && document.head) new MutationObserver(function () { if (mo) later(); }).observe(document.head, { childList: true });
   if (document.readyState === 'complete') sync(); else addEventListener('load', sync);
 })();
