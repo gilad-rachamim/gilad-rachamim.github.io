@@ -50,8 +50,8 @@
   <h2 id="seo-h">¿Qué significa este mensaje de error? Explicación en español para Python, PyTorch y CUDA</h2>
   <p>Su código se cayó y apareció un muro de texto rojo en inglés. Pegue el mensaje de error y vea, en español sencillo, qué pasó, en qué archivo y en qué línea de su código, qué revisar y un ejemplo de corrección.</p>
   <h3>Errores comunes</h3>
-  <p>CUDA out of memory, errores de cuda contra cpu, NoneType, No module named, índice fuera de rango dentro de la tarjeta y otros. Junto a algunas explicaciones aparece un enlace a una herramienta útil, por ejemplo la <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM (en hebreo)</a> cuando la memoria está llena.</p>
-  <p>La herramienta funciona con un diccionario fijo en su navegador. El código y el error no se envían a ningún lado, ni siquiera a una IA. Cuando no reconoce un error, lo dice y no inventa nada. Vea también: <a class="gold" href="/kelim/tichnut/pkudot/">generador de comandos de GPU (en hebreo)</a>.</p>
+  <p>CUDA out of memory, errores de cuda contra cpu, NoneType, No module named, índice fuera de rango dentro de la tarjeta y otros. Junto a algunas explicaciones aparece un enlace a una herramienta útil, por ejemplo la <a class="gold" href="/kelim/tichnut/vram/es/">calculadora de VRAM</a> cuando la memoria está llena.</p>
+  <p>La herramienta funciona con un diccionario fijo en su navegador. El código y el error no se envían a ningún lado, ni siquiera a una IA. Cuando no reconoce un error, lo dice y no inventa nada. Vea también: <a class="gold" href="/kelim/tichnut/pkudot/es/">generador de comandos de GPU</a>.</p>
   <h3>Cómo usarla</h3>
   <p>Copie todo el mensaje de error, incluidas las líneas que están arriba (el traceback), y péguelo. Haga clic en «Explicar». También puede hacer clic en uno de los errores comunes debajo del cuadro de texto para ver un ejemplo.</p>
   <h3>Cómo leer un traceback</h3>
@@ -75,7 +75,7 @@
   <p>La tarjeta gráfica trabaja en paralelo con el procesador, por eso un error de CUDA a veces aparece en una línea posterior a la que lo causó. Vuelva a ejecutar con <code>CUDA_LAUNCH_BLOCKING=1 python train.py</code>, y cada operación esperará a que termine la anterior: así el traceback señala la línea verdadera. Es lento, así que úselo solo para diagnosticar.</p>
   <h3>Qué evitar al manejar errores</h3>
   <p>Evite envolver todo con <code>try</code> y <code>except: pass</code>. El error desaparece, pero el bug sigue ahí y reaparece más tarde, en otro lugar. Del mismo modo, <code>torch.cuda.empty_cache()</code> no resuelve la falta de memoria: solo libera la memoria que ya ningún tensor usa. Para liberar de verdad, elimine las variables grandes con <code>del</code>, o reduzca el batch.</p>
-  <p>Este explicador es gratis, sin registro y sin anuncios. Para ver el código ejecutarse línea por línea y entender dónde un valor se vuelve <code>None</code>, está <a class="gold" href="/kelim/tichnut/tzaad/">el ejecutor paso a paso (en hebreo)</a>.</p>
+  <p>Este explicador es gratis, sin registro y sin anuncios. Para ver el código ejecutarse línea por línea y entender dónde un valor se vuelve <code>None</code>, está <a class="gold" href="/kelim/tichnut/tzaad/es/">el ejecutor paso a paso</a>.</p>
 </section>
 <section class="k-sec seo-txt" aria-labelledby="seo-list-h">
   <h2 id="seo-list-h">Lista de mensajes de error que reconoce la herramienta</h2>

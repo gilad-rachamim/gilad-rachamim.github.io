@@ -53,7 +53,7 @@
   <h3>Decodificação de JWT</h3>
   <p>Cole um token JWT e veja o que há nele: o cabeçalho, o payload e por quanto tempo ele é válido, com a data em hebraico. Observação: a decodificação só mostra o que está escrito e não verifica se a assinatura é autêntica.</p>
   <h3>Roda no seu navegador</h3>
-  <p>Nada é enviado nem salvo, nem mesmo o token. E lembre-se: Base64 é codificação, não criptografia. Qualquer pessoa pode decodificar. Mais: <a class="gold" href="/kelim/tichnut/json/">Formatador de JSON</a> e <a class="gold" href="/kelim/tichnut/regex/">Testador de regex</a>.</p>
+  <p>Nada é enviado nem salvo, nem mesmo o token. E lembre-se: Base64 é codificação, não criptografia. Qualquer pessoa pode decodificar. Mais: <a class="gold" href="/kelim/tichnut/json/pt/">Formatador de JSON</a> e <a class="gold" href="/kelim/tichnut/regex/pt/">Testador de regex</a>.</p>
   <h3>Como usar</h3>
   <p>Escolha uma ação: codificar ou decodificar Base64, codificar ou decodificar uma URL, ou decodificar um JWT. Cole o seu texto, e o resultado aparece na hora no campo de resultado. "Copiar" copia o resultado, e "Inverter direção" move o resultado para a entrada e alterna entre codificar e decodificar, para você conferir que o texto volta exatamente como era.</p>
   <h3>Base64 e hebraico: o que acontece por trás</h3>
@@ -63,7 +63,7 @@
   <h3>O que você vê ao decodificar um JWT</h3>
   <p>Um token JWT é formado por três partes separadas por pontos: cabeçalho, payload e assinatura. A ferramenta decodifica o cabeçalho e o payload, exibe-os formatados, e mostra, com a data em hebraico, por quanto tempo o token é válido.</p>
   <h3>Por que é grátis</h3>
-  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma nova ferramenta</a>.</p>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/pt/">pedir uma nova ferramenta</a>.</p>
   <h3>Como o Base64 funciona, em um exemplo</h3>
   <p>Base64 pega cada três bytes (24 bits) e os divide em quatro grupos de 6 bits. Cada grupo se torna um dos 64 caracteres: letras maiúsculas, letras minúsculas, dígitos, + e /. Assim, a palavra <code>Man</code> vira <code>TWFu</code>, e a saída é sempre cerca de um terço maior que a origem. Quando sobram apenas um ou dois bytes no final, acrescentam-se sinais  <code>=</code> sinais são acrescentados como preenchimento. Um exemplo com hebraico: <code>Olá</code> ocupa oito bytes em UTF-8, e sai como <code>16nXnNeV150=</code>.</p>
   <h3>Base64 padrão vs. Base64URL</h3>
@@ -78,7 +78,7 @@
   <li>Confiar em um JWT só porque conseguiu decodificá-lo. A decodificação não verifica a assinatura; isso só o servidor faz, com a chave.</li>
   </ul>
   <h3>Onde mais você vai encontrar Base64</h3>
-  <p>Pequenas imagens incorporadas diretamente no código, em um endereço que começa com <code>data:image/png;base64,</code>. Anexos de e-mail. O cabeçalho de autenticação Basic HTTP, em que o usuário e a senha são codificados em Base64 e, por isso, só devem ser enviados por HTTPS. Também chaves e certificados em arquivos PEM. Se você trabalha com dados estruturados, também vai encontrar ajuda no <a class="gold" href="/kelim/tichnut/bits/">conversor de base e de bits</a>.</p>
+  <p>Pequenas imagens incorporadas diretamente no código, em um endereço que começa com <code>data:image/png;base64,</code>. Anexos de e-mail. O cabeçalho de autenticação Basic HTTP, em que o usuário e a senha são codificados em Base64 e, por isso, só devem ser enviados por HTTPS. Também chaves e certificados em arquivos PEM. Se você trabalha com dados estruturados, também vai encontrar ajuda no <a class="gold" href="/kelim/tichnut/bits/pt/">conversor de base e de bits</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Perguntas e respostas</h2>

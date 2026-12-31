@@ -34,11 +34,11 @@
     <div class="ms-step"><label for="s4"><input type="checkbox" id="s4"> <span>Compruebe que la instalación funcionó</span></label><p>Escriba claude --version y verá un número de versión. Si aparece "no se reconoce", cierre la terminal, abra una nueva e intente otra vez. claude doctor detecta problemas comunes.</p><pre class="ms-cmd">claude --version</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude --version">Copiar</button></div>
     <div class="ms-step"><label for="s5"><input type="checkbox" id="s5"> <span>Entre en la carpeta del proyecto e inicie sesión</span></label><p>Con cd entre en la carpeta donde quiere trabajar, escriba claude, y la primera vez se abre un navegador para iniciar sesión en la cuenta. Autorice y vuelva a la terminal.</p><pre class="ms-cmd">cd my-project
 claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude">Copiar</button></div>
-    <div class="ms-step"><label for="s6"><input type="checkbox" id="s6"> <span>Ejecute <bdi dir="ltr">/init</bdi></span></label><p>El comando <bdi dir="ltr">/init</bdi> hace que Claude explore la carpeta y escriba un archivo CLAUDE.md: un resumen del proyecto y las reglas para trabajar en él. Puede editarlo después, o crear uno desde cero en el <a class="gold" href="/kelim/claude/mecholel/">generador de CLAUDE.md (en hebreo)</a>.</p><pre class="ms-cmd">/init</pre><button class="btn btn-line btn-sm" type="button" data-copy="/init">Copiar</button></div>
+    <div class="ms-step"><label for="s6"><input type="checkbox" id="s6"> <span>Ejecute <bdi dir="ltr">/init</bdi></span></label><p>El comando <bdi dir="ltr">/init</bdi> hace que Claude explore la carpeta y escriba un archivo CLAUDE.md: un resumen del proyecto y las reglas para trabajar en él. Puede editarlo después, o crear uno desde cero en el <a class="gold" href="/kelim/claude/mecholel/es/">generador de CLAUDE.md</a>.</p><pre class="ms-cmd">/init</pre><button class="btn btn-line btn-sm" type="button" data-copy="/init">Copiar</button></div>
     <div class="ms-step"><label for="s7"><input type="checkbox" id="s7"> <span>Dé una primera tarea</span></label><p>Empiece con algo pequeño y claro: "explíqueme qué hace este proyecto" o "agregue un botón de imprimir a la página principal". Claude muestra lo que piensa cambiar y pide aprobación antes de escribir en los archivos.</p></div>
     <div class="ms-step"><label for="s8"><input type="checkbox" id="s8"> <span>Pruebe el modo de planificación</span></label><p>Pulse Shift+Tab hasta que aparezca el modo de planificación. Claude escribirá un plan sin cambiar archivos, y usted lo aprueba o corrige antes de que empiece. Excelente para tareas grandes.</p></div>
     <div class="ms-step"><label for="s9"><input type="checkbox" id="s9"> <span>Conecte el celular</span></label><p>También puede usar Claude Code desde el sitio de Claude y la aplicación del celular, y continuar una conversación de la computadora. Revise en la aplicación si la opción está disponible en su plan.</p></div>
-    <div class="ms-step"><label for="s10"><input type="checkbox" id="s10"> <span>Agregue su primera skill</span></label><p>Descargue una skill de la <a class="gold" href="/kelim/claude/skilim/">biblioteca de skills</a>, póngala en la carpeta <bdi dir="ltr">~/.claude/skills</bdi> y compruebe que Claude la reconozca. Así le enseña a hacer las cosas exactamente como usted quiere.</p></div>
+    <div class="ms-step"><label for="s10"><input type="checkbox" id="s10"> <span>Agregue su primera skill</span></label><p>Descargue una skill de la <a class="gold" href="/kelim/claude/skilim/es/">biblioteca de skills</a>, póngala en la carpeta <bdi dir="ltr">~/.claude/skills</bdi> y compruebe que Claude la reconozca. Así le enseña a hacer las cosas exactamente como usted quiere.</p></div>
   <div class="tn-btns"><button class="btn btn-line btn-sm" type="button" id="ms-reset">Empezar de nuevo</button> <a class="btn btn-line btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo</a></div>
   <p class="disclaimer">Sitio independiente, no es un sitio oficial de Anthropic. Claude es el nombre de un producto de Anthropic. Los comandos de instalación se toman de la documentación de Anthropic y pueden cambiar; si un comando no funciona, revise allí.</p>
 </div>
@@ -48,7 +48,7 @@ claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude"
   <h3>Qué es Claude Code, en dos líneas</h3>
   <p>Claude Code es un asistente de programación de Anthropic que funciona en la terminal, dentro de la carpeta de su proyecto. Lee archivos, ejecuta comandos y escribe código según lo que usted pida en español, y pide aprobación antes de cada cambio. Para esta guía no se necesitan conocimientos previos de programación: solo una computadora, una cuenta adecuada y una tarea pequeña.</p>
   <h3>Qué se necesita antes de empezar</h3>
-  <p>Tres cosas. Una computadora con Windows, Mac o Linux. Una cuenta de Claude con un plan que incluya Claude Code, porque la cuenta gratuita de claude.ai no lo incluye. Y una carpeta con un proyecto, o una carpeta vacía para probar. En Windows se recomienda instalar también Git for Windows antes de la instalación. <a class="gold" href="/kelim/tichnut/git/">Los comandos de Git (en hebreo)</a> le ayudarán cuando llegue a guardar cambios.</p>
+  <p>Tres cosas. Una computadora con Windows, Mac o Linux. Una cuenta de Claude con un plan que incluya Claude Code, porque la cuenta gratuita de claude.ai no lo incluye. Y una carpeta con un proyecto, o una carpeta vacía para probar. En Windows se recomienda instalar también Git for Windows antes de la instalación. <a class="gold" href="/kelim/tichnut/git/es/">Los comandos de Git</a> le ayudarán cuando llegue a guardar cambios.</p>
   <h3>Cómo se instala en cada sistema operativo</h3>
   <p>En el paso 3 del recorrido de arriba elija su sistema y obtendrá un comando para copiar. En Windows se ejecuta en PowerShell, y en Mac y Linux en la terminal. No hace falta instalar Node.js: el instalador actual funciona sin él. Quien prefiera npm puede usar la instalación por npm de la documentación de Anthropic.</p>
   <h3>El primer inicio</h3>
@@ -69,9 +69,9 @@ claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude"
   <h3>Modo de planificación: pensar antes de escribir</h3>
   <p>Con Shift+Tab se cambia de modo. En el modo de planificación Claude lee y planea sin cambiar nada, y muestra un plan. Es lo más útil para una tarea de más de unas pocas líneas: corrija el plan en español y solo entonces apruebe la ejecución.</p>
   <h3>CLAUDE.md: la memoria del proyecto</h3>
-  <p>Claude Code lee el archivo CLAUDE.md al comienzo de cada conversación en la carpeta. Allí se escriben los comandos de compilación y prueba, las reglas de trabajo y lo prohibido. Puede crearlo con <bdi dir="ltr">/init</bdi> o en el <a class="gold" href="/kelim/claude/mecholel/">generador de CLAUDE.md y skills (en hebreo)</a>, que lo construye a partir de respuestas a unas preguntas y permite descargarlo.</p>
+  <p>Claude Code lee el archivo CLAUDE.md al comienzo de cada conversación en la carpeta. Allí se escriben los comandos de compilación y prueba, las reglas de trabajo y lo prohibido. Puede crearlo con <bdi dir="ltr">/init</bdi> o en el <a class="gold" href="/kelim/claude/mecholel/es/">generador de CLAUDE.md y skills</a>, que lo construye a partir de respuestas a unas preguntas y permite descargarlo.</p>
   <h3>Skills: se enseña una vez y se repite</h3>
-  <p>Una skill es un archivo SKILL.md en una carpeta que le enseña a Claude una tarea repetida: resumir una reunión, revisar código, redactar un mensaje. Se carga solo cuando es pertinente, así que no ocupa espacio. <a class="gold" href="/kelim/claude/skilim/">12 skills en hebreo</a> listas para descargar, y puede editar cualquiera.</p>
+  <p>Una skill es un archivo SKILL.md en una carpeta que le enseña a Claude una tarea repetida: resumir una reunión, revisar código, redactar un mensaje. Se carga solo cuando es pertinente, así que no ocupa espacio. <a class="gold" href="/kelim/claude/skilim/es/">12 skills en hebreo</a> listas para descargar, y puede editar cualquiera.</p>
   <h3>Continuar desde el celular</h3>
   <p>Puede abrir una conversación de Claude Code también desde el sitio y la aplicación, y continuarla en la computadora. Así puede encargar una tarea en el camino y encontrarla terminada en casa. La disponibilidad de la función depende del plan y la versión, por eso revise en la aplicación.</p>
   <h3>Diez errores que cometen los principiantes</h3>
@@ -82,20 +82,20 @@ claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude"
   <li>Trabajar sin copia de seguridad o Git.</li>
   <li>Dejar una sola conversación larga para todas las tareas; es mejor usar <bdi dir="ltr">/clear</bdi> entre un tema y otro.</li>
   <li>No escribir CLAUDE.md, y por eso repetir las mismas explicaciones.</li>
-  <li>Pedir "arréglelo" sin pegar el error; el <a class="gold" href="/kelim/tichnut/shgiot/">explicador de errores (en hebreo)</a> ayuda a entenderlo.</li>
+  <li>Pedir "arréglelo" sin pegar el error; el <a class="gold" href="/kelim/tichnut/shgiot/es/">explicador de errores</a> ayuda a entenderlo.</li>
   <li>Guardar contraseñas y archivos env en la carpeta del proyecto sin protegerlos.</li>
   <li>Esperar que el resultado sea perfecto en el primer intento.</li>
   <li>Olvidar revisar el resultado uno mismo.</li>
   </ul>
   <h3>Qué sigue</h3>
-  <p>Cuando termine los diez pasos, pase por la <a class="gold" href="/kelim/claude/">página de Claude Code</a>, y empiece a crear sus propias skills. Quien quiera seguir con otras herramientas de desarrollo las encontrará en <a class="gold" href="/kelim/tichnut/">herramientas para programadores (en hebreo)</a>.</p>
+  <p>Cuando termine los diez pasos, pase por la <a class="gold" href="/kelim/claude/es/">página de Claude Code</a>, y empiece a crear sus propias skills. Quien quiera seguir con otras herramientas de desarrollo las encontrará en <a class="gold" href="/kelim/tichnut/es/">herramientas para programadores</a>.</p>
   <p class="note">Sitio independiente, no es un sitio oficial de Anthropic. Claude es el nombre de un producto de Anthropic.</p>
 </section>
 <section class="k-sec" aria-labelledby="kv-h">
   <h2 id="kv-h">¿Quiere crear usted herramientas como estas?</h2>
   <p class="no-app">Las herramientas y skills de aquí son gratis y seguirán siéndolo. Para quien quiera acompañamiento abrí un grupo cerrado de WhatsApp (en hebreo) para principiantes y avanzados: allí me preguntan por escrito, yo respondo, y cada participante recibe un kit de 30 peticiones listas. 18 <span lang="he" dir="rtl">₪</span> en un solo pago, con reembolso completo en 14 días. Independiente, no es de Anthropic.</p>
-  <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/">Detalles del grupo</a></p>
-  <p class="no-app">¿Quiere aprender a crear herramientas como estas? <a class="gold" href="/kelim/claude/kurs/" data-kurs="claude_domain">El curso completo (en hebreo): la herramienta que crea todas las herramientas</a>.</p>
+  <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/es/">Detalles del grupo</a></p>
+  <p class="no-app">¿Quiere aprender a crear herramientas como estas? <a class="gold" href="/kelim/claude/kurs/es/" data-kurs="claude_domain">El curso completo: la herramienta que crea todas las herramientas</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Preguntas y respuestas</h2>

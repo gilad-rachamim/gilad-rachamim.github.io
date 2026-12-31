@@ -75,7 +75,7 @@
   <p>La carte graphique travaille en parallèle du processeur ; une erreur CUDA apparaît donc parfois à une ligne postérieure à celle qui l'a causée. Relancez avec <code>CUDA_LAUNCH_BLOCKING=1 python train.py</code>, et chaque opération attend la fin de la précédente : le traceback pointe alors la vraie ligne. C'est lent, donc à n'utiliser que pour le diagnostic.</p>
   <h3>Erreurs à éviter dans la gestion des erreurs</h3>
   <p>Évitez de tout entourer de<code>try</code> et<code>except: pass</code>. L'erreur disparaît, mais le bug reste et refait surface plus tard, ailleurs. De même, <code>torch.cuda.empty_cache()</code> ne résout pas un manque de mémoire : il libère seulement la mémoire qu'aucun tenseur n'utilise plus. Pour libérer vraiment, supprimez les grosses variables avec <code>del</code>, ou réduisez le batch.</p>
-  <p>Cet explicateur est gratuit, sans inscription et sans publicité. Pour voir le code s'exécuter ligne par ligne et comprendre où une valeur devient <code>None</code>, il y a <a class="gold" href="/kelim/tichnut/tzaad/">l'exécuteur pas à pas (en hébreu)</a>.</p>
+  <p>Cet explicateur est gratuit, sans inscription et sans publicité. Pour voir le code s'exécuter ligne par ligne et comprendre où une valeur devient <code>None</code>, il y a <a class="gold" href="/kelim/tichnut/tzaad/fr/">l'exécuteur pas à pas</a>.</p>
 </section>
 <section class="k-sec seo-txt" aria-labelledby="seo-list-h">
   <h2 id="seo-list-h">Liste des erreurs que l'outil reconnaît</h2>

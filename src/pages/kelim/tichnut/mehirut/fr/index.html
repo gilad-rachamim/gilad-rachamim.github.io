@@ -87,7 +87,7 @@
   <p>Dans Ollama, lancez <code>ollama run llama3.1 --verbose</code>, et à la fin de chaque réponse apparaît la ligne <code>eval rate</code> avec le nombre de tokens par seconde. Dans llama.cpp, il y a l'outil <code>llama-bench</code>, qui mesure séparément la lecture de la question (pp) et l'écriture (tg). Comparez le chiffre obtenu au résultat d'ici. S'il est bien plus bas, c'est en général qu'une partie du modèle ne tient pas dans la carte.</p>
   <h3>L'hébreu coûte plus de tokens</h3>
   <p>La plupart des modèles découpent l'hébreu en morceaux plus petits que l'anglais. Une même réponse en hébreu demande donc plus de tokens et paraît plus lente, même quand la vitesse en tokens est identique. Pour comparer la vitesse entre langues, comparez en tokens et non en mots.</p>
-  <p>Le calculateur est gratuit, sans inscription et sans publicité, et le calcul s'exécute dans votre navigateur. Pour vérifier d'abord que le modèle tient dans la carte, il y a le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>, et pour les commandes qui installent et lancent le modèle, il y a le <a class="gold" href="/kelim/tichnut/pkudot/">générateur de commandes GPU (en hébreu)</a>.</p>
+  <p>Le calculateur est gratuit, sans inscription et sans publicité, et le calcul s'exécute dans votre navigateur. Pour vérifier d'abord que le modèle tient dans la carte, il y a le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>, et pour les commandes qui installent et lancent le modèle, il y a le <a class="gold" href="/kelim/tichnut/pkudot/fr/">générateur de commandes GPU</a>.</p>
 </section>
 <section class="k-sec seo-txt">
 <h2>Comment ce calculateur estime la vitesse</h2>
@@ -98,7 +98,7 @@
 <h3>Les valeurs de l'exemple</h3>
 <p>À l'ouverture, le calculateur affiche l'exemple suivant : Llama 3.1 8B en 4 bits sur une carte RTX 4090, avec un contexte de 4 096 tokens, un seul utilisateur et une réponse de 500 tokens. Le bouton « Revenir à l'exemple » restaure ces valeurs.</p>
 <h3>Quand le modèle ne tient pas dans la carte</h3>
-<p>Si la mémoire de la carte (multipliée par le nombre de cartes) ne suffit pas, le calculateur affiche un avertissement avec la mémoire nécessaire et celle dont vous disposez, au lieu d'une vitesse. La comparaison du bas n'affiche alors que les cartes où le modèle tient. Pour vérifier la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour choisir une carte, voyez le <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+<p>Si la mémoire de la carte (multipliée par le nombre de cartes) ne suffit pas, le calculateur affiche un avertissement avec la mémoire nécessaire et celle dont vous disposez, au lieu d'une vitesse. La comparaison du bas n'affiche alors que les cartes où le modèle tient. Pour vérifier la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour choisir une carte, voyez le <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
 </section>
 
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">

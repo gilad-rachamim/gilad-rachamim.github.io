@@ -55,7 +55,7 @@
   <p>30 cartes réunies : GeForce pour la maison, cartes de station de travail, serveurs comme A100, H100, H200 et B200, et aussi Jetson. Filtrez par VRAM minimale et Compute Capability, triez, et cochez ★ jusqu'à trois cartes pour les comparer côte à côte.</p>
   <h3>Ce qu'on vérifie</h3>
   <p>La quantité de mémoire, la bande passante, la puissance, l'architecture et la Compute Capability. Une CC de 8.0 ou plus prend en charge le BF16, et de 8.9 ou plus le FP8. On peut aussi trier par VRAM par watt.</p>
-  <p>Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte. Avant d'acheter, vérifiez le modèle exact. Plus : <a class="gold" href="/kelim/tichnut/vram/fr/">Combien de VRAM faut-il</a> et <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+  <p>Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte. Avant d'acheter, vérifiez le modèle exact. Plus : <a class="gold" href="/kelim/tichnut/vram/fr/">Combien de VRAM faut-il</a> et <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
   <h3>Comment choisir une carte pour l'IA</h3>
   <p>Quand on travaille avec des modèles, la mémoire (VRAM) détermine ce qui tient dans la carte, et la bande passante détermine la rapidité de réponse du modèle. Une carte avec plus de VRAM fait tourner de plus gros modèles, et une carte d'une génération récente prend en charge des formats comme le BF16 et le FP8, qui économisent de la mémoire et accélèrent.</p>
   <h3>GeForce, station de travail ou serveur</h3>
@@ -82,7 +82,7 @@
   <li>Ne pas vérifier l'alimentation. Une carte de 450 watts demande une alimentation adaptée et les bons connecteurs électriques.</li>
   </ul>
   <h3>Vérifier la carte que vous avez déjà</h3>
-  <p>Sur un ordinateur avec un pilote NVIDIA, lancez dans un terminal <code>nvidia-smi</code>, et vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée en ce moment. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability : <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Avec ces chiffres, retournez au tableau et comparez avec la carte que vous envisagez. Et une fois la carte choisie, vous pouvez obtenir <a class="gold" href="/kelim/tichnut/hagdarot/">des réglages prêts pour Ollama et vLLM (en hébreu)</a>.</p>
+  <p>Sur un ordinateur avec un pilote NVIDIA, lancez dans un terminal <code>nvidia-smi</code>, et vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée en ce moment. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability : <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Avec ces chiffres, retournez au tableau et comparez avec la carte que vous envisagez. Et une fois la carte choisie, vous pouvez obtenir <a class="gold" href="/kelim/tichnut/hagdarot/fr/">des réglages prêts pour Ollama et vLLM</a>.</p>
 </section>
 <section class="k-sec seo-txt">
 <h2>Comment utiliser le comparatif</h2>
@@ -93,7 +93,7 @@
 <h3>Envoyer ou imprimer la comparaison</h3>
 <p>Le bouton d'envoi prépare un message avec le nom, la VRAM, la bande passante, la CC et la puissance de chaque carte choisie. Vous pouvez aussi imprimer le tableau avant d'aller en magasin ou de demander un devis.</p>
 <h3>Compléter avec d'autres outils</h3>
-<p>Pour savoir si un modèle tient dans la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour estimer la vitesse d'un modèle sur une carte, voyez les <a class="gold" href="/kelim/tichnut/mehirut/fr/">tokens par seconde LLM</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+<p>Pour savoir si un modèle tient dans la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour estimer la vitesse d'un modèle sur une carte, voyez les <a class="gold" href="/kelim/tichnut/mehirut/fr/">tokens par seconde LLM</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
 </section>
 
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
