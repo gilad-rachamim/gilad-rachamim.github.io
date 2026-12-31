@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/la-chavera/en/",
+ "steps": [
+  {
+   "select": "#g101g-who",
+   "value": "b"
+  },
+  {
+   "select": "#g101g-bud",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A \"for a bad day\" box: tea, ch"
+ },
+ "inherit": false,
+ "timeout": 20
+}

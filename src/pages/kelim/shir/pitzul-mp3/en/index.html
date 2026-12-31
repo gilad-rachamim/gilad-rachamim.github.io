@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_pitzul_en",
+ "title": "MP3 Splitter: Split an MP3 File | Gilad Rachamim Tools",
+ "description": "Split a long MP3 file by minutes or by size: split it and download all the parts.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.6rem 0;min-height:1.3em}.kd-plan.warn{color:#f0a868}.kd-plan.ok{color:var(--gold)}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}#pz-audio{display:block;width:100%;margin:.5rem 0}#pz-audio[hidden]{display:none}.pz-prog{width:100%;height:10px;margin:.4rem 0}.pz-list{list-style:none;padding:0;margin:0}.pz-part{border-bottom:1px solid var(--line);padding:.7rem 0}.pz-part input{width:100%;box-sizing:border-box;text-align:center}.pz-meta{display:block;color:var(--muted);font-size:.92rem;margin-top:.3rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I split a long MP3 file into several files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the file, pick how to divide it – every few minutes, by size, into a number of parts or by times – and all the parts appear right away. Download them one by one or all together in a ZIP file.\"}}, {\"@type\": \"Question\", \"name\": \"Can I split a class that's two hours or longer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There's no length limit. The tool reads the file in small chunks and doesn't load all of it into memory, so even a very long recording opens. With a large file, reading takes a few seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does splitting hurt the audio quality?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The recording isn't re-encoded: each part is a copy of the original data, so the quality is identical to the source file.\"}}, {\"@type\": \"Question\", \"name\": \"Is the file uploaded to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. All the work is done inside your browser, and the recording isn't sent anywhere. This also saves the time it takes to upload a large file.\"}}, {\"@type\": \"Question\", \"name\": \"How do I split an audio file so it can be sent by WhatsApp or email?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Select \\\"By size\\\" and enter the maximum number of megabytes for each part, for example 16. In Gmail you can attach up to 25 megabytes per message.\"}}, {\"@type\": \"Question\", \"name\": \"Can I split at exact minutes and name each part?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"By times\\\", enter when each part starts, and change the name in the field above each part. The cut is accurate to within a few hundredths of a second.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in the browser on Android and iPhone, without installing an app. The files are saved to the Downloads folder or the Files app.\"}}, {\"@type\": \"Question\", \"name\": \"What's the difference between splitting and trimming a file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Splitting keeps the whole recording and divides it into several files. Trimming keeps one section and discards the rest. You can do both here, and for a song with a fade-in and fade-out the song cutter is a better fit.\"}}, {\"@type\": \"Question\", \"name\": \"Is it really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, with no sign-up and no ads. It's part of Gilad Rachamim's tools project, a non-profit chesed (kindness) project.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-mp3-frames-en.js\" defer></script><script src=\"/assets/shir-pitzul-mp3-en.js\" defer></script>",
+ "og_title": "Split an MP3 File: Divide a Long Class into Parts",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "My Song",
+   "/kelim/shir/"
+  ],
+  [
+   "Split MP3",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Split an MP3 file: divide a long class into several parts</h1>
+  <p class="sub">Choose a file, choose how to split it, and download each part separately or all of them in a ZIP. The file stays with you and the quality doesn't change.</p>
+</header>
+
+<div class="tool" id="pz-tool">
+  <p class="kd-safe">🔒 The file isn't uploaded anywhere: it's cut inside your phone or computer, without re-encoding.</p>
+  <label class="kd-drop" id="pz-drop" for="pz-file"><b>🎧 Choose an MP3 file</b>A class, lecture or song. On a computer you can also drag it here.<input id="pz-file" type="file" accept="audio/*,.mp3" hidden></label>
+  <p class="kd-info" id="pz-name" aria-live="polite">Loading a sample recording…</p>
+  <audio id="pz-audio" controls preload="metadata" hidden></audio>
+  <progress id="pz-prog" class="pz-prog" max="1" value="0" hidden aria-label="Progress"></progress>
+  <fieldset class="kd-modes"><legend>How to split?</legend>
+    <label><input type="radio" name="pz-mode" value="min" checked>Every few minutes</label>
+    <label><input type="radio" name="pz-mode" value="size">By size</label>
+    <label><input type="radio" name="pz-mode" value="parts">Into a number of parts</label>
+    <label><input type="radio" name="pz-mode" value="times">By times</label>
+    <label><input type="radio" name="pz-mode" value="one">One section</label>
+  </fieldset>
+  <div class="field" data-pz="min"><label for="pz-min">Minutes per part</label><input id="pz-min" type="number" inputmode="decimal" min="0.1" step="any" value="30"></div>
+  <div class="field" data-pz="size" hidden><label for="pz-mb">Maximum size per part (MB)</label><input id="pz-mb" type="number" inputmode="decimal" min="0.05" step="any" value="16"></div>
+  <div class="field" data-pz="parts" hidden><label for="pz-n">Number of parts</label><input id="pz-n" type="number" inputmode="numeric" min="2" max="200" value="3"></div>
+  <div data-pz="times" hidden>
+    <div class="field"><label for="pz-times">When each part starts (separated by commas)</label><textarea id="pz-times" rows="2" dir="ltr" placeholder="0:00, 25:00, 51:30"></textarea></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark">📍 Mark the current moment in the player</button></div>
+  </div>
+  <div data-pz="one" hidden>
+    <div class="field"><label for="pz-from">Start (minutes:seconds)</label><input id="pz-from" type="text" dir="ltr" autocomplete="off" value="0:00"></div>
+    <div class="field"><label for="pz-to">End (minutes:seconds)</label><input id="pz-to" type="text" dir="ltr" autocomplete="off" value="1:00"></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark-a">📍 Start at the player's current moment</button> <button type="button" class="btn btn-line btn-sm" id="pz-mark-b">📍 End at the player's current moment</button></div>
+  </div>
+  <div class="field"><label for="pz-base">File name</label><input id="pz-base" type="text" autocomplete="off"></div>
+  <p class="kd-plan" id="pz-msg" aria-live="polite"></p>
+  <div class="kd-box" id="pz-box" hidden>
+    <ol class="pz-list" id="pz-list"></ol>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="pz-zip">⬇️ Download all as ZIP</button></div>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Cut and split a long MP3 into parts for free, without uploading the file: https://hakelim.com/kelim/shir/pitzul-mp3/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/shir/chituch/">✂️ Cut a song into a ringtone</a> · <a href="/kelim/shir/mp4-mp3/">Convert to MP3</a> · <a href="/kelim/tamlul/">Transcription</a> · <a href="/kelim/shir/">All song tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Split an audio file into parts without uploading it</h2>
+  <p>A recording of a class, lecture or meeting often comes out as a single file of an hour or more. It's hard to send, hard to find where you stopped, and a basic player or car radio doesn't always remember where you were. Here you split it into short files right in your browser: choose the file, set how to split it, and instantly get a list of parts, each with a name, times, length and size. A short sample recording, divided into three parts, is already waiting when you open the page, so you can play and download before choosing your own file.</p>
+  <p>Many audio cutting sites first ask you to upload the file to a server, wait, and then download it back. With a whole class recording on a slow connection, that's a long wait, and the recording ends up stored with someone else. Here nothing is uploaded: your phone or computer does all the work.</p>
+  <h2>How to split an MP3 file, step by step</h2>
+  <ol>
+    <li><b>Tap "Choose an MP3 file"</b> and pick the recording. On a computer you can also drag the file into the frame.</li>
+    <li><b>Wait a few seconds</b> while the tool goes through the file. The progress bar shows how much is left, and then the file's name, length and size appear.</li>
+    <li><b>Choose how to split</b> and change the number or the times. The list of parts updates after every change.</li>
+    <li><b>Name the parts</b>: type a general name for the files, and if you like, also rename a specific part.</li>
+    <li><b>Check by tapping "Play"</b> that each part starts and ends in the right place, then download them one by one or all in a ZIP.</li>
+  </ol>
+  <h2>Online MP3 Splitter – Audio Splitter in Hebrew</h2>
+  <p>If you search for an MP3 Splitter or Audio Splitter, you usually find pages in English, with sign-up, ads or a limit on file length. Here everything is written in Hebrew, right to left, with Hebrew file names, with no account and no installation. The tool is for MP3 files only, and that's exactly why it can cut them without opening and recompressing the audio.</p>
+  <h2>Splitting by minutes, number of parts or size</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">What you select</th><th scope="col">When it fits</th></tr></thead><tbody>
+    <tr><td>Every few minutes</td><td>Dividing into short segments for listening on the go, for example every 30 minutes. A tail of a few seconds at the end is added to the part before it</td></tr>
+    <tr><td>By size</td><td>When there's a size limit for attachments. Enter the maximum number of megabytes per part</td></tr>
+    <tr><td>Into a number of parts</td><td>When you want exactly two, three or five equal parts</td></tr>
+    <tr><td>By times</td><td>When you know where each topic starts, for example <span dir="ltr">0:00, 25:00, 51:30</span></td></tr>
+    <tr><td>One section</td><td>When you need just one part of the recording, from a start time to an end time</td></tr>
+  </tbody></table>
+  <p>Write times as minutes and seconds, and for a long recording you can also include hours, like <span dir="ltr">1:05:00</span>. A number without a colon counts as minutes.</p>
+  <h2>Splitting a recording of a long class or lecture</h2>
+  <p>It's best to split where a new topic starts, not just by the clock. Play the recording in the player on the page, pause when you reach the next topic and tap "Mark the current moment". This builds the list of times without typing. Then rename each part, for example "Laws of Blessings – Introduction" and "Laws of Blessings – Birkat Hamazon", so whoever receives the files knows what's in each one. If you've forgotten where a certain topic started, you can first turn the recording into text with our <a href="/kelim/tamlul/">Transcription</a> and search for the words there.</p>
+  <h2>Cutting an audio file into equal parts</h2>
+  <p>Choosing "Into a number of parts" divides the recording's length equally. A ninety-minute class in three parts gives three files of thirty minutes each. In a file saved with a variable bitrate, the parts may differ in size, because a section with a lot of silence takes up less space, but their length is the same.</p>
+  <h2>Splitting an MP3 file to send by WhatsApp and email</h2>
+  <p>At 128 kilobits, where each minute takes up a little less than a megabyte, an hour of recording is about 55 megabytes. That's more than Gmail will attach to a single message. Choose "By size", enter 16 or 20, and you'll get parts that go through easily. Even when a service allows a large file, small parts are more convenient for someone downloading on a phone with a weak connection, who can continue downloading from where they stopped.</p>
+  <h2>Splitting without losing quality (no re-encoding)</h2>
+  <p>An MP3 file is made of a long row of small frames, each a few hundredths of a second long. The tool finds the frames and cuts between them. The recording itself isn't opened or recompressed, so there's no loss of quality, and the phone doesn't need to hold the whole class in memory. Each part gets a new header with its own length, so the player shows the correct time even for variable bitrate (VBR) files. Adjacent parts meet at exactly the same frame, so no second is lost or repeated. There may sometimes be a tiny click at the start of a part.</p>
+  <h2>Split MP3 on Your Phone – Android and iPhone</h2>
+  <p>The page works in your phone's browser, with no app needed. Choose the file from your downloads or file manager. If the recording is in Drive or WhatsApp, save it to your device first. On Android the parts go to the Downloads folder, and on iPhone to the Files app. When there are many parts, it's handy to download one ZIP and open it there.</p>
+  <h2>Want just one section? Or to convert to MP3?</h2>
+  <p>For a short song, where you want to see the waveform and add a fade-in and fade-out for a ringtone, a better fit is <a href="/kelim/shir/chituch/">Song cutter</a>. Many phone recorders save M4A files, and some classes are inside a video. In those cases, first convert with <a href="/kelim/shir/mp4-mp3/">MP4 to MP3 converter</a> and come back here. When the recording is very long, converting takes a lot of memory and is better done on a computer. Want to record it yourself? There's <a href="/kelim/shir/haklata/">Recording a song</a>, and the other audio tools are in <a href="/kelim/shir/">My Song</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I split a long MP3 file into several files?</summary><p>Choose the file, pick how to divide it – every few minutes, by size, into a number of parts or by times – and all the parts appear right away. Download them one by one or all together in a ZIP file.</p></details>
+  <details><summary>Can I split a class that's two hours or longer?</summary><p>Yes. There's no length limit. The tool reads the file in small chunks and doesn't load all of it into memory, so even a very long recording opens. With a large file, reading takes a few seconds.</p></details>
+  <details><summary>Does splitting hurt the audio quality?</summary><p>No. The recording isn't re-encoded: each part is a copy of the original data, so the quality is identical to the source file.</p></details>
+  <details><summary>Is the file uploaded to a server?</summary><p>No. All the work is done inside your browser, and the recording isn't sent anywhere. This also saves the time it takes to upload a large file.</p></details>
+  <details><summary>How do I split an audio file so it can be sent by WhatsApp or email?</summary><p>Select "By size" and enter the maximum number of megabytes for each part, for example 16. In Gmail you can attach up to 25 megabytes per message.</p></details>
+  <details><summary>Can I split at exact minutes and name each part?</summary><p>Yes. Choose "By times", enter when each part starts, and change the name in the field above each part. The cut is accurate to within a few hundredths of a second.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes, in the browser on Android and iPhone, without installing an app. The files are saved to the Downloads folder or the Files app.</p></details>
+  <details><summary>What's the difference between splitting and trimming a file?</summary><p>Splitting keeps the whole recording and divides it into several files. Trimming keeps one section and discards the rest. You can do both here, and for a song with a fade-in and fade-out the song cutter is a better fit.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. Free, unlimited, with no sign-up and no ads. It's part of Gilad Rachamim's tools project, a non-profit chesed (kindness) project.</p></details>
+</section>
+<!--/seo-txt-->

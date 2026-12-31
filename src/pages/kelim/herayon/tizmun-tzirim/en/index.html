@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "herayon_tizmun_tzirim_en",
+ "title": "Contraction Timer – Try It Now",
+ "description": "One-tap contraction timer: duration, interval and alert. Try it now. A chesed project: free, no sign-up, no ads. Summary to send your birth partner.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizmun-tzirim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a good contraction timer app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One you can start with a single tap, that shows duration and interval without calculations, and that doesn't get in the way with ads and sign-ups at a stressful moment. This page does that in your browser, for free, with nothing to download.\"}}, {\"@type\": \"Question\", \"name\": \"How do you time contractions correctly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap when the contraction starts and again when it ends. The contraction's duration is the time between the two taps. The interval is measured from the start of one contraction to the start of the next, not from the end of one to the start of the next.\"}}, {\"@type\": \"Question\", \"name\": \"How can you tell that contractions are starting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pain or pressure that comes in waves: it begins, builds and fades, and during that time the belly hardens. Labor contractions return at an increasingly frequent pace, grow longer and stronger, and don't go away when you change position or rest. If in any doubt, call the delivery room.\"}}, {\"@type\": \"Question\", \"name\": \"When should you leave for the hospital?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There's no single rule. A well-known rule is 5-1-1: a contraction every five minutes, lasting about a minute, continuing that way for about an hour. Some hospitals advise waiting for 3-2-1 in a first birth, and the British NHS advises calling when contractions are every five minutes or less. In a second or later birth, if you live far away or in a high-risk pregnancy, leave earlier. The instructions you got during prenatal care are what count.\"}}, {\"@type\": \"Question\", \"name\": \"What's the difference between false contractions and labor contractions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"False contractions, also called Braxton Hicks contractions, are irregular, don't get stronger over time and sometimes ease with rest, drinking or a change of position. Labor contractions become regular, longer and stronger. Timing helps you see the pattern, but it doesn't diagnose.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if I close the page or my phone locks?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recorded contractions are saved in the device's browser, and even a contraction in progress keeps being measured from the time it started. Open the page and you'll see everything. In private browsing or after clearing browser data, the list is deleted.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the timing to my partner or birth companion?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The WhatsApp button opens a ready-made message with the number of contractions in the last hour, the average duration and interval, and the last five contractions. You choose whom to send it to. You can also copy or print it before leaving.\"}}, {\"@type\": \"Question\", \"name\": \"Is it really free and with no sign-up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, no sign-up and no ads. This is a chesed (kindness) project, not for profit. There's no paid version and no locked feature, and your contractions aren't sent to any server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizmun-tzirim-en.js\" defer></script>",
+ "og_title": "Contraction Timer – Free, Try It Now",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Pregnancy and Birth",
+   "/kelim/herayon/en/"
+  ],
+  [
+   "Contraction timer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online contraction timer: free labor timer</h1>
+  <p class="sub">Tap when a contraction starts and again when it ends, and see duration, interval and when to call the delivery room. No install, no sign-up, no ads.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <p class="tz-med"><strong>Not medical advice.</strong> The timer does not diagnose labor. If in any doubt, call the delivery room; you can also call before you reach the threshold.</p>
+  <p id="tz-demo-note" class="tz-demo" hidden>This is an example: an hour of contractions about every five minutes. It isn't saved.</p>
+  <button type="button" id="tz-go">Contraction started</button>
+  <p id="tz-clock" aria-hidden="true">0:00</p>
+  <p id="tz-status" role="status" aria-live="polite">Tap the moment the contraction starts.</p>
+  <div class="tz-btns"><button type="button" class="btn btn-line btn-sm" id="tz-cancel" hidden>Cancel this contraction</button><button type="button" class="btn btn-line btn-sm" id="tz-example">Show a full example</button></div>
+  <p id="tz-alert" class="tz-alert" role="alert" hidden></p>
+  <ul class="tz-stats" aria-label="Last hour summary">
+    <li><b id="tz-n">0</b>Contractions per hour</li>
+    <li><b id="tz-avgd">–</b>Average duration</li>
+    <li><b id="tz-avgg">–</b>Average interval</li>
+  </ul>
+  <div class="tz-rule">
+    <label>Alert when the interval is <select id="tz-gap"><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option><option value="7">7 minutes</option><option value="10">10 minutes</option></select></label>
+    <label>and the duration <select id="tz-dur"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">1 minute</option></select></label>
+  </div>
+  <div class="tz-wrap" id="tz-table" hidden>
+    <table><caption>Your contractions, newest first</caption><thead><tr><th scope="col">Start</th><th scope="col">Duration</th><th scope="col">Interval</th><th scope="col">Intensity</th><th scope="col">Delete</th></tr></thead><tbody id="tz-rows"></tbody></table>
+  </div>
+  <div class="tz-btns" id="tz-tools" hidden>
+    <a class="btn btn-gold btn-sm" id="tz-wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button type="button" class="btn btn-line btn-sm" id="tz-copy">Copy summary</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-print">Print</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-clear">Delete all</button>
+  </div>
+  <div class="tz-urgent">
+    <strong>Don't wait for the timer</strong> and go straight to the delivery room or call <a href="tel:101">101</a> if your water breaks, or you have bleeding, reduced fetal movement, fever, severe pain that doesn't ease between contractions, regular contractions before week 37, or any feeling that something is wrong.
+  </div>
+  <noscript><p>To use the timer, enable JavaScript in your browser.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>How to time contractions with the timer</h2>
+<ol>
+<li>As soon as you start feeling the contraction, tap the big "Contraction started" button.</li>
+<li>When the wave passes, tap "Contraction ended".</li>
+<li>Repeat with the next contraction. The table calculates the duration and interval for you.</li>
+<li>You can mark each contraction's intensity: mild, moderate or strong.</li>
+</ol>
+<p>There's no need to remember numbers or do math in your head. Your birth partner can hold the phone and tap while you focus on breathing. Tapped by mistake? A second tap within three seconds isn't recorded, and you can delete any row from the table.</p>
+
+<h2>Contraction duration and interval: what's the difference</h2>
+<p><strong>Duration</strong> is how long the contraction itself lasts, from its start until it passes. <strong>Interval</strong>, also called frequency, is the time from the start of one contraction to the start of the next. A common mistake is to measure only the break, which makes contractions seem farther apart than they are.</p>
+<table class="tz-t"><caption>Timing example</caption><thead><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Duration</th><th scope="col">Interval</th></tr></thead><tbody>
+<tr><td>02:00:00</td><td>02:00:55</td><td>55 seconds</td><td>–</td></tr>
+<tr><td>02:05:10</td><td>02:06:10</td><td>1 minute</td><td>5 minutes and 10 seconds</td></tr>
+<tr><td>02:09:50</td><td>02:10:55</td><td>1 minute and 5 seconds</td><td>4 minutes and 40 seconds</td></tr>
+</tbody></table>
+<p>The averages at the top of the page are calculated from contractions that started in the last 60 minutes, so contractions from the morning don't blur what's happening now.</p>
+
+<h2>The 5-1-1 rule: when the alert appears</h2>
+<p>A well-known rule is 5-1-1: a contraction every <strong>5</strong> minutes, lasting about<strong>1 minute</strong>, and continuing that way for <strong>about an hour</strong>. The timer's default is exactly that. When the interval and duration reach the threshold, a calm message appears, and when the pace holds for almost an hour, a red message appears telling you to call the delivery room.</p>
+<p>The rule isn't universal, and it doesn't suit everyone. <a class="gold" href="https://www.scripps.org/sparkle-assets/documents/labor-and-when-to-go-to-the-hospital.pdf" rel="noopener" target="_blank">The guidance from the Scripps hospital network</a> for a first birth is contractions every 3 minutes, each lasting a minute, for about two hours, and after a previous birth, every 4 or 5 minutes for an hour. <a class="gold" href="https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/" rel="noopener" target="_blank">The British National Health Service (NHS)</a> advises calling your midwife when contractions are regular, every 5 minutes or less. If you were told to leave when they're 7 or 10 minutes apart, choose that in the menu and the alert will adjust. Your doctor's or midwife's instructions come before any number written here.</p>
+<p>Two alerts don't depend on the threshold: a contraction lasting two minutes or more, and contractions every two minutes or less. In both cases, don't wait. According to the NHS, seek urgent help when a contraction lasts more than two minutes or when there are 6 or more contractions in ten minutes, and the alert here comes slightly earlier.</p>
+
+<h2>The stages of labor in brief</h2>
+<h3>Early stage</h3>
+<p>Relatively short contractions, far apart, sometimes irregular. It can last many hours, especially in a first birth. This is a time to rest, eat lightly, drink and shower, and there's no need to time every moment. Every so often, time a few contractions to see whether anything has changed.</p>
+<h3>Active stage</h3>
+<p>Contractions are close together, long and strong, and it's hard to talk during one. This is where continuous timing helps you decide, and it's usually time to be on the way or already in the delivery room.</p>
+<h3>False contractions</h3>
+<p>They appear in the last months, are irregular and don't get stronger. If rest, water or a change of position eases them, it's probably these. If you're before week 37 and contractions keep coming at a steady pace, call right away.</p>
+
+<h2>What to prepare before the birth</h2>
+<p>Open the page once in advance and add it to your home screen, so it opens with one tap even in the middle of the night. Charge your phone, save the delivery room's number in your contacts, and have your ID, pregnancy follow-up card and test results ready. When you arrive, show the staff the table or the printout: it immediately answers the question "How far apart and how long?"</p>
+
+<h2>Instead of a contraction timer app</h2>
+<p>Contraction timer apps require installation, and some have ads or paid features. Here the timer, history, alert, sharing and printing are open to everyone. The screen stays on while timing in browsers that support it. What you won't find here: ringing when the page is closed, a smartwatch version or automatic sync between two phones. To share with your birth companion, send a summary message.</p>
+
+<h2>Privacy</h2>
+<p>There's no account and no server for contractions. The list is saved only in the browser on your device, and "Delete all" erases it. The site's visit statistics count use of the tool, without the times, durations or intensities.</p>
+
+<h2>More pregnancy and birth tools</h2>
+<ul><li><a class="gold" href="/kelim/herayon/shavua-37/">Week 37 of pregnancy</a></li><li><a class="gold" href="/kelim/herayon/shavua-40/">Week 40 of pregnancy</a></li><li><a class="gold" href="/kelim/herayon/tziud-latinok/">Baby gear checklist</a></li><li><a class="gold" href="/kelim/herayon/machzor/">Period calculator</a></li><li><a class="gold" href="/kelim/herayon/biyutz/">Ovulation calculator</a></li><li><a class="gold" href="/bait/matana/la-yoledet/">Gift for a new mother</a></li><li><a class="gold" href="/kelim/herayon/">All pregnancy tools</a></li></ul>
+<p>The information here is general and isn't medical advice, and the timer doesn't diagnose labor. With any question, contact the delivery room, your doctor or your midwife.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about timing contractions</h2>
+  <details><summary>What is a good contraction timer app?</summary><p>One you can start with a single tap, that shows duration and interval without calculations, and that doesn't get in the way with ads and sign-ups at a stressful moment. This page does that in your browser, for free, with nothing to download.</p></details>
+  <details><summary>How do you time contractions correctly?</summary><p>Tap when the contraction starts and again when it ends. The contraction's duration is the time between the two taps. The interval is measured from the start of one contraction to the start of the next, not from the end of one to the start of the next.</p></details>
+  <details><summary>How can you tell that contractions are starting?</summary><p>Pain or pressure that comes in waves: it begins, builds and fades, and during that time the belly hardens. Labor contractions return at an increasingly frequent pace, grow longer and stronger, and don't go away when you change position or rest. If in any doubt, call the delivery room.</p></details>
+  <details><summary>When should you leave for the hospital?</summary><p>There's no single rule. A well-known rule is 5-1-1: a contraction every five minutes, lasting about a minute, continuing that way for about an hour. Some hospitals advise waiting for 3-2-1 in a first birth, and the British NHS advises calling when contractions are every five minutes or less. In a second or later birth, if you live far away or in a high-risk pregnancy, leave earlier. The instructions you got during prenatal care are what count.</p></details>
+  <details><summary>What's the difference between false contractions and labor contractions?</summary><p>False contractions, also called Braxton Hicks contractions, are irregular, don't get stronger over time and sometimes ease with rest, drinking or a change of position. Labor contractions become regular, longer and stronger. Timing helps you see the pattern, but it doesn't diagnose.</p></details>
+  <details><summary>What happens if I close the page or my phone locks?</summary><p>Recorded contractions are saved in the device's browser, and even a contraction in progress keeps being measured from the time it started. Open the page and you'll see everything. In private browsing or after clearing browser data, the list is deleted.</p></details>
+  <details><summary>Can I send the timing to my partner or birth companion?</summary><p>Yes. The WhatsApp button opens a ready-made message with the number of contractions in the last hour, the average duration and interval, and the last five contractions. You choose whom to send it to. You can also copy or print it before leaving.</p></details>
+  <details><summary>Is it really free and with no sign-up?</summary><p>Yes. Free, unlimited, no sign-up and no ads. This is a chesed (kindness) project, not for profit. There's no paid version and no locked feature, and your contractions aren't sent to any server.</p></details>
+</section>
+<!--/seo-txt-->

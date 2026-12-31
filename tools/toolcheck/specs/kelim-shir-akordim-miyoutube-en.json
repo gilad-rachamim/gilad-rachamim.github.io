@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/akordim/miyoutube/en/",
+ "steps": [
+  {
+   "fill": "#yt-q",
+   "value": "Ana"
+  },
+  {
+   "select": "#main > section:nth-child(4) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > label:nth-child(2) > select:nth-child(1)",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "0 · C#m"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/mone-umechane/en/",
+ "steps": [
+  {
+   "fill": "#g96-a",
+   "value": "5"
+  },
+  {
+   "fill": "#g96-b",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "wholes divided into"
+ },
+ "inherit": false,
+ "timeout": 20
+}

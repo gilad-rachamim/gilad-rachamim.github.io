@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-ex=\"5,5,5\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/sugei-meshulashim/en/",
+ "expect": {
+  "selector": "#g110e-out",
+  "contains": "Triangle Acute, equilateral. A"
+ },
+ "inherit": false
+}

@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": ".g108f-day",
+   "value": "15"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/geut-veshefel/en/",
+ "expect": {
+  "selector": ".g108f-tinfo",
+  "contains": "Day 15 of the month (Full moon"
+ },
+ "inherit": false
+}

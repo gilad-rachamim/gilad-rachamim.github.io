@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/arvit-medubberet/en/",
+ "steps": [
+  {
+   "fill": "#av-q",
+   "value": "Ana"
+  },
+  {
+   "select": "#av-chips > select:nth-child(14)",
+   "value": "s_rest"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "46 phrases and words"
+ },
+ "inherit": false,
+ "timeout": 20
+}

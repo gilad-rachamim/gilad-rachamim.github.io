@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tiyulim/gan-leumi-caesarea/en/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "4"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "4"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "2"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Tickets:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

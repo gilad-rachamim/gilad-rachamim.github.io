@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/mehirut-hakol/en/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "11"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)",
+   "value": "22"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "The lightning was about 3.8 km away (speed of sound: 344.7 m"
+ },
+ "inherit": false,
+ "timeout": 20
+}

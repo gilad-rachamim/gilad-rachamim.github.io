@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chaluka_en",
+ "title": "Mishnayot Division in Memory: Free Shared Board",
+ "description": "Free Mishnayot sharing in a loved one's memory: open a board, send a link, pick parts of Mishnah, Tehillim, Avot, Rambam. Weekly groups too. No signup.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chaluka.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you divide Mishnayot among several people?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open a board, check \\\"Mishnah\\\" and send the link. Everyone taps \\\"Give me a Mishnah\\\" and gets the next free chapter, or picks a tractate and chapter from the list.\"}}, {\"@type\": \"Question\", \"name\": \"How many tractates and chapters are in the Six Orders of the Mishnah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Six Orders contain 63 tractates and 525 chapters, including Avot chapter 6 and Bikkurim chapter 4.\"}}, {\"@type\": \"Question\", \"name\": \"By when should learning in memory of the deceased be finished?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is customary to finish by the shloshim, and later also ahead of the yahrzeit. There is no fixed obligation; family custom decides.\"}}, {\"@type\": \"Question\", \"name\": \"Can Tehillim and Pirkei Avot be divided too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can check several types of study together on the same board.\"}}, {\"@type\": \"Question\", \"name\": \"How do you open a study-sharing board?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Give the board a name, check what you're learning and tap \\\"Open a board.\\\" You get one link, send it to the group, and everyone takes a part from their phone.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up or leave a phone number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There's no signup and no phone number. You can write a nickname, or skip it.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if two people tap the same part?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only one of them gets it. Parts are assigned on the server, so there are no duplicates.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if someone took a part and didn't manage to learn it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anything not marked \\\"I learned it\\\" by Thursday at 20:00 returns to the pool and is marked urgent, so others can take it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I learn a part someone else already took?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Pick it from the list, and it counts as additional learning without claiming the part.\"}}, {\"@type\": \"Question\", \"name\": \"When does the board reset?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tehillim starts over every Motzaei Shabbat at midnight. Mishnah, Gemara, Rambam and the other study don't reset: what was learned stays marked, what wasn't learned returns to the pool, and you continue until completion. When the round is complete, a new one opens. Boards opened before December 20, 2026 still reset every week, and whoever opened the board can switch it to cumulative study with one tap at the bottom of the board.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-en.js\"></script><script src=\"/assets/chaluka-en.js\"></script><script src=\"/assets/tzav-hero-en.js\"></script>",
+ "og_title": "Mishnah Division and Group Study: Everyone Takes a Part",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Mishnayot Division",
+   null
+  ]
+ ],
+ "og_image": "og-chaluka.jpg"
+} -->
+<div id="ch-home">
+<h1>Mishnayot division in memory of a loved one and group study, all in one link</h1>
+<p class="ch-sub">Open a board, send the link, and everyone takes a part. Together you finish.</p>
+
+<section id="ch-demo" class="ch-card" aria-label="Sample board">
+<h2 style="margin-top:0">This is what a board looks like</h2>
+<p><b>For the recovery of all the sick among Israel</b> (example)</p>
+<p class="ch-count"><b>84</b><span>parts taken this week</span></p>
+<div class="ch-bar" role="img" aria-label="61 of 84 learned"><i style="width:73%"></i></div>
+<p class="ch-stats">61 learned · 37 learners</p>
+<button type="button" class="ch-btn big" data-demo>Give me Pirkei Avot</button>
+<p id="ch-demomsg" role="status"></p>
+</section>
+
+<h2>Open a board to divide Mishnah, Tehillim or Avot</h2>
+<form id="ch-new" class="ch-card">
+<label class="ch-field">Board name<input name="title_" required maxlength="60" placeholder="For example: In memory of Grandpa"></label>
+<label class="ch-field">A short sentence (optional)<input name="sub" maxlength="140" placeholder="For example: by the shloshim (30th day)"></label>
+<label class="ch-field">Who is opening it (optional)<input name="by" maxlength="40"></label>
+<fieldset class="ch-checks"><legend>What are you learning?</legend>
+<label><input type="checkbox" id="ch-all"> Select all (Tanakh, Shas, Mishnah and Halacha)</label>
+<details open><summary>Tanakh</summary>
+<label><input type="checkbox" name="set" value="tehillim" checked> Tehillim (150 chapters)</label>
+<label><input type="checkbox" name="set" value="torah"> Torah (187 chapters)</label>
+<label><input type="checkbox" name="set" value="neviim"> Nevi'im (380 chapters)</label>
+<label><input type="checkbox" name="set" value="ketuvim"> Ketuvim (362 chapters)</label>
+</details>
+<details><summary>Shas</summary>
+<label><input type="checkbox" name="set" value="bavli"> Babylonian Talmud by daf (2,684 dapim)</label>
+</details>
+<details open><summary>Mishnah</summary>
+<label><input type="checkbox" name="set" value="mishnah" checked> Mishnah (525 chapters)</label>
+<label><input type="checkbox" name="set" value="avot" checked> Pirkei Avot (6 chapters)</label>
+<label><input type="checkbox" name="set" value="peirush"> Rambam's Commentary on the Mishnah</label>
+</details>
+<details><summary>Halacha and Rambam</summary>
+<label><input type="checkbox" name="set" value="rambam"> Rambam's Mishneh Torah (1,006 chapters)</label>
+<label><input type="checkbox" name="set" value="teshuva"> Rambam's Hilchot Teshuvah</label>
+<label><input type="checkbox" name="set" value="deot"> Rambam's Hilchot De'ot</label>
+<label><input type="checkbox" name="set" value="orach"> Shulchan Aruch, Orach Chayim (697 simanim)</label>
+<label><input type="checkbox" name="set" value="yoreh"> Shulchan Aruch, Yoreh De'ah (403 simanim)</label>
+<label><input type="checkbox" name="set" value="ezer"> Shulchan Aruch, Even HaEzer (178 simanim)</label>
+<label><input type="checkbox" name="set" value="choshen"> Shulchan Aruch, Choshen Mishpat (427 simanim)</label>
+</details>
+</fieldset>
+<button type="submit" class="ch-btn big">Open a board</button>
+<p id="ch-newmsg" role="alert"></p>
+</form>
+<div id="ch-mine"></div>
+
+<h2>How does study sharing work?</h2>
+<p>Instead of managing a list in a group chat, replying "I'm taking chapter 3," then deleting and reorganizing, you open one board. Everyone who follows the link sees how many parts have been taken, taps the button and gets the next free part. Each part has a link to read it on Sefaria, so you can start learning right away, even on the bus. When you finish, tap "I learned it," and everyone's counter moves forward. If you want a specific part, such as a tractate you love, pick it from the list.</p>
+
+<h2>Mishnayot division in memory of a loved one</h2>
+<p>During the shiva, ahead of the shloshim or on the yahrzeit, family and friends divide the Mishnayot among themselves. Put the name of the person who passed away in the board name, check "Mishnah" and send the link. The division is by chapter, 525 chapters of Mishnah in all, including Tractate Avot. If you're looking for a personal plan based on the letters of the name, there is the <a href="/limudim/ilui/">Mishnayot generator in memory of a loved one</a>.</p>
+
+<h2>Tehillim division for healing and success</h2>
+<p>You can open a board for a sick person's recovery, for success or for any good cause, and divide the 150 chapters of Tehillim on it. For completing Tehillim only, with the option of accepting good deeds, there is also <a href="/kodesh/tehillim/">Tehillim completion by link</a>.</p>
+
+<h2>Printable Mishnayot division board and table</h2>
+<p>The Six Orders of the Mishnah contain 63 tractates and 525 chapters (including Avot chapter 6 and Bikkurim chapter 4). The table lists each tractate and its number of chapters, so you can also plan the division on paper. If you'd like a marked chart on the fridge, print the page. If you'd rather have it update by itself, open a board.</p>
+<table class="ch-table"><thead><tr><th scope="col">Order</th><th scope="col">Tractates (chapters)</th><th scope="col">Total chapters</th></tr></thead><tbody>
+<tr><th scope="row">Seder Zeraim</th><td>Berakhot (9), Peah (8), Demai (7), Kilayim (9), Sheviit (10), Terumot (11), Maasrot (5), Maaser Sheni (5), Challah (4), Orlah (3), Bikkurim (4)</td><td>75</td></tr>
+<tr><th scope="row">Seder Moed</th><td>Shabbat (24), Eruvin (10), Pesachim (10), Shekalim (8), Yoma (8), Sukkah (5), Beitzah (5), Rosh Hashanah (4), Taanit (4), Megillah (4), Moed Katan (3), Chagigah (3)</td><td>88</td></tr>
+<tr><th scope="row">Seder Nashim</th><td>Yevamot (16), Ketubot (13), Nedarim (11), Nazir (9), Sotah (9), Gittin (9), Kiddushin (4)</td><td>71</td></tr>
+<tr><th scope="row">Seder Nezikin</th><td>Bava Kamma (10), Bava Metzia (10), Bava Batra (10), Sanhedrin (11), Makkot (3), Shevuot (8), Eduyot (8), Avodah Zarah (5), Avot (6), Horayot (3)</td><td>74</td></tr>
+<tr><th scope="row">Seder Kodashim</th><td>Zevachim (14), Menachot (13), Chullin (12), Bekhorot (9), Arakhin (9), Temurah (7), Keritot (6), Meilah (6), Tamid (7), Middot (5), Kinnim (3)</td><td>91</td></tr>
+<tr><th scope="row">Seder Tohorot</th><td>Kelim (30), Ohalot (18), Negaim (14), Parah (12), Tohorot (10), Mikvaot (10), Niddah (10), Makhshirin (6), Zavim (5), Tevul Yom (4), Yadayim (4), Uktzin (3)</td><td>126</td></tr>
+</tbody></table>
+<p><button type="button" class="ch-btn line" onclick="window.print()">Print the table</button></p>
+
+<h2>Dividing the Shas for the shloshim and memorial</h2>
+<p>Ahead of the shloshim or the yahrzeit, many have the custom of completing all Six Orders of the Mishnah together. To get there in time, it's a good idea to open the board a few weeks in advance and send the link to the whole family. With thirty participants, each learns about 18 chapters on average; with a hundred, about five. You can take a part, learn it, mark it and take another. Each person can hold up to three open parts at any time, so the board isn't tied up by someone who won't manage to learn them. Note that the board starts a new week every Motzaei Shabbat, so for a month-long completion it's convenient to decide in advance on one Order for each week.</p>
+
+<h2>Dividing Shas Gemara, Tanakh and Rambam</h2>
+<p>On the board you can also divide the Babylonian Talmud by daf (37 tractates), the Tanakh by chapter (Torah, Nevi'im and Ketuvim), all of Rambam's Mishneh Torah, and the four parts of the Shulchan Aruch by siman. Choose a tractate or book and then the daf or chapter, or tap the button and get the next free part. When a whole tractate or book has been learned, the board shows that you completed it together.</p>
+
+<h2>Learning in memory of the deceased: what should you choose?</h2>
+<p>Mishnah is the most common choice, because the Hebrew word "mishnah" has the same letters as "neshamah" (soul). If Mishnah is hard for you, you can take a chapter of Tehillim or of Pirkei Avot; both are short and suit children too. Advanced learners can add Rambam's Hilchot Teshuvah and Hilchot De'ot, and Rambam's Commentary on the Mishnah. Every part opens on Sefaria, with the full text, for free, so you don't need a book at home. When finishing, it is customary to say "l'iluy nishmat" (for the elevation of the soul of) with the name of the deceased and of their mother or father, each community according to its custom.</p>
+
+<h2>Dividing Tehillim chapters in a group</h2>
+<p>The 150 chapters of Tehillim divide well even in a small group: 30 people take five chapters each. You can combine Tehillim and Mishnah on the same board, so everyone takes what's comfortable for them. For completing Tehillim only, with tracking of all 150 chapters and good deeds, there is <a href="/kodesh/tehillim/">Tehillim completion by link</a>.</p>
+
+<h2>Dividing Pirkei Avot</h2>
+<p>The six chapters of Pirkei Avot are the easiest division to start with. Each person takes a chapter, reads it in a few minutes and marks it. Once all six chapters are taken, a new round opens right away, and the counter keeps climbing.</p>
+
+<h2>Rules that keep the board in order</h2>
+<h3>Week and round</h3>
+<p>A week starts on Sunday and ends at midnight on Motzaei Shabbat, Israel time. Tehillim then starts over. For other study, the marks stay, and the progress bar shows how much has been learned and how much is left to finish. The same link is used week after week.</p>
+<h3>Parts that weren't learned</h3>
+<p>On Thursday at 20:00, every part that was taken and not marked "I learned it" returns to the pool and is marked urgent. Whoever takes a part next gets it first.</p>
+<h3>Privacy</h3>
+<p>The board saves only what you chose to write: the board name, a nickname and what was learned. No phone number and no signup. You can delete your nickname and your parts with one tap, and whoever opened the board can delete the whole thing. A board untouched for six months is deleted automatically.</p>
+
+<h2>Weekly group study</h2>
+<p>One board serves the group all week, and every Motzaei Shabbat a new week starts for Tehillim, while Mishnah and Gemara continue from where you left off. This suits a class, a synagogue, friends from yeshiva or a family. For a fixed, equal division by names, there is <a href="/limudim/kvutza/">Group Study</a>, and for tracking chavruta study, <a href="/limudim/siyum-masechet/">Siyum masechet board</a>.</p>
+
+<h2>Questions and answers</h2>
+<details class="ch-q"><summary>How do you divide Mishnayot among several people?</summary><p>Open a board, check "Mishnah" and send the link. Everyone taps "Give me a Mishnah" and gets the next free chapter, or picks a tractate and chapter from the list.</p></details>
+<details class="ch-q"><summary>How many tractates and chapters are in the Six Orders of the Mishnah?</summary><p>The Six Orders contain 63 tractates and 525 chapters, including Avot chapter 6 and Bikkurim chapter 4.</p></details>
+<details class="ch-q"><summary>By when should learning in memory of the deceased be finished?</summary><p>It is customary to finish by the shloshim, and later also ahead of the yahrzeit. There is no fixed obligation; family custom decides.</p></details>
+<details class="ch-q"><summary>Can Tehillim and Pirkei Avot be divided too?</summary><p>Yes. You can check several types of study together on the same board.</p></details>
+<details class="ch-q"><summary>How do you open a study-sharing board?</summary><p>Give the board a name, check what you're learning and tap "Open a board." You get one link, send it to the group, and everyone takes a part from their phone.</p></details>
+<details class="ch-q"><summary>Do I need to sign up or leave a phone number?</summary><p>No. There's no signup and no phone number. You can write a nickname, or skip it.</p></details>
+<details class="ch-q"><summary>What happens if two people tap the same part?</summary><p>Only one of them gets it. Parts are assigned on the server, so there are no duplicates.</p></details>
+<details class="ch-q"><summary>What happens if someone took a part and didn't manage to learn it?</summary><p>Anything not marked "I learned it" by Thursday at 20:00 returns to the pool and is marked urgent, so others can take it.</p></details>
+<details class="ch-q"><summary>Can I learn a part someone else already took?</summary><p>Yes. Pick it from the list, and it counts as additional learning without claiming the part.</p></details>
+<details class="ch-q"><summary>When does the board reset?</summary><p>Tehillim starts over every Motzaei Shabbat at midnight. Mishnah, Gemara, Rambam and the other study don't reset: what was learned stays marked, what wasn't learned returns to the pool, and you continue until completion. When the round is complete, a new one opens. Boards opened before December 20, 2026 still reset every week, and whoever opened the board can switch it to cumulative study with one tap at the bottom of the board.</p></details>
+<p class="ch-fine">See also: <a class="gold" href="/limudim/luach-chiluk/">Division chart up to 100</a></p>
+<p class="ch-fine">Free, unlimited, no signup, no ads. Built with the free tool from <a href="https://hakelim.com/kelim/">hakelim.com</a></p>
+</div>
+<div id="ch-app" hidden></div>

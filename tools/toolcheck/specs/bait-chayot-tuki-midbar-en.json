@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-gear] >> nth=0"
+  }
+ ],
+ "timeout": 30,
+ "page": "/bait/chayot/tuki-midbar/en/",
+ "expect": {
+  "selector": ".g108h-count",
+  "contains": "You marked"
+ },
+ "inherit": false
+}

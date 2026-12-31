@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tofes-100/en/",
+ "steps": [
+  {
+   "select": "#g101e-why",
+   "value": "lida"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "It can also be sent during pre"
+ },
+ "inherit": false,
+ "timeout": 20
+}

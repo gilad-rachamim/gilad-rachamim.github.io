@@ -1,0 +1,19 @@
+{
+ "steps": [
+  {
+   "fill": "[data-len]",
+   "value": "20"
+  },
+  {
+   "fill": "[data-num]",
+   "value": "2"
+  }
+ ],
+ "timeout": 30,
+ "page": "/bait/chayot/dag-zahav/en/",
+ "expect": {
+  "selector": "[data-res]",
+  "contains": "le-2 fish of 20 cm: at least 3"
+ },
+ "inherit": false
+}
