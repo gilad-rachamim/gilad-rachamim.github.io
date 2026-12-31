@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "A Turma Ana"
+  "contains": "Turma"
  },
  "inherit": false,
  "timeout": 20

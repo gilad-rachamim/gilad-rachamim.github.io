@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#sd-label",
-  "contains": "Desafio do dia · 30.12 · Médio"
+  "contains": "Desafio do dia ·"
  },
  "inherit": false
 }

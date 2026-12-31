@@ -105,13 +105,22 @@ def load_specs():
     return out
 
 
+def translated(spec):
+    """מפרט שעובר בירושה לדף מתורגם ומצפה לטקסט עברי לא יכול להתקיים בו: דורשים באותו רכיב טקסט לא-עברי או מספר."""
+    e = spec.get("expect", {})
+    if not HEBREW.search(str(e.get("contains") or e.get("matches") or "")):
+        return spec
+    rest = {k: v for k, v in e.items() if k != "contains"}
+    return {**spec, "expect": {**rest, "matches": r"[A-Za-z\u00c0-\u024f\u0400-\u04ff]{2}|\d"}}
+
+
 def find_specs(url, specs):
     """לדף בשפה אחרת (/x/en/) מספיק המפרט של /x/ (חוץ ממפרט עם "inherit": false)."""
     if url in specs:
         return specs[url]
     parts = url.strip("/").split("/")
     if parts and parts[-1] in LANGS:
-        return [s for s in specs.get("/" + "".join(p + "/" for p in parts[:-1]), []) if s.get("inherit", True)]
+        return [translated(s) for s in specs.get("/" + "".join(p + "/" for p in parts[:-1]), []) if s.get("inherit", True)]
     return []
 
 
