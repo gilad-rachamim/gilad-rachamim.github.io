@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/mandat/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g46-demo]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "Partido A"
+ },
+ "timeout": 30
+}
