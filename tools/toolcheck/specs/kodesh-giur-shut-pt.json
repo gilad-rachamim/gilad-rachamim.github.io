@@ -1,0 +1,27 @@
+{
+ "page": "/kodesh/giur/shut/pt/",
+ "steps": [
+  {
+   "click": ".gr-tabs [data-cat=\"משפחה\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-count",
+  "contains": "מוצגות 13 מתוך 85 שאלות"
+ },
+ "mock": [
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "name": "giur-shaal"
+   }
+  },
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "inherit": false
+}

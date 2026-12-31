@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/taarich-ivri/pt/",
+ "steps": [
+  {
+   "fill": "#ti-gdate",
+   "value": "2030-01-01"
+  }
+ ],
+ "expect": {
+  "selector": "#ti-g2h-res",
+  "matches": "תש[\"״]?צ|5790"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "inherit": false
+}

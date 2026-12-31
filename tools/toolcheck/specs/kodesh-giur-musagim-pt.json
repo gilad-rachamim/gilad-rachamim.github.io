@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/giur/musagim/pt/",
+ "steps": [
+  {
+   "fill": "#ms-q",
+   "value": "שבת"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-c",
+  "matches": "^נמצאו 5 מושגים$"
+ },
+ "inherit": false
+}
