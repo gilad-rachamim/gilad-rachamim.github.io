@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS orders (
   words INTEGER, pages INTEGER, free INTEGER, price INTEGER, status TEXT, paid INTEGER, url TEXT, srt TEXT,
   name TEXT, phone TEXT, phone_hash TEXT, use TEXT, ask_partner INTEGER, ask_coupon INTEGER,
   reason TEXT, credited INTEGER, closed INTEGER,
-  token TEXT, video TEXT, ask_video INTEGER
+  token TEXT, video TEXT, ask_video INTEGER, fixes TEXT, redo INTEGER DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS orders_code ON orders(code_hash);
 CREATE INDEX IF NOT EXISTS orders_token ON orders(token);

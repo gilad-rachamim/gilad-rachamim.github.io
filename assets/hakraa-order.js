@@ -84,7 +84,24 @@
       c.appendChild(v);
     }
     if (o.embed && /^https:\/\//.test(o.embed)) embedBox(c, o);
+    if (o.status === 'done' && o.pages) fixBox(c, o);
     return c;
+  }
+
+  function fixBox(c, o) {
+    var d = el('details'), area = el('textarea', '', 'ho-code-box'), b = el('button', 'לשלוח תיקונים', 'btn btn-line'), out = el('p');
+    d.appendChild(el('summary', '✏️ מצאתם טעות בהקראה?'));
+    d.appendChild(el('p', 'כתבו בכל שורה: המילה = איך אומרים אותה. אשלח לכם קבצים מתוקנים באותו קישור, בלי תשלום.'));
+    area.rows = 4; area.placeholder = 'ספר = סֵפֶר'; area.setAttribute('aria-label', 'תיקוני הגייה');
+    b.type = 'button'; out.setAttribute('role', 'status');
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      call('/fix', { code: $('ho-code').value, no: o.no, fixes: area.value })
+        .then(function (j) { out.textContent = 'קיבלתי ' + j.count + ' תיקונים. הקבצים יתעדכנו כאן.'; area.value = ''; }, function (e) { out.textContent = e.message; })
+        .finally(function () { b.disabled = false; });
+    });
+    d.appendChild(area); d.appendChild(b); d.appendChild(out);
+    c.appendChild(d);
   }
 
   function embedBox(c, o) {

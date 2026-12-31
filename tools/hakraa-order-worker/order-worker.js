@@ -25,7 +25,7 @@ export const CFG = {
   maxChars: 60000, keepDays: 90, apiCap: 40, apiCapMax: 500,
 };
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
-const LIM = { autoAll: 40, orderIp: 8, orderAll: 150, statusIp: 120, adminFailIp: 20, apiOrder: 20, apiGet: 500, keyIp: 5 };   // ליום
+const LIM = { fixIp: 15, autoAll: 40, orderIp: 8, orderAll: 150, statusIp: 120, adminFailIp: 20, apiOrder: 20, apiGet: 500, keyIp: 5 };   // ליום
 const DAY = 86400000;
 
 export function countWords(text) {
@@ -82,7 +82,7 @@ async function route(req, env) {
     if (p === '/admin/upload' && m === 'PUT') return adminUpload(req, env, url);
     if (p === '/admin/list' && m === 'GET') return adminList(env, url.searchParams.get('all') === '1');
     if (p === '/admin/text' && m === 'GET') {
-      const r = await env.DB.prepare('SELECT title,text FROM orders WHERE id=?').bind(+url.searchParams.get('no')).first();
+      const r = await env.DB.prepare('SELECT title,text,fixes FROM orders WHERE id=?').bind(+url.searchParams.get('no')).first();
       return r ? json(r) : json({ error: 'אין הזמנה כזאת' }, 404);
     }
     if (p === '/admin/act' && m === 'POST') { const b = await readJson(req); return b ? adminAct(env, b) : bad(); }
@@ -97,6 +97,10 @@ async function route(req, env) {
     return status(env, b);
   }
   if (p === '/order') return order(env, b, iph, ip);
+  if (p === '/fix') {
+    if (!(await hit(env, 'fix:' + iph, LIM.fixIp))) return json({ error: 'יותר מדי דיווחים היום, נסו מחר' }, 429);
+    return report(env, b);
+  }
   if (p === '/apikey') {
     if (!(await hit(env, 'key:' + iph, LIM.keyIp))) return json({ error: 'יותר מדי בקשות היום' }, 429);
     return apiKey(env, b);
@@ -162,6 +166,19 @@ async function status(env, b) {
   });
 }
 const HTTPS = /^https:\/\/[^\s"'<>]+$/;
+
+// דיווח על טעויות הגייה: זוגות "המילה – איך אומרים". נשמר להזמנה ומגיע לגילעד.
+async function report(env, b) {
+  const code = normCode(b.code), cust = code ? await customer(env, code) : null;
+  const o = cust && await env.DB.prepare('SELECT id,status FROM orders WHERE id=? AND code_hash=?').bind(+b.no, cust.code_hash).first();
+  if (!o || o.status !== 'done') return json({ error: 'אפשר לדווח רק על הזמנה מוכנה שלכם' }, 404);
+  const fixes = String(b.fixes || '').split('\n').map(l => l.split('=').map(x => x.trim()))
+    .filter(p => p.length === 2 && p[0] && p[1] && p[0].length <= 40 && p[1].length <= 40).slice(0, 30);
+  if (!fixes.length) return json({ error: 'כתבו בכל שורה: המילה = איך אומרים אותה' }, 400);
+  await env.DB.prepare('UPDATE orders SET fixes=? WHERE id=?').bind(JSON.stringify(fixes), o.id).run();
+  await notify(env, `✏️ תיקוני הגייה להזמנה #${o.id}:\n${fixes.map(p => p.join(' = ')).join('\n')}\nלהפקה מחדש: https://hakelim.com/kelim/tochen/hakraa/hazmana/nihul/`);
+  return json({ ok: true, count: fixes.length });
+}
 
 async function apiKey(env, b) {
   const code = normCode(b.code), cust = code ? await customer(env, code) : null;
@@ -237,10 +254,10 @@ const released = o => o.status === 'done' && !!o.url && (o.price === 0 || !!o.pa
 async function adminList(env, all) {
   await cleanup(env);
   const r = await env.DB.prepare(
-    `SELECT o.id AS no,o.created,o.kind,o.title,o.words,o.pages,o.free,o.price,o.status,o.paid,o.url,o.name,o.phone,o.use,
+    `SELECT o.id AS no,o.created,o.kind,o.title,o.words,o.pages,o.free,o.price,o.status,o.paid,o.url,o.fixes,o.redo,o.name,o.phone,o.use,
             o.ask_partner,o.ask_coupon,o.ask_video,o.reason,o.srt,o.video,o.token,c.partner,c.balance,c.expires, length(o.text) AS len
      FROM orders o JOIN customers c ON c.code_hash=o.code_hash
-     ${all ? '' : "WHERE o.status IN ('new','approved') OR (o.paid=0 AND o.price>0 AND o.status!='rejected')"}
+     ${all ? '' : "WHERE o.status IN ('new','approved') OR o.fixes IS NOT NULL OR (o.paid=0 AND o.price>0 AND o.status!='rejected')"}
      ORDER BY o.id DESC LIMIT 300`).all();
   return json({ items: r.results });
 }
@@ -281,6 +298,9 @@ async function adminAct(env, b) {
   } else if (b.do === 'unpaid') {
     if (o.credited) return no('החבילה כבר זוכתה. תקנו את היתרה ידנית');
     await run('UPDATE orders SET paid=0 WHERE id=?', o.id);
+  } else if (b.do === 'redo') {
+    if (o.status !== 'done' || !o.fixes) return no('אין תיקונים להזמנה הזאת');
+    await run('UPDATE orders SET redo=1 WHERE id=?', o.id);
   } else if (b.do === 'srt') {
     const u = String(b.url || '').trim().slice(0, 500);
     if (u && !HTTPS.test(u)) return no('הקישור צריך להתחיל ב-https://');
@@ -342,7 +362,7 @@ async function adminUpload(req, env, url) {
   await env.MEDIA.put(`${o.token}/a.${type}`, req.body, { httpMetadata: { contentType: TYPES[type] } });
   const link = `${url.origin}/m/${o.token}/a.${type}`;
   // רק קובץ השמע סוגר את ההזמנה
-  await env.DB.prepare(`UPDATE orders SET ${COL[type]}=?${type === 'mp3' ? ", status='done', closed=?" : ''} WHERE id=?`)
+  await env.DB.prepare(`UPDATE orders SET ${COL[type]}=?${type === 'mp3' ? ", status='done', redo=0, fixes=NULL, closed=?" : ''} WHERE id=?`)
     .bind(...(type === 'mp3' ? [link, Date.now(), o.id] : [link, o.id])).run();
   await log(env, o.id, 'upload-' + type);
   return json({ ok: true, url: link });

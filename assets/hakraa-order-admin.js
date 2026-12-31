@@ -86,6 +86,10 @@
         row.appendChild(pl);
       }
     }
+    if (o.fixes) {
+      c.appendChild(el('span', '✏️ תיקונים: ' + JSON.parse(o.fixes).map(function (p) { return p.join(' = '); }).join(' · ') + (o.redo ? ' (בהפקה מחדש)' : '')));
+      if (!o.redo) row.appendChild(btn('↻ להפיק מחדש עם התיקונים', function () { act(o.no, 'redo'); }, 'btn-gold'));
+    }
     row.appendChild(btn(o.partner ? 'לבטל שותף' : 'לסמן כשותף', function () { act(o.no, 'partner', { on: !o.partner }); }));
     row.appendChild(btn('יתרה', function () { var n = window.prompt('יתרת עמודים:', o.balance); if (n !== null && n !== '') act(o.no, 'balance', { balance: n }); }));
     row.appendChild(btn('קוד חדש', function () { if (window.confirm('להחליף את הקוד? הקוד הישן יפסיק לעבוד.')) act(o.no, 'newcode'); }));
