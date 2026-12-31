@@ -1325,6 +1325,78 @@ function kursBonim_(dryRun) {
   return sent;
 }
 function kursBonimDry() { return kursBonim_(true); }
+// 31.12.2026: מייל מבצע חד-פעמי (BONIM30, שנה אזרחית) לכל מאושרי הדיוור. גילעד אישר. רק עד 1.1, לא בשבת, SES בלבד.
+var KURS_NY_UNTIL = '2027-01-01';
+var KURS_NY_CAP = 3000;   // תקרה יומית משותפת ל-SES
+function kursNewYearMail_(name) {
+  var url = CFG.SITE + '/kelim/claude/kurs/?utm_source=mail&utm_medium=once&utm_campaign=kurs_newyear';
+  var first = firstPlain_(name), BR = '<br><br>';
+  var until = today_() >= KURS_NY_UNTIL ? 'היום' : 'מחר';
+  return ['פרסומת: 30% הנחה על קורס Claude, עד ' + until + ' (שישי 1.1)',
+    'שלום' + (first ? ' ' + first : '') + ',' + BR +
+    'רוצים לבנות כלים משלכם עם Claude, בלי לדעת לתכנת?<br>' +
+    'בקורס: 29 שיעורים בעברית פשוטה, 30 בקשות מוכנות, קבוצת ווטסאפ, ובמתנה קורס שיווק.' + BR +
+    'לכבוד השנה האזרחית החדשה: <b>102.90 ₪ במקום 147 ₪</b>, בתשלום חד-פעמי, עד יום שישי 1.1 כולל.<br>' +
+    'קוד קופון: <b>BONIM30</b>' + BR +
+    gBtn(url, 'להצטרפות לקורס') + BR +
+    '14 יום להחזר מלא. שאלות? השיבו למייל.<br>גילעד רחמים' + BR +
+    'להסרה השיבו "הסר".'];
+}
+function kursNewYearSend_(email, name, token) {
+  var m = kursNewYearMail_(name), html = wrapGift(m[1], unsubLink(token), 'claude', '', CONT_WHY);
+  var msg = { to: noHidden_(email).trim(), subject: m[0], htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים', replyTo: SENDER_FROM };
+  salesFooter_(msg);
+  var code = dress_(msg);
+  sesSend_(msg);
+  sesCount_();
+  countSent_(code);
+}
+// שולח לכולם פעם אחת; נעצר לפני מגבלת 6 הדקות וממשיך לבד בטריגר
+function kursNewYear() { return kursNewYear_(false); }
+function kursNewYearDry() { return kursNewYear_(true); }
+function kursNewYearTest() { kursNewYearSend_(CFG.OWNER_EMAIL, '', 'test'); log('kursNewYearTest: נשלח אליך'); }
+function kursNewYear_(dryRun) {
+  var now = new Date(), start = now.getTime();
+  if (!dryRun) ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'kursNewYear') ScriptApp.deleteTrigger(t); });
+  if (!dryRun && (today_() > KURS_NY_UNTIL || isShabbatOrHoliday(now) || !sesOn_())) { log('kursNewYear: לא עכשיו'); return 0; }
+  var lock = LockService.getScriptLock();
+  if (!dryRun && !lock.tryLock(1000)) { ScriptApp.newTrigger('kursNewYear').timeBased().after(2 * 60 * 1000).create(); log('kursNewYear: ריצה אחרת פעילה'); return 0; }
+  var props = PropertiesService.getScriptProperties();
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, skip = {}, n = 0, fail = 0, more = false;
+  // קוני הקורס שלא נרשמו בגיליון: במאפייני הסקריפט בלבד, לא בקוד
+  String(props.getProperty('kurs-buyers') || '').toLowerCase().split(',').forEach(function (e) { if (e) skip[e.trim()] = 1; });
+  data.forEach(function (x) {
+    var st = String(x[C['סטטוס']]), stage = x[C['שלב']];
+    if (st === 'לא רלוונטי' || (/^קנה/.test(st) && stage !== 'קנה קטן' && stage !== 'קנה קבוצה')) skip[String(x[C['מייל']]).trim().toLowerCase()] = 1;
+  });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!em || em.indexOf('@') < 0 || seen[em] || blocked[em] || skip[em] || r[C['הסכמה לדיוור']] !== 'כן') continue;
+    seen[em] = 1;
+    if (props.getProperty('kurs-ny:' + em)) continue;
+    if (dryRun) { n++; continue; }
+    if (sesSentToday_() >= KURS_NY_CAP) { log('kursNewYear: הגענו לתקרה היומית'); break; }
+    if (Date.now() - start > 270000) { more = true; break; }
+    try {
+      kursNewYearSend_(raw, r[C['שם']], r[C['טוקן']]);
+      props.setProperty('kurs-ny:' + em, '1');
+      n++; fail = 0;
+    } catch (err) {
+      log('kursNewYear, שורה ' + (i + 1) + ': ' + err);
+      // מכסה או קצב של אמזון: עוצרים, בלי ליפול ל-Gmail. מכסה יומית – ממשיכים מחר
+      if (/quota|per day|daily/i.test(String(err))) { ScriptApp.newTrigger('kursNewYear').timeBased().after(12 * 3600 * 1000).create(); break; }
+      if (err.sesCode === 429 || /throttl|rate|TooMany|LimitExceeded/i.test(String(err))) { more = true; break; }
+      // תשובה לא ודאית (לא 400): לא שולחים שוב לאותה כתובת, כדי שלא יגיע כפול
+      if (err.sesCode !== 400) props.setProperty('kurs-ny:' + em, '1');
+      if (++fail >= 8) { log('kursNewYear: נעצר אחרי 8 כשלים'); break; }
+    }
+  }
+  if (more) ScriptApp.newTrigger('kursNewYear').timeBased().after(60 * 1000).create();
+  log((dryRun ? 'dry ' : '') + 'kursNewYear: ' + n + (more ? ' (ממשיך)' : ' (סיום)'));
+  if (!dryRun) lock.releaseLock();
+  return n;
+}
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
 var KURS_LAST_CAP = 470;
@@ -2642,7 +2714,7 @@ function senderSend_(m) {
 var SES_HOST = 'email.eu-central-1.amazonaws.com';
 var SES_REGION = 'eu-central-1';
 var SES_FROM = 'gilad@mail.hakelim.com';
-var SES_RAMP = [50, 50, 50, 100, 125, 150, 300, 300, 300, 600, 600, 600, 1000, 1500];   // לפי יום שליחה, לא לפי תאריך
+var SES_RAMP = [50, 50, 50, 100, 125, 150, 300, 300, 300, 600, 600, 600, 1000, 1500, 3000];   // לפי יום שליחה, לא לפי תאריך
 var SES_FAILED = false;
 var SES_LEFT = 0;
 var SES_PAUSE_BOUNCE = 0.02, SES_PAUSE_COMPLAINT = 0.001;
@@ -3453,6 +3525,8 @@ function testPost() {
 // הפתיחות נספרות ב-Worker (tools/open-worker), והשליחות כאן (?mailstats=1). ספירת הפתיחות מנופחת: Gmail ו-Apple טוענים תמונות לבד.
 var OPEN_BASE = 'https://o.hakelim.com';
 var MAILS = {
+  "30% הנחה על קורס Claude, עד מחר (שישי 1.1)": ["kurs-newyear", "102.90 ₪ במקום 147 ₪ עם הקוד BONIM30, עד שישי 1.1"],
+  "30% הנחה על קורס Claude, עד היום (שישי 1.1)": ["kurs-newyear", "102.90 ₪ במקום 147 ₪ עם הקוד BONIM30, עד שישי 1.1"],
   "המאגר של \"קשר לחיים\" נפתח 💍": ["kesher-open", "מאגר שידוכים חינמי נפתח הערב: כל כרטיס נבדק אישית, וקפה עלינו לזוג שנפגש."],
   "הצלחתם לפתוח את המדריך?": ["mohel-e1", "בדיקה קצרה שנפתח, וטיפ על שעת הלידה שקובעת את יום הברית"],
   "מה לקנות עכשיו, ומה יכול לחכות": ["mohel-e-6w", "רשימה קצרה לשבועות שלפני הלידה, כדי לא לקנות פעמיים"],
