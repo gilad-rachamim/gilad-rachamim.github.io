@@ -23,20 +23,20 @@
     ['metal', 'Metal vessels (stainless steel, aluminum, silver)', 'bless', 'Metal tableware requires immersion (Shulchan Aruch, Yoreh De’ah 120:1).'],
     ['glass', 'Glass vessels', 'bless', 'Glass is mentioned in the Shulchan Aruch together with metal (120:1).'],
     ['pirex', 'Heat-resistant glass', 'bless', 'The same law as glass.'],
-    ['glazed', 'Glazed earthenware, ceramic or porcelain', 'nobless', 'Many are used to immersing without a blessing because of the glaze. Some are lenient and some are strict.'],
+    ['glazed', 'Glazed earthenware, ceramic or porcelain', 'none', 'According to Rabbi Azriel, ceramic and porcelain need no immersion. A coated earthenware vessel is not obligated, and some are strict and immerse without a blessing.'],
     ['lead', 'Vessel coated with lead inside', 'nobless', 'Rema’s gloss: immerse without a blessing, and that is the custom (120:1).'],
     ['wood', 'Wood', 'none', 'A wooden vessel needs no immersion (Rambam, Forbidden Foods 17:6).'],
     ['stone', 'Stone or marble', 'none', 'Stone vessels need no immersion (there).'],
-    ['clay', 'Unglazed earthenware', 'none', 'Earthenware vessels need no immersion (there).'],
+    ['clay', 'Unglazed earthenware', 'none', 'Not obligated (Rambam, Forbidden Foods 17:6). Ordinary earthenware needs no immersion according to Rabbi Azriel, and some are strict and immerse without a blessing.'],
     ['plastic', 'Plastic, silicone, melamine', 'none', 'They are not among the materials mentioned, and it is accepted to exempt them. Some immerse without a blessing.'],
-    ['disposable', 'Disposable aluminum pan', 'ask', 'Some are lenient for single use and some require it. Ask a rabbi.'],
-    ['electric', 'Electric appliance with a metal or glass surface', 'ask', 'Immersion may damage the appliance, and the authorities offer several ways. Ask a rabbi before immersing.'],
+    ['disposable', 'Disposable aluminum pan', 'ask', 'Rabbi Azriel: it is hard to be lenient, and it is worth buying pans with a kashrut seal. There are other opinions, so ask a rabbi.'],
+    ['electric', 'Electric appliance with a metal or glass surface', 'odita', 'According to Rabbi Azriel, an electric appliance that cooks or touches food must be immersed. When water could damage it, a simple kinyan odita may be done: declare before two witnesses that it belongs to a particular non-Jew, and use it as a borrowed utensil.'],
     ['tripod', 'Trivet or pot stand that does not touch food', 'none', 'It does not require immersion (120:4).'],
     ['knife', 'Shechitah knife', 'nobless', 'There is a dispute, and it is good to immerse without a blessing (120:5, Rema’s gloss).'],
     ['borrow', 'Vessel borrowed or rented from a non-Jew', 'none', 'It does not require immersion (120:8). If a Jew bought it and lent it, it does.'],
     ['jew', 'Vessel a Jew made for himself from a Jew’s materials', 'none', 'The duty applies to a vessel that came from a non-Jew (120:10).']
   ];
-  var VERDICT = { bless: 'Immerse with a blessing', nobless: 'Immerse without a blessing', none: 'No immersion needed', ask: 'A question for a rabbi' };
+  var VERDICT = { bless: 'Immerse with a blessing', nobless: 'Immerse without a blessing', none: 'No immersion needed', ask: 'A question for a rabbi', odita: 'A simple kinyan odita is possible instead of immersion, when water could damage it' };
 
   function find(list, k) { return list.filter(function (x) { return x[0] === k; })[0] || list[0]; }
   function room(k) { var r = find(ROOMS, k); return { verdict: r[2], why: r[3] }; }
@@ -106,7 +106,7 @@
       var r = kli(sel.value, count.value);
       cur = r.blessing;
       $(el, 'verdict').textContent = r.verdict + '. ' + r.why;
-      $(el, 'bless').textContent = cur || (r.code === 'nobless' ? 'Immerse without a blessing.' : r.code === 'none' ? 'No blessing.' : 'Check first, then bless as instructed.');
+      $(el, 'bless').textContent = cur || (r.code === 'odita' ? 'With kinyan odita there is no blessing.' : r.code === 'nobless' ? 'Immerse without a blessing.' : r.code === 'none' ? 'No blessing.' : 'Check first, then bless as instructed.');
     }
     [sel, count].forEach(function (x) { on(x, draw); });
     actions(el, function () { return cur || $(el, 'verdict').textContent; });
