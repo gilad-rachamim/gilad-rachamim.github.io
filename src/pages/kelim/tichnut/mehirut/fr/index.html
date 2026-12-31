@@ -63,7 +63,7 @@
   <p>Choisissez un modèle, une précision, une carte NVIDIA et le nombre de cartes. Ajoutez la longueur de la question, la longueur de la réponse et le nombre d'utilisateurs en parallèle. Le calculateur affiche combien de tokens par seconde le modèle écrira, le délai avant le premier mot et la durée de toute la réponse.</p>
   <h3>Pourquoi la bande passante est déterminante</h3>
   <p>À chaque token, la carte lit en mémoire tous les poids et le KV cache. La vitesse d'écriture dépend donc surtout de la bande passante mémoire, et la lecture de la question dépend de la puissance de calcul. En bas de page, vous trouvez une comparaison du même modèle sur toutes les cartes.</p>
-  <p>C'est une estimation : en pratique, tout dépend du logiciel (llama.cpp, vLLM, Ollama, etc.). Un token vaut environ ¾ de mot en anglais, et environ la moitié d'un mot en hébreu. Pour aller plus loin : <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a> et<a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>.</p>
+  <p>C'est une estimation : en pratique, tout dépend du logiciel (llama.cpp, vLLM, Ollama, etc.). Un token vaut environ ¾ de mot en anglais, et environ la moitié d'un mot en hébreu. Pour aller plus loin : <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a> et <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>.</p>
   <h3>Les deux étapes de chaque réponse</h3>
   <p>D'abord, le modèle lit toute la question et le contexte. Cela dépend surtout de la puissance de calcul et détermine le délai avant le premier mot. Ensuite, il écrit token après token, et cela dépend surtout de la bande passante de la mémoire.</p>
   <h3>Combien de personnes posent une question en même temps</h3>
@@ -71,7 +71,7 @@
   <h3>Ce que vous obtenez</h3>
   <p>Un nombre de tokens par seconde, le délai avant le premier mot et le temps pour toute la réponse. En bas de page, une comparaison du même modèle sur toutes les cartes : vous voyez tout de suite à quelle vitesse ce sera sur une autre carte, avant d'acheter ou de louer.</p>
   <h3>Pourquoi c'est gratuit</h3>
-  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienveillance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/en/">demander un nouvel outil (en hébreu) (en anglais)</a>.</p>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienveillance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil</a>.</p>
   <h3>Repère rapide</h3>
   <p>Au-dessus de 20 tokens par seconde, on a l'impression de lire à un rythme normal.</p>
 <h3>Exemple avec un calcul simple</h3>
@@ -87,7 +87,7 @@
   <p>Dans Ollama, lancez <code>ollama run llama3.1 --verbose</code>, et à la fin de chaque réponse apparaît la ligne <code>eval rate</code> avec le nombre de tokens par seconde. Dans llama.cpp, il y a l'outil <code>llama-bench</code>, qui mesure séparément la lecture de la question (pp) et l'écriture (tg). Comparez le chiffre obtenu au résultat d'ici. S'il est bien plus bas, c'est en général qu'une partie du modèle ne tient pas dans la carte.</p>
   <h3>L'hébreu coûte plus de tokens</h3>
   <p>La plupart des modèles découpent l'hébreu en morceaux plus petits que l'anglais. Une même réponse en hébreu demande donc plus de tokens et paraît plus lente, même quand la vitesse en tokens est identique. Pour comparer la vitesse entre langues, comparez en tokens et non en mots.</p>
-  <p>Le calculateur est gratuit, sans inscription et sans publicité, et le calcul s'exécute dans votre navigateur. Pour vérifier d'abord que le modèle tient dans la carte, il y a le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>, et pour les commandes qui installent et lancent le modèle, il y a le <a class="gold" href="/kelim/tichnut/pkudot/">générateur de commandes GPU (en hébreu)</a>.</p>
+  <p>Le calculateur est gratuit, sans inscription et sans publicité, et le calcul s'exécute dans votre navigateur. Pour vérifier d'abord que le modèle tient dans la carte, il y a le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>, et pour les commandes qui installent et lancent le modèle, il y a le <a class="gold" href="/kelim/tichnut/pkudot/fr/">générateur de commandes GPU</a>.</p>
 </section>
 <section class="k-sec seo-txt">
 <h2>Comment ce calculateur estime la vitesse</h2>
@@ -98,7 +98,7 @@
 <h3>Les valeurs de l'exemple</h3>
 <p>À l'ouverture, le calculateur affiche l'exemple suivant : Llama 3.1 8B en 4 bits sur une carte RTX 4090, avec un contexte de 4 096 tokens, un seul utilisateur et une réponse de 500 tokens. Le bouton « Revenir à l'exemple » restaure ces valeurs.</p>
 <h3>Quand le modèle ne tient pas dans la carte</h3>
-<p>Si la mémoire de la carte (multipliée par le nombre de cartes) ne suffit pas, le calculateur affiche un avertissement avec la mémoire nécessaire et celle dont vous disposez, au lieu d'une vitesse. La comparaison du bas n'affiche alors que les cartes où le modèle tient. Pour vérifier la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour choisir une carte, voyez le <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+<p>Si la mémoire de la carte (multipliée par le nombre de cartes) ne suffit pas, le calculateur affiche un avertissement avec la mémoire nécessaire et celle dont vous disposez, au lieu d'une vitesse. La comparaison du bas n'affiche alors que les cartes où le modèle tient. Pour vérifier la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour choisir une carte, voyez le <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
 </section>
 
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">

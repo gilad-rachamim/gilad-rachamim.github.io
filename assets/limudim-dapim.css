@@ -112,7 +112,7 @@
 .dg-top{text-align:center;display:grid;gap:.4rem;justify-items:center;margin-bottom:.6rem}
 .dg-top h1{font-size:clamp(1.4rem,6vw,2rem);color:var(--cream);margin:0}
 .dg-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.5rem .8rem;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);font-size:.9rem;color:var(--body)}
-.dg-prog{flex:1 1 8rem;height:.6rem;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.dg-prog{flex:1 1 8rem;height:.6rem;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .dg-prog i{display:block;height:100%;width:0;background:var(--cta);border-radius:99px;transition:width .3s}
 .dg-learn h2,.dg-end h2{font-size:1.2rem;color:var(--gold-hi);margin:0}
 .dg-ls{display:grid;gap:.3rem;padding:.6rem 0;border-top:1px dashed var(--line)}

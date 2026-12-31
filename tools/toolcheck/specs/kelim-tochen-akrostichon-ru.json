@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/akrostichon/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ak-n",
+   "value": "Ноа"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "contains": "НОА"
+ },
+ "timeout": 40
+}

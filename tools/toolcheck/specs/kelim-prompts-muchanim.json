@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/muchanim/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pg-q",
+   "value": "התפטרות"
+  }
+ ],
+ "expect": {
+  "selector": ".pg-item",
+  "matches": "^(?![\\s\\S]*תפריט שבועי)[\\s\\S]*מכתב התפטרות"
+ }
+}

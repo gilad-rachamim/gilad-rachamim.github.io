@@ -26,7 +26,7 @@
 .ty-item .acts a,.ty-item .acts button{font:inherit;font-size:.88rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer;text-decoration:none}
 .ty-item .acts a:hover,.ty-item .acts button:hover{border-color:var(--gold-soft);color:var(--cream)}
 .ty-item .acts input{width:6.5rem;font:inherit;font-size:.9rem;padding:.28rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
-.ty-bar{height:.45rem;border-radius:999px;background:rgba(255,255,255,.08);margin-top:.45rem;overflow:hidden}
+.ty-bar{height:.45rem;border-radius:999px;background:rgba(128,128,128,.22);margin-top:.45rem;overflow:hidden}
 .ty-bar i{display:block;height:100%;background:var(--cta)}
 /* לוח עליות: כרטיס לכל שבת */
 .ty-week{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-bottom:.7rem;background:rgba(255,255,255,.03)}

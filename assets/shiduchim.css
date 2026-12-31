@@ -38,11 +38,11 @@
 /* תצוגת קנבס (כרטיס ותמונה) */
 .sh-stage{display:block;width:100%;max-width:26rem;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .sh-demo{text-align:center;color:var(--muted);font-size:.92rem;margin:.4rem 0}
-.sh-prog{height:.4rem;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sh-prog{height:.4rem;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .sh-prog i{display:block;height:100%;background:#ff8e80;transition:width .25s}
 .sh-step-h{font-family:var(--serif);color:var(--cream);font-size:1.35rem}
 .sh-themes{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-.sh-themes button{display:flex;align-items:center;gap:.45rem;border:2px solid transparent;border-radius:999px;padding:.4rem .85rem .4rem .6rem;min-height:2.75rem;background:rgba(255,255,255,.07);color:var(--parchment);font:inherit;cursor:pointer}
+.sh-themes button{display:flex;align-items:center;gap:.45rem;border:2px solid transparent;border-radius:999px;padding:.4rem .85rem .4rem .6rem;min-height:2.75rem;background:rgba(128,128,128,.12);color:var(--parchment);font:inherit;cursor:pointer}
 .sh-themes button i{width:1.4rem;height:1.4rem;border-radius:50%}
 .sh-themes button[aria-pressed="true"]{border-color:var(--cream)}
 .sh-range{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;align-items:center;color:var(--parchment)}

@@ -55,7 +55,7 @@
   <p>30 tarjetas en un solo lugar: GeForce para casa, tarjetas de estación de trabajo, servidores como A100, H100, H200 y B200, y también Jetson. Filtre por VRAM mínima y Compute Capability, ordene y marque ★ hasta tres tarjetas para compararlas lado a lado.</p>
   <h3>Qué se revisa</h3>
   <p>Cantidad de memoria, ancho de banda, consumo, arquitectura y Compute Capability. 8.0 o superior admite BF16, y 8.9 o superior admite FP8. También puede ordenar por más VRAM por vatio.</p>
-  <p>Los datos provienen de las especificaciones oficiales de NVIDIA, para la versión más común de cada tarjeta. Antes de comprar, verifique el modelo exacto. Más: <a class="gold" href="/kelim/tichnut/vram/">cuánta VRAM se necesita</a> y <a class="gold" href="/kelim/tichnut/imun/">Tiempo y costo de entrenamiento</a>.</p>
+  <p>Los datos provienen de las especificaciones oficiales de NVIDIA, para la versión más común de cada tarjeta. Antes de comprar, verifique el modelo exacto. Más: <a class="gold" href="/kelim/tichnut/vram/es/">cuánta VRAM se necesita</a> y <a class="gold" href="/kelim/tichnut/imun/es/">Tiempo y costo de entrenamiento</a>.</p>
   <h3>Cómo elegir una tarjeta para IA</h3>
   <p>Al trabajar con modelos, la memoria (VRAM) determina qué cabe, y el ancho de banda determina qué tan rápido responde el modelo. Una tarjeta con más VRAM ejecuta modelos más grandes, y una de generación nueva admite formatos como BF16 y FP8, que ahorran memoria y aceleran.</p>
   <h3>GeForce, estación de trabajo o servidor</h3>
@@ -63,7 +63,7 @@
   <h3>Comparar tres tarjetas</h3>
   <p>Marque ★ junto a un máximo de tres tarjetas y véalas lado a lado: memoria, ancho de banda, consumo y generación. También puede buscar un modelo por su nombre e imprimir la tabla antes de ir a la tienda o pedir una cotización.</p>
   <h3>Gratis y sin registro</h3>
-  <p>Aquí no hay suscripción, ni versión premium, ni anuncios. La herramienta se creó como un acto de jésed (bondad), para todo el que la necesite, y se ejecuta en su navegador. La mejor forma de ayudar es enviar el enlace a quien pueda ahorrar tiempo con ella, o <a class="gold" href="/kelim/bakasha/">contarnos qué más falta</a>.</p>
+  <p>Aquí no hay suscripción, ni versión premium, ni anuncios. La herramienta se creó como un acto de jésed (bondad), para todo el que la necesite, y se ejecuta en su navegador. La mejor forma de ayudar es enviar el enlace a quien pueda ahorrar tiempo con ella, o <a class="gold" href="/kelim/bakasha/es/">contarnos qué más falta</a>.</p>
   <h3>Ancho de banda: por qué determina la velocidad</h3>
   <p>Cuando un modelo de lenguaje escribe una respuesta, cada palabra (token) exige leer todos los pesos desde la memoria. Por eso, para un solo usuario, se puede estimar un techo aproximado: el ancho de banda dividido entre el tamaño del modelo en memoria. Ejemplo: una RTX 4090 con unos 1,000 GB/s y un modelo de 8 mil millones de parámetros en 4 bits, que ocupa unos 5 GB, dan un techo de cerca de 200 tokens por segundo. En la práctica sale menos, pero la proporción entre tarjetas se mantiene. Por eso la H100, con más del triple de ancho de banda, es mucho más rápida incluso cuando ambas tarjetas tienen memoria suficiente.</p>
   <h3>Qué significa en la práctica el número de Compute Capability</h3>
@@ -82,7 +82,7 @@
   <li>No revisar la fuente de poder. Una tarjeta de 450 vatios necesita una fuente adecuada y los conectores de energía correctos.</li>
   </ul>
   <h3>Revisar la tarjeta que usted ya tiene</h3>
-  <p>En una computadora con el controlador de NVIDIA, ejecute en la terminal <code>nvidia-smi</code>, y verá el nombre de la tarjeta, cuánta memoria tiene y cuánta está ocupada en este momento. En las versiones nuevas del controlador también puede obtener la Compute Capability: <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Con esos números, vuelva a la tabla y compare con la tarjeta que está considerando. Y después de elegir una tarjeta, puede obtener <a class="gold" href="/kelim/tichnut/hagdarot/">configuraciones listas para Ollama y vLLM</a>.</p>
+  <p>En una computadora con el controlador de NVIDIA, ejecute en la terminal <code>nvidia-smi</code>, y verá el nombre de la tarjeta, cuánta memoria tiene y cuánta está ocupada en este momento. En las versiones nuevas del controlador también puede obtener la Compute Capability: <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Con esos números, vuelva a la tabla y compare con la tarjeta que está considerando. Y después de elegir una tarjeta, puede obtener <a class="gold" href="/kelim/tichnut/hagdarot/es/">configuraciones listas para Ollama y vLLM</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Preguntas y respuestas</h2>

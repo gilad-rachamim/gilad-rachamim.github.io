@@ -44,7 +44,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     render();
     var cb = $('pg-copy');
-    if (cb) cb.addEventListener('click', function () { copy(out.textContent, cb, 'להעתיק את הפרומפט'); used('copy'); });
+    if (cb) cb.addEventListener('click', function () { copy(out.textContent, cb, 'להעתיק את ההנחיה'); used('copy'); });
     ['pg-gpt', 'pg-claude', 'pg-wa'].forEach(function (id) { var a = $(id); if (a) a.addEventListener('click', function () { used(id.slice(3)); }); });
   }
 

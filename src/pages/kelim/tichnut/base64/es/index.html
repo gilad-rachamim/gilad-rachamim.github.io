@@ -53,7 +53,7 @@
   <h3>Decodificar JWT</h3>
   <p>Pegue un token JWT y vea lo que contiene: el encabezado, los datos y hasta cuándo es válido, con la fecha en formato legible. Atención: decodificar solo muestra lo que dice, no comprueba que la firma sea auténtica.</p>
   <h3>Funciona en el navegador</h3>
-  <p>Nada se envía ni se guarda, tampoco el token. Y es importante recordar: Base64 es codificación, no cifrado. Cualquiera puede decodificarlo. Además: <a class="gold" href="/kelim/tichnut/json/">Formateador de JSON</a> y <a class="gold" href="/kelim/tichnut/regex/">Probador de Regex</a>.</p>
+  <p>Nada se envía ni se guarda, tampoco el token. Y es importante recordar: Base64 es codificación, no cifrado. Cualquiera puede decodificarlo. Además: <a class="gold" href="/kelim/tichnut/json/es/">Formateador de JSON</a> y <a class="gold" href="/kelim/tichnut/regex/es/">Probador de Regex</a>.</p>
   <h3>Cómo se usa</h3>
   <p>Elija una acción: codificar o decodificar Base64, codificar o decodificar una URL, o decodificar un JWT. Pegue el texto y el resultado aparece enseguida en el campo de resultado. "Copiar" lo copia, y "Invertir" pasa el resultado a la entrada y cambia entre codificar y decodificar, para comprobar que el texto vuelve exactamente como estaba.</p>
   <h3>Base64 y hebreo: qué pasa por dentro</h3>
@@ -63,7 +63,7 @@
   <h3>Qué se ve al decodificar un JWT</h3>
   <p>Un token JWT tiene tres partes separadas por puntos: encabezado, datos y firma. La herramienta decodifica el encabezado y los datos, los muestra ordenados y señala en una fecha legible hasta cuándo es válido el token.</p>
   <h3>Por qué es gratis</h3>
-  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Si quiere ayudar, envíe la página a un amigo a quien le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una nueva</a>.</p>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Si quiere ayudar, envíe la página a un amigo a quien le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/es/">pedir una nueva</a>.</p>
   <h3>Cómo funciona Base64, con un ejemplo</h3>
   <p>Base64 toma cada tres bytes (24 bits) y los divide en cuatro grupos de 6 bits. Cada grupo se convierte en uno de 64 caracteres: mayúsculas, minúsculas, dígitos, + y /. Por eso la palabra <code>Man</code> se convierte en<code>TWFu</code>, y la salida siempre es más o menos un tercio más larga que el original. Cuando al final quedan solo uno o dos bytes, se agregan signos <code>=</code> como relleno. Ejemplo con hebreo: <code><span lang="he" dir="rtl">שלום</span></code> tiene ocho bytes en UTF-8, y da <code>16nXnNeV150=</code>.</p>
   <h3>Base64 normal frente a Base64URL</h3>
@@ -78,7 +78,7 @@
   <li>Confiar en un JWT solo porque pudo decodificarlo. Decodificar no revisa la firma; eso solo lo hace el servidor con la clave.</li>
   </ul>
   <h3>Dónde más aparece Base64</h3>
-  <p>Imágenes pequeñas incrustadas directamente en el código, en una dirección que empieza con<code>data:image/png;base64,</code>. Archivos adjuntos en el correo. El encabezado de autenticación básica de HTTP, donde el usuario y la contraseña van en Base64 y por eso solo deben viajar por HTTPS. Y también claves y certificados en archivos PEM. Quien trabaja con datos estructurados encontrará ayuda también en el <a class="gold" href="/kelim/tichnut/bits/">conversor de bases y bits</a>.</p>
+  <p>Imágenes pequeñas incrustadas directamente en el código, en una dirección que empieza con<code>data:image/png;base64,</code>. Archivos adjuntos en el correo. El encabezado de autenticación básica de HTTP, donde el usuario y la contraseña van en Base64 y por eso solo deben viajar por HTTPS. Y también claves y certificados en archivos PEM. Quien trabaja con datos estructurados encontrará ayuda también en el <a class="gold" href="/kelim/tichnut/bits/es/">conversor de bases y bits</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Preguntas y respuestas</h2>

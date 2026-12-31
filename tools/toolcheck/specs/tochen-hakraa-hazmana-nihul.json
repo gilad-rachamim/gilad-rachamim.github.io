@@ -1,0 +1,10 @@
+{
+ "page": "/kelim/tochen/hakraa/hazmana/nihul/",
+ "steps": [{"fill": "#ha-key", "value": "bdika"}, {"click": "#ha-login button[type=submit]"}],
+ "expect": {"selector": "#ha-list", "contains": "#7"},
+ "mock": [
+  {"url": "*workers.dev/admin/list*", "json": {"items": [{"no": 7, "kind": "page", "status": "new", "name": "בדיקה", "pages": 1, "words": 5, "free": 1, "price": 0, "paid": 0, "use": "private", "created": 0, "len": 0}]}}
+ ],
+ "heavy": [{"block": "*workers.dev/*", "error": {"selector": "#ha-msg", "matches": "אין חיבור"}, "within": 20}],
+ "timeout": 30
+}

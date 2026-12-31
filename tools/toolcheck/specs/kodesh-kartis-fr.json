@@ -1,0 +1,25 @@
+{
+ "page": "/kodesh/kartis/fr/",
+ "steps": [
+  {
+   "fill": "#kr-name",
+   "value": "Noa Barak"
+  },
+  {
+   "click": "#kr-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#kr-link",
+  "contains": "#k=AbC123"
+ },
+ "mock": [
+  {
+   "url": "*kartis.gilad4049.workers.dev*",
+   "json": {
+    "k": "AbC123"
+   }
+  }
+ ],
+ "inherit": false
+}

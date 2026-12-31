@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/korot-chaim/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pg-job",
+   "value": "מנהלת חשבונות באגודה שיתופית"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "אני מגיש מועמדות למשרה: מנהלת חשבונות באגודה שיתופית\\."
+ }
+}

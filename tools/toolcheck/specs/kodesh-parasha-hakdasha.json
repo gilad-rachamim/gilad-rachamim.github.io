@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/parasha/hakdasha/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hk-who",
+   "value": "נועה בת שרה"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-prev",
+  "contains": "נועה בת שרה"
+ },
+ "timeout": 40
+}

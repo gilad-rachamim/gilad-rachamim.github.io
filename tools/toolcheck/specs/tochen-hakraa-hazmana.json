@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/tochen/hakraa/hazmana/",
+ "steps": [{"fill": "#ho-text", "value": "שלום וברוכים הבאים לשיעור"}, {"fill": "#ho-name", "value": "בדיקה"}, {"fill": "#ho-phone", "value": "0500000000"}, {"click": "#ho-agree"}, {"click": "#ho-send"}],
+ "expect": {"selector": "#ho-done-code", "contains": "AAAAA-BBBBB-CCCCC-DDDDD-EEEEE-F"},
+ "mock": [
+  {"url": "*workers.dev/config*", "json": {"pageWords": 250, "trialPages": 2, "page": 12, "pagePartner": 6, "pack": 400, "packPartner": 200, "packPages": 40, "turnstile": ""}},
+  {"url": "*workers.dev/order*", "json": {"no": 7, "code": "AAAAA-BBBBB-CCCCC-DDDDD-EEEEE-F", "kind": "page", "pages": 1, "free": 1, "price": 0}},
+  {"url": "*workers.dev/status*", "json": {"balance": 0, "expires": 0, "partner": false, "orders": []}}
+ ],
+ "heavy": [{"block": "*workers.dev/*", "error": {"selector": "#ho-res", "matches": "אין חיבור"}, "within": 40}],
+ "timeout": 40
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/prompts/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pg-goal",
+   "value": "לתכנן סדנת בישול"
+  },
+  {
+   "fill": "#pg-context",
+   "value": ""
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "^(?![\\s\\S]*רקע:)[\\s\\S]*המשימה שלי: לתכנן סדנת בישול\\."
+ }
+}

@@ -46,7 +46,7 @@
   <div class="share-row">
     <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar as configurações para mim</a>
   </div>
-  <p class="disclaimer">Cálculo: pesos + KV cache em FP16 por usuário + 1 GB de sobrecarga, com margem de 10%. Nomes de tags e modelos mudam de tempos em tempos – se um comando não funcionar, confira o nome na página do modelo ou cole o erro no <a class="gold" href="/kelim/tichnut/shgiot/">explicador de erros</a>.</p>
+  <p class="disclaimer">Cálculo: pesos + KV cache em FP16 por usuário + 1 GB de sobrecarga, com margem de 10%. Nomes de tags e modelos mudam de tempos em tempos – se um comando não funcionar, confira o nome na página do modelo ou cole o erro no <a class="gold" href="/kelim/tichnut/shgiot/pt/">explicador de erros</a>.</p>
   <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Quer rodar um modelo de IA na sua GPU? Uma ferramenta que escolhe o que cabe na memória e entrega configurações prontas para Ollama e vLLM. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
 </div>
 <!--seo-txt-->
@@ -55,7 +55,7 @@
   <p>Escolha um modelo, uma placa NVIDIA, quantas placas e quem vai usar: só você, algumas pessoas ou um servidor de equipe. A ferramenta decide qual precisão e tamanho de contexto cabem na memória e explica cada escolha.</p>
   <h3>Ollama, vLLM ou llama.cpp</h3>
   <p>Você recebe configurações prontas para copiar nos três. O Ollama é o jeito mais fácil de começar. O vLLM é o mais rápido para um servidor com muitos usuários, no Linux. O llama.cpp é leve e funciona mesmo quando parte do modelo fica na CPU.</p>
-  <p>O cálculo: pesos, KV cache em FP16 por usuário e 1 GB de sobrecarga com margem de 10%. Os nomes dos modelos mudam de tempos em tempos. Mais: <a class="gold" href="/kelim/tichnut/vram/">Calculadora de VRAM</a> e <a class="gold" href="/kelim/tichnut/pkudot/">Gerador de comandos de GPU</a>.</p>
+  <p>O cálculo: pesos, KV cache em FP16 por usuário e 1 GB de sobrecarga com margem de 10%. Os nomes dos modelos mudam de tempos em tempos. Mais: <a class="gold" href="/kelim/tichnut/vram/pt/">Calculadora de VRAM</a> e <a class="gold" href="/kelim/tichnut/pkudot/pt/">Gerador de comandos de GPU</a>.</p>
   <h3>Precisão e tamanho do contexto</h3>
   <p>Precisão menor, 8 bits ou 4 bits, reduz o modelo na memória ao custo de uma leve perda de qualidade. O tamanho do contexto determina quanto texto o modelo lembra em uma conversa, e cada usuário adicional precisa de um KV cache separado. Por isso um servidor de equipe precisa de bem mais memória do que rodar o modelo para uso próprio.</p>
   <h3>O que escolher</h3>
@@ -63,9 +63,9 @@
   <h3>O que você recebe</h3>
   <p>Comandos e configurações prontos para copiar em cada um dos três programas, mais uma breve explicação de por que aquela precisão e aquele tamanho de contexto foram escolhidos. A ferramenta escolhe sozinha uma precisão e um tamanho de contexto que cabem na memória da placa escolhida e explica cada decisão em linguagem simples, para você entender também o que mudar por conta própria.</p>
   <h3>Quanto custa?</h3>
-  <p>Nada. O site foi criado como um ato de bondade, sem anúncios e sem coleta de dados pessoais, e não é preciso se cadastrar. Se a ferramenta ajudou você, envie-a a um amigo. E se faltar algo, <a class="gold" href="/kelim/bakasha/">conte-nos qual ferramenta construir</a>.</p>
+  <p>Nada. O site foi criado como um ato de bondade, sem anúncios e sem coleta de dados pessoais, e não é preciso se cadastrar. Se a ferramenta ajudou você, envie-a a um amigo. E se faltar algo, <a class="gold" href="/kelim/bakasha/pt/">conte-nos qual ferramenta construir</a>.</p>
   <h3>Antes de instalar</h3>
-  <p>Confira quanta memória sua placa tem: <a class="gold" href="/kelim/tichnut/vram/">Calculadora de VRAM</a>.</p>
+  <p>Confira quanta memória sua placa tem: <a class="gold" href="/kelim/tichnut/vram/pt/">Calculadora de VRAM</a>.</p>
   <h3>Ollama em três comandos</h3>
   <p>Depois de instalar: <code>ollama pull llama3.1:8b</code> baixa o modelo, <code>ollama run llama3.1:8b</code> abre um chat no terminal, e<code>ollama ps</code> mostra qual modelo está carregado agora e quanto dele fica na placa. Se aparecer que parte do modelo está na CPU, ele é grande demais para a memória, e as respostas serão lentas. Esse é o momento de escolher uma precisão menor ou um contexto mais curto, e é exatamente isso que a ferramenta calcula para você. Para mudar o tamanho do contexto permanentemente, escreva <code>PARAMETER num_ctx 8192</code> em um Modelfile e crie o seu próprio modelo a partir dele com <code>ollama create</code>. E todos os modelos que você já baixou, com o tamanho de cada um, aparecem em<code>ollama list</code>.</p>
   <h3>vLLM: um servidor para vários usuários</h3>
@@ -84,7 +84,7 @@
   <li>Rodar dois programas ao mesmo tempo na mesma placa e receber um erro de memória que parece um defeito.</li>
   <li>Abrir o servidor para toda a rede sem senha. O servidor local foi feito para o seu próprio computador; se você o abrir para outras pessoas, coloque uma proteção na frente dele.</li>
   </ul>
-  <p>Se você ainda está decidindo qual placa comprar, comece por <a class="gold" href="/kelim/tichnut/gpu/">Comparador de GPUs NVIDIA</a>.</p>
+  <p>Se você ainda está decidindo qual placa comprar, comece por <a class="gold" href="/kelim/tichnut/gpu/pt/">Comparador de GPUs NVIDIA</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Perguntas e respostas</h2>

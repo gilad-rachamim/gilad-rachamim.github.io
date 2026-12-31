@@ -184,6 +184,7 @@ class Site:
         vers = self.versions(url)
         if len(vers) < 2 or url not in vers.values():
             return ""
+        vers = {l: "/" if u == "/kelim/" else u for l, u in vers.items()}  # הקנוניקל של דף הבית הוא השורש
         out = "".join(f'<link rel="alternate" hreflang="{l}" href="{base}{vers[l]}">' for l in LANGS if l in vers)
         x = vers.get("en") or vers.get("he")
         return out + (f'<link rel="alternate" hreflang="x-default" href="{base}{x}">' if x else "")

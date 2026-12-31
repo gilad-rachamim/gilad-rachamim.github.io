@@ -54,7 +54,7 @@
   <p>Choose your GPU's compute capability, how many threads are in a block, how many registers per thread and how much shared memory per block. The calculator shows how much of the SM the kernel fills, what limits it, and which block size gives the most.</p>
   <h3>Where to get the numbers</h3>
   <p>You find the registers and shared memory in the output of nvcc --resource-usage or in Nsight Compute. The calculation follows the tables in the CUDA Programming Guide and replaces NVIDIA's old Excel sheet.</p>
-  <p>High occupancy doesn't always mean a faster kernel, and sometimes 50% with more registers wins. For real measurement: Nsight Compute. To learn from the beginning: <a class="gold" href="/kelim/tichnut/maslul/">GPU and CUDA learning path (Hebrew)</a>.</p>
+  <p>High occupancy doesn't always mean a faster kernel, and sometimes 50% with more registers wins. For real measurement: Nsight Compute. To learn from the beginning: <a class="gold" href="/kelim/tichnut/maslul/en/">GPU and CUDA learning path</a>.</p>
   <h3>What is occupancy?</h3>
   <p>Each SM on the GPU can hold a limited number of warps at once. Occupancy is the ratio of active warps to the maximum. With many warps, the GPU hides the time spent waiting for memory: while one warp waits, another works.</p>
   <h3>What limits the kernel</h3>

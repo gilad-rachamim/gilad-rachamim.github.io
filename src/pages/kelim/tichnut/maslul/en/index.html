@@ -40,7 +40,7 @@
       <p>Before anything else: which card you have, how much memory and which driver.</p>
       <p class="ms-con"><b>VRAM</b> – the memory on the card itself. It determines which model fits at all. <b>Compute Capability</b> – the card’s generation (for example, 8.9 = RTX 40).</p>
       <div class="ms-ex"><b>Exercise:</b> Run it and write down the card name, how many GB it has, and the “CUDA Version”.<pre>nvidia-smi</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">Command generator →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Compare graphics cards → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">Command generator →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/en/">Compare graphics cards →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai2"> Done</label>
@@ -48,7 +48,7 @@
       <p>The most common mistake: installing PyTorch without CUDA, so everything runs slowly on the CPU without you noticing.</p>
       <p class="ms-con"><b>CUDA</b> – NVIDIA’s language and libraries that let software run computations on the card.</p>
       <div class="ms-ex"><b>Exercise:</b> You should see <code>True</code> and the name of the card.<pre>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">The right install command →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Got an error? → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">The right install command →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/en/">Got an error? →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai3"> Done</label>
@@ -64,7 +64,7 @@
       <p>To write each word, the card reads the whole model from memory. That is why memory speed matters more than compute power.</p>
       <p class="ms-con"><b>Token</b> – a piece of a word (about ¾ of an English word). <b>Bandwidth</b> – how many GB the card reads per second.</p>
       <div class="ms-ex"><b>Exercise:</b> Compare the same model in FP16 and 4-bit in the calculator. How many times faster is it, and why?</div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/">How many tokens per second → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/en/">How many tokens per second →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai5"> Done</label>
@@ -72,7 +72,7 @@
       <p>You don’t train a model from scratch. You take an existing model and teach it something small – a style, a topic, a format – with LoRA.</p>
       <p class="ms-con"><b>LoRA</b> – instead of changing the whole model, you add small “adapters” to it and train only those. It saves a lot of memory and time.</p>
       <div class="ms-ex"><b>Exercise:</b> Work out how long it would take to train a 3B model on 2,000 examples on your card.</div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/">Training time and cost → (Hebrew)</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/en/">Tidy up your data file (JSON) →</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/en/">Training time and cost →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/en/">Tidy up your data file (JSON) →</a></div>
     </div>
   </section>
 
@@ -98,7 +98,7 @@
       <p class="ms-con"><b>coalescing</b> – when the 32 threads of a warp read consecutive addresses, the card merges them into one read. A “scattered” read can be several times slower.</p>
       <div class="ms-ex"><b>Food for thought:</b> In matrix multiplication, why do we load a “tile” into shared memory before computing?
         <details class="ms-ans"><summary>Answer</summary>Because each value is read again and again by different threads. We load it once from the slow global memory into the fast shared memory, and everyone reads from there. This cuts the number of global memory accesses by a factor of the tile size.</details></div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Bandwidth of each card → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/en/">Bandwidth of each card →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> Done</label>
@@ -115,7 +115,7 @@
       <p>An error in a kernel does not always show up where it happened – calls to the card are asynchronous. So check for errors after every call, and run a tool that checks every memory access.</p>
       <p class="ms-con"><b>Asynchronous</b> – the CPU sends work to the card and carries on without waiting. The error is only discovered at the next synchronization.</p>
       <div class="ms-ex"><b>Exercise:</b> Remove the <code>if (i &lt; n)</code> from the first exercise, run it with an n that is not divisible by 256, and then:<pre>compute-sanitizer ./add</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copy</button></div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">CUDA error explainer → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/en/">CUDA error explainer →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en5"> Done</label>
@@ -124,7 +124,7 @@
       <p class="ms-con"><b>Roofline</b> – a chart that shows the card’s ceiling: maximum speed = min(compute power, bandwidth × arithmetic intensity).</p>
       <div class="ms-ex"><b>Exercise:</b> What is the arithmetic intensity of the vector addition (float)?
         <details class="ms-ans"><summary>Answer</summary>One operation (an addition) per 12 bytes (read 2 × 4 and write 4) ≈ 0.08 FLOP/byte. That is very far from the point where the card is compute-bound, so this is a memory-bound kernel. The same principle explains why language models write at the pace of the bandwidth.</details></div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/">Demo: language model speed → (Hebrew)</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">ncu and nsys for measuring →</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/en/">Demo: language model speed →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/en/">ncu and nsys for measuring →</a></div>
     </div>
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en6"> Done</label>
@@ -132,11 +132,11 @@
       <p>Each generation added something: Volta – the first Tensor Cores; Ampere – BF16 and TF32; Ada and Hopper – FP8; Hopper – Thread Block Clusters and TMA; Blackwell – FP4.</p>
       <p class="ms-con"><b>Tensor Core</b> – a unit that performs small matrix multiplications in a single instruction. This is where most of the AI power of these cards comes from.</p>
       <div class="ms-ex"><b>Exercise:</b> Compare V100, A100 and H100 in the tool: how many times did the bandwidth grow, and how many times the memory?</div>
-      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/">Compare graphics cards → (Hebrew)</a></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/en/">Compare graphics cards →</a></div>
     </div>
   </section>
 
-  <p class="tn-shut">💛 This tool is free and has no ads. I build it on my own and pay for it out of pocket, with love. If it helps you, <a class="gold" href="/kelim/tichnut/#shutafim">you can become project partners</a>: with a sponsorship, an exercise you write, or a small donation.</p>
+  <p class="tn-shut">💛 This tool is free and has no ads. I build it on my own and pay for it out of pocket, with love. If it helps you, <a class="gold" href="/kelim/tichnut/en/#shutafim">you can become project partners</a>: with a sponsorship, an exercise you write, or a small donation.</p>
   <div class="share-row no-print">
     <button class="btn btn-line btn-sm" type="button" id="ms-print">Print both tracks</button>
     <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A GPU and CUDA programming roadmap – for beginners and computer engineering students, with exercises and tools. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a classmate</a>
@@ -149,7 +149,7 @@
   <p>Two tracks. The first is for beginners who want to run AI on an NVIDIA card: get to know the card, install PyTorch that sees it, run a first language model, understand why it is fast or slow, and train something small with LoRA.</p>
   <h3>For computer engineering students</h3>
   <p>The second track is parallel programming in CUDA: the grid, block and thread model, the memory hierarchy, occupancy and latency hiding, and more. Many steps link to a tool on the site that helps you practice.</p>
-  <p>Free and no sign-up. Tools along the way: <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>, <a class="gold" href="/kelim/tichnut/occupancy/en/">Occupancy calculator</a> and<a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
+  <p>Free and no sign-up. Tools along the way: <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>, <a class="gold" href="/kelim/tichnut/occupancy/en/">Occupancy calculator</a> and <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
   <p><p>For computer organization: <a class="gold" href="/kelim/tichnut/bits/en/">Base and bit converter</a>.</p></p>
   <h3>How to use the roadmap</h3>
   <p>Choose a track: “Getting started with AI” or “Computer engineering”. Each step is a small task with a “Done” button next to it. The steps you finish are saved on your phone, so you can continue tomorrow. Some steps have a command to copy or a question with an answer, and others link to a tool that practices exactly what you are learning.</p>

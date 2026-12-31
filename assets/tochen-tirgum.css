@@ -33,7 +33,7 @@
 .tg-engine{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
 .tg-dl{margin:.6rem 0;padding:.8rem 1rem;border:1px dashed var(--gold-soft);border-radius:14px}
 .tg-dl p{margin:0 0 .5rem}
-.tg-prog{height:.6rem;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.tg-prog{height:.6rem;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .tg-prog i{display:block;height:100%;width:0;background:var(--cta);transition:width .3s}
 .tg-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .6rem}
 .tg-tab{font:inherit;font-size:1rem;min-height:2.7rem;padding:.4rem .85rem;border-radius:99px;border:1px solid var(--gold-soft);background:transparent;color:var(--parchment);cursor:pointer}

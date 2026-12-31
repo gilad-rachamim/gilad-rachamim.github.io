@@ -1,0 +1,29 @@
+# הזמנת הקראה בקול של גילעד רחמים (/kelim/tochen/hakraa/hazmana/) – Worker + D1.
+# פריסה:  cd tools/hakraa-order-worker && npx wrangler deploy
+# סכמה:   npx wrangler d1 execute kelim-hakraa-order --remote --file schema.sql
+# בדיקה:  node test.mjs  (מול npx wrangler dev --local --port 8798 --var DEV:1 --var ADMIN_KEY:test)
+# סודות:  ADMIN_KEY (מפתח הניהול), TURNSTILE_SECRET, HUB_SECRET (כמו ב-gilad-hub, להתראה לבוט הפרטי).
+name = "kelim-hakraa-order"
+main = "order-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kelim-hakraa-order"
+database_id = "06c1edf6-bf24-41bc-9d6a-b0960c9db7a8"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "kelim-hakraa-media"
+
+[ai]
+binding = "AI"
+remote = true
+
+[[services]]
+binding = "HUB"
+service = "gilad-hub"
+
+[vars]
+TURNSTILE_SITEKEY = "0x4AAAAAAHKzwVcxCHZgk0Wx"

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/parasha/hakdasha/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hk-who",
+   "value": "Noa bat Sará"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-prev",
+  "contains": "Noa bat Sará"
+ },
+ "timeout": 40
+}

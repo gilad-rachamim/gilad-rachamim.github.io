@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/prompts/tmunot/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pg-subject",
+   "value": "a red lighthouse at sunset"
+  },
+  {
+   "select": "#pg-ratio",
+   "value": "16:9"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "a red lighthouse at sunset, .+, cozy and nostalgic mood, .+, high detail, balanced composition --ar 16:9"
+ }
+}

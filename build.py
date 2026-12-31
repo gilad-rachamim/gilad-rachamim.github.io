@@ -2546,6 +2546,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
     url = BASE + url_path
+    # 31.12.2026: דף בית המיזם (/kelim/) הוא גם דף הבית של hakelim.com; הקנוניקל והמפה מפנים לשורש
+    if url_path == "/kelim/":
+        url = BASE + "/"
     apply_titles(url_path, meta)
     site = SITES.get(meta.get("site", ""))
     root = (site["name"], site["home"]) if site else ("עמוד המוהל", "/mohel/")
@@ -2646,6 +2649,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             rep["foot"] += '<script src="/assets/news-bar.js" defer></script>'
         if not meta.get("no_precache"):  # דפים רבים מאותו סוג (פרקי תהילים): לא נשמרים מראש בטלפון, רק כשנכנסים אליהם
             site_pages[key].append(url_path)
+    if url_path == "/kelim/":  # קישור קטן למוהל בסרגל של דף הבית בלבד
+        rep["nav"] += '<a href="/mohel/">ברית מילה</a>'
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
     if re.search(r"/en/", url_path):  # דף אנגלי: kelim-en.js
@@ -2701,6 +2706,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
                   lambda m: m.group(1) + (m.group(2) if m.group(4) in m.group(2) else m.group(4) + " – " + m.group(2)) + m.group(3) + m.group(4) + m.group(5), html)
     out.write_text(html, encoding="utf-8")
     OUTPUTS.append(out)
+    if url_path == "/kelim/":  # אותו דף בדיוק גם בשורש (GitHub Pages בלי 301; /kelim/ נשאר לאפליקציה המותקנת)
+        (ROOT / "index.html").write_text(html, encoding="utf-8")
+        OUTPUTS.append(ROOT / "index.html")
     if not meta.get("no_precache") and site:
         SITE_OUT[meta["site"]].append(out)
     if meta.get("manifest"):
