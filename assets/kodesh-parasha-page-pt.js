@@ -20,12 +20,12 @@
     var b = document.createElement('b'); b.textContent = w[2]; hkT.appendChild(b);
     if (hkA) hkA.textContent = 'Dedicar a próxima semana';
   });
-  // דף "להקדיש שבוע": מוריד שבתות שעברו או תפוסות, ומציג את שורת ההקדשה תוך כדי כתיבה
+  // דף "להקדיש שבוע": מוריד שבתות שעברו, ומציג את שורת ההקדשה תוך כדי כתיבה
   var wk = document.getElementById('hk-week');
   if (wk) {
     [].slice.call(wk.options).forEach(function (o) {
       var d = o.getAttribute('data-date');
-      if (d < today || HK.some(function (w) { return d >= w[0] && d <= w[1]; })) wk.removeChild(o);
+      if (d < today) wk.removeChild(o); // אפשר כמה הקדשות באותו שבוע, ולכן לא מסירים שבוע שכבר הוקדש
     });
     var who = document.getElementById('hk-who'), kind = document.getElementById('hk-kind'), prev = document.getElementById('hk-prev');
     var first = prev.textContent;
