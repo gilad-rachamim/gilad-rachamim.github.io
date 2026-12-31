@@ -1,0 +1,22 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "noindex": true,
+  "no_chesed": true,
+  "no_founder": true,
+  "title": "ניהול הזמנות הקראה",
+  "description": "דף פרטי לניהול הזמנות ההקראה.",
+  "head": "<meta name=\"referrer\" content=\"no-referrer\"><link rel=\"stylesheet\" href=\"/assets/hakraa-order.css\">",
+  "foot": "<script src=\"/assets/hakraa-order-admin.js\" defer></script>"
+}-->
+<header class="k-hero"><h1>ניהול הזמנות הקראה</h1></header>
+<section class="k-sec" id="ha">
+  <form class="k-form" id="ha-login" hidden>
+    <div class="field"><label for="ha-key">מפתח ניהול</label><input id="ha-key" type="password" autocomplete="current-password" dir="ltr"></div>
+    <button class="btn btn-gold btn-block" type="submit">כניסה</button>
+  </form>
+  <p id="ha-msg" role="status" aria-live="polite"></p>
+  <label class="ho-check"><input type="checkbox" id="ha-all"><span>להציג גם הזמנות סגורות</span></label>
+  <button class="btn btn-line" type="button" id="ha-reload">לרענן</button>
+  <ul class="ho-orders" id="ha-list"></ul>
+</section>
