@@ -188,3 +188,4 @@ html{scroll-padding-top:5rem;scroll-padding-bottom:7rem} /* 2.4.11: מה שבפ�
   html[data-ts-size="3"] .ts-wd{grid-template-columns:1fr 1fr}
   html[data-ts-size="3"] .ts-wd label{grid-column:1/-1}
 }
+body[data-site] .ts-day .d>small{color:#1f1f1f!important}
