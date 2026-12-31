@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/parasha/vayeshev/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#pr-all-share"
+  }
+ ],
+ "expect": {
+  "selector": ".pr-reads",
+  "matches": "2027"
+ },
+ "mock": [
+  {
+   "url": "https://wa.me/*",
+   "body": "ok",
+   "content_type": "text/plain"
+  }
+ ],
+ "timeout": 40
+}
