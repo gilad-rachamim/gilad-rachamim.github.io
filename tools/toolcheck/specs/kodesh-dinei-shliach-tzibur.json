@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/dinei-shliach-tzibur/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "רווק"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

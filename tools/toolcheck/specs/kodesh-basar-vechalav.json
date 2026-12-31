@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/basar-vechalav/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "תנור"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

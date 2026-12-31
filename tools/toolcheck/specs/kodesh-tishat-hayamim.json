@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tishat-hayamim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "בשר"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

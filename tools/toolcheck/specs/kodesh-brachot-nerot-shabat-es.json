@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/nerot-shabat/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "שכחתי להדליק"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

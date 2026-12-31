@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kibud-horim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "לקום להורים"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

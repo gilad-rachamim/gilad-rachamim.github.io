@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/amira-legoy/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "חשמל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

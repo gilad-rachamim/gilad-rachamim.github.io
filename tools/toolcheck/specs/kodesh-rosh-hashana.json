@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/rosh-hashana/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "אישה ושמיעת שופר"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

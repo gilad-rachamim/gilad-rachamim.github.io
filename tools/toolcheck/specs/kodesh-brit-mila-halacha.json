@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brit-mila-halacha/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "ברית דחויה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

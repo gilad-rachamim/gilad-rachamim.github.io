@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/muktzeh/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "טלפון"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

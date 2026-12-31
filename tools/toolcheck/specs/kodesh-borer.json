@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/borer/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "עצמות מדג"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

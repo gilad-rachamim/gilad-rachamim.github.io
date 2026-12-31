@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/maaser/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "משכורת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

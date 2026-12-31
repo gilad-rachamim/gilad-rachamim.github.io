@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/bdikat-chametz/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "רכב"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

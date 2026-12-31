@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/purim-halacha/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "משלוח מנות"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

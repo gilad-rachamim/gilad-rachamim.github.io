@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yayin/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "גוי נגע בבקבוק פתוח"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

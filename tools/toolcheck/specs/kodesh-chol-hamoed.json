@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chol-hamoed/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "כביסה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}
