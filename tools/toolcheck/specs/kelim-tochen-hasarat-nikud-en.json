@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "#g110b-clear"
+  }
+ ],
+ "timeout": 30,
+ "page": "/kelim/tochen/hasarat-nikud/en/",
+ "expect": {
+  "selector": ".g110b-stat",
+  "contains": "Paste text into the top box."
+ },
+ "inherit": false
+}

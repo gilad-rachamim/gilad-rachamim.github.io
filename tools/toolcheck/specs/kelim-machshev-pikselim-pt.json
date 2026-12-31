@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/pikselim/pt/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(7) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Primeiro confirme que você leu"
+ },
+ "inherit": false,
+ "timeout": 20
+}

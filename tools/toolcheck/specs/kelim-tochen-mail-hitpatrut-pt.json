@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tochen/mail/hitpatrut/pt/",
+ "steps": [
+  {
+   "fill": "#ml-to",
+   "value": "ana@example.com"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#ml-types",
+  "contains": "🧾 Recordatorio de pago"
+ },
+ "inherit": false
+}

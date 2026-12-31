@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/briut/keevey-chanichayim/fr/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(1) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Brossez-vous les dents douceme"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/machshev/ocr/pt/",
+ "steps": [
+  {
+   "upload": "#oc-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "fill": "#oc-text",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Escolha uma imagem: JPG, PNG o"
+ },
+ "inherit": false,
+ "timeout": 20
+}

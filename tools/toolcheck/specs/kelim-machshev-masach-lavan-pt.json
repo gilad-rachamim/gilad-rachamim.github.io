@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/machshev/masach-lavan/pt/",
+ "steps": [
+  {
+   "select": "#wl-t",
+   "value": "warm"
+  },
+  {
+   "click": "#wl-b"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Brilho 55%"
+ },
+ "inherit": false,
+ "timeout": 20
+}

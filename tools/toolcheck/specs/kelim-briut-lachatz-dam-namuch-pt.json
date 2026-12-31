@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/briut/lachatz-dam-namuch/pt/",
+ "steps": [
+  {
+   "select": "#g100i-when",
+   "value": "meal"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O NHS sugere refeições pequena"
+ },
+ "inherit": false,
+ "timeout": 20
+}

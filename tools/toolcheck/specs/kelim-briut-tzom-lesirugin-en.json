@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/briut/tzom-lesirugin/en/",
+ "steps": [
+  {
+   "fill": "#tz-kg",
+   "value": "5"
+  },
+  {
+   "click": "#tz-gate > label:nth-child(3) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Don't start intermittent fasti"
+ },
+ "inherit": false,
+ "timeout": 20
+}

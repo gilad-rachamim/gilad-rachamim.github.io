@@ -1,0 +1,26 @@
+{
+ "page": "/kelim/cheshbon/tik/cheder/pt/",
+ "steps": [
+  {
+   "fill": "#cd-oname",
+   "value": "Ana"
+  },
+  {
+   "fill": "#cd-key",
+   "value": "Ana"
+  },
+  {
+   "upload": "#cd-logo",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "click": "#cd-connect > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O endereço deve começar com ht"
+ },
+ "inherit": false,
+ "timeout": 20
+}

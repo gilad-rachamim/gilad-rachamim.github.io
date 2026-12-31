@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/briut/vitamin-c/en/",
+ "steps": [
+  {
+   "select": "#g100i-age",
+   "value": "w"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Smoking or regular exposure to"
+ },
+ "inherit": false,
+ "timeout": 20
+}

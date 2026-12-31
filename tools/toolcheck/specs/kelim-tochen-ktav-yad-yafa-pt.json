@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/ktav-yad/yafa/pt/",
+ "steps": [
+  {
+   "click": "#ky-tab-draw"
+  }
+ ],
+ "expect": {
+  "selector": "#ky-out",
+  "contains": "Assine dentro do quadro acima: a assinatura aparecerá aqui."
+ },
+ "inherit": false
+}

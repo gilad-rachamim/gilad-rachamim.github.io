@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/briut/vitamin-a/es/",
+ "steps": [
+  {
+   "select": "#g101j-age",
+   "value": "w"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Según el NHS, para mujeres de"
+ },
+ "inherit": false,
+ "timeout": 20
+}

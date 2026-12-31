@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/briut/bmr/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "f"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "60"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "150"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)",
+   "value": "230"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(5) > select:nth-child(1)",
+   "value": "1.375"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+  "contains": "3,405"
+ },
+ "inherit": false
+}

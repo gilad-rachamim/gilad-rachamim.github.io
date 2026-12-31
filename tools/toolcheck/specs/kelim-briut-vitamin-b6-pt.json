@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/briut/vitamin-b6/pt/",
+ "steps": [
+  {
+   "select": "#g101j-age",
+   "value": "mo"
+  },
+  {
+   "select": "#g101j-dose",
+   "value": "low"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Segundo o MedlinePlus:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

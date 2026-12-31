@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "#g110b-clear"
+  }
+ ],
+ "timeout": 30,
+ "page": "/kelim/tochen/hasarat-nikud/pt/",
+ "expect": {
+  "selector": ".g110b-stat",
+  "contains": "Cole o texto na caixa superior"
+ },
+ "inherit": false
+}

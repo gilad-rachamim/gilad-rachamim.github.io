@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/machshev/ascii/es/",
+ "steps": [
+  {
+   "fill": "#g110b-bin",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#g110b-q",
+   "value": "Ana"
+  },
+  {
+   "select": "#g110b-f",
+   "value": "pr"
+  }
+ ],
+ "expect": {
+  "selector": "#g110b-dec",
+  "contains": "Ingrese solo los dígitos 0 y 1, en grupos de hasta ocho."
+ },
+ "inherit": false
+}

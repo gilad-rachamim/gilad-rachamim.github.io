@@ -1,0 +1,49 @@
+{
+ "page": "/kelim/tochen/biografia/pt/",
+ "steps": [
+  {
+   "fill": "#g104-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-born",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-place",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-family",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-study",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-work",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-hobby",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g104-dream",
+   "value": "Ana"
+  },
+  {
+   "select": "#g104-style",
+   "value": "work"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(19) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(20)",
+  "contains": "Ler, corrigir e acrescentar um conto curto."
+ },
+ "inherit": false
+}

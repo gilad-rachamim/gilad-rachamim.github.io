@@ -1,0 +1,45 @@
+{
+ "page": "/kelim/briut/kaloriot/pt/",
+ "steps": [
+  {
+   "select": "#kl-sex",
+   "value": "f"
+  },
+  {
+   "fill": "#kl-age",
+   "value": "70"
+  },
+  {
+   "fill": "#kl-h",
+   "value": "340"
+  },
+  {
+   "fill": "#kl-w",
+   "value": "140"
+  },
+  {
+   "select": "#kl-act",
+   "value": "1.375"
+  },
+  {
+   "select": "#ks-goal",
+   "value": "lose"
+  },
+  {
+   "fill": "#ks-extra",
+   "value": "1000"
+  },
+  {
+   "select": "#ks-chag",
+   "value": "1"
+  },
+  {
+   "click": "#kl-go"
+  }
+ ],
+ "expect": {
+  "selector": "#ks-res",
+  "contains": "Informe idade (18+), altura e peso acima, e seu orçamento se"
+ },
+ "inherit": false
+}

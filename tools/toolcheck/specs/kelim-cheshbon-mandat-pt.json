@@ -1,0 +1,121 @@
+{
+ "page": "/kelim/cheshbon/mandat/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > input:nth-child(2)",
+   "value": "2335182"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(2) > input:nth-child(2)",
+   "value": "1827258"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(2) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(3) > input:nth-child(2)",
+   "value": "1064036"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(3) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(4) > input:nth-child(2)",
+   "value": "1001510"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(4) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(5) > input:nth-child(2)",
+   "value": "732556"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(5) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(6) > input:nth-child(2)",
+   "value": "675440"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(6) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(7) > input:nth-child(2)",
+   "value": "674900"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(7) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(8) > input:nth-child(2)",
+   "value": "653586"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(8) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(9) > input:nth-child(2)",
+   "value": "625264"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(9) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(10) > input:nth-child(2)",
+   "value": "599066"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(10) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(11) > input:nth-child(2)",
+   "value": "581098"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(11) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(12) > input:nth-child(2)",
+   "value": "310398"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(12) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(13) > input:nth-child(2)",
+   "value": "191528"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(5) > div:nth-child(13) > select:nth-child(3)",
+   "value": "א"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(7) > label:nth-child(1) > input:nth-child(1)",
+   "value": "111030"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(2)",
+  "contains": "Uma cadeira equivale a 30,833 votos (o quociente) · Cláusula"
+ },
+ "inherit": false
+}

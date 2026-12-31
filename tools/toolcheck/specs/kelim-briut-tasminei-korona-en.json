@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/briut/tasminei-korona/en/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(1) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "No emergency signs. Stay home,"
+ },
+ "inherit": false,
+ "timeout": 20
+}

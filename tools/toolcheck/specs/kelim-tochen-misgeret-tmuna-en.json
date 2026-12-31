@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/tochen/misgeret-tmuna/en/",
+ "steps": [
+  {
+   "upload": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#g71-st",
+   "value": "double"
+  },
+  {
+   "fill": "#g71-cap",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ready. Change the style or wri"
+ },
+ "inherit": false,
+ "timeout": 20
+}

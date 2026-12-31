@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/tochen/chatimat-mail/dugmaot/pt/",
+ "steps": [
+  {
+   "fill": "#cm-slogan",
+   "value": "Ana"
+  },
+  {
+   "upload": "#cm-logo-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#cm-font",
+   "value": "tahoma"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "✓ Logo do arquivo escolhido."
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tochen/milim-nirdafot/fr/",
+ "steps": [
+  {
+   "fill": "#sy-q",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > p:nth-child(4)",
+  "contains": "Introuvable dans la base. Essayez la forme de base (masculin"
+ },
+ "inherit": false
+}
