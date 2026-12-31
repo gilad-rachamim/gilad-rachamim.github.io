@@ -13,9 +13,10 @@
   } catch (e) { key = location.hash.slice(1); }
 
   function call(path, body) {
-    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'X-Admin-Key': key }, body: body ? JSON.stringify(body) : undefined })
+    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'X-Admin-Key': key }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(12000) })
+      .catch(function () { throw new Error('אין חיבור לשרת. בדקו את האינטרנט ולחצו "לרענן".'); })
       .then(function (r) {
-        return r.json().then(function (j) {
+        return r.json().catch(function () { throw new Error('אין חיבור לשרת (אולי הסינון חוסם אותו).'); }).then(function (j) {
           if (r.status === 403) $('ha-login').hidden = false;
           if (!r.ok) throw new Error(j.error || 'שגיאה');
           return j;
