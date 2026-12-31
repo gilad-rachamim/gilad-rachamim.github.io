@@ -7,6 +7,6 @@
   {"url": "*workers.dev/order*", "json": {"no": 7, "code": "AAAAA-BBBBB-CCCCC-DDDDD-EEEEE-F", "kind": "page", "pages": 1, "free": 1, "price": 0}},
   {"url": "*workers.dev/status*", "json": {"balance": 0, "expires": 0, "partner": false, "orders": []}}
  ],
- "heavy": [{"block": "*workers.dev/*", "error": {"selector": "#ho-res", "matches": "אין חיבור"}, "within": 40}],
+ "heavy": [{"block": "*workers.dev/*", "error": {"selector": "#ho-res", "matches": "אין חיבור", "matches_ru": "Нет связи с сервером заказов"}, "within": 40}],
  "timeout": 40
 }

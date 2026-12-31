@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/milim-randomaliot/ru/",
+ "steps": [
+  {
+   "click": "[data-g112=words] [data-gen]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g112=words] [data-status]",
+  "contains": "Выпали 5 слов"
+ },
+ "timeout": 30,
+ "inherit": false
+}
