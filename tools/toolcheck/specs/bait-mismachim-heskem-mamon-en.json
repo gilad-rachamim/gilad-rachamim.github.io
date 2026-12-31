@@ -14,7 +14,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "We couldn't copy it. Select th"
+  "contains": "Couldn't copy. Select the text"
  },
  "inherit": false,
  "timeout": 20

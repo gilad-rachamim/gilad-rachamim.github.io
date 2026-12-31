@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Found 11 formulas"
+  "contains": "Found: 11 formulas"
  },
  "inherit": false,
  "timeout": 20

@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "The page is up to date."
+  "contains": "The sheet is updated."
  },
  "inherit": false,
  "timeout": 20
