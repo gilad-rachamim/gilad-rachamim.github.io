@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/tvilat-kelim/ru/",
+ "steps": [
+  {
+   "fill": "[data-tv=\"count\"]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-tv=\"bless\"]",
+  "contains": "טְבִילַת"
+ },
+ "timeout": 30
+}
