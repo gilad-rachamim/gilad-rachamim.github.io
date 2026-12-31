@@ -27,7 +27,7 @@
   <div class="actions"><a class="btn btn-gold no-app" href="#ul-find" data-mv="ulpan_pick">🔎 Choisir un karaoké</a><a class="btn btn-line" href="#ul-s2" data-mv="ulpan_go">⏺ Enregistrer maintenant</a><span data-install-wrap hidden><button class="btn btn-line" type="button" data-install>📲 Installer comme application</button></span></div>
 </header>
 <div class="tool" id="ul-root" data-dsp="/assets/ulpan-dsp-fr.js?v=7">
-  <nav class="shr-steps" aria-label="Étapes de la chanson"><a href="/kelim/shir/milim/"><b>1</b>Paroles</a><a href="/kelim/shir/lachan/"><b>2</b>Mélodie</a><a class="on" href="/kelim/shir/ulpan/"><b>3</b>Studio</a><a href="/kelim/shir/clip/"><b>4</b>Clip musical</a></nav>
+  <nav class="shr-steps" aria-label="Étapes de la chanson"><a href="/kelim/shir/milim/fr/"><b>1</b>Paroles</a><a href="/kelim/shir/lachan/fr/"><b>2</b>Mélodie</a><a class="on" href="/kelim/shir/ulpan/fr/"><b>3</b>Studio</a><a href="/kelim/shir/clip/fr/"><b>4</b>Clip musical</a></nav>
 
   <section class="ul-box">
     <h2><span class="ul-n">1</span> La musique : choisissez un chant</h2>
@@ -36,10 +36,10 @@
     <form id="ul-find" role="search" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem"><input id="ul-findq" type="search" maxlength="80" enterkeyhint="search" autocomplete="off" aria-label="Titre du chant et chanteur pour le karaoké" placeholder="Titre de la chanson et chanteur" style="flex:1 1 12rem;min-width:0;padding:.7rem .8rem;border-radius:10px;border:1px solid rgba(127,127,127,.5);font:inherit;background:transparent;color:inherit"><button class="btn btn-gold" type="submit">🔎 Rechercher un chant</button></form>
     <p class="hint" id="ul-findmsg" aria-live="polite">Tapez n'importe quel chant. Un chant déjà prêt se charge aussitôt, et un nouveau chant est préparé spécialement pour vous en quelques minutes.</p>
     <div id="ul-web" aria-live="polite"></div>
-    <a class="ulw-kar" href="/kelim/shir/karaoke/" data-mv="ulpan_to_karaoke">🎤 Vous voulez seulement le karaoké ? Allez à la page karaoké</a>
+    <a class="ulw-kar" href="/kelim/shir/karaoke/fr/" data-mv="ulpan_to_karaoke">🎤 Vous voulez seulement le karaoké ? Allez à la page karaoké</a>
     </div>
     <div class="shr-chips" id="ul-src"><button type="button" data-v="song">🎵 Mon chant du site</button><button type="button" data-v="file">📁 Un fichier de mon téléphone</button><button type="button" data-v="karaoke">🎤 Une vidéo du bot karaoké</button><button type="button" class="ul-nomusic" data-v="none">🎙️ Sans musique – chantez seulement (piyout, a cappella)</button></div>
-    <p class="hint ul-karhelp" id="ul-karhelp" hidden>Demander un chant à <a class="gold" href="/kelim/shir/karaoke/">Le bot karaoké</a>, enregistrez la vidéo sur votre téléphone (dans Telegram : ⋮ puis « Enregistrer dans la galerie »), et choisissez-la ici. La vidéo classique, sans le chanteur, donne les meilleurs résultats. Pendant l'enregistrement, la vidéo avec les paroles défilera juste devant vous.</p>
+    <p class="hint ul-karhelp" id="ul-karhelp" hidden>Demander un chant à <a class="gold" href="/kelim/shir/karaoke/fr/">Le bot karaoké</a>, enregistrez la vidéo sur votre téléphone (dans Telegram : ⋮ puis « Enregistrer dans la galerie »), et choisissez-la ici. La vidéo classique, sans le chanteur, donne les meilleurs résultats. Pendant l'enregistrement, la vidéo avec les paroles défilera juste devant vous.</p>
     <select id="ul-songs" aria-label="Mes chansons" hidden></select>
     <input type="file" id="ul-file" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.ogg,.aac" hidden>
     <p class="hint" id="ul-mname">Chargement de la musique…</p>
@@ -104,7 +104,7 @@
     <div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold" type="button" id="ul-mp3">🎶 Créer le chant (MP3)</button></div>
     <div id="ul-file-out"></div>
     <div class="ul-note" id="ul-shutaf" data-support hidden><b>💛 Vous avez aimé ? Vous pouvez devenir partenaire du projet.</b><span>Un projet de chessed (bienfaisance) : gratuit, sans publicité et à but non lucratif.</span><a class="btn btn-line btn-sm" id="ul-shutaf-a" href="/kelim/#litmoch" target="_blank" rel="noopener">Devenir partenaire du projet →</a></div>
-    <div class="shr-next" id="ul-clip" hidden><a class="btn btn-gold" href="/kelim/shir/clip/">Étape suivante : clip vidéo →</a></div>
+    <div class="shr-next" id="ul-clip" hidden><a class="btn btn-gold" href="/kelim/shir/clip/fr/">Étape suivante : clip vidéo →</a></div>
     <details class="ul-det"><summary>Autres fichiers</summary><div class="share-row" style="justify-content:flex-start"><button class="btn btn-line btn-sm" type="button" id="ul-wav">Voix seule, après traitement au studio (WAV)</button><button class="btn btn-line btn-sm" type="button" id="ul-rawdl">Enregistrement original (WAV)</button></div></details>
   </section>
 
@@ -118,11 +118,11 @@
   <h2 id="seo-h">Un studio d'enregistrement numérique, directement depuis le site</h2>
   <p>Un studio d'enregistrement à domicile, c'était autrefois une pièce avec un micro, un ordinateur et un logiciel coûteux. Ici, tout tient dans votre téléphone : ouvrez la page, appuyez sur ⏺ Enregistrer et commencez tout de suite. Aucun logiciel à télécharger, aucune inscription et aucun paiement. Vous pouvez aussi installer le site comme application sur votre écran d'accueil et ouvrir le studio en un seul geste.</p>
   <h3>Enregistrez une chanson sur karaoké, avec les paroles sous les yeux</h3>
-  <p>Vous voulez chanter une chanson que vous connaissez ? Tapez son nom dans la case ci-dessus : le studio charge une vidéo avec la musique, sans le chanteur, et avec les paroles (il y a aussi une  <a class="gold" href="/kelim/shir/karaoke/">page karaoké</a>). Pendant l'enregistrement, la vidéo défile devant vous, les paroles s'illuminent au bon moment et la musique passe dans vos écouteurs. Une fois terminé, le studio nettoie votre voix, la cale sur le rythme, corrige les notes fausses et la mixe avec la musique pour former une seule chanson.</p>
+  <p>Vous voulez chanter une chanson que vous connaissez ? Tapez son nom dans la case ci-dessus : le studio charge une vidéo avec la musique, sans le chanteur, et avec les paroles (il y a aussi une  <a class="gold" href="/kelim/shir/karaoke/fr/">page karaoké</a>). Pendant l'enregistrement, la vidéo défile devant vous, les paroles s'illuminent au bon moment et la musique passe dans vos écouteurs. Une fois terminé, le studio nettoie votre voix, la cale sur le rythme, corrige les notes fausses et la mixe avec la musique pour former une seule chanson.</p>
   <h3>Enregistrez par parties : seulement le refrain, seulement le couplet</h3>
   <p>Vous n'êtes pas obligé de tout chanter d'un seul coup. Touchez la forme d'onde à l'endroit où commence la partie, enregistrez uniquement celle-ci, et le nouvel enregistrement remplace seulement le passage que vous avez chanté. Vous pouvez ainsi construire une chanson entière à partir de plusieurs prises et garder le meilleur de chacune.</p>
   <h3>Corrections et améliorations après l'enregistrement</h3>
-  <p>Suppression du bruit, correction de la justesse à trois niveaux, un son de studio ou de grande salle, des chœurs d'accompagnement construits à partir de votre propre voix, et un équilibre entre voix et musique. Vous entendez chaque modification immédiatement et pouvez comparer l'avant et l'après. Les enregistrements sont sauvegardés sur votre téléphone, et quand vous revenez sur la page, vous reprenez là où vous en étiez. À la fin, téléchargez un fichier MP3 et partagez-le, ou poursuivez vers <a class="gold" href="/kelim/shir/clip/">un clip vidéo avec sous-titres</a>.</p>
+  <p>Suppression du bruit, correction de la justesse à trois niveaux, un son de studio ou de grande salle, des chœurs d'accompagnement construits à partir de votre propre voix, et un équilibre entre voix et musique. Vous entendez chaque modification immédiatement et pouvez comparer l'avant et l'après. Les enregistrements sont sauvegardés sur votre téléphone, et quand vous revenez sur la page, vous reprenez là où vous en étiez. À la fin, téléchargez un fichier MP3 et partagez-le, ou poursuivez vers <a class="gold" href="/kelim/shir/clip/fr/">un clip vidéo avec sous-titres</a>.</p>
   <p>Vous avez écrit votre propre chanson ? Commencez par <a class="gold" href="/kelim/shir/">Ma chanson</a> : écrivez les paroles, composez, enregistrez ici et réalisez un clip vidéo. Tout est gratuit, illimité et sans publicité.</p>
   <p>Vous préparez une soirée de chant entre amis ? <a class="gold" href="/kelim/shir/karaoke/erev/">Soirée karaoké à la maison ou en événement</a> – comment en organiser une, gratuitement.</p>
   <h3 id="mechir">Enregistrer une chanson en studio : combien ça coûte, et pourquoi c'est gratuit ici</h3>
@@ -132,7 +132,7 @@
   <h3 id="autotune">Correction de justesse : auto-tune gratuit, directement dans le navigateur</h3>
   <p>Beaucoup de gens n'enregistrent pas parce qu'ils « chantent faux ». Le studio corrige les notes fausses à trois niveaux, à la manière d'un auto-tune : au niveau doux, on ne remarque pas que la voix a été retouchée, et au niveau fort, chaque note tombe exactement juste. Vous pouvez passer de l'un à l'autre, comparer l'avant et l'après, et choisir ce qui vous ressemble.</p>
   <h3 id="matana-shir">Enregistrer une chanson pour une bat mitzva, un mariage ou un anniversaire</h3>
-  <p>Une chanson de la voix d'un enfant pour Grand-mère, une bénédiction chantée par les frères et sœurs pour un mariage, une chanson de classe pour un professeur : enregistrez sur votre téléphone, chacun à son rythme, et téléchargez un fichier MP3 à envoyer sur WhatsApp ou à diffuser lors de l'événement. Vous voulez aussi des images et des paroles à l'écran ? Poursuivez vers <a class="gold" href="/kelim/shir/clip/">Clip musical</a>.</p>
+  <p>Une chanson de la voix d'un enfant pour Grand-mère, une bénédiction chantée par les frères et sœurs pour un mariage, une chanson de classe pour un professeur : enregistrez sur votre téléphone, chacun à son rythme, et téléchargez un fichier MP3 à envoyer sur WhatsApp ou à diffuser lors de l'événement. Vous voulez aussi des images et des paroles à l'écran ? Poursuivez vers <a class="gold" href="/kelim/shir/clip/fr/">Clip musical</a>.</p>
   <h3>Les écouteurs sont préférables</h3>
   <p>Avec des écouteurs, la musique d'accompagnement n'entre pas dans l'enregistrement, et votre voix sort propre.</p>
 </section>
@@ -152,7 +152,7 @@
     <p><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-ulpan%29" target="_blank" rel="noopener" data-shutaf-wa="ulpan">Je me suis joint au projet, message à Gilad Rachamim : partenaire</a></p>
     <p class="hint">Enregistrez mon numéro dans vos contacts, pour que le cadeau et les liens arrivent avec un aperçu.</p>
   </div>
-  <p>Et dans le bot karaoké Telegram, un partenaire du projet enregistre sans limite (sans partenariat : jusqu'à trois enregistrements par jour). <a class="gold" href="/kelim/shutafim/">Vers la page des partenaires du projet ←</a></p>
+  <p>Et dans le bot karaoké Telegram, un partenaire du projet enregistre sans limite (sans partenariat : jusqu'à trois enregistrements par jour). <a class="gold" href="/kelim/shutafim/fr/">Vers la page des partenaires du projet ←</a></p>
 </section>
 <section class="k-sec no-print" aria-labelledby="ul-tg">
   <h2 id="ul-tg">Le même studio existe aussi sur Telegram</h2>
