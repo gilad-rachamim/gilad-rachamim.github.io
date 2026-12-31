@@ -10,7 +10,7 @@
 לכן משטח כהה מכוון שכבר קיים לא מפריע. חריג מכוון חדש: שורת regex ב-allow.txt או התווית contrast-ok ב-PR.
 הדפדפן לא יוצא לרשת: כל בקשה נענית מהדיסק או מ-git, ולכן לא נספרות כניסות.
 """
-import argparse, asyncio, json, pathlib, re, subprocess, sys, urllib.parse
+import argparse, asyncio, json, os, pathlib, re, subprocess, sys, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = "http://site.test"
@@ -236,11 +236,14 @@ def built_pages(root):
 
 def pick_pages(root, base_src, merge_base):
     """אילו דפים השינוי יכול לצבוע אחרת. [] = אין שינוי עיצוב."""
-    changed = set(git(root, "diff", "--name-only", merge_base).split("\n"))
-    changed |= set(git(root, "ls-files", "-o", "--exclude-standard", "assets", "src").split("\n"))
+    # ב-CI רק מה שה-PR עצמו שינה: הבנייה משכתבת קבצי מקור מחוללים, וזה לא שינוי עיצוב
+    span = [merge_base, "HEAD"] if os.environ.get("CI") else [merge_base]
+    changed = set(git(root, "diff", "--name-only", *span).split("\n"))
+    if not os.environ.get("CI"):
+        changed |= set(git(root, "ls-files", "-o", "--exclude-standard", "assets", "src").split("\n"))
     css = sorted(f for f in changed if f.startswith("assets/") and f.endswith(".css"))
     js = sorted(f for f in changed if f.startswith("assets/") and f.endswith(".js")
-                and re.search(r"^[+].*(style|color|background|css|classList|className)", git(root, "diff", merge_base, "--", f), re.M))
+                and re.search(r"^[+].*(style|color|background|css|classList|className)", git(root, "diff", *span, "--", f), re.M))
     markup = sorted(f for f in changed if re.match(r"src/(layout[\w-]*\.html|partials/|pages/.*\.html)", f) or f == "build.py")
     if not (css or js or markup):
         return [], []
