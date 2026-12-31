@@ -25,3 +25,23 @@
 .ha-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
 .ha-text{white-space:pre-wrap;max-height:18rem;overflow:auto;border:1px solid var(--gold-soft);border-radius:10px;padding:.6rem}
 #ha [hidden]{display:none}
+
+/* השקה: כותרת עליונה, שלבים, כרטיסי מסלול ומחיר שנשאר על המסך */
+.k-hero.ho-hero{padding:2.4rem 1.1rem 1.8rem}
+.ho-hero p{color:#fff;font-size:1.1rem;margin-top:.8rem}
+.ho-chips{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.ho-chips li{background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:.35rem .85rem;font-weight:700}
+.ho-hero .actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.k-hero.ho-hero .btn-gold{background:#fff;border-color:#fff;color:#5b21b6;font-size:1.15rem}
+.ho-step{display:flex;align-items:center;gap:.6rem;margin:1.6rem 0 .7rem;font-size:1.25rem}
+.ho-step span{display:inline-grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:700}
+.ho-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ho-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.ho-kinds .ho-kind{margin:0}
+.ho-quote{position:sticky;bottom:0;z-index:3;background:var(--bg);border-width:2px;box-shadow:0 -6px 18px rgba(0,0,0,.18);padding:.5rem .9rem}
+.ho-more{margin:.6rem 0}
+.k-hero.ho-hero{--hero-c:#9a3412}
+.ho-codelink{color:#fff;text-decoration:underline;align-self:center;min-height:44px;display:inline-flex;align-items:center}
+.ho-more summary,.ho-code-more summary{cursor:pointer;min-height:44px}
+#ho,#ho-demo-h,#ho-st-h{scroll-margin-top:5rem}
+.ho-demo{box-shadow:0 10px 30px rgba(0,0,0,.25)}

@@ -27,13 +27,14 @@
       note = p + ' עמודים יירדו מהחבילה (נשארו ' + (me ? me.balance : 0) + ').';
     } else {
       var rate = partner ? CFG.pagePartner : CFG.page;
-      main = p * rate + ' ₪';
-      if (p && !me) note = 'אם עוד לא ניצלתם החודש: ' + CFG.trialPages + ' העמודים הראשונים חינם, ואז ' + Math.max(0, p - CFG.trialPages) * rate + ' ₪.';
+      main = (me ? p : Math.max(0, p - CFG.trialPages)) * rate + ' ₪';
+      if (p && !me) note = 'אחרי ' + CFG.trialPages + ' העמודים החינמיים של החודש. אם כבר ניצלתם אותם: ' + p * rate + ' ₪.';
     }
     $('ho-words').textContent = w.toLocaleString('he-IL');
     $('ho-pages').textContent = p;
     $('ho-price').textContent = main;
     $('ho-note').textContent = note;
+    $('ho-send').textContent = k === 'package' ? 'לשלוח את ההזמנה · ' + main : 'לשלוח את ההזמנה';
   }
 
   // גם דף חסימה של סינון אינטרנט (תשובה שאינה JSON) מגיע לכאן
@@ -55,7 +56,11 @@
     document.head.appendChild(s);
   }
 
-  function say(msg, err) { res.textContent = msg; res.classList.toggle('err', !!err); }
+  // הודעת שגיאה צמודה לשדה שבו הבעיה; בלי שדה – מעל כפתור השליחה
+  function say(msg, err, at) {
+    if (at) { at.closest('.field, .ho-check').after(res); at.focus(); } else $('ho-send').before(res);
+    res.textContent = msg; res.classList.toggle('err', !!err);
+  }
   function el(tag, txt, cls) { var e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
 
   var LABEL = { new: 'ממתינה לבדיקה שלי', approved: 'אושרה, בהפקה', done: 'מוכנה', rejected: 'לא אושרה' };
@@ -141,10 +146,10 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var k = kind(), btn = $('ho-send');
-    if (k !== 'package' && !countWords(text.value)) { say('הדביקו את הטקסט להקראה.', true); text.focus(); return; }
-    if (!$('ho-name').value.trim()) { say('כתבו שם.', true); $('ho-name').focus(); return; }
-    if ($('ho-phone').value.replace(/\D/g, '').length < 9) { say('כתבו מספר טלפון תקין.', true); $('ho-phone').focus(); return; }
-    if (!$('ho-agree').checked) { say('צריך לאשר את תנאי השימוש.', true); $('ho-agree').focus(); return; }
+    if (k !== 'package' && !countWords(text.value)) { say('הדביקו את הטקסט להקראה.', true, text); return; }
+    if (!$('ho-name').value.trim()) { say('כתבו שם.', true, $('ho-name')); return; }
+    if ($('ho-phone').value.replace(/\D/g, '').length < 9) { say('כתבו מספר טלפון תקין.', true, $('ho-phone')); return; }
+    if (!$('ho-agree').checked) { say('צריך לאשר את תנאי השימוש.', true, $('ho-agree')); return; }
     var ts = widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : '';
     if (CFG.turnstile && !ts) { say('חכו רגע לסיום בדיקת האבטחה, ונסו שוב.', true); return; }
     btn.disabled = true; say('שולח…');
