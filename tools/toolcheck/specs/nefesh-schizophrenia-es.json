@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/nefesh/schizophrenia/es/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(13) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "La página está actualizada."
+ },
+ "inherit": false,
+ "timeout": 20
+}

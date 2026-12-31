@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": "[data-sec]",
+   "value": "15"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mehirut-hakol/es/",
+ "expect": {
+  "selector": "[data-dist]",
+  "contains": "El rayo estuvo a unos"
+ },
+ "inherit": false
+}

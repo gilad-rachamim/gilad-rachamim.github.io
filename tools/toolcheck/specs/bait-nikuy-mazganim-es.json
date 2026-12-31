@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/nikuy-mazganim/es/",
+ "steps": [
+  {
+   "select": "#h101",
+   "value": "mini"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Normalmente hay un filtro en l"
+ },
+ "inherit": false,
+ "timeout": 20
+}

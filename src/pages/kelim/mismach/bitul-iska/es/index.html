@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "mismach_bitul_iska_es",
+ "title": "Carta de cancelación: texto listo con el plazo",
+ "description": "Una carta lista para cancelar una compra o suscripción: el plazo final, los cargos de cancelación permitidos y un recordatorio si no hay respuesta.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/bitul-iska-es.js\" defer></script><script src=\"/assets/mismach-es.js\" defer></script>",
+ "og_title": "Carta de cancelación: lista en un minuto",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documentos y contratos",
+   "/kelim/mismach/es/"
+  ],
+  [
+   "Carta de cancelación",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Carta de cancelación: lista en un minuto, con el plazo</h1>
+  <p class="sub">Elija el tipo de transacción, complete algunos datos y obtenga una carta de cancelación, el cargo de cancelación permitido y la última fecha para cancelar. Gratis.</p>
+</header>
+
+<div class="tool" id="ba-tool">
+  <p class="kd-safe">Ya hay un ejemplo completado: la cancelación de una membresía de gimnasio. Haga clic en lo que está cancelando o cambie los datos.</p>
+  <div class="md-btns no-print" role="group" aria-label="Completado rápido"><button class="btn btn-line" type="button" data-quick="gym">🏋️ Gimnasio</button><button class="btn btn-line" type="button" data-quick="cell">📱 Celular</button><button class="btn btn-line" type="button" data-quick="net">📺 Internet y TV</button><button class="btn btn-line" type="button" data-quick="app">💳 Aplicación</button><button class="btn btn-line" type="button" data-quick="course">🎓 Clases extraescolares</button><button class="btn btn-line" type="button" data-quick="online">🛒 Compra en línea</button><button class="btn btn-line" type="button" data-quick="phone">☎️ Trato hecho por teléfono</button></div>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>Tipo de transacción</legend><div class="md-checks" role="radiogroup" aria-label="Tipo de transacción"><label><input type="radio" name="type" value="ongoing" checked> 🔁 Suscripción o servicio continuo</label><label><input type="radio" name="type" value="remote"> 🌐 Compré en línea o por teléfono</label><label><input type="radio" name="type" value="store"> 🏬 Compré en una tienda</label></div></fieldset>
+  <fieldset><legend>Qué carta</legend><div class="md-checks" role="radiogroup" aria-label="Qué carta"><label><input type="radio" name="mode" value="cancel" checked> ✉️ Cancelación</label><label><input type="radio" name="mode" value="remind"> ⏳ Recordatorio: sin respuesta</label><label><input type="radio" name="mode" value="over"> 💸 Siguieron cobrando</label></div></fieldset>
+<div class="field"><label for="md-biz">Nombre del negocio</label><input id="md-biz" name="biz" type="text" value="מועדון הכושר"></div><div class="field"><label for="md-what">Lo que está cancelando</label><input id="md-what" name="what" type="text" value="מנוי לחדר כושר"></div><div class="field"><label for="md-deal">Fecha de la transacción</label><input id="md-deal" name="deal" type="date" value="2026-12-15"></div><div class="field" data-k="remote store"><label for="md-got">Cuando recibió el producto o el documento de información</label><input id="md-got" name="got" type="date" value=""><p class="md-hint">Puede dejarlo en blanco</p></div><div class="field"><label for="md-price">Monto de la transacción en shekels</label><input id="md-price" name="price" type="number" inputmode="decimal" min="0" step="any" value="250"></div><div class="field" data-k="store"><label for="md-kind">Lo que compró</label><select id="md-kind" name="kind"><option value="other" selected>Electrodomésticos, muebles, electrónica y otros</option><option value="cloth">Ropa, calzado o joyería</option></select></div><div class="field" data-k="ongoing"><label for="md-how">Cómo la enviará</label><select id="md-how" name="how"><option value="net" selected>Correo electrónico, sitio web, teléfono o WhatsApp</option><option value="mail">Correo certificado</option></select></div><div class="field" data-k="remind over"><label for="md-sent">Cuando ya avisó la cancelación</label><input id="md-sent" name="sent" type="date" value=""></div><div class="field" data-k="over"><label for="md-over">Cuánto le cobraron después de cancelar</label><input id="md-over" name="over" type="text" value=""></div><fieldset><legend>Circunstancias especiales</legend><div class="md-checks"><label><input type="checkbox" name="prot"> Tengo 65 años o más, tengo una discapacidad o soy nuevo inmigrante</label><label><input type="checkbox" name="talk"> Hubo una conversación con el comercio antes de la transacción</label><label><input type="checkbox" name="defect"> El producto está defectuoso, no corresponde a lo descrito o no fue entregado</label><label><input type="checkbox" name="travel"> Vacaciones, hotel, evento o entretenimiento</label></div></fieldset>
+  <fieldset><legend>Sus datos</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Nombre completo</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-pid">Documento de identidad</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Teléfono</label><input id="md-phone" name="phone" type="text" value=""></div><div class="field"><label for="md-addr">Domicilio</label><input id="md-addr" name="addr" type="text" value=""></div><div class="field"><label for="md-num">Número de cliente o de pedido</label><input id="md-num" name="num" type="text" value=""></div><div class="field"><label for="md-to">Correo electrónico o dirección del comercio</label><input id="md-to" name="to" type="text" value=""></div><div class="field wide"><label for="md-reason">Motivo (opcional)</label><input id="md-reason" name="reason" type="text" value=""></div></div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Imprimir o guardar como PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Descargar archivo Word</button><button class="btn btn-line" type="button" id="md-copy">📋 Copiar y enviar</button><button class="btn btn-line" type="button" id="md-clear">🧹 Borrar el ejemplo</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Su carta"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="ba-ics">📅 Recordatorio en el calendario para verificar el reembolso</button></p>
+</div>
+
+<div class="seo-txt no-print">
+<h2>Cómo cancelar una transacción según la Ley de Protección al Consumidor</h2>
+<p>Envíe al comercio un aviso de cancelación claro. Puede hacerlo por teléfono, correo certificado, correo electrónico, fax o sitio web (en caso de una transacción en línea), y en una tienda también de forma oral. Siempre es mejor por escrito, para tener prueba. El aviso debe incluir su nombre completo, número de identidad y lo que está cancelando.</p>
+<h2>Cancelación dentro de 14 días: compras en línea o por teléfono</h2>
+<p>En una compra a distancia, un producto puede cancelarse desde la fecha de la transacción hasta 14 días después de recibir el producto o el documento de información, lo que ocurra más tarde. Para un servicio: 14 días desde la transacción. El reembolso se entrega dentro de 14 días.</p>
+<h2>Cargo por cancelación: cuánto puede cobrarse</h2>
+<p>5% del precio de la transacción o ₪100 – <b>lo que sea menor</b>. Cuando cancela por un defecto, una discrepancia o una falta de entrega, no hay ningún cargo por cancelación.</p>
+<h2>Cómo cancelar una suscripción de gimnasio, celular o aplicación</h2>
+<p>Una transacción continua puede cancelarse en cualquier momento. Los cobros cesan dentro de 3 días hábiles desde el aviso, o dentro de 6 si se envía por correo certificado. El dinero pagado por adelantado por un período que no utilizó se reembolsa. Una penalidad por salida solo se permite si el contrato la establece y es razonable, y los contratos de telecomunicaciones desde agosto de 2011 no tienen penalidad.</p>
+<h2>Personas mayores, personas con discapacidad y nuevos inmigrantes</h2>
+<p>Las personas de 65 años o más, las personas con discapacidad y los nuevos inmigrantes (certificado de los últimos cinco años) pueden cancelar dentro de 4 meses. En una venta a distancia, esto aplica solo si hubo una conversación con el vendedor, y el vendedor puede pedir que se muestre un certificado.</p>
+<h2>Devolución de un producto comprado en una tienda</h2>
+<p>Según la normativa, un producto de más de ₪50 que no esté dañado ni usado: ropa, calzado y joyería hasta ₪3,000, dentro de dos días; muebles, electrodomésticos, electrónica y relojes, dentro de 14 días. No se aceptan devoluciones de alimentos, suplementos, ropa interior, vacaciones en el extranjero ni productos hechos a medida.</p>
+<h2>Qué no se puede cancelar</h2>
+<ul><li>Productos perecederos (alimentos frescos, flores).</li><li>Un producto hecho especialmente para usted.</li><li>Un contenido copiable (disco, software) cuyo empaque fue abierto.</li><li>Contenido digital que ya fue entregado.</li></ul>
+<h2>¿El comercio no cancela? Próximos pasos</h2>
+<ol><li>Envíe la carta de recordatorio de esta herramienta, con la fecha del primer aviso.</li><li>Si siguen cobrando, envíe la solicitud de reembolso y comuníquese con la empresa de su tarjeta de crédito.</li><li>Comuníquese con la Autoridad de Protección al Consumidor y Comercio Justo.</li><li>Puede presentar <a href="/bait/mismachim/tvia-ktana/">Demanda de menor cuantía</a>. Una infracción conlleva daños ejemplares de hasta ₪10,000, y normalmente primero debe hacer un reclamo por escrito.</li></ol>
+<h2>Más herramientas útiles</h2>
+<ul><li><a href="/kelim/mismach/pitzui-tisa/">Compensación por un vuelo retrasado o cancelado</a>.</li><li><a href="/kesef/minuyim/">Administración de suscripciones</a>: cuánto le cuestan al año todas sus suscripciones.</li><li><a href="/bait/mismachim/tvia-ktana/">Demanda de menor cuantía: tasa y borrador</a>.</li><li><a href="/kelim/tochen/mail/">Redacción de correos</a> para cualquier fin.</li><li><a href="/kelim/mismach/">Todos los generadores de documentos</a>.</li><li><a href="/kelim/machshev/chatima/">Firmar un PDF</a>.</li></ul>
+<p class="md-hint">Fuentes: Ley de Protección del Consumidor, 5741-1981 (artículos 13D, 14C, 14C1, 14E, 31A) y Reglamento de Cancelación de Transacciones. Consultado el 26 de diciembre de 2026. Es una carta de muestra y no constituye asesoramiento legal.</p>
+
+<h2>Preguntas y respuestas</h2>
+<h3>¿Cuánto tiempo tiene para cancelar una transacción?</h3>
+<p>Para una compra en línea o telefónica: 14 días. Una suscripción o servicio continuo: en cualquier momento. Personas de 65 años o más, personas con discapacidad y nuevos inmigrantes: 4 meses, en las condiciones que fija la ley.</p>
+<h3>¿Cuánto se puede cobrar como cargo por cancelación?</h3>
+<p>Hasta el 5% del precio o ₪100, lo que sea menor. Al cancelar por un defecto o por falta de entrega: no hay cargo por cancelación.</p>
+<h3>¿Puedo cancelar una membresía de gimnasio?</h3>
+<p>Sí. Es una transacción continua: notifique por escrito, y los cobros cesan en un plazo de 3 días hábiles (6 si es por correo certificado).</p>
+<h3>¿Tengo que enviarlo por correo certificado?</h3>
+<p>No. El correo electrónico, el teléfono o el sitio web también sirven. Guarde una prueba: una captura de pantalla o una confirmación de recepción.</p>
+<h3>La empresa sigue cobrando después de cancelar. ¿Qué hago?</h3>
+<p>Envíe una solicitud de reembolso (aquí hay un modelo), pida a su compañía de tarjeta de crédito que impugne el cargo y, si es necesario, presente una demanda en tribunal de reclamos menores.</p>
+<h3>¿Se puede cancelar una transacción hecha por teléfono?</h3>
+<p>Sí. Una transacción hecha por teléfono o en línea puede cancelarse dentro de los 14 días. En un producto, el plazo cuenta desde la recepción del producto o del documento de información, lo que sea posterior; en un servicio, desde la fecha de la transacción. Hay excepciones, y el cargo por cancelación es de hasta el 5% o ₪100, lo que sea menor.</p>
+<h3>¿Se puede cancelar una compra hecha en una tienda?</h3>
+<p>En muchos productos, sí, según las condiciones del Reglamento de Cancelación de Transacciones: un producto que no esté dañado ni usado, dentro de dos días o de 14 días según el tipo de producto.</p>
+<h3>¿Se envían mis datos al sitio web?</h3>
+<p>No. La carta se redacta en su navegador y no se envían ni se guardan datos.</p>
+</div>

@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/anglit/kita-bet/es/",
+ "steps": [
+  {
+   "click": "#g102-s0 > ol:nth-child(5) > li:nth-child(1) > div:nth-child(2) > button:nth-child(5)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Escriba o elija una respuesta "
+ },
+ "inherit": false,
+ "timeout": 20
+}
