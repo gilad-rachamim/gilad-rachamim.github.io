@@ -2,7 +2,7 @@
 .gr [hidden]{display:none!important}
 .gr-note{background:rgba(212,176,98,.08);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;color:var(--parchment);font-size:.98rem;line-height:1.7}
 .gr-note b{color:var(--gold-hi)}
-.gr-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:.5rem 0}
+.gr-bar{height:12px;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden;margin:.5rem 0}
 .gr-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transition:width .4s}
 .gr-cnt{color:var(--muted);font-size:.95rem}
 .gr-step{border:1px solid var(--line);border-radius:14px;background:var(--bg-2);padding:.9rem 1rem;margin:.8rem 0}
