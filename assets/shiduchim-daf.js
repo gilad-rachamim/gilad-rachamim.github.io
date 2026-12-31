@@ -124,6 +124,11 @@
   }
   function line(c) { return [c.age, c.city || c.area].filter(Boolean).join(' · '); }
 
+  // הרתעה: בלי תפריט שמירה וגרירה על תמונות (צילום מסך אי אפשר לחסום בדפדפן)
+  ['contextmenu', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('.mg-ph')) e.preventDefault(); });
+  });
+
   // ---------- הרשת ----------
   function tile(it) {
     var b = btn('mg-tile', '', function () { openSheet({ id: it.id, card: it.card, photo: it.photo, rel: it.rel }); });
@@ -209,6 +214,7 @@
     note.setAttribute('role', 'status');
     var x = btn('mg-x', '✕', close); x.setAttribute('aria-label', 'סגירה'); b.appendChild(x);
     b.appendChild(photoBox(it, it.id, ''));
+    if (it.photo === 'yes') b.appendChild(el('p', 'mg-warn', 'התמונה מסומנת בקוד שלכם. אין לצלם או להעביר.'));
     var h = el('h2', '', c.name); h.id = 'mg-sheet-h'; b.appendChild(h);
     b.appendChild(el('p', 'mg-sub', [c.age, c.city, c.area].filter(Boolean).join(' · ')));
     var dl = el('dl', 'mg-dl');
