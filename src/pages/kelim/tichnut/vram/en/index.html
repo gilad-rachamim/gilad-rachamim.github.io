@@ -72,7 +72,7 @@
   <p>Choose a model (Llama, Qwen, Mistral and more) or type in a size, then choose FP16, 8-bit or 4-bit precision, the context length and the number of simultaneous requests. The calculator shows how many GB of graphics card memory you need and which NVIDIA card is enough.</p>
   <h3>Inference, LoRA or full training</h3>
   <p>For inference, the weights and the KV cache are counted. Training adds gradients and the optimizer state. Full training is calculated with mixed precision and Adam.</p>
-  <p>This is an estimate, not a measurement, and it is wise to leave a 10% to 20% margin. Once you know how much memory you need: <a class="gold" href="/kelim/tichnut/gpu/">NVIDIA GPU comparison (Hebrew)</a>, <a class="gold" href="/kelim/tichnut/mehirut/">tokens per second (Hebrew)</a>  and <a class="gold" href="/kelim/tichnut/hagdarot/">ready-made settings for running models (Hebrew)</a>.</p>
+  <p>This is an estimate, not a measurement, and it is wise to leave a 10% to 20% margin. Once you know how much memory you need: <a class="gold" href="/kelim/tichnut/gpu/en/">NVIDIA GPU comparison</a>, <a class="gold" href="/kelim/tichnut/mehirut/en/">tokens per second</a>  and <a class="gold" href="/kelim/tichnut/hagdarot/en/">ready-made settings for running models</a>.</p>
   <h3>Quick mental math</h3>
   <p>For every billion parameters: about 2 GB in FP16, about 1 GB in 8-bit and about 0.5 GB in 4-bit. A 7-billion-parameter model in 4-bit needs roughly 4 GB for the weights, plus memory for the context. The calculator adds the KV cache based on the context length and the number of requests.</p>
   <h3>Why context takes memory</h3>
@@ -97,7 +97,7 @@
     <li>Forgetting that the display itself uses some of the memory, when the card is also connected to a monitor.</li>
     <li>Assuming that two 12 GB cards are exactly like one 24 GB card. The model is split between them, but there is overhead, and not every program supports it in the same way.</li>
   </ul>
-  <p>The calculator is free, with no sign-up and no ads. If you run out of memory anyway, paste the error into the <a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>  and you will see what to check.</p>
+  <p>The calculator is free, with no sign-up and no ads. If you run out of memory anyway, paste the error into the <a class="gold" href="/kelim/tichnut/shgiot/en/">error explainer</a>  and you will see what to check.</p>
 </section>
 <section class="k-sec seo-txt" aria-labelledby="vr-more-h">
 <h2 id="vr-more-h">What the calculator adds up</h2>

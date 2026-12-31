@@ -34,6 +34,9 @@ jobs:
         run: python tools/shem_fix.py
       - name: proofread translated pages are locked (tools/hagaha_lock.py)
         run: python tools/hagaha_lock.py check
+      - name: "translated pages get no new problems: sections, links, spacing, names (tools/tirgum_gate.py)"
+        env: { PYTHONUTF8: "1" }
+        run: python tools/tirgum_gate.py --base "origin/${{ github.base_ref }}"
       - name: changing a lock record needs the label hagaha
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'hagaha') }}
         run: |

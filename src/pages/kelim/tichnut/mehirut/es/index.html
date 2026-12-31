@@ -63,7 +63,7 @@
   <p>Elija el modelo, la precisión, la tarjeta NVIDIA y cuántas tarjetas. Agregue la longitud de la pregunta, la de la respuesta y cuántos usuarios simultáneos. La calculadora muestra cuántos tokens por segundo escribirá el modelo, cuánto tarda la primera palabra y cuánto toda la respuesta.</p>
   <h3>Por qué manda el ancho de banda</h3>
   <p>En cada token la tarjeta lee de la memoria todos los pesos y el KV cache. Por eso la velocidad de escritura depende sobre todo del ancho de banda de la memoria, y la lectura de la pregunta depende de la capacidad de cómputo. Abajo hay una comparación del mismo modelo en todas las tarjetas.</p>
-  <p>Es una estimación: en la práctica depende del software (llama.cpp, vLLM, Ollama y otros). Un token equivale aproximadamente a ¾ de palabra en inglés, y en hebreo a media palabra más o menos. Más: <a class="gold" href="/kelim/tichnut/vram/">calculadora de VRAM</a> y <a class="gold" href="/kelim/tichnut/gpu/">comparar tarjetas</a>.</p>
+  <p>Es una estimación: en la práctica depende del software (llama.cpp, vLLM, Ollama y otros). Un token equivale aproximadamente a ¾ de palabra en inglés, y en hebreo a media palabra más o menos. Más: <a class="gold" href="/kelim/tichnut/vram/es/">calculadora de VRAM</a> y <a class="gold" href="/kelim/tichnut/gpu/es/">comparar tarjetas</a>.</p>
   <h3>Las dos etapas de cada respuesta</h3>
   <p>Primero el modelo lee toda la pregunta y el contexto. Eso depende sobre todo de la capacidad de cómputo y determina cuánto tarda la primera palabra. Después escribe token tras token, y eso depende sobre todo del ancho de banda de la memoria.</p>
   <h3>Cuántas personas preguntan a la vez</h3>
@@ -71,7 +71,7 @@
   <h3>Qué obtiene</h3>
   <p>La cantidad de tokens por segundo, el tiempo hasta la primera palabra y el tiempo de toda la respuesta. Abajo hay una comparación del mismo modelo en todas las tarjetas, para que vea al instante qué tan rápido sería en otra tarjeta, antes de comprar o alquilar.</p>
   <h3>Por qué es gratis</h3>
-  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Quien quiera ayudar puede enviar la página a un amigo al que le sirva. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/">pedir una herramienta nueva</a>.</p>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que cualquiera pueda usarlas. Quien quiera ayudar puede enviar la página a un amigo al que le sirva. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/es/">pedir una herramienta nueva</a>.</p>
   <h3>Regla práctica</h3>
   <p>Más de 20 tokens por segundo se siente como una lectura normal.</p>
 <h3>Un ejemplo con cuentas sencillas</h3>
@@ -87,7 +87,7 @@
   <p>En Ollama ejecute <code>ollama run llama3.1 --verbose</code>, y al final de cada respuesta aparece la línea <code>eval rate</code> con la cantidad de tokens por segundo. En llama.cpp está la herramienta <code>llama-bench</code>, que mide por separado la lectura de la pregunta (pp) y la escritura (tg). Conviene comparar el número que obtuvo con el resultado de aquí. Si es mucho más bajo, por lo general parte del modelo no cupo en la tarjeta.</p>
   <h3>El hebreo cuesta más tokens</h3>
   <p>La mayoría de los modelos corta el hebreo en trozos más pequeños que el inglés. Por eso la misma respuesta en hebreo necesita más tokens y parece más lenta, aunque la velocidad en tokens sea la misma. Al comparar la velocidad entre idiomas, compare en tokens y no en palabras.</p>
-  <p>La calculadora es gratis, sin registro y sin anuncios, y el cálculo se hace en su navegador. Para verificar primero que el modelo cabe en la tarjeta, está <a class="gold" href="/kelim/tichnut/vram/">la calculadora de VRAM</a>, y para los comandos que instalan y ejecutan el modelo están <a class="gold" href="/kelim/tichnut/pkudot/">generador de comandos para GPU</a>.</p>
+  <p>La calculadora es gratis, sin registro y sin anuncios, y el cálculo se hace en su navegador. Para verificar primero que el modelo cabe en la tarjeta, está <a class="gold" href="/kelim/tichnut/vram/es/">la calculadora de VRAM</a>, y para los comandos que instalan y ejecutan el modelo están <a class="gold" href="/kelim/tichnut/pkudot/es/">generador de comandos para GPU</a>.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Preguntas y respuestas</h2>

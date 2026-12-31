@@ -72,7 +72,7 @@
   <p>Escolha um modelo (Llama, Qwen, Mistral e mais) ou digite o tamanho dele, escolha uma precisão de FP16, 8 ou 4 bits, o tamanho do contexto e quantas requisições em paralelo. A calculadora mostra quantos GB de memória de placa de vídeo são necessários e qual placa NVIDIA atende.</p>
   <h3>Inferência, LoRA ou treinamento completo</h3>
   <p>Na inferência contam os pesos e o KV cache. No treinamento somam-se os gradientes e o estado do otimizador. O treinamento completo é calculado com mixed precision e Adam.</p>
-  <p>É uma estimativa, não uma medição; convém deixar uma margem de 10% a 20%. Quando você já souber quanta memória precisa: <a class="gold" href="/kelim/tichnut/gpu/">comparação de placas NVIDIA</a>, <a class="gold" href="/kelim/tichnut/mehirut/">quantos tokens por segundo</a> e <a class="gold" href="/kelim/tichnut/hagdarot/">configurações prontas para executar</a>.</p>
+  <p>É uma estimativa, não uma medição; convém deixar uma margem de 10% a 20%. Quando você já souber quanta memória precisa: <a class="gold" href="/kelim/tichnut/gpu/pt/">comparação de placas NVIDIA</a>, <a class="gold" href="/kelim/tichnut/mehirut/pt/">quantos tokens por segundo</a> e <a class="gold" href="/kelim/tichnut/hagdarot/pt/">configurações prontas para executar</a>.</p>
   <h3>Cálculo mental rápido</h3>
   <p>Para cada bilhão de parâmetros: cerca de 2 GB em FP16, perto de 1 GB em 8 bits e cerca de 0,5 GB em 4 bits. Um modelo de 7 bilhões em 4 bits precisa de uns 4 GB para os pesos, mais a memória do contexto. A calculadora soma o KV cache conforme o tamanho do contexto e o número de requisições.</p>
   <h3>Por que o contexto ocupa memória</h3>
@@ -80,7 +80,7 @@
   <h3>Inferência ou treinamento</h3>
   <p>Na inferência é preciso espaço para os pesos e o contexto. O treinamento LoRA acrescenta pouco, e o treinamento completo precisa de muito mais: gradientes e estado do otimizador. A calculadora também mostra qual placa NVIDIA atende ao resultado. Convém deixar uma margem de 10% a 20%.</p>
   <h3>Grátis e sem cadastro</h3>
-  <p>Aqui não há assinatura, nem versão premium, nem anúncios. A ferramenta foi feita como um ato de chéssed (bondade), para quem precisar, e funciona no seu navegador. A melhor forma de ajudar é enviar o link para quem possa economizar tempo com ele, ou <a class="gold" href="/kelim/bakasha/">nos contar o que mais falta</a>.</p>
+  <p>Aqui não há assinatura, nem versão premium, nem anúncios. A ferramenta foi feita como um ato de chéssed (bondade), para quem precisar, e funciona no seu navegador. A melhor forma de ajudar é enviar o link para quem possa economizar tempo com ele, ou <a class="gold" href="/kelim/bakasha/pt/">nos contar o que mais falta</a>.</p>
 <h3>Exemplos: quanto ocupam só os pesos</h3>
   <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
     <li><strong>Um modelo de 8 bilhões</strong> (por exemplo Llama 3.1 8B): cerca de 16 GB em FP16, cerca de 8 GB em 8 bits e cerca de 4,5 GB em 4 bits. Em 4 bits cabe folgadamente em uma placa de 12 GB, como a RTX 3060.</li>
@@ -97,7 +97,7 @@
     <li>Esquecer que a própria tela ocupa parte da memória quando a placa também está conectada ao monitor.</li>
     <li>Acreditar que duas placas de vídeo de 12 GB são exatamente como uma de 24 GB. O modelo se divide entre elas, mas há sobrecarga e nem todos os programas lidam com isso da mesma forma.</li>
   </ul>
-  <p>A calculadora é grátis, sem cadastro e sem anúncios. Se mesmo assim faltar memória, cole o erro no <a class="gold" href="/kelim/tichnut/shgiot/">explicador de erros</a> e veja o que revisar.</p>
+  <p>A calculadora é grátis, sem cadastro e sem anúncios. Se mesmo assim faltar memória, cole o erro no <a class="gold" href="/kelim/tichnut/shgiot/pt/">explicador de erros</a> e veja o que revisar.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Perguntas e respostas</h2>

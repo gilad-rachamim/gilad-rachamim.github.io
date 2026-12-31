@@ -72,7 +72,7 @@
   <p>Choisissez un modèle (Llama, Qwen, Mistral, etc.) ou saisissez sa taille, puis la précision (FP16, 8 bits ou 4 bits), la longueur du contexte et le nombre de requêtes en parallèle. Le calculateur indique combien de Go de mémoire graphique il faut et quelle carte NVIDIA convient.</p>
   <h3>Inférence, LoRA ou entraînement complet</h3>
   <p>En inférence, on compte les poids et le KV cache. À l'entraînement s'ajoutent les gradients et l'état de l'optimiseur. L'entraînement complet est calculé en précision mixte avec Adam.</p>
-  <p>C'est une estimation, pas une mesure : gardez une marge de 10 % à 20 %. Une fois la mémoire connue, voyez aussi : <a class="gold" href="/kelim/tichnut/gpu/">la comparaison des cartes NVIDIA (en hébreu)</a>, <a class="gold" href="/kelim/tichnut/mehirut/">le nombre de tokens par seconde (en hébreu)</a> et <a class="gold" href="/kelim/tichnut/hagdarot/">les réglages prêts à l'emploi (en hébreu)</a>.</p>
+  <p>C'est une estimation, pas une mesure : gardez une marge de 10 % à 20 %. Une fois la mémoire connue, voyez aussi : <a class="gold" href="/kelim/tichnut/gpu/fr/">la comparaison des cartes NVIDIA</a>, <a class="gold" href="/kelim/tichnut/mehirut/fr/">le nombre de tokens par seconde</a> et <a class="gold" href="/kelim/tichnut/hagdarot/fr/">les réglages prêts à l'emploi</a>.</p>
   <h3>Le calcul rapide, de tête</h3>
   <p>Pour chaque milliard de paramètres : environ 2 Go en FP16, environ 1 Go en 8 bits et environ 0,5 Go en 4 bits. Un modèle de 7 milliards en 4 bits demande environ 4 Go pour les poids, plus de la mémoire pour le contexte. Le calculateur ajoute le KV cache selon la longueur du contexte et le nombre de requêtes.</p>
   <h3>Pourquoi le contexte occupe de la mémoire</h3>
@@ -80,7 +80,7 @@
   <h3>Inférence ou entraînement</h3>
   <p>En inférence, il faut de la place pour les poids et pour le contexte. L'entraînement LoRA en ajoute un peu ; l'entraînement complet en demande beaucoup plus : gradients et état de l'optimiseur. Le calculateur indique aussi quelle carte NVIDIA suffit. Gardez une marge de 10 % à 20 %.</p>
   <h3>Gratuit et sans inscription</h3>
-  <p>Pas d'abonnement, pas de version premium, pas de publicité. Cet outil est un projet de bienfaisance (hessed), ouvert à tous, et il fonctionne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/">nous dire ce qui manque (en hébreu)</a>.</p>
+  <p>Pas d'abonnement, pas de version premium, pas de publicité. Cet outil est un projet de bienfaisance (hessed), ouvert à tous, et il fonctionne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/fr/">nous dire ce qui manque</a>.</p>
 <h3>Exemples : l'espace occupé par les poids seuls</h3>
   <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
     <li><strong>Un modèle de 8 milliards de paramètres</strong> (par exemple Llama 3.1 8B) : environ 16 Go en FP16, 8 Go en 8 bits et 4,5 Go en 4 bits. En 4 bits, il tient sans problème sur une carte de 12 Go comme la RTX 3060.</li>
@@ -97,7 +97,7 @@
     <li>Oublier que l'affichage lui-même occupe une partie de la mémoire quand la carte est aussi branchée à l'écran.</li>
     <li>Croire que deux cartes de 12 Go valent exactement une carte de 24 Go. Le modèle est réparti entre elles, mais il y a un surcoût et tous les logiciels ne le gèrent pas de la même façon.</li>
   </ul>
-  <p>Le calculateur est gratuit, sans inscription et sans publicité. Si la mémoire manque malgré tout, collez le message d'erreur dans l'<a class="gold" href="/kelim/tichnut/shgiot/">explicateur d'erreurs (en hébreu)</a> et vous saurez quoi vérifier.</p>
+  <p>Le calculateur est gratuit, sans inscription et sans publicité. Si la mémoire manque malgré tout, collez le message d'erreur dans l'<a class="gold" href="/kelim/tichnut/shgiot/fr/">explicateur d'erreurs</a> et vous saurez quoi vérifier.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">Questions fréquentes</h2>

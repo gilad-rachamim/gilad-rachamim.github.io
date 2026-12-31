@@ -55,7 +55,7 @@
   <p>30 cartes réunies : GeForce pour la maison, cartes de station de travail, serveurs comme A100, H100, H200 et B200, et aussi Jetson. Filtrez par VRAM minimale et Compute Capability, triez, et cochez ★ jusqu'à trois cartes pour les comparer côte à côte.</p>
   <h3>Ce qu'on vérifie</h3>
   <p>La quantité de mémoire, la bande passante, la puissance, l'architecture et la Compute Capability. Une CC de 8.0 ou plus prend en charge le BF16, et de 8.9 ou plus le FP8. On peut aussi trier par VRAM par watt.</p>
-  <p>Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte. Avant d'acheter, vérifiez le modèle exact. Plus : <a class="gold" href="/kelim/tichnut/vram/fr/">Combien de VRAM faut-il</a> et <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+  <p>Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte. Avant d'acheter, vérifiez le modèle exact. Plus : <a class="gold" href="/kelim/tichnut/vram/fr/">Combien de VRAM faut-il</a> et <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
   <h3>Comment choisir une carte pour l'IA</h3>
   <p>Quand on travaille avec des modèles, la mémoire (VRAM) détermine ce qui tient dans la carte, et la bande passante détermine la rapidité de réponse du modèle. Une carte avec plus de VRAM fait tourner de plus gros modèles, et une carte d'une génération récente prend en charge des formats comme le BF16 et le FP8, qui économisent de la mémoire et accélèrent.</p>
   <h3>GeForce, station de travail ou serveur</h3>
@@ -63,7 +63,7 @@
   <h3>Comparer trois cartes</h3>
   <p>Cochez ★ pour trois cartes au maximum et voyez-les côte à côte : mémoire, bande passante, puissance et génération. Vous pouvez aussi chercher un modèle par son nom, et imprimer le tableau avant d'aller en magasin ou de demander un devis.</p>
   <h3>Gratuit, et sans inscription</h3>
-  <p>Il n'y a ici ni abonnement, ni version premium, ni publicité. L'outil est créé comme un acte de bienveillance, pour tous ceux qui en ont besoin, et il tourne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/en/">nous dire ce qui manque (en hébreu) (en anglais)</a>.</p>
+  <p>Il n'y a ici ni abonnement, ni version premium, ni publicité. L'outil est créé comme un acte de bienveillance, pour tous ceux qui en ont besoin, et il tourne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/fr/">nous dire ce qui manque</a>.</p>
   <h3>Bande passante : pourquoi elle détermine la vitesse</h3>
   <p>Quand un modèle de langage écrit une réponse, chaque mot (token) demande de lire tous les poids depuis la mémoire. Pour un seul utilisateur, on peut donc estimer un plafond approximatif : la bande passante divisée par la taille du modèle en mémoire. Exemple : une RTX 4090 avec environ 1 000 Go/s et un modèle de 8 milliards de paramètres en 4 bits, qui occupe environ 5 Go, donnent un plafond d'environ 200 tokens par seconde. En pratique, on obtient moins, mais le rapport entre les cartes se conserve. C'est pourquoi la H100, avec plus de trois fois la bande passante, est bien plus rapide, même quand les deux cartes ont assez de mémoire.</p>
   <h3>Ce que le numéro de Compute Capability signifie concrètement</h3>
@@ -82,7 +82,7 @@
   <li>Ne pas vérifier l'alimentation. Une carte de 450 watts demande une alimentation adaptée et les bons connecteurs électriques.</li>
   </ul>
   <h3>Vérifier la carte que vous avez déjà</h3>
-  <p>Sur un ordinateur avec un pilote NVIDIA, lancez dans un terminal <code>nvidia-smi</code>, et vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée en ce moment. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability : <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Avec ces chiffres, retournez au tableau et comparez avec la carte que vous envisagez. Et une fois la carte choisie, vous pouvez obtenir <a class="gold" href="/kelim/tichnut/hagdarot/">des réglages prêts pour Ollama et vLLM (en hébreu)</a>.</p>
+  <p>Sur un ordinateur avec un pilote NVIDIA, lancez dans un terminal <code>nvidia-smi</code>, et vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée en ce moment. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability : <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Avec ces chiffres, retournez au tableau et comparez avec la carte que vous envisagez. Et une fois la carte choisie, vous pouvez obtenir <a class="gold" href="/kelim/tichnut/hagdarot/fr/">des réglages prêts pour Ollama et vLLM</a>.</p>
 </section>
 <section class="k-sec seo-txt">
 <h2>Comment utiliser le comparatif</h2>
@@ -93,7 +93,7 @@
 <h3>Envoyer ou imprimer la comparaison</h3>
 <p>Le bouton d'envoi prépare un message avec le nom, la VRAM, la bande passante, la CC et la puissance de chaque carte choisie. Vous pouvez aussi imprimer le tableau avant d'aller en magasin ou de demander un devis.</p>
 <h3>Compléter avec d'autres outils</h3>
-<p>Pour savoir si un modèle tient dans la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour estimer la vitesse d'un modèle sur une carte, voyez les <a class="gold" href="/kelim/tichnut/mehirut/fr/">tokens par seconde LLM</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+<p>Pour savoir si un modèle tient dans la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour estimer la vitesse d'un modèle sur une carte, voyez les <a class="gold" href="/kelim/tichnut/mehirut/fr/">tokens par seconde LLM</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/fr/">temps et coût d'entraînement</a>.</p>
 </section>
 
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
