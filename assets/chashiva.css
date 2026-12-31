@@ -116,7 +116,7 @@
 /* ===== מילה ביום ===== */
 .ml-grid{display:flex;flex-direction:column;gap:6px;align-items:center;margin:.6rem 0}
 .ml-row{display:flex;gap:6px}
-.ml-row span{width:clamp(48px,14vw,62px);height:clamp(48px,14vw,62px);border:2px solid rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,7vw,2rem);color:var(--cream);background:rgba(255,255,255,.03)}
+.ml-row span{width:clamp(48px,14vw,62px);height:clamp(48px,14vw,62px);border:2px solid rgba(128,128,128,.55);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,7vw,2rem);color:var(--cream);background:rgba(128,128,128,.07)}
 .ml-row span.typed{border-color:var(--gold-soft)}
 .ml-row span.ok{background:#d8b35f;border-color:#d8b35f;color:#14211f}
 .ml-row span.in{background:#5fbfa6;border-color:#5fbfa6;color:#0f1d1c}
