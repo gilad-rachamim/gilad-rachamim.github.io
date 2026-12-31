@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Descuento al empleado: 608.71 ₪ por mes"
+  "contains": "Deducción al empleado: 608.71 ₪ por mes"
  },
  "inherit": false,
  "timeout": 20

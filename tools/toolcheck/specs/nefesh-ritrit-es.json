@@ -34,7 +34,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "La página está actualizada."
+  "contains": "La hoja se actualizó."
  },
  "inherit": false,
  "timeout": 20

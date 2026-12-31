@@ -14,7 +14,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "No pudimos copiarlo. Seleccion"
+  "contains": "No se pudo copiar. Seleccione"
  },
  "inherit": false,
  "timeout": 20

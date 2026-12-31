@@ -31,7 +31,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Total de activos: 15 ₪ · Total de pasivos: 0 ₪ · Patrimonio"
+  "contains": "Activos totales: 15 ₪ · Pasivos totales: 0 ₪ · Patrimonio neto"
  },
  "inherit": false,
  "timeout": 20

@@ -19,7 +19,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Sobredescuento estimado: 1,081 ₪ por mes"
+  "contains": "Sobrededucción estimada: 1,081 ₪ por mes"
  },
  "inherit": false,
  "timeout": 20
