@@ -76,6 +76,15 @@ jobs:
           pip install -q playwright==1.64.1
           python -m playwright install --with-deps chromium > /dev/null
           python tools/reveal_check.py
+      # צבעים (31.12.2026): שינוי עיצוב לא מעלים טקסט, פס או שדה על הרקע. tools/contrast/check.py
+      - name: a design change hides nothing (white on white, dark on dark)
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'contrast-ok') }}
+        env: { PYTHONUTF8: "1" }
+        run: |
+          pip install -q playwright==1.64.1
+          python -m playwright install --with-deps chromium > /dev/null
+          python tools/contrast/check.py --selftest
+          python tools/contrast/check.py --base "origin/${{ github.base_ref }}"
       # הבדיקות עצמן רצות ב-job toolcheck, על אותו אתר בנוי: נארזים רק הקבצים שהבנייה שינתה או יצרה
       - name: pack the built files for the tool gate
         if: steps.tools.outputs.count != '0'
