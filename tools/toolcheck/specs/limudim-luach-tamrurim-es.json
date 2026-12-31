@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/luach-tamrurim/es/",
+ "steps": [
+  {
+   "fill": "#g101i-q",
+   "value": "Ana"
+  },
+  {
+   "select": "#g101i-cat",
+   "value": "azhara"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "No se encontró ninguna señal d"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/kochvei-halechet/es/",
+ "steps": [
+  {
+   "select": "#g100e-k",
+   "value": "noga"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Posición desde el Sol: segundo"
+ },
+ "inherit": false,
+ "timeout": 20
+}

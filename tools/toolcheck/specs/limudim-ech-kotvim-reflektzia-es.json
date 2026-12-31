@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-g112=ref] [data-example]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/ech-kotvim-reflektzia/es/",
+ "expect": {
+  "selector": "[data-g112=ref] [data-status]",
+  "contains": "El esquema está listo. Edítelo"
+ },
+ "inherit": false
+}

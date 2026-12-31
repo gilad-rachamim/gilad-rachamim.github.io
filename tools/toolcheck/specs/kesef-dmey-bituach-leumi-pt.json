@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/dmey-bituach-leumi/pt/",
+ "steps": [
+  {
+   "fill": "#g94-gross",
+   "value": "10002"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Desconto do empregado: 608.71 ₪ por mês"
+ },
+ "inherit": false,
+ "timeout": 20
+}

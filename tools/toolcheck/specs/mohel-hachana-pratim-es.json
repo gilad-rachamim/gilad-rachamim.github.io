@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/mohel/hachana/pratim/es/",
+ "steps": [
+  {
+   "fill": "#pt-week",
+   "value": "5"
+  },
+  {
+   "fill": "#pt-bw",
+   "value": "5"
+  },
+  {
+   "fill": "#pt-lw",
+   "value": "5"
+  },
+  {
+   "fill": "#pt-note",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#pt-city",
+   "value": "Ana"
+  },
+  {
+   "fill": "#pt-name",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "El peso más reciente es igual "
+ },
+ "inherit": false,
+ "timeout": 20
+}

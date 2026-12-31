@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/kehila/trumot/pt/",
+ "steps": [
+  {
+   "fill": "#tr-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tr-what",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tr-sum",
+   "value": "5"
+  },
+  {
+   "fill": "#tr-list > div:nth-child(1) > div:nth-child(4) > input:nth-child(1)",
+   "value": "5"
+  },
+  {
+   "fill": "#tr-list > div:nth-child(2) > div:nth-child(6) > input:nth-child(1)",
+   "value": "5"
+  },
+  {
+   "fill": "#tr-list > div:nth-child(3) > div:nth-child(4) > input:nth-child(1)",
+   "value": "5"
+  },
+  {
+   "click": "#tr-demo-x"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Nenhuma promessa ainda. Regist"
+ },
+ "inherit": false,
+ "timeout": 20
+}

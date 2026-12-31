@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/dapim-super-al/es/",
+ "steps": [
+  {
+   "fill": "#dp-c1-0",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#dp-c1-1",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#dp-c1-2",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#dp-c1-3",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#dp-c1-4",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#dp-c2-0",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Guardado en este dispositivo"
+ },
+ "inherit": false,
+ "timeout": 20
+}

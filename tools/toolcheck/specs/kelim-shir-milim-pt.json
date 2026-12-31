@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/milim/pt/",
+ "steps": [
+  {
+   "click": "#sm-new"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Música sem título"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": "#g110d-date",
+   "value": "2027-01-07"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mofaei-hayareach/fr/",
+ "expect": {
+  "selector": ".g110d-out",
+  "contains": "Nouvelle lune (molad)"
+ },
+ "inherit": false
+}

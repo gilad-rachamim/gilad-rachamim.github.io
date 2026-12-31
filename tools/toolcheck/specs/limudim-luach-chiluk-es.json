@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/luach-chiluk/es/",
+ "steps": [
+  {
+   "select": "#g101i-range",
+   "value": "10"
+  },
+  {
+   "select": "#g101i-by",
+   "value": "2"
+  },
+  {
+   "select": "#g101i-n",
+   "value": "40"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Divisor \\ Cociente\t10\t20\t30\t40\t50\t60\t70\t80\t90\t100"
+ },
+ "inherit": false,
+ "timeout": 20
+}

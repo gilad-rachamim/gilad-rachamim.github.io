@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/milot-yachas/en/",
+ "steps": [
+  {
+   "select": "#g106-w",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "I am\toti"
+ },
+ "inherit": false,
+ "timeout": 20
+}

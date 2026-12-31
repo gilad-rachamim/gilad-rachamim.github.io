@@ -1,0 +1,34 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/gpu/pt/",
+ "steps": [
+  {
+   "select": "#gp-fam",
+   "value": "geforce"
+  },
+  {
+   "select": "#gp-min",
+   "value": "12"
+  },
+  {
+   "select": "#gp-cc",
+   "value": "7.5"
+  },
+  {
+   "select": "#gp-sort",
+   "value": "bw"
+  },
+  {
+   "fill": "#gp-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Nenhuma placa atende a todos o"
+ },
+ "inherit": false,
+ "timeout": 20
+}

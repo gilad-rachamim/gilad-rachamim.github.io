@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/mismach/bitul-iska/en/",
+ "steps": [
+  {
+   "fill": "#md-price",
+   "value": "252"
+  },
+  {
+   "select": "#md-how",
+   "value": "mail"
+  },
+  {
+   "fill": "#md-pid",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-phone",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-addr",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-num",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "1. Stop all charges within 6 b"
+ },
+ "inherit": false,
+ "timeout": 20
+}

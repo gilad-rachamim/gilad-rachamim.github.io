@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/la-yoledet/en/",
+ "steps": [
+  {
+   "select": "#g101g-who",
+   "value": "b"
+  },
+  {
+   "select": "#g101g-bud",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Taking the older kids to the p"
+ },
+ "inherit": false,
+ "timeout": 20
+}

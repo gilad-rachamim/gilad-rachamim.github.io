@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/eruim/midat-tabaat/pt/",
+ "steps": [
+  {
+   "fill": "#rt-circ",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Digite uma circunferência em m"
+ },
+ "inherit": false,
+ "timeout": 20
+}

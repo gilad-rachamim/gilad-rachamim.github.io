@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/hatzharat-briut/fr/",
+ "steps": [
+  {
+   "fill": "#g73-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-tz",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-parent",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-act",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-allergy",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-meds",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(19) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "La déclaration est prête. Reli"
+ },
+ "inherit": false,
+ "timeout": 20
+}

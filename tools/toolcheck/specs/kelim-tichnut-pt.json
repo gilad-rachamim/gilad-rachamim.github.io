@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/pt/",
+ "steps": [
+  {
+   "fill": "#shutafim > form:nth-child(6) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sh-note",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sh-name",
+   "value": "Ana"
+  },
+  {
+   "click": "#shutafim > div:nth-child(5) > div:nth-child(1) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "0584049049"
+ },
+ "inherit": false,
+ "timeout": 20
+}

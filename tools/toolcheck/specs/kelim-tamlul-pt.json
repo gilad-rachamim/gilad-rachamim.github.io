@@ -1,0 +1,33 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tamlul/pt/",
+ "steps": [
+  {
+   "upload": "#tl-file",
+   "file": "fixtures/tamlul-speech.wav"
+  },
+  {
+   "select": "#tl-lang",
+   "value": "en"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Enviando para a nuvem…"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "heavy": [
+  {
+   "block": "https://gilad-hub.gilad4049.workers.dev/tamlul/run*",
+   "error": {
+    "selector": "main",
+    "matches": "⚠️\\ Não\\ conseguimos\\ conectar\\ ao",
+    "matches_pt": "⚠️\\ Não\\ conseguimos\\ conectar\\ ao"
+   },
+   "within": 60
+  }
+ ]
+}

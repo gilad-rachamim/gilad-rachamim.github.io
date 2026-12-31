@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/miluim/tagmul/pt/",
+ "steps": [
+  {
+   "click": "#tg-tool > div:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Adiantamento mensal do Bituach"
+ },
+ "inherit": false,
+ "timeout": 20
+}

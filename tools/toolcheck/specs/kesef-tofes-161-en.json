@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tofes-161/en/",
+ "steps": [
+  {
+   "fill": "#g73-salary",
+   "value": "5"
+  },
+  {
+   "fill": "#g73-years",
+   "value": "5"
+  },
+  {
+   "fill": "#g73-sum",
+   "value": "5"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(8) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Calculated."
+ },
+ "inherit": false,
+ "timeout": 20
+}

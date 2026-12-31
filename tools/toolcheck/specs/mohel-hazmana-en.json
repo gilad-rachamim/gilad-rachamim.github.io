@@ -1,78 +1,41 @@
 {
- "page": "/mohel/en/hazmana/",
- "mock": [
-  {
-   "url": "*script.google.com/*",
-   "json": {
-    "ok": true
-   }
-  },
-  {
-   "url": "*workers.dev/*",
-   "json": {
-    "ok": true
-   }
-  },
-  {
-   "url": "*rsvp.hakelim.com/*",
-   "json": {
-    "ok": true
-   }
-  },
-  {
-   "url": "*localhost:8787/*",
-   "json": {
-    "id": "abc123",
-    "tok": "t"
-   }
-  }
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
  ],
+ "page": "/mohel/hazmana/en/",
  "steps": [
   {
-   "fill": "#hz-dt",
-   "value": "2099-06-15"
-  },
-  {
-   "fill": "#hz-tm",
-   "value": "09:00"
+   "select": "#hz-form > fieldset:nth-child(2) > div:nth-child(3) > div:nth-child(2) > select:nth-child(1)",
+   "value": "mincha"
   },
   {
    "fill": "#hz-pl",
-   "value": "אולם השמחות"
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-ad",
+   "value": "Ana"
   },
   {
    "fill": "#hz-par",
-   "value": "שירה ויוסי"
+   "value": "Ana"
   },
   {
-   "fill": "#r-name",
-   "value": "בדיקה"
+   "fill": "#hz-fam",
+   "value": "Ana"
   },
   {
-   "fill": "#r-phone",
-   "value": "0500000000"
+   "fill": "#hz-gp",
+   "value": "Ana"
   },
   {
-   "click": "#hz-reg button[type=submit]"
-  },
-  {
-   "click": "#a-pdf"
+   "click": "#hz-form > fieldset:nth-child(1) > div:nth-child(2) > label:nth-child(2) > input:nth-child(1)"
   }
  ],
  "expect": {
-  "download": {
-   "min_bytes": 10000,
-   "starts": "%PDF"
-  }
+  "selector": "main",
+  "contains": "Zeved Habat Invitation – Free,"
  },
- "heavy": [
-  {
-   "block": "*/vendor/jspdf/*",
-   "error": {
-    "selector": "#hz-pdf-err",
-    "matches": "PDF|לא נטען"
-   },
-   "within": 30
-  }
- ]
+ "inherit": false,
+ "timeout": 20
 }

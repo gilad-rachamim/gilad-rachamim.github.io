@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/teudat-nisuin/pt/",
+ "steps": [
+  {
+   "select": "#f-case",
+   "value": "abroad"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Cópia certificada da certidão "
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": "[data-sec]",
+   "value": "15"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mehirut-hakol/pt/",
+ "expect": {
+  "selector": "[data-dist]",
+  "contains": "O relâmpago estava a cerca de"
+ },
+ "inherit": false
+}

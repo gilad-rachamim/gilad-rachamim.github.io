@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shikum/yoman/pt/",
+ "steps": [
+  {
+   "select": "#yo-how",
+   "value": "E-mail"
+  },
+  {
+   "fill": "#yo-to",
+   "value": "Ana"
+  },
+  {
+   "fill": "#yo-who",
+   "value": "Ana"
+  },
+  {
+   "fill": "#yo-what",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#yo-ref",
+   "value": "Ana"
+  },
+  {
+   "fill": "#yo-next",
+   "value": "Ana"
+  },
+  {
+   "click": "#yo-demo-x"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ainda não há trâmites. Anote o"
+ },
+ "inherit": false,
+ "timeout": 20
+}

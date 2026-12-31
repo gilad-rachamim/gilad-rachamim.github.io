@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/anglit/kita-gimel/pt/",
+ "steps": [
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(8) > div:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(9) > div:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(10) > div:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "#g102-s0 > ol:nth-child(3) > li:nth-child(1) > div:nth-child(3) > button:nth-child(4)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Digite ou escolha uma resposta"
+ },
+ "inherit": false,
+ "timeout": 20
+}

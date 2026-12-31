@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/gil-prisha/pt/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > select:nth-child(1)",
+   "value": "m"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Idade de aposentadoria: 67 anos · Data: 15.3.2035"
+ },
+ "inherit": false,
+ "timeout": 20
+}

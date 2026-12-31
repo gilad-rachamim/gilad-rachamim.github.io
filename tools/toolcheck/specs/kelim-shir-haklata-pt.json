@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/haklata/pt/",
+ "steps": [
+  {
+   "click": "#sh-parts > div:nth-child(1) > span:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Não há acesso ao microfone. Pe"
+ },
+ "inherit": false,
+ "timeout": 20
+}

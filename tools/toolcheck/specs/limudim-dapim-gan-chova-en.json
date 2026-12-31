@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/dapim/gan-chova/en/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "count"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > select:nth-child(1)",
+   "value": "2"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Count the pictures and circle "
+ },
+ "inherit": false,
+ "timeout": 20
+}

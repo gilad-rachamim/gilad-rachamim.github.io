@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/chufshat-leida-lagever/en/",
+ "steps": [
+  {
+   "select": "#g102b-time",
+   "value": "eve"
+  },
+  {
+   "select": "#g102b-week",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Absence after the birth: up to 09/12/2026"
+ },
+ "inherit": false,
+ "timeout": 20
+}

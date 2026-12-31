@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": "#g110d-date",
+   "value": "2027-01-07"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mofaei-hayareach/pt/",
+ "expect": {
+  "selector": ".g110d-out",
+  "contains": "Lua nova (molad)"
+ },
+ "inherit": false
+}

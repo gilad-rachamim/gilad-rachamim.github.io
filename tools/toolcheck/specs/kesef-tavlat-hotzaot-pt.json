@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tavlat-hotzaot/pt/",
+ "steps": [
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > label:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > label:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tv-groups > section:nth-child(1) > ul:nth-child(2) > li:nth-child(3) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "#tv > div:nth-child(1) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Não há dados salvos do mês ant"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/shaon-olami/pt/",
+ "steps": [
+  {
+   "select": "#so-add",
+   "value": "abu-dhabi"
+  },
+  {
+   "select": "#so-base",
+   "value": "new-york"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Em Nova York são"
+ },
+ "inherit": false,
+ "timeout": 20
+}

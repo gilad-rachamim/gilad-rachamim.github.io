@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/bat-mitzva/fr/",
+ "steps": [
+  {
+   "select": "#g101g-who",
+   "value": "s"
+  },
+  {
+   "select": "#g101g-bud",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Un petit livre de Psaumes à gl"
+ },
+ "inherit": false,
+ "timeout": 20
+}

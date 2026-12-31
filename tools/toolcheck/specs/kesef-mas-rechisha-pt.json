@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/mas-rechisha/pt/",
+ "steps": [
+  {
+   "click": "#mr-quick > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "De acordo com a tabela, não há"
+ },
+ "inherit": false,
+ "timeout": 20
+}

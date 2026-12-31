@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-ex=\"5,5,5\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/sugei-meshulashim/fr/",
+ "expect": {
+  "selector": "#g110e-out",
+  "contains": "Triangle Aigu, équilatéral. An"
+ },
+ "inherit": false
+}
