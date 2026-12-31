@@ -48,7 +48,7 @@
       <ul class="pk-e" id="pk-e"></ul>
     </div>
   </div>
-  <p class="disclaimer">The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change – if something doesn’t work, paste the error into the<a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. Commands marked ⚠️ change something on your computer: read them before running.</p>
+  <p class="disclaimer">The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change – if something doesn’t work, paste the error into the <a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. Commands marked ⚠️ change something on your computer: read them before running.</p>
   <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="GPU command generator: nvidia-smi, Docker, PyTorch and nvcc, with every part explained in plain English. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
 </div>
 <!--seo-txt-->
@@ -57,7 +57,7 @@
   <p>Want to see who is using the card’s memory, run Docker with a GPU, install a PyTorch build that sees CUDA, or compile and profile a kernel? Choose what you want to do, fill in a few details and get a ready command for Linux or Windows.</p>
   <h3>Understand, don’t just copy</h3>
   <p>Every part of the command is explained: what the flag does and why it is there. Commands that change something on your computer, such as limiting power or killing a process, carry a warning so you read them before running.</p>
-  <p>The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change. If something fails, paste the error into the<a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. And to check how much memory you need: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
+  <p>The commands were checked against the NVIDIA, Docker and PyTorch documentation, but versions change. If something fails, paste the error into the <a class="gold" href="/kelim/tichnut/shgiot/">error explainer (Hebrew)</a>. And to check how much memory you need: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>.</p>
   <h3>Which system</h3>
   <p>Choose Linux, WSL, Mac or Windows (PowerShell), and the command comes out in the right syntax for your system. You can search by what you want to do, for example "memory" or "docker", and "Copy" copies the command exactly as it is.</p>
   <h3>Commands worth knowing</h3>
@@ -83,7 +83,7 @@
     <li><strong>Docker without the Toolkit.</strong> The flag <code>--gpus all</code> does not work until you install the NVIDIA Container Toolkit and restart Docker.</li>
     <li><strong>Memory that stays occupied.</strong> A stuck Python process keeps holding memory. nvidia-smi shows its number (PID), and you close it with<code>kill</code> on Linux or<code>Stop-Process</code> in PowerShell.</li>
   </ul>
-  <p>The generator is free, with no sign-up and no ads. Before running a model, it is worth checking how fast it will write with the<a class="gold" href="/kelim/tichnut/mehirut/">tokens per second calculator (Hebrew)</a>.</p>
+  <p>The generator is free, with no sign-up and no ads. Before running a model, it is worth checking how fast it will write with the <a class="gold" href="/kelim/tichnut/mehirut/">tokens per second calculator (Hebrew)</a>.</p>
 <h3>What to check when the card is "not visible"</h3>
   <p>Work from the bottom up. First <code>nvidia-smi</code>: if it doesn’t work, the problem is in the driver and there is no point checking anything else. Next, test Docker with <code>--gpus all</code>, if you work in a container. Only at the end check PyTorch with <code>torch.cuda.is_available()</code>. That way you know exactly which layer has the problem instead of reinstalling everything.</p>
 </section>

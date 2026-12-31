@@ -35,7 +35,7 @@
     <div class="tp-add">
       <label for="tp-paste">Collez depuis Excel, Google Sheets ou votre téléphone</label>
       <textarea id="tp-paste" rows="4" dir="auto" placeholder="Moché Cohen	050-1234567	moshe@gmail.com	https://... Rahel Lévy	052-7654321	rachel@gmail.com"></textarea>
-      <p class="es-hint">Une ligne par personne. Les colonnes : <b>nom, téléphone, e-mail</b>, et aussi <b>lien personnel</b> et<b>note</b>. Toutes ne sont pas obligatoires et l’ordre n’a pas d’importance : e-mail et téléphone sont reconnus automatiquement.</p>
+      <p class="es-hint">Une ligne par personne. Les colonnes : <b>nom, téléphone, e-mail</b>, et aussi <b>lien personnel</b> et <b>note</b>. Toutes ne sont pas obligatoires et l’ordre n’a pas d’importance : e-mail et téléphone sont reconnus automatiquement.</p>
       <div class="tp-row">
         <button class="btn btn-gold btn-sm" type="button" id="tp-add-paste">Ajouter à la liste</button>
         <label class="btn btn-line btn-sm tp-file">📄 Importer un fichier CSV<input type="file" id="tp-csv" accept=".csv,.txt,text/csv,text/plain"></label>
@@ -54,7 +54,7 @@
       </form>
       <p class="tp-msg" id="tp-add-msg" role="status" aria-live="polite"></p>
       <details class="tp-how"><summary>Comment exporter une liste depuis Google Contacts ?</summary>
-        <p>Allez sur<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, sélectionnez un libellé (par exemple « Clients »), puis dans le menu ⋮ choisissez <b>Exporter</b> ← <b>Google CSV</b>. Importez ensuite le fichier téléchargé ici avec le bouton « Importer un fichier CSV ». Nom, téléphone et e-mail sont remplis tout seuls.</p>
+        <p>Allez sur <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, sélectionnez un libellé (par exemple « Clients »), puis dans le menu ⋮ choisissez <b>Exporter</b> → <b>Google CSV</b>. Importez ensuite le fichier téléchargé ici avec le bouton « Importer un fichier CSV ». Nom, téléphone et e-mail sont remplis tout seuls.</p>
       </details>
     </div>
 
@@ -121,7 +121,7 @@
     </div>
 
     <div class="tp-mode" data-mode="bcc" hidden>
-      <p class="tp-note">📌 Un seul e-mail, tous les destinataires en<b>copie cachée (Cci)</b>: personne ne voit les adresses des autres. Pas de nom personnel ici : {nom}, {lien} et {note} restent vides. Vous voulez un nom personnel ? « E-mail personnel ».</p>
+      <p class="tp-note">📌 Un seul e-mail, tous les destinataires en <b>copie cachée (Cci)</b>: personne ne voit les adresses des autres. Pas de nom personnel ici : {nom}, {lien} et {note} restent vides. Vous voulez un nom personnel ? « E-mail personnel ».</p>
       <div class="es-row">
         <div class="field"><label for="tp-me">Votre e-mail (dans le champ « À »)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
         <div class="field"><label for="tp-grp">Nombre par e-mail</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
@@ -133,7 +133,7 @@
     <div class="tp-mode" data-mode="acc" hidden>
       <div class="tp-partner-in" id="tp-acc-out">
         <p class="tp-note">✉️ <b>Un vrai envoi depuis le compte de l’entreprise, en un clic :</b> Chaque client reçoit un e-mail personnel avec son nom et son lien ; il part de votre Gmail et figure dans vos « Messages envoyés ». Sans ouvrir les e-mails un à un. Selon les quotas de Google : jusqu’à environ 100 destinataires par jour avec Gmail ordinaire, et environ 1 500 avec Google Workspace.</p>
-        <p class="lead2">Cela fait partie du<a class="gold" href="#tp-partner-h">partenariat du projet</a>. L’envoi s’exécute dans votre compte Google, avec un petit code installé une seule fois, et aucun e-mail ne passe par le site.</p>
+        <p class="lead2">Cela fait partie du <a class="gold" href="#tp-partner-h">partenariat du projet</a>. L’envoi s’exécute dans votre compte Google, avec un petit code installé une seule fois, et aucun e-mail ne passe par le site.</p>
         <form class="tp-pcode" id="tp-pcode" novalidate>
           <div class="field"><label for="tp-pc">Le code de partenaire du projet que j’ai reçu</label><input id="tp-pc" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
           <button class="btn btn-gold btn-sm" type="submit">Ouvrir</button>
@@ -147,7 +147,7 @@
             <li>Ouvrez <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> dans le compte Google de l’entreprise. Un nouveau projet s’ouvre.</li>
             <li>Effacez ce qui y est écrit et collez le code : <button class="btn btn-line btn-sm" type="button" id="tp-copy-code">Copier le code</button> <span class="tp-msg" id="tp-code-msg" role="status"></span></li>
             <li>Enregistrez (💾), choisissez en haut la fonction <b>setup</b> et cliquez sur <b>Exécuter</b>. Google demandera d’autoriser l’envoi d’e-mails en votre nom : acceptez.</li>
-            <li><b>Déployer</b> ← <b>Nouveau déploiement</b> → type : <b>Application Web</b>. « Exécuter en tant que » : moi. « Qui a accès » : <b>Tout le monde</b>. Déployer, puis copiez l’adresse de l’application Web.</li>
+            <li><b>Déployer</b> → <b>Nouveau déploiement</b> → type : <b>Application Web</b>. « Exécuter en tant que » : moi. « Qui a accès » : <b>Tout le monde</b>. Déployer, puis copiez l’adresse de l’application Web.</li>
             <li>Collez-la ici :</li>
           </ol>
           <textarea id="tp-code" rows="6" dir="ltr" readonly hidden aria-label="Code d’envoi"></textarea>
@@ -210,7 +210,7 @@
   </section>
 
   <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un outil gratuit pour envoyer un message personnel à tous vos clients, par WhatsApp et par e-mail, directement depuis une liste Excel :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami qui a une entreprise</a></div>
-  <p class="disclaimer">La liste et les messages restent uniquement dans votre navigateur, sur cet appareil, et ne sont pas envoyés au site. Fait partie des<a class="gold" href="/esek/fr/">outils pour petites entreprises</a>. Il manque quelque chose ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+  <p class="disclaimer">La liste et les messages restent uniquement dans votre navigateur, sur cet appareil, et ne sont pas envoyés au site. Fait partie des <a class="gold" href="/esek/fr/">outils pour petites entreprises</a>. Il manque quelque chose ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
 </div>
 
 <!--seo-txt-->

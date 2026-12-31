@@ -39,12 +39,12 @@
       <h2>Setup, one time, about 5 minutes</h2>
       <p class="hint">The code runs in your office’s Google account, and the files are saved only in your Drive. The tools site just serves the pages.</p>
       <ol class="cd-steps">
-        <li>Go to<a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> with the office’s Google account. It opens a <b>New project</b>.</li>
+        <li>Go to <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> with the office’s Google account. It opens a <b>New project</b>.</li>
         <li>Click <button class="btn btn-gold btn-sm" type="button" id="cd-copy-code">Copy the code</button>, delete what is in the editor, and paste. Save (Ctrl+S).
           <span class="msg" id="cd-code-msg"></span><textarea id="cd-code" readonly hidden aria-label="The code to copy"></textarea>
           <span class="hint">Want to read it first? <a class="gold" href="/assets/cheshbon-tik-script.txt" target="_blank" rel="noopener">The full code</a>, about 200 lines with comments in Hebrew.</span></li>
-        <li>At the top, choose the function <code>setup</code> and click <b>Run</b> (Run). Google will ask for permission: <b>Review permissions</b> ← choose the account ← "Google hasn’t verified this app" ← <b>Advanced</b> ← <b>Go to the project</b> ← tick <b>"Select all"</b> ← <b>Continued</b>. It is important to tick everything: without it, emails (reminders and "I’m done uploading") are not sent. This happens because it is your own code, not an app from a store. The permissions: Drive and the spreadsheet, sending email from your account (for reminders and "I’m done uploading") and scheduling.</li>
-        <li><b>Deploy</b> (Deploy) ← <b>New deployment</b> → type: <b>Web app</b> (Web app). "Execute as": <b>Me</b>. "Who has access": <b>Anyone</b> (Anyone). Click <b>to deploy</b>. Google will again ask to <b>Authorize access</b>: approve exactly as in step 3. At the end, click <b>Copy</b> next to the address ending in<code>/exec</code>.</li>
+        <li>At the top, choose the function <code>setup</code> and click <b>Run</b> (Run). Google will ask for permission: <b>Review permissions</b> → choose the account → "Google hasn’t verified this app" → <b>Advanced</b> → <b>Go to the project</b> → tick <b>"Select all"</b> → <b>Continued</b>. It is important to tick everything: without it, emails (reminders and "I’m done uploading") are not sent. This happens because it is your own code, not an app from a store. The permissions: Drive and the spreadsheet, sending email from your account (for reminders and "I’m done uploading") and scheduling.</li>
+        <li><b>Deploy</b> (Deploy) → <b>New deployment</b> → type: <b>Web app</b> (Web app). "Execute as": <b>Me</b>. "Who has access": <b>Anyone</b> (Anyone). Click <b>to deploy</b>. Google will again ask to <b>Authorize access</b>: approve exactly as in step 3. At the end, click <b>Copy</b> next to the address ending in<code>/exec</code>.</li>
         <li>Paste it here, type the office name, and you’re done.</li>
       </ol>
     </form>
@@ -72,7 +72,7 @@
     </form>
     <div class="k-form cd-adv" id="cd-office-adv" hidden>
       <h2>Office tools for project partners</h2>
-      <p class="hint" id="cd-upgrade" hidden>⬆ A new code version is available (6): a VAT report drawer – "Done" for each period and a ZIP of that period only (plus price quotes with client approval from version 5). Copy the code above again, paste it over the old one, save, and then <b>Deploy ← Manage deployments ← Edit ← New version ← Deploy</b>. Google will ask for one more permission (for email and scheduling). The address stays the same.</p>
+      <p class="hint" id="cd-upgrade" hidden>⬆ A new code version is available (6): a VAT report drawer – "Done" for each period and a ZIP of that period only (plus price quotes with client approval from version 5). Copy the code above again, paste it over the old one, save, and then <b>Deploy → Manage deployments → Edit → New version → Deploy</b>. Google will ask for one more permission (for email and scheduling). The address stays the same.</p>
       <div class="chips"><label><input type="checkbox" id="cd-remind"> Automatic email reminder on the 1st of each month to every client who is still missing something</label></div>
       <div class="field"><label for="cd-paste">Open many clients at once: paste from Excel, one line per client (name, plus email and "business" if you have them)</label><textarea id="cd-paste" spellcheck="false"></textarea></div>
       <button class="btn btn-line btn-sm" type="button" id="cd-import">Open files for the whole list</button>
@@ -150,7 +150,7 @@
           <li><b>Automatic receipt reading:</b> the client takes a photo, and the amount, date and business name fill in by themselves.</li>
           <li><b>Automatic email reminders</b> on the 1st of each month, to every client who is still missing something.</li>
           <li><b>Personal drawers for each client</b> and special requests ("Letter from the second employer").</li>
-          <li><b>A full file in one click</b> (sorted ZIP), <b>Client import from Excel</b> and<b>Documents to sign</b>.</li>
+          <li><b>A full file in one click</b> (sorted ZIP), <b>Client import from Excel</b> and <b>Documents to sign</b>.</li>
         </ul>
         <a class="btn btn-line" href="https://wa.me/972584049049?text=Hello%20Gilad%20Rachamim%2C%20I%27m%20an%20accountant%20and%20would%20love%20a%20partnership%20in%20the%20project%20at%20the%20180%20%E2%82%AA%20level%20%28the%20client%20portal%29" target="_blank" rel="noopener">Choose ₪180</a>
       </div>

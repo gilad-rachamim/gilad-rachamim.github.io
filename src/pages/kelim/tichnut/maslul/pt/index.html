@@ -94,7 +94,7 @@
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en2"> Feito</label>
       <h3>A hierarquia de memória</h3>
-      <p>Registradores (os mais rápidos, privados de cada thread) ← memória compartilhada (compartilhada pelo block, no chip) ← memória global (a VRAM, grande e relativamente lenta).</p>
+      <p>Registradores (os mais rápidos, privados de cada thread) → memória compartilhada (compartilhada pelo block, no chip) → memória global (a VRAM, grande e relativamente lenta).</p>
       <p class="ms-con"><b>coalescing</b> – quando as 32 threads de um warp leem endereços consecutivos, a placa junta tudo em uma única leitura. Uma leitura "espalhada" pode ser várias vezes mais lenta.</p>
       <div class="ms-ex"><b>Para refletir:</b> Na multiplicação de matrizes, por que carregar um "tile" na memória compartilhada antes de calcular?
         <details class="ms-ans"><summary>Resposta</summary>Porque cada valor é lido várias vezes por threads diferentes. Você o carrega uma vez da memória global, lenta, para a memória compartilhada, rápida, e todos leem dali. Isso reduz o número de acessos à memória global por um fator do tamanho do tile.</details></div>

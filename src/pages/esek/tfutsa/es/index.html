@@ -36,7 +36,7 @@
       <label for="tp-paste">Pegar desde Excel, Google Sheets o el celular</label>
       <textarea id="tp-paste" rows="4" dir="auto" placeholder="Moshé Cohen	050-1234567	moshe@gmail.com	https://...
 Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
-      <p class="es-hint">Una línea por persona. Las columnas: <b>nombre, teléfono, correo</b>, y también puede agregar <b>enlace personal</b> y<b>nota</b>. No son todas obligatorias y el orden no importa: el correo y el teléfono se reconocen solos.</p>
+      <p class="es-hint">Una línea por persona. Las columnas: <b>nombre, teléfono, correo</b>, y también puede agregar <b>enlace personal</b> y <b>nota</b>. No son todas obligatorias y el orden no importa: el correo y el teléfono se reconocen solos.</p>
       <div class="tp-row">
         <button class="btn btn-gold btn-sm" type="button" id="tp-add-paste">Agregar a la lista</button>
         <label class="btn btn-line btn-sm tp-file">📄 Importar un archivo CSV<input type="file" id="tp-csv" accept=".csv,.txt,text/csv,text/plain"></label>
@@ -55,7 +55,7 @@ Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
       </form>
       <p class="tp-msg" id="tp-add-msg" role="status" aria-live="polite"></p>
       <details class="tp-how"><summary>¿Cómo sacar una lista de los Contactos de Google?</summary>
-        <p>Entre en <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, seleccione una etiqueta (por ejemplo, <span lang="he" dir="rtl">“</span>Clientes<span lang="he" dir="rtl">”</span>) y en el menú <span lang="he" dir="rtl">⋮</span> elija <b>Exportar</b> <span lang="he" dir="rtl">←</span> <b>Google CSV</b>. Importe aquí el archivo descargado con el botón <span lang="he" dir="rtl">“</span>Importar un archivo CSV<span lang="he" dir="rtl">”.</span> El nombre, el teléfono y el correo entran solos.</p>
+        <p>Entre en <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, seleccione una etiqueta (por ejemplo, <span lang="he" dir="rtl">“</span>Clientes<span lang="he" dir="rtl">”</span>) y en el menú <span lang="he" dir="rtl">⋮</span> elija <b>Exportar</b> → <b>Google CSV</b>. Importe aquí el archivo descargado con el botón <span lang="he" dir="rtl">“</span>Importar un archivo CSV<span lang="he" dir="rtl">”.</span> El nombre, el teléfono y el correo entran solos.</p>
       </details>
     </div>
 
@@ -122,7 +122,7 @@ Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
     </div>
 
     <div class="tp-mode" data-mode="bcc" hidden>
-      <p class="tp-note">📌 Un solo correo, con todos los destinatarios en<b>copia oculta (CCO)</b>: nadie ve las direcciones de los demás. Aquí no hay nombre personal, por eso {nombre}, {enlace} y {nota} salen vacíos. ¿Quiere un nombre personal? Use <span lang="he" dir="rtl">“</span>Correo personal<span lang="he" dir="rtl">”.</span></p>
+      <p class="tp-note">📌 Un solo correo, con todos los destinatarios en <b>copia oculta (CCO)</b>: nadie ve las direcciones de los demás. Aquí no hay nombre personal, por eso {nombre}, {enlace} y {nota} salen vacíos. ¿Quiere un nombre personal? Use <span lang="he" dir="rtl">“</span>Correo personal<span lang="he" dir="rtl">”.</span></p>
       <div class="es-row">
         <div class="field"><label for="tp-me">Su correo (en el campo <span lang="he" dir="rtl">“</span>Para<span lang="he" dir="rtl">”</span>)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
         <div class="field"><label for="tp-grp">Cuántos en cada correo</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
@@ -148,7 +148,7 @@ Rajel Levy	052-7654321	rachel@gmail.com"></textarea>
             <li>Abra <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> en la cuenta de Google del negocio. Se abre un proyecto nuevo.</li>
             <li>Borre lo que está escrito allí y pegue el código: <button class="btn btn-line btn-sm" type="button" id="tp-copy-code">Copiar el código</button> <span class="tp-msg" id="tp-code-msg" role="status"></span></li>
             <li>Guarde (💾), elija arriba la función <b>setup</b> y toque <b>Ejecutar</b>. Google pedirá autorizar el permiso para enviar correo en su nombre: autorícelo.</li>
-            <li><b>Implementar</b> <span lang="he" dir="rtl">←</span> <b>Nueva implementación</b> <span lang="he" dir="rtl">→</span> tipo: <b>Aplicación web</b>. <span lang="he" dir="rtl">“</span>Ejecutar como<span lang="he" dir="rtl">”:</span> Yo. <span lang="he" dir="rtl">“</span>Quién tiene acceso<span lang="he" dir="rtl">”:</span> <b>Cualquier persona</b>. Implemente y copie la URL de la aplicación web.</li>
+            <li><b>Implementar</b> → <b>Nueva implementación</b> <span lang="he" dir="rtl">→</span> tipo: <b>Aplicación web</b>. <span lang="he" dir="rtl">“</span>Ejecutar como<span lang="he" dir="rtl">”:</span> Yo. <span lang="he" dir="rtl">“</span>Quién tiene acceso<span lang="he" dir="rtl">”:</span> <b>Cualquier persona</b>. Implemente y copie la URL de la aplicación web.</li>
             <li>Péguela aquí:</li>
           </ol>
           <textarea id="tp-code" rows="6" dir="ltr" readonly hidden aria-label="Código de envío"></textarea>
