@@ -103,7 +103,7 @@
 .tp-rank{border:1px solid var(--gold-soft);border-radius:16px;padding:.9rem 1rem;margin-bottom:1rem;background:rgba(216,179,95,.06)}
 .tp-rank-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;color:var(--body)}
 .tp-rank-pts{font-size:1.7rem;font-weight:700;color:var(--gold)}
-.tp-bar{height:.7rem;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:.6rem 0 .4rem}
+.tp-bar{height:.7rem;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden;margin:.6rem 0 .4rem}
 .tp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3d48a);border-radius:99px}
 .tp-next{color:var(--cream);font-weight:600;margin:.2rem 0}
 .tp-rank .acts,.tp-cert .acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}

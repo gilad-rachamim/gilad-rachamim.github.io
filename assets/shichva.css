@@ -19,7 +19,7 @@
 .sh-hero{text-align:center;padding:1rem 0 .6rem}
 .sh-count{font-family:var(--serif);font-size:1.5rem;color:var(--cream)}
 .sh-count b{color:var(--gold);font-size:2.6rem;display:block;line-height:1.1}
-.sh-prog{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:.6rem auto .2rem;max-width:420px}
+.sh-prog{height:10px;background:rgba(128,128,128,.22);border-radius:99px;overflow:hidden;margin:.6rem auto .2rem;max-width:420px}
 .sh-prog span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));border-radius:99px}
 .sh-tl,.sh-tasks,.sh-clist,.sh-mlist,.sh-codes,.sh-folders{list-style:none;margin:0;padding:0}
 .sh-tl li,.sh-mlist li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)}

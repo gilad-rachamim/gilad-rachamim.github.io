@@ -10,7 +10,7 @@
 #sd-drop{border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;text-align:center;color:var(--muted)}
 #sd-drop.on{border-color:var(--gold);background:rgba(201,165,92,.08);color:var(--cream)}
 #sd-drop b{display:block;color:var(--cream);font-size:1.1rem;margin-bottom:.2rem}
-.sd-barw{height:12px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin:.8rem 0}
+.sd-barw{height:12px;border-radius:8px;background:rgba(128,128,128,.22);overflow:hidden;margin:.8rem 0}
 #sd-bar{height:100%;width:0;background:var(--cta);transition:width .2s}
 #sd-bar.ind{animation:sdpulse 1.2s ease-in-out infinite alternate}
 @keyframes sdpulse{from{opacity:.35}to{opacity:1}}

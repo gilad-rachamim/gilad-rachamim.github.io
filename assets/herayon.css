@@ -11,7 +11,7 @@
 .hr-big .hd,.bz-row .hd{color:var(--gold-hi)}
 .hr-now{font-size:1.2rem;color:var(--cream);margin:1rem 0 .4rem;text-align:center}
 .hr-now b{color:var(--gold-hi)}
-.hr-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.hr-bar{height:12px;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .hr-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px}
 .hr-left{text-align:center;color:var(--body);margin:.45rem 0 1rem}
 .hr-week{display:grid;gap:.15rem;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--gold);text-decoration:none;color:var(--body);background:rgba(216,179,95,.06)}

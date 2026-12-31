@@ -13,7 +13,7 @@ body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-
 .ch-count{text-align:center;margin:.3em 0}
 .ch-count b{display:block;font-size:6rem;line-height:1;font-weight:800}
 .ch-count span{font-size:1.2rem}
-.ch-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.ch-bar{height:14px;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .ch-bar i{display:block;height:100%;background:#3ddc84}
 .ch-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.2rem;border-radius:14px;border:2px solid transparent;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:#ffe14d;color:#111a55}
 .ch a.ch-btn{color:#111a55}

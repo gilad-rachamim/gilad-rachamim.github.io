@@ -23,7 +23,7 @@
 .ts-made{margin-top:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(95,191,166,.12);border:1px solid rgba(95,191,166,.4);color:var(--cream)}
 .ts-made p{color:var(--body);font-size:.95rem;margin-top:.3rem}
 .ts-prog{margin-top:1rem}
-.ts-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;display:flex}
+.ts-bar{height:14px;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden;display:flex}
 .ts-bar i{display:block;height:100%}
 .ts-bar .d{background:var(--cta)}
 .ts-bar .t{background:var(--gold-soft)}

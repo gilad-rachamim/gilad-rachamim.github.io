@@ -793,7 +793,7 @@ body[data-site] .ch-felt .rv-cat small{color:#e8d6ae}
 /* תיקוני ניגודיות ולבן-על-לבן (17.12.2026, נמדד ב-360px) */
 @media screen{
 html:not([data-theme="dark"]) body[data-site] main :is(.tool,.k-sec) :is(.rc,.story,.dom>a,.dom>div,.sh-note,.ap-card,.give .num,.k-next,.lead-form,.k-form,.panel,.mdr,.sh-empty,.sh-list>li){background:#eef4ff}
-html:not([data-theme="dark"]) body[data-site] main .tool .bk-paper{background:#faf1da}
+html:not([data-theme="dark"]) body[data-site] main .tool .bk-paper:not(.dark){background:#faf1da}
 html:not([data-theme="dark"]) body[data-tool="kelim_home"] main :is(.o-why,.sf-card){background:#eef4ff}
 html:not([data-theme="dark"]) body[data-site] main :is(.badge.soon,.is-soon>span){color:#334155}
 html:not([data-theme="dark"]) body[data-site] .sx-tier-vip .sx-t-tag{color:#fff}
@@ -844,10 +844,16 @@ body[data-site] main :is(.pk2-inf,.pk2-eq,.rv-cat,.yn-top) small{color:#e8d6ae!i
 body[data-site] main .sb-board .pt small{color:#fff!important}
 body[data-site] main .sb-offb small{color:#dbe6ff!important}
 body[data-site] main .bg-board i{color:#0f1a10!important}
-body[data-site] main .ch-tools button:not([id$="-new"],[id$="-resign"],[class*="btn"]){color:#fff!important}
+body[data-site] main .ch-felt .ch-tools button:not([id$="-new"],[id$="-resign"],[class*="btn"]){color:#fff!important}
 body[data-site] main .pk2-acts .bc small{color:#fff!important}
 body[data-site] main p>a.bp-cta{color:#0b1f4a!important}
 body[data-site] main .g4-f button[aria-pressed="true"]{color:#fff!important}
 body[data-site] main .kt-nums :is(li,span){color:#fff!important}
 body[data-tool="apps_home"] main p.no-print>a.gold{color:#ffd23f!important}
 body[data-site] main .bk-top .bk-st.s-done{color:#0b5c45!important}
+
+/* 31.12.2026: שאריות העיצוב הכהה (לבן על לבן) בסגנונות שכתובים בתוך הדפים עצמם */
+body main :is(.ms-barw,.ha-bar,.yt-track,#mr-meter){background:rgba(128,128,128,.22)}
+body main :is(.cn-menorah,.cs-men) .c:not(.lit){background:rgba(128,128,128,.4)}
+body main .yt-card input[type]{border-color:rgba(128,128,128,.55)}
+html:not([data-theme="dark"]) body main .tz-n{color:#1d6590}
