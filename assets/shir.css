@@ -101,7 +101,7 @@
 .shr-parts .pr{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
 .shr-parts .pr b{color:var(--cream)}
 .shr-parts .pr .ok{color:#7fd1b0;font-size:.9rem}
-.shr-meter{height:.5rem;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:.5rem 0}
+.shr-meter{height:.5rem;border-radius:999px;background:rgba(128,128,128,.22);overflow:hidden;margin:.5rem 0}
 .shr-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd1b0,var(--gold),#e8846b)}
 .shr-range{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
 .shr-range input[type=range]{flex:1;min-width:10rem;accent-color:var(--gold)}
@@ -109,7 +109,7 @@
 .shr-stage{position:relative;margin:0 auto;max-width:22rem;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .shr-stage.wide{max-width:40rem}
 .shr-stage canvas{display:block;width:100%;height:auto}
-.shr-prog{height:.45rem;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:.7rem 0}
+.shr-prog{height:.45rem;border-radius:999px;background:rgba(128,128,128,.22);overflow:hidden;margin:.7rem 0}
 .shr-prog i{display:block;height:100%;width:0;background:var(--cta)}
 .shr-yt{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-top:1rem;color:var(--parchment)}
 .shr-yt ol{margin:.3rem 0 0;padding-inline-start:1.2rem}

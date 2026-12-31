@@ -7,7 +7,7 @@
 .sm-card{display:grid;gap:.3rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:14px}
 .sm-card b{color:var(--cream);font-size:1.1rem;overflow-wrap:anywhere}
 .sm-card span{color:var(--body);font-size:.95rem}
-.sm-bar{height:.6rem;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sm-bar{height:.6rem;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}
 .sm-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
 .sm-tog,.sm-pace{color:var(--body);line-height:1.6}
 .sm-tog b,.sm-pace b{color:var(--cream)}

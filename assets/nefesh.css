@@ -114,7 +114,7 @@ html[data-theme="dark"]:has(body.site-nefesh){background:#1b1a24}
 .chart{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:12rem;padding:.8rem .6rem .4rem;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .chart .col{display:grid;grid-template-rows:1fr auto auto;height:100%;align-items:end;text-align:center;gap:.2rem}
 .chart .bar{border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-soft));min-height:4px}
-.chart .bar.none{background:rgba(255,255,255,.08)}
+.chart .bar.none{background:rgba(128,128,128,.22)}
 .chart .v{font-weight:800;color:var(--cream);font-size:1rem}
 .chart .d{font-size:.82rem;color:var(--muted)}
 .shared-view{border:1px solid rgba(169,155,224,.5);background:rgba(169,155,224,.1);border-radius:18px;padding:1.1rem}
