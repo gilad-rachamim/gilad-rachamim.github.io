@@ -267,7 +267,15 @@
     var id = ++pyId; pyPending = id;
     w.postMessage({ id: id, code: code, cap: CAP });
     if (pyReady) { showMsg('<p class="note">Executando…</p>'); arm(id); }
-    else showMsg('<p class="note">⏳ Carregando Python… A primeira vez leva alguns segundos (cerca de 14MB). Depois disso ele fica salvo no seu navegador e abre rapidamente.</p>');
+    else {
+      showMsg('<p class="note">⏳ Carregando Python… A primeira vez leva alguns segundos (cerca de 14MB). Depois disso ele fica salvo no seu navegador e abre rapidamente.</p>');
+      // אם Python לא נטען תוך 60 שניות (חסום או תקוע) – מציגים הודעת שגיאה
+      setTimeout(function () {
+        if (pyReady || pyPending !== id) return;
+        pyPending = 0; if (pyW) pyW.terminate(); pyW = null;
+        fail('<p class="sm-bad">Não foi possível carregar o Python.</p><p class="note">Confira sua conexão com a internet (ou o filtro) e tente novamente.</p>');
+      }, 60000);
+    }
   }
   function showMsg(h) { $('tz-msg').innerHTML = h; }
   function fail(h) { showMsg(h); $('tz-edit').hidden = false; $('tz-view').hidden = true; }

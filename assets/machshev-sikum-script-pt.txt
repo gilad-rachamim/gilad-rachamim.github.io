@@ -1,0 +1,533 @@
+/**
+ * Resumo diário de e-mails – projeto de ferramentas de Gilad Rahamim
+ * https://hakelim.com/kelim/machshev/sidur-mailim/pt/
+ * Este código roda somente na sua conta do Google. Nenhum e-mail é enviado a outro servidor.
+ * Instalação (uma vez): selecione a função setup e clique em Executar.
+ * Enviar um resumo agora: runNow. Parar: uninstall.
+ */
+var VER = 6;
+var SITE = 'https://hakelim.com/kelim/machshev/sidur-mailim/pt/';
+
+var CONFIG = /*__CONFIG__*/{
+  "freq": "daily",
+  "hour": 7,
+  "weekday": "SUNDAY",
+  "everyDays": 3,
+  "to": "",
+  "labels": true,
+  "labelRoot": "Resumo",
+  "followDays": 3,
+  "tasks": false,
+  "archivePromo": false,
+  "skipEmpty": false,
+  "order": ["sales", "reply", "important", "money", "follow", "ship", "promo"],
+  "on": { "sales": true, "reply": true, "important": true, "money": true, "follow": true, "ship": true, "promo": true },
+  "vip": [],
+  "salesWords": ["orçamento", "interessado", "interessada", "contato pelo site", "novo lead", "formulário de contato", "novo pedido", "compra", "quanto custa", "preço", "novo cliente", "quote", "inquiry", "new order", "new lead"],
+  "alertWords": ["action required", "action needed", "verify your", "verification required", "suspended", "suspension", "will be suspended", "retired", "retiring", "deprecat", "decommission", "winding down", "shutting down", "discontinu", "will be deleted", "payment failed", "failed payment", "payment declined", "card declined", "has expired", "will expire", "security alert", "ação necessária", "verifique sua", "confirme sua identidade", "suspensa", "suspenso", "será encerrad", "será excluíd", "expirou", "vai expirar", "pagamento recusado", "falha no pagamento", "não conseguimos cobrar", "alerta de segurança"],
+  "importantWords": ["urgente", "o quanto antes", "até amanhã", "último aviso", "dívida", "multa", "urgent", "asap", "deadline"],
+  "moneyWords": ["nota fiscal", "recibo", "cobrança", "pagamento", "transferência", "boleto", "fatura", "invoice", "receipt", "payment", "billing"],
+  "shipWords": ["envio", "enviado", "saiu para entrega", "código de rastreio", "correios", "retirada", "tracking", "shipped", "delivery"],
+  "rules": []
+}/*__END__*/;
+
+var CATS = {
+  sales:     { name: 'Vendas e contatos', icon: '💰', hint: 'Pedidos de clientes, orçamentos e encomendas' },
+  reply:     { name: 'Esperando sua resposta', icon: '✉️', hint: 'Escreveram direto para você e você ainda não respondeu' },
+  important: { name: 'Importante', icon: '⭐', hint: 'Avisos de serviços (conta será suspensa, pagamento falhou, serviço encerrado), pessoas da sua lista, palavras urgentes' },
+  money:     { name: 'Notas e pagamentos', icon: '🧾', hint: 'Notas fiscais, recibos e cobranças' },
+  follow:    { name: 'Você escreveu e não responderam', icon: '⏳', hint: 'Você enviou um e-mail e ainda não há resposta' },
+  ship:      { name: 'Envios e pedidos', icon: '📦', hint: 'Entregas a caminho e códigos de rastreio' },
+  promo:     { name: 'Listas e propagandas', icon: '📣', hint: 'Só quantas chegaram e de onde' }
+};
+var MAX_THREADS = 250;
+var MAX_SHOW = 15;
+
+
+function setup() {
+  uninstall_(true);
+  var t = ScriptApp.newTrigger('runDigest').timeBased();
+  var h = Math.max(0, Math.min(23, Number(CONFIG.hour) || 7));
+  if (CONFIG.freq === 'weekly') {
+    t.onWeekDay(ScriptApp.WeekDay[CONFIG.weekday] || ScriptApp.WeekDay.SUNDAY).atHour(h).create();
+  } else {
+    var n = CONFIG.freq === 'every' ? Math.max(1, Math.min(30, Number(CONFIG.everyDays) || 3)) : 1;
+    t.everyDays(n).atHour(h).create();
+  }
+  PropertiesService.getUserProperties().deleteProperty('lastRun');
+  var r = runDigest();
+  Logger.log('Instalado. Resumo ' + freqText_() + '. No primeiro resumo: ' + r.total + ' conversas. O e-mail foi enviado para ' + r.to);
+}
+
+function runNow() {
+  var r = runDigest();
+  Logger.log('Enviado para ' + r.to + ': ' + r.total + ' conversas.');
+}
+
+function uninstall() { uninstall_(false); Logger.log('O resumo foi desativado. Para voltar: setup.'); }
+
+function uninstall_(quiet) {
+  ScriptApp.getProjectTriggers().forEach(function (tr) {
+    if (tr.getHandlerFunction() === 'runDigest') ScriptApp.deleteTrigger(tr);
+  });
+}
+
+
+function runDigest() {
+  var props = PropertiesService.getUserProperties();
+  var now = new Date();
+  var last = Number(props.getProperty('lastRun')) || 0;
+  var defDays = CONFIG.freq === 'weekly' ? 7 : CONFIG.freq === 'every' ? (Number(CONFIG.everyDays) || 3) : 1;
+  var since = last ? new Date(last) : new Date(now.getTime() - defDays * 864e5);
+  var maxBack = new Date(now.getTime() - 14 * 864e5);
+  if (since < maxBack) since = maxBack;
+  var after = Math.floor(since.getTime() / 1000);
+
+  processUnderstood_();
+  var me = meAddresses_();
+  var data = classify_(after, me, now);
+  var to = (CONFIG.to || '').trim() || Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail();
+
+  var total = data.total;
+  if (!(CONFIG.skipEmpty && countShown_(data) === 0)) {
+    var html = renderHtml_(data, since, now);
+    var plain = renderPlain_(data, since, now);
+    GmailApp.sendEmail(to, subject_(data, now), plain, { htmlBody: html, name: 'Meu resumo de e-mails' });
+  }
+  if (CONFIG.labels) applyLabels_(data);
+  if (CONFIG.tasks) addTasks_(data);
+  if (CONFIG.archivePromo) archivePromo_(data);
+  props.setProperty('lastRun', String(now.getTime()));
+  return { total: total, to: to };
+}
+
+function meAddresses_() {
+  var list = [Session.getEffectiveUser().getEmail()];
+  try { list = list.concat(GmailApp.getAliases()); } catch (e) {}
+  var set = {};
+  list.forEach(function (a) { if (a) set[String(a).toLowerCase()] = 1; });
+  return set;
+}
+
+function addrOf_(s) {
+  var m = String(s || '').match(/<([^>]+)>/);
+  return (m ? m[1] : String(s || '')).trim().toLowerCase();
+}
+function nameOf_(s) {
+  s = String(s || '');
+  var m = s.match(/^\s*"?([^"<]+?)"?\s*</);
+  return (m ? m[1] : s.replace(/<.*>/, '')).trim() || addrOf_(s);
+}
+function hasWord_(text, words) {
+  text = String(text || '').toLowerCase();
+  for (var i = 0; i < (words || []).length; i++) {
+    var w = String(words[i] || '').trim().toLowerCase();
+    if (w && text.indexOf(w) >= 0) return words[i];
+  }
+  return '';
+}
+function idSet_(q) {
+  var set = {};
+  try { GmailApp.search(q, 0, MAX_THREADS).forEach(function (t) { set[t.getId()] = 1; }); } catch (e) {}
+  return set;
+}
+function isVip_(addr) {
+  var a = String(addr || '').toLowerCase();
+  return (CONFIG.vip || []).some(function (v) {
+    v = String(v || '').trim().toLowerCase();
+    if (!v) return false;
+    if (v.charAt(0) === '@') return a.slice(-v.length) === v;
+    return v.indexOf('@') > 0 ? a === v : a.indexOf(v) >= 0;
+  });
+}
+var AD_MARKS = /(להסרה|להסרת|הסרה מרשימ|הסר אותי|\(פרסומת\)|פרסומת|descadastrar|ver no navegador|cancelar inscri|לצפי[יה]+ בדפדפן|unsubscribe|view (this email )?in (a |your )?browser|manage (your )?preferences|email preferences)/i;
+function isBulk_(msg, addr, top) {
+  if (/(no-?reply|do-?not-?reply|newsletter|mailer-daemon|notification|news@|marketing@|promo|recommendation@|digest@|updates?@)/i.test(addr)) return true;
+  try { if (msg.getHeader('List-Unsubscribe') || msg.getHeader('List-Id')) return true; } catch (e) {}
+  try { if (/bulk|list/i.test(msg.getHeader('Precedence') || '')) return true; } catch (e) {}
+  if (top && AD_MARKS.test(top)) return true;
+  return false;
+}
+function bodyTop_(msg) {
+  var t = '';
+  try { t = msg.getPlainBody() || ''; } catch (e) {}
+  t = t.split(/\n(?:>|On .+wrote:|ב-.+כתב|ב.+ כתב\/ה:|בתאריך .+ מאת|-----Original|________________)/)[0];
+  return t.slice(0, 4000);
+}
+function snippet_(msg, top) {
+  var t = top !== undefined ? top : bodyTop_(msg);
+  t = t.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  return t.length > 160 ? t.slice(0, 157) + '…' : t;
+}
+function amountOf_(text) {
+  text = String(text || '').replace(/ /g, ' ');
+  var num = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)';
+  var cur = '(\\$|₪|€|£|USD|ILS|EUR|ש"ח|ש״ח|שח)';
+  var re1 = new RegExp(cur + '\\s?' + num), re2 = new RegExp(num + '\\s?' + cur);
+  function pick(s) {
+    var m = s.match(re1), c, v;
+    var m2 = s.match(re2);
+    if (m && (!m2 || m.index <= m2.index)) { c = m[1]; v = m[2]; } else if (m2) { c = m2[2]; v = m2[1]; } else return null;
+    c = { 'USD': '$', 'ILS': '₪', 'EUR': '€', 'ש"ח': '₪', 'ש״ח': '₪', 'שח': '₪' }[c] || c;
+    var val = parseFloat(v.replace(/,/g, ''));
+    return isNaN(val) || val <= 0 ? null : { cur: c, val: val };
+  }
+  var key = /(amount paid|amount due|total|סה["״]?כ|סכום לתשלום|סכום|לתשלום|שולם)/ig, k;
+  while ((k = key.exec(text))) { var a = pick(text.slice(k.index, k.index + 60)); if (a) return a; }
+  return pick(text);
+}
+function subjKey_(s) {
+  return String(s || '').replace(/^\s*((re|fw|fwd|השב|הועבר|enc|res)\s*:\s*)+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function ago_(d, now) {
+  var h = Math.floor((now - d) / 36e5);
+  if (h < 1) return 'agora';
+  if (h < 24) return 'há ' + h + ' h';
+  var dd = Math.floor(h / 24);
+  return dd === 1 ? 'ontem' : 'há ' + dd + ' dias';
+}
+
+function classify_(after, me, now) {
+  var out = { total: 0, promoSenders: {}, promoCount: 0 };
+  Object.keys(CATS).forEach(function (k) { out[k] = []; });
+  var q = 'in:inbox after:' + after + ' -label:' + labelQuery_(understoodName_());
+  var threads = GmailApp.search(q, 0, MAX_THREADS);
+  out.total = threads.length;
+  var promoIds = idSet_(q + ' (category:promotions OR category:social)');
+  var updatesIds = idSet_(q + ' category:updates');
+  var importantIds = idSet_(q + ' is:important');
+  var allMsgs = GmailApp.getMessagesForThreads(threads);
+
+  threads.forEach(function (t, ti) {
+    var msgs = allMsgs[ti] || t.getMessages();
+    var lastMsg = msgs[msgs.length - 1];
+    if (msgs.every(function (x) { return me[addrOf_(x.getFrom())]; })) { out.total--; return; }
+    var lastFrom = addrOf_(lastMsg.getFrom());
+    var fromMe = !!me[lastFrom];
+    var m = lastMsg;
+    for (var i = msgs.length - 1; i >= 0; i--) { if (!me[addrOf_(msgs[i].getFrom())]) { m = msgs[i]; break; } }
+    var from = m.getFrom(), addr = addrOf_(from);
+    var subj = t.getFirstMessageSubject() || '(sem assunto)';
+    var top = bodyTop_(m);
+    var body = snippet_(m, top);
+    var text = subj + ' ' + body;
+    var item = {
+      id: t.getId(), subj: subj, who: nameOf_(from), addr: addr, snip: body,
+      date: m.getDate(), unread: t.isUnread(), thread: t, why: ''
+    };
+    var id = t.getId();
+    var promoTab = !!promoIds[id];
+    var bulk = promoTab || isBulk_(m, addr, top);
+    var toMe = false;
+    try { toMe = String(m.getTo() || '').toLowerCase().split(',').some(function (x) { return me[addrOf_(x)]; }); } catch (e) {}
+
+    (CONFIG.rules || []).forEach(function (r) {
+      if (r && r.match && r.label && (addr.indexOf(String(r.match).toLowerCase()) >= 0 || hasWord_(text, [r.match]))) {
+        (item.rules = item.rules || []).push(r.label);
+      }
+    });
+
+    var w;
+    if (CONFIG.on.important && !fromMe && !promoTab && !/פרסומת/.test(subj) &&
+        (w = hasWord_(subj + ' ' + top.slice(0, 1500), CONFIG.alertWords))) {
+      item.why = 'Aviso: ' + w; item.alert = true; out.important.push(item); return;
+    }
+    if (fromMe) { out.other = out.other || []; out.other.push(item); return; }
+
+    if (bulk && !isVip_(addr)) {
+      if (CONFIG.on.money && hasWord_(text, CONFIG.moneyWords)) { item.why = hasWord_(text, CONFIG.moneyWords); item.amount = amountOf_(subj + ' ' + top); out.money.push(item); return; }
+      if (CONFIG.on.ship && hasWord_(text, CONFIG.shipWords)) { item.why = hasWord_(text, CONFIG.shipWords); out.ship.push(item); return; }
+      out.promoCount++;
+      var key = item.who || addr;
+      out.promoSenders[key] = (out.promoSenders[key] || 0) + 1;
+      out.promo.push(item);
+      return;
+    }
+    var sys = !!updatesIds[id];
+    if (CONFIG.on.sales && (w = hasWord_(text, CONFIG.salesWords))) { item.why = w; out.sales.push(item); return; }
+    if (CONFIG.on.reply && !sys && (toMe || msgs.length > 1) && looksLikeAsk_(text)) {
+      item.why = 'Perguntaram algo para você';
+      item.wait = now - lastMsg.getDate();
+      out.reply.push(item); return;
+    }
+    if (CONFIG.on.money && (w = hasWord_(text, CONFIG.moneyWords))) { item.why = w; item.amount = amountOf_(subj + ' ' + top); out.money.push(item); return; }
+    if (CONFIG.on.important && (isVip_(addr) || (importantIds[id] && !sys) || (w = hasWord_(text, CONFIG.importantWords)))) {
+      item.why = isVip_(addr) ? 'Na sua lista' : (w || 'O Google marcou como importante'); out.important.push(item); return;
+    }
+    if (CONFIG.on.ship && (w = hasWord_(text, CONFIG.shipWords))) { item.why = w; out.ship.push(item); return; }
+    var thanks = body.length < 80 && /^(תודה|תודה רבה|תודה!|קיבלתי|מעולה|סגור|obrigad[oa]|recebido|ótimo|fechado|thanks|thank you|got it)/i.test(body);
+    if (CONFIG.on.reply && toMe && !sys && !thanks) { item.why = 'Enviado direto para você'; item.wait = now - lastMsg.getDate(); out.reply.push(item); return; }
+    out.other = out.other || []; out.other.push(item);
+  });
+
+  if (CONFIG.on.reply && CONFIG.labels) {
+    var seen = {};
+    out.reply.forEach(function (x) { seen[x.id] = 1; });
+    var oldQ = 'in:inbox label:' + labelQuery_(String(CONFIG.labelRoot || 'Resumo') + '/' + CATS.reply.name) +
+      ' before:' + after + ' newer_than:14d -label:' + labelQuery_(understoodName_());
+    var old = [], oldMsgs = [];
+    try { old = GmailApp.search(oldQ, 0, 40); oldMsgs = GmailApp.getMessagesForThreads(old); } catch (e) {}
+    old.forEach(function (t, ti) {
+      if (seen[t.getId()]) return;
+      var msgs = oldMsgs[ti] || t.getMessages(), last = msgs[msgs.length - 1];
+      if (me[addrOf_(last.getFrom())]) return;
+      var lastTop = bodyTop_(last);
+      if (isBulk_(last, addrOf_(last.getFrom()), lastTop)) return;
+      out.reply.push({ id: t.getId(), subj: t.getFirstMessageSubject() || '(sem assunto)', who: nameOf_(last.getFrom()),
+        addr: addrOf_(last.getFrom()), snip: snippet_(last, lastTop), date: last.getDate(), thread: t,
+        why: 'Você ainda não respondeu', wait: now - last.getDate(), old: true });
+    });
+  }
+
+  if (CONFIG.on.follow) out.follow = followUps_(me, now);
+  ['sales', 'reply', 'important', 'money', 'ship'].forEach(function (k) { out[k] = dedupe_(out[k]); });
+  out.reply.sort(function (a, b) { return (b.wait || 0) - (a.wait || 0); });
+  out.vendors = vendors_(out.money);
+  return out;
+}
+
+function dedupe_(list) {
+  var seen = {}, res = [];
+  (list || []).forEach(function (it) {
+    var k = (it.addr || '') + '|' + subjKey_(it.subj);
+    var g = seen[k];
+    if (!g) { seen[k] = it; res.push(it); return; }
+    g.n = (g.n || 1) + 1;
+    (g.more = g.more || []).push(it.thread);
+    if (it.date > g.date) g.date = it.date;
+  });
+  res.forEach(function (it) { if (it.n > 1) it.why = (it.why ? it.why + ' · ' : '') + '×' + it.n; });
+  return res;
+}
+
+function vendors_(money) {
+  var by = {}, order = [];
+  (money || []).forEach(function (it) {
+    var k = it.who || it.addr;
+    var v = by[k];
+    if (!v) { v = by[k] = { who: k, n: 0, sums: {} }; order.push(v); }
+    v.n += it.n || 1;
+    if (it.amount) v.sums[it.amount.cur] = (v.sums[it.amount.cur] || 0) + it.amount.val * (it.n || 1);
+  });
+  order.sort(function (a, b) { return b.n - a.n; });
+  return order;
+}
+function vendorText_(v) {
+  var s = Object.keys(v.sums).map(function (c) {
+    var x = Math.round(v.sums[c] * 100) / 100;
+    return (c === '$' || c === '€' || c === '£') ? c + x : x + ' ' + c;
+  }).join(' + ');
+  return v.who + ': ' + v.n + (v.n === 1 ? ' documento' : ' documentos') + (s ? ', ' + s : '');
+}
+
+function looksLikeAsk_(text) {
+  return /\?|אפשר|תוכל|תוכלי|תוכלו|בבקשה|נא ל|מחכה ל|אשמח ל|תעדכן|תעדכני|תחזור|תחזרי|תשלח|תשלחי|תאשר|תאשרי|מה דעתך|מתי|האם|pode |poderia|por favor|aguardo|confirme|quando|o que acha|please|could you|can you|let me know/i.test(text);
+}
+
+function followUps_(me, now) {
+  var days = Math.max(1, Number(CONFIG.followDays) || 3);
+  var list = [];
+  var threads = [];
+  var all = [];
+  try {
+    threads = GmailApp.search('in:sent -to:me older_than:' + days + 'd newer_than:' + (days + 14) + 'd', 0, 100);
+    all = GmailApp.getMessagesForThreads(threads);
+  } catch (e) {}
+  var bySubj = {};
+  threads.forEach(function (t, ti) {
+    var msgs = all[ti] || t.getMessages();
+    var last = msgs[msgs.length - 1];
+    if (!me[addrOf_(last.getFrom())]) return;
+    var toList = String(last.getTo() || '');
+    if (!toList || /no-?reply/i.test(toList)) return;
+    if (me[addrOf_(toList.split(',')[0])]) return;
+    var subj = t.getFirstMessageSubject() || '(sem assunto)';
+    if (/^\s*(בדיקה|ניסיון|טסט|teste|test(ing)?)\b/i.test(subj)) return;
+    try { if (t.isInInbox() && msgs.every(function (x) { return me[addrOf_(x.getFrom())]; })) return; } catch (e) {}
+    var who = nameOf_(toList.split(',')[0]);
+    var g = bySubj[subj];
+    if (g) { g.n++; if (g.names.length < 3) g.names.push(who); return; }
+    g = bySubj[subj] = { id: t.getId(), subj: subj, who: who, names: [who], n: 1,
+      addr: addrOf_(toList.split(',')[0]), last: last, date: last.getDate(), thread: t, wait: now - last.getDate() };
+    list.push(g);
+  });
+  list.sort(function (a, b) { return a.wait - b.wait; });
+  list = list.slice(0, MAX_SHOW);
+  list.forEach(function (g) {
+    if (g.n > 1) g.who = g.names.join(', ') + (g.n > g.names.length ? ' e mais ' + (g.n - g.names.length) : '');
+    g.why = 'Você enviou ' + ago_(g.date, now) + (g.n > 1 ? ' para ' + g.n + ' destinatários' : '');
+    g.snip = snippet_(g.last);
+    delete g.last; delete g.names;
+  });
+  return list;
+}
+
+function countShown_(d) {
+  var n = 0;
+  CONFIG.order.forEach(function (k) { if (k !== 'promo' && CONFIG.on[k]) n += (d[k] || []).length; });
+  return n;
+}
+
+
+function esc_(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function link_(id) { return 'https://mail.google.com/mail/u/0/#all/' + id; }
+function fmtDate_(d) { return Utilities.formatDate(d, Session.getScriptTimeZone(), 'dd.MM HH:mm'); }
+function freqText_() {
+  if (CONFIG.freq === 'weekly') return 'uma vez por semana';
+  if (CONFIG.freq === 'every') return 'a cada ' + CONFIG.everyDays + ' dias';
+  return 'toda manhã';
+}
+function subject_(d, now) {
+  var parts = [];
+  if (d.sales.length) parts.push(d.sales.length + ' vendas');
+  if (d.reply.length) parts.push(d.reply.length + ' para responder');
+  if (d.important.length) parts.push(d.important.length + ' importantes');
+  return '📬 Resumo de e-mails · ' + Utilities.formatDate(now, Session.getScriptTimeZone(), 'dd.MM') +
+    (parts.length ? ' · ' + parts.join(', ') : ' · nada urgente');
+}
+
+function renderHtml_(d, since, now) {
+  var gold = '#b8860b';
+  var h = '<div dir="ltr" style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#1f2328;line-height:1.5">';
+  h += '<div style="background:#111;color:#f3d27a;padding:14px 18px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">📬 Seu resumo de e-mails</div>';
+  h += '<div style="border:1px solid #e5e0d0;border-top:0;padding:14px 18px;border-radius:0 0 12px 12px">';
+  h += '<p style="margin:0 0 10px;color:#555">' + d.total + ' conversas novas na caixa desde ' + fmtDate_(since) + '.</p>';
+  h += '<p style="margin:0 0 14px">';
+  CONFIG.order.forEach(function (k) {
+    if (!CONFIG.on[k] || !CATS[k]) return;
+    var n = k === 'promo' ? d.promoCount : (d[k] || []).length;
+    h += '<span style="display:inline-block;border:1px solid #e5e0d0;border-radius:999px;padding:2px 10px;margin:0 0 6px 6px;font-size:13px">' +
+      CATS[k].icon + ' ' + CATS[k].name + ': <b>' + n + '</b></span>';
+  });
+  h += '</p>';
+  CONFIG.order.forEach(function (k) {
+    if (!CONFIG.on[k] || !CATS[k]) return;
+    if (k === 'promo') {
+      if (!d.promoCount) return;
+      var top = Object.keys(d.promoSenders).sort(function (a, b) { return d.promoSenders[b] - d.promoSenders[a]; }).slice(0, 6);
+      h += '<h3 style="margin:18px 0 6px;font-size:16px;color:' + gold + '">' + CATS.promo.icon + ' ' + CATS.promo.name + ' (' + d.promoCount + ')</h3>';
+      h += '<p style="margin:0;color:#555;font-size:14px">Mais mensagens de: ' + top.map(function (s) { return esc_(s) + ' (' + d.promoSenders[s] + ')'; }).join(' · ') + '</p>';
+      return;
+    }
+    var list = d[k] || [];
+    if (!list.length) return;
+    h += '<h3 style="margin:18px 0 6px;font-size:16px;color:' + gold + '">' + CATS[k].icon + ' ' + CATS[k].name + ' (' + list.length + ')</h3>';
+    if (k === 'money' && (d.vendors || []).length) {
+      h += '<p style="margin:0 0 8px;font-size:14px;color:#333">Por fornecedor: ' + d.vendors.map(function (v) { return esc_(vendorText_(v)); }).join(' · ') + '</p>';
+    }
+    list.slice(0, MAX_SHOW).forEach(function (it) {
+      var bar = it.alert ? '#c0392b' : gold;
+      h += '<div style="border-left:3px solid ' + bar + ';padding:6px 10px;margin:0 0 8px;background:#faf8f2;border-radius:6px">' +
+        '<a href="' + link_(it.id) + '" style="color:#1a5fb4;font-weight:bold;text-decoration:none">' + esc_(it.subj) + '</a>' +
+        '<div style="font-size:13px;color:#444">' + esc_(it.who) + ' · ' + esc_(ago_(it.date, now)) + (it.why ? ' · <span style="color:#8a6d00">' + esc_(it.why) + '</span>' : '') + '</div>' +
+        (it.snip ? '<div style="font-size:13px;color:#666">' + esc_(it.snip) + '</div>' : '') +
+        (understoodLink_(it.id) ? '<div style="margin-top:4px"><a href="' + understoodLink_(it.id) + '" style="font-size:13px;color:#2e7d32;text-decoration:none;font-weight:bold">✓ Entendi, não mostrar de novo</a></div>' : '') + '</div>';
+    });
+    if (list.length > MAX_SHOW) h += '<p style="font-size:13px;color:#555">E mais ' + (list.length - MAX_SHOW) + (CONFIG.labels ? ' – todos no marcador "' + esc_(CONFIG.labelRoot + '/' + CATS[k].name) + '"' : '') + '.</p>';
+  });
+  if (!countShown_(d)) h += '<p style="font-size:15px">✅ Nada está esperando por você. Bom dia!</p>';
+  h += '<hr style="border:0;border-top:1px solid #e5e0d0;margin:16px 0 8px">';
+  h += '<p style="font-size:12px;color:#777;margin:0">Resumo gerado ' + freqText_() + ' somente na sua conta do Google, com o código que você instalou do <a href="' + SITE + '" style="color:#777">projeto de ferramentas de Gilad Rahamim</a>. Nenhum e-mail sai da conta. Para mudar as configurações: abra a página da ferramenta, copie o código novo e execute setup.</p>';
+  h += '</div></div>';
+  return h;
+}
+
+function renderPlain_(d, since, now) {
+  var s = 'Seu resumo de e-mails – ' + d.total + ' conversas novas desde ' + fmtDate_(since) + '\n\n';
+  CONFIG.order.forEach(function (k) {
+    if (!CONFIG.on[k] || !CATS[k]) return;
+    if (k === 'promo') { if (d.promoCount) s += CATS.promo.name + ': ' + d.promoCount + '\n\n'; return; }
+    var list = d[k] || [];
+    if (!list.length) return;
+    s += CATS[k].name + ' (' + list.length + ')\n';
+    if (k === 'money' && (d.vendors || []).length) s += 'Por fornecedor: ' + d.vendors.map(vendorText_).join(' · ') + '\n';
+    list.slice(0, MAX_SHOW).forEach(function (it) { s += '- ' + it.subj + ' | ' + it.who + (it.why ? ' | ' + it.why : '') + ' | ' + link_(it.id) + '\n'; });
+    s += '\n';
+  });
+  return s + SITE;
+}
+
+
+function label_(name) {
+  return GmailApp.getUserLabelByName(name) || GmailApp.createLabel(name);
+}
+function applyLabels_(d) {
+  var root = String(CONFIG.labelRoot || 'Resumo');
+  Object.keys(CATS).forEach(function (k) {
+    if (k === 'follow' || !CONFIG.on[k]) return;
+    var list = d[k] || [];
+    if (!list.length) return;
+    var lb = label_(root + '/' + CATS[k].name);
+    var ths = [];
+    list.forEach(function (x) { ths.push(x.thread); (x.more || []).forEach(function (t) { ths.push(t); }); });
+    for (var i = 0; i < ths.length; i += 100) lb.addToThreads(ths.slice(i, i + 100));
+  });
+  var byLabel = {};
+  Object.keys(CATS).concat(['other']).forEach(function (k) {
+    (d[k] || []).forEach(function (it) { (it.rules || []).forEach(function (l) { (byLabel[l] = byLabel[l] || []).push(it.thread); }); });
+  });
+  Object.keys(byLabel).forEach(function (l) { label_(root + '/' + l).addToThreads(byLabel[l].slice(0, 100)); });
+}
+
+function addTasks_(d) {
+  if (typeof Tasks === 'undefined') { Logger.log('Para adicionar tarefas: no editor, Serviços (+) > Google Tasks API > Adicionar.'); return; }
+  var listName = 'E-mails para resolver', listId = null;
+  var lists = Tasks.Tasklists.list({ maxResults: 100 }).items || [];
+  lists.forEach(function (l) { if (l.title === listName) listId = l.id; });
+  if (!listId) listId = Tasks.Tasklists.insert({ title: listName }).id;
+  var props = PropertiesService.getUserProperties();
+  var done = JSON.parse(props.getProperty('taskIds') || '{}');
+  var due = new Date(); due.setHours(0, 0, 0, 0);
+  ['sales', 'reply', 'important', 'money'].forEach(function (k) {
+    if (!CONFIG.on[k]) return;
+    (d[k] || []).slice(0, 10).forEach(function (it) {
+      if (done[it.id]) return;
+      var verb = k === 'reply' ? 'Responder a ' : k === 'sales' ? 'Retornar para ' : k === 'money' ? 'Conferir pagamento: ' : 'Ler: ';
+      Tasks.Tasks.insert({ title: verb + it.who + ' – ' + it.subj, notes: (it.snip || '') + '\n' + link_(it.id), due: due.toISOString() }, listId);
+      done[it.id] = Date.now();
+    });
+  });
+  var cut = Date.now() - 30 * 864e5;
+  Object.keys(done).forEach(function (k) { if (done[k] < cut) delete done[k]; });
+  props.setProperty('taskIds', JSON.stringify(done));
+}
+
+function understoodName_() { return String(CONFIG.labelRoot || 'Resumo') + '/Entendi'; }
+
+function myAddr_() {
+  var a = '';
+  try { a = Session.getEffectiveUser().getEmail() || ''; } catch (e) {}
+  if (!a) { try { a = Session.getActiveUser().getEmail() || ''; } catch (e) {} }
+  return a;
+}
+
+function understoodLink_(id) {
+  var a = myAddr_();
+  if (!a || !id) return '';
+  return 'mailto:' + encodeURIComponent(a) + '?subject=' + encodeURIComponent('Entendi ' + id) +
+    '&body=' + encodeURIComponent('É só enviar. O resumo marcará a conversa como "Entendi" e não a mostrará de novo.');
+}
+
+function processUnderstood_() {
+  var cmds = [];
+  try { cmds = GmailApp.search('subject:Entendi newer_than:30d from:me to:me', 0, 100); } catch (e) { return; }
+  if (!cmds.length) return;
+  var lb = label_(understoodName_()), done = [];
+  cmds.forEach(function (c) {
+    var m = /Entendi\s+([0-9a-f]{10,20})/i.exec(c.getFirstMessageSubject() || '');
+    if (!m) return;
+    try {
+      var t = GmailApp.getThreadById(m[1]);
+      if (t) { lb.addToThread(t); var rl = GmailApp.getUserLabelByName(String(CONFIG.labelRoot || 'Resumo') + '/' + CATS.reply.name); if (rl) rl.removeFromThread(t); }
+    } catch (e) {}
+    done.push(c);
+  });
+  for (var i = 0; i < done.length; i += 100) { GmailApp.markThreadsRead(done.slice(i, i + 100)); GmailApp.moveThreadsToArchive(done.slice(i, i + 100)); }
+}
+
+function labelQuery_(name) { return '"' + String(name).replace(/[\s\/]+/g, '-') + '"'; }
+
+function archivePromo_(d) {
+  var list = (d.promo || []).map(function (it) { return it.thread; });
+  for (var i = 0; i < list.length; i += 100) GmailApp.moveThreadsToArchive(list.slice(i, i + 100));
+}

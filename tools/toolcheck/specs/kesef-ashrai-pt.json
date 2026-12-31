@@ -1,0 +1,14 @@
+{
+ "page": "/kesef/ashrai/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#a-demo"
+  }
+ ],
+ "expect": {
+  "selector": "#a-total",
+  "matches": "\\d{3}"
+ },
+ "timeout": 30
+}

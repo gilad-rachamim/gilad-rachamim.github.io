@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/cheshbon/chiluk-arokh/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g42-a]",
+   "value": "9876"
+  },
+  {
+   "fill": "[data-g42-d]",
+   "value": "7"
+  },
+  {
+   "click": "[data-g42-go]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Na forma decimal: 1410.857142"
+ },
+ "timeout": 20
+}

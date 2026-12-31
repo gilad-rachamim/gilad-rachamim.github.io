@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshev_ocr_pt",
+ "title": "Conversor de imagem em texto em hebraico: OCR grátis",
+ "description": "Conversor grátis de imagem em texto: cole uma captura de tela ou escolha imagens e copie o texto em hebraico ou inglês. Nada é enviado, sem cadastro, sem limite.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.oc-img{display:block;width:auto;max-width:100%;max-height:300px;height:auto;margin:.6rem auto;border-radius:10px;background:#fff;object-fit:contain}.oc-text{width:100%;min-height:12rem;font-size:1.05rem;line-height:1.6;border-radius:10px;padding:.7rem;box-sizing:border-box}.oc-prog{width:100%;height:10px;margin:.4rem 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como copio texto de uma foto no meu celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra esta página no navegador do seu celular, escolha a imagem da sua galeria, selecione um idioma e toque em \\\"Reconhecer texto\\\". Depois toque em \\\"Copiar texto\\\" e cole em qualquer aplicativo.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona com hebraico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A ferramenta usa um dicionário completo de hebraico, e há também um modo combinado de hebraico e inglês para textos misturados. Com uma boa foto de texto impresso, a maioria das palavras é reconhecida corretamente.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para converter letra manuscrita em texto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente, não bem. A ferramenta foi feita para texto impresso. Letra à mão muito caprichada às vezes é reconhecida em parte, mas não conte com isso.\"}}, {\"@type\": \"Question\", \"name\": \"Como coloco o texto no Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique em \\\"Copiar texto\\\" e cole em um documento do Word, ou baixe um \\\"Arquivo de texto\\\" e abra-o no Word. A formatação original não é mantida, apenas o texto.\"}}, {\"@type\": \"Question\", \"name\": \"É seguro converter um documento pessoal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O reconhecimento acontece dentro do seu navegador, e a imagem não é enviada a nenhum servidor. Não há cadastro e não armazenamos nada.\"}}, {\"@type\": \"Question\", \"name\": \"Posso converter várias imagens ou um PDF digitalizado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Você pode escolher várias imagens de uma vez, e o texto de todas aparecerá em sequência. Escolha aqui mesmo um PDF digitalizado, e a ferramenta reconhece até 50 páginas, uma após a outra.\"}}, {\"@type\": \"Question\", \"name\": \"Há limite de quantidade de imagens?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É gratuita, sem cota diária, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ocr-engine-pt.js\" defer></script><script src=\"/assets/machshev-ocr-pt.js\" defer></script>",
+ "og_title": "Imagem em texto em hebraico – OCR grátis, sem envio",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Imagem em texto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Imagem em texto – extraia texto em hebraico e inglês de uma foto</h1>
+  <p class="sub">Escolha uma imagem ou cole uma captura de tela e obtenha um texto pronto para copiar. A imagem fica no seu dispositivo.</p>
+</header>
+
+<div class="tool" id="oc-tool">
+  <p class="kd-safe">🔒 Sua imagem não é enviada para lugar nenhum: o reconhecimento de texto acontece dentro do seu celular ou computador.</p>
+  <label class="kd-drop" id="oc-drop" for="oc-file"><b>📷 Escolha uma imagem, captura de tela ou PDF</b>PDF, JPG, PNG, WEBP – você pode escolher vários arquivos de uma vez. No computador você também pode arrastar e soltar, ou colar uma captura de tela com Ctrl+V.<input id="oc-file" type="file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
+  <img id="oc-img" class="oc-img" src="/assets/demo/ocr-dugma.jpg" width="1222" height="1130" alt="Imagem de exemplo: uma carta impressa em hebraico fotografada com celular">
+  <p class="kd-info" id="oc-info" aria-live="polite">Imagem de exemplo: uma carta em hebraico fotografada com celular – reconheça na hora ou escolha sua própria imagem</p>
+  <fieldset class="kd-modes"><legend>Idioma do texto na imagem</legend>
+    <label><input type="radio" name="oc-lang" value="heb" checked> Hebraico</label>
+    <label><input type="radio" name="oc-lang" value="heb+eng"> Hebraico e inglês</label>
+    <label><input type="radio" name="oc-lang" value="eng"> Inglês</label>
+  </fieldset>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="oc-go">🔤 Reconhecer texto</button></div>
+  <progress id="oc-prog" class="oc-prog" max="1" value="0" hidden></progress>
+  <p class="kd-plan" id="oc-plan" aria-live="polite"></p>
+  <div class="kd-box" id="oc-box" aria-live="polite">
+    <p id="oc-msg">O texto reconhecido aparecerá aqui. Você pode corrigir palavras na própria caixa e depois copiar.</p>
+    <label class="sr-only" for="oc-text">Texto reconhecido</label>
+    <textarea id="oc-text" class="oc-text" dir="auto" rows="9" placeholder="O texto da imagem aparecerá aqui"></textarea>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="oc-copy" disabled>📋 Copiar texto</button> <a class="btn btn-line" id="oc-dl" href="#" hidden>⬇️ Arquivo de texto</a> <button type="button" class="btn btn-line" id="oc-share" hidden>Compartilhar</button></div>
+  </div>
+  <p class="disclaimer">O reconhecimento roda no seu navegador usando Tesseract.js (código aberto). Nenhuma imagem é enviada para servidor. O reconhecimento é automático – confira o texto antes de usá-lo.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Imagem em texto em hebraico grátis, sem enviar a imagem para nenhum site: https://hakelim.com/kelim/machshev/ocr/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie esta ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/machshev/heic/pt/">🖼️ HEIC para JPG</a> · <a href="/kelim/machshev/tishtush/pt/">Desfocar imagem</a> · <a href="/kelim/machshev/pdf-jpg/pt/">PDF para imagem</a> · <a href="/kelim/machshev/pdf-word/pt/">PDF para Word</a> · <a href="/kelim/machshev/lens/">Google Lens</a> · <a href="/kelim/machshev/pt/">Todas as ferramentas de computador e celular</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Imagem em texto sem enviar a imagem</h2>
+  <p>Recebeu uma foto de uma carta pelo WhatsApp e precisa citar trechos dela? Fotografou uma página de caderno, uma placa, uma receita ou um anúncio e não quer digitar tudo de novo? Escolha a imagem – ou cole uma captura de tela –, selecione o idioma do texto e clique em "Reconhecer texto". Em alguns segundos o texto aparece na caixa, pronto para copiar. Antes de copiar, você pode corrigir palavras diretamente na caixa, baixar como arquivo de texto ou compartilhar. Uma imagem de exemplo já está esperando quando você abre a página – uma carta em hebraico fotografada com celular – para você ver logo o resultado.</p>
+  <p>O diferencial aqui: o reconhecimento acontece dentro do navegador, no seu dispositivo. A imagem não é enviada para nenhum servidor, então é seguro converter até um documento médico, um holerite, um contrato ou uma carta pessoal. Sem cadastro, sem limite diário, sem limite de quantidade de imagens e sem anúncios.</p>
+  <h2>Extrair texto de uma imagem – como funciona</h2>
+  <ul>
+    <li><b>Escolha uma imagem ou PDF</b> – PDF, JPG, PNG ou WEBP – do seu celular ou computador. Em um PDF, cada página é reconhecida separadamente, até 50 páginas. Você pode escolher várias imagens de uma vez, e o texto de todas aparecerá em sequência, com um título para cada imagem.</li>
+    <li><b>No computador você pode colar:</b> faça uma captura de tela, abra a página e pressione Ctrl+V. Você também pode arrastar uma imagem para dentro do quadro.</li>
+    <li><b>Escolha um idioma:</b> Hebraico, hebraico e inglês (para texto misto) ou inglês.</li>
+    <li><b>Clique em "Reconhecer texto"</b>. Na primeira vez, a ferramenta carrega o motor de reconhecimento e o dicionário do idioma, então demora um pouco mais. Das próximas vezes em diante, é rápido.</li>
+    <li><b>Copiar ou baixar:</b> "Copiar texto" coloca o texto na área de transferência, e de lá você cola no WhatsApp, e-mail ou Word.</li>
+  </ul>
+  <h2>OCR em hebraico – o que é OCR</h2>
+  <p>OCR (sigla em inglês para Reconhecimento Óptico de Caracteres) é um software que analisa uma imagem de texto e identifica as letras e palavras nela, transformando a imagem em texto que você pode editar, copiar e pesquisar. A maioria das ferramentas gratuitas de OCR na internet é feita para o inglês, e o hebraico sai delas invertido ou embaralhado. Esta ferramenta usa o Tesseract, um motor de reconhecimento de código aberto, com um dicionário completo de hebraico. Antes do reconhecimento, a ferramenta melhora a imagem automaticamente – amplia uma foto pequena, converte para tons de cinza e trata texto claro em fundo escuro – para que o reconhecimento seja mais preciso. Com uma foto comum de celular de uma carta impressa, a ferramenta acerta a maioria das palavras.</p>
+  <h2>Imagem para texto – também em inglês</h2>
+  <p>Se você procura Imagem para texto ou OCR em inglês, encontra aqui a mesma ferramenta com interface em hebraico: escolha "Inglês" como idioma do texto, e o reconhecimento é ajustado para letras latinas. Para textos que combinam os dois idiomas – como um documento em hebraico com nomes de produtos, endereços de e-mail ou números – escolha "Hebraico e inglês".</p>
+  <h2>Copiar texto de uma imagem – no computador, Android e iPhone</h2>
+  <p>No computador, a forma mais rápida é fazer uma captura de tela e colar: no Windows, pressione Win+Shift+S, selecione a área com o texto, abra a página e pressione Ctrl+V. No Android e no iPhone, escolha a imagem da sua galeria, execute o reconhecimento e toque em "Copiar texto" – depois cole em qualquer aplicativo. O iPhone e alguns aparelhos Android também têm uma opção nativa para selecionar texto dentro de uma foto, e <a href="/kelim/machshev/lens/">Google Lens</a> também pode fazer isso – mas aí a imagem é enviada aos servidores do Google, e o hebraico nem sempre é bem reconhecido. Aqui a imagem fica com você, e você tem uma caixa organizada onde pode fazer correções antes de copiar.</p>
+  <h2>Captura de tela para texto</h2>
+  <p>A captura de tela é o caso mais fácil de reconhecer: as letras são nítidas, retas e sem sombras, e o resultado fica quase perfeito. Usos comuns: copiar texto de um vídeo ou apresentação, de uma mensagem de grupo que você não consegue copiar, de um site que bloqueia a cópia, ou de um PDF que é apenas uma imagem. No computador – faça a captura de tela e pressione Ctrl+V diretamente na página, sem salvar nenhum arquivo.</p>
+  <h2>Imagem para texto no Word</h2>
+  <p>Depois do reconhecimento, clique em "Copiar texto", abra um documento no Word e cole. O texto entra como texto comum, que você pode editar, mudar a fonte e imprimir. Você também pode baixar um "Arquivo de texto" e abri-lo no Word. A ferramenta não mantém a formatação original – colunas, tabelas e fontes – apenas o texto em si, linha por linha. Se você tem um arquivo PDF que precisa virar um documento do Word, <a href="/kelim/machshev/pdf-word/pt/">PDF para Word</a> é a opção mais adequada. E um PDF digitalizado? Escolha-o aqui mesmo, e a ferramenta reconhece o texto página por página.</p>
+  <h2>Dicas para um reconhecimento preciso – iluminação, nitidez e letra à mão</h2>
+  <ul>
+    <li><b>Fotografe de frente, de cima</b>, com a página ocupando a maior parte da imagem. Uma página curva ou fotografada em ângulo reduz a precisão.</li>
+    <li><b>Iluminação uniforme:</b> sem sombra da sua mão ou do celular sobre a página, e sem reflexo do flash em papel brilhante.</li>
+    <li><b>Nitidez:</b> segure o celular firme e toque na tela para focar antes de fotografar. Uma foto tremida gera texto embaralhado.</li>
+    <li><b>Letra à mão:</b> a ferramenta foi feita para texto impresso. Letra à mão muito caprichada às vezes é reconhecida em parte, mas a maioria das letras manuscritas não será bem reconhecida – vale saber disso antes.</li>
+    <li><b>Pontos vocálicos e fontes especiais:</b> texto com pontos vocálicos (nikud), letra rashi e fontes decorativas são reconhecidos com menos precisão que uma fonte comum. Depois do reconhecimento, revise o texto e faça as correções na caixa.</li>
+  </ul>
+  <h2>Mais ferramentas de imagem</h2>
+  <p>Suas fotos do iPhone estão em formato HEIC? <a href="/kelim/machshev/heic/pt/">HEIC para JPG</a> transforma-as em imagens comuns. Precisa ocultar detalhes antes de enviar? <a href="/kelim/machshev/tishtush/pt/">Desfocar imagem</a> desfoca rostos, nomes e números. E se uma imagem for grande demais para enviar – <a href="/kelim/machshev/tmuna/pt/">Redutor de imagens</a>.</p>
+  <p>Imagem para texto faz parte do projeto de ferramentas de Gilad Rachamim: gratuita, sem limites, sem cadastro e sem anúncios, um projeto de chéssed (bondade) sem motivação de lucro.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como copio texto de uma foto no meu celular?</summary><p>Abra esta página no navegador do seu celular, escolha a imagem da sua galeria, selecione um idioma e toque em "Reconhecer texto". Depois toque em "Copiar texto" e cole em qualquer aplicativo.</p></details>
+  <details><summary>Funciona com hebraico?</summary><p>Sim. A ferramenta usa um dicionário completo de hebraico, e há também um modo combinado de hebraico e inglês para textos misturados. Com uma boa foto de texto impresso, a maioria das palavras é reconhecida corretamente.</p></details>
+  <details><summary>Dá para converter letra manuscrita em texto?</summary><p>Geralmente, não bem. A ferramenta foi feita para texto impresso. Letra à mão muito caprichada às vezes é reconhecida em parte, mas não conte com isso.</p></details>
+  <details><summary>Como coloco o texto no Word?</summary><p>Clique em "Copiar texto" e cole em um documento do Word, ou baixe um "Arquivo de texto" e abra-o no Word. A formatação original não é mantida, apenas o texto.</p></details>
+  <details><summary>É seguro converter um documento pessoal?</summary><p>Sim. O reconhecimento acontece dentro do seu navegador, e a imagem não é enviada a nenhum servidor. Não há cadastro e não armazenamos nada.</p></details>
+  <details><summary>Posso converter várias imagens ou um PDF digitalizado?</summary><p>Você pode escolher várias imagens de uma vez, e o texto de todas aparecerá em sequência. Escolha aqui mesmo um PDF digitalizado, e a ferramenta reconhece até 50 páginas, uma após a outra.</p></details>
+  <details><summary>Há limite de quantidade de imagens?</summary><p>Não. É gratuita, sem cota diária, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

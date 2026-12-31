@@ -1,0 +1,20 @@
+{
+ "page": "/esek/logo/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#lg-name",
+   "value": "Padaria Lua"
+  },
+  {
+   "click": "#lg-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ },
+ "timeout": 30
+}

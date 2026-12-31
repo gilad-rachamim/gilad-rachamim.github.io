@@ -182,12 +182,19 @@
   }
 
   // ---------- מצלמה ותמונה ----------
-  function zx() {
-    if (!zxP) zxP = new Promise(function (ok, bad) {
-      var s = document.createElement('script'); s.src = V + 'zxing-reader-3.1.8.js'; s.onload = ok; s.onerror = function () { zxP = null; bad(); }; document.head.appendChild(s);
-    }).then(function () {
-      var Z = window.ZXingWASM; Z.prepareZXingModule({ overrides: { locateFile: function (p) { return V + p; } }, fireImmediately: true }); return Z;
+  function timed(p, ms) {
+    return new Promise(function (ok, bad) {
+      var to = setTimeout(function () { bad(new Error('timeout')); }, ms);
+      p.then(function (v) { clearTimeout(to); ok(v); }, function (e) { clearTimeout(to); bad(e); });
     });
+  }
+  function zx() {
+    if (!zxP) zxP = timed(new Promise(function (ok, bad) {
+      var s = document.createElement('script'); s.src = V + 'zxing-reader-3.1.8.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s);
+    }).then(function () {
+      var Z = window.ZXingWASM;
+      return Promise.resolve(Z.prepareZXingModule({ overrides: { locateFile: function (p) { return V + p; } }, fireImmediately: true })).then(function () { return Z; });
+    }), 30000).catch(function (e) { zxP = null; throw e; });
     return zxP;
   }
   var FMTS = ['EAN13', 'EAN8', 'UPCA', 'UPCE'];
@@ -216,11 +223,11 @@
     info('Requesting camera access...');
     var ready = 'BarcodeDetector' in window ? window.BarcodeDetector.getSupportedFormats().then(function (f) { native = f.indexOf('ean_13') >= 0 ? new window.BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'].filter(function (x) { return f.indexOf(x) >= 0; }) }) : null; }).catch(function () { native = null; }) : Promise.resolve();
     ready.then(function () {
-      if (!native) zx().catch(function () {});
       return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     }).then(function (s) {
       stream = s; var v = $('sm-video'); v.srcObject = s; v.play().catch(function () {});
       $('sm-view').hidden = false; $('sm-cam').hidden = true; info('Point the camera at the bars – scanning is automatic.'); scanning = true; tick();
+      if (!native) zx().catch(function () { stopCam(); info('The scanner didn\'t load – check your connection and try again.', 'warn'); });
     }).catch(function (e) {
       info(e && e.name === 'NotAllowedError' ? 'Camera permission wasn\'t granted. You can allow it in the site settings, choose a picture, or type the number.' : 'No available camera was found. You can choose a picture or type the number.', 'warn');
     });
@@ -230,7 +237,7 @@
   var idxP = null, qT = 0;
   function norm(s) { return String(s).toLowerCase().replace(/[\u0591-\u05C7'"\u05F3\u05F4]/g, ''); }
   function index() {
-    if (!idxP) idxP = fetch('/assets/sorek-mazon-idx.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (!idxP) idxP = timed(fetch('/assets/sorek-mazon-idx.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), 20000)
       .then(function (d) { return d.items.map(function (x) { return [x[0], x[1], x[2], norm(x[1] + ' ' + x[2])]; }); })
       .catch(function (e) { idxP = null; throw e; });
     return idxP;

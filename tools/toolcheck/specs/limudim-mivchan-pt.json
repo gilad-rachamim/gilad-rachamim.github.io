@@ -1,0 +1,25 @@
+{
+ "page": "/limudim/mivchan/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#mv-name",
+   "value": "Matemática"
+  },
+  {
+   "fill": "#mv-date",
+   "value": "2027-03-01"
+  },
+  {
+   "fill": "#mv-topics",
+   "value": "frações"
+  },
+  {
+   "click": "#mv-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#mv-sum",
+  "contains": "Faltam"
+ }
+}

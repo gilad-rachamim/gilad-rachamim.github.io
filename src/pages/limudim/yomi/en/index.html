@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "yomi",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "yomi_en",
+ "title": "Daily Study Plan to Finish Tanakh or Mishnah | Study Tools",
+ "description": "Daily study: pick Tanakh, Mishnah or any book and a finish time. Get chapters per day, a dated checklist, Sefaria links and a calendar file. Try it.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How many chapters a day to finish Tanakh in a year?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 chapters in a year comes to about two to three chapters a day. The tool calculates it exactly based on the dates you choose.\"}}, {\"@type\": \"Question\", \"name\": \"How many chapters are in the Mishnah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"525 chapters and 4,192 mishnayot, in 63 tractates.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add the plan to my calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Download a calendar file, and each day is added with its chapters and a link to Sefaria.\"}}, {\"@type\": \"Question\", \"name\": \"Can I skip studying on Shabbat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Mark whether to study on Shabbat too, and the calculation updates.\"}}, {\"@type\": \"Question\", \"name\": \"How many chapters are in the Tanakh?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 chapters.\"}}, {\"@type\": \"Question\", \"name\": \"If I miss a day, is the plan ruined?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You can catch up, or build a new plan starting today with the same finish date, and the tool will redistribute the material.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-en.js\"></script><script src=\"/assets/hitkadmut-en.js\" defer></script>",
+ "og_title": "Daily study to finish Tanakh or Mishnah",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Daily Study to Completion",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Daily Study to Completion</h1>
+  <p class="sub">Finish all of Tanakh, the Mishnah, or any other book. Choose how long to take, and get how much to study each day.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="ly-plans-wrap" hidden>
+    <div class="field"><label for="ly-plans">My plans</label><select id="ly-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-newplan">+ New plan</button><button class="linkish" type="button" id="ly-del">Delete plan</button></div>
+  </div>
+
+  <div id="ly-out" hidden>
+    <p class="hk-strip no-print" data-hk="yomi" data-goal="5" data-tool="yomi" data-what="limud (study)" hidden style="margin-top:1rem"></p>
+    <div class="today-box" id="ly-today" style="margin-top:1rem"></div>
+    <div id="ly-hk" class="no-print" hidden></div>
+    <div class="sum-box" id="ly-sum" style="margin-top:1rem"></div>
+    <div class="panel no-print">
+      <div class="row2">
+        <div class="field"><label for="ly-ics-range">What should go into the calendar?</label><select id="ly-ics-range"><option value="31">This coming month</option><option value="92">The next 3 months</option><option value="all">The whole plan</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn btn-gold" type="button" id="ly-ics">Add to calendar (ics)</button></div>
+      </div>
+      <p class="ios-tip" id="ly-tip" hidden>The file has downloaded. Open it, and your calendar will offer to add the study days, each with that day's chapters and a link to Sefaria. In Google Calendar on a computer: Settings ← Import.</p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-print">Print the table</button></div>
+    </div>
+    <div id="ly-table" style="margin-top:1rem"></div>
+  </div>
+
+  <form class="panel no-print" id="ly-form" novalidate>
+    <h2>New plan</h2>
+    <div class="field"><span class="label">In one click</span>
+      <div class="chips">
+        <button type="button" data-preset="tanakh|all|y1">Tanakh in a year</button>
+        <button type="button" data-preset="tanakh|all|y3">Tanakh in 3 years</button>
+        <button type="button" data-preset="mishnah|all|y3|m">Mishnah in 3 years</button>
+        <button type="button" data-preset="tanakh|=Psalms|m1">Psalms in a month</button>
+        <button type="button" data-preset="mishnah|=Avot|m1">Pirkei Avot in a month</button>
+        <button type="button" data-preset="rambam|all|y3">Rambam in 3 years</button>
+        <button type="button" data-preset="bavli|=Berakhot|m3">Tractate Berakhot in 3 months</button>
+      </div>
+      <span class="note">Or choose yourself:</span></div>
+    <div class="field"><label for="ly-what">What are you learning?</label><select id="ly-what"><option value="tanakh">Tanakh</option><option value="mishnah">Mishnah</option><option value="rambam">Rambam, Mishneh Torah</option><option value="bavli">Gemara, Babylonian Talmud</option><option value="other">Another book</option></select></div>
+    <div class="field" id="ly-part-wrap"><label for="ly-part">Which part?</label><select id="ly-part"></select></div>
+    <div class="field" id="ly-unit-wrap" hidden><label for="ly-unit">According to</label><select id="ly-unit"><option value="c">Chapters (525)</option><option value="m">Mishnayot (4,192)</option></select></div>
+    <div id="ly-other" hidden style="display:grid;gap:.9rem">
+      <div class="field"><label for="ly-oname">Book name</label><input id="ly-oname" type="text" maxlength="50" placeholder="For example: Mishnah Berurah vol. 1, Tractate Berakhot"></div>
+      <div class="row2">
+        <div class="field"><label for="ly-ocount">How many are in it?</label><input id="ly-ocount" type="number" min="1" max="20000" inputmode="numeric" placeholder="For example 63"></div>
+        <div class="field"><label for="ly-ounit">Of what?</label><select id="ly-ounit"><option value="perek">Chapters</option><option value="daf">Folios</option><option value="amud">Pages</option><option value="siman">Signs</option><option value="shiur">Lessons</option></select></div>
+      </div>
+      <div class="field"><label for="ly-ofirst">Start from number <span class="opt">(Gemara starts from daf 2)</span></label><input id="ly-ofirst" type="number" min="1" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="ly-len">How long to finish in?</label><select id="ly-len"><option value="m1">Month</option><option value="m3">3 months</option><option value="m6">Half a year</option><option value="y1" selected>A year</option><option value="y2">2 years</option><option value="y3">Three years</option><option value="date">By a date I choose</option></select></div>
+      <div class="field"><label for="ly-start">Start with</label><input id="ly-start" type="date"></div>
+    </div>
+    <div class="field" id="ly-end-wrap" hidden><label for="ly-end">Finish by</label><input id="ly-end" type="date"></div>
+    <div class="row2">
+      <div class="field"><label for="ly-time">Time in calendar</label><input id="ly-time" type="time" value="21:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="ly-shabbat" checked> Study on Shabbat too</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Calculate the daily amount</button>
+    <p class="status" id="ly-st" role="status"></p>
+  </form>
+
+  <p class="note no-print" style="margin-top:.8rem">Chapter counts according to Sefaria: 929 chapters in Tanakh (39 books), 525 chapters in the Mishnah (63 tractates, including chapter 6 of Avot and chapter 4 of Bikkurim), 4,192 mishnayot. Rambam's Mishneh Torah: 84 sets of halachot, 1,006 chapters (including the order of prayer). Babylonian Talmud: 37 tractates, 2,684 dapim. Today's text is loaded from Sefaria, under an open license.</p>
+  <div class="local-note no-print"><span>🔒</span><span>The plan and check marks are saved only on this phone.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Daily study to finish Tanakh or Mishnah: how many chapters a day, a checklist to mark off and a calendar file. Free" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <p class="disclaimer no-print"><a class="gold" href="/limudim/">All study tools</a> · Free · No sign-up</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Daily Study Plan to Finish Tanakh or Mishnah</h2>
+  <p>Want to finish all of Tanakh in a year, the Mishnah in three years, or another book by a certain date? Choose what and how long, and get how much to study each day, with a dated checklist to mark off.</p>
+  <h3>One-click plans</h3>
+  <p>Tanakh in a year, Tanakh in three years, Mishnah in three years, Psalms in a month, Pirkei Avot in a month, Rambam in three years and Tractate Berakhot in three months. Or choose your own: Gemara, Rambam, or any book, just by entering how many chapters or pages it has.</p>
+  <h3>In your calendar and on a printed page</h3>
+  <p>Add the plan to your phone's calendar, with each day's chapters and a link to study them on Sefaria. You can also print the chart and hang it up. You can choose whether to study on Shabbat too.</p>
+  <p>929 chapters of Tanakh, 525 chapters of Mishnah, 2,684 pages of Gemara. The set cycles for all of them are in <a class="gold" href="/limudim/olami/">Learning with the Whole World</a>, and in memory of: <a class="gold" href="/limudim/ilui/">Mishnayot by the letters of the name</a>.</p>
+  <h3>How much to study each day to finish</h3>
+  <p>Tanakh is divided into 929 chapters: at one chapter a day you finish in about two and a half years, and at three chapters a day in less than a year. The Mishnah is divided into 525 chapters: at one chapter a day you finish in just under a year and a half. The tool calculates how many chapters a day you need based on your target finish date, and builds a chart to check off. If you'd rather study at the same pace as everyone else, you'll find Daf Yomi, the daily Rambam and 929 in <a class="gold" href="/limudim/olami/">Learning with the Whole World</a>.</p>
+  <h3>In someone's merit</h3>
+  <p>You can dedicate your study in someone's memory or for their recovery.</p>
+  <h3>What to study today</h3>
+  <p>Each day your calendar shows what to study.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many chapters a day to finish Tanakh in a year?</summary><p>929 chapters in a year comes to about two to three chapters a day. The tool calculates it exactly based on the dates you choose.</p></details>
+  <details><summary>How many chapters are in the Mishnah?</summary><p>525 chapters and 4,192 mishnayot, in 63 tractates.</p></details>
+  <details><summary>Can I add the plan to my calendar?</summary><p>Yes. Download a calendar file, and each day is added with its chapters and a link to Sefaria.</p></details>
+  <details><summary>Can I skip studying on Shabbat?</summary><p>Yes. Mark whether to study on Shabbat too, and the calculation updates.</p></details>
+  <details><summary>How many chapters are in the Tanakh?</summary><p>929 chapters.</p></details>
+  <details><summary>If I miss a day, is the plan ruined?</summary><p>No. You can catch up, or build a new plan starting today with the same finish date, and the tool will redistribute the material.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/shir/clip/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#sc-files",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "#sc-msg",
+  "contains": "pronto para pré-visualização"
+ },
+ "timeout": 90,
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
+ ]
+}

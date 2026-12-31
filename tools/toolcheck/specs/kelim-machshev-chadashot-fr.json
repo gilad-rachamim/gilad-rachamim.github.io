@@ -1,0 +1,132 @@
+{
+ "page": "/kelim/machshev/chadashot/fr/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#nw-topics input[data-topic=\"economy\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#nw-body",
+  "matches": "(?s)^(?!.*Noticia economica Zq).*Noticia principal Zq.*Noticia comunitaria Zq"
+ },
+ "mock": [
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/latest*",
+   "json": {
+    "name": "manha",
+    "date": {
+     "day": "quinta",
+     "he": "21 Tevet"
+    },
+    "time": "07:00",
+    "sections": {
+     "main": [
+      {
+       "text": "Noticia principal Zq",
+       "sources": [
+        {
+         "name": "Fonte",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "haredi": [
+      {
+       "text": "Noticia comunitaria Zq",
+       "sources": [
+        {
+         "name": "Fonte",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "economy": [
+      {
+       "text": "Noticia economica Zq",
+       "sources": [
+        {
+         "name": "Fonte",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "good": [
+      {
+       "text": "Boa noticia Zq",
+       "sources": [
+        {
+         "name": "Fonte",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/history*",
+   "json": [
+    {
+     "name": "manha",
+     "date": {
+      "day": "quinta",
+      "he": "21 Tevet"
+     },
+     "time": "07:00",
+     "sections": {
+      "main": [
+       {
+        "text": "Noticia principal Zq",
+        "sources": [
+         {
+          "name": "Fonte",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "haredi": [
+       {
+        "text": "Noticia comunitaria Zq",
+        "sources": [
+         {
+          "name": "Fonte",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "economy": [
+       {
+        "text": "Noticia economica Zq",
+        "sources": [
+         {
+          "name": "Fonte",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "good": [
+       {
+        "text": "Boa noticia Zq",
+        "sources": [
+         {
+          "name": "Fonte",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

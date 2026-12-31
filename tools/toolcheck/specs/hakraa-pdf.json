@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#hk-status",
-  "matches": "הקובץ נקרא|File read|Archivo leído|Fichier lu|Файл прочитан"
+  "matches": "הקובץ נקרא|File read|Archivo leído|Fichier lu|Файл прочитан|Arquivo lido"
  },
  "timeout": 60,
  "heavy": [
@@ -20,7 +20,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "carregar o componente"
    },
    "within": 150
   },
@@ -32,7 +33,8 @@
     "matches_en": "couldn’t load the component",
     "matches_es": "No pudimos cargar el componente",
     "matches_fr": "Impossible de charger le composant",
-    "matches_ru": "Не удалось загрузить компонент"
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "carregar o componente"
    },
    "within": 150
   }

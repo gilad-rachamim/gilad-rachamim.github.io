@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "mivchan_pt",
+ "title": "Plano de Estudos para Provas Grátis: Calendário Diário",
+ "description": "Planejador de estudos para provas, grátis: informe a data e os temas e receba um plano dia a dia, com revisão geral no final.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como montar um plano de estudos para a prova?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Informe a data da prova e os temas, escolha quanto tempo estudar por dia, e o planejador divide o conteúdo em dias e deixa dias de revisão no final.\"}}, {\"@type\": \"Question\", \"name\": \"Posso adicionar o plano ao meu calendário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Baixe um único arquivo, e seu calendário do Google, iPhone ou Outlook adiciona todos os dias de estudo com um lembrete.\"}}, {\"@type\": \"Question\", \"name\": \"E se eu esquecer de estudar um dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mude as datas e monte o plano de novo. As marcações do que você já estudou ficam salvas.\"}}, {\"@type\": \"Question\", \"name\": \"Posso não estudar no Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Marque \\\"Sem estudar no Shabat\\\", e você também pode pular as sextas-feiras.\"}}, {\"@type\": \"Question\", \"name\": \"Com quanto tempo de antecedência devo começar a estudar para uma prova?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende da quantidade de conteúdo. Para o Bagrut ou outra prova grande, o ideal é começar de duas a três semanas antes, com dias de revisão no final.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-pt.js\" defer></script>",
+ "og_title": "Planejador de Estudos para Provas – Grátis",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Planejador de provas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Planejador de estudos para provas</h1>
+  <p class="sub">Quantos temas, quantos dias e o que estudar hoje. O plano divide o material e reserva dias de revisão antes da prova.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">Minhas provas</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ Nova prova</button><button class="linkish" type="button" id="mv-del">Excluir plano</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="limud (estudo)" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">Adicionar ao calendário (arquivo ics)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">Imprimir / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>O arquivo foi baixado. Abra-o, e o seu calendário (Google, iPhone ou Outlook) oferecerá para adicionar todos os dias de estudo, com um lembrete 5 minutos antes. No Google Agenda, no computador: Configurações ← Importar.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">Marque ✓ cada dia em que você estudou. Perdeu um dia? Acontece. Você pode alterar as datas e gerar o plano de novo, e suas marcações ficam salvas.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">Qual prova?</label><input id="mv-name" type="text" maxlength="50" placeholder="Por exemplo: Bagrut de inglês, exame da Rabinato sobre as leis de Shabat"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">Data da prova</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">Começar a estudar em</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">Temas, um por linha <span class="opt">(você pode colar do programa da disciplina)</span></label>
+      <textarea id="mv-topics" placeholder="Tempos verbais do passado
+Vocabulário da unidade 1
+Compreensão de texto
+Redação"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">Dias de revisão geral antes da prova</label><select id="mv-rev"><option value="0">Nenhum</option><option value="1">1 dia</option><option value="2" selected>2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div>
+      <div class="field"><label for="mv-mins">Quantos minutos por dia?</label><select id="mv-mins"><option value="30">Meia hora</option><option value="45">45 minutos</option><option value="60" selected>Horário</option><option value="90">Uma hora e meia</option><option value="120">Duas horas</option><option value="180">3 horas</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">Em que horário no calendário?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> Sem estudar no Shabat</label><label><input type="checkbox" id="mv-fri"> Nem às sextas-feiras</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Gerar meu plano</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>O plano fica salvo somente neste celular.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Planejador de estudos para provas grátis: informe uma data e temas e receba um plano diário para o seu calendário" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+  <p class="disclaimer no-print">Quer memorizar o conteúdo? <a class="gold" href="/limudim/kartisiot/pt/">Revisar cartões de estudo</a> · Estudar com foco? <a class="gold" href="/limudim/timer/pt/">Cronômetro de estudo</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como montar um plano de estudos para provas</h2>
+  <p>Muitos alunos sabem o que precisam aprender, mas não sabem por onde começar. O planejador é para alunos do ensino médio antes das provas do Bagrut, universitários no período de provas e pais que querem ajudar o filho a distribuir a matéria em vez de estudar tudo na véspera.</p>
+  <h3>Como usar</h3>
+  <p>Informe qual é a prova, a data dela e quando você vai começar a estudar. Digite os temas, um por linha; você pode colá-los direto do programa da disciplina. Escolha quantos dias de revisão geral deseja antes da prova, quanto tempo vai estudar por dia, de meia hora a três horas, e em que horário. Você pode marcar que não estuda no Shabat, e também não às sextas-feiras. Clique em "Gerar meu plano" e você receberá um cronograma: o que estudar em cada dia.</p>
+  <h3>Para o seu calendário e a impressora</h3>
+  <p>Você pode imprimir o plano ou salvá-lo em PDF. Também pode baixar um único arquivo que adiciona todos os dias de estudo ao seu calendário do Google, iPhone ou Outlook, com um lembrete cinco minutos antes. Você pode gerenciar várias provas ao mesmo tempo.</p>
+  <h3>Quando você perde um dia</h3>
+  <p>Marque cada dia em que você estudou. Esqueceu um dia? Acontece com todo mundo. Mude as datas e monte o plano de novo, e suas marcações ficam salvas. O plano é salvo só no seu celular, é grátis e não precisa de cadastro. Para memorizar o conteúdo, há cartões de revisão, e para estudar com foco, há um cronômetro de estudo.</p>
+  <h3>Como montar um plano de estudos para provas</h3>
+  <p>Comece pelo fim: quantos dias faltam até a prova e quais temas você precisa saber. Divida os temas entre os dias, deixe os mais difíceis para quando você tiver mais energia e reserve pelo menos um ou dois dias para revisão geral e para resolver provas anteriores. Um dia de estudo rende mais quando é dividido em blocos de 25 a 45 minutos com pausas curtas. Para praticar sozinho, há <a class="gold" href="/limudim/kartisiot/pt/">Revisar cartões de estudo</a>, e para as suas sessões de estudo <a class="gold" href="/limudim/timer/pt/">Cronômetro</a>.</p>
+  <h3>Um dia de revisão no final</h3>
+  <p>O último dia antes da prova – só revisão.</p>
+  <p>Antes da prova, você pode jogar <a class="gold" href="/limudim/kahoot/pt/">um Kahoot pronto</a> com a turma inteira.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como montar um plano de estudos para a prova?</summary><p>Informe a data da prova e os temas, escolha quanto tempo estudar por dia, e o planejador divide o conteúdo em dias e deixa dias de revisão no final.</p></details>
+  <details><summary>Posso adicionar o plano ao meu calendário?</summary><p>Sim. Baixe um único arquivo, e seu calendário do Google, iPhone ou Outlook adiciona todos os dias de estudo com um lembrete.</p></details>
+  <details><summary>E se eu esquecer de estudar um dia?</summary><p>Mude as datas e monte o plano de novo. As marcações do que você já estudou ficam salvas.</p></details>
+  <details><summary>Posso não estudar no Shabat?</summary><p>Sim. Marque "Sem estudar no Shabat", e você também pode pular as sextas-feiras.</p></details>
+  <details><summary>Com quanto tempo de antecedência devo começar a estudar para uma prova?</summary><p>Depende da quantidade de conteúdo. Para o Bagrut ou outra prova grande, o ideal é começar de duas a três semanas antes, com dias de revisão no final.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

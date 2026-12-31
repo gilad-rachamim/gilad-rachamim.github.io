@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_tavim_fr",
+ "title": "Convertisseur chanson en partition | Gilad Rachamim",
+ "description": "Transformez une chanson en partition : chantez, fredonnez ou importez, notes en do-ré-mi, édition manuelle, PDF et MIDI. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tavim.css\">",
+ "foot": "<script src=\"/assets/kol-engine-fr.js\" defer></script><script src=\"/assets/tavim-engine-fr.js\" defer></script><script src=\"/assets/tavim-score-fr.js\" defer></script><script src=\"/assets/tavim-fr.js\" defer></script>",
+ "og_title": "Chanson en partition : chantez et obtenez les notes",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Mélodie en partition",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Chanson en partition : chantez et obtenez les notes</h1>
+  <p class="sub">Chantez, fredonnez, jouez ou importez un enregistrement d'une seule ligne mélodique et obtenez une partition en do-ré-mi. Gratuit, sans inscription et sans publicité.</p>
+</header>
+<div class="tool">
+  <div class="tv-row no-print">
+    <button type="button" class="tv-btn tv-main" id="tv-rec">Enregistrer</button>
+    <label class="tv-btn">Importer un fichier<input type="file" id="tv-file" class="tv-input-file" accept="audio/*"></label>
+    <span class="tv-beat" id="tv-beat" aria-hidden="true"></span><span id="tv-live" aria-live="off"></span>
+  </div>
+  <p class="no-print" style="text-align:center">Astuce : chantez lentement, sur « ta-ta-ta », dans une pièce calme. Cela aide l'outil à distinguer une note de la suivante.</p>
+  <div class="tv-row no-print">
+    <label>Tempo <input type="range" id="tv-bpm" min="50" max="200" value="100" aria-label="Tempo en battements par minute"> <b id="tv-bpm-val">100</b></label>
+    <button type="button" class="tv-btn" id="tv-tap">Taper le tempo</button>
+    <label>Note de départ <select id="tv-tone" class="tv-btn"><option value="0">Aucun</option><option value="48">Voix grave (homme)</option><option value="57">Voix aiguë (femme, enfant)</option></select></label>
+    <label><input type="checkbox" id="tv-click"> Clic du métronome pendant l'enregistrement (avec écouteurs)</label>
+  </div>
+  <p id="tv-status" class="no-print" role="status"></p>
+  <div id="tv-out">
+    <p class="no-print" id="tv-demo">Ceci est un exemple : « Yonatan HaKatan ». Enregistrez votre propre mélodie et les notes changeront.</p>
+    <div class="tv-row no-print" role="group" aria-label="Niveau de la partition">
+      <button type="button" class="tv-btn" data-level="easy" aria-pressed="true">Débutant</button>
+      <button type="button" class="tv-btn" data-level="mid" aria-pressed="false">Moyenne</button>
+      <button type="button" class="tv-btn" data-level="orig" aria-pressed="false">Original</button>
+    </div>
+    <div class="tv-row no-print"><label>Titre de la chanson <input type="text" id="tv-title" maxlength="60" autocomplete="off"></label><b id="tv-key"></b></div>
+    <div id="tv-sheet">Chargement de la partition…</div>
+    <div class="no-print">
+      <div id="tv-names" aria-label="Noms des notes, de gauche à droite"></div>
+      <p id="tv-merged" hidden></p>
+      <p id="tv-doubt" hidden>Une note encadrée en pointillés : l'outil n'en est pas certain. Cliquez dessus puis sur « Ou : » pour entendre l'autre option.</p>
+      <div class="tv-row" id="tv-edit" hidden>
+        <button type="button" class="tv-btn tv-alt" data-edit="alt" id="tv-alt" hidden></button>
+        <button type="button" class="tv-btn" data-edit="up">Plus haut</button>
+        <button type="button" class="tv-btn" data-edit="down">Plus bas</button>
+        <button type="button" class="tv-btn" data-edit="restup">Plus haut à partir d'ici</button>
+        <button type="button" class="tv-btn" data-edit="restdown">Plus bas à partir d'ici</button>
+        <button type="button" class="tv-btn" data-edit="longer">Plus long</button>
+        <button type="button" class="tv-btn" data-edit="shorter">Plus court</button>
+        <button type="button" class="tv-btn" data-edit="rest">Note / silence</button>
+        <button type="button" class="tv-btn" data-edit="add">Ajouter une note</button>
+        <button type="button" class="tv-btn" data-edit="del">Supprimer</button>
+      </div>
+      <div class="tv-row">
+        <button type="button" class="tv-btn" id="tv-play">Écouter</button>
+        <button type="button" class="tv-btn" id="tv-both" hidden>Écouter avec l'enregistrement</button>
+        <button type="button" class="tv-btn" id="tv-print">Imprimer / PDF</button>
+        <button type="button" class="tv-btn" id="tv-midi">Télécharger le MIDI</button>
+      </div>
+    </div>
+  </div>
+</div>
+<article class="seo-txt no-print">
+  <h2>Convertir une chanson en partition en ligne, en trois étapes</h2>
+  <p>Vous avez une mélodie en tête, un niggun entendu de votre grand-père, ou une chanson inventée sur le chemin du retour ? Au lieu de chercher quelqu'un qui sache écrire une partition, chantez-la dans votre téléphone. L'outil détecte la hauteur, découpe votre chant en notes, les ajuste au tempo et les dessine sur une portée, avec les noms des notes en hébreu en dessous.</p>
+  <ol>
+    <li><b>Choisissez un tempo.</b> Déplacez le curseur ou appuyez plusieurs fois sur « Taper le tempo » au rythme de la chanson.</li>
+    <li><b>Enregistrez.</b> Quatre temps pour vous préparer, puis chantez. Le point à côté du bouton clignote à chaque temps.</li>
+    <li><b>Corrigez et enregistrez.</b> Cliquez sur une note pour l'écouter et la modifier, choisissez un niveau, puis enregistrez en PDF ou en fichier MIDI. Une note dont l'outil n'est pas sûr peut être basculée sur l'autre option d'un seul clic, et « Écouter avec l'enregistrement » joue les notes par-dessus votre chant pour entendre où elles ne correspondent pas.</li>
+  </ol>
+  <h2>Comment chanter pour que les notes soient justes</h2>
+  <p>Le plus important est une syllabe claire au début de chaque note. « Ta », « da » ou « na » indiquent à l'outil où commence chaque son, surtout quand la même note se répète. Fredonner bouche fermée sonne agréablement, mais rend les notes plus difficiles à distinguer.</p>
+  <h3>Une pièce calme et une distance stable</h3>
+  <p>Un ventilateur, une télévision ou des conversations en arrière-plan créent des notes que vous n'avez pas chantées. Tenez le téléphone à une ou deux largeurs de main de votre bouche et ne le bougez pas.</p>
+  <h3>Quand votre voix « glisse » vers le haut ou vers le bas</h3>
+  <p>Les personnes qui chantent sans accompagnement ont tendance à dériver lentement vers le haut ou vers le bas au fil de la chanson, et la moitié des notes se retrouvent alors un demi-ton trop haut ou trop bas. Cliquez sur la première note qui semble fausse, puis sur « Plus haut à partir d'ici » ou « Plus bas à partir d'ici » : tout ce qui suit est corrigé en un seul clic. Vous pouvez aussi choisir une « Note de départ », qui se joue avant le compte à rebours, et commencer à chanter à partir d'elle.</p>
+  <h3>Un tempo régulier</h3>
+  <p>La durée de chaque note est définie par le tempo choisi. Si vous avez chanté plus lentement que le tempo, vous obtiendrez des notes trop longues. Si vous avez beaucoup de liaisons et de petits silences, changez le tempo : les notes sont recalculées sans nouvel enregistrement. Attention : changer le tempo ou le niveau efface les corrections manuelles, donc réglez-les d'abord.</p>
+  <h3>Mieux vaut commencer par une section courte</h3>
+  <p>Une ligne ou deux à la fois. Il est plus facile de les chanter proprement, et plus facile de les corriger.</p>
+  <h2>Trois niveaux : débutant, intermédiaire et partition originale</h2>
+  <h3>Débutant</h3>
+  <p>La mélodie est transposée en do majeur ou en la mineur, il n'y a donc ni dièses ni bémols dans l'armure. Il n'y a que des noires et des blanches, et toutes les notes tiennent dans une octave. Convient à la flûte à bec, aux claviers pour enfants et à quiconque apprend à lire la musique. Une mélodie s'étendant sur plus d'une octave est repliée dans cette étendue : vous pourrez donc parfois entendre un saut qui n'était pas dans l'original.</p>
+  <h3>Moyenne</h3>
+  <p>La tonalité la plus proche de celle dans laquelle vous avez chanté, avec jusqu'à deux dièses ou bémols, avec des croches et des noires pointées. Convient à la plupart des musiciens.</p>
+  <h3>Original</h3>
+  <p>Exactement dans la tonalité que vous avez chantée (dans une octave confortable à lire), sur une grille de doubles croches. Convient à ceux qui veulent voir chaque détail et faire leurs propres corrections.</p>
+  <h2>Transcrire des notes à l'oreille : ce que l'outil peut et ne peut pas faire</h2>
+  <p>L'outil fonctionne sur <b>une seule ligne mélodique</b> : une voix, un sifflement, un fredonnement ou un instrument comme la flûte qui joue une note à la fois. Il ne sépare pas le chant de l'accompagnement, n'écrit pas d'accords et n'extrait pas les paroles. Le résultat est <b>un brouillon à corriger à la main</b> : même deux musiciens qui écoutent le même chant libre ne s'accordent pas toujours sur l'endroit où une note se termine et où la suivante commence. Un chant simple et clair, à tempo régulier, donne le meilleur résultat.</p>
+  <h2>Partition pour piano, flûte et flûte à bec à partir de votre mélodie</h2>
+  <p>Les notes sont écrites en clé de sol, vous pouvez donc les jouer au piano de la main droite, ou à la flûte, à la flûte à bec ou au violon. Si vous ne lisez pas encore la musique, vous pouvez utiliser les noms indiqués sous la portée : do, ré, mi, dans l'ordre de gauche à droite. Cliquez sur une note pour l'entendre, ou sur « Écouter » pour jouer toute la mélodie. Pour accorder votre instrument avant de jouer, vous pouvez utiliser <a href="/kelim/shir/kivun-gitara/">l'accordeur de guitare</a>.</p>
+  <h2>Imprimer, enregistrer en PDF ou continuer dans un autre logiciel</h2>
+  <p>« Imprimer / PDF » imprime une page propre ne contenant que les notes et le titre du chant. Dans la fenêtre d'impression, vous pouvez choisir « Enregistrer au format PDF ». « Télécharger MIDI » enregistre un fichier que vous pouvez ouvrir dans un logiciel de notation et d'édition musicale, et continuer à travailler dessus.</p>
+  <h2>Un ancien niggun jamais noté</h2>
+  <p>De nombreux niggunim se transmettent uniquement de bouche à oreille, au sein des familles ou des synagogues. Un court enregistrement, quelques notes corrigées et une impression, et vous obtenez une page à remettre à un musicien pour un mariage ou à garder pour vos petits-enfants. Si vous écrivez une nouvelle chanson, vous pouvez passer à<a href="/kelim/shir/milim/">l'écriture des paroles</a>, à une <a href="/kelim/shir/lachan/">la composition d'une mélodie</a> et à une <a href="/kelim/shir/haklata/">Enregistrement avec accompagnement</a>.</p>
+  <h2>Plus d'outils musicaux</h2>
+  <p><a href="/kelim/shir/metronom/">Métronome en ligne</a> pour s'entraîner à un tempo régulier avant d'enregistrer, <a href="/kelim/shir/akordim/">Accords de chansons</a> pour l'accompagnement, et <a href="/kelim/shir/">Tous mes outils musicaux</a>.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Comment convertir un chant en partition ?</h3>
+  <p>Appuyez sur « Enregistrer », attendez les quatre temps, puis chantez ou jouez la mélodie au tempo. Quand vous appuyez sur « Arrêter », les notes apparaissent sur une portée, avec les noms des notes en hébreu. Vous pouvez aussi importer un enregistrement existant.</p>
+  <h3>Puis-je transformer un chant de YouTube en partition ?</h3>
+  <p>Non. L'outil ne télécharge pas l'audio de YouTube, en raison des conditions d'utilisation et du droit d'auteur. Vous pouvez chanter ou fredonner la mélodie vous-même et obtenir ses notes.</p>
+  <h3>Pourquoi les notes ne sont-elles pas exactes ?</h3>
+  <p>C'est un brouillon. Un chant légèrement faux, des glissements entre les notes, des bruits de fond ou un tempo instable modifient le résultat. Chantez une syllabe claire comme « ta-ta-ta » dans une pièce calme, et corrigez en cliquant sur la note.</p>
+  <h3>Cela fonctionne-t-il sur un chant avec accompagnement ou sur une chorale ?</h3>
+  <p>Non. L'outil détecte une seule ligne mélodique : une voix, un fredonnement ou un instrument qui joue une note à la fois. Avec un accompagnement ou plusieurs voix ensemble, le résultat sera faux.</p>
+  <h3>Quels fichiers puis-je importer ?</h3>
+  <p>Tout fichier audio que votre navigateur peut ouvrir, comme MP3, WAV et M4A, ainsi que les enregistrements vocaux de votre téléphone. Jusqu'à trois minutes sont analysées.</p>
+  <h3>L'enregistrement est-il envoyé à un serveur ?</h3>
+  <p>Non. L'analyse se fait dans votre navigateur, et l'enregistrement ne quitte pas votre téléphone ou votre ordinateur. Il est supprimé dès que vous fermez la page.</p>
+  <h3>Quelle est la différence entre Débutant, Intermédiaire et Original ?</h3>
+  <p>Débutant : do majeur ou la mineur, noires et blanches, dans une seule octave. Intermédiaire : jusqu'à deux dièses ou bémols, croches incluses. Original : dans la tonalité que vous avez chantée, sur une grille de doubles croches.</p>
+  <h3>Est-ce gratuit ?</h3>
+  <p>Oui. Gratuit, illimité, sans inscription ni publicité.</p>
+</article>
+<section class="k-sec">
+  <p>Composer et ajouter des paroles ? <a class="gold" href="/kelim/shir/charuzim/">L'outil de rimes</a> classe les mots selon leur son final.</p>
+</section>

@@ -19,7 +19,7 @@
   var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'שבת'];
   var MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), FOREIGN = LANG === 'en' || LANG === 'fr' || LANG === 'es';
-  function dayLabel(s) { var d = parse(s); var w = d.getDay(); if (FOREIGN) return d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : LANG === 'es' ? 'es-419' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
+  function dayLabel(s) { var d = parse(s); var w = d.getDay(); if (FOREIGN || LANG === 'pt') return d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : LANG === 'es' ? 'es-419' : LANG === 'pt' ? 'pt-BR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); return (w === 6 ? 'שבת' : 'יום ' + DAYS[w]) + ' ' + d.getDate() + '.' + (d.getMonth() + 1); }
   function longDate(s) { var d = parse(s); return d.getDate() + ' ב' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function daysBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
 
@@ -289,12 +289,19 @@
   // =====================================================================
   function examPlanner() {
     var KEY = 'limudim-mivchan';
+    // מחרוזות המתכנן לדפי השפה. עברית = הטקסט שבקוד.
+    var TR = L10N({ he: {},
+      en: { exam: 'The exam', part: ' (part {0} of {1})', rest: 'Review what you have learned so far', short: 'Short review (10 minutes) of: ', light: 'Light review, a practice test, and an early night', full: 'General review of all the material', past: 'Go over your notes and solve past exam questions', theExam: 'Exam: ', luck: 'good luck!', left: '{0} days to {1}', today: 'The exam is today. Good luck!', over: 'The exam has passed', sum: '{0} topics, {1} study days, {2} minutes a day. You have checked {3} of {4}.', studied: 'Studied on ', noDate: 'Please choose the exam date.', noTopic: 'Write at least one topic, one per line.', after: 'The exam date must be after the start date.', noDays: 'There are no study days between the start and the exam. Try not skipping Friday or Shabbat.', doneT: 'Another day of exam study ✓', doneL: 'Step by step. Good luck on ', doneH: 'The exam planner is free here, with no ads', share: 'I am preparing for {0} with the exam study planner: what to study each day, until the exam. Free:', del: 'Delete the plan "{0}"?', cal: 'Study for ', study: 'Study: ', made: 'Created with the study tools: ' },
+      es: { exam: 'El examen', part: ' (parte {0} de {1})', rest: 'Repaso de lo estudiado hasta ahora', short: 'Repaso corto (10 minutos) de: ', light: 'Repaso suave, un examen de práctica y a dormir temprano', full: 'Repaso general de todo el material', past: 'Repase los resúmenes y resuelva preguntas de exámenes anteriores', theExam: 'Examen: ', luck: '¡mucho éxito!', left: 'Faltan {0} días para {1}', today: 'El examen es hoy. ¡Mucho éxito!', over: 'El examen ya pasó', sum: '{0} temas, {1} días de estudio, {2} minutos al día. Marcó {3} de {4}.', studied: 'Estudié el ', noDate: 'Elija la fecha del examen.', noTopic: 'Escriba al menos un tema, uno por línea.', after: 'La fecha del examen debe ser posterior al día de inicio.', noDays: 'No quedan días de estudio entre el inicio y el examen. Pruebe sin saltar el viernes o Shabat.', doneT: 'Otro día de estudio para el examen ✓', doneL: 'Paso a paso. Éxito en ', doneH: 'El planificador de exámenes es gratis y sin anuncios', share: 'Me preparo para {0} con el planificador de estudio: qué estudiar cada día hasta el examen. Gratis:', del: '¿Borrar el plan "{0}"?', cal: 'Estudio para ', study: 'Estudio: ', made: 'Creado con las herramientas de estudio: ' },
+      fr: { exam: 'L’examen', part: ' (partie {0} sur {1})', rest: 'Révision de ce qui a été appris jusqu’ici', short: 'Révision rapide (10 minutes) de : ', light: 'Révision légère, un examen blanc, et au lit tôt', full: 'Révision générale de toute la matière', past: 'Relisez vos fiches et faites des sujets d’examens précédents', theExam: 'Examen : ', luck: 'bonne chance !', left: 'Encore {0} jours avant {1}', today: 'L’examen est aujourd’hui. Bonne chance !', over: 'L’examen est passé', sum: '{0} thèmes, {1} jours de travail, {2} minutes par jour. Vous avez coché {3} sur {4}.', studied: 'Étudié le ', noDate: 'Choisissez la date de l’examen.', noTopic: 'Écrivez au moins un thème, un par ligne.', after: 'La date de l’examen doit être après le jour de début.', noDays: 'Aucun jour de travail entre le début et l’examen. Essayez sans sauter le vendredi ou le Chabbat.', doneT: 'Un jour de révision de plus ✓', doneL: 'Pas à pas. Bonne chance pour ', doneH: 'Le planificateur d’examen est gratuit et sans publicité', share: 'Je prépare {0} avec le planificateur de révision : quoi étudier chaque jour jusqu’à l’examen. Gratuit :', del: 'Supprimer le plan « {0} » ?', cal: 'Révision pour ', study: 'Révision : ', made: 'Créé avec les outils d’étude : ' },
+      pt: { exam: 'A prova', part: ' (parte {0} de {1})', rest: 'Revisão do que foi estudado até agora', short: 'Revisão rápida (10 minutos) de: ', light: 'Revisão leve, um simulado e dormir cedo', full: 'Revisão geral de toda a matéria', past: 'Releia os resumos e resolva questões de provas anteriores', theExam: 'Prova: ', luck: 'boa sorte!', left: 'Faltam {0} dias para {1}', today: 'A prova é hoje. Boa sorte!', over: 'A prova já passou', sum: 'Temas: {0}. Dias de estudo: {1}. Minutos por dia: {2}. Você marcou {3} de {4}.', studied: 'Estudei em ', noDate: 'Escolha a data da prova.', noTopic: 'Escreva pelo menos um tema, um por linha.', after: 'A data da prova precisa ser depois do dia de início.', noDays: 'Não sobram dias de estudo entre o início e a prova. Tente não pular a sexta-feira ou o Shabat.', doneT: 'Mais um dia de estudo para a prova ✓', doneL: 'Passo a passo. Boa sorte em ', doneH: 'O planejador de provas é gratuito e sem anúncios', share: 'Estou me preparando para {0} com o planejador de estudos: o que estudar em cada dia, até a prova. Grátis:', del: 'Excluir o plano "{0}"?', cal: 'Estudo para ', study: 'Estudo: ', made: 'Criado com as ferramentas de estudo: ' } });
+    function tx(k, he) { var v = TR[k] || he; for (var i = 2; i < arguments.length; i++) v = v.split('{' + (i - 2) + '}').join(arguments[i]); return v; }
     var st = load(KEY, { plans: [], cur: '' });
     var form = $('mv-form');
     $('mv-start').value = today();
     function cfgFromForm() {
       return {
-        name: $('mv-name').value.trim() || 'המבחן', exam: $('mv-date').value, start: $('mv-start').value || today(),
+        name: $('mv-name').value.trim() || tx('exam', 'המבחן'), exam: $('mv-date').value, start: $('mv-start').value || today(),
         topics: $('mv-topics').value.split(/\r?\n/).map(function (s) { return s.replace(/^[\s\d.)\-•*]+/, '').trim(); }).filter(Boolean),
         rev: +$('mv-rev').value, noShabbat: $('mv-shabbat').checked, noFri: $('mv-fri').checked, time: $('mv-time').value || '18:00', mins: +$('mv-mins').value || 60
       };
@@ -313,7 +320,7 @@
       if (T <= Ln) {
         c.topics.forEach(function (t, i) {
           var a = Math.floor(i * Ln / T), b = Math.floor((i + 1) * Ln / T) - 1, parts = b - a + 1;
-          for (var k = a; k <= b; k++) plan[k].items.push(parts > 1 ? t + ' (חלק ' + (k - a + 1) + ' מתוך ' + parts + ')' : t);
+          for (var k = a; k <= b; k++) plan[k].items.push(parts > 1 ? t + tx('part', ' (חלק {0} מתוך {1})', k - a + 1, parts) : t);
           if (b + 1 < Ln) plan[b + 1].review.push(t);
         });
       } else {
@@ -324,14 +331,14 @@
         }
       }
       plan.forEach(function (p) {
-        var txt = p.items.length ? p.items.join(' · ') : 'חזרה על מה שנלמד עד עכשיו';
-        rows.push({ date: p.date, kind: 'learn', text: txt, sub: p.review.length ? 'חזרה קצרה (10 דקות) על: ' + p.review.join(', ') : '' });
+        var txt = p.items.length ? p.items.join(' · ') : tx('rest', 'חזרה על מה שנלמד עד עכשיו');
+        rows.push({ date: p.date, kind: 'learn', text: txt, sub: p.review.length ? tx('short', 'חזרה קצרה (10 דקות) על: ') + p.review.join(', ') : '' });
       });
       revDays.forEach(function (x, i) {
         var last = i === revDays.length - 1;
-        rows.push({ date: x, kind: 'rev', text: last ? 'חזרה קלה, מבחן לדוגמה, ולישון מוקדם' : 'חזרה כללית על כל החומר', sub: last ? '' : 'לעבור על הסיכומים ולפתור שאלות מבחנים קודמים' });
+        rows.push({ date: x, kind: 'rev', text: last ? tx('light', 'חזרה קלה, מבחן לדוגמה, ולישון מוקדם') : tx('full', 'חזרה כללית על כל החומר'), sub: last ? '' : tx('past', 'לעבור על הסיכומים ולפתור שאלות מבחנים קודמים') });
       });
-      rows.push({ date: c.exam, kind: 'exam', text: (/מבחן|בחינה|בגרות/.test(c.name) ? c.name : 'המבחן: ' + c.name) + ' · בהצלחה!', sub: '' });
+      rows.push({ date: c.exam, kind: 'exam', text: (/מבחן|בחינה|בגרות|exam|prova|bagrut/i.test(c.name) ? c.name : tx('theExam', 'המבחן: ') + c.name) + ' · ' + tx('luck', 'בהצלחה!'), sub: '' });
       return rows;
     }
     function plan() { return st.plans.filter(function (p) { return p.id === st.cur; })[0]; }
@@ -346,22 +353,22 @@
       var rows = build(p.cfg); if (!rows) { out.hidden = true; return; }
       var t = today(), left = daysBetween(t, p.cfg.exam), learnRows = rows.filter(function (r) { return r.kind !== 'exam'; });
       var done = learnRows.filter(function (r) { return p.done[r.date]; }).length;
-      $('mv-sum').innerHTML = '<div class="big-n">' + (left > 0 ? 'עוד ' + left + ' ימים ל' + esc(p.cfg.name) : left === 0 ? 'המבחן היום. בהצלחה!' : 'המבחן עבר') + '</div>' +
-        '<p>' + p.cfg.topics.length + ' נושאים, ' + learnRows.length + ' ימי לימוד, ' + p.cfg.mins + ' דקות ביום. סימנת ' + done + ' מתוך ' + learnRows.length + '.</p><div class="bar" style="margin-top:.6rem"><i style="width:' + Math.round(done * 100 / Math.max(1, learnRows.length)) + '%"></i></div>';
+      $('mv-sum').innerHTML = '<div class="big-n">' + (left > 0 ? tx('left', 'עוד {0} ימים ל{1}', left, esc(p.cfg.name)) : left === 0 ? tx('today', 'המבחן היום. בהצלחה!') : tx('over', 'המבחן עבר')) + '</div>' +
+        '<p>' + tx('sum', '{0} נושאים, {1} ימי לימוד, {2} דקות ביום. סימנת {3} מתוך {4}.', p.cfg.topics.length, learnRows.length, p.cfg.mins, done, learnRows.length) + '</p><div class="bar" style="margin-top:.6rem"><i style="width:' + Math.round(done * 100 / Math.max(1, learnRows.length)) + '%"></i></div>';
       $('mv-table').innerHTML = rows.map(function (r) {
         var cls = [r.kind === 'rev' ? 'rev' : r.kind === 'exam' ? 'exam' : '', r.date === t ? 'today' : '', p.done[r.date] ? 'done' : ''].join(' ');
         return '<tr class="' + cls + '"><td class="d">' + dayLabel(r.date) + '</td><td>' + esc(r.text) + (r.sub ? '<br><small style="color:var(--muted)">' + esc(r.sub) + '</small>' : '') + '</td><td class="x">' +
-          (r.kind === 'exam' ? '🎯' : '<input type="checkbox" data-d="' + r.date + '"' + (p.done[r.date] ? ' checked' : '') + ' aria-label="למדתי ב' + dayLabel(r.date) + '">') + '</td></tr>';
+          (r.kind === 'exam' ? '🎯' : '<input type="checkbox" data-d="' + r.date + '"' + (p.done[r.date] ? ' checked' : '') + ' aria-label="' + tx('studied', 'למדתי ב') + dayLabel(r.date) + '">') + '</td></tr>';
       }).join('');
       out.hidden = false;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var c = cfgFromForm(), msg = $('mv-st');
-      if (!c.exam) { msg.textContent = document.documentElement.lang === 'fr' ? 'Choisissez la date de l’examen.' : document.documentElement.lang === 'en' ? 'Please choose the exam date.' : 'צריך לבחור את תאריך המבחן.'; return; }
-      if (!c.topics.length) { msg.textContent = 'צריך לכתוב לפחות נושא אחד, שורה לכל נושא.'; return; }
-      if (c.exam <= c.start) { msg.textContent = 'תאריך המבחן צריך להיות אחרי היום שמתחילים.'; return; }
-      if (!build(c)) { msg.textContent = 'אין ימי לימוד בין ההתחלה למבחן. אולי לבטל את הדילוג על שישי או שבת?'; return; }
+      if (!c.exam) { msg.textContent = tx('noDate', 'צריך לבחור את תאריך המבחן.'); return; }
+      if (!c.topics.length) { msg.textContent = tx('noTopic', 'צריך לכתוב לפחות נושא אחד, שורה לכל נושא.'); return; }
+      if (c.exam <= c.start) { msg.textContent = tx('after', 'תאריך המבחן צריך להיות אחרי היום שמתחילים.'); return; }
+      if (!build(c)) { msg.textContent = tx('noDays', 'אין ימי לימוד בין ההתחלה למבחן. אולי לבטל את הדילוג על שישי או שבת?'); return; }
       var p = plan();
       if (p && p.cfg.name === c.name && p.cfg.exam === c.exam) p.cfg = c;
       else { p = { id: 'm' + Date.now(), cfg: c, done: {} }; st.plans.push(p); st.cur = p.id; }
@@ -372,18 +379,18 @@
     $('mv-table').addEventListener('change', function (e) {
       var cb = e.target; if (!cb.dataset.d) return; var p = plan(); if (cb.checked) p.done[cb.dataset.d] = 1; else delete p.done[cb.dataset.d]; save(KEY, st); render();
       // התקדמות יומית: כל יום שמסמנים בו לימוד נספר לרצף (assets/hitkadmut.js)
-      if (cb.checked && window.HK) HK.done('mivchan', { el: $('mv-hk'), title: 'עוד יום של לימוד למבחן ✓', line: 'צעד אחרי צעד. בהצלחה ב' + p.cfg.name + '!', help: 'המתכנן למבחן כאן בחינם ובלי פרסומות', share: 'אני מתכונן ל' + p.cfg.name + ' עם מתכנן הלמידה למבחן: מה ללמוד בכל יום, עד המבחן. בחינם:' });
+      if (cb.checked && window.HK) HK.done('mivchan', { el: $('mv-hk'), title: tx('doneT', 'עוד יום של לימוד למבחן ✓'), line: tx('doneL', 'צעד אחרי צעד. בהצלחה ב') + p.cfg.name + '!', help: tx('doneH', 'המתכנן למבחן כאן בחינם ובלי פרסומות'), share: tx('share', 'אני מתכונן ל{0} עם מתכנן הלמידה למבחן: מה ללמוד בכל יום, עד המבחן. בחינם:', p.cfg.name) });
     });
     $('mv-plans').addEventListener('change', function () { st.cur = this.value; save(KEY, st); var p = plan(); if (p) fill(p.cfg); render(); });
     $('mv-newplan').addEventListener('click', function () { st.cur = ''; save(KEY, st); form.reset(); $('mv-start').value = today(); render(); $('mv-name').focus(); });
     $('mv-del').addEventListener('click', function () {
-      var p = plan(); if (!p || !confirm('למחוק את התוכנית "' + p.cfg.name + '"?')) return;
+      var p = plan(); if (!p || !confirm(tx('del', 'למחוק את התוכנית "{0}"?', p.cfg.name))) return;
       st.plans = st.plans.filter(function (x) { return x !== p; }); st.cur = st.plans[0] ? st.plans[0].id : ''; save(KEY, st); var q = plan(); if (q) fill(q.cfg); else { form.reset(); $('mv-start').value = today(); } render();
     });
     $('mv-ics').addEventListener('click', function () {
       var p = plan(); if (!p) return; var rows = build(p.cfg);
-      icsDownload('mivchan.ics', 'לימוד ל' + p.cfg.name, rows.map(function (r) {
-        return r.kind === 'exam' ? { date: r.date, title: '🎯 ' + r.text } : { date: r.date, time: p.cfg.time, mins: p.cfg.mins, alarm: 5, title: 'לימוד: ' + r.text, desc: (r.sub ? r.sub + '\n' : '') + 'נוצר בכלים ללימודים: https://hakelim.com/limudim/mivchan/' };
+      icsDownload('mivchan.ics', tx('cal', 'לימוד ל') + p.cfg.name, rows.map(function (r) {
+        return r.kind === 'exam' ? { date: r.date, title: '🎯 ' + r.text } : { date: r.date, time: p.cfg.time, mins: p.cfg.mins, alarm: 5, title: tx('study', 'לימוד: ') + r.text, desc: (r.sub ? r.sub + '\n' : '') + tx('made', 'נוצר בכלים ללימודים: ') + 'https://hakelim.com/limudim/mivchan/' + (LANG === 'he' ? '' : LANG + '/') };
       }));
       $('mv-tip').hidden = false; used('mivchan', { action: 'ics' });
     });
@@ -561,12 +568,14 @@
       bavli: [['all', 'כל הש״ס הבבלי (2,684 דפים)'], ['zeraim', 'סדר זרעים (ברכות)'], ['moed', 'סדר מועד'], ['nashim', 'סדר נשים'], ['nezikin', 'סדר נזיקין'], ['kodashim', 'סדר קדשים'], ['tahorot', 'סדר טהרות (נדה)']]
     };
     var GROUP = { tanakh: 'ספר אחד', mishnah: 'מסכת אחת', rambam: 'הלכות', bavli: 'מסכת אחת' };
+    var TR_P = {"en": {"parts": {"tanakh": [["all", "The whole Tanakh (929 chapters)"], ["torah", "Torah (187 chapters)"], ["neviim", "Prophets (380 chapters)"], ["ketuvim", "Writings (362 chapters)"]], "mishnah": [["all", "All six orders of the Mishnah (525 chapters)"], ["zeraim", "Order of Zeraim"], ["moed", "Order of Moed"], ["nashim", "Order of Nashim"], ["nezikin", "Order of Nezikin"], ["kodashim", "Order of Kodashim"], ["tahorot", "Order of Tahorot"]], "rambam": [["all", "All of Mishneh Torah (1,006 chapters)"], ["madda", "Book of Knowledge"], ["ahavah", "Book of Love"], ["zemanim", "Book of Seasons"], ["nashim", "Book of Women"], ["kedushah", "Book of Holiness"], ["haflaah", "Book of Utterances"], ["zeraim", "Book of Seeds"], ["avodah", "Book of Temple Service"], ["korbanot", "Book of Offerings"], ["taharah", "Book of Purity"], ["nezikim", "Book of Damages"], ["kinyan", "Book of Acquisition"], ["mishpatim", "Book of Civil Laws"], ["shoftim", "Book of Judges"]], "bavli": [["all", "The whole Babylonian Talmud (2,684 pages)"], ["zeraim", "Order of Zeraim (Berakhot)"], ["moed", "Order of Moed"], ["nashim", "Order of Nashim"], ["nezikin", "Order of Nezikin"], ["kodashim", "Order of Kodashim"], ["tahorot", "Order of Tahorot (Niddah)"]]}, "group": {"tanakh": "One book", "mishnah": "One tractate", "rambam": "Halakhot", "bavli": "One tractate"}, "daf": " pages", "perek": " chapters"}, "es": {"parts": {"tanakh": [["all", "Todo el Tanaj (929 capítulos)"], ["torah", "Torá (187 capítulos)"], ["neviim", "Profetas (380 capítulos)"], ["ketuvim", "Escritos (362 capítulos)"]], "mishnah": [["all", "Los seis órdenes de la Mishná (525 capítulos)"], ["zeraim", "Orden Zeraim"], ["moed", "Orden Moed"], ["nashim", "Orden Nashim"], ["nezikin", "Orden Nezikin"], ["kodashim", "Orden Kodashim"], ["tahorot", "Orden Tahorot"]], "rambam": [["all", "Todo el Mishné Torá (1.006 capítulos)"], ["madda", "Libro de el Conocimiento"], ["ahavah", "Libro de el Amor"], ["zemanim", "Libro de los Tiempos"], ["nashim", "Libro de las Mujeres"], ["kedushah", "Libro de la Santidad"], ["haflaah", "Libro de los Votos"], ["zeraim", "Libro de las Semillas"], ["avodah", "Libro de el Servicio"], ["korbanot", "Libro de las Ofrendas"], ["taharah", "Libro de la Pureza"], ["nezikim", "Libro de los Daños"], ["kinyan", "Libro de la Adquisición"], ["mishpatim", "Libro de las Leyes Civiles"], ["shoftim", "Libro de los Jueces"]], "bavli": [["all", "Todo el Talmud de Babilonia (2.684 folios)"], ["zeraim", "Orden Zeraim (Berajot)"], ["moed", "Orden Moed"], ["nashim", "Orden Nashim"], ["nezikin", "Orden Nezikin"], ["kodashim", "Orden Kodashim"], ["tahorot", "Orden Tahorot (Nidá)"]]}, "group": {"tanakh": "Un libro", "mishnah": "Un tratado", "rambam": "Halajot", "bavli": "Un tratado"}, "daf": " folios", "perek": " capítulos"}, "fr": {"parts": {"tanakh": [["all", "Tout le Tanakh (929 chapitres)"], ["torah", "Torah (187 chapitres)"], ["neviim", "Prophètes (380 chapitres)"], ["ketuvim", "Hagiographes (362 chapitres)"]], "mishnah": [["all", "Les six ordres de la Michna (525 chapitres)"], ["zeraim", "Ordre Zeraim"], ["moed", "Ordre Moed"], ["nashim", "Ordre Nashim"], ["nezikin", "Ordre Nezikin"], ["kodashim", "Ordre Kodashim"], ["tahorot", "Ordre Tahorot"]], "rambam": [["all", "Tout le Michné Torah (1 006 chapitres)"], ["madda", "Livre de la Connaissance"], ["ahavah", "Livre de l'Amour"], ["zemanim", "Livre de les Temps"], ["nashim", "Livre de les Femmes"], ["kedushah", "Livre de la Sainteté"], ["haflaah", "Livre de les Vœux"], ["zeraim", "Livre de les Semences"], ["avodah", "Livre de le Service"], ["korbanot", "Livre de les Offrandes"], ["taharah", "Livre de la Pureté"], ["nezikim", "Livre de les Dommages"], ["kinyan", "Livre de l'Acquisition"], ["mishpatim", "Livre de les Lois civiles"], ["shoftim", "Livre de les Juges"]], "bavli": [["all", "Tout le Talmud de Babylone (2 684 pages)"], ["zeraim", "Ordre Zeraim (Berakhot)"], ["moed", "Ordre Moed"], ["nashim", "Ordre Nashim"], ["nezikin", "Ordre Nezikin"], ["kodashim", "Ordre Kodashim"], ["tahorot", "Ordre Tahorot (Nidda)"]]}, "group": {"tanakh": "Un livre", "mishnah": "Un traité", "rambam": "Halakhot", "bavli": "Un traité"}, "daf": " pages", "perek": " chapitres"}, "pt": {"parts": {"tanakh": [["all", "Todo o Tanach (929 capítulos)"], ["torah", "Torá (187 capítulos)"], ["neviim", "Profetas (380 capítulos)"], ["ketuvim", "Escritos (362 capítulos)"]], "mishnah": [["all", "As seis ordens da Mishná (525 capítulos)"], ["zeraim", "Ordem Zeraim"], ["moed", "Ordem Moed"], ["nashim", "Ordem Nashim"], ["nezikin", "Ordem Nezikin"], ["kodashim", "Ordem Kodashim"], ["tahorot", "Ordem Tahorot"]], "rambam": [["all", "Todo o Mishnê Torá (1.006 capítulos)"], ["madda", "Livro de Conhecimento"], ["ahavah", "Livro de Amor"], ["zemanim", "Livro de Tempos"], ["nashim", "Livro de Mulheres"], ["kedushah", "Livro de Santidade"], ["haflaah", "Livro de Votos"], ["zeraim", "Livro de Sementes"], ["avodah", "Livro de Serviço"], ["korbanot", "Livro de Oferendas"], ["taharah", "Livro de Pureza"], ["nezikim", "Livro de Danos"], ["kinyan", "Livro de Aquisição"], ["mishpatim", "Livro de Leis Civis"], ["shoftim", "Livro de Juízes"]], "bavli": [["all", "Todo o Talmud Babilônico (2.684 folhas)"], ["zeraim", "Ordem Zeraim (Berachot)"], ["moed", "Ordem Moed"], ["nashim", "Ordem Nashim"], ["nezikin", "Ordem Nezikin"], ["kodashim", "Ordem Kodashim"], ["tahorot", "Ordem Tahorot (Nidá)"]]}, "group": {"tanakh": "Um livro", "mishnah": "Um tratado", "rambam": "Halachot", "bavli": "Um tratado"}, "daf": " folhas", "perek": " capítulos"}, "ru": {"parts": {"tanakh": [["all", "Весь Танах (929 глав)"], ["torah", "Тора (187 глав)"], ["neviim", "Пророки (380 глав)"], ["ketuvim", "Писания (362 главы)"]], "mishnah": [["all", "Все шесть разделов Мишны (525 глав)"], ["zeraim", "Раздел Zeraim"], ["moed", "Раздел Moed"], ["nashim", "Раздел Nashim"], ["nezikin", "Раздел Nezikin"], ["kodashim", "Раздел Kodashim"], ["tahorot", "Раздел Tahorot"]], "rambam": [["all", "Вся Мишне Тора (1006 глав)"], ["madda", "Книга Знания"], ["ahavah", "Книга Любви"], ["zemanim", "Книга Времён"], ["nashim", "Книга Женщин"], ["kedushah", "Книга Святости"], ["haflaah", "Книга Обетов"], ["zeraim", "Книга Посевов"], ["avodah", "Книга Служения"], ["korbanot", "Книга Жертв"], ["taharah", "Книга Чистоты"], ["nezikim", "Книга Ущерба"], ["kinyan", "Книга Приобретения"], ["mishpatim", "Книга Гражданских законов"], ["shoftim", "Книга Судей"]], "bavli": [["all", "Весь Вавилонский Талмуд (2684 листа)"], ["zeraim", "Раздел Zeraim (Брахот)"], ["moed", "Раздел Moed"], ["nashim", "Раздел Nashim"], ["nezikin", "Раздел Nezikin"], ["kodashim", "Раздел Kodashim"], ["tahorot", "Раздел Tahorot (Нида)"]]}, "group": {"tanakh": "Одна книга", "mishnah": "Один трактат", "rambam": "Законы", "bavli": "Один трактат"}, "daf": " листов", "perek": " глав"}}[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)];
+    if (TR_P) { PARTS = TR_P.parts; GROUP = TR_P.group; }
     function fillParts() {
       var w = $('ly-what').value;
       $('ly-part-wrap').hidden = w === 'other'; $('ly-other').hidden = w !== 'other'; $('ly-unit-wrap').hidden = w !== 'mishnah';
       if (w === 'other') return;
       var opts = PARTS[w].map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
-      opts += '<optgroup label="' + GROUP[w] + '">' + B[w].map(function (b, i) { return '<option value="b' + i + '">' + b[0] + ' (' + b[1] + (w === 'bavli' ? ' דפים' : ' פרקים') + ')</option>'; }).join('') + '</optgroup>';
+      opts += '<optgroup label="' + GROUP[w] + '">' + B[w].map(function (b, i) { return '<option value="b' + i + '">' + b[0] + ' (' + b[1] + (w === 'bavli' ? (TR_P ? TR_P.daf : ' דפים') : (TR_P ? TR_P.perek : ' פרקים')) + ')</option>'; }).join('') + '</optgroup>';
       $('ly-part').innerHTML = opts;
     }
     $('ly-what').addEventListener('change', fillParts);

@@ -1,0 +1,59 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/cheshbon/shaar/euro/pt/",
+ "steps": [
+  {
+   "select": "#sh-dir",
+   "value": "from"
+  },
+  {
+   "click": "#sh-mode > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Lista de notas fiscais em moed"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "heavy": [
+  {
+   "block": "https://kelim-shaar.gilad4049.workers.dev/*",
+   "error": {
+    "selector": "main",
+    "matches": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m",
+    "matches_pt": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m"
+   },
+   "within": 60
+  },
+  {
+   "block": "https://kelim-shaar.gilad4049.workers.dev/*",
+   "error": {
+    "selector": "main",
+    "matches": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m",
+    "matches_pt": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m"
+   },
+   "within": 60
+  },
+  {
+   "block": "https://kelim-shaar.gilad4049.workers.dev/*",
+   "error": {
+    "selector": "main",
+    "matches": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m",
+    "matches_pt": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m"
+   },
+   "within": 60
+  },
+  {
+   "block": "https://kelim-shaar.gilad4049.workers.dev/*",
+   "error": {
+    "selector": "main",
+    "matches": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m",
+    "matches_pt": "3\\ linhas\\ sem\\ taxa\\ de\\ câmbio\\ \\(m"
+   },
+   "within": 60
+  }
+ ]
+}

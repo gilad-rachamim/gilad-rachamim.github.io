@@ -3,7 +3,7 @@
 'use strict';
 var MON=[[1,9],[10,17],[18,22],[23,28],[29,34],[35,38],[39,43],[44,48],[49,54],[55,59],[60,65],[66,68],[69,71],[72,76],[77,78],[79,82],[83,87],[88,89],[90,96],[97,103],[104,105],[106,107],[108,112],[113,118],[119,119],[119,119],[120,134],[135,139],[140,144],[145,150]];
 var WEEK=[[1,29],[30,50],[51,72],[73,89],[90,106],[107,119],[120,150]];
-var WDN=['domingo','lunes','martes','miércoles','jueves','viernes','Shabat'];
+var WDN=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','Shabat'];
 var ES_M = { tishri: 'Tishrei', heshvan: 'Cheshvan', nisan: 'Nissan', sivan: 'Sivan' };
 function esTxt(x){return x.replace(/ AM$/,'').replace(/ de (tishri|heshvan|kislev|tevet|shevat|adar|nisan|iyar|sivan|tamuz|av|elul)/i,function(a,m){m=m.toLowerCase();return ' de '+(ES_M[m]||m.charAt(0).toUpperCase()+m.slice(1))})}
 var WDP=['yom-rishon','yom-sheni','yom-shlishi','yom-revii','yom-chamishi','yom-shishi','shabat'];
@@ -31,7 +31,7 @@ function show(d,len,wd,label){
  $('ty-date').textContent=label;
  $('ty-month-t').textContent='Dia '+gem(d)+' do mês: '+mp.t;
  $('ty-month-c').innerHTML=chips(mp.a,mp.b);
- $('ty-week-t').textContent='O '+WDN[wd]+': '+range(w[0],w[1]);
+ $('ty-week-t').textContent=WDN[wd].charAt(0).toUpperCase()+WDN[wd].slice(1)+': '+range(w[0],w[1]);
  $('ty-week-l').href='/kodesh/tehillim/sefer/'+WDP[wd]+'/';
  $('ty-week-c').innerHTML=chips(w[0],Math.min(w[1],w[0]+13))+(w[1]-w[0]>13?'<a href="/kodesh/tehillim/sefer/'+WDP[wd]+'/" class="more">mais…</a>':'');
 }

@@ -1,0 +1,111 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_clip_fr",
+ "title": "Créateur de clip musical | Outils de Gilad Rachamim",
+ "description": "Transformez votre chanson enregistrée en clip en un clic : photos assorties, légendes à chanter, titre. Gratuit, dans votre navigateur. Essayez !",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment réaliser un clip vidéo pour une chanson ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enregistrez la chanson à l'étape d'enregistrement, revenez ici, choisissez la chanson et cliquez sur « Créer le clip vidéo ». L'outil ajoute des photos, des sous-titres et le titre de la chanson en ouverture.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je utiliser mes propres photos dans le clip vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Mes photos » et ajoutez des photos depuis votre téléphone. Elles restent chez vous et ne sont envoyées nulle part. Sinon, des photos libres de droits sont choisies selon le thème de la chanson.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps prend la création du clip vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À peu près la durée de la chanson, car l'outil la joue du début à la fin. Une chanson de trois minutes : environ trois minutes. Gardez l'écran allumé.\"}}, {\"@type\": \"Question\", \"name\": \"Comment mettre le clip vidéo sur YouTube ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur téléphone, appuyez sur « Partager » et choisissez YouTube. Sur ordinateur, téléchargez le fichier et cliquez sur « Mettre en ligne sur mon YouTube ». Le titre et la description sont prêts à être copiés.\"}}, {\"@type\": \"Question\", \"name\": \"Vaut-il mieux un clip vertical ou horizontal ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vertical pour le Statut WhatsApp, les Shorts et TikTok. Horizontal pour une vidéo YouTube classique et un visionnage sur ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Les sous-titres ne sont pas synchronisés. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vérifiez que les paroles dans l'outil correspondent à ce que vous avez chanté, et qu'il n'y a pas de long silence au début de l'enregistrement. Corrigez, réenregistrez et créez une nouvelle vidéo.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription ni publicité. La diapositive de signature à la fin est à votre choix.\"}}]}</script>",
+ "foot": "<script src=\"/assets/video-engine-fr.js\" defer></script><script src=\"/assets/shir-core-fr.js\" defer></script><script src=\"/assets/shir-music-fr.js\" defer></script><script src=\"/assets/shir-clip-fr.js\" defer></script>",
+ "og_title": "Un clip musical pour votre chanson, en un clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Extrait vidéo de chanson",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Extrait vidéo de chanson</h1>
+  <p class="sub">Votre chanson, avec des photos en lien avec le thème et des légendes qui suivent le chant. Un clic suffit, et c'est prêt.</p>
+</header>
+<div class="tool">
+  <nav class="shr-steps" aria-label="Étapes de la chanson"><a href="/kelim/shir/milim/"><b>1</b>Paroles</a><a href="/kelim/shir/lachan/"><b>2</b>Mélodie</a><a href="/kelim/shir/haklata/"><b>3</b>Enregistrer</a><a class="on" href="/kelim/shir/clip/"><b>4</b>Clip musical</a></nav>
+  <div class="shr-top"><select id="sc-songs" aria-label="Mes chansons"></select><a class="shr-mini" href="/kelim/shir/haklata/">Réenregistrer</a></div>
+  <p class="hint" id="sc-src"></p>
+
+  <div class="shr-stage" id="sc-stage"><canvas id="sc-cv" width="720" height="1280" aria-label="Aperçu du clip musical"></canvas></div>
+  <div class="shr-prog" id="sc-prog" hidden><i></i></div>
+  <p class="shr-msg" id="sc-msg" aria-live="polite" style="text-align:center"></p>
+  <div class="shr-next" style="gap:.5rem;flex-wrap:wrap">
+    <button class="btn btn-gold" type="button" id="sc-make">🎬 Créer le clip musical</button>
+    <button class="btn btn-line" type="button" id="sc-preview">▶ Aperçu</button>
+    <button class="btn btn-line" type="button" id="sc-stop" hidden>■ Arrêter</button>
+  </div>
+
+  <div id="sc-result" hidden style="text-align:center">
+    <video id="sc-video" controls playsinline style="max-width:100%;max-height:70vh;border-radius:14px;background:#000"></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="sc-share">Partager (YouTube, WhatsApp…)</button>
+      <a class="btn btn-line btn-sm" id="sc-dl" href="#" download>⬇ Télécharger</a>
+      <button class="btn btn-line btn-sm" type="button" id="sc-yt">Mettre en ligne sur mon YouTube</button>
+    </div>
+    <div class="shr-yt" style="text-align:start">
+      <b style="color:var(--cream)">Mettre en ligne sur votre YouTube</b>
+      <ol>
+        <li>Sur téléphone : appuyez sur « Partager » et choisissez YouTube. Sur ordinateur : téléchargez, puis « Mettre en ligne sur mon YouTube ».</li>
+        <li>Le titre et la description sont prêts – il suffit de copier-coller.</li>
+        <li>Sur YouTube, vous pouvez choisir « Non répertorié » si vous voulez que seules les personnes disposant du lien puissent la voir.</li>
+      </ol>
+      <textarea id="sc-desc" readonly aria-label="Titre et description pour YouTube"></textarea>
+      <button class="shr-mini gold" type="button" id="sc-copy">Copier le titre et la description</button>
+    </div>
+  </div>
+
+  <details class="shr-raw" style="margin-top:1.2rem"><summary>Modifier (facultatif)</summary>
+    <div class="k-form" style="margin-top:.6rem">
+      <div class="field"><span class="label">Forme</span><div class="shr-chips" id="sc-fmt"><button type="button" data-v="v">Vertical – Statut et Shorts</button><button type="button" data-v="h">Horizontal – YouTube</button></div></div>
+      <div class="field"><span class="label">Photos</span><div class="shr-chips" id="sc-picsrc"><button type="button" data-v="auto">Par thème</button><button type="button" data-v="mine">Mes photos</button></div>
+        <input type="file" id="sc-files" accept="image/*" multiple hidden>
+        <p class="hint" id="sc-picinfo"></p></div>
+      <div class="field"><label for="sc-author">Paroles et musique :</label><input id="sc-author" type="text" maxlength="50" placeholder="Votre prénom"></div>
+      <label class="shr-mini" style="display:inline-flex"><input type="checkbox" id="sc-sign" checked> Petite diapositive de signature à la fin</label>
+    </div>
+  </details>
+  <p class="disclaimer">Le clip vidéo est créé sur votre téléphone, et vos photos ne sont envoyées nulle part. Les photos de thème sont dans le domaine public (CC0), issues de Wikimedia Commons :</p>
+  <ul class="vd-credits" id="sc-credits" style="font-size:.75rem;opacity:.75;max-height:6rem;overflow:auto"></ul>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un outil gratuit pour écrire une chanson, la composer, l'enregistrer et réaliser un clip vidéo avec sous-titres :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un clip musical pour votre chanson, en un clic</h2>
+  <p>Une fois la chanson écrite et enregistrée, un seul clic suffit pour obtenir un clip vidéo : le titre de la chanson en ouverture, des photos correspondant au thème ou vos propres photos, et des sous-titres qui s'illuminent au fur et à mesure que la chanson est chantée. C'est la dernière étape du parcours de la chanson : <a class="gold" href="/kelim/shir/milim/">Paroles</a>, mélodie, <a class="gold" href="/kelim/shir/haklata/">Enregistrer</a> et clip vidéo. Le tout gratuitement, sans inscription ni publicité.</p>
+  <h3>Comment réaliser un clip vidéo, étape par étape</h3>
+  <p>Choisissez la chanson ci-dessus dans la liste « Mes chansons ». Cliquez sur « Aperçu » pour voir le rendu, et si tout va bien, cliquez sur « Créer le clip vidéo ». L'outil joue l'enregistrement du début à la fin et capture l'écran au fur et à mesure, donc la création du clip prend à peu près la durée de la chanson. Pendant ce temps, gardez l'écran allumé et ne passez pas à une autre application.</p>
+  <h3>Vertical ou horizontal ?</h3>
+  <p>Le vertical convient au Statut WhatsApp, aux Shorts YouTube et à TikTok, car la plupart des gens regardent leur téléphone à la verticale. L'horizontal convient à une vidéo YouTube classique et à un visionnage sur ordinateur ou télévision. Si vous hésitez, commencez par le vertical. La plupart des chansons familiales sont envoyées sur WhatsApp.</p>
+  <h3>De bonnes photos pour un clip vidéo</h3>
+  <p>Vous pouvez laisser « Par thème » : l'outil choisira des photos libres de droits sur Wikimedia Commons. Pour une chanson d'anniversaire, de mariage ou de bar-mitsva, il vaut mieux choisir « Mes photos ». Quelques règles simples :</p>
+  <ul>
+    <li>Des photos nettes et bien éclairées. Une photo floue paraît encore pire quand elle est agrandie à l'écran.</li>
+    <li>Pour une vidéo verticale : des photos en portrait. Pour une vidéo horizontale : des photos en paysage. Ainsi, les visages ne sont pas coupés.</li>
+    <li>Choisissez-les dans l'ordre de l'histoire : enfance, famille, aujourd'hui.</li>
+    <li>Environ six à dix photos pour une chanson de trois minutes. Au-delà, elles défilent trop vite.</li>
+  </ul>
+  <h3>Des sous-titres qui suivent la chanson</h3>
+  <p>Les sous-titres sont construits à partir des paroles que vous avez écrites et s'illuminent au fur et à mesure que la chanson est chantée, comme un karaoké. Si une ligne arrive en avance ou en retard, c'est généralement parce que l'enregistrement a commencé par un long silence, ou que les paroles dans l'outil ne correspondent pas à ce que vous avez chanté. Corrigez les paroles, réenregistrez et créez une nouvelle vidéo. Vous voulez chanter sur une chanson connue ? C'est à ça que sert <a class="gold" href="/kelim/shir/karaoke/">l'outil karaoké</a>.</p>
+  <h3>Mise en ligne sur YouTube et partage sur WhatsApp</h3>
+  <p>« Partager » ouvre la liste des applications de votre téléphone : YouTube, WhatsApp et d'autres. « Télécharger » enregistre le fichier. Le titre et la description YouTube sont prêts à être copiés. Si vous voulez que seule la famille la voie, choisissez « Non répertorié » sur YouTube : la vidéo n'apparaîtra pas dans les recherches, et seules les personnes ayant reçu le lien la verront.</p>
+  <h3>Erreurs courantes</h3>
+  <p>Fermer l'écran en pleine création : la vidéo est coupée. Choisir des photos en paysage pour une vidéo verticale : les visages sont rognés. Oublier d'écrire votre nom dans le champ « Paroles et musique » : la chanson part sans mention d'auteur. Et envoyer un gros fichier sur WhatsApp sans Wi-Fi, alors que vous pourriez le mettre en ligne sur YouTube et n'envoyer qu'un lien.</p>
+  <h3>Votre vie privée</h3>
+  <p>Le clip vidéo est créé à l'intérieur de votre téléphone ou de votre ordinateur. Les photos et l'enregistrement ne sont envoyés à aucun serveur, et vous seul décidez si et où envoyer le fichier. L'outil a été conçu comme un projet de hessed (bonté), pour quiconque en a besoin. Pas encore de mélodie ? Il y a <a class="gold" href="/kelim/shir/lachan/">la composition</a>. Il manque quelque chose ? <a class="gold" href="/kelim/bakasha/">Dites-le-nous</a>.</p>
+</section>
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Paroles pas encore définitives ? <a href="/kelim/shir/milim/">Écrivez-les avec une grille de rimes et de syllabes</a>.</p>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment réaliser un clip vidéo pour une chanson ?</summary><p>Enregistrez la chanson à l'étape d'enregistrement, revenez ici, choisissez la chanson et cliquez sur « Créer le clip vidéo ». L'outil ajoute des photos, des sous-titres et le titre de la chanson en ouverture.</p></details>
+  <details><summary>Puis-je utiliser mes propres photos dans le clip vidéo ?</summary><p>Oui. Choisissez « Mes photos » et ajoutez des photos depuis votre téléphone. Elles restent chez vous et ne sont envoyées nulle part. Sinon, des photos libres de droits sont choisies selon le thème de la chanson.</p></details>
+  <details><summary>Combien de temps prend la création du clip vidéo ?</summary><p>À peu près la durée de la chanson, car l'outil la joue du début à la fin. Une chanson de trois minutes : environ trois minutes. Gardez l'écran allumé.</p></details>
+  <details><summary>Comment mettre le clip vidéo sur YouTube ?</summary><p>Sur téléphone, appuyez sur « Partager » et choisissez YouTube. Sur ordinateur, téléchargez le fichier et cliquez sur « Mettre en ligne sur mon YouTube ». Le titre et la description sont prêts à être copiés.</p></details>
+  <details><summary>Vaut-il mieux un clip vertical ou horizontal ?</summary><p>Vertical pour le Statut WhatsApp, les Shorts et TikTok. Horizontal pour une vidéo YouTube classique et un visionnage sur ordinateur.</p></details>
+  <details><summary>Les sous-titres ne sont pas synchronisés. Que faire ?</summary><p>Vérifiez que les paroles dans l'outil correspondent à ce que vous avez chanté, et qu'il n'y a pas de long silence au début de l'enregistrement. Corrigez, réenregistrez et créez une nouvelle vidéo.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription ni publicité. La diapositive de signature à la fin est à votre choix.</p></details>
+</section>
+<!--/seo-txt-->

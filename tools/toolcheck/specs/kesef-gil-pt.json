@@ -1,0 +1,19 @@
+{
+ "page": "/kesef/gil/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#gl-b",
+   "value": "1990-01-15"
+  },
+  {
+   "fill": "#gl-t",
+   "value": "2027-03-15"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "37 anos"
+ }
+}

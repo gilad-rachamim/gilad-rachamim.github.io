@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/yomi/pt/",
+ "steps": [
+  {
+   "select": "#ly-what",
+   "value": "mishnah"
+  },
+  {
+   "select": "#ly-len",
+   "value": "m3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Segundo a"
+ },
+ "inherit": false,
+ "timeout": 20
+}

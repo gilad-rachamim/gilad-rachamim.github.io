@@ -1,0 +1,49 @@
+{
+ "page": "/kelim/machshev/chatima/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#ch-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "#ch-modes button[data-m=check]"
+  },
+  {
+   "click": "#ch-pages .ch-layer"
+  },
+  {
+   "click": "#ch-save"
+  },
+  {
+   "click": "#ch-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 500,
+   "starts": "%PDF"
+  }
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/*",
+   "error": {
+    "selector": "#ch-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "#ch-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  }
+ ]
+}

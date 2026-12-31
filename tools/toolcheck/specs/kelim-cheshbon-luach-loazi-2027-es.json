@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/2027/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-gal90-heb]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-gal90].gal90-noheb",
+  "matches": "(?i)enero"
+ },
+ "timeout": 20
+}

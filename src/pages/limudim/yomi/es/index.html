@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "yomi",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "yomi_es",
+ "title": "Plan de estudio diario para terminar Tanaj o Mishná",
+ "description": "Estudio diario: elija Tanaj, Mishná o un libro y una fecha de término. Obtenga los capítulos por día, enlaces a Sefaria y un calendario. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuántos capítulos al día para terminar el Tanaj en un año?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 capítulos en un año equivalen a unos dos o tres capítulos al día. La herramienta lo calcula con exactitud según las fechas que elija.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos capítulos tiene la Mishná?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"525 capítulos y 4.192 mishnayot, en 63 tratados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo agregar el plan a mi calendario?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Descargue un archivo de calendario, y cada día se agrega con sus capítulos y un enlace a Sefaria.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo no estudiar en Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Marque si también quiere estudiar en Shabat y el cálculo se actualiza.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos capítulos tiene el Tanaj?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 capítulos.\"}}, {\"@type\": \"Question\", \"name\": \"Si se me pasa un día, ¿se arruina el plan?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Puede recuperar el atraso, o crear un plan nuevo desde hoy con la misma fecha de término, y la herramienta redistribuirá el material.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-es.js\"></script><script src=\"/assets/hitkadmut-es.js\" defer></script>",
+ "og_title": "Estudio diario para terminar el Tanaj o la Mishná",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Estudio diario hasta terminar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Estudio diario hasta terminar</h1>
+  <p class="sub">Termine todo el Tanaj, la Mishná o cualquier otro libro. Elija en cuánto tiempo y obtenga cuánto estudiar cada día.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="ly-plans-wrap" hidden>
+    <div class="field"><label for="ly-plans">Mis planes</label><select id="ly-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-newplan">+ Nuevo plan</button><button class="linkish" type="button" id="ly-del">Eliminar plan</button></div>
+  </div>
+
+  <div id="ly-out" hidden>
+    <p class="hk-strip no-print" data-hk="yomi" data-goal="5" data-tool="yomi" data-what="limud (estudio)" hidden style="margin-top:1rem"></p>
+    <div class="today-box" id="ly-today" style="margin-top:1rem"></div>
+    <div id="ly-hk" class="no-print" hidden></div>
+    <div class="sum-box" id="ly-sum" style="margin-top:1rem"></div>
+    <div class="panel no-print">
+      <div class="row2">
+        <div class="field"><label for="ly-ics-range">¿Qué debe incluir el calendario?</label><select id="ly-ics-range"><option value="31">Este mes que viene</option><option value="92">Los próximos 3 meses</option><option value="all">Todo el plan</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn btn-gold" type="button" id="ly-ics">Añadir al calendario (ics)</button></div>
+      </div>
+      <p class="ios-tip" id="ly-tip" hidden>El archivo se ha descargado. Ábralo y su calendario le ofrecerá añadir los días de estudio, cada uno con los capítulos de ese día y un enlace a Sefaria. En Google Calendar desde una computadora: Configuración ← Importar.</p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-print">Imprimir la tabla</button></div>
+    </div>
+    <div id="ly-table" style="margin-top:1rem"></div>
+  </div>
+
+  <form class="panel no-print" id="ly-form" novalidate>
+    <h2>Nuevo plan</h2>
+    <div class="field"><span class="label">En un clic</span>
+      <div class="chips">
+        <button type="button" data-preset="tanakh|all|y1">Tanaj en un año</button>
+        <button type="button" data-preset="tanakh|all|y3">Tanaj en 3 años</button>
+        <button type="button" data-preset="mishnah|all|y3|m">Mishná en 3 años</button>
+        <button type="button" data-preset="tanakh|=Psalms|m1">Salmos en un mes</button>
+        <button type="button" data-preset="mishnah|=Avot|m1">Pirkei Avot en un mes</button>
+        <button type="button" data-preset="rambam|all|y3">Rambam en 3 años</button>
+        <button type="button" data-preset="bavli|=Berakhot|m3">Tratado Berajot en 3 meses</button>
+      </div>
+      <span class="note">O elija usted mismo:</span></div>
+    <div class="field"><label for="ly-what">¿Qué va a estudiar?</label><select id="ly-what"><option value="tanakh">Tanaj</option><option value="mishnah">Mishnah</option><option value="rambam">Rambam, Mishné Torá</option><option value="bavli">Guemará, Talmud babilónico</option><option value="other">Otro libro</option></select></div>
+    <div class="field" id="ly-part-wrap"><label for="ly-part">¿Qué parte?</label><select id="ly-part"></select></div>
+    <div class="field" id="ly-unit-wrap" hidden><label for="ly-unit">Según</label><select id="ly-unit"><option value="c">Capítulos (525)</option><option value="m">Mishnayot (4.192)</option></select></div>
+    <div id="ly-other" hidden style="display:grid;gap:.9rem">
+      <div class="field"><label for="ly-oname">Nombre del libro</label><input id="ly-oname" type="text" maxlength="50" placeholder="Por ejemplo: Mishná Berurá tomo 1, tratado Berajot"></div>
+      <div class="row2">
+        <div class="field"><label for="ly-ocount">¿Cuántos tiene?</label><input id="ly-ocount" type="number" min="1" max="20000" inputmode="numeric" placeholder="Por ejemplo 63"></div>
+        <div class="field"><label for="ly-ounit">¿De qué?</label><select id="ly-ounit"><option value="perek">Capítulos</option><option value="daf">Folios</option><option value="amud">Páginas</option><option value="siman">Señales</option><option value="shiur">Lecciones</option></select></div>
+      </div>
+      <div class="field"><label for="ly-ofirst">Comenzar desde el número <span class="opt">(La Guemará comienza desde el daf 2)</span></label><input id="ly-ofirst" type="number" min="1" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="ly-len">¿En cuánto tiempo terminar?</label><select id="ly-len"><option value="m1">Mes</option><option value="m3">3 meses</option><option value="m6">Medio año</option><option value="y1" selected>Un año</option><option value="y2">2 años</option><option value="y3">Tres años</option><option value="date">Para una fecha que elija</option></select></div>
+      <div class="field"><label for="ly-start">Empiece con</label><input id="ly-start" type="date"></div>
+    </div>
+    <div class="field" id="ly-end-wrap" hidden><label for="ly-end">Terminar antes del</label><input id="ly-end" type="date"></div>
+    <div class="row2">
+      <div class="field"><label for="ly-time">Hora en el calendario</label><input id="ly-time" type="time" value="21:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="ly-shabbat" checked> Estudie también en Shabat</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Calcule la cantidad diaria</button>
+    <p class="status" id="ly-st" role="status"></p>
+  </form>
+
+  <p class="note no-print" style="margin-top:.8rem">Cantidad de capítulos según Sefaria: 929 capítulos en Tanaj (39 libros), 525 capítulos en la Mishná (63 tratados, incluido el capítulo 6 de Avot y el capítulo 4 de Bikurim), 4.192 mishnayot. Mishné Torá de Rambam: 84 secciones de halajot, 1.006 capítulos (incluido el orden de la plegaria). Talmud Babilónico: 37 tratados, 2.684 dapim. El texto de hoy se carga desde Sefaria, bajo licencia abierta.</p>
+  <div class="local-note no-print"><span>🔒</span><span>El plan y las marcas de verificación se guardan solo en este teléfono.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Plan de estudio diario para terminar el Tanaj o la Mishná: cuántos capítulos por día, una lista de verificación y un archivo de calendario. Gratis" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer no-print"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plan de estudio diario para terminar el Tanaj o la Mishná</h2>
+  <p>¿Quiere terminar todo el Tanaj en un año, la Mishná en tres años u otro libro para una fecha determinada? Elija qué y en cuánto tiempo, y obtenga cuánto estudiar cada día, con una lista de verificación fechada.</p>
+  <h3>Planes con un clic</h3>
+  <p>Tanaj en un año, Tanaj en tres años, Mishná en tres años, Salmos en un mes, Pirkei Avot en un mes, Rambam en tres años y el tratado Berajot en tres meses. O elija el suyo: Guemará, Rambam o cualquier libro, solo indicando cuántos capítulos o páginas tiene.</p>
+  <h3>En su calendario y en una hoja impresa</h3>
+  <p>Agregue el plan al calendario de su teléfono, con los capítulos de cada día y un enlace para estudiarlos en Sefaria. También puede imprimir la tabla y colgarla. Puede elegir si estudiar también en Shabat.</p>
+  <p>929 capítulos del Tanaj, 525 capítulos de la Mishná, 2.684 páginas de la Guemará. Los ciclos de estudio de todos ellos están en <a class="gold" href="/limudim/olami/">Estudiar con todo el mundo</a>, y en memoria de: <a class="gold" href="/limudim/ilui/">Mishnayot por las letras del nombre</a>.</p>
+  <h3>Cuánto estudiar cada día para terminar</h3>
+  <p>El Tanaj tiene 929 capítulos: con un capítulo al día termina en unos dos años y medio, y con tres capítulos al día en menos de un año. La Mishná tiene 525 capítulos: con un capítulo al día termina en poco menos de año y medio. La herramienta calcula cuántos capítulos al día necesita según su fecha objetivo de término y arma una tabla para marcar. Si prefiere estudiar al mismo ritmo que todos, encontrará el Daf Yomi, el Rambam diario y el 929 en <a class="gold" href="/limudim/olami/">Estudiar con todo el mundo</a>.</p>
+  <h3>En mérito de alguien</h3>
+  <p>Puede dedicar su estudio en memoria de alguien o por su recuperación.</p>
+  <h3>Qué estudiar hoy</h3>
+  <p>Cada día su calendario muestra qué estudiar.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuántos capítulos al día para terminar el Tanaj en un año?</summary><p>929 capítulos en un año equivalen a unos dos o tres capítulos al día. La herramienta lo calcula con exactitud según las fechas que elija.</p></details>
+  <details><summary>¿Cuántos capítulos tiene la Mishná?</summary><p>525 capítulos y 4.192 mishnayot, en 63 tratados.</p></details>
+  <details><summary>¿Puedo agregar el plan a mi calendario?</summary><p>Sí. Descargue un archivo de calendario, y cada día se agrega con sus capítulos y un enlace a Sefaria.</p></details>
+  <details><summary>¿Puedo no estudiar en Shabat?</summary><p>Sí. Marque si también quiere estudiar en Shabat y el cálculo se actualiza.</p></details>
+  <details><summary>¿Cuántos capítulos tiene el Tanaj?</summary><p>929 capítulos.</p></details>
+  <details><summary>Si se me pasa un día, ¿se arruina el plan?</summary><p>No. Puede recuperar el atraso, o crear un plan nuevo desde hoy con la misma fecha de término, y la herramienta redistribuirá el material.</p></details>
+</section>
+<!--/seo-txt-->

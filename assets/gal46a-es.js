@@ -443,15 +443,15 @@
 
   /* תוצאות הבחירות לכנסת ה-26, 27.10.2026. מקור: ועדת הבחירות המרכזית */
   var K26 = [
-    { name: 'מחל – Likud', v: 1167591, pair: 'א' }, { name: 'דרך – Yashar!', v: 913629, pair: 'ב' }, { name: 'רק – Beyajad', v: 532018, pair: 'ג' },
-    { name: 'ודם – Lista Conjunta', v: 500755, pair: 'ד' }, { name: 'אמת – Los Demócratas', v: 366278, pair: 'ב' }, { name: 'עם – Raam', v: 337720, pair: 'ד' },
-    { name: 'ל – Israel Beitenu', v: 337450, pair: 'ג' }, { name: 'ב – Otzma Yehudit', v: 326793, pair: '' }, { name: 'ג – Judaísmo Unido de la Torá', v: 312632, pair: 'ה' },
-    { name: 'שס – Shas', v: 299533, pair: 'ה' }, { name: 'ט – Sionismo Religioso', v: 290549, pair: 'א' }, { name: 'די – Los Reservistas', v: 155199, pair: '' },
-    { name: 'ך – Amja Israel', v: 95764, pair: '' }
+    { name: 'Machal – Likud', v: 1167591, pair: 'A' }, { name: 'Derech – Yashar!', v: 913629, pair: 'B' }, { name: 'Rak – Beyajad', v: 532018, pair: 'C' },
+    { name: 'Vadam – Lista Conjunta', v: 500755, pair: 'D' }, { name: 'Emet – Los Demócratas', v: 366278, pair: 'B' }, { name: 'Am – Raam', v: 337720, pair: 'D' },
+    { name: 'Lamed – Israel Beitenu', v: 337450, pair: 'C' }, { name: 'Bet – Otzma Yehudit', v: 326793, pair: '' }, { name: 'Gimel – Judaísmo Unido de la Torá', v: 312632, pair: 'E' },
+    { name: 'Shas – Shas', v: 299533, pair: 'E' }, { name: 'Tet – Sionismo Religioso', v: 290549, pair: 'A' }, { name: 'Dai – Los Reservistas', v: 155199, pair: '' },
+    { name: 'Kaf final – Amja Israel', v: 95764, pair: '' }
   ];
   var K26_OTHER = 55515;
   var DEMO = [
-    { name: 'Partido A', v: 1400000, pair: 'א' }, { name: 'Partido B', v: 1100000, pair: '' }, { name: 'Partido C', v: 700000, pair: 'א' },
+    { name: 'Partido A', v: 1400000, pair: 'A' }, { name: 'Partido B', v: 1100000, pair: '' }, { name: 'Partido C', v: 700000, pair: 'A' },
     { name: 'Partido D', v: 500000, pair: '' }, { name: 'Partido E', v: 120000, pair: '' }
   ];
 
@@ -617,7 +617,7 @@
   /* ----- מנדטים ----- */
   function mandat(box) {
     var rows = $(box, 'rows'), other = $(box, 'other'), out = $(box, 'out'), table = $(box, 'result'), info = $(box, 'info'), last = '';
-    var PAIRS = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז'];
+    var PAIRS = ['', 'A', 'B', 'C', 'D', 'E', 'F', 'G'];
     function row(l) {
       var d = doc.createElement('div');
       d.className = 'md-row';
@@ -674,13 +674,13 @@
     var suit = Math.floor(f / 9), n = f % 9 + 1, body = '', i, cols = n < 4 ? 1 : n < 7 ? 2 : 3, rows = Math.ceil(n / cols);
     if (suit === 0) for (i = 0; i < n; i++) body += '<circle cx="' + (40 / cols) * (i % cols + 0.5) + '" cy="' + (40 / rows) * (Math.floor(i / cols) + 0.5) + '" r="5.5" fill="' + INK[0] + '"/>';
     else if (suit === 1) for (i = 0; i < n; i++) body += '<rect x="' + ((40 / cols) * (i % cols + 0.5) - 3) + '" y="' + ((40 / rows) * (Math.floor(i / cols) + 0.5) - 5.5) + '" width="6" height="11" rx="2" fill="' + INK[1] + '"/>';
-    else if (suit === 2) body = '<text x="20" y="32" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK[2] + '">' + 'אבגדהוזחט'.charAt(n - 1) + '</text>';
+    else if (suit === 2) body = '<text x="20" y="32" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK[2] + '">' + 'ABCDEFGHI'.charAt(n - 1) + '</text>';
     else body = PICS[n - 1];
     return '<svg viewBox="0 0 40 40" aria-hidden="true">' + body + '</svg>';
   }
   function faceName(f) {
     var suit = Math.floor(f / 9), n = f % 9 + 1;
-    return suit === 0 ? n + ' círculo(s)' : suit === 1 ? n + ' barra(s)' : suit === 2 ? 'La letra ' + 'אבגדהוזחט'.charAt(n - 1) : PIC_NAMES[n - 1];
+    return suit === 0 ? n + ' círculo(s)' : suit === 1 ? n + ' barra(s)' : suit === 2 ? 'La letra ' + 'ABCDEFGHI'.charAt(n - 1) : PIC_NAMES[n - 1];
   }
   function tiles(box) {
     var board = $(box, 'board'), status = $(box, 'status'), msg = $(box, 'msg'), layout = $(box, 'layout');

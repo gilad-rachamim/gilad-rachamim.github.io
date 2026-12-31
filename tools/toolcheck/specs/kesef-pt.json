@@ -1,0 +1,14 @@
+{
+ "page": "/kesef/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-fav]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-fav]",
+  "matches": "Nos favoritos"
+ },
+ "timeout": 30
+}

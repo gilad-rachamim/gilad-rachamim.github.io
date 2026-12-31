@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/pitagoras/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "9"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "40"
+  },
+  {
+   "click": "[data-go]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "√1681 = 41"
+ },
+ "timeout": 30
+}

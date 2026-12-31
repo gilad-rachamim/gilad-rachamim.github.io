@@ -448,19 +448,29 @@
   var tb = $('tmicha');
   if (tb) {
     var MAP = load('map', []);
-    var GROUPS = ['משפחה', 'חברים', 'רופא/ה ובריאות', 'טיפול (מטפל/ת, עו"ס)', 'אגף השיקום וזכויות', 'קווי תמיכה', 'אחר'];
+    var PT = document.documentElement.lang.indexOf('pt') === 0;
+    var TM = PT ? { empty: 'O mapa ainda está vazio. Comece com uma pessoa.', helps: 'Me ajuda com: ', call: '📞 Ligar', wa: 'WhatsApp', edit: 'Editar', added: 'Adicionado ao mapa ✓', del: 'Remover do mapa?', has: 'Já está no mapa.', ok: 'Adicionado ✓' }
+      : { empty: 'המפה עוד ריקה. מתחילים מאדם אחד.', helps: 'עוזר/ת לי: ', call: '📞 להתקשר', wa: 'ווטסאפ', edit: 'לעדכן', added: 'נוסף למפה ✓', del: 'להוריד מהמפה?', has: 'כבר במפה.', ok: 'נוסף ✓' };
+    // בפורטוגזית מציגים את תווית תיבת הסימון (הערך השמור נשאר בעברית)
+    function howText(h) {
+      if (!PT) return h;
+      return String(h).split(', ').map(function (v) { var c = $$('#t-how input').filter(function (i) { return i.value === v; })[0]; return c ? c.parentNode.textContent.trim() : v; }).join(', ');
+    }
     function renderMap() {
       var box = $('t-list');
-      if (!MAP.length) { box.innerHTML = '<p class="note" style="text-align:center">המפה עוד ריקה. מתחילים מאדם אחד.</p>'; return; }
+      // הקבוצות נלקחות מהתפריט של הדף, כך שהן תמיד בשפה שלו
+      var GROUPS = $$('#t-g option').map(function (o) { return o.value; });
+      MAP.forEach(function (p) { if (GROUPS.indexOf(p.g) < 0) GROUPS.push(p.g); });
+      if (!MAP.length) { box.innerHTML = '<p class="note" style="text-align:center">' + TM.empty + '</p>'; return; }
       box.innerHTML = GROUPS.map(function (g) {
         var list = MAP.filter(function (p) { return p.g === g; });
         if (!list.length) return '';
         return '<div class="map-group"><h3>' + esc(g) + '</h3>' + list.map(function (p) {
           var isMobile = /^0?5\d/.test(String(p.p).replace(/\D/g, ''));
-          return '<div class="person"><div class="nm">' + esc(p.n) + '</div>' + (p.h ? '<div class="hw">עוזר/ת לי: ' + esc(p.h) + '</div>' : '') +
-            '<div class="ac">' + (p.p ? '<a class="btn btn-gold btn-sm" href="' + esc(telHref(p.p)) + '" data-tcall>📞 להתקשר</a>' : '') +
-            (p.p && isMobile ? '<a class="btn btn-line btn-sm" href="' + esc(waHref(p.p)) + '" data-tcall>ווטסאפ</a>' : '') +
-            '<button class="btn btn-line btn-sm" type="button" data-tedit="' + p.id + '">לעדכן</button></div></div>';
+          return '<div class="person"><div class="nm">' + esc(p.n) + '</div>' + (p.h ? '<div class="hw">' + TM.helps + esc(howText(p.h)) + '</div>' : '') +
+            '<div class="ac">' + (p.p ? '<a class="btn btn-gold btn-sm" href="' + esc(telHref(p.p)) + '" data-tcall>' + TM.call + '</a>' : '') +
+            (p.p && isMobile ? '<a class="btn btn-line btn-sm" href="' + esc(waHref(p.p)) + '" data-tcall>' + TM.wa + '</a>' : '') +
+            '<button class="btn btn-line btn-sm" type="button" data-tedit="' + p.id + '">' + TM.edit + '</button></div></div>';
         }).join('') + '</div>';
       }).join('');
     }
@@ -474,7 +484,7 @@
       if (!rec2.n) return;
       MAP = MAP.filter(function (x) { return x.id !== id; }); MAP.push(rec2);
       save('map', MAP); tf.reset(); $('t-id').value = ''; $('t-del').hidden = true;
-      renderMap(); flash($('t-saved'), 'נוסף למפה ✓'); used('add', { group: rec2.g });
+      renderMap(); flash($('t-saved'), TM.added); used('add', { group: rec2.g });
     });
     $('t-list').addEventListener('click', function (e) {
       if (e.target.closest('[data-tcall]')) used('call');
@@ -488,15 +498,15 @@
       $('t-add').open = true; tf.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('t-del').addEventListener('click', function () {
-      var id = $('t-id').value; if (!id || !confirm('להוריד מהמפה?')) return;
+      var id = $('t-id').value; if (!id || !confirm(TM.del)) return;
       MAP = MAP.filter(function (x) { return x.id !== id; }); save('map', MAP);
       tf.reset(); $('t-id').value = ''; this.hidden = true; renderMap();
     });
     $$('[data-preset]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = JSON.parse(b.getAttribute('data-preset'));
-        if (MAP.some(function (x) { return x.p === p.p; })) return flash($('t-saved'), 'כבר במפה.');
-        p.id = String(Date.now()); MAP.push(p); save('map', MAP); renderMap(); flash($('t-saved'), 'נוסף ✓'); used('add_preset');
+        if (MAP.some(function (x) { return x.p === p.p; })) return flash($('t-saved'), TM.has);
+        p.id = String(Date.now()); MAP.push(p); save('map', MAP); renderMap(); flash($('t-saved'), TM.ok); used('add_preset');
       });
     });
     renderMap();

@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "yomi",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "yomi_fr",
+ "title": "Plan d'étude quotidien pour finir le Tanakh ou la Mishna",
+ "description": "Étude quotidienne : Tanakh, Mishna ou un livre, avec date de fin. Chapitres par jour, liste datée, liens Sefaria et fichier calendrier. Essayez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de chapitres par jour pour achever la Tanakh en un an ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 chapitres en un an représentent environ deux à trois chapitres par jour. L'outil le calcule exactement selon les dates que vous choisissez.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de chapitres compte la Michna ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"525 chapitres et 4 192 michnayot, répartis en 63 traités.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je ajouter le plan à mon agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Téléchargez un fichier de calendrier : chaque jour y figure avec ses chapitres et un lien vers Sefaria.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on sauter l'étude le Chabbat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Indiquez si vous étudiez aussi le Chabbat, et le calcul se met à jour.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de chapitres compte la Tanakh ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"929 chapitres.\"}}, {\"@type\": \"Question\", \"name\": \"Si je rate un jour, le plan est-il fichu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Vous pouvez rattraper le retard, ou créer un nouveau plan à partir d'aujourd'hui avec la même date d'achèvement, et l'outil redistribuera le texte.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-fr.js\"></script><script src=\"/assets/hitkadmut-fr.js\" defer></script>",
+ "og_title": "Étude quotidienne pour finir le Tanakh ou la Mishna",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Étude quotidienne jusqu'à l'achèvement",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Étude quotidienne jusqu'à l'achèvement</h1>
+  <p class="sub">Terminez tout le Tanakh, la Mishna ou tout autre livre. Choisissez la durée et obtenez le nombre de chapitres à étudier chaque jour.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="ly-plans-wrap" hidden>
+    <div class="field"><label for="ly-plans">Mes plans</label><select id="ly-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-newplan">+ Nouveau plan</button><button class="linkish" type="button" id="ly-del">Supprimer le plan</button></div>
+  </div>
+
+  <div id="ly-out" hidden>
+    <p class="hk-strip no-print" data-hk="yomi" data-goal="5" data-tool="yomi" data-what="limud (étude)" hidden style="margin-top:1rem"></p>
+    <div class="today-box" id="ly-today" style="margin-top:1rem"></div>
+    <div id="ly-hk" class="no-print" hidden></div>
+    <div class="sum-box" id="ly-sum" style="margin-top:1rem"></div>
+    <div class="panel no-print">
+      <div class="row2">
+        <div class="field"><label for="ly-ics-range">Que faut-il mettre dans le calendrier ?</label><select id="ly-ics-range"><option value="31">Ce mois à venir</option><option value="92">Les 3 prochains mois</option><option value="all">Le plan complet</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn btn-gold" type="button" id="ly-ics">Ajouter au calendrier (ics)</button></div>
+      </div>
+      <p class="ios-tip" id="ly-tip" hidden>Le fichier a été téléchargé. Ouvrez-le : votre calendrier proposera d'ajouter les jours d'étude, chacun avec les chapitres du jour et un lien vers Sefaria. Dans Google Agenda sur ordinateur : Paramètres ← Importer.</p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="ly-print">Imprimer le tableau</button></div>
+    </div>
+    <div id="ly-table" style="margin-top:1rem"></div>
+  </div>
+
+  <form class="panel no-print" id="ly-form" novalidate>
+    <h2>Nouveau plan</h2>
+    <div class="field"><span class="label">En un clic</span>
+      <div class="chips">
+        <button type="button" data-preset="tanakh|all|y1">Tanakh en un an</button>
+        <button type="button" data-preset="tanakh|all|y3">Tanakh en 3 ans</button>
+        <button type="button" data-preset="mishnah|all|y3|m">Mishna en 3 ans</button>
+        <button type="button" data-preset="tanakh|=Psaumes|m1">Psaumes en un mois</button>
+        <button type="button" data-preset="mishnah|=Avot|m1">Pirké Avot en un mois</button>
+        <button type="button" data-preset="rambam|all|y3">Rambam en 3 ans</button>
+        <button type="button" data-preset="bavli|=Berakhot|m3">Traité Berakhot en 3 mois</button>
+      </div>
+      <span class="note">Ou choisissez vous-même :</span></div>
+    <div class="field"><label for="ly-what">Qu'est-ce que vous étudiez ?</label><select id="ly-what"><option value="tanakh">Tanakh</option><option value="mishnah">Michna</option><option value="rambam">Rambam, Mishné Torah</option><option value="bavli">Guemara, Talmud de Babylone</option><option value="other">Un autre livre</option></select></div>
+    <div class="field" id="ly-part-wrap"><label for="ly-part">Quelle partie ?</label><select id="ly-part"></select></div>
+    <div class="field" id="ly-unit-wrap" hidden><label for="ly-unit">Selon</label><select id="ly-unit"><option value="c">Chapitres (525)</option><option value="m">Mishnayot (4 192)</option></select></div>
+    <div id="ly-other" hidden style="display:grid;gap:.9rem">
+      <div class="field"><label for="ly-oname">Nom du livre</label><input id="ly-oname" type="text" maxlength="50" placeholder="Par exemple : Michna Berura tome 1, traité Berakhot"></div>
+      <div class="row2">
+        <div class="field"><label for="ly-ocount">Combien y en a-t-il ?</label><input id="ly-ocount" type="number" min="1" max="20000" inputmode="numeric" placeholder="Par exemple 63"></div>
+        <div class="field"><label for="ly-ounit">De quoi ?</label><select id="ly-ounit"><option value="perek">Chapitres</option><option value="daf">Folios</option><option value="amud">Pages</option><option value="siman">Signes</option><option value="shiur">Leçons</option></select></div>
+      </div>
+      <div class="field"><label for="ly-ofirst">Commencer au numéro <span class="opt">(La Guemara commence au daf 2)</span></label><input id="ly-ofirst" type="number" min="1" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="ly-len">En combien de temps finir ?</label><select id="ly-len"><option value="m1">Mois</option><option value="m3">3 mois</option><option value="m6">Un semestre</option><option value="y1" selected>Un an</option><option value="y2">2 ans</option><option value="y3">Trois ans</option><option value="date">Pour une date choisie</option></select></div>
+      <div class="field"><label for="ly-start">Commencez par</label><input id="ly-start" type="date"></div>
+    </div>
+    <div class="field" id="ly-end-wrap" hidden><label for="ly-end">Terminer avant le</label><input id="ly-end" type="date"></div>
+    <div class="row2">
+      <div class="field"><label for="ly-time">Heure dans le calendrier</label><input id="ly-time" type="time" value="21:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="ly-shabbat" checked> Étudier aussi le Chabbat</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Calculer le montant quotidien</button>
+    <p class="status" id="ly-st" role="status"></p>
+  </form>
+
+  <p class="note no-print" style="margin-top:.8rem">Nombre de chapitres selon Sefaria : 929 chapitres dans la Tanakh (39 livres), 525 chapitres dans la Michna (63 traités, y compris le chapitre 6 d'Avot et le chapitre 4 de Bikourim), 4 192 michnayot. Michné Torah de Maïmonide : 84 sections de halakhot, 1 006 chapitres (y compris l'ordre de la prière). Talmud de Babylone : 37 traités, 2 684 dapim. Le texte du jour est chargé depuis Sefaria, sous licence libre.</p>
+  <div class="local-note no-print"><span>🔒</span><span>Le plan et les cases cochées ne sont enregistrés que sur ce téléphone.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Étude quotidienne pour achever la Tanakh ou la Michna : nombre de chapitres par jour, liste à cocher et fichier de calendrier. Gratuit" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <p class="disclaimer no-print"><a class="gold" href="/limudim/">Tous les outils d'étude</a> · Gratuit · Sans inscription</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plan d'étude quotidien pour achever la Tanakh ou la Michna</h2>
+  <p>Vous voulez achever toute la Tanakh en un an, la Michna en trois ans, ou un autre livre à une date donnée ? Choisissez quoi et sur combien de temps, et obtenez le nombre de chapitres à étudier chaque jour, avec une liste datée à cocher.</p>
+  <h3>Plans en un clic</h3>
+  <p>La Tanakh en un an, la Tanakh en trois ans, la Michna en trois ans, les Psaumes en un mois, Pirké Avot en un mois, Maïmonide en trois ans et le traité Berakhot en trois mois. Ou choisissez le vôtre : Guemara, Maïmonide ou n'importe quel livre, en indiquant simplement son nombre de chapitres ou de pages.</p>
+  <h3>Dans votre calendrier et sur une feuille imprimée</h3>
+  <p>Ajoutez le plan au calendrier de votre téléphone, avec les chapitres de chaque jour et un lien pour les étudier sur Sefaria. Vous pouvez aussi imprimer le tableau et l'accrocher. Vous pouvez choisir d'étudier aussi le Chabbat.</p>
+  <p>929 chapitres de la Tanakh, 525 chapitres de la Michna, 2 684 pages de la Guemara. Les cycles d'étude fixes pour tous ces textes se trouvent dans <a class="gold" href="/limudim/olami/">Étudier avec le monde entier</a>, et à la mémoire de : <a class="gold" href="/limudim/ilui/">Michnayot selon les lettres du nom</a>.</p>
+  <h3>Combien étudier chaque jour pour achever</h3>
+  <p>La Tanakh compte 929 chapitres : à raison d'un chapitre par jour, vous l'achevez en environ deux ans et demi, et à trois chapitres par jour en moins d'un an. La Michna compte 525 chapitres : à raison d'un chapitre par jour, vous l'achevez en un peu moins d'un an et demi. L'outil calcule le nombre de chapitres quotidien nécessaire selon la date d'achèvement visée, et établit un tableau à cocher. Si vous préférez étudier au même rythme que tout le monde, vous trouverez le Daf Yomi, le Maïmonide quotidien et le 929 dans <a class="gold" href="/limudim/olami/">Étudier avec le monde entier</a>.</p>
+  <h3>Au mérite de quelqu'un</h3>
+  <p>Vous pouvez dédier votre étude à la mémoire de quelqu'un ou pour sa guérison.</p>
+  <h3>Que étudier aujourd'hui</h3>
+  <p>Chaque jour, votre calendrier indique ce qu'il faut étudier.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien de chapitres par jour pour achever la Tanakh en un an ?</summary><p>929 chapitres en un an représentent environ deux à trois chapitres par jour. L'outil le calcule exactement selon les dates que vous choisissez.</p></details>
+  <details><summary>Combien de chapitres compte la Michna ?</summary><p>525 chapitres et 4 192 michnayot, répartis en 63 traités.</p></details>
+  <details><summary>Puis-je ajouter le plan à mon agenda ?</summary><p>Oui. Téléchargez un fichier de calendrier : chaque jour y figure avec ses chapitres et un lien vers Sefaria.</p></details>
+  <details><summary>Peut-on sauter l'étude le Chabbat ?</summary><p>Oui. Indiquez si vous étudiez aussi le Chabbat, et le calcul se met à jour.</p></details>
+  <details><summary>Combien de chapitres compte la Tanakh ?</summary><p>929 chapitres.</p></details>
+  <details><summary>Si je rate un jour, le plan est-il fichu ?</summary><p>Non. Vous pouvez rattraper le retard, ou créer un nouveau plan à partir d'aujourd'hui avec la même date d'achèvement, et l'outil redistribuera le texte.</p></details>
+</section>
+<!--/seo-txt-->

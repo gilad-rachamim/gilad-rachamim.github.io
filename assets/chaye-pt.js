@@ -59,7 +59,12 @@
     return openCache().then(function (c) {
       return (c ? c.match(url).catch(function () { return null; }) : Promise.resolve(null)).then(function (hit) {
         if (hit) return hit.arrayBuffer();
-        return fetch(url).then(function (r) {
+        // אם ההורדה נתקעת 45 שניות בלי התקדמות – עוצרים ומציגים הודעת שגיאה
+        var ac = window.AbortController ? new AbortController() : null, stall = null;
+        function alive() { if (!ac) return; clearTimeout(stall); stall = setTimeout(function () { ac.abort(); }, 45000); }
+        alive();
+        return fetch(url, ac ? { signal: ac.signal } : undefined).then(function (r) {
+          alive();
           if (!r.ok) throw new Error('http ' + r.status);
           var total = +r.headers.get('content-length') || 0;
           if (!r.body || !r.body.getReader || !total) return r.arrayBuffer();
@@ -71,11 +76,12 @@
                 parts.forEach(function (p) { out.set(p, o); o += p.length; });
                 return out.buffer;
               }
-              parts.push(x.value); got += x.value.length; onProg && onProg(got / total);
+              alive(); parts.push(x.value); got += x.value.length; onProg && onProg(got / total);
               return pump();
             });
           })();
         }).then(function (buf) {
+          clearTimeout(stall);
           if (c) c.put(url, new Response(buf.slice(0), { headers: { 'content-type': 'application/octet-stream' } })).catch(function () {});
           return buf;
         });
@@ -100,6 +106,7 @@
   function loadScript(u) {
     return new Promise(function (res, rej) {
       var s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = function () { rej(new Error('script')); };
+      setTimeout(function () { rej(new Error('script')); }, 45000);
       document.head.appendChild(s);
     });
   }
@@ -107,14 +114,14 @@
     return openCache().then(function (c) { return c ? c.match(MODEL).then(function (h) { return !!h; }) : false; }).catch(function () { return false; });
   }
 
-  var sessionP = null;
+  var sessionP = null, dead = false;
   function getSession() {
     if (sessionP) return sessionP;
     sessionP = (window.ort ? Promise.resolve() : loadScript(VENDOR + 'ort.wasm.min.js')).then(function () {
       var ort = window.ort;
       ort.env.wasm.numThreads = 1;      // GitHub Pages בלי cross-origin isolation → בלי threads
       ort.env.wasm.wasmPaths = VENDOR;
-      var pw = 0, pm = 0, show = function () { setBusy(true, 'Baixando o mecanismo de profundidade (apenas uma vez)… ' + Math.round((pw * 15 + pm * 27) / 42 * 100) + '%', (pw * 15 + pm * 27) / 42); };
+      dead = false; var pw = 0, pm = 0, show = function () { if (dead) return; pw = Math.min(pw, 1); pm = Math.min(pm, 1); setBusy(true, 'Baixando o mecanismo de profundidade (apenas uma vez)… ' + Math.round((pw * 15 + pm * 27) / 42 * 100) + '%', (pw * 15 + pm * 27) / 42); };
       return Promise.all([
         cachedBuf(WASM, function (p) { pw = p; show(); }),
         cachedBuf(MODEL, function (p) { pm = p; show(); })
@@ -124,7 +131,7 @@
         return ort.InferenceSession.create(new Uint8Array(b[1]), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
       });
     }).then(function (s) { dropSwCopies(); return s; });
-    sessionP.catch(function () { sessionP = null; });
+    sessionP.catch(function () { dead = true; sessionP = null; });
     return sessionP;
   }
 

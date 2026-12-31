@@ -1,0 +1,249 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "dapim_fr",
+ "title": "Fiches de maths gratuites du CE1 au bac",
+ "description": "Fiches de maths à imprimer, gratuites et sans inscription : choisissez la classe et le thème. 50 thèmes, tables de multiplication jusqu'au bac.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-dapim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Les fiches sont-elles gratuites ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuites, sans inscription, et vous pouvez imprimer autant de feuilles que vous voulez.\"}}, {\"@type\": \"Question\", \"name\": \"Quels niveaux ont des fiches ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il y a 50 thèmes, des tables de multiplication de l'école primaire aux sujets du bagrut (baccalauréat) aux niveaux 3, 4 et 5 unités.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un corrigé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez joindre le corrigé de l'enseignant sur une page séparée.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je envoyer la fiche aux élèves sans imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque fiche a une version numérique avec des indices et une calculatrice simple, et vous l'envoyez à la classe avec un lien.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des fiches de calcul pour le CP ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, il existe une page séparée pour le CP avec additions et soustractions. Le générateur ici commence au CE1 et va jusqu'au bagrut.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-math-fr.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-dapim-fr.js\"></script><script>(function(){var a=document.getElementById('dp-app'),shown,L='La page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.',W='La page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.';function fail(t){if(shown)return;shown=1;var p=document.createElement('p');p.className='panel';p.setAttribute('role','alert');p.setAttribute('data-mxerr','');p.textContent=t;a.insertBefore(p,a.firstChild)}[].forEach.call(document.querySelectorAll('script[type=\"text/mx\"]'),function(t){var s=document.createElement('script'),m=/limudim-math-/.test(t.getAttribute('src'));s.src=t.getAttribute('src');s.async=false;if(m){s.onerror=function(){fail(L)};s.onload=function(){if(!window.MX)fail(L);else{var x=a.querySelector('[data-mxerr]');if(x)x.remove()}}}document.body.appendChild(s)});setTimeout(function(){if(!window.MX)fail(W)},20000)})()</script>",
+ "og_title": "Générateur de fiches de maths imprimables et numériques",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Générateur de fiches d'exercices",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print" id="dp-hero">
+  <h1>Fiches d'arithmétique et maths : générateur imprimable</h1>
+  <p class="sub">Pour les enseignants qui doivent laisser une fiche à leur classe. Choisissez le niveau, le thème et la durée, et obtenez une fiche imprimable, avec un lien vers une version numérique guidée, avec indices et une calculatrice simple.</p>
+</header>
+
+<div id="mx-data" hidden></div>
+
+<div class="tool" id="dp-app">
+  <!-- המסך של המורה -->
+  <div id="dp-build" class="no-print">
+    <form class="panel dp-form" id="dp-form" autocomplete="off">
+      <section class="dp-ai" id="dp-ai" aria-labelledby="dp-ai-h">
+        <h2 class="dp-h" id="dp-ai-h">✨ Le plus simple : décrivez la fiche dont vous avez besoin avec vos propres mots</h2>
+        <p class="note">Tapez ou enregistrez, comme vous le diriez à un collègue. Une demande courte (« 4e, révision des équations, 45 minutes ») vous donne 3 fiches prêtes à choisir. Une description détaillée (ce qu'il faut expliquer, dans quel ordre, quels tableaux, schémas et exercices) donne une fiche construite exactement selon vos indications, partie par partie, avec un corrigé.</p>
+        <label for="dp-ai-t" class="sr-only">Décrivez la fiche avec vos propres mots</label>
+        <textarea id="dp-ai-t" rows="4" maxlength="3000" placeholder="Par exemple : 4e, révision des équations avant le contrôle, j'ai 45 minutes. La classe a du mal, donc beaucoup d'aide, plus quelques questions à choix multiples. Une fiche colorée."></textarea>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-ai-go">✨ Proposer des fiches</button>
+          <button class="btn btn-line" type="button" id="dp-ai-mic" aria-pressed="false">🎤 Enregistrer au lieu de taper</button>
+        </div>
+        <p class="note" id="dp-ai-mic-note" hidden></p>
+        <div id="dp-ai-daf" aria-live="polite"></div>
+        <div id="dp-ai-res" aria-live="polite"></div>
+      </section>
+
+      <h2 class="dp-h">1. Ce que vous enseignez</h2>
+      <div class="dp-row">
+        <label>Matière
+          <select id="dp-subj">
+            <option value="math">Mathématiques</option>
+            <option value="" disabled>Anglais (bientôt disponible)</option>
+            <option value="" disabled>Langue hébraïque (bientôt disponible)</option>
+          </select>
+        </label>
+        <label>Niveau
+          <select id="dp-grade"></select>
+        </label>
+        <label id="dp-units-w" hidden>Unités d'étude
+          <select id="dp-units"><option value="3">3 unités</option><option value="4">4 unités</option><option value="5">5 unités</option></select>
+        </label>
+      </div>
+      <label>Thème
+        <select id="dp-topic"></select>
+      </label>
+      <label class="dp-chk"><input type="checkbox" id="dp-all"> Afficher tous les thèmes, de tous les niveaux</label>
+      <p class="note" id="dp-topic-note">Affichage des thèmes du niveau choisi, avec les thèmes de l'année précédente (pour réviser) et ceux de l'année suivante (pour les élèves avancés).</p>
+
+      <div class="dp-row">
+        <label>Ajouter un autre thème à la même fiche (facultatif)<select id="dp-x1"></select></label>
+        <label>Autre thème (facultatif)<select id="dp-x2"></select></label>
+      </div>
+      <p class="note">Fiche mixte : les questions alternent entre les thèmes, et chaque question est indiquée avec son thème. Pratique pour réviser avant un contrôle.</p>
+
+      <h2 class="dp-h">2. Quelle fiche</h2>
+      <div class="dp-kinds" role="group" aria-label="Type de fiche">
+        <button type="button" data-kind="h" aria-pressed="true"><b>📘 Fiche de cours</b><span>Un nouveau thème. De courtes explications tout au long de la fiche, un exercice guidé pas à pas, suivi d'entraînement.</span></button>
+        <button type="button" data-kind="z" aria-pressed="false"><b>🔁 Fiche de révision</b><span>Un thème déjà étudié. Un bref rappel en haut, puis des exercices de plus en plus difficiles.</span></button>
+      </div>
+      <div class="dp-row">
+        <label>Durée du cours en minutes
+          <select id="dp-min">
+            <option value="10">10 minutes</option><option value="15">15 Dakot</option><option value="20">20 minutes</option>
+            <option value="30" selected>30 minutes</option><option value="45">45 minutes (une heure de cours)</option><option value="60">60 minutes</option><option value="90">90 minutes (double heure)</option>
+          </select>
+        </label>
+        <label>Niveau
+          <select id="dp-lv"><option value="1">Standard</option><option value="2" selected>Moyen</option><option value="3">Avancé</option></select>
+        </label>
+        <label>Niveau d'aide de la fiche
+          <select id="dp-help">
+            <option value="2">Beaucoup d'aide : chaque exercice est guidé pas à pas</option>
+            <option value="1" selected>Aide moyenne : d'abord guidé, puis en autonomie</option>
+            <option value="0">Sans aide : questions seulement, comme un contrôle</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="dp-help-note"></p>
+
+      <h2 class="dp-h">3. Rappels de thèmes précédents</h2>
+      <p class="note">Jusqu'à trois courtes questions portant sur des thèmes déjà étudiés sont mélangées aux questions de la fiche. Ainsi, les élèves révisent sans même s'en rendre compte. Chaque rappel comporte un indice et un lien vers une courte leçon sur le thème.</p>
+      <div class="dp-row" id="dp-revs">
+        <label>Rappel 1<select id="dp-r1"></select></label>
+        <label>Rappel 2<select id="dp-r2"></select></label>
+        <label>Rappel 3<select id="dp-r3"></select></label>
+      </div>
+
+      <h2 class="dp-h">4. Mes propres questions (facultatif)</h2>
+      <p class="note">Vous voulez ajouter une question que vous avez écrite vous-même ? Un problème rédigé, une question de réflexion ou un exercice du manuel. Elle apparaîtra à la fin de la fiche, et sa durée est comptée dans le total. Si vous écrivez aussi de fausses réponses, la question devient à choix multiples. Jusqu'à 20 questions.</p>
+      <p class="dp-imp" id="dp-imp" hidden></p>
+      <div id="dp-own"></div>
+      <p class="note" id="dp-own-n"></p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="dp-own-add">＋ Ajouter ma propre question</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-open">💡 5 questions suggérées à choisir</button></div>
+      <div class="dp-bank" id="dp-bank" hidden>
+        <h3 class="dp-sug-h">💡 Questions suggérées : cochez celles qui conviennent et ajoutez-les à la fiche</h3>
+        <p class="note">Choisissez un thème et obtenez 5 questions parmi lesquelles choisir. Pas adaptées ? « 5 autres ». Une fois ajoutée, vous pouvez modifier n'importe quelle question comme une question que vous avez écrite vous-même. Certains thèmes proposent aussi des questions à choix multiples issues de la banque de <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a>, vérifiées deux fois.</p>
+        <div class="dp-row"><label>Thème<select id="dp-bank-t"></select></label><label>Niveau<select id="dp-bank-lv"><option value="1">Standard</option><option value="2" selected>Moyen</option><option value="3">Avancé</option></select></label></div>
+        <fieldset class="dp-sug" id="dp-sug" aria-live="polite"><legend class="sr-only">Questions suggérées</legend></fieldset>
+        <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="dp-bank-go">＋ Ajouter les questions cochées à la fiche</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-more">🔄 5 autres</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-allq">Tout sélectionner</button></div>
+        <p class="note" id="dp-bank-msg" aria-live="polite"></p>
+      </div>
+      <label class="dp-chk"><input type="checkbox" id="dp-only"> Uniquement mes questions, sans exercices du générateur (par exemple, pour importer des questions de Kita Mesacheket)</label>
+
+      <h2 class="dp-h">5. Mise en page</h2>
+      <div class="dp-row">
+        <label>Petit titre (facultatif)
+          <input type="text" id="dp-title" maxlength="40" placeholder="Par exemple : Classe 9-2 · Enseignante Rachel">
+        </label>
+        <label>Style de la feuille
+          <select id="dp-style"><option value="lavan">Blanc, économise l'encre</option><option value="zayit">Vert olive</option><option value="klaf">Parchemin</option><option value="tzivoni">Colorée et joyeuse</option></select>
+        </label>
+        <label>Taille de police
+          <select id="dp-font"><option value="0">Normale</option><option value="1">Grande (accessible)</option></select>
+        </label>
+      </div>
+      <fieldset class="dp-opts"><legend>Ce qui apparaîtra sur la page</legend>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-time" checked> Temps estimé à côté de chaque question</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-stars" checked> Étoiles à colorier</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-bonus" checked> Question défi pour les élèves rapides</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-feel" checked> « Comment je me sens ? » à la fin</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-grid" checked> Espace quadrillé pour les calculs</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-qr" checked> Code à scanner pour la fiche numérique</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-key" checked> Corrigé de l'enseignant (page séparée)</label>
+      </fieldset>
+    </form>
+
+    <div class="panel dp-out">
+      <p class="dp-sum" id="dp-sum" aria-live="polite"></p>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" id="dp-print">🖨 Imprimer</button>
+        <button class="btn btn-gold" type="button" id="dp-pdf">📄 PDF pour un groupe WhatsApp</button>
+        <a class="btn btn-line dp-noai" id="dp-open" href="#" target="_blank" rel="noopener">👁 Ouvrir la fiche numérique</a>
+      </div>
+      <div class="dp-pdfbox" id="dp-pdfbox" hidden>
+        <p id="dp-pdfmsg" aria-live="polite"></p>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-pdf-share" hidden>📤 Envoyer le PDF (WhatsApp, groupe, e-mail)</button>
+          <a class="btn btn-line" id="dp-pdf-dl" href="#" download>⬇️ Télécharger le PDF</a>
+        </div>
+      </div>
+      <div class="btns dp-noai">
+        <button class="btn btn-line btn-sm" type="button" id="dp-share" hidden>📤 Partager un lien</button>
+        <a class="btn btn-line btn-sm" id="dp-wa" href="#" target="_blank" rel="noopener">📲 Envoyer à la classe sur WhatsApp</a>
+        <button class="btn btn-line btn-sm" type="button" id="dp-copy">🔗 Copier le lien</button>
+        <button class="btn btn-line btn-sm" type="button" id="dp-new">🎲 Exercices différents</button>
+      </div>
+      <p class="note dp-noai">Le lien ouvre exactement la même fiche pour les élèves, avec les mêmes chiffres, dans une version numérique : vérification immédiate, indices et une calculatrice simple qui aide pour les calculs sans résoudre le problème à leur place. À la fin, ils vous envoient un résumé sur WhatsApp.</p>
+    </div>
+    <h2 class="dp-h dp-prevh">Voici à quoi ressemblera la page imprimée</h2>
+  </div>
+
+  <div id="dp-paper"></div>
+
+  <!-- המסך של התלמידים -->
+  <div id="dp-digital" hidden></div>
+
+  <div class="no-print" id="dp-foot">
+    <div class="panel">
+      <h3>Ce que vous obtenez sur chaque fiche</h3>
+      <ol class="mx-how">
+        <li><b>Longueur adaptée à votre durée.</b> La fiche se remplit de questions jusqu'au nombre de minutes choisi, et à côté de chaque question est indiqué à peu près le temps nécessaire.</li>
+        <li><b>Nouveau cours ou révision.</b> Sur une fiche de cours, les explications sont intercalées entre les questions et les premiers exercices sont guidés. Une fiche de révision comporte un bref rappel et davantage d'entraînement.</li>
+        <li><b>Réviser sans même s'en rendre compte.</b> De courtes questions sur des thèmes précédents, avec un indice retourné en bas de page et un code à scanner menant à une courte leçon.</li>
+        <li><b>Une fiche qui encourage.</b> Des étoiles à colorier, une question défi pour les élèves rapides et une courte question « Comment je me sens ? » à la fin.</li>
+        <li><b>Numérique et accessible.</b> La même fiche sur téléphone ou ordinateur : pas à pas, explications lues à voix haute, et une calculatrice aux grosses touches.</li>
+      </ol>
+    </div>
+    <div class="panel dp-idea">
+      <h3>💡 Enseignants : comment cet outil peut-il être meilleur ?</h3>
+      <p>Vous connaissez le mieux votre classe. Un thème manque ? Vous aimeriez un autre type de question, un espace pour votre propre question, un autre design ? Chaque suggestion, petite ou grande, va sur ma liste, et je construis ce que vous demandez.</p>
+      <label for="dp-idea">Ma suggestion</label>
+      <textarea id="dp-idea" rows="3" maxlength="600" placeholder="Par exemple : laissez-moi ajouter ma propre question à la fin de la fiche"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-idea-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyez-moi la suggestion (WhatsApp)</a></div>
+    </div>
+    <div class="panel dp-idea">
+      <h3>🎁 Vous voulez un outil personnel, rien que pour votre classe ?</h3>
+      <p>Un tableau de service, un générateur de groupes, une fiche de suivi, un jeu d'ouverture de cours, quelque chose qui vous fait gagner dix minutes par jour. <b>Même si cela vous paraît petit ou bête, pour moi c'est énorme.</b> Écrivez-moi ce qui vous faciliterait la vie, et je le construis. Gratuitement.</p>
+      <label for="dp-ishi">Ce que j'aurais aimé avoir</label>
+      <textarea id="dp-ishi" rows="3" maxlength="600" placeholder="Par exemple : un outil qui choisit au hasard un élève pour répondre, sans jamais reprendre le même"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-ishi-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Demander un outil personnel (WhatsApp)</a></div>
+      <span class="sig">Gilad Rachamim</span>
+    </div>
+    <section class="k-sec" aria-labelledby="dp-od-h">
+      <h2 id="dp-od-h">🧰 D'autres outils pour vous aider en classe</h2>
+      <div class="lcards">
+        <a href="/limudim/machberet/kita/"><span class="em" aria-hidden="true">👩‍🏫</span><b>Devoirs dans le cahier</b><span class="d">Donnez quelques exercices à la classe et voyez en temps réel qui les a résolus et qui bloque.</span></a>
+        <a href="/kelim/chashiva/kita/"><span class="em" aria-hidden="true">🏆</span><b>Kita Mesacheket</b><span class="d">Un tableau de points de classe, avec des récompenses et des certificats choisis par l'enseignant.</span></a>
+        <a href="/limudim/kahoot/"><span class="em" aria-hidden="true">🎯</span><b>Quiz pour Kahoot</b><span class="d">Un quiz prêt à l'emploi par thème, dans un fichier qui s'importe directement dans Kahoot.</span></a>
+        <a href="/limudim/batei-sefer/"><span class="em" aria-hidden="true">🏫</span><b>Tous les outils pour enseignants</b><span class="d">La page complète pour les écoles et les enseignants, avec tous les outils de classe réunis en un seul endroit.</span></a>
+      </div>
+    </section>
+    <p class="local-note">🔒 Pas d'inscription. Nous ne conservons aucune donnée sur les élèves. La progression est sauvegardée uniquement sur leur propre appareil.</p>
+    <p class="note" style="text-align:center">Les thèmes sont attribués aux niveaux selon le programme standard. Chaque niveau affiche ses propres thèmes ainsi que ceux de l'année précédente et suivante, et cocher « Afficher tous les thèmes » permet de choisir n'importe quel thème. Un thème ou une matière manque ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi</a>, et je l'ajouterai.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Générateur gratuit de fiches de mathématiques : fiches de cours ou de révision, imprimables et numériques, par niveau et selon le nombre de minutes disponibles" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à l'enseignant sur WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/batei-sefer/">Pour les écoles et les enseignants</a> · <a class="gold" href="/limudim/">Tous les outils d'étude</a> · Gratuit · Sans inscription</p>
+  </div>
+
+  <!-- מחשבון פשוט -->
+  <div class="dc-box no-print" id="dc-box" role="dialog" aria-label="Calculatrice simple" hidden>
+    <div class="dc-bar"><b>🧮 Calculatrice simple</b><button class="linkish" type="button" id="dc-x">Fermer ✕</button></div>
+    <div class="dc-disp" dir="ltr"><div id="dc-expr" aria-label="L'exercice"></div><output id="dc-res" aria-live="polite"></output></div>
+    <div class="dc-keys" id="dc-keys" dir="ltr"></div>
+    <p class="note">La calculatrice aide uniquement pour le calcul : addition, soustraction, multiplication, division, carrés et racines carrées. Vous trouvez la méthode vous-même 💪</p>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Fiches de calcul et de mathématiques pour enseignants et parents</h2>
+  <p>Le générateur a été conçu pour les enseignants qui doivent laisser une fiche à leur classe, pour les remplaçants qui entrent en cours sans préparation, et pour les parents qui veulent une fiche d'entraînement pour leur enfant à la maison. Au lieu de chercher une fiche toute faite qui ne convient pas tout à fait, vous en créez une pour votre niveau, votre thème et le temps dont vous disposez.</p>
+  <h3>Comment créer une fiche</h3>
+  <p>Choisissez un niveau et un thème, et au lycée aussi le nombre d'unités. Vous pouvez ajouter un ou deux autres thèmes sur la même fiche, pour réviser avant un contrôle. Choisissez le type de fiche : une fiche de cours pour un nouveau thème, avec de courtes explications et un exercice guidé, ou une fiche de révision pour un thème déjà étudié. Indiquez le nombre de minutes dont dispose la classe, de dix minutes à une double heure, le niveau et le niveau d'aide de la fiche. Vous pouvez ajouter de courts rappels de thèmes précédents et vos propres questions.</p>
+  <h3>Impression, fiche numérique et corrigé</h3>
+  <p>La fiche est conçue et prête à être imprimée ou enregistrée en PDF, dans plusieurs styles et en caractères standard ou grands. Vous pouvez ajouter un temps estimé à côté de chaque question, une question défi pour les élèves rapides, un espace quadrillé pour les calculs et un corrigé de l'enseignant sur une page séparée. Chaque fiche dispose aussi d'une version numérique avec guidage pas à pas, indices et calculatrice simple, que vous pouvez envoyer à la classe sur WhatsApp.</p>
+  <h3>Pour les parents</h3>
+  <p>Les parents peuvent imprimer une courte fiche de révision de dix ou quinze minutes sur le thème que leur enfant étudie actuellement, et la vérifier avec le corrigé. Les exercices sont générés à nouveau à chaque fois, vous pouvez donc imprimer une fiche différente chaque jour. Le tout gratuitement et sans inscription.</p>
+  <h2>Fiches de calcul pour l'école primaire</h2>
+  <p>Les niveaux du CE1 à la 6e disposent de fiches sur des thèmes comme les tables de multiplication, la division posée, l'ordre des opérations, les fractions, les décimaux, l'aire et le périmètre, et les pourcentages. Choisissez un niveau : de base, normal ou avancé, et le niveau d'aide de la fiche, de l'exercice guidé pas à pas à la fiche sans aide, comme un contrôle. La longueur de la fiche est définie par la durée choisie, de dix minutes à une double heure.</p>
+  <p>Et pour terminer un cours par un jeu : <a class="gold" href="/kelim/chashiva/bingo/yeladim/">Bingo imprimable pour enfants</a>, avec images ou chiffres.</p>
+<p><a class="gold" href="/limudim/dapim/kita-alef/">Fiches de CP</a></p>
+<p>Voir aussi : <a class="gold" href="/limudim/dapim/gan-chova/">Fiche de maternelle</a></p>
+<p>Voir aussi : <a class="gold" href="/limudim/anglit/kita-bet/">Anglais, 2e année</a> · <a class="gold" href="/limudim/anglit/kita-dalet/">Anglais, 4e année</a> · <a class="gold" href="/limudim/anglit/kita-hey/">Anglais, 5e année</a> · <a class="gold" href="/limudim/anglit/kita-vav/">Anglais, 6e année</a> · <a class="gold" href="/limudim/cheshbon-kita-gimel/">Maths, 3e année</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Les fiches sont-elles gratuites ?</summary><p>Oui. Gratuites, sans inscription, et vous pouvez imprimer autant de feuilles que vous voulez.</p></details>
+  <details><summary>Quels niveaux ont des fiches ?</summary><p>Il y a 50 thèmes, des tables de multiplication de l'école primaire aux sujets du bagrut (baccalauréat) aux niveaux 3, 4 et 5 unités.</p></details>
+  <details><summary>Y a-t-il un corrigé ?</summary><p>Oui. Vous pouvez joindre le corrigé de l'enseignant sur une page séparée.</p></details>
+  <details><summary>Puis-je envoyer la fiche aux élèves sans imprimer ?</summary><p>Oui. Chaque fiche a une version numérique avec des indices et une calculatrice simple, et vous l'envoyez à la classe avec un lien.</p></details>
+  <details><summary>Y a-t-il des fiches de calcul pour le CP ?</summary><p>Oui, il existe une page séparée pour le CP avec additions et soustractions. Le générateur ici commence au CE1 et va jusqu'au bagrut.</p></details>
+</section>
+<!--/seo-txt-->

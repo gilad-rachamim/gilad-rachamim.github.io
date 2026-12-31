@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machberet_kita_fr",
+ "title": "Cahier de devoirs pour professeurs | Outils d'étude",
+ "description": "Professeurs : donnez 3 à 4 exercices et voyez en direct qui résout et qui bloque. Chaque ligne est vérifiée. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"➕ Nouveau devoir\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nom du devoir Les exercices – chacun sur sa propre ligne Indices et réponses préparés (facultatif ; les élèves ne les voient qu'une fois que vous les révélez) Un indice pour chaque exercice, dans le même ordre Une réponse pour chaque exercice, dans le même ordre\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-machberet-math-fr.js\"></script><script src=\"/assets/limudim-kita-hw-fr.js\"></script>",
+ "og_title": "Devoirs du cahier – pour les professeurs",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Le cahier",
+   "/limudim/machberet/fr/"
+  ],
+  [
+   "Devoirs – pour le professeur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Devoirs du cahier : page du professeur</h1>
+  <p class="sub">Donnez à votre classe quelques exercices et voyez en temps réel qui les a résolus, qui y travaille et qui bloque. Un élève bloqué appuie sur « Je bloque », et vous envoyez un indice ou révélez la réponse.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <!-- אין כיתה עדיין -->
+  <section class="panel" id="kh-new-class" hidden>
+    <h2>Ouvrir une classe (une seule fois)</h2>
+    <p>La classe est partagée avec <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a> : même code, mêmes élèves, et un exercice résolu dans le cahier ajoute des points au tableau de la classe.</p>
+    <label class="pt-lbl" for="kh-cname">Nom de la classe</label><input class="kh-in" id="kh-cname" maxlength="40" placeholder="Par exemple : Cinquième 2, maths">
+    <label class="pt-lbl" for="kh-cteacher">Comment se connecter <small>(facultatif)</small></label><input class="kh-in" id="kh-cteacher" maxlength="30" placeholder="Par exemple : M. Rachel">
+    <button type="button" class="btn btn-gold" id="kh-create">Ouvrir une classe</button>
+    <p class="pt-err" id="kh-cerr" hidden></p>
+  </section>
+
+  <section id="kh-main" hidden>
+    <div class="panel kh-class">
+      <div class="kh-row"><b id="kh-cls-name"></b><select id="kh-cls" aria-label="La classe" hidden></select></div>
+      <p>Code de classe : <b class="kh-code" id="kh-code" dir="ltr"></b> · <span id="kh-nst"></span></p>
+      <p>Le lien pour les élèves (une fois pour toute la classe) :</p>
+      <div class="kh-link"><input class="kh-in" id="kh-slink" readonly dir="ltr"><button type="button" class="btn btn-sm" id="kh-copy">Copier</button><a class="btn btn-sm" id="kh-wa" target="_blank" rel="noopener">WhatsApp à la classe</a></div>
+      <p class="note">⚠️ Enregistrez cette page (marque-page). Son lien est votre clé pour la classe : <a class="gold" id="kh-mylink" href="#">Le lien du professeur</a>.</p>
+    </div>
+
+    <details class="panel kh-newhw" id="kh-newhw" open>
+      <summary><b>➕ Nouveau devoir</b></summary>
+      <label class="pt-lbl" for="kh-title">Nom du devoir</label><input class="kh-in" id="kh-title" maxlength="60" placeholder="Par exemple : Équations du second degré – devoir">
+      <label class="pt-lbl" for="kh-ex">Les exercices – chacun sur sa propre ligne</label>
+      <textarea class="kh-in" id="kh-ex" rows="4" dir="ltr" placeholder="x^2-5x+6=0&#10;2(x-3)=x+4&#10;f(x)=x^3-3x"></textarea>
+      <details class="kh-more"><summary>Indices et réponses préparés (facultatif ; les élèves ne les voient qu'une fois que vous les révélez)</summary>
+        <label class="pt-lbl" for="kh-hints">Un indice pour chaque exercice, dans le même ordre</label><textarea class="kh-in" id="kh-hints" rows="3" placeholder="Factorisation : deux nombres dont le produit vaut 6 et la somme vaut 5"></textarea>
+        <label class="pt-lbl" for="kh-ans">Une réponse pour chaque exercice, dans le même ordre</label><textarea class="kh-in" id="kh-ans" rows="3" dir="ltr" placeholder="x=2 ou x=3"></textarea>
+      </details>
+      <div class="kh-prev" id="kh-exprev"></div>
+      <button type="button" class="btn btn-gold" id="kh-send">Assigner à la classe</button>
+      <p class="pt-err" id="kh-err" hidden></p>
+    </details>
+
+    <section class="panel">
+      <h2>Les tâches</h2>
+      <ul class="kh-list" id="kh-list"><li class="note">Aucun devoir pour l'instant.</li></ul>
+    </section>
+
+    <section class="panel kh-live" id="kh-live" hidden>
+      <div class="kh-row"><h2 id="kh-live-t"></h2><span class="kh-upd" id="kh-upd" aria-live="polite"></span></div>
+      <p class="note">✓ résolu · ✏️ en cours (et nombre de lignes avec « ? ») · 🙋 bloqué · · pas encore commencé. Touchez une case pour voir la solution et envoyer un indice.</p>
+      <div class="kh-gridwrap"><table class="kh-grid" id="kh-grid"></table></div>
+      <div class="kh-detail" id="kh-detail" hidden></div>
+      <div class="btns kh-hwacts">
+        <button type="button" class="btn btn-sm" id="kh-all">💬 Indice pour toute la classe</button>
+        <button type="button" class="btn btn-sm" id="kh-close">Clôturer le devoir</button>
+        <button type="button" class="btn btn-sm" id="kh-del">Supprimer le devoir</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel kh-how">
+    <h2>Fonctionnement</h2>
+    <ol class="cx-steps">
+      <li>Envoyez à la classe le lien élève. Chaque élève choisit un pseudo, sans nom complet ni inscription.</li>
+      <li>Donnez un devoir : 3 à 4 exercices. Les élèves le voient dans le cahier, dans l'onglet « Devoirs ».</li>
+      <li>Chaque ligne écrite par les élèves est vérifiée automatiquement par rapport à la ligne précédente, et vous suivez la progression ici en temps réel.</li>
+      <li>Un élève bloqué appuie sur « Je bloque ». Vous voyez 🙋, et vous lui envoyez un indice ou révélez la réponse.</li>
+      <li>Un exercice résolu correctement ajoute 20 points au tableau de <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a>.</li>
+    </ol>
+    <p class="note">🔒 Seuls le nom de la classe, les pseudos et les lignes du cahier sont enregistrés. Pas de noms complets, de numéros de téléphone ni d'adresses e-mail. Une classe sans activité pendant six mois est supprimée automatiquement, et vous pouvez supprimer un devoir en un clic. <a class="gold" href="/limudim/batei-sefer/">Une page pour les écoles et les parents</a></p>
+  </section>
+</div>

@@ -1,0 +1,163 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "matematika",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "matematika_es",
+ "title": "Ejercicios de matemáticas gratis: de 2.º a Bagrut",
+ "description": "72 temas de matemáticas gratis y sin registro, de 2.º grado a la Bagrut de 3, 4 y 5 unidades, con práctica paso a paso y verificación inmediata.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿La práctica es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. No hay pagos, ni registro, ni anuncios. Solo abra la página y empiece a practicar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para qué grados es?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Del 2.º al 12.º grado. Junto a cada tema aparece el grado al que corresponde, y hay temas de la Bagrut alineados con los exámenes de 3, 4 y 5 unidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago si me atoro en un ejercicio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione \\\"Pista\\\". Si sigue siendo difícil, \\\"Mostrar el paso\\\" muestra la operación, y usted continúa con la siguiente. También puede volver a la lección breve del tema.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guarda mi progreso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en el teléfono o la computadora donde practica. No necesita cuenta, y su progreso no se envía a ningún lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay ejercicios de matemáticas para 5.º o 6.º grado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada tema indica a qué grado corresponde: en 5.º grado, por ejemplo, división larga, fracciones y decimales, y en 6.º grado porcentajes, promedios y razones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay ejercicios para secundaria (7.º a 9.º grado)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí: ecuaciones, potencias, el teorema de Pitágoras, sistemas de ecuaciones, funciones lineales, ecuaciones cuadráticas y triángulos semejantes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde encuentro ejercicios de matemáticas con explicaciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija un tema, vea una lección breve que explica lo básico y luego resuelva ejercicios paso a paso, con una pista cuando se atasque. Tres ejercicios correctos seguidos, sin pista, lo llevan al siguiente nivel. Gratis.\"}}]}</script>",
+ "foot": "<script type=\"text/mx\" src=\"/assets/limudim-math-es.js\"></script><script>(function(){var a=document.getElementById('mx-app'),shown,L='No se pudieron cargar los ejercicios. Revise su conexión o bloqueador de contenido y vuelva a cargar la página.',W='No se pudo cargar la página. Revise su conexión y vuelva a cargarla.';function fail(t){if(shown)return;shown=1;var p=document.createElement('p');p.className='panel';p.setAttribute('role','alert');p.setAttribute('data-mxerr','');p.textContent=t;a.insertBefore(p,a.firstChild)}[].forEach.call(document.querySelectorAll('script[type=\"text/mx\"]'),function(t){var s=document.createElement('script'),m=/limudim-math-/.test(t.getAttribute('src'));s.src=t.getAttribute('src');s.async=false;if(m){s.onerror=function(){fail(L)};s.onload=function(){if(!window.MX)fail(L);else{var x=a.querySelector('[data-mxerr]');if(x)x.remove()}}}document.body.appendChild(s)});setTimeout(function(){if(!window.MX)fail(W)},20000)})()</script><script src=\"/assets/hitkadmut-es.js\" defer></script>",
+ "og_title": "Práctica de matemáticas paso a paso",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Práctica de matemáticas paso a paso",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ejercicios de matemáticas, paso a paso</h1>
+  <p class="sub">Cada tema tiene una lección breve que explica lo básico, paso a paso. Luego resuelve usted solo, una operación a la vez, con una pista cuando la necesite.</p>
+</header>
+
+<div class="tool" id="mx-app">
+  <div id="mx-home">
+    <p class="hk-strip" data-hk="matematika" data-goal="5" data-tool="matematika" data-what="Práctica" hidden></p>
+    <div class="mx-list" id="mx-list"></div>
+    <div class="panel">
+      <h3>Cómo funciona</h3>
+      <ol class="mx-how">
+        <li><b>Una lección breve.</b> Presione ▶ y la lección se reproduce como un video: cada paso aparece en orden, explicado en voz alta y por escrito.</li>
+        <li><b>Práctica paso a paso.</b> El ejercicio se divide en operaciones pequeñas, y en cada una usted responde solo una.</li>
+        <li><b>Una pista cuando se atasque.</b> Equivocarse es parte del aprendizaje. Recibe una pista, y también la respuesta si hace falta, y sigue adelante.</li>
+        <li><b>Suba de nivel.</b> Tres ejercicios correctos seguidos, sin pista, lo llevan al siguiente nivel. Cada tema tiene tres niveles.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="mx-topic" hidden>
+    <div class="mx-head">
+      <button class="linkish" type="button" id="mx-back">→ Todos los temas</button>
+      <h2 id="mx-t-name"></h2>
+      <span class="pill" id="mx-t-grade"></span>
+    </div>
+    <div class="mx-tabs" role="tablist">
+      <button type="button" id="mx-tab-l" role="tab">🎬 Lección</button>
+      <button type="button" id="mx-tab-p" role="tab">✏️ Práctica</button>
+    </div>
+
+    <div id="mx-lesson" class="panel">
+      <div class="mx-screen">
+        <div class="mx-stage" id="mx-stage" aria-live="polite"></div>
+        <p class="mx-cap" id="mx-cap"></p>
+        <div class="mx-prog" id="mx-prog" aria-hidden="true"></div>
+      </div>
+      <div class="btns c">
+        <button class="btn btn-line btn-sm" type="button" id="mx-prev">‹ Anterior</button>
+        <button class="btn btn-gold" type="button" id="mx-play" aria-pressed="false">▶ Reproducir</button>
+        <button class="btn btn-line btn-sm" type="button" id="mx-next">Siguiente ›</button>
+      </div>
+      <div class="btns c"><button class="linkish" type="button" id="mx-snd">🔊 Narración</button></div>
+      <p class="note" id="mx-novoice" hidden style="text-align:center">Este teléfono no tiene voz en hebreo, así que la lección se muestra solo con subtítulos.</p>
+    </div>
+
+    <div id="mx-practice" hidden>
+      <div class="panel">
+        <div class="mx-lv" id="mx-lv"></div>
+        <div class="mx-streak" id="mx-streak"></div>
+        <div class="mx-ex" id="mx-ex"></div>
+        <ol class="mx-done" id="mx-done"></ol>
+        <div id="mx-stepbox">
+          <div class="mx-cur" id="mx-cur"></div>
+          <form id="mx-form" class="mx-form" novalidate autocomplete="off">
+            <label for="mx-in" id="mx-q"></label>
+            <div class="mx-row"><input id="mx-in" type="text" inputmode="decimal" dir="ltr" enterkeyhint="done" aria-describedby="mx-fb"><button class="btn btn-gold" type="submit">Revisar</button></div>
+            <p class="mx-fb" id="mx-fb" aria-live="polite"></p>
+            <p class="mx-hint" id="mx-hint" hidden></p>
+            <div class="btns"><button class="linkish" type="button" id="mx-hintbtn">💡 Pista</button><button class="linkish" type="button" id="mx-show">Mostrar el paso</button><button class="linkish mx-calcbtn" type="button" id="mx-calc" data-calc hidden>🧮 Abrir calculadora</button></div>
+          </form>
+          <p class="note">Puede escribir un número entero, un negativo (‎-3), un decimal (2.5) o una fracción (3/4).</p>
+        </div>
+        <div id="mx-end" hidden>
+          <div id="mx-end-msg" class="mx-endmsg"></div>
+          <div id="mx-hk" hidden></div>
+          <button class="btn btn-gold btn-block" type="button" id="mx-nextp">Siguiente ejercicio →</button>
+        </div>
+      </div>
+      <div class="btns c"><button class="linkish" type="button" id="mx-reset">Volver al nivel 1 de este tema</button></div>
+    </div>
+  </section>
+
+  <section id="mx-exam" hidden>
+    <div class="mx-head">
+      <button class="linkish" type="button" id="ex-quit">→ Salir de la prueba</button>
+      <h2 id="ex-title"></h2>
+      <span class="pill" id="ex-time">⏱ 0:00</span> <small class="muted" id="ex-rec"></small>
+    </div>
+    <div id="ex-run" class="panel">
+      <div class="mx-prog ex-prog" id="ex-prog" aria-hidden="true"></div>
+      <p class="ex-headline" id="ex-head"></p>
+      <div class="mx-ex" id="ex-ex"></div>
+      <ol class="mx-done" id="ex-done"></ol>
+      <div class="mx-cur" id="ex-cur"></div>
+      <form id="ex-form" class="mx-form" novalidate autocomplete="off">
+        <label for="ex-in" id="ex-q"></label>
+        <div class="mx-row"><input id="ex-in" type="text" inputmode="decimal" dir="ltr" enterkeyhint="done"><button class="btn btn-gold" type="submit">Respuesta</button></div>
+        <p class="mx-fb" id="ex-fb" aria-live="polite"></p>
+        <div class="btns"><button class="linkish" type="button" id="ex-skip">Omitir esta pregunta</button><button class="linkish mx-calcbtn" type="button" data-calc>🧮 Calculadora científica</button></div>
+      </form>
+      <p class="note">La prueba no tiene pistas, y tiene un solo intento por cada parte de la pregunta, igual que en la Bagrut. Después de cada respuesta verá si es correcta y podrá continuar.</p>
+    </div>
+    <div id="ex-end" class="panel" hidden></div>
+  </section>
+
+  <div class="mx-calcbox" id="mx-calcbox" role="dialog" aria-label="Calculadora" hidden><div class="bar"><span>🧮 Calculadora</span><span><a href="/limudim/machshevon/" target="_blank" rel="noopener">Ir a la calculadora completa</a> &nbsp; <button class="linkish" type="button" id="mx-calcx">Cerrar ✕</button></span></div><iframe id="mx-calcif" title="Calculadora científica" loading="lazy"></iframe></div>
+
+  <p class="local-note">🔒 Sin registro. Su progreso se guarda solo en este teléfono.</p>
+  <p class="note" style="text-align:center">Cada vez se generan ejercicios nuevos, así que puede practicar sin límite. ¿Quiere otro tema? <a class="gold" href="/kelim/bakasha/">Dígame</a>.</p>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Práctica de matemáticas paso a paso, con una lección breve para cada tema. Gratis" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ejercicios de matemáticas gratis, de 2.º grado a la Bagrut</h2>
+  <p>Esta herramienta está pensada para quien quiera entender las matemáticas, no solo memorizarlas: estudiantes de primaria que empiezan con las tablas de multiplicar y la división larga, estudiantes de secundaria con dificultades en fracciones, porcentajes o ecuaciones, y estudiantes de bachillerato que se preparan para el examen Bagrut (de bachillerato) en 3, 4 o 5 unidades. Aquí hay 72 temas, y junto a cada uno aparece el grado al que corresponde.</p>
+  <h3>Cómo aprender aquí</h3>
+  <p>Elija un tema de la lista. Primero vea la lección breve: se reproduce como un video, paso a paso, explicada por escrito y en voz alta. En un teléfono sin voz en hebreo, la lección aparece con subtítulos. Luego pase a la pestaña Práctica. Cada ejercicio se divide en operaciones pequeñas, y en cada una usted responde solo una. ¿Se equivocó? Recibe una pista, y el paso mismo si hace falta, y continúa. Tres ejercicios correctos seguidos, sin pista, lo llevan al siguiente nivel, y cada tema tiene tres niveles. Cada vez se generan ejercicios nuevos, así que puede practicar sin límite.</p>
+  <h3>Para padres y maestros</h3>
+  <p>Los padres pueden sentarse con su hijo diez minutos por la noche: elijan juntos un tema que se esté dando en clase, vean la lección breve y deje que el niño resuelva solo. No necesita recordar cómo resolverlo, porque la herramienta explica cada paso. Los maestros pueden enviar el enlace a la clase como tarea o como repaso antes de un examen, o proyectar una lección breve en el pizarrón del aula. No hay registro ni nombres, y el progreso se guarda solo en el teléfono del estudiante.</p>
+  <p>Si quiere un recorrido completo para la Bagrut, con estrellas, rangos y un desafío diario, está My Math Track. Es todo gratis y sin anuncios, y forma parte del proyecto de herramientas de Gilad Rachamim.</p>
+  <h2>Ejercicios de matemáticas para la Bagrut</h2>
+  <p>Los estudiantes de bachillerato reciben temas alineados con los exámenes de 3, 4 y 5 unidades, como ecuaciones cuadráticas, funciones, derivadas y probabilidad. Practique un tema a la vez hasta dominarlo, y solo entonces pase al siguiente.</p>
+<h2>Ejercicios de matemáticas por grado</h2>
+  <p>Cada tema de la herramienta indica a qué grado corresponde. Así puede encontrar rápidamente lo que está aprendiendo en la escuela:</p>
+  <h3>Ejercicios de matemáticas para 4.º grado</h3>
+  <p>Tablas de multiplicar, orden de las operaciones, división larga, área y perímetro.</p>
+  <h3>Ejercicios de matemáticas para 5.º grado</h3>
+  <p>División larga, suma y resta de fracciones, decimales, orden de las operaciones, área y perímetro.</p>
+  <h3>Ejercicios de matemáticas para 6.º grado</h3>
+  <p>Multiplicación y división de fracciones, decimales, porcentajes, promedios, razón y proporción, probabilidad.</p>
+  <h3>Ejercicios de matemáticas para 7.º grado</h3>
+  <p>Ecuaciones con una incógnita, desarrollo de paréntesis y reducción de términos semejantes, potencias, porcentajes, razón y proporción, promedios.</p>
+  <h3>Ejercicios de matemáticas para 8.º grado</h3>
+  <p>El teorema de Pitágoras, sistemas de ecuaciones, funciones lineales y gráficas, potencias, probabilidad.</p>
+  <h3>Ejercicios de matemáticas para 9.º grado</h3>
+  <p>Ecuaciones cuadráticas y la fórmula cuadrática, el teorema de Pitágoras, sistemas de ecuaciones, funciones lineales, triángulos semejantes.</p>
+  <h3>Y para la Bagrut: 3, 4 y 5 unidades</h3>
+  <p>Desde 10.º grado: sucesiones, funciones cuadráticas, trigonometría, estadística, derivadas, integrales, vectores, logaritmos y más. Cada tema tiene una lección breve, ejercicios en tres niveles y una solución completa paso a paso. Para preguntas de exámenes Bagrut reales hay <a href="/limudim/poter/">un solucionador de preguntas de bagrut</a>.</p>
+<p>Ver también: <a class="gold" href="/limudim/geometria-kitot/">Hoja de geometría para 3.º a 6.º grado</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿La práctica es realmente gratis?</summary><p>Sí. No hay pagos, ni registro, ni anuncios. Solo abra la página y empiece a practicar.</p></details>
+  <details><summary>¿Para qué grados es?</summary><p>Del 2.º al 12.º grado. Junto a cada tema aparece el grado al que corresponde, y hay temas de la Bagrut alineados con los exámenes de 3, 4 y 5 unidades.</p></details>
+  <details><summary>¿Qué hago si me atoro en un ejercicio?</summary><p>Presione "Pista". Si sigue siendo difícil, "Mostrar el paso" muestra la operación, y usted continúa con la siguiente. También puede volver a la lección breve del tema.</p></details>
+  <details><summary>¿Dónde se guarda mi progreso?</summary><p>Solo en el teléfono o la computadora donde practica. No necesita cuenta, y su progreso no se envía a ningún lado.</p></details>
+  <details><summary>¿Hay ejercicios de matemáticas para 5.º o 6.º grado?</summary><p>Sí. Cada tema indica a qué grado corresponde: en 5.º grado, por ejemplo, división larga, fracciones y decimales, y en 6.º grado porcentajes, promedios y razones.</p></details>
+  <details><summary>¿Hay ejercicios para secundaria (7.º a 9.º grado)?</summary><p>Sí: ecuaciones, potencias, el teorema de Pitágoras, sistemas de ecuaciones, funciones lineales, ecuaciones cuadráticas y triángulos semejantes.</p></details>
+  <details><summary>¿Dónde encuentro ejercicios de matemáticas con explicaciones?</summary><p>Elija un tema, vea una lección breve que explica lo básico y luego resuelva ejercicios paso a paso, con una pista cuando se atasque. Tres ejercicios correctos seguidos, sin pista, lo llevan al siguiente nivel. Gratis.</p></details>
+</section>
+<!--/seo-txt-->

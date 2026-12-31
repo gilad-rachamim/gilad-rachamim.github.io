@@ -1,0 +1,27 @@
+{
+ "page": "/limudim/maslul/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#ms-pick button:nth-of-type(2), #ms-app [data-mxerr]"
+  },
+  {
+   "click": "#ms-map [data-topic] >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-app",
+  "contains": "Nivel 1"
+ },
+ "heavy": [
+  {
+   "block": "*/limudim-math-es.js*",
+   "error": {
+    "selector": "#ms-app",
+    "matches_es": "No se pud",
+    "matches": "No se pud"
+   },
+   "within": 60
+  }
+ ]
+}

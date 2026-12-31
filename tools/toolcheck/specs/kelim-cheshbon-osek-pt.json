@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/cheshbon/osek/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#os-in",
+   "value": "510529068"
+  }
+ ],
+ "expect": {
+  "selector": "#os-res",
+  "contains": "ZQ77 TEST"
+ },
+ "mock": [
+  {
+   "url": "*data.gov.il/*",
+   "json": {
+    "result": {
+     "records": [
+      {
+       "שם חברה": "ZQ77 TEST",
+       "סטטוס חברה": "פעילה"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

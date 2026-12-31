@@ -80,9 +80,19 @@
   $('sq-reset').addEventListener('click', function () { fresh(); $('sq-out').innerHTML = '<p class="sq-ok">The database is back to its starting state.</p>'; });
   pick(st.i < EX.length ? st.i : 0);
   $('sq-status').textContent = 'Loading SQLite…';
-  initSqlJs({ locateFile: function () { return '/assets/vendor/sqljs/sql-wasm-1.10.3.wasm'; } }).then(function (S) {
-    SQL = S; fresh(); $('sq-status').textContent = '✓ SQLite is ready – everything runs in your browser';
-    window.TICHNUT.sqlCheck = function (i, q) { var e = EX[i]; return norm(run(q), e[3]) === norm(run(e[2]), e[3]); };
-    window.TICHNUT.sqlEx = EX;
-  }).catch(function (e) { $('sq-status').textContent = 'Could not load SQLite: ' + e.message; });
+  // sql.js נטען מכאן ולא בתגית בדף: תגית defer תקועה הייתה עוצרת את כל הסקריפטים בלי הודעה
+  var tm = setTimeout(function () { if (!SQL) $('sq-status').textContent = 'Could not load SQLite: timed out. Reload the page.'; }, 30000);
+  function noLoad(e) { clearTimeout(tm); $('sq-status').textContent = 'Could not load SQLite' + (e && e.message ? ': ' + e.message : '. Reload the page.'); }
+  var lib = document.createElement('script');
+  lib.src = '/assets/vendor/sqljs/sql-wasm-1.10.3.js';
+  lib.onerror = function () { noLoad(); };
+  lib.onload = function () {
+    if (!window.initSqlJs) { noLoad(); return; }
+    initSqlJs({ locateFile: function () { return '/assets/vendor/sqljs/sql-wasm-1.10.3.wasm'; } }).then(function (S) {
+      clearTimeout(tm); SQL = S; fresh(); $('sq-status').textContent = '✓ SQLite is ready – everything runs in your browser';
+      window.TICHNUT.sqlCheck = function (i, q) { var e = EX[i]; return norm(run(q), e[3]) === norm(run(e[2]), e[3]); };
+      window.TICHNUT.sqlEx = EX;
+    }).catch(noLoad);
+  };
+  document.head.appendChild(lib);
 })();

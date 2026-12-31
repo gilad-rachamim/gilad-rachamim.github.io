@@ -8,11 +8,15 @@
   {
    "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > label:nth-child(2) > input:nth-child(1)",
    "value": "2028"
+  },
+  {
+   "press": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > label:nth-child(2) > input:nth-child(1)",
+   "key": "Tab"
   }
  ],
  "expect": {
   "selector": "main",
-  "contains": "Febrero"
+  "matches": "Fevereiro 2028"
  },
  "inherit": false,
  "timeout": 20

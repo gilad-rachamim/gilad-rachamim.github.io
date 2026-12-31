@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "prompts_mail_pt",
+ "title": "Gerador de Prompts de E-mail com IA em Hebraico",
+ "description": "Escreva e-mails com IA: informe destinatário, objetivo e tom para um prompt preciso para ChatGPT ou Claude em hebraico. Grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Você consegue escrever um e-mail em hebraico com ChatGPT e Claude?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. As duas ferramentas escrevem bom hebraico. O prompt daqui foi montado para que o resultado soe natural, e não como uma tradução.\"}}, {\"@type\": \"Question\", \"name\": \"Como fazer um e-mail soar como uma pessoa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Peça um tom específico, proíba clichês e dê detalhes reais. O prompt desta página faz as três coisas.\"}}, {\"@type\": \"Question\", \"name\": \"O que não se deve compartilhar com a IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Números de documentos, dados de cartão de crédito, senhas e segredos comerciais. Escreva [nome] ou [valor] no lugar e preencha depois.\"}}, {\"@type\": \"Question\", \"name\": \"Por que o prompt pede duas versões?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para você ter com o que comparar. Às vezes a versão curta é uma boa base, e meia frase da mais calorosa melhora o texto.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro e sem anúncios, e o texto que você escreve fica no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"O prompt também serve para e-mails em inglês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Acrescente a linha \\\"Escreva o e-mail em inglês comercial\\\" ao prompt, ou peça duas versões, em hebraico e em inglês.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-pt.js\" defer></script>",
+ "og_title": "Escrever e-mail com IA: gerador de prompts",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Gerador de prompts",
+   "/kelim/prompts/pt/"
+  ],
+  [
+   "Prompt para e-mail",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>Escrever e-mail com IA</h1><p class="sub">Um bom e-mail começa com um bom prompt. Preencha para quem é, sobre o que é e o que você quer que aconteça, e obtenha um prompt que leva a IA a criar um e-mail curto, humano e pronto para enviar.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">Este é um exemplo completo, para você ver o que recebe. Altere os campos e o prompt é atualizado na hora.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-to">Para quem é o e-mail?</label><input id="pg-to" name="to" type="text" maxlength="200" value="Gerente de RH de uma empresa de tecnologia que me entrevistou há uma semana"></div><div class="field"><label for="pg-topic">Para quê?</label><input id="pg-topic" name="topic" type="text" maxlength="200" value="Retorno sobre a entrevista para a vaga de gerente de projetos"></div><div class="field"><label for="pg-want">O que quero que aconteça?</label><input id="pg-want" name="want" type="text" maxlength="200" value="Saber quando sai a decisão, sem pressionar"></div><div class="field"><label for="pg-facts">Detalhes que precisam aparecer</label><textarea id="pg-facts" name="facts" rows="3" maxlength="800">A entrevista foi no domingo passado, e combinamos que ela me daria um retorno em até uma semana</textarea></div><div class="field"><label for="pg-tone">Tom</label><select id="pg-tone" name="tone"><option selected>Educado, cordial e direto</option><option>Muito formal</option><option>Leve e amigável</option><option>Firme, mas gentil</option><option>Pedindo desculpas</option></select></div><div class="field"><label for="pg-len">Tamanho</label><select id="pg-len" name="len"><option>Até 50 palavras</option><option selected>Até 80 palavras</option><option>Até 150 palavras</option></select></div></form>
+<h2 class="pg-h">Seu prompt está pronto</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">Você é um assistente que escreve e-mails em hebraico natural, como uma pessoa real e não como um modelo.
+Escreva um e-mail para: uma gerente de RH de uma empresa de alta tecnologia que me entrevistou há uma semana.
+Assunto: acompanhamento do resultado da entrevista para a vaga de gerente de projetos.
+O que quero que aconteça com o e-mail: obter uma atualização sobre quando a decisão será tomada, sem pressionar.
+Detalhes que precisam aparecer: a entrevista foi no domingo passado, e combinamos que ela me daria um retorno em até uma semana.
+Tom: educado, cordial e direto. Tamanho: até 80 palavras.
+Estrutura: uma linha de assunto curta, uma abertura pessoal, o corpo do e-mail, uma frase de encerramento com o próximo passo, e uma assinatura.
+Nada de clichês como "espero que este e-mail encontre você bem". Não invente detalhes que eu não dei. Se faltar um nome, deixe [nome].
+Me dê duas versões: uma mais curta e uma mais calorosa.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copiar o prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir no ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para mim mesmo no WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_mail", "tpl": "אתה עוזר שכותב מיילים בעברית טבעית, כמו אדם אמיתי ולא כמו תבנית.\nכתוב מייל אל: {{to}}.\nהנושא: {{topic}}.\nמה אני רוצה שיקרה בעקבות המייל: {{want}}.\nפרטים שחייבים להופיע: {{facts}}.\nטון: {{tone}}. אורך: {{len}}.\nמבנה: שורת נושא קצרה, פתיחה אישית, גוף המייל, משפט סיום עם הצעד הבא, וחתימה.\nבלי קלישאות כמו \"אני מקווה שמצאת אותי בטוב\". אל תמציא פרטים שלא נתתי. אם חסר שם, השאר [Nome].\nתן לי שתי גרסאות: אחת קצרה יותר ואחת חמה יותר.", "fields": ["to", "topic", "want", "facts", "tone", "len"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gerador de prompts para e-mails: escreva e-mails com IA em hebraico natural. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Como escrever um e-mail com IA</h2>
+<p>Escrever e-mail com IA economiza tempo, mas só quando você pede do jeito certo. Quem escreve "escreva um e-mail para meu gerente" recebe um texto genérico, um pouco rebuscado, que parece um modelo. O prompt que o gerador monta dá à IA o que ela precisa: para quem você escreve, qual é o objetivo, quais fatos devem aparecer, em que tom e em que tamanho. O resultado soa como uma pessoa e costuma precisar de um pequeno ajuste, e não de uma reescrita completa.</p>
+<h3>Como usar</h3>
+<p>O exemplo no topo é um e-mail de acompanhamento depois de uma entrevista de emprego. Apague-o e substitua pelo seu: o destinatário, o assunto, o que você quer que aconteça e os fatos que devem aparecer, como uma data, um valor ou um número de pedido. Depois escolha um tom e um tamanho e copie. O prompt pede duas versões, curta e calorosa, para que você escolha uma ou combine as duas.</p>
+<h3>O que verificar antes de enviar</h3>
+<p>Sempre leia o e-mail em voz alta antes de enviar. Confira nomes, datas e valores, porque a IA pode alterar detalhes. Se parecer traduzido, peça "reescreva em hebraico mais natural, sem estruturas de frase do inglês". Não cole informações sensíveis em ferramentas de IA, como números de documentos, dados de cartão de crédito ou segredos comerciais, e, se você usar uma versão conectada aos servidores de uma empresa, verifique a política da sua organização.</p>
+<p>Procurando um texto para um tipo específico de e-mail? Na página de <a class="gold" href="/kelim/prompts/muchanim/pt/">prompts prontos</a> você encontra um e-mail profissional curto, um lembrete gentil de pagamento, uma carta de demissão e mais. E se você está procurando emprego, pode continuar para o <a class="gold" href="/kelim/prompts/korot-chaim/pt/">prompt de currículo</a> e para um <a class="gold" href="/kelim/avoda/reayon/pt/">Preparação para entrevista</a>.</p>
+<h3>Tipos de e-mail para os quais o prompt funciona</h3>
+<p>Acompanhamento após uma entrevista, pedido de orçamento, lembrete de pagamento, adiamento de uma reunião, reclamação educada, agradecimento a um cliente e pedido de recomendação. Em cada um, troque os campos e mantenha a estrutura do prompt. Para e-mails delicados, como uma reclamação ou um adiamento, escolha o tom "firme, mas gentil" ou "pedindo desculpas".</p>
+<h3>E-mail em hebraico e em inglês</h3>
+<p>Você pode acrescentar a linha "Escreva também uma versão em inglês" ao prompt. Confira se a versão em inglês soa como um e-mail comercial e não como uma tradução literal, e se o nome da empresa e o cargo estão escritos corretamente.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Perguntas e respostas</h2>
+<details><summary>Você consegue escrever um e-mail em hebraico com ChatGPT e Claude?</summary><p>Sim. As duas ferramentas escrevem bom hebraico. O prompt daqui foi montado para que o resultado soe natural, e não como uma tradução.</p></details>
+<details><summary>Como fazer um e-mail soar como uma pessoa?</summary><p>Peça um tom específico, proíba clichês e dê detalhes reais. O prompt desta página faz as três coisas.</p></details>
+<details><summary>O que não se deve compartilhar com a IA?</summary><p>Números de documentos, dados de cartão de crédito, senhas e segredos comerciais. Escreva [nome] ou [valor] no lugar e preencha depois.</p></details>
+<details><summary>Por que o prompt pede duas versões?</summary><p>Para você ter com o que comparar. Às vezes a versão curta é uma boa base, e meia frase da mais calorosa melhora o texto.</p></details>
+<details><summary>É grátis?</summary><p>Sim. É grátis, sem cadastro e sem anúncios, e o texto que você escreve fica no seu navegador.</p></details>
+<details><summary>O prompt também serve para e-mails em inglês?</summary><p>Sim. Acrescente a linha "Escreva o e-mail em inglês comercial" ao prompt, ou peça duas versões, em hebraico e em inglês.</p></details>
+</section>
+<!--/seo-txt-->

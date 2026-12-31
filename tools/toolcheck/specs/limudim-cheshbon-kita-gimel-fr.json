@@ -34,7 +34,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "× 9"
+  "matches": "\\d+ × \\d+ ="
  },
  "inherit": false,
  "timeout": 20

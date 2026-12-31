@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  if (!$('ms-app') || !window.MX) return;
+  if (!$('ms-app')) return;
+  if (!window.MX) { $('ms-app').insertAdjacentHTML('afterbegin', '<p class="note" role="alert"><b>Não foi possível carregar a página. Verifique sua conexão e recarregue-a.</b></p>'); return; }
   var T = window.MX.T, QN = window.MX.QN, parseVal = window.MX.parseVal, gcd = window.MX.gcd;
   var KEY = 'limudim-maslul';
   function load() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }

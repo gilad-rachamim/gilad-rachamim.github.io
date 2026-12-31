@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shir_tavim_es",
+ "title": "Canción a partitura gratis | Gilad Rachamim",
+ "description": "Convierta una canción en partitura: cante, tararee o suba una melodía y obtenga las notas con do-re-mi, edición manual, PDF y MIDI. Gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tavim.css\">",
+ "foot": "<script src=\"/assets/kol-engine-es.js\" defer></script><script src=\"/assets/tavim-engine-es.js\" defer></script><script src=\"/assets/tavim-score-es.js\" defer></script><script src=\"/assets/tavim-es.js\" defer></script>",
+ "og_title": "Canción a partitura: cante y obtenga las notas",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "Melodía a partitura",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Canción a partitura: cante y obtenga las notas</h1>
+  <p class="sub">Cante, tararee, toque o suba una grabación de una sola línea melódica y obtenga la partitura con do-re-mi. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool">
+  <div class="tv-row no-print">
+    <button type="button" class="tv-btn tv-main" id="tv-rec">Grabar</button>
+    <label class="tv-btn">Subir un archivo<input type="file" id="tv-file" class="tv-input-file" accept="audio/*"></label>
+    <span class="tv-beat" id="tv-beat" aria-hidden="true"></span><span id="tv-live" aria-live="off"></span>
+  </div>
+  <p class="no-print" style="text-align:center">Consejo: cante despacio, con "ta-ta-ta", en un cuarto silencioso. Así le resultará más fácil a la herramienta distinguir una nota de la siguiente.</p>
+  <div class="tv-row no-print">
+    <label>Tempo <input type="range" id="tv-bpm" min="50" max="200" value="100" aria-label="Tempo en pulsos por minuto"> <b id="tv-bpm-val">100</b></label>
+    <button type="button" class="tv-btn" id="tv-tap">Marcar tempo</button>
+    <label>Nota inicial <select id="tv-tone" class="tv-btn"><option value="0">Ninguno</option><option value="48">Voz grave (hombre)</option><option value="57">Voz aguda (mujer, niño)</option></select></label>
+    <label><input type="checkbox" id="tv-click"> Clic del metrónomo al grabar (con audífonos)</label>
+  </div>
+  <p id="tv-status" class="no-print" role="status"></p>
+  <div id="tv-out">
+    <p class="no-print" id="tv-demo">Este es un ejemplo: "Yonatán HaKatán". Grabe su propia melodía y las notas cambiarán.</p>
+    <div class="tv-row no-print" role="group" aria-label="Nivel de la partitura">
+      <button type="button" class="tv-btn" data-level="easy" aria-pressed="true">Principiante</button>
+      <button type="button" class="tv-btn" data-level="mid" aria-pressed="false">Media</button>
+      <button type="button" class="tv-btn" data-level="orig" aria-pressed="false">Original</button>
+    </div>
+    <div class="tv-row no-print"><label>Título de la canción <input type="text" id="tv-title" maxlength="60" autocomplete="off"></label><b id="tv-key"></b></div>
+    <div id="tv-sheet">Cargando la partitura…</div>
+    <div class="no-print">
+      <div id="tv-names" aria-label="Nombres de las notas, de izquierda a derecha"></div>
+      <p id="tv-merged" hidden></p>
+      <p id="tv-doubt" hidden>Una nota con marco punteado: la herramienta no está segura de ella. Haga clic y luego en "O:" para escuchar la otra opción.</p>
+      <div class="tv-row" id="tv-edit" hidden>
+        <button type="button" class="tv-btn tv-alt" data-edit="alt" id="tv-alt" hidden></button>
+        <button type="button" class="tv-btn" data-edit="up">Más alta</button>
+        <button type="button" class="tv-btn" data-edit="down">Más baja</button>
+        <button type="button" class="tv-btn" data-edit="restup">Más alta desde aquí</button>
+        <button type="button" class="tv-btn" data-edit="restdown">Más baja desde aquí</button>
+        <button type="button" class="tv-btn" data-edit="longer">Más larga</button>
+        <button type="button" class="tv-btn" data-edit="shorter">Más corta</button>
+        <button type="button" class="tv-btn" data-edit="rest">Nota / silencio</button>
+        <button type="button" class="tv-btn" data-edit="add">Agregar una nota</button>
+        <button type="button" class="tv-btn" data-edit="del">Eliminar</button>
+      </div>
+      <div class="tv-row">
+        <button type="button" class="tv-btn" id="tv-play">Escuchar</button>
+        <button type="button" class="tv-btn" id="tv-both" hidden>Escuchar con la grabación</button>
+        <button type="button" class="tv-btn" id="tv-print">Imprimir / PDF</button>
+        <button type="button" class="tv-btn" id="tv-midi">Descargar MIDI</button>
+      </div>
+    </div>
+  </div>
+</div>
+<article class="seo-txt no-print">
+  <h2>Convierta una canción en partitura en línea, en tres pasos</h2>
+  <p>¿Tiene una melodía en la cabeza, un nigún que escuchó de su abuelo o una canción que inventó de camino a casa? En lugar de buscar a alguien que sepa escribir partituras, cántela en su celular. La herramienta detecta la altura de cada sonido, divide su canto en notas, las ajusta al tempo y las dibuja en un pentagrama, con los nombres de las notas en hebreo debajo.</p>
+  <ol>
+    <li><b>Elija un tempo.</b> Mueva el control deslizante o pulse "Marcar tempo" algunas veces al ritmo de la canción.</li>
+    <li><b>Grabe.</b> Cuatro pulsos para prepararse y luego cante. El punto junto al botón parpadea en cada pulso.</li>
+    <li><b>Corrija y guarde.</b> Haga clic en una nota para escucharla y cambiarla, elija un nivel y guarde como PDF o archivo MIDI. Una nota dudosa se puede cambiar a la otra opción con un clic, y "Escuchar con la grabación" reproduce las notas sobre su canto para que oiga dónde no coinciden.</li>
+  </ol>
+  <h2>Cómo cantar para que las notas salgan bien</h2>
+  <p>Lo más importante es una sílaba clara al inicio de cada nota. "Ta", "da" o "na" le indican a la herramienta dónde empieza cada sonido, sobre todo cuando la misma nota se repite. Tararear con los labios cerrados suena agradable, pero hace más difícil distinguir las notas.</p>
+  <h3>Un cuarto silencioso y una distancia constante</h3>
+  <p>Un ventilador, la televisión o personas hablando de fondo crean notas que usted no cantó. Sostenga el celular a una o dos palmas de la boca y no lo mueva.</p>
+  <h3>Cuando su voz "se desliza" hacia arriba o hacia abajo</h3>
+  <p>Quienes cantan sin acompañamiento tienden a subir o bajar lentamente a lo largo de la canción, y entonces la mitad de las notas salen un semitono más altas o más bajas. Haga clic en la primera nota que suene mal, luego en "Más alta desde aquí" o "Más baja desde aquí", y todo lo siguiente queda corregido con un solo clic. También puede elegir una "Nota inicial", que suena antes de la cuenta, y empezar a cantar desde ella.</p>
+  <h3>Un tempo constante</h3>
+  <p>La duración de cada nota la fija el tempo que eligió. Si cantó más lento que el tempo, obtendrá notas demasiado largas. Si salen muchas ligaduras y silencios pequeños, cambie el tempo y las notas se recalculan sin volver a grabar. Atención: cambiar el tempo o el nivel borra las correcciones manuales, así que defínalos antes.</p>
+  <h3>Conviene empezar con una sección corta</h3>
+  <p>Una o dos líneas a la vez. Es más fácil cantarlas bien y corregirlas.</p>
+  <h2>Tres niveles: principiante, intermedio y partitura original</h2>
+  <h3>Principiante</h3>
+  <p>La melodía se transporta a do mayor o la menor, así que no hay sostenidos ni bemoles en la armadura. Solo hay negras y blancas, y todas las notas caben dentro de una octava. Adecuado para flauta dulce, teclados infantiles y para quien está aprendiendo a leer música. Una melodía que abarca más de una octava se pliega dentro de ella, así que a veces puede oír un salto que no estaba en el original.</p>
+  <h3>Media</h3>
+  <p>La tonalidad más cercana a la que cantó, con hasta dos sostenidos o bemoles, con corcheas y negras con puntillo. Adecuado para la mayoría de los intérpretes.</p>
+  <h3>Original</h3>
+  <p>Exactamente en la tonalidad en la que cantó (en una octava cómoda para leer), sobre una cuadrícula de semicorcheas. Adecuado para quien quiera ver cada detalle y hacer sus propias correcciones.</p>
+  <h2>Transcripción de notas de oído: qué puede y qué no puede hacer la herramienta</h2>
+  <p>La herramienta trabaja con <b>una sola línea melódica</b>: una sola voz, silbando, tarareando o con un instrumento como la flauta que toca una nota a la vez. No separa el canto del acompañamiento, no escribe acordes ni extrae la letra. El resultado es <b>un borrador para corregir a mano</b>: incluso dos músicos que escuchen el mismo canto libre no siempre coinciden en dónde termina una nota y empieza la siguiente. El canto simple y claro, a un tempo estable, da el mejor resultado.</p>
+  <h2>Partitura para piano, flauta y flauta dulce a partir de su melodía</h2>
+  <p>Las notas se escriben en clave de sol, así que puede tocarlas en el piano con la mano derecha, o en flauta, flauta dulce o violín. Si todavía no lee música, puede usar los nombres que aparecen debajo del pentagrama: do, re, mi, en orden de izquierda a derecha. Haga clic en una nota para escuchar cómo suena, o en "Escuchar" para reproducir toda la melodía. Para afinar su instrumento antes de tocar, puede usar <a href="/kelim/shir/kivun-gitara/">el afinador de guitarra</a>.</p>
+  <h2>Imprima, guarde como PDF o siga en otro programa</h2>
+  <p>"Imprimir / PDF" imprime una página limpia con solo las notas y el título de la canción. En la ventana de impresión puede elegir "Guardar como PDF". "Descargar MIDI" guarda un archivo que puede abrir en programas de notación y edición musical, y seguir trabajando en él allí.</p>
+  <h2>Un niggun antiguo que nunca se escribió</h2>
+  <p>Muchos niggunim se transmiten en familias o sinagogas solo de oído. Una grabación corta, algunas notas corregidas y una impresión, y tendrá una hoja que puede entregar a un músico en una boda o guardar para sus nietos. Si está escribiendo una canción nueva, puede pasar a <a href="/kelim/shir/milim/">escribir la letra</a>, a un <a href="/kelim/shir/lachan/">componer una melodía</a> y a un <a href="/kelim/shir/haklata/">Grabar con acompañamiento</a>.</p>
+  <h2>Más herramientas musicales</h2>
+  <p><a href="/kelim/shir/metronom/">Metrónomo en línea</a> para practicar un tempo estable antes de grabar, <a href="/kelim/shir/akordim/">Acordes de canciones</a> para el acompañamiento, y <a href="/kelim/shir/">Todas mis herramientas musicales</a>.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Cómo convierto una canción en partitura?</h3>
+  <p>Pulse "Grabar", espere los cuatro tiempos y cante o toque la melodía al tempo. Cuando pulse "Detener", las notas aparecen en un pentagrama, con los nombres de las notas en hebreo. También puede subir una grabación existente.</p>
+  <h3>¿Puedo convertir una canción de YouTube en partitura?</h3>
+  <p>No. La herramienta no descarga audio de YouTube, por sus condiciones de uso y los derechos de autor. Puede cantar o tararear la melodía usted mismo y obtener sus notas.</p>
+  <h3>¿Por qué las notas no son exactas?</h3>
+  <p>Es un borrador. Un canto ligeramente desafinado, los deslizamientos entre notas, el ruido de fondo o un tempo que se mueve cambian el resultado. Cante una sílaba clara como "ta-ta-ta" en una habitación tranquila, y haga las correcciones haciendo clic en la nota.</p>
+  <h3>¿Funciona con una canción con acompañamiento o con un coro?</h3>
+  <p>No. La herramienta detecta una sola línea melódica: una voz, tarareo o un instrumento que toca una nota a la vez. Con acompañamiento o varias voces juntas, el resultado será incorrecto.</p>
+  <h3>¿Qué archivos puedo subir?</h3>
+  <p>Cualquier archivo de audio que su navegador pueda abrir, como MP3, WAV y M4A, así como grabaciones de voz de su celular. Se analizan hasta tres minutos.</p>
+  <h3>¿La grabación se envía a un servidor?</h3>
+  <p>No. El análisis se hace en su navegador, y la grabación no sale de su celular o computadora. Se borra cuando cierra la página.</p>
+  <h3>¿Cuál es la diferencia entre Principiante, Intermedio y Original?</h3>
+  <p>Principiante: do mayor o la menor, negras y blancas, dentro de una octava. Intermedio: hasta dos sostenidos o bemoles, incluyendo corcheas. Original: en la tonalidad en la que cantó, sobre una cuadrícula de semicorcheas.</p>
+  <h3>¿Es gratis?</h3>
+  <p>Sí. Gratis, sin límite, sin registro y sin anuncios.</p>
+</article>
+<section class="k-sec">
+  <p>¿Componer y agregar letra? <a class="gold" href="/kelim/shir/charuzim/">La herramienta de rimas</a> ordena las palabras según su sonido final.</p>
+</section>

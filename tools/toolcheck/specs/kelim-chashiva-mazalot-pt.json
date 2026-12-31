@@ -1,21 +1,18 @@
 {
  "page": "/kelim/chashiva/mazalot/pt/",
+ "inherit": false,
  "steps": [
   {
-   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
-   "value": "2026-03-15"
+   "fill": "[data-date]",
+   "value": "1990-03-28"
   },
   {
-   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(5) > label:nth-child(1) > select:nth-child(1)",
-   "value": "1"
-  },
-  {
-   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3) > button:nth-child(1)"
+   "click": "[data-go]"
   }
  ],
  "expect": {
-  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(6)",
-  "contains": "Mensagem de ânimo de hoje para o signo Peixes · miércoles 30"
+  "selector": "[data-res]",
+  "matches": "(?i)cordeiro|áries"
  },
- "inherit": false
+ "timeout": 30
 }
