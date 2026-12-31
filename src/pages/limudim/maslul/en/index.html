@@ -1,0 +1,169 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "maslul",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "maslul_en",
+ "title": "Free Bagrut Math Practice: Personal Path | Study Tools",
+ "description": "Bagrut math practice: a free personal practice path in math, no sign-up: from the basics to Bagrut level for your exam paper (35172, 35371, 35372, 35471, 35472, 35571, 35572).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which exam papers have a track?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There's a foundations track, plus tracks for Bagrut (matriculation) exam papers 35172, 35371, 35372, 35471, 35472, 35571 and 35572, meaning 3, 4 and 5 units.\"}}, {\"@type\": \"Question\", \"name\": \"What's the difference between the track and Math Step by Step?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Math Step by Step you learn one topic with a short lesson. The track covers the whole exam paper, adjusts the difficulty, strengthens weak topics and offers a daily challenge and a level-up test.\"}}, {\"@type\": \"Question\", \"name\": \"Can I continue on another device?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Move your progress to another device\\\" button creates a link with your progress, which you open on the second device.\"}}, {\"@type\": \"Question\", \"name\": \"Does the track cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and there's nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-dibur-en.js\"></script><script src=\"/assets/limudim-math-en.js\"></script><script src=\"/assets/limudim-maslul-en.js\"></script>",
+ "og_title": "Personal math path – level up all the way to the Bagrut",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Personal math path",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>My Math Track</h1>
+  <p class="sub">Move up level by level, from a small exercise to a Bagrut-sized question. Every correct answer moves you forward, a close answer is worth half a star, and you can answer by voice.</p>
+</header>
+
+<div class="tool" id="ms-app">
+  <div class="ms-hud" id="ms-hud" aria-live="polite">
+    <span class="ms-chip" title="Stars"><b id="ms-stars">0</b> ⭐</span>
+    <span class="ms-chip" title="Day practice streak"><b id="ms-days">0</b> 🔥</span>
+    <span class="ms-chip" title="Badges"><b id="ms-badges-n">0</b> 🏅</span>
+    <button type="button" class="ms-chip ms-btn" id="ms-snd" aria-pressed="true">🔔 Sound</button>
+  </div>
+
+  <div class="ms-import" id="ms-import" hidden></div>
+
+  <!-- ===== בית: בחירת מסלול ומפה ===== -->
+  <section id="ms-home">
+    <div class="ms-pick" role="group" aria-label="What I'm studying" id="ms-pick"></div>
+    <p class="ms-daymsg" id="ms-daymsg"></p>
+    <div class="ms-sum" id="ms-sum"></div>
+    <div class="ms-cards" id="ms-cards" hidden>
+      <div class="ms-card ms-rank" id="ms-rank"></div>
+      <div class="ms-card" id="ms-daily"></div>
+      <div class="ms-card" id="ms-train"></div>
+    </div>
+    <h3 class="mx-sec">🗺 The path map</h3>
+    <div class="ms-map" id="ms-map" role="list" aria-label="Path map"></div>
+
+    <div class="panel">
+      <h3>🏅 My badges</h3>
+      <div class="ms-badges" id="ms-badges"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📲 Move progress to another device</h3>
+      <p class="note">Your progress is saved only on this phone. To continue on a computer or another phone, send yourself the link and open it there. Nothing is sent to us.</p>
+      <div class="ms-row2">
+        <button type="button" class="btn btn-gold btn-sm" id="ms-share">🔗 Link with my progress</button>
+        <span class="status" id="ms-share-st" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>How it works</h3>
+      <ol class="mx-how">
+        <li><b>Choose a path.</b> Fundamentals, or your Bagrut exam paper. Each topic is a station on the map.</li>
+        <li><b>Six levels in every topic.</b> Warm-up, advanced, challenge, and finally a Bagrut level. Each level you pass unlocks the next.</li>
+        <li><b>The difficulty rises with you.</b> Three correct answers in a row, and the next exercise is already bigger.</li>
+        <li><b>"Almost" counts too.</b> A flipped sign, a small rounding or an unreduced fraction: you get half a star, and fix it.</li>
+        <li><b>My training.</b> The path remembers which topics are hard for you, marks them with 💪, and suggests a short practice just on those. You can also choose what to strengthen yourself.</li>
+        <li><b>Ranks and promotion tests.</b> Beginners, trainees, advanced, experts, and on to "ready for the Bagrut". When you've progressed far enough on the path, a promotion test opens, with no hints and with a timer. Pass it and move up a rank.</li>
+        <li><b>Daily challenge and weekly goal.</b> Five new exercises every day, the same challenge for everyone studying that exam paper, and a goal of five activities a week.</li>
+        <li><b>You can answer by voice.</b> Tap 🎤 and say, for example, "minus three quarters". The answer is written in and checked.</li>
+      </ol>
+      <p class="note">Want a short lesson on a topic first? You'll find it in <a class="gold" href="/limudim/matematika/">Math Step by Step</a>. And for calculations, <a class="gold" href="/limudim/machshevon/">The bagrut calculator</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== נושא: שישה שלבים ===== -->
+  <section id="ms-topic" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-back">→ To the map</button>
+      <a class="linkish" id="ms-lesson" href="/limudim/matematika/">📺 Short lesson on the topic</a>
+    </div>
+    <h2 class="ms-h" id="ms-topic-h"></h2>
+    <p class="ms-sub" id="ms-topic-sub"></p>
+    <div class="ms-map ms-stages" id="ms-stages" role="list" aria-label="Levels in this topic"></div>
+  </section>
+
+  <!-- ===== משחק ===== -->
+  <section id="ms-play" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-quit">→ To the levels</button>
+      <span class="ms-clock" id="ms-clock" hidden></span>
+      <span class="ms-combo" id="ms-combo" aria-live="polite"></span>
+      <span class="ms-chip ms-pts" id="ms-pts" title="Points in this level">⭐ <b>0</b></span>
+    </div>
+    <div class="ms-phead">
+      <b id="ms-play-h"></b>
+      <div class="ms-dots" id="ms-dots" aria-label="Level progress"></div>
+    </div>
+    <p class="ms-ptopic" id="ms-ptopic" hidden></p>
+    <div class="mx-ex" id="ms-ex"></div>
+    <ul class="mx-done" id="ms-done"></ul>
+    <div id="ms-stepbox">
+      <div class="mx-cur" id="ms-cur"></div>
+      <form class="mx-form" id="ms-form" autocomplete="off">
+        <label for="ms-in" id="ms-q"></label>
+        <div class="ms-inrow">
+          <input id="ms-in" type="text" inputmode="text" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="ms-fb">
+          <button type="button" class="ms-mic" id="ms-mic" aria-pressed="false" aria-label="Answer by voice">🎤</button>
+          <button type="submit" class="btn btn-gold">Check</button>
+        </div>
+        <p class="ms-heard" id="ms-heard" hidden></p>
+        <p class="mx-fb" id="ms-fb" aria-live="polite"></p>
+        <div class="mx-hint" id="ms-hint" hidden></div>
+        <div class="ms-row2">
+          <button type="button" class="linkish" id="ms-hintbtn">💡 Hint</button>
+          <button type="button" class="linkish" id="ms-show">👀 Show the answer</button>
+        </div>
+      </form>
+    </div>
+    <div class="ms-next" id="ms-next" hidden>
+      <p id="ms-next-msg"></p>
+      <button type="button" class="btn btn-gold" id="ms-nextbtn">Next exercise →</button>
+    </div>
+  </section>
+
+  <!-- ===== סוף שלב ===== -->
+  <section id="ms-end" hidden>
+    <div class="ms-endbox">
+      <div class="ms-bigstars" id="ms-bigstars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+      <h2 class="ms-h" id="ms-end-h"></h2>
+      <p id="ms-end-msg"></p>
+      <div class="ms-newbadges" id="ms-newbadges"></div>
+      <div class="ms-extra" id="ms-extra"></div>
+      <div class="ms-row2 ms-center">
+        <button type="button" class="btn btn-gold" id="ms-go-next">Next level ←</button>
+        <button type="button" class="btn btn-line" id="ms-again">↺ Again, for more stars</button>
+        <button type="button" class="linkish" id="ms-to-map">To the map</button>
+      </div>
+      <div id="ms-support"></div>
+    </div>
+  </section>
+  <div class="ms-fly" id="ms-fly" aria-hidden="true"></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A personal path to the math Bagrut</h2>
+  <p>The path suits students preparing for the math Bagrut who want to practice a little every day without having to work out what to do next. Choose a path: fundamentals, or your exam paper at 3, 4 or 5 units. Each topic on the paper is a station on the map, and each station has six levels, from warm-up to Bagrut level.</p>
+  <h3>How it works</h3>
+  <p>You answer an exercise, and the path adapts to you. Three correct answers in a row, and the next exercise is bigger. An almost-correct answer, for example with a flipped sign or an unreduced fraction, earns half a star and an explanation of what to fix. The path remembers which topics are hard for you and suggests a short practice on them. Every day there is a five-exercise challenge, identical for everyone studying the same exam paper. When you've progressed far enough, a promotion test opens, with no hints and with a timer, like in the exam. You can also answer by voice: tap the microphone and say, for example, "minus three quarters".</p>
+  <h3>For parents and teachers</h3>
+  <p>The path works on its own, so it suits a student studying at home without a private tutor. Parents can see on the map where their child is and which topics they are getting stronger in. Teachers can recommend the right exam paper to the class and ask everyone to solve the daily challenge, since everyone gets the same one. Progress is saved on the phone, and you can move it to another device with a link.</p>
+  <p>Want a short lesson on a topic first? You'll find it in Math Step by Step, and for calculations there's the Bagrut calculator. It's all free, with no ads and no sign-up.</p>
+  <h3>How much time a day</h3>
+  <p>A quarter of an hour a day is enough to advance one level a week.</p>
+  <h3>Matched to your exam paper</h3>
+  <p>Choose 3, 4 or 5 units, and the track adjusts to match.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which exam papers have a track?</summary><p>There's a foundations track, plus tracks for Bagrut (matriculation) exam papers 35172, 35371, 35372, 35471, 35472, 35571 and 35572, meaning 3, 4 and 5 units.</p></details>
+  <details><summary>What's the difference between the track and Math Step by Step?</summary><p>In Math Step by Step you learn one topic with a short lesson. The track covers the whole exam paper, adjusts the difficulty, strengthens weak topics and offers a daily challenge and a level-up test.</p></details>
+  <details><summary>Can I continue on another device?</summary><p>Yes. The "Move your progress to another device" button creates a link with your progress, which you open on the second device.</p></details>
+  <details><summary>Does the track cost money?</summary><p>No. It's free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and there's nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

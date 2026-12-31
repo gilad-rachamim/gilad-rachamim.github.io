@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "bait",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_etz_lehadpasa_fr",
+ "title": "Arbre généalogique à imprimer : gratuit | Gilad Rachamim",
+ "description": "Arbre généalogique à imprimer : imprimez-le maintenant, vierge ou avec les prénoms. Un projet de 'hessed : gratuit, sans inscription. Modèles sur 3, 4 et 5 générations, aussi à colorier, au format A4 ou A3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/etz-lehadpasa.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment imprimer l'arbre généalogique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur le grand bouton « Imprimer ». Dans la fenêtre d'impression, choisissez une imprimante ou « Enregistrer au format PDF ». La page est déjà réglée sur le format de papier et l'orientation choisis, et l'arbre tient sur une seule page. Si les marges semblent étranges, vérifiez que l'échelle est réglée sur « Par défaut » et que les en-têtes et pieds de page sont désactivés.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je imprimer un modèle vierge et le remplir à la main ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Quand la page s'ouvre, le modèle est vierge, avec une ligne dans chaque case et le lien de parenté au-dessus de la ligne : Papa, Mamie, Arrière-grand-père. Imprimez tout de suite et remplissez au stylo ou au feutre, avec les enfants.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de générations dois-je choisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour la maternelle et les petites classes, 3 générations conviennent bien : l'enfant, les parents et les grands-parents. Quatre générations, la valeur par défaut, remontent aux arrière-grands-parents et conviennent à la plupart des projets sur les racines. Cinq générations représentent 31 cases, elles s'ouvrent donc préréglées en A3 paysage.\"}}, {\"@type\": \"Question\", \"name\": \"Je n'ai pas d'imprimante A3. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez A4 et imprimez normalement. Tout est plus petit mais reste lisible. Pour l'accrocher au mur, vous pouvez enregistrer un fichier PDF A3 et l'envoyer à une imprimerie ou à une boutique de reprographie.\"}}, {\"@type\": \"Question\", \"name\": \"Les prénoms que je saisis sont-ils envoyés sur le site ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Les prénoms sont enregistrés uniquement dans le navigateur de votre appareil, donc ils ne disparaissent pas quand vous actualisez la page. Il n'y a pas d'inscription et aucun serveur ne les reçoit. Sur un ordinateur partagé ? Cliquez sur « Effacer les prénoms » quand vous avez fini.\"}}, {\"@type\": \"Question\", \"name\": \"Et si la structure de notre famille est différente du modèle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le modèle comporte les parents, les grands-parents et les arrière-grands-parents. Vous pouvez laisser une case vide, écrire le prénom d'une autre personne qui compte pour l'enfant, ou ajouter à la main, à côté de l'arbre, les frères et sœurs, oncles et tantes. Pour un arbre avec tous les proches, créez d'abord un arbre généalogique.\"}}]}</script>",
+ "foot": "<script src=\"/assets/etz-lehadpasa-fr.js\" defer></script>",
+ "og_title": "Arbre généalogique à imprimer : modèles prêts gratuits",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour la maison : courses, tâches, Chabbat et invités | Les outils de Gilad Rachamim",
+   "/bait/fr/"
+  ],
+  [
+   "Arbre généalogique à imprimer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Arbre généalogique à imprimer : imprimer maintenant</h1>
+  <p class="sub">Le modèle est prêt. Imprimez-le vierge, ou saisissez des prénoms puis imprimez. Gratuit, sans inscription.</p>
+</header>
+<div class="tool et-tool">
+  <p class="et-main"><button class="btn btn-gold" type="button" id="et-print">🖨️ Imprimer</button></p>
+  <div class="et-opts">
+    <label>Nombre de générations <select id="et-gen"><option value="3">3 générations</option><option value="4" selected>4 générations</option><option value="5">5 générations</option></select></label>
+    <label>Design <select id="et-style"><option value="classic">Classique</option><option value="kids">Pour enfants, coloré</option><option value="color">Noir et blanc à colorier</option></select></label>
+    <label>Format de papier <select id="et-paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+    <label>Orientation <select id="et-orient"><option value="landscape">Paysage</option><option value="portrait">Portrait</option></select></label>
+  </div>
+  <div id="et-sheet"></div>
+  <p class="muted" style="text-align:center">Cliquez sur une case de l'arbre pour y saisir un prénom.</p>
+  <div class="tools">
+    <button class="btn btn-line btn-sm" type="button" id="et-import">Importer depuis Mon arbre généalogique</button>
+    <button class="btn btn-line btn-sm" type="button" id="et-clear">Effacer les prénoms</button>
+    <a class="btn btn-line btn-sm" href="/bait/yochasin/">Vers l'arbre généalogique</a>
+  </div>
+  <p id="et-status" role="status" aria-live="polite"></p>
+  <label id="et-root-row" hidden>Qui se trouve en bas de l'arbre ? <select id="et-root"></select></label>
+  <details id="et-names">
+    <summary>Saisissez les prénoms dans une liste (facultatif)</summary>
+    <label>Titre au-dessus de l'arbre <input type="text" id="et-title" maxlength="40" placeholder="Mon arbre généalogique" autocomplete="off"></label>
+    <div id="et-fields"></div>
+  </details>
+  <dialog id="et-edit" aria-labelledby="et-edit-l">
+    <form id="et-edit-f">
+      <label for="et-edit-i" id="et-edit-l">Prénom</label>
+      <input type="text" id="et-edit-i" maxlength="40" autocomplete="off">
+      <div class="tools">
+        <button class="btn btn-gold btn-sm" type="submit">Enregistrer</button>
+        <button class="btn btn-line btn-sm" type="button" id="et-edit-x">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<section class="k-sec seo-txt" aria-labelledby="et-s1">
+  <h2 id="et-s1">Comment faire un arbre généalogique à imprimer en trois minutes</h2>
+  <h3>Choisissez le nombre de générations</h3>
+  <p>En bas de l'arbre se trouve l'enfant, ou la personne qui réalise la page. Au-dessus, les parents, puis les grands-parents. La branche du père est à droite et celle de la mère à gauche, dans le sens de la lecture hébraïque. Trois générations donnent sept cases, quatre générations quinze, et cinq générations trente-et-une.</p>
+  <h3>Choisissez un design</h3>
+  <p>Le design classique, dans des tons de brun et de vert, convient bien à un encadrement et comme cadeau pour les grands-parents. Le design pour enfants est coloré et joyeux. Le design noir et blanc est fait pour être colorié : le tronc, les feuilles et les nuages du feuillage ne sont que des contours, que les enfants colorient eux-mêmes. Il économise aussi l'encre et se photocopie facilement pour toute la classe.</p>
+  <h3>Remplissez les prénoms, ou non</h3>
+  <p>Vous pouvez imprimer tout de suite et remplir à la main. Si vous préférez des lettres imprimées, cliquez sur une case de l'arbre et tapez, ou ouvrez la liste et saisissez les prénoms les uns après les autres. Le titre au-dessus de l'arbre change selon le prénom de la case « Moi », et vous pouvez aussi écrire votre propre titre, comme le nom de famille.</p>
+  <h3>Imprimer</h3>
+  <p>Cliquez sur « Imprimer ». Un papier plus épais, à partir de 160 g/m², résiste mieux aux feutres et à la colle si vous souhaitez coller de petites photos à côté des prénoms.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s2">
+  <h2 id="et-s2">Modèle d'arbre généalogique pour la maternelle et l'école</h2>
+  <p>Les maternelles travaillent généralement sur trois générations. Les enfants reconnaissent les visages, collent une photo de chaque personne à côté de la case et colorient les feuilles. Pour la fête de la famille, vous pouvez imprimer le modèle à colorier et l'envoyer à la maison avec une petite demande : asseyez-vous avec votre enfant et remplissez ensemble les prénoms des grands-parents. Cette conversation vaut plus que la page.</p>
+  <p>À l'école, surtout pour un projet sur les racines familiales, trois ou quatre générations sont généralement demandées. L'enseignant fixe les consignes exactes, vérifiez-les donc avant d'imprimer. L'arbre constitue en général une page du projet, avec un entretien, un récit sur le pays d'origine et un objet de famille transmis.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s3">
+  <h2 id="et-s3">Importer depuis un arbre généalogique déjà créé</h2>
+  <p>Vous avez créé un arbre avec l' <a class="gold" href="/bait/yochasin/">outil d'arbre généalogique gratuit</a> ? Cliquez sur « Importer depuis Mon arbre généalogique », et les prénoms se placent d'eux-mêmes dans le modèle : les parents, les grands-parents et les générations précédentes. L'importation fonctionne sur le même appareil et dans le même navigateur où vous avez enregistré l'arbre. Si l'arbre compte plusieurs personnes, choisissez qui se trouve en bas, et vous obtenez une page distincte pour chaque enfant. L'arbre lui-même ne change pas.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s4">
+  <h2 id="et-s4">Questions à poser à Mamie et Papi</h2>
+  <p>Avant de remplir, appelez-les. Comment s'appelaient vos parents ? Où êtes-vous né(e) ? Comment vous appelait-on à la maison ? En souvenir de qui avez-vous reçu votre prénom ? Quel métier exerçaient-ils à l'époque ? Quel plat ne se préparait que chez vous ? Écrivez les prénoms dans l'arbre et les souvenirs au dos de la page. Si vous connaissez la date du décès d'un proche, vérifiez-la avec le <a class="gold" href="/kodesh/taarichim/">convertisseur de dates hébraïques et grégoriennes</a>, puis rédigez un <a class="gold" href="/kodesh/azkara/">faire-part de commémoration</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s5">
+  <h2 id="et-s5">Un cadeau familial à partir de l'arbre</h2>
+  <p>Un arbre imprimé sur papier A3 dans un cadre simple fait un beau cadeau pour un anniversaire marquant, un anniversaire de mariage marquant ou une réunion de famille. Vous pouvez en imprimer un exemplaire par petit-enfant, et laisser une case vide pour le bébé à venir. Pour organiser la réunion elle-même, il existe <a class="gold" href="/bait/mevi/">Qui apporte quoi</a> et <a class="gold" href="/bait/shabat/">Planificateur de Chabbat et d'invités</a>. Vous trouverez d'autres outils dans <a class="gold" href="/bait/">Outils famille et maison</a> et dans <a class="gold" href="/nefesh/mishpacha/">outils familiaux</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment imprimer l'arbre généalogique ?</summary><p>Cliquez sur le grand bouton « Imprimer ». Dans la fenêtre d'impression, choisissez une imprimante ou « Enregistrer au format PDF ». La page est déjà réglée sur le format de papier et l'orientation choisis, et l'arbre tient sur une seule page. Si les marges semblent étranges, vérifiez que l'échelle est réglée sur « Par défaut » et que les en-têtes et pieds de page sont désactivés.</p></details>
+  <details><summary>Puis-je imprimer un modèle vierge et le remplir à la main ?</summary><p>Oui. Quand la page s'ouvre, le modèle est vierge, avec une ligne dans chaque case et le lien de parenté au-dessus de la ligne : Papa, Mamie, Arrière-grand-père. Imprimez tout de suite et remplissez au stylo ou au feutre, avec les enfants.</p></details>
+  <details><summary>Combien de générations dois-je choisir ?</summary><p>Pour la maternelle et les petites classes, 3 générations conviennent bien : l'enfant, les parents et les grands-parents. Quatre générations, la valeur par défaut, remontent aux arrière-grands-parents et conviennent à la plupart des projets sur les racines. Cinq générations représentent 31 cases, elles s'ouvrent donc préréglées en A3 paysage.</p></details>
+  <details><summary>Je n'ai pas d'imprimante A3. Que faire ?</summary><p>Choisissez A4 et imprimez normalement. Tout est plus petit mais reste lisible. Pour l'accrocher au mur, vous pouvez enregistrer un fichier PDF A3 et l'envoyer à une imprimerie ou à une boutique de reprographie.</p></details>
+  <details><summary>Les prénoms que je saisis sont-ils envoyés sur le site ?</summary><p>Non. Les prénoms sont enregistrés uniquement dans le navigateur de votre appareil, donc ils ne disparaissent pas quand vous actualisez la page. Il n'y a pas d'inscription et aucun serveur ne les reçoit. Sur un ordinateur partagé ? Cliquez sur « Effacer les prénoms » quand vous avez fini.</p></details>
+  <details><summary>Et si la structure de notre famille est différente du modèle ?</summary><p>Le modèle comporte les parents, les grands-parents et les arrière-grands-parents. Vous pouvez laisser une case vide, écrire le prénom d'une autre personne qui compte pour l'enfant, ou ajouter à la main, à côté de l'arbre, les frères et sœurs, oncles et tantes. Pour un arbre avec tous les proches, créez d'abord un arbre généalogique.</p></details>
+</section>

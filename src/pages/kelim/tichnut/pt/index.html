@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_home_pt",
+ "title": "Ferramentas para desenvolvedores: VRAM, CUDA Occupancy, GPUs | Gilad Rachamim",
+ "description": "Ferramentas gratuitas para desenvolvedores com foco em NVIDIA: calculadora de VRAM para IA, calculadora de CUDA Occupancy, comparador de GPUs e formatador de JSON. Experimente agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-ways>div{display:grid;gap:.3rem;padding:1rem 1.05rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.tn-ways>div b{color:var(--cream)}.tn-ways>div span{color:var(--body);font-size:.93rem;line-height:1.6}.tn-give{margin:1rem 0}.tn-give .note{margin:0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"As ferramentas são adequadas para estudantes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há ferramentas de lógica, estruturas de dados, complexidade e ordenação, e uma trilha de aprendizado para engenharia de computação.\"}}, {\"@type\": \"Question\", \"name\": \"Quanta memória de GPU um modelo de IA precisa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na calculadora de VRAM você escolhe um modelo, a precisão e o tamanho do contexto, e vê quantos GB você precisa e qual GPU é suficiente.\"}}, {\"@type\": \"Question\", \"name\": \"Meu código é enviado para um servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. As ferramentas rodam no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Há prática para entrevista de emprego?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Um simulador de entrevista técnica com exercícios de programação e perguntas, e preparação para uma primeira entrevista.\"}}, {\"@type\": \"Question\", \"name\": \"As ferramentas são gratuitas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Todas as ferramentas são gratuitas, sem anúncios e sem cadastro, e rodam no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}]}</script>",
+ "og_title": "Ferramentas gratuitas para desenvolvedores com foco em NVIDIA",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ferramentas para desenvolvedores em hebraico: IA, NVIDIA, estudantes e entrevistas</h1>
+  <p class="sub">Focadas em NVIDIA e IA: quanta memória um modelo precisa, quão bem o seu kernel usa a GPU e qual GPU comprar ou alugar. Tudo roda no seu navegador, de graça. Também indicadas para estudantes de engenharia de computação e ciência da computação.</p>
+</header>
+<section class="k-sec" aria-labelledby="tn-h">
+  <h2 id="tn-h">As ferramentas</h2>
+  <div class="dom">
+    <a href="/kelim/tichnut/maslul/"><span class="badge">Novo</span><b>Por onde começar? 🎓</b><span>Duas trilhas em hebraico: introdução à IA e estudantes de engenharia de computação (CUDA, memória, occupancy, roofline). Cada etapa tem um conceito, um exercício e uma ferramenta.</span></a>
+    <a href="/kelim/tichnut/vram/"><span class="badge">Abrir</span><b>Calculadora de VRAM para modelos de IA</b><span>Escolha um modelo (Llama, Qwen, Mistral), a precisão e o tamanho do contexto, e veja quantos GB você precisa para inferência ou treinamento LoRA, e qual GPU é suficiente.</span></a>
+    <a href="/kelim/tichnut/imun/"><span class="badge">Novo</span><b>Tempo e custo de treinamento</b><span>Tamanho do modelo, quantidade de dados e GPU: veja quantas horas o treinamento vai levar, quanto vai custar na nuvem e uma comparação de 14 GPUs.</span></a>
+    <a href="/kelim/tichnut/mehirut/"><span class="badge">Novo</span><b>Quantos tokens por segundo?</b><span>Quão rápido o modelo vai escrever uma resposta na sua GPU, quanto tempo leva até a primeira palavra e o que acontece com muitos usuários.</span></a>
+    <a href="/kelim/tichnut/hagdarot/"><span class="badge">Novo</span><b>Execute um modelo de IA por conta própria</b><span>Escolha um modelo e uma GPU: a ferramenta escolhe uma precisão e um contexto que caibam, e dá configurações prontas para Ollama, vLLM e llama.cpp.</span></a>
+    <a href="/kelim/tichnut/occupancy/"><span class="badge">Abrir</span><b>Calculadora de CUDA Occupancy</b><span>Informe threads, registradores e memória compartilhada para obter a porcentagem de utilização, o fator limitante e um gráfico de todos os tamanhos de bloco.</span></a>
+    <a href="/kelim/tichnut/gpu/"><span class="badge">Abrir</span><b>Comparador de GPUs NVIDIA</b><span>30 GPUs, da RTX 3060 à B200: filtre por VRAM e Compute Capability e compare três lado a lado.</span></a>
+    <a href="/kelim/tichnut/shgiot/"><span class="badge">Novo</span><b>Explicador de erros em hebraico</b><span>O código travou? Cole o erro do Python, do PyTorch ou do CUDA e descubra o que aconteceu, em qual linha e o que verificar.</span></a>
+    <a href="/kelim/tichnut/pkudot/"><span class="badge">Novo</span><b>Gerador de comandos de GPU</b><span>nvidia-smi, Docker, PyTorch e nvcc: escolha o que você quer e receba um comando para Linux ou Windows, com uma explicação de cada parte.</span></a>
+    <a href="/kelim/tichnut/json/"><span class="badge">Novo</span><b>Formatador de JSON</b><span>Formata, minimiza e ordena as chaves. Quando algo está quebrado, mostra a linha e a coluna e o motivo.</span></a>
+    <a href="/kelim/tichnut/regex/"><span class="badge">Novo</span><b>Testador de regex</b><span>Destaca o que o padrão encontra, com grupos e substituição. Padrões prontos para números de telefone israelenses, e-mail e hebraico.</span></a>
+    <a href="/kelim/tichnut/base64/"><span class="badge">Novo</span><b>Base64, URL e JWT</b><span>Codificação e decodificação que lidam com hebraico, além de decodificação de JWT com a data de expiração. Nada é enviado.</span></a>
+    <a href="/kelim/tamlul/"><span class="badge">Abrir</span><b>Transcrição</b><span>Da gravação ao texto em hebraico, com um modelo de IA. Um exemplo ao vivo do que as GPUs NVIDIA fazem.</span></a>
+    <a href="/kelim/machshev/sisma/"><span class="badge">Abrir</span><b>Gerador de senha forte</b><span>Para senhas, chaves e servidores. Roda só no seu navegador, nada é enviado.</span></a>
+    <a href="/esek/qr/"><span class="badge">Abrir</span><b>Gerador de QR code</b><span>Para um link, Wi-Fi ou WhatsApp, pronto para imprimir.</span></a>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="tn-cs">
+  <h2 id="tn-cs">Para estudantes de ciência da computação e seu primeiro emprego</h2>
+  <div class="dom">
+    <a href="/kelim/tichnut/bits/"><span class="badge">Novo</span><b>Bases numéricas e bits</b><span>Binário, hexadecimal, complemento de dois, overflow e ponto flutuante IEEE-754 – veja cada bit.</span></a>
+    <a href="/kelim/tichnut/sibuchiyut/"><span class="badge">Novo</span><b>Complexidade Big-O em números</b><span>Quanto tempo levará para um determinado n, qual o tamanho máximo de n em um segundo, e tabelas de estruturas de dados e algoritmos de ordenação.</span></a>
+    <a href="/kelim/tichnut/git/"><span class="badge">Novo</span><b>O que eu faço no Git?</b><span>Arquivo esquecido, conflito, desfazer um commit, Pull Request – os comandos para cada situação, em hebraico.</span></a>
+    <a href="/kelim/tichnut/tzaad/"><span class="badge">Novo</span><b>Executor de código passo a passo ▶</b><span>JavaScript ou Python: veja o que o seu código faz. A linha em execução, cada variável e o que mudou, arrays, a pilha de chamadas na recursão e desenhos de listas encadeadas, árvores e grafos.</span></a>
+    <a href="/kelim/tichnut/simulator/"><span class="badge">Novo</span><b>Simulador de entrevista técnica 🎯</b><span>28 exercícios de programação verificados no seu navegador, 63 perguntas no estilo das empresas de hardware, e uma entrevista simulada de 45 minutos com relatório no final.</span></a>
+    <a href="/kelim/tichnut/sql/"><span class="badge">Novo</span><b>Prática de SQL no seu navegador</b><span>Um banco de dados real no seu navegador e 12 exercícios verificados automaticamente, de SELECT a JOIN, e perguntas de entrevista.</span></a>
+    <a href="/kelim/tichnut/emet/"><span class="badge">Novo</span><b>Tabela verdade</b><span>Digite uma expressão lógica para obter a tabela, tautologia/contradição e FND.</span></a>
+    <a href="/kelim/tichnut/miunim/"><span class="badge">Novo</span><b>Ordenação em movimento</b><span>Bubble, Insertion, Selection, Merge e Quick sort, passo a passo, com contador de comparações.</span></a>
+    <a href="/kelim/tichnut/reayon-tech/"><span class="badge">Novo</span><b>Preparando-se para sua primeira entrevista técnica</b><span>18 tópicos para desenvolvedores juniores, com uma questão de prática e uma dica para cada um, e acompanhamento de progresso.</span></a>
+    <a href="/kelim/tichnut/maslul/#eng"><span class="badge">Abrir</span><b>Trilha de engenharia de computação</b><span>CUDA, hierarquia de memória, occupancy e roofline – com exercícios.</span></a>
+    <a href="/kelim/avoda/korot/"><span class="badge">Abrir</span><b>Currículo</b><span>Para o seu primeiro emprego: imprima ou salve em PDF.</span></a>
+    <a href="/kelim/avoda/reayon/"><span class="badge">Abrir</span><b>Preparação para entrevista</b><span>Uma folha de preparação para entrevista de emprego.</span></a>
+    <a href="/kelim/avoda/misrot/"><span class="badge">Abrir</span><b>Controle de candidaturas a emprego</b><span>Para onde eu enviei, o que responderam e o que vem a seguir.</span></a>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="tn-want">
+  <h2 id="tn-want">Sentiu falta de uma ferramenta?</h2>
+  <p class="lead2">Estou aprendendo a programar sozinho e aqui eu construo o que gostaria de ter tido. Qual ferramenta teria economizado seu tempo? Me conte.</p>
+  <div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/">Fale sobre uma ferramenta</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Ferramentas gratuitas para desenvolvedores que trabalham com NVIDIA: uma calculadora de VRAM para modelos de IA, CUDA Occupancy e comparação de GPUs:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo desenvolvedor</a></div>
+</section>
+<section class="k-sec" id="shutafim" aria-labelledby="tn-sh">
+  <h2 id="tn-sh">Parceiros para as ferramentas de desenvolvimento</h2>
+  <p class="lead2">Eu construo todas as ferramentas aqui sozinho. Eu pago por elas do meu próprio bolso e faço com carinho, para que todo estudante e desenvolvedor possa praticar de graça e sem anúncios. Para ajudar esta área a continuar crescendo, estou procurando parceiros. Cada um pode ajudar à sua maneira:</p>
+  <div class="dom tn-ways">
+    <div><b>🏢 Uma empresa ou faculdade</b><span>Patrocine esta área: uma linha "Patrocinado por" com o seu nome, ao lado das ferramentas que estudantes e desenvolvedores usam para praticar e em entrevistas.</span></div>
+    <div><b>👩‍💻 Estudantes e desenvolvedores</b><span>Escreva um exercício de programação ou uma pergunta de entrevista para o simulador. Depois da revisão, ele vai ao ar no site, com o seu nome, se você quiser.</span></div>
+    <div><b>🎓 Professores e monitores</b><span>Use as ferramentas na sua disciplina e me conte o que os seus alunos estão sentindo falta. Ficarei feliz em criar práticas em torno do conteúdo da disciplina.</span></div>
+    <div><b>💛 Apoio contínuo</b><span>Via Bit ou PayBox, qualquer valor, único ou mensal. É isso que mantém as ferramentas abertas para todos.</span></div>
+  </div>
+  <div class="give tn-give">
+    <div class="num"><span>Via Bit ou PayBox, para o número</span><b>058-404-9049</b>
+      <button class="btn btn-gold btn-sm" type="button" data-donate="copy" data-num="0584049049">Copiar o número</button></div>
+    <p class="note">Você pode escrever "para desenvolvedores" na observação, assim eu saberei e poderei agradecer.</p>
+  </div>
+  <form class="k-form lead-form" data-kform="truma" action="{{lead_endpoint}}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Não preencha este campo <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><span class="label">Como você gostaria de ser parceiro?</span>
+      <label class="check"><input type="checkbox" value="למתכנתים: חסות של חברה או מכללה"> <span>Patrocínio de uma empresa ou faculdade</span></label>
+      <label class="check"><input type="checkbox" value="למתכנתים: לכתוב תרגילים"> <span>Escrever exercícios ou perguntas</span></label>
+      <label class="check"><input type="checkbox" value="למתכנתים: שימוש בקורס"> <span>Usar as ferramentas na minha disciplina</span></label>
+      <label class="check"><input type="checkbox" value="למתכנתים: תמיכה חודשית"> <span>Apoio mensal</span></label></div>
+    <div class="field"><label for="sh-note">Nome da empresa, faculdade ou curso <span class="opt">(opcional)</span></label><input id="sh-note" name="note" type="text" maxlength="100"></div>
+    <div class="field"><label for="sh-name">Nome</label><input id="sh-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="sh-phone">Telefone</label><input id="sh-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000" pattern="[0-9\-\+\s]{9,15}" dir="ltr" style="text-align:right"></div>
+    <button class="btn btn-gold btn-block" type="submit">Enviar, e eu retorno para você</button>
+    <p style="font-size:.85rem">Os dados vão para Gilad Rachamim Aviad para que ele possa retornar sobre a parceria no projeto. Você não é obrigado a fornecê-los. Você pode pedir para ver, corrigir ou excluir os seus dados. <a class="gold" href="/kelim/pratiut/">Privacidade</a></p>
+  </form>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ferramentas em hebraico para desenvolvedores, estudantes e entrevistas</h2>
+  <p>A maioria das ferramentas para desenvolvedores é escrita em inglês e pressupõe que você já sabe se virar. Aqui estão ferramentas em hebraico, gratuitas e sem anúncios, que rodam no seu navegador: para IA e GPUs NVIDIA, para estudantes de engenharia e ciência da computação, e para quem está se preparando para uma primeira entrevista.</p>
+  <h3>Ferramentas do dia a dia</h3>
+  <p><a class="gold" href="/kelim/tichnut/json/">Formatador de JSON</a>, <a class="gold" href="/kelim/tichnut/regex/">Testador de regex</a>, <a class="gold" href="/kelim/tichnut/base64/">Base64 e JWT</a>, <a class="gold" href="/kelim/tichnut/git/">O que fazer no Git</a> e <a class="gold" href="/kelim/tichnut/shgiot/">Explicador de erros em hebraico</a>.</p>
+  <h3>IA e NVIDIA</h3>
+  <p><a class="gold" href="/kelim/tichnut/vram/">Calculadora de VRAM para modelos de IA</a>, uma calculadora de CUDA Occupancy, comparação de GPUs NVIDIA, tempo e custo de treinamento, e quantos tokens por segundo.</p>
+  <h3>Para estudos e entrevistas</h3>
+  <p><a class="gold" href="/kelim/tichnut/emet/">Tabela verdade</a>, um conversor de bases, complexidade Big-O, algoritmos de ordenação animados, um executor de código passo a passo, e um <a class="gold" href="/kelim/tichnut/simulator/">simulador de entrevista técnica</a>.</p>
+  <h3>Por onde começar</h3>
+  <p>Novo em GPUs e IA? Comece pela <a class="gold" href="/kelim/tichnut/maslul/">trilha de aprendizado</a>, que guia você passo a passo e liga para a ferramenta certa em cada etapa. Se preparando para uma entrevista? <a class="gold" href="/kelim/tichnut/reayon-tech/">Os 18 tópicos para uma primeira entrevista</a>, e depois  <a class="gold" href="/kelim/tichnut/simulator/">o simulador de entrevista</a>.</p>
+  <h3>No navegador, sem enviar código</h3>
+  <p>Todas as ferramentas rodam no seu navegador. Código, JSON, tokens e erros não são enviados a nenhum servidor, e não é preciso instalar nada nem se cadastrar. Também funciona em um computador de trabalho onde você não pode colar código em sites externos que o processam em um servidor.</p>
+  <h3>Pequenas ferramentas para o dia de trabalho</h3>
+  <p>Um formatador de JSON, um testador de Regex, um conversor de Base64 e decodificador de JWT, comandos do Git por situação, e erros de Python e CUDA explicados em hebraico. Pequenas ferramentas que poupam uma pesquisa em inglês no meio do trabalho.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. O site foi criado como um ato de bondade, sem anúncios e sem coleta de dados pessoais, e não é preciso se cadastrar. Se a ferramenta ajudou você, envie-a a um amigo. E se faltar algo, <a class="gold" href="/kelim/bakasha/">conte-nos qual ferramenta construir</a>.</p>
+  <h3>Mais usadas</h3>
+  <p><a class="gold" href="/kelim/tichnut/json/">JSON Formatter</a>, <a class="gold" href="/kelim/tichnut/regex/">Testador de regex</a> e <a class="gold" href="/kelim/tichnut/git/">Comandos do Git</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>As ferramentas são adequadas para estudantes?</summary><p>Sim. Há ferramentas de lógica, estruturas de dados, complexidade e ordenação, e uma trilha de aprendizado para engenharia de computação.</p></details>
+  <details><summary>Quanta memória de GPU um modelo de IA precisa?</summary><p>Na calculadora de VRAM você escolhe um modelo, a precisão e o tamanho do contexto, e vê quantos GB você precisa e qual GPU é suficiente.</p></details>
+  <details><summary>Meu código é enviado para um servidor?</summary><p>Não. As ferramentas rodam no seu navegador.</p></details>
+  <details><summary>Há prática para entrevista de emprego?</summary><p>Sim. Um simulador de entrevista técnica com exercícios de programação e perguntas, e preparação para uma primeira entrevista.</p></details>
+  <details><summary>As ferramentas são gratuitas?</summary><p>Sim. Todas as ferramentas são gratuitas, sem anúncios e sem cadastro, e rodam no seu navegador.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->

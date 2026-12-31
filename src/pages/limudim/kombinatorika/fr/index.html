@@ -1,0 +1,71 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kombinatorika_fr",
+ "title": "Combinatoire : calculer les combinaisons et les permutations",
+ "description": "La combinatoire sans confusion : un calculateur de combinaisons, permutations et arrangements avec étapes de résolution et exemples. Calculez maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre une combinaison et un arrangement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans un arrangement (ou une permutation), l'ordre compte ; dans une combinaison, il ne compte pas.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que n parmi k ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nombre de façons de choisir k éléments parmi n lorsque l'ordre ne compte pas et sans répétition.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi 0! vaut-il 1 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu'il n'existe qu'une seule façon de disposer une collection vide, et cela garde aussi les formules correctes.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il lorsque k est supérieur à n ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sans répétition, il n'y a aucune option, et le résultat est 0. Avec répétition, c'est possible.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu'à quel nombre le calculateur fonctionne-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 1000 pour n et k, avec un résultat exact.\"}}, {\"@type\": \"Question\", \"name\": \"Comment compter les permutations d'un mot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La factorielle du nombre de lettres, divisée par la factorielle du nombre de fois où chaque lettre apparaît.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté à l'examen du bagrout ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est un outil de vérification et de compréhension. À l'examen, vous devez montrer votre raisonnement.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le principe multiplicatif ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lorsqu'on choisit par étapes, on multiplie le nombre d'options à chaque étape.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-fr.js\" defer></script><script src=\"/assets/gal101i-fr.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal101i.css\">",
+ "og_title": "Combinatoire : calculer les combinaisons et les permutations",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour étudier",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Combinatoire : calculateur de combinaisons et permutations</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de chessed (bonté) : gratuit, illimité, sans inscription ni publicité. Et des centaines d'autres outils en cadeau.</p>
+  <p class="sub">Répondez à deux questions pour obtenir la formule et le résultat.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal101i">
+<div class="g73-card"><div class="g73-card" data-gal101i="kombi"><div class="g101i-grid"><div class="g101i-f"><label class="g73-l" for="g101i-nn">n : nombre d'éléments</label><input id="g101i-nn" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="5" data-gal101i-nn></div><div class="g101i-f"><label class="g73-l" for="g101i-kk">k : nombre d'éléments à choisir</label><input id="g101i-kk" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="3" data-gal101i-kk></div><div class="g101i-f"><label class="g73-l" for="g101i-order">L'ordre compte-t-il ?</label><select id="g101i-order" class="g73-in" data-gal101i-order><option value="0">Peu importe</option><option value="1">Oui, il compte</option></select></div><div class="g101i-f"><label class="g73-l" for="g101i-rep">La répétition est-elle autorisée ?</label><select id="g101i-rep" class="g73-in" data-gal101i-rep><option value="0">Sans répétition</option><option value="1">Avec répétition</option></select></div></div><p class="g101i-big" data-gal101i-res aria-live="polite">10 possibilités</p><ul class="g101i-steps" data-gal101i-steps><li>5! / (3! × 2!) = 10</li></ul><h2 class="g73-h">Permutations d'un mot</h2><div class="g101i-f"><label class="g73-l" for="g101i-word">Saisissez un mot</label><input id="g101i-word" class="g73-in" type="text" maxlength="100" value="אבבא" data-gal101i-word></div><p class="g101i-big" data-gal101i-wres aria-live="polite">6 arrangements différents</p><p class="g101i-src" data-gal101i-wsteps>4! / (2! × 2!)</p></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu'est-ce que la combinatoire ?</h2>
+  <p>La combinatoire est la branche des mathématiques qui compte les possibilités sans les énumérer toutes : combien de mots de passe peut-on former, de combien de façons peut-on aligner des personnes, combien de comités peut-on constituer dans une classe. Elle est à la base des calculs de probabilités : on divise le nombre de cas favorables par le nombre total de cas.</p>
+<h2>Deux questions qui tranchent</h2>
+  <p>Avant de choisir une formule, posez-vous deux questions. Premièrement : l'ordre compte-t-il ? Dans un mot de passe, 12 et 21 sont différents ; dans un comité, « Dana et Yossi » et « Yossi et Dana » forment le même comité. Deuxièmement : un même élément peut-il être répété ? Dans un code de cadenas, on peut choisir deux fois le même chiffre ; lorsqu'on choisit des représentants, ce n'est pas possible.</p><table class="g101i-t"><tr><th>Cas</th><th>Formule</th><th>n=5, k=3</th></tr><tr><td>Ordre important, avec répétition</td><td>n^k</td><td>125</td></tr><tr><td>Ordre important, sans répétition</td><td>n! / (n−k)!</td><td>60</td></tr><tr><td>Ordre sans importance, sans répétition</td><td>n! / (k!(n−k)!)</td><td>10</td></tr><tr><td>Ordre sans importance, avec répétition</td><td>(n+k−1)! / (k!(n−1)!)</td><td>35</td></tr></table>
+<h2>Qu'est-ce qu'une factorielle</h2>
+  <p>n factorielle, notée n !, est le produit de tous les nombres entiers de 1 à n. Par exemple, 5 ! = 5 × 4 × 3 × 2 × 1 = 120. Par définition, 0 ! = 1 : il n'existe qu'une façon d'ordonner une collection vide. Les factorielles croissent très vite, et 20 ! dépasse déjà deux milliards de milliards. Ce calculateur utilise des grands entiers, le résultat est donc exact jusqu'au dernier chiffre.</p>
+<h2>Le principe de multiplication et le principe d'addition</h2>
+  <p>Lorsque vous choisissez une chose puis une autre, vous multipliez : 3 chemises et 4 pantalons donnent 12 tenues. Lorsque vous choisissez soit dans un groupe, soit dans un autre, vous additionnez : 3 plats de viande ou 4 plats lactés donnent 7 options pour un plat. Les mots « et » et « ou » de la question sont les indices.</p>
+<h2>Permutations d'un mot à lettres répétées</h2>
+  <p>De combien de façons peut-on disposer les lettres du mot « ABBA » ? Si les quatre lettres étaient toutes différentes, il y aurait 24 arrangements. Mais échanger les deux A ne crée pas un nouveau mot, pas plus qu'échanger les deux B. On divise donc : 4 ! / (2 ! × 2 !) = 6. Dans le champ de mot ci-dessus, l'outil compte les lettres et affiche la division.</p><p>Les lettres finales de l'hébreu sont comptées ici comme des lettres distinctes, et les espaces ne sont pas comptés.</p>
+<h2>Exemples tirés des examens du bagrut (baccalauréat israélien) et de la vie courante</h2>
+  <ul><li>Podium : 8 coureurs, trois places. Ordre important, sans répétition : 8 × 7 × 6 = 336.</li><li>Un comité de 3 élèves parmi 10 : 120.</li><li>Un code à 4 chiffres : 10^4 = 10 000.</li><li>3 boules de glace parmi 5 parfums, lorsque la répétition est autorisée et que l'ordre ne compte pas : 35.</li></ul>
+<h2>Erreurs courantes</h2>
+  <p>L'erreur courante consiste à multiplier alors qu'il faut diviser par les arrangements internes. Si vous avez choisi trois représentants sans rôle différent, divisez par 3 !. Deuxième erreur : ignorer une condition de l'énoncé, comme « le premier doit être pair ». Commencez par la position contrainte, puis remplissez le reste. Troisième erreur : compter deux fois le même cas en additionnant deux groupes qui se chevauchent.</p><p>En cas de doute, résolvez la même question avec de petits nombres et listez toutes les possibilités à la main.</p>
+<h2>Passer aux probabilités</h2>
+  <p>Après le dénombrement vient la probabilité. Essayez le <a class="gold" href="/limudim/histabrut-mutnet/">calculateur de probabilité conditionnelle</a>, ou l' <a class="gold" href="/limudim/pirouk-gormim/">outil de décomposition en facteurs premiers</a> lorsque vous devez simplifier de grandes fractions.</p>
+<h2>Comment simplifier des factorielles à la main</h2>
+  <p>Vous n'avez pas besoin de calculer la factorielle entière. Dans 10! / 7!, tous les facteurs de 7 vers le bas apparaissent en haut et en bas et s'annulent, ce qui laisse 10 × 9 × 8 = 720. Ainsi, pour choisir 3 parmi 10 lorsque l'ordre ne compte pas, on divise 720 par 6 et on obtient 120. C'est ainsi que vous pouvez résoudre l'exercice à l'examen, même sans calculatrice sophistiquée.</p><p>Autre raccourci : choisir 8 parmi 10 revient à choisir les 2 à laisser de côté. Les deux réponses valent 45. Lorsque k est proche de n, remplacez-le par n moins k.</p>
+<h2>Triangle de Pascal</h2>
+  <p>Les valeurs de « k parmi n » peuvent être disposées en triangle. Chaque ligne commence et se termine par 1, et chaque nombre au milieu est la somme des deux nombres au-dessus de lui. La quatrième ligne, en comptant à partir de zéro, est 1, 4, 6, 4, 1 : il y a 6 façons de choisir 2 parmi 4. La somme de chaque ligne est une puissance de 2, donc un ensemble de n éléments possède 2^n sous-ensembles, y compris l'ensemble vide.</p>
+<h2>Un exemple d'exercice, étape par étape</h2>
+  <p>Une classe compte 6 garçons et 5 filles. Combien de comités de 4 élèves comptent exactement 2 filles ? Choisir 2 filles parmi 5 peut se faire de 10 façons. Choisir 2 garçons parmi 6 peut se faire de 15 façons. Il faut les deux, donc on multiplie : 150 comités.</p><p>Et si l'énoncé dit au moins une fille ? Il est plus simple de compter le contraire. Tous les comités : 4 parmi 11, soit 330. Comités sans aucune fille : 4 parmi 6, soit 15. La différence, 315, est la réponse. Chaque fois qu'un énoncé dit « au moins un », il vaut la peine d'essayer cette approche.</p>
+<h2>Disposer en ligne et en cercle</h2>
+  <p>n personnes peuvent être disposées en ligne de n! façons. Autour d'une table ronde, si la rotation de tous les convives ne change pas la disposition, on fixe une personne et on dispose les autres : (n−1)! façons. Cinq personnes ont 120 dispositions en ligne et 24 en cercle. Et lorsque deux amis doivent s'asseoir côte à côte, on les regroupe en une seule unité, on dispose les unités, puis on multiplie par 2 pour leur ordre interne : en ligne de cinq, cela fait 4! × 2 = 48.</p>
+<h2>À quoi servent tous ces calculs ?</h2>
+  <p>Le dénombrement des possibilités sert bien au-delà du manuel scolaire. Combien de matchs compte un championnat de 8 équipes où chaque paire se rencontre une fois ? Choisir 2 parmi 8, soit 28. Combien de poignées de main dans une salle de 10 personnes ? 45. Combien de codes différents un cadenas à 3 chiffres peut-il avoir ? 1 000. Dans chacune de ces questions, une fois qu'on a déterminé si l'ordre compte et s'il y a répétition, le calcul lui-même est court.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la différence entre une combinaison et un arrangement ?</summary><p>Dans un arrangement (ou une permutation), l'ordre compte ; dans une combinaison, il ne compte pas.</p></details>
+  <details><summary>Qu'est-ce que n parmi k ?</summary><p>Le nombre de façons de choisir k éléments parmi n lorsque l'ordre ne compte pas et sans répétition.</p></details>
+  <details><summary>Pourquoi 0! vaut-il 1 ?</summary><p>Parce qu'il n'existe qu'une seule façon de disposer une collection vide, et cela garde aussi les formules correctes.</p></details>
+  <details><summary>Que se passe-t-il lorsque k est supérieur à n ?</summary><p>Sans répétition, il n'y a aucune option, et le résultat est 0. Avec répétition, c'est possible.</p></details>
+  <details><summary>Jusqu'à quel nombre le calculateur fonctionne-t-il ?</summary><p>Jusqu'à 1000 pour n et k, avec un résultat exact.</p></details>
+  <details><summary>Comment compter les permutations d'un mot ?</summary><p>La factorielle du nombre de lettres, divisée par la factorielle du nombre de fois où chaque lettre apparaît.</p></details>
+  <details><summary>Est-ce adapté à l'examen du bagrout ?</summary><p>C'est un outil de vérification et de compréhension. À l'examen, vous devez montrer votre raisonnement.</p></details>
+  <details><summary>Qu'est-ce que le principe multiplicatif ?</summary><p>Lorsqu'on choisit par étapes, on multiplie le nombre d'options à chaque étape.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.</p></details>
+</section>
+<!--/seo-txt-->

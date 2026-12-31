@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tafrit",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "esek_tafrit_pt",
+ "title": "Cardápio digital QR grátis para restaurantes e cafés",
+ "description": "Crie um cardápio digital grátis: digite os pratos e preços, escolha uma cor e receba um link e um QR de mesa para imprimir. Para restaurantes, cafés e barracas. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.k-form textarea#tf-items{min-height:14rem;font-size:1.02rem;line-height:1.6}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O cardápio digital é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Sem cadastro, sem mensalidade e sem servidor.\"}}, {\"@type\": \"Question\", \"name\": \"O que faço quando um preço muda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Atualize o cardápio na ferramenta e receba um novo link e um novo código QR. O cardápio fica salvo no seu celular, então você não precisa começar do zero.\"}}, {\"@type\": \"Question\", \"name\": \"Para quais negócios serve?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para restaurante, pizzaria, café, barraca, e também para barbearia ou qualquer negócio que queira uma lista de preços organizada em um link.\"}}, {\"@type\": \"Question\", \"name\": \"Onde o cardápio fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dentro do próprio link e no seu celular. Ele não fica salvo no site.\"}}, {\"@type\": \"Question\", \"name\": \"Como crio um QR code grátis para o cardápio de um restaurante?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Monte o cardápio na ferramenta e você recebe um QR code que leva até ele. Imprima e coloque na mesa.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso pagar para hospedar o cardápio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O cardápio fica salvo dentro do próprio link, sem servidor e sem mensalidade.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}, {\"@type\": \"Question\", \"name\": \"Como escolho a cor do cardápio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No campo de cor, escolha uma cor pronta ou digite o código de cor do seu negócio. A cor é aplicada aos títulos e à moldura da placa.\"}}, {\"@type\": \"Question\", \"name\": \"Posso deixar o nome e a cor do negócio já preenchidos no link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, você pode incluir o nome e a cor do negócio no link, e o formulário abre já preenchido. Isso é útil na hora de preparar um cardápio para um cliente.\"}}, {\"@type\": \"Question\", \"name\": \"Por quanto tempo o cardápio fica disponível?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enquanto o link existir, ele abre. Os dados estão dentro do próprio link, então não dependem de cadastro nem de assinatura.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tafrit-pt.js\" defer></script>",
+ "og_title": "Cardápio digital grátis com link e QR de mesa",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Cardápio digital e QR",
+   null
+  ]
+ ]
+} -->
+<div id="tf-build">
+<header class="k-hero">
+  <h1>Cardápio digital e QR</h1>
+  <p class="sub">Digite seus pratos e preços e receba o cardápio como link. Envie pelo WhatsApp e imprima um QR para a mesa. Quem escanear vê o cardápio no celular.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tf-form" novalidate>
+    <div class="field"><label for="tf-name">Nome do negócio</label><input id="tf-name" name="name" type="text" required maxlength="60" placeholder="Por exemplo: Pizzaria do Moshe"></div>
+    <div class="field"><span class="lbl" id="tf-colorl">Cor do negócio <span class="opt">(opcional)</span></span>
+      <input type="hidden" id="tf-color" name="color" value="">
+      <div class="tf-sw" id="tf-swatches" role="group" aria-labelledby="tf-colorl">
+        <button type="button" data-c="" aria-pressed="true">Sem cor</button>
+        <button type="button" data-c="#c4361f" style="--sw:#c4361f" aria-label="Vermelho">Vermelho</button>
+        <button type="button" data-c="#e08a00" style="--sw:#e08a00" aria-label="Laranja">Laranja</button>
+        <button type="button" data-c="#1f7d4f" style="--sw:#1f7d4f" aria-label="Verde">Verde</button>
+        <button type="button" data-c="#1d4e89" style="--sw:#1d4e89" aria-label="Azul">Azul</button>
+        <button type="button" data-c="#6a3d9a" style="--sw:#6a3d9a" aria-label="Roxo">Roxo</button>
+        <button type="button" data-c="#2a1a12" style="--sw:#2a1a12" aria-label="Marrom café">Café</button>
+        <label class="tf-pick">Sua própria cor <input type="color" id="tf-colorpick" value="#c4361f"></label>
+      </div>
+      <p class="es-hint">A cor é aplicada ao cardápio e à placa QR para impressão. Você pode copiar a cor do seu logotipo.</p>
+    </div>
+    <div class="field"><label for="tf-sub">Linha abaixo do nome <span class="opt">(opcional)</span></label><input id="tf-sub" name="sub" type="text" maxlength="80" placeholder="Pizza artesanal · Kosher lemehadrin"></div>
+    <div class="field"><label for="tf-items">Pratos e preços</label>
+      <textarea id="tf-items" name="items" required maxlength="4000" placeholder="Pizzas:
+Pizza família - 55 | Molho de tomate e muçarela
+Pizza individual - 32
+Adicionais:
+Azeitonas - 6
+Cogumelos - 6
+Bebidas:
+Lata - 8"></textarea>
+      <p class="es-hint">Uma linha terminando com dois-pontos <code>Pizzas:</code> é um título. Um prato: <code>Nome - Preço</code>. Uma breve descrição depois de uma barra: <code>| Com molho da casa</code>.</p>
+      <button class="btn btn-line btn-sm" type="button" id="tf-sample" style="margin-top:.5rem">Preencher com um exemplo de pizzaria</button>
+    </div>
+    <div class="field"><label for="tf-phone">Telefone ou WhatsApp para pedidos <span class="opt">(opcional)</span></label><input id="tf-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tf-addr">Endereço para navegação <span class="opt">(opcional)</span></label><input id="tf-addr" name="addr" type="text" maxlength="90" placeholder="Rua Herzl, 12, Be'er Sheva"></div>
+    <div class="field"><label for="tf-hours">Horário de funcionamento <span class="opt">(opcional)</span></label><input id="tf-hours" name="hours" type="text" maxlength="90" placeholder="Dom a qui 11:00-23:00 · Sex até duas horas antes do Shabat"></div>
+    <div class="field"><label for="tf-note">Observação no fim do cardápio <span class="opt">(opcional)</span></label><input id="tf-note" name="note" type="text" maxlength="160" placeholder="Entrega na cidade até 22:00 · Certificação kosher: Rabinato de Be'er Sheva"></div>
+    <button class="btn btn-gold btn-block" type="submit">Criar link e QR</button>
+    <p class="privacy">Não guardamos o cardápio em lugar nenhum: ele fica dentro do próprio link e no seu celular.</p>
+  </form>
+  <div class="res" id="tf-ready" hidden>
+    <h3>O cardápio está pronto!</h3>
+    <div class="field"><input id="tf-link" type="text" readonly aria-label="Link do cardápio"></div>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="tf-copy">Copiar o link</button><a class="btn btn-line btn-sm" id="tf-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</a><a class="btn btn-line btn-sm" id="tf-open" href="#">Abrir o cardápio</a><button class="btn btn-line btn-sm" type="button" data-tf="print">🖨️ QR de mesa</button><a class="btn btn-line btn-sm" id="tf-qrimg" href="/esek/qr/">QR com desenho como imagem</a></div>
+    <div style="text-align:center"><div class="tf-qr" id="tf-qr-small"></div></div>
+    <p class="tf-len" id="tf-len"></p>
+    <p class="note">Mudou um preço ou um prato novo? Atualize aqui e receba um novo link (o cardápio fica salvo no seu celular). Imprima a página do QR, corte ao meio e coloque nas mesas.</p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.6rem">Assim vai ficar</h2>
+</div>
+</div>
+<div class="tool"><div id="tf-view" hidden></div>
+  <p id="tf-mine" class="disclaimer" hidden><a class="gold" href="/esek/tafrit/">Quer um cardápio assim para o seu negócio? Crie um grátis em dois minutos ←</a></p>
+  <p class="disclaimer">Parte de <a class="gold" href="/esek/">Ferramentas para pequenos negócios</a>. Falta algo no cardápio? <a class="gold" href="/kelim/bakasha/">Me conte</a>.</p>
+</div>
+<div id="tf-sign" aria-hidden="true"></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um cardápio digital para pequeno negócio, em dois minutos</h2>
+  <p>Hoje os clientes estão acostumados a escanear um código na mesa e ver o cardápio no celular. A ferramenta serve para uma pequena lanchonete, uma pizzaria, um café, uma barraca de feira, e também para uma barbearia ou uma esteticista que queira uma lista de preços organizada. Não é preciso site, programador nem assinatura.</p>
+  <h3>Como criar o cardápio</h3>
+  <p>Escreva o nome do negócio e depois os pratos e preços como texto simples. Uma linha que termina com dois-pontos é um título, por exemplo "Pizzas:". Escreva um prato assim: nome, hífen e preço. Você pode acrescentar uma breve descrição ao prato. Não sabe como? Um botão preenche um exemplo de pizzaria. Você pode incluir telefone ou WhatsApp para pedidos, endereço para navegação, horário de funcionamento e uma observação no fim. Clique em "Criar link e QR", e o cardápio está pronto.</p>
+  <h3>O que fazer com o cardápio</h3>
+  <p>Envie o link pelo WhatsApp ou publique no Facebook. Imprima a página do QR, corte ao meio e coloque nas mesas. Quem escanear vê o cardápio no próprio celular. Você também pode criar um QR com desenho como imagem.</p>
+  <h3>Bom saber</h3>
+  <p>O cardápio não fica guardado em nenhum lugar do site. Ele fica dentro do próprio link e no seu celular. Então, quando você mudar um preço ou acrescentar um prato, atualize aqui, gere um novo link e um novo código e imprima de novo. A ferramenta é grátis, sem cadastro e sem mensalidade, como parte das ferramentas para pequenos negócios.</p>
+  <h3>Por que um cardápio digital</h3>
+  <p>Um cardápio em link é atualizado em um segundo: mude um preço ou acrescente um prato e você recebe na hora um novo link e um novo QR. Imprima a nova página do QR e coloque na mesa no lugar da antiga. O cliente vê o cardápio no celular, em um tamanho confortável. Você também pode enviar o link pelo WhatsApp para pedidos e incluí-lo no Google e no Instagram. Para um QR para um site, Wi-Fi ou Bit há <a class="gold" href="/esek/qr/">QR code personalizado</a>, e para a promoção desta semana <a class="gold" href="/esek/mivtza/">Anúncio de promoção</a>.</p>
+  <h3>Atualize os preços em segundos</h3>
+  <p>A grande vantagem do cardápio digital: mude um preço ou acrescente um prato aqui, e imprima só a nova página do QR. Chega de adesivos no cardápio impresso.</p>
+  <h3>Um cardápio nas cores do seu negócio</h3>
+  <p>O campo de cor permite escolher a cor que aparece nos títulos do cardápio e na moldura da placa impressa. Você pode escolher uma cor pronta ou digitar o código de cor do seu negócio, para que a placa combine com o resto do seu material: a placa da vitrine, o cartão e a sacola. A ferramenta verifica sozinha se a cor é escura ou clara e escolhe uma cor de texto fácil de ler, para que um título não se perca num fundo parecido.</p>
+  <h3>Placa impressa: o que você precisa saber</h3>
+  <p>A placa está pronta para imprimir em papel comum e inclui o nome do negócio, o QR e uma linha de instrução. O ideal é imprimir em papel mais grosso e plastificar, para aguentar copos e óleo. Certifique-se de que o QR tenha pelo menos cerca de três centímetros e deixe margens brancas ao redor dele. Imprima várias cópias e coloque uma em cada mesa.</p>
+  <h3>O que fazer depois que o cardápio estiver pronto</h3>
+  <p>Envie o link aos clientes pelo WhatsApp, coloque na bio do seu Instagram e na sua página de negócio no Google, e acrescente <a class="gold" href="/esek/hazmana-vatsap/">Link de pedido pelo WhatsApp</a>. Assim o cliente não só vê o que está disponível, mas também pode pedir com um clique.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O cardápio digital é grátis?</summary><p>Sim. Sem cadastro, sem mensalidade e sem servidor.</p></details>
+  <details><summary>O que faço quando um preço muda?</summary><p>Atualize o cardápio na ferramenta e receba um novo link e um novo código QR. O cardápio fica salvo no seu celular, então você não precisa começar do zero.</p></details>
+  <details><summary>Para quais negócios serve?</summary><p>Para restaurante, pizzaria, café, barraca, e também para barbearia ou qualquer negócio que queira uma lista de preços organizada em um link.</p></details>
+  <details><summary>Onde o cardápio fica salvo?</summary><p>Dentro do próprio link e no seu celular. Ele não fica salvo no site.</p></details>
+  <details><summary>Como crio um QR code grátis para o cardápio de um restaurante?</summary><p>Monte o cardápio na ferramenta e você recebe um QR code que leva até ele. Imprima e coloque na mesa.</p></details>
+  <details><summary>Preciso pagar para hospedar o cardápio?</summary><p>Não. O cardápio fica salvo dentro do próprio link, sem servidor e sem mensalidade.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+  <details><summary>Como escolho a cor do cardápio?</summary><p>No campo de cor, escolha uma cor pronta ou digite o código de cor do seu negócio. A cor é aplicada aos títulos e à moldura da placa.</p></details>
+  <details><summary>Posso deixar o nome e a cor do negócio já preenchidos no link?</summary><p>Sim, você pode incluir o nome e a cor do negócio no link, e o formulário abre já preenchido. Isso é útil na hora de preparar um cardápio para um cliente.</p></details>
+  <details><summary>Por quanto tempo o cardápio fica disponível?</summary><p>Enquanto o link existir, ele abre. Os dados estão dentro do próprio link, então não dependem de cadastro nem de assinatura.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "התפריט הדיגיטלי בחינם?", "acceptedAnswer": {"@type": "Answer", "text": "כן. בלי הרשמה, בלי תשלום חודשי ובלי שרת."}}, {"@type": "Question", "name": "מה עושים כשמשנים מחיר?", "acceptedAnswer": {"@type": "Answer", "text": "מעדכנים את התפריט בכלי ומקבלים קישור חדש וקוד QR חדש. התפריט נשמר לכם בטלפון, כך שלא מתחילים מהתחלה."}}, {"@type": "Question", "name": "לאילו עסקים זה מתאים?", "acceptedAnswer": {"@type": "Answer", "text": "למסעדה, לפיצרייה, לבית קפה, לדוכן, וגם למספרה או לכל עסק שרוצה מחירון מסודר בקישור."}}, {"@type": "Question", "name": "איפה התפריט נשמר?", "acceptedAnswer": {"@type": "Answer", "text": "בתוך הקישור עצמו ובטלפון שלכם. הוא לא נשמר באתר."}}, {"@type": "Question", "name": "איך יוצרים QR לתפריט מסעדה בחינם?", "acceptedAnswer": {"@type": "Answer", "text": "בונים את התפריט בכלי, ומקבלים קוד QR שמוביל אליו. מדפיסים ומניחים על השולחן."}}, {"@type": "Question", "name": "צריך לשלם על אחסון התפריט?", "acceptedAnswer": {"@type": "Answer", "text": "לא. התפריט נשמר בתוך הקישור עצמו, בלי שרת ובלי תשלום חודשי."}}, {"@type": "Question", "name": "זה עובד גם בטלפון?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר."}}, {"@type": "Question", "name": "איך בוחרים את הצבע של התפריט?", "acceptedAnswer": {"@type": "Answer", "text": "בשדה הצבע בוחרים צבע מוכן או מקלידים קוד צבע של העסק. הצבע חל על הכותרות ועל מסגרת השלט."}}, {"@type": "Question", "name": "אפשר למלא מראש את שם העסק והצבע בקישור?", "acceptedAnswer": {"@type": "Answer", "text": "כן, אפשר לצרף לקישור את שם העסק והצבע, והטופס ייפתח מלא. זה שימושי כשמכינים תפריט ללקוח."}}, {"@type": "Question", "name": "כמה זמן התפריט נשאר זמין?", "acceptedAnswer": {"@type": "Answer", "text": "כל עוד הקישור קיים, הוא נפתח. הנתונים בתוך הקישור עצמו, ולכן אין תלות בחשבון או במנוי."}}]}</script>
+<!--/seo-txt-->

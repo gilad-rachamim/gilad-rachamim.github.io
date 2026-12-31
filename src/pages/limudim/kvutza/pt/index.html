@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kvutza",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kvutza_pt",
+ "title": "Estudo em Grupo: Divida Mishná e Tanach | Ferramentas de Estudo",
+ "description": "Estudo em grupo: escolha Mishná, uma ordem, um tratado ou um livro do Tanach, adicione nomes e receba uma divisão igual e um link para o WhatsApp. Texto do Sefaria.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Por que não existe uma lista de verificação compartilhada para todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma lista que todos possam ver exige um servidor para guardar o seu status, e aí os nomes e dados das pessoas ficariam também conosco. Aqui escolhemos o caminho simples e privado: toda a divisão fica dentro do link, e quem terminar avisa no WhatsApp com um toque. O organizador marca ✓ no seu próprio dispositivo e envia uma atualização ao grupo sempre que quiser. Para completar os Salmos, há uma ferramenta com lista de verificação compartilhada: Conclusão do Tehilim por link .\"}}, {\"@type\": \"Question\", \"name\": \"Como dividir a Mishná entre os familiares em memória de um ente querido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha a Mishná inteira ou parte dela, digite os nomes e receba uma divisão e um link para o grupo.\"}}, {\"@type\": \"Question\", \"name\": \"A divisão é igual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Se você pedir para não dividir um tratado no meio, as partes ficarão menos iguais.\"}}, {\"@type\": \"Question\", \"name\": \"Por que não existe uma lista de verificação compartilhada para todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que os nomes não fiquem guardados em um servidor. A lista fica só no link.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir uma folha de siyum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos tratados tem a Mishná?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"63 tratados, com 523 capítulos, em seis ordens.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para um grupo terminar a Mishná?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do número de pessoas. Com trinta pessoas, cada uma fica com cerca de dois capítulos por dia durante uma semana, então dá para terminar com folga até o shloshim.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-pt.js\"></script><script src=\"/assets/limudim-ilui-pt.js\"></script>",
+ "og_title": "Estudo em grupo – divida e terminem juntos",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Estudo em Grupo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Estudo em Grupo</h1>
+  <p class="sub">Uma família, amigos ou uma sinagoga dividem a Mishná ou o Tanach entre si, e cada pessoa estuda a sua parte. Vocês terminam juntos.</p>
+</header>
+
+<div class="tool">
+  <div id="kv-out" hidden>
+    <div id="kv-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="kv-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para o grupo</a>
+        <button class="btn btn-line" type="button" id="kv-print">Imprimir uma folha de siyum</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="kv-copy">Copiar o link</button><button class="linkish" type="button" id="kv-again">Nova divisão</button></div>
+      <p class="status" id="kv-copy-st" aria-live="polite"></p>
+      <p class="note" id="kv-admin-tip" hidden>Toda vez que você mudar um nome, envie de novo para o grupo. A última mensagem no grupo é a lista atualizada.</p>
+    </div>
+    <details class="panel no-print">
+      <summary><b>Por que não existe uma lista de verificação compartilhada para todos?</b></summary>
+      <p class="note">Uma lista que todos possam ver exige um servidor para guardar o seu status, e aí os nomes e dados das pessoas ficariam também conosco. Aqui escolhemos o caminho simples e privado: toda a divisão fica dentro do link, e quem terminar avisa no WhatsApp com um toque. O organizador marca ✓ no seu próprio dispositivo e envia uma atualização ao grupo sempre que quiser. Para completar os Salmos, há uma ferramenta com lista de verificação compartilhada: <a class="gold" href="/kodesh/tehillim/">Conclusão do Tehilim por link</a>.</p>
+    </details>
+  </div>
+
+  <form class="panel no-print" id="kv-new" novalidate>
+    <div id="kv-form" style="display:grid;gap:.9rem">
+      <h2>Nova divisão</h2>
+      <div class="row2">
+        <div class="field"><label for="kv-what">O que estudar</label><select id="kv-what"><option value="mishnah">Mishná</option><option value="tanakh">Tanakh</option><option value="other">Outro livro</option></select></div>
+        <div class="field" id="kv-part-w"><label for="kv-part">Qual seção</label><select id="kv-part"></select></div>
+      </div>
+      <div id="kv-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="kv-oname">Nome do livro</label><input id="kv-oname" type="text" maxlength="50" placeholder="Por exemplo: Zohar, Parashat Bereshit"></div>
+        <div class="row2">
+          <div class="field"><label for="kv-ocount">Quanto há nele</label><input id="kv-ocount" type="number" min="1" max="5000" inputmode="numeric" placeholder="Por exemplo 40"></div>
+          <div class="field"><label for="kv-ounit">De quê</label><select id="kv-ounit"><option>Capítulos</option><option>Fólios</option><option>Sinais</option><option>Páginas</option></select></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="kv-whole" checked> <span>Não divida um tratado ou livro no meio <span class="opt">(as partes ficarão menos iguais)</span></span></label>
+      <div class="field"><label for="kv-how">Como dividir</label><select id="kv-how"><option value="names">Por nomes dos estudantes</option><option value="count">Em um número de partes, nomes depois</option></select></div>
+      <div class="field" id="kv-names-w"><label for="kv-names">Nomes, um por linha</label><textarea id="kv-names" rows="5" placeholder="Pai
+David
+Michal
+Família Levi"></textarea></div>
+      <div class="field" id="kv-count-w" hidden><label for="kv-count">Número de partes</label><input id="kv-count" type="number" min="1" max="300" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="kv-title">Nome do projeto de estudo <span class="opt">(opcional)</span></label><input id="kv-title" type="text" maxlength="60" placeholder="A Mishná Shas da sinagoga"></div>
+      <details><summary class="gold">Dedicar o estudo <span class="opt">(opcional)</span></summary>
+        <div style="display:grid;gap:.9rem;margin-top:.7rem">
+          <div class="field"><label for="kv-k">Finalidade</label><select id="kv-k"><option value="niftar">Pela elevação da alma de</option><option value="refua">Pela cura de</option><option value="hatzlacha">Pelo sucesso de</option><option value="zchut">Como mérito para</option></select></div>
+          <div class="field"><label for="kv-n">Nome</label><input id="kv-n" type="text" maxlength="50" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="kv-bb">Filho / filha</label><select id="kv-bb"><option>Filho</option><option>Filha</option></select></div>
+            <div class="field"><label for="kv-par">Nome do pai ou da mãe</label><input id="kv-par" type="text" maxlength="40" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="kv-goal">Terminar até <span class="opt">(opcional)</span></label><input id="kv-goal" type="date"></div>
+        <div class="field"><label for="kv-by">Organizador <span class="opt">(opcional)</span></label><input id="kv-by" type="text" maxlength="40" placeholder="Família Cohen"></div>
+      </div>
+      <p class="status" id="kv-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Dividir e receber um link</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Sem cadastro e sem servidor. Os nomes ficam só no link que você envia.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Estudo em grupo: divida a Mishná ou o Tanach entre todos e terminem juntos" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas as ferramentas de estudo</a> · Grátis · Sem cadastro</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Divida a Mishná ou o Tanach entre todos e terminem juntos</h2>
+  <p>Escolha o que estudar: a Mishná inteira, uma ordem, um tratado ou um livro do Tanach, ou outro livro. Digite os nomes dos estudantes, ou um número de partes com nomes a seguir, e receba uma divisão igual. Você pode pedir para não dividir um tratado ou livro no meio.</p>
+  <h3>Para famílias e sinagogas</h3>
+  <p>Adicione um nome para o projeto de estudo, uma dedicatória em memória de alguém ou por uma recuperação, uma data final e o organizador. Envie um link para o grupo e imprima uma folha de siyum. Toda vez que você mudar um nome, envie de novo; a última mensagem no grupo é a lista atualizada.</p>
+  <p>Sem cadastro e sem servidor: os nomes ficam só no link que você envia. Para estudo individual: <a class="gold" href="/limudim/ilui/">Mishnayot pelas letras do nome</a>.</p>
+  <h3>Quando grupos dividem o estudo</h3>
+  <p>O caso mais comum é um siyum da Mishná para o shloshim ou uma memória, quando família e amigos dividem a Mishná inteira entre si para terminar até o dia combinado. Também: completar os Salmos ou o Tanach pela recuperação de alguém, estudar pelo mérito de um soldado, terminar um tratado na sinagoga antes de um feriado, ou uma turma estudando junta numa yeshivá. A Mishná tem 63 tratados e 523 capítulos, então, quando vinte ou trinta pessoas dividem, cada uma fica com uma parte que pode ser terminada em poucos dias.</p>
+  <h3>O que você envia ao grupo</h3>
+  <p>Uma mensagem com o nome do projeto de estudo, a dedicatória, a data final e a divisão: ao lado de cada nome, o que aquela pessoa estuda. Quem quiser trocar uma parte pede ao organizador, que envia a lista atualizada. No dia do siyum, imprima a folha de siyum com todos os nomes. Para estudo individual, há <a class="gold" href="/limudim/ilui/">Estudo em Memória e em Mérito</a>.</p>
+  <h3>Terminar no prazo</h3>
+  <p>Veja quem já terminou e o que falta, e envie um lembrete.</p>
+  <h3>Para shloshim e memórias</h3>
+  <p>Divida a Mishná entre a família, e cada um sabe a sua parte.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como dividir a Mishná entre os familiares em memória de um ente querido?</summary><p>Escolha a Mishná inteira ou parte dela, digite os nomes e receba uma divisão e um link para o grupo.</p></details>
+  <details><summary>A divisão é igual?</summary><p>Sim. Se você pedir para não dividir um tratado no meio, as partes ficarão menos iguais.</p></details>
+  <details><summary>Por que não existe uma lista de verificação compartilhada para todos?</summary><p>Para que os nomes não fiquem guardados em um servidor. A lista fica só no link.</p></details>
+  <details><summary>Posso imprimir uma folha de siyum?</summary><p>Sim.</p></details>
+  <details><summary>Quantos tratados tem a Mishná?</summary><p>63 tratados, com 523 capítulos, em seis ordens.</p></details>
+  <details><summary>Quanto tempo leva para um grupo terminar a Mishná?</summary><p>Depende do número de pessoas. Com trinta pessoas, cada uma fica com cerca de dois capítulos por dia durante uma semana, então dá para terminar com folga até o shloshim.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Um quiz de aula com as suas próprias perguntas: <a href="/limudim/kahoot/">Cole e receba um arquivo pronto</a>.</p>

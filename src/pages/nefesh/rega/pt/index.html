@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "rega",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "rega_pt",
+ "title": "Ataque de pânico? Um momento difícil | Mente e vida diária",
+ "description": "Ataque de pânico: uma única tela para um momento de sobrecarga: respiração 4-7-8 animada, as frases que você escreveu para si mesmo, três pessoas para ligar e linhas de apoio (Nefesh Achat, ERAN, NATAL, Sahar).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que faço durante um ataque de pânico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Abra esta tela e toque em \\\"Começar a respirar juntos\\\". Siga o círculo, leia as frases que você escreveu para si mesmo e, se precisar, ligue para uma das suas pessoas ou para uma linha de apoio. Você não precisa fazer tudo. Um passo já basta.\"}}, {\"@type\": \"Question\", \"name\": \"Como funciona a respiração 4-7-8?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Inspire pelo nariz por 4 segundos, segure por 7 e expire devagar pela boca por 8. O círculo na tela cresce e diminui nesse ritmo, então você não precisa contar. Se 7 segundos for muito tempo agora, respire o mais devagar que conseguir. Não existe jeito errado.\"}}, {\"@type\": \"Question\", \"name\": \"O que devo escrever nas frases para mim mesmo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Frases curtas, com suas próprias palavras, que já ajudaram você no passado ou que gostaria de ouvir. Por exemplo: \\\"Este é um momento. Ele vai passar.\\\", \\\"Já passei por momentos assim e consegui atravessá-los.\\\" ou \\\"Saia por um instante. Ar.\\\" Escreva-as em um bom momento, e elas esperarão aqui.\"}}, {\"@type\": \"Question\", \"name\": \"Alguém vê o que eu escrevi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. As frases e as pessoas ficam salvas apenas no seu celular. Você pode salvar uma cópia em um arquivo, e pode apagar tudo do celular com um toque.\"}}, {\"@type\": \"Question\", \"name\": \"A tela funciona sem internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Depois de abrir uma vez, ela abre mesmo sem sinal. Vale adicioná-la à tela inicial do celular, para ficar à mão quando precisar.\"}}, {\"@type\": \"Question\", \"name\": \"Com quem posso contar quando não tenho ninguém para ligar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A página tem linhas de apoio: ERAN por telefone no 1201, 24 horas por dia, e também pelo WhatsApp, para quem tem dificuldade de falar; Sahar para uma conversa escrita, sem dar seu nome; Nefesh Achat para veteranos das FDI com deficiência e soldados de combate; e NATAL para pessoas com trauma de conflito nacional e suas famílias.\"}}, {\"@type\": \"Question\", \"name\": \"Quando é preciso ajuda urgente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se houver perigo agora, para você ou para outra pessoa, ligue para o Magen David Adom (MDA), 101. Se surgirem pensamentos de se machucar, não fique sozinho com eles: ligue agora e peça que alguém fique ao seu lado.\"}}, {\"@type\": \"Question\", \"name\": \"A tela substitui a terapia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela foi feita para ajudar no próprio momento. Se momentos assim continuarem voltando, converse sobre eles com seu médico de família ou com um profissional de saúde mental.\"}}, {\"@type\": \"Question\", \"name\": \"Custa dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A ferramenta é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/rega-core-pt.js\" defer></script>",
+ "og_title": "Um momento difícil – uma tela para quando for demais",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Um momento difícil",
+   null
+  ]
+ ]
+} -->
+<div class="rega" id="rega">
+  <h1>Ataque de pânico? Estou aqui com você.</h1>
+  <p class="hello">Você não precisa explicar nada.<br>Vamos ficar um momento, juntos.</p>
+
+  <div class="breath" id="breath" aria-hidden="true"><span class="ring"></span><span class="ball"></span><span class="say"></span></div>
+  <p class="breath-cap" id="breath-cap" aria-live="polite">Inspire por 4 segundos, segure por 7 e expire devagar por 8.</p>
+  <button class="big-btn calm" type="button" id="breath-go">Comece a respirar junto</button>
+
+  <section class="rega-sec" aria-labelledby="w-h">
+    <h2 id="w-h">O que você escreveu para si mesmo</h2>
+    <div class="mywords" id="mywords"><blockquote>Este é um momento. Ele vai passar.</blockquote></div>
+  </section>
+
+  <section class="rega-sec" id="rega-letter" hidden aria-labelledby="l-h">
+    <h2 id="l-h">Uma carta sua, de um bom momento</h2>
+    <div class="letter"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="p-h">
+    <h2 id="p-h">Você pode ligar para</h2>
+    <div class="people" id="mypeople"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="h-h">
+    <h2 id="h-h">Linhas de ajuda, a qualquer hora</h2>
+    <div class="lines">
+      <a href="tel:*8944" data-line="8944"><b>*8944</b><span>Nefesh Achat</span><small>Linha de apoio para veteranos incapacitados das FDI, soldados de combate e pessoas com TEPT de combate. 24 horas.</small></a>
+      <a href="tel:1201" data-line="1201"><b>1201</b><span>ERAN</span><small>Primeiros socorros emocionais. 24 horas.</small></a>
+      <a href="https://wa.me/972528451201" data-line="eran-wa"><b>💬</b><span>ERAN no WhatsApp</span><small>052-845-1201, para quem está com dificuldade de falar agora.</small></a>
+      <a href="tel:*3362" data-line="3362"><b>*3362</b><span>NATAL</span><small>Apoio emocional para pessoas afetadas por traumas de guerra e de terror, e para suas famílias.</small></a>
+      <a href="https://sahar.org.il" target="_blank" rel="noopener" data-line="sahar"><b>⌨️</b><span>SAHAR</span><small>Uma conversa escrita, por chat no site, sem precisar informar seu nome.</small></a>
+      <a class="urgent" href="tel:101" data-line="101"><b>101</b><span>Magen David Adom</span><small>Se há perigo agora, para você ou para outra pessoa.</small></a>
+    </div>
+    <p class="note" style="text-align:center;margin-top:.8rem">Se pensamentos de se machucar surgirem, não fique sozinho com eles. Ligue agora e peça que alguém fique ao seu lado.</p>
+  </section>
+
+  <details class="edit-box" id="rega-edit-wrap">
+    <summary>Prepare esta tela com antecedência (em um bom momento)</summary>
+    <form id="rega-edit" class="lead-form">
+      <p class="note">Escreva quando tiver forças, e ela vai esperar aqui pelo momento em que você precisar. Tudo fica salvo somente no seu celular.</p>
+      <div class="field"><span class="label">Frases que me ajudam <span class="opt">(com as suas próprias palavras)</span></span>
+        <div class="rows">
+          <input type="text" data-word maxlength="160" placeholder="Por exemplo: O corpo lembra. Tudo bem deixar isso existir.">
+          <input type="text" data-word maxlength="160" placeholder="Por exemplo: Já passei por momentos assim e eu consegui atravessar.">
+          <input type="text" data-word maxlength="160" placeholder="Por exemplo: Saia por um momento. Ar.">
+        </div></div>
+      <div class="field"><span class="label">Três pessoas para ligar</span>
+        <div class="rows">
+          <div class="row2"><input type="text" data-person="0" data-k="n" placeholder="Nome" maxlength="40"><input type="tel" data-person="0" data-k="p" placeholder="Telefone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="1" data-k="n" placeholder="Nome" maxlength="40"><input type="tel" data-person="1" data-k="p" placeholder="Telefone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="2" data-k="n" placeholder="Nome" maxlength="40"><input type="tel" data-person="2" data-k="p" placeholder="Telefone" dir="ltr" style="text-align:right" maxlength="20"></div>
+        </div>
+        <button class="linkish" type="button" id="rega-import">Copie do "Mapa de Apoio"</button></div>
+      <button class="btn btn-gold btn-block" type="submit">Salvar no celular</button>
+      <p class="saved" id="rega-saved" role="status"></p>
+      <p class="note">Quer uma carta esperando por você aqui também? <a class="gold" href="/nefesh/michtav/">Uma carta para mim mesmo para o próximo momento difícil</a></p>
+    </form>
+    <div class="data-acts"><button class="linkish" type="button" data-export="words,people" data-name="Um momento difícil">Salvar uma cópia em um arquivo</button><button class="linkish" type="button" data-wipe="words,people">Apagar do celular</button></div>
+  </details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ataque de pânico: uma tela para este momento</h2>
+  <p>Um ataque de pânico pode vir de repente. Seu coração dispara, a respiração fica curta, há pressão no peito, tontura ou a sensação de que algo terrível está prestes a acontecer. É muito assustador, e você não está sozinho nele. Muitas pessoas descrevem a onda subindo, chegando ao auge e depois caindo devagar. Esta tela foi feita para esse momento: nenhuma explicação para ler e nada para decidir. Respire junto, leia uma frase que você escreveu para si mesmo e, se precisar, ligue para alguém.</p>
+  <p>Se você sentir dor no peito e não tiver certeza do que está acontecendo, ou se houver perigo agora, não espere: ligue para o Magen David Adom (MDA), 101.</p>
+  <h3>Respirando devagar, juntos</h3>
+  <p>Toque em "Comece a respirar junto", e o círculo na tela cresce e diminui. Inspire enquanto ele cresce, segure e expire devagar enquanto ele diminui. A expiração longa é a parte importante. Você não precisa contar e não precisa conseguir: se o ritmo estiver longo demais agora, respire o mais devagar que puder e deixe o círculo guiar. Você pode colocar uma mão na barriga e sentir ela subir e descer. Mais ritmos de respiração estão na página <a class="gold" href="/nefesh/neshima/">Respirações para acalmar</a>.</p>
+  <h3>Suas palavras, de um bom momento</h3>
+  <p>Em um momento difícil é difícil lembrar de palavras. Então escreva-as antes, em um dia comum, quando tiver forças. Podem ser frases que ajudaram você no passado, ou frases que você gostaria que alguém dissesse a você. Elas vão esperar aqui, no topo da tela, exatamente quando você precisar. Se quiser, você também pode escrever <a class="gold" href="/nefesh/michtav/">Uma carta para mim mesmo para o próximo momento difícil</a>, e ele aparecerá aqui.</p>
+  <h3>Três pessoas para ligar</h3>
+  <p>Escolha com antecedência três pessoas para quem você possa ligar, mesmo no meio da noite, sem precisar explicar. Você não precisa saber o que dizer. Basta isto: "Estou passando por um momento difícil agora, fique na linha comigo". Você pode copiá-las do <a class="gold" href="/nefesh/tmicha/">Mapa de apoio</a>, se já tiver preenchido.</p>
+  <h3>Linhas de apoio, quando não há ninguém para ligar</h3>
+  <p>Na parte inferior da tela há linhas de apoio. Algumas atendem a qualquer hora, e também há a opção de escrever pelo WhatsApp ou em um chat, sem dar seu nome, para quem tiver dificuldade de falar agora. Quem atender ali não vai se apressar nem julgar. Simplesmente fica com você.</p>
+  <h3>Depois que a onda passa</h3>
+  <p>Depois de um momento assim, o corpo fica cansado. Vale beber água, sentar-se em silêncio por alguns minutos e, se puder, contar a alguém próximo o que aconteceu. Se momentos assim continuarem voltando, converse sobre eles com seu médico de família ou com um profissional de saúde mental. Não é sinal de fraqueza. É um passo no cuidado com você mesmo.</p>
+  <h3>Salvo somente com você</h3>
+  <p>Tudo o que você escreveu fica salvo apenas no seu celular. Ninguém vê, e você pode apagar tudo com um toque. A tela é grátis, sem cadastro e sem anúncios, e abre mesmo sem internet. Vale adicioná-la à tela inicial do celular, para ficar por perto. Mais ferramentas tranquilas: <a class="gold" href="/nefesh/koach/">Medidor de energia</a> e <a class="gold" href="/nefesh/hayom/">O mais importante hoje</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que faço durante um ataque de pânico?</summary><p>Abra esta tela e toque em "Começar a respirar juntos". Siga o círculo, leia as frases que você escreveu para si mesmo e, se precisar, ligue para uma das suas pessoas ou para uma linha de apoio. Você não precisa fazer tudo. Um passo já basta.</p></details>
+  <details><summary>Como funciona a respiração 4-7-8?</summary><p>Inspire pelo nariz por 4 segundos, segure por 7 e expire devagar pela boca por 8. O círculo na tela cresce e diminui nesse ritmo, então você não precisa contar. Se 7 segundos for muito tempo agora, respire o mais devagar que conseguir. Não existe jeito errado.</p></details>
+  <details><summary>O que devo escrever nas frases para mim mesmo?</summary><p>Frases curtas, com suas próprias palavras, que já ajudaram você no passado ou que gostaria de ouvir. Por exemplo: "Este é um momento. Ele vai passar.", "Já passei por momentos assim e consegui atravessá-los." ou "Saia por um instante. Ar." Escreva-as em um bom momento, e elas esperarão aqui.</p></details>
+  <details><summary>Alguém vê o que eu escrevi?</summary><p>Não. As frases e as pessoas ficam salvas apenas no seu celular. Você pode salvar uma cópia em um arquivo, e pode apagar tudo do celular com um toque.</p></details>
+  <details><summary>A tela funciona sem internet?</summary><p>Sim. Depois de abrir uma vez, ela abre mesmo sem sinal. Vale adicioná-la à tela inicial do celular, para ficar à mão quando precisar.</p></details>
+  <details><summary>Com quem posso contar quando não tenho ninguém para ligar?</summary><p>A página tem linhas de apoio: ERAN por telefone no 1201, 24 horas por dia, e também pelo WhatsApp, para quem tem dificuldade de falar; Sahar para uma conversa escrita, sem dar seu nome; Nefesh Achat para veteranos das FDI com deficiência e soldados de combate; e NATAL para pessoas com trauma de conflito nacional e suas famílias.</p></details>
+  <details><summary>Quando é preciso ajuda urgente?</summary><p>Se houver perigo agora, para você ou para outra pessoa, ligue para o Magen David Adom (MDA), 101. Se surgirem pensamentos de se machucar, não fique sozinho com eles: ligue agora e peça que alguém fique ao seu lado.</p></details>
+  <details><summary>A tela substitui a terapia?</summary><p>Não. Ela foi feita para ajudar no próprio momento. Se momentos assim continuarem voltando, converse sobre eles com seu médico de família ou com um profissional de saúde mental.</p></details>
+  <details><summary>Custa dinheiro?</summary><p>Não. A ferramenta é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
+
+{{N:foot:Um momento difícil: uma tela para quando tudo parece demais. Respiração, suas palavras, pessoas e linhas de apoio. Grátis, funciona também sem internet}}
+{{N:join:wait}}

@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "miluim_tagmul_pt",
+ "title": "Calculadora de Miluim 2026: pagamento de reserva e salário por dia de miluim | Ferramentas de Gilad Rachamim",
+ "description": "Quanto se recebe no miluim, inclusive o máximo? Calculadora grátis do pagamento de reserva 2026: para empregado, autônomo e estudante, conforme o salário e os dias de serviço, incluindo o adicional de 40% e o mínimo e o máximo do Bituach Leumi (Seguro Nacional). Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-tagmul.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto se paga por dia de serviço de reserva em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Seu salário bruto dos 3 meses antes do serviço dividido por 90, no mínimo ₪328,76 e no máximo ₪1.730,33 por dia. Um salário de ₪15.000 por mês dá ₪500 por dia.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o adicional de 40% no pagamento de reserva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dias extras com base no resto da divisão dos dias de serviço por 7: 0,4 dia para cada dia de resto até 5, e um dia para resto de 6. Assim, 20 dias de serviço são pagos como 21.\"}}, {\"@type\": \"Question\", \"name\": \"Quais são o pagamento mínimo e máximo de reserva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mínimo de ₪328,76 por dia (₪9.863 por mês) e máximo de ₪1.730,33 por dia (₪51.910 por mês), a partir de 1º de janeiro de 2026.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto recebe um estudante pelo serviço de reserva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um estudante, ou quem não trabalhava antes do serviço, recebe o valor mínimo, ₪328,76 por dia, mais os dias extras.\"}}, {\"@type\": \"Question\", \"name\": \"Como é calculado o pagamento de reserva para autônomos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Com base nas antecipações ao Bituach Leumi dos 3 meses antes do serviço divididas por 90, mais 25% de compensação. O pagamento e a compensação juntos não ultrapassam o pagamento máximo.\"}}, {\"@type\": \"Question\", \"name\": \"O pagamento de reserva é tributável?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Imposto de renda e contribuições previdenciárias são descontados do pagamento, então o valor líquido é menor que o da calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-tagmul-pt.js\" defer></script>",
+ "og_title": "Quanto você recebe pelo serviço de reserva?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Exército e reserva",
+   "/kelim/miluim/pt/"
+  ],
+  [
+   "Pagamento de reserva",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de Miluim: Pagamento de Reserva 2026</h1>
+  <p class="sub">Informe seu salário e os dias de serviço e veja quanto o Bituach Leumi (Seguro Nacional) paga pelo seu serviço de reserva, incluindo os dias extras. Bruto, antes do imposto.</p>
+</header>
+
+<div class="tool" id="tg-tool">
+  <div class="tg-type" role="group" aria-label="Tipo de trabalho antes do serviço"><button type="button" class="btn btn-line btn-sm" data-type="s" aria-pressed="true">Empregado</button><button type="button" class="btn btn-line btn-sm" data-type="a" aria-pressed="false">Autônomo</button><button type="button" class="btn btn-line btn-sm" data-type="m" aria-pressed="false">Estudante ou sem trabalho</button></div>
+  <div class="field" id="tg-inc-f"><label for="tg-inc" id="tg-inc-l">Salário mensal bruto médio nos 3 meses antes do serviço (₪)</label><input id="tg-inc" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr"></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="tg-days">Dias inteiros de serviço de reserva</label><input id="tg-days" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+    <div class="field"><label for="tg-half">Meios dias (até 6 horas)</label><input id="tg-half" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <div id="tg-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Estimativa do pagamento de reserva, bruto:</span><br><b class="ns-big" id="tg-total"></b><br><span id="tg-note"></span></div>
+    <table class="ns-tbl tg-tbl"><tbody>
+      <tr><th scope="row">Pagamento diário</th><td id="tg-daily"></td></tr>
+      <tr><th scope="row">Dias extras (40%)</th><td id="tg-extra"></td></tr>
+      <tr><th scope="row">Dias pagos</th><td id="tg-paid"></td></tr>
+      <tr><th scope="row">Pagamento</th><td id="tg-tag"></td></tr>
+      <tr id="tg-comp-r" hidden><th scope="row">Compensação do autônomo (25%)</th><td id="tg-comp"></td></tr>
+    </tbody></table>
+    <p class="tg-actions"><button type="button" class="btn btn-line btn-sm" id="tg-copy">Copiar o resultado</button> <span id="tg-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa, bruta, antes do imposto, com base no site do Instituto de Seguro Nacional. O valor real é definido pelo Bituach Leumi. Isto não é aconselhamento jurídico.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de pagamento de reserva 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/miluim/yamim/">📅 Contador de dias de reserva</a> · <a href="/kelim/miluim/maanak-shichrur/">Bolsa de dispensa</a> · <a href="/kelim/miluim/tziyud/">Lista do que levar</a> · <a href="/kesef/bruto-neto/">💼 Do bruto ao líquido</a> · <a href="/kelim/miluim/">Todas as ferramentas de exército e serviço de reserva</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de Pagamento de Reserva 2026: Quanto o Bituach Leumi Paga pelos Dias de Serviço</h2>
+  <p>Por cada dia de serviço de reserva, o Bituach Leumi (Seguro Nacional) paga um auxílio que substitui sua renda do trabalho. Os empregados recebem pelo empregador, junto com o salário, enquanto os autônomos, estudantes e quem não trabalha recebem diretamente na conta bancária. A calculadora acima calcula o valor diário, os dias extras e o total, de acordo com as regras e valores em vigor a partir de 1º de janeiro de 2026. É grátis, sem cadastro e sem anúncios. Para contar os próprios dias, há o <a href="/kelim/miluim/yamim/">contador de dias de reserva do miluim</a>.</p>
+  <h2>Como é calculado o pagamento de reserva para empregados</h2>
+  <p>Para o empregado, pegue o salário bruto dos três meses antes do serviço e divida por 90. Esse é o pagamento diário. Por exemplo, um salário de ₪15.000 por mês dá ₪45.000 em três meses, ou ₪500 por dia. Depois, multiplique pelo número de dias, somando os dias extras.</p>
+  <h2>Pagamento mínimo e máximo de reserva, 2026</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col"></th><th scope="col">Por dia</th><th scope="col">Por mês</th></tr></thead><tbody><tr><td>Pagamento mínimo</td><td>328.76 ₪</td><td>9,863 ₪</td></tr><tr><td>Pagamento máximo</td><td>1,730.33 ₪</td><td>51,910 ₪</td></tr></tbody></table>
+  <p>Se seu valor diário ficar abaixo do mínimo, você recebe o mínimo; se ficar acima do teto, você recebe o teto. Estudantes e quem não trabalhava antes do serviço recebem o valor mínimo, ₪328,76 por dia.</p>
+  <h2>O adicional de 40%: por que 20 dias de reserva são pagos como 21</h2>
+  <p>O pagamento de reserva é composto pelo seu valor diário mais um adicional de 40%, mas o adicional não é pago em todos os dias de serviço. Divida o número de dias de reserva por 7, e o resto determina o adicional:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Resto da divisão por 7</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>Dias extras</td><td>0</td><td>0.4</td><td>0.8</td><td>1.2</td><td>1.6</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>No exemplo do Bituach Leumi, 20 dias de serviço são 14 dias mais um resto de 6, então o pagamento é de 21 dias: os 20 dias efetivamente servidos e um dia extra. Uma semana completa de 7 dias é paga como 7 dias.</p>
+  <h2>Meio dia de serviço de reserva</h2>
+  <p>Para meio dia de serviço, de até 6 horas incluindo o deslocamento, é pago metade do pagamento diário. O pagamento só é feito com autorização especial do exército. Na calculadora, informe os meios dias em um campo separado.</p>
+  <h2>Pagamento de reserva para autônomos</h2>
+  <p>Para o autônomo, o pagamento é calculado a partir das antecipações informadas ao Bituach Leumi nos três meses antes do serviço, divididas por 90. A base mensal da antecipação é sua renda bruta anual dividida por 12: uma renda de ₪27.000 por ano, por exemplo, corresponde a uma base de antecipação de ₪2.250 por mês. Quando chegar a avaliação de imposto do ano, o pagamento é recalculado. Além do pagamento, o autônomo recebe uma compensação de 25%, e o pagamento e a compensação juntos não ultrapassam o pagamento máximo. A calculadora calcula tanto a compensação quanto o teto.</p>
+  <h2>Exemplos de pagamento de reserva por salário</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Modo</th><th scope="col">Pagamento diário</th><th scope="col">20 dias (21 pagos)</th></tr></thead><tbody><tr><td>Estudante</td><td>328.76 ₪</td><td>6,903.96 ₪</td></tr><tr><td>Salário ₪10.000</td><td>333.33 ₪</td><td>7,000 ₪</td></tr><tr><td>Salário ₪15.000</td><td>500 ₪</td><td>10,500 ₪</td></tr><tr><td>Salário ₪25.000</td><td>833.33 ₪</td><td>17,500 ₪</td></tr><tr><td>Salário ₪60.000</td><td>₪1.730,33 (teto)</td><td>36,336.93 ₪</td></tr></tbody></table>
+  <h2>Quem paga e quando</h2>
+  <p>Para os empregados, o empregador paga o pagamento de reserva junto com o salário e é reembolsado pelo Bituach Leumi. Os autônomos, estudantes e quem não trabalha enviam a declaração e recebem diretamente. O pagamento está sujeito a imposto de renda e contribuições previdenciárias, então o valor líquido é menor que o número da calculadora. Você pode estimar o líquido com <a href="/kesef/bruto-neto/">Calculadora de bruto para líquido</a>.</p>
+  <h2>Auxílios adicionais para reservistas</h2>
+  <p>Além do pagamento do Bituach Leumi, reservistas que servem por longos períodos têm direito a auxílios e benefícios adicionais do Estado e das FDI, conforme o número de dias e o período. Os valores e as condições mudam com decisões do governo, por isso não estão incluídos nesta calculadora. Consulte no site de reservas das FDI e no site do Bituach Leumi.</p>
+  <h2>Mais ferramentas para reservistas</h2>
+  <p>Antes de se apresentar para um período de serviço, vale revisar a <a href="/kelim/miluim/tziyud/">lista do que levar para a reserva</a> e deixar para sua família uma <a href="/kelim/miluim/bait/">ficha com informações da casa</a>. Se você está sendo desligado do serviço obrigatório, pode calcular seu <a href="/kelim/miluim/maanak-shichrur/">auxílio e depósito de desligamento</a>, e para conferir seu holerite ao voltar ao trabalho, use o <a href="/kesef/tlush/">verificador de holerite</a>. Todas as ferramentas estão na <a href="/kelim/miluim/">página de exército e serviço de reserva</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Dados baseados no site do Instituto de Seguro Nacional: a página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx" rel="noopener" target="_blank">Valor do pagamento</a> (valores a partir de 1º de janeiro de 2026), a página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/hefreshimLeatzmayi.aspx" rel="noopener" target="_blank">Compensação para trabalhadores autônomos</a> e a página <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Pagamento de reserva</a>. Foram conferidos em 3 de dezembro de 2026. Há também uma <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/Calculator.aspx" rel="noopener" target="_blank">calculadora do Bituach Leumi</a>.</p>
+  <p>A calculadora é grátis, ilimitada, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Ela faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa sem fins lucrativos de chéssed (bondade).</p>
+  <p>Alguém da sua unidade ou da família se sente mais à vontade em russo? <a href="/kelim/miluim/ru/" hreflang="ru">Calculadora e guia de reserva em russo</a> (<span lang="ru" dir="ltr">милуим на русском</span>).</p>
+<p><a class="gold" href="/kelim/miluim/maanak/">Auxílio miluim do Fundo de Assistência</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto se paga por dia de serviço de reserva em 2026?</summary><p>Seu salário bruto dos 3 meses antes do serviço dividido por 90, no mínimo ₪328,76 e no máximo ₪1.730,33 por dia. Um salário de ₪15.000 por mês dá ₪500 por dia.</p></details>
+  <details><summary>O que é o adicional de 40% no pagamento de reserva?</summary><p>Dias extras com base no resto da divisão dos dias de serviço por 7: 0,4 dia para cada dia de resto até 5, e um dia para resto de 6. Assim, 20 dias de serviço são pagos como 21.</p></details>
+  <details><summary>Quais são o pagamento mínimo e máximo de reserva?</summary><p>Mínimo de ₪328,76 por dia (₪9.863 por mês) e máximo de ₪1.730,33 por dia (₪51.910 por mês), a partir de 1º de janeiro de 2026.</p></details>
+  <details><summary>Quanto recebe um estudante pelo serviço de reserva?</summary><p>Um estudante, ou quem não trabalhava antes do serviço, recebe o valor mínimo, ₪328,76 por dia, mais os dias extras.</p></details>
+  <details><summary>Como é calculado o pagamento de reserva para autônomos?</summary><p>Com base nas antecipações ao Bituach Leumi dos 3 meses antes do serviço divididas por 90, mais 25% de compensação. O pagamento e a compensação juntos não ultrapassam o pagamento máximo.</p></details>
+  <details><summary>O pagamento de reserva é tributável?</summary><p>Sim. Imposto de renda e contribuições previdenciárias são descontados do pagamento, então o valor líquido é menor que o da calculadora.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são salvos?</summary><p>É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

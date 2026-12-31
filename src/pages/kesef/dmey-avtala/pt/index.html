@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_dmey_avtala_pt",
+ "title": "Seguro-desemprego 2026: Calculadora – quanto se recebe e por quantos dias | Ferramentas de Gilad Rachamim",
+ "description": "Quanto de seguro-desemprego você vai receber em 2026, e por quantos dias? Calcule por salário, idade e dependentes.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-dmey-avtala.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto de seguro-desemprego você recebe em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por um dia: 80% do salário diário até a metade do valor básico (₪207,5), depois 50%, 45% e 30% nas faixas acima, para quem tem mais de 28 anos. O teto diário é ₪550,76 nos primeiros 125 dias e ₪367,17 depois disso.\"}}, {\"@type\": \"Question\", \"name\": \"Como é calculado o salário diário para o seguro-desemprego?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Some o salário bruto dos 6 meses completos anteriores ao cadastro no Serviço de Emprego e divida por 150. Você também pode tirar a média mensal e dividir por 25; o resultado é o mesmo.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos dias de seguro-desemprego eu tenho direito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende da idade e dos dependentes. Quem tem de 28 a 35 anos com até 2 dependentes recebe 100 dias; acima de 45 anos, 175. Com 3 ou mais dependentes: 138 dias até 35 anos e 175 acima disso.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo preciso trabalhar para receber o seguro-desemprego?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pelo menos 12 meses dentro dos 18 meses anteriores ao cadastro no Serviço de Emprego. Não precisam ser consecutivos nem com um único empregador.\"}}, {\"@type\": \"Question\", \"name\": \"O valor que a calculadora mostra é líquido ou bruto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bruto, antes dos descontos. O imposto de renda (a menos que você tenha isenção), o Seguro Nacional e o seguro de saúde são retidos do seguro-desemprego, então o valor na sua conta é menor.\"}}, {\"@type\": \"Question\", \"name\": \"Há período de carência antes de os pagamentos começarem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A calculadora não calcula período de carência, e ele não aparece nas páginas que verificamos. A data do pagamento é definida pelo Seguro Nacional após o pedido.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Grátis, ilimitada, sem cadastro e sem anúncios. O cálculo roda no seu navegador, e o salário que você digitou não é enviado a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-dmey-avtala-pt.js\" defer></script>",
+ "og_title": "Quanto de seguro-desemprego você tem direito a receber?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas financeiras – Orçamento | Gilad Rachamim",
+   "/kesef/pt/"
+  ],
+  [
+   "Calculadora de seguro-desemprego",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Seguro-desemprego 2026 – Calculadora</h1>
+  <p class="sub">Informe seu salário mensal e sua idade para ver quanto de seguro-desemprego você recebe por dia, por quantos dias e o total. Bruto, antes dos descontos.</p>
+</header>
+
+<div class="tool" id="av-tool">
+  <div class="field"><label for="av-monthly">Salário bruto médio mensal dos últimos 6 meses (₪)</label><input id="av-monthly" type="text" inputmode="decimal" autocomplete="off" value="12000" dir="ltr" aria-describedby="av-monthly-h"><small id="av-monthly-h">A média dos 6 meses completos antes do registro no Serviço de Emprego, conforme mostram seus contracheques.</small></div>
+  <div class="ns-chips" id="av-quick" role="group" aria-label="Exemplos de salários"><button type="button" data-v="6000">6,000</button><button type="button" data-v="9000">9,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="av-age">Sua idade</label><input id="av-age" type="text" inputmode="numeric" autocomplete="off" value="35" dir="ltr"></div>
+    <div class="field"><label for="av-months">Meses trabalhados nos últimos 18 meses</label><input id="av-months" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr"></div>
+  </div>
+  <div class="ns-chips" id="av-deps" role="group" aria-label="Número de dependentes"><button type="button" data-d="2" aria-pressed="true">Até 2 dependentes</button><button type="button" data-d="3" aria-pressed="false">3 ou mais dependentes</button></div>
+  <p id="av-warn" class="ma-note" role="alert" hidden></p>
+  <div id="av-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Seguro-desemprego por dia, bruto:</span><br><b class="ns-big" id="av-day"></b><br><span id="av-day-sub"></span></div>
+    <div class="av-kpi"><div><span>Salário diário</span><b id="av-wage"></b></div><div><span>Dias de direito</span><b id="av-days"></b></div><div><span>Total de até</span><b id="av-total"></b></div></div>
+    <p class="av-month">Aproximadamente <b id="av-month"></b> por mês, com base em 25 dias. Antes dos descontos de imposto de renda, Bituach Leumi e seguro de saúde.</p>
+    <p class="ma-note" id="av-late" hidden></p>
+    <p class="av-actions"><button type="button" class="btn btn-line btn-sm" id="av-copy">Copiar o resultado</button> <span id="av-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa, bruta antes dos descontos, com base no site do Instituto Nacional de Seguro. O valor real é determinado pelo Bituach Leumi. Não é aconselhamento jurídico.</p>
+  <p class="disclaimer">Atualizado para 2026. Atualizaremos os valores de 2027 assim que forem oficialmente publicados.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de seguro-desemprego 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/bruto-neto/">💼 Do bruto ao líquido</a> · <a href="/kesef/pitzuyim-pitorin/">📄 Indenização por demissão</a> · <a href="/kesef/hodaa-mukdemet/">⏳ Aviso prévio</a> · <a href="/kesef/pidyon-chufsha/">🌴 Pagamento de férias</a> · <a href="/kesef/nekudot-zikui/">Pontos de crédito tributário</a> · <a href="/kesef/">Todas as ferramentas financeiras</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de seguro-desemprego 2026: quanto e por quanto tempo</h2>
+  <p>Se você foi demitido ou terminou um trabalho e está registrado no Serviço de Emprego, pode receber seguro-desemprego do Instituto Nacional de Seguro. O valor depende do que você ganhou nos últimos 6 meses, da sua idade e do número de dependentes. A calculadora acima calcula o valor diário e o número de dias pelas regras de 2026, e também mostra quanto você vai receber no total.</p>
+  <p>O valor mostrado é <b>bruto</b>, antes dos descontos. É apenas uma estimativa: o valor efetivamente pago é determinado pelo Bituach Leumi após você fazer o pedido.</p>
+  <h2>Quem tem direito ao seguro-desemprego</h2>
+  <p>O direito começa aos 20 anos e termina antes dos 67. Você precisa se registrar no Serviço de Emprego e comprovar um período de qualificação: pelo menos 12 meses de trabalho dos 18 meses anteriores ao registro. Os meses não precisam ser consecutivos nem com um único empregador. Parte de um mês conta como mês completo. Se você trabalhou menos de 12 meses, a calculadora mostrará uma explicação, e os valores serão apenas ilustrativos.</p>
+  <h3>O valor diário básico em 2026</h3>
+  <p>A partir de 1º de janeiro de 2026, o valor diário básico é de 415 ₪ (antes, 406 ₪). Ele determina as faixas e o teto do benefício.</p>
+  <h2>Como é calculado o seguro-desemprego diário</h2>
+  <p>Primeiro, calcula-se o salário diário: o total bruto dos últimos 6 meses dividido por 150, ou seja, a média mensal dividida por 25. Depois ele é dividido em faixas, e de cada uma se aplica um percentual diferente:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Parte do salário diário</th><th scope="col">Idade 28 anos ou mais</th><th scope="col">Menos de 28 anos</th></tr></thead><tbody><tr><td>Até 207,5 ₪ (metade do valor básico)</td><td>80%</td><td>60%</td></tr><tr><td>207,5 a 311,25 ₪</td><td>50%</td><td>40%</td></tr><tr><td>311,25 a 415 ₪</td><td>45%</td><td>35%</td></tr><tr><td>415 a 2.075 ₪ (5 vezes o valor básico)</td><td>30%</td><td>25%</td></tr></tbody></table>
+  <p>Um exemplo do site do Seguro Nacional (Bituach Leumi): salário diário de ₪450 e idade 28 anos ou mais. 166,00 + 51,87 + 46,68 + 10,50, totalizando ₪275,05 por dia.</p>
+  <h2>Teto do seguro-desemprego</h2>
+  <p>O benefício diário não pode ultrapassar um teto: ₪550,76 nos primeiros 125 dias, e ₪367,17 a partir do dia 126. Para a maioria dos salários altos, o teto é o que determina o valor. Salários diários acima de 5 vezes o valor básico (₪2.075) não entram na fórmula, e de todo modo o teto diário é menor do que a fórmula daria para esse salário.</p>
+  <h2>Quantos dias você recebe: tabela de período de direito</h2>
+  <p>Número de dias por idade e número de dependentes:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Idade</th><th scope="col">Até 2 dependentes</th><th scope="col">3 ou mais dependentes</th></tr></thead><tbody><tr><td>Menos de 25</td><td>50</td><td>138</td></tr><tr><td>25 a menos de 28</td><td>67</td><td>138</td></tr><tr><td>28 a menos de 35</td><td>100</td><td>138</td></tr><tr><td>35 a menos de 45</td><td>138</td><td>175</td></tr><tr><td>45 ou mais</td><td>175</td><td>175</td></tr></tbody></table>
+  <p>Os dias devem ser usados em até 12 meses a partir do início do mês em que você se registrou. Mulheres de 57 a 67 anos nascidas em 1.1.1960 ou depois têm direito a mais dias, até 300. A calculadora não calcula o caso delas, então devem consultar o Instituto Nacional de Seguro.</p>
+  <h2>Exemplos por salário</h2>
+  <p>Um trabalhador de 35 anos com até 2 dependentes, 138 dias de elegibilidade:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Salário médio mensal</th><th scope="col">Seguro-desemprego por dia</th><th scope="col">Por mês (25 dias)</th><th scope="col">Total</th></tr></thead><tbody><tr><td>6,000 ₪</td><td>182.25 ₪</td><td>4,556 ₪</td><td>25,151 ₪</td></tr><tr><td>9,000 ₪</td><td>239.81 ₪</td><td>5,995 ₪</td><td>33,094 ₪</td></tr><tr><td>12,000 ₪</td><td>284.06 ₪</td><td>7,102 ₪</td><td>39,201 ₪</td></tr><tr><td>15,000 ₪</td><td>320.06 ₪</td><td>8,002 ₪</td><td>44,169 ₪</td></tr><tr><td>20,000 ₪</td><td>380.06 ₪</td><td>9,502 ₪</td><td>52,281 ₪</td></tr></tbody></table>
+  <h2>O que é descontado do seguro-desemprego</h2>
+  <p>O valor calculado é bruto. O imposto de renda é retido do seguro-desemprego, a menos que você tenha isenção ou coordenação tributária, assim como as contribuições para o Seguro Nacional e o seguro de saúde. Renda de trabalho durante o desemprego reduz o benefício. As alíquotas de desconto dependem da sua situação, por isso a calculadora não as calcula. Para estimar o que chegará à sua conta, você pode comparar com a calculadora <a href="/kesef/bruto-neto/">Bruto para líquido</a>.</p>
+  <h2>Quando você não recebe: recusa de emprego e outros casos</h2>
+  <p>Quem recusar uma oferta de emprego adequada ou não cooperar com o Serviço de Emprego pode ser penalizado: o benefício é reduzido em 30 dias e o direito fica bloqueado por 90 dias. Quem tem menos de 40 anos e apresentou vários pedidos em quatro anos tem o total de dias limitado. As condições completas estão nas páginas do Seguro Nacional, e você também pode ver as regras sobre demissão e indenização em <a href="/kesef/pitzuyim-pitorin/">Calculadora de indenização</a> e em <a href="/kesef/hodaa-mukdemet/">Calculadora de aviso prévio</a>.</p>
+  <h3>O que a calculadora não inclui</h3>
+  <p>A calculadora não inclui período de carência, descontos, o pagamento de autônomos ou reservistas, mulheres de 57 a 67 anos, casos de vários pedidos em quatro anos nem reduções por recusa de emprego. Se você se encaixa em algum desses casos, consulte o Instituto do Seguro Nacional.</p>
+  <h3>Como dar entrada no pedido</h3>
+  <p>Primeiro, cadastre-se no Serviço de Emprego e depois faça o pedido no site do Instituto do Seguro Nacional, com os holerites dos últimos 6 meses. Quando o seu trabalho terminar, verifique também quanto você tem a receber em <a href="/kesef/pidyon-chufsha/">Pagamento de férias</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Valores de acordo com o site do <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/hisuv.aspx" rel="noopener" target="_blank">Instituto do Seguro Nacional: cálculo do seguro-desemprego</a>, a página <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx" rel="noopener" target="_blank">Período de elegibilidade</a>, a página <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx" rel="noopener" target="_blank">Condições de elegibilidade</a> e a circular de benefícios de 2026. Foram verificados em 2 de dezembro de 2026. Se os valores mudarem ao longo do ano, use os valores do site do Seguro Nacional.</p>
+  <p>A calculadora é grátis, ilimitada, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Ela faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa sem fins lucrativos de chéssed (bondade).</p>
+<p><a class="gold" href="/kesef/siyua-schar-dira/">Auxílio aluguel: verifique as condições</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto de seguro-desemprego você recebe em 2026?</summary><p>Por um dia: 80% do salário diário até a metade do valor básico (₪207,5), depois 50%, 45% e 30% nas faixas acima, para quem tem mais de 28 anos. O teto diário é ₪550,76 nos primeiros 125 dias e ₪367,17 depois disso.</p></details>
+  <details><summary>Como é calculado o salário diário para o seguro-desemprego?</summary><p>Some o salário bruto dos 6 meses completos anteriores ao cadastro no Serviço de Emprego e divida por 150. Você também pode tirar a média mensal e dividir por 25; o resultado é o mesmo.</p></details>
+  <details><summary>Quantos dias de seguro-desemprego eu tenho direito?</summary><p>Depende da idade e dos dependentes. Quem tem de 28 a 35 anos com até 2 dependentes recebe 100 dias; acima de 45 anos, 175. Com 3 ou mais dependentes: 138 dias até 35 anos e 175 acima disso.</p></details>
+  <details><summary>Quanto tempo preciso trabalhar para receber o seguro-desemprego?</summary><p>Pelo menos 12 meses dentro dos 18 meses anteriores ao cadastro no Serviço de Emprego. Não precisam ser consecutivos nem com um único empregador.</p></details>
+  <details><summary>O valor que a calculadora mostra é líquido ou bruto?</summary><p>Bruto, antes dos descontos. O imposto de renda (a menos que você tenha isenção), o Seguro Nacional e o seguro de saúde são retidos do seguro-desemprego, então o valor na sua conta é menor.</p></details>
+  <details><summary>Há período de carência antes de os pagamentos começarem?</summary><p>A calculadora não calcula período de carência, e ele não aparece nas páginas que verificamos. A data do pagamento é definida pelo Seguro Nacional após o pedido.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são salvos?</summary><p>Grátis, ilimitada, sem cadastro e sem anúncios. O cálculo roda no seu navegador, e o salário que você digitou não é enviado a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

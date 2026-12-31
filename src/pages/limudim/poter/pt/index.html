@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "poter_pt",
+ "title": "Bagrut Math Solver: passo a passo | Ferramentas de estudo",
+ "description": "Solucionador de questões de matemática do Bagrut: digite, fotografe ou fale a questão de 3, 4 ou 5 unidades e receba a solução completa: parte por parte, com a fórmula e a substituição.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Posso fotografar a questão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você pode fotografar a questão da página, digitá-la ou falá-la em voz alta.\"}}, {\"@type\": \"Question\", \"name\": \"As soluções estão sempre corretas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nem sempre. O Solver usa inteligência artificial, por isso cada solução é verificada duas vezes e recebe uma marca: ✓ Verificada, ou ⚠️ Confira com seu professor.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para receber uma solução?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma questão longa leva de um a alguns minutos, porque é resolvida e depois verificada. O ideal é manter a tela ligada.\"}}, {\"@type\": \"Question\", \"name\": \"O Solver é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, grátis e sem cadastro. Há uma cota diária gratuita e, quando ela acaba, você pode tentar de novo mais tarde.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas questões posso perguntar por dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 12 questões por dia por dispositivo, para que o serviço possa continuar gratuito para todos.\"}}, {\"@type\": \"Question\", \"name\": \"Posso usar o Solver durante o Bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. No Bagrut não é permitido usar celular, e só é permitida uma calculadora científica sem gráficos. O Solver serve para estudar em casa.\"}}, {\"@type\": \"Question\", \"name\": \"O Solver funciona para 3, 4 e 5 unidades?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha no topo da ferramenta quantas unidades você estuda e digite a questão.\"}}, {\"@type\": \"Question\", \"name\": \"E se minha resposta for diferente da do Solver?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Veja a solução completa e encontre o passo em que as duas se separam. Se a solução foi marcada como \\\"Confira com seu professor\\\", pergunte ao seu professor.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-poter-pt.js\"></script>",
+ "og_title": "O Solver – questões de matemática do Bagrut com todos os passos",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora do Bagrut",
+   "/limudim/machshevon/pt/"
+  ],
+  [
+   "O Resolvedor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Solucionador do Bagrut de matemática: The Solver, com todos os passos</h1>
+  <p class="sub">Digite uma questão, até a mais difícil, e receba a solução completa, como você escreveria no caderno: parte por parte, com a fórmula, a substituição, o cálculo e a resposta. Cada solução é verificada duas vezes antes de chegar até você.</p>
+</header>
+
+<div class="tool" id="pt-app">
+  <div class="cx-exam" role="note">
+    <b>Para aprender, não para a prova.</b> Aqui você aprende a resolver e depois resolve sozinho. Na prova do Bagrut, só é permitida uma calculadora científica <b>não gráfica</b>, e celulares não são permitidos.
+    O Solver usa inteligência artificial. Ele é muito bom, mas não é perfeito, por isso cada solução é verificada e recebe uma marcação: <b>✓ Verificada</b> ou <b>⚠️ Confirme com seu professor</b>.
+  </div>
+
+  <div class="panel" id="pt-in">
+    <div class="cx-lv" role="group" aria-label="Quantas unidades eu estudo">
+      <span>Eu estudo:</span><button type="button" data-lv="3">3 unidades</button><button type="button" data-lv="4">4 unidades</button><button type="button" data-lv="5" class="on">5 unidades</button>
+    </div>
+    <label for="pt-q" class="pt-lbl">A pergunta</label>
+    <textarea id="pt-q" rows="6" placeholder="Digite ou cole a questão, com todas as partes. Por exemplo: Dada a função f(x) = x·ln(2x). a. Encontre o domínio. b. Encontre os pontos de extremo e determine o tipo de cada um."></textarea>
+    <div class="pt-topics" role="group" aria-label="Exemplos por tema">
+      <span>Você pode perguntar sobre qualquer assunto. Um exemplo por tema:</span>
+      <button type="button" data-ex="rakevet">🚆 Movimento e trens</button><button type="button" data-ex="ahuzim">% Porcentagens e juros</button><button type="button" data-ex="mashik">📈 Estudo de funções e tangentes</button><button type="button" data-ex="shetach">▱ Área e integrais</button><button type="button" data-ex="sidra">🔢 Sequências</button><button type="button" data-ex="hastabrut">🎲 Probabilidade</button><button type="button" data-ex="trigo">📐 Trigonometria</button><button type="button" data-ex="avoda">🛠 Razão e trabalho</button>
+    </div>
+    <div class="pt-tools">
+      <label class="btn pt-photo" for="pt-file">📷 Foto da questão</label>
+      <input type="file" id="pt-file" accept="image/*" hidden>
+      <button type="button" class="btn pt-mic" id="pt-mic" aria-pressed="false">🎤 Diga em voz alta</button>
+    </div>
+    <div class="pt-img" id="pt-img" hidden>
+      <img id="pt-imgp" alt="A foto da questão">
+      <button type="button" class="linkish" id="pt-imgx">Remover a foto</button>
+    </div>
+    <p class="note" id="pt-mic-note" hidden></p>
+    <button type="button" class="btn btn-gold pt-go" id="pt-go">Resolver com todos os passos</button>
+    <p class="note pt-demo">Quer ver como fica? <button type="button" class="linkish" id="pt-demo">Exemplo: uma questão da prova do Bagrut de verão de 2024 (4 unidades)</button></p>
+  </div>
+
+  <div class="pt-wait" id="pt-wait" hidden aria-live="polite">
+    <div class="pt-spin" aria-hidden="true"></div>
+    <p id="pt-stage">Lendo a questão…</p>
+    <ol class="pt-stages" id="pt-stages">
+      <li data-s="0">Lendo a questão</li>
+      <li data-s="1">Resolvendo parte por parte</li>
+      <li data-s="2">A calculadora substitui os valores e confere os cálculos</li>
+      <li data-s="3">Um segundo verificador resolve de novo e compara</li>
+    </ol>
+    <p class="note">Uma questão longa leva de um a alguns minutos. Vale a espera, porque é isso que torna a verificação completa. O ideal é manter a tela acesa.</p>
+  </div>
+
+  <p class="pt-err" id="pt-err" role="alert" hidden></p>
+
+  <div id="pt-out" aria-live="polite"></div>
+
+  <details class="panel pt-how">
+    <summary><b>Como o Solver verifica a si mesmo?</b></summary>
+    <ol class="cx-steps">
+      <li><b>Primeiro resolvedor</b> Escreve a solução completa e, para cada parte, faz verificações em notação de calculadora: substituição da solução na equação, derivada e integral.</li>
+      <li><b>A calculadora</b> Faz as verificações por conta própria, com números, sem inteligência artificial. Por exemplo: substitui o x encontrado e confirma que o resultado é 0, ou verifica a derivada em vários pontos.</li>
+      <li><b>Segundo verificador</b> Resolve a questão de novo, por conta própria, e compara a resposta com cada parte.</li>
+      <li>Se algo não bater, o Solver recebe as observações e verifica de novo. Só quando tudo concordar você verá <b>✓ Verificada</b>.</li>
+    </ol>
+    <p class="note">Testamos o Solver com 12 questões das provas do Bagrut de verão de 2024 e de 2025, de 3, 4 e 5 unidades (problemas com texto, cálculo, funções exponenciais e logarítmicas, trigonometria, vetores, números complexos e geometria analítica). O Solver recebeu uma foto de cada questão e chegou à resposta correta em todas as partes. Mesmo assim, nem “Verificada” é garantia. Se você obtiver uma resposta diferente, é uma boa oportunidade para perguntar ao seu professor.</p>
+  </details>
+
+  <p class="note pt-priv">Nenhum dado sobre quem perguntou é salvo. Uma solução aprovada na verificação (✓) fica salva junto com a questão, então quem perguntar de novo recebe a resposta na hora. Também é salva uma contagem diária, para que o serviço possa continuar gratuito para todos: até 12 questões por dia por dispositivo. Quer resolver sozinho, com cada passo verificado? <a class="gold" href="/limudim/machberet/">O caderno</a> verifica cada linha e dá dicas. Quer treinar sem inteligência artificial? <a class="gold" href="/limudim/machshevon/">A calculadora do bagrut</a> Um resolvedor de equações passo a passo, e <a class="gold" href="/limudim/maslul/">My Track</a> treina com você passo a passo.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um resolvedor de questões de matemática do Bagrut, para estudar em casa</h2>
+  <p>O Solver foi criado para estudantes que se preparam para a prova de matemática do Bagrut de 3, 4 ou 5 unidades e travaram em uma questão inteira: um problema de movimento, estudo de funções, probabilidade, sequências ou trigonometria. Digite a questão, fotografe-a da página ou diga em voz alta, e receba uma solução como você escreveria no caderno: para cada parte, a fórmula, a substituição, o cálculo e a resposta.</p>
+  <h3>Como o Solver se verifica</h3>
+  <p>O Solver usa inteligência artificial, então não confia em si mesmo. A calculadora substitui as respostas e confere os cálculos numericamente, e um segundo verificador resolve a questão de novo e compara. Uma solução que passa em todas as verificações recebe ✓ Verificada; se algo não bateu, você verá ⚠️ Confirme com seu professor. Uma questão longa leva de um a alguns minutos. Há uma cota diária gratuita e, às vezes, o Solver está ocupado e pede que você tente de novo mais tarde.</p>
+  <h3>Como aprender bem com um solucionador</h3>
+  <p>O melhor é tentar sozinho primeiro e só depois abrir a solução e comparar. Quando você entender, resolva uma questão parecida sem ajuda. O Solver serve para estudar, não para a prova: no Bagrut não é permitido usar celular, e só é permitida uma calculadora científica sem gráficos.</p>
+  <h3>Para pais e professores</h3>
+  <p>Um pai ou uma mãe que não se lembra da matéria pode acompanhar a solução com o filho passo a passo e perguntar por que cada passo está correto. Professores podem usar o Solver para preparar a solução de uma questão de uma prova antiga e conferi-la antes de entregar à turma. Quer ver como é antes de experimentar? A página tem um exemplo completo, uma questão do Bagrut de verão de 2024 de 4 unidades, com todas as partes.</p>
+  <h3>Conferindo uma solução que você escreveu</h3>
+  <p>Resolveu sozinho e quer saber se acertou? Digite a questão e compare sua resposta com a resposta de cada parte. Se a sua for diferente, veja a solução completa e procure onde as duas se separam: normalmente é um erro de sinal, substituição na fórmula errada ou esquecimento do domínio. Se você quiser que cada linha que escrever seja conferida, vai encontrar isso em <a class="gold" href="/limudim/machberet/">machberet (caderno)</a>, que dá uma dica em vez da resposta.</p>
+  <h3>Quais questões podem ser resolvidas</h3>
+  <p>Você pode perguntar sobre qualquer tema do currículo: problemas de movimento e trabalho, porcentagens e juros, progressões aritméticas e geométricas, probabilidade, trigonometria, análise de funções com derivadas e tangentes, e áreas com integrais. Em 5 unidades, também vetores, números complexos e geometria analítica. Abaixo da caixa de perguntas há um exemplo de cada tema, e clicar nele preenche uma questão de exemplo.</p>
+  <h3>Como digitar uma questão para ela ser bem resolvida</h3>
+  <p>O mais importante: digite a questão inteira, com todos os dados e todas as partes, porque a parte b geralmente depende da resposta da parte a. Em uma foto, deixe a página reta e bem iluminada, e certifique-se de que a questão inteira aparece na imagem. Ao digitar, escreva potências com ^, por exemplo x^2, e raiz quadrada como sqrt. E escolha no topo quantas unidades você estuda, para a solução corresponder à sua matéria.</p>
+  <h3>Resolvendo questões de matemática do Bagrut antes da prova</h3>
+  <p>Nas semanas antes do Bagrut, muitos alunos resolvem provas de anos anteriores. É aqui que o Solver ajuda: resolva uma questão da prova sozinho e depois digite no Solver aquelas em que você travou, para aprender o método. Depois, volte à mesma questão um ou dois dias depois e resolva de novo sem ajuda. Assim você percebe se o método realmente ficou. O serviço é grátis, sem cadastro e sem anúncios, com uma cota diária por dispositivo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Posso fotografar a questão?</summary><p>Sim. Você pode fotografar a questão da página, digitá-la ou falá-la em voz alta.</p></details>
+  <details><summary>As soluções estão sempre corretas?</summary><p>Nem sempre. O Solver usa inteligência artificial, por isso cada solução é verificada duas vezes e recebe uma marca: ✓ Verificada, ou ⚠️ Confira com seu professor.</p></details>
+  <details><summary>Quanto tempo leva para receber uma solução?</summary><p>Uma questão longa leva de um a alguns minutos, porque é resolvida e depois verificada. O ideal é manter a tela ligada.</p></details>
+  <details><summary>O Solver é grátis?</summary><p>Sim, grátis e sem cadastro. Há uma cota diária gratuita e, quando ela acaba, você pode tentar de novo mais tarde.</p></details>
+  <details><summary>Quantas questões posso perguntar por dia?</summary><p>Até 12 questões por dia por dispositivo, para que o serviço possa continuar gratuito para todos.</p></details>
+  <details><summary>Posso usar o Solver durante o Bagrut?</summary><p>Não. No Bagrut não é permitido usar celular, e só é permitida uma calculadora científica sem gráficos. O Solver serve para estudar em casa.</p></details>
+  <details><summary>O Solver funciona para 3, 4 e 5 unidades?</summary><p>Sim. Escolha no topo da ferramenta quantas unidades você estuda e digite a questão.</p></details>
+  <details><summary>E se minha resposta for diferente da do Solver?</summary><p>Veja a solução completa e encontre o passo em que as duas se separam. Se a solução foi marcada como "Confira com seu professor", pergunte ao seu professor.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->

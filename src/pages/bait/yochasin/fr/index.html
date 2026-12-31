@@ -1,0 +1,136 @@
+<!--meta {
+ "site": "bait",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_yochasin_fr",
+ "title": "Arbre généalogique gratuit illimité | Outils famille",
+ "description": "Arbre généalogique en hébreu : dates hébraïques, rappels de azkara (yahrzeit) et impression. Créez votre arbre dès maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/yochasin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"L'arbre généalogique est-il vraiment gratuit et sans limite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il n'y a aucune limite sur le nombre de personnes, pas d'inscription, pas de publicité et pas d'offre payante. L'outil fait partie d'un projet de hessed (bienfaisance).\"}}, {\"@type\": \"Question\", \"name\": \"Où mon arbre généalogique est-il enregistré ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement dans le navigateur de votre appareil. Aucun nom et aucune date ne sont envoyés à un serveur. C'est pourquoi il est important de télécharger de temps en temps un fichier de sauvegarde : effacer les données de votre navigateur efface aussi l'arbre.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je transférer ici un arbre venant d'un autre logiciel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La plupart des logiciels et sites de généalogie permettent d'exporter un fichier GEDCOM (avec l'extension .ged). Chargez-le ici avec le bouton de chargement de fichier. Attention : les photos et documents ne sont pas transférés dans ce type de fichier.\"}}, {\"@type\": \"Question\", \"name\": \"Comment la date du yahrzeit est-elle calculée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon le calendrier hébraïque, à partir de la date de décès saisie. Si le décès a eu lieu après le coucher du soleil, indiquez-le, car le jour hébraïque avait déjà changé. Pour le mois d'Adar, ainsi que pour le 30 Heshvan et le 30 Kislev, les coutumes diffèrent : vous choisissez une coutume, et tout ajustement est expliqué à côté de la date. En cas de doute, interrogez un rabbin.\"}}, {\"@type\": \"Question\", \"name\": \"Comment imprimer l'arbre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur la personne à partir de laquelle vous voulez afficher l'arbre, choisissez le nombre de générations, puis cliquez sur imprimer. L'impression se fait en paysage, et vous pouvez enregistrer en PDF depuis la fenêtre d'impression.\"}}, {\"@type\": \"Question\", \"name\": \"Cela convient-il à un projet « racines » scolaire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez construire l'arbre, rédiger des notes sur chaque personne, voir les dates hébraïques et imprimer. Les récits eux-mêmes, vous les recueillez auprès de vos grands-parents.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je travailler sur l'arbre avec des proches ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque personne travaille sur son propre appareil. Envoyez le fichier de sauvegarde sur WhatsApp, et la personne qui le reçoit le charge. Le chargement remplace l'arbre qu'elle possède, donc une seule personne doit modifier à la fois.\"}}]}</script>",
+ "foot": "<script src=\"/assets/yochasin-luach-fr.js\" defer></script><script src=\"/assets/yochasin-gedcom-fr.js\" defer></script><script src=\"/assets/yochasin-fr.js\" defer></script>",
+ "og_title": "Arbre généalogique hébreu gratuit avec rappels d'azkara",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Arbre généalogique",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Arbre généalogique gratuit en hébreu : créez votre arbre familial</h1>
+  <p class="sub">Ajoutez-vous, papa, maman et les autres : l'arbre se dessine tout seul. Dates hébraïques, rappels de yahrzeits et d'anniversaires, impression et fichier GEDCOM. Sans limite et sans inscription, vos données restent chez vous.</p>
+</header>
+<div class="tool">
+  <div id="yo-empty">
+    <div class="tools">
+      <button class="btn btn-gold" type="button" id="yo-start">Créer mon arbre</button>
+      <button class="btn btn-line" type="button" id="yo-sample">Voir un exemple de famille</button>
+      <label class="btn btn-line yo-file-b">Charger un fichier (GEDCOM ou sauvegarde)<input type="file" class="yo-file" accept=".ged,.json"></label>
+    </div>
+  </div>
+  <div class="mv-banner" id="yo-demo" hidden><p>Ceci est un exemple de famille. Rien n'est enregistré.</p><button class="btn btn-gold btn-sm" type="button" id="yo-demo-end">Quitter l'exemple</button></div>
+  <p id="yo-status" role="status" aria-live="polite"></p>
+  <div id="yo-app" hidden>
+    <div class="row">
+      <label class="no-flex" for="yo-depth">Nombre de générations à afficher</label>
+      <select id="yo-depth" style="flex:0 0 6rem"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="12">Toutes</option></select>
+      <button class="btn btn-line btn-sm" type="button" id="yo-print">Imprimer / PDF</button>
+    </div>
+    <div id="yo-tree"></div>
+    <p class="muted">Cliquez sur une personne pour la placer au centre et lui ajouter des proches.</p>
+    <div id="yo-card"></div>
+    <h2>Rechercher dans l'arbre</h2>
+    <input id="yo-q" type="search" placeholder="Nom..." aria-label="Rechercher par nom" autocomplete="off">
+    <p id="yo-count" class="muted"></p>
+    <div class="chips" id="yo-list"></div>
+    <h2>Prochains yahrzeits et anniversaires</h2>
+    <div class="row">
+      <label class="no-flex" for="yo-days">Période</label>
+      <select id="yo-days" style="flex:0 0 9rem"><option value="30">30 jours</option><option value="90" selected>90 jours</option><option value="365">Un an</option></select>
+      <label class="no-flex" for="yo-minhag">Personnalisée</label>
+      <select id="yo-minhag" style="flex:0 0 9rem"><option value="sefaradi">Séfarade</option><option value="ashkenazi">Ashkénaze</option></select>
+    </div>
+    <ul id="yo-up"></ul>
+    <div class="tools">
+      <button class="btn btn-line btn-sm" type="button" id="yo-ics">Ajouter au calendrier (10 ans)</button>
+    </div>
+    <h2>Sauvegarde et transfert</h2>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="yo-json">Télécharger un fichier de sauvegarde</button>
+      <button class="btn btn-line btn-sm" type="button" id="yo-ged">Télécharger le GEDCOM</button>
+      <label class="btn btn-line btn-sm yo-file-b">Charger un fichier<input type="file" class="yo-file" accept=".ged,.json"></label>
+    </div>
+    <p class="disclaimer">L'arbre n'est enregistré que dans ce navigateur. Téléchargez une sauvegarde après chaque soirée de travail.</p>
+  </div>
+  <dialog id="yo-dlg" aria-labelledby="yo-form-h">
+    <form id="yo-form">
+      <h2 id="yo-form-h">Personne de l'arbre</h2>
+      <label>Prénom <input type="text" name="first" required maxlength="60" autocomplete="off"></label>
+      <label>Nom de famille <input type="text" name="last" maxlength="60" autocomplete="off"></label>
+      <label>Nom de naissance <input type="text" name="maiden" maxlength="60" autocomplete="off"></label>
+      <label>Sexe <select name="sex"><option value="">Inconnu</option><option value="m">Homme</option><option value="f">Femme</option></select></label>
+      <label>Date de naissance <input type="date" name="birth" min="1600-01-01"></label>
+    <label>Vous ne connaissez pas la date complète ? Indiquez seulement l'année <input type="text" name="birthyear" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+    <label class="yo-check"><input type="checkbox" name="birthsun"> Après le coucher du soleil</label>
+    <label>Lieu <input type="text" name="birthplace" maxlength="80" autocomplete="off"></label>
+      <label class="yo-check"><input type="checkbox" name="dead"> Défunt</label>
+      <fieldset id="yo-death" hidden><label>Date de décès <input type="date" name="death" min="1600-01-01"></label>
+    <label>Vous ne connaissez pas la date complète ? Indiquez seulement l'année <input type="text" name="deathyear" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+    <label class="yo-check"><input type="checkbox" name="deathsun"> Après le coucher du soleil</label>
+    <label>Lieu <input type="text" name="deathplace" maxlength="80" autocomplete="off"></label></fieldset>
+      <label>Récits et notes <textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+      <div class="tools">
+        <button class="btn btn-gold" type="submit">Enregistrer</button>
+        <button class="btn btn-line" type="button" id="yo-cancel">Annuler</button>
+        <button class="btn btn-line" type="button" id="yo-del">Supprimer</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<section class="k-sec seo-txt" aria-labelledby="yo-s1">
+  <h2 id="yo-s1">Comment construire un arbre généalogique : quatre étapes</h2>
+  <h3>Commencez par vous-même</h3>
+  <p>Cliquez sur « Créer mon arbre » et saisissez votre nom et votre date de naissance. C'est la première personne, à partir de qui tout se ramifie. Vous n'êtes pas obligé de tout remplir : un prénom suffit, le reste peut être complété plus tard.</p>
+  <h3>Ajoutez génération après génération</h3>
+  <p>Cliquez sur une personne de l'arbre, puis sur « + Père », « + Mère », « + Conjoint », « + Enfant » ou « + Frère/Sœur ». Le nom de famille est copié automatiquement lorsque c'est approprié. L'arbre est redessiné à chaque ajout, de droite à gauche, avec le premier-né à droite.</p>
+  <h3>Interrogez les grands-parents</h3>
+  <p>C'est la partie que vous ne pourrez pas compléter plus tard. Demandez où ils sont nés, comment s'appelaient leurs parents, quel métier ils ont exercé, en l'honneur de qui ils ont été nommés, comment ils sont arrivés en Israël. Notez les récits dans le champ notes de chaque personne, avec leurs propres mots. Il est aussi intéressant d'enregistrer la conversation sur votre téléphone, avec leur accord.</p>
+  <h3>Imprimer et conserver</h3>
+  <p>Choisissez la personne au centre et le nombre de générations, puis imprimez ou enregistrez en PDF. Téléchargez ensuite un fichier de sauvegarde et envoyez-le-vous.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s2">
+  <h2 id="yo-s2">Arbre généalogique avec dates hébraïques et yahrzeits</h2>
+  <p>La plupart des outils de généalogie n'utilisent que les dates grégoriennes. Ici, chaque date complète est aussi affichée en date hébraïque. Pour un défunt, vous recevez un rappel de yahrzeit au jour hébraïque, et la liste des prochains yahrzeits indique qui et quand. En un clic, vous téléchargez un fichier pour le calendrier de votre téléphone, avec les yahrzeits et les anniversaires des dix prochaines années.</p>
+  <p>Selon les coutumes, certains cas diffèrent : un décès au mois d'Adar, le 30 Heshvan ou le 30 Kislev. Choisissez la coutume séfarade ou ashkénaze, et l'ajustement est expliqué à côté de la date. Il s'agit d'une aide, non d'une décision halakhique. Pour une annonce de yahrzeit mise en page à partager, il existe <a class="gold" href="/kodesh/azkara/">une annonce de yahrzeit et de shloshim</a>, et pour vérifier une seule date, il existe <a class="gold" href="/kodesh/taarichim/">convertisseur de dates hébraïques et grégoriennes</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s6">
+  <h2 id="yo-s6">Comment imprimer l'arbre généalogique</h2>
+  <p>Choisissez la personne au centre et le nombre de générations à afficher, puis cliquez sur « Imprimer / PDF ». L'arbre s'imprime en paysage et se réduit pour tenir sur une page. Un arbre très grand sortira en petits caractères : il vaut mieux imprimer chaque branche séparément, une fois avec le grand-père paternel au centre et une fois avec le grand-père maternel. Pour l'accrocher au mur, vous pouvez l'enregistrer en PDF et le faire imprimer sur grand format chez un imprimeur.</p>
+  <p>Vous voulez une page mise en forme, vierge ou avec les noms ? Il existe des modèles <a class="gold" href="/bait/etz-mishpacha-lehadpasa/">Arbre généalogique à imprimer</a> à trois, quatre et cinq générations, qui importent les noms de votre arbre.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s3">
+  <h2 id="yo-s3">Projet « racines » à l'école</h2>
+  <p>Un projet « racines » scolaire demande en général un arbre de trois ou quatre générations, un entretien avec les membres âgés de la famille, un récit sur le pays d'origine et l'alyah, ainsi que des photos ou un objet de famille. Préparez ici l'arbre et les dates, imprimez en paysage et joignez-le au projet. Les consignes exactes sont fixées par l'école : lisez d'abord les instructions que vous avez reçues.</p>
+  <p>Il est utile de commencer tôt : il faut coordonner les proches et retrouver de vieilles photos.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s4">
+  <h2 id="yo-s4">Vie privée : ce qui est enregistré et où</h2>
+  <p>Un arbre généalogique contient beaucoup de données personnelles, y compris celles de personnes qui n'ont jamais demandé à figurer sur un site. C'est pourquoi l'outil n'envoie rien : les données sont enregistrées uniquement dans votre navigateur. Cela signifie aussi que personne ne peut les restaurer si l'appareil est perdu ou si les données du navigateur sont effacées, d'où l'importance des sauvegardes.</p>
+  <p>Avant d'envoyer le fichier à qui que ce soit, rappelez-vous qu'il contient les dates de naissance et les noms de jeune fille ou anciens noms de famille. Envoyez-le uniquement à des membres de la famille, et ne le publiez pas sur les réseaux sociaux.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="yo-s5">
+  <h2 id="yo-s5">Passer d'un autre logiciel et inversement</h2>
+  <p>Le fichier généalogique standard s'appelle GEDCOM. Si vous avez un arbre sur un site ou dans un autre programme, cherchez-y « Exporter », téléchargez le fichier et chargez-le ici. Les champs que l'outil n'affiche pas sont conservés et seront transmis lors de votre prochaine exportation. Dans l'autre sens, vous pouvez télécharger un GEDCOM depuis ici et le charger dans n'importe quel logiciel qui le prend en charge : vous n'êtes lié à personne.</p>
+  <p>Autres outils familiaux : <a class="gold" href="/nefesh/mishpacha/">outils familiaux</a>, <a class="gold" href="/bait/shabat/">Planificateur de Chabbat et d'invités</a> et tous les <a class="gold" href="/bait/">outils de la maison et de la famille</a>. Il vous manque quelque chose ? <a class="gold" href="/kelim/bakasha/">Demander un outil</a>, ou <a class="gold" href="/kelim/#litmoch">soutenir le projet</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>L'arbre généalogique est-il vraiment gratuit et sans limite ?</summary><p>Oui. Il n'y a aucune limite sur le nombre de personnes, pas d'inscription, pas de publicité et pas d'offre payante. L'outil fait partie d'un projet de hessed (bienfaisance).</p></details>
+  <details><summary>Où mon arbre généalogique est-il enregistré ?</summary><p>Uniquement dans le navigateur de votre appareil. Aucun nom et aucune date ne sont envoyés à un serveur. C'est pourquoi il est important de télécharger de temps en temps un fichier de sauvegarde : effacer les données de votre navigateur efface aussi l'arbre.</p></details>
+  <details><summary>Puis-je transférer ici un arbre venant d'un autre logiciel ?</summary><p>Oui. La plupart des logiciels et sites de généalogie permettent d'exporter un fichier GEDCOM (avec l'extension .ged). Chargez-le ici avec le bouton de chargement de fichier. Attention : les photos et documents ne sont pas transférés dans ce type de fichier.</p></details>
+  <details><summary>Comment la date du yahrzeit est-elle calculée ?</summary><p>Selon le calendrier hébraïque, à partir de la date de décès saisie. Si le décès a eu lieu après le coucher du soleil, indiquez-le, car le jour hébraïque avait déjà changé. Pour le mois d'Adar, ainsi que pour le 30 Heshvan et le 30 Kislev, les coutumes diffèrent : vous choisissez une coutume, et tout ajustement est expliqué à côté de la date. En cas de doute, interrogez un rabbin.</p></details>
+  <details><summary>Comment imprimer l'arbre ?</summary><p>Cliquez sur la personne à partir de laquelle vous voulez afficher l'arbre, choisissez le nombre de générations, puis cliquez sur imprimer. L'impression se fait en paysage, et vous pouvez enregistrer en PDF depuis la fenêtre d'impression.</p></details>
+  <details><summary>Cela convient-il à un projet « racines » scolaire ?</summary><p>Oui. Vous pouvez construire l'arbre, rédiger des notes sur chaque personne, voir les dates hébraïques et imprimer. Les récits eux-mêmes, vous les recueillez auprès de vos grands-parents.</p></details>
+  <details><summary>Puis-je travailler sur l'arbre avec des proches ?</summary><p>Chaque personne travaille sur son propre appareil. Envoyez le fichier de sauvegarde sur WhatsApp, et la personne qui le reçoit le charge. Le chargement remplace l'arbre qu'elle possède, donc une seule personne doit modifier à la fois.</p></details>
+</section>

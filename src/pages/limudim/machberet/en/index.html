@@ -1,0 +1,202 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machberet_en",
+ "title": "Math Problem Solver: Step-by-Step Check | Study Tools",
+ "description": "Solving math exercises: a notebook for solving math exercises, free and with no sign-up: you write the solution line by line, and each step is checked right away against the previous one. A hint for the next step, formulas by topic, voice input, and proofs in geometry and trigonometry in a claim-and-reason structure, as on the Bagrut.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does the notebook solve the exercise for me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You solve, and it checks each line against the previous one and gives a hint when you're stuck. If you want a full solution path, there's the Solver.\"}}, {\"@type\": \"Question\", \"name\": \"How do you write formulas on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type as you would on a calculator, tap the on-screen symbol keys, or say the line out loud.\"}}, {\"@type\": \"Question\", \"name\": \"Can you write geometry proofs?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the proof tab, you write a statement and a reason on each line, like on the bagrut, and check the proof at the end.\"}}, {\"@type\": \"Question\", \"name\": \"Is the notebook free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free and with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Can you solve equations in the notebook?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You write line after line, and the notebook checks that every transition is correct, including in equations, fractions and powers.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-dibur-en.js\"></script><script src=\"/assets/limudim-machberet-math-en.js\"></script><script src=\"/assets/limudim-machberet-en.js\"></script>",
+ "og_title": "The Notebook – solve on your own, with checking as you go",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Bagrut calculator",
+   "/limudim/machshevon/en/"
+  ],
+  [
+   "The notebook",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>The Notebook: solve on your own, with checking as you go</h1>
+  <p class="sub">Write your solution line by line, just like in a notebook. Each line is checked right away against the one before it. Stuck? Get a hint for the next step, plus formulas that pop up by topic.</p>
+</header>
+
+<div class="tool" id="mb-app">
+  <div class="mb-tabs" role="tablist" aria-label="Type of work">
+    <button type="button" role="tab" id="mb-t-alg" aria-selected="true" aria-controls="mb-alg">✏️ Exercise</button>
+    <button type="button" role="tab" id="mb-t-prf" aria-selected="false" aria-controls="mb-prf">📐 Proof</button>
+    <button type="button" role="tab" id="mb-t-hw" aria-selected="false" aria-controls="mb-hw" hidden>📚 Homework</button>
+  </div>
+
+  <div class="mb-shared no-print" id="mb-shared" hidden role="status">
+    <b>📤 A notebook that was sent to you.</b> <span id="mb-shared-t">You see the solution just as the student wrote it, with the check for each line. Changes you make here aren't saved.</span>
+    <div class="btns"><button type="button" class="btn btn-sm" id="mb-keep">Save a copy</button><a class="btn btn-sm" href="/limudim/machberet/" id="mb-mine">To my notebook</a></div>
+  </div>
+
+  <!-- ===================== תרגיל ===================== -->
+  <section id="mb-alg" role="tabpanel" aria-labelledby="mb-t-alg">
+    <div class="cx-exam mb-how" role="note">
+      <b>How it works:</b> Write the exercise on the first line, and one step on each line after it. Type as on a calculator (<bdi dir="ltr">2x^2-3</bdi>, <bdi dir="ltr">sqrt(x)</bdi>), tap the keys below, or say it out loud.
+      Write an inequality with <bdi dir="ltr">&lt;</bdi> or <bdi dir="ltr">≤</bdi>, and a system of two equations on the same line with <bdi dir="ltr">;</bdi> between them.
+      A correct line gets <b class="mb-okc">✓</b>, and a line that doesn't follow from the previous one gets a gentle mark <b class="mb-wc">Worth checking here</b>.
+    </div>
+
+    <div class="mb-ex" role="group" aria-label="Sample exercises">
+      <button type="button" class="mb-cam" id="mb-cam" hidden>📷 Photograph an exercise from the page</button><input type="file" id="mb-camf" accept="image/*" hidden>
+      <button type="button" class="mb-cam" id="mb-bag">🎓 Bagrut (matriculation) exercise</button><a hidden id="mb-mxsrc" href="/assets/limudim-math-en.js"></a>
+      <span>Try it on:</span>
+      <button type="button" data-ex="lin">Equation</button><button type="button" data-ex="quad">Quadratic</button><button type="button" data-ex="simp">Simplify</button><button type="button" data-ex="der">Derivative</button><button type="button" data-ex="trig">Trig</button><button type="button" data-ex="sqrt">A root</button><button type="button" data-ex="exp">Exponential</button><button type="button" data-ex="ineq">Inequality</button><button type="button" data-ex="sys">System of equations</button>
+    </div>
+
+    <div class="mb-top">
+      <button type="button" class="cx-ang" id="mb-deg" aria-label="Degrees or radians"><span class="on">degrees</span><span>Radians</span></button>
+      <label class="mb-kbonly"><input type="checkbox" id="mb-kbonly"> Symbol keyboard only (without the phone keyboard)</label>
+      <span class="mb-saved" id="mb-saved" aria-live="polite"></span>
+    </div>
+
+    <div class="mb-hwbar no-print" id="mb-hwbar" hidden>
+      <div class="mb-hwtop"><b id="mb-hwtitle"></b><span><a class="linkish" href="/limudim/kita/talmidim/">↩ To the class portal</a> · <button type="button" class="linkish" id="mb-hwexit">Back to my notebook</button></span></div>
+      <div class="mb-hwex" id="mb-hwex" role="group" aria-label="Assignment exercises"></div>
+      <div class="mb-hwmsgs" id="mb-hwmsgs" aria-live="polite"></div>
+      <div class="btns"><button type="button" class="btn btn-sm mb-stuck" id="mb-stuck" aria-pressed="false">🙋 I'm stuck, I need help</button><span class="mb-saved" id="mb-hwsaved"></span></div>
+    </div>
+
+    <article class="cx-sheet mb-sheet" id="mb-sheet" aria-label="The notebook">
+      <p class="mb-ask" id="mb-ask" hidden></p>
+      <ol class="mb-rows" id="mb-rows"></ol>
+      <button type="button" class="mb-add no-print" id="mb-add">+ New line</button>
+    </article>
+
+    <div class="mb-hint" id="mb-hint" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-hintb">💡 Hint for the next step</button>
+      <button type="button" class="btn" id="mb-formb">📐 Formulas</button>
+      <button type="button" class="btn" id="mb-print">🖨 Print</button>
+      <button type="button" class="btn" id="mb-share">📤 Send to teacher</button>
+      <button type="button" class="btn" id="mb-new">New page</button>
+    </div>
+
+    <details class="panel mb-old no-print" id="mb-old" hidden>
+      <summary><b>My previous pages</b></summary>
+      <ul id="mb-oldl"></ul>
+    </details>
+  </section>
+
+  <!-- ===================== שיעורי בית מהמורה ===================== -->
+  <section id="mb-hw" role="tabpanel" aria-labelledby="mb-t-hw" hidden>
+    <div class="panel" id="mb-hwjoin" hidden>
+      <h2>Join a class</h2>
+      <p>Your teacher sent you a link to homework in the notebook. Pick a nickname and get started.</p>
+      <label class="pt-lbl" for="mb-jcode">Class code</label><input class="kh-in" id="mb-jcode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000">
+      <label class="pt-lbl" for="mb-jnick">My nickname <small>(preferably not your full name)</small></label><input class="kh-in" id="mb-jnick" maxlength="16" placeholder="For example: Noa B.">
+      <button type="button" class="btn btn-gold" id="mb-join">Join</button>
+      <p class="pt-err" id="mb-jerr" hidden></p>
+    </div>
+    <div class="panel" id="mb-hwlist" hidden>
+      <div class="kh-row"><h2 id="mb-hwcls"></h2><span class="mb-saved" id="mb-hwme"></span></div>
+      <ul class="kh-list" id="mb-hwul"></ul>
+      <p class="note">Every line you write is checked automatically, and the teacher sees your progress. Each exercise solved correctly adds 20 points to the board of <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== הוכחה ===================== -->
+  <section id="mb-prf" role="tabpanel" aria-labelledby="mb-t-prf" hidden>
+    <div class="cx-exam mb-how" role="note">
+      <b>A proof like on the Bagrut exam:</b> On each line <b>Statement</b>, and next to it <b>Reason</b>: a given, a theorem or a conclusion from earlier lines. Pick the reason from the list, and at the end tap "Check proof".
+      A statement with numbers (for example <bdi dir="ltr">BC^2=8^2+5^2-2*8*5*cos(60°)</bdi>) is also checked by calculation.
+    </div>
+    <div class="mb-ex" role="group" aria-label="Sample proofs">
+      <span>Try it on:</span>
+      <button type="button" data-px="shok">Isosceles triangle</button><button type="button" data-px="kos">Law of cosines</button><button type="button" data-px="makbilit">Parallelogram</button><button type="button" data-px="maagal">Circle</button>
+    </div>
+    <div class="panel mb-pin">
+      <label for="mb-given" class="pt-lbl">Given</label>
+      <textarea id="mb-given" rows="3" placeholder="For example: In triangle ABC, it is given that AB=AC. AD bisects angle BAC."></textarea>
+      <label for="mb-prove" class="pt-lbl">To prove</label>
+      <input id="mb-prove" class="mb-pinp" placeholder="For example: BD=DC">
+    </div>
+
+    <details class="panel mb-draw" id="mb-draw">
+      <summary><b>✏️ Sketch</b> <small>Draw the triangle and label the points with letters. It's saved on your phone and printed with the proof.</small></summary>
+      <div class="mb-dtools no-print" role="toolbar" aria-label="Drawing tools">
+        <button type="button" data-tool="line" aria-pressed="true">📏 Straight line</button>
+        <button type="button" data-tool="pen" aria-pressed="false">✏️ Freehand</button>
+        <button type="button" data-tool="txt" aria-pressed="false">🔤 Letter <b id="mb-dlet">A</b></button>
+        <button type="button" id="mb-dtri">△ Ready-made triangle</button>
+        <button type="button" id="mb-dundo" aria-label="Undo the last action">↶ Undo</button>
+        <button type="button" id="mb-dclr">🗑 Clear</button>
+      </div>
+      <canvas class="mb-dcv" id="mb-dcv" aria-label="Proof sketch" role="img"></canvas>
+      <p class="note no-print">A straight line snaps to points already in the sketch. To label a point: choose "Letter" and tap where it goes (tapping the button again changes the letter).</p>
+    </details>
+
+    <article class="cx-sheet mb-sheet" aria-label="The proof">
+      <div class="mb-ptable">
+        <div class="mb-phead" aria-hidden="true"><span>#</span><span>Statement</span><span>Reason</span></div>
+        <ol class="mb-prows" id="mb-prows"></ol>
+      </div>
+      <button type="button" class="mb-add no-print" id="mb-padd">+ Proof line</button>
+    </article>
+
+    <div class="mb-hint" id="mb-presult" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-pcheck">✔ Check proof</button>
+      <button type="button" class="btn" id="mb-phint">💡 Hint for the next line</button>
+      <button type="button" class="btn" id="mb-pform">📐 Theorems and formulas</button>
+      <button type="button" class="btn" id="mb-pprint">🖨 Print</button>
+      <button type="button" class="btn" id="mb-pshare">📤 Send to teacher</button>
+      <button type="button" class="btn" id="mb-pnew">New proof</button>
+    </div>
+  </section>
+
+<div class="mx-support no-print" id="mb-support" hidden><p>💛 The notebook is free, and it took many hours of work to build. If it helps you, you can help keep the project going, even with a small amount.</p><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-support="1">Support the project</a></div>
+
+  <div id="mx-data" hidden></div><!-- המחוללים של "המסלול שלי" נטענים רק כשלוחצים "תרגיל מהבגרות" -->
+
+  <!-- מקלדת סימנים: נצמדת לתחתית המסך כשכותבים בשורה -->
+  <div class="mb-kb no-print" id="mb-kb" hidden>
+    <div class="mb-keys" id="mb-keys" dir="ltr"></div>
+  </div>
+
+  <dialog class="mb-dlg" id="mb-dlg" aria-labelledby="mb-dlg-h">
+    <div class="mb-dlg-in">
+      <div class="mb-dlg-top"><h2 id="mb-dlg-h">Formulas and theorems</h2><button type="button" class="linkish" id="mb-dlg-x" aria-label="Close">✕ Close</button></div>
+      <div class="mb-ftabs" id="mb-ftabs" role="tablist"></div>
+      <div class="mb-fbody" id="mb-fbody"></div>
+      <p class="note">The formulas here are those on the Bagrut formula sheet, plus a few more useful ones. In the exam itself you get the official sheet.</p>
+    </div>
+  </dialog>
+
+  <p class="note pt-priv">The notebook is saved only on your phone or computer. Each line is checked on the device itself, with no AI and without sending anything. A photo of an exercise is sent to AI only to copy it into a line, and isn't saved. "Smart hint" and "Smart check" for a proof send what you wrote (without any details about you) to AI, with a daily quota so the service stays free for everyone.
+  👩‍🏫 Teachers? <a class="gold" href="/limudim/machberet/kita/">Homework in the notebook</a>: give your class exercises and see in real time who solved them and who's stuck. Want to see a full solution? <a class="gold" href="/limudim/poter/">The Solver</a> gives a full solution path for a bagrut exam question. <a class="gold" href="/limudim/machshevon/">The bagrut calculator</a> helps with calculations.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A notebook that checks your steps, not just your answer</h2>
+  <p>In math, the mistake happens along the way, not in the answer. The notebook is for middle school and high school students doing homework on their own, for anyone preparing for the bagrut (Israeli matriculation exam), and for parents and teachers who want the student to solve alone and still get instant feedback.</p>
+  <h3>How to solve an exercise</h3>
+  <p>Write the exercise on the first line, then one step on each line after it. Type as you would on a calculator, tap the symbol keys, or say the line out loud. You can also take a photo of an exercise from the page. A correct line gets a check mark. A line that doesn't follow from the previous one gets a gentle flag: worth checking here. Stuck? There's a hint for the next step, and formulas that appear according to the topic. The notebook handles equations, simplification, derivatives, trigonometry, roots, inequalities and systems of two equations.</p>
+  <h3>Proofs like on the bagrut</h3>
+  <p>In the proof tab, you write a statement on each line, and next to it a reason: a given, a theorem or a conclusion from earlier lines. You pick the reason from a list, and at the end tap to check the proof. There's also a sketch tool: draw the triangle, label the points, and it prints together with the proof.</p>
+  <h3>For teachers and parents</h3>
+  <p>A student can send the notebook to the teacher, and the teacher sees the solution as it was written, with the check of each line. A teacher can also assign homework in the notebook to the whole class and see the progress. The notebook is free, requires no sign-up, and was built with many hours of work.</p>
+  <h3>How it differs from an ordinary solver</h3>
+  <p>An ordinary exercise solver gives the answer, and the student copies it. In the notebook, the student writes every line, and the check shows right away whether the line is correct and where the mistake is – like a private tutor sitting beside them. That way you learn the method, not just the result, and that's what the bagrut tests. When you're completely stuck, there's <a class="gold" href="/limudim/poter/">a bagrut question solver</a> with a full solution path.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Does the notebook solve the exercise for me?</summary><p>No. You solve, and it checks each line against the previous one and gives a hint when you're stuck. If you want a full solution path, there's the Solver.</p></details>
+  <details><summary>How do you write formulas on a phone?</summary><p>Type as you would on a calculator, tap the on-screen symbol keys, or say the line out loud.</p></details>
+  <details><summary>Can you write geometry proofs?</summary><p>Yes. In the proof tab, you write a statement and a reason on each line, like on the bagrut, and check the proof at the end.</p></details>
+  <details><summary>Is the notebook free?</summary><p>Yes. Free and with no sign-up.</p></details>
+  <details><summary>Can you solve equations in the notebook?</summary><p>Yes. You write line after line, and the notebook checks that every transition is correct, including in equations, fractions and powers.</p></details>
+</section>
+<!--/seo-txt-->

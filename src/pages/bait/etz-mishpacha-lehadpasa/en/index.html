@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "bait",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_etz_lehadpasa_en",
+ "title": "Printable Family Tree: Print Now, Free | Gilad Rachamim",
+ "description": "Printable family tree: print it now, blank or with names. A chesed (kindness) project: free with no sign-up. 3, 4 and 5 generation templates, also for coloring, on A4 or A3 paper.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/etz-lehadpasa.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you print the family tree?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click the big \\\"Print\\\" button. In the print window, choose a printer or \\\"Save as PDF\\\". The page is already set to the paper size and orientation you chose, and the tree fits on one page. If you get odd margins, check that the scale is set to default and that headers and footers are turned off.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print a blank template and fill it in by hand?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. When the page opens the template is blank, with a line in each box and the relationship above the line: Dad, Grandma, Great-grandpa. Print right away and fill it in with a pen or marker, together with the kids.\"}}, {\"@type\": \"Question\", \"name\": \"How many generations should I choose?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For preschool and the lower grades, 3 generations work well: the child, the parents and the grandparents. Four generations, the default, go back to the great-grandparents and suit most roots projects. Five generations are 31 boxes, so they open preset to A3 landscape.\"}}, {\"@type\": \"Question\", \"name\": \"I don't have an A3 printer. What can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose A4 and print as usual. Everything is smaller but still clear. To hang it on the wall, you can save an A3 PDF file and send it to a print shop or office services store.\"}}, {\"@type\": \"Question\", \"name\": \"Are the names I type sent to the website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The names are saved only in the browser on your device, so they don't disappear when you refresh the page. There is no sign-up and no server that receives them. On a public computer? Click \\\"Clear names\\\" when you're done.\"}}, {\"@type\": \"Question\", \"name\": \"What if our family structure is different from the template?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The template has parents, grandparents and great-grandparents. You can leave a box empty, write in the name of another person who matters to the child, or add siblings, aunts and uncles by hand next to the tree. For a tree with all the relatives, build a genealogy tree first.\"}}]}</script>",
+ "foot": "<script src=\"/assets/etz-lehadpasa-en.js\" defer></script>",
+ "og_title": "Printable Family Tree: Free Ready-Made Templates",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Home Management Tools: Shopping, Chores, Shabbat | Gilad Rachamim's tools",
+   "/bait/en/"
+  ],
+  [
+   "Printable family tree",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Printable Family Tree: Print Now</h1>
+  <p class="sub">The template is ready. Print it blank, or type in names and then print. Free, no sign-up.</p>
+</header>
+<div class="tool et-tool">
+  <p class="et-main"><button class="btn btn-gold" type="button" id="et-print">🖨️ Print</button></p>
+  <div class="et-opts">
+    <label>Number of generations <select id="et-gen"><option value="3">3 generations</option><option value="4" selected>4 generations</option><option value="5">5 generations</option></select></label>
+    <label>Design <select id="et-style"><option value="classic">Classic</option><option value="kids">For kids, colorful</option><option value="color">Black and white for coloring</option></select></label>
+    <label>Paper size <select id="et-paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+    <label>Orientation <select id="et-orient"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+  </div>
+  <div id="et-sheet"></div>
+  <p class="muted" style="text-align:center">Click a box in the tree to type a name in it.</p>
+  <div class="tools">
+    <button class="btn btn-line btn-sm" type="button" id="et-import">Import from My Family Tree</button>
+    <button class="btn btn-line btn-sm" type="button" id="et-clear">Clear names</button>
+    <a class="btn btn-line btn-sm" href="/bait/yochasin/">To the genealogy tree</a>
+  </div>
+  <p id="et-status" role="status" aria-live="polite"></p>
+  <label id="et-root-row" hidden>Who is at the bottom of the tree? <select id="et-root"></select></label>
+  <details id="et-names">
+    <summary>Type the names in a list (optional)</summary>
+    <label>Title above the tree <input type="text" id="et-title" maxlength="40" placeholder="My Family Tree" autocomplete="off"></label>
+    <div id="et-fields"></div>
+  </details>
+  <dialog id="et-edit" aria-labelledby="et-edit-l">
+    <form id="et-edit-f">
+      <label for="et-edit-i" id="et-edit-l">Name</label>
+      <input type="text" id="et-edit-i" maxlength="40" autocomplete="off">
+      <div class="tools">
+        <button class="btn btn-gold btn-sm" type="submit">Save</button>
+        <button class="btn btn-line btn-sm" type="button" id="et-edit-x">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<section class="k-sec seo-txt" aria-labelledby="et-s1">
+  <h2 id="et-s1">How to make a printable family tree in three minutes</h2>
+  <h3>Choose how many generations</h3>
+  <p>At the bottom of the tree is the child, or whoever is making the page. Above are the parents, and above them the grandparents. The father's side is on the right and the mother's side on the left, following the direction of Hebrew reading. Three generations make seven boxes, four generations make fifteen, and five generations make thirty-one.</p>
+  <h3>Choose a design</h3>
+  <p>The classic design in shades of brown and green is good for framing and as a gift for grandparents. The kids' design is colorful and cheerful. The black and white design is made for coloring: the trunk, leaves and clouds of foliage are just outlines, and the children color them in themselves. It also saves ink and is good for photocopying for the whole class.</p>
+  <h3>Fill in names, or don't</h3>
+  <p>You can print right away and fill it in by hand. If you prefer printed letters, click a box in the tree and type, or open the list and enter one name after another. The title above the tree changes according to the name in the "Me" box, and you can also write your own title, such as the family name.</p>
+  <h3>Print</h3>
+  <p>Click "Print". Heavier paper, 160 gsm and up, holds up better to markers and glue if you want to stick small photos next to the names.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s2">
+  <h2 id="et-s2">Family tree template for preschool and school</h2>
+  <p>Preschools usually work with three generations. The children identify the faces, stick a photo of each person next to the box and color the leaves. For Family Day you can print the coloring design and send it home with a small request: sit with your child and fill in the grandparents' names together. That conversation is worth more than the page.</p>
+  <p>At school, especially for a family roots project, three or four generations are usually required. The teacher sets the exact requirements, so check them before printing. The tree is typically one page of the project, alongside an interview, a story about the country of origin and a family heirloom.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s3">
+  <h2 id="et-s3">Import from a genealogy tree you've already built</h2>
+  <p>Built a tree with the <a class="gold" href="/bait/yochasin/">free genealogy tree</a> tool? Click "Import from My Family Tree", and the names will arrange themselves in the template: the parents, the grandparents and the generations before them. The import works on the same device and in the same browser where you saved the tree. If the tree has several people, choose who goes at the bottom, and you get a separate page for each child. The tree itself doesn't change.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s4">
+  <h2 id="et-s4">Questions worth asking Grandma and Grandpa</h2>
+  <p>Before you fill it in, give them a call. What were your parents' names? Where were you born? What were you called at home? Who were you named after? What work did they do back then? What food was made only at your house? Write the names in the tree and the stories on the back of the page. If you know the date a relative passed away, you can check it with the <a class="gold" href="/kodesh/taarichim/">Hebrew and Gregorian date converter</a>, and make a <a class="gold" href="/kodesh/azkara/">memorial notice</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s5">
+  <h2 id="et-s5">A family gift from the tree</h2>
+  <p>A tree printed on A3 paper in a simple frame makes a gift for a milestone birthday, a golden anniversary or a family reunion. You can print a copy for each grandchild, and leave one box empty for the baby on the way. For planning the reunion itself there is <a class="gold" href="/bait/mevi/">Who brings what</a> and <a class="gold" href="/bait/shabat/">Shabbat and guest planner</a>. You'll find more tools in <a class="gold" href="/bait/">Family and Home Tools</a> and in <a class="gold" href="/nefesh/mishpacha/">family tools</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you print the family tree?</summary><p>Click the big "Print" button. In the print window, choose a printer or "Save as PDF". The page is already set to the paper size and orientation you chose, and the tree fits on one page. If you get odd margins, check that the scale is set to default and that headers and footers are turned off.</p></details>
+  <details><summary>Can I print a blank template and fill it in by hand?</summary><p>Yes. When the page opens the template is blank, with a line in each box and the relationship above the line: Dad, Grandma, Great-grandpa. Print right away and fill it in with a pen or marker, together with the kids.</p></details>
+  <details><summary>How many generations should I choose?</summary><p>For preschool and the lower grades, 3 generations work well: the child, the parents and the grandparents. Four generations, the default, go back to the great-grandparents and suit most roots projects. Five generations are 31 boxes, so they open preset to A3 landscape.</p></details>
+  <details><summary>I don't have an A3 printer. What can I do?</summary><p>Choose A4 and print as usual. Everything is smaller but still clear. To hang it on the wall, you can save an A3 PDF file and send it to a print shop or office services store.</p></details>
+  <details><summary>Are the names I type sent to the website?</summary><p>No. The names are saved only in the browser on your device, so they don't disappear when you refresh the page. There is no sign-up and no server that receives them. On a public computer? Click "Clear names" when you're done.</p></details>
+  <details><summary>What if our family structure is different from the template?</summary><p>The template has parents, grandparents and great-grandparents. You can leave a box empty, write in the name of another person who matters to the child, or add siblings, aunts and uncles by hand next to the tree. For a tree with all the relatives, build a genealogy tree first.</p></details>
+</section>

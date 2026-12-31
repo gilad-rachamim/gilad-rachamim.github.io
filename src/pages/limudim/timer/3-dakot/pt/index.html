@@ -1,0 +1,153 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "timer_pt",
+ "title": "Cronômetro de 3 Minutos Online: Contagem Regressiva com Alarme, para Chá, Ovo e Pausa | Study Tools",
+ "description": "Cronômetro online grátis de 3 minutos: contagem regressiva de três minutos com um clique e alarme no final. Para infusão de chá, ovo mole, uma pausa para respirar e atividades em sala de aula. Funciona mesmo com a tela desligada.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto tempo se cozinha um ovo mole?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de três minutos em água fervente para gema mole, e de quatro a cinco para gema mais firme. Varia conforme o tamanho do ovo.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo o chá deve ficar em infusão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chá preto e a maioria dos chás de ervas em saquinho: cerca de três minutos. Chá verde, menos, cerca de um a dois minutos.\"}}, {\"@type\": \"Question\", \"name\": \"Posso usar este cronômetro para um exercício de respiração?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Inicie, respire devagar e deixe o cronômetro contar. Um alarme suave toca no final.\"}}, {\"@type\": \"Question\", \"name\": \"O temporizador continua funcionando com a tela desligada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as \\\"Notificações\\\" nas configurações.\"}}, {\"@type\": \"Question\", \"name\": \"O timer é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.\"}}, {\"@type\": \"Question\", \"name\": \"Posso mudar o tempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Use os botões de tempo no topo, \\\"+ min\\\", ou os campos de horas, minutos e segundos nas configurações.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-pt.js\" defer></script><script src=\"/assets/limudim-shaon-pt.js\" defer></script>",
+ "og_title": "Cronômetro de 3 minutos – começa com um clique, grátis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Cronômetro",
+   "/limudim/timer/pt/"
+  ],
+  [
+   "Timer de 3 minutos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Timer de 3 minutos</h1>
+  <p class="sub">Três minutos, já configurados. Clique em "Iniciar" e ouça um alarme no final.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Qual relógio">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Timer</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Cronômetro</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro de estudo</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Cronômetro">
+    <div class="modes hide-focus" role="group" aria-label="Por quanto tempo">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">Horário</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="180" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Cronômetro</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Horas</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutos</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">segundos</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Para que é o timer? <span class="opt">(opcional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Por exemplo: o bolo no forno"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Tocar quando o tempo acabar</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">O timer calcula pelo relógio, então o tempo fica certo mesmo se você fechar a página e voltar. Para ouvir o alarme na hora, o mais seguro é deixar a tela ligada. Enquanto o timer está rodando, a página pede para a tela não desligar.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Cronômetro" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Cronômetro</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Volta</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar os resultados</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copiar</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Volta" salva um tempo parcial sem parar o cronômetro. O cronômetro continua correndo mesmo se você fechar a página e voltar.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro de estudo" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Por que estou estudando? <span class="opt">(Uma frase sua, mostrada bem na sua frente)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Por exemplo: para ir bem na prova e ajudar as pessoas"></div>
+      <div class="modes" role="group" aria-label="Duração do ciclo">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (dia difícil)</button><button type="button" data-mode="custom">Outro</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutos de estudo</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutos de pausa</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Tempo de estudo</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Ciclos"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Começar a estudar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Pular ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Começar de novo</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Tela de foco (esconde o resto)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Configurações</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Tocar no fim de cada etapa</label>
+        <label><input type="checkbox" id="tm-wake"> Manter a tela ligada enquanto estuda</label>
+        <label><input type="checkbox" id="tm-noise"> Ruído de fundo suave para concentração</label>
+        <label><input type="checkbox" id="tm-auto"> Depois da pausa, começar a estudar automaticamente</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">Com a tela desligada, o celular às vezes "adormece" a página. O timer calcula pelo relógio, então o tempo fica sempre certo quando você volta. Para ouvir um alarme mesmo com a tela desligada: ative as notificações, e no Android o ruído de fundo também ajuda a manter a página acordada. O mais seguro de tudo: deixe a tela ligada.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Quanto você estudou</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="limud (estudo)" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>Minutos hoje</span></div><div><b id="tm-s-n">0</b><span>Ciclos hoje</span></div><div><b id="tm-s-week">0</b><span>Minutos nesta semana</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Tudo é salvo somente neste dispositivo.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Timer online grátis: qualquer duração, cronômetro, Pomodoro de estudo" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas as ferramentas de estudo</a> · Grátis · Sem cadastro</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Mais timers"><a href="/limudim/timer/">⏲ Timer de qualquer duração</a><a href="/limudim/timer/daka/">Timer de 1 minuto</a><a href="/limudim/timer/2-dakot/">Timer de 2 minutos</a><a href="/limudim/timer/3-dakot/" aria-current="page">Timer de 3 minutos</a><a href="/limudim/timer/5-dakot/">Timer de 5 minutos</a><a href="/limudim/timer/10-dakot/">Timer de 10 minutos</a><a href="/limudim/timer/15-dakot/">Timer de 15 minutos</a><a href="/limudim/timer/20-dakot/">temporizador de 20 minutos</a><a href="/limudim/timer/30-dakot/">Timer de 30 minutos</a><a href="/limudim/shaon-etzer/">⏱ Cronômetro</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cronômetro de 3 minutos: para chá, ovos e uma pausa curta</h2>
+  <p>O cronômetro desta página está configurado para três minutos. Clique em "Iniciar" e você verá uma contagem regressiva grande e clara, com um círculo que se preenche e um alarme no final. A contagem continua precisa mesmo quando você troca de aplicativo ou a tela desliga.</p>
+  <h3>Chá e café</h3>
+  <p>Três minutos é um tempo comum de infusão para chá preto e a maioria dos chás de ervas em saquinho. Menos que isso deixa o chá fraco; mais, ele pode ficar amargo. No café de prensa francesa, também se espera cerca de três a quatro minutos antes de pressionar o êmbolo. Deixe o celular ao lado da chaleira e você não precisará adivinhar.</p>
+  <h3>Ovo mole</h3>
+  <p>Um ovo colocado em água fervente e deixado ali por cerca de três minutos sai com a gema totalmente mole e a clara macia. Se você gosta de gema um pouco mais firme, acrescente um ou dois minutos com "+ minuto". O tempo também depende do tamanho do ovo e de ele ter acabado de sair da geladeira, então vale testar uma vez e guardar o resultado.</p>
+  <h3>Três minutos de silêncio</h3>
+  <p>Uma pausa curta para respirar diminui o estresse antes de uma prova, de uma entrevista ou de uma conversa difícil. Sente-se, respire devagar (inspire por quatro segundos, expire por seis) e deixe o cronômetro contar. Em sala de aula, três minutos de escrita livre no início da aula ajudam os alunos a se concentrar.</p>
+  <h3>Em jogos e em sala de aula</h3>
+  <p>Três minutos para cada rodada de Categorias, para cada rodada de um quiz ou para cada grupo que apresenta. Quando o professor quer mostrar o tempo para toda a turma, ele clica em "Tela cheia". Para outros tempos, existe um <a href="/limudim/timer/2-dakot/">Timer de 2 minutos</a> e <a href="/limudim/timer/5-dakot/">Timer de 5 minutos</a>.</p>
+  <h3>Três minutos antes de responder</h3>
+  <p>Quando chega uma mensagem irritante, uma dica simples é esperar três minutos antes de responder. Inicie o cronômetro, respire e escreva sua resposta só depois do alarme. Na maioria das vezes, a resposta sai mais calma e objetiva, e evita uma discussão desnecessária. Funciona tanto com a família quanto no trabalho.</p>
+  <h3>Um cronômetro de cozinha para nada queimar</h3>
+  <p>Quando você cozinha várias coisas ao mesmo tempo, é fácil esquecer uma panela no fogo. Você pode dar um nome ao cronômetro, como "Ovos", e o alarme vem com esse nome, para você saber exatamente o que desligar.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto tempo se cozinha um ovo mole?</summary><p>Cerca de três minutos em água fervente para gema mole, e de quatro a cinco para gema mais firme. Varia conforme o tamanho do ovo.</p></details>
+  <details><summary>Quanto tempo o chá deve ficar em infusão?</summary><p>Chá preto e a maioria dos chás de ervas em saquinho: cerca de três minutos. Chá verde, menos, cerca de um a dois minutos.</p></details>
+  <details><summary>Posso usar este cronômetro para um exercício de respiração?</summary><p>Sim. Inicie, respire devagar e deixe o cronômetro contar. Um alarme suave toca no final.</p></details>
+  <details><summary>O temporizador continua funcionando com a tela desligada?</summary><p>Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as "Notificações" nas configurações.</p></details>
+  <details><summary>O timer é grátis?</summary><p>Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.</p></details>
+  <details><summary>Posso mudar o tempo?</summary><p>Sim. Use os botões de tempo no topo, "+ min", ou os campos de horas, minutos e segundos nas configurações.</p></details>
+</section>
+<!--/seo-txt-->

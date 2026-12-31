@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shir_akordim_yt_es",
+ "title": "Buscador de acordes de canciones y YouTube, pruébelo | Gilad Rachamim",
+ "description": "Encuentre los acordes de una canción: pegue un enlace de YouTube y obtenga un borrador de la letra y los acordes que puede corregir usted mismo. Pruébelo ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir-akordim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo encuentro los acordes de una canción de YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el enlace de YouTube en el cuadro de la parte superior de la página y haga clic en \\\"Buscar acordes\\\". La página envía el enlace al servidor, prepara la canción y luego devuelve la letra con acordes en un editor, donde puede corregir, cambiar el tono e imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tan precisos son los acordes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El resultado es un borrador. Alrededor del 70 por ciento de los acordes salen bien, y menos en algunas canciones. Conviene tocar junto con la grabación y corregir lo que no suene bien, directamente en el cuadro de texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo tarda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para una canción que ya está en la base de datos, el reconocimiento de acordes suele tardar de 2 a 4 minutos. Una canción nueva primero debe prepararse, lo que normalmente toma de 3 a 6 minutos, y luego viene el reconocimiento de acordes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas canciones puedo reconocer al día?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 3 reconocimientos nuevos al día por dispositivo. También hay un límite diario por red de internet y para todo el sitio. Una canción que ya fue reconocida una vez se abre de nuevo sin contar para el límite.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se envía al servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se envía al servidor el nombre de la canción o el enlace que escribió, porque ahí es donde se hacen la preparación y el reconocimiento. Las correcciones de letra, si las envía, también van al servidor. Las ediciones de acordes que hace en el editor después del resultado se guardan en su navegador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué dice que no se encontró la letra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El reconocimiento asocia los acordes con una letra sincronizada. En una sección instrumental, o en una grabación donde el canto no se oye con claridad, esto no es posible. Pruebe con otra interpretación de la misma canción.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Es gratis, sin registro y sin anuncios, dentro del límite diario. Forma parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed (bondad) sin fines de lucro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-akordim-es.js\" defer></script><script src=\"/assets/shir-akordim-miyoutube-es.js\" defer></script>",
+ "og_title": "Encuentre los acordes de una canción: pruébelo ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "Acordes de canciones",
+   "/kelim/shir/akordim/es/"
+  ],
+  [
+   "Encuentre los acordes de una canción",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Buscador de acordes para canciones y YouTube</h1>
+  <p class="sub">Escriba el nombre de una canción o pegue un enlace de YouTube, y obtenga la letra con acordes como borrador para corregir. Gratis, sin registro y sin anuncios.</p>
+</header>
+
+<div class="tool ak-yt" id="yt">
+  <form id="yt-form" class="ak-edit" novalidate>
+    <label for="yt-q">Nombre de la canción y cantante, o un enlace de YouTube</label>
+    <input id="yt-q" type="text" maxlength="300" autocomplete="off" dir="auto" placeholder="Enlace de YouTube, o nombre de la canción y cantante">
+    <div class="ak-row"><button type="submit" class="btn btn-gold">🎸 Buscar acordes</button></div>
+  </form>
+  <p class="ak-note">El resultado es un borrador: alrededor del 70 por ciento de los acordes son precisos. Hasta 3 nuevos reconocimientos al día por dispositivo. El nombre o el enlace se envía al servidor para su reconocimiento.</p>
+  <div id="yt-status" aria-live="polite"></div>
+</div>
+
+<div id="yt-result" hidden>
+  <p class="ak-note"><b>Esto es un borrador.</b> Toque junto con la grabación y corrija los acordes en el cuadro debajo de la canción. La misma canción también está abierta en <a href="/kelim/shir/akordim/">Acordes de canciones</a>, donde puede seguir editando, imprimir y guardar.</p>
+  <div class="tool ak-tool" id="yt-ed" data-akordim data-editable data-id="miyoutube" data-note="Sus ediciones se guardan solo en su navegador."></div>
+</div>
+
+<section class="k-sec" aria-labelledby="yt-ex-h">
+  <h2 id="yt-ex-h">Ejemplo completo: acordes de Hatikvá</h2>
+  <p class="lead2">Así se ve una canción con los acordes colocados. Puede cambiar el tono, pedir una versión fácil y escuchar. Los acordes de este ejemplo fueron escritos a mano, no por reconocimiento automático.</p>
+  <div class="tool ak-tool" data-akordim data-id="miyt-ex" data-title="HaTikvá">
+<pre class="ak-src" dir="rtl">[Dm]Kol od balevav p[Gm]eni[Dm]mah
+[Gm]Nefesh y[Dm]ehudi [A]homi[Dm]yah
+Ul[Dm]fa'atei mizrach k[Gm]adi[Dm]mah
+[Gm]Ayin l[Dm]etziyon [A]tzofi[Dm]yah
+
+[Dm]Od lo avdah [C]tikvat[F]enu
+[Dm]Hatikvah bat [C]shnot alpa[F]yim
+[C]Lihyot am [F]chofshi [Gm]be'ar[Dm]tzenu
+[Gm]Eretz [Dm]tziyon vi[A]yerushala[Dm]yim</pre>
+<p class="ak-src-note">Canción de ejemplo: Hatikvá. Letra: Naftali Herz Imber (murió en 1909), melodía popular arreglada por Shmuel Cohen (murió en 1940), dominio público. Texto de la letra según <a href="https://he.wikisource.org/wiki/%D7%94%D7%AA%D7%A7%D7%95%D7%95%D7%94" rel="noopener" target="_blank">Wikisource en hebreo (en hebreo)</a>. Los acordes se escribieron aquí y se verificaron con la partitura de la melodía.</p>
+  </div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Buscar acordes de una canción: cómo funciona</h2>
+  <p>Escuchó una canción y quiere tocarla, pero no tiene los acordes. En lugar de pasar una hora descifrándolos de oído con su guitarra, escriba el nombre de la canción o pegue un enlace, y la herramienta escucha la grabación y sugiere acordes. El resultado llega como líneas de letra con los acordes dentro, cada acorde junto a la palabra donde cambia. Ahorra la mayor parte del trabajo y le deja la parte divertida: tocar, escuchar y corregir.</p>
+  <h3>Tres pasos</h3>
+  <p>Primero, escriba el nombre de una canción en el cuadro de la parte superior de la página, preferiblemente con el nombre del cantante, o pegue un enlace de YouTube. Luego, si la canción está en la base de datos, haga clic en el botón para buscar los acordes. Si es nueva, haga clic para prepararla y espere unos minutos. A veces el servidor pregunta qué cantante o qué video quiso decir, o le pide que revise la letra. Al final, la canción se abre en el editor.</p>
+  <h3>Por qué preparar una canción nueva toma tiempo</h3>
+  <p>Para escuchar los acordes, primero hay que separar la voz del cantante de los instrumentos, y alinear la letra en una línea de tiempo. Ambas son operaciones pesadas que se realizan en el servidor. Una canción que alguien ya solicitó está en la base de datos, así que se omite el paso largo. Puede cerrar la página a mitad del proceso y volver más tarde desde el mismo navegador, y la solicitud continuará desde el mismo punto.</p>
+<h2 id="seo-yt">Acordes de una canción de YouTube: del enlace a la hoja para tocar</h2>
+  <p>El enlace de YouTube es la forma más precisa de pedirlo, porque queda claro exactamente qué interpretación quiere. Copie la dirección de la barra del navegador, o toque "Compartir" y "Copiar enlace" en la aplicación, y péguela. Distintas interpretaciones de la misma canción a veces están en tonos diferentes, así que elija la grabación con la que quiere tocar. Una grabación de estudio limpia suele dar mejor resultado que un show en vivo con público.</p>
+  <h3>Qué canciones salen bien</h3>
+  <p>Las canciones con acompañamiento claro de guitarra o piano, un ritmo estable y una progresión sencilla salen mejor. Las grabaciones con muchos instrumentos a la vez, coros fuertes, cambios de tono o adornos vocales largos salen menos precisas. Los acordes extendidos, como maj7 o add9, también pueden aparecer como un acorde más simple. Está bien para empezar, y puede agregarlos a mano.</p>
+<h2 id="seo-fix">Cómo corregir el borrador</h2>
+  <p>Alrededor del 70 por ciento de los acordes salen bien, así que vale la pena dedicar unos minutos a revisarlos. Debajo de la canción hay un cuadro de texto donde cada acorde se escribe entre corchetes, por ejemplo [Am]. Cambie la letra, elimine un acorde de más o muévalo a otra palabra, y la canción de arriba se actualiza al instante. Si no está seguro de cómo suena un acorde, haga clic en él para escucharlo, y también puede abrir el <a href="/kelim/shir/akordim/milon/">Diccionario de acordes</a>.</p>
+  <h3>Señales de que un acorde está mal</h3>
+  <p>Un acorde que suena disonante en el momento del cambio, un acorde ajeno que aparece una sola vez en toda la canción, o un cambio en medio de una palabra en lugar de al inicio de un compás. En un coro que se repite, compare las repeticiones: si una vez dice Fa y otra vez Dm, probablemente una de ellas es un error. Corríjalo según lo que escuche.</p>
+<h2 id="seo-easy">Versión fácil, capo y transposición</h2>
+  <p>Después de corregir, puede adaptar la canción a su gusto. El botón "Versión fácil" simplifica los acordes y elige un traste para el capo, así la mayor parte de la canción se toca con acordes abiertos. Los botones de medio tono suben o bajan toda la canción juntos. Para entender los trastes, está la <a href="/kelim/shir/kapo/">Calculadora de capo</a>.</p>
+  <h3>Impresión, guardado y edición posterior</h3>
+  <p>Puede nombrar la canción, guardarla en "Mis canciones", imprimir una página limpia y desplazarse automáticamente mientras toca. La misma canción también se abre en la página de <a href="/kelim/shir/akordim/">Acordes de canciones</a>, y si había otra canción, primero se guarda en su lista de canciones, para que nada se sobrescriba.</p>
+<h2 id="seo-limits">Límite diario, privacidad y derechos</h2>
+  <p>Cada nuevo reconocimiento ejecuta un servidor y tiene un costo, por eso hay un límite: hasta 3 nuevos reconocimientos al día por dispositivo, más un tope diario por red y para el sitio. Una canción que ya fue reconocida se abre sin contar para el límite. El reconocimiento no funciona en Shabat.</p>
+  <h3>Qué se envía al servidor</h3>
+  <p>El nombre de la canción o el enlace que escribió, y también las correcciones de letra si las envía, van al servidor. El navegador guarda un identificador aleatorio para saber qué canción solicitó y contar el límite. No se necesita nombre, correo ni registro.</p>
+  <h3>Derechos de autor</h3>
+  <p>La letra y las melodías de muchas canciones están protegidas por derechos de autor. El resultado es para su propio aprendizaje y para tocar, y no puede publicarse sin permiso de los titulares de los derechos.</p>
+  <h3>Más herramientas para músicos</h3>
+  <p>Antes de tocar, afine con el <a href="/kelim/shir/kivun-gitara/">Afinador de guitarra</a>. Para practicar a un tempo constante, está el <a href="/kelim/shir/metronom/">Metrónomo</a>. ¿Quiere cantar la misma canción? <a href="/kelim/shir/karaoke/">Karaoke</a> muestra la letra en sincronía. ¿Y escribió una canción propia? <a href="/kelim/shir/lachan/">El Compositor</a> sugiere una melodía y acordes para ella.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo encuentro los acordes de una canción de YouTube?</summary><p>Pegue el enlace de YouTube en el cuadro de la parte superior de la página y haga clic en "Buscar acordes". La página envía el enlace al servidor, prepara la canción y luego devuelve la letra con acordes en un editor, donde puede corregir, cambiar el tono e imprimir.</p></details>
+  <details><summary>¿Qué tan precisos son los acordes?</summary><p>El resultado es un borrador. Alrededor del 70 por ciento de los acordes salen bien, y menos en algunas canciones. Conviene tocar junto con la grabación y corregir lo que no suene bien, directamente en el cuadro de texto.</p></details>
+  <details><summary>¿Cuánto tiempo tarda?</summary><p>Para una canción que ya está en la base de datos, el reconocimiento de acordes suele tardar de 2 a 4 minutos. Una canción nueva primero debe prepararse, lo que normalmente toma de 3 a 6 minutos, y luego viene el reconocimiento de acordes.</p></details>
+  <details><summary>¿Cuántas canciones puedo reconocer al día?</summary><p>Hasta 3 reconocimientos nuevos al día por dispositivo. También hay un límite diario por red de internet y para todo el sitio. Una canción que ya fue reconocida una vez se abre de nuevo sin contar para el límite.</p></details>
+  <details><summary>¿Qué se envía al servidor?</summary><p>Se envía al servidor el nombre de la canción o el enlace que escribió, porque ahí es donde se hacen la preparación y el reconocimiento. Las correcciones de letra, si las envía, también van al servidor. Las ediciones de acordes que hace en el editor después del resultado se guardan en su navegador.</p></details>
+  <details><summary>¿Por qué dice que no se encontró la letra?</summary><p>El reconocimiento asocia los acordes con una letra sincronizada. En una sección instrumental, o en una grabación donde el canto no se oye con claridad, esto no es posible. Pruebe con otra interpretación de la misma canción.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí. Es gratis, sin registro y sin anuncios, dentro del límite diario. Forma parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed (bondad) sin fines de lucro.</p></details>
+</section>
+<!--/seo-txt-->

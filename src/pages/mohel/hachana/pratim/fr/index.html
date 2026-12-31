@@ -1,0 +1,184 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "fr",
+ "crumb_root": "Brit mila",
+ "tool": "mohel_hachana_pratim_fr",
+ "title": "Lettre de sortie du nouveau-né : ce qu'elle contient et ce que le mohel doit savoir avant la brit | Gilad Rachamim, mohel",
+ "description": "Lettre de sortie du nouveau-né : repérez l'Apgar, le poids et la bilirubine, et ce qu'il faut envoyer au mohel. Formulaire WhatsApp en 1 minute et calculateur de perte de poids. Mohel certifié.",
+ "head": "<style>.pt{display:grid;gap:1rem}.pt fieldset{min-width:0;margin:0;padding:1.05rem 1.1rem 1.15rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.pt legend{padding:0 .4rem;font-family:var(--serif);font-size:1.2rem;color:var(--gold)}.pt .stack{display:grid;gap:.9rem}.pt .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.pt .field{min-width:0}.pt .field input[type=text],.pt .field input[type=number],.pt .field input[type=date],.pt .field input[type=time],.pt .field select,.pt .field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(244,237,226,.06);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem}.pt .field textarea{min-height:4.5rem;resize:vertical}.pt .choices{display:flex;flex-wrap:wrap;gap:.5rem}.pt .choices label{display:flex;align-items:center;gap:.45rem;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--parchment);font-weight:400}.pt .choices label:has(input:checked){border-color:var(--gold);background:rgba(201,165,92,.14)}.pt .choices input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.pt-calc{padding:.9rem 1rem;border-radius:12px;background:rgba(201,165,92,.08);color:var(--cream);min-height:1.5rem}.pt-calc:empty{display:none}.pt-hint{color:var(--body);font-size:1rem;text-align:center;margin-top:.6rem}.pt-err{color:#f0b9a0;text-align:center;margin-top:.6rem}@media(max-width:420px){.pt .two{grid-template-columns:1fr}}</style>",
+ "foot": "<script src=\"/assets/pratim-fr.js\" defer></script>",
+ "og_title": "Les informations dont le mohel a besoin avant la brit : un questionnaire d'une minute",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Préparer la brit",
+   "/mohel/fr/hachana/"
+  ],
+  [
+   "Informations pour le mohel",
+   null
+  ]
+ ],
+ "og_image": "og-mohel.jpg",
+ "dock_href": "#pt-form"
+} -->
+<header class="hero">
+  <span class="bsd">BS"D</span>
+  <p class="slogan">Avant le brit</p>
+  <h1>Lettre de sortie du nouveau-né : les informations dont le mohel a besoin avant la brit</h1>
+  <!--לאישור--><p class="sub">Remplissez ce que vous savez : en un clic, un message WhatsApp bien organisé s'ouvrira sur votre téléphone, à m'envoyer. Aucun champ n'est obligatoire, et ce que vous ne savez pas, laissez-le vide.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <form class="pt" id="pt-form" autocomplete="off">
+    <fieldset>
+      <legend>La naissance</legend>
+      <div class="stack">
+        <div class="two">
+          <div class="field"><label for="pt-date">Date de naissance</label><input id="pt-date" type="date" data-d="Date de naissance"></div>
+          <div class="field"><label for="pt-time">Heure de naissance</label><input id="pt-time" type="time" data-d="Heure de la naissance"></div>
+        </div>
+        <div class="field">
+          <span class="label">La naissance a-t-elle eu lieu près du coucher du soleil ?</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-sun" value="כן" data-d="Proche du coucher du soleil">Oui</label>
+            <label><input type="radio" name="pt-sun" value="לא" data-d="Proche du coucher du soleil">Non</label>
+            <label><input type="radio" name="pt-sun" value="לא בטוחים" data-d="Proche du coucher du soleil">Je ne sais pas</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Type d'accouchement</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-type" value="רגילה" data-d="Type d&#x27;accouchement">Moyen</label>
+            <label><input type="radio" name="pt-type" value="ניתוח קיסרי" data-d="Type d&#x27;accouchement">Césarienne</label>
+            <label><input type="radio" name="pt-type" value="ואקום או מלקחיים" data-d="Type d&#x27;accouchement">Ventouse ou forceps</label>
+          </div>
+        </div>
+        <div class="field"><label for="pt-week">Semaine de naissance <span class="opt">(par exemple 39)</span></label><input id="pt-week" type="number" inputmode="numeric" min="22" max="44" data-d="Semaine de la naissance"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Poids et alimentation</legend>
+      <div class="stack">
+        <div class="two">
+          <div class="field"><label for="pt-bw">Poids à la naissance <span class="opt">(en grammes)</span></label><input id="pt-bw" type="number" inputmode="numeric" min="500" max="6000" data-d="Poids à la naissance"></div>
+          <div class="field"><label for="pt-lw">Dernier poids <span class="opt">(en grammes)</span></label><input id="pt-lw" type="number" inputmode="numeric" min="500" max="6000" data-d="Dernier poids"></div>
+        </div>
+        <div class="pt-calc" id="pt-calc" aria-live="polite"></div>
+        <div class="field">
+          <span class="label">Comment bébé s'alimente-t-il ?</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-eat" value="יונק" data-d="Alimentation">Allaitement</label>
+            <label><input type="radio" name="pt-eat" value="תמ״ל" data-d="Alimentation">Lait infantile</label>
+            <label><input type="radio" name="pt-eat" value="משולב" data-d="Alimentation">Mixte</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ictère et autres particularités</legend>
+      <div class="stack">
+        <div class="field">
+          <span class="label">Ictère</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-jau" value="עוד לא נבדק" data-d="Ictère">Pas encore testé</label>
+            <label><input type="radio" name="pt-jau" value="תקין" data-d="Ictère">Normal</label>
+            <label><input type="radio" name="pt-jau" value="במעקב" data-d="Ictère">Sous surveillance</label>
+          </div>
+        </div>
+        <div class="field"><label for="pt-note">Ce que les médecins ont dit de particulier <span class="opt">(facultatif)</span></label><textarea id="pt-note" data-d="Remarques"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="pt-city">Ville</label><input id="pt-city" type="text" data-d="Ville"></div>
+          <div class="field"><label for="pt-name">Nom du parent</label><input id="pt-name" type="text" data-d="Prénom"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div>
+      <button class="btn btn-gold btn-block" type="button" id="pt-send" data-maasi-send="pratim"><svg class="ic"><use href="#wa"/></svg> Envoyer à Gilad Rachamim (WhatsApp)</button>
+      <p class="pt-err" id="pt-err" role="alert"></p>
+      <!--לאישור--><p class="pt-hint">WhatsApp s'ouvrira avec le message organisé, il ne vous reste plus qu'à appuyer sur envoyer. Aucune information n'est enregistrée sur le site.</p>
+      <!--לאישור--><p class="pt-hint" id="pt-moed" hidden>Vous voulez savoir quand tombe le huitième jour ? <a class="gold" href="/mohel/moed/">Calculateur de date de brit</a>.</p>
+    </div>
+  </form>
+
+  <section>
+    <h2>Pourquoi je demande chaque chose</h2>
+    <ul class="boxes">
+      <li><!--לאישור--><div><strong>Jour et heure de la naissance.</strong> À partir de ces éléments, je sais quand tombe le huitième jour, surtout lorsque la naissance a eu lieu près du coucher du soleil. L'heure indiquée dans la lettre n'est pas toujours exacte à la minute près : je vous demanderai donc ce dont vous vous souvenez.</div></li>
+      <li><!--לאישור--><div><strong>Type d'accouchement.</strong> Un accouchement voie basse, une césarienne ou l'usage d'instruments influence les préparatifs et le calendrier, il est donc utile que je le sache.</div></li>
+      <li><!--לאישור--><div><strong>Semaine de naissance.</strong> Un bébé né prématurément bénéficie d'une attention particulière, et le médecin et le mohel se coordonnent entre eux.</div></li>
+      <li><!--לאישור--><div><strong>Poids et alimentation.</strong> Cela me montre comment bébé se renforce, et s'il mange peu et dort beaucoup : je veux en être informé.</div></li>
+      <li><!--לאישור--><div><strong>Ictère.</strong> C'est l'une des premières choses que je demande. La décision de la date de la brit se prend avec le médecin, ni par les parents seuls, ni par moi seul.</div></li>
+    </ul>
+
+    <h2>Calculateur de poids</h2>
+    <!--לאישור--><p>Les champs de poids ci-dessus calculent le pourcentage perdu depuis la naissance. Une baisse allant jusqu'à environ 7 % les premiers jours est en général normale, et le poids repart ensuite à la hausse. La consultation de nourrissons (Tipat Chalav) et le médecin en assurent le suivi, et si quoi que ce soit vous inquiète, écrivez-moi.</p>
+
+    <h2>La lettre de sortie de l'hôpital : ce qu'elle indique et où trouver chaque information</h2>
+    <!--לאישור--><p>À votre sortie, vous recevez une lettre de sortie. Voici ce que je regarde dedans, et il est utile de savoir où la trouver :</p>
+    <ul class="list">
+      <li><!--לאישור--><div><span><strong>Semaine de naissance.</strong> En général en haut de la lettre, à côté des données de naissance.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Score d'Apgar.</strong> Deux chiffres entre 0 et 10, mesurés deux fois dans les premières minutes. Ils décrivent la réaction de bébé à la naissance.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Poids à la naissance et poids à la sortie.</strong> Le pourcentage perdu se calcule à partir de ces chiffres. Une baisse les premiers jours est normale, le poids se stabilise vers le quatrième jour et retrouve le poids de naissance après une dizaine de jours.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Bilirubine, ou ictère.</strong> Vous verrez un résultat d'analyse et une recommandation de refaire le test auprès de votre caisse d'assurance maladie. N'interprétez pas le résultat seul : envoyez-le-moi et nous déciderons ensemble, avec le médecin.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Heure de naissance et remarques particulières.</strong> Tout ce que les médecins ont noté spécifiquement, même si cela vous paraît mineur.</span></div></li>
+    </ul>
+    <!--לאישור--><p class="note">Le plus simple : prenez une photo de la lettre et envoyez-la-moi sur WhatsApp. Je sais la lire.</p>
+
+    <h2>Mon contrôle avant le brit</h2>
+    <!--לאישור--><p>Avant la brit, j'examine bébé : je regarde ses yeux et la couleur de sa peau pour voir s'il y a un ictère, sa vitalité (pleurs et mouvements énergiques) et l'organe, et je pose des questions sur l'alimentation et le sommeil. S'il mange peu et dort beaucoup, dites-le-moi.</p>
+    <!--לאישור--><p>Lorsque nous prévoyons un contrôle de ce type, il est préférable qu'il ait lieu environ deux jours avant la brit. Ainsi, en cas d'ictère, nous pouvons refaire un contrôle et voir dans quel sens il évolue. Une visite à domicile également, si nécessaire.</p>
+    <div class="tip"><b>Un conseil de mohel</b><!--לאישור--><p>Vous ne savez pas quoi écrire ou ce qui est important ? Envoyez-moi ce que vous avez, et nous compléterons ensemble. <a class="gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%9E%D7%9B%D7%AA%D7%91%20%D7%94%D7%A9%D7%97%D7%A8%D7%95%D7%A8">Besoin d'aide pour la lettre de sortie ? Écrivez-moi sur WhatsApp</a>.</p></div>
+    <!--לאישור--><p class="note">Cette page repose sur mon expérience de mohel et s'adresse aux familles que j'accompagne. Elle ne remplace pas un pédiatre : pour tout problème de santé, de la fièvre ou un saignement qui ne s'arrête pas, consultez un médecin ou rendez-vous aux urgences. Si la brit est pratiquée par un autre mohel, ses instructions passent en premier.</p>
+  </section>
+
+  <!--gate1-->
+<!--gate3-->
+  <section>
+    <h2>Si une information manque dans la lettre</h2>
+    <p>Toutes les informations ne figurent pas toujours au même endroit. Si vous ne trouvez pas le poids de sortie ou un résultat d'analyse, demandez au service de le compléter avant de partir, ou photographiez chaque page et envoyez-les-moi, nous les examinerons ensemble. Mieux vaut demander tôt que découvrir le matin de la brit.</p>
+    <p>Gardez la lettre à un endroit fixe, car le pédiatre s'en servira aussi lors de la première consultation.</p>
+    <p>Si vous êtes déjà allé à la consultation de nourrissons (Tipat Chalav), indiquez aussi le poids mesuré là-bas.</p>
+  </section>
+
+  <section>
+    <h2>Sortie de l'hôpital : ce qu'il faut vérifier avant de partir</h2>
+    <p>Avant de partir, assurez-vous d'avoir reçu les lettres de sortie du bébé et de la mère, que le poids de sortie est bien noté, et qu'il y a des recommandations pour les examens de suivi. Demandez si le G6PD a été testé et quel en était le résultat, et si une injection de vitamine K a été faite. Conservez la lettre, car la consultation de nourrissons, le médecin et le mohel vous la demanderont.</p>
+    <p>Si les explications ne sont pas claires, demandez à l'infirmière de réexpliquer. Il n'existe pas de question bête, et il n'y a aucun mal à prendre des notes. Et si les médecins vous ont demandé de surveiller quelque chose, dites-le-moi dès votre tout premier message.</p>
+  </section>
+
+  <section>
+    <h2>Comment envoyer les informations</h2>
+    <p>Vous pouvez remplir le formulaire ci-dessus, ou photographier la lettre et l'envoyer sur WhatsApp. Le formulaire n'enregistre rien sur le site : il compose seulement un message organisé pour vous. Pour les détails sur la date de la brit, voir <a class="gold" href="/mohel/hachana/moed/">Quand a lieu un brit milah ?</a>.</p>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <h3>Que dit une lettre de sortie du nouveau-né ?</h3>
+    <!--לאישור--><p>La semaine de naissance, le score d'Apgar, le poids à la naissance et le poids de sortie, le résultat de la bilirubine (ictère) et la recommandation de suivi, l'heure de naissance et les remarques particulières des médecins.</p>
+    <h3 style="margin-top:1.2rem">Quelles informations faut-il envoyer au mohel avant la brit ?</h3>
+    <!--לאישור--><p>Jour et heure de la naissance (surtout si elle a eu lieu près du coucher du soleil), type d'accouchement, semaine de naissance, poids, mode d'alimentation, état de l'ictère et tout ce que les médecins ont dit de particulier.</p>
+    <h3 style="margin-top:1.2rem">Combien de poids un bébé perd-il les premiers jours ?</h3>
+    <!--לאישור--><p>Une baisse allant jusqu'à environ 7 % les premiers jours est en général normale, et le poids repart ensuite à la hausse. La consultation de nourrissons (Tipat Chalav) et le médecin en assurent le suivi.</p>
+    <h3 style="margin-top:1.2rem">Qu'est-ce qu'un score d'Apgar ?</h3>
+    <p>Une note entre 0 et 10 qui décrit l'état du bébé dans les premières minutes après la naissance.</p>
+    <h3 style="margin-top:1.2rem">Où figure la bilirubine dans la lettre ?</h3>
+    <p>Dans la section des résultats d'analyses, en général avec une recommandation de refaire le test.</p>
+    <h3 style="margin-top:1.2rem">Que faire si je n'ai pas de lettre de sortie ?</h3>
+    <p>Contactez le service où vous avez accouché et demandez-en une copie, ou demandez au mohel et nous trouverons une solution ensemble.</p>
+    <p class="note">Cette page, comme tous les outils du projet d'outils de Gilad Rachamim, est gratuite, sans inscription, sans limite et sans publicité. Un projet de hessed (bonté), à but non lucratif.</p>
+  </section>
+
+  <section>
+    <h2>Continuer la lecture</h2>
+    <div class="cards c3">
+      <a class="card" href="/mohel/hachana/moed/"><svg class="ic"><use href="#eight"/></svg><strong>Date de la brit et contrôle de la jaunisse</strong><span>Le huitième jour, le coucher du soleil et ce qui le détermine</span></a>
+      <a class="card" href="/mohel/checklist/"><svg class="ic"><use href="#list"/></svg><strong>La liste de contrôle sur votre téléphone</strong><span>Tous les éléments, à cocher et à enregistrer</span></a>
+      <a class="card" href="/mohel/hachana/keev/"><svg class="ic"><use href="#heart"/></svg><strong>Douleur et apaisement lors du brit</strong><span>Ce qui apaise vraiment bébé</span></a>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"הפרטים שהמוהל צריך לדעת לפני הברית: מכתב שחרור יילוד","inLanguage":"he","author":{"@type":"Person","name":"גילעד רחמים אביעד"},"mainEntityOfPage":"https://hakelim.com/mohel/hachana/pratim/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה כתוב במכתב שחרור של יילוד?","acceptedAnswer":{"@type":"Answer","text":"שבוע הלידה, ציון אפגר, משקל לידה ומשקל שחרור, תוצאת בילירובין (צהבת) והמלצה למעקב, שעת הלידה והערות מיוחדות של הרופאים."}},{"@type":"Question","name":"אילו פרטים כדאי לשלוח למוהל לפני הברית?","acceptedAnswer":{"@type":"Answer","text":"יום ושעת הלידה (ובמיוחד אם הייתה סמוך לשקיעה), סוג הלידה, שבוע הלידה, משקל, איך התינוק אוכל, מצב הצהבת וכל דבר מיוחד שהרופאים אמרו."}},{"@type":"Question","name":"כמה משקל תינוק יורד בימים הראשונים?","acceptedAnswer":{"@type":"Answer","text":"ירידה של עד כ-7% בימים הראשונים רגילה בדרך כלל, והמשקל חוזר לעלות. טיפת חלב והרופא עוקבים אחריו."}},{"@type":"Question","name":"מה זה מדד אפגר?","acceptedAnswer":{"@type":"Answer","text":"ציון בין 0 ל-10 שמתאר את מצב התינוק בדקות הראשונות אחרי הלידה."}},{"@type":"Question","name":"איפה רשום בילירובין במכתב?","acceptedAnswer":{"@type":"Answer","text":"בחלק של הבדיקות, לרוב יחד עם המלצה לבדיקה חוזרת."}},{"@type":"Question","name":"מה לעשות אם אין לי מכתב שחרור?","acceptedAnswer":{"@type":"Answer","text":"פנו למחלקה שבה ילדתם ובקשו עותק, או שאלו את המוהל ונסתדר יחד."}}]}]}</script>

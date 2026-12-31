@@ -1,0 +1,160 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "eruim_hazmana_challah_es",
+ "title": "Invitación de Hafrashat Challah | Herramientas de Gilad Rachamim",
+ "description": "Invitación de Hafrashat Challah gratis, sin registro: para una novia, bat mitzvá o henna. Fecha hebrea, imagen para WhatsApp, impresión, texto y orden. ¡Diséñela!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-challah.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se diseña una invitación a una velada de jalá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija el tipo de velada y un diseño, escriba un nombre, la fecha, la hora y el lugar, y luego envíela por WhatsApp, descárguela como imagen o imprímala.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se separa la jalá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Amase la masa, diga la brajá si es lo bastante grande como para requerirla, separe un pedazo pequeño, diga \\\"הרי זו חלה\\\" (\\\"Esta es jalá\\\"), y quémelo por separado o envuélvalo bien en dos capas y colóquelo en la basura. No se come.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se debe llevar a una velada de jalá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingredientes de la masa según la receta, recipientes, una balanza, manteles, toallas, delantales, bolsas y una hoja con la brajá.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para quién es una velada de jalá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para una novia, un bat mitzvá, un henna, la sanación de alguien enfermo, o como noche de mujeres. Algunas mujeres oran al mismo tiempo para encontrar pareja o por una sanación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánta harina requiere brajá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hay distintas opiniones. Desde unos 1,2 kg se separa la jalá sin brajá, y con brajá desde 1,66 hasta 2,25 kg, según la costumbre. Consulte con un rabino.\"}}, {\"@type\": \"Question\", \"name\": \"¿La invitación es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, ilimitada, sin registro, sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-challah-es.js\" defer></script>",
+ "og_title": "Invitación de Hafrashat Challah: diséñela gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas para eventos",
+   "/kelim/eruim/es/"
+  ],
+  [
+   "Generador de invitaciones",
+   "/kelim/eruim/hazmana/"
+  ],
+  [
+   "Invitación de Hafrashat Challah",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero ch-hero">
+  <h1>Invitación de Hafrashat Challah, diseñada a medida</h1>
+</header>
+
+<div class="tool ch-wrap">
+  <canvas id="ch-canvas" width="1080" height="1350" role="img" aria-label="Vista previa de la invitación de Hafrashat Challah"></canvas>
+  <div class="ch-actions">
+    <button type="button" class="btn btn-gold" id="ch-share">Enviar por WhatsApp</button>
+    <button type="button" class="btn btn-line" id="ch-down">Descargar imagen</button>
+  </div>
+  <p id="ch-msg" class="ch-msg" role="status"></p>
+  <p class="sub">La invitación ya está preparada con un ejemplo: reemplace los datos, elija un diseño y envíela. <strong>Gratis, sin límites, sin registro y sin anuncios.</strong></p>
+  <form class="ch-form" onsubmit="return false">
+    <fieldset><legend>¿Qué tipo de velada es?</legend><div id="ch-kinds" class="ch-chips"></div></fieldset>
+    <fieldset><legend>Diseño</legend><div id="ch-themes" class="ch-chips"></div></fieldset>
+    <div><label for="ch-title">Título</label><input type="text" id="ch-title"></div>
+    <div><label for="ch-intro">Frases de apertura</label><textarea id="ch-intro" rows="3"></textarea></div>
+    <div><label for="ch-name">El nombre en el centro de la invitación</label><input type="text" id="ch-name"></div>
+    <div class="ch-row">
+      <div><label for="ch-date">Fecha</label><input type="date" id="ch-date"></div>
+      <div><label for="ch-time">Hora</label><input type="time" id="ch-time"></div>
+    </div>
+    <label class="ch-check"><input type="checkbox" id="ch-night"> El evento es después del atardecer: use la fecha hebrea de esa noche</label>
+    <div><label for="ch-place">Lugar</label><input type="text" id="ch-place"></div>
+    <div><label for="ch-end">Frase de cierre</label><input type="text" id="ch-end"></div>
+    <div><label for="ch-hosts">Anfitrionas o familia</label><input type="text" id="ch-hosts"></div>
+    <div><label for="ch-rsvp">Número de teléfono para confirmar asistencia (opcional)</label><input type="text" id="ch-rsvp" inputmode="tel"></div>
+    <div class="ch-more">
+      <button type="button" class="btn btn-line" id="ch-print">Imprimir / PDF</button>
+      <a class="btn btn-line" id="ch-watext" href="#" target="_blank" rel="noopener">Enviar como texto</a>
+      <button type="button" class="btn btn-line" id="ch-reset">Volver al ejemplo</button>
+    </div>
+  </form>
+  <img id="ch-printimg" alt="La invitación de Hafrashat Challah, lista para imprimir">
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="nus-h">
+  <h2 id="nus-h">Texto listo para copiar</h2>
+  <div class="ch-nusachim">
+    <div class="ch-nusach"><h3>Texto de invitación a Hafrashat Challah para una novia</h3><p class="ch-ntext">Con alegría y entusiasmo
+lo invitamos a una velada de Hafrashat Challah
+en honor de la novia ______
+el ______ a las ______
+en ______
+Venga a rezar, bendecir y celebrar con ella</p><button type="button" class="btn btn-line" data-nusach="kala">Copiar el texto</button></div>
+    <div class="ch-nusach"><h3>Texto para un bat mitzvá</h3><p class="ch-ntext">Celebro mi bat mitzvá
+y tengo el privilegio de cumplir la mitzvá de Hafrashat Challah
+Me encantaría que viniera a celebrar conmigo
+el ______ a las ______
+en ______
+______</p><button type="button" class="btn btn-line" data-nusach="bat">Copiar el texto</button></div>
+    <div class="ch-nusach"><h3>Texto para una henna y Hafrashat Challah</h3><p class="ch-ntext">Una velada de raíces, canto y bendición
+antes de la boda de ______
+Henna y Hafrashat Challah
+el ______ a las ______
+en ______
+Vengan en vestimenta tradicional y con el corazón alegre</p><button type="button" class="btn btn-line" data-nusach="hina">Copiar el texto</button></div>
+    <div class="ch-nusach"><h3>Texto breve para WhatsApp</h3><p class="ch-ntext">Velada de Hafrashat Challah en casa de ______
+el ______ a las ______, en ______
+¡Lo esperamos! Por favor, confirme su asistencia</p><button type="button" class="btn btn-line" data-nusach="wa">Copiar el texto</button></div>
+  </div>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo diseñar una invitación de Hafrashat Challah</h2>
+  <p>Una buena invitación indica brevemente en honor de quién se reúnen, cuándo, dónde y quién invita. En el diseñador de la parte superior de la página, elija el tipo de velada: para una novia, un bat mitzvá, una henna, una recuperación o una velada de mujeres. Cada opción completa frases de apertura y cierre acordes, y lo que ya haya escrito, como la fecha, el lugar y el número de teléfono, se conserva.</p>
+  <h3>Diseños y colores</h3>
+  <p>Hay varios diseños: trigo y dorado, rosa floral, verde oliva, noche y dorado, azul claro, y un blanco que ahorra tinta para imprimir. Cambie con un clic y vea el resultado al instante.</p>
+  <h3>Fecha hebrea automática</h3>
+  <p>Elija una fecha del calendario civil, y el día de la semana y la fecha hebrea se agregan automáticamente. Si la celebración comienza después de la puesta del sol, marque la casilla correspondiente y la invitación mostrará la fecha hebrea de esa noche, en la forma "Or l'..." (víspera de).</p>
+  <h3>Envío e impresión</h3>
+  <p>"Enviar por WhatsApp" comparte la invitación como imagen. En un dispositivo que no lo admita, la imagen se descarga y usted la adjunta. También puede enviarla como texto, imprimirla en una hoja A4 o guardarla como PDF desde la ventana de impresión. Los datos se guardan solo en su dispositivo. Si activa las confirmaciones de asistencia, los detalles del evento, la imagen de la invitación y las respuestas también se guardan en nuestro sistema y se eliminan automáticamente 30 días después del evento.</p>
+
+  <h3>Qué escribir en la invitación</h3>
+  <p>Ponga un título breve en la parte superior de la invitación y, debajo, una frase de bienvenida cálida en el idioma que usted y sus invitados hablan entre sí. El nombre de la novia, de la niña de bat mitzvá o de la familia anfitriona aparece en letras grandes. Luego vienen la fecha, la hora de reunión y la dirección completa, con las indicaciones del piso o del estacionamiento si hacen falta. Una frase final, como una petición de vestimenta o pedir a los invitados que traigan un recipiente de casa, evita muchas preguntas en el grupo de chat. El número de teléfono para confirmar asistencia es opcional.</p>
+  <h3>Cómo mantener la invitación legible</h3>
+  <p>La invitación se lee sobre todo en el celular, así que menos palabras es mejor. Si una línea se ve apretada en la vista previa, acórtela o divídala en dos líneas. Revise la fecha y la hora una vez más antes de enviar, y envíesela primero a usted mismo para ver cómo se ve la imagen en el chat. Un diseño de tonos cálidos va bien con una velada de estilo tradicional, el rosa floral o el azul claro funcionan para un bat mitzvá, y el diseño blanco es práctico para imprimir en casa.</p>
+
+  <h2>Hafrashat challah: cuál es la mitzvá</h2>
+  <p>La fuente de la mitzvá está en la Torá, Números 15:20: separar una ofrenda de la primera de su masa. Aplica a la masa hecha con los cinco cereales, en la cantidad que fija el Shulján Aruj (Yoré Deá 324:1) por volumen: 43 huevos y un quinto.</p>
+  <h3>Cuánta harina se necesita</h3>
+  <p>Hay distintas opiniones sobre cómo convertir esta medida a peso. Desde unos 1,2 kg se separa la jalá sin brajá, y con brajá desde 1,66 hasta 2,25 kg, según la costumbre. Consulte con un rabino. En una velada de mujeres donde cada una amasa su propia masa, quien amasó menos de la cantidad requerida no dice la brajá.</p>
+
+  <h2>Cómo separar la jalá, paso a paso</h2>
+  <ol>
+    <li><b>Amase la masa</b> Mezcle todos los ingredientes hasta que la masa quede lisa.</li>
+    <li><b>Diga la brajá</b> Antes de separar, cuando la masa sea lo bastante grande como para requerir brajá.</li>
+    <li><b>Separe un pedazo pequeño</b> De la masa. La costumbre es que tenga el tamaño de una aceituna (kezayit).</li>
+    <li><b>Diga "<span lang="he" dir="rtl">הרי זו חלה" ("</span>Esta es jalá")</b>.</li>
+    <li><b>Queme el pedazo por separado</b>, o envuélvalo bien en dos capas y colóquelo en la basura. La jalá separada no se come.</li>
+  </ol>
+  <p>¿Separar en Shabat o en una festividad, o si la mayor parte del líquido de la masa no es agua? Consulte con un rabino.</p>
+
+  <h2>Brajá para separar la jalá</h2>
+  <p class="ch-bracha"><span lang="he" dir="rtl">ברוך אתה יי אלוהינו מלך העולם אשר קידשנו במצוותיו וציוונו להפריש חלה</span></p>
+  <p>Esta es la redacción del Shulján Aruj, Yoré Deá 328:1. Algunas mujeres la terminan con "<span lang="he" dir="rtl">להפריש חלה תרומה".</span> Cada una sigue su propia costumbre.</p>
+  <h3>Oración después de separar</h3>
+  <p>Algunas mujeres hacen una pausa después de separar para un momento de oración personal, por ejemplo para encontrar pareja o por una sanación, y algunas acostumbran reunirse 40 mujeres para que cada una separe su jalá. Son costumbres opcionales.</p>
+
+  <p>Para el momento de separar en sí hay una <a class="gold" href="/kodesh/hafrashat-challah/">calculadora de la cantidad de jalá, la brajá con vocales y una lista de nombres por los que orar</a>.</p>
+
+  <h2>Qué llevar a una velada de jalá</h2>
+  <p>Una lista práctica para la organizadora, para que la velada fluya bien:</p>
+  <ul>
+    <li>Harina tamizada, levadura, agua, azúcar, aceite y sal, según la receta que elija y en una cantidad acorde al número de participantes.</li>
+    <li>Recipientes grandes, tazas medidoras y una balanza de cocina.</li>
+    <li>Manteles, toallas para cubrir la masa, delantales y toallitas.</li>
+    <li>Bolsas o papel para envolver la jalá separada, y bolsas para llevarse la masa a casa.</li>
+    <li>Una hoja con la brajá en letras grandes, y un refrigerio ligero.</li>
+  </ul>
+  <h3>Antes de la velada</h3>
+  <p>Envíe la invitación con algunos días de antelación y reúna las confirmaciones, así sabrá cuántos ingredientes comprar. Para una lista de invitados organizada puede usar <a class="gold" href="/kelim/eruim/ishurim/">confirmación de asistencia en línea</a>.</p>
+
+  <h3>Orden sugerido de la velada</h3>
+  <p>Comience con una bienvenida y un refrigerio ligero, para que quienes lleguen tarde no se pierdan el amasado. Luego, la anfitriona o una facilitadora explica brevemente qué hacer, y cada mujer recibe un lugar en la mesa con un recipiente y los ingredientes. Mientras la masa leuda puede cantar, compartir historias sobre la homenajeada u ofrecerle bendiciones. Cuando la masa esté lista, separe la jalá con calma, una por una o todas juntas, y al final trence jalot pequeñas para llevarse a casa.</p>
+  <h3>Consejos para la organizadora</h3>
+  <p>Prepare las mesas antes de que lleguen las invitadas, pese la harina de antemano en bolsas individuales y marque el peso en cada una, así sabrá enseguida cuánta hay en cada recipiente. Reserve un rincón para lavarse y secarse las manos, tenga sillas para quien le cueste estar de pie, y pida a una amiga que tome fotos. Después de la velada es bonito enviar a todas las participantes un breve agradecimiento con una foto.</p>
+
+  <h2>Para quién es una velada de jalá</h2>
+  <p>Una velada así se hace por una novia antes de su boda, por una niña que se acerca a su bat mitzvá, por una amiga que necesita sanación, como parte de una celebración de henna, o simplemente como una noche de mujeres con vecinas y amigas. La mitzvá en sí aplica a la masa de la cantidad requerida, y la velada compartida es una forma de alegrarse juntas por ella.</p>
+
+  <h2>Más invitaciones para celebraciones</h2>
+  <p>En el <a class="gold" href="/kelim/eruim/hazmana/">creador de invitaciones</a> hay una página para cada ocasión, incluida <a class="gold" href="/kelim/eruim/hazmana/china/">Invitación de henna</a>, <a class="gold" href="/kelim/eruim/hazmana/bat-mitzva/">Invitación a bat mitzvá</a> y <a class="gold" href="/kelim/eruim/hazmana/chatuna/">Invitación de boda</a>. Las demás herramientas para planear su celebración están en la página <a class="gold" href="/kelim/eruim/">Herramientas para eventos y celebraciones</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se diseña una invitación a una velada de jalá?</summary><p>Elija el tipo de velada y un diseño, escriba un nombre, la fecha, la hora y el lugar, y luego envíela por WhatsApp, descárguela como imagen o imprímala.</p></details>
+  <details><summary>¿Cómo se separa la jalá?</summary><p>Amase la masa, diga la brajá si es lo bastante grande como para requerirla, separe un pedazo pequeño, diga "<span lang="he" dir="rtl">הרי זו חלה" ("</span>Esta es jalá"), y quémelo por separado o envuélvalo bien en dos capas y colóquelo en la basura. No se come.</p></details>
+  <details><summary>¿Qué se debe llevar a una velada de jalá?</summary><p>Ingredientes de la masa según la receta, recipientes, una balanza, manteles, toallas, delantales, bolsas y una hoja con la brajá.</p></details>
+  <details><summary>¿Para quién es una velada de jalá?</summary><p>Para una novia, un bat mitzvá, un henna, la sanación de alguien enfermo, o como noche de mujeres. Algunas mujeres oran al mismo tiempo para encontrar pareja o por una sanación.</p></details>
+  <details><summary>¿Cuánta harina requiere brajá?</summary><p>Hay distintas opiniones. Desde unos 1,2 kg se separa la jalá sin brajá, y con brajá desde 1,66 hasta 2,25 kg, según la costumbre. Consulte con un rabino.</p></details>
+  <details><summary>¿La invitación es gratis?</summary><p>Sí. Gratis, ilimitada, sin registro, sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

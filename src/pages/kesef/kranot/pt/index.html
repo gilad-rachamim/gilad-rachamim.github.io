@@ -1,0 +1,142 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "kranot",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kranot_pt",
+ "title": "Compare Fundos de Estudo, Previdência e Pensão | Money Tools",
+ "description": "Comparação de fundos de estudo (keren hishtalmut), fundos de previdência (kupot gemel) e fundos de pensão: escolha seu fundo e sua trilha e veja o rendimento e as taxas de administração frente a todas as trilhas semelhantes do mercado, com base nos dados Gemel Net e Pensia Net do Ministério das Finanças. Quando o fundo pode ser sacado e quanto custam as taxas de administração. Grátis, não é consultoria.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como você compara fundos de estudo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha a empresa e a trilha e veja os rendimentos e as taxas de administração frente a todas as trilhas semelhantes, com base no Gemel Net.\"}}, {\"@type\": \"Question\", \"name\": \"Quando um fundo de estudo se torna líquido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente seis anos após a abertura do fundo. Informe o ano de abertura para ver quando ele se torna líquido. Para detalhes exatos, entre em contato com a empresa.\"}}, {\"@type\": \"Question\", \"name\": \"De onde vêm os dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Do Gemel Net e do Pensia Net do Ministério das Finanças. São atualizados uma vez por mês.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta recomenda trocar de fundo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela apenas mostra dados. Antes de decidir, consulte um consultor de previdência habilitado.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a taxa de administração sobre o saldo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um percentual que a empresa cobra todo ano sobre todo o dinheiro acumulado no fundo. Informe seu saldo e o percentual do extrato anual na página e veja quanto isso dá em shekels.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "og_title": "Calculadora de keren hishtalmut, fundo de previdência e pensão",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calculadora de keren hishtalmut, fundo de previdência e pensão",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparando fundos de estudo, fundos de previdência e pensões</h1>
+  <p class="sub">Escolha seu fundo e veja como sua trilha se saiu em comparação com todas as trilhas semelhantes do mercado, e quanto você paga em taxas de administração. Baseado nos dados "Gemel Net" e "Pensia Net" do Ministério das Finanças.</p>
+</header>
+
+<div class="tool" id="kranot">
+  <section class="box">
+    <h2>Qual fundo</h2>
+    <div class="seg" id="f-kind" role="group" aria-label="Tipo de fundo"></div>
+    <label class="field" style="margin-top:.7rem"><span>Empresa</span><select id="f-corp"></select></label>
+    <label class="field"><span>Opção</span><select id="f-fund"></select></label>
+    <p class="note" id="f-src">Carregando dados…</p>
+  </section>
+
+  <div id="f-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="f-name"></div>
+      <div class="big" id="f-y1">-</div>
+      <div class="sub2" id="f-sub"></div>
+      <div class="stats">
+        <div><b id="f-y3">-</b><span>Média anual, 3 anos</span></div>
+        <div><b id="f-y5">-</b><span>Média anual, 5 anos</span></div>
+        <div><b id="f-fee">-</b><span>Taxa de administração sobre o saldo</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="f-flag" hidden></section>
+
+    <section class="box">
+      <h2>Frente a trilhas semelhantes</h2>
+      <p class="note" id="f-grp"></p>
+      <div class="whatif"><table>
+        <thead><tr><th></th><th>Sua trilha</th><th>Mediana do mercado</th><th>Sua posição</th></tr></thead>
+        <tbody id="f-cmp"></tbody>
+      </table></div>
+      <details class="years"><summary>Todas as trilhas semelhantes</summary><div class="whatif"><table>
+        <thead><tr><th>Opção</th><th>5 anos</th><th>12 meses</th><th>Taxas de administração</th></tr></thead>
+        <tbody id="f-all"></tbody>
+      </table></div></details>
+    </section>
+
+    <section class="box">
+      <h2>Quanto as taxas de administração custam para você</h2>
+      <div class="grid2">
+        <label class="field"><span>Saldo atual do fundo</span><input id="f-bal" class="num-in" inputmode="decimal" placeholder="₪"></label>
+        <label class="field"><span>Sua taxa de administração <small class="note">Do seu extrato, %</small></span><input id="f-myfee" class="num-in" inputmode="decimal" placeholder="0.5"></label>
+      </div>
+      <p class="sub2" id="f-cost" style="margin-top:.6rem"></p>
+    </section>
+
+    <section class="box" id="f-liq-box">
+      <h2>Quando o fundo se torna líquido</h2>
+      <label class="field"><span>Ano de abertura do fundo</span><input id="f-open" class="num-in" inputmode="numeric" placeholder="2021"></label>
+      <p class="sub2" id="f-liq" style="margin-top:.6rem"></p>
+    </section>
+
+    <p class="cancel-box" id="f-old" hidden>⏰ <b>Já se passou um ano</b> desde que você salvou este fundo. Vale conferir os números novamente e salvar de novo.</p>
+    <button class="big-btn" type="button" id="f-keep">Salvar o fundo na minha lista</button>
+    <p class="saved" id="f-saved" role="status"></p>
+  </div>
+
+  <section class="box" id="f-mine-box" hidden>
+    <h2>Meus fundos</h2>
+    <p class="cancel-box" id="f-mine-old" hidden></p>
+    <div class="log" id="f-mine"></div>
+  </section>
+
+  <section class="box">
+    <h2>O que são as trilhas?</h2>
+    <ul class="why">
+      <li><b>Geral</b>: Uma mistura de ações, títulos e empréstimos. A mais comum.</li>
+      <li><b>Ações</b>: A maior parte do dinheiro está em ações. Sobe e desce com mais intensidade, geralmente no longo prazo.</li>
+      <li><b>Títulos / shekel</b>: Menos volatilidade e, geralmente, rendimentos menores também.</li>
+      <li><b>Acompanha índice</b> (por exemplo, S&amp;P 500): atrelada a um índice específico, sem gestor escolhendo ações.</li>
+      <li><b>Halachica</b>: Administrada de acordo com as orientações da halachá (juros, Shabat).</li>
+      <li><b>Por faixas / por idade</b>: Uma trilha que muda automaticamente com a idade. Mais ações para quem é mais jovem.</li>
+      <li><b>Previdência completa</b>: O fundo regular, com seguro de invalidez e de sobreviventes. <b>Complementar (geral)</b>: Para o dinheiro acima do teto do fundo completo, sem a cobertura do seguro.</li>
+    </ul>
+  </section>
+
+  <section class="cancel-box">
+    <b>O que perguntar à empresa ou ao seu consultor</b>
+    <ul>
+      <li>Quais são minhas taxas de administração sobre o saldo e sobre os depósitos, e elas podem ser reduzidas?</li>
+      <li>Em qual trilha estou, e ela combina com minha idade e com o momento em que vou precisar do dinheiro?</li>
+      <li>Quando o fundo se torna líquido e qual é o imposto se eu fizer um saque?</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Rendimentos passados não indicam o que vai acontecer. Os dados são atualizados uma vez por mês a partir do Gemel Net e do Pensia Net. Trilhas de pessoas que já recebem pensão não entram na comparação.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>O que você seleciona e digita fica salvo apenas no seu celular.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://gemelnet.cma.gov.il/" target="_blank" rel="noopener">Gemel Net</a><a class="linkish" href="https://pensyanet.cma.gov.il/" target="_blank" rel="noopener">Pensia Net</a><button class="linkish" type="button" data-wipe="kranot">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Isto mostra dados, não recomendações.</b> A consultoria de previdência é uma profissão regulamentada. A ferramenta não recomenda trocar de fundo ou de trilha. Antes de decidir, consulte um consultor de previdência habilitado.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparando fundos de estudo, fundos de previdência e pensões</h2>
+  <p>A maioria das pessoas não sabe quanto o seu fundo rendeu em comparação com os outros, nem quanto paga em taxas de administração. Aqui você escolhe a empresa e a trilha e vê os rendimentos e as taxas de administração frente a todas as trilhas semelhantes do mercado, com base nos dados Gemel Net e Pensia Net do Ministério das Finanças.</p>
+  <h3>Seu lugar no mercado</h3>
+  <p>O rendimento de 12 meses e a média anual de 3 e 5 anos, frente à mediana do mercado. Você vê na hora se sua trilha está perto do topo ou do fim da lista.</p>
+  <h3>Quanto as taxas de administração custam para você</h3>
+  <p>Informe o saldo do seu fundo e a taxa de administração do extrato anual e veja quanto isso dá em shekels. Você também pode conferir quando o fundo de estudo se torna líquido e salvar seus fundos em uma lista, com um lembrete para conferir de novo em um ano.</p>
+  <p>Rendimentos passados não indicam o que vai acontecer. A ferramenta mostra dados e não dá recomendações, e não recomenda trocar de fundo ou de trilha. Antes de decidir, consulte um consultor de previdência habilitado. Mais: <a class="gold" href="/kesef/ribit-dribit/">calculadora de juros compostos</a>.</p>
+  <h2>Comparando fundos de estudo: o que conferir</h2>
+  <p>Ao comparar fundos de estudo, observe dois números: o rendimento ao longo do tempo e as taxas de administração. É importante comparar uma trilha com trilhas parecidas: uma trilha de ações com trilhas de ações, e uma trilha geral com trilhas gerais, porque trilhas diferentes assumem riscos diferentes. Por isso a ferramenta mostra sua trilha apenas frente às semelhantes e onde ela está em relação à mediana do mercado.</p>
+  <h3>Qual é a diferença entre as trilhas?</h3>
+  <p>A página tem uma explicação curta de cada tipo: geral, ações, títulos, acompanha índice, halachica e por idade, além da diferença entre previdência completa e complementar. Há também uma lista de perguntas para fazer à empresa ou ao consultor, como quais são minhas taxas de administração e se elas podem ser reduzidas.</p>
+  <h3>Por que é grátis</h3>
+  <p>Os dados do Gemel Net e do Pensia Net são públicos, mas não são fáceis de ler. A ferramenta os apresenta em hebraico simples, sem cadastro, sem anúncios e sem ninguém tentando vender um fundo para você.</p>
+  <h3>Como usar a comparação, passo a passo</h3>
+  <p>Escolha o tipo de fundo, a empresa e a trilha, como aparecem no extrato anual que você recebe do fundo. A ferramenta mostra o rendimento médio anual de três e cinco anos e a taxa de administração sobre o saldo, ao lado de trilhas semelhantes do mercado. Você pode salvar o fundo em Meus fundos, para vê-lo logo na próxima vez. O que você seleciona e digita fica salvo apenas no seu celular. Os dados vêm do Gemel Net e do Pensia Net do Ministério das Finanças, e a comparação serve apenas como informação, não como recomendação.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como você compara fundos de estudo?</summary><p>Escolha a empresa e a trilha e veja os rendimentos e as taxas de administração frente a todas as trilhas semelhantes, com base no Gemel Net.</p></details>
+  <details><summary>Quando um fundo de estudo se torna líquido?</summary><p>Geralmente seis anos após a abertura do fundo. Informe o ano de abertura para ver quando ele se torna líquido. Para detalhes exatos, entre em contato com a empresa.</p></details>
+  <details><summary>De onde vêm os dados?</summary><p>Do Gemel Net e do Pensia Net do Ministério das Finanças. São atualizados uma vez por mês.</p></details>
+  <details><summary>A ferramenta recomenda trocar de fundo?</summary><p>Não. Ela apenas mostra dados. Antes de decidir, consulte um consultor de previdência habilitado.</p></details>
+  <details><summary>O que é a taxa de administração sobre o saldo?</summary><p>Um percentual que a empresa cobra todo ano sobre todo o dinheiro acumulado no fundo. Informe seu saldo e o percentual do extrato anual na página e veja quanto isso dá em shekels.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Acompanhe fundos de estudo, previdência e pensão: rendimentos e taxas frente a trilhas semelhantes, com base no Gemel Net e no Pensia Net. Uma ferramenta grátis}}

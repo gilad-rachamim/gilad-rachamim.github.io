@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_miunim_pt",
+ "title": "Bubble Sort e outros, passo a passo | Gilad Rachamim",
+ "description": "Bubble, Insertion, Selection, Merge e Quick sort em movimento: veja cada algoritmo de ordenação funcionar passo a passo, o que é comparado, o que é trocado e quantas comparações e trocas são necessárias, em um vetor aleatório, invertido ou quase ordenado. Para a disciplina de estruturas de dados e algoritmos. Grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mu-bars{display:flex;align-items:flex-end;gap:2px;height:240px;padding:.5rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);direction:ltr;margin-top:.8rem}.mu-bars i{flex:1;background:var(--gold-soft);border-radius:3px 3px 0 0;transition:height .05s}.mu-bars i.cm{background:#78b4f0}.mu-bars i.sw{background:#f0a39b}.mu-bars i.dn{background:#9fd39b}.mu-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem;font-size:.85rem;color:var(--muted)}.mu-leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-left:.25rem}.mu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.mu-stats div{padding:.6rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mu-stats b{display:block;font-size:1.4rem;color:var(--cream);direction:ltr}.mu-stats span{color:var(--muted);font-size:.85rem}.mu-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.mu-info{margin-top:1rem;padding:.8rem .95rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:8px}.mu-info h2{color:var(--cream);font-size:1.15rem;direction:ltr;text-align:right}.mu-info p{color:var(--parchment);line-height:1.7;margin-top:.25rem}.mu-info small{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual ordenação é a mais rápida?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No caso médio, Merge sort e Quick sort são O(n log n). Em um vetor quase ordenado, o Insertion sort é muito rápido. A ferramenta mostra isso em números.\"}}, {\"@type\": \"Question\", \"name\": \"Posso rodar um passo de cada vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há um botão \\\"Um passo\\\", e você também pode mudar a velocidade.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos elementos posso usar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre 5 e 60 elementos.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre comparação e troca?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma comparação verifica qual valor é maior. Uma troca ou escrita move um elemento. Cada uma é marcada em uma cor diferente e contada separadamente.\"}}, {\"@type\": \"Question\", \"name\": \"Como funciona o bubble sort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Você percorre o array várias vezes, compara cada dois elementos adjacentes e os troca de lugar se estiverem fora de ordem. A cada passagem, o maior elemento \\\"borbulha\\\" até o final. A complexidade no pior caso é O(n²). Escolha Bubble sort na ferramenta e veja acontecer.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Por que o bubble sort é considerado lento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque, no pior caso, ele compara quase todos os pares de elementos: n(n-1)/2 comparações. Para 1.000 elementos, são quase meio milhão de comparações, contra cerca de 10.000 no merge sort.\"}}, {\"@type\": \"Question\", \"name\": \"O que é um sort estável?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É um sort que mantém a ordem original dos elementos iguais. Bubble sort, insertion sort e merge sort são estáveis. Selection sort e quick sort, em suas implementações usuais, não são.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-miunim-pt.js\" defer></script>",
+ "og_title": "Veja a ordenação acontecer: 5 algoritmos animados",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Ordenação em movimento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bubble sort e outros, animados</h1>
+  <p class="sub">Veja como cada ordenação funciona de fato: o que compara, o que troca e quanto trabalho exige. Teste o mesmo vetor com ordenações diferentes.</p>
+</header>
+<div class="tool">
+  <div class="tn-row">
+    <div class="field"><label for="mu-alg">Algoritmo</label><select id="mu-alg"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></div>
+    <div class="field"><label for="mu-start">Vetor inicial</label><select id="mu-start"><option value="random">Aleatório</option><option value="nearly">Quase ordenado</option><option value="reversed">Invertido</option><option value="sorted">Já ordenado</option></select></div>
+  </div>
+  <div class="tn-row">
+    <div class="field"><label for="mu-n">Número de elementos (5–60)</label><input id="mu-n" type="number" min="5" max="60" style="direction:ltr;text-align:left"></div>
+    <div class="field"><label for="mu-speed">Velocidade</label><input id="mu-speed" type="range" min="0" max="100"></div>
+  </div>
+  <div class="mu-bars" id="mu-bars" aria-hidden="true"></div>
+  <div class="mu-leg"><span><b style="background:#78b4f0"></b>Comparando</span><span><b style="background:#f0a39b"></b>Trocando / escrevendo</span><span><b style="background:#9fd39b"></b>Na posição final</span></div>
+  <div class="mu-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mu-play">▶ Iniciar</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-next">Um passo ←</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-new">Novo vetor</button>
+  </div>
+  <div class="mu-stats">
+    <div><b id="mu-cmp">0</b><span>Comparações</span></div>
+    <div><b id="mu-sw">0</b><span>Trocas / escritas</span></div>
+    <div><b id="mu-step">0</b><span>Passo</span></div>
+  </div>
+  <div class="mu-info"><h2 id="mu-name"></h2><p id="mu-desc"></p><small>Complexidade: <span id="mu-big" dir="ltr"></span></small></div>
+  <p class="note">Teste Insertion sort com "Quase ordenado" e depois com "Invertido" – mesmo algoritmo, diferença enorme. E a tabela com todas as complexidades está na <a class="gold" href="/kelim/tichnut/sibuchiyut/">calculadora de Big-O</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Acompanhe a ordenação acontecendo: Bubble, Insertion, Merge e Quick sort, passo a passo. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um colega</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Algoritmos de ordenação em movimento, passo a passo</h2>
+  <p>Escolha uma ordenação: Bubble sort, Insertion sort, Selection sort, Merge sort ou Quick sort. Escolha um vetor aleatório, invertido, quase ordenado ou já ordenado, e veja a cada passo o que é comparado e o que é trocado, com um contador de comparações e trocas.</p>
+  <h3>Entendendo a diferença</h3>
+  <p>Teste Insertion sort em um vetor quase ordenado e depois em um invertido. Mesmo algoritmo, e uma enorme diferença no volume de trabalho. É assim que a complexidade deixa de ser uma fórmula e vira algo que você consegue ver.</p>
+  <p>Para uma disciplina de estruturas de dados e algoritmos e para preparação de entrevistas. Grátis. A tabela completa está na <a class="gold" href="/kelim/tichnut/sibuchiyut/">calculadora de Big-O</a>, e para acompanhar a execução do seu próprio código: <a class="gold" href="/kelim/tichnut/tzaad/">Executor de código passo a passo</a>.</p>
+  <h2>Bubble sort: como funciona</h2>
+  <p>O Bubble sort percorre o vetor repetidas vezes. A cada passagem, compara cada dois elementos adjacentes e os troca se estiverem na ordem errada. Depois da primeira passagem, o maior elemento está no fim; depois da segunda, o próximo maior também está, e assim por diante. É o algoritmo mais fácil de entender, e também é lento: no pior caso, o número de comparações cresce com n ao quadrado.</p>
+  <h3>Insertion sort, Selection sort, Merge sort e Quick sort</h3>
+  <p>O Insertion sort constrói a parte ordenada um elemento por vez, como você organiza as cartas na mão. O Selection sort encontra o menor elemento restante a cada vez e o coloca no seu lugar. O Merge sort divide o vetor em metades, ordena cada uma e as intercala. O Quick sort escolhe um elemento pivô e coloca os menores de um lado e os maiores do outro.</p>
+  <h3>Por que ver e não apenas ler sobre isso</h3>
+  <p>Em um livro você vê pseudocódigo e uma fórmula. Aqui você vê os elementos se movendo e o contador de comparações subindo. Rode o mesmo vetor em duas ordenações e entenda na hora por que uma é mais rápida que a outra. Grátis, em hebraico, sem cadastro e sem anúncios.</p>
+<h3>Bubble sort em código</h3>
+  <p>Assim fica o Bubble sort em Python, com uma pequena melhoria que vale conhecer: se uma passagem completa não teve nenhuma troca, o vetor já está ordenado e você pode parar.</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+  <p>O laço interno vai até <code>n - 1 - i</code>, porque depois de cada passagem mais um elemento já está na posição final, no fim do vetor. Graças ao flag <code>swapped</code>, uma passagem basta para um vetor já ordenado, e a complexidade do melhor caso cai para O(n).</p>
+  <h3>Quantas comparações isso realmente são</h3>
+  <p>No pior caso, o Bubble sort faz n(n-1)/2 comparações. Para 10 elementos são 45 comparações, e para 1.000 elementos já são quase meio milhão. O Merge sort precisa de cerca de 10.000 comparações para 1.000 elementos. Essa é a diferença entre O(n²) e O(n log n), e quando você aumenta o vetor na ferramenta para 60 elementos, consegue ver isso no contador.</p>
+  <h3>Erros comuns ao escrever uma ordenação por conta própria</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Um laço interno que vai até <code>n</code> em vez de até <code>n - 1</code>, depois <code>a[j + 1]</code> ultrapassa os limites do vetor.</li>
+    <li>Esquecer de resetar o flag <code>swapped</code> no início de cada passagem, então o laço nunca para mais cedo.</li>
+    <li>No Quick sort: escolher o primeiro elemento como pivô. Em um vetor já ordenado, isso transforma a ordenação em O(n²). Escolher um pivô aleatório ou o do meio resolve a maior parte do problema.</li>
+    <li>No Merge sort: usar<code>&lt;</code> em vez de <code>&lt;=</code> na etapa de intercalação, o que quebra a estabilidade da ordenação.</li>
+  </ul>
+  <h3>Ordenação estável e instável</h3>
+  <p>Uma ordenação estável mantém a ordem original dos elementos iguais. Se você ordenar uma lista de alunos por nota, os alunos com a mesma nota continuam na ordem em que estavam. Bubble sort, Insertion sort e Merge sort são estáveis. Selection sort e Quick sort, em suas implementações usuais, não são.</p>
+  <h3>O que as linguagens de programação realmente usam</h3>
+  <p>Nenhuma linguagem usa Bubble sort. No Python, a função <code>sorted</code> usa Timsort, que combina Merge sort com Insertion sort para pedaços pequenos. Da mesma forma, <code>Array.prototype.sort</code> no motor V8 do JavaScript passou a usar Timsort. No C++, a função <code>std::sort</code> normalmente usa Introsort, que começa como Quick sort e muda para Heap sort se a recursão ficar profunda demais. O Bubble sort ainda é ensinado porque é a forma mais simples de entender o que é uma comparação, o que é uma troca e por que a complexidade importa. Para preparação de entrevistas também há o <a class="gold" href="/kelim/tichnut/simulator/">simulador de entrevista técnica</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual ordenação é a mais rápida?</summary><p>No caso médio, Merge sort e Quick sort são O(n log n). Em um vetor quase ordenado, o Insertion sort é muito rápido. A ferramenta mostra isso em números.</p></details>
+  <details><summary>Posso rodar um passo de cada vez?</summary><p>Sim. Há um botão "Um passo", e você também pode mudar a velocidade.</p></details>
+  <details><summary>Quantos elementos posso usar?</summary><p>Entre 5 e 60 elementos.</p></details>
+  <details><summary>Qual é a diferença entre comparação e troca?</summary><p>Uma comparação verifica qual valor é maior. Uma troca ou escrita move um elemento. Cada uma é marcada em uma cor diferente e contada separadamente.</p></details>
+  <details><summary>Como funciona o bubble sort?</summary><p>Você percorre o array várias vezes, compara cada dois elementos adjacentes e os troca de lugar se estiverem fora de ordem. A cada passagem, o maior elemento "borbulha" até o final. A complexidade no pior caso é O(n²). Escolha Bubble sort na ferramenta e veja acontecer.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Por que o bubble sort é considerado lento?</summary><p>Porque, no pior caso, ele compara quase todos os pares de elementos: n(n-1)/2 comparações. Para 1.000 elementos, são quase meio milhão de comparações, contra cerca de 10.000 no merge sort.</p></details>
+  <details><summary>O que é um sort estável?</summary><p>É um sort que mantém a ordem original dos elementos iguais. Bubble sort, insertion sort e merge sort são estáveis. Selection sort e quick sort, em suas implementações usuais, não são.</p></details>
+</section>
+<!--/seo-txt-->

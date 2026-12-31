@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shir_milim_es",
+ "title": "Escriba una canción con IA, gratis | Herramientas de Gilad Rachamim",
+ "description": "Escriba su propia canción paso a paso: elija el tema y el ánimo, con rimas o sin ellas, responda algunas preguntas y escriba estrofas y estribillo. Un asistente de IA sugiere versos y rimas, y usted elige. Crear una canción es gratis, sin registro, y se guarda solo en su dispositivo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo empiezo a escribir una canción?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba una oración sobre de qué trata la canción y responda algunas preguntas. A partir de ahí, la herramienta le ayuda a armar estrofas y un estribillo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Tengo que usar rimas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Puede tener rimas, solo en el estribillo o ninguna.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta escribe la canción por mí?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Sugiere cuando usted lo pide, y usted elige. La canción es suya.\"}}, {\"@type\": \"Question\", \"name\": \"¿Alguien guarda mis versos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La canción se guarda solo en su teléfono. Cuando toca \\\"Sugerir para mí\\\", los versos se envían al asistente solo para obtener una sugerencia y no se guardan allí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esto es creación de canciones con IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En parte. Usted escribe la canción, y un asistente de IA sugiere versos y rimas cuando toca \\\"Sugerir para mí\\\". Usted elige lo que entra. Después de la letra, puede seguir a la melodía y la grabación en los próximos pasos de \\\"Mi canción\\\".\"}}]}</script>",
+ "foot": "<script src=\"/assets/hk-result-es.js\" defer></script><script src=\"/assets/shir-core-es.js\" defer></script><script src=\"/assets/shir-milim-es.js\" defer></script><script src=\"/assets/shir-map-es.js\" defer></script>",
+ "og_title": "Escriba su propia canción, junto con la herramienta",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "escriba la letra",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Escritura de canciones: escriba la letra</h1>
+  <p class="sub">Su propia canción, paso a paso. La herramienta pregunta y sugiere, y usted elige. La canción es suya.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Pasos de la canción"><a class="on" href="/kelim/shir/milim/"><b>1</b>Letra</a><a href="/kelim/shir/lachan/"><b>2</b>Melodía</a><a href="/kelim/shir/haklata/"><b>3</b>Grabar</a><a href="/kelim/shir/clip/"><b>4</b>Video musical</a></nav>
+  <div class="shr-top">
+    <select id="sm-songs" aria-label="Mis canciones"></select>
+    <span><button class="shr-mini" type="button" id="sm-new">+ Nueva canción</button> <button class="shr-mini" type="button" id="sm-del">Eliminar canción</button></span>
+  </div>
+  <div class="shr-demo" id="sm-demo" hidden><span>Esta es una canción de muestra, para que vea cómo queda. Puede cambiarla o empezar una canción propia.</span><button class="btn btn-gold btn-sm" type="button" id="sm-start">Empezar mi propia canción</button></div>
+  <p class="hint" id="sm-where" aria-live="polite"></p>
+
+  <section class="shr-screen k-form" data-s="1">
+    <h2>¿De qué trata la canción?</h2>
+    <p class="hint">Basta con una oración. Puede cambiarla después.</p>
+    <div class="field"><label for="sm-topic">Tema</label><input id="sm-topic" type="text" maxlength="120" placeholder="Por ejemplo: una mañana nueva después de un momento difícil"></div>
+    <div class="field"><label for="sm-for">¿Para quién es la canción? <span class="opt">(opcional)</span></label><input id="sm-for" type="text" maxlength="60" placeholder="Para mí / Mamá / amigos de mi unidad"></div>
+    <div class="field"><span class="label">Ánimo</span><div class="shr-chips" id="sm-mood"></div></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="2" hidden>
+    <h2>¿Rima?</h2>
+    <div class="shr-big" id="sm-rhyme">
+      <button type="button" data-v="yes"><b>Sí, con rima</b><span>Los finales de los versos riman. Suena a una canción "clásica".</span></button>
+      <button type="button" data-v="chorus"><b>Solo en el estribillo</b><span>Las estrofas son libres, y el estribillo rima y se queda en la memoria.</span></button>
+      <button type="button" data-v="no"><b>Sin rima</b><span>Diga exactamente lo que siente, sin forzar una rima.</span></button>
+    </div>
+    <h2 style="margin-top:1.1rem">Estructura</h2>
+    <p class="hint">Estrofa, estribillo, estrofa, estribillo. Puede agregar un puente o una tercera estrofa.</p>
+    <p class="shr-order" id="sm-order2"></p>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="bridge">+ Puente</button><button class="shr-mini" type="button" data-add="verse">+ Tercera estrofa</button></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="3" hidden>
+    <h2>Algunas preguntas antes de escribir</h2>
+    <p class="hint">Sus respuestas son el material para la canción. Escriba con sus propias palabras, sin pensar en las rimas. Omita lo que no encaje.</p>
+    <div id="sm-qs"></div>
+  </section>
+
+  <section class="shr-screen" data-s="4" hidden>
+    <h2>Escriba</h2>
+    <p class="hint">Un verso en cada casilla. Junto a cada uno: cuántas sílabas tiene (aproximadamente) y "Sugerir una". La sugerencia se agrega solo cuando la toca.</p>
+    <details class="shr-raw" id="sm-raw" open><summary>Su material</summary><ul id="sm-rawl"></ul></details>
+    <p class="shr-order" id="sm-order"></p>
+    <div id="sm-parts"></div>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ Otra estrofa</button><button class="shr-mini" type="button" data-add="bridge">+ Puente</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">Sugerir un estribillo</button></div>
+    <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+    <details class="shr-raw" id="sm-map" open hidden><summary>Mapa de la canción</summary><div id="sm-map-body"></div><div id="sm-map-bar"></div></details>
+  </section>
+
+  <section class="shr-screen" data-s="5" hidden>
+    <h2>Su canción</h2>
+    <div class="k-form">
+      <div class="field"><label for="sm-title">Título de la canción</label><input id="sm-title" type="text" maxlength="60" placeholder="Una mañana nueva"> <button class="shr-mini gold" type="button" id="sm-title-ai" style="margin-top:.4rem">Sugerir un título</button><div id="sm-title-sug"></div></div>
+      <div class="field"><label for="sm-author">Letra: <span class="opt">(su nombre, que se muestra en la página y en el video)</span></label><input id="sm-author" type="text" maxlength="50" placeholder="Su nombre"></div>
+    </div>
+  </section>
+
+  <div class="shr-nav"><button class="btn btn-line" type="button" id="sm-prev">← Volver</button><button class="btn btn-gold" type="button" id="sm-next">Siguiente →</button></div>
+</div>
+
+<div id="sm-final" hidden>
+  <div id="sm-card" class="shr-card t-klaf"></div>
+  <div class="tool no-print">
+    <div class="shr-themes" id="sm-theme"><button type="button" data-t="lavan">Blanca, ahorra tinta</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergamino</button><button type="button" data-t="layla">Lila</button></div>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" href="#" id="sm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="sm-print">Imprimir</button>
+    </div>
+    <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/lachan/" id="sm-go">Siguiente paso: melodía →</a></div>
+  </div>
+</div>
+
+<div class="tool no-print">
+  <p class="disclaimer">La canción se guarda solo en este teléfono. Cuando toca "Sugerir una", los versos se envían al asistente solo para obtener una sugerencia, y no se guardan allí. Las rimas son "aproximadas": sin nikud (signos vocálicos) no hay forma de saberlo con certeza.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Una herramienta gratuita para escribir su propia canción, con sugerencias de versos y rimas:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Escriba su propia canción, paso a paso</h2>
+  <p>Elija de qué trata la canción, para quién es y el ánimo. Elija rimas en toda la canción, solo en el estribillo o ninguna rima. La estructura: estrofa, estribillo, estrofa, estribillo, y puede agregar un puente o una tercera estrofa.</p>
+  <h3>Preguntas antes de escribir</h3>
+  <p>Algunas preguntas sencillas, y sus respuestas son el material para la canción. Escriba un verso en cada casilla, vea cuántas sílabas tiene y toque "Sugerir una" cuando se trabe. La sugerencia se agrega solo cuando la toca.</p>
+  <p>La canción se guarda solo en su teléfono. El siguiente paso: <a class="gold" href="/kelim/shir/lachan/">la composición</a>. Todos los pasos: <a class="gold" href="/kelim/shir/">Mi canción</a>.</p>
+  <h2>Escribir una canción: por dónde empezar</h2>
+  <p>No empiece por una rima, empiece por lo que quiere decir. Escriba una oración sobre el tema, elija para quién es la canción y el ánimo, y responda algunas preguntas con sus propias palabras. Sus respuestas son el material. A partir de ahí construya verso a verso: una estrofa que cuente la historia, un estribillo que se repita y se quede en la memoria, y otra estrofa. Junto a cada verso ve aproximadamente cuántas sílabas tiene, así los versos tienen una longitud parecida y es fácil ponerlos en música. No tiene que terminar de una vez, y aunque nunca haya escrito una canción, puede empezar aquí.</p>
+  <h2>Cree una canción con IA, sin renunciar a sus propias palabras</h2>
+  <p>Algunas herramientas escriben una canción entera con un clic, pero entonces no es realmente suya. Aquí la IA es una ayuda: cuando se trabe, toque "Sugerir una" y reciba una sugerencia para un verso, un estribillo o el título de la canción. Una sugerencia entra en la canción solo si la toca, y puede cambiarla. El resultado es una canción para un cumpleaños, una boda, un amigo o para usted mismo que suena como quien la escribió.</p>
+  <h3>Mapa de la canción: rimas y longitud de los versos</h3>
+  <p>El mapa de la canción aparece debajo del editor. Los versos cuya última palabra termina en las mismas dos letras se sombrean del mismo color, así ve enseguida dónde hay rima y dónde falta una. Un verso cuya cantidad de sílabas difiera en dos o más de la longitud mediana de los versos de la canción se marca como "Esta parte será difícil de cantar", y conviene acortarlo o alargarlo antes de componer la melodía. El conteo y las rimas son aproximados, porque el texto no tiene signos vocálicos.</p>
+  <h3>De la letra a una canción grabada</h3>
+  <p>La letra es el primero de cuatro pasos: letra, melodía, grabación y video. Puede detenerse después de la letra, imprimir la canción con un diseño bonito o enviarla por WhatsApp, o puede seguir. Todo es gratis, sin registro y sin anuncios. La canción se guarda solo en su teléfono, y puede volver a ella y continuar cuando quiera.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo empiezo a escribir una canción?</summary><p>Escriba una oración sobre de qué trata la canción y responda algunas preguntas. A partir de ahí, la herramienta le ayuda a armar estrofas y un estribillo.</p></details>
+  <details><summary>¿Tengo que usar rimas?</summary><p>No. Puede tener rimas, solo en el estribillo o ninguna.</p></details>
+  <details><summary>¿La herramienta escribe la canción por mí?</summary><p>No. Sugiere cuando usted lo pide, y usted elige. La canción es suya.</p></details>
+  <details><summary>¿Alguien guarda mis versos?</summary><p>La canción se guarda solo en su teléfono. Cuando toca "Sugerir para mí", los versos se envían al asistente solo para obtener una sugerencia y no se guardan allí.</p></details>
+  <details><summary>¿Esto es creación de canciones con IA?</summary><p>En parte. Usted escribe la canción, y un asistente de IA sugiere versos y rimas cuando toca "Sugerir para mí". Usted elige lo que entra. Después de la letra, puede seguir a la melodía y la grabación en los próximos pasos de "Mi canción".</p></details>
+</section>
+<!--/seo-txt-->

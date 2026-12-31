@@ -1,0 +1,202 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machberet_pt",
+ "title": "Resolvedor de problemas de matemática: verificação passo a passo | Ferramentas de estudo",
+ "description": "Resolução de exercícios de matemática: um caderno para resolver exercícios de matemática, grátis e sem cadastro: escreva a solução linha por linha, e cada passo é verificado na hora em relação ao passo anterior. Dica para o próximo passo, fórmulas por tema, escrita por voz e demonstrações de geometria e trigonometria no formato afirmação e justificativa, como no Bagrut.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O caderno resolve o exercício para mim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Você resolve, e ele verifica cada linha em relação à anterior e dá uma dica quando você está travado. Se quiser um caminho de solução completo, existe o Resolvedor.\"}}, {\"@type\": \"Question\", \"name\": \"Como escrevo fórmulas no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite como faria em uma calculadora, toque nas teclas de símbolos na tela ou diga a linha em voz alta.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para escrever demonstrações de geometria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Na aba de demonstração, você escreve uma afirmação e uma justificativa em cada linha, como no bagrut, e verifica a demonstração no final.\"}}, {\"@type\": \"Question\", \"name\": \"O caderno é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis e sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para resolver equações no caderno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você escreve linha após linha, e o caderno verifica se cada passagem está correta, inclusive em equações, frações e potências.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-dibur-pt.js\"></script><script src=\"/assets/limudim-machberet-math-pt.js\"></script><script src=\"/assets/limudim-machberet-pt.js\"></script>",
+ "og_title": "O Caderno – resolva por conta própria, com verificação a cada passo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora do Bagrut",
+   "/limudim/machshevon/pt/"
+  ],
+  [
+   "O caderno",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>O Caderno: resolva por conta própria, com verificação a cada passo</h1>
+  <p class="sub">Escreva sua solução linha por linha, como em um caderno. Cada linha é verificada na hora, em relação à anterior. Travou? Peça uma dica para o próximo passo, além de fórmulas que aparecem por tema.</p>
+</header>
+
+<div class="tool" id="mb-app">
+  <div class="mb-tabs" role="tablist" aria-label="Tipo de trabalho">
+    <button type="button" role="tab" id="mb-t-alg" aria-selected="true" aria-controls="mb-alg">✏️ Exercício</button>
+    <button type="button" role="tab" id="mb-t-prf" aria-selected="false" aria-controls="mb-prf">📐 Demonstração</button>
+    <button type="button" role="tab" id="mb-t-hw" aria-selected="false" aria-controls="mb-hw" hidden>📚 Dever de casa</button>
+  </div>
+
+  <div class="mb-shared no-print" id="mb-shared" hidden role="status">
+    <b>📤 Um caderno que foi enviado para você.</b> <span id="mb-shared-t">Você vê a solução exatamente como o aluno a escreveu, com a verificação de cada linha. As alterações que você fizer aqui não são salvas.</span>
+    <div class="btns"><button type="button" class="btn btn-sm" id="mb-keep">Salvar uma cópia</button><a class="btn btn-sm" href="/limudim/machberet/" id="mb-mine">Para o meu caderno</a></div>
+  </div>
+
+  <!-- ===================== תרגיל ===================== -->
+  <section id="mb-alg" role="tabpanel" aria-labelledby="mb-t-alg">
+    <div class="cx-exam mb-how" role="note">
+      <b>Como funciona:</b> Escreva o exercício na primeira linha e um passo em cada linha seguinte. Digite como em uma calculadora (<bdi dir="ltr">2x^2-3</bdi>, <bdi dir="ltr">sqrt(x)</bdi>), toque nas teclas abaixo ou diga em voz alta.
+      Escreva uma desigualdade com <bdi dir="ltr">&lt;</bdi> ou <bdi dir="ltr">≤</bdi>, e um sistema de duas equações na mesma linha com <bdi dir="ltr">;</bdi> entre elas.
+      Uma linha correta recebe <b class="mb-okc">✓</b>, e uma linha que não decorre da anterior recebe uma marca suave <b class="mb-wc">Vale conferir aqui</b>.
+    </div>
+
+    <div class="mb-ex" role="group" aria-label="Exercícios de exemplo">
+      <button type="button" class="mb-cam" id="mb-cam" hidden>📷 Fotografe um exercício da página</button><input type="file" id="mb-camf" accept="image/*" hidden>
+      <button type="button" class="mb-cam" id="mb-bag">🎓 Exercício de bagrut (vestibular de matemática)</button><a hidden id="mb-mxsrc" href="/assets/limudim-math-pt.js"></a>
+      <span>Experimente com:</span>
+      <button type="button" data-ex="lin">Equação</button><button type="button" data-ex="quad">Quadrática</button><button type="button" data-ex="simp">Simplificar</button><button type="button" data-ex="der">Derivada</button><button type="button" data-ex="trig">Trigonometria</button><button type="button" data-ex="sqrt">Uma raiz</button><button type="button" data-ex="exp">Exponencial</button><button type="button" data-ex="ineq">Inequação</button><button type="button" data-ex="sys">Sistema de equações</button>
+    </div>
+
+    <div class="mb-top">
+      <button type="button" class="cx-ang" id="mb-deg" aria-label="Graus ou radianos"><span class="on">graus</span><span>Radianos</span></button>
+      <label class="mb-kbonly"><input type="checkbox" id="mb-kbonly"> Somente teclado de símbolos (sem o teclado do celular)</label>
+      <span class="mb-saved" id="mb-saved" aria-live="polite"></span>
+    </div>
+
+    <div class="mb-hwbar no-print" id="mb-hwbar" hidden>
+      <div class="mb-hwtop"><b id="mb-hwtitle"></b><span><a class="linkish" href="/limudim/kita/talmidim/">↩ Voltar ao portal da turma</a> · <button type="button" class="linkish" id="mb-hwexit">Voltar ao meu caderno</button></span></div>
+      <div class="mb-hwex" id="mb-hwex" role="group" aria-label="Exercícios da tarefa"></div>
+      <div class="mb-hwmsgs" id="mb-hwmsgs" aria-live="polite"></div>
+      <div class="btns"><button type="button" class="btn btn-sm mb-stuck" id="mb-stuck" aria-pressed="false">🙋 Estou travado, preciso de ajuda</button><span class="mb-saved" id="mb-hwsaved"></span></div>
+    </div>
+
+    <article class="cx-sheet mb-sheet" id="mb-sheet" aria-label="O caderno">
+      <p class="mb-ask" id="mb-ask" hidden></p>
+      <ol class="mb-rows" id="mb-rows"></ol>
+      <button type="button" class="mb-add no-print" id="mb-add">+ Nova linha</button>
+    </article>
+
+    <div class="mb-hint" id="mb-hint" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-hintb">💡 Dica para o próximo passo</button>
+      <button type="button" class="btn" id="mb-formb">📐 Fórmulas</button>
+      <button type="button" class="btn" id="mb-print">🖨 Imprimir</button>
+      <button type="button" class="btn" id="mb-share">📤 Enviar ao professor</button>
+      <button type="button" class="btn" id="mb-new">Nova página</button>
+    </div>
+
+    <details class="panel mb-old no-print" id="mb-old" hidden>
+      <summary><b>Minhas páginas anteriores</b></summary>
+      <ul id="mb-oldl"></ul>
+    </details>
+  </section>
+
+  <!-- ===================== שיעורי בית מהמורה ===================== -->
+  <section id="mb-hw" role="tabpanel" aria-labelledby="mb-t-hw" hidden>
+    <div class="panel" id="mb-hwjoin" hidden>
+      <h2>Entrar em uma turma</h2>
+      <p>Seu professor enviou um link para a tarefa no caderno. Escolha um apelido e comece.</p>
+      <label class="pt-lbl" for="mb-jcode">Código da turma</label><input class="kh-in" id="mb-jcode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000">
+      <label class="pt-lbl" for="mb-jnick">Meu apelido <small>(de preferência, não use seu nome completo)</small></label><input class="kh-in" id="mb-jnick" maxlength="16" placeholder="Por exemplo: Noa B.">
+      <button type="button" class="btn btn-gold" id="mb-join">Entrar</button>
+      <p class="pt-err" id="mb-jerr" hidden></p>
+    </div>
+    <div class="panel" id="mb-hwlist" hidden>
+      <div class="kh-row"><h2 id="mb-hwcls"></h2><span class="mb-saved" id="mb-hwme"></span></div>
+      <ul class="kh-list" id="mb-hwul"></ul>
+      <p class="note">Cada linha que você escreve é verificada automaticamente, e o professor acompanha seu progresso. Cada exercício resolvido corretamente soma 20 pontos no placar da <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== הוכחה ===================== -->
+  <section id="mb-prf" role="tabpanel" aria-labelledby="mb-t-prf" hidden>
+    <div class="cx-exam mb-how" role="note">
+      <b>Uma demonstração como na prova do bagrut:</b> Em cada linha <b>Afirmação</b>, e ao lado dela <b>Justificativa</b>: uma hipótese, um teorema ou uma conclusão de linhas anteriores. Escolha a justificativa na lista e, no final, toque em "Verificar demonstração".
+      Uma afirmação com números (por exemplo <bdi dir="ltr">BC^2=8^2+5^2-2*8*5*cos(60°)</bdi>) também é verificada por cálculo.
+    </div>
+    <div class="mb-ex" role="group" aria-label="Demonstrações de exemplo">
+      <span>Experimente com:</span>
+      <button type="button" data-px="shok">Triângulo isósceles</button><button type="button" data-px="kos">Lei dos cossenos</button><button type="button" data-px="makbilit">Paralelogramo</button><button type="button" data-px="maagal">Círculo</button>
+    </div>
+    <div class="panel mb-pin">
+      <label for="mb-given" class="pt-lbl">Dados</label>
+      <textarea id="mb-given" rows="3" placeholder="Por exemplo: No triângulo ABC, sabe-se que AB=AC. AD é a bissetriz do ângulo BAC."></textarea>
+      <label for="mb-prove" class="pt-lbl">A provar</label>
+      <input id="mb-prove" class="mb-pinp" placeholder="Por exemplo: BD=DC">
+    </div>
+
+    <details class="panel mb-draw" id="mb-draw">
+      <summary><b>✏️ Esboço</b> <small>Desenhe o triângulo e identifique os pontos com letras. Ele fica salvo no seu celular e é impresso junto com a demonstração.</small></summary>
+      <div class="mb-dtools no-print" role="toolbar" aria-label="Ferramentas de desenho">
+        <button type="button" data-tool="line" aria-pressed="true">📏 Reta</button>
+        <button type="button" data-tool="pen" aria-pressed="false">✏️ À mão livre</button>
+        <button type="button" data-tool="txt" aria-pressed="false">🔤 Letra <b id="mb-dlet">A</b></button>
+        <button type="button" id="mb-dtri">△ Triângulo pronto</button>
+        <button type="button" id="mb-dundo" aria-label="Desfazer a última ação">↶ Desfazer</button>
+        <button type="button" id="mb-dclr">🗑 Limpar</button>
+      </div>
+      <canvas class="mb-dcv" id="mb-dcv" aria-label="Esboço da demonstração" role="img"></canvas>
+      <p class="note no-print">Uma reta se encaixa nos pontos que já estão no esboço. Para nomear um ponto: escolha "Letra" e toque onde ele deve ficar (tocar no botão de novo muda a letra).</p>
+    </details>
+
+    <article class="cx-sheet mb-sheet" aria-label="A demonstração">
+      <div class="mb-ptable">
+        <div class="mb-phead" aria-hidden="true"><span>#</span><span>Afirmação</span><span>Justificativa</span></div>
+        <ol class="mb-prows" id="mb-prows"></ol>
+      </div>
+      <button type="button" class="mb-add no-print" id="mb-padd">+ Linha da demonstração</button>
+    </article>
+
+    <div class="mb-hint" id="mb-presult" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-pcheck">✔ Verificar demonstração</button>
+      <button type="button" class="btn" id="mb-phint">💡 Dica para a próxima linha</button>
+      <button type="button" class="btn" id="mb-pform">📐 Teoremas e fórmulas</button>
+      <button type="button" class="btn" id="mb-pprint">🖨 Imprimir</button>
+      <button type="button" class="btn" id="mb-pshare">📤 Enviar ao professor</button>
+      <button type="button" class="btn" id="mb-pnew">Nova demonstração</button>
+    </div>
+  </section>
+
+<div class="mx-support no-print" id="mb-support" hidden><p>💛 O caderno é grátis e exigiu muitas horas de trabalho. Se ele ajuda você, pode ajudar a manter o projeto, mesmo com um valor pequeno.</p><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-support="1">Apoie o projeto</a></div>
+
+  <div id="mx-data" hidden></div><!-- המחוללים של "המסלול שלי" נטענים רק כשלוחצים "תרגיל מהבגרות" -->
+
+  <!-- מקלדת סימנים: נצמדת לתחתית המסך כשכותבים בשורה -->
+  <div class="mb-kb no-print" id="mb-kb" hidden>
+    <div class="mb-keys" id="mb-keys" dir="ltr"></div>
+  </div>
+
+  <dialog class="mb-dlg" id="mb-dlg" aria-labelledby="mb-dlg-h">
+    <div class="mb-dlg-in">
+      <div class="mb-dlg-top"><h2 id="mb-dlg-h">Fórmulas e teoremas</h2><button type="button" class="linkish" id="mb-dlg-x" aria-label="Fechar">✕ Fechar</button></div>
+      <div class="mb-ftabs" id="mb-ftabs" role="tablist"></div>
+      <div class="mb-fbody" id="mb-fbody"></div>
+      <p class="note">As fórmulas aqui são as da folha de fórmulas do bagrut, além de algumas outras úteis. Na prova em si, você recebe a folha oficial.</p>
+    </div>
+  </dialog>
+
+  <p class="note pt-priv">O caderno é salvo somente no seu celular ou computador. Cada linha é verificada no próprio aparelho, sem IA e sem enviar nada. A foto de um exercício é enviada à IA apenas para copiá-lo para uma linha, e não é guardada. "Dica inteligente" e "Verificação inteligente" de uma demonstração enviam o que você escreveu (sem nenhum dado seu) para a IA, com uma cota diária para que o serviço continue grátis para todos.
+  👩‍🏫 Professor? <a class="gold" href="/limudim/machberet/kita/">Lição de casa no caderno</a>: dê exercícios para sua turma e veja em tempo real quem resolveu e quem está travado. Quer ver uma solução completa? <a class="gold" href="/limudim/poter/">O Resolvedor</a> apresenta um caminho de solução completo para uma questão do bagrut. <a class="gold" href="/limudim/machshevon/">A calculadora do bagrut</a> ajuda com os cálculos.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um caderno que verifica seus passos, não só a sua resposta</h2>
+  <p>Em matemática, o erro acontece no meio do caminho, não na resposta. O caderno é para alunos do ensino fundamental e médio que fazem a lição sozinhos, para quem se prepara para o bagrut (exame de matrícula israelense) e para pais e professores que querem que o aluno resolva sozinho e ainda receba retorno imediato.</p>
+  <h3>Como resolver um exercício</h3>
+  <p>Escreva o exercício na primeira linha e, depois, um passo em cada linha seguinte. Digite como faria em uma calculadora, toque nas teclas de símbolos ou diga a linha em voz alta. Você também pode tirar uma foto de um exercício da página. Uma linha correta ganha um visto. Uma linha que não decorre da anterior recebe um aviso suave: vale conferir aqui. Travado? Há uma dica para o próximo passo e fórmulas conforme o tema. O caderno resolve equações, simplificação, derivadas, trigonometria, raízes, inequações e sistemas de duas equações.</p>
+  <h3>Demonstrações como no bagrut</h3>
+  <p>Na aba de demonstração, você escreve uma afirmação em cada linha e, ao lado, uma justificativa: uma hipótese, um teorema ou uma conclusão de linhas anteriores. Você escolhe a justificativa em uma lista e, no final, toca para verificar a demonstração. Há também uma ferramenta de esboço: desenhe o triângulo, nomeie os pontos, e ele é impresso junto com a demonstração.</p>
+  <h3>Para professores e pais</h3>
+  <p>O aluno pode enviar o caderno ao professor, e o professor vê a solução como foi escrita, com a verificação de cada linha. O professor também pode passar a tarefa no caderno para a turma inteira e acompanhar o progresso. O caderno é grátis, não exige cadastro e foi construído com muitas horas de trabalho.</p>
+  <h3>Como ele se diferencia de um resolvedor comum</h3>
+  <p>Um resolvedor comum de exercícios dá a resposta, e o aluno a copia. No caderno, o aluno escreve cada linha, e a verificação mostra na hora se a linha está correta e onde está o erro, como um professor particular sentado ao lado. Assim você aprende o método, não só o resultado, e é isso que o bagrut avalia. Quando você está totalmente travado, há <a class="gold" href="/limudim/poter/">um resolvedor de questões do bagrut</a> com um caminho de solução completo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O caderno resolve o exercício para mim?</summary><p>Não. Você resolve, e ele verifica cada linha em relação à anterior e dá uma dica quando você está travado. Se quiser um caminho de solução completo, existe o Resolvedor.</p></details>
+  <details><summary>Como escrevo fórmulas no celular?</summary><p>Digite como faria em uma calculadora, toque nas teclas de símbolos na tela ou diga a linha em voz alta.</p></details>
+  <details><summary>Dá para escrever demonstrações de geometria?</summary><p>Sim. Na aba de demonstração, você escreve uma afirmação e uma justificativa em cada linha, como no bagrut, e verifica a demonstração no final.</p></details>
+  <details><summary>O caderno é grátis?</summary><p>Sim. Grátis e sem cadastro.</p></details>
+  <details><summary>Dá para resolver equações no caderno?</summary><p>Sim. Você escreve linha após linha, e o caderno verifica se cada passagem está correta, inclusive em equações, frações e potências.</p></details>
+</section>
+<!--/seo-txt-->

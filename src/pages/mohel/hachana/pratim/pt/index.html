@@ -1,0 +1,184 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "pt",
+ "crumb_root": "Brit milá",
+ "tool": "mohel_hachana_pratim_pt",
+ "title": "Carta de alta do recém-nascido para o mohel | Gilad Rachamim",
+ "description": "Carta de alta do recém-nascido: encontre Apgar, peso e bilirrubina, e o que enviar ao mohel. Formulário de 1 minuto pelo WhatsApp e calculadora de perda de peso. Mohel certificado.",
+ "head": "<style>.pt{display:grid;gap:1rem}.pt fieldset{min-width:0;margin:0;padding:1.05rem 1.1rem 1.15rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.pt legend{padding:0 .4rem;font-family:var(--serif);font-size:1.2rem;color:var(--gold)}.pt .stack{display:grid;gap:.9rem}.pt .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.pt .field{min-width:0}.pt .field input[type=text],.pt .field input[type=number],.pt .field input[type=date],.pt .field input[type=time],.pt .field select,.pt .field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(244,237,226,.06);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem}.pt .field textarea{min-height:4.5rem;resize:vertical}.pt .choices{display:flex;flex-wrap:wrap;gap:.5rem}.pt .choices label{display:flex;align-items:center;gap:.45rem;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--parchment);font-weight:400}.pt .choices label:has(input:checked){border-color:var(--gold);background:rgba(201,165,92,.14)}.pt .choices input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.pt-calc{padding:.9rem 1rem;border-radius:12px;background:rgba(201,165,92,.08);color:var(--cream);min-height:1.5rem}.pt-calc:empty{display:none}.pt-hint{color:var(--body);font-size:1rem;text-align:center;margin-top:.6rem}.pt-err{color:#f0b9a0;text-align:center;margin-top:.6rem}@media(max-width:420px){.pt .two{grid-template-columns:1fr}}</style>",
+ "foot": "<script src=\"/assets/pratim-pt.js\" defer></script>",
+ "og_title": "Os dados que o mohel precisa antes da brit – um questionário de um minuto",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Preparação para a brit",
+   "/mohel/hachana/"
+  ],
+  [
+   "Dados para o mohel",
+   null
+  ]
+ ],
+ "og_image": "og-mohel.jpg",
+ "dock_href": "#pt-form"
+} -->
+<header class="hero">
+  <span class="bsd">BS"D</span>
+  <p class="slogan">Antes da brit</p>
+  <h1>Carta de alta do recém-nascido: os dados que o mohel precisa antes da brit</h1>
+  <!--לאישור--><p class="sub">Preencha o que você souber e, com um clique, abrirá no seu celular uma mensagem organizada para mim no WhatsApp. Nenhum campo é obrigatório, e o que você não souber, deixe em branco.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <form class="pt" id="pt-form" autocomplete="off">
+    <fieldset>
+      <legend>O parto</legend>
+      <div class="stack">
+        <div class="two">
+          <div class="field"><label for="pt-date">Data de nascimento</label><input id="pt-date" type="date" data-d="Data de nascimento"></div>
+          <div class="field"><label for="pt-time">Horário do nascimento</label><input id="pt-time" type="time" data-d="Hora do nascimento"></div>
+        </div>
+        <div class="field">
+          <span class="label">O parto foi perto do pôr do sol?</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-sun" value="כן" data-d="Perto do pôr do sol">Sim</label>
+            <label><input type="radio" name="pt-sun" value="לא" data-d="Perto do pôr do sol">Não</label>
+            <label><input type="radio" name="pt-sun" value="לא בטוחים" data-d="Perto do pôr do sol">Não sei</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Tipo de parto</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-type" value="רגילה" data-d="Tipo de parto">Regular</label>
+            <label><input type="radio" name="pt-type" value="ניתוח קיסרי" data-d="Tipo de parto">Cesárea</label>
+            <label><input type="radio" name="pt-type" value="ואקום או מלקחיים" data-d="Tipo de parto">Vácuo ou fórceps</label>
+          </div>
+        </div>
+        <div class="field"><label for="pt-week">Semana do parto <span class="opt">(por exemplo 39)</span></label><input id="pt-week" type="number" inputmode="numeric" min="22" max="44" data-d="Semana do nascimento"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Peso e alimentação</legend>
+      <div class="stack">
+        <div class="two">
+          <div class="field"><label for="pt-bw">Peso ao nascer <span class="opt">(em gramas)</span></label><input id="pt-bw" type="number" inputmode="numeric" min="500" max="6000" data-d="Peso ao nascer"></div>
+          <div class="field"><label for="pt-lw">Último peso <span class="opt">(em gramas)</span></label><input id="pt-lw" type="number" inputmode="numeric" min="500" max="6000" data-d="Último peso"></div>
+        </div>
+        <div class="pt-calc" id="pt-calc" aria-live="polite"></div>
+        <div class="field">
+          <span class="label">Como ele está se alimentando?</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-eat" value="יונק" data-d="Alimentação">Amamentação</label>
+            <label><input type="radio" name="pt-eat" value="תמ״ל" data-d="Alimentação">Fórmula</label>
+            <label><input type="radio" name="pt-eat" value="משולב" data-d="Alimentação">Misto</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Icterícia e algo especial</legend>
+      <div class="stack">
+        <div class="field">
+          <span class="label">Icterícia</span>
+          <div class="choices">
+            <label><input type="radio" name="pt-jau" value="עוד לא נבדק" data-d="Icterícia">Ainda não foi testada</label>
+            <label><input type="radio" name="pt-jau" value="תקין" data-d="Icterícia">Normal</label>
+            <label><input type="radio" name="pt-jau" value="במעקב" data-d="Icterícia">Em acompanhamento</label>
+          </div>
+        </div>
+        <div class="field"><label for="pt-note">Algo especial que os médicos disseram <span class="opt">(opcional)</span></label><textarea id="pt-note" data-d="Observações"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="pt-city">Cidade</label><input id="pt-city" type="text" data-d="Cidade"></div>
+          <div class="field"><label for="pt-name">Nome do pai ou da mãe</label><input id="pt-name" type="text" data-d="Nome"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div>
+      <button class="btn btn-gold btn-block" type="button" id="pt-send" data-maasi-send="pratim"><svg class="ic"><use href="#wa"/></svg> Enviar para Gilad Rachamim (WhatsApp)</button>
+      <p class="pt-err" id="pt-err" role="alert"></p>
+      <!--לאישור--><p class="pt-hint">O WhatsApp abrirá com a mensagem organizada, e basta tocar em enviar por lá. Nenhum dado fica salvo no site.</p>
+      <!--לאישור--><p class="pt-hint" id="pt-moed" hidden>Quer saber qual é o oitavo dia? <a class="gold" href="/mohel/moed/">Calculadora da data do brit</a>.</p>
+    </div>
+  </form>
+
+  <section>
+    <h2>Por que pergunto sobre cada coisa</h2>
+    <ul class="boxes">
+      <li><!--לאישור--><div><strong>Dia e hora do nascimento.</strong> Com eles sei quando é o oitavo dia, principalmente quando o parto foi perto do pôr do sol. O horário na carta nem sempre é exato ao minuto, então pergunto o que você lembrar.</div></li>
+      <li><!--לאישור--><div><strong>Tipo de parto.</strong> Parto normal, cesárea ou instrumentos mudam os preparativos e o momento, por isso é bom eu saber.</div></li>
+      <li><!--לאישור--><div><strong>Semana do parto.</strong> Um bebê que nasce prematuro recebe atenção extra, e o médico e o mohel se coordenam entre si.</div></li>
+      <li><!--לאישור--><div><strong>Peso e alimentação.</strong> Isso me mostra como o bebê está ganhando força e, se ele come pouco e dorme muito, quero saber.</div></li>
+      <li><!--לאישור--><div><strong>Icterícia.</strong> Esta é uma das primeiras coisas que pergunto. A decisão sobre a data da brit eu tomo junto com o médico, e não os pais nem eu sozinho.</div></li>
+    </ul>
+
+    <h2>Calculadora de peso</h2>
+    <!--לאישור--><p>Os campos de peso acima calculam a porcentagem perdida desde o nascimento. Uma queda de até cerca de 7% nos primeiros dias costuma ser normal, e o peso volta a subir. A clínica de puericultura (Tipat Chalav) e o médico acompanham isso, e se algo preocupar você, escreva para mim.</p>
+
+    <h2>A carta de alta da maternidade: o que ela diz e onde encontrar cada dado</h2>
+    <!--לאישור--><p>Ao voltar para casa você recebe uma carta de alta. Veja o que eu procuro nela, e ajuda saber onde encontrar:</p>
+    <ul class="list">
+      <li><!--לאישור--><div><span><strong>Semana do parto.</strong> Geralmente no topo da carta, junto aos dados do parto.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Escore de Apgar.</strong> Dois números entre 0 e 10, medidos duas vezes nos primeiros minutos. Eles descrevem como o bebê reagiu ao nascer.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Peso ao nascer e peso na alta.</strong> A porcentagem perdida é calculada a partir deles. Uma queda nos primeiros dias é normal, o peso se estabiliza por volta do quarto dia e volta ao peso de nascimento após cerca de dez dias.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Bilirrubina, ou icterícia.</strong> Você verá um resultado de exame e uma recomendação de repetir o teste no seu plano de saúde. Não interprete o resultado sozinho – me envie e decidiremos juntos com o médico.</span></div></li>
+      <li><!--לאישור--><div><span><strong>Horário do nascimento e observações especiais.</strong> Qualquer coisa que os médicos tenham anotado especificamente, mesmo que pareça pouco importante para você.</span></div></li>
+    </ul>
+    <!--לאישור--><p class="note">O jeito mais simples: tire uma foto da carta e envie para mim pelo WhatsApp. Eu sei lê-la.</p>
+
+    <h2>Minha verificação antes da brit</h2>
+    <!--לאישור--><p>Antes da brit eu examino o bebê: observo os olhos e a cor da pele para ver se há icterícia, a vitalidade (choro forte e movimento) e o órgão, e pergunto sobre a alimentação e o sono. Se ele come pouco e dorme muito, me conte.</p>
+    <!--לאישור--><p>Quando marcamos uma verificação assim, o ideal é que seja cerca de dois dias antes da brit. Assim, se houver icterícia, podemos checar de novo e ver para onde está caminhando. Uma visita em casa também, se necessário.</p>
+    <div class="tip"><b>Uma dica do mohel</b><!--לאישור--><p>Não sabe o que escrever ou o que é importante? Me envie o que você tem, e completamos o resto juntos. <a class="gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%9E%D7%9B%D7%AA%D7%91%20%D7%94%D7%A9%D7%97%D7%A8%D7%95%D7%A8">Precisa de ajuda com a carta de alta? Me envie uma mensagem pelo WhatsApp</a>.</p></div>
+    <!--לאישור--><p class="note">Esta página se baseia na minha experiência como mohel e é destinada às famílias que acompanho. Ela não substitui o pediatra: para qualquer preocupação de saúde, febre ou sangramento que não para, procure um médico ou vá ao pronto-socorro. Se a brit está sendo feita por outro mohel, valem primeiro as instruções dele.</p>
+  </section>
+
+  <!--gate1-->
+<!--gate3-->
+  <section>
+    <h2>Se algum dado estiver faltando na carta</h2>
+    <p>Nem sempre todos os dados estão no mesmo lugar. Se você não encontrar o peso na alta ou um resultado de exame, peça à equipe da maternidade para preencher antes de sair, ou fotografe todas as páginas e me envie para revisarmos juntos. É melhor perguntar cedo do que descobrir na manhã da brit.</p>
+    <p>Guarde a carta em um lugar fixo, porque o pediatra também vai usá-la na primeira consulta.</p>
+    <p>Se você já foi à clínica de puericultura (Tipat Chalav), inclua também o peso medido lá.</p>
+  </section>
+
+  <section>
+    <h2>Alta da maternidade: o que conferir antes de sair</h2>
+    <p>Antes de sair, confirme que você recebeu as cartas de alta do bebê e da mãe, que o peso na alta está registrado e que há recomendações de exames de acompanhamento. Pergunte se foi feito o teste de G6PD e qual foi o resultado, e se foi aplicada a vitamina K. Guarde a carta, porque a clínica de puericultura, o médico e o mohel vão perguntar por ela.</p>
+    <p>Se as explicações não ficarem claras, peça à enfermeira que explique de novo. Não existe pergunta boba, e não há problema em anotar. E se houver algo que os médicos pediram para você observar, me conte na sua primeira mensagem.</p>
+  </section>
+
+  <section>
+    <h2>Como enviar os dados</h2>
+    <p>Você pode preencher o formulário acima ou fotografar a carta e enviar pelo WhatsApp. O formulário não salva nada no site; ele apenas monta uma mensagem organizada para você. Para detalhes sobre a data da brit, veja <a class="gold" href="/mohel/hachana/moed/">Quando se faz a brit milá</a>.</p>
+  </section>
+
+  <section>
+    <h2>Perguntas frequentes</h2>
+    <h3>O que diz uma carta de alta do recém-nascido?</h3>
+    <!--לאישור--><p>Semana do parto, escore de Apgar, peso ao nascer e peso na alta, resultado da bilirrubina (icterícia) e recomendação de acompanhamento, horário do nascimento e as observações especiais dos médicos.</p>
+    <h3 style="margin-top:1.2rem">Quais dados devo enviar ao mohel antes da brit?</h3>
+    <!--לאישור--><p>Dia e hora do nascimento (especialmente se foi perto do pôr do sol), tipo de parto, semana do parto, peso, como o bebê está se alimentando, situação da icterícia e qualquer observação especial dos médicos.</p>
+    <h3 style="margin-top:1.2rem">Quanto peso um bebê perde nos primeiros dias?</h3>
+    <!--לאישור--><p>Uma queda de até cerca de 7% nos primeiros dias costuma ser normal, e o peso volta a subir. A clínica de puericultura (Tipat Chalav) e o médico acompanham isso.</p>
+    <h3 style="margin-top:1.2rem">O que é o escore de Apgar?</h3>
+    <p>Uma pontuação entre 0 e 10 que descreve a condição do bebê nos primeiros minutos após o nascimento.</p>
+    <h3 style="margin-top:1.2rem">Onde fica a bilirrubina na carta?</h3>
+    <p>Na seção de resultados de exames, geralmente junto com uma recomendação de repetir o teste.</p>
+    <h3 style="margin-top:1.2rem">O que devo fazer se não tenho a carta de alta?</h3>
+    <p>Entre em contato com a maternidade onde você deu à luz e peça uma cópia, ou fale com o mohel e resolvemos juntos.</p>
+    <p class="note">Esta página, como todas as ferramentas do projeto de ferramentas de Gilad Rachamim, é grátis, sem cadastro, sem limites e sem anúncios. Um projeto de chéssed, sem fins lucrativos.</p>
+  </section>
+
+  <section>
+    <h2>Continue lendo</h2>
+    <div class="cards c3">
+      <a class="card" href="/mohel/hachana/moed/"><svg class="ic"><use href="#eight"/></svg><strong>Data do brit e verificação de icterícia</strong><span>O oitavo dia, o pôr do sol e o que o determina</span></a>
+      <a class="card" href="/mohel/checklist/"><svg class="ic"><use href="#list"/></svg><strong>A lista de verificação no seu celular</strong><span>Todos os itens, marque e salve</span></a>
+      <a class="card" href="/mohel/hachana/keev/"><svg class="ic"><use href="#heart"/></svg><strong>Dor e alívio na brit</strong><span>O que realmente acalma o bebê</span></a>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"הפרטים שהמוהל צריך לדעת לפני הברית: מכתב שחרור יילוד","inLanguage":"he","author":{"@type":"Person","name":"גילעד רחמים אביעד"},"mainEntityOfPage":"https://hakelim.com/mohel/hachana/pratim/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה כתוב במכתב שחרור של יילוד?","acceptedAnswer":{"@type":"Answer","text":"שבוע הלידה, ציון אפגר, משקל לידה ומשקל שחרור, תוצאת בילירובין (צהבת) והמלצה למעקב, שעת הלידה והערות מיוחדות של הרופאים."}},{"@type":"Question","name":"אילו פרטים כדאי לשלוח למוהל לפני הברית?","acceptedAnswer":{"@type":"Answer","text":"יום ושעת הלידה (ובמיוחד אם הייתה סמוך לשקיעה), סוג הלידה, שבוע הלידה, משקל, איך התינוק אוכל, מצב הצהבת וכל דבר מיוחד שהרופאים אמרו."}},{"@type":"Question","name":"כמה משקל תינוק יורד בימים הראשונים?","acceptedAnswer":{"@type":"Answer","text":"ירידה של עד כ-7% בימים הראשונים רגילה בדרך כלל, והמשקל חוזר לעלות. טיפת חלב והרופא עוקבים אחריו."}},{"@type":"Question","name":"מה זה מדד אפגר?","acceptedAnswer":{"@type":"Answer","text":"ציון בין 0 ל-10 שמתאר את מצב התינוק בדקות הראשונות אחרי הלידה."}},{"@type":"Question","name":"איפה רשום בילירובין במכתב?","acceptedAnswer":{"@type":"Answer","text":"בחלק של הבדיקות, לרוב יחד עם המלצה לבדיקה חוזרת."}},{"@type":"Question","name":"מה לעשות אם אין לי מכתב שחרור?","acceptedAnswer":{"@type":"Answer","text":"פנו למחלקה שבה ילדתם ובקשו עותק, או שאלו את המוהל ונסתדר יחד."}}]}]}</script>

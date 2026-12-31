@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "mismach_pitzui_tisa_es",
+ "title": "Tibi Law: compensación por vuelo retrasado o cancelado",
+ "description": "Compense su vuelo retrasado o cancelado con Tibi Law: calcule cuánto le corresponde y envíe una carta de reclamo lista. Sin comisión.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/pitzui-tisa-es.js\" defer></script><script src=\"/assets/mismach-es.js\" defer></script>",
+ "og_title": "Compensación por vuelo retrasado – Verifique su derecho",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documentos y contratos",
+   "/kelim/mismach/es/"
+  ],
+  [
+   "Compensación por vuelo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tibi Law: calculadora de compensación por retraso y carta</h1>
+  <p class="sub">Responda unas preguntas, vea cuánto le correspondería y obtenga una carta de reclamo lista para la aerolínea. Gratis, sin comisión.</p>
+</header>
+
+<div class="tool" id="pt-tool">
+  <p class="kd-safe">Un ejemplo ya está completado: un vuelo de Tel Aviv a París con 9 horas de retraso. Cambie los datos por los suyos.</p>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>Qué pasó con el vuelo</legend><div class="md-checks" role="radiogroup" aria-label="Qué pasó con el vuelo">
+    <label><input type="radio" name="kind" value="delay" checked> ⏰ Retrasado</label>
+    <label><input type="radio" name="kind" value="cancel"> ❌ Cancelado</label>
+    <label><input type="radio" name="kind" value="advance"> ⏪ Adelantado</label>
+    <label><input type="radio" name="kind" value="denied"> 🚫 No me permitieron abordar</label></div></fieldset>
+<div class="field"><label for="md-from">Origen del vuelo</label><select id="md-from" name="from"></select></div><div class="field"><label for="md-to">Destino final</label><select id="md-to" name="to"></select><p class="md-hint">En un vuelo con conexión – el último destino</p></div><div class="field"><label for="md-date">Fecha del vuelo</label><input id="md-date" name="date" type="date" value="2026-11-15"></div><div class="field"><label for="md-pax">Número de pasajeros</label><input id="md-pax" name="pax" type="number" inputmode="decimal" min="0" max="20" step="any" value="2"></div><div class="field" data-k="delay"><label for="md-hours">Retraso de salida en horas</label><input id="md-hours" name="hours" type="number" inputmode="decimal" min="0" max="200" step="any" value="9"></div><div class="field" data-k="delay"><label for="md-arrdelay">Retraso de llegada (para la ley europea)</label><input id="md-arrdelay" name="arrdelay" type="number" inputmode="decimal" min="0" max="200" step="any" value=""><p class="md-hint">Puede dejarlo en blanco</p></div><div class="field" data-k="cancel"><label for="md-notice">Cuántos días antes del vuelo le avisaron de la cancelación</label><input id="md-notice" name="notice" type="number" inputmode="decimal" min="0" max="400" step="any" value="0"><p class="md-hint">0 si se enteró en el aeropuerto</p></div><div class="field" data-k="cancel"><label for="md-alt">¿Le ofrecieron un vuelo alternativo y lo aceptó?</label><select id="md-alt" name="alt"><option value="no" selected>No</option><option value="yes">Sí</option></select></div><div class="field" data-k="cancel advance"><label for="md-early">¿Cuántas horas antes salió el vuelo (o el alternativo)?</label><input id="md-early" name="early" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><div class="field" data-k="cancel"><label for="md-arr">¿Cuántas horas después aterrizó el alternativo?</label><input id="md-arr" name="arr" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><fieldset><legend>Factores que cambian la respuesta</legend><div class="md-checks"><label><input type="checkbox" name="security"> Cancelado por combates o cierre del espacio aéreo</label><label><input type="checkbox" name="special"> La aerolínea alega circunstancias extraordinarias</label><label><input type="checkbox" name="eucarrier"> Aerolínea europea</label><label><input type="checkbox" name="free"> Boleto gratis o descuento de empleado</label></div></fieldset>
+  <fieldset><legend>Datos para la carta</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Nombre completo (y nombres de los demás pasajeros)</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-airline">Aerolínea</label><input id="md-airline" name="airline" type="text" value="חברת התעופה"></div><div class="field"><label for="md-flight">Número de vuelo</label><input id="md-flight" name="flight" type="text" value="XX123"></div><div class="field"><label for="md-ref">Número de reserva</label><input id="md-ref" name="ref" type="text" value=""></div><div class="field"><label for="md-pid">Número de identidad (opcional)</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Teléfono</label><input id="md-phone" name="phone" type="text" value=""></div><fieldset><legend>Qué carta</legend><div class="md-checks"><label><input type="checkbox" name="second"> Es un recordatorio, ya me comuniqué con ellos</label><label><input type="checkbox" name="en"> Carta en inglés</label><label><input type="checkbox" name="withlog" checked> Adjunte el registro de evidencias</label></div></fieldset>
+  </div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Imprimir o guardar como PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Descargar archivo Word</button><button class="btn btn-line" type="button" id="md-copy">📋 Copiar la carta</button><button class="btn btn-line" type="button" id="md-clear">🧹 Borrar el ejemplo</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Su carta"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="pt-ics">📅 Recordatorio en el calendario en 45 días</button></p>
+
+  <section class="pt-airport no-print" aria-labelledby="pt-air-h">
+    <h2 id="pt-air-h">🛫 ¿En el aeropuerto ahora? Temporizador de retraso y registro de pruebas</h2>
+    <label for="pt-sched">Hora en que debía despegar el vuelo</label>
+    <input id="pt-sched" type="datetime-local">
+    <p id="pt-clock" class="pt-clock" role="status"></p>
+    <label for="pt-note">¿Qué pasó recién? (lo que le dijeron en el mostrador, un recibo, un cartel)</label>
+    <div class="pt-row"><input id="pt-note" type="text" placeholder="Por ejemplo: un representante dijo que hay un problema con el avión"><button class="btn btn-gold" type="button" id="pt-add">Agregar al registro</button></div>
+    <ul id="pt-log" class="pt-log"></ul>
+    <p class="md-hint">El registro se guarda solo en su teléfono y se agrega a la carta.</p>
+  </section>
+</div>
+
+<div class="seo-txt no-print">
+<h2>¿Cuánta compensación recibe por un vuelo retrasado o cancelado?</h2>
+<p>La Ley de Servicios de Aviación, conocida como la <b>Ley Tibi</b>, fija una compensación determinada por pasajero según la distancia en línea recta hasta el destino final. Los montos están actualizados para 2026:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Distancia</th><th>Compensación por pasajero</th></tr></thead><tbody>
+<tr><td>Hasta 2.000 km (Larnaca, Atenas, Roma)</td><td>1,530 ₪</td></tr><tr><td>De 2.000 a 4.500 km (París, Londres, Dubái)</td><td>2,450 ₪</td></tr><tr><td>Más de 4.500 km (Nueva York, Bangkok)</td><td>3,670 ₪</td></tr></tbody></table></div>
+<p>La compensación es por pasajero, incluidos los niños con boleto pagado. Una familia de cuatro que vuele a Nueva York puede recibir más de ₪14.000.</p>
+<h2>Retraso del vuelo: qué le corresponde según las horas</h2>
+<h3>Después de 2 horas</h3><p>Comida y bebida según el tiempo de espera, dos llamadas telefónicas y un correo electrónico o fax, y si necesita pasar la noche: hotel y transporte.</p>
+<h3>Después de 5 horas</h3><p>Puede elegir: un reembolso completo del boleto o un boleto de vuelo alternativo.</p>
+<h3>Después de 8 horas</h3><p>El vuelo se considera cancelado y además le corresponde una compensación monetaria según la tabla.</p>
+<h2>Cancelación de vuelo: cuándo no hay compensación</h2>
+<p>No hay compensación monetaria si le avisaron con 14 días o más de anticipación. Tampoco la hay si el aviso llegó con 7 a 14 días de anticipación y le ofrecieron un vuelo que sale hasta 2 horas antes y llega hasta 4 horas después, o si llegó con menos de 7 días y el vuelo sale hasta 1 hora antes y llega hasta 2 horas después. Si tomó un vuelo alternativo que llegó con un retraso breve (2, 3 o 4 horas según la distancia), la aerolínea puede reducir la compensación a la mitad. Aun cuando no haya compensación, usted conserva derecho al reembolso o al vuelo alternativo.</p>
+<h2>Circunstancias especiales y guerra</h2>
+<p>La aerolínea queda exenta de compensar cuando la cancelación se debió a circunstancias fuera de su control que no pudo evitar, a una huelga protegida, o para no violar el Shabat o una festividad. Para algunos períodos de combates en 2023 y 2024, la ley canceló expresamente la compensación, y la calculadora verifica esas fechas. La ley también faculta al ministro para agregar períodos por orden. En cuanto a operaciones posteriores, como la Operación León Naciente en 2025, los tribunales están deliberando y la situación puede cambiar: consulte antes de demandar.</p>
+<h2>La ley europea EU261: a veces es mejor</h2>
+<p>Para un vuelo que sale de un aeropuerto de la UE (incluidos Islandia, Noruega y Suiza), o que aterriza allí en una aerolínea europea, también se aplica el Reglamento 261/2004: 250, 400 o 600 euros, a partir de un retraso de llegada de apenas 3 horas. La calculadora compara y muestra ambas vías. No se puede cobrar dos veces por el mismo vuelo.</p>
+<h2>Cómo reclamar la compensación usted mismo, sin empresa de reclamaciones</h2>
+<ol><li>Reúna su tarjeta de embarque, la confirmación de la reserva, los mensajes de la aerolínea y los recibos.</li><li>Envíe una reclamación por escrito: la carta está lista para copiar, imprimir o guardar en Word.</li><li>La aerolínea tiene 45 días para pagar.</li><li>¿No pagó? Envíe un recordatorio y, si es necesario, presente <a href="/bait/mismachim/tvia-ktana/">Demanda de menor cuantía</a>.</li></ol>
+<p>Las empresas de reclamaciones cobran una comisión, generalmente entre 25% y 35% de la compensación. En un caso sencillo puede hacerlo usted mismo y quedarse con todo. En un caso complicado, conviene consultar a un abogado.</p>
+<h2>Errores comunes que cuestan dinero</h2>
+<ul><li>Aceptar un bono en lugar de la compensación sin verificar cuánto vale y por cuánto tiempo es válido.</li><li>Tirar los recibos de comida, hoteles y taxis.</li><li>Pedir un "reembolso del boleto" y olvidar que también existe una compensación aparte.</li><li>Esperar años: el plazo de prescripción de una reclamación es de 4 años desde el vuelo.</li></ul>
+<h2>Vuelo retrasado ahora mismo: qué registrar en el registro de pruebas</h2>
+<p>Ingrese la hora original en el campo "Hora en que debía despegar el vuelo" y el reloj mostrará cuánto tiempo ha pasado y qué le corresponde ya: después de dos horas, de 5 y de 8. Mientras tanto, escriba líneas breves en el registro, cada una en el momento en que ocurre. Así se ve un registro útil:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Qué pasó</th><th>Qué escribir</th></tr></thead><tbody>
+<tr><td>Anuncio de retraso</td><td>Quién lo dijo, qué motivo se dio y cuál es la nueva hora de salida</td></tr><tr><td>Pedir comida en el mostrador</td><td>Qué pidió y qué recibió, o si se lo negaron</td></tr><tr><td>Compra con dinero propio</td><td>Qué compró y cuánto pagó; guarde el recibo</td></tr><tr><td>Despegue real</td><td>La hora, y después del aterrizaje también la hora de llegada</td></tr></tbody></table></div>
+<p>Tome fotos del panel de salidas y de los mensajes en su teléfono. Cuando esté marcada la opción de adjuntar el registro, las líneas se incluyen en la carta de reclamación en orden, para que no tenga que reconstruirlas de memoria semanas después. Después de enviar la carta, toque el recordatorio en el calendario en 45 días para verificar si llegó el pago.</p>
+<h2>Más herramientas útiles</h2>
+<ul><li><a href="/kelim/mismach/bitul-iska/">Carta de cancelación</a> – para cancelar un paquete, una suscripción o una compra.</li><li><a href="/bait/mismachim/tvia-ktana/">Calculadora de tarifas y borrador de demanda de menor cuantía</a>.</li><li><a href="/kelim/tiyulim/zman-tisa/">Tiempo de vuelo</a> A destinos desde Tel Aviv.</li><li><a href="/kelim/tiyulim/hotzaot/">Dividir gastos del viaje</a>: quién le paga a quién.</li><li><a href="/kelim/mismach/">Todos los generadores de documentos</a>.</li><li><a href="/kelim/machshev/chatima/">Firmar un PDF</a> En su teléfono.</li></ul>
+<p class="md-hint">Fuentes: Ley de Servicios de Aviación (Compensación y Asistencia por Cancelación de Vuelo o Cambio de Condiciones), 5772-2012; Reglamento (CE) 261/2004. Verificado el 26 de diciembre de 2026. La calculadora da una estimación y no constituye asesoría legal.</p>
+
+<h2>Preguntas y respuestas</h2>
+<h3>¿Cuántas horas de retraso dan derecho a una compensación monetaria?</h3>
+<p>Según la ley israelí, un retraso de 8 horas o más se considera cancelación y da derecho a compensación. Según la ley europea, cuando corresponde, basta un retraso de 3 horas a la llegada.</p>
+<h3>¿Una aerolínea extranjera debe pagar según la Ley Tibi?</h3>
+<p>Sí. La ley se aplica a un vuelo desde Israel o hacia Israel, también en una aerolínea extranjera, y también con escala.</p>
+<h3>¿Cuánto tiempo tiene para demandar?</h3>
+<p>El plazo de prescripción según la ley es de 4 años. Lo mejor es contactarlos por escrito lo antes posible, mientras los documentos todavía estén disponibles.</p>
+<h3>La aerolínea me dio un bono. ¿Eso cierra el caso?</h3>
+<p>No necesariamente. Verifique si firmó una renuncia. Un bono puede reemplazar un reembolso o una compensación solo si usted lo aceptó.</p>
+<h3>Cancelaron el vuelo por la guerra. ¿Tengo derecho a algo?</h3>
+<p>A un reembolso o a un vuelo alternativo, sí. La compensación monetaria depende de la fecha y de las circunstancias: en algunos períodos la ley la canceló, y en otros los tribunales deciden caso por caso.</p>
+<h3>¿Necesito una empresa de reclamaciones para obtener la compensación?</h3>
+<p>No. Puede enviar la carta usted mismo, y si no pagan, presente una demanda de menor cuantía. Así no paga comisión.</p>
+<h3>¿Se envían mis datos al sitio web?</h3>
+<p>No. Todo ocurre en su teléfono o computadora. El registro de pruebas se guarda solo con usted.</p>
+<h3>¿Cómo adjunto el registro de pruebas a la carta?</h3>
+<p>Escriba cada evento en el campo del registro y toque para agregarlo. Cuando esté marcada la casilla para adjuntar el registro de pruebas, las líneas aparecen en la carta con sus horas.</p>
+</div>

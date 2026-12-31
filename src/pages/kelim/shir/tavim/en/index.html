@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_tavim_en",
+ "title": "Free Song to Sheet Music Converter | Gilad Rachamim's Tools",
+ "description": "Turn a song into sheet music: sing, hum or upload one melody and get notes with do-re-mi, manual editing, PDF and MIDI. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tavim.css\">",
+ "foot": "<script src=\"/assets/kol-engine-en.js\" defer></script><script src=\"/assets/tavim-engine-en.js\" defer></script><script src=\"/assets/tavim-score-en.js\" defer></script><script src=\"/assets/tavim-en.js\" defer></script>",
+ "og_title": "Song to Sheet Music: Sing and Get the Notes",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "My Song",
+   "/kelim/shir/"
+  ],
+  [
+   "Melody to sheet music",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Song to Sheet Music: Sing and Get the Notes</h1>
+  <p class="sub">Sing, hum, play or upload a recording of a single melody line, and get sheet music with do-re-mi. Free, no sign-up and no ads.</p>
+</header>
+<div class="tool">
+  <div class="tv-row no-print">
+    <button type="button" class="tv-btn tv-main" id="tv-rec">Record</button>
+    <label class="tv-btn">Upload a file<input type="file" id="tv-file" class="tv-input-file" accept="audio/*"></label>
+    <span class="tv-beat" id="tv-beat" aria-hidden="true"></span><span id="tv-live" aria-live="off"></span>
+  </div>
+  <p class="no-print" style="text-align:center">Tip: sing slowly, on "ta-ta-ta", in a quiet room. This makes it easier for the tool to tell one note from the next.</p>
+  <div class="tv-row no-print">
+    <label>Tempo <input type="range" id="tv-bpm" min="50" max="200" value="100" aria-label="Tempo in beats per minute"> <b id="tv-bpm-val">100</b></label>
+    <button type="button" class="tv-btn" id="tv-tap">Tap tempo</button>
+    <label>Starting note <select id="tv-tone" class="tv-btn"><option value="0">None</option><option value="48">Low voice (man)</option><option value="57">High voice (woman, child)</option></select></label>
+    <label><input type="checkbox" id="tv-click"> Metronome click while recording (with headphones)</label>
+  </div>
+  <p id="tv-status" class="no-print" role="status"></p>
+  <div id="tv-out">
+    <p class="no-print" id="tv-demo">This is an example: "Yonatan HaKatan". Record your own melody and the notes will change.</p>
+    <div class="tv-row no-print" role="group" aria-label="Sheet music level">
+      <button type="button" class="tv-btn" data-level="easy" aria-pressed="true">Beginner</button>
+      <button type="button" class="tv-btn" data-level="mid" aria-pressed="false">Medium</button>
+      <button type="button" class="tv-btn" data-level="orig" aria-pressed="false">Original</button>
+    </div>
+    <div class="tv-row no-print"><label>Song title <input type="text" id="tv-title" maxlength="60" autocomplete="off"></label><b id="tv-key"></b></div>
+    <div id="tv-sheet">Loading the sheet music…</div>
+    <div class="no-print">
+      <div id="tv-names" aria-label="Note names, from left to right"></div>
+      <p id="tv-merged" hidden></p>
+      <p id="tv-doubt" hidden>A note with a dashed frame: the tool isn't sure about it. Click it and then "Or:" to hear the other option.</p>
+      <div class="tv-row" id="tv-edit" hidden>
+        <button type="button" class="tv-btn tv-alt" data-edit="alt" id="tv-alt" hidden></button>
+        <button type="button" class="tv-btn" data-edit="up">Higher</button>
+        <button type="button" class="tv-btn" data-edit="down">Lower</button>
+        <button type="button" class="tv-btn" data-edit="restup">Higher from here on</button>
+        <button type="button" class="tv-btn" data-edit="restdown">Lower from here on</button>
+        <button type="button" class="tv-btn" data-edit="longer">Longer</button>
+        <button type="button" class="tv-btn" data-edit="shorter">Shorter</button>
+        <button type="button" class="tv-btn" data-edit="rest">Note / rest</button>
+        <button type="button" class="tv-btn" data-edit="add">Add a note</button>
+        <button type="button" class="tv-btn" data-edit="del">Delete</button>
+      </div>
+      <div class="tv-row">
+        <button type="button" class="tv-btn" id="tv-play">Listen</button>
+        <button type="button" class="tv-btn" id="tv-both" hidden>Listen with the recording</button>
+        <button type="button" class="tv-btn" id="tv-print">Print / PDF</button>
+        <button type="button" class="tv-btn" id="tv-midi">Download MIDI</button>
+      </div>
+    </div>
+  </div>
+</div>
+<article class="seo-txt no-print">
+  <h2>Convert a song to sheet music online, in three steps</h2>
+  <p>Do you have a melody in your head, a niggun you heard from your grandfather, or a song you made up on the way home? Instead of looking for someone who can write sheet music, sing it into your phone. The tool detects the pitch, divides your singing into notes, fits them to the tempo and draws them on a staff, with the note names in Hebrew underneath.</p>
+  <ol>
+    <li><b>Choose a tempo.</b> Move the slider or tap "Tap tempo" a few times at the song's tempo.</li>
+    <li><b>Record.</b> Four counts to get ready, then sing. The dot next to the button flashes on every beat.</li>
+    <li><b>Fix and save.</b> Click a note to hear and change it, choose a level, and save as a PDF or a MIDI file. A note the tool isn't sure about can be switched to the other option with one click, and "Listen with the recording" plays the notes over your singing so you can hear where they don't match.</li>
+  </ol>
+  <h2>How to sing so the notes come out right</h2>
+  <p>The most important thing is a clear syllable at the start of each note. "Ta", "da" or "na" let the tool know where each sound begins, especially when the same note repeats. Humming with closed lips sounds pleasant, but it makes notes harder to tell apart.</p>
+  <h3>A quiet room and a steady distance</h3>
+  <p>A fan, TV or people talking in the background create notes you didn't sing. Hold the phone one to two hand-widths from your mouth and don't move it.</p>
+  <h3>When your voice "creeps" up or down</h3>
+  <p>People who sing without accompaniment tend to drift slowly up or down over the course of a song, and then half the notes come out a semitone too high or too low. Click the first note that sounds wrong, then "Higher from here on" or "Lower from here on", and everything after it is fixed in one click. You can also choose a "Starting note", which plays before the count-in, and start singing from it.</p>
+  <h3>A steady tempo</h3>
+  <p>The length of each note is set by the tempo you chose. If you sang slower than the tempo, you'll get notes that are too long. If you got lots of ties and small rests, change the tempo, and the notes are recalculated without recording again. Note: changing the tempo or level erases manual corrections, so set them first.</p>
+  <h3>It's best to start with a short section</h3>
+  <p>A line or two at a time. It's easier to sing them cleanly, and easier to fix them.</p>
+  <h2>Three levels: beginner, intermediate and original sheet music</h2>
+  <h3>Beginner</h3>
+  <p>The melody is transposed to C major or A minor, so there are no sharps or flats in the key signature. There are only quarter and half notes, and all the notes fit within one octave. Suitable for recorder, children's keyboards and anyone learning to read music. A melody spanning more than an octave is folded into it, so you may sometimes hear a jump that wasn't in the original.</p>
+  <h3>Medium</h3>
+  <p>The key closest to the one you sang in with up to two sharps or flats, with eighth notes and dotted quarter notes. Suitable for most players.</p>
+  <h3>Original</h3>
+  <p>Exactly in the key you sang in (in an octave that's comfortable to read), on a fine sixteenth-note grid. Suitable for anyone who wants to see every detail and make their own corrections.</p>
+  <h2>Transcribing notes by ear: what the tool can and can't do</h2>
+  <p>The tool works on <b>a single melody line</b>: one voice, whistling, humming or an instrument such as a flute that plays one note at a time. It doesn't separate singing from accompaniment, write chords or extract lyrics. The result is <b>a draft to correct by hand</b>: even two musicians listening to the same free singing don't always agree on where one note ends and the next begins. Simple, clear singing at a steady tempo gives the best result.</p>
+  <h2>Sheet music for piano, flute and recorder from your melody</h2>
+  <p>The notes are written in treble clef, so you can play them on the piano with your right hand, or on flute, recorder or violin. If you don't read music yet, you can use the names shown below the sheet: do, re, mi, in order from left to right. Click a note to hear how it sounds, or "Listen" to play the whole melody. To tune your instrument before playing, you can use <a href="/kelim/shir/kivun-gitara/">the guitar tuner</a>.</p>
+  <h2>Print, save as PDF or continue in other software</h2>
+  <p>"Print / PDF" prints a clean page with only the notes and the song title. In the print window you can choose "Save as PDF". "Download MIDI" saves a file you can open in music notation and music editing software, and keep working on it there.</p>
+  <h2>An old niggun that was never written down</h2>
+  <p>Many niggunim are passed down in families or synagogues only by ear. A short recording, a few corrected notes and a printout, and you have a page you can give to a musician at a wedding or keep for your grandchildren. If you're writing a new song, you can move on to <a href="/kelim/shir/milim/">writing the lyrics</a>, to an <a href="/kelim/shir/lachan/">composing a melody</a> and to a <a href="/kelim/shir/haklata/">Recording with accompaniment</a>.</p>
+  <h2>More music tools</h2>
+  <p><a href="/kelim/shir/metronom/">Online metronome</a> for practicing a steady tempo before recording, <a href="/kelim/shir/akordim/">Song Chords</a> for accompaniment, and <a href="/kelim/shir/">All my song tools</a>.</p>
+  <h2>Questions and answers</h2>
+  <h3>How do I convert a song to sheet music?</h3>
+  <p>Press "Record", wait for the four counts, and sing or play the melody to the tempo. When you press "Stop", the notes appear on a staff, with the note names in Hebrew. You can also upload an existing recording.</p>
+  <h3>Can I turn a song from YouTube into sheet music?</h3>
+  <p>No. The tool doesn't download audio from YouTube, because of the terms of use and copyright. You can sing or hum the melody yourself and get its notes.</p>
+  <h3>Why aren't the notes accurate?</h3>
+  <p>It's a draft. Slightly off-key singing, sliding between notes, background noise or a drifting tempo all change the result. Sing a clear syllable such as "ta-ta-ta" in a quiet room, and make corrections by clicking the note.</p>
+  <h3>Does it work on a song with accompaniment or on a choir?</h3>
+  <p>No. The tool detects a single melody line: one voice, humming or an instrument that plays one note at a time. With accompaniment or several voices together, the result will be wrong.</p>
+  <h3>Which files can I upload?</h3>
+  <p>Any audio file your browser can open, such as MP3, WAV and M4A, as well as voice recordings from your phone. Up to three minutes are analyzed.</p>
+  <h3>Is the recording sent to a server?</h3>
+  <p>No. The analysis is done in your browser, and the recording doesn't leave your phone or computer. It's deleted once you close the page.</p>
+  <h3>What's the difference between Beginner, Intermediate and Original?</h3>
+  <p>Beginner: C major or A minor, quarter and half notes, within one octave. Intermediate: up to two sharps or flats, including eighth notes. Original: in the key you sang in, on a sixteenth-note grid.</p>
+  <h3>Is it free?</h3>
+  <p>Yes. Free, unlimited, with no sign-up and no ads.</p>
+</article>
+<section class="k-sec">
+  <p>Composing and adding words? <a class="gold" href="/kelim/shir/charuzim/">The rhyme tool</a> arranges words by their ending sound.</p>
+</section>

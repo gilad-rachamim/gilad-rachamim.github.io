@@ -1,0 +1,249 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "dapim_es",
+ "title": "Hojas de matemáticas gratis: de 2.º a Bagrut | Herramientas de estudio",
+ "description": "Hojas de aritmética y matemáticas imprimibles, gratis y sin registro: elija un grado, un tema y cuántos minutos tiene la clase, y obtenga una hoja de clase o de repaso diseñada, con un tiempo estimado para cada pregunta y una hoja de respuestas para el maestro. Cada hoja también tiene una versión digital con pistas. 50 temas, desde las tablas de multiplicar hasta los exámenes de Bagrut (bachillerato).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-dapim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Las hojas de trabajo son gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro, y puede imprimir todas las hojas que quiera.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué grados tienen hojas de trabajo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hay 50 temas, desde las tablas de multiplicar de la escuela primaria hasta temas de bagrut (examen de madurez) de los niveles de 3, 4 y 5 unidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay una hoja de respuestas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede adjuntar una hoja de respuestas para el maestro en una página aparte.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo enviar la hoja de trabajo a los alumnos sin imprimirla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Cada hoja de trabajo tiene una versión digital con pistas y una calculadora sencilla, y usted la envía a la clase con un enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay hojas de trabajo de aritmética para 1.º grado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hay una página aparte para 1.º grado con sumas y restas. El generador de aquí empieza en 2.º grado y llega hasta el bagrut.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\"></script><script src=\"/assets/limudim-math-es.js\"></script><script src=\"/assets/limudim-dapim-es.js\"></script>",
+ "og_title": "Generador de hojas de matemáticas: imprimibles y digitales",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Generador de hojas de trabajo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print" id="dp-hero">
+  <h1>Hojas de aritmética y matemáticas: generador imprimible</h1>
+  <p class="sub">Para docentes que necesitan dejar una hoja de trabajo a la clase. Elija un grado, un tema y cuántos minutos tiene, y obtenga una hoja imprimible diseñada, más un enlace a una hoja digital con orientación, pistas y una calculadora sencilla.</p>
+</header>
+
+<div id="mx-data" hidden></div>
+
+<div class="tool" id="dp-app">
+  <!-- המסך של המורה -->
+  <div id="dp-build" class="no-print">
+    <form class="panel dp-form" id="dp-form" autocomplete="off">
+      <section class="dp-ai" id="dp-ai" aria-labelledby="dp-ai-h">
+        <h2 class="dp-h" id="dp-ai-h">✨ La forma más fácil: describa la hoja de trabajo que necesita con sus propias palabras</h2>
+        <p class="note">Escriba o grabe, como le contaría a un colega. Una solicitud breve ("8.º grado, repaso de ecuaciones, 45 minutos") le da 3 hojas de trabajo listas para elegir. Una descripción detallada (qué explicar, en qué orden, qué tablas, diagramas y ejercicios) le da una hoja de trabajo hecha exactamente según lo indicado, sección por sección, con hoja de respuestas.</p>
+        <label for="dp-ai-t" class="sr-only">Describa la hoja de trabajo con sus propias palabras</label>
+        <textarea id="dp-ai-t" rows="4" maxlength="3000" placeholder="Por ejemplo: 8.º grado, repaso de ecuaciones antes de la prueba, tengo 45 minutos. La clase tiene dificultades, así que mucha ayuda, más unas preguntas de opción múltiple. Una hoja de trabajo colorida."></textarea>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-ai-go">✨ Sugerir hojas de trabajo</button>
+          <button class="btn btn-line" type="button" id="dp-ai-mic" aria-pressed="false">🎤 Grabar en lugar de escribir</button>
+        </div>
+        <p class="note" id="dp-ai-mic-note" hidden></p>
+        <div id="dp-ai-daf" aria-live="polite"></div>
+        <div id="dp-ai-res" aria-live="polite"></div>
+      </section>
+
+      <h2 class="dp-h">1. Lo que enseña</h2>
+      <div class="dp-row">
+        <label>Materia
+          <select id="dp-subj">
+            <option value="math">Matemáticas</option>
+            <option value="" disabled>Inglés (próximamente)</option>
+            <option value="" disabled>Lengua hebrea (próximamente)</option>
+          </select>
+        </label>
+        <label>Grado
+          <select id="dp-grade"></select>
+        </label>
+        <label id="dp-units-w" hidden>Unidades de estudio
+          <select id="dp-units"><option value="3">3 unidades</option><option value="4">4 unidades</option><option value="5">5 unidades</option></select>
+        </label>
+      </div>
+      <label>Tema
+        <select id="dp-topic"></select>
+      </label>
+      <label class="dp-chk"><input type="checkbox" id="dp-all"> Mostrar todos los temas, de todos los grados</label>
+      <p class="note" id="dp-topic-note">Se muestran los temas del grado elegido, junto con los temas del año anterior (para repasar) y del año siguiente (para estudiantes avanzados).</p>
+
+      <div class="dp-row">
+        <label>Agregar otro tema a la misma hoja de trabajo (opcional)<select id="dp-x1"></select></label>
+        <label>Otro tema (opcional)<select id="dp-x2"></select></label>
+      </div>
+      <p class="note">Hoja mixta: las preguntas alternan entre temas, y cada pregunta lleva la etiqueta de su tema. Ideal para repasar antes de una prueba.</p>
+
+      <h2 class="dp-h">2. Qué hoja de trabajo</h2>
+      <div class="dp-kinds" role="group" aria-label="Tipo de hoja de trabajo">
+        <button type="button" data-kind="h" aria-pressed="true"><b>📘 Hoja de trabajo de clase</b><span>Un tema nuevo. Explicaciones breves a lo largo de la hoja, un ejercicio guiado paso a paso y, después, práctica.</span></button>
+        <button type="button" data-kind="z" aria-pressed="false"><b>🔁 Hoja de trabajo de repaso</b><span>Un tema ya aprendido. Un breve recordatorio al inicio y práctica que aumenta gradualmente de dificultad.</span></button>
+      </div>
+      <div class="dp-row">
+        <label>Cuántos minutos tiene la clase
+          <select id="dp-min">
+            <option value="10">10 minutos</option><option value="15">15 Dakot</option><option value="20">20 minutos</option>
+            <option value="30" selected>30 minutos</option><option value="45">45 minutos (una hora de clase)</option><option value="60">60 minutos</option><option value="90">90 minutos (clase doble)</option>
+          </select>
+        </label>
+        <label>Nivel
+          <select id="dp-lv"><option value="1">Básico</option><option value="2" selected>Regular</option><option value="3">Desafiante</option></select>
+        </label>
+        <label>Cuánta ayuda tiene la hoja de trabajo
+          <select id="dp-help">
+            <option value="2">Mucha ayuda: cada ejercicio está guiado paso a paso</option>
+            <option value="1" selected>Ayuda regular: primero con guía y luego por cuenta propia</option>
+            <option value="0">Sin ayuda: solo preguntas, como un examen</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="dp-help-note"></p>
+
+      <h2 class="dp-h">3. Recordatorios de temas anteriores</h2>
+      <p class="note">Se mezclan hasta tres preguntas breves de temas ya aprendidos entre las preguntas de la hoja de trabajo. Así los estudiantes repasan el material sin darse cuenta. Cada recordatorio tiene una pista y un enlace a una lección breve sobre el tema.</p>
+      <div class="dp-row" id="dp-revs">
+        <label>Recordatorio 1<select id="dp-r1"></select></label>
+        <label>Recordatorio 2<select id="dp-r2"></select></label>
+        <label>Recordatorio 3<select id="dp-r3"></select></label>
+      </div>
+
+      <h2 class="dp-h">4. Mis propias preguntas (opcional)</h2>
+      <p class="note">¿Quiere agregar una pregunta que usted mismo escribió? Un problema con texto, una pregunta de razonamiento o un ejercicio del libro de texto. Aparecerá al final de la hoja de trabajo y su tiempo se suma al total. Si además escribe respuestas incorrectas, la pregunta se convierte en opción múltiple. Hasta 20 preguntas.</p>
+      <p class="dp-imp" id="dp-imp" hidden></p>
+      <div id="dp-own"></div>
+      <p class="note" id="dp-own-n"></p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="dp-own-add">＋ Agregar mi propia pregunta</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-open">💡 5 preguntas sugeridas para elegir</button></div>
+      <div class="dp-bank" id="dp-bank" hidden>
+        <h3 class="dp-sug-h">💡 Preguntas sugeridas: marque las que le sirvan y agréguelas a la hoja de trabajo</h3>
+        <p class="note">Elija un tema y reciba 5 preguntas para escoger. ¿No le sirven? "5 más". Una vez agregadas, puede editar cualquier pregunta igual que una que usted escribió. Algunos temas también tienen preguntas de opción múltiple del banco de <a class="gold" href="/kelim/chashiva/kita/">Kita Mesacheket</a>, que fueron revisadas dos veces.</p>
+        <div class="dp-row"><label>Tema<select id="dp-bank-t"></select></label><label>Nivel<select id="dp-bank-lv"><option value="1">Básico</option><option value="2" selected>Regular</option><option value="3">Desafiante</option></select></label></div>
+        <fieldset class="dp-sug" id="dp-sug" aria-live="polite"><legend class="sr-only">Preguntas sugeridas</legend></fieldset>
+        <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="dp-bank-go">＋ Agregar las preguntas marcadas a la hoja de trabajo</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-more">🔄 5 más</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-allq">Seleccionar todas</button></div>
+        <p class="note" id="dp-bank-msg" aria-live="polite"></p>
+      </div>
+      <label class="dp-chk"><input type="checkbox" id="dp-only"> Solo mis preguntas, sin ejercicios del generador (por ejemplo, al traer preguntas de Kita Mesacheket)</label>
+
+      <h2 class="dp-h">5. Diseño</h2>
+      <div class="dp-row">
+        <label>Encabezado pequeño (opcional)
+          <input type="text" id="dp-title" maxlength="40" placeholder="Por ejemplo: Clase 9-2 · Maestra Rachel">
+        </label>
+        <label>Estilo de hoja
+          <select id="dp-style"><option value="lavan">Blanca, ahorra tinta</option><option value="zayit">Verde oliva</option><option value="klaf">Pergamino</option><option value="tzivoni">Colorida y alegre</option></select>
+        </label>
+        <label>Tamaño de letra
+          <select id="dp-font"><option value="0">Normal</option><option value="1">Grande (accesible)</option></select>
+        </label>
+      </div>
+      <fieldset class="dp-opts"><legend>Lo que aparecerá en la página</legend>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-time" checked> Tiempo estimado junto a cada pregunta</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-stars" checked> Estrellas para colorear</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-bonus" checked> Pregunta desafiante para quienes terminen primero</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-feel" checked> "¿Cómo me sentí?" al final</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-grid" checked> Espacio con cuadrícula para cálculos</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-qr" checked> Código escaneable para la hoja digital</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-key" checked> Hoja de respuestas para el maestro (página aparte)</label>
+      </fieldset>
+    </form>
+
+    <div class="panel dp-out">
+      <p class="dp-sum" id="dp-sum" aria-live="polite"></p>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" id="dp-print">🖨 Imprimir</button>
+        <button class="btn btn-gold" type="button" id="dp-pdf">📄 PDF para un grupo de WhatsApp</button>
+        <a class="btn btn-line dp-noai" id="dp-open" href="#" target="_blank" rel="noopener">👁 Abrir la hoja de trabajo digital</a>
+      </div>
+      <div class="dp-pdfbox" id="dp-pdfbox" hidden>
+        <p id="dp-pdfmsg" aria-live="polite"></p>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-pdf-share" hidden>📤 Enviar el PDF (WhatsApp, grupo, correo)</button>
+          <a class="btn btn-line" id="dp-pdf-dl" href="#" download>⬇️ Descargar el PDF</a>
+        </div>
+      </div>
+      <div class="btns dp-noai">
+        <button class="btn btn-line btn-sm" type="button" id="dp-share" hidden>📤 Compartir un enlace</button>
+        <a class="btn btn-line btn-sm" id="dp-wa" href="#" target="_blank" rel="noopener">📲 Enviar a la clase por WhatsApp</a>
+        <button class="btn btn-line btn-sm" type="button" id="dp-copy">🔗 Copiar enlace</button>
+        <button class="btn btn-line btn-sm" type="button" id="dp-new">🎲 Ejercicios diferentes</button>
+      </div>
+      <p class="note dp-noai">El enlace abre exactamente la misma hoja de trabajo para los estudiantes, con los mismos números, en versión digital: verificación instantánea, pistas y una calculadora sencilla que ayuda con la aritmética sin resolver el problema por ellos. Al final le envían un resumen por WhatsApp.</p>
+    </div>
+    <h2 class="dp-h dp-prevh">Así se verá la página impresa</h2>
+  </div>
+
+  <div id="dp-paper"></div>
+
+  <!-- המסך של התלמידים -->
+  <div id="dp-digital" hidden></div>
+
+  <div class="no-print" id="dp-foot">
+    <div class="panel">
+      <h3>Lo que recibe en cada hoja de trabajo</h3>
+      <ol class="mx-how">
+        <li><b>Extensión según su tiempo.</b> La hoja se llena de preguntas hasta el número de minutos que eligió, y junto a cada pregunta indica aproximadamente cuánto tiempo toma.</li>
+        <li><b>Material nuevo o repaso.</b> En una hoja de material nuevo, las explicaciones se intercalan entre las preguntas y los primeros ejercicios son guiados. Una hoja de repaso tiene un breve recordatorio y más práctica.</li>
+        <li><b>Repaso sin darse cuenta.</b> Preguntas breves sobre temas anteriores, con una pista invertida al pie de la página y un código escaneable que lleva a una lección breve.</li>
+        <li><b>Una hoja de trabajo que motiva.</b> Estrellas para colorear, una pregunta desafiante para quienes terminen primero y una pregunta breve de "¿Cómo me sentí?" al final.</li>
+        <li><b>Digital y accesible.</b> La misma hoja de trabajo en un celular o computadora: paso a paso, explicaciones leídas en voz alta y una calculadora con teclas grandes.</li>
+      </ol>
+    </div>
+    <div class="panel dp-idea">
+      <h3>💡 Maestros: ¿cómo se puede mejorar esta herramienta?</h3>
+      <p>Usted conoce mejor a su clase. ¿Falta algún tema? ¿Le gustaría otro tipo de pregunta, espacio para su propia pregunta u otro diseño? Cada sugerencia, grande o pequeña, va a mi lista, y construyo lo que me pida.</p>
+      <label for="dp-idea">Mi sugerencia</label>
+      <textarea id="dp-idea" rows="3" maxlength="600" placeholder="Por ejemplo: permitir agregar mi propia pregunta al final de la hoja de trabajo"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-idea-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviarme la sugerencia (WhatsApp)</a></div>
+    </div>
+    <div class="panel dp-idea">
+      <h3>🎁 ¿Quiere una herramienta personal, solo para su clase?</h3>
+      <p>Un rol de turnos, un generador de grupos, una planilla de seguimiento, un juego para abrir la lección: algo que le ahorre diez minutos al día. <b>Aunque le parezca pequeño o tonto, para mí es enorme.</b> Escríbame qué le facilitaría las cosas y lo construyo. Gratis.</p>
+      <label for="dp-ishi">Lo que siempre quise tener</label>
+      <textarea id="dp-ishi" rows="3" maxlength="600" placeholder="Por ejemplo: una herramienta que elija al azar a un estudiante para responder, sin repetir al mismo"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-ishi-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Pedir una herramienta personal (WhatsApp)</a></div>
+      <span class="sig">Gilad Rachamim</span>
+    </div>
+    <section class="k-sec" aria-labelledby="dp-od-h">
+      <h2 id="dp-od-h">🧰 Más herramientas para ayudarle en clase</h2>
+      <div class="lcards">
+        <a href="/limudim/machberet/kita/"><span class="em" aria-hidden="true">👩‍🏫</span><b>Tarea en el cuaderno</b><span class="d">Dé a la clase algunos ejercicios y vea en tiempo real quién los resolvió y quién se atascó.</span></a>
+        <a href="/kelim/chashiva/kita/"><span class="em" aria-hidden="true">🏆</span><b>Kita Mesacheket</b><span class="d">Un tablero de puntos para la clase, con premios y certificados elegidos por el maestro.</span></a>
+        <a href="/limudim/kahoot/"><span class="em" aria-hidden="true">🎯</span><b>Cuestionarios para Kahoot</b><span class="d">Un cuestionario listo por tema, en un archivo que se importa directamente en Kahoot.</span></a>
+        <a href="/limudim/batei-sefer/"><span class="em" aria-hidden="true">🏫</span><b>Todas las herramientas para maestros</b><span class="d">La página completa para escuelas y maestros, con todas las herramientas del aula en un solo lugar.</span></a>
+      </div>
+    </section>
+    <p class="local-note">🔒 Sin registro. No guardamos nada sobre los estudiantes. El progreso se guarda solo en su propio dispositivo.</p>
+    <p class="note" style="text-align:center">Los temas se asignan a los grados según el currículo estándar. Cada grado muestra sus propios temas y los del año anterior y siguiente, y marcar "Mostrar todos los temas" le permite elegir cualquier tema. ¿Falta algún tema o materia? <a class="gold" href="/kelim/bakasha/">Dígame</a>, y lo agregaré.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Generador gratuito de hojas de matemáticas: de material nuevo o repaso, imprimibles y digitales, por grado y según los minutos disponibles" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar al maestro por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/batei-sefer/">Para escuelas y maestros</a> · <a class="gold" href="/limudim/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+  </div>
+
+  <!-- מחשבון פשוט -->
+  <div class="dc-box no-print" id="dc-box" role="dialog" aria-label="Calculadora sencilla" hidden>
+    <div class="dc-bar"><b>🧮 Calculadora sencilla</b><button class="linkish" type="button" id="dc-x">Cerrar ✕</button></div>
+    <div class="dc-disp" dir="ltr"><div id="dc-expr" aria-label="El ejercicio"></div><output id="dc-res" aria-live="polite"></output></div>
+    <div class="dc-keys" id="dc-keys" dir="ltr"></div>
+    <p class="note">La calculadora solo ayuda con la aritmética: suma, resta, multiplicación, división, cuadrados y raíces cuadradas. El método lo resuelve usted mismo 💪</p>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hojas de aritmética y matemáticas para maestros y padres</h2>
+  <p>El generador fue creado para maestros que necesitan dejar una hoja de trabajo a su clase, para suplentes que llegan a una lección sin preparación y para padres que quieren una hoja de práctica para su hijo en casa. En lugar de buscar una hoja ya hecha que no encaja del todo, usted crea una para su grado, tema y tiempo disponible.</p>
+  <h3>Cómo crear una hoja de trabajo</h3>
+  <p>Elija un grado y un tema, y en secundaria también la cantidad de unidades. Puede combinar uno o dos temas más en la misma hoja, para repasar antes de una prueba. Elija el tipo de hoja de trabajo: una hoja de material nuevo para un tema nuevo, con explicaciones breves y un ejercicio guiado, o una hoja de repaso para un tema ya estudiado. Elija cuántos minutos tiene la clase, desde diez minutos hasta una clase doble, el nivel y cuánta ayuda tendrá la hoja. Puede agregar recordatorios breves de temas anteriores y preguntas que usted mismo escribió.</p>
+  <h3>Impresión, hoja de trabajo digital y hoja de respuestas</h3>
+  <p>La hoja de trabajo está diseñada y lista para imprimir o guardar como PDF, en varios estilos y con letra regular o grande. Puede agregar un tiempo estimado junto a cada pregunta, una pregunta desafiante para quienes terminen primero, espacio con cuadrícula para cálculos y una hoja de respuestas para el maestro en página aparte. Cada hoja de trabajo también tiene una versión digital con guía paso a paso, pistas y una calculadora sencilla, y puede enviarla a la clase por WhatsApp.</p>
+  <h3>Para padres</h3>
+  <p>Los padres pueden imprimir una hoja breve de repaso de diez o quince minutos sobre el tema que su hijo estudia ahora, y verificarla con la hoja de respuestas. Los ejercicios se generan de nuevo cada vez, así que puede imprimir una hoja distinta cada día. Todo gratis y sin registro.</p>
+  <h2>Hojas de aritmética para primaria</h2>
+  <p>De 2.º a 6.º grado hay hojas de trabajo sobre temas como las tablas de multiplicar, la división larga, el orden de las operaciones, fracciones, decimales, área y perímetro, y porcentajes. Elija un nivel: básico, regular o desafiante, y cuánta ayuda tendrá la hoja, desde un ejercicio guiado paso a paso hasta una hoja sin ayuda, como un examen. La extensión de la hoja la define el tiempo que eligió, desde diez minutos hasta una clase doble.</p>
+  <p>Y para terminar una lección con un juego: <a class="gold" href="/kelim/chashiva/bingo/yeladim/">bingo imprimible para niños</a>, con dibujos o números.</p>
+<p><a class="gold" href="/limudim/dapim/kita-alef/">hojas de trabajo de 1.º grado</a></p>
+<p>Ver también: <a class="gold" href="/limudim/dapim/gan-chova/">Hoja de trabajo de jardín de infantes</a></p>
+<p>Ver también: <a class="gold" href="/limudim/anglit/kita-bet/">Inglés de 2.º grado</a> · <a class="gold" href="/limudim/anglit/kita-dalet/">Inglés de 4.º grado</a> · <a class="gold" href="/limudim/anglit/kita-hey/">Inglés de 5.º grado</a> · <a class="gold" href="/limudim/anglit/kita-vav/">Inglés de 6.º grado</a> · <a class="gold" href="/limudim/cheshbon-kita-gimel/">Matemáticas de 3.er grado</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Las hojas de trabajo son gratis?</summary><p>Sí. Gratis, sin registro, y puede imprimir todas las hojas que quiera.</p></details>
+  <details><summary>¿Qué grados tienen hojas de trabajo?</summary><p>Hay 50 temas, desde las tablas de multiplicar de la escuela primaria hasta temas de bagrut (examen de madurez) de los niveles de 3, 4 y 5 unidades.</p></details>
+  <details><summary>¿Hay una hoja de respuestas?</summary><p>Sí. Puede adjuntar una hoja de respuestas para el maestro en una página aparte.</p></details>
+  <details><summary>¿Puedo enviar la hoja de trabajo a los alumnos sin imprimirla?</summary><p>Sí. Cada hoja de trabajo tiene una versión digital con pistas y una calculadora sencilla, y usted la envía a la clase con un enlace.</p></details>
+  <details><summary>¿Hay hojas de trabajo de aritmética para 1.º grado?</summary><p>Sí, hay una página aparte para 1.º grado con sumas y restas. El generador de aquí empieza en 2.º grado y llega hasta el bagrut.</p></details>
+</section>
+<!--/seo-txt-->

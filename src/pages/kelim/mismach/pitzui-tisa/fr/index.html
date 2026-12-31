@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "mismach_pitzui_tisa_fr",
+ "title": "Tibi Law : indemnisation pour vol retardé ou annulé",
+ "description": "Tibi Law : vérifiez le montant de votre indemnisation pour un vol retardé ou annulé et envoyez une lettre de réclamation prête. Sans commission.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/pitzui-tisa-fr.js\" defer></script><script src=\"/assets/mismach-fr.js\" defer></script>",
+ "og_title": "Indemnisation vol retardé : vérifiez ce qui vous est dû",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documents et contrats",
+   "/kelim/mismach/fr/"
+  ],
+  [
+   "Indemnisation de vol",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tibi Law : calculateur d'indemnisation et lettre de retard de vol</h1>
+  <p class="sub">Répondez à quelques questions, estimez votre indemnisation et obtenez une lettre de réclamation prête à envoyer à la compagnie. Gratuit, sans commission.</p>
+</header>
+
+<div class="tool" id="pt-tool">
+  <p class="kd-safe">Un exemple est déjà rempli : un vol Tel Aviv – Paris retardé de 9 heures. Modifiez les détails selon votre cas.</p>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>Ce qui s'est passé avec le vol</legend><div class="md-checks" role="radiogroup" aria-label="Ce qui s'est passé avec le vol">
+    <label><input type="radio" name="kind" value="delay" checked> ⏰ Retardé</label>
+    <label><input type="radio" name="kind" value="cancel"> ❌ Annulé</label>
+    <label><input type="radio" name="kind" value="advance"> ⏪ Avancé</label>
+    <label><input type="radio" name="kind" value="denied"> 🚫 Embarquement refusé</label></div></fieldset>
+<div class="field"><label for="md-from">Ville de départ</label><select id="md-from" name="from"></select></div><div class="field"><label for="md-to">Destination finale</label><select id="md-to" name="to"></select><p class="md-hint">Pour un vol avec correspondance : la dernière destination</p></div><div class="field"><label for="md-date">Date du vol</label><input id="md-date" name="date" type="date" value="2026-11-15"></div><div class="field"><label for="md-pax">Nombre de passagers</label><input id="md-pax" name="pax" type="number" inputmode="decimal" min="0" max="20" step="any" value="2"></div><div class="field" data-k="delay"><label for="md-hours">Retard au départ en heures</label><input id="md-hours" name="hours" type="number" inputmode="decimal" min="0" max="200" step="any" value="9"></div><div class="field" data-k="delay"><label for="md-arrdelay">Retard à l'arrivée (pour le droit européen)</label><input id="md-arrdelay" name="arrdelay" type="number" inputmode="decimal" min="0" max="200" step="any" value=""><p class="md-hint">Peut être laissé vide</p></div><div class="field" data-k="cancel"><label for="md-notice">Combien de jours avant le vol avez-vous été informé de l'annulation</label><input id="md-notice" name="notice" type="number" inputmode="decimal" min="0" max="400" step="any" value="0"><p class="md-hint">0 si vous l'avez appris à l'aéroport</p></div><div class="field" data-k="cancel"><label for="md-alt">Un vol alternatif vous a-t-il été proposé, et l'avez-vous accepté ?</label><select id="md-alt" name="alt"><option value="no" selected>Non</option><option value="yes">Oui</option></select></div><div class="field" data-k="cancel advance"><label for="md-early">De combien d'heures le vol (ou le vol alternatif) a-t-il décollé plus tôt</label><input id="md-early" name="early" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><div class="field" data-k="cancel"><label for="md-arr">De combien d'heures le vol alternatif a-t-il atterri plus tard</label><input id="md-arr" name="arr" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><fieldset><legend>Éléments qui modifient la réponse</legend><div class="md-checks"><label><input type="checkbox" name="security"> Annulé en raison de combats ou de fermeture de l'espace aérien</label><label><input type="checkbox" name="special"> La compagnie invoque des circonstances exceptionnelles</label><label><input type="checkbox" name="eucarrier"> Compagnie aérienne européenne</label><label><input type="checkbox" name="free"> Billet gratuit ou tarif salarié</label></div></fieldset>
+  <fieldset><legend>Détails pour la lettre</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Nom complet (et noms des autres passagers)</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-airline">Compagnie aérienne</label><input id="md-airline" name="airline" type="text" value="חברת התעופה"></div><div class="field"><label for="md-flight">Numéro de vol</label><input id="md-flight" name="flight" type="text" value="XX123"></div><div class="field"><label for="md-ref">Numéro de réservation</label><input id="md-ref" name="ref" type="text" value=""></div><div class="field"><label for="md-pid">Numéro d'identité (facultatif)</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Téléphone</label><input id="md-phone" name="phone" type="text" value=""></div><fieldset><legend>Quelle lettre</legend><div class="md-checks"><label><input type="checkbox" name="second"> Ceci est un rappel, je les ai déjà contactés</label><label><input type="checkbox" name="en"> Lettre en anglais</label><label><input type="checkbox" name="withlog" checked> Joindre le journal des preuves</label></div></fieldset>
+  </div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Imprimer ou enregistrer en PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Télécharger le fichier Word</button><button class="btn btn-line" type="button" id="md-copy">📋 Copier la lettre</button><button class="btn btn-line" type="button" id="md-clear">🧹 Effacer l'exemple</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Votre lettre"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="pt-ics">Rappel dans l'agenda dans 45 jours</button></p>
+
+  <section class="pt-airport no-print" aria-labelledby="pt-air-h">
+    <h2 id="pt-air-h">🛫 À l'aéroport maintenant ? Compteur de retard et journal de preuves</h2>
+    <label for="pt-sched">Heure de décollage prévue initialement</label>
+    <input id="pt-sched" type="datetime-local">
+    <p id="pt-clock" class="pt-clock" role="status"></p>
+    <label for="pt-note">Que s'est-il passé à l'instant ? (ce qu'on vous a dit au comptoir, un reçu, un panneau)</label>
+    <div class="pt-row"><input id="pt-note" type="text" placeholder="Par exemple : un représentant a dit qu'il y a un problème avec l'avion"><button class="btn btn-gold" type="button" id="pt-add">Ajouter au journal</button></div>
+    <ul id="pt-log" class="pt-log"></ul>
+    <p class="md-hint">Le journal est enregistré uniquement sur votre téléphone et est ajouté à la lettre.</p>
+  </section>
+</div>
+
+<div class="seo-txt no-print">
+<h2>Quelle indemnisation obtient-on pour un vol retardé ou annulé ?</h2>
+<p>La loi sur les services aériens, connue sous le nom de <b>loi Tibi</b>, fixe une indemnisation forfaitaire par passager selon la distance à vol d'oiseau jusqu'à la destination finale. Les montants sont mis à jour pour 2026 :</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Distance</th><th>Indemnisation par passager</th></tr></thead><tbody>
+<tr><td>Jusqu'à 2 000 km (Larnaca, Athènes, Rome)</td><td>1,530 ₪</td></tr><tr><td>De 2 000 à 4 500 km (Paris, Londres, Dubaï)</td><td>2,450 ₪</td></tr><tr><td>Plus de 4 500 km (New York, Bangkok)</td><td>3,670 ₪</td></tr></tbody></table></div>
+<p>L'indemnisation est versée par passager, y compris les enfants ayant un billet payant. Une famille de quatre personnes qui vole à New York peut obtenir plus de 14 000 ₪.</p>
+<h2>Retard de vol : ce que vous obtenez après combien d'heures</h2>
+<h3>Après 2 heures</h3><p>Repas et boissons selon la durée d'attente, deux appels téléphoniques et un e-mail ou un fax, et, si une nuit sur place est nécessaire, un hôtel et le transport.</p>
+<h3>Après 5 heures</h3><p>Vous pouvez choisir : un remboursement intégral du billet, ou un billet sur un autre vol.</p>
+<h3>Après 8 heures</h3><p>Le vol est considéré comme annulé, et une indemnisation financière vous est également due selon le tableau.</p>
+<h2>Annulation de vol : quand il n'y a pas d'indemnisation</h2>
+<p>Aucune indemnisation financière n'est due si vous avez été informé 14 jours ou plus à l'avance. Il n'y en a pas non plus si l'avis a été donné 7 à 14 jours à l'avance et qu'un vol vous a été proposé, décollant jusqu'à 2 heures plus tôt et atterrissant jusqu'à 4 heures plus tard, ou moins de 7 jours à l'avance avec un vol décollant jusqu'à 1 heure plus tôt et atterrissant jusqu'à 2 heures plus tard. Si vous avez pris un autre vol qui a atterri avec un léger retard (2, 3 ou 4 heures selon la distance), la compagnie peut réduire l'indemnisation de moitié. Même lorsqu'il n'y a pas d'indemnisation, vous avez toujours droit au remboursement ou à un autre vol.</p>
+<h2>Circonstances exceptionnelles et guerre</h2>
+<p>La compagnie est exonérée d'indemnisation lorsque l'annulation est due à des circonstances échappant à son contrôle qu'elle ne pouvait pas empêcher, à une grève protégée, ou pour éviter de profaner le Chabbat ou une fête. Pour certaines périodes de combats en 2023 et 2024, la loi a expressément annulé l'indemnisation, et le calculateur vérifie ces dates. La loi donne aussi au ministre le pouvoir d'ajouter des périodes par arrêté. Pour les opérations ultérieures, comme l'opération Lion ascendant en 2025, les tribunaux délibèrent et la situation peut évoluer : vérifiez avant d'engager une action en justice.</p>
+<h2>Le droit européen EU261 : parfois plus avantageux</h2>
+<p>Pour un vol au départ d'un aéroport de l'UE (y compris l'Islande, la Norvège et la Suisse), ou atterrissant là-bas sur une compagnie européenne, le règlement 261/2004 s'applique également : 250, 400 ou 600 euros, dès un retard d'arrivée de seulement 3 heures. Le calculateur compare les deux voies et les affiche. Vous ne pouvez pas être indemnisé deux fois pour le même vol.</p>
+<h2>Comment réclamer une indemnisation vous-même, sans société de réclamation</h2>
+<ol><li>Rassemblez votre carte d'embarquement, la confirmation de réservation, les messages de la compagnie et les reçus.</li><li>Envoyez une demande écrite : la lettre ici est prête à être copiée, imprimée ou enregistrée dans Word.</li><li>La compagnie a 45 jours pour payer.</li><li>Pas de paiement ? Envoyez un rappel et, si besoin, déposez <a href="/bait/mismachim/tvia-ktana/">Petite créance</a>.</li></ol>
+<p>Les sociétés de réclamation prennent une commission, généralement de 25 % à 35 % de l'indemnisation. Dans un cas simple, vous pouvez le faire vous-même et tout garder. Dans un cas complexe, il vaut la peine de consulter un avocat.</p>
+<h2>Erreurs courantes qui coûtent de l'argent</h2>
+<ul><li>Accepter un bon d'achat à la place de l'indemnisation sans vérifier sa valeur et sa durée de validité.</li><li>Jeter les reçus de repas, d'hôtels et de taxis.</li><li>Demander un « remboursement du billet » en oubliant qu'une indemnisation distincte est également due.</li><li>Attendre des années : le délai de prescription d'une réclamation est de 4 ans à compter du vol.</li></ul>
+<h2>Vol retardé en ce moment : ce qu'il faut noter dans le journal de preuves</h2>
+<p>Saisissez l'heure initiale dans le champ « Heure de décollage prévue initialement », et le compteur indiquera le temps écoulé et ce à quoi vous avez déjà droit : après deux heures, après 5 heures et après 8 heures. Entre-temps, notez de courtes lignes dans le journal, chacune au moment où elle se produit. Voici à quoi ressemble un journal utile :</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Ce qui s'est passé</th><th>Quoi écrire</th></tr></thead><tbody>
+<tr><td>Annonce du retard</td><td>Qui l'a dit, quelle raison a été donnée et quelle est la nouvelle heure de départ</td></tr><tr><td>Demande de repas au comptoir</td><td>Ce que vous avez demandé et ce que vous avez obtenu, ou si on vous l'a refusé</td></tr><tr><td>Achat à vos frais</td><td>Ce que vous avez acheté et le montant payé ; conservez le reçu</td></tr><tr><td>Décollage effectif</td><td>L'heure, et après l'atterrissage, l'heure d'arrivée également</td></tr></tbody></table></div>
+<p>Prenez des photos du tableau des départs et des messages sur votre téléphone. Lorsque l'option de joindre le journal est cochée, les lignes sont insérées dans la lettre de réclamation dans l'ordre, pour que vous n'ayez pas à les reconstituer de mémoire des semaines plus tard. Après l'envoi de la lettre, cliquez sur le rappel dans l'agenda dans 45 jours pour vérifier si le paiement est arrivé.</p>
+<h2>Outils utiles</h2>
+<ul><li><a href="/kelim/mismach/bitul-iska/">Lettre d'annulation</a> – pour résilier un forfait, un abonnement ou un achat.</li><li><a href="/bait/mismachim/tvia-ktana/">Calculateur de frais et brouillon de petite créance</a>.</li><li><a href="/kelim/tiyulim/zman-tisa/">Durée du vol</a> Vers des destinations au départ de Tel Aviv.</li><li><a href="/kelim/tiyulim/hotzaot/">Répartition des frais de voyage</a> : qui doit payer qui.</li><li><a href="/kelim/mismach/">Tous les générateurs de documents</a>.</li><li><a href="/kelim/machshev/chatima/">Signer un PDF</a> Sur votre téléphone.</li></ul>
+<p class="md-hint">Sources : loi sur les services aériens (indemnisation et assistance en cas d'annulation de vol ou de modification des conditions), 5772-2012 ; règlement (CE) n° 261/2004. Vérifié le 26 décembre 2026. Le calculateur donne une estimation et ne constitue pas un avis juridique.</p>
+
+<h2>Questions et réponses</h2>
+<h3>Combien d'heures de retard donnent droit à une indemnisation financière ?</h3>
+<p>En droit israélien, un retard de 8 heures ou plus est assimilé à une annulation et donne droit à une indemnisation. En droit européen, lorsqu'il s'applique, un retard de 3 heures à l'arrivée suffit.</p>
+<h3>Une compagnie étrangère doit-elle payer au titre de la loi Tibi ?</h3>
+<p>Oui. La loi s'applique à un vol au départ d'Israël ou à destination d'Israël, y compris sur une compagnie étrangère, et aussi avec une escale.</p>
+<h3>Combien de temps avez-vous pour engager une action en justice ?</h3>
+<p>Le délai de prescription prévu par la loi est de 4 ans. Il est préférable de les contacter par écrit dès que possible, tant que les documents sont encore disponibles.</p>
+<h3>La compagnie m'a remis un bon d'achat. Est-ce que cela clôt l'affaire ?</h3>
+<p>Pas nécessairement. Vérifiez si vous avez signé une renonciation. Un bon d'achat ne peut remplacer un remboursement ou une indemnisation que si vous l'avez accepté.</p>
+<h3>Le vol a été annulé à cause de la guerre. Ai-je droit à quelque chose ?</h3>
+<p>Un remboursement ou un autre vol – oui. L'indemnisation financière dépend de la date et des circonstances : à certaines périodes, la loi l'a annulée, et à d'autres, les tribunaux décident au cas par cas.</p>
+<h3>Ai-je besoin d'une société de réclamation pour obtenir une indemnisation ?</h3>
+<p>Non. Vous pouvez envoyer la lettre vous-même et, s'ils ne paient pas, déposer une petite créance. Vous ne payez ainsi aucune commission.</p>
+<h3>Mes coordonnées sont-elles envoyées au site internet ?</h3>
+<p>Non. Tout se passe sur votre téléphone ou votre ordinateur. Le journal de preuves est conservé uniquement chez vous.</p>
+<h3>Comment joindre le journal de preuves à la lettre ?</h3>
+<p>Saisissez chaque événement dans le champ du journal et appuyez pour l'ajouter. Lorsque la case de jonction du journal de preuves est cochée, les lignes apparaissent dans la lettre avec leurs heures.</p>
+</div>

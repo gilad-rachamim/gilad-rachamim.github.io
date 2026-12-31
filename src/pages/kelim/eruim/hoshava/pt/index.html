@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "eruim_hoshava_pt",
+ "title": "Mapa de mesas – mesas e convidados | Gilad Rachamim",
+ "description": "Mapa de mesas grátis para casamento, bar mitzvah ou brit: crie mesas e lugares e cole sua lista de convidados com o número de pessoas. Experimente agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer o mapa de mesas de um casamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite a lista de convidados com o número de pessoas, adicione mesas e sente cada família com um clique. A ferramenta mostra qual mesa está cheia, e no final você imprime uma folha de entrada.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta pode sentar os convidados automaticamente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão \\\"Sentar automaticamente todos que faltam\\\" preenche os lugares vagos.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir uma lista em ordem alfabética?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Uma folha de entrada em ordem alfabética ou uma folha por mesa, em três estilos.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela fica salva somente no seu celular. Grátis, sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas pessoas sentam em uma mesa redonda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente de 10 a 12 em uma mesa redonda padrão de salão de festas. Na ferramenta, você define o número de lugares em cada mesa.\"}}, {\"@type\": \"Question\", \"name\": \"Quando devo fazer o mapa de mesas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um rascunho quando a lista de convidados estiver pronta, e a versão final quando a maioria dos RSVPs tiver chegado, geralmente na última semana antes do evento.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos lugares vagos devo deixar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É costume deixar um ou dois lugares vagos a cada poucas mesas para convidados que aparecem sem avisar.\"}}, {\"@type\": \"Question\", \"name\": \"Posso importar a lista de convidados do Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Copie a coluna do Excel e cole, com o número de pessoas ao lado de cada nome, se quiser.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hoshava-pt.js\" defer></script>",
+ "og_title": "Mapa de mesas – quem senta onde",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para eventos",
+   "/kelim/eruim/pt/"
+  ],
+  [
+   "Mapa de mesas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Mapa de mesas do evento: quem senta onde</h1>
+  <p class="sub">Quantas mesas, quantos lugares em cada uma e quem senta onde. Clique em um convidado e depois na mesa dele (no computador, você também pode arrastar). No final, imprima uma lista de entrada em ordem alfabética para que todos encontrem a mesa em um segundo.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hs-demo" hidden><span>Este é um exemplo com nomes fictícios, para mostrar como fica. Adicione seus próprios convidados, ou limpe e comece.</span><button class="btn btn-line btn-sm" type="button" id="hs-demo-x">Limpar e começar</button></div>
+  <form class="k-form" id="hs-form" novalidate>
+    <div class="field"><label for="hs-title">Qual é a ocasião?</label><input id="hs-title" type="text" maxlength="70" placeholder="Bar mitzvah de Eliya"></div>
+    <div class="field"><label for="hs-names">Adicionar convidados <span class="opt">(uma linha por família, com o número de pessoas no final)</span></label>
+      <p class="er-hint">Por exemplo: <b>Família Cohen 4</b>. Sem número significa uma pessoa.</p>
+      <textarea id="hs-names" rows="4" maxlength="4000" placeholder="Família Cohen 4
+Danny e Ruti 2
+Vovó Shoshana"></textarea></div>
+    <div class="field"><label>Qual lado? <span class="opt">(opcional)</span></label>
+      <div class="er-chips" id="hs-side"><button type="button" data-s="">Nenhum</button><button type="button" data-s="Lado do noivo">Lado do noivo</button><button type="button" data-s="Lado da noiva">Lado da noiva</button><button type="button" data-s="Família">Família</button><button type="button" data-s="Amigos">Amigos</button><button type="button" data-s="Trabalho">Trabalho</button></div></div>
+    <button class="btn btn-gold btn-block" type="submit">Adicionar à lista</button>
+    <p class="res" id="hs-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Mesas</h2>
+    <div class="er-tadd">
+      <div class="field" style="margin:0"><label for="hs-tname">Nome ou número</label><input id="hs-tname" type="text" maxlength="30" placeholder="Mesa 5"></div>
+      <div class="field" style="margin:0"><label for="hs-tseats">Lugares</label><input id="hs-tseats" type="number" min="1" max="60" inputmode="numeric" value="10"></div>
+      <button class="btn btn-line btn-sm" type="button" id="hs-tadd">+ Mesa</button>
+    </div>
+    <div class="er-sum" id="hs-sum"></div>
+  </section>
+  <section class="er-sec"><h2>Ainda sem lugar</h2>
+    <div class="er-chips2" id="hs-free"></div>
+    <div class="er-pick" id="hs-pick" hidden></div>
+    <div class="er-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="hs-auto">Acomodar automaticamente os restantes</button></div>
+  </section>
+  <section class="er-sec"><div class="er-tables" id="hs-tables"></div></section>
+  <div class="field" style="margin-top:1rem"><label>O que imprimir?</label>
+    <div class="er-chips" id="hs-view"><button type="button" data-v="ab">Lista de entrada (A–Z)</button><button type="button" data-v="tables">Por mesa</button></div></div>
+  <div class="field"><label>Estilo da folha</label>
+    <div class="er-chips" id="hs-theme"><button type="button" data-t="lavan">Branco (economiza tinta)</button><button type="button" data-t="zayit">Verde-oliva</button><button type="button" data-t="klaf">Pergaminho</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="hs-print">Imprimir</button>
+    <a class="btn btn-line btn-sm" href="#" id="hs-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</a>
+  </div>
+</div>
+<div id="hs-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">A lista é salva só neste celular. As confirmações de presença em si ficam na ferramenta <a href="/kelim/kesharim/ishurim/">Confirmações de presença</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Mapa de mesas do evento: mesas, lugares e quem senta onde, com lista de entrada. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um mapa de mesas sem planilhas nem dor de cabeça</h2>
+  <p>Quem senta ao lado de quem, qual mesa já está cheia e onde colocar a tia que apareceu com mais três. Uma ferramenta grátis de mapa de mesas para casamento, bar mitzvah, brit ou qualquer evento familiar, direto do seu celular.</p>
+  <h3>Cole sua lista de convidados</h3>
+  <p>Uma linha por família, com o número de pessoas no final: "Família Cohen 4". Você pode marcar de que lado cada uma é: lado do noivo, lado da noiva, família, amigos ou trabalho. Gerencie quem vem em <a class="gold" href="/kelim/kesharim/ishurim/">RSVPs</a>, e copie a lista de lá.</p>
+  <h3>Sente com um clique</h3>
+  <p>Adicione mesas e defina o número de lugares em cada uma. Clique em um convidado e depois na mesa dele, ou arraste, no computador. Você vê na hora qual mesa está cheia e quem ainda não tem lugar, e há um botão que senta automaticamente todos os que faltam.</p>
+  <h3>Lista de entrada para o salão</h3>
+  <p>No final, imprima uma lista de entrada em ordem alfabética para que cada convidado encontre a mesa em um segundo, ou uma lista por mesa para os garçons. Três estilos: branco que economiza tinta, verde oliva e pergaminho. Você também pode enviar pelo WhatsApp. Mais para o seu evento: <a class="gold" href="/kelim/eruim/tochnit/">Cronograma do evento</a> e <a class="gold" href="/kelim/eruim/hachana/">Orçamento e tarefas</a>.</p>
+  <h3>Como planejar a distribuição dos lugares sem dor de cabeça</h3>
+  <p>Comece pelas mesas mais fáceis: a família mais próxima perto da pista de dança, e amigos do mesmo grupo juntos. Depois, mesas mistas por idade e interesses. Deixe um ou dois lugares vagos a cada poucas mesas para convidados que aparecem sem avisar. E pessoas que não se dão bem não devem dividir a mesa. No final, imprima uma lista de entrada em ordem alfabética para que cada convidado encontre a mesa em um segundo.</p>
+  <h3>Mapa de mesas do casamento: a ordem do trabalho</h3>
+  <p>Primeiro, a família mais próxima do noivo e da noiva, perto da pista de dança e não longe da mesa principal. Depois, os amigos, por grupo: amigos da yeshivá ou da escola, do exército, do trabalho. Cada grupo recebe a sua própria mesa para ficar à vontade. Por último, vizinhos, conhecidos e convidados que conhecem poucas pessoas: sente-os ao lado de alguém que eles conheçam, não sozinhos em uma mesa de desconhecidos. Depois, imprima a folha "Onde eu sento" para a entrada.</p>
+  <h3>Quando começar e quando finalizar</h3>
+  <p>Você pode fazer um primeiro rascunho assim que a lista de convidados estiver pronta, para saber aproximadamente quantas mesas pedir ao salão. Faça a distribuição definitiva quando a maioria dos RSVPs tiver chegado, geralmente na última semana. Imprima a folha de entrada um ou dois dias antes, depois das mudanças de última hora. Vale perguntar ao salão até quando eles precisam do número final de mesas.</p>
+  <h3>Bar mitzvá, brit e eventos pequenos</h3>
+  <p>Em uma bar mitzvá costuma haver uma mesa para os amigos do bar mitzvá, com um ou dois adultos cuidando deles. Um brit milá ou Sheva Brachot é um evento menor, e às vezes duas ou três mesas compridas bastam. Mesmo assim, um mapa de mesas ajuda: você vê com antecedência quantos lugares precisa, e ninguém fica procurando cadeira quando a comida já está na mesa.</p>
+  <h3>Quantas mesas você precisa?</h3>
+  <p>Conta simples: o número de convidados que confirmaram, dividido pelo número de lugares por mesa, mais uma mesa extra por segurança. Por exemplo, 230 convidados em mesas de 12: 230 dividido por 12 dá um pouco mais de 19, o que significa 20 mesas, mais uma de reserva. A ferramenta conta os lugares livres e ocupados o tempo todo, então você vê na hora se faltou uma mesa.</p>
+  <h3>Erros comuns no mapa de mesas</h3>
+  <ul>
+    <li>Encher cada mesa até o último lugar, não deixando espaço para alguém que apareça sem avisar.</li>
+    <li>Esquecer cadeiras para bebês e crianças, ou contar uma criança pequena como um lugar inteiro quando ela senta no colo.</li>
+    <li>Sentar convidados idosos longe dos banheiros ou bem ao lado das caixas de som.</li>
+    <li>Imprimir a folha de entrada cedo demais, fazendo com que cada mudança exija imprimir de novo.</li>
+  </ul>
+  <p>A ferramenta é grátis, sem cadastro e sem anúncios. Envie  <a class="gold" href="/kelim/eruim/hazmana/">um convite de evento</a>, receba  <a class="gold" href="/kelim/kesharim/ishurim/">Confirmações de presença</a>, e depois sente todos aqui.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer o mapa de mesas de um casamento?</summary><p>Digite a lista de convidados com o número de pessoas, adicione mesas e sente cada família com um clique. A ferramenta mostra qual mesa está cheia, e no final você imprime uma folha de entrada.</p></details>
+  <details><summary>A ferramenta pode sentar os convidados automaticamente?</summary><p>Sim. O botão "Sentar automaticamente todos que faltam" preenche os lugares vagos.</p></details>
+  <details><summary>Posso imprimir uma lista em ordem alfabética?</summary><p>Sim. Uma folha de entrada em ordem alfabética ou uma folha por mesa, em três estilos.</p></details>
+  <details><summary>Vocês guardam a lista?</summary><p>Não. Ela fica salva somente no seu celular. Grátis, sem cadastro.</p></details>
+  <details><summary>Quantas pessoas sentam em uma mesa redonda?</summary><p>Geralmente de 10 a 12 em uma mesa redonda padrão de salão de festas. Na ferramenta, você define o número de lugares em cada mesa.</p></details>
+  <details><summary>Quando devo fazer o mapa de mesas?</summary><p>Um rascunho quando a lista de convidados estiver pronta, e a versão final quando a maioria dos RSVPs tiver chegado, geralmente na última semana antes do evento.</p></details>
+  <details><summary>Quantos lugares vagos devo deixar?</summary><p>É costume deixar um ou dois lugares vagos a cada poucas mesas para convidados que aparecem sem avisar.</p></details>
+  <details><summary>Posso importar a lista de convidados do Excel?</summary><p>Sim. Copie a coluna do Excel e cole, com o número de pessoas ao lado de cada nome, se quiser.</p></details>
+</section>
+<!--/seo-txt-->

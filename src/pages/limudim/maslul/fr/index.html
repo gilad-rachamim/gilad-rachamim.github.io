@@ -1,0 +1,169 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "maslul",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "maslul_fr",
+ "title": "Entraînement gratuit aux maths du bagrout : parcours personnel | Outils d'étude",
+ "description": "Entraînement aux maths pour le bagrout : commencez un parcours personnel d'entraînement aux maths, gratuit et sans inscription, des bases jusqu'au niveau de l'examen de votre épreuve (35172, 35371, 35372, 35471, 35472, 35571, 35572).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelles épreuves ont un parcours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il existe un parcours des bases, ainsi que des parcours pour les épreuves de bagrout 35172, 35371, 35372, 35471, 35472, 35571 et 35572, soit 3, 4 et 5 unités.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre le parcours et Math étape par étape ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans Math étape par étape, vous apprenez un sujet avec une courte leçon. Le parcours couvre toute l'épreuve, ajuste la difficulté, renforce les sujets faibles et propose un défi quotidien ainsi qu'un test de passage de niveau.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je continuer sur un autre appareil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Transférer ma progression vers un autre appareil » crée un lien contenant ta progression, que tu ouvres sur le second appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Le parcours coûte-t-il de l'argent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur, sur téléphone comme sur ordinateur, et rien n'est à installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-dibur-fr.js\"></script><script src=\"/assets/limudim-math-fr.js\"></script><script src=\"/assets/limudim-maslul-fr.js\"></script>",
+ "og_title": "Parcours personnel de maths : progressez jusqu'au bagrout",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Parcours personnel de maths",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mon parcours en maths</h1>
+  <p class="sub">Progressez niveau par niveau, d'un petit exercice à une question de type bagrout. Chaque bonne réponse vous fait avancer, une réponse presque juste vaut une demi-étoile, et vous pouvez répondre à la voix.</p>
+</header>
+
+<div class="tool" id="ms-app">
+  <div class="ms-hud" id="ms-hud" aria-live="polite">
+    <span class="ms-chip" title="Étoiles"><b id="ms-stars">0</b> ⭐</span>
+    <span class="ms-chip" title="Série d'entraînement quotidien"><b id="ms-days">0</b> 🔥</span>
+    <span class="ms-chip" title="Badges"><b id="ms-badges-n">0</b> 🏅</span>
+    <button type="button" class="ms-chip ms-btn" id="ms-snd" aria-pressed="true">🔔 Son</button>
+  </div>
+
+  <div class="ms-import" id="ms-import" hidden></div>
+
+  <!-- ===== בית: בחירת מסלול ומפה ===== -->
+  <section id="ms-home">
+    <div class="ms-pick" role="group" aria-label="Ce que j'étudie" id="ms-pick"></div>
+    <p class="ms-daymsg" id="ms-daymsg"></p>
+    <div class="ms-sum" id="ms-sum"></div>
+    <div class="ms-cards" id="ms-cards" hidden>
+      <div class="ms-card ms-rank" id="ms-rank"></div>
+      <div class="ms-card" id="ms-daily"></div>
+      <div class="ms-card" id="ms-train"></div>
+    </div>
+    <h3 class="mx-sec">🗺 La carte du parcours</h3>
+    <div class="ms-map" id="ms-map" role="list" aria-label="Carte du parcours"></div>
+
+    <div class="panel">
+      <h3>🏅 Mes badges</h3>
+      <div class="ms-badges" id="ms-badges"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📲 Transférer la progression sur un autre appareil</h3>
+      <p class="note">Votre progression n'est enregistrée que sur ce téléphone. Pour continuer sur un ordinateur ou un autre téléphone, envoyez-vous le lien et ouvrez-le là-bas. Rien n'est envoyé chez nous.</p>
+      <div class="ms-row2">
+        <button type="button" class="btn btn-gold btn-sm" id="ms-share">🔗 Lien avec ma progression</button>
+        <span class="status" id="ms-share-st" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Fonctionnement</h3>
+      <ol class="mx-how">
+        <li><b>Choisissez un parcours.</b> Les bases, ou l'épreuve de votre bagrout. Chaque sujet est une station sur la carte.</li>
+        <li><b>Six niveaux dans chaque sujet.</b> Échauffement, avancé, défi, et enfin un niveau bagrout. Chaque niveau réussi débloque le suivant.</li>
+        <li><b>La difficulté monte avec vous.</b> Trois bonnes réponses d'affilée, et l'exercice suivant est déjà plus grand.</li>
+        <li><b>« Presque » compte aussi.</b> Un signe inversé, un petit arrondi ou une fraction non simplifiée : vous obtenez une demi-étoile, et vous corrigez.</li>
+        <li><b>Mon entraînement.</b> Le parcours retient les sujets qui vous posent difficulté, les marque d'un 💪 et vous propose un court entraînement uniquement sur ceux-ci. Vous pouvez aussi choisir vous-même ce que vous voulez renforcer.</li>
+        <li><b>Rangs et tests de promotion.</b> Débutants, stagiaires, avancés, experts, puis « prêt pour le bagrout ». Lorsque vous avez suffisamment progressé sur le parcours, un test de promotion s'ouvre, sans indices et avec un chronomètre. Réussissez-le et montez d'un rang.</li>
+        <li><b>Défi quotidien et objectif hebdomadaire.</b> Cinq nouveaux exercices chaque jour, le même défi pour tous ceux qui préparent cette épreuve, et un objectif de cinq activités par semaine.</li>
+        <li><b>Vous pouvez répondre à la voix.</b> Touchez 🎤 et dites, par exemple, « moins trois quarts ». La réponse est saisie et vérifiée.</li>
+      </ol>
+      <p class="note">Vous voulez d'abord une courte leçon sur un sujet ? Vous la trouverez dans <a class="gold" href="/limudim/matematika/">Les maths pas à pas</a>. Et pour les calculs, <a class="gold" href="/limudim/machshevon/">La calculatrice du bagrut</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== נושא: שישה שלבים ===== -->
+  <section id="ms-topic" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-back">→ Vers la carte</button>
+      <a class="linkish" id="ms-lesson" href="/limudim/matematika/">📺 Courte leçon sur le sujet</a>
+    </div>
+    <h2 class="ms-h" id="ms-topic-h"></h2>
+    <p class="ms-sub" id="ms-topic-sub"></p>
+    <div class="ms-map ms-stages" id="ms-stages" role="list" aria-label="Niveaux de ce sujet"></div>
+  </section>
+
+  <!-- ===== משחק ===== -->
+  <section id="ms-play" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-quit">→ Vers les niveaux</button>
+      <span class="ms-clock" id="ms-clock" hidden></span>
+      <span class="ms-combo" id="ms-combo" aria-live="polite"></span>
+      <span class="ms-chip ms-pts" id="ms-pts" title="Points de ce niveau">⭐ <b>0</b></span>
+    </div>
+    <div class="ms-phead">
+      <b id="ms-play-h"></b>
+      <div class="ms-dots" id="ms-dots" aria-label="Progression du niveau"></div>
+    </div>
+    <p class="ms-ptopic" id="ms-ptopic" hidden></p>
+    <div class="mx-ex" id="ms-ex"></div>
+    <ul class="mx-done" id="ms-done"></ul>
+    <div id="ms-stepbox">
+      <div class="mx-cur" id="ms-cur"></div>
+      <form class="mx-form" id="ms-form" autocomplete="off">
+        <label for="ms-in" id="ms-q"></label>
+        <div class="ms-inrow">
+          <input id="ms-in" type="text" inputmode="text" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="ms-fb">
+          <button type="button" class="ms-mic" id="ms-mic" aria-pressed="false" aria-label="Répondre à la voix">🎤</button>
+          <button type="submit" class="btn btn-gold">Vérifier</button>
+        </div>
+        <p class="ms-heard" id="ms-heard" hidden></p>
+        <p class="mx-fb" id="ms-fb" aria-live="polite"></p>
+        <div class="mx-hint" id="ms-hint" hidden></div>
+        <div class="ms-row2">
+          <button type="button" class="linkish" id="ms-hintbtn">💡 Indice</button>
+          <button type="button" class="linkish" id="ms-show">👀 Afficher la réponse</button>
+        </div>
+      </form>
+    </div>
+    <div class="ms-next" id="ms-next" hidden>
+      <p id="ms-next-msg"></p>
+      <button type="button" class="btn btn-gold" id="ms-nextbtn">Exercice suivant →</button>
+    </div>
+  </section>
+
+  <!-- ===== סוף שלב ===== -->
+  <section id="ms-end" hidden>
+    <div class="ms-endbox">
+      <div class="ms-bigstars" id="ms-bigstars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+      <h2 class="ms-h" id="ms-end-h"></h2>
+      <p id="ms-end-msg"></p>
+      <div class="ms-newbadges" id="ms-newbadges"></div>
+      <div class="ms-extra" id="ms-extra"></div>
+      <div class="ms-row2 ms-center">
+        <button type="button" class="btn btn-gold" id="ms-go-next">Niveau suivant ←</button>
+        <button type="button" class="btn btn-line" id="ms-again">↺ Encore, pour plus d'étoiles</button>
+        <button type="button" class="linkish" id="ms-to-map">Vers la carte</button>
+      </div>
+      <div id="ms-support"></div>
+    </div>
+  </section>
+  <div class="ms-fly" id="ms-fly" aria-hidden="true"></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un parcours personnel vers le bagrout de maths</h2>
+  <p>Le parcours convient aux élèves qui préparent le bagrout de maths et souhaitent s'entraîner un peu chaque jour sans avoir à deviner quoi faire ensuite. Choisissez un parcours : les bases, ou votre épreuve à 3, 4 ou 5 unités. Chaque sujet de l'épreuve est une station sur la carte, et chaque station comporte six niveaux, de l'échauffement au niveau bagrout.</p>
+  <h3>Fonctionnement</h3>
+  <p>Vous répondez à un exercice, et le parcours s'adapte à vous. Trois bonnes réponses d'affilée, et l'exercice suivant est plus grand. Une réponse presque juste, par exemple avec un signe inversé ou une fraction non simplifiée, rapporte une demi-étoile et une explication de ce qu'il faut corriger. Le parcours retient les sujets qui vous posent difficulté et vous propose un court entraînement sur ceux-ci. Chaque jour, un défi de cinq exercices est proposé, identique pour tous ceux qui préparent la même épreuve. Lorsque vous avez suffisamment progressé, un test de promotion s'ouvre, sans indices et avec un chronomètre, comme à l'examen. Vous pouvez aussi répondre à la voix : touchez le micro et dites, par exemple, « moins trois quarts ».</p>
+  <h3>Pour les parents et les enseignants</h3>
+  <p>Le parcours fonctionne seul, il convient donc à un élève qui étudie à la maison sans professeur particulier. Les parents peuvent voir sur la carte où en est leur enfant et dans quels sujets il progresse. Les enseignants peuvent recommander la bonne épreuve à la classe et demander à chacun de résoudre le défi quotidien, puisque tous reçoivent le même. La progression est enregistrée sur le téléphone, et vous pouvez la transférer sur un autre appareil grâce à un lien.</p>
+  <p>Vous voulez d'abord une courte leçon sur un sujet ? Vous la trouverez dans Math étape par étape, et pour les calculs il y a la calculatrice du bagrout. Le tout est gratuit, sans publicité et sans inscription.</p>
+  <h3>Combien de temps par jour</h3>
+  <p>Un quart d'heure par jour suffit pour avancer d'un niveau par semaine.</p>
+  <h3>Adapté à votre épreuve</h3>
+  <p>Choisissez 3, 4 ou 5 unités, et le parcours s'ajuste en conséquence.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelles épreuves ont un parcours ?</summary><p>Il existe un parcours des bases, ainsi que des parcours pour les épreuves de bagrout 35172, 35371, 35372, 35471, 35472, 35571 et 35572, soit 3, 4 et 5 unités.</p></details>
+  <details><summary>Quelle différence entre le parcours et Math étape par étape ?</summary><p>Dans Math étape par étape, vous apprenez un sujet avec une courte leçon. Le parcours couvre toute l'épreuve, ajuste la difficulté, renforce les sujets faibles et propose un défi quotidien ainsi qu'un test de passage de niveau.</p></details>
+  <details><summary>Puis-je continuer sur un autre appareil ?</summary><p>Oui. Le bouton « Transférer ma progression vers un autre appareil » crée un lien contenant ta progression, que tu ouvres sur le second appareil.</p></details>
+  <details><summary>Le parcours coûte-t-il de l'argent ?</summary><p>Non. Il est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur, sur téléphone comme sur ordinateur, et rien n'est à installer.</p></details>
+</section>
+<!--/seo-txt-->

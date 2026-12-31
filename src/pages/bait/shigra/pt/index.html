@@ -1,0 +1,129 @@
+<!--meta {
+ "site": "bait",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_shigra_pt",
+ "title": "Quadro de rotina infantil com estrelas | Ferramentas",
+ "description": "Quadro de tarefas infantis para manhã e noite, com figuras e estrelas por prêmio ou dinheiro em potes. Imprima para a geladeira. Experimente grátis!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer as crianças cumprirem a rotina da manhã?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma lista com figuras, uma marcação para cada tarefa e uma estrela no fim funcionam melhor que lembretes. As crianças veem o próprio progresso e sentem orgulho.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir um quadro para a geladeira?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão “Página para a geladeira” cria um quadro para imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"Posso adicionar várias crianças?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Adicione as crianças, e cada uma tem suas próprias estrelas, prêmio e potes.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam os dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Tudo fica salvo apenas no celular, e só passa para outro celular pelo link que você envia.\"}}, {\"@type\": \"Question\", \"name\": \"A partir de qual idade um quadro com figuras é adequado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir de cerca de três anos. As figuras permitem que a criança que ainda não sabe ler entenda a tarefa sozinha.\"}}, {\"@type\": \"Question\", \"name\": \"Quais são os três potes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma forma de dividir o dinheiro que a criança ganha: um pote para gastar, um pote para poupar (que os pais dobram) e um pote para a tsedacá (caridade).\"}}, {\"@type\": \"Question\", \"name\": \"A partir de qual idade um quadro de rotina é adequado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Já aos três anos, com figuras e sem palavras. Crianças maiores gostam de marcar as tarefas sozinhas e juntar estrelas para uma pequena recompensa combinada antecipadamente.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "og_title": "Rotina da manhã e da noite para crianças – com estrelas",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Rotina infantil",
+   null
+  ]
+ ]
+} -->
+<style>#sg-grid:empty{min-height:100vh}</style>
+<header class="k-hero no-print">
+  <h1>Quadro de tarefas infantis: rotina da manhã e da noite</h1>
+  <p class="sub">Seu filho toca em cada figura ao concluir, e no final ganha uma estrela. Menos “Quantas vezes eu já disse”, mais “Olha o que eu fiz”.</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <div class="chips" id="sg-kids" style="justify-content:center"></div>
+    <div class="seg" role="group" aria-label="Manhã ou noite">
+      <button type="button" data-sg-mode="boker" aria-pressed="true">☀️ Manhã</button>
+      <button type="button" data-sg-mode="erev" aria-pressed="false">🌙 Noite</button>
+    </div>
+    <div class="kn-meter" style="position:static"><div class="track"><div class="fill" id="sg-bar"></div></div><p id="sg-txt" aria-live="polite"></p></div>
+    <div class="sg-win" id="sg-win" hidden>⭐</div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="sg-print">🖨️ Quadro para a geladeira</button>
+      <button class="btn btn-line btn-sm" type="button" id="sg-again">Começar de novo</button>
+    </div>
+    <section class="pz box" id="pz-root" aria-labelledby="pz-h">
+      <div class="pz-top"><h2 id="pz-h">🏆 Desafio de estrelas para <span id="pz-name"></span></h2><span class="pz-stars" id="pz-stars"></span></div>
+      <div class="kn-meter" style="position:static;background:none;border:0;padding:.3rem 0 0;margin:0"><div class="track"><div class="fill" id="pz-goal-bar"></div></div><p id="pz-goal-txt" style="font-size:1rem"></p></div>
+      <div class="tools" style="margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pz-got" hidden>🎁 Ganhou o prêmio</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-plus">+⭐ Estrela por boa ação</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-minus" aria-label="Remover uma estrela">−⭐</button>
+      </div>
+
+      <h3 class="pz-h3">Os três potes</h3>
+      <div class="pz-jars">
+        <div class="pz-jar"><span class="e">🛍️</span><b>Gastar</b><span class="v" id="pz-j-sp"></span><button type="button" class="btn btn-line btn-sm" data-jar="spend">Comprei algo</button></div>
+        <div class="pz-jar sv"><span class="e">🐷</span><b>Poupança</b><span class="v" id="pz-j-sv"></span><button type="button" class="btn btn-line btn-sm" data-jar="save">Abrimos</button></div>
+        <div class="pz-jar tz"><span class="e">💝</span><b>Tsedacá (caridade)</b><span class="v" id="pz-j-tz"></span><button type="button" class="btn btn-line btn-sm" data-jar="tz">Doei ✓</button></div>
+      </div>
+      <p class="pz-given" id="pz-given"></p>
+      <p class="pz-quote">A tsedacá faz parte do nosso dinheiro. E quando o dinheiro sai de nós com generosidade, Hashem garante que ele chegue a nós com generosidade.</p>
+
+      <h3 class="pz-h3">Transformar estrelas em dinheiro</h3>
+      <div class="pz-form">
+        <label>Quantas estrelas? <input id="pz-n" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>💝 Para a tsedacá <b id="pz-tz-v"></b><input id="pz-tz" type="range" min="10" max="50" step="5" value="10"></label>
+        <label>🐷 Para a poupança <b id="pz-sv-v"></b><input id="pz-sv" type="range" min="0" max="90" step="10" value="50"></label>
+        <p class="muted" id="pz-mult-t"></p>
+        <p class="pz-prev" id="pz-prev"></p>
+        <button class="btn btn-gold btn-sm" type="button" id="pz-go">Passar para os potes</button>
+      </div>
+
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;color:var(--cream);font-weight:600">⚙️ Configurar o desafio</summary>
+        <div class="ms-form" style="margin-top:.6rem">
+          <label>Quantas estrelas até o prêmio? <input id="pz-g-n" type="number" inputmode="numeric" min="1"></label>
+          <label>Qual é o prêmio? <input id="pz-g-p" type="text" maxlength="40" placeholder="🍦 Um passeio para tomar sorvete, 🚲 uma bicicleta, um livro novo"></label>
+          <label>Quanto vale uma estrela? <span>(₪)</span> <input id="pz-val" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Mamãe e papai acrescentam à poupança <select id="pz-mult"><option value="1">Sem bônus</option><option value="1.5">Meio shekel para cada shekel</option><option value="2">Um shekel para cada shekel (×2)</option><option value="3">×3</option></select></label>
+          <label>Tsedacá, no mínimo <span>(%)</span> <input id="pz-mintz" type="number" inputmode="numeric" min="0" max="100"></label>
+        </div>
+        <p class="muted" style="margin-top:.4rem">Cada criança tem seu próprio prêmio e potes. Quer juntar para uma meta da família? <a class="gold" href="/kesef/mivtza/">O desafio da família</a>.</p>
+      </details>
+    </section>
+    <details class="box" id="sg-edit">
+      <summary style="cursor:pointer;color:var(--cream);font-weight:600">✏️ Editar a lista e os nomes</summary>
+      <h2>O que fazer <small>A lista exibida agora</small></h2>
+      <div id="sg-items"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-iadd">+ Outra tarefa</button><button class="btn btn-line btn-sm" type="button" id="sg-reset">Restaurar a lista original</button></div>
+      <h2>As crianças</h2>
+      <div id="sg-kidlist"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-kadd">+ Outra criança</button></div>
+    </details>
+    <section class="box bt-sync" aria-labelledby="sg-sync-h">
+      <h2 id="sg-sync-h">Mesma rotina na casa do seu cônjuge também</h2>
+      <p class="muted">Envie um link que contém as listas, estrelas, meta e potes. Seu cônjuge abre, toca em “Importar” e vocês dois veem o mesmo status. Uma criança ganhou uma estrela com um de vocês? Envie de novo a partir do celular onde foi atualizada.</p>
+      <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="sg-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar ao seu cônjuge</a><button class="btn btn-line btn-sm" type="button" id="sg-sync-copy">Copiar o link</button></div>
+    </section>
+    <p class="disclaimer">As marcações são zeradas sozinhas todo dia. As estrelas ficam salvas e se acumulam neste celular, e só passam para outro celular pelo link que você envia.</p>
+  </div>
+  <div class="paper print-me print-only" id="sg-paper"></div>
+  <p class="k-next no-print">💾 Tudo fica salvo somente neste celular. Vai trocar de celular, ou quer também no seu computador? <a class="gold" href="/bait/#gibui">Faça backup de todas as ferramentas do lar em um clique ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Quadro de rotina da manhã e da noite para crianças, com figuras e estrelas. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um quadro de tarefas infantis que realmente funciona</h2>
+  <p>Escovar os dentes, vestir-se, arrumar a mochila. Em vez de você lembrar dez vezes, seu filho vê a lista com figuras e toca em cada tarefa que concluir. No fim da rotina, ganha uma estrela. Menos “Quantas vezes eu já disse”, mais “Olha o que eu fiz”.</p>
+  <h3>Rotina da manhã e rotina da noite</h3>
+  <p>Você pode mudar as tarefas e os nomes, e acrescentar mais crianças. As marcações são zeradas sozinhas todo dia, e as estrelas são salvas e se acumulam. Há também uma página para imprimir para a geladeira.</p>
+  <h3>Estrelas, um prêmio e três potes</h3>
+  <p>Defina quantas estrelas valem o prêmio, ou transforme estrelas em dinheiro em três potes: gastar, poupar e tsedacá (caridade). Os pais podem acrescentar à poupança, ensinando o valor do dinheiro e a doar ao longo do caminho. Para uma poupança familiar compartilhada: <a class="gold" href="/kesef/mivtza/">O desafio da família</a>.</p>
+  <h3>No celular do seu cônjuge também</h3>
+  <p>Envie um link, e a outra pessoa vê o mesmo status no celular dela. Tudo fica salvo apenas nos seus celulares.</p>
+  <h3>Por que um quadro de rotina funciona com crianças</h3>
+  <p>Crianças se sentem seguras quando sabem o que vem depois. Um quadro com figuras simples (escovar os dentes, vestir-se, arrumar a mochila) transforma manhãs e noites de discussão em uma lista que a criança marca sozinha. Cada marcação rende uma estrela, e um número combinado de estrelas traz um pequeno prêmio ou dinheiro para os potes. Para crianças maiores que querem aprender a poupar, há <a class="gold" href="/kesef/yeladim/">Poupança infantil</a> e <a class="gold" href="/kesef/mivtza/">O desafio da família</a>.</p>
+  <h3>Quantas tarefas devem estar no quadro?</h3>
+  <p>Para crianças pequenas, menos é melhor: quatro a seis tarefas de manhã e à noite, cada uma com uma figura clara – escovar os dentes, vestir-se, arrumar a mochila, tomar banho, guardar os brinquedos. Quando as crianças marcam as tarefas sozinhas, sentem que a rotina é delas e precisam de menos lembretes. Depois de uma ou duas semanas, quando a rotina já estiver firme, você pode acrescentar uma nova tarefa, e não mais que isso.</p>
+  <h3>Uma rotina noturna tranquila</h3>
+  <p>À noite, uma ordem fixa e tranquila ajuda: banho, pijama, escovar os dentes, história e sono, na mesma ordem todos os dias. Quando as crianças veem no quadro o que vem depois do quê, há menos discussões e menos “mais cinco minutinhos”.</p>
+  <p>Uma receita de um site estrangeiro? <a class="gold" href="/kelim/cheshbon/hamara/fahrenheit-letzelzius/">Converter Fahrenheit para Celsius</a> para o forno.</p>
+<p>Veja também: <a class="gold" href="/bait/chayot/oger-sibiri/">Cuidados com um hamster siberiano</a></p>
+<p>Veja também: <a class="gold" href="/bait/chayot/dag-zahav/">Cuidados com o peixe dourado</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer as crianças cumprirem a rotina da manhã?</summary><p>Uma lista com figuras, uma marcação para cada tarefa e uma estrela no fim funcionam melhor que lembretes. As crianças veem o próprio progresso e sentem orgulho.</p></details>
+  <details><summary>Posso imprimir um quadro para a geladeira?</summary><p>Sim. O botão “Página para a geladeira” cria um quadro para imprimir.</p></details>
+  <details><summary>Posso adicionar várias crianças?</summary><p>Sim. Adicione as crianças, e cada uma tem suas próprias estrelas, prêmio e potes.</p></details>
+  <details><summary>Vocês guardam os dados?</summary><p>Não. Tudo fica salvo apenas no celular, e só passa para outro celular pelo link que você envia.</p></details>
+  <details><summary>A partir de qual idade um quadro com figuras é adequado?</summary><p>A partir de cerca de três anos. As figuras permitem que a criança que ainda não sabe ler entenda a tarefa sozinha.</p></details>
+  <details><summary>Quais são os três potes?</summary><p>Uma forma de dividir o dinheiro que a criança ganha: um pote para gastar, um pote para poupar (que os pais dobram) e um pote para a tsedacá (caridade).</p></details>
+  <details><summary>A partir de qual idade um quadro de rotina é adequado?</summary><p>Já aos três anos, com figuras e sem palavras. Crianças maiores gostam de marcar as tarefas sozinhas e juntar estrelas para uma pequena recompensa combinada antecipadamente.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <p>Veja também: <a class="gold" href="/bait/nikuy-sapot/">Limpeza de sofá</a> · <a class="gold" href="/bait/nikuy-shtihim/">Limpeza de tapete</a></p>
+</section>
+<!--/seo-txt-->

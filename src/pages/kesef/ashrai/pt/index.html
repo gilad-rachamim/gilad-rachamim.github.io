@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "ashrai",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "ashrai_pt",
+ "title": "Isracard, Max e Cal: para onde foi o dinheiro? Grátis",
+ "description": "Para onde foi o dinheiro? Envie o extrato do seu cartão Isracard, Max ou Cal e descubra. O arquivo fica no seu celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como baixo o extrato do cartão para o Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Acesse o site ou aplicativo da operadora do seu cartão e, no seu extrato, clique em \\\"Exportar para Excel\\\" ou \\\"Baixar\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Como encontro assinaturas que esqueci?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie seu extrato, e a ferramenta mostra todas as cobranças recorrentes e assinaturas em uma lista separada.\"}}, {\"@type\": \"Question\", \"name\": \"O arquivo é enviado para algum servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ele é lido no seu celular, e o número do cartão não é salvo.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar um PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, se ele contiver texto que você possa selecionar. Fotos e PDFs digitalizados ainda não são suportados.\"}}, {\"@type\": \"Question\", \"name\": \"Como baixo um arquivo de extrato do site da operadora do meu cartão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na sua conta pessoal no site ou aplicativo da Max, Isracard ou Cal, há uma opção para exportar seu extrato para Excel. Envie esse arquivo para a ferramenta.\"}}, {\"@type\": \"Question\", \"name\": \"Como encontro assinaturas esquecidas no meu cartão de crédito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie o arquivo do extrato, e a ferramenta sinaliza as cobranças que se repetem todo mês por um valor parecido. Assim você identifica uma assinatura que não usa mais.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "og_title": "Isracard, Max e Cal: para onde foi o dinheiro? Grátis",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Escaneamento do extrato do cartão de crédito",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Leitor de extrato de cartão de crédito</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, sem limites, sem cadastro e sem anúncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Mais centenas de ferramentas grátis</a></p>
+  <p class="sub">Envie o arquivo do extrato do seu cartão de crédito e veja para onde foi o dinheiro: por categoria, por estabelecimento e quais cobranças se repetem todo mês.</p>
+</header>
+
+<div class="tool" id="ashrai">
+  <section class="box">
+    <h2>Envie o arquivo</h2>
+    <ol class="steps">
+      <li>Acesse o site ou o aplicativo da operadora do seu cartão (Max, Isracard, Cal, American Express).</li>
+      <li>No seu extrato, clique em "Exportar para Excel" ou "Baixar".</li>
+      <li>Escolha o arquivo aqui. Você pode escolher vários meses juntos (também vários PDFs), e depois também recebe uma comparação.</li>
+    </ol>
+    <label class="big-btn" for="a-file" style="margin-top:1rem">📄 Escolha um arquivo (Excel, CSV ou PDF)</label>
+    <input type="file" id="a-file" accept=".xlsx,.xls,.csv,.pdf,application/pdf" multiple hidden>
+    <button class="add" type="button" id="a-demo">Veja um exemplo primeiro</button>
+    <p class="saved" id="a-msg" role="status"></p>
+    <div class="cancel-box" id="a-pdf-out" hidden role="status"></div>
+  </section>
+
+  <div id="a-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="a-lbl">Total</div>
+      <div class="big" id="a-total">₪0</div>
+      <div class="sub2" id="a-sub"></div>
+      <div class="stats">
+        <div><b id="a-n">0</b><span>Cobranças</span></div>
+        <div><b id="a-rec">₪0</b><span>Recorrentes por mês</span></div>
+        <div><b id="a-pay">0</b><span>Em parcelas</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="a-sum5"></section>
+
+    <section class="box">
+      <h2>Por categoria</h2>
+      <div class="ykids" id="a-cats"></div>
+    </section>
+
+    <section class="box">
+      <h2>Cobranças recorrentes e assinaturas</h2>
+      <p class="note">Débitos automáticos, assinaturas conhecidas e estabelecimentos que cobraram o mesmo valor em mais de um mês. Analise-as e pergunte-se: eu ainda uso isso?</p>
+      <div class="log" id="a-recs"></div>
+      <button class="add" type="button" id="a-send" hidden>Mova as cobranças recorrentes para a ferramenta de assinaturas e a ferramenta de gastos anuais</button>
+      <p class="saved" id="a-msg2" role="status"></p>
+    </section>
+
+    <section class="box">
+      <h2>Estabelecimentos onde o dinheiro mais foi</h2>
+      <div class="log" id="a-top"></div>
+    </section>
+
+    <section class="box" id="a-months-box" hidden>
+      <h2>Mês contra mês</h2>
+      <div class="log" id="a-months"></div>
+    </section>
+
+    <button class="big-btn" type="button" id="a-csv">Salve o resumo em um arquivo que abre no Excel</button>
+  </div>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>O arquivo é lido no seu celular e não é enviado para lugar nenhum. Apenas o nome, o valor e o mês de cada cobrança ficam salvos no seu celular, para comparar com o próximo mês. O número do cartão não é salvo.</span></div>
+  <div class="local-note"><span class="ic2">💡</span><span>Um PDF de extrato funciona quando contém texto (do tipo que você consegue selecionar e copiar). Fotos e PDFs digitalizados ainda não são suportados. O mais preciso: um arquivo Excel do site da operadora do seu cartão.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="ashrai">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> As categorias são atribuídas automaticamente pelo nome do estabelecimento e podem estar erradas.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Extrato do cartão de crédito: para onde vai o dinheiro?</h2>
+  <p>No fim do mês a fatura está alta, e não fica claro por quê. Baixe o arquivo do extrato no site da operadora do seu cartão (Max, Isracard, Cal ou American Express), envie aqui e veja para onde foi o dinheiro: por categoria e por estabelecimento.</p>
+  <h3>Cobranças recorrentes e assinaturas</h3>
+  <p>A ferramenta encontra débitos automáticos, assinaturas conhecidas e estabelecimentos que cobraram o mesmo valor em mais de um mês. Analise-as e pergunte-se: eu ainda uso isso? Você pode mover as cobranças recorrentes para a <a class="gold" href="/kesef/minuyim/">ferramenta de assinaturas</a>.</p>
+  <h3>Mês contra mês</h3>
+  <p>Envie vários meses juntos e veja uma comparação. Excel, CSV ou um PDF que contenha texto. Mais preciso: um arquivo Excel do site da operadora do seu cartão.</p>
+  <h3>O arquivo nunca sai do seu celular</h3>
+  <p>O arquivo é lido no seu celular e não é enviado para lugar nenhum. O número do cartão não é salvo. Esta é uma calculadora, não uma consultoria, e as categorias são atribuídas automaticamente e podem estar erradas.</p>
+  <h3>O que você descobre no seu extrato</h3>
+  <p>Normalmente três coisas: assinaturas que você esqueceu (aplicativos, streaming, academia), cobranças recorrentes cujo preço subiu discretamente e uma categoria que consome muito mais do que você imaginava, como delivery de comida ou compras pequenas. A ferramenta agrupa por categoria e por estabelecimento e compara com o mês anterior. Você pode mover as assinaturas que encontrou para a <a class="gold" href="/kesef/minuyim/">Quanto isso realmente me custa</a>, e seus gastos fixos para o <a class="gold" href="/kesef/taktziv/">orçamento familiar</a>.</p>
+  <h2>Como baixar um extrato do Isracard, Max e Cal</h2>
+  <p>No site ou aplicativo da operadora do seu cartão (Max, Isracard, Cal, American Express), abra o extrato do mês e escolha exportar para Excel. Seu banco normalmente tem uma opção semelhante para o extrato da conta corrente. Envie o arquivo aqui, ele é lido no seu celular e não vai para nenhum servidor. E quando encontrar assinaturas que você não precisa: <a class="gold" href="/kesef/minuyim/">Gestão de assinaturas</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como baixo o extrato do cartão para o Excel?</summary><p>Acesse o site ou aplicativo da operadora do seu cartão e, no seu extrato, clique em "Exportar para Excel" ou "Baixar".</p></details>
+  <details><summary>Como encontro assinaturas que esqueci?</summary><p>Envie seu extrato, e a ferramenta mostra todas as cobranças recorrentes e assinaturas em uma lista separada.</p></details>
+  <details><summary>O arquivo é enviado para algum servidor?</summary><p>Não. Ele é lido no seu celular, e o número do cartão não é salvo.</p></details>
+  <details><summary>Posso enviar um PDF?</summary><p>Sim, se ele contiver texto que você possa selecionar. Fotos e PDFs digitalizados ainda não são suportados.</p></details>
+  <details><summary>Como baixo um arquivo de extrato do site da operadora do meu cartão?</summary><p>Na sua conta pessoal no site ou aplicativo da Max, Isracard ou Cal, há uma opção para exportar seu extrato para Excel. Envie esse arquivo para a ferramenta.</p></details>
+  <details><summary>Como encontro assinaturas esquecidas no meu cartão de crédito?</summary><p>Envie o arquivo do extrato, e a ferramenta sinaliza as cobranças que se repetem todo mês por um valor parecido. Assim você identifica uma assinatura que não usa mais.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Leitor de extrato de cartão de crédito: para onde foi o dinheiro e o que é cobrado todo mês. O arquivo fica no seu celular. Uma ferramenta grátis}}

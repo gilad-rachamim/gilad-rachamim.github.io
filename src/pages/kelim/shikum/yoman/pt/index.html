@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shikum_yoman_pt",
+ "title": "Registro de contatos: com quem você falou, o que foi dito, próximo passo",
+ "description": "Um registro simples de todos os contatos com o Departamento de Reabilitação, o Bituach Leumi, o plano de saúde e o miluim: data, quem você contatou, com quem falou, o que foi dito, número de referência e próximo passo. Lembrete no Google Agenda e envio por WhatsApp. Grátis, salvo apenas no celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Por que anotar cada ligação com o Departamento de Reabilitação ou o Bituach Leumi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para você lembrar com quem falou, o que disseram e qual é o próximo passo.\"}}, {\"@type\": \"Question\", \"name\": \"Existe lembrete?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você preenche “até quando” e o registro mostra o que está aguardando por você.\"}}, {\"@type\": \"Question\", \"name\": \"O que não devo escrever no registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Números de documento e senhas.\"}}, {\"@type\": \"Question\", \"name\": \"O registro é enviado para algum lugar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ele fica no seu celular até você enviá-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Por que manter um registro de contatos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para lembrar quem disse o quê e quando, evitar explicar tudo de novo em cada ligação e saber quando voltar a verificar.\"}}, {\"@type\": \"Question\", \"name\": \"O que devo anotar depois de uma ligação com um atendente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A data e a hora, o nome do atendente, o que foi dito ou prometido, o número de referência e qual é o próximo passo e quando.\"}}, {\"@type\": \"Question\", \"name\": \"Por que isso ajuda em um recurso?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque você tem um registro organizado de cada contato e de cada resposta, com datas. Ele mostra o que foi feito e quando.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-yoman-pt.js\" defer></script>",
+ "og_title": "Registro de contatos – não perca o controle de nenhuma ligação",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Direitos e reabilitação",
+   "/kelim/shikum/pt/"
+  ],
+  [
+   "Registro de contatos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Registro de contatos: quem disse o quê, e qual é o próximo passo</h1>
+  <p class="sub">"Com quem eu falei ali? O que disseram?" Depois de cada ligação ou carta, anote duas linhas aqui. Quando você ligar de novo, está tudo na sua frente.</p>
+</header>
+<div class="tool">
+  <div class="sk-note" id="yo-demo" hidden><span>Este é um exemplo, para você ver como fica. Quando você adicionar a sua primeira entrada, o exemplo será apagado.</span><button class="btn btn-line btn-sm" type="button" id="yo-demo-x">Apagar o exemplo</button></div>
+  <form class="k-form" id="yo-form" novalidate>
+    <div class="sk-two">
+      <div class="field"><label for="yo-date">Quando?</label><input id="yo-date" type="date"></div>
+      <div class="field"><label for="yo-how">Como?</label><select id="yo-how"><option>Telefone</option><option>E-mail</option><option>Reunião</option><option>Carta</option><option>Site ou aplicativo</option><option>WhatsApp</option></select></div>
+    </div>
+    <div class="field"><label for="yo-to">Com quem eu entrei em contato?</label><input id="yo-to" type="text" maxlength="60" placeholder="Departamento de Reabilitação / Bituach Leumi / plano de saúde…">
+      <div class="sk-chips" id="yo-chips"><button type="button">Departamento de Reabilitação</button><button type="button">Bituach Leumi</button><button type="button">Plano de saúde</button><button type="button">Médico</button><button type="button">Assistente social</button><button type="button">Escritório de reservistas</button></div></div>
+    <div class="field"><label for="yo-who">Com quem eu falei? <span class="opt">(opcional)</span></label><input id="yo-who" type="text" maxlength="60" placeholder="Dana, central de atendimento"></div>
+    <div class="field"><label for="yo-what">O que foi dito?</label><textarea id="yo-what" maxlength="600" placeholder="Disseram que o formulário foi recebido e que a resposta virá pelo correio"></textarea></div>
+    <div class="field"><label for="yo-ref">Número de referência <span class="opt">(opcional, não é o seu número de identidade)</span></label><input id="yo-ref" type="text" maxlength="40" placeholder="Escrito em carta ou dito em ligação"></div>
+    <div class="sk-two">
+      <div class="field"><label for="yo-next">Próximo passo <span class="opt">(opcional)</span></label><input id="yo-next" type="text" maxlength="120" placeholder="Verificar se a carta chegou"></div>
+      <div class="field"><label for="yo-due">Até quando? <span class="opt">(opcional)</span></label><input id="yo-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Salvar no calendário</button>
+    <p class="res" id="yo-msg" aria-live="polite"></p>
+  </form>
+  <section class="sk-wait" id="yo-wait-s"><h2>Aguardando por mim</h2><div id="yo-wait"></div></section>
+  <section class="sk-log"><h2>Todas as entradas</h2><div id="yo-list"></div></section>
+  <div class="sk-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="yo-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar o registro completo</a>
+    <button class="btn btn-line btn-sm" type="button" id="yo-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">O registro ajuda você a lembrar e se organizar. Pergunte à instituição que cuida do seu caso quais são os seus direitos e qual é o passo certo. Não escreva números de identidade nem senhas aqui. Tudo fica salvo apenas neste celular.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 Os direitos em si – no Shikum App (em hebraico)</b><br>Em que etapa você está? <a class="gold" href="https://shikum.app/journey/stages" target="_blank" rel="noopener">As etapas do percurso com o Departamento de Reabilitação do Ministério da Defesa</a> são explicadas no Shikum App, site parceiro (em hebraico). E se você recebeu uma decisão que não serve para você: <a class="gold" href="https://shikum.app/appeal" target="_blank" rel="noopener">Carta de recurso</a>.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Registro de contatos: quando procurei, com quem, o que disseram e o próximo passo. Grátis, salvo no seu celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Registro de contatos: quem disse o quê, e qual é o próximo passo</h2>
+  <p>Depois de cada ligação ou carta, anote duas linhas: quando, como (telefone, e-mail, reunião, carta, site ou WhatsApp), com quem você entrou em contato, com quem você falou, o que foi dito, e qual é o próximo passo e até quando.</p>
+  <h3>Aguardando por mim</h3>
+  <p>O registro mostra o que está aguardando por você e quando, com lembrete no calendário. Quando você ligar de novo, está tudo na sua frente. Você pode enviar o registro completo pelo WhatsApp.</p>
+  <p>Não escreva números de identidade nem senhas no registro. Pergunte à instituição que cuida do seu caso quais são os seus direitos e qual é o passo certo. Mais: <a class="gold" href="/kelim/shikum/tik/">Pasta de documentos</a> e <a class="gold" href="/kelim/shikum/vaada/">Preparação para a comissão</a>.</p>
+  <h3>Ligação após ligação, tudo anotado</h3>
+  <p>Ao lidar com grandes organizações, você fala com uma pessoa diferente a cada vez. Quando você anotou quando falou, com quem e o que foi dito, fica fácil dizer "No dia 3 do mês me informaram que...". Isso evita explicar tudo de novo e ajuda quando você precisa recorrer ou registrar uma reclamação.</p>
+  <h3>O que anotar</h3>
+  <p>Quando, como (telefone, e-mail, reunião, carta, site ou WhatsApp), com quem você entrou em contato, com quem falou, o que foi dito, o número de referência, se houver, e o próximo passo com data. Não anote seu número de documento.</p>
+  <h3>O que está aguardando por mim</h3>
+  <p>O registro mostra o que está pendente e até quando, e você pode adicionar um lembrete na agenda do seu celular. Assim você não perde a data de retorno e sabe quando voltar a verificar.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma nova ferramenta</a>.</p>
+  <h3>Por que registrar todo contato</h3>
+  <p>Ao tratar dos seus direitos com o Departamento de Reabilitação, o Bituach Leumi ou seu plano de saúde, há muitas ligações, muitos atendentes e muitos “entraremos em contato”. Uma breve anotação após cada contato, com a data, o nome do atendente, o que foi dito e o número de referência, evita começar tudo do zero em cada ligação e ajuda muito se você precisar recorrer ou provar que procurou o órgão. Acrescente o próximo passo e um lembrete na agenda em cada registro. Para organizar todos os seus documentos, há <a class="gold" href="/kelim/shikum/tik/">Meu Arquivo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Por que anotar cada ligação com o Departamento de Reabilitação ou o Bituach Leumi?</summary><p>Para você lembrar com quem falou, o que disseram e qual é o próximo passo.</p></details>
+  <details><summary>Existe lembrete?</summary><p>Sim. Você preenche “até quando” e o registro mostra o que está aguardando por você.</p></details>
+  <details><summary>O que não devo escrever no registro?</summary><p>Números de documento e senhas.</p></details>
+  <details><summary>O registro é enviado para algum lugar?</summary><p>Não. Ele fica no seu celular até você enviá-lo.</p></details>
+  <details><summary>Por que manter um registro de contatos?</summary><p>Para lembrar quem disse o quê e quando, evitar explicar tudo de novo em cada ligação e saber quando voltar a verificar.</p></details>
+  <details><summary>O que devo anotar depois de uma ligação com um atendente?</summary><p>A data e a hora, o nome do atendente, o que foi dito ou prometido, o número de referência e qual é o próximo passo e quando.</p></details>
+  <details><summary>Por que isso ajuda em um recurso?</summary><p>Porque você tem um registro organizado de cada contato e de cada resposta, com datas. Ele mostra o que foi feito e quando.</p></details>
+</section>
+<!--/seo-txt-->

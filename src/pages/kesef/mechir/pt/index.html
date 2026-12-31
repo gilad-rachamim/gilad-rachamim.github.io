@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mechir",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "mechir_pt",
+ "title": "Comparação de preços em supermercados entre redes | Ferramentas de dinheiro",
+ "description": "Digite o nome de um produto ou o código de barras para comparar o preço no Shufersal, no Carrefour e no Hatzi Hinam, e ver se o seu está caro, justo ou em promoção. Experimente de graça.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Onde é mais barato comprar determinado produto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o nome do produto ou o código de barras e veja o preço em cada rede, do mais barato ao mais caro.\"}}, {\"@type\": \"Question\", \"name\": \"Os preços incluem promoções?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Este é o preço de prateleira habitual. Durante uma promoção o preço pode ser menor.\"}}, {\"@type\": \"Question\", \"name\": \"Quais redes estão incluídas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Atualmente Shufersal, Carrefour e Hatzi Hinam. Redes que publicam em um site com necessidade de login ainda não estão aqui.\"}}, {\"@type\": \"Question\", \"name\": \"De onde vêm os dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir dos arquivos de preços que as redes publicam pela Lei de Transparência de Preços.\"}}, {\"@type\": \"Question\", \"name\": \"Como pesquisar um produto pelo código de barras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o número impresso abaixo do código de barras na embalagem. Isso leva você exatamente ao mesmo produto, no mesmo tamanho, em todas as redes.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "og_title": "Qual é um preço razoável para isso?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Qual é um preço razoável para isso?",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Preços em supermercado: quanto é razoável pagar por isso?</h1>
+  <p class="sub">Parado na prateleira do supermercado sem saber se o preço é justo? Digite o nome do produto ou o código de barras e veja quanto custa em outras redes.</p>
+</header>
+
+<div class="tool" id="mechir">
+  <section class="box">
+    <h2>Qual produto</h2>
+    <label class="field"><span>Nome do produto ou código de barras</span><input id="m-q" type="search" autocomplete="off" placeholder="Por exemplo: queijo cottage, Bamba, Huggies 4"></label>
+    <div class="m-list" id="m-list" role="listbox" aria-label="Produtos encontrados"></div>
+    <p class="note" id="m-src">Carregando preços…</p>
+  </section>
+
+  <div id="m-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="m-name"></div>
+      <div class="big" id="m-mid">-</div>
+      <div class="sub2">Preço médio entre as redes</div>
+      <div class="stats">
+        <div><b id="m-lo">-</b><span>Mais barato</span></div>
+        <div><b id="m-mid2">-</b><span>Médio</span></div>
+        <div><b id="m-hi">-</b><span>Mais caro</span></div>
+      </div>
+      <div class="m-bar" aria-hidden="true"><i id="m-dot" hidden></i></div>
+    </section>
+
+    <section class="box">
+      <h2>E no seu mercado?</h2>
+      <label class="field"><span>O preço na prateleira</span><input id="m-my" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <p class="m-verdict" id="m-verdict" aria-live="polite"></p>
+    </section>
+
+    <section class="box">
+      <h2>Onde está mais barato</h2>
+      <div class="whatif"><table>
+        <thead><tr><th>Rede</th><th>Preço</th></tr></thead>
+        <tbody id="m-chains"></tbody>
+      </table></div>
+      <p class="note" id="m-code"></p>
+    </section>
+  </div>
+
+  <section class="box">
+    <h2>De onde vêm os preços</h2>
+    <ul class="why">
+      <li>Segundo a <b>Lei dos Alimentos (Transparência de Preços)</b>, cada grande rede deve publicar diariamente o preço de cada produto em cada filial.</li>
+      <li>Uma vez por semana, pegamos várias filiais de cada rede e, para cada rede, usamos o seu preço mediano.</li>
+      <li>Este é <b>o preço regular de prateleira</b>, sem promoções, ofertas "2 por" nem descontos de clube. Durante uma promoção, o preço pode ser menor.</li>
+      <li>Só entram produtos comuns com código de barras vendidos por mais de uma rede. Frutas, verduras e carnes vendidas por peso não entram.</li>
+      <li>Atualmente: Shufersal, Carrefour e Hatzi Hinam. Redes como Rami Levy e Yohananof publicam em um site que exige login, por isso ainda não estão aqui.</li>
+      <li>O Shufersal é atualizado toda semana. Carrefour e Hatzi Hinam bloqueiam o servidor que faz a atualização, por isso aparece ao lado a data em que o preço foi coletado.</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>O preço em uma filial específica pode ser diferente. É preciso ter conexão com a internet para carregar os preços.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>O que você digita não é enviado para lugar nenhum. A busca acontece no seu celular.</span></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> A ferramenta compara os preços que as redes publicaram e não recomenda onde comprar.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparação de preços no supermercado, na hora da prateleira</h2>
+  <p>Parado na prateleira sem saber se o preço é justo? Digite o nome do produto ou o código de barras e veja quanto custa no Shufersal, no Carrefour e no Hatzi Hinam: o mais barato, o médio e o mais caro.</p>
+  <h3>Caro, justo ou em promoção</h3>
+  <p>Digite o preço na prateleira, e a ferramenta diz se está caro, justo ou em promoção em comparação com as outras redes.</p>
+  <h3>De onde vêm os preços</h3>
+  <p>Pela Lei de Alimentos (Transparência de Preços), toda grande rede é obrigada a publicar o preço de cada produto todos os dias. Uma vez por semana, são coletados dados de algumas filiais de cada rede, e usa-se o preço mediano da rede. Trata-se do preço de prateleira habitual, sem promoções nem descontos de clube. Estão incluídos apenas produtos com código de barras vendidos por mais de uma rede.</p>
+  <p>Esta é uma calculadora, não um conselho, e a ferramenta não recomenda onde comprar. O que você digita não é enviado para lugar nenhum. Saiba mais: <a class="gold" href="/bait/kniyot/">Uma lista de compras</a>.</p>
+  <h2>Comparação de preços entre redes de supermercados</h2>
+  <p>O mesmo produto pode custar valores diferentes em cada rede. Aqui você vê os preços lado a lado, do mais barato ao mais caro, e sabe na hora se o preço na sua frente é razoável. Não precisa instalar aplicativo nem fazer cadastro: abra a página no celular, na gôndola, e digite o nome do produto. Você também pode digitar o preço de prateleira e receber uma resposta clara: caro, justo ou ótimo negócio.</p>
+  <h3>O que saber sobre os preços</h3>
+  <p>O preço em uma filial específica pode ser diferente do que aparece aqui. A Shufersal é atualizada toda semana, e a data em que os preços foram coletados aparece ao lado dos preços da Carrefour e da Hatzi Hinam. Frutas, verduras e carnes vendidas por peso não estão aqui, e redes como Rami Levy e Yohananof também ainda não.</p>
+  <h3>Por que é grátis</h3>
+  <p>Esses preços são públicos por lei, mas os arquivos que as redes publicam não são fáceis de ler. A ferramenta os apresenta em hebraico simples, sem anúncios e sem cadastro, como parte do projeto de ferramentas de Gilad Rachamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Onde é mais barato comprar determinado produto?</summary><p>Digite o nome do produto ou o código de barras e veja o preço em cada rede, do mais barato ao mais caro.</p></details>
+  <details><summary>Os preços incluem promoções?</summary><p>Não. Este é o preço de prateleira habitual. Durante uma promoção o preço pode ser menor.</p></details>
+  <details><summary>Quais redes estão incluídas?</summary><p>Atualmente Shufersal, Carrefour e Hatzi Hinam. Redes que publicam em um site com necessidade de login ainda não estão aqui.</p></details>
+  <details><summary>De onde vêm os dados?</summary><p>A partir dos arquivos de preços que as redes publicam pela Lei de Transparência de Preços.</p></details>
+  <details><summary>Como pesquisar um produto pelo código de barras?</summary><p>Digite o número impresso abaixo do código de barras na embalagem. Isso leva você exatamente ao mesmo produto, no mesmo tamanho, em todas as redes.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Quanto é razoável pagar por isto? Digite um produto de supermercado e veja quanto custa na Shufersal, na Carrefour e na Hatzi Hinam. Uma ferramenta gratuita}}

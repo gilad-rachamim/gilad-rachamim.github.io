@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kol_pituach_kol_es",
+ "title": "Entrenamiento de voz online gratis con micrófono | Gilad Rachamim",
+ "description": "Entrenamiento de voz online: escuche una nota, cántela y vea si acertó o se desafinó y por cuánto. Detección de notas en tiempo real, escalas y ejercicios. Gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\">",
+ "foot": "<script src=\"/assets/kol-engine-es.js\" defer></script><script src=\"/assets/kol-chimum-es.js\" defer></script><script src=\"/assets/kol-es.js\" defer></script>",
+ "og_title": "Entrenamiento de voz online",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "Entrenamiento de voz",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Entrenamiento de voz online: práctica de canto con su micrófono</h1>
+  <p class="sub">Escuche una nota, cántela y su celular le dirá si acertó, si estuvo desafinado por bajo o por alto y por cuánto. La grabación no se guarda ni se envía.</p>
+</header>
+
+<div class="tool" id="kv" data-start="chimum">
+  <div class="ns-chips" role="group" aria-label="Qué hacer">
+    <button type="button" data-tab="chimum" aria-pressed="true">🔥 Calentamiento vocal</button>
+    <button type="button" data-tab="range" aria-pressed="false">📏 Mi rango vocal</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 Acierte la nota</button>
+    <button type="button" data-tab="free" aria-pressed="false">🎵 ¿Qué nota estoy cantando?</button>
+    <button type="button" data-tab="history" aria-pressed="false">📈 Mi progreso</button>
+  </div>
+
+  <div data-pane="range" hidden>
+    <label for="kv-sex">¿Quién canta?</label>
+    <select id="kv-sex"><option value="m">Gever</option><option value="f">Una mujer</option><option value="child">Hombre o mujer</option></select>
+    <p id="kv-step" aria-live="polite">Tres minutos, en un cuarto silencioso. No necesita leer partituras.</p>
+    <div id="kv-now" aria-live="off"></div>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-start">🎤 Iniciar la prueba de rango</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-next" hidden>✓ Terminé este paso</button>
+    <div id="kv-result" hidden></div>
+  </div>
+
+  <div data-pane="chimum"><div id="kch"></div></div>
+
+  <div data-pane="game" hidden>
+    <button type="button" class="btn btn-line btn-block" data-tab="chimum">🔥 Primero, calentamiento vocal (5 minutos)</button>
+    <label for="kv-ex">Ejercicio</label>
+    <select id="kv-ex"><option value="random">Notas al azar dentro de mi rango</option><option value="scale">Escala do re mi</option></select>
+    <label for="kv-level-voice">Rango del ejercicio (si aún no ha probado su rango vocal)</label>
+    <select id="kv-level-voice"><option value="m">Voz masculina</option><option value="f">Voz femenina</option><option value="child">Voz infantil</option></select>
+    <label><input type="checkbox" id="kv-any" checked> Una octava arriba o abajo también cuenta</label>
+    <p class="kv-sub" id="kv-count" dir="rtl"></p>
+    <div id="kv-target"></div>
+    <p id="kv-game-msg" aria-live="polite">Escuche una nota, cántela y sosténgala dos segundos.</p>
+    <p id="kv-live" aria-live="off"></p>
+    <p id="kv-res" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold btn-block" id="kv-game-start">▶ Iniciar ejercicio</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-next" hidden>Siguiente nota ←</button>
+    <button type="button" class="btn btn-line btn-block" id="kv-again" hidden>🔁 Misma nota otra vez</button>
+  </div>
+
+  <div data-pane="free" hidden>
+    <div class="kv-big" id="kv-note">–</div>
+    <span class="kv-sub" id="kv-sci"></span>
+    <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="kv-needle"></div></div>
+    <p class="ns-sub" id="kv-free-msg" aria-live="polite"></p>
+    <canvas id="kv-trail" width="300" height="180" role="img" aria-label="Línea de tono de su canto"></canvas>
+    <button type="button" class="btn btn-gold btn-block" id="kv-free-btn">🎤 Empiece a cantar</button>
+  </div>
+
+  <div data-pane="history" hidden><div id="kv-history"></div></div>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Prueba gratuita de rango vocal y entrenamiento de voz:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe la herramienta a un amigo</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Clases de canto en Jerusalén y alrededores</h2>
+  <p class="lead2"><b>Mike Perry</b>, profesor de canto con más de 20 años de experiencia y un método de enseñanza único. El método facilita cantar: cantar sin esfuerzo y sin forzar, y así sin quedarse ronco.</p>
+  <p class="lead2">"Mike es mi maestro, mi mentor" – Gilad Rachamim</p>
+  <p class="lead2"><b>Un beneficio para quienes llegan desde el proyecto de herramientas (un proyecto de jésed, o bondad):</b> Una clase de prueba a mitad de precio, y si se inscribe por un mes (4 clases), una clase es gratis.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Escriba a Mike por WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Entrenamiento de voz: cómo practicar el canto afinado</h2>
+<p>El entrenamiento de voz trabaja la respiración, el oído y los músculos vocales para cantar afinado, de forma estable y sin esfuerzo. Aquí practica la parte más difícil de comprobar por su cuenta: si la nota que cantó es realmente la correcta. La herramienta reproduce una nota, lo escucha por el micrófono y muestra si acertó, si estuvo bajo o alto, por cuánto, y qué tan estable fue su voz.</p>
+<h2>Cómo practicar el entrenamiento de voz en su celular</h2>
+<p>Toque "Iniciar ejercicio" y permita el acceso al micrófono. Escuchará una nota; espere a que termine y luego cántela en "ah" durante dos segundos. La herramienta escucha solo después de que el sonido se detenga, para que no confunda la nota con su voz. Después de cada nota recibe una puntuación de 0 a 100, y tras ocho notas, un promedio.</p>
+<h3>Notas al azar dentro de su rango</h3>
+<p>Este es el ejercicio de oído. Recibe una nota distinta cada vez, dentro de su rango cómodo. Si hizo la <a href="/kelim/shir/menad-kol/">prueba de rango vocal</a>, el ejercicio se adapta a su resultado.</p>
+<h3>Escala do re mi</h3>
+<p>Cante las ocho notas de la escala una tras otra. Esto entrena pasos pequeños y precisos, y le permite oír hacia dónde tiende a bajar o subir su voz.</p>
+<h3>¿Qué nota estoy cantando?</h3>
+<p>En esta pantalla simplemente cante o tararee, y vea en tiempo real el nombre de la nota, qué tan lejos está de ella y una línea que traza su altura tonal. Una nota larga y estable se ve como una línea recta. Una línea ondulada indica que necesita trabajar su respiración.</p>
+<h2>¿Qué es un cent y qué se considera desafinado?</h2>
+<p>Un cent es una centésima parte de un semitono. Dentro de 10 cents de la nota es preciso, dentro de 25 es muy bueno, dentro de 50 es cercano, y más allá de eso el oído ya percibe otra nota. No necesita llegar a cero: incluso los cantantes profesionales se desvían levemente de la nota, sobre todo con el vibrato.</p>
+<h2>Calentamiento vocal antes de cantar</h2>
+<p>Comience cada sesión de práctica en la pestaña "Calentamiento vocal": el teléfono reproduce un patrón, usted lo canta después, y cada ronda sube un semitono dentro de su rango. Hay una pista de 5 minutos y otra de 10 minutos. Una explicación completa de cada ejercicio está en la página <a href="/kelim/shir/chimum-kol/">Calentamiento vocal antes de cantar</a>.</p>
+<h2>Ejercicios de entrenamiento vocal para principiantes</h2>
+<h3>Respiración</h3>
+<p>Inhale por la nariz de manera que su abdomen se expanda y sus hombros no suban. Exhale con un "sss" largo y uniforme. Comience con diez segundos y vaya aumentando poco a poco.</p>
+<h3>Tarareo</h3>
+<p>Tararear con los labios cerrados calienta la voz sin forzarla. Tararee una nota cómoda y luego deslícese lentamente hacia arriba y hacia abajo.</p>
+<h3>Deslizamiento de sirena</h3>
+<p>Con "u", deslícese de grave a agudo y de vuelta en un solo sonido continuo. Esto conecta su voz de pecho y su voz de cabeza sin un salto.</p>
+<h3>Nota larga</h3>
+<p>Elija una nota media y sosténgala el mayor tiempo posible con el mismo volumen. La pantalla "¿Qué nota estoy cantando?" muestra si se mantiene estable.</p>
+<h2>Un plan de práctica de diez minutos</h2>
+<p>Dos minutos de respiración, dos minutos de tarareo y deslizamientos, tres minutos de escalas y tres minutos de notas aleatorias. Practique varias veces por semana y beba agua. Si siente dolor, ronquera o tensión en la garganta, deténgase. Consulte con un otorrinolaringólogo cualquier ronquera que dure más de dos semanas.</p>
+<h2>Entrenamiento vocal para principiantes: por dónde empezar</h2>
+<p>En la primera semana, no persiga las notas agudas. Elija "Notas aleatorias en mi rango", cante con un volumen cómodo e intente solamente llegar a la nota y mantenerse en ella. Si le resulta difícil, deje marcada la opción "Una octava arriba o abajo también cuenta", así un hombre puede responder cómodamente a una nota tocada en un registro agudo, y viceversa. Cuando su puntaje promedio suela estar por encima de 80, pase a la escala, y desactive esa opción si quiere precisión en la octava exacta.</p>
+<h2>El oído musical: se puede mejorar</h2>
+<p>Muchas personas creen que no tienen oído porque cantan "desafinado". Por lo general, la dificultad está en coordinar lo que escuchan con lo que hace su garganta, y la coordinación mejora con la práctica y la retroalimentación inmediata. Cante, vea si debe subir o bajar, y corrija mientras avanza. Con el tiempo, la corrección ocurre antes de que siquiera mire la pantalla. Un buen método: antes de cantar, "escuche" la nota en su cabeza durante un segundo.</p>
+<h2>Cómo leer el puntaje</h2>
+<p>El puntaje se calcula a partir de su distancia mediana a la nota y de su estabilidad, omitiendo el momento en que empieza a cantar. Así que empezar un poco bajo y luego corregir no lo reduce mucho, pero una nota que oscila durante todo el tiempo sí lo hace. Junto al puntaje verá la desviación en cents: un número positivo significa que cantó agudo, y uno negativo, grave. Si la desviación siempre va en la misma dirección, es un hábito que vale la pena notar: por ejemplo, bajar al final de las frases porque se le acaba el aire.</p>
+<h2>Cuidado de la voz</h2>
+<p>Beba agua a lo largo del día, no grite para alcanzar una nota y no practique cuando tenga la voz ronca. La tos repetida y el carraspeo frecuente cansan las cuerdas vocales. Después de una práctica intensa, descanse la voz y termine con un tarareo suave de agudo a grave.</p>
+<h2>Lo que la herramienta no puede hacer</h2>
+<p>La herramienta mide la altura tonal y la estabilidad. No juzga qué tan bonita es su voz, y no puede ver su postura, su mandíbula ni su respiración. Por eso complementa a un profesor de canto y no lo reemplaza. Si toma clases, puede practicar aquí entre ellas.</p>
+<h2>Pasar a las canciones</h2>
+<p>Después de practicar, cante canciones completas en <a href="/kelim/shir/karaoke/">Karaoke</a>, grabe en el <a href="/kelim/shir/ulpan/">Estudio de grabación</a> con corrección de afinación, y practique el ritmo con <a href="/kelim/shir/metronom/">Metrónomo</a>.</p>
+<nav class="gr-links" aria-label="Más herramientas musicales"><a href="/kelim/shir/ulpan/">🎙️ Estudio de grabación</a> · <a href="/kelim/shir/karaoke/">🎤 Karaoke</a> · <a href="/kelim/shir/kivun-gitara/">🎸 Afinador de guitarra</a> · <a href="/kelim/shir/metronom/">🥁 Metrónomo</a> · <a href="/kelim/shir/">la herramienta para escribir canciones</a></nav>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<h3>¿Puedo hacer entrenamiento vocal por mi cuenta?</h3><p>Puede empezar por su cuenta con ejercicios de respiración, tarareo y precisión de afinación. Un profesor le ayudará con la técnica y con los hábitos que usted no puede escuchar por sí mismo.</p><h3>¿Cómo sé si estoy cantando desafinado?</h3><p>Cante una nota a la herramienta. Si se desvía más de 50 cents, cantó una nota distinta. La herramienta indica si debe subir o bajar.</p><h3>¿Qué nota estoy cantando ahora?</h3><p>En la pantalla "¿Qué nota estoy cantando?", el nombre de la nota aparece en tiempo real, en hebreo y en letras.</p><h3>¿Cuánto tiempo debo practicar cada día?</h3><p>Entre diez y veinte minutos. La constancia importa más que la duración.</p><h3>¿Necesito audífonos?</h3><p>No. La nota se reproduce y solo después la herramienta escucha. En una habitación ruidosa, los audífonos con micrófono ayudan.</p><h3>¿Por qué la herramienta no me escucha?</h3><p>Verifique que permitió el acceso al micrófono, acérquese al teléfono y cante con suficiente volumen. Cierre otras aplicaciones que estén usando el micrófono.</p><h3>¿Es adecuada para niños?</h3><p>Sí. Elija "Voz infantil" y las notas serán más agudas. Mantenga la práctica breve y sin esfuerzo.</p><h3>¿Funciona en iPhone y Android?</h3><p>Sí, en el navegador, sin aplicación que instalar.</p><h3>¿Es gratis?</h3><p>Sí. Gratis, ilimitada, sin registro y sin anuncios. Un proyecto de chesed (bondad), sin fines de lucro.</p><h3>¿Se guarda la grabación?</h3><p>No. Su voz no se guarda ni se envía a ningún lugar. Solo los puntajes se guardan en su teléfono.</p>
+</section>

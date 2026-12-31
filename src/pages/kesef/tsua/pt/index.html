@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_tsua_pt",
+ "title": "Calculadora de Rentabilidade: Anual, Real, Líquida | Gilad Rachamim",
+ "description": "Quanto você realmente ganhou? Informe o valor inicial, o valor final e os anos para ver sua rentabilidade anual, real e líquida de imposto.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-tsua.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como calcular o retorno médio anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida o valor final pelo valor inicial, eleve o resultado a 1 dividido pelo número de anos e subtraia 1. Por exemplo, ₪ 100.000 que viraram ₪ 200.000 em 10 anos dão 7,18% ao ano.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre retorno total e retorno anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O retorno total é o ganho em todo o período, em porcentagem. O retorno anual é a média composta de um ano, e só ele permite comparar investimentos que duraram tempos diferentes.\"}}, {\"@type\": \"Question\", \"name\": \"O que é retorno real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É o retorno depois da inflação. Se o retorno nominal for 7% e a inflação for 2,5%, o retorno real será cerca de 4,4%, porque os preços também subiram.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto de imposto se paga sobre o ganho de investimentos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na maioria dos investimentos em títulos, 25% sobre o ganho real, ou seja, o que ultrapassa a inflação. No keren hishtalmut (fundo de estudos), em determinadas condições, não há imposto. A calculadora permite alterar a alíquota do imposto.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora serve para um investimento com depósitos mensais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela calcula um investimento único: um valor inicial e um valor final. Depósitos mensais exigem um retorno ponderado pelo tempo, e a calculadora daria uma estimativa imprecisa.\"}}, {\"@type\": \"Question\", \"name\": \"Ela pode mostrar um retorno negativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Se o valor final for menor que o valor inicial, o retorno anual será negativo e nenhum imposto será devido.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-tsua-pt.js\" defer></script>",
+ "og_title": "Qual é a sua rentabilidade anual?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas financeiras – Orçamento | Gilad Rachamim",
+   "/kesef/pt/"
+  ],
+  [
+   "Calculadora de retorno",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de retorno</h1>
+  <p class="sub">Informe um valor inicial, um valor final e o número de anos para ver a rentabilidade média anual, real e líquida de imposto.</p>
+</header>
+
+<div class="tool" id="ts-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-start">Valor inicial (₪)</label><input id="ts-start" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+    <div class="field"><label for="ts-end">Valor final (₪)</label><input id="ts-end" type="text" inputmode="decimal" autocomplete="off" value="180000" dir="ltr"></div>
+  </div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-years">Quantos anos (2,5 também funciona)</label><input id="ts-years" type="text" inputmode="decimal" autocomplete="off" value="8" dir="ltr"></div>
+    <div class="field"><label for="ts-infl">Inflação média anual (%)</label><input id="ts-infl" type="text" inputmode="decimal" autocomplete="off" value="2.5" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ts-tax">Imposto sobre ganho de capital (%)</label><input id="ts-tax" type="text" inputmode="decimal" autocomplete="off" value="25" dir="ltr" aria-describedby="ts-tax-h"><small id="ts-tax-h">25% sobre o ganho real para a maioria dos investimentos em títulos. Para um keren hishtalmut (fundo de estudos) ou poupança isenta de imposto, informe 0.</small></div>
+  <p id="ts-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ts-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Rentabilidade média anual:</span><br><b class="ns-big" id="ts-cagr"></b><br><span>Antes da inflação e do imposto</span></div>
+    <div class="ts-kpi"><div><span>Rentabilidade total</span><b id="ts-total"></b></div><div><span>Rentabilidade anual real</span><b id="ts-real"></b></div><div><span>Anual líquida de imposto</span><b id="ts-net"></b></div><div><span>Ganho nominal</span><b id="ts-gain"></b></div></div>
+    <p class="ts-actions">Imposto estimado: <b id="ts-taxamt"></b>, e em mãos após o imposto: <b id="ts-endnet"></b></p>
+    <p class="ts-actions"><button type="button" class="btn btn-line btn-sm" id="ts-copy">Copiar o resultado</button> <span id="ts-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa geral, não é aconselhamento de investimento nem tributário. O cálculo supõe inflação constante e nenhum depósito ou saque durante o período.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de rentabilidade:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/ribit-dribit/">📈 Juros compostos</a> · <a href="/kesef/hatzmada/">📊 Indexação ao IPC</a> · <a href="/kesef/kranot/">🏦 Fundos</a> · <a href="/kesef/yeladim/">👶 Poupança infantil</a> · <a href="/kesef/taktziv/">Orçamento</a> · <a href="/kesef/">Todas as ferramentas financeiras</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de Rentabilidade: Quanto Você Realmente Ganhou por Ano</h2>
+  <p>A calculadora de rentabilidade acima responde a uma pergunta: se você começou com determinado valor e chegou a outro valor depois de certo número de anos, qual foi a rentabilidade média anual? Informe um valor inicial, um valor final e o número de anos, e você obtém um único percentual que pode usar para comparar investimentos, fundos e planos de poupança. A calculadora é gratuita, sem cadastro e sem anúncios, e todo o cálculo é feito no seu navegador.</p>
+  <h2>Como calcular a rentabilidade média anual</h2>
+  <p>O retorno médio anual também é chamado de CAGR, taxa de crescimento anual composta. A fórmula: divida o valor final pelo valor inicial, eleve o resultado a 1 dividido pelo número de anos e subtraia 1. Se ₪ 100.000 virarem ₪ 180.000 em 8 anos, o retorno anual é de cerca de 7,6%, e não os 10% que você obtém simplesmente dividindo 80% por 8 anos. A diferença são os juros compostos: o ganho de cada ano é somado ao total e também rende. Se quiser calcular o caminho inverso, quanto você terá daqui a alguns anos com determinado retorno, há a calculadora de <a href="/kesef/ribit-dribit/">Juros compostos</a>.</p>
+  <h2>Retorno total x retorno anual</h2>
+  <p>O retorno total é o ganho em todo o período, em porcentagem: o valor final dividido pelo valor inicial, menos 1. O retorno anual é a média composta de um ano. O primeiro mostra quanto você ganhou no total, e o segundo permite comparar um investimento de 3 anos com um de 12 anos. Compare sempre retornos anuais, não retornos totais.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Início</th><th scope="col">Concluído</th><th scope="col">Anos</th><th scope="col">Retorno anual</th></tr></thead><tbody><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>5</td><td>14.87%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>10</td><td>7.18%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>20</td><td>3.53%</td></tr><tr><td>100,000 ₪</td><td>150,000 ₪</td><td>5</td><td>8.45%</td></tr><tr><td>100,000 ₪</td><td>300,000 ₪</td><td>15</td><td>7.60%</td></tr></tbody></table>
+  <p>O mesmo dobro do dinheiro tem um significado muito diferente conforme o tempo: em cinco anos é um excelente retorno, e em vinte anos, um retorno modesto.</p>
+  <h2>Retorno real: descontada a inflação</h2>
+  <p>Os preços sobem, então ₪ 180.000 daqui a oito anos valem menos do que ₪ 180.000 hoje. O retorno real elimina a inflação: divida 1 mais o retorno nominal por 1 mais a inflação e subtraia 1. Na ferramenta, você pode informar uma taxa anual estimada de inflação e ver de imediato quanto do retorno sobra depois que os preços subiram. Para vincular um valor ao índice oficial, com base nos dados do Instituto Central de Estatísticas de Israel, há a calculadora de <a href="/kesef/hatzmada/">Indexação</a>.</p>
+  <h2>Retorno após imposto sobre ganho de capital</h2>
+  <p>A maioria dos investimentos em títulos é tributada em 25% sobre o ganho real, ou seja, a parte do ganho que supera a inflação. A calculadora ajusta o valor inicial pela inflação que você informou, calcula o ganho real e mostra o imposto estimado, o valor líquido e o retorno anual após o imposto. Se o investimento estiver em um keren hishtalmut (fundo de estudos), em poupança isenta de impostos ou em outro plano livre de impostos, informe 0 no campo do imposto. O cálculo é uma estimativa, que supõe inflação constante em todos os anos. O imposto efetivo é definido no momento do resgate e, em alguns casos, é diferente: um acionista relevante paga mais, e a compensação de perdas altera o quadro.</p>
+  <h2>O que o retorno não mostra</h2>
+  <p>Retornos passados não garantem retornos futuros. A calculadora não considera depósitos ou saques durante o período, por isso serve para um investimento único. Se você depositasse dinheiro todo mês, o retorno real seria menor ou maior que o calculado, e o jeito correto de calcular é o retorno ponderado pelo tempo. Verifique também as taxas de administração: elas são descontadas do retorno todo ano, e ao comparar <a href="/kesef/kranot/">fundos de estudo (keren hishtalmut), de previdência e de pensão</a> elas são a principal diferença. Para planejar a poupança de um filho, você pode usar a <a href="/kesef/yeladim/">Calculadora de Poupança para Cada Criança</a>, e para encaixar os resultados no seu orçamento mensal, use a <a href="/kesef/taktziv/">calculadora de orçamento</a>.</p>
+  <h2>Para que serve a calculadora de retorno</h2>
+  <p>Você pode comparar um fundo de investimento com um depósito bancário, verificar quanto um apartamento comprado anos atrás rendeu (incluindo o mas shevach, o imposto sobre ganho de capital imobiliário, e os custos), testar uma carteira de investimentos contra um índice ou descobrir se um plano de poupança que lhe ofereceram realmente vale a pena. O melhor é sempre usar o mesmo método: valor inicial, valor final e anos, e então comparar o retorno anual.</p>
+  <p>A calculadora faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa de chéssed (bondade) sem fins lucrativos. Ela oferece uma estimativa geral e não é uma recomendação de investimento nem de imposto.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como calcular o retorno médio anual?</summary><p>Divida o valor final pelo valor inicial, eleve o resultado a 1 dividido pelo número de anos e subtraia 1. Por exemplo, ₪ 100.000 que viraram ₪ 200.000 em 10 anos dão 7,18% ao ano.</p></details>
+  <details><summary>Qual é a diferença entre retorno total e retorno anual?</summary><p>O retorno total é o ganho em todo o período, em porcentagem. O retorno anual é a média composta de um ano, e só ele permite comparar investimentos que duraram tempos diferentes.</p></details>
+  <details><summary>O que é retorno real?</summary><p>É o retorno depois da inflação. Se o retorno nominal for 7% e a inflação for 2,5%, o retorno real será cerca de 4,4%, porque os preços também subiram.</p></details>
+  <details><summary>Quanto de imposto se paga sobre o ganho de investimentos?</summary><p>Na maioria dos investimentos em títulos, 25% sobre o ganho real, ou seja, o que ultrapassa a inflação. No keren hishtalmut (fundo de estudos), em determinadas condições, não há imposto. A calculadora permite alterar a alíquota do imposto.</p></details>
+  <details><summary>A calculadora serve para um investimento com depósitos mensais?</summary><p>Não. Ela calcula um investimento único: um valor inicial e um valor final. Depósitos mensais exigem um retorno ponderado pelo tempo, e a calculadora daria uma estimativa imprecisa.</p></details>
+  <details><summary>Ela pode mostrar um retorno negativo?</summary><p>Sim. Se o valor final for menor que o valor inicial, o retorno anual será negativo e nenhum imposto será devido.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são salvos?</summary><p>É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mismach_pitzui_tisa_en",
+ "title": "Tibi Law: compensation for a delayed or canceled flight",
+ "description": "Tibi Law compensation for a delayed or canceled flight: check how much you're owed and send a ready demand letter. No commission.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/pitzui-tisa-en.js\" defer></script><script src=\"/assets/mismach-en.js\" defer></script>",
+ "og_title": "Delayed Flight Compensation – Check What You're Owed",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documents and contracts",
+   "/kelim/mismach/en/"
+  ],
+  [
+   "Flight compensation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tibi Law: Flight Delay Compensation Calculator &amp; Letter</h1>
+  <p class="sub">Answer a few questions, see how much you're apparently owed, and get a ready demand letter to the airline. Free, no commission.</p>
+</header>
+
+<div class="tool" id="pt-tool">
+  <p class="kd-safe">An example is already filled in: a flight from Tel Aviv to Paris delayed by 9 hours. Change the details to yours.</p>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>What happened to the flight</legend><div class="md-checks" role="radiogroup" aria-label="What happened to the flight">
+    <label><input type="radio" name="kind" value="delay" checked> ⏰ Delayed</label>
+    <label><input type="radio" name="kind" value="cancel"> ❌ Canceled</label>
+    <label><input type="radio" name="kind" value="advance"> ⏪ Moved earlier</label>
+    <label><input type="radio" name="kind" value="denied"> 🚫 I was denied boarding</label></div></fieldset>
+<div class="field"><label for="md-from">Where you flew from</label><select id="md-from" name="from"></select></div><div class="field"><label for="md-to">Final destination</label><select id="md-to" name="to"></select><p class="md-hint">For a connecting flight – the last destination</p></div><div class="field"><label for="md-date">Flight date</label><input id="md-date" name="date" type="date" value="2026-11-15"></div><div class="field"><label for="md-pax">Number of passengers</label><input id="md-pax" name="pax" type="number" inputmode="decimal" min="0" max="20" step="any" value="2"></div><div class="field" data-k="delay"><label for="md-hours">Departure delay in hours</label><input id="md-hours" name="hours" type="number" inputmode="decimal" min="0" max="200" step="any" value="9"></div><div class="field" data-k="delay"><label for="md-arrdelay">Arrival delay (for the European law)</label><input id="md-arrdelay" name="arrdelay" type="number" inputmode="decimal" min="0" max="200" step="any" value=""><p class="md-hint">Can be left blank</p></div><div class="field" data-k="cancel"><label for="md-notice">How many days before the flight were you told of the cancellation</label><input id="md-notice" name="notice" type="number" inputmode="decimal" min="0" max="400" step="any" value="0"><p class="md-hint">0 if you found out at the airport</p></div><div class="field" data-k="cancel"><label for="md-alt">Were you offered an alternative flight and took it?</label><select id="md-alt" name="alt"><option value="no" selected>No</option><option value="yes">Yes</option></select></div><div class="field" data-k="cancel advance"><label for="md-early">How many hours earlier did the flight (or the alternative) depart</label><input id="md-early" name="early" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><div class="field" data-k="cancel"><label for="md-arr">How many hours later did the alternative land</label><input id="md-arr" name="arr" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><fieldset><legend>Things that change the answer</legend><div class="md-checks"><label><input type="checkbox" name="security"> Canceled because of fighting or airspace closure</label><label><input type="checkbox" name="special"> The airline claims special circumstances</label><label><input type="checkbox" name="eucarrier"> European airline</label><label><input type="checkbox" name="free"> Free ticket or employee discount</label></div></fieldset>
+  <fieldset><legend>Details for the letter</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Full name (and names of the other passengers)</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-airline">Airline</label><input id="md-airline" name="airline" type="text" value="חברת התעופה"></div><div class="field"><label for="md-flight">Flight number</label><input id="md-flight" name="flight" type="text" value="XX123"></div><div class="field"><label for="md-ref">Booking number</label><input id="md-ref" name="ref" type="text" value=""></div><div class="field"><label for="md-pid">ID number (optional)</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Phone</label><input id="md-phone" name="phone" type="text" value=""></div><fieldset><legend>Which letter</legend><div class="md-checks"><label><input type="checkbox" name="second"> This is a reminder, I've already contacted them</label><label><input type="checkbox" name="en"> Letter in English</label><label><input type="checkbox" name="withlog" checked> Attach the evidence log</label></div></fieldset>
+  </div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Print or save as PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Download Word file</button><button class="btn btn-line" type="button" id="md-copy">📋 Copy the letter</button><button class="btn btn-line" type="button" id="md-clear">🧹 Clear the example</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Your letter"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="pt-ics">📅 Calendar reminder in 45 days</button></p>
+
+  <section class="pt-airport no-print" aria-labelledby="pt-air-h">
+    <h2 id="pt-air-h">🛫 At the airport now? Delay timer and evidence log</h2>
+    <label for="pt-sched">When the flight was supposed to take off</label>
+    <input id="pt-sched" type="datetime-local">
+    <p id="pt-clock" class="pt-clock" role="status"></p>
+    <label for="pt-note">What happened just now? (what they said at the counter, a receipt, a sign)</label>
+    <div class="pt-row"><input id="pt-note" type="text" placeholder="For example: a representative said there's a problem with the plane"><button class="btn btn-gold" type="button" id="pt-add">Add to log</button></div>
+    <ul id="pt-log" class="pt-log"></ul>
+    <p class="md-hint">The log is saved only on your phone, and is added to the letter.</p>
+  </section>
+</div>
+
+<div class="seo-txt no-print">
+<h2>How much compensation do you get for a delayed or canceled flight?</h2>
+<p>The Aviation Services Law, known as the <b>Tibi Law</b>, sets fixed compensation per passenger based on the straight-line distance to the final destination. Amounts are updated for 2026:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Distance</th><th>Compensation per passenger</th></tr></thead><tbody>
+<tr><td>Up to 2,000 km (Larnaca, Athens, Rome)</td><td>1,530 ₪</td></tr><tr><td>2,000 to 4,500 km (Paris, London, Dubai)</td><td>2,450 ₪</td></tr><tr><td>Over 4,500 km (New York, Bangkok)</td><td>3,670 ₪</td></tr></tbody></table></div>
+<p>Compensation is per passenger, including children with a paid ticket. A family of four flying to New York can get more than ₪14,000.</p>
+<h2>Flight delay: what you get after how many hours</h2>
+<h3>After 2 hours</h3><p>Food and drink according to the waiting time, two phone calls and an email or fax, and if an overnight stay is needed – a hotel and transportation.</p>
+<h3>After 5 hours</h3><p>You can choose: a full refund of the ticket, or an alternative flight ticket.</p>
+<h3>After 8 hours</h3><p>The flight is considered canceled, and you're also owed monetary compensation according to the table.</p>
+<h2>Flight cancellation: when there's no compensation</h2>
+<p>There's no monetary compensation if you were notified 14 days or more in advance. There's also none if the notice came 7 to 14 days ahead and you were offered a flight departing up to 2 hours earlier and landing up to 4 hours later, or less than 7 days ahead with a flight departing up to 1 hour earlier and landing up to 2 hours later. If you took an alternative flight that landed with a short delay (2, 3 or 4 hours depending on distance), the airline may cut the compensation in half. Even when there's no compensation, you're still entitled to the refund or the alternative flight.</p>
+<h2>Special circumstances and war</h2>
+<p>The airline is exempt from compensation when the cancellation was caused by circumstances beyond its control that it couldn't prevent, by a protected strike, or to avoid desecrating Shabbat or a holiday. For some periods of fighting in 2023 and 2024, the law expressly canceled compensation, and the calculator checks those dates. The law also gives the minister authority to add periods by order. As for later operations, such as Operation Rising Lion in 2025, the courts are deliberating and the situation may change – check before you sue.</p>
+<h2>The European law EU261: sometimes better</h2>
+<p>For a flight departing from an EU airport (including Iceland, Norway and Switzerland), or landing there on a European airline, Regulation 261/2004 also applies: 250, 400 or 600 euros, starting from an arrival delay of just 3 hours. The calculator compares and shows both routes. You can't be paid twice for the same flight.</p>
+<h2>How to claim compensation yourself, without a claims company</h2>
+<ol><li>Gather your boarding pass, booking confirmation, messages from the airline and receipts.</li><li>Send a written demand – the letter here is ready to copy, print or save to Word.</li><li>The airline has 45 days to pay.</li><li>Didn't pay? Send a reminder, and if needed, file <a href="/bait/mismachim/tvia-ktana/">Small claim</a>.</li></ol>
+<p>Claims companies take a commission, usually 25% to 35% of the compensation. In a simple case you can do it yourself and keep it all. In a complicated case, it's worth consulting a lawyer.</p>
+<h2>Common mistakes that cost money</h2>
+<ul><li>Accepting a voucher instead of compensation without checking what it's worth and how long it's valid.</li><li>Throwing away receipts for food, hotels and taxis.</li><li>Asking for a "ticket refund" and forgetting there's also separate compensation.</li><li>Waiting years: the statute of limitations on a claim is 4 years from the flight.</li></ul>
+<h2>Flight delayed right now: what to record in the evidence log</h2>
+<p>Enter the original time in the "When was the flight supposed to take off" field, and the clock will show how much time has passed and what you're already entitled to: after two hours, after 5 and after 8. In the meantime, write short lines in the log, each one at the moment it happens. This is what a useful log looks like:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>What happened</th><th>What to write</th></tr></thead><tbody>
+<tr><td>Delay announcement</td><td>Who said it, what reason was given and what the new departure time is</td></tr><tr><td>Asking for food at the counter</td><td>What you asked for and what you got, or whether you were refused</td></tr><tr><td>Out-of-pocket purchase</td><td>What you bought and how much you paid, and keep the receipt</td></tr><tr><td>Actual takeoff</td><td>The time, and after landing the arrival time too</td></tr></tbody></table></div>
+<p>Take photos of the departure board and of the messages on your phone. When the option to attach the log is checked, the lines go into the demand letter in order, so you don't have to reconstruct them from memory weeks later. After sending the letter, tap the reminder for the log in 45 days, to check whether payment has arrived.</p>
+<h2>More helpful tools</h2>
+<ul><li><a href="/kelim/mismach/bitul-iska/">Cancellation letter</a> – to cancel a package, subscription or purchase.</li><li><a href="/bait/mismachim/tvia-ktana/">Fee calculator and small claim draft</a>.</li><li><a href="/kelim/tiyulim/zman-tisa/">Flight time</a> To destinations from Tel Aviv.</li><li><a href="/kelim/tiyulim/hotzaot/">Splitting trip expenses</a>: who pays whom.</li><li><a href="/kelim/mismach/">All document generators</a>.</li><li><a href="/kelim/machshev/chatima/">Sign a PDF</a> On your phone.</li></ul>
+<p class="md-hint">Sources: Aviation Services Law (Compensation and Assistance for Flight Cancellation or Change of Conditions), 5772-2012; Regulation (EC) 261/2004. Checked on December 26, 2026. The calculator gives an estimate and is not legal advice.</p>
+
+<h2>Questions and answers</h2>
+<h3>How many hours of delay entitle you to monetary compensation?</h3>
+<p>Under Israeli law, a delay of 8 hours or more counts as a cancellation and entitles you to compensation. Under European law, when it applies, a delay of 3 hours on arrival is enough.</p>
+<h3>Does a foreign airline have to pay under the Tibi Law?</h3>
+<p>Yes. The law applies to a flight from Israel or to Israel, on a foreign airline too, and also with a stopover.</p>
+<h3>How long do you have to sue?</h3>
+<p>The limitation period under the law is 4 years. It's best to contact them in writing as early as possible, while the documents are still available.</p>
+<h3>The airline gave me a voucher. Does that close the matter?</h3>
+<p>Not necessarily. Check whether you signed a waiver. A voucher can replace a refund or compensation only if you agreed to it.</p>
+<h3>The flight was canceled because of the war. Am I entitled to anything?</h3>
+<p>A refund or an alternative flight – yes. Monetary compensation depends on the date and the circumstances: in some periods the law canceled it, and in others the courts decide case by case.</p>
+<h3>Do I need a claims company to get compensation?</h3>
+<p>No. You can send the letter yourself, and if they don't pay – file a small claim. That way you pay no commission.</p>
+<h3>Are my details sent to the website?</h3>
+<p>No. Everything happens on your phone or computer. The evidence log is saved only with you.</p>
+<h3>How do you attach the evidence log to the letter?</h3>
+<p>Write each event in the log field and tap to add it to the log. When the box for attaching the evidence log is checked, the lines appear in the letter with their times.</p>
+</div>

@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "bait",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_mismachim_pt",
+ "title": "Passaporte, carteira de motorista e vencimento do seguro com lembretes",
+ "description": "Validade do passaporte, carteira de motorista, vistoria do carro e seguro em uma lista: veja quando vence cada documento da casa e adicione um lembrete no Google Agenda ou no iPhone um mês antes. Também garantias de produtos. Sem números de identidade, fica salvo somente no celular. Grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como lembrar quando o passaporte vence?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Informe a data na lista e adicione um lembrete no calendário. Ele chega com um mês de antecedência.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso informar um número de documento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Só o nome do documento e a data de vencimento.\"}}, {\"@type\": \"Question\", \"name\": \"Posso registrar garantias de produtos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, e também seguros, vistoria do carro, autorização de estacionamento e assinaturas ou contratos.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela fica salva apenas no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Onde vejo a data de vencimento do passaporte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A data de vencimento está impressa na página de dados do passaporte, ao lado da foto. Informe-a aqui uma vez, e o lembrete chega com um mês de antecedência. Alguns países exigem passaporte válido por pelo menos seis meses, então confira com antecedência o seu destino.\"}}]}</script>",
+ "og_title": "Quando vence o passaporte? Documentos da casa em um só lugar",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documentos da casa",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Documentos da casa: vencimento do passaporte, da carteira e do seguro</h1>
+  <p class="sub">Passaportes, carteiras de motorista, seguros e garantias. Veja o que está para vencer e receba um lembrete no calendário com um mês de antecedência.</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <h2>Adicionar um documento <small>Toque em um, ou digite o seu nome</small></h2>
+    <div class="chips" id="ms-presets">
+      <button type="button" class="chip" data-pre="Passaporte">🛂 Passaporte</button>
+      <button type="button" class="chip" data-pre="Carteira de habilitação">🚗 Carteira de motorista</button>
+      <button type="button" class="chip" data-pre="Licenciamento do carro (teste)">🔧 Vistoria do carro</button>
+      <button type="button" class="chip" data-pre="Seguro do carro">🛡️ Seguro do carro</button>
+      <button type="button" class="chip" data-pre="Seguro residencial">🏠 Seguro residencial</button>
+      <button type="button" class="chip" data-pre="Seguro saúde / de vida">❤️ Plano de saúde</button>
+      <button type="button" class="chip" data-pre="Carteira de identidade">🪪 Carteira de identidade</button>
+      <button type="button" class="chip" data-pre="Garantia do produto">🧾 Garantia do produto</button>
+      <button type="button" class="chip" data-pre="Autorização de estacionamento">🅿️ Autorização de estacionamento</button>
+      <button type="button" class="chip" data-pre="Assinatura / contrato">📄 Assinatura ou contrato</button>
+    </div>
+    <form class="ms-form box" id="ms-form">
+      <label>Qual é o documento? <input id="ms-n" type="text" maxlength="50" placeholder="Ex.: passaporte, garantia da geladeira"></label>
+      <label>De quem é? <span>(opcional)</span> <input id="ms-who" type="text" maxlength="30" placeholder="Pai, Noa, o carro branco"></label>
+      <label>Válido até <input id="ms-exp" type="date"></label>
+      <label>Onde está? <span>(opcional)</span> <input id="ms-where" type="text" maxlength="60" placeholder="Gaveta da sala, uma pasta do Drive"></label>
+      <div class="tools" style="margin-top:.3rem;justify-content:flex-start">
+        <button class="btn btn-gold btn-sm" type="submit" id="ms-save">Adicionar à lista</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-cancel">Limpar</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-del" hidden>Excluir</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:.4rem">Não digite números de documento ou de apólice aqui. Só um nome e uma data bastam para o lembrete.</p>
+
+    <h2>A lista <small id="ms-sum"></small></h2>
+    <ul class="ms-list" id="ms-list"></ul>
+    <p class="muted" style="margin-top:.4rem">Toque em um documento para abri-lo e editar. O lembrete é marcado para um mês antes do vencimento do documento.</p>
+    <div class="tools">
+      <a class="btn btn-gold btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie o que precisa ser renovado</a>
+      <button class="btn btn-line btn-sm" type="button" id="ms-print">🖨️ Imprimir a lista</button>
+    </div>
+  </div>
+  <div class="paper print-me print-only">
+    <h3>📁 Documentos da casa</h3>
+    <table><tr><th>Documento</th><th>De quem</th><th>Válido até</th><th>Onde</th></tr><tbody id="ms-print-list"></tbody></table>
+    <p class="ft">hakelim.com/bait</p>
+  </div>
+  <p class="disclaimer no-print">A lista fica salva somente neste celular e não é enviada para lugar nenhum.</p>
+  <p class="k-next no-print">💾 Tudo fica salvo somente neste celular. Vai trocar de celular, ou quer também no seu computador? <a class="gold" href="/bait/#gibui">Faça backup de todas as ferramentas do lar em um clique ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Todos os documentos da casa em um só lugar: o que está para vencer e um lembrete no calendário com um mês de antecedência. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lembretes de renovação para passaporte, carteira e seguro</h2>
+  <p>Você descobre que o passaporte venceu uma semana antes do voo, ou que a vistoria do carro expirou e o seguro não foi renovado. Aqui todos os seus documentos da casa estão em uma lista: passaportes, carteiras de motorista, vistoria do carro, seguros, carteiras de identidade, garantias de produtos e autorização de estacionamento.</p>
+  <h3>Um lembrete com um mês de antecedência</h3>
+  <p>Informe o que é o documento, de quem é e até quando é válido, e adicione um lembrete no Google Agenda ou no iPhone um mês antes do vencimento. Você também pode anotar onde ele está em casa.</p>
+  <h3>Nada de números sensíveis</h3>
+  <p>Não digite números de documento ou de apólice aqui, só um nome e uma data bastam para o lembrete. Envie para o seu parceiro o que precisa ser renovado, ou imprima. A lista fica salva somente no seu celular. Mais para o seu dinheiro: <a class="gold" href="/kesef/mismachim/">Organizador de documentos financeiros</a>.</p>
+  <h2>Validade do passaporte: confira antes de reservar um voo</h2>
+  <p>A data de vencimento está impressa na página de dados do passaporte. Antes de reservar um voo, confira a validade de todos da família, porque os passaportes das crianças costumam ser emitidos por um período menor, e é fácil deixar passar. Alguns países exigem passaporte válido por pelo menos seis meses, então confira também para o seu destino. Quando tudo estiver registrado aqui, o lembrete chega com um mês de antecedência, e há tempo para renovar sem estresse.</p>
+  <h2>Carteira de motorista, vistoria do carro e seguro: o que mais vence</h2>
+  <p>Não só passaportes. Carteira de motorista, vistoria do carro, seguro do carro e da casa, autorização de estacionamento, assinatura ou contrato, e a garantia de um produto que você comprou: cada um tem sua própria data. Toque no tipo de documento, escreva de quem é e até quando vale, e você também pode anotar onde ele está em casa. A lista mostra o que está para vencer.</p>
+  <h3>Por que é grátis e sem cadastro</h3>
+  <p>Uma lista assim é um assunto privado da família. Por isso não há cadastro, nem anúncios, e a lista não é enviada para lugar nenhum. Você pode imprimir, ou enviar para o seu parceiro só o que precisa ser renovado. Vai trocar de celular? Você pode salvar todas as ferramentas da casa com um toque.</p>
+  <p>Mais para a casa: <a class="gold" href="/bait/mazgan/">Controle remoto do ar-condicionado pelo celular</a>.</p>
+  <p>Documentos para preencher: <a class="gold" href="/bait/mismachim/hatzharat-hon/">Declaração de patrimônio</a>, <a class="gold" href="/bait/mismachim/tzavaa/">Testamento</a>, <a class="gold" href="/bait/mismachim/tvia-ktana/">Ação de pequenas causas</a>, <a class="gold" href="/bait/mismachim/hatzharat-briut/">Declaração de saúde</a>, <a class="gold" href="/bait/mismachim/shtar-chov/">Nota promissória para imprimir</a>, <a class="gold" href="/bait/mismachim/tofes-yarok/">Como preencher o formulário verde da carteira de motorista</a> e <a class="gold" href="/bait/mismachim/tatzhir/">Texto de declaração juramentada com aviso de advogado e assinatura</a>.</p>
+<p>Veja também: <a class="gold" href="/bait/mismachim/tzavaa-hadadit/">Testamento mútuo</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como lembrar quando o passaporte vence?</summary><p>Informe a data na lista e adicione um lembrete no calendário. Ele chega com um mês de antecedência.</p></details>
+  <details><summary>Preciso informar um número de documento?</summary><p>Não. Só o nome do documento e a data de vencimento.</p></details>
+  <details><summary>Posso registrar garantias de produtos?</summary><p>Sim, e também seguros, vistoria do carro, autorização de estacionamento e assinaturas ou contratos.</p></details>
+  <details><summary>Vocês guardam a lista?</summary><p>Não. Ela fica salva apenas no seu celular.</p></details>
+  <details><summary>Onde vejo a data de vencimento do passaporte?</summary><p>A data de vencimento está impressa na página de dados do passaporte, ao lado da foto. Informe-a aqui uma vez, e o lembrete chega com um mês de antecedência. Alguns países exigem passaporte válido por pelo menos seis meses, então confira com antecedência o seu destino.</p></details>
+  <details><summary>Precisa de foto para renovar o passaporte ou para um visto?</summary><p>Em Israel a foto é tirada no escritório da Autoridade de População, mas para o passaporte de outro país, um visto ou certificados você pode preparar uma foto no celular: <a class="gold" href="/kelim/machshev/pasport/">Foto de passaporte online</a>.</p></details>
+  <details><summary>Como conferir a validade do passaporte?</summary><p>O jeito mais simples: a data de validade está impressa na página da foto do passaporte. Digite-a aqui uma vez e receba um lembrete.</p></details>
+  <details><summary>Quanta validade o passaporte precisa ter para viajar de avião?</summary><p>Depende do destino. Muitos países exigem pelo menos seis meses além da data de entrada ou de saída, e alguns aceitam menos. Antes de comprar a passagem, confira os requisitos do país e da companhia aérea.</p></details>
+  <p>Veja também: <a class="gold" href="/bait/mismachim/teudat-nisuin/">Certidão de casamento: como obter uma cópia</a></p>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,153 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "timer_pt",
+ "title": "Temporizador de 20 Minutos para Provas e Cochilos",
+ "description": "Temporizador grátis de 20 minutos com alarme. Ideal para cochilos, pausas para os olhos e provas. Funciona com a tela desligada. Experimente!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto tempo há para cada seção do Exame Psicométrico de Admissão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente cerca de 20 a 25 minutos por seção. Confira o tempo exato nas instruções atuais do National Institute for Testing and Evaluation.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a regra 20-20-20?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A cada 20 minutos de tempo de tela, olhe para algo distante, a cerca de 6 metros, por 20 segundos. É uma recomendação geral para o cansaço visual.\"}}, {\"@type\": \"Question\", \"name\": \"O alarme me acorda de um cochilo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, se o som do seu celular estiver ligado. Se a tela ficar desligada, primeiro ative as \\\"Notificações\\\" nas configurações do cronômetro.\"}}, {\"@type\": \"Question\", \"name\": \"O temporizador continua funcionando com a tela desligada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as \\\"Notificações\\\" nas configurações.\"}}, {\"@type\": \"Question\", \"name\": \"O timer é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.\"}}, {\"@type\": \"Question\", \"name\": \"Posso mudar o tempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Use os botões de tempo no topo, \\\"+ min\\\", ou os campos de horas, minutos e segundos nas configurações.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-pt.js\" defer></script><script src=\"/assets/limudim-shaon-pt.js\" defer></script>",
+ "og_title": "Temporizador de 20 Min – Um Toque para Iniciar, Grátis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Cronômetro",
+   "/limudim/timer/pt/"
+  ],
+  [
+   "temporizador de 20 minutos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>temporizador de 20 minutos</h1>
+  <p class="sub">Vinte minutos, já configurados. Toque em "Iniciar" e ouça um alarme no final.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Qual relógio">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Timer</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Cronômetro</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro de estudo</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Cronômetro">
+    <div class="modes hide-focus" role="group" aria-label="Por quanto tempo">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">Horário</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="1200" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Cronômetro</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Horas</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutos</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">segundos</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Para que é o timer? <span class="opt">(opcional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Por exemplo: o bolo no forno"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Tocar quando o tempo acabar</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">O timer calcula pelo relógio, então o tempo fica certo mesmo se você fechar a página e voltar. Para ouvir o alarme na hora, o mais seguro é deixar a tela ligada. Enquanto o timer está rodando, a página pede para a tela não desligar.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Cronômetro" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Cronômetro</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Volta</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Tela cheia</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar os resultados</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copiar</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Volta" salva um tempo parcial sem parar o cronômetro. O cronômetro continua correndo mesmo se você fechar a página e voltar.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro de estudo" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Por que estou estudando? <span class="opt">(Uma frase sua, mostrada bem na sua frente)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Por exemplo: para ir bem na prova e ajudar as pessoas"></div>
+      <div class="modes" role="group" aria-label="Duração do ciclo">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (dia difícil)</button><button type="button" data-mode="custom">Outro</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutos de estudo</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutos de pausa</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Tempo de estudo</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Ciclos"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Começar a estudar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Pular ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Começar de novo</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Tela de foco (esconde o resto)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Configurações</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Tocar no fim de cada etapa</label>
+        <label><input type="checkbox" id="tm-wake"> Manter a tela ligada enquanto estuda</label>
+        <label><input type="checkbox" id="tm-noise"> Ruído de fundo suave para concentração</label>
+        <label><input type="checkbox" id="tm-auto"> Depois da pausa, começar a estudar automaticamente</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Ativar notificações (mesmo com a tela desligada)</button>
+      <p class="note">Com a tela desligada, o celular às vezes "adormece" a página. O timer calcula pelo relógio, então o tempo fica sempre certo quando você volta. Para ouvir um alarme mesmo com a tela desligada: ative as notificações, e no Android o ruído de fundo também ajuda a manter a página acordada. O mais seguro de tudo: deixe a tela ligada.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Quanto você estudou</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="limud (estudo)" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>Minutos hoje</span></div><div><b id="tm-s-n">0</b><span>Ciclos hoje</span></div><div><b id="tm-s-week">0</b><span>Minutos nesta semana</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Tudo é salvo somente neste dispositivo.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Timer online grátis: qualquer duração, cronômetro, Pomodoro de estudo" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Todas as ferramentas de estudo</a> · Grátis · Sem cadastro</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Mais timers"><a href="/limudim/timer/">⏲ Timer de qualquer duração</a><a href="/limudim/timer/daka/">Timer de 1 minuto</a><a href="/limudim/timer/2-dakot/">Timer de 2 minutos</a><a href="/limudim/timer/3-dakot/">Timer de 3 minutos</a><a href="/limudim/timer/5-dakot/">Timer de 5 minutos</a><a href="/limudim/timer/10-dakot/">Timer de 10 minutos</a><a href="/limudim/timer/15-dakot/">Timer de 15 minutos</a><a href="/limudim/timer/20-dakot/" aria-current="page">temporizador de 20 minutos</a><a href="/limudim/timer/30-dakot/">Timer de 30 minutos</a><a href="/limudim/shaon-etzer/">⏱ Cronômetro</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Cronômetro de 20 minutos: para treino em tempo real</h2>
+  <p>O cronômetro aqui está configurado para 20:00 e começa com um toque. Os números são grandes, o círculo mostra quanto tempo já passou, e um alarme toca no final. O tempo permanece preciso mesmo com a tela desligada ou quando você troca de janela.</p>
+  <h3>Cronômetro para o Exame Psicométrico e outras provas</h3>
+  <p>O mais importante ao treinar para uma prova cronometrada é treinar com um relógio real. A maioria das seções do Exame Psicométrico de Admissão tem um tempo limite curto, geralmente cerca de 20 a 25 minutos por seção; confira o tempo exato de cada seção nas instruções atuais do National Institute for Testing and Evaluation. Pratique uma seção, inicie o cronômetro e não pare no meio. É assim que você aprende a desistir de uma questão que demora demais, e isso vale metade da nota.</p>
+  <h3>Cochilo rápido</h3>
+  <p>Um cochilo de até 20 minutos é considerado uma duração que revigora sem levar ao sono profundo. Para que o alarme toque mesmo com o celular bloqueado, ative as "Notificações" nas configurações do cronômetro.</p>
+  <h3>A regra 20-20-20 para seus olhos</h3>
+  <p>Quem trabalha em frente a uma tela costuma ouvir esta regra: a cada 20 minutos, olhe para algo distante (cerca de 6 metros) por 20 segundos. Este cronômetro lembra você da hora. Toque em "Reiniciar" após cada pausa e comece de novo. Esta é uma recomendação geral, e quem tem algum problema nos olhos deve consultar um oftalmologista.</p>
+  <h3>Em casa</h3>
+  <p>Vinte minutos é aproximadamente o tempo para assar muffins, assar legumes em forno quente ou cozinhar arroz integral na panela de pressão. Para tempos semelhantes, há um <a href="/limudim/timer/15-dakot/">Timer de 15 minutos</a> e <a href="/limudim/timer/30-dakot/">Timer de 30 minutos</a>.</p>
+  <h3>O método de estudo de 20 minutos</h3>
+  <p>Se você tem dificuldade para manter o foco por muito tempo, comece com blocos de 20 minutos de estudo e uma pausa de 5 minutos. Depois de alguns dias, aumente para 25, como no método Pomodoro. O principal é não parar no meio de um bloco: se outro pensamento surgir, anote e volte a estudar.</p>
+  <h3>Uma pausa de tela</h3>
+  <p>Se você passa horas sentado em frente ao computador, pode deixar o cronômetro aberto em uma aba lateral. A cada 20 minutos, ele lembra você de se levantar, alongar as costas e olhar para longe. Depois, reinicie-o e continue.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto tempo há para cada seção do Exame Psicométrico de Admissão?</summary><p>Geralmente cerca de 20 a 25 minutos por seção. Confira o tempo exato nas instruções atuais do National Institute for Testing and Evaluation.</p></details>
+  <details><summary>O que é a regra 20-20-20?</summary><p>A cada 20 minutos de tempo de tela, olhe para algo distante, a cerca de 6 metros, por 20 segundos. É uma recomendação geral para o cansaço visual.</p></details>
+  <details><summary>O alarme me acorda de um cochilo?</summary><p>Sim, se o som do seu celular estiver ligado. Se a tela ficar desligada, primeiro ative as "Notificações" nas configurações do cronômetro.</p></details>
+  <details><summary>O temporizador continua funcionando com a tela desligada?</summary><p>Sim. O tempo é medido pelo relógio do seu aparelho, então, mesmo que a tela desligue ou você troque de aplicativo, a contagem continua correta. Para ouvir o alarme com a tela desligada, ative as "Notificações" nas configurações.</p></details>
+  <details><summary>O timer é grátis?</summary><p>Sim. É grátis, sem cadastro e sem anúncios. Abra a página no celular ou no computador e comece.</p></details>
+  <details><summary>Posso mudar o tempo?</summary><p>Sim. Use os botões de tempo no topo, "+ min", ou os campos de horas, minutos e segundos nas configurações.</p></details>
+</section>
+<!--/seo-txt-->

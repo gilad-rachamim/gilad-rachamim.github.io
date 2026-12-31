@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "herayon_tizmun_tzirim_fr",
+ "title": "Chronomètre de contractions – Essayez-le maintenant",
+ "description": "Minuteur de contractions en un geste : durée, intervalle et alerte. Essayez-le maintenant. Un projet de chesed : gratuit, sans inscription, sans publicité. Résumé à envoyer à votre accompagnant de naissance.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizmun-tzirim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un bon minuteur de contractions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un outil que l'on peut lancer d'un seul geste, qui affiche la durée et l'intervalle sans calcul, et qui ne vous gêne pas avec des publicités ou des inscriptions à un moment stressant. Cette page fait cela dans votre navigateur, gratuitement, sans rien télécharger.\"}}, {\"@type\": \"Question\", \"name\": \"Comment chronométrer correctement les contractions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez au début de la contraction, puis à nouveau à sa fin. La durée de la contraction correspond au temps entre les deux appuis. L'intervalle se mesure du début d'une contraction au début de la suivante, et non de la fin de l'une au début de l'autre.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir que les contractions commencent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une douleur ou une pression qui vient par vagues : elle commence, monte puis diminue, et pendant ce temps le ventre se durcit. Les contractions de travail reviennent à un rythme de plus en plus fréquent, durent de plus en plus longtemps et deviennent plus fortes, et ne disparaissent pas lorsque vous changez de position ou vous reposez. En cas de doute, appelez la maternité.\"}}, {\"@type\": \"Question\", \"name\": \"Quand faut-il partir pour la maternité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il n'existe pas de règle unique. Une règle bien connue est la 5-1-1 : une contraction toutes les cinq minutes, durant environ une minute, qui se poursuit ainsi pendant environ une heure. Certaines maternités conseillent d'attendre la règle 3-2-1 lors d'un premier accouchement, et le NHS britannique conseille d'appeler lorsque les contractions sont toutes les cinq minutes ou moins. Lors d'un deuxième accouchement ou d'un suivant, si vous habitez loin ou si la grossesse est à risque, partez plus tôt. Ce sont les consignes reçues pendant le suivi de grossesse qui comptent.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre les fausses contractions et les contractions de travail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les fausses contractions, aussi appelées contractions de Braxton Hicks, sont irrégulières, ne se renforcent pas avec le temps et s'apaisent parfois avec le repos, la boisson ou un changement de position. Les contractions de travail deviennent régulières, plus longues et plus fortes. Le chronométrage aide à voir le schéma, mais il ne permet pas de poser un diagnostic.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si je ferme la page ou si mon téléphone se verrouille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les contractions enregistrées sont sauvegardées dans le navigateur de l'appareil, et même une contraction en cours continue d'être mesurée depuis son début. Ouvrez la page et vous verrez tout. En navigation privée ou après effacement des données du navigateur, la liste est supprimée.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je envoyer le chronométrage à mon conjoint ou à mon accompagnant de naissance ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton WhatsApp ouvre un message prêt à envoyer avec le nombre de contractions de la dernière heure, la durée et l'intervalle moyens, et les cinq dernières contractions. Vous choisissez à qui l'envoyer. Vous pouvez aussi le copier ou l'imprimer avant de partir.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit et sans inscription ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, illimité, sans inscription et sans publicité. C'est un projet de chesed (bonté), sans but lucratif. Il n'existe pas de version payante ni de fonction verrouillée, et vos contractions ne sont envoyées à aucun serveur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizmun-tzirim-fr.js\" defer></script>",
+ "og_title": "Minuteur de contractions – Gratuit, essayez maintenant",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Grossesse et naissance",
+   "/kelim/herayon/fr/"
+  ],
+  [
+   "Chronomètre de contractions",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Minuteur de contractions en ligne : minuteur gratuit pour l'accouchement</h1>
+  <p class="sub">Appuyez au début d'une contraction puis à sa fin, et voyez la durée, l'intervalle et quand appeler la maternité. Sans installation, sans inscription, sans publicité.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <p class="tz-med"><strong>Ceci n'est pas un avis médical.</strong> Le minuteur ne diagnostique pas le travail. En cas de doute, appelez la maternité ; vous pouvez aussi appeler avant d'atteindre le seuil.</p>
+  <p id="tz-demo-note" class="tz-demo" hidden>Ceci est un exemple : une heure de contractions environ toutes les cinq minutes. Il n'est pas enregistré.</p>
+  <button type="button" id="tz-go">Contraction commencée</button>
+  <p id="tz-clock" aria-hidden="true">0:00</p>
+  <p id="tz-status" role="status" aria-live="polite">Appuyez au moment où la contraction commence.</p>
+  <div class="tz-btns"><button type="button" class="btn btn-line btn-sm" id="tz-cancel" hidden>Annuler cette contraction</button><button type="button" class="btn btn-line btn-sm" id="tz-example">Afficher un exemple complet</button></div>
+  <p id="tz-alert" class="tz-alert" role="alert" hidden></p>
+  <ul class="tz-stats" aria-label="Résumé de la dernière heure">
+    <li><b id="tz-n">0</b>Contractions par heure</li>
+    <li><b id="tz-avgd">–</b>Durée moyenne</li>
+    <li><b id="tz-avgg">–</b>Intervalle moyen</li>
+  </ul>
+  <div class="tz-rule">
+    <label>Alerte lorsque l'intervalle est de <select id="tz-gap"><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option><option value="7">7 minutes</option><option value="10">10 minutes</option></select></label>
+    <label>et la durée <select id="tz-dur"><option value="30">30 secondes</option><option value="45">45 secondes</option><option value="60">1 minute</option></select></label>
+  </div>
+  <div class="tz-wrap" id="tz-table" hidden>
+    <table><caption>Vos contractions, les plus récentes en premier</caption><thead><tr><th scope="col">Début</th><th scope="col">Durée</th><th scope="col">Intervalle</th><th scope="col">Intensité</th><th scope="col">Supprimer</th></tr></thead><tbody id="tz-rows"></tbody></table>
+  </div>
+  <div class="tz-btns" id="tz-tools" hidden>
+    <a class="btn btn-gold btn-sm" id="tz-wa" href="https://wa.me/" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <button type="button" class="btn btn-line btn-sm" id="tz-copy">Copier le résumé</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-print">Imprimer</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-clear">Tout supprimer</button>
+  </div>
+  <div class="tz-urgent">
+    <strong>N'attendez pas le minuteur</strong> et rendez-vous directement à la maternité ou appelez le <a href="tel:101">101</a> si votre poche des eaux se rompt, si vous saignez, si les mouvements du bébé diminuent, si vous avez de la fièvre, une douleur intense qui ne cède pas entre les contractions, des contractions régulières avant la 37e semaine, ou tout sentiment que quelque chose ne va pas.
+  </div>
+  <noscript><p>Pour utiliser le minuteur, activez JavaScript dans votre navigateur.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Comment chronométrer les contractions avec le minuteur</h2>
+<ol>
+<li>Dès que vous sentez la contraction commencer, appuyez sur le grand bouton « Contraction commencée ».</li>
+<li>Quand la vague passe, appuyez sur « Contraction terminée ».</li>
+<li>Recommencez avec la contraction suivante. Le tableau calcule pour vous la durée et l'intervalle.</li>
+<li>Vous pouvez indiquer l'intensité de chaque contraction : légère, modérée ou forte.</li>
+</ol>
+<p>Inutile de retenir des chiffres ou de calculer de tête. Votre accompagnant peut tenir le téléphone et appuyer pendant que vous vous concentrez sur la respiration. Appui par erreur ? Un second appui dans les trois secondes n'est pas enregistré, et vous pouvez supprimer n'importe quelle ligne du tableau.</p>
+
+<h2>Durée et intervalle d'une contraction : quelle différence ?</h2>
+<p><strong>Durée</strong> est la durée de la contraction elle-même, depuis son début jusqu'à sa fin. <strong>Intervalle</strong>, aussi appelé fréquence, est le temps écoulé entre le début d'une contraction et le début de la suivante. Une erreur fréquente consiste à ne mesurer que la pause, ce qui fait paraître les contractions plus espacées qu'elles ne le sont.</p>
+<table class="tz-t"><caption>Exemple de chronométrage</caption><thead><tr><th scope="col">Début</th><th scope="col">Fin</th><th scope="col">Durée</th><th scope="col">Intervalle</th></tr></thead><tbody>
+<tr><td>02:00:00</td><td>02:00:55</td><td>55 secondes</td><td>–</td></tr>
+<tr><td>02:05:10</td><td>02:06:10</td><td>1 minute</td><td>5 minutes et 10 secondes</td></tr>
+<tr><td>02:09:50</td><td>02:10:55</td><td>1 minute et 5 secondes</td><td>4 minutes et 40 secondes</td></tr>
+</tbody></table>
+<p>Les moyennes en haut de la page sont calculées à partir des contractions commencées dans les 60 dernières minutes, afin que les contractions du matin ne brouillent pas la situation actuelle.</p>
+
+<h2>La règle 5-1-1 : quand l'alerte apparaît</h2>
+<p>Une règle bien connue est la 5-1-1 : une contraction toutes les <strong>5</strong> minutes, durant environ<strong>1 minute</strong>, et qui se poursuit ainsi pendant <strong>environ une heure</strong>. Le réglage par défaut du minuteur correspond exactement à cela. Lorsque l'intervalle et la durée atteignent le seuil, un message calme apparaît, et lorsque ce rythme se maintient pendant près d'une heure, un message rouge apparaît pour vous dire d'appeler la maternité.</p>
+<p>Cette règle n'est pas universelle et ne convient pas à tout le monde. <a class="gold" href="https://www.scripps.org/sparkle-assets/documents/labor-and-when-to-go-to-the-hospital.pdf" rel="noopener" target="_blank">Les recommandations du réseau hospitalier Scripps</a> pour un premier accouchement : des contractions toutes les 3 minutes, durant chacune une minute, pendant environ deux heures ; après un accouchement précédent, toutes les 4 ou 5 minutes pendant une heure. <a class="gold" href="https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/" rel="noopener" target="_blank">Le National Health Service britannique (NHS)</a> conseille d'appeler la sage-femme lorsque les contractions sont régulières, toutes les 5 minutes ou moins. Si on vous a dit de partir lorsqu'elles sont espacées de 7 ou 10 minutes, choisissez-le dans le menu et l'alerte s'adaptera. Les consignes de votre médecin ou de votre sage-femme priment sur tout chiffre indiqué ici.</p>
+<p>Deux alertes ne dépendent pas du seuil : une contraction durant deux minutes ou plus, et des contractions espacées de deux minutes ou moins. Dans les deux cas, n'attendez pas. Selon le NHS, demandez une aide urgente lorsqu'une contraction dure plus de deux minutes ou lorsqu'il y a 6 contractions ou plus en dix minutes, et l'alerte ici intervient légèrement plus tôt.</p>
+
+<h2>Les phases de l'accouchement en bref</h2>
+<h3>Phase de début</h3>
+<p>Contractions relativement courtes, espacées, parfois irrégulières. Elle peut durer de nombreuses heures, surtout lors d'un premier accouchement. C'est le moment de se reposer, de manger légèrement, de boire et de prendre une douche ; inutile de chronométrer chaque instant. De temps en temps, chronométrez quelques contractions pour voir si quelque chose a changé.</p>
+<h3>Phase active</h3>
+<p>Les contractions sont rapprochées, longues et fortes, et il est difficile de parler pendant l'une d'elles. C'est là que le chronométrage continu vous aide à décider ; il est généralement temps de partir ou d'être déjà à la maternité.</p>
+<h3>Fausses contractions</h3>
+<p>Elles apparaissent dans les derniers mois, sont irrégulières et ne se renforcent pas. Si le repos, l'eau ou un changement de position les apaisent, il s'agit probablement de celles-ci. Si vous êtes avant la 37e semaine et que les contractions continuent à un rythme régulier, appelez immédiatement.</p>
+
+<h2>À préparer avant la naissance</h2>
+<p>Ouvrez la page une fois à l'avance et ajoutez-la à l'écran d'accueil de votre téléphone, afin qu'elle s'ouvre d'un seul geste, même au milieu de la nuit. Chargez votre téléphone, enregistrez le numéro de la maternité dans vos contacts et préparez votre pièce d'identité, votre carnet de suivi de grossesse et vos résultats d'analyses. À votre arrivée, montrez au personnel le tableau ou l'impression : il répond immédiatement à la question « À quel intervalle et pendant combien de temps ? »</p>
+
+<h2>Plutôt qu'une application de minuteur de contractions</h2>
+<p>Les applications de minuteur de contractions doivent être installées, et certaines contiennent des publicités ou des fonctions payantes. Ici, le minuteur, l'historique, l'alerte, le partage et l'impression sont accessibles à tous. L'écran reste allumé pendant le chronométrage dans les navigateurs qui le permettent. Ce que vous ne trouverez pas ici : la sonnerie lorsque la page est fermée, une version pour montre connectée ou une synchronisation automatique entre deux téléphones. Pour partager avec votre accompagnant de naissance, envoyez un message récapitulatif.</p>
+
+<h2>Confidentialité</h2>
+<p>Il n'y a ni compte ni serveur pour les contractions. La liste n'est enregistrée que dans le navigateur de votre appareil, et « Tout supprimer » l'efface. Les statistiques de fréquentation du site comptent l'utilisation de l'outil, sans les heures, les durées ni les intensités.</p>
+
+<h2>Autres outils pour la grossesse et la naissance</h2>
+<ul><li><a class="gold" href="/kelim/herayon/shavua-37/">37e semaine de grossesse</a></li><li><a class="gold" href="/kelim/herayon/shavua-40/">40e semaine de grossesse</a></li><li><a class="gold" href="/kelim/herayon/tziud-latinok/">Liste de matériel pour bébé</a></li><li><a class="gold" href="/kelim/herayon/machzor/">Calculateur de règles</a></li><li><a class="gold" href="/kelim/herayon/biyutz/">Calculateur d'ovulation</a></li><li><a class="gold" href="/bait/matana/la-yoledet/">Cadeau pour une jeune maman</a></li><li><a class="gold" href="/kelim/herayon/">Tous les outils de grossesse</a></li></ul>
+<p>Les informations ici sont générales et ne constituent pas un avis médical ; le minuteur ne diagnostique pas le travail. Pour toute question, contactez la maternité, votre médecin ou votre sage-femme.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses sur le chronométrage des contractions</h2>
+  <details><summary>Qu'est-ce qu'un bon minuteur de contractions ?</summary><p>Un outil que l'on peut lancer d'un seul geste, qui affiche la durée et l'intervalle sans calcul, et qui ne vous gêne pas avec des publicités ou des inscriptions à un moment stressant. Cette page fait cela dans votre navigateur, gratuitement, sans rien télécharger.</p></details>
+  <details><summary>Comment chronométrer correctement les contractions ?</summary><p>Appuyez au début de la contraction, puis à nouveau à sa fin. La durée de la contraction correspond au temps entre les deux appuis. L'intervalle se mesure du début d'une contraction au début de la suivante, et non de la fin de l'une au début de l'autre.</p></details>
+  <details><summary>Comment savoir que les contractions commencent ?</summary><p>Une douleur ou une pression qui vient par vagues : elle commence, monte puis diminue, et pendant ce temps le ventre se durcit. Les contractions de travail reviennent à un rythme de plus en plus fréquent, durent de plus en plus longtemps et deviennent plus fortes, et ne disparaissent pas lorsque vous changez de position ou vous reposez. En cas de doute, appelez la maternité.</p></details>
+  <details><summary>Quand faut-il partir pour la maternité ?</summary><p>Il n'existe pas de règle unique. Une règle bien connue est la 5-1-1 : une contraction toutes les cinq minutes, durant environ une minute, qui se poursuit ainsi pendant environ une heure. Certaines maternités conseillent d'attendre la règle 3-2-1 lors d'un premier accouchement, et le NHS britannique conseille d'appeler lorsque les contractions sont toutes les cinq minutes ou moins. Lors d'un deuxième accouchement ou d'un suivant, si vous habitez loin ou si la grossesse est à risque, partez plus tôt. Ce sont les consignes reçues pendant le suivi de grossesse qui comptent.</p></details>
+  <details><summary>Quelle différence entre les fausses contractions et les contractions de travail ?</summary><p>Les fausses contractions, aussi appelées contractions de Braxton Hicks, sont irrégulières, ne se renforcent pas avec le temps et s'apaisent parfois avec le repos, la boisson ou un changement de position. Les contractions de travail deviennent régulières, plus longues et plus fortes. Le chronométrage aide à voir le schéma, mais il ne permet pas de poser un diagnostic.</p></details>
+  <details><summary>Que se passe-t-il si je ferme la page ou si mon téléphone se verrouille ?</summary><p>Les contractions enregistrées sont sauvegardées dans le navigateur de l'appareil, et même une contraction en cours continue d'être mesurée depuis son début. Ouvrez la page et vous verrez tout. En navigation privée ou après effacement des données du navigateur, la liste est supprimée.</p></details>
+  <details><summary>Puis-je envoyer le chronométrage à mon conjoint ou à mon accompagnant de naissance ?</summary><p>Oui. Le bouton WhatsApp ouvre un message prêt à envoyer avec le nombre de contractions de la dernière heure, la durée et l'intervalle moyens, et les cinq dernières contractions. Vous choisissez à qui l'envoyer. Vous pouvez aussi le copier ou l'imprimer avant de partir.</p></details>
+  <details><summary>Est-ce vraiment gratuit et sans inscription ?</summary><p>Oui. Gratuit, illimité, sans inscription et sans publicité. C'est un projet de chesed (bonté), sans but lucratif. Il n'existe pas de version payante ni de fonction verrouillée, et vos contractions ne sont envoyées à aucun serveur.</p></details>
+</section>
+<!--/seo-txt-->

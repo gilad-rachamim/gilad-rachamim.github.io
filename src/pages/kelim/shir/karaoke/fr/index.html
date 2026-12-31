@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_karaoke_fr",
+ "title": "Karaoké gratuit : chansons en hébreu via un bot Telegram",
+ "description": "Karaoké gratuit : envoyez à un bot Telegram le nom d'une chanson et obtenez une vidéo de karaoké en hébreu avec les paroles à l'écran, voix du chanteur supprimée ou atténuée. Sans inscription, sans publicité. Essayez !",
+ "head": "<style>\n.ko-hero .btn{font-size:1.2rem;padding:1rem 1.6rem}\n.ko-video{display:block;width:100%;height:auto;max-width:20rem;aspect-ratio:9/16;margin:1.2rem auto 0;border-radius:1.2rem;background:#0e1621;box-shadow:0 8px 30px rgba(0,0,0,.35)}\n.ko-cap{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.5rem}\n.ko-steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.7rem}\n.ko-steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start;color:var(--body);font-size:1.05rem}\n.ko-steps li::before{content:counter(s);flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--cta,var(--gold));color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}\n.ko-sec p{color:var(--body);margin-bottom:.8rem;font-size:1.05rem}\n.ko-cmp{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.98rem}.ko-cmp th,.ko-cmp td{border:1px solid var(--line,#333);padding:.5rem .6rem;text-align:right;color:var(--body);vertical-align:top}.ko-cmp th{color:var(--gold)}\n.ko-end{text-align:center}\n.ko-why ul{list-style:none;padding:0;display:grid;gap:.75rem;margin:.6rem 0 1rem}\n.ko-why li{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line,#333);border-right:4px solid var(--gold);border-radius:.8rem;padding:.8rem .9rem;color:var(--body);font-size:1.03rem;line-height:1.6}\n.ko-why li b{display:block;color:var(--cream,var(--gold));font-size:1.08rem;margin-bottom:.2rem}\n.ko-why .ko-star{border-right-width:6px;background:rgba(201,162,39,.10)}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Il existe du karaoké sur YouTube, alors pourquoi utiliser le bot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"YouTube ne propose de karaoké que pour les chansons que quelqu'un a déjà réalisées, et uniquement sans le chanteur. Le bot propose aussi une version avec le chanteur en fond, discret, qui aide à retrouver la mélodie et à ne pas se perdre. Le bot crée un karaoké pour n'importe quelle chanson, même une qui n'a pas de karaoké sur YouTube, vous pouvez corriger un mot erroné, et il n'y a aucune publicité au milieu de la chanson.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment du karaoké gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Jusqu'à 5 nouvelles chansons par jour gratuitement, et les chansons déjà présentes dans la bibliothèque du bot sont sans limite. Aucune publicité, aucune inscription. Il vous suffit de Telegram.\"}}, {\"@type\": \"Question\", \"name\": \"Comment demander une chanson ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez le bot dans Telegram et envoyez le titre d'une chanson ou un lien YouTube. Quelques minutes plus tard, vous recevez une vidéo karaoké : la musique sans la voix du chanteur, et les paroles à l'écran.\"}}, {\"@type\": \"Question\", \"name\": \"Et si un mot est mal sorti ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sous chaque vidéo, il y a un bouton « Corriger les paroles ». Faites votre correction et obtenez une vidéo corrigée. Les corrections sont gratuites et ne comptent pas comme une chanson.\"}}, {\"@type\": \"Question\", \"name\": \"Il m'est difficile de chanter seul. Y a-t-il une aide ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sous chaque vidéo, il y a une « Version avec la voix du chanteur » : la même chanson, avec le chanteur en fond, discret, pour retrouver facilement la mélodie. Elle est également gratuite.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles chansons puis-je chanter ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presque toute chanson ayant un enregistrement sur YouTube : chansons israéliennes, musique mizrahi, chansons pour enfants, chants de Chabbat et de fêtes, mais aussi des chansons en anglais et dans d'autres langues. Envoyez le titre d'une chanson et le bot la trouve, ou envoyez un lien YouTube.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on chanter le karaoké sur une télévision ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La vidéo que vous recevez du bot est un fichier vidéo ordinaire. Diffusez-la depuis votre téléphone vers une télévision connectée, ou ouvrez Telegram sur un ordinateur relié à la télévision, et chantez sur grand écran.\"}}, {\"@type\": \"Question\", \"name\": \"Dois-je télécharger une appli ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aucune application karaoké nécessaire. Il vous suffit de Telegram, sur téléphone ou ordinateur. Ouvrez le bot et envoyez une chanson.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un partenariat dans le projet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Après 10 chansons, le bot vous invite à devenir partenaire. Le partenariat aide à couvrir les coûts des serveurs, y compris pour les chansons des autres, et débloque le bot sans limite ainsi qu'une soirée karaoké. Ceux qui ne le souhaitent pas continuent à chanter comme d'habitude, gratuitement. Personne n'est laissé de côté.\"}}]}</script>",
+ "og_title": "Karaoké hébreu gratuit – envoyez un nom de chanson et chantez",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Karaoké sur Telegram",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero ko-hero">
+  <h1>Karaoké hébreu gratuit, sur Telegram</h1>
+  <p class="sub">Envoyez le nom d'une chanson et recevez une vidéo de karaoké : la musique sans la voix du chanteur, et les paroles qui défilent à l'écran. Et une chose que vous ne trouverez pas sur YouTube : une version avec la voix du chanteur en arrière-plan, discrète, qui vous aide à chanter.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://t.me/GiladKaraokeBot?start=site_karaoke" target="_blank" rel="noopener" data-mv="karaoke_landing">🎤 Ouvrir le bot sur Telegram</a></div>
+  <a class="no-app" href="/kelim/shir/ulpan/#ul-find" data-mv="karaoke_to_ulpan" style="display:block;max-width:34rem;margin:1rem auto 0;padding:.9rem 1rem;border-radius:14px;background:linear-gradient(135deg,#3b1fd1,#c2178f 55%,#d94f00);color:#fff;font-weight:800;font-size:1.15rem;text-align:center;text-decoration:none">🎙️ Pas de Telegram ? Karaoké et studio d'enregistrement directement sur le site, sans Telegram</a>
+</header>
+<section class="k-sec ko-sec" id="video" aria-labelledby="ko-yt">
+<h2 id="ko-yt">Karaoké et studio d'enregistrement complet : guide complet</h2>
+<p>Une vidéo de quatre minutes vous montre tout : comment obtenir un karaoké pour n'importe quelle chanson, et comment utiliser un studio d'enregistrement complet. Chantez sur la musique d'accompagnement et faites mélanger votre voix avec la musique.</p>
+<div style="position:relative;max-width:44rem;margin:0 auto;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#0e1621"><button type="button" id="ko-play" data-yt="d2bkUdY48pE" aria-label="Lire la vidéo : karaoké gratuit pour n'importe quelle chanson et studio d'enregistrement complet" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0e1621"><img src="https://i.ytimg.com/vi/d2bkUdY48pE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#c00;color:#fff;border-radius:.8rem;padding:.5rem 1.5rem;font-size:1.6rem">▶</span></button></div>
+<script>(function(){var b=document.getElementById("ko-play");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1";f.title="Guide complet : karaoké gratuit pour n'importe quelle chanson et studio d'enregistrement complet";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share";f.allowFullscreen=true;f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";b.replaceWith(f);f.focus();});})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "קריוקי חינם לכל שיר + אולפן הקלטות שלם! מדריך מלא", "description": "מדריך מלא לבוט הקריוקי בטלגרם: שולחים שם של שיר ומקבלים סרטון קריוקי, מוזיקה בלי הקול של הזמר ומילים על המסך. ויש גם אולפן הקלטות שלם: שרים על הפלייבק ומקבלים את הקול שלכם מעורבב עם המוזיקה.", "thumbnailUrl": "https://i.ytimg.com/vi/d2bkUdY48pE/hqdefault.jpg", "uploadDate": "2026-12-07T20:00:00+02:00", "duration": "PT3M59S", "embedUrl": "https://www.youtube-nocookie.com/embed/d2bkUdY48pE", "contentUrl": "https://www.youtube.com/watch?v=d2bkUdY48pE"}</script>
+</section>
+<section class="k-sec ko-sec ko-why" aria-labelledby="ko-cmp">
+  <h2 id="ko-cmp">Il existe du karaoké sur YouTube. Alors qu'est-ce qu'il y a ici qu'on ne trouve pas là-bas ?</h2>
+  <p>Sur YouTube, vous ne trouvez du karaoké que pour les chansons que quelqu'un a déjà pris la peine de faire, et presque toujours dans une seule version : sans aucune voix de chanteur. Le bot crée un karaoké pour la chanson que vous choisissez, et vous offre ce que YouTube ne propose pas :</p>
+  <ul>
+    <li class="ko-star"><b>🎙 Une version avec la voix du chanteur en arrière-plan</b>La même chanson, avec le chanteur qui chante doucement avec vous, comme un ami qui aide sur le côté. Vous entrez ainsi dans la mélodie, vous ne vous perdez pas au milieu d'un couplet, et vous n'avez pas peur d'ouvrir la bouche. Sur YouTube, il y a soit la chanson complète, soit un karaoké sans aucune voix, et presque rien entre les deux.</li>
+    <li><b>🎵 Un karaoké pour toute chanson, même quand YouTube n'en a pas</b>Une chanson sortie cette semaine, une vieille chanson que personne n'a jamais préparée, un niggun ou une chanson pour enfants. Envoyez un nom de chanson ou un lien et obtenez une vidéo de karaoké.</li>
+    <li><b>✏️ Correction des paroles</b>Vous avez repéré un mot faux ? Touchez « Corriger les paroles », corrigez-le et obtenez une vidéo corrigée. Dans la vidéo YouTube de quelqu'un d'autre, vous ne pouvez rien corriger.</li>
+    <li class="no-app"><b>🎉 Une soirée karaoké non-stop</b>Les partenaires du projet ont jusqu'à 6 chansons dans une seule vidéo, avec « Chanson suivante » entre elles. Pas besoin de chercher une nouvelle chanson au milieu de la soirée.</li>
+    <li><b>🚫 Sans publicité</b>Aucune publicité ne coupe la chanson au milieu du refrain.</li>
+  </ul>
+  <table class="ko-cmp">
+    <tr><th></th><th>Le bot karaoké</th><th>Karaoké sur YouTube</th></tr>
+    <tr><td>Difficile d'entrer dans la chanson</td><td>Une version avec la voix du chanteur en arrière-plan</td><td>Rarement</td></tr>
+    <tr><td>Une chanson sans karaoké</td><td>Le bot le crée</td><td>Rien à chanter</td></tr>
+    <tr><td>Paroles inexactes</td><td>Un bouton pour corriger les paroles</td><td>Rien à faire</td></tr>
+    <tr class="no-app"><td>Plusieurs chansons à la suite</td><td>Jusqu'à 6 dans une vidéo (pour les partenaires)</td><td>Chercher chaque chanson à nouveau</td></tr>
+    <tr><td>Publicités</td><td>Aucun</td><td>Oui</td></tr>
+  </table>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-what">
+  <h2 id="ko-what">Ce que fait le bot</h2>
+  <p>Le bot karaoké crée une vidéo karaoké pour n'importe quelle chanson demandée, y compris les chansons en hébreu. Il retire la voix du chanteur, garde la musique et affiche les paroles à l'écran au bon moment. Rien à installer, aucune inscription. Tout se passe dans Telegram, sur votre téléphone ou votre ordinateur.</p>
+  <p>Un mot n'est pas bien sorti ? Sous chaque vidéo, un bouton permet de corriger les paroles. Besoin d'aide pour entrer dans la chanson ? Il existe aussi une version avec la voix du chanteur en fond, discrète. Les deux sont gratuites.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-how">
+  <h2 id="ko-how">Comment l'utiliser, en trois étapes</h2>
+  <ol class="ko-steps">
+    <li><span>Appuyez sur le bouton « Ouvrir le bot sur Telegram », puis sur « Démarrer ».</span></li>
+    <li><span>Envoyez le titre d'une chanson, ou un lien YouTube vers la chanson.</span></li>
+    <li><span>Patientez quelques minutes et recevez une vidéo karaoké prête. Éteignez la lumière, montez le volume et chantez.</span></li>
+  </ol>
+  <p style="margin-top:1rem">Le bot crée une chanson à la fois. Le Chabbat, le bot se repose, et ce qui est envoyé attend la fin du Chabbat.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-songs">
+  <h2 id="ko-songs">Quelles chansons karaoké sont disponibles ?</h2>
+  <p>Il n'y a pas de liste fixe. Presque toute chanson ayant un enregistrement sur YouTube peut devenir un karaoké : chansons israéliennes anciennes et récentes, musique mizrahi, chansons pour enfants, chants de Chabbat et de fêtes, mais aussi des chansons en anglais et dans d'autres langues. Envoyez simplement au bot le titre de la chanson et, si plusieurs chansons portent ce nom, ajoutez aussi le nom du chanteur.</p>
+  <p>Une chanson déjà demandée par quelqu'un est enregistrée dans la bibliothèque du bot, et tous ceux qui la demandent ensuite l'obtiennent instantanément, sans limite.</p>
+  <p>La bibliothèque compte déjà des centaines de chansons prêtes, avec des paroles vérifiées à l'avance : <a class="gold" href="/kelim/shir/karaoke/shirim/">Toutes les chansons karaoké de la bibliothèque</a>, et aussi <a class="gold" href="/kelim/shir/karaoke/chadashim/">Nouvelles chansons karaoké</a>.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-where">
+  <h2 id="ko-where">Karaoké sur votre téléphone, ordinateur ou télévision</h2>
+  <p>La vidéo arrive directement dans votre conversation Telegram et se lit comme n'importe quelle vidéo. Sur téléphone, vous pouvez chanter tout de suite. Sur ordinateur, ouvrez Telegram et passez en plein écran. Pour une soirée entre amis ou en famille, diffusez la vidéo sur votre télévision connectée, ou reliez votre ordinateur à la télévision, et chantez sur grand écran.</p>
+  <p>Vous pouvez aussi enregistrer la vidéo sur votre téléphone et la chanter à nouveau hors ligne.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-free">
+  <h2 id="ko-free">Pourquoi est-ce gratuit ?</h2>
+  <p>Chanter fait du bien à l'âme. J'ai créé ce bot par amour du chant, pour que chacun puisse chanter les chansons qu'il aime, y compris ceux qui n'ont pas les moyens d'acheter un système karaoké.</p>
+  <p>Chaque nouvelle chanson coûte un vrai prix en serveurs cloud. C'est pourquoi il existe un quota quotidien : jusqu'à 5 nouvelles chansons par jour, gratuitement. Une chanson déjà demandée par quelqu'un est enregistrée dans la bibliothèque et offerte à tous ceux qui la demandent ensuite, sans limite.</p>
+  <p class="no-app">Après 10 chansons, le bot vous invite à devenir partenaire du projet. Le partenariat couvre les coûts cloud, y compris pour les chansons des autres, et débloque le bot sans limite. Ceux qui ne le souhaitent pas ou ne le peuvent pas continuent à chanter comme d'habitude, gratuitement. Personne n'est laissé de côté.</p>
+</section>
+<section class="k-sec" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions et réponses</h2>
+  <details><summary>Il existe du karaoké sur YouTube, alors pourquoi utiliser le bot ?</summary><p>YouTube ne propose de karaoké que pour les chansons que quelqu'un a déjà réalisées, et uniquement sans le chanteur. Le bot propose aussi une version avec le chanteur en fond, discret, qui aide à retrouver la mélodie et à ne pas se perdre. Le bot crée un karaoké pour n'importe quelle chanson, même une qui n'a pas de karaoké sur YouTube, vous pouvez corriger un mot erroné, et il n'y a aucune publicité au milieu de la chanson.</p></details>
+  <details><summary>Est-ce vraiment du karaoké gratuit ?</summary><p>Oui. Jusqu'à 5 nouvelles chansons par jour gratuitement, et les chansons déjà présentes dans la bibliothèque du bot sont sans limite. Aucune publicité, aucune inscription. Il vous suffit de Telegram.</p></details>
+  <details><summary>Comment demander une chanson ?</summary><p>Ouvrez le bot dans Telegram et envoyez le titre d'une chanson ou un lien YouTube. Quelques minutes plus tard, vous recevez une vidéo karaoké : la musique sans la voix du chanteur, et les paroles à l'écran.</p></details>
+  <details><summary>Et si un mot est mal sorti ?</summary><p>Sous chaque vidéo, il y a un bouton « Corriger les paroles ». Faites votre correction et obtenez une vidéo corrigée. Les corrections sont gratuites et ne comptent pas comme une chanson.</p></details>
+  <details><summary>Il m'est difficile de chanter seul. Y a-t-il une aide ?</summary><p>Oui. Sous chaque vidéo, il y a une « Version avec la voix du chanteur » : la même chanson, avec le chanteur en fond, discret, pour retrouver facilement la mélodie. Elle est également gratuite.</p></details>
+  <details><summary>Quelles chansons puis-je chanter ?</summary><p>Presque toute chanson ayant un enregistrement sur YouTube : chansons israéliennes, musique mizrahi, chansons pour enfants, chants de Chabbat et de fêtes, mais aussi des chansons en anglais et dans d'autres langues. Envoyez le titre d'une chanson et le bot la trouve, ou envoyez un lien YouTube.</p></details>
+  <details><summary>Peut-on chanter le karaoké sur une télévision ?</summary><p>Oui. La vidéo que vous recevez du bot est un fichier vidéo ordinaire. Diffusez-la depuis votre téléphone vers une télévision connectée, ou ouvrez Telegram sur un ordinateur relié à la télévision, et chantez sur grand écran.</p></details>
+  <details><summary>Dois-je télécharger une appli ?</summary><p>Aucune application karaoké nécessaire. Il vous suffit de Telegram, sur téléphone ou ordinateur. Ouvrez le bot et envoyez une chanson.</p></details>
+  <details class="no-app"><summary>Qu'est-ce qu'un partenariat dans le projet ?</summary><p>Après 10 chansons, le bot vous invite à devenir partenaire. Le partenariat aide à couvrir les coûts des serveurs, y compris pour les chansons des autres, et débloque le bot sans limite ainsi qu'une soirée karaoké. Ceux qui ne le souhaitent pas continuent à chanter comme d'habitude, gratuitement. Personne n'est laissé de côté.</p></details>
+</section>
+<section class="k-sec ko-end" aria-labelledby="ko-go">
+  <h2 id="ko-go">Prêt à chanter ?</h2>
+  <p class="lead2">Ouvrez le bot, envoyez une chanson, et chantez en quelques minutes.</p>
+  <div class="actions" style="justify-content:center"><a class="btn btn-gold" href="https://t.me/GiladKaraokeBot?start=site_karaoke" target="_blank" rel="noopener" data-mv="karaoke_landing">🎤 Ouvrir le bot sur Telegram</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Karaoké hébreu gratuit : envoyez au bot sur Telegram le titre d'une chanson et recevez une vidéo karaoké avec les paroles à l'écran :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-ulpan">
+  <h2 id="ko-ulpan">Vous voulez vous enregistrer en train de chanter ?</h2>
+  <p>Enregistrez la vidéo karaoké sur votre téléphone et ouvrez-la dans le <a href="/kelim/shir/ulpan/">Studio d'enregistrement</a>. La vidéo avec les paroles défile devant vous, vous chantez, et le studio nettoie votre voix, corrige les notes fausses et vous renvoie une chanson MP3 finie, que vous gardez. Vous pouvez aussi n'enregistrer que le refrain. Gratuit, directement depuis votre téléphone.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-erev">
+  <h2 id="ko-erev">Vous préparez une soirée karaoké ?</h2>
+  <p>Pour un anniversaire, une fête, une bar mitzvah ou une soirée entre amis : <a href="/kelim/shir/karaoke/erev/">Comment organiser une soirée karaoké à la maison ou en événement, gratuitement</a> – quoi préparer à l'avance et comment se connecter à la télévision.</p>
+</section>
+<section class="k-sec" aria-labelledby="ko-more">
+<h2 id="ko-more">Vous voulez écrire votre propre chanson ?</h2>
+  <p class="lead2">Dans le <a href="/kelim/shir/">« Ma Chanson »</a> Écrivez les paroles, composez, enregistrez et réalisez un clip vidéo, le tout gratuitement.</p>
+  <p>Besoin de préparer un extrait pour un événement ? <a href="/kelim/shir/chituch/">Découpeur de chanson</a> ne garde que la partie qui vous intéresse, et si la chanson est dans une vidéo, <a href="/kelim/shir/mp4-mp3/">Convertisseur MP4 vers MP3</a> extrait la piste audio.</p>
+</section>
+<section class="k-sec">
+  <p>Vous voulez de nouvelles paroles pour un refrain connu avant de chanter ? Faites appel au <a class="gold" href="/kelim/shir/charuzim/">chercheur de rimes en hébreu</a>.</p>
+</section>

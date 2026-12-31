@@ -1,0 +1,69 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "gal102a-geo_fr",
+ "title": "Géométrie analytique : distance, droite et cercle expliqués",
+ "description": "Géométrie analytique : explications et calculatrice pour la distance, le milieu, la pente, la droite et le cercle, avec schéma. Calculez et entraînez-vous.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><link rel=\"stylesheet\" href=\"/assets/gal36.css\"><link rel=\"stylesheet\" href=\"/assets/gal102a.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce que la géométrie analytique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une branche qui décrit des figures géométriques à l’aide de nombres et d’équations dans un repère.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calcule-t-on la distance entre deux points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On soustrait les valeurs de x et les valeurs de y, on met au carré, on additionne et on prend la racine carrée.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’équation d’une droite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"y = mx + b, ou y - y1 = m(x - x1) lorsqu’on donne un point et une pente.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la pente d’une droite perpendiculaire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’opposé de l’inverse : si une droite a pour pente m, une droite perpendiculaire a pour pente -1/m.\"}}, {\"@type\": \"Question\", \"name\": \"Comment écrit-on l’équation d’un cercle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"(x - a)² + (y - b)² = R², où (a, b) est le centre et R le rayon.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je saisir des fractions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tapez 3/4 ou un nombre décimal, y compris négatif.\"}}, {\"@type\": \"Question\", \"name\": \"Comment vérifier qu’un point est sur un cercle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Substituez-le dans l’équation. Si les deux membres sont égaux, il est sur le cercle.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si les deux points sont identiques ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il n’existe alors ni droite unique ni rayon, et la calculatrice affichera un message.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal102a-fr.js\" defer></script>",
+ "og_title": "Géométrie analytique : distance, droite et cercle expliqués",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Accueil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Géométrie analytique : explications et calculatrice</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de chessed (bonté) : gratuit, illimité, sans inscription ni publicité. Et des centaines d'autres outils en cadeau.</p>
+  <p class="sub">Entrez deux points pour obtenir la distance, le milieu, la droite et le cercle, avec un schéma.</p>
+</header>
+
+<section class="k-sec g73" data-g102a="geo">
+<div class="g73-card"><div class="g102a-row"><label class="g73-l">x de A<input class="g73-in" dir="ltr" inputmode="text" value="1" data-x1></label><label class="g73-l">y de A<input class="g73-in" dir="ltr" inputmode="text" value="2" data-y1></label><label class="g73-l">x de B<input class="g73-in" dir="ltr" inputmode="text" value="4" data-x2></label><label class="g73-l">y de B<input class="g73-in" dir="ltr" inputmode="text" value="6" data-y2></label></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-calc >Calculer</button><button type="button" class="g73-b" data-print >Imprimer</button></div><p class="g73-status" data-status aria-live="polite"></p><ul class="g102a-res" data-res></ul><svg class="g102a-svg" viewBox="0 0 300 300" role="img" aria-label="Schéma : les points, la droite et le cercle" data-svg></svg></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu’est-ce que la géométrie analytique ?</h2>
+  <p>La géométrie analytique relie la géométrie à l’algèbre : au lieu de démontrer une propriété uniquement avec un dessin, on place la figure dans un repère, on attribue à chaque point deux nombres (x, y) et on calcule. Une droite devient une équation du premier degré, un cercle une équation du second degré, et une question sur les points d’intersection devient la résolution d’un système d’équations.</p><p>Au lycée, c’est l’un des chapitres centraux, et aussi au premier semestre de l’université. Quiconque maîtrise quelques formules de base peut résoudre la plupart des exercices. Les formules présentées ici sont les fondations, et vous pouvez y injecter des nombres grâce à la calculatrice ci-dessus.</p>
+<h2>Distance entre deux points</h2>
+  <p>La distance entre A(x1, y1) et B(x2, y2) découle du théorème de Pythagore : <b>d = √((x2 - x1)² + (y2 - y1)²)</b>. La différence sur l’axe des x est un côté de l’angle droit, la différence sur l’axe des y est l’autre côté, et la distance est l’hypoténuse.</p><p>Exemple : A(1, 2) et B(4, 6). Les différences sont 3 et 4, donc d = √(9 + 16) = 5. Voir aussi la <a class="gold" href="/limudim/distance/">calculatrice de distance et de milieu</a>.</p>
+<h2>Milieu et partage d’un segment selon un rapport</h2>
+  <p>Le milieu d’un segment est la moyenne de ses extrémités : <b>M = ((x1 + x2)/2 , (y1 + y2)/2)</b>. Dans l’exemple : M = (2,5 ; 4).</p><p>Si un point partage le segment selon le rapport m:n de A vers B, alors P = ((n·x1 + m·x2)/(m+n) , (n·y1 + m·y2)/(m+n)). Avec un rapport 1:1, on retrouve le milieu.</p>
+<h2>Pente</h2>
+  <p>La pente indique de combien la droite monte lorsqu’on avance d’une unité vers la droite : <b>m = (y2 - y1) / (x2 - x1)</b>. Dans l’exemple : m = 4/3.</p><p>Une droite horizontale a une pente de 0. Une droite verticale n’a pas de pente (on diviserait par zéro), et son équation est x = un nombre. Des droites parallèles ont la même pente, et des droites perpendiculaires vérifient m1·m2 = -1. Pour vous entraîner davantage, voir la <a class="gold" href="/limudim/shipua/">calculatrice de pente et d’équation de droite</a>.</p>
+<h2>Équation d’une droite</h2>
+  <p>La forme courante : <b>y = mx + b</b>, où m est la pente et b l’ordonnée à l’origine. Pour trouver une équation à partir d’un point et d’une pente : <b>y - y1 = m(x - x1)</b>.</p><p>Dans l’exemple : y - 2 = (4/3)(x - 1), soit y = (4/3)x + 2/3. Vérification : en remplaçant x par 4, on obtient 6.</p><p>Forme générale : Ax + By + C = 0. Elle est pratique pour calculer la distance d’un point à une droite.</p>
+<h2>Distance d’un point à une droite</h2>
+  <p>Pour la droite Ax + By + C = 0 et le point (x0, y0) : <b>d = |A·x0 + B·y0 + C| / √(A² + B²)</b>. Attention à la valeur absolue, car une distance n’est jamais négative. Dans les exercices sur les triangles, c’est ainsi que l’on calcule la hauteur, puis l’aire : base × hauteur divisé par deux. Vous pouvez aussi utiliser la <a class="gold" href="/limudim/shetach-meshulash/">calculatrice d’aire de triangle</a>.</p>
+<h2>Équation d’un cercle</h2>
+  <p>Un cercle de centre (a, b) et de rayon R : <b>(x - a)² + (y - b)² = R²</b>. Faites attention aux signes : le centre (3, -2) s’écrit (x - 3)² + (y + 2)² = R².</p><p>Forme développée : x² + y² + Dx + Ey + F = 0. Pour trouver le centre et le rayon, on complète le carré : a = -D/2, b = -E/2, R² = a² + b² - F. Si R² est négatif ou nul, il n’existe pas de cercle réel ici.</p><p>Position d’un point : on le substitue dans le membre de gauche. Inférieur à R² signifie à l’intérieur du cercle, égal signifie sur le cercle, supérieur signifie à l’extérieur. La calculatrice vérifie cela pour le point B par rapport au cercle de centre A.</p>
+<h2>Intersection d’une droite et d’un cercle, et de deux droites</h2>
+  <p>Intersection de deux droites : on égalise les deux équations et on résout. Si les pentes sont égales et les valeurs de b différentes, il n’y a pas d’intersection (droites parallèles). Si tout est égal, c’est la même droite.</p><p>Droite et cercle : on substitue y tiré de la droite dans l’équation du cercle, ce qui donne une équation du second degré. Deux solutions : la droite coupe le cercle en deux points. Une seule solution : la droite est tangente. Aucune solution : la droite ne touche pas le cercle. Pour résoudre l’équation, il existe une  <a class="gold" href="/limudim/mishvaa-ribuit/">calculatrice d’équation du second degré</a>.</p><p>La tangente à un cercle en un point est perpendiculaire au rayon en ce point ; la pente de la tangente est donc l’opposé de l’inverse de la pente du rayon.</p>
+<h2>Une méthode pour résoudre les exercices</h2>
+  <ul><li>Esquissez un repère et placez les points, même approximativement.</li><li>Notez ce qui est donné et ce que vous cherchez.</li><li>Choisissez une formule pour chaque étape, et substituez entre parenthèses, surtout en présence de nombres négatifs.</li><li>Vérifiez votre réponse : un point qui doit appartenir à une droite doit vérifier son équation.</li><li>Gardez les réponses sous forme de fractions plutôt que de décimales lorsque c’est possible, pour éviter que les erreurs d’arrondi s’accumulent.</li></ul>
+<h2>Erreurs courantes</h2>
+  <p>Inverser x2-x1 et y1-y2 dans le calcul d’une pente change le signe. Oublier de mettre au carré une expression entière entre parenthèses. Utiliser le centre (-a, -b) au lieu de (a, b) dans l’équation d’un cercle. Diviser par zéro pour une droite verticale. Et pour la distance : oublier de prendre la racine carrée à la fin.</p>
+<h2>Pour aller plus loin</h2>
+  <p>Un exercice d’autocontrôle rapide : A(-1, 3) et B(5, -5). Calculez la distance, le milieu, la pente et l’équation de la droite, puis seulement ensuite saisissez-les dans la calculatrice. La distance doit donner 10, le milieu (2, -1) et la pente moins quatre tiers. Si un résultat ne correspond pas, vérifiez d’abord les signes des nombres négatifs.</p><p>Après les bases viennent la parabole, l’ellipse, le lieu géométrique et les vecteurs. Pour vous entraîner aux formules des examens du bagrut (baccalauréat israélien), ouvrez la  <a class="gold" href="/limudim/nuschaon-matematika/">fiche de formules de mathématiques</a>, et pour vérifier le théorème de Pythagore, la  <a class="gold" href="/limudim/pitagoras/">calculatrice du théorème de Pythagore</a>.</p>
+<h2>Outils associés</h2>
+  <p><a class="gold" href="/limudim/distance/">Distance et milieu</a> · <a class="gold" href="/limudim/shipua/">Pente et équation d’une droite</a> · <a class="gold" href="/limudim/pitagoras/">Théorème de Pythagore</a> · <a class="gold" href="/limudim/mishvaa-ribuit/">Équation du second degré</a> · <a class="gold" href="/limudim/shetach-meshulash/">Aire d'un triangle</a> · <a class="gold" href="/limudim/nuschaon-matematika/">Fiche de formules mathématiques</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’est-ce que la géométrie analytique ?</summary><p>Une branche qui décrit des figures géométriques à l’aide de nombres et d’équations dans un repère.</p></details>
+  <details><summary>Comment calcule-t-on la distance entre deux points ?</summary><p>On soustrait les valeurs de x et les valeurs de y, on met au carré, on additionne et on prend la racine carrée.</p></details>
+  <details><summary>Quelle est la formule de l’équation d’une droite ?</summary><p>y = mx + b, ou y - y1 = m(x - x1) lorsqu’on donne un point et une pente.</p></details>
+  <details><summary>Quelle est la pente d’une droite perpendiculaire ?</summary><p>L’opposé de l’inverse : si une droite a pour pente m, une droite perpendiculaire a pour pente -1/m.</p></details>
+  <details><summary>Comment écrit-on l’équation d’un cercle ?</summary><p>(x - a)² + (y - b)² = R², où (a, b) est le centre et R le rayon.</p></details>
+  <details><summary>Puis-je saisir des fractions ?</summary><p>Oui. Tapez 3/4 ou un nombre décimal, y compris négatif.</p></details>
+  <details><summary>Comment vérifier qu’un point est sur un cercle ?</summary><p>Substituez-le dans l’équation. Si les deux membres sont égaux, il est sur le cercle.</p></details>
+  <details><summary>Que se passe-t-il si les deux points sont identiques ?</summary><p>Il n’existe alors ni droite unique ni rayon, et la calculatrice affichera un message.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.</p></details>
+</section>
+<!--/seo-txt-->
