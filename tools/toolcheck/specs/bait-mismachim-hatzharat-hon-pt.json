@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/hatzharat-hon/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(1) > div:nth-child(2) > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(1) > div:nth-child(2) > div:nth-child(1) > input:nth-child(2)",
+   "value": "5"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(2) > div:nth-child(2) > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(2) > div:nth-child(2) > div:nth-child(1) > input:nth-child(2)",
+   "value": "5"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(3) > div:nth-child(2) > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(3) > div:nth-child(2) > div:nth-child(1) > input:nth-child(2)",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Total de bens: 15 ₪ · Total de dívidas: 0 ₪ · Patrimônio líq"
+ },
+ "inherit": false,
+ "timeout": 20
+}

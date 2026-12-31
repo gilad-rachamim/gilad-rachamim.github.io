@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/eruim/hoshava/pt/",
+ "steps": [
+  {
+   "fill": "#hs-names",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#hs-tname",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hs-tseats",
+   "value": "12"
+  },
+  {
+   "click": "#hs-demo-x"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Convidados 0"
+ },
+ "inherit": false,
+ "timeout": 20
+}

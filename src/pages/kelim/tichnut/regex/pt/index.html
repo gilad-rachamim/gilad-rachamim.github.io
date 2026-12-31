@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_regex_pt",
+ "title": "Testador de Regex em hebraico | Ferramentas de Gilad Rachamim",
+ "description": "Testador de regex em hebraico: digite um padrão e veja trechos, grupos e substituições na hora. Padrões prontos para celular, e-mail e datas de Israel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-word}textarea.tn-code{min-height:7rem;resize:vertical}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.rx-flags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.45rem;color:var(--body);font-size:.92rem;direction:ltr;justify-content:flex-end}.rx-flags label{white-space:nowrap}.rx-slash{direction:ltr;text-align:left;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin-top:.3rem;word-break:break-all}.rx-view mark{background:var(--cta,var(--gold));color:#111;border-radius:3px;padding:0 1px}.rx-list{list-style:none;display:grid;gap:.4rem;margin-top:.6rem}.rx-list li{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment)}.rx-list b{color:var(--gold)}.rx-list code{direction:ltr;font-size:.95rem}.rx-list small{color:var(--muted)}.rx-list div{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--body)}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma expressão regular: um padrão que descreve o texto que você procura, por exemplo \\\"três dígitos, um hífen e sete dígitos\\\". É usada para buscar, validar formulários e substituir textos.\"}}, {\"@type\": \"Question\", \"name\": \"O texto é enviado a um servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O teste roda apenas no seu navegador.\"}}, {\"@type\": \"Question\", \"name\": \"Como encontrar palavras em hebraico com regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Com o intervalo [א-ת]+, que casa uma sequência de letras hebraicas. A ferramenta tem um padrão pronto para palavras em hebraico, e você pode alterá-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o padrão para um celular israelense?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"05\\\\d-?\\\\d{7}: começa com 05, mais um dígito, um hífen opcional e sete dígitos. A ferramenta o tem como padrão pronto.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre * e + em regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"* significa zero ou mais vezes, então ele também casa quando não há caracteres. + significa pelo menos uma vez. Por exemplo, \\\\d* também casa uma string vazia, enquanto \\\\d+ exige pelo menos um dígito.\"}}, {\"@type\": \"Question\", \"name\": \"Por que .* casa demais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque os quantificadores são gananciosos: casam o máximo possível. No texto <b>a</b><b>b</b> o padrão <.*> vai casar a linha inteira. Acrescente um ponto de interrogação, <.*?>, e ele para no primeiro colchete de fechamento.\"}}, {\"@type\": \"Question\", \"name\": \"Como verificar um endereço de e-mail com regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um padrão simples e bom é ^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$: algo sem espaços, um arroba e um ponto depois. Não existe um padrão perfeito para todo endereço válido, então a verificação real é enviar um e-mail de confirmação.\"}}, {\"@type\": \"Question\", \"name\": \"Como buscar um caractere especial, como ponto ou parênteses?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Coloque uma barra invertida antes dele. \\\\. é um ponto literal, \\\\( um parêntese de abertura literal e \\\\$ um cifrão. Sem a barra invertida, o ponto casa qualquer caractere.\"}}, {\"@type\": \"Question\", \"name\": \"O que é (?:...) e por que você precisa dele?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"São parênteses que agrupam sem capturar. Use quando quiser repetir parte de um padrão, por exemplo (?:\\\\d{3}-)+, sem acrescentar mais um $1 ou $2 ao resultado.\"}}, {\"@type\": \"Question\", \"name\": \"A regex em Python é diferente do JavaScript?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A maioria dos padrões é idêntica. As principais diferenças: em Python você substitui com \\\\1 em vez de $1, um grupo nomeado é escrito (?P<name>...), e não existe a flag g, porque re.findall e re.sub já percorrem todas as ocorrências.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-regex-pt.js\" defer></script>",
+ "og_title": "Testador de regex com padrões prontos para Israel",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Testador de regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Testador de Regex em hebraico: teste expressões regulares com explicações</h1>
+  <p class="sub">Digite um padrão e veja na hora o que ele encontra no texto. Com padrões prontos para celulares israelenses, e-mails, datas e hebraico.</p>
+</header>
+<div class="tool">
+  <div class="field"><label for="rx-ready">Padrão pronto</label><select id="rx-ready"><option value="">Escolha um padrão…</option></select></div>
+  <label class="tn-lab" for="rx-p">Padrão</label>
+  <input id="rx-p" class="tn-code" dir="ltr" style="unicode-bidi:normal;text-align:left" type="text" spellcheck="false" autocomplete="off">
+  <div class="rx-flags" id="rx-flags">
+    <label><input type="checkbox" id="rx-fg"> g todas as ocorrências</label>
+    <label><input type="checkbox" id="rx-fi"> i ignorar maiúsculas e minúsculas</label>
+    <label><input type="checkbox" id="rx-fm"> m cada linha</label>
+    <label><input type="checkbox" id="rx-fs"> s o ponto também casa com quebra de linha</label>
+    <label><input type="checkbox" id="rx-fu"> u Unicode</label>
+  </div>
+  <p class="rx-slash" id="rx-slash"></p>
+  <label class="tn-lab" for="rx-t">Texto de teste</label>
+  <textarea id="rx-t" class="tn-code" spellcheck="false" dir="auto"></textarea>
+  <p class="note" id="rx-msg" aria-live="polite"></p>
+  <div class="tn-code rx-view" id="rx-view" dir="auto"></div>
+  <ul class="rx-list" id="rx-list"></ul>
+  <label class="tn-lab"><input type="checkbox" id="rx-rep"> Também substituir</label>
+  <div id="rx-rbox" hidden>
+    <input id="rx-r" class="tn-code" type="text" spellcheck="false" aria-label="Substituir por ($1, $2 permitidos para grupos)">
+    <p class="note">Você pode usar $1, $2 para os grupos entre parênteses.</p>
+    <div class="tn-code" id="rx-out" dir="auto"></div>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="rx-copy">Copiar como código JavaScript</button>
+    <button class="btn btn-line btn-sm" type="button" id="rx-reset">Voltar ao exemplo</button>
+  </div>
+  <p class="disclaimer">O teste usa o motor de regex do JavaScript. Em Python e C++ a maioria dos padrões é idêntica, mas há pequenas diferenças (por exemplo, em grupos nomeados).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Um testador de regex em hebraico, com padrões prontos para celulares israelenses, e-mails e datas. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Testador de expressões regulares em hebraico</h2>
+  <p>Uma expressão regular (regex) é um padrão que procura em um texto: todos os números de telefone de um documento, todos os endereços de e-mail ou cada palavra em hebraico. Digite um padrão aqui e veja na hora o que ele encontra no texto, com uma cor para cada ocorrência.</p>
+  <h3>Padrões prontos para Israel</h3>
+  <p>Celular israelense, e-mail, data e palavras em hebraico. Escolha um padrão, veja como ele é montado e altere como precisar. Especialmente útil quando o texto é misto, hebraico e inglês juntos.</p>
+  <h3>Grupos, flags e substituição</h3>
+  <p>Para cada ocorrência você vê os grupos entre parênteses. Você pode definir flags: g para todas as ocorrências, i para ignorar a diferença entre maiúsculas e minúsculas, m para cada linha, s para que o ponto também case com quebra de linha, e u para Unicode. No modo de substituição use $1 e $2, e no final copie tudo como código JavaScript.</p>
+  <h3>Roda no seu navegador</h3>
+  <p>O teste usa o motor de regex do JavaScript. Em Python e C++ a maioria dos padrões é idêntica, com pequenas diferenças. Mais ferramentas para programadores: <a class="gold" href="/kelim/tichnut/json/">Formatador de JSON</a> e <a class="gold" href="/kelim/tichnut/base64/">Conversor Base64</a>.</p>
+  <h3>Substituição e código pronto</h3>
+  <p>Marque "Também substituir", digite o texto de substituição e veja o resultado na hora. Você pode usar grupos na substituição, por exemplo $1 para o primeiro grupo. "Copiar como código JavaScript" entrega o padrão com suas flags, pronto para colar no seu código.</p>
+  <h3>Símbolos básicos</h3>
+  <p>\d é um dígito, \w é uma letra inglesa ou um dígito, e o ponto é qualquer caractere. + significa uma ou mais vezes, * zero ou mais vezes, e ? opcional. ^ e $ são o início e o fim. Para hebraico use o intervalo [<span lang="he" dir="rtl">א-ת].</span> Tudo roda no navegador, então você pode testar até texto com informações pessoais.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma nova ferramenta</a>.</p>
+  <h3>Regex com hebraico: o que você precisa saber</h3>
+  <p>Para casar letras hebraicas use o intervalo [<span lang="he" dir="rtl">א-ת].</span> A abreviação \w casa apenas letras inglesas, dígitos e sublinhado, então não encontra uma palavra em hebraico. \b (limite de palavra) também não funciona bem com hebraico pelo mesmo motivo. Para um celular israelense serve o padrão 05\d-?\d{7}, e para um código postal de sete dígitos, \d{7}.</p>
+  <h3>As flags</h3>
+  <p><b>g</b> encontra todas as ocorrências, e não só a primeira, <b>i</b> ignora maiúsculas e minúsculas, <b>m</b> faz ^ e $ valerem em cada linha, e<b>s</b> permite que o ponto case também com quebra de linha. Para formatar resultados devolvidos por uma API há <a class="gold" href="/kelim/tichnut/json/">Formatador de JSON</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é regex?</summary><p>Uma expressão regular: um padrão que descreve o texto que você procura, por exemplo "três dígitos, um hífen e sete dígitos". É usada para buscar, validar formulários e substituir textos.</p></details>
+  <details><summary>O texto é enviado a um servidor?</summary><p>Não. O teste roda apenas no seu navegador.</p></details>
+  <details><summary>Como encontrar palavras em hebraico com regex?</summary><p>Com o intervalo [<span lang="he" dir="rtl">א-ת</span>]+, que casa uma sequência de letras hebraicas. A ferramenta tem um padrão pronto para palavras em hebraico, e você pode alterá-lo.</p></details>
+  <details><summary>Qual é o padrão para um celular israelense?</summary><p>05\d-?\d{7}: começa com 05, mais um dígito, um hífen opcional e sete dígitos. A ferramenta o tem como padrão pronto.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Qual é a diferença entre * e + em regex?</summary><p>* significa zero ou mais vezes, então ele também casa quando não há caracteres. + significa pelo menos uma vez. Por exemplo, \d* também casa uma string vazia, enquanto \d+ exige pelo menos um dígito.</p></details>
+  <details><summary>Por que .* casa demais?</summary><p>Porque os quantificadores são gananciosos: casam o máximo possível. No texto &lt;b&gt;a&lt;/b&gt;&lt;b&gt;b&lt;/b&gt; o padrão &lt;.*&gt; vai casar a linha inteira. Acrescente um ponto de interrogação, &lt;.*?&gt;, e ele para no primeiro colchete de fechamento.</p></details>
+  <details><summary>Como verificar um endereço de e-mail com regex?</summary><p>Um padrão simples e bom é ^[^\s@]+@[^\s@]+\.[^\s@]+$: algo sem espaços, um arroba e um ponto depois. Não existe um padrão perfeito para todo endereço válido, então a verificação real é enviar um e-mail de confirmação.</p></details>
+  <details><summary>Como buscar um caractere especial, como ponto ou parênteses?</summary><p>Coloque uma barra invertida antes dele. \. é um ponto literal, \( um parêntese de abertura literal e \$ um cifrão. Sem a barra invertida, o ponto casa qualquer caractere.</p></details>
+  <details><summary>O que é (?:...) e por que você precisa dele?</summary><p>São parênteses que agrupam sem capturar. Use quando quiser repetir parte de um padrão, por exemplo (?:\d{3}-)+, sem acrescentar mais um $1 ou $2 ao resultado.</p></details>
+  <details><summary>A regex em Python é diferente do JavaScript?</summary><p>A maioria dos padrões é idêntica. As principais diferenças: em Python você substitui com \1 em vez de $1, um grupo nomeado é escrito (?P&lt;name&gt;...), e não existe a flag g, porque re.findall e re.sub já percorrem todas as ocorrências.</p></details>
+</section>
+<!--/seo-txt-->

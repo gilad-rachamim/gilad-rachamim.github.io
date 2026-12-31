@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/chayot/oger-sibiri/pt/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(1) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Pronto: 1 de 13 itens."
+ },
+ "inherit": false,
+ "timeout": 20
+}

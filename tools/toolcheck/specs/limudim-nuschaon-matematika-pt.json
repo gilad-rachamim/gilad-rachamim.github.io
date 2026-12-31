@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/nuschaon-matematika/pt/",
+ "steps": [
+  {
+   "fill": "#gal90-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Encontrado:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/bruto-neto/pt/",
+ "steps": [
+  {
+   "fill": "#bn-g",
+   "value": "Ana"
+  },
+  {
+   "click": "#bn-quick > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Salário líquido, aproximadamen"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_kitzbat_zikna_pt",
+ "title": "Calculadora de Pensão por Velhice 2026: quanto você recebe",
+ "description": "Quanto de aposentadoria por velhice você vai receber em 2026? Inclui complementos de antiguidade e de adiamento, cônjuge e teste de renda.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-kitzbat-zikna.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto é a aposentadoria por velhice em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A pensão básica é de ₪1.838 por mês para uma pessoa solteira e ₪2.762 para um casal. A isso soma-se 2% por cada ano de seguro, até 50%, de modo que uma pessoa solteira com 25 ou mais anos de seguro recebe ₪2.757.\"}}, {\"@type\": \"Question\", \"name\": \"Como é calculada a pensão por velhice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma pensão básica, mais o suplemento de antiguidade, o suplemento de adiamento, se houve, e suplementos para cônjuge e filhos. Entre a idade de aposentadoria e 70 anos, a renda do trabalho também é verificada.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos anos são necessários para o suplemento de antiguidade completo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 anos completos de seguro. Cada ano acrescenta 2% da pensão básica, e o suplemento máximo é de 50%.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o teste de renda para a pensão por velhice em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até os 70 anos: uma pessoa solteira com renda do trabalho de até ₪10.113 recebe a pensão integral; até ₪14.402, uma pensão parcial; acima disso, nenhuma. Para um casal: ₪13.484 e ₪20.082. A partir dos 70 anos não há teste de renda.\"}}, {\"@type\": \"Question\", \"name\": \"A pensão de um fundo de pensão reduz a pensão por velhice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O teste de renda considera apenas a renda do trabalho. A pensão de um fundo de pensão não é contada.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o suplemento de adiamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5% da pensão integral, incluindo a antiguidade, por cada ano em que a pensão não foi paga por causa da renda do trabalho após a idade de aposentadoria.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-kitzbat-zikna-pt.js\" defer></script>",
+ "og_title": "Quanto você vai receber de aposentadoria por velhice?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas financeiras – Orçamento | Gilad Rachamim",
+   "/kesef/"
+  ],
+  [
+   "Calculadora de pensão por velhice",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de aposentadoria por velhice 2026</h1>
+  <p class="sub">Escolha sua situação familiar, idade e anos de contribuição e veja quanto o Bituach Leumi paga por mês em aposentadoria por velhice, com o detalhamento.</p>
+</header>
+
+<div class="tool" id="kz-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-status">Estado civil</label><select id="kz-status"><option value="single">Solteiro(a)</option><option value="couple">Com cônjuge dependente</option></select></div>
+    <div class="field"><label for="kz-kids">Meus filhos dependentes</label><select id="kz-kids"><option value="0">Não</option><option value="1">Um filho</option><option value="2">2 ou mais filhos</option></select></div>
+  </div>
+  <div class="field"><label for="kz-age">Minha idade</label><select id="kz-age"><option value="u70">Da idade de aposentadoria até 70</option><option value="70" selected>70 a 79</option><option value="80">80 ou mais</option></select></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="kz-years">Anos completos de cobertura do Seguro Nacional</label><input id="kz-years" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr" aria-describedby="kz-years-h"><small id="kz-years-h">Um ano completo = 12 meses de seguro, mesmo que não sejam consecutivos. Cada ano acrescenta 2%, até 50%.</small></div>
+    <div class="field"><label for="kz-defer">Anos em que a aposentadoria foi adiada</label><input id="kz-defer" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-defer-h"><small id="kz-defer-h">Anos após a idade de aposentadoria em que nenhuma pensão foi paga por causa da renda do trabalho.</small></div>
+  </div>
+  <div class="field" id="kz-inc-f" hidden><label for="kz-inc">Renda mensal bruta do trabalho (₪)</label><input id="kz-inc" type="text" inputmode="decimal" autocomplete="off" value="0" dir="ltr" aria-describedby="kz-inc-h"><small id="kz-inc-h">Somente trabalho, como assalariado ou autônomo. Aposentadoria de fundo de pensão não conta. A partir dos 70 anos não há teste de renda.</small></div>
+  <div class="ns-res" aria-live="polite"><span>Valor mensal estimado da aposentadoria por velhice:</span><br><b class="ns-big" id="kz-total"></b><br><span id="kz-note"></span></div>
+  <table class="ns-tbl kz-tbl"><caption>Detalhamento da aposentadoria integral</caption><tbody id="kz-rows"></tbody><tfoot><tr><th scope="row">Aposentadoria integral</th><td id="kz-full"></td></tr></tfoot></table>
+  <p class="kz-actions"><button type="button" class="btn btn-line btn-sm" id="kz-copy">Copiar o resultado</button> <span id="kz-copied" role="status"></span></p>
+  <p class="disclaimer">Apenas uma estimativa, com base no site do Instituto Nacional de Seguros. A elegibilidade e o valor real são determinados pelo Bituach Leumi. Não é aconselhamento jurídico.</p>
+  <p class="disclaimer">Atualizado para 2026. Atualizaremos os valores de 2027 assim que forem oficialmente publicados.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de aposentadoria por velhice 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/tsua/">📈 Rentabilidade</a> · <a href="/kesef/kranot/">Comparador de fundos</a> · <a href="/kesef/taktziv/">Orçamento</a> · <a href="/kesef/hatzmada/">Indexação</a> · <a href="/kesef/bruto-neto/">💼 Do bruto ao líquido</a> · <a href="/kesef/">Todas as ferramentas financeiras</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de aposentadoria por velhice 2026: quanto o Bituach Leumi paga</h2>
+  <p>A aposentadoria por velhice, que o Bituach Leumi agora chama de pensão para idosos, é paga todo mês a quem atingiu a idade de aposentadoria e cumpriu o período de contribuição exigido. O valor não é igual para todos: parte de uma pensão básica e aumenta conforme os anos de contribuição, os familiares dependentes, a idade e os anos em que você adiou a aposentadoria. A calculadora de aposentadoria por velhice acima soma todas as partes usando os valores em vigor a partir de 1º de janeiro de 2026 e mostra o valor mensal e o detalhamento. É gratuita, sem cadastro, sem login em conta pessoal e sem anúncios.</p>
+  <h2>Quanto é a aposentadoria por velhice em 2026</h2>
+  <p>A pensão básica para uma pessoa solteira é de ₪1.838 por mês. A partir dos 80 anos, o valor para solteiros sobe para ₪1.941. Para um casal, ou seja, uma pensão individual com complemento de cônjuge, são pagos ₪2.762, e para um casal em que o beneficiário tem 80 anos ou mais, ₪2.865. Esses são valores antes dos complementos de antiguidade e de adiamento, por isso a maioria dos beneficiários recebe mais do que o valor básico.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Modo</th><th scope="col">Valor mensal a partir de 1.1.2026</th></tr></thead><tbody><tr><td>Solteiro(a)</td><td>1,838 ₪</td></tr><tr><td>Solteiro(a), 80 anos ou mais</td><td>1,941 ₪</td></tr><tr><td>Casal</td><td>2,762 ₪</td></tr><tr><td>Casal, beneficiário com 80 anos ou mais</td><td>2,865 ₪</td></tr><tr><td>Solteiro(a) com um filho</td><td>2,419 ₪</td></tr><tr><td>Casal com um filho</td><td>3,343 ₪</td></tr><tr><td>Solteiro(a) com 2 ou mais filhos</td><td>3,000 ₪</td></tr><tr><td>Casal com 2 ou mais filhos</td><td>3,924 ₪</td></tr></tbody></table>
+  <h2>Como a aposentadoria por velhice é calculada</h2>
+  <p>O cálculo é feito em etapas. Comece com a pensão básica para uma pessoa solteira. Some o complemento de antiguidade, com base no seu número de anos de contribuição. Se você adiou a aposentadoria além da idade de aposentadoria, some o complemento de adiamento. Depois some o complemento para cônjuge e filhos que são seus dependentes. Se você está entre a idade de aposentadoria e 70 anos e trabalhando, sua renda do trabalho é verificada e, conforme o resultado, a pensão é paga integralmente, parcialmente ou não é paga. A calculadora faz todas essas etapas de uma só vez.</p>
+  <h2>Complemento de antiguidade: 2% por ano de contribuição</h2>
+  <p>Para cada ano completo em que você esteve segurado pelo Bituach Leumi, recebe um complemento de 2% da pensão básica. Um ano completo são 12 meses de seguro, mesmo que não sejam consecutivos. O complemento máximo é de 50%, então após 25 anos de contribuição ele já está completo. Em um exemplo do Bituach Leumi, quem tem 15 anos de contribuição recebe um complemento de 30%. Para uma pessoa solteira com a antiguidade máxima, a pensão é de ₪2.757 por mês (1.838 mais 50%).</p>
+  <h2>Complemento de adiamento: 5% por ano</h2>
+  <p>Se você continuou trabalhando após a idade de aposentadoria e a pensão não foi paga a você por causa da sua renda do trabalho, depois recebe um complemento de adiamento. O complemento é de 5% da pensão integral, incluindo o complemento de antiguidade, para cada ano em que a pensão foi adiada. Assim, quem trabalhou mais três anos com um salário alto terá uma pensão mais alta para o resto da vida a partir dos 70 anos.</p>
+  <h2>Complemento para cônjuge e filhos</h2>
+  <p>Para um cônjuge dependente você recebe um complemento de ₪924 por mês. Para cada filho você recebe ₪581, até dois filhos. Esses complementos dependem da renda do cônjuge e de outras condições do Bituach Leumi, por isso, na calculadora, marque o cônjuge apenas se ele realmente contar como dependente. O complemento de antiguidade é calculado somente sobre a pensão básica, e não sobre os complementos familiares.</p>
+  <h2>Idade de elegibilidade para a aposentadoria por velhice</h2>
+  <p>Para homens, a idade de aposentadoria é 67 anos. Para mulheres, a idade de aposentadoria é definida pela data de nascimento e está subindo gradualmente até 65; uma mulher nascida em janeiro de 1970 ou depois atingirá a idade de aposentadoria aos 65. Da idade de aposentadoria até 70 anos, a pensão depende da renda do trabalho. A partir dos 70 anos, a pensão é paga sem teste de renda, mesmo para quem continua trabalhando com um salário alto.</p>
+  <h2>Teste de renda de 2026: quando a pensão é integral, parcial ou não é paga</h2>
+  <p>Entre a idade de aposentadoria e 70 anos, apenas a renda do trabalho é verificada, não a pensão de fundo de pensão:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Modo</th><th scope="col">Aposentadoria integral</th><th scope="col">Pensão parcial</th><th scope="col">Sem pensão</th></tr></thead><tbody><tr><td>Solteiro(a)</td><td>Até ₪10.113</td><td>₪10.113 a ₪14.402</td><td>Acima de ₪14.402</td></tr><tr><td>Com cônjuge</td><td>Até ₪13.484</td><td>₪13.484 a ₪20.082</td><td>Acima de ₪20.082</td></tr></tbody></table>
+  <p>Para uma pensão parcial, subtraia o limite da sua renda e reduza a pensão integral em 60% da diferença. Em um exemplo do Bituach Leumi, uma pessoa solteira com renda de ₪11.113 e pensão integral de ₪2.757: a diferença é ₪1.000, 60% dela é ₪600, e a pensão parcial é ₪2.157. A pensão parcial não fica abaixo de ₪184.</p>
+  <h2>A aposentadoria por velhice vai aumentar em 2026?</h2>
+  <p>Os valores do Bituach Leumi costumam ser atualizados em 1º de janeiro de cada ano, de acordo com a variação do índice de preços ao consumidor. Os valores da calculadora são os em vigor a partir de 1º de janeiro de 2026. Quando o Bituach Leumi publicar novos valores, eles serão atualizados aqui. Para ver quanto o valor do dinheiro caiu ao longo do tempo, você pode usar a <a href="/kesef/hatzmada/">Calculadora de correção pelo IPC</a>.</p>
+  <h2>Aposentadoria por velhice e aposentadoria por fundo de pensão: coisas diferentes</h2>
+  <p>A aposentadoria por velhice do Bituach Leumi é uma pensão do Estado, paga além da aposentadoria de fundo de pensão ou de previdência. A aposentadoria privada depende do dinheiro poupado, então vale planejar as duas juntas. Você pode verificar como as economias crescem com a <a href="/kesef/tsua/">Calculadora de retorno</a> e em <a href="/kesef/kranot/">Comparador de fundos</a>, e seu orçamento mensal após a aposentadoria com a <a href="/kesef/taktziv/">calculadora de orçamento</a>. Se você ainda está trabalhando, pode ver seu salário líquido com a <a href="/kesef/bruto-neto/">Calculadora de bruto para líquido</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Valores de acordo com o site do <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Shum.aspx" rel="noopener" target="_blank">Instituto Nacional de Seguros: valor da aposentadoria por velhice</a>, a página <a href="https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx" rel="noopener" target="_blank">Complementos de pensão</a>, a página <a href="https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotMewavoda.aspx" rel="noopener" target="_blank">Renda do trabalho</a> e na página do complemento de antiguidade. Foram verificados em 3 de dezembro de 2026. Para um cálculo pessoal exato, há o <a href="https://www.btl.gov.il/Simulators/ziknaCalc/Pages/default.aspx" rel="noopener" target="_blank">simulador do Bituach Leumi</a>.</p>
+  <p>A calculadora é grátis, ilimitada, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Ela faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa sem fins lucrativos de chéssed (bondade).</p>
+<p>Veja também: <a class="gold" href="/kesef/maanak-chimum/">Auxílio para aquecimento de idosos</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto é a aposentadoria por velhice em 2026?</summary><p>A pensão básica é de ₪1.838 por mês para uma pessoa solteira e ₪2.762 para um casal. A isso soma-se 2% por cada ano de seguro, até 50%, de modo que uma pessoa solteira com 25 ou mais anos de seguro recebe ₪2.757.</p></details>
+  <details><summary>Como é calculada a pensão por velhice?</summary><p>Uma pensão básica, mais o suplemento de antiguidade, o suplemento de adiamento, se houve, e suplementos para cônjuge e filhos. Entre a idade de aposentadoria e 70 anos, a renda do trabalho também é verificada.</p></details>
+  <details><summary>Quantos anos são necessários para o suplemento de antiguidade completo?</summary><p>25 anos completos de seguro. Cada ano acrescenta 2% da pensão básica, e o suplemento máximo é de 50%.</p></details>
+  <details><summary>Qual é o teste de renda para a pensão por velhice em 2026?</summary><p>Até os 70 anos: uma pessoa solteira com renda do trabalho de até ₪10.113 recebe a pensão integral; até ₪14.402, uma pensão parcial; acima disso, nenhuma. Para um casal: ₪13.484 e ₪20.082. A partir dos 70 anos não há teste de renda.</p></details>
+  <details><summary>A pensão de um fundo de pensão reduz a pensão por velhice?</summary><p>Não. O teste de renda considera apenas a renda do trabalho. A pensão de um fundo de pensão não é contada.</p></details>
+  <details><summary>O que é o suplemento de adiamento?</summary><p>5% da pensão integral, incluindo a antiguidade, por cada ano em que a pensão não foi paga por causa da renda do trabalho após a idade de aposentadoria.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são salvos?</summary><p>É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

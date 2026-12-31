@@ -1,0 +1,71 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kombinatorika_pt",
+ "title": "Análise combinatória: calcule combinações e permutações",
+ "description": "Análise combinatória sem confusão: uma calculadora de combinações, permutações e arranjos, com passos da solução e exemplos. Calcule agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a diferença entre combinação e arranjo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em um arranjo ou permutação a ordem importa; em uma combinação, não.\"}}, {\"@type\": \"Question\", \"name\": \"O que é n escolhe k?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O número de maneiras de escolher k itens de n quando a ordem não importa e sem repetição.\"}}, {\"@type\": \"Question\", \"name\": \"Por que 0! é igual a 1?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque existe exatamente uma maneira de organizar uma coleção vazia, e isso também mantém as fórmulas corretas.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece quando k é maior que n?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sem repetição não há opções, e o resultado é 0. Com repetição, é possível.\"}}, {\"@type\": \"Question\", \"name\": \"Até que número a calculadora funciona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 1.000 para n e k, com resultado exato.\"}}, {\"@type\": \"Question\", \"name\": \"Como contar as permutações de uma palavra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O fatorial do número de letras, dividido pelo fatorial do número de vezes que cada letra aparece.\"}}, {\"@type\": \"Question\", \"name\": \"Isso serve para a prova de bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É uma ferramenta para conferir e entender. Na prova, você precisa mostrar o seu raciocínio.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o princípio multiplicativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quando você escolhe em etapas, multiplica o número de opções de cada etapa.\"}}, {\"@type\": \"Question\", \"name\": \"É mesmo grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-pt.js\" defer></script><script src=\"/assets/gal101i-pt.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal101i.css\">",
+ "og_title": "Análise combinatória: calcule combinações e permutações",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para estudar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Análise combinatória: calculadora de combinações e permutações</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Responda duas perguntas e receba a fórmula e o resultado.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal101i">
+<div class="g73-card"><div class="g73-card" data-gal101i="kombi"><div class="g101i-grid"><div class="g101i-f"><label class="g73-l" for="g101i-nn">n: quantos itens existem</label><input id="g101i-nn" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="5" data-gal101i-nn></div><div class="g101i-f"><label class="g73-l" for="g101i-kk">k: quantos você escolhe</label><input id="g101i-kk" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="3" data-gal101i-kk></div><div class="g101i-f"><label class="g73-l" for="g101i-order">A ordem importa?</label><select id="g101i-order" class="g73-in" data-gal101i-order><option value="0">Não importa</option><option value="1">Importa</option></select></div><div class="g101i-f"><label class="g73-l" for="g101i-rep">A repetição é permitida?</label><select id="g101i-rep" class="g73-in" data-gal101i-rep><option value="0">Sem repetição</option><option value="1">Com repetição</option></select></div></div><p class="g101i-big" data-gal101i-res aria-live="polite">10 opções</p><ul class="g101i-steps" data-gal101i-steps><li>5! / (3! × 2!) = 10</li></ul><h2 class="g73-h">Permutações de uma palavra</h2><div class="g101i-f"><label class="g73-l" for="g101i-word">Digite uma palavra</label><input id="g101i-word" class="g73-in" type="text" maxlength="100" value="אבבא" data-gal101i-word></div><p class="g101i-big" data-gal101i-wres aria-live="polite">6 arranjos diferentes</p><p class="g101i-src" data-gal101i-wsteps>4! / (2! × 2!)</p></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>O que é análise combinatória</h2>
+  <p>Análise combinatória é o ramo da matemática que conta possibilidades sem listar todas: quantas senhas podem ser criadas, de quantas maneiras pessoas podem ser enfileiradas, quantas comissões podem ser escolhidas em uma turma. Ela é a base dos cálculos de probabilidade: você divide o número de casos favoráveis pelo número total de casos.</p>
+<h2>Duas perguntas que decidem tudo</h2>
+  <p>Antes de escolher uma fórmula, faça duas perguntas. Primeira: a ordem importa? Em uma senha, 12 e 21 são diferentes; em uma comissão, "Dana e Yossi" e "Yossi e Dana" são a mesma comissão. Segunda: o mesmo item pode se repetir? Em um código de cadeado você pode usar o mesmo dígito duas vezes; ao escolher representantes, não pode.</p><table class="g101i-t"><tr><th>Caso</th><th>Fórmula</th><th>n=5, k=3</th></tr><tr><td>Ordem importa, com repetição</td><td>n^k</td><td>125</td></tr><tr><td>Ordem importa, sem repetição</td><td>n! / (n−k)!</td><td>60</td></tr><tr><td>Ordem não importa, sem repetição</td><td>n! / (k!(n−k)!)</td><td>10</td></tr><tr><td>Ordem não importa, com repetição</td><td>(n+k−1)! / (k!(n−1)!)</td><td>35</td></tr></table>
+<h2>O que é fatorial</h2>
+  <p>n fatorial, escrito n!, é o produto de todos os números inteiros de 1 até n. Por exemplo, 5! = 5 × 4 × 3 × 2 × 1 = 120. Por definição, 0! = 1: há uma única maneira de organizar uma coleção vazia. Fatoriais crescem muito rápido, e 20! já é maior que dois bilhões de bilhões. Esta calculadora usa números inteiros grandes, então o resultado é exato até o último dígito.</p>
+<h2>O princípio multiplicativo e o princípio aditivo</h2>
+  <p>Quando você escolhe uma coisa e depois outra, multiplica: 3 camisas e 4 calças dão 12 combinações de roupa. Quando você escolhe uma coisa de um grupo ou de outro, soma: 3 pratos com carne ou 4 pratos com laticínios dão 7 opções para um prato. As palavras "e" e "ou" na pergunta são a pista.</p>
+<h2>Permutações de uma palavra com letras repetidas</h2>
+  <p>De quantas maneiras as letras da palavra "ABBA" podem ser organizadas? Se as quatro letras fossem diferentes, haveria 24 arranjos. Mas trocar as duas letras A de lugar não cria uma nova palavra, e o mesmo vale para as duas letras B. Então você divide: 4! / (2! × 2!) = 6. No campo de palavra acima, a ferramenta conta as letras e mostra a divisão.</p><p>As letras finais do hebraico são contadas aqui como letras separadas, e os espaços não são contados.</p>
+<h2>Exemplos das provas de bagrut (vestibular) e do dia a dia</h2>
+  <ul><li>Pódio: 8 corredores, três lugares. A ordem importa, sem repetição: 8 × 7 × 6 = 336.</li><li>Uma comissão de 3 alunos entre 10: 120.</li><li>Um código de 4 dígitos: 10^4 = 10.000.</li><li>3 bolas de sorvete de 5 sabores, quando a repetição é permitida e a ordem não importa: 35.</li></ul>
+<h2>Erros comuns</h2>
+  <p>O erro comum é multiplicar quando você precisa dividir pelos arranjos internos. Se você escolheu três representantes e nenhum tem função diferente, divida por 3!. Um segundo erro: ignorar uma condição da questão, como "o primeiro deve ser par". Comece pela posição restrita e depois preencha o resto. E um terceiro erro: contar o mesmo caso duas vezes ao somar dois grupos que se sobrepõem.</p><p>Na dúvida, resolva a mesma questão com números pequenos e escreva todas as possibilidades à mão.</p>
+<h2>Continue para probabilidade</h2>
+  <p>Depois da contagem vem a probabilidade. Experimente a <a class="gold" href="/limudim/histabrut-mutnet/">calculadora de probabilidade condicional</a>, ou a <a class="gold" href="/limudim/pirouk-gormim/">ferramenta de fatoração em primos</a> quando você precisar simplificar frações grandes.</p>
+<h2>Como cancelar fatoriais à mão</h2>
+  <p>Você não precisa calcular o fatorial inteiro. Em 10! / 7!, todos os fatores de 7 para baixo aparecem tanto em cima quanto embaixo e se cancelam, restando 10 × 9 × 8 = 720. Então, para escolher 3 de 10 quando a ordem não importa, você divide 720 por 6 e obtém 120. É assim que você pode resolver na prova, mesmo sem uma calculadora sofisticada.</p><p>Outro atalho: escolher 8 de 10 é o mesmo que escolher quais 2 deixar de fora. As duas respostas são 45. Quando k está próximo de n, troque-o por n menos k.</p>
+<h2>Triângulo de Pascal</h2>
+  <p>Os valores de n escolhe k podem ser organizados em um triângulo. Cada linha começa e termina com 1, e cada número do meio é a soma dos dois números acima dele. A quarta linha, contando a partir de zero, é 1, 4, 6, 4, 1: há 6 maneiras de escolher 2 de 4. A soma de cada linha é uma potência de 2, portanto um conjunto de n itens tem 2^n subconjuntos, incluindo o vazio.</p>
+<h2>Uma questão de exemplo, passo a passo</h2>
+  <p>Uma turma tem 6 meninos e 5 meninas. Quantas comissões de 4 alunos têm exatamente 2 meninas? Escolher 2 meninas de 5 pode ser feito de 10 maneiras. Escolher 2 meninos de 6 pode ser feito de 15 maneiras. Você precisa das duas escolhas, então multiplica: 150 comissões.</p><p>E se a questão disser pelo menos uma menina? É mais fácil contar o caso oposto. Todas as comissões: 11 escolhe 4, que dá 330. Comissões sem nenhuma menina: 6 escolhe 4, que dá 15. A diferença, 315, é a resposta. Sempre que a questão disser "pelo menos um", vale a pena verificar essa abordagem.</p>
+<h2>Organizar em fila e em círculo</h2>
+  <p>n pessoas podem ser organizadas em fila de n! maneiras. Em volta de uma mesa redonda, se girar todos não muda a disposição, fixe uma pessoa no lugar e organize as demais: (n−1)! maneiras. Cinco pessoas têm 120 arranjos em fila e 24 em círculo. E quando dois amigos precisam sentar lado a lado, junte-os em uma unidade, organize e depois multiplique por 2 pela ordem interna deles: em uma fila de cinco, isso dá 4! × 2 = 48.</p>
+<h2>Para que tudo isso serve</h2>
+  <p>Contar possibilidades aparece muito além do livro didático. Quantos jogos há em um campeonato de 8 times em que cada par se enfrenta uma vez? Escolha 2 de 8, que dá 28. Quantos apertos de mão há em uma sala com 10 pessoas? 45. Quantos códigos diferentes tem um cadeado de 3 dígitos? 1.000. Em cada uma dessas questões, depois de responder se a ordem importa e se há repetição, o cálculo em si é curto.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a diferença entre combinação e arranjo?</summary><p>Em um arranjo ou permutação a ordem importa; em uma combinação, não.</p></details>
+  <details><summary>O que é n escolhe k?</summary><p>O número de maneiras de escolher k itens de n quando a ordem não importa e sem repetição.</p></details>
+  <details><summary>Por que 0! é igual a 1?</summary><p>Porque existe exatamente uma maneira de organizar uma coleção vazia, e isso também mantém as fórmulas corretas.</p></details>
+  <details><summary>O que acontece quando k é maior que n?</summary><p>Sem repetição não há opções, e o resultado é 0. Com repetição, é possível.</p></details>
+  <details><summary>Até que número a calculadora funciona?</summary><p>Até 1.000 para n e k, com resultado exato.</p></details>
+  <details><summary>Como contar as permutações de uma palavra?</summary><p>O fatorial do número de letras, dividido pelo fatorial do número de vezes que cada letra aparece.</p></details>
+  <details><summary>Isso serve para a prova de bagrut?</summary><p>É uma ferramenta para conferir e entender. Na prova, você precisa mostrar o seu raciocínio.</p></details>
+  <details><summary>O que é o princípio multiplicativo?</summary><p>Quando você escolhe em etapas, multiplica o número de opções de cada etapa.</p></details>
+  <details><summary>É mesmo grátis?</summary><p>Sim. Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

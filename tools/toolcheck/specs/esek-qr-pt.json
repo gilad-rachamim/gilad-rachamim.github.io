@@ -1,0 +1,34 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/esek/qr/pt/",
+ "steps": [
+  {
+   "upload": "#qr-logo",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "fill": "#qr-title",
+   "value": "Ana"
+  },
+  {
+   "fill": "#qr-sub",
+   "value": "Ana"
+  },
+  {
+   "select": "#qr-theme",
+   "value": "black"
+  },
+  {
+   "select": "#qr-size",
+   "value": "square"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Remover o logo"
+ },
+ "inherit": false,
+ "timeout": 20
+}

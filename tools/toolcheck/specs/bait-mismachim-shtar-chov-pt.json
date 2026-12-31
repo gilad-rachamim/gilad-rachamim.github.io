@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/shtar-chov/pt/",
+ "steps": [
+  {
+   "fill": "#g73-dn",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-dz",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-da",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-cn",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-cz",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-sum",
+   "value": "5"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(17) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O rascunho está pronto. Imprim"
+ },
+ "inherit": false,
+ "timeout": 20
+}

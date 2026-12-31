@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_gpu_pt",
+ "title": "Compare GPUs NVIDIA: VRAM, banda e Compute Capability",
+ "description": "Comparação de GPUs NVIDIA: 30 GPUs NVIDIA em um só lugar: GeForce, estação de trabalho e servidor (RTX 3060 a RTX 5090, A100, H100, H200, B200).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.2rem}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gp-cmp{margin-top:1rem;overflow-x:auto}.gp-cmp table{width:100%;border-collapse:collapse;font-size:.92rem}.gp-cmp th,.gp-cmp td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.gp-cmp thead th{color:var(--cream);font-family:var(--serif)}.gp-cmp tbody th{text-align:right;color:var(--muted);font-weight:400}.gp-cmp td{direction:ltr}.gp-cmp td.best{color:var(--gold);font-weight:700}.gp-top{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;color:var(--muted)}.gp-list{list-style:none;display:grid;gap:.5rem;margin-top:.5rem}.gp-list li{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px}.gp-list li.on{border-color:var(--gold)}.gp-list li.empty{display:block;color:var(--muted)}.gp-list button{grid-row:span 2;background:none;border:0;color:var(--gold);font-size:1.5rem;cursor:pointer;align-self:start}.gp-list b{color:var(--cream)}.gp-list small{display:block;color:var(--muted);font-size:.85rem}.gp-list i{display:block;height:.3rem;border-radius:99px;background:var(--gold-soft);margin-top:.35rem}.gp-list dl{grid-column:2;display:grid;grid-template-columns:repeat(4,auto);gap:0 .7rem;font-size:.88rem}.gp-list dt{color:var(--muted);grid-row:1}.gp-list dd{color:var(--parchment);grid-row:2;direction:ltr;text-align:right}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-form,.gp-list,.gp-top{display:none!important}body{background:#fff}.gp-cmp th,.gp-cmp td{color:#000;border-color:#999}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual placa NVIDIA é adequada para rodar IA em casa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do tamanho do modelo. Primeiro veja quanta VRAM você precisa na calculadora e depois filtre aqui pela quantidade de memória.\"}}, {\"@type\": \"Question\", \"name\": \"O que é Compute Capability?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A geração da placa em termos dos recursos que ela suporta. Por exemplo, 8.0 e superior suporta BF16.\"}}, {\"@type\": \"Question\", \"name\": \"Posso comparar várias placas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, até três. Marque ★ em cada uma e a comparação aparece abaixo.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados estão atualizados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Eles vêm das especificações oficiais. Alguns modelos vêm com outra quantidade de memória, então confira o modelo antes de comprar.\"}}, {\"@type\": \"Question\", \"name\": \"Quanta VRAM é preciso para rodar um modelo de linguagem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 2 GB por bilhão de parâmetros em FP16, e meio GB em 4 bits, mais espaço para o contexto. A calculadora \\\"Quanta VRAM você precisa\\\" do site faz esse cálculo com precisão.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"O que importa mais para IA: VRAM ou largura de banda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Primeiro a VRAM, porque sem memória suficiente o modelo simplesmente não cabe. Entre placas que comportam o modelo, a largura de banda define qual responde mais rápido.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-gpu-pt.js\" defer></script>",
+ "og_title": "Qual GPU NVIDIA é ideal para mim? Uma comparação lado a lado",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Comparação de GPUs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparação de GPUs NVIDIA: de casa ao servidor</h1>
+  <p class="sub">Do cartão de casa ao servidor na nuvem. Filtre pelo que você precisa, marque com ★ e compare lado a lado.</p>
+</header>
+<div class="tool">
+  <form class="k-form no-print" id="gp-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="gp-fam">Tipo</label><select id="gp-fam"><option value="all">Todas</option><option value="geforce">GeForce (casa/jogos)</option><option value="pro">Estação de trabalho</option><option value="dc">Servidor / nuvem</option><option value="edge">Jetson (borda)</option></select></div>
+      <div class="field"><label for="gp-min">VRAM mínima</label><select id="gp-min"><option value="0">Tanto faz</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="gp-cc">Capacidade de computação mínima</label><select id="gp-cc"><option value="0">Tanto faz</option><option value="7.5">7.5 (Turing)</option><option value="8">8.0 (Ampere, BF16)</option><option value="8.9">8.9 (Ada, FP8)</option><option value="9">9.0 (Hopper)</option><option value="10">10.0+ (Blackwell)</option></select></div>
+      <div class="field"><label for="gp-sort">Ordenar</label><select id="gp-sort"><option value="vram">Mais VRAM</option><option value="bw">Memória mais rápida</option><option value="gbw">Mais VRAM por watt</option><option value="year">Mais novas</option></select></div>
+    </div>
+    <div class="field"><label for="gp-q">Pesquisar</label><input id="gp-q" type="search" placeholder="ex.: 4090, H100, Ada"></div>
+  </form>
+  <h2 class="tn-h">A comparação</h2>
+  <div class="gp-cmp" id="gp-cmp"></div>
+  <div class="share-row no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="gp-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a comparação</a>
+    <button class="btn btn-line btn-sm" type="button" id="gp-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="gp-reset">Voltar ao exemplo</button>
+  </div>
+  <div class="gp-top"><span>Todas as placas</span><span id="gp-count"></span></div>
+  <ul class="gp-list" id="gp-list"></ul>
+  <p class="disclaimer">Os dados vêm das especificações oficiais da NVIDIA, para a versão comum de cada placa (alguns modelos vêm com outra quantidade de memória). Confira o modelo exato antes de comprar. Compute Capability 8.0 e superior suporta BF16, e 8.9 e superior suporta FP8.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Compare placas NVIDIA lado a lado: VRAM, largura de banda e Compute Capability. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparação de placas de vídeo NVIDIA, da casa ao servidor</h2>
+  <p>30 placas em um só lugar: GeForce para casa, placas de estação de trabalho, servidores como A100, H100, H200 e B200, e também Jetson. Filtre por VRAM mínima e Compute Capability, ordene e marque com ★ até três placas para comparar lado a lado.</p>
+  <h3>O que conferir</h3>
+  <p>Tamanho da memória, largura de banda, consumo, arquitetura e Compute Capability. 8.0 e superior suporta BF16, e 8.9 e superior suporta FP8. Você também pode ordenar por mais VRAM por watt.</p>
+  <p>Os dados vêm das especificações oficiais da NVIDIA, para a versão comum de cada placa. Confira o modelo exato antes de comprar. Mais: <a class="gold" href="/kelim/tichnut/vram/">Quanta VRAM você precisa</a> e <a class="gold" href="/kelim/tichnut/imun/">Tempo e custo de treinamento</a>.</p>
+  <h3>Como escolher uma GPU para IA</h3>
+  <p>Ao trabalhar com modelos, a memória (VRAM) define o que cabe, e a largura de banda define a velocidade com que o modelo responde. Uma placa com mais VRAM roda modelos maiores, e uma placa de geração mais nova suporta formatos como BF16 e FP8, que economizam memória e aceleram o processamento.</p>
+  <h3>GeForce, estação de trabalho ou servidor</h3>
+  <p>As placas GeForce são mais baratas e servem para uso doméstico e jogos. As placas de estação de trabalho costumam ter mais memória e são feitas para trabalho contínuo em computadores profissionais. As placas de servidor, como a H100, são feitas para data centers e nuvem, e geralmente são alugadas por hora.</p>
+  <h3>Compare três placas</h3>
+  <p>Marque ★ ao lado de até três placas e veja-as lado a lado: memória, largura de banda, consumo e geração. Você também pode buscar um modelo pelo nome e imprimir a tabela antes de ir à loja ou pedir um orçamento.</p>
+  <h3>Grátis, sem cadastro</h3>
+  <p>Não há assinatura aqui, nem versão premium, nem anúncios. A ferramenta foi feita como um ato de chéssed, para quem precisar, e roda no seu navegador. A melhor forma de ajudar é enviar o link para alguém que possa economizar tempo, ou <a class="gold" href="/kelim/bakasha/">nos diga o que mais falta</a>.</p>
+  <h3>Largura de banda: por que ela define a velocidade</h3>
+  <p>Quando um modelo de linguagem escreve uma resposta, cada palavra (token) exige ler todos os pesos da memória. Assim, para um único usuário, você pode estimar um teto aproximado: largura de banda dividida pelo tamanho do modelo na memória. Exemplo: uma RTX 4090, com cerca de 1.000 GB/s, e um modelo de 8 bilhões de parâmetros em 4 bits, que ocupa cerca de 5 GB, dão um teto de aproximadamente 200 tokens por segundo. Na prática você obtém menos, mas a proporção entre as placas se mantém. Por isso a H100, com mais de três vezes a largura de banda, é muito mais rápida mesmo quando as duas placas têm memória suficiente.</p>
+  <h3>O que o número de Compute Capability significa na prática</h3>
+  <ul>
+  <li><b>8.0 e 8.6 (Ampere)</b>: A100 e a série RTX 30. Suporte a BF16, importante para um treinamento estável.</li>
+  <li><b>8.9 (Ada)</b>: a série RTX 40 e a L40S. Foi adicionado o suporte a FP8.</li>
+  <li><b>9.0 (Hopper)</b>: H100 e H200, feitas para servidores e treinamento em grande escala.</li>
+  <li><b>10.0 e superior (Blackwell)</b>: B200 e a nova geração.</li>
+  </ul>
+  <p>Bibliotecas como PyTorch e vLLM exigem uma Compute Capability mínima, e versões novas às vezes deixam de suportar placas antigas. Então, antes de comprar uma placa usada de geração anterior, confira se o seu software ainda a suporta.</p>
+  <h3>Erros comuns na comparação</h3>
+  <ul>
+  <li>Comparar a quantidade de núcleos CUDA entre gerações diferentes. Um núcleo de geração mais nova faz mais trabalho, então o número sozinho engana.</li>
+  <li>Esquecer que a versão para notebook de uma placa é outra placa, geralmente com menos memória e menor consumo, mesmo quando o nome é quase igual.</li>
+  <li>Achar que duas placas de 24 GB formam uma placa de 48 GB. Alguns softwares conseguem dividir um modelo entre placas e outros não, e a comunicação entre elas deixa tudo mais lento.</li>
+  <li>Não conferir a fonte de alimentação. Uma placa de 450 watts precisa de uma fonte adequada e dos conectores de energia certos.</li>
+  </ul>
+  <h3>Confira a placa que você já tem</h3>
+  <p>Em um computador com driver NVIDIA, execute no terminal <code>nvidia-smi</code>, e você verá o nome da placa, quanta memória ela tem e quanta está em uso no momento. Com versões mais novas do driver, você também pode obter a Compute Capability: <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Com esses números, volte à tabela e compare-os com a placa que você está considerando. E, depois de escolher a placa, você pode obter <a class="gold" href="/kelim/tichnut/hagdarot/">configurações prontas para Ollama e vLLM</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual placa NVIDIA é adequada para rodar IA em casa?</summary><p>Depende do tamanho do modelo. Primeiro veja quanta VRAM você precisa na calculadora e depois filtre aqui pela quantidade de memória.</p></details>
+  <details><summary>O que é Compute Capability?</summary><p>A geração da placa em termos dos recursos que ela suporta. Por exemplo, 8.0 e superior suporta BF16.</p></details>
+  <details><summary>Posso comparar várias placas?</summary><p>Sim, até três. Marque ★ em cada uma e a comparação aparece abaixo.</p></details>
+  <details><summary>Os dados estão atualizados?</summary><p>Eles vêm das especificações oficiais. Alguns modelos vêm com outra quantidade de memória, então confira o modelo antes de comprar.</p></details>
+  <details><summary>Quanta VRAM é preciso para rodar um modelo de linguagem?</summary><p>Cerca de 2 GB por bilhão de parâmetros em FP16, e meio GB em 4 bits, mais espaço para o contexto. A calculadora "Quanta VRAM você precisa" do site faz esse cálculo com precisão.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>O que importa mais para IA: VRAM ou largura de banda?</summary><p>Primeiro a VRAM, porque sem memória suficiente o modelo simplesmente não cabe. Entre placas que comportam o modelo, a largura de banda define qual responde mais rápido.</p></details>
+</section>
+<!--/seo-txt-->

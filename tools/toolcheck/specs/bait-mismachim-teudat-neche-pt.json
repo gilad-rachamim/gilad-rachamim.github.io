@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/teudat-neche/pt/",
+ "steps": [
+  {
+   "select": "#g97-b",
+   "value": "work"
+  },
+  {
+   "select": "#g97-m",
+   "value": "50"
+  },
+  {
+   "select": "#g97-age",
+   "value": "up"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Incapacidade para o trabalho: "
+ },
+ "inherit": false,
+ "timeout": 20
+}

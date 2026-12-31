@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/psychometri/milim-beanglit/pt/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > label:nth-child(1) > select:nth-child(1)",
+   "value": "2"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > label:nth-child(2) > select:nth-child(1)",
+   "value": "quiz"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Conhecidas 0 de 99 · Para revisar: 0"
+ },
+ "inherit": false,
+ "timeout": 20
+}

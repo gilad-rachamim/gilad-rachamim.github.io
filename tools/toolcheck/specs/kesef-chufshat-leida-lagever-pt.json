@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/chufshat-leida-lagever/pt/",
+ "steps": [
+  {
+   "select": "#g102b-time",
+   "value": "eve"
+  },
+  {
+   "select": "#g102b-week",
+   "value": "6"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Afastamento após o parto: até 09/12/2026"
+ },
+ "inherit": false,
+ "timeout": 20
+}

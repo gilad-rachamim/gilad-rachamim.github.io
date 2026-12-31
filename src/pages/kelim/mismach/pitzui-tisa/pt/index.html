@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "mismach_pitzui_tisa_pt",
+ "title": "Tibi Law: indenização por voo atrasado ou cancelado",
+ "description": "Indenização da Tibi Law por voo atrasado ou cancelado: veja quanto você tem a receber e envie uma carta de cobrança pronta. Sem comissão.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mismach.css\"><link rel=\"stylesheet\" href=\"/assets/chalufot-tisa.css\">",
+ "foot": "<script src=\"/assets/pitzui-tisa-pt.js\" defer></script><script src=\"/assets/mismach-pt.js\" defer></script>",
+ "og_title": "Indenização por voo atrasado – veja o que você tem a receber",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Documentos e contratos",
+   "/kelim/mismach/pt/"
+  ],
+  [
+   "Indenização por voo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tibi Law: calculadora de indenização por voo e carta pronta</h1>
+  <p class="sub">Responda a algumas perguntas, veja quanto você aparentemente tem a receber e gere uma carta de cobrança pronta para a companhia aérea. Grátis, sem comissão.</p>
+</header>
+
+<div class="tool" id="pt-tool">
+  <p class="kd-safe">Já há um exemplo preenchido: um voo de Tel Aviv a Paris atrasado em 9 horas. Altere os dados para os seus.</p>
+  <form class="md-form" id="md-form" autocomplete="off">
+  <fieldset><legend>O que aconteceu com o voo</legend><div class="md-checks" role="radiogroup" aria-label="O que aconteceu com o voo">
+    <label><input type="radio" name="kind" value="delay" checked> ⏰ Atrasado</label>
+    <label><input type="radio" name="kind" value="cancel"> ❌ Cancelado</label>
+    <label><input type="radio" name="kind" value="advance"> ⏪ Antecipado</label>
+    <label><input type="radio" name="kind" value="denied"> 🚫 Me negaram embarque</label></div></fieldset>
+<div class="field"><label for="md-from">De onde você partiu</label><select id="md-from" name="from"></select></div><div class="field"><label for="md-to">Destino final</label><select id="md-to" name="to"></select><p class="md-hint">Para voo com conexão – o último destino</p></div><div class="field"><label for="md-date">Data do voo</label><input id="md-date" name="date" type="date" value="2026-11-15"></div><div class="field"><label for="md-pax">Número de passageiros</label><input id="md-pax" name="pax" type="number" inputmode="decimal" min="0" max="20" step="any" value="2"></div><div class="field" data-k="delay"><label for="md-hours">Atraso na partida, em horas</label><input id="md-hours" name="hours" type="number" inputmode="decimal" min="0" max="200" step="any" value="9"></div><div class="field" data-k="delay"><label for="md-arrdelay">Atraso na chegada (para a lei europeia)</label><input id="md-arrdelay" name="arrdelay" type="number" inputmode="decimal" min="0" max="200" step="any" value=""><p class="md-hint">Pode ser deixado em branco</p></div><div class="field" data-k="cancel"><label for="md-notice">Quantos dias antes do voo você foi avisado do cancelamento</label><input id="md-notice" name="notice" type="number" inputmode="decimal" min="0" max="400" step="any" value="0"><p class="md-hint">0 se você soube no aeroporto</p></div><div class="field" data-k="cancel"><label for="md-alt">Foi oferecido um voo alternativo e você aceitou?</label><select id="md-alt" name="alt"><option value="no" selected>Não</option><option value="yes">Sim</option></select></div><div class="field" data-k="cancel advance"><label for="md-early">Quantas horas antes partiu o voo (ou o alternativo)</label><input id="md-early" name="early" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><div class="field" data-k="cancel"><label for="md-arr">Quantas horas depois pousou o voo alternativo</label><input id="md-arr" name="arr" type="number" inputmode="decimal" min="0" max="200" step="any" value="0"></div><fieldset><legend>Fatores que mudam a resposta</legend><div class="md-checks"><label><input type="checkbox" name="security"> Cancelado por causa de guerra ou fechamento do espaço aéreo</label><label><input type="checkbox" name="special"> A companhia alega circunstâncias excepcionais</label><label><input type="checkbox" name="eucarrier"> Companhia aérea europeia</label><label><input type="checkbox" name="free"> Passagem gratuita ou desconto de funcionário</label></div></fieldset>
+  <fieldset><legend>Dados para a carta</legend><div class="md-form" style="margin:0"><div class="field"><label for="md-name">Nome completo (e nomes dos outros passageiros)</label><input id="md-name" name="name" type="text" value="ישראל ישראלי"></div><div class="field"><label for="md-airline">Companhia aérea</label><input id="md-airline" name="airline" type="text" value="חברת התעופה"></div><div class="field"><label for="md-flight">Número do voo</label><input id="md-flight" name="flight" type="text" value="XX123"></div><div class="field"><label for="md-ref">Número da reserva</label><input id="md-ref" name="ref" type="text" value=""></div><div class="field"><label for="md-pid">Número de identidade (opcional)</label><input id="md-pid" name="pid" type="text" value=""></div><div class="field"><label for="md-phone">Telefone</label><input id="md-phone" name="phone" type="text" value=""></div><fieldset><legend>Qual carta</legend><div class="md-checks"><label><input type="checkbox" name="second"> Este é um lembrete, já entrei em contato com eles</label><label><input type="checkbox" name="en"> Carta em inglês</label><label><input type="checkbox" name="withlog" checked> Anexar o registro de provas</label></div></fieldset>
+  </div></fieldset>
+  </form>
+  <div class="pt-res" id="pt-res" aria-live="polite"></div>
+  <div class="md-btns no-print"><button class="btn btn-gold" type="button" id="md-print">🖨️ Imprimir ou salvar como PDF</button><button class="btn btn-line" type="button" id="md-word">📄 Baixar arquivo Word</button><button class="btn btn-line" type="button" id="md-copy">📋 Copiar a carta</button><button class="btn btn-line" type="button" id="md-clear">🧹 Limpar o exemplo</button></div>
+  <p class="md-msg" id="md-msg" aria-live="polite"></p>
+  <div class="md-warn" id="md-warn" hidden></div>
+  <div class="md-doc" id="md-doc" dir="rtl" aria-label="Sua carta"></div>
+  <p class="md-btns no-print"><button class="btn btn-line" type="button" id="pt-ics">Lembrete no calendário em 45 dias</button></p>
+
+  <section class="pt-airport no-print" aria-labelledby="pt-air-h">
+    <h2 id="pt-air-h">No aeroporto agora? Cronômetro de atraso e registro de provas</h2>
+    <label for="pt-sched">Quando o voo deveria decolar</label>
+    <input id="pt-sched" type="datetime-local">
+    <p id="pt-clock" class="pt-clock" role="status"></p>
+    <label for="pt-note">O que aconteceu agora? (o que disseram no balcão, um recibo, uma placa)</label>
+    <div class="pt-row"><input id="pt-note" type="text" placeholder="Por exemplo: um representante disse que há um problema com o avião"><button class="btn btn-gold" type="button" id="pt-add">Adicionar ao registro</button></div>
+    <ul id="pt-log" class="pt-log"></ul>
+    <p class="md-hint">O registro fica salvo apenas no seu celular e é incluído na carta.</p>
+  </section>
+</div>
+
+<div class="seo-txt no-print">
+<h2>Quanto de indenização você recebe por voo atrasado ou cancelado?</h2>
+<p>A Lei de Serviços de Aviação, conhecida como a <b>Lei Tibi</b>, estabelece uma indenização fixa por passageiro com base na distância em linha reta até o destino final. Os valores foram atualizados para 2026:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>Distância</th><th>Indenização por passageiro</th></tr></thead><tbody>
+<tr><td>Até 2.000 km (Larnaca, Atenas, Roma)</td><td>1,530 ₪</td></tr><tr><td>De 2.000 a 4.500 km (Paris, Londres, Dubai)</td><td>2,450 ₪</td></tr><tr><td>Acima de 4.500 km (Nova York, Bangkok)</td><td>3,670 ₪</td></tr></tbody></table></div>
+<p>A indenização é por passageiro, incluindo crianças com passagem paga. Uma família de quatro pessoas voando para Nova York pode receber mais de ₪ 14.000.</p>
+<h2>Atraso de voo: o que você recebe depois de quantas horas</h2>
+<h3>Após 2 horas</h3><p>Alimentação e bebidas conforme o tempo de espera, duas ligações telefônicas e um e-mail ou fax e, se for necessário pernoitar, hotel e transporte.</p>
+<h3>Após 5 horas</h3><p>Você pode escolher: reembolso integral da passagem ou uma passagem de voo alternativa.</p>
+<h3>Após 8 horas</h3><p>O voo é considerado cancelado, e você também tem direito a indenização em dinheiro conforme a tabela.</p>
+<h2>Cancelamento de voo: quando não há indenização</h2>
+<p>Não há indenização em dinheiro se você foi avisado com 14 dias ou mais de antecedência. Também não há se o aviso veio entre 7 e 14 dias antes e lhe ofereceram um voo com partida até 2 horas antes e chegada até 4 horas depois, ou se o aviso veio com menos de 7 dias de antecedência e o voo oferecido partia até 1 hora antes e chegava até 2 horas depois. Se você aceitou um voo alternativo que chegou com um pequeno atraso (2, 3 ou 4 horas, conforme a distância), a companhia aérea pode reduzir a indenização pela metade. Mesmo quando não há indenização, você continua com direito ao reembolso ou ao voo alternativo.</p>
+<h2>Circunstâncias especiais e guerra</h2>
+<p>A companhia aérea fica isenta de indenização quando o cancelamento foi causado por circunstâncias fora de seu controle que ela não podia evitar, por uma greve protegida ou para evitar a profanação do Shabat ou de um feriado. Para alguns períodos de combates em 2023 e 2024, a lei cancelou expressamente a indenização, e a calculadora verifica essas datas. A lei também dá ao ministro autoridade para acrescentar períodos por meio de portaria. Quanto às operações posteriores, como a Operação Leão Ascendente em 2025, os tribunais estão deliberando e a situação pode mudar. Verifique antes de entrar com uma ação.</p>
+<h2>A lei europeia EU261: às vezes é melhor</h2>
+<p>Para um voo que parte de um aeroporto da UE (incluindo Islândia, Noruega e Suíça), ou que pousa ali em uma companhia europeia, aplica-se também o Regulamento 261/2004: 250, 400 ou 600 euros, a partir de um atraso de chegada de apenas 3 horas. A calculadora compara e mostra as duas vias. Você não pode receber duas vezes pelo mesmo voo.</p>
+<h2>Como pedir a indenização você mesmo, sem empresa de cobrança</h2>
+<ol><li>Reúna seu cartão de embarque, a confirmação da reserva, as mensagens da companhia aérea e os recibos.</li><li>Envie um pedido por escrito. A carta aqui está pronta para copiar, imprimir ou salvar no Word.</li><li>A companhia aérea tem 45 dias para pagar.</li><li>Não pagou? Envie um lembrete e, se necessário, entre com uma ação em <a href="/bait/mismachim/tvia-ktana/">Ação de pequenas causas</a>.</li></ol>
+<p>As empresas de cobrança cobram uma comissão, geralmente de 25% a 35% da indenização. Em um caso simples, você pode fazer isso sozinho e ficar com tudo. Em um caso complicado, vale a pena consultar um advogado.</p>
+<h2>Erros comuns que custam dinheiro</h2>
+<ul><li>Aceitar um voucher em vez de indenização sem verificar quanto ele vale e por quanto tempo é válido.</li><li>Jogar fora os recibos de alimentação, hotéis e táxis.</li><li>Pedir o "reembolso da passagem" e esquecer que também existe a indenização separada.</li><li>Esperar anos: o prazo de prescrição para a reclamação é de 4 anos a partir do voo.</li></ul>
+<h2>Voo atrasado agora: o que registrar no registro de provas</h2>
+<p>Digite o horário original no campo "Quando o voo deveria decolar", e o cronômetro mostrará quanto tempo já passou e a que você já tem direito: após duas horas, após 5 e após 8. Enquanto isso, escreva linhas curtas no registro, cada uma no momento em que acontece. Este é o aspecto de um registro útil:</p>
+<div class="md-tw"><table class="pt-t"><thead><tr><th>O que aconteceu</th><th>O que escrever</th></tr></thead><tbody>
+<tr><td>Anúncio do atraso</td><td>Quem disse, qual motivo foi dado e qual é o novo horário de partida</td></tr><tr><td>Pedido de alimentação no balcão</td><td>O que você pediu e o que recebeu, ou se foi recusado</td></tr><tr><td>Compra com dinheiro próprio</td><td>O que você comprou e quanto pagou. Guarde o recibo</td></tr><tr><td>Decolagem efetiva</td><td>O horário, e depois do pouso também o horário de chegada</td></tr></tbody></table></div>
+<p>Tire fotos do painel de partidas e das mensagens no seu celular. Quando a opção de anexar o registro estiver marcada, as linhas entram na carta de pedido em ordem, para que você não precise reconstruí-las de memória semanas depois. Depois de enviar a carta, toque no lembrete no calendário em 45 dias para verificar se o pagamento chegou.</p>
+<h2>Mais ferramentas úteis</h2>
+<ul><li><a href="/kelim/mismach/bitul-iska/">Carta de cancelamento</a> – para cancelar um pacote, assinatura ou compra.</li><li><a href="/bait/mismachim/tvia-ktana/">Calculadora de taxas e minuta de ação de pequenas causas</a>.</li><li><a href="/kelim/tiyulim/zman-tisa/">Tempo de voo</a> Para destinos a partir de Tel Aviv.</li><li><a href="/kelim/tiyulim/hotzaot/">Divisão de despesas da viagem</a>: quem paga a quem.</li><li><a href="/kelim/mismach/">Todos os geradores de documentos</a>.</li><li><a href="/kelim/machshev/chatima/">Assinar um PDF</a> No seu celular.</li></ul>
+<p class="md-hint">Fontes: Lei de Serviços de Aviação (Indenização e Assistência por Cancelamento de Voo ou Alteração de Condições), 5772-2012; Regulamento (CE) 261/2004. Verificado em 26 de dezembro de 2026. A calculadora fornece uma estimativa e não constitui aconselhamento jurídico.</p>
+
+<h2>Perguntas e respostas</h2>
+<h3>Quantas horas de atraso dão direito a indenização em dinheiro?</h3>
+<p>Pela lei israelense, um atraso de 8 horas ou mais conta como cancelamento e dá direito a indenização. Pela lei europeia, quando ela se aplica, basta um atraso de 3 horas na chegada.</p>
+<h3>Uma companhia aérea estrangeira tem que pagar pela Lei Tibi?</h3>
+<p>Sim. A lei se aplica a um voo de Israel ou para Israel, também em companhia estrangeira, e também com escala.</p>
+<h3>Quanto tempo você tem para entrar com uma ação?</h3>
+<p>O prazo de prescrição pela lei é de 4 anos. O melhor é entrar em contato por escrito o quanto antes, enquanto os documentos ainda estiverem disponíveis.</p>
+<h3>A companhia aérea me deu um voucher. Isso encerra o caso?</h3>
+<p>Não necessariamente. Verifique se você assinou uma renúncia. Um voucher pode substituir o reembolso ou a indenização somente se você concordou com isso.</p>
+<h3>O voo foi cancelado por causa da guerra. Tenho direito a alguma coisa?</h3>
+<p>A um reembolso ou a um voo alternativo, sim. A indenização em dinheiro depende da data e das circunstâncias: em alguns períodos a lei a cancelou, e em outros os tribunais decidem caso a caso.</p>
+<h3>Preciso de uma empresa de cobrança para receber a indenização?</h3>
+<p>Não. Você mesmo pode enviar a carta e, se não pagarem, entrar com uma ação de pequenas causas. Assim você não paga comissão.</p>
+<h3>Meus dados são enviados para o site?</h3>
+<p>Não. Tudo acontece no seu celular ou computador. O registro de provas fica salvo somente com você.</p>
+<h3>Como anexo o registro de provas à carta?</h3>
+<p>Escreva cada evento no campo do registro e toque para adicioná-lo ao registro. Quando a caixa para anexar o registro de provas estiver marcada, as linhas aparecem na carta com os respectivos horários.</p>
+</div>

@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/poter/pt/",
+ "steps": [
+  {
+   "fill": "#pt-q",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "upload": "#pt-file",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Remover a foto"
+ },
+ "inherit": false,
+ "timeout": 20
+}

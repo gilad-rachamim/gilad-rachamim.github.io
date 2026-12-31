@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/ishur-nihul-sfarim/pt/",
+ "steps": [
+  {
+   "select": "#g99-role",
+   "value": "pay"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Antes de cada pagamento, confi"
+ },
+ "inherit": false,
+ "timeout": 20
+}

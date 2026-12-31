@@ -1,0 +1,19 @@
+{
+ "steps": [
+  {
+   "fill": "#g109a-m1",
+   "value": "8"
+  },
+  {
+   "fill": "#g109a-m2",
+   "value": "5"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/reidat-adama/pt/",
+ "expect": {
+  "selector": ".g109a-mag",
+  "contains": "Terremoto"
+ },
+ "inherit": false
+}
