@@ -4924,8 +4924,8 @@
 "title": "קריוקי לילה לא רגוע – אודיה: שרים עם המילים"
 },
 "kelim/shir/karaoke/shirim/layla-tov": {
-"description": "קריוקי לילה טוב של עדן בן זקן: שרים עם המילים על המסך. כניסה ב-0:03, 107 מילים בדקה.",
-"title": "קריוקי לילה טוב – עדן בן זקן: שרים עם המילים"
+"description": "לילה טוב של עדן בן זקן: שרים עם המילים על המסך. כניסה ב-0:03.",
+"title": "לילה טוב עדן בן זקן: קריוקי עם מילים על המסך"
 },
 "kelim/shir/karaoke/shirim/lazot-shenitzcha": {
 "description": "קריוקי לזאת שניצחה של עדן בן זקן: שרים עם המילים על המסך. כניסה ב-0:27, 92 מילים בדקה.",
@@ -7472,8 +7472,8 @@
 "description": "Jewish holidays 2026 and 2027: find each date and the evening it begins. Rosh Hashanah to Shavuot, for the USA and Israel."
 },
 "kodesh/luach-ivri/en/holidays/hanukkah": {
-"description": "Hanukkah 2027: the first candle is Friday evening, December 24, 2027. Candle chart for all 8 nights and dates to 2031.",
-"title": "Hanukkah 2027 and 2028: Dates and Candle Lighting Chart"
+"description": "When is Hanukkah: 2027 starts the evening of December 24. Chart for 8 nights.",
+"title": "When Is Hanukkah? 2027 and 2028 Dates, Candle Chart"
 },
 "kodesh/luach-ivri/en/holidays/passover": {
 "description": "Passover 2027: April 22–29, with the first Seder on Wednesday, April 21. All 8 days, Israel dates and the next 5 years.",
@@ -7550,7 +7550,8 @@
 "description": "Рош ха-Шана 2027: 2–3 октября, начало вечером в пятницу, 1 октября. Даты до 2031 года, обычаи и ответы на вопросы."
 },
 "kodesh/luach-ivri/ru/prazdniki/shavuot": {
-"description": "Шавуот 2027: пятница, 11 июня, начало в четверг вечером, 10 июня. Даты в Израиле и за границей, обычаи на 5 лет."
+"description": "Шавуот 2027: пятница, 11 июня, начало в четверг вечером, 10 июня.",
+"title": "Шавуот 2027: какого числа и когда начинается"
 },
 "kodesh/luach-ivri/ru/prazdniki/sukkot": {
 "description": "Суккот 2027: 16–23 октября, начало вечером в пятницу, 15 октября. Симхат Тора и даты в Израиле и за границей на 5 лет."
@@ -9933,7 +9934,8 @@
 "title": "תהילים ליום שלישי – פרקים נא–עב ברצף, בניקוד מלא"
 },
 "kodesh/tehillim/shem": {
-"description": "תהילים קיט לפי שם: מקלידים שם ומקבלים את הפסוקים, להדפסה ולווטסאפ."
+"description": "תהילים קיט לפי שם: מקלידים שם ומקבלים את הפסוקים, להדפסה ולווטסאפ.",
+"title": "תהילים קיט לפי שם: פסוקים לפי אותיות השם והנשמה"
 },
 "kodesh/teuda": {
 "description": "ממלאים שם וחתימות ומקבלים תעודת הוקרה מעוצבת ב-A4. לחתן תורה, סיום מסכת, גבאי, תורם ותלמיד.",
@@ -10861,8 +10863,8 @@
 "description": "Minuteur 3 minutes en ligne : décompte en un clic avec alarme. Thé, œuf mollet, respiration et classe, même écran éteint."
 },
 "limudim/timer/30-dakot": {
-"description": "טיימר 30 דקות מתחיל בלחיצה אחת. בסוף יש צלצול.",
-"title": "טיימר 30 דקות (חצי שעה) – לוחצים ומתחילים"
+"description": "טיימר חצי שעה: לוחצים פעם אחת, ובסוף יש צלצול.",
+"title": "טיימר חצי שעה (30 דקות) אונליין"
 },
 "limudim/timer/30-dakot/en": {
 "description": "30 minute timer (half hour): tap once and the countdown starts. Rings at the end, full screen, for homework, tests or walking.",
@@ -11759,5 +11761,17 @@
  },
  "kelim/fr": {
   "description": "Outils gratuits en ligne pour le quotidien, sur téléphone ou ordinateur."
- }
+ },
+"kelim/hadpasa/luach-shana-lehadpasa/en": {
+"title": "Hebrew Calendar Printable with Jewish Holidays",
+"description": "Printable Hebrew calendar with Jewish holidays, month or full year on A4."
+},
+"kelim/machshev/zchuchit-magdelet/ru": {
+"title": "Лупа онлайн без скачивания: увеличьте камерой",
+"description": "Лупа онлайн без скачивания: камера телефона увеличивает текст до 8 раз."
+},
+"kelim/machshev/kartisiot/ru": {
+"title": "Как восстановить вкладки в Хроме: все в 1 клик",
+"description": "Как восстановить вкладки в Хроме: Ctrl+Shift+T и сохранение всех вкладок."
+}
 }
