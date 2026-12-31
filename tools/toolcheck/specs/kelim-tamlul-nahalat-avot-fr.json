@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tamlul/nahalat-avot/fr/",
+ "steps": [
+  {
+   "click": "#yt-go"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Collez ici le lien d’une page "
+ },
+ "inherit": false,
+ "timeout": 20
+}

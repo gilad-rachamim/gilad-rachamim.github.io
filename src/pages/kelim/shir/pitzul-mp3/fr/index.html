@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_pitzul_fr",
+ "title": "Découpeur MP3 : couper un fichier MP3 | Gilad Rachamim Outils",
+ "description": "Découpez un long fichier MP3 par minutes ou par taille : découpez-le et téléchargez toutes les parties.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.6rem 0;min-height:1.3em}.kd-plan.warn{color:#f0a868}.kd-plan.ok{color:var(--gold)}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}#pz-audio{display:block;width:100%;margin:.5rem 0}#pz-audio[hidden]{display:none}.pz-prog{width:100%;height:10px;margin:.4rem 0}.pz-list{list-style:none;padding:0;margin:0}.pz-part{border-bottom:1px solid var(--line);padding:.7rem 0}.pz-part input{width:100%;box-sizing:border-box;text-align:center}.pz-meta{display:block;color:var(--muted);font-size:.92rem;margin-top:.3rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment découper un long fichier MP3 en plusieurs fichiers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le fichier, puis la façon de le diviser (toutes les quelques minutes, par taille, en un nombre de parties ou selon des temps précis) : toutes les parties apparaissent aussitôt. Téléchargez-les une à une ou toutes ensemble dans un fichier ZIP.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je découper un cours de deux heures ou plus ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il n'y a pas de limite de durée. L'outil lit le fichier par petits morceaux et ne le charge pas entièrement en mémoire, donc même un enregistrement très long s'ouvre. Avec un gros fichier, la lecture prend quelques secondes.\"}}, {\"@type\": \"Question\", \"name\": \"Le découpage altère-t-il la qualité audio ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'enregistrement n'est pas réencodé : chaque partie est une copie des données d'origine, la qualité est donc identique à celle du fichier source.\"}}, {\"@type\": \"Question\", \"name\": \"Le fichier est-il envoyé sur un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout le traitement se fait dans votre navigateur, et l'enregistrement n'est envoyé nulle part. Vous évitez aussi le temps que prendrait l'envoi d'un gros fichier.\"}}, {\"@type\": \"Question\", \"name\": \"Comment découper un fichier audio pour l'envoyer par WhatsApp ou par e-mail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sélectionnez « Par taille » et saisissez le nombre maximal de mégaoctets pour chaque partie, par exemple 16. Dans Gmail, vous pouvez joindre jusqu'à 25 mégaoctets par message.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je découper à des minutes précises et nommer chaque partie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Selon des temps précis », saisissez le moment de début de chaque partie, et modifiez le nom dans le champ au-dessus de chaque partie. La coupe est précise à quelques centièmes de seconde près.\"}}, {\"@type\": \"Question\", \"name\": \"Ça marche sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, dans le navigateur sur Android et iPhone, sans installer d'application. Les fichiers sont enregistrés dans le dossier Téléchargements ou dans l'app Fichiers.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre découper et rogner un fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Découper conserve tout l'enregistrement et le répartit en plusieurs fichiers. Rogner garde une section et supprime le reste. Vous pouvez faire les deux ici, et pour une chanson avec fondu d'entrée et de sortie, le découpeur de chansons est mieux adapté.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, illimité, sans inscription et sans publicité. Il fait partie du projet d'outils de Gilad Rachamim, un projet de chesed (bonté) à but non lucratif.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-mp3-frames-fr.js\" defer></script><script src=\"/assets/shir-pitzul-mp3-fr.js\" defer></script>",
+ "og_title": "Couper un MP3 : diviser un long cours en parties",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Découper MP3",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Couper un fichier MP3 : diviser un long cours en plusieurs parties</h1>
+  <p class="sub">Choisissez un fichier, choisissez la manière de le découper, et téléchargez chaque partie séparément ou toutes ensemble dans un ZIP. Le fichier reste chez vous et la qualité ne change pas.</p>
+</header>
+
+<div class="tool" id="pz-tool">
+  <p class="kd-safe">🔒 Le fichier n'est envoyé nulle part : il est découpé dans votre téléphone ou votre ordinateur, sans réencodage.</p>
+  <label class="kd-drop" id="pz-drop" for="pz-file"><b>🎧 Choisir un fichier MP3</b>Un cours, une conférence ou une chanson. Sur ordinateur, vous pouvez aussi le glisser ici.<input id="pz-file" type="file" accept="audio/*,.mp3" hidden></label>
+  <p class="kd-info" id="pz-name" aria-live="polite">Chargement d'un enregistrement d'exemple…</p>
+  <audio id="pz-audio" controls preload="metadata" hidden></audio>
+  <progress id="pz-prog" class="pz-prog" max="1" value="0" hidden aria-label="Progression"></progress>
+  <fieldset class="kd-modes"><legend>Comment découper ?</legend>
+    <label><input type="radio" name="pz-mode" value="min" checked>Toutes les quelques minutes</label>
+    <label><input type="radio" name="pz-mode" value="size">Par taille</label>
+    <label><input type="radio" name="pz-mode" value="parts">En un nombre de parties</label>
+    <label><input type="radio" name="pz-mode" value="times">Par horaires</label>
+    <label><input type="radio" name="pz-mode" value="one">Une section</label>
+  </fieldset>
+  <div class="field" data-pz="min"><label for="pz-min">Minutes par partie</label><input id="pz-min" type="number" inputmode="decimal" min="0.1" step="any" value="30"></div>
+  <div class="field" data-pz="size" hidden><label for="pz-mb">Taille maximale par partie (Mo)</label><input id="pz-mb" type="number" inputmode="decimal" min="0.05" step="any" value="16"></div>
+  <div class="field" data-pz="parts" hidden><label for="pz-n">Nombre de parties</label><input id="pz-n" type="number" inputmode="numeric" min="2" max="200" value="3"></div>
+  <div data-pz="times" hidden>
+    <div class="field"><label for="pz-times">Début de chaque partie (séparés par des virgules)</label><textarea id="pz-times" rows="2" dir="ltr" placeholder="0:00, 25:00, 51:30"></textarea></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark">📍 Marquer le moment actuel du lecteur</button></div>
+  </div>
+  <div data-pz="one" hidden>
+    <div class="field"><label for="pz-from">Début (minutes:secondes)</label><input id="pz-from" type="text" dir="ltr" autocomplete="off" value="0:00"></div>
+    <div class="field"><label for="pz-to">Fin (minutes:secondes)</label><input id="pz-to" type="text" dir="ltr" autocomplete="off" value="1:00"></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark-a">📍 Commencer au moment actuel du lecteur</button> <button type="button" class="btn btn-line btn-sm" id="pz-mark-b">📍 Finir au moment actuel du lecteur</button></div>
+  </div>
+  <div class="field"><label for="pz-base">Nom du fichier</label><input id="pz-base" type="text" autocomplete="off"></div>
+  <p class="kd-plan" id="pz-msg" aria-live="polite"></p>
+  <div class="kd-box" id="pz-box" hidden>
+    <ol class="pz-list" id="pz-list"></ol>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="pz-zip">⬇️ Tout télécharger en ZIP</button></div>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Coupez et découpez gratuitement un long MP3 en parties, sans envoyer le fichier : https://hakelim.com/kelim/shir/pitzul-mp3/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils associés"><a href="/kelim/shir/chituch/">✂️ Couper une chanson pour une sonnerie</a> · <a href="/kelim/shir/mp4-mp3/">Convertir en MP3</a> · <a href="/kelim/tamlul/">Transcription</a> · <a href="/kelim/shir/">Tous les outils de chansons</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Découper un fichier audio en parties sans l'envoyer</h2>
+  <p>Un enregistrement de cours, de conférence ou de réunion se présente souvent sous la forme d'un seul fichier d'une heure ou plus. Il est difficile à envoyer, difficile de retrouver où l'on s'était arrêté, et un lecteur basique ou l'autoradio ne se souvient pas toujours de l'endroit. Ici, vous le découpez en courts fichiers directement dans votre navigateur : choisissez le fichier, réglez la découpe, et obtenez aussitôt une liste de parties, chacune avec un nom, des horaires, une durée et une taille. Un court enregistrement d'exemple, découpé en trois parties, est déjà prêt à l'ouverture de la page, pour que vous puissiez lire et télécharger avant de choisir votre propre fichier.</p>
+  <p>Beaucoup de sites de découpe audio vous demandent d'abord d'envoyer le fichier sur un serveur, d'attendre, puis de le retélécharger. Avec un enregistrement de cours complet sur une connexion lente, l'attente est longue, et l'enregistrement finit stocké chez un tiers. Ici, rien n'est envoyé : votre téléphone ou votre ordinateur fait tout le travail.</p>
+  <h2>Comment découper un fichier MP3, étape par étape</h2>
+  <ol>
+    <li><b>Appuyez sur « Choisir un fichier MP3 »</b> et sélectionnez l'enregistrement. Sur ordinateur, vous pouvez aussi glisser le fichier dans le cadre.</li>
+    <li><b>Patientez quelques secondes</b> pendant que l'outil parcourt le fichier. La barre de progression indique ce qui reste, puis le nom du fichier, sa durée et sa taille apparaissent.</li>
+    <li><b>Choisissez la découpe</b> et modifiez le nombre ou les horaires. La liste des parties se met à jour après chaque modification.</li>
+    <li><b>Nommez les parties</b> : saisissez un nom général pour les fichiers, et si vous le souhaitez, renommez aussi une partie précise.</li>
+    <li><b>Vérifiez en appuyant sur « Lecture »</b> que chaque partie commence et se termine au bon endroit, puis téléchargez-les une par une ou toutes dans un ZIP.</li>
+  </ol>
+  <h2>Découpeur MP3 en ligne – Découpeur audio en hébreu</h2>
+  <p>Si vous cherchez un découpeur MP3 ou audio en hébreu, vous trouvez en général des pages en anglais, avec inscription, publicités ou limite de durée de fichier. Ici, tout est écrit en hébreu, de droite à gauche, avec des noms de fichiers en hébreu, sans compte ni installation. L'outil ne traite que les fichiers MP3, et c'est justement pour cela qu'il peut les couper sans ouvrir ni recompresser l'audio.</p>
+  <h2>Découper par minutes, nombre de parties ou taille</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Ce que vous sélectionnez</th><th scope="col">Quand c'est adapté</th></tr></thead><tbody>
+    <tr><td>Toutes les quelques minutes</td><td>Diviser en courts segments pour écouter en déplacement, par exemple toutes les 30 minutes. Une queue de quelques secondes est ajoutée à la fin de la partie précédente</td></tr>
+    <tr><td>Par taille</td><td>Quand il y a une limite de taille pour les pièces jointes. Indiquez le nombre maximal de mégaoctets par partie</td></tr>
+    <tr><td>En un nombre de parties</td><td>Quand vous voulez exactement deux, trois ou cinq parties égales</td></tr>
+    <tr><td>Par horaires</td><td>Quand vous connaissez le début de chaque sujet, par exemple <span dir="ltr">0:00, 25:00, 51:30</span></td></tr>
+    <tr><td>Une section</td><td>Quand vous n'avez besoin que d'une partie de l'enregistrement, du temps de début au temps de fin</td></tr>
+  </tbody></table>
+  <p>Indiquez les temps en minutes et secondes ; pour un long enregistrement, vous pouvez aussi indiquer les heures, par exemple <span dir="ltr">1:05:00</span>. Un nombre sans deux-points compte comme des minutes.</p>
+  <h2>Découper l'enregistrement d'un long cours ou d'une conférence</h2>
+  <p>Il est préférable de couper au début d'un nouveau sujet, et pas seulement à une heure précise. Lisez l'enregistrement dans le lecteur de la page, faites une pause quand vous arrivez au sujet suivant, puis appuyez sur « Marquer le moment actuel ». La liste des temps se constitue ainsi sans rien saisir. Renommez ensuite chaque partie, par exemple « Lois des bénédictions – Introduction » et « Lois des bénédictions – Birkat Hamazon », pour que la personne qui reçoit les fichiers sache ce que contient chacun. Si vous ne savez plus où commençait un sujet précis, transformez d'abord l'enregistrement en texte avec notre <a href="/kelim/tamlul/">Transcription</a> et recherchez-y les mots.</p>
+  <h2>Couper un fichier audio en parties égales</h2>
+  <p>Choisir « En un nombre de parties » divise la durée de l'enregistrement en parts égales. Un cours de quatre-vingt-dix minutes en trois parties donne trois fichiers de trente minutes chacun. Dans un fichier enregistré en débit variable, les parties peuvent avoir des tailles différentes, car une section au silence prolongé prend moins de place, mais leur durée reste la même.</p>
+  <h2>Découper un fichier MP3 pour l'envoyer par WhatsApp et par e-mail</h2>
+  <p>À 128 kilobits, où chaque minute occupe un peu moins d'un mégaoctet, une heure d'enregistrement représente environ 55 mégaoctets. C'est plus que ce que Gmail accepte en pièce jointe dans un seul message. Choisissez « Par taille », saisissez 16 ou 20, et vous obtiendrez des parties qui passent facilement. Même lorsqu'un service accepte un fichier volumineux, de petites parties sont plus pratiques pour quelqu'un qui télécharge sur un téléphone à la connexion faible, car il peut reprendre le téléchargement là où il s'est arrêté.</p>
+  <h2>Découper sans perte de qualité (sans réencodage)</h2>
+  <p>Un fichier MP3 est constitué d'une longue suite de petites trames, chacune durant quelques centièmes de seconde. L'outil repère les trames et coupe entre elles. L'enregistrement n'est ni ouvert ni recompressé : il n'y a donc aucune perte de qualité, et le téléphone n'a pas besoin de garder en mémoire tout le cours. Chaque partie reçoit un nouvel en-tête avec sa propre durée, si bien que le lecteur affiche le temps correct, même pour les fichiers à débit variable (VBR). Les parties voisines se rejoignent exactement sur la même trame : aucune seconde n'est perdue ni répétée. Il peut parfois y avoir un très léger clic au début d'une partie.</p>
+  <h2>Découper un MP3 sur votre téléphone – Android et iPhone</h2>
+  <p>La page fonctionne dans le navigateur de votre téléphone, sans application à installer. Choisissez le fichier depuis vos téléchargements ou votre gestionnaire de fichiers. Si l'enregistrement se trouve sur Drive ou dans WhatsApp, enregistrez-le d'abord sur votre appareil. Sur Android, les parties vont dans le dossier Téléchargements, et sur iPhone dans l'app Fichiers. Lorsqu'il y a beaucoup de parties, il est pratique de télécharger un seul ZIP et de l'ouvrir ensuite.</p>
+  <h2>Vous voulez seulement un extrait ? Ou convertir en MP3 ?</h2>
+  <p>Pour une courte chanson, où vous voulez voir la forme d'onde et ajouter un fondu d'entrée et de sortie pour une sonnerie, un outil mieux adapté est <a href="/kelim/shir/chituch/">Découpeur de chanson</a>. De nombreux enregistreurs de téléphone sauvegardent des fichiers M4A, et certains cours se trouvent dans une vidéo. Dans ces cas, convertissez d'abord avec <a href="/kelim/shir/mp4-mp3/">Convertisseur MP4 vers MP3</a> puis revenez ici. Lorsque l'enregistrement est très long, la conversion demande beaucoup de mémoire et il vaut mieux la faire sur un ordinateur. Vous voulez l'enregistrer vous-même ? Il y a <a href="/kelim/shir/haklata/">Enregistrer une chanson</a>, et les autres outils audio se trouvent dans <a href="/kelim/shir/">Ma chanson</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment découper un long fichier MP3 en plusieurs fichiers ?</summary><p>Choisissez le fichier, puis la façon de le diviser (toutes les quelques minutes, par taille, en un nombre de parties ou selon des temps précis) : toutes les parties apparaissent aussitôt. Téléchargez-les une à une ou toutes ensemble dans un fichier ZIP.</p></details>
+  <details><summary>Puis-je découper un cours de deux heures ou plus ?</summary><p>Oui. Il n'y a pas de limite de durée. L'outil lit le fichier par petits morceaux et ne le charge pas entièrement en mémoire, donc même un enregistrement très long s'ouvre. Avec un gros fichier, la lecture prend quelques secondes.</p></details>
+  <details><summary>Le découpage altère-t-il la qualité audio ?</summary><p>Non. L'enregistrement n'est pas réencodé : chaque partie est une copie des données d'origine, la qualité est donc identique à celle du fichier source.</p></details>
+  <details><summary>Le fichier est-il envoyé sur un serveur ?</summary><p>Non. Tout le traitement se fait dans votre navigateur, et l'enregistrement n'est envoyé nulle part. Vous évitez aussi le temps que prendrait l'envoi d'un gros fichier.</p></details>
+  <details><summary>Comment découper un fichier audio pour l'envoyer par WhatsApp ou par e-mail ?</summary><p>Sélectionnez « Par taille » et saisissez le nombre maximal de mégaoctets pour chaque partie, par exemple 16. Dans Gmail, vous pouvez joindre jusqu'à 25 mégaoctets par message.</p></details>
+  <details><summary>Puis-je découper à des minutes précises et nommer chaque partie ?</summary><p>Oui. Choisissez « Selon des temps précis », saisissez le moment de début de chaque partie, et modifiez le nom dans le champ au-dessus de chaque partie. La coupe est précise à quelques centièmes de seconde près.</p></details>
+  <details><summary>Ça marche sur téléphone ?</summary><p>Oui, dans le navigateur sur Android et iPhone, sans installer d'application. Les fichiers sont enregistrés dans le dossier Téléchargements ou dans l'app Fichiers.</p></details>
+  <details><summary>Quelle est la différence entre découper et rogner un fichier ?</summary><p>Découper conserve tout l'enregistrement et le répartit en plusieurs fichiers. Rogner garde une section et supprime le reste. Vous pouvez faire les deux ici, et pour une chanson avec fondu d'entrée et de sortie, le découpeur de chansons est mieux adapté.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Gratuit, illimité, sans inscription et sans publicité. Il fait partie du projet d'outils de Gilad Rachamim, un projet de chesed (bonté) à but non lucratif.</p></details>
+</section>
+<!--/seo-txt-->

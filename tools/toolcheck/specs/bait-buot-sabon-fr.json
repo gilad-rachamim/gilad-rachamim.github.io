@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/buot-sabon/fr/",
+ "steps": [
+  {
+   "fill": "#h-cups",
+   "value": "4"
+  },
+  {
+   "select": "#h-kind",
+   "value": "big"
+  },
+  {
+   "select": "#h-sweet",
+   "value": "sug"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Eau : 4 tasses"
+ },
+ "inherit": false,
+ "timeout": 20
+}

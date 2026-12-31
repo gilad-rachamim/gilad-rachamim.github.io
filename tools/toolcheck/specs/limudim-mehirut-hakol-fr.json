@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": "[data-sec]",
+   "value": "15"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mehirut-hakol/fr/",
+ "expect": {
+  "selector": "[data-dist]",
+  "contains": "L'éclair était à environ"
+ },
+ "inherit": false
+}

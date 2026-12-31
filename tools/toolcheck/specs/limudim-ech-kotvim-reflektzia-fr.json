@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-g112=ref] [data-example]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/ech-kotvim-reflektzia/fr/",
+ "expect": {
+  "selector": "[data-g112=ref] [data-status]",
+  "contains": "Le plan est prêt. Modifiez-le "
+ },
+ "inherit": false
+}

@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/integralim/fr/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(8) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "∫ = (2x + 1)^5 / 5 / 2 + C"
+ },
+ "inherit": false,
+ "timeout": 20
+}

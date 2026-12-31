@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/guf-haadam/fr/",
+ "steps": [
+  {
+   "select": "#g100e-m",
+   "value": "shririm"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Organes : muscles squelettique"
+ },
+ "inherit": false,
+ "timeout": 20
+}

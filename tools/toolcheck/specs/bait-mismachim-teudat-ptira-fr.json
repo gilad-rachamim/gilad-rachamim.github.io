@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/teudat-ptira/fr/",
+ "steps": [
+  {
+   "select": "#g97-rel",
+   "value": "far"
+  },
+  {
+   "select": "#g97-where",
+   "value": "abroad"
+  },
+  {
+   "select": "#g97-year",
+   "value": "old"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Décès à l'étranger : le certif"
+ },
+ "inherit": false,
+ "timeout": 20
+}

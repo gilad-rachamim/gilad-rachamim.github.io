@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "matritzot_fr",
+ "title": "Calculatrice matricielle avec explications pas à pas",
+ "description": "Calculatrice matricielle avec explications : multiplication, addition, soustraction, transposée, déterminant et inverse, pas à pas. Calcule maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quand peut-on multiplier deux matrices ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lorsque le nombre de colonnes de la première est égal au nombre de lignes de la seconde.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le site indique-t-il qu'il n'y a pas d'inverse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le déterminant est nul, ce qui signifie qu'une ligne est une combinaison des autres. Vérifiez que vous avez bien saisi toutes les cases.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je saisir des fractions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sous la forme 3/4, ainsi que des décimales et des nombres négatifs. Le résultat est affiché sous forme de fraction réduite.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la taille maximale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5 lignes et 5 colonnes pour chaque matrice.\"}}, {\"@type\": \"Question\", \"name\": \"A fois B est-il égal à B fois A ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général non. Échangez les valeurs et vous verrez la différence.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que la matrice identité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une matrice carrée avec des 1 sur la diagonale principale et des 0 dans toutes les autres cases. Multiplier une matrice par elle ne change pas cette matrice.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-fr.js\" defer></script><script src=\"/assets/gal92b-fr.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal92b.css\">",
+ "og_title": "Calculatrice matricielle avec explications pas à pas",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Études",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculatrice matricielle</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de chessed (bonté) : gratuit, illimité, sans inscription ni publicité. Et des centaines d'autres outils en cadeau.</p>
+  <p class="sub">Choisis une opération, remplis les cases et vois le résultat et la méthode.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal92b">
+<div class="g73-card"><div class="g73-card" data-gal92b="matrix"><label class="g73-l" for="g92-op">Quelle opération ?</label><select id="g92-op" class="g73-in" data-gal92b-op><option value="mul">Multiplier A × B</option><option value="add">Additionner A + B</option><option value="sub">Soustraire A − B</option><option value="t">Transposée de A</option><option value="det">Déterminant de A</option><option value="inv">Inverse de A</option></select><div class="g92-mats"><div class="g92-mat"><b>Matrice A</b><div class="g92-size"><select aria-label="Nombre de lignes de A" data-gal92b-ar><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> lignes × <select aria-label="Nombre de colonnes de A" data-gal92b-ac><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> colonnes</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-a></table></div></div><div class="g92-mat" data-gal92b-bbox><b>Matrice B</b><div class="g92-size"><select aria-label="Nombre de lignes de B" data-gal92b-br><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> lignes × <select aria-label="Nombre de colonnes de B" data-gal92b-bc><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> colonnes</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-b></table></div></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal92b-go>Calculer</button><button type="button" class="g73-b" data-gal92b-clear>Effacer les cases</button></div><p class="g73-status" data-gal92b-msg aria-live="polite"></p><div data-gal92b-result aria-live="polite"></div><h2 class="g73-h">La méthode, étape par étape</h2><ol class="g92-steps" data-gal92b-steps></ol></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Produit matriciel : ligne par colonne</h2>
+  <p>Le produit de matrices n'est pas une multiplication case par case. Pour trouver l'élément de la ligne i et de la colonne j du résultat, prends la ligne i de la première matrice et la colonne j de la seconde, multiplie-les deux à deux dans l'ordre, puis additionne les produits. C'est pour cela que le produit n'est défini que si le nombre de colonnes de A est égal au nombre de lignes de B. Si A est de taille 2 × 3 et B de taille 3 × 4, le résultat est de taille 2 × 4.</p><p>Voici l'exemple qui apparaît dans la calculatrice lorsque tu l'ouvres :</p><div class="g92-scroll"><table class="g92-table"><tr><th>Case du résultat</th><th>Calcul</th><th>Valeur</th></tr><tr><td>Ligne 1, colonne 1</td><td><bdi dir="ltr">2·1 + 1·4</bdi></td><td>6</td></tr><tr><td>Ligne 1, colonne 2</td><td><bdi dir="ltr">2·0 + 1·2</bdi></td><td>2</td></tr><tr><td>Ligne 2, colonne 1</td><td><bdi dir="ltr">5·1 + 3·4</bdi></td><td>17</td></tr><tr><td>Ligne 2, colonne 2</td><td><bdi dir="ltr">5·0 + 3·2</bdi></td><td>6</td></tr></table></div><p>Attention, l'ordre compte : en général A × B est différent de B × A, et parfois un seul des deux produits est même défini.</p>
+<h2>Addition, soustraction et transposée</h2>
+  <p>On ne peut additionner et soustraire que deux matrices de même taille, et on le fait case par case. La transposition transforme les lignes en colonnes : l'élément situé à la ligne 2, colonne 3 passe à la ligne 3, colonne 2, et une matrice 2 × 3 devient 3 × 2. Une matrice égale à sa propre transposée est dite symétrique. La transposée d'un produit est égale au produit des transposées dans l'ordre inverse, et tu peux facilement le vérifier ici.</p>
+<h2>Comment calculer un déterminant</h2>
+  <p>Le déterminant est un nombre unique associé à une matrice carrée. Pour une matrice 2 × 2, la formule est ad moins bc. Pour les tailles supérieures, la calculatrice réduit la matrice : elle annule tout ce qui se trouve sous la diagonale principale, puis multiplie les éléments diagonaux. Retrancher à une ligne un multiple d'une autre ne change pas le déterminant, et échanger deux lignes en change le signe.</p><p>Un déterminant nul signifie que les lignes sont liées entre elles, et une telle matrice n'a pas d'inverse.</p>
+<h2>Inverse d'une matrice par la méthode du pivot de Gauss-Jordan</h2>
+  <p>L'inverse de A est la matrice qui, multipliée par A, donne la matrice identité. Pour la trouver, écrivez A à côté de la matrice identité et effectuez des opérations sur les lignes des deux en même temps, jusqu'à ce que le côté de A devienne l'identité. Ce qui se forme de l'autre côté est l'inverse. Chaque opération est affichée avec la matrice qui en résulte, pour que vous puissiez comparer avec la solution dans votre cahier et repérer exactement où vous vous êtes trompé.</p><p>Une fois que vous avez un inverse, vous pouvez le vérifier : copiez le résultat dans B, choisissez la multiplication et vérifiez que vous obtenez l'identité.</p>
+<h2>Fractions, décimales et nombres négatifs</h2>
+  <p>Dans chaque case, vous pouvez saisir un nombre entier, un nombre négatif, une décimale comme 0,5 ou une fraction comme 2/3. Le calcul utilise des fractions exactes, sans arrondi : un tiers reste 1/3 et ne devient pas 0,333. C'est particulièrement utile pour vérifier les devoirs d'algèbre linéaire. La taille maximale est de 5 sur 5, ce qui couvre la plupart des exercices résolus à la main. Tout fonctionne dans votre navigateur, et aucun nombre n'est envoyé à un serveur.</p>
+<h2>Comment utiliser le calculateur pour s'entraîner</h2>
+  <p>Pour apprendre au lieu de simplement copier une réponse, résolvez d'abord l'exercice vous-même sur papier. Ensuite, saisissez les mêmes matrices, appuyez sur « Calculer » et comparez ligne par ligne. Si les résultats diffèrent, cherchez la première étape où vous avez divergé. Les erreurs courantes sont un signe moins oublié, la confusion entre lignes et colonnes, et l'oubli de changer le signe après un échange de lignes. Sur téléphone, vous pouvez faire défiler les grandes matrices horizontalement.</p>
+<h2>Autres outils de mathématiques</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/">Équation du second degré</a> · <a class="gold" href="/limudim/poter/">Résolveur d'exercices</a> · <a class="gold" href="/limudim/stiyat-teken/">Écart type</a> · <a class="gold" href="/limudim/memutza/">Moyenne</a> · <a class="gold" href="/limudim/matematika/">Mathématiques</a> · <a class="gold" href="/limudim/">Tous les outils d'étude</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quand peut-on multiplier deux matrices ?</summary><p>Lorsque le nombre de colonnes de la première est égal au nombre de lignes de la seconde.</p></details>
+  <details><summary>Pourquoi le site indique-t-il qu'il n'y a pas d'inverse ?</summary><p>Le déterminant est nul, ce qui signifie qu'une ligne est une combinaison des autres. Vérifiez que vous avez bien saisi toutes les cases.</p></details>
+  <details><summary>Puis-je saisir des fractions ?</summary><p>Oui, sous la forme 3/4, ainsi que des décimales et des nombres négatifs. Le résultat est affiché sous forme de fraction réduite.</p></details>
+  <details><summary>Quelle est la taille maximale ?</summary><p>5 lignes et 5 colonnes pour chaque matrice.</p></details>
+  <details><summary>A fois B est-il égal à B fois A ?</summary><p>En général non. Échangez les valeurs et vous verrez la différence.</p></details>
+  <details><summary>Qu'est-ce que la matrice identité ?</summary><p>Une matrice carrée avec des 1 sur la diagonale principale et des 0 dans toutes les autres cases. Multiplier une matrice par elle ne change pas cette matrice.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.</p></details>
+</section>
+<!--/seo-txt-->
