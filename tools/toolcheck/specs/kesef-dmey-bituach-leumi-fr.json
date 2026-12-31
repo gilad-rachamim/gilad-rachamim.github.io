@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Retenue salariale : 608.71 ₪ par mois"
+  "contains": "Déduction salariale : 608.71 ₪ par mois"
  },
  "inherit": false,
  "timeout": 20

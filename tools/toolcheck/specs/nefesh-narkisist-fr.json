@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "La page est à jour."
+  "contains": "La fiche est mise à jour."
  },
  "inherit": false,
  "timeout": 20

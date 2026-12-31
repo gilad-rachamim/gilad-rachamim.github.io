@@ -14,7 +14,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Nous n'avons pas pu copier. Sé"
+  "contains": "Impossible de copier. Sélectionnez"
  },
  "inherit": false,
  "timeout": 20
