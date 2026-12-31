@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/bingo/yeladim/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#bg-size button[data-z=\"4\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#bg-sum",
+  "matches": "^30 карт\\. · 4×4"
+ }
+}

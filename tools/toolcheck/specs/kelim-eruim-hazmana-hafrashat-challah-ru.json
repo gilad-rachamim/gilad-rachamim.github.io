@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/eruim/hazmana/hafrashat-challah/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#ch-name",
+   "value": "Сара Леви"
+  },
+  {
+   "click": "#ch-down"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-msg",
+  "contains": "Приглашение скачано на устройство ✓"
+ }
+}

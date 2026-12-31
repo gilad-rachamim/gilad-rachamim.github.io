@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/igeret-haramban/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#d1 .ig-done"
+  }
+ ],
+ "expect": {
+  "selector": "#ig-status",
+  "contains": "На этой неделе вы прочитали 1"
+ },
+ "timeout": 40
+}

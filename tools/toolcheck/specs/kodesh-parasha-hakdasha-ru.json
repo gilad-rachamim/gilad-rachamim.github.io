@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/parasha/hakdasha/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hk-who",
+   "value": "Ноа бат Сара"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-prev",
+  "contains": "Ноа бат Сара"
+ },
+ "timeout": 40
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/luach/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#lv-title",
+   "value": "Листок тестовой роты"
+  }
+ ],
+ "expect": {
+  "selector": "#lv-board",
+  "contains": "Листок тестовой роты"
+ },
+ "timeout": 40
+}

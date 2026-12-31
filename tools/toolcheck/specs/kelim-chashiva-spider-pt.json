@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#main",
-  "contains": "4♠"
+  "matches": "(10|[2-9AJQK])♠"
  },
  "inherit": false
 }

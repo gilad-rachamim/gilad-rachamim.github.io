@@ -10,7 +10,7 @@
   'use strict';
   var BASE = '/kelim/eruim/ishurim/', HAZ = '/kelim/eruim/hazmana/';
   var STORE = 'eruim-ishurim-evs';
-  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
 
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -78,7 +78,7 @@
   function whenText(d) {
     var dt = parseDate(d.dt); if (!dt) return '';
     var h = hebrew(dt), g = dt.getDate() + '.' + (dt.getMonth() + 1) + '.' + dt.getFullYear();
-    return (dt.getDay() === 6 ? 'в шабат, ' : '' + DAYS[dt.getDay()] + ', ') + (h ? h + ' (' + g + ')' : g) + (d.tm ? ', в ' + d.tm.replace(/^0(\d)/, '$1') : '');
+    return (dt.getDay() === 6 ? 'в шаббат, ' : '' + DAYS[dt.getDay()] + ', ') + (h ? h + ' (' + g + ')' : g) + (d.tm ? ', в ' + d.tm.replace(/^0(\d)/, '$1') : '');
   }
   function isPast(d) { var dt = parseDate(d.dt), t = new Date(); t.setHours(0, 0, 0, 0); return dt && dt < t; }
   function titleOf(d, ev) { return (ev && ev.t) || d.host || [d.nm1, d.nm2].filter(Boolean).join(' и ') || 'Праздник'; }

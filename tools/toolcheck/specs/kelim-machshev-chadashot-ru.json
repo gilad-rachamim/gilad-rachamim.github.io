@@ -1,0 +1,132 @@
+{
+ "page": "/kelim/machshev/chadashot/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "click": "#nw-topics input[data-topic=\"economy\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#nw-body",
+  "matches": "(?s)^(?!.*Экономическая новость).*Главная тестовая новость.*Общинная новость"
+ },
+ "mock": [
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/latest*",
+   "json": {
+    "name": "утро",
+    "date": {
+     "day": "четверг",
+     "he": "21 тевета"
+    },
+    "time": "07:00",
+    "sections": {
+     "main": [
+      {
+       "text": "Главная тестовая новость",
+       "sources": [
+        {
+         "name": "Источник",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "haredi": [
+      {
+       "text": "Общинная новость",
+       "sources": [
+        {
+         "name": "Источник",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "economy": [
+      {
+       "text": "Экономическая новость",
+       "sources": [
+        {
+         "name": "Источник",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ],
+     "good": [
+      {
+       "text": "Добрая новость",
+       "sources": [
+        {
+         "name": "Источник",
+         "link": "https://example.com/a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/history*",
+   "json": [
+    {
+     "name": "утро",
+     "date": {
+      "day": "четверг",
+      "he": "21 тевета"
+     },
+     "time": "07:00",
+     "sections": {
+      "main": [
+       {
+        "text": "Главная тестовая новость",
+        "sources": [
+         {
+          "name": "Источник",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "haredi": [
+       {
+        "text": "Общинная новость",
+        "sources": [
+         {
+          "name": "Источник",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "economy": [
+       {
+        "text": "Экономическая новость",
+        "sources": [
+         {
+          "name": "Источник",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ],
+      "good": [
+       {
+        "text": "Добрая новость",
+        "sources": [
+         {
+          "name": "Источник",
+          "link": "https://example.com/a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

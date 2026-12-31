@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/chanuka/nerot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#cn-place",
+   "value": "32.79,34.99"
+  }
+ ],
+ "expect": {
+  "selector": "#cn-where",
+  "contains": "Хайфа"
+ },
+ "timeout": 40
+}

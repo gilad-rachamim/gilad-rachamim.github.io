@@ -47,7 +47,7 @@
     'Пост об уроке Торы во вторник в 20:30 в синагоге, сине-золотой, заголовок «Вечер веры»',
     'Поздравление с днём рождения Ноа, ей 7, ярко и весело',
     'Объявление об акции: скидка 20% на весь магазин до конца месяца, ярко в красном и жёлтом',
-    'Нежный статус «Шабат шалом» в цветах пергамента и золота',
+    'Нежный статус «Шаббат шалом» в цветах пергамента и золота',
     'Добавь крупную белую надпись на фото: «Мгновения света», с полупрозрачным тёмным фоном под текстом'
   ];
 
@@ -181,10 +181,10 @@
       T({ y: 220, h: 330, text: 'Скидка\n20%', size: 210, weight: 900, color: '#f5c518', font: 'Rubik', lh: 0.85, shadow: true }),
       T({ y: 600, h: 80, text: 'На весь магазин', size: 64, weight: 700, color: '#ffffff', font: 'Rubik' }),
       T({ y: 805, h: 80, text: 'До конца месяца · в магазине и на сайте', size: 56, weight: 800, color: '#7a0c0c', font: 'Rubik', rot: -6 })] },
-    { n: 'Шабат шалом', w: 1080, h: 1920, bg: { color: '#efe6d2', grad: '#e0cfa6', angle: 180, img: null, dim: 0 }, els: () => [
+    { n: 'Шаббат шалом', w: 1080, h: 1920, bg: { color: '#efe6d2', grad: '#e0cfa6', angle: 180, img: null, dim: 0 }, els: () => [
       S('rect', { x: 70, y: 70, w: 940, h: 1780, fill: null, stroke: '#8a6a2c', sw: 3, radius: 0 }),
       S('rect', { x: 95, y: 95, w: 890, h: 1730, fill: null, stroke: '#8a6a2c', sw: 1.5, radius: 0 }),
-      T({ y: 640, h: 360, text: 'Шабат\nшалом', size: 210, weight: 700, color: '#3b2a12', font: 'Frank Ruhl Libre', lh: 1 }),
+      T({ y: 640, h: 360, text: 'Шаббат\nшалом', size: 210, weight: 700, color: '#3b2a12', font: 'Frank Ruhl Libre', lh: 1 }),
       S('line', { x: 390, y: 1050, w: 300, h: 3, stroke: '#8a6a2c', sw: 3 }),
       T({ y: 1100, h: 70, text: 'и благословенного', size: 64, weight: 400, color: '#6b5428', font: 'Bellefair' })] },
     { n: 'Цитата', w: 1080, h: 1080, bg: { color: '#5f5d43', grad: '#3f3e2b', angle: 160, img: null, dim: 0 }, els: () => [
@@ -198,14 +198,14 @@
       T({ x: 80, w: 890, y: 250, h: 50, text: 'Фотограф мероприятий', size: 40, weight: 400, color: '#efe6d2', font: 'Assistant', align: 'right' }),
       T({ x: 80, w: 890, y: 360, h: 100, text: '050-0000000\nexample@mail.com', size: 34, weight: 400, color: '#efe6d2', font: 'Assistant', align: 'right', lh: 1.4 })] },
     // ---- חגים ----
-    { g: 'Праздники и шабат', n: 'Рош ха-Шана', w: 1080, h: 1350, bg: BG('#5a0f1c', '#8e1b2c'), els: () => [
+    { g: 'Праздники и шаббат', n: 'Рош ха-Шана', w: 1080, h: 1350, bg: BG('#5a0f1c', '#8e1b2c'), els: () => [
       S('rect', { x: 50, y: 50, w: 980, h: 1250, fill: null, stroke: '#dcbb74', sw: 3, radius: 30 }),
       I('pomegranate', { x: 440, y: 140, w: 200, h: 200, fill: '#dcbb74' }),
       T({ y: 390, text: 'Хорошего и сладкого\nгода', size: 150, weight: 400, color: '#fbf5e7', font: 'Suez One', lh: 1.05 }),
       S('line', { x: 390, y: 760, w: 300, h: 4, stroke: '#dcbb74', sw: 4 }),
       T({ y: 810, text: 'Доброй записи и подписи', size: 66, weight: 500, color: '#dcbb74', font: 'Frank Ruhl Libre' }),
       T({ y: 1120, text: 'Семья Исраэли', size: 46, weight: 400, color: '#f3d9b1', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Суккот', w: 1080, h: 1080, bg: BG('#1f4d2b', '#2e7d32'), els: () => [
+    { g: 'Праздники и шаббат', n: 'Суккот', w: 1080, h: 1080, bg: BG('#1f4d2b', '#2e7d32'), els: () => [
       S('rect', { x: 0, y: 0, w: 1080, h: 64, fill: '#a1887f' }),
       S('ellipse', { x: -40, y: 20, w: 260, h: 90, fill: '#81c784', opacity: 0.8 }), S('ellipse', { x: 230, y: 30, w: 300, h: 90, fill: '#66bb6a', opacity: 0.8 }),
       S('ellipse', { x: 540, y: 18, w: 280, h: 95, fill: '#81c784', opacity: 0.8 }), S('ellipse', { x: 820, y: 30, w: 300, h: 90, fill: '#66bb6a', opacity: 0.8 }),
@@ -213,40 +213,40 @@
       T({ y: 340, text: 'Весёлого праздника\nСуккот', size: 160, weight: 400, color: '#fff8e1', font: 'Secular One', lh: 1 }),
       T({ y: 700, text: 'Радостных праздников и счастливых времён', size: 50, weight: 600, color: '#ffe082', font: 'Heebo' }),
       T({ y: 900, text: 'Семья Исраэли', size: 42, weight: 400, color: '#c8e6c9', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Ханука', w: 1080, h: 1350, bg: BG('#0d2a52', '#1e5a8a'), els: () => [
+    { g: 'Праздники и шаббат', n: 'Ханука', w: 1080, h: 1350, bg: BG('#0d2a52', '#1e5a8a'), els: () => [
       S('ellipse', { x: -100, y: 1030, w: 420, h: 420, fill: '#f5c518', opacity: 0.12 }),
       S('ellipse', { x: 800, y: -90, w: 380, h: 380, fill: '#ffffff', opacity: 0.08 }),
       I('candles', { x: 415, y: 130, w: 250, h: 250, fill: '#f5c518' }),
       T({ y: 430, text: 'Весёлой Хануки', size: 160, weight: 400, color: '#ffffff', font: 'Suez One' }),
       T({ y: 660, text: 'Великое чудо было здесь', size: 74, weight: 500, color: '#f5c518', font: 'Frank Ruhl Libre' }),
       T({ y: 1150, text: 'Зажигаем вместе · семья Исраэли', size: 44, weight: 400, color: '#d6e6f5', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Пурим', w: 1080, h: 1080, bg: BG('#6a1b9a', '#ff8a00', 135), els: () => [
+    { g: 'Праздники и шаббат', n: 'Пурим', w: 1080, h: 1080, bg: BG('#6a1b9a', '#ff8a00', 135), els: () => [
       I('balloon', { x: 70, y: 690, w: 150, h: 150, fill: '#ff80ab' }), I('balloon', { x: 860, y: 110, w: 130, h: 130, fill: '#80d8ff' }),
       I('crown', { x: 430, y: 80, w: 220, h: 220, fill: '#ffd54f' }),
       T({ y: 320, text: 'Весёлого\nПурима!', size: 200, weight: 700, color: '#ffffff', font: 'Amatic SC', lh: 0.95, shadow: true }),
       T({ y: 770, text: 'Мишлоах манот с любовью', size: 64, weight: 400, color: '#fff3c4', font: 'Varela Round' }),
       T({ y: 900, text: 'От: семьи Исраэли', size: 42, weight: 600, color: '#ffffff', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Песах', w: 1080, h: 1350, bg: BG('#f7f1e3', '#e8dcc0', 180), els: () => [
+    { g: 'Праздники и шаббат', n: 'Песах', w: 1080, h: 1350, bg: BG('#f7f1e3', '#e8dcc0', 180), els: () => [
       S('rect', { x: 60, y: 60, w: 960, h: 1230, fill: null, stroke: '#1e3a5f', sw: 4, radius: 0 }),
       I('cup', { x: 440, y: 170, w: 200, h: 200, fill: '#7a1c2b' }),
       T({ y: 410, text: 'Кошерного и весёлого\nПесаха', size: 140, weight: 700, color: '#1e3a5f', font: 'Frank Ruhl Libre', lh: 1.05 }),
       S('line', { x: 390, y: 760, w: 300, h: 4, stroke: '#c9a55c', sw: 4 }),
       T({ x: 120, w: 840, y: 810, text: 'Из рабства к свободе, из тьмы к великому свету', size: 54, weight: 500, color: '#7a1c2b', font: 'Frank Ruhl Libre' }),
       T({ y: 1130, text: 'Семья Исраэли', size: 44, weight: 400, color: '#4a3b26', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Шавуот', w: 1080, h: 1080, bg: BG('#ffffff', '#e8f5e9', 180), els: () => [
+    { g: 'Праздники и шаббат', n: 'Шавуот', w: 1080, h: 1080, bg: BG('#ffffff', '#e8f5e9', 180), els: () => [
       I('flower', { x: 80, y: 80, w: 150, h: 150, fill: '#f48fb1', opacity: 0.85 }), I('flower', { x: 850, y: 110, w: 130, h: 130, fill: '#ffd54f' }),
       I('flower', { x: 110, y: 850, w: 120, h: 120, fill: '#ce93d8' }), I('flower', { x: 830, y: 820, w: 160, h: 160, fill: '#f48fb1' }),
       I('book', { x: 440, y: 160, w: 200, h: 200, fill: '#2e7d32' }),
       T({ y: 400, text: 'Весёлого праздника Шавуот', size: 116, weight: 400, color: '#1b5e20', font: 'Secular One' }),
       T({ y: 560, text: 'Время дарования нашей Торы', size: 72, weight: 500, color: '#2e7d32', font: 'Frank Ruhl Libre' }),
       T({ y: 720, text: 'Семья Исраэли', size: 44, weight: 400, color: '#33691e', font: 'Heebo' })] },
-    { g: 'Праздники и шабат', n: 'Время шабата', w: 1080, h: 1920, bg: BG('#16130f', '#2a2218', 180), els: () => [
+    { g: 'Праздники и шаббат', n: 'Время шаббата', w: 1080, h: 1920, bg: BG('#16130f', '#2a2218', 180), els: () => [
       I('candles', { x: 440, y: 390, w: 200, h: 200, fill: '#dcbb74' }),
-      T({ y: 640, text: 'Шабат шалом', size: 170, weight: 700, color: '#dcbb74', font: 'Frank Ruhl Libre' }),
+      T({ y: 640, text: 'Шаббат шалом', size: 170, weight: 700, color: '#dcbb74', font: 'Frank Ruhl Libre' }),
       T({ y: 860, text: 'Недельная глава', size: 58, weight: 400, color: '#efe6d2', font: 'Bellefair' }),
-      T({ x: 190, w: 700, y: 1000, text: 'Начало шабата  __:__\nИсход шабата  __:__', size: 56, weight: 700, color: '#16130f', bg: '#dcbb74', pad: 30, radius: 24, font: 'Heebo', lh: 1.5 }),
-      T({ y: 1330, text: 'Покойного и радостного шабата', size: 52, weight: 400, color: '#efe6d2', font: 'Bellefair' })] },
-    { g: 'Праздники и шабат', n: 'Радостного праздника', w: 1080, h: 1080, bg: BG('#fff8e1', '#ffe0b2', 160), els: () => [
+      T({ x: 190, w: 700, y: 1000, text: 'Начало шаббата  __:__\nИсход шаббата  __:__', size: 56, weight: 700, color: '#16130f', bg: '#dcbb74', pad: 30, radius: 24, font: 'Heebo', lh: 1.5 }),
+      T({ y: 1330, text: 'Покойного и радостного шаббата', size: 52, weight: 400, color: '#efe6d2', font: 'Bellefair' })] },
+    { g: 'Праздники и шаббат', n: 'Радостного праздника', w: 1080, h: 1080, bg: BG('#fff8e1', '#ffe0b2', 160), els: () => [
       S('ellipse', { x: -140, y: -140, w: 440, h: 440, fill: '#ffcc80', opacity: 0.5 }), S('ellipse', { x: 820, y: 800, w: 420, h: 420, fill: '#ffab91', opacity: 0.45 }),
       I('star', { x: 480, y: 190, w: 120, h: 120, fill: '#ff8a00' }),
       T({ y: 340, text: 'Радостного праздника', size: 200, weight: 400, color: '#bf360c', font: 'Suez One' }),
@@ -305,7 +305,7 @@
       T({ x: 120, w: 840, y: 800, text: 'В годовщину кончины соберёмся у его могилы\nВоскресенье · 16:00 · кладбище', size: 44, weight: 400, color: '#d9d9d9', font: 'Assistant', lh: 1.55 }),
       T({ y: 1150, text: 'תנצב״ה', size: 50, weight: 400, color: '#9e9e9e', font: 'Frank Ruhl Libre' })] }
   ];
-  TEMPLATES.forEach(t => { t.g = t.g || (t.n === 'Шабат шалом' ? 'Праздники и шабат' : 'Общее'); });
+  TEMPLATES.forEach(t => { t.g = t.g || (t.n === 'Шаббат шалом' ? 'Праздники и шаббат' : 'Общее'); });
   function fromTemplate(t) { return { bg: clone(t.bg), els: t.els() }; }
   function newProject(t) { t = t || TEMPLATES[0]; return { w: t.w, h: t.h, pages: [fromTemplate(t)], cur: 0, lib: [] }; }
 

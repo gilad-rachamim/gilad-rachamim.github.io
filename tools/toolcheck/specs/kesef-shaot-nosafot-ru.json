@@ -1,0 +1,19 @@
+{
+ "page": "/kesef/shaot-nosafot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ot-d0",
+   "value": "10"
+  },
+  {
+   "fill": "#ot-rate",
+   "value": "50"
+  }
+ ],
+ "expect": {
+  "selector": "#ot-res",
+  "matches": "неделю:\\s*₪87,5[\\s\\S]*1\\.4"
+ },
+ "timeout": 40
+}

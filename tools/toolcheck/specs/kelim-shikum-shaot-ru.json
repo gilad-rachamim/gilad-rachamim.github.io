@@ -1,0 +1,10 @@
+{
+ "page": "/kelim/shikum/shaot/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {"fill": "#sh-emp", "value": "Иван Петров"},
+  {"fill": "#sh-wrk", "value": "Давид Коэн"}
+ ],
+ "expect": {"selector": "#sh-emp-n", "contains": "(Иван Петров)"}
+}

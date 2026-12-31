@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/sheva-brachot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sb-n1",
+   "value": "Моше Тестов"
+  }
+ ],
+ "expect": {
+  "selector": ".sb-who[data-i=\"1\"]",
+  "contains": "Моше Тестов"
+ },
+ "timeout": 40
+}

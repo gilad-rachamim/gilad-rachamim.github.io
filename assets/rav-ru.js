@@ -18,7 +18,7 @@
     org: { l: 'Организация', ask: 'Связаться с нами', askT: 'Вопрос, желание вступить или стать волонтёром? Напишите нам в WhatsApp.', wa: 'Здравствуйте, пишу с сайта: ', les: 'Последние уроки и видео', wk: 'Постоянная деятельность', next: 'Ближайшая встреча', ph: 'Организация' }
   };
   var THEMES = [['laila', 'Ночь и золото', '#0e1628', '#d4b062'], ['even', 'Иерусалимский камень', '#f5efe3', '#8a5f1e'], ['tchelet', 'Тхелет', '#0c2436', '#8cc8ef'], ['zayit', 'Олива', '#16231a', '#cdb66a'], ['bordo', 'Бордо', '#2a1219', '#e3b866']];
-  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шабат'];
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Шаббат'];
   var DAYS_ICS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
   // d: 0–6 = יום בשבוע, 'a' = א'–ה', 'w' = א'–ו'
   function dayList(d) { return d === 'a' ? [0, 1, 2, 3, 4] : d === 'w' ? [0, 1, 2, 3, 4, 5] : [+d]; }
@@ -115,10 +115,10 @@
       parsha = sd.chag ? '' : 'Глава ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'he-x-NoNikud'); }).join('-');
     } catch (e) { return ''; }
     var hd = new H.HDate(sat).renderGematriya(true);
-    return '<section class="rv-sec rv-sh"><h2>Шабат шалом</h2>' + (parsha ? '<p class="ps">' + esc(parsha) + '</p>' : '') +
+    return '<section class="rv-sec rv-sh"><h2>Шаббат шалом</h2>' + (parsha ? '<p class="ps">' + esc(parsha) + '</p>' : '') +
       '<p class="rv-muted">' + esc(hd) + ' · ' + sat.getDate() + '.' + (sat.getMonth() + 1) + '</p><dl>' +
-      (candle ? '<dt>Зажигание свечей</dt><dd>' + candle + '</dd>' : '') + (havdala ? '<dt>Исход шабата</dt><dd>' + havdala + '</dd>' : '') +
-      '</dl><p class="rv-muted" style="margin-top:.5rem">Для: ' + esc(pname) + ' · зажигание свечей за ' + mins + ' мин. до захода солнца · исход шабата 8.5°</p></section>';
+      (candle ? '<dt>Зажигание свечей</dt><dd>' + candle + '</dd>' : '') + (havdala ? '<dt>Исход шаббата</dt><dd>' + havdala + '</dd>' : '') +
+      '</dl><p class="rv-muted" style="margin-top:.5rem">Для: ' + esc(pname) + ' · зажигание свечей за ' + mins + ' мин. до захода солнца · исход шаббата 8.5°</p></section>';
   }
 
   // ---------- יוטיוב ----------
@@ -290,7 +290,7 @@
   if (!form) return;
   bindView(prev);
   var rowsEl = $('ra-rows'), KEY = 'kodesh-atar';
-  $('ra-city').innerHTML = '<option value="">Без времени шабата</option>' + CITIES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
+  $('ra-city').innerHTML = '<option value="">Без времени шаббата</option>' + CITIES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
   $('ra-ths').innerHTML = THEMES.map(function (t, i) { return '<label><input type="radio" name="th" value="' + t[0] + '"' + (i ? '' : ' checked') + '><span><i style="background:' + t[2] + ';border-color:' + t[3] + '"></i>' + t[1] + '</span></label>'; }).join('');
   var dayOpts = DAYS.map(function (d, i) { return '<option value="' + i + '">День ' + d + '</option>'; }).join('') + '<option value="a">вс–чт (каждый будний день)</option><option value="w">вс–пт</option>';
   function addRow(s) {
@@ -369,7 +369,7 @@
   }
   form.addEventListener('input', upd);
   form.addEventListener('change', upd);
-  var DEMO = { t: 'r', name: 'Рав Элиэзер Бен-Давид', sub: 'Раввин общины «Ор ха-Хаим», Хайфа', intro: 'Добро пожаловать. Здесь вы найдёте уроки, расписание на неделю и простой способ задать любой вопрос.', yt: '@HarEtzion-TheGush', yi: 0, ph: '050-0000000', city: '32.79,34.99', addr: 'ул. ха-Невиим, 10, Хайфа', s: [{ d: 'a', h: '06:15', t: 'Даф йоми перед шахаритом', p: 'Синагога' }, { d: 1, h: '20:30', t: 'Урок по законам шабата' }, { d: 3, h: '20:00', t: 'Урок для женщин: недельная глава', p: 'Общинный зал' }, { d: 6, h: '16:30', t: 'Урок между минхой и аравитом' }] };
+  var DEMO = { t: 'r', name: 'Рав Элиэзер Бен-Давид', sub: 'Раввин общины «Ор ха-Хаим», Хайфа', intro: 'Добро пожаловать. Здесь вы найдёте уроки, расписание на неделю и простой способ задать любой вопрос.', yt: '@HarEtzion-TheGush', yi: 0, ph: '050-0000000', city: '32.79,34.99', addr: 'ул. ха-Невиим, 10, Хайфа', s: [{ d: 'a', h: '06:15', t: 'Даф йоми перед шахаритом', p: 'Синагога' }, { d: 1, h: '20:30', t: 'Урок по законам шаббата' }, { d: 3, h: '20:00', t: 'Урок для женщин: недельная глава', p: 'Общинный зал' }, { d: 6, h: '16:30', t: 'Урок между минхой и аравитом' }] };
   $('ra-demo').addEventListener('click', function () { img = ''; form.reset(); fill(DEMO); upd(); });
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) fill(saved); else fill({ s: [{ d: 0, h: '20:30', t: '' }] }); } catch (e) { fill({}); }
   // עריכה של דף קיים: /kodesh/atar/#z=...

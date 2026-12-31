@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var G = window.GIUR, box = G.$('mz-box'); if (!box) return;
-  var NAMES = { shabat: 'Шабат', kashrut: 'Кашрут', brachot: 'Благословения', tefila: 'Молитва', chagim: 'Праздники', bein: 'Отношения между людьми' };
+  var NAMES = { shabat: 'Шаббат', kashrut: 'Кашрут', brachot: 'Благословения', tefila: 'Молитва', chagim: 'Праздники', bein: 'Отношения между людьми' };
   if (G.lang === 'en') NAMES = { shabat: 'Shabbat', kashrut: 'Kashrut', brachot: 'Blessings', tefila: 'Prayer', chagim: 'Holidays', bein: 'Between people' };
   if (G.lang === 'fr') NAMES = { shabat: 'Chabbat', kashrut: 'Cacherout', brachot: 'Bénédictions', tefila: 'Prière', chagim: 'Fêtes', bein: 'Envers autrui' };
   if (G.lang === 'ru') NAMES = { shabat: 'Шаббат', kashrut: 'Кашрут', brachot: 'Благословения', tefila: 'Молитва', chagim: 'Праздники', bein: 'Между людьми' };

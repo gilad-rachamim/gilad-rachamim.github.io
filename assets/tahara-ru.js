@@ -29,9 +29,9 @@
   };
   var ALERT = {
     hefsek_yom_tov: 'День эфсека – праздник. Проверенный источник для расчёта не найден – спросите раввина.',
-    hefsek_shabbat: 'День эфсека – шабат: стоит заранее выяснить у раввина, что подготовить до шабата.',
-    leil_shabbat: 'Ночь твилы – ночь шабата. По Рема разрешено окунаться, если нельзя было окунуться раньше; если можно было раньше – есть места, где принято запрещать (Рема, Йоре деа 197:2). Проверьте у раввина и в микве.',
-    motzei_shabbat: 'Ночь твилы – исход шабата. По Рема, там, где принято ужесточать в ночь шабата (когда можно было окунуться раньше), не окунаются и на исходе шабата (Рема, Йоре деа 197:2). Проверьте у раввина, а также порядок подготовки.',
+    hefsek_shabbat: 'День эфсека – шаббат: стоит заранее выяснить у раввина, что подготовить до шаббата.',
+    leil_shabbat: 'Ночь твилы – ночь шаббата. По Рема разрешено окунаться, если нельзя было окунуться раньше; если можно было раньше – есть места, где принято запрещать (Рема, Йоре деа 197:2). Проверьте у раввина и в микве.',
+    motzei_shabbat: 'Ночь твилы – исход шаббата. По Рема, там, где принято ужесточать в ночь шаббата (когда можно было окунуться раньше), не окунаются и на исходе шаббата (Рема, Йоре деа 197:2). Проверьте у раввина, а также порядок подготовки.',
     yom_tov: 'Ночь твилы – ночь праздника. Проверенный источник не найден – спросите раввина.',
     postponed_yom_kippur: 'Первоначальная ночь – ночь Йом Кипура, в неё нельзя окунаться (Шулхан арух, Орах хаим 613:12). Твила переносится на следующую ночь.',
     postponed_tisha_bav: 'Первоначальная ночь – ночь 9 ава, в неё не окунаются (Шулхан арух, Орах хаим 554:8). Твила переносится на следующую ночь.'
@@ -440,14 +440,14 @@
       var g = new Date(calY, calM, d, 12), y = C.ymd(g), hd = new H.HDate(g), mk = M[y] || [], di = C.dayInfo(hd.abs());
       var cls = [y === td ? 'th-today' : '', di.shabbat ? 'th-shab' : '', di.chag ? 'th-chag' : ''].filter(Boolean).join(' ');
       var hdTxt = hd.getDate() === 1 || d === 1 ? H.gematriya(hd.getDate()) + ' ' + monthOf(hd.renderGematriya(true)) : H.gematriya(hd.getDate());
-      var hol = (di.shabbat && !di.chag ? ['Шабат'] : []).concat(di.names);
+      var hol = (di.shabbat && !di.chag ? ['Шаббат'] : []).concat(di.names);
       h += '<td class="' + cls + '"><span class="th-dn">' + d + '</span><span class="th-hd">' + esc(hdTxt) + '</span>' +
         (hol.length ? '<span class="th-hol">' + esc(hol.join(' · ')) + '</span>' : '') +
         mk.map(function (x) { return '<span class="th-mk th-' + x[0].split(' ').join(' th-') + '">' + esc(x[1]) + '</span>'; }).join('') + '</td>';
       if (g.getDay() === 6 && d < days) h += '</tr><tr>';
     }
     var end = new Date(calY, calM, days).getDay(); for (var j = end; j < 6; j++) h += '<td></td>';
-    h += '</tr></tbody></table><p class="th-legend"><span class="th-mk th-see">кровотечение</span><span class="th-mk th-on">она воздержания</span><span class="th-mk th-on th-dbt">сомнение</span><span class="th-mk th-hef">эфсек</span><span class="th-mk th-clean">чистый</span><span class="th-mk th-tev">твила</span><span class="th-lg-shab">шабат</span><span class="th-lg-chag">праздник</span></p>' +
+    h += '</tr></tbody></table><p class="th-legend"><span class="th-mk th-see">кровотечение</span><span class="th-mk th-on">она воздержания</span><span class="th-mk th-on th-dbt">сомнение</span><span class="th-mk th-hef">эфсек</span><span class="th-mk th-clean">чистый</span><span class="th-mk th-tev">твила</span><span class="th-lg-shab">шаббат</span><span class="th-lg-chag">праздник</span></p>' +
       '<p class="th-note">Ночная она отмечена в тот день, вечером которого она начинается («с вечера»). Возле каждой григорианской даты – еврейская; праздники по обычаю Земли Израиля.</p>';
     box.innerHTML = h;
   }
