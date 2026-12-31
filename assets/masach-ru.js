@@ -68,7 +68,7 @@
       var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat));
       if (!sd.chag) parsha = 'Глава ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'he-x-NoNikud'); }).join('-');
     } catch (e) {}
-    $('ms-shabbat').innerHTML = (parsha ? '<b>Шабат ' + esc(parsha) + '</b>' : '<b>Шабат</b>') + (candle ? '<span>Зажигание свечей ' + candle + '</span>' : '') + (havdala ? '<span>Исход Шабата ' + havdala + '</span>' : '');
+    $('ms-shabbat').innerHTML = (parsha ? '<b>Шаббат ' + esc(parsha) + '</b>' : '<b>Шаббат</b>') + (candle ? '<span>Зажигание свечей ' + candle + '</span>' : '') + (havdala ? '<span>Исход Шаббата ' + havdala + '</span>' : '');
     $('ms-foot').textContent = 'Время для: ' + city[1] + ' · выход звёзд 8,5° · обновляется само';
   }
   function tick() {

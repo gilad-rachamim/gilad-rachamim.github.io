@@ -1,0 +1,20 @@
+{
+ "page": "/kodesh/simcha/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sm-name",
+   "value": "Давид"
+  },
+  {
+   "click": "#sm-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ },
+ "timeout": 40
+}

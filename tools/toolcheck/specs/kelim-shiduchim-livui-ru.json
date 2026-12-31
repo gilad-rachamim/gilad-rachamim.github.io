@@ -1,0 +1,26 @@
+{
+ "page": "/kelim/shiduchim/livui/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "select": "#lv-form select[name=\"how\"]",
+   "value": "Приятно, надо подумать"
+  },
+  {
+   "fill": "#lv-form input[name=\"date\"]",
+   "value": "2026-12-20"
+  },
+  {
+   "fill": "#lv-form textarea[name=\"note\"]",
+   "value": "Говорили о планах 77"
+  },
+  {
+   "click": "#lv-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#lv-list",
+  "contains": "Говорили о планах 77"
+ }
+}

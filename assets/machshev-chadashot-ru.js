@@ -125,7 +125,7 @@
               return fetch(API + '/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) });
             }).then(function (r) {
               if (!r.ok) throw new Error('subscribe');
-              bellState(true); pushMsg('Отлично! Вы получите уведомление, когда выйдет сводка: в 07:00, 13:00, 20:00 и после исхода шабата. Следующая: ' + nextRun() + '.'); used('push_on');
+              bellState(true); pushMsg('Отлично! Вы получите уведомление, когда выйдет сводка: в 07:00, 13:00, 20:00 и после исхода шаббата. Следующая: ' + nextRun() + '.'); used('push_on');
               if (window.gtag) window.gtag('event', 'push_subscribe', { tool: TOOL });
               reg.showNotification('Вы подписаны ✓ Новости за 3 минуты', { body: 'Следующая сводка придёт сюда: ' + nextRun(), icon: '/assets/icon-kelim-192.png', lang: 'he', dir: 'rtl', tag: 'kelim-news', data: { url: '/kelim/machshev/chadashot/' } }).catch(function () {});
             });

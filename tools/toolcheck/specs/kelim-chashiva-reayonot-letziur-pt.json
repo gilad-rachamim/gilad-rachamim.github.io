@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/reayonot-letziur/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > label:nth-child(1) > select:nth-child(1)",
+   "value": "Animais"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(5)",
+  "contains": "28 ideias no filtro"
+ },
+ "inherit": false
+}

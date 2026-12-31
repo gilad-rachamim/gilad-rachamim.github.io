@@ -49,7 +49,7 @@
       var opts = shuffle(data.filter(function (d) { return d !== cur; })).slice(0, 3).concat([cur]);
       img.hidden = false;
       img.src = 'https://flagcdn.com/' + cur[0] + '.svg';
-      el('q').textContent = byCap ? 'Qual é a capital do país desta bandeira?' : 'A qual país pertence esta bandeira?';
+      el('q').textContent = byCap ? 'Qual é a capital do país desta bandeira?' : 'A qual país esta bandeira pertence?';
       answers.textContent = '';
       shuffle(opts).forEach(function (o) {
         var btn = make('button', 'g73-b', o[col]);
@@ -58,7 +58,7 @@
           total++;
           var ok = o === cur;
           if (ok) right++;
-          say((ok ? 'Correto! ' : 'Não. Este é ') + cur[1] + ', capital: ' + cur[2] + '. Pontuação: ' + right + ' de ' + total, 'score');
+          say((ok ? 'Correto! ' : 'Não. Esta é a bandeira de ') + cur[1] + ', capital: ' + cur[2] + '. Vocalizado: ' + right + ' de ' + total, 'score');
           [].forEach.call(answers.children, function (c) { c.disabled = true; });
           var nx = make('button', 'g73-b g73-main', 'Próxima bandeira');
           nx.type = 'button';
@@ -89,7 +89,7 @@
     var PARITY = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
     var comp = function (s) { return s.replace(/./g, function (c) { return c === '1' ? '0' : '1'; }); };
     var code128 = function (text) {
-      if (!/^[ -~]+$/.test(text)) throw new Error('O Code 128 aceita apenas letras inglesas, dígitos e símbolos.');
+      if (!/^[ -~]+$/.test(text)) throw new Error('Code 128 aceita apenas letras em inglês, dígitos e símbolos.');
       var values = [104];
       for (var i = 0; i < text.length; i++) values.push(text.charCodeAt(i) - 32);
       var sum = values.reduce(function (s, v, k) { return s + v * (k || 1); }, 0);
@@ -100,11 +100,11 @@
       return { bits: bits, label: text };
     };
     var ean13 = function (text) {
-      if (!/^\d{12,13}$/.test(text)) throw new Error('O EAN-13 aceita 12 ou 13 dígitos.');
+      if (!/^\d{12,13}$/.test(text)) throw new Error('EAN-13 aceita 12 ou 13 dígitos.');
       var d = text.split('').map(Number), s = 0;
       for (var i = 0; i < 12; i++) s += d[i] * (i % 2 ? 3 : 1);
       var chk = (10 - s % 10) % 10;
-      if (d.length === 13 && d[12] !== chk) throw new Error('Dígito verificador errado. Deveria ser ' + chk + '.');
+      if (d.length === 13 && d[12] !== chk) throw new Error('O dígito verificador está errado. Deveria ser ' + chk + '.');
       d[12] = chk;
       var bits = '101';
       for (var k = 1; k <= 6; k++) bits += PARITY[d[0]][k - 1] === 'L' ? L[d[k]] : comp(L[d[k]]).split('').reverse().join('');
@@ -189,7 +189,7 @@
     });
     on('copy', 'click', function () {
       var left = boxes().filter(function (c) { return !c.checked; }).map(function (c) { return '- ' + c.parentNode.textContent; });
-      copy('Ainda falta arrumar:\n' + left.join('\n'), 'note');
+      copy('Falta arrumar:\n' + left.join('\n'), 'note');
     });
     on('print', 'click', function () { printOnly(root.firstElementChild || root); });
     on('reset', 'click', function () { state = { on: {}, mine: [] }; save(KEY, state); redraw(); say('A lista foi reiniciada.', 'note'); });
@@ -200,7 +200,7 @@
     var last = '', sum = 0;
     var calc = function () {
       var kg = +el('kg').value, min = +el('min').value, act = el('act'), met = +act.value;
-      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Digite um peso entre 20 e 300 e uma duração entre 1 e 600 minutos.'); }
+      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Digite um peso de 20 a 300 e uma duração de 1 a 600 minutos.'); }
       var k = Math.round(met * kg * min / 60);
       last = act.options[act.selectedIndex].text + ', ' + min + ' minutos, ' + kg + ' kg: cerca de ' + k + ' calorias';
       el('result').textContent = 'Cerca de ' + k + ' calorias';
@@ -262,7 +262,7 @@
         var input;
         if (x.sign) {
           input = make('select');
-          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Assinatura'); o.value = s; input.appendChild(o); });
+          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Marcar'); o.value = s; input.appendChild(o); });
           input.dir = 'ltr';
         } else {
           input = make('input');
@@ -288,7 +288,7 @@
           if (ok && x.mixed) ok = /^\d+\s+\d+\s*\/\s*\d+$/.test(v) && +v.split(/\s+/)[1].split('/')[0] < x.d;
         }
         if (ok) good++;
-        li.querySelector('.g93-mark').textContent = v ? (ok ? '✓ Correto' : '✗ Tente novamente') : '';
+        li.querySelector('.g93-mark').textContent = v ? (ok ? '✓ Correto' : '✗ Tente de novo') : '';
       });
       say('Você respondeu corretamente: ' + good + ' de ' + ex.length, 'score');
     };

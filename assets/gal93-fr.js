@@ -58,7 +58,7 @@
           total++;
           var ok = o === cur;
           if (ok) right++;
-          say((ok ? 'Bravo ! ' : 'Non. C\'est ') + cur[1] + ', capitale : ' + cur[2] + '. Score : ' + right + ' sur ' + total, 'score');
+          say((ok ? 'Bravo ! ' : 'Non. C\'est ') + cur[1] + ', capitale : ' + cur[2] + '. Vocalisé : ' + right + ' sur ' + total, 'score');
           [].forEach.call(answers.children, function (c) { c.disabled = true; });
           var nx = make('button', 'g73-b g73-main', 'Drapeau suivant');
           nx.type = 'button';
@@ -89,7 +89,7 @@
     var PARITY = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
     var comp = function (s) { return s.replace(/./g, function (c) { return c === '1' ? '0' : '1'; }); };
     var code128 = function (text) {
-      if (!/^[ -~]+$/.test(text)) throw new Error('Le Code 128 n\'accepte que les lettres anglaises, les chiffres et les symboles.');
+      if (!/^[ -~]+$/.test(text)) throw new Error('Le code 128 n\'accepte que les lettres latines, les chiffres et les symboles.');
       var values = [104];
       for (var i = 0; i < text.length; i++) values.push(text.charCodeAt(i) - 32);
       var sum = values.reduce(function (s, v, k) { return s + v * (k || 1); }, 0);
@@ -104,7 +104,7 @@
       var d = text.split('').map(Number), s = 0;
       for (var i = 0; i < 12; i++) s += d[i] * (i % 2 ? 3 : 1);
       var chk = (10 - s % 10) % 10;
-      if (d.length === 13 && d[12] !== chk) throw new Error('Chiffre de contrôle erroné. Il devrait être ' + chk + '.');
+      if (d.length === 13 && d[12] !== chk) throw new Error('Le chiffre de contrôle est incorrect. Il devrait être ' + chk + '.');
       d[12] = chk;
       var bits = '101';
       for (var k = 1; k <= 6; k++) bits += PARITY[d[0]][k - 1] === 'L' ? L[d[k]] : comp(L[d[k]]).split('').reverse().join('');
@@ -180,7 +180,7 @@
     });
     on('addbtn', 'click', function () {
       var t = el('add').value.trim();
-      if (!t) return say('Saisissez le nom d\'un article.', 'note');
+      if (!t) return say('Saisissez le nom d\'un objet.', 'note');
       state.mine.push(t);
       save(KEY, state);
       el('add').value = '';
@@ -200,7 +200,7 @@
     var last = '', sum = 0;
     var calc = function () {
       var kg = +el('kg').value, min = +el('min').value, act = el('act'), met = +act.value;
-      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Saisissez un poids entre 20 et 300 et une durée entre 1 et 600 minutes.'); }
+      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Saisissez un poids de 20 à 300 et une durée de 1 à 600 minutes.'); }
       var k = Math.round(met * kg * min / 60);
       last = act.options[act.selectedIndex].text + ', ' + min + ' minutes, ' + kg + ' kg : environ ' + k + ' calories';
       el('result').textContent = 'Environ ' + k + ' calories';
@@ -262,7 +262,7 @@
         var input;
         if (x.sign) {
           input = make('select');
-          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Signe'); o.value = s; input.appendChild(o); });
+          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Marquer'); o.value = s; input.appendChild(o); });
           input.dir = 'ltr';
         } else {
           input = make('input');
@@ -290,7 +290,7 @@
         if (ok) good++;
         li.querySelector('.g93-mark').textContent = v ? (ok ? '✓ Correct' : '✗ Réessayez') : '';
       });
-      say('Vous avez bien répondu : ' + good + ' sur ' + ex.length, 'score');
+      say('Vous avez répondu correctement : ' + good + ' sur ' + ex.length, 'score');
     };
     on('new', 'click', draw);
     on('kind', 'change', draw);

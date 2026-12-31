@@ -12,7 +12,7 @@
     });
   };
   var say = function (t) {
-    if (!window.speechSynthesis) { status('The browser doesn\'t support audio playback'); return; }
+    if (!window.speechSynthesis) { status('Your browser doesn\'t support audio playback'); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u);
   };
@@ -29,7 +29,7 @@
       $$('[data-item]').forEach(function (e) {
         var hit = !q || e.textContent.indexOf(q) > -1; e.hidden = !hit; if (hit) n++;
       });
-      status(q ? (n ? n + ' results' : 'Not found in this sugya. Try another word.') : '');
+      status(q ? (n ? n + ' results' : 'Not found in the sugya. Try another word.') : '');
     });
   }
 
@@ -42,7 +42,7 @@
       var i; do { i = rnd(list.length); } while (u.indexOf(i) > -1);
       u.push(i); cur = list[i];
       opts.forEach(function (b, k) { b.textContent = cur[k]; b.setAttribute('aria-pressed', 'false'); });
-      status('Question ' + u.length + ' of ' + list.length);
+      status('Question ' + u.length + ' out of ' + list.length);
     };
     var pick = function (name) {
       cat = name;
@@ -57,7 +57,7 @@
       };
     });
     $('[data-g70-next]').onclick = next;
-    $('[data-g70-share]').onclick = function () { copy('Which do you prefer: ' + cur[0] + ' or ' + cur[1] + '?', this); };
+    $('[data-g70-share]').onclick = function () { copy('Which would you rather: ' + cur[0] + ' or ' + cur[1] + '?', this); };
     pick(cat);
   }
 
@@ -134,7 +134,7 @@
   }
 
   if (kind === 'guitar') {
-    var ctx, NAMES = ['C', 'C#', 'D', 'D#', 'Who', 'here; mouth', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    var ctx, NAMES = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'see'];
     var audio = function () { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); return ctx; };
     $$('[data-g70-tone]').forEach(function (b) {
       b.onclick = function () {
@@ -168,7 +168,7 @@
     $('[data-g70-mic]').onclick = function () {
       if (running) return;
       var c = audio();
-      if (!navigator.mediaDevices) { status('The browser doesn\'t support the microphone'); return; }
+      if (!navigator.mediaDevices) { status('Your browser doesn\'t support the microphone'); return; }
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stream) {
         running = true;
         var an = c.createAnalyser(); an.fftSize = 4096; c.createMediaStreamSource(stream).connect(an);
@@ -214,7 +214,7 @@
         var src = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
         var out = await PDFLib.PDFDocument.create();
         for (var i = 1; i <= src.numPages; i++) {
-          status('Page ' + i + ' of ' + src.numPages);
+          status('Peg ' + i + ' out of ' + src.numPages);
           var page = await src.getPage(i), base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: lv[0] });
           var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
           var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
@@ -225,13 +225,13 @@
         var bytes = await out.save(), res = $('[data-result]');
         res.textContent = '';
         if (bytes.length >= file.size) {
-          status('The file is already small: compression didn\'t make it smaller (' + mb(file.size) + '). It\'s best to keep the original.');
+          status('The file is already small: compression didn\'t shrink it (' + mb(file.size) + '). Better keep the original.');
         } else {
-          status('Reduced from ' + mb(file.size) + ' to ' + mb(bytes.length));
+          status('Down from ' + mb(file.size) + ' to ' + mb(bytes.length));
           var a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
           a.download = file.name.replace(/\.pdf$/i, '') + '-small.pdf';
-          a.className = 'g70-b g70-main'; a.textContent = 'Download compressed file';
+          a.className = 'g70-b g70-main'; a.textContent = 'Download the compressed file';
           res.appendChild(a);
         }
       } catch (e) {

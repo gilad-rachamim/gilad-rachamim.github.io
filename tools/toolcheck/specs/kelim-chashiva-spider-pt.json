@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/spider/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "matches": "(10|[2-9AJQK])♠"
+ },
+ "inherit": false
+}

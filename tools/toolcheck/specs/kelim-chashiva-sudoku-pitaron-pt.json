@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/sudoku/pitaron/pt/",
+ "steps": [
+  {
+   "click": "#sp-example"
+  }
+ ],
+ "expect": {
+  "selector": "#sp-count",
+  "contains": "30 números no tabuleiro"
+ },
+ "inherit": false
+}

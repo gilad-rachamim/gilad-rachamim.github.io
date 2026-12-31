@@ -1,0 +1,64 @@
+{
+ "page": "/kelim/kehila/trempim/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#rd-from",
+   "value": "Иерусалим"
+  },
+  {
+   "fill": "#rd-to",
+   "value": "Тель-Авив"
+  },
+  {
+   "click": "#rd-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#rd-list",
+  "contains": "Пока никто не проезжает здесь в это время"
+ },
+ "mock": [
+  {
+   "url": "*trempim.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*trempim.gilad4049.workers.dev/search*",
+   "json": {
+    "matches": []
+   }
+  },
+  {
+   "url": "*photon.komoot.io/*",
+   "json": {
+    "features": [
+     {
+      "properties": {
+       "countrycode": "IL",
+       "name": "Иерусалим",
+       "city": "Иерусалим",
+       "osm_key": "place",
+       "osm_value": "city",
+       "type": "city"
+      },
+      "geometry": {
+       "coordinates": [
+        35.21,
+        31.77
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "*accounts.google.com/gsi/client*",
+   "body": "",
+   "content_type": "text/javascript"
+  }
+ ]
+}

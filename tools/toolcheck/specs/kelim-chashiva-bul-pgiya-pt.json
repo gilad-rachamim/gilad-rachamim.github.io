@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/chashiva/bul-pgiya/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(5)",
+  "contains": "Digite 4 algarismos, todos distintos."
+ },
+ "inherit": false
+}

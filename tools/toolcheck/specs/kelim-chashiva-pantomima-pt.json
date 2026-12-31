@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/chashiva/pantomima/pt/",
+ "steps": [
+  {
+   "select": "#g91-cat",
+   "value": "animals"
+  },
+  {
+   "select": "#g91-sec",
+   "value": "90"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(7) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(8)",
+  "contains": "89 segundos"
+ },
+ "inherit": false
+}

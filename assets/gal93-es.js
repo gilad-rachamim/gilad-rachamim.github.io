@@ -10,7 +10,7 @@
   var say = function (t, name) { var e = el(name || 'msg'); if (e) e.textContent = t; };
   var make = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var copy = function (text, where) {
-    var fail = function () { say('No se pudo copiar. Seleccione el texto y cópielo manualmente.', where); };
+    var fail = function () { say('No pudimos copiarlo. Seleccione el texto y cópielo manualmente.', where); };
     if (!navigator.clipboard) return fail();
     navigator.clipboard.writeText(text).then(function () { say('Copiado.', where); }, fail);
   };
@@ -58,7 +58,7 @@
           total++;
           var ok = o === cur;
           if (ok) right++;
-          say((ok ? '¡Correcto! ' : 'No. Esta es ') + cur[1] + ', capital: ' + cur[2] + '. Puntaje: ' + right + ' de ' + total, 'score');
+          say((ok ? '¡Correcto! ' : 'No. Esta es ') + cur[1] + ', capital: ' + cur[2] + '. Con vocales: ' + right + ' de ' + total, 'score');
           [].forEach.call(answers.children, function (c) { c.disabled = true; });
           var nx = make('button', 'g73-b g73-main', 'Siguiente bandera');
           nx.type = 'button';
@@ -104,7 +104,7 @@
       var d = text.split('').map(Number), s = 0;
       for (var i = 0; i < 12; i++) s += d[i] * (i % 2 ? 3 : 1);
       var chk = (10 - s % 10) % 10;
-      if (d.length === 13 && d[12] !== chk) throw new Error('Dígito de control incorrecto. Debería ser ' + chk + '.');
+      if (d.length === 13 && d[12] !== chk) throw new Error('El dígito de control es incorrecto. Debería ser ' + chk + '.');
       d[12] = chk;
       var bits = '101';
       for (var k = 1; k <= 6; k++) bits += PARITY[d[0]][k - 1] === 'L' ? L[d[k]] : comp(L[d[k]]).split('').reverse().join('');
@@ -155,7 +155,7 @@
     var keyOf = function (c) { return c.getAttribute('data-gal93-item'); };
     var count = function () {
       var all = boxes(), done = all.filter(function (c) { return c.checked; }).length;
-      say('Ya empacó ' + done + ' de ' + all.length);
+      say('Empacó ' + done + ' de ' + all.length);
     };
     var addRow = function (text, k) {
       var lab = make('label', 'g93-item'), c = make('input');
@@ -180,7 +180,7 @@
     });
     on('addbtn', 'click', function () {
       var t = el('add').value.trim();
-      if (!t) return say('Escriba el nombre de un artículo.', 'note');
+      if (!t) return say('Ingrese el nombre de un artículo.', 'note');
       state.mine.push(t);
       save(KEY, state);
       el('add').value = '';
@@ -189,10 +189,10 @@
     });
     on('copy', 'click', function () {
       var left = boxes().filter(function (c) { return !c.checked; }).map(function (c) { return '- ' + c.parentNode.textContent; });
-      copy('Todavía por empacar:\n' + left.join('\n'), 'note');
+      copy('Falta por empacar:\n' + left.join('\n'), 'note');
     });
     on('print', 'click', function () { printOnly(root.firstElementChild || root); });
-    on('reset', 'click', function () { state = { on: {}, mine: [] }; save(KEY, state); redraw(); say('La lista se reinició.', 'note'); });
+    on('reset', 'click', function () { state = { on: {}, mine: [] }; save(KEY, state); redraw(); say('La lista se ha reiniciado.', 'note'); });
     redraw();
   }
 
@@ -200,7 +200,7 @@
     var last = '', sum = 0;
     var calc = function () {
       var kg = +el('kg').value, min = +el('min').value, act = el('act'), met = +act.value;
-      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Escriba un peso entre 20 y 300 y una duración entre 1 y 600 minutos.'); }
+      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Ingrese un peso de 20 a 300 y una duración de 1 a 600 minutos.'); }
       var k = Math.round(met * kg * min / 60);
       last = act.options[act.selectedIndex].text + ', ' + min + ' minutos, ' + kg + ' kg: aproximadamente ' + k + ' calorías';
       el('result').textContent = 'Aproximadamente ' + k + ' calorías';
@@ -262,7 +262,7 @@
         var input;
         if (x.sign) {
           input = make('select');
-          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Firmar'); o.value = s; input.appendChild(o); });
+          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Marcar'); o.value = s; input.appendChild(o); });
           input.dir = 'ltr';
         } else {
           input = make('input');

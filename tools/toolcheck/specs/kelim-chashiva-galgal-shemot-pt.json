@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/galgal-shemot/pt/",
+ "steps": [
+  {
+   "click": "#gr-spin2"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Roleta de nomes para turma, gr"
+ },
+ "inherit": false,
+ "timeout": 20
+}

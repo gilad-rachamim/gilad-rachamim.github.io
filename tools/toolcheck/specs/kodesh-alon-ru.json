@@ -1,0 +1,19 @@
+{
+ "page": "/kodesh/alon/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#al-mode",
+   "value": "sefer"
+  },
+  {
+   "fill": "#al-btitle",
+   "value": "Тестовый листок мира"
+  }
+ ],
+ "expect": {
+  "selector": "#al-view",
+  "contains": "Тестовый листок мира"
+ },
+ "timeout": 40
+}

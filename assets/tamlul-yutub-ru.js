@@ -65,7 +65,7 @@
     if (j.status === 'queued') {
       text = j.pos > 1 ? T({ he: 'Запрос принят. Ожидание в очереди, место ', fr: 'Demande reçue. En file d’attente, position ' }) + j.pos : T({ he: 'Запрос принят. Сервер просыпается, расшифровка начнётся сама', fr: 'Demande reçue. Le serveur se réveille et la transcription démarre toute seule' });
       note = T({ he: 'Ничего нажимать не нужно. Пробуждение обычно занимает минуту-две, иногда до четверти часа, а потом ещё несколько минут идёт расшифровка. Можно закрыть страницу и вернуться позже.', fr: 'Inutile de cliquer sur quoi que ce soit. Le réveil prend en général une à deux minutes, parfois jusqu’à un quart d’heure, puis quelques minutes de transcription. Vous pouvez fermer la page et revenir plus tard.' });
-      if (j.shabbat) { text = T({ he: 'В шабат инструмент отдыхает. Ссылка сохранена в очереди, расшифровка будет готова на исходе шабата', fr: 'Le Chabbat, l’outil se repose. Le lien est gardé en file d’attente et la transcription sera prête à la sortie du Chabbat' }); note = ''; }
+      if (j.shabbat) { text = T({ he: 'В шаббат инструмент отдыхает. Ссылка сохранена в очереди, расшифровка будет готова на исходе шаббата', fr: 'Le Chabbat, l’outil se repose. Le lien est gardé en file d’attente et la transcription sera prête à la sortie du Chabbat' }); note = ''; }
     }
     msg.textContent = text;
     var nt = $('yt-note');

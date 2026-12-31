@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/masach/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ms-shul-in",
+   "value": "Бейт Тест"
+  },
+  {
+   "click": "#ms-open"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-shul",
+  "contains": "Бейт Тест"
+ },
+ "timeout": 40
+}

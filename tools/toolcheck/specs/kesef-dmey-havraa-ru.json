@@ -1,0 +1,19 @@
+{
+ "page": "/kesef/dmey-havraa/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hv-start",
+   "value": "2023-01-01"
+  },
+  {
+   "fill": "#hv-end",
+   "value": "2026-01-01"
+  }
+ ],
+ "expect": {
+  "selector": "#hv-res",
+  "matches": "Положенные дмей авраа:\\s*₪7\\s675,5[\\s\\S]*17"
+ },
+ "timeout": 40
+}

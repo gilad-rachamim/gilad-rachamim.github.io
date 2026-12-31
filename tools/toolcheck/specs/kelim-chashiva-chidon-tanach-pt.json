@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/chidon-tanach/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#main",
+  "contains": "Próxima pergunta →"
+ },
+ "inherit": false
+}

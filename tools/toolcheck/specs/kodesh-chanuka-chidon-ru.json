@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chanuka/chidon/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": ".cd-lv"
+  }
+ ],
+ "expect": {
+  "selector": "#cd-app",
+  "matches": "Вопрос 1 из 10"
+ },
+ "timeout": 40
+}

@@ -60,7 +60,7 @@
       if (sheet === 'blank') return '<h3>' + (show ? 'Tabuada: respostas' : 'Tabuada: preencha os quadrados') + '</h3>' + grid(10, 'blank', show);
       if (sheet === 'part') return '<h3>' + (show ? 'Tabuada: respostas' : 'Tabuada: preencha as lacunas') + '</h3>' + grid(max, 'part', show);
       if (sheet === 'cols') {
-        return '<h3>Tabela de multiplicação</h3><div class="g39-cols n' + (n.length > 8 ? 'many' : n.length > 4 ? 'mid' : 'few') + '">' + n.map(function (a) {
+        return '<h3>Tabuada</h3><div class="g39-cols n' + (n.length > 8 ? 'many' : n.length > 4 ? 'mid' : 'few') + '">' + n.map(function (a) {
           var s = '<div dir="ltr">';
           for (var b = 1; b <= 10; b++) s += '<p>' + a + ' × ' + b + ' = ' + a * b + '</p>';
           return s + '</div>';
@@ -135,7 +135,7 @@
       var right = qs[i], a = $('[data-g39-ask]'), o = $('[data-g39-opts]');
       open = true;
       a.textContent = ''; o.textContent = '';
-      var prompt = mode === 'country' ? 'Que país é este?' : mode === 'flag' ? 'Qual é a bandeira de ' + right.name + '?' : 'Qual é a capital de ' + right.name + '?';
+      var prompt = mode === 'country' ? 'Qual é este país?' : mode === 'flag' ? 'Qual é a bandeira de ' + right.name + '?' : 'Qual é a capital de ' + right.name + '?';
       a.appendChild(el('p', 'g39-prompt', prompt));
       if (mode !== 'flag') a.appendChild(flag(right, false));
       o.classList.toggle('flags', mode === 'flag');
@@ -226,8 +226,8 @@
       deals: function () {
         var u = v('unit'), t = v('three');
         if (!(u > 0)) return out(bad);
-        var lines = ['1+1: duas unidades por ' + f(u) + ' ₪ (' + f(u / 2) + ' ₪ por unidade)', 'Segunda unidade pela metade do preço: duas unidades por ' + f(u * 1.5) + ' ₪ (25% de desconto)'];
-        if (t >= 0) lines.push('Três por ' + f(t) + ' ₪: ' + f(t / 3) + ' ₪ por unidade, ' + (t <= 3 * u ? f((1 - t / (3 * u)) * 100) + '% de desconto' : 'Mais caro do que uma compra normal'));
+        var lines = ['1+1: duas unidades por ' + f(u) + ' ₪ (' + f(u / 2) + ' ₪ por unidade)', 'Segunda com meio preço: duas unidades por ' + f(u * 1.5) + ' ₪ (25% de desconto)'];
+        if (t >= 0) lines.push('Três por ' + f(t) + ' ₪: ' + f(t / 3) + ' ₪ por unidade, ' + (t <= 3 * u ? f((1 - t / (3 * u)) * 100) + '% de desconto' : 'Mais caro que uma compra normal'));
         var o = $('[data-g39-panel="deals"] [data-g39-out]');
         o.textContent = '';
         lines.forEach(function (l) { o.appendChild(el('small', '', l)); });
@@ -259,7 +259,7 @@
     var lists = JSON.parse($('[data-g39-words]').textContent);
     var names = {};
     $$('[data-g39-cat]').forEach(function (b) { names[b.getAttribute('data-g39-cat')] = b.textContent; });
-    var FIN = { 'כ': 'ך', 'De': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' }, BASE = { 'ך': 'כ', 'ם': 'De', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+    var FIN = { 'Kaf': 'ך', 'Mem': 'ם', 'Nun': 'ן', 'Pe': 'ף', 'Tsadi': 'ץ' }, BASE = { 'ך': 'Kaf', 'ם': 'Mem', 'ן': 'Nun', 'ף': 'Pe', 'ץ': 'Tsadi' };
     function norm(w) { return w.replace(/[ךםןףץ]/g, function (c) { return BASE[c]; }); }
     function final(w) { var l = w.slice(-1); return w.slice(0, -1) + (FIN[l] || l); }
     var dict = {};
@@ -297,9 +297,9 @@
     }
     function next() {
       if (daily) {
-        if (daily.i >= daily.words.length) { say('Você concluiu o desafio do dia: ' + daily.ok + ' de ' + daily.words.length + '. Há novas palavras amanhã.'); return; }
+        if (daily.i >= daily.words.length) { say('Você terminou o desafio diário: ' + daily.ok + ' de ' + daily.words.length + '. Novas palavras amanhã.'); return; }
         var d = daily.words[daily.i++];
-        set(d.w, 'Desafio do dia, palavra ' + daily.i + ' de ' + daily.words.length + ' (' + names[d.c] + ')');
+        set(d.w, 'Desafio diário, palavra ' + daily.i + ' de ' + daily.words.length + ' (' + names[d.c] + ')');
         return;
       }
       challenge = false;
@@ -378,9 +378,9 @@
         var s = final(shuffle(norm(w).split('')).join(''));
         if (!seen[s] && norm(s) !== norm(w)) { seen[s] = 1; list.push(s); }
       }
-      out.textContent = list.length ? list.join(' · ') : 'Não há outra disposição para estas letras.';
+      out.textContent = list.length ? list.join(' · ') : 'Não há outra forma de organizar estas letras.';
       var url = location.origin + location.pathname + '#w=' + enc(w);
-      wa.href = 'https://wa.me/?text=' + encodeURIComponent('Desafio de anagrama: você consegue reorganizar as letras? ' + url);
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent('Desafio de anagrama: consegue desembaralhar as letras? ' + url);
       wa.hidden = !list.length;
       used('mix');
     });
@@ -388,7 +388,7 @@
       var m = /^#w=([\w-]+)$/.exec(location.hash), w = m ? dec(m[1]) : '';
       if (!valid(w)) return false;
       off(); challenge = true;
-      set(w, 'Desafio de anagrama: organize as letras em uma palavra');
+      set(w, 'Desafio de conectores: organize as letras formando uma palavra');
       return true;
     }
     window.addEventListener('hashchange', fromHash);

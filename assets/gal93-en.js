@@ -10,7 +10,7 @@
   var say = function (t, name) { var e = el(name || 'msg'); if (e) e.textContent = t; };
   var make = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var copy = function (text, where) {
-    var fail = function () { say('Couldn\'t copy. Select the text and copy it manually.', where); };
+    var fail = function () { say('We couldn\'t copy it. Select the text and copy it manually.', where); };
     if (!navigator.clipboard) return fail();
     navigator.clipboard.writeText(text).then(function () { say('Copied.', where); }, fail);
   };
@@ -58,7 +58,7 @@
           total++;
           var ok = o === cur;
           if (ok) right++;
-          say((ok ? 'Correct! ' : 'No. This is ') + cur[1] + ', capital: ' + cur[2] + '. Score: ' + right + ' of ' + total, 'score');
+          say((ok ? 'Correct! ' : 'No. This is ') + cur[1] + ', capital: ' + cur[2] + '. Vowelized: ' + right + ' out of ' + total, 'score');
           [].forEach.call(answers.children, function (c) { c.disabled = true; });
           var nx = make('button', 'g73-b g73-main', 'Next flag');
           nx.type = 'button';
@@ -104,7 +104,7 @@
       var d = text.split('').map(Number), s = 0;
       for (var i = 0; i < 12; i++) s += d[i] * (i % 2 ? 3 : 1);
       var chk = (10 - s % 10) % 10;
-      if (d.length === 13 && d[12] !== chk) throw new Error('Wrong check digit. It should be ' + chk + '.');
+      if (d.length === 13 && d[12] !== chk) throw new Error('The check digit is wrong. It should be ' + chk + '.');
       d[12] = chk;
       var bits = '101';
       for (var k = 1; k <= 6; k++) bits += PARITY[d[0]][k - 1] === 'L' ? L[d[k]] : comp(L[d[k]]).split('').reverse().join('');
@@ -155,7 +155,7 @@
     var keyOf = function (c) { return c.getAttribute('data-gal93-item'); };
     var count = function () {
       var all = boxes(), done = all.filter(function (c) { return c.checked; }).length;
-      say('You\'ve packed ' + done + ' of ' + all.length);
+      say('You packed ' + done + ' out of ' + all.length);
     };
     var addRow = function (text, k) {
       var lab = make('label', 'g93-item'), c = make('input');
@@ -189,10 +189,10 @@
     });
     on('copy', 'click', function () {
       var left = boxes().filter(function (c) { return !c.checked; }).map(function (c) { return '- ' + c.parentNode.textContent; });
-      copy('Still to pack:\n' + left.join('\n'), 'note');
+      copy('Left to pack:\n' + left.join('\n'), 'note');
     });
     on('print', 'click', function () { printOnly(root.firstElementChild || root); });
-    on('reset', 'click', function () { state = { on: {}, mine: [] }; save(KEY, state); redraw(); say('The list was reset.', 'note'); });
+    on('reset', 'click', function () { state = { on: {}, mine: [] }; save(KEY, state); redraw(); say('The list has been reset.', 'note'); });
     redraw();
   }
 
@@ -200,7 +200,7 @@
     var last = '', sum = 0;
     var calc = function () {
       var kg = +el('kg').value, min = +el('min').value, act = el('act'), met = +act.value;
-      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Enter a weight between 20 and 300 and a duration between 1 and 600 minutes.'); }
+      if (!(kg >= 20 && kg <= 300 && min >= 1 && min <= 600)) { el('result').textContent = ''; last = ''; return say('Enter a weight from 20 to 300 and a duration from 1 to 600 minutes.'); }
       var k = Math.round(met * kg * min / 60);
       last = act.options[act.selectedIndex].text + ', ' + min + ' minutes, ' + kg + ' kg: about ' + k + ' calories';
       el('result').textContent = 'About ' + k + ' calories';
@@ -241,7 +241,7 @@
       }
       a = 1 + rnd(d - 1);
       var m = 2 + rnd(8);
-      return { q: a + '/' + d + ' of ' + (d * m) + ' =', a: String(a * m), n: a * m, d: 1, of: a + '/' + d, whole: d * m };
+      return { q: a + '/' + d + ' out of ' + (d * m) + ' =', a: String(a * m), n: a * m, d: 1, of: a + '/' + d, whole: d * m };
     };
     var value = function (s) {
       var m = /^\s*(?:(\d+)\s+)?(\d+)\s*(?:\/\s*(\d+))?\s*$/.exec(s);
@@ -257,12 +257,12 @@
       ex.forEach(function (x, i) {
         var li = make('li'), q = make('bdi', 'g93-q', x.q);
         q.dir = x.of ? 'rtl' : 'ltr';
-        if (x.of) { q.textContent = ''; var f = make('bdi', '', x.of); f.dir = 'ltr'; q.appendChild(f); q.appendChild(document.createTextNode(' of ' + x.whole + ' =')); }
+        if (x.of) { q.textContent = ''; var f = make('bdi', '', x.of); f.dir = 'ltr'; q.appendChild(f); q.appendChild(document.createTextNode(' out of ' + x.whole + ' =')); }
         li.appendChild(q);
         var input;
         if (x.sign) {
           input = make('select');
-          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Sign'); o.value = s; input.appendChild(o); });
+          ['', '<', '>', '='].forEach(function (s) { var o = make('option', '', s || 'Mark'); o.value = s; input.appendChild(o); });
           input.dir = 'ltr';
         } else {
           input = make('input');
@@ -290,7 +290,7 @@
         if (ok) good++;
         li.querySelector('.g93-mark').textContent = v ? (ok ? '✓ Correct' : '✗ Try again') : '';
       });
-      say('You answered correctly: ' + good + ' of ' + ex.length, 'score');
+      say('You answered correctly: ' + good + ' out of ' + ex.length, 'score');
     };
     on('new', 'click', draw);
     on('kind', 'change', draw);
