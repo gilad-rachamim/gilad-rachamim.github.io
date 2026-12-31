@@ -23,20 +23,20 @@
     ['metal', 'Ustensiles en métal (inox, aluminium, argent)', 'bless', 'Les ustensiles de repas en métal doivent être immergés (Choulhan Aroukh, Yoré Déa 120, 1).'],
     ['glass', 'Ustensiles en verre', 'bless', 'Le verre est mentionné dans le Choulhan Aroukh avec le métal (120, 1).'],
     ['pirex', 'Verre résistant à la chaleur', 'bless', 'Sa règle est celle du verre.'],
-    ['glazed', 'Terre cuite émaillée, céramique ou porcelaine', 'nobless', 'Beaucoup immergent sans bénédiction à cause de l’émail. Certains sont plus indulgents, d’autres plus stricts.'],
+    ['glazed', 'Terre cuite émaillée, céramique ou porcelaine', 'none', 'Selon le Rav Azriel, la céramique et la porcelaine ne demandent pas d’immersion. Un ustensile en terre cuite enduit n’y est pas obligé, et certains sont stricts et immergent sans bénédiction.'],
     ['lead', 'Ustensile revêtu de plomb à l’intérieur', 'nobless', 'Glose : on immerge sans bénédiction, et tel est l’usage (120, 1).'],
     ['wood', 'Bois', 'none', 'Un ustensile en bois ne demande pas d’immersion (Rambam, Maakhalot Assourot 17, 6).'],
     ['stone', 'Pierre ou marbre', 'none', 'Les ustensiles en pierre ne demandent pas d’immersion (ibid.).'],
-    ['clay', 'Terre cuite non émaillée', 'none', 'Les ustensiles en terre cuite ne demandent pas d’immersion (ibid.).'],
+    ['clay', 'Terre cuite non émaillée', 'none', 'Pas d’obligation (Rambam, Maakhalot Assourot 17, 6). Selon le Rav Azriel, la terre cuite ordinaire ne demande pas d’immersion, et certains sont stricts et immergent sans bénédiction.'],
     ['plastic', 'Plastique, silicone, mélamine', 'none', 'Ils ne font pas partie des matériaux mentionnés, et l’usage est de les dispenser. Certains immergent sans bénédiction.'],
-    ['disposable', 'Moule jetable en aluminium', 'ask', 'Certains dispensent pour un usage unique, d’autres exigent l’immersion. Demandez à un rav.'],
-    ['electric', 'Appareil électrique avec surface en métal ou en verre', 'ask', 'L’immersion peut abîmer l’appareil, et les décisionnaires proposent plusieurs voies. Demandez à un rav avant d’immerger.'],
+    ['disposable', 'Moule jetable en aluminium', 'ask', 'Rav Azriel : il est difficile d’être indulgent, et il vaut mieux acheter des moules portant un tampon de cacherout. Il existe d’autres avis, demandez à un rav.'],
+    ['electric', 'Appareil électrique avec surface en métal ou en verre', 'odita', 'Selon le Rav Azriel, un appareil électrique qui cuit ou touche les aliments doit être immergé. Quand l’eau risque de l’abîmer, on peut faire un simple kinyan odita : déclarer devant deux témoins qu’il appartient à un non-Juif précis, puis l’utiliser comme un ustensile emprunté.'],
     ['tripod', 'Trépied ou support de casserole sans contact avec les aliments', 'none', 'Ne demande pas d’immersion (120, 4).'],
     ['knife', 'Couteau de chehita', 'nobless', 'Il y a divergence, et il est bon d’immerger sans bénédiction (120, 5, glose).'],
     ['borrow', 'Ustensile emprunté ou loué à un non-Juif', 'none', 'Ne demande pas d’immersion (120, 8). Si un Juif l’a acheté puis prêté, il faut l’immerger.'],
     ['jew', 'Ustensile fabriqué par un Juif pour lui-même avec des matériaux juifs', 'none', 'L’obligation porte sur un ustensile venant d’un non-Juif (120, 10).']
   ];
-  var VERDICT = { bless: 'Immersion avec bénédiction', nobless: 'Immersion sans bénédiction', none: 'Pas d’immersion nécessaire', ask: 'Question à un rav' };
+  var VERDICT = { bless: 'Immersion avec bénédiction', nobless: 'Immersion sans bénédiction', none: 'Pas d’immersion nécessaire', ask: 'Question à un rav', odita: 'Un simple kinyan odita est possible à la place de l’immersion, quand l’eau risque d’abîmer l’appareil' };
 
   function find(list, k) { return list.filter(function (x) { return x[0] === k; })[0] || list[0]; }
   function room(k) { var r = find(ROOMS, k); return { verdict: r[2], why: r[3] }; }
@@ -106,7 +106,7 @@
       var r = kli(sel.value, count.value);
       cur = r.blessing;
       $(el, 'verdict').textContent = r.verdict + '. ' + r.why;
-      $(el, 'bless').textContent = cur || (r.code === 'nobless' ? 'On immerge sans bénédiction.' : r.code === 'none' ? 'Pas de bénédiction.' : 'Vérifiez d’abord, puis récitez selon la réponse reçue.');
+      $(el, 'bless').textContent = cur || (r.code === 'odita' ? 'Avec le kinyan odita, il n’y a pas de bénédiction.' : r.code === 'nobless' ? 'On immerge sans bénédiction.' : r.code === 'none' ? 'Pas de bénédiction.' : 'Vérifiez d’abord, puis récitez selon la réponse reçue.');
     }
     [sel, count].forEach(function (x) { on(x, draw); });
     actions(el, function () { return cur || $(el, 'verdict').textContent; });
