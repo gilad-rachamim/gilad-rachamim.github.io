@@ -1,0 +1,15 @@
+{
+ "page": "/kesef/gil/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#gl-b",
+   "value": "1985-06-10"
+  }
+ ],
+ "expect": {
+  "selector": "#gl-out",
+  "matches": "\\d{2}"
+ },
+ "timeout": 40
+}
