@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/trinom/pt/",
+ "steps": [
+  {
+   "fill": "#g86-a",
+   "value": "3"
+  },
+  {
+   "fill": "#g86-b",
+   "value": "7"
+  },
+  {
+   "fill": "#g86-c",
+   "value": "8"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O problema:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

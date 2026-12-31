@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/iphone/maavar/pt/",
+ "steps": [
+  {
+   "click": "#mv-a1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Você marcou 1 de 20 (5%)"
+ },
+ "inherit": false,
+ "timeout": 20
+}

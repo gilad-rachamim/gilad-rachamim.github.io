@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tsua/pt/",
+ "steps": [
+  {
+   "click": "#ts-copy"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Copiar o resultado Não foi pos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

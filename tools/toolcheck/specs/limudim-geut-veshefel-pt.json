@@ -1,0 +1,15 @@
+{
+ "steps": [
+  {
+   "fill": ".g108f-day",
+   "value": "15"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/geut-veshefel/pt/",
+ "expect": {
+  "selector": ".g108f-tinfo",
+  "contains": "Dia 15 do mês (Lua cheia): É m"
+ },
+ "inherit": false
+}

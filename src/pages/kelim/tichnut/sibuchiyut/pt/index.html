@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_sibuchiyut_pt",
+ "title": "Calculadora Big-O e Complexidade | Gilad Rachamim",
+ "description": "Calculadora Big-O: escolha n e veja operações e tempo de O(log n), O(n), O(n log n), O(n²) e O(2ⁿ), e até que n cabe em um segundo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-ltr{direction:ltr;text-align:left}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}.sb-n{display:flex;align-items:center;gap:.6rem}.sb-n b{font-family:var(--serif);font-size:1.6rem;color:var(--cream);direction:ltr;min-width:7rem;text-align:center}.sb-t{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}.sb-t th,.sb-t td{padding:.45rem .35rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:right}.sb-t thead th{color:var(--muted);font-weight:400;font-size:.82rem}.sb-t tbody th{color:var(--cream);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;text-align:left}.sb-t tr.ok td:nth-child(3){color:#9fd39b}.sb-t tr.bad td:nth-child(3){color:#f0a39b}.sb-t tr.ex td{color:var(--muted);font-size:.8rem;padding-top:0;border-bottom:1px solid var(--line)}.sb-t tr.ok,.sb-t tr.bad{border-bottom:0}.sb-t tr.ok td,.sb-t tr.ok th,.sb-t tr.bad td,.sb-t tr.bad th{border-bottom:0}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}.sb-cs{overflow-x:auto;margin-top:.5rem}.sb-cs table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:30rem}.sb-cs th,.sb-cs td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.sb-cs thead th{color:var(--gold);font-weight:600}.sb-cs tbody th{text-align:right;color:var(--cream);font-weight:600}.sb-cs td{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}.sb-cs td.g{color:#9fd39b}.sb-cs td.r{color:#f0a39b}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}body{background:#fff}.sb-cs th,.sb-cs td,.sb-t th,.sb-t td{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é complexidade de tempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O quanto o tempo cresce conforme a entrada cresce. O(n) cresce na mesma proporção, O(n²) cresce com o quadrado. A calculadora mostra isso em segundos.\"}}, {\"@type\": \"Question\", \"name\": \"Até que n uma solução O(n²) roda em um segundo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 10.000 em C++ com 10⁸ operações por segundo. A calculadora faz o cálculo com base no que você escolher.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a complexidade de uma tabela hash?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Busca, inserção e remoção são O(1) em média. Aparece na tabela com observações.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, há um botão \\\"Imprimir uma folha de resumo\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}, {\"@type\": \"Question\", \"name\": \"Como sei a complexidade do meu código?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conte os laços aninhados. Um laço sobre todos os itens é O(n), dois laços aninhados são O(n²), e dividir pela metade a cada passo é O(log n). Atenção também a operações que parecem simples, como buscar em uma lista, que são O(n) por si só.\"}}, {\"@type\": \"Question\", \"name\": \"Qual a diferença entre O(n log n) e O(n²) em números?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para n de um milhão, O(n log n) são cerca de 20 milhões de operações, menos de um segundo. O(n²) são um milhão de milhões de operações, algumas horas mesmo em uma linguagem rápida.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-sibuchiyut-pt.js\" defer></script>",
+ "og_title": "Big-O em números: quanto tempo vai levar de verdade?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Complexidade Big-O",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Complexidade de tempo: uma calculadora Big-O por n</h1>
+  <p class="sub">O(n²) parece abstrato, até você ver que, para um milhão de itens, são quase 3 horas. Escolha n e veja a diferença, e até que tamanho sua solução ainda roda no tempo.</p>
+</header>
+<div class="tool">
+  <div class="field no-print"><label for="sb-n">Tamanho da entrada n</label>
+    <div class="sb-n"><input id="sb-n" type="range" min="0" max="9" step="0.01"><b id="sb-n-v"></b></div>
+  </div>
+  <div class="tn-row no-print">
+    <div class="field"><label for="sb-nn">ou digite n</label><input id="sb-nn" type="number" min="1" class="tn-ltr"></div>
+    <div class="field"><label for="sb-lim">Limite de tempo (segundos)</label><input id="sb-lim" type="number" min="0.001" step="0.5" class="tn-ltr"></div>
+  </div>
+  <div class="field no-print"><label for="sb-ops">Operações simples por segundo</label><select id="sb-ops"><option value="10000000">10 milhões – Python</option><option value="100000000">100 milhões – Java / C++ (uma estimativa comum)</option><option value="1000000000">1 bilhão – C++ muito rápido</option></select></div>
+  <table class="sb-t">
+    <thead><tr><th>Complexidade</th><th>Operações</th><th>Tempo</th><th>n máx. em <span id="sb-lim-l"></span> seg</th></tr></thead>
+    <tbody id="sb-rows"></tbody>
+  </table>
+
+  <h2 class="tn-h">Estruturas de dados: o custo de cada operação</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Estrutura</th><th>Acesso</th><th>Pesquisar</th><th>Inserção</th><th>Excluir</th></tr></thead>
+    <tbody>
+      <tr><th>Array</th><td class="g">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><th>Array dinâmico (fim)</th><td class="g">O(1)</td><td>O(n)</td><td class="g">O(1)*</td><td class="g">O(1)</td></tr>
+      <tr><th>Lista encadeada</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)**</td><td class="g">O(1)**</td></tr>
+      <tr><th>Pilha / fila</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)</td><td class="g">O(1)</td></tr>
+      <tr><th>Tabela hash</th><td>—</td><td class="g">O(1)*</td><td class="g">O(1)*</td><td class="g">O(1)*</td></tr>
+      <tr><th>Árvore de busca balanceada</th><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+      <tr><th>Árvore de busca não balanceada</th><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td></tr>
+      <tr><th>Heap</th><td>O(1) mín.</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+    </tbody></table></div>
+  <p class="note">* Média / amortizado. ** Quando você já tem um ponteiro para a posição. Para uma árvore não balanceada, o pior caso.</p>
+
+  <h2 class="tn-h">Ordenação</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Ordenar</th><th>Melhor</th><th>Média</th><th>Pior</th><th>Memória</th><th>Estável</th></tr></thead>
+    <tbody>
+      <tr><th>Bubble / Insertion</th><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✓</td></tr>
+      <tr><th>Selection</th><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><th>Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td class="r">O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><th>Heap sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Counting / Radix</th><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td>O(n+k)</td><td>✓</td></tr>
+    </tbody></table></div>
+  <p class="note">Estável = itens iguais permanecem na mesma ordem. k = intervalo de valores. Nenhum algoritmo de ordenação por comparação é mais rápido que O(n log n) no pior caso.</p>
+  <p class="disclaimer">Os tempos são ordens de grandeza: constantes, cache e a linguagem mudam muito. A regra de "cerca de 10⁸ operações por segundo" é comumente usada em competições e provas.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="sb-print">Imprimir uma folha de resumo</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Big-O em números + tabelas de estruturas de dados e ordenação, para cursos de algoritmos e entrevistas. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um colega</a>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Big-O em números: quanto tempo leva de verdade</h2>
+  <p>Escolha o tamanho da entrada n, um limite de tempo e quantas operações por segundo (Python, Java e C++, ou C++ rápido). Para cada complexidade, de O(log n) a O(2ⁿ), a tabela mostra quantas operações isso representa, quanto tempo leva e até que n você fica dentro do limite.</p>
+  <h3>Revisar tabelas</h3>
+  <p>A página tem uma tabela de estruturas de dados mostrando o custo de acesso, busca, inserção e remoção em array, lista encadeada, tabela hash, árvore e heap. Há também uma tabela de ordenação: melhor, média e pior caso, memória e estabilidade. Você pode imprimir uma folha de resumo.</p>
+  <p>Os tempos são ordens de grandeza, e a regra de cerca de 10⁸ operações por segundo é comumente usada em competições e provas. Para ver uma ordenação em ação: <a class="gold" href="/kelim/tichnut/miunim/">Ordenação em movimento</a>. Para praticar: <a class="gold" href="/kelim/tichnut/simulator/">Simulador de entrevista</a>.</p>
+  <h3>Exemplo</h3>
+  <p>Digamos n = 100.000 com limite de um segundo. O(n log n) são cerca de 1,7 milhão de operações, que rodam rápido em qualquer linguagem. O(n²) são 10 bilhões de operações, que não terminam em um segundo nem em C++. Assim você sabe de antemão se o algoritmo vai passar, antes de escrever qualquer código. Isso economiza muita tentativa e erro.</p>
+  <h3>Para provas, competições e entrevistas</h3>
+  <p>Entrevistas de emprego e competições de programação perguntam qual é a complexidade da sua solução e se ela passa no limite de tempo. A tabela responde isso em números, e as tabelas de estruturas de dados e de ordenação trazem o que você precisa saber de cor.</p>
+  <h3>Python, Java ou C++</h3>
+  <p>A velocidade depende da linguagem: Python é mais lento, Java e C++ são mais rápidos. Escolha sua linguagem e a tabela é atualizada. Os números são ordens de grandeza, não uma medição de um computador específico.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/">pedir uma nova ferramenta</a>.</p>
+<h3>Como identificar a complexidade pelo código</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Um único laço sobre todos os itens: O(n).</li>
+    <li>Um laço dentro de outro laço, ambos sobre todos os itens: O(n²). Por exemplo, verificar todos os pares possíveis.</li>
+    <li>Um laço que divide o intervalo pela metade a cada passo, como a busca binária: O(log n). Para um milhão de itens são só cerca de 20 passos.</li>
+    <li>Ordenação, ou divisão em metades em que cada nível percorre todos os itens: O(n log n).</li>
+    <li>Recursão que chama a si mesma duas vezes a cada passo, como o Fibonacci ingênuo: O(2ⁿ). Mesmo com n = 50 não termina.</li>
+  </ul>
+  <h3>Uma armadilha comum: O(n²) escondido em uma linha</h3>
+  <p>O código <code>for x in a: if x in b: ...</code> parece um único laço. Mas se <code>b</code> é uma lista, a verificação <code>x in b</code> percorre a lista inteira, e no total é O(n²). Transforme <code>b</code> em um conjunto com <code>set(b)</code>, e a verificação cai para O(1) em média. Vale o mesmo para <code>list.pop(0)</code> em Python: ele desloca todos os itens, então para uma fila use<code>collections.deque</code>.</p>
+  <h3>Memória também é complexidade</h3>
+  <p>Além do tempo existe também a complexidade de espaço: quanta memória o algoritmo precisa. O merge sort padrão precisa de O(n) de memória extra, enquanto o heap sort se vira com O(1). Uma matriz n por n ocupa O(n²), e para n = 100.000 isso já são dez bilhões de células, muito mais do que cabe na memória de um computador comum.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é complexidade de tempo?</summary><p>O quanto o tempo cresce conforme a entrada cresce. O(n) cresce na mesma proporção, O(n²) cresce com o quadrado. A calculadora mostra isso em segundos.</p></details>
+  <details><summary>Até que n uma solução O(n²) roda em um segundo?</summary><p>Cerca de 10.000 em C++ com 10⁸ operações por segundo. A calculadora faz o cálculo com base no que você escolher.</p></details>
+  <details><summary>Qual é a complexidade de uma tabela hash?</summary><p>Busca, inserção e remoção são O(1) em média. Aparece na tabela com observações.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Sim, há um botão "Imprimir uma folha de resumo".</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+  <details><summary>Como sei a complexidade do meu código?</summary><p>Conte os laços aninhados. Um laço sobre todos os itens é O(n), dois laços aninhados são O(n²), e dividir pela metade a cada passo é O(log n). Atenção também a operações que parecem simples, como buscar em uma lista, que são O(n) por si só.</p></details>
+  <details><summary>Qual a diferença entre O(n log n) e O(n²) em números?</summary><p>Para n de um milhão, O(n log n) são cerca de 20 milhões de operações, menos de um segundo. O(n²) são um milhão de milhões de operações, algumas horas mesmo em uma linguagem rápida.</p></details>
+</section>
+<!--/seo-txt-->

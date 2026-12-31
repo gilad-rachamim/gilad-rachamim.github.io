@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/mehirut/pt/",
+ "steps": [
+  {
+   "select": "#mh-model",
+   "value": "1"
+  },
+  {
+   "select": "#mh-p",
+   "value": "1"
+  },
+  {
+   "select": "#mh-gpu",
+   "value": "RTX 3060"
+  },
+  {
+   "fill": "#mh-n",
+   "value": "3"
+  },
+  {
+   "fill": "#mh-ctx",
+   "value": "4098"
+  },
+  {
+   "fill": "#mh-b",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Tokens por segundo por usuário"
+ },
+ "inherit": false,
+ "timeout": 20
+}

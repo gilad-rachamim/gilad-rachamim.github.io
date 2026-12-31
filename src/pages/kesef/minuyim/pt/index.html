@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "minuyim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "minuyim_pt",
+ "title": "Rastreador de Assinaturas: quanto realmente custam",
+ "description": "Liste assinaturas de TV, música, apps, academia e nuvem. Veja custo mensal e anual, marque as pouco usadas e a economia ao cancelar. Grátis, salvo no celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como descubro quais assinaturas eu tenho?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O extrato do cartão de crédito do mês passado mostra todas as suas cobranças recorrentes, até as que você esqueceu.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto gasto por ano com assinaturas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liste as assinaturas e os preços, e a ferramenta faz as contas: por mês, por ano e em dez anos.\"}}, {\"@type\": \"Question\", \"name\": \"איך מקבלים תזכורת לפני שההנחה במנוי נגמרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים ליד המנוי על \\\"להזכיר לי לפני שזה מסתיים\\\", בוחרים תאריך ומוסיפים ליומן. התזכורות מתחילות שבועיים לפני הסיום: פעם בשבוע, כל יומיים או כל יום, לבחירתכם.\"}}, {\"@type\": \"Question\", \"name\": \"Posso exportar para o Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Use o botão \\\"Salvar em um arquivo que abre no Excel\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam os dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Elas ficam salvas somente no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}]}</script>",
+ "og_title": "Quanto realmente me custam – minhas assinaturas",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Quanto isso realmente me custa",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Controle de assinaturas: quanto me custam de verdade</h1>
+  <p class="sub">Cada assinatura parece pequena sozinha. Juntas, ao longo de um ano, somam muito. Vamos ver.</p>
+</header>
+
+<div class="tool" id="minuyim">
+  <section class="box" aria-labelledby="m-h">
+    <h2 id="m-h">Minhas assinaturas</h2>
+    <p class="note"><span lang="he" dir="rtl">לוחצים על שם כדי להוסיף מהר, וממלאים מחיר. אחר כך מסמנים כמה משתמשים בכל אחד. יש הנחה לזמן מוגבל? מוסיפים תאריך סיום ומקבלים תזכורת ביומן.</span></p>
+    <div class="chips" id="m-chips" aria-label="Adição rápida">
+      <button type="button">Netflix</button><button type="button">Spotify</button><button type="button">YouTube Premium</button><button type="button">Disney+</button><button type="button">yes / HOT / Cellcom tv</button><button type="button">Apple / iCloud</button><button type="button">Google One</button><button type="button">Academia</button><button type="button">Amazon Prime</button><button type="button">Aplicativo de livros</button><button type="button">Jornal</button><button type="button">Serviços de nuvem</button><button type="button">Jogos</button><button type="button">ChatGPT / Claude</button>
+    </div>
+    <div class="lrows" id="m-list"></div>
+    <button class="add" type="button" id="m-add">+ Outra assinatura</button>
+    <button class="add" type="button" id="m-import" hidden>Importar cobranças recorrentes de "Escaneamento do extrato do cartão de crédito"</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl">Todas as assinaturas juntas, por ano</div>
+    <div class="big" id="m-year">₪0</div>
+    <div class="sub2" id="m-month">₪0 por mês</div>
+    <div class="stats">
+      <div><b id="m-count">0</b><span>Assinaturas</span></div>
+      <div><b id="m-day">₪0</b><span>Por dia</span></div>
+      <div><b id="m-10">₪0</b><span>Em dez anos</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="m-soon" aria-live="polite" hidden></section>
+
+  <section class="cancel-box" id="m-cancel" aria-live="polite" hidden></section>
+
+  <button class="big-btn" type="button" id="m-csv">Salvar em um arquivo que abre no Excel</button>
+  <p class="saved" id="m-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente no seu celular. Dica: o extrato do cartão de crédito do mês passado mostra todas as suas cobranças recorrentes, até as que você esqueceu.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="minuyim">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> Você decide o que cancelar. A ferramenta só mostra quanto custa cada coisa.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quanto custam por ano todas as minhas assinaturas</h2>
+  <p>Netflix, Spotify, Disney+, iCloud, a academia, um aplicativo que você esqueceu que assinou. Cada um parece pequeno sozinho. Juntos, ao longo de um ano, são uma quantia séria.</p>
+  <h3>Adicione com um toque</h3>
+  <p>Toque no nome da assinatura, preencha o preço e pronto. Veja quanto dá por mês, por ano, por dia e em dez anos. Você também pode importar as cobranças recorrentes do <a class="gold" href="/kesef/ashrai/">escaneamento do extrato do cartão de crédito</a>.</p>
+  <h3>O que você quase não usa</h3>
+  <p>Marque o quanto você usa cada assinatura e veja quanto economizaria cancelando as que quase não usa. Você pode salvar a lista em um arquivo que abre no Excel.</p>
+  <p>Isto é uma calculadora, não uma recomendação: você decide o que cancelar. Tudo fica salvo somente no seu celular.</p>
+  <h2>Gerenciar assinaturas: por que é fácil perder o controle</h2>
+  <p>Você assina um serviço em um minuto, e a cobrança sai todo mês sem pedir licença. Um mês de teste grátis vira assinatura paga, um preço sobe sem você perceber, e um serviço que você parou de usar continua cobrando. Isso vale principalmente para as famílias, em que cada um tem as suas assinaturas. Quando todas as assinaturas estão listadas em um só lugar, você vê o total real: por mês, por ano e até em dez anos.</p>
+  <h3>Como se organizar</h3>
+  <p>Abra o extrato do cartão de crédito do mês passado e confira linha por linha. Cada cobrança recorrente vai para a lista. Ao lado de cada assinatura, marque o quanto você realmente usa. No final, você verá quanto poderia economizar cancelando o que quase não usa. O cancelamento você faz diretamente com a empresa, e vale conferir a lista de novo a cada poucos meses. Você também pode salvar a lista em um arquivo que abre no Excel e importar as cobranças recorrentes do escaneamento do extrato do cartão de crédito.</p>
+  <h2><span lang="he" dir="rtl">תזכורת לפני שמנוי או הנחה מסתיימים</span></h2>
+  <p><span lang="he" dir="rtl">הנחה של שנה בטלוויזיה, בסלולר או באינטרנט נגמרת בשקט, והמחיר קופץ. ליד כל מנוי לוחצים על "להזכיר לי לפני שזה מסתיים", בוחרים תאריך, ורושמים את פרטי התוכנית וההנחה. כפתור אחד מוסיף ליומן גוגל, או ליומן של אייפון ואאוטלוק, תזכורת שחוזרת בשבועיים האחרונים, בשעה</span> 10 <span lang="he" dir="rtl">בבוקר: פעם בשבוע, כל יומיים או כל יום כמו נודניק. כשהתאריך יוצא בשבת, התזכורות מוקדמות ליום שישי. התזכורת נשמרת ביומן שלכם, כך שהיא תופיע גם בלי להיכנס לדף.</span></p>
+  <h3>Por que é grátis</h3>
+  <p>Uma ferramenta para ajudar a economizar não deveria ser mais uma assinatura. Sem cadastro, sem anúncios e sem precisar conectar conta bancária ou cartão de crédito: você digita tudo sozinho, e tudo fica salvo somente no seu celular.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como descubro quais assinaturas eu tenho?</summary><p>O extrato do cartão de crédito do mês passado mostra todas as suas cobranças recorrentes, até as que você esqueceu.</p></details>
+  <details><summary>Quanto gasto por ano com assinaturas?</summary><p>Liste as assinaturas e os preços, e a ferramenta faz as contas: por mês, por ano e em dez anos.</p></details>
+  <details><summary><span lang="he" dir="rtl">איך מקבלים תזכורת לפני שההנחה במנוי נגמרת?</span></summary><p><span lang="he" dir="rtl">לוחצים ליד המנוי על "להזכיר לי לפני שזה מסתיים", בוחרים תאריך ומוסיפים ליומן. התזכורות מתחילות שבועיים לפני הסיום: פעם בשבוע, כל יומיים או כל יום, לבחירתכם.</span></p></details>
+  <details><summary>Posso exportar para o Excel?</summary><p>Sim. Use o botão "Salvar em um arquivo que abre no Excel".</p></details>
+  <details><summary>Vocês guardam os dados?</summary><p>Não. Elas ficam salvas somente no seu celular.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">"Tudo está espalhado e sem foco, e este livro conecta todos os pontos"</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Avishai Alankri, tio do autor · gerente de equipe de desenvolvimento na Bituach Yashir (Seguros Diretos)</p><a href="/kesef/sefer-kesef/" data-kurs="sefer_kesef_tzitut_minuyim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Para o livro: How to Live Like Billionaires from a Young Age (em hebraico) – ₪18</a></aside>
+{{K:foot:Quanto realmente me custam: todas as suas assinaturas em uma lista, quanto por mês e por ano, e o que cancelar. Uma ferramenta grátis}}

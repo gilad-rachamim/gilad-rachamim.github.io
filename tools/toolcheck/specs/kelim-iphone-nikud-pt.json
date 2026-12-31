@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/iphone/nikud/pt/",
+ "steps": [
+  {
+   "fill": "#nk-text",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "click": "#nk-keys > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Primeiro digite uma palavra na"
+ },
+ "inherit": false,
+ "timeout": 20
+}

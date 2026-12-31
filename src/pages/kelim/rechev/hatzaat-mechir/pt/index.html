@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "rechev_hatzaa_pt",
+ "title": "Cotação de Seguro de Carro em 5 Minutos | Gilad Rachamim",
+ "description": "Cotação de seguro de carro: questionário curto monta um pedido claro para várias seguradoras e comparar linha por linha. Grátis, sem número de telefone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/rechev.css\">",
+ "foot": "<script src=\"/assets/rechev-bakasha-pt.js\" defer></script>",
+ "og_title": "Uma cotação de seguro de carro sem deixar seu número de telefone",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Veículo",
+   "/kelim/rechev/pt/"
+  ],
+  [
+   "Cotação de seguro",
+   null
+  ]
+ ]
+} -->
+<style>#rb:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <h1>Cotação de seguro de carro – um formulário de 5 minutos e um pedido claro</h1>
+  <p class="sub">Preencha uma vez, envie para várias empresas ou corretores e receba respostas que você pode comparar. Nenhum número de telefone para deixar nesta página.</p>
+</header>
+<div class="tool">
+  <div class="rb" id="rb"></div>
+  <script type="application/json" id="rb-data">{"key": "rechev-bit", "tool": "rechev_hatzaa", "title": "Pedido de cotação de seguro de carro", "intro": "Olá, gostaria de uma cotação com base nos seguintes dados:", "asksTitle": "Por favor, responda item por item, pelo número", "asks": ["Preço anual final, detalhado: obrigatório, contra todos os riscos ou terceiros, cada adicional separadamente", "Franquia – valor, inclusive para motorista jovem ou novo", "Limite de responsabilidade para danos ao patrimônio de terceiros", "Oficina credenciada ou oficina de minha escolha, e a diferença de preço e de franquia", "O que está incluído: reboque, carro reserva, vidros e para-brisa, defesa jurídica – sim ou não para cada item", "Quem pode dirigir pela apólice, e o que não está coberto", "Condições de pagamento, número de parcelas e se há acréscimo", "Condições de cancelamento e reembolso", "Por quanto tempo o orçamento é válido", "O nome da seguradora e como você paga pelo seguro"], "outro": "Estou coletando orçamentos para comparar, então agradeço uma resposta seguindo a mesma numeração. Obrigado!", "sections": [["Cobertura", [["kisui", "Tipo de seguro", "multi", ["Obrigatório", "Compreensivo", "Terceiros"]], ["start", "Data de início", "text", ["Ex.: o dia 1 do próximo mês"]]]], ["O carro (sem número de placa)", [["car", "Marca, modelo e ano", "text", ["Ex.: Toyota Corolla 2020"]], ["engine", "Cilindrada e tração", "text", ["Ex.: 1.8 híbrido"]], ["yad", "Mão de propriedade", "text", ["Ex.: segundo dono"]], ["migun", "Dispositivos antifurto", "text", ["Ex.: imobilizador"]], ["shib", "Alienação fiduciária", "select", ["Não", "Sim", "Desconhecido"]]]], ["Condutores", [["age", "Idade do condutor mais jovem", "text", ["Ex.: 30"]], ["vetek", "Anos que o condutor jovem tem de habilitação", "text", ["Ex.: 8 anos"]], ["who", "Quem dirige", "select", ["Um condutor nomeado", "Dois condutores nomeados", "Qualquer condutor acima de determinada idade", "Inclui condutor novo ou jovem"]]]], ["Histórico de seguros", [["claims", "Sinistros nos últimos três anos", "select", ["Não", "Um", "Dois ou mais"]], ["shlila", "Suspensões de habilitação", "select", ["Não", "Sim, houve"]], ["retz", "Anos consecutivos de seguro", "text", ["Ex.: 5"]]]], ["Uso", [["use", "Tipo de uso", "select", ["Particular", "Particular e comercial"]], ["kmy", "Quilômetros por ano (aprox.)", "text", ["Ex.: 15.000"]], ["city", "Cidade", "text", ["Ex.: Jerusalém"]], ["park", "Estacionamento noturno", "select", ["Na rua", "Em vaga particular", "Em garagem fechada"]]]], ["O que é importante para mim", [["want", "Adicionais que quero", "multi", ["Reboque", "Carro reserva", "Vidros e para-brisa", "Defesa jurídica"]], ["self", "Franquia desejada", "text", ["Ex.: a menor possível"]], ["note", "Observação adicional", "area", ["Qualquer coisa que devam saber"]]]]], "example": {"kisui": ["Obrigatório", "Compreensivo"], "start": "O dia 1 do próximo mês", "car": "Toyota Corolla 2020", "engine": "1.8 híbrido", "age": "30", "vetek": "8 anos", "who": "Dois condutores nomeados", "claims": "Não", "city": "Jerusalém", "want": ["Reboque", "Vidros e para-brisa"]}}</script>
+  <div class="rb-out" id="rb-out" aria-live="off"></div>
+  <div class="rb-tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="rb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</a>
+    <a class="btn btn-line btn-sm" href="#" id="rb-mail">Enviar por e-mail</a>
+    <button class="btn btn-line btn-sm" type="button" id="rb-copy">Copiar</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-clear">Limpar</button>
+  </div>
+  <p class="rb-msg no-print" id="rb-msg" role="status"></p>
+</div>
+<section class="k-sec" aria-labelledby="rec-h">
+  <h2 id="rec-h">Minha experiência</h2>
+  <p>Tenho seguro contra todos os riscos com a Bituach 9 (de março de 2026 a fevereiro de 2027), e me inscrevi pela internet. Transparência total: sou um cliente comum e recebi um vale-compras de 200 NIS como brinde de inscrição. Não recebo nada pela recomendação nem por quem se inscreve por causa dela. Isto não é consultoria de seguros, então compare preços e coberturas antes de escolher.</p>
+</section>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Uma cotação de seguro de carro sem deixar seu número de telefone, grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Uma cotação de seguro de carro que você realmente consegue comparar</h2>
+  <h2>O problema da comparação usual</h2>
+  <p>Você liga para três empresas, e cada uma faz perguntas diferentes e dá um preço para algo um pouco diferente. Uma tem franquia alta, outra não cobre reboque, uma terceira cobre apenas oficinas credenciadas. O menor preço nem sempre é a melhor oferta. Quando você envia a todos o mesmo pedido e pede respostas com os mesmos números, as diferenças aparecem logo.</p>
+  <h2>O que ter em mãos antes de preencher</h2>
+  <ul><li>Marca, modelo, ano e cilindrada</li><li>Idade e anos de habilitação do motorista mais jovem</li><li>Sinistros e suspensões da carteira nos últimos anos</li><li>Quando termina o seu seguro atual</li></ul>
+  <p>Não inclua seu número de identidade nem a placa do carro no primeiro pedido. Informe esses dados somente àquele que você escolher para seguir em frente.</p>
+  <h2>Seguro obrigatório</h2>
+  <p>Segundo a <a class="gold" href="https://www.nevo.co.il/law_html/law01/500_277.htm" target="_blank" rel="noopener">normas do seguro obrigatório</a> Cobre apenas lesões corporais, não danos materiais. O segurado pode cancelar a qualquer momento, e o reembolso é pago em até 14 dias, descontada uma dedução: até 7 dias – 5% do prêmio anual; depois disso – 5% mais 0,3% por cada dia a partir do oitavo dia. Em caso de cancelamento por roubo, transferência de propriedade, veículo retirado de uso ou falecimento do único condutor, o reembolso é proporcional, sem a dedução.</p>
+  <h2>Contra todos os riscos e terceiros</h2>
+  <p>Segundo a <a class="gold" href="https://www.nevo.co.il/law_html/law01/p194_038.htm" target="_blank" rel="noopener">o regulamento do seguro de veículo particular</a> O seguro contra todos os riscos cobre perda e danos ao carro (acidente, roubo, incêndio, enchente e outros) e também danos ao patrimônio de terceiros. Se o segurado cancelar, o reembolso é proporcional aos dias restantes, em até 14 dias, o que difere do seguro obrigatório. A franquia é descontada de um sinistro conforme a especificação da apólice, e um sinistro coberto pelas duas partes da apólice é cobrado com uma única franquia.</p>
+  <h2>Contra todos os riscos ou apenas terceiros?</h2>
+  <p>A decisão depende do valor do carro e de quanto você conseguiria absorver se ele fosse danificado. Para um carro antigo e de pouco valor, algumas pessoas se contentam com o obrigatório e terceiros. Para um carro caro, ou com financiamento, as pessoas geralmente querem o seguro contra todos os riscos. Peça ao corretor um preço para as duas opções e compare.</p>
+  <h2>Perguntas que vale fazer ao corretor</h2>
+  <p>Um corretor de seguros recebe uma comissão da seguradora. Não há nada de errado nisso, e você tem o direito de perguntar. Pergunte: Com quais seguradoras você trabalha? Por que recomenda esta? O que acontece com um sinistro e quem cuida dele? O que não está coberto? O décimo item do pedido pergunta, com educação, sobre a comissão.</p>
+  <h2>Depois de receber as respostas</h2>
+  <p>Coloque as respostas lado a lado, número por número. Se alguma oferta não respondeu a um item, pergunte novamente antes de decidir. Ao escolher, peça a apólice e a especificação por escrito e confira se correspondem à oferta.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Este site vende seguros?</h3>
+  <p>Não. Não há corretagem de seguros aqui, e a página não envia nada para empresas nem coleta dados. Você preenche e envia para quem escolher. O dono do site não recebe nenhum pagamento por isso.</p>
+  <h3>Preciso deixar um número de telefone?</h3>
+  <p>Não. A página não tem campo de telefone nem cadastro, e ninguém vai ligar para você por causa desta página.</p>
+  <h3>Para quem envio o pedido?</h3>
+  <p>Para um corretor de seguros, ou para uma seguradora que venda diretamente. É uma boa ideia enviar o mesmo texto para pelo menos três, para poder comparar.</p>
+  <h3>Por que pedir respostas por número?</h3>
+  <p>Porque assim todas as ofertas ficam organizadas do mesmo jeito, e você pode comparar linha por linha e ver o que falta na mais barata.</p>
+  <h3>Qual a diferença entre seguro obrigatório e seguro contra todos os riscos?</h3>
+  <p>O obrigatório cobre apenas lesões corporais. O seguro contra todos os riscos cobre danos ou perda do seu carro e também danos ao patrimônio de outras pessoas.</p>
+  <h3>Posso cancelar o seguro do carro no meio do ano?</h3>
+  <p>Sim, o segurado pode cancelar. O reembolso do seguro obrigatório e do seguro contra todos os riscos é calculado de forma diferente – veja acima.</p>
+  <h3>É grátis?</h3>
+  <p>Sim. Grátis, ilimitado, sem cadastro e sem anúncios.</p>
+  <h2>Mais ferramentas para ajudar você</h2>
+  <ul><li><a class="gold" href="/kelim/rechev/bdika-lifnei-kniya/">Checklist de compra de carro usado</a> – antes de comprar</li><li><a class="gold" href="/kelim/rechev/haavarat-baalut/">Transferência de propriedade do veículo</a> – o seguro precisa estar pronto no dia da transferência</li><li><a class="gold" href="/kelim/mismach/irur-chanaya/">Recurso de multa de estacionamento</a> – um rascunho pronto para enviar</li><li><a class="gold" href="/kesef/delek/">Calculadora de combustível</a> – quanto custarão o combustível da viagem e a manutenção do carro</li><li><a class="gold" href="/kelim/rechev/">Todas as ferramentas de veículos</a> – a seção inteira</li></ul>
+</section>

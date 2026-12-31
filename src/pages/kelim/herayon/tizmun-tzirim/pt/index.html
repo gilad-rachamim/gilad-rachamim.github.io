@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "herayon_tizmun_tzirim_pt",
+ "title": "Cronômetro de contrações – Experimente agora",
+ "description": "Cronômetro de contrações com um toque: duração, intervalo e alerta. Experimente agora. Projeto de chéssed: grátis, sem cadastro e sem anúncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizmun-tzirim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é um bom aplicativo de cronômetro de contrações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um que você possa iniciar com um único toque, que mostre duração e intervalo sem cálculos e que não atrapalhe com anúncios e cadastros em um momento de estresse. Esta página faz isso no seu navegador, de graça, sem precisar baixar nada.\"}}, {\"@type\": \"Question\", \"name\": \"Como cronometrar as contrações corretamente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque quando a contração começar e de novo quando ela terminar. A duração da contração é o tempo entre os dois toques. O intervalo é medido do início de uma contração até o início da seguinte, e não do fim de uma até o início da outra.\"}}, {\"@type\": \"Question\", \"name\": \"Como saber que as contrações estão começando?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dor ou pressão que vem em ondas: começa, aumenta e diminui, e durante esse tempo a barriga fica dura. As contrações do trabalho de parto voltam em ritmo cada vez mais frequente, ficam mais longas e mais fortes, e não passam quando você muda de posição ou descansa. Em caso de dúvida, ligue para a maternidade.\"}}, {\"@type\": \"Question\", \"name\": \"Quando devo sair para a maternidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não existe uma regra única. Uma regra conhecida é 5-1-1: uma contração a cada cinco minutos, durando cerca de um minuto, mantendo esse ritmo por cerca de uma hora. Alguns hospitais orientam esperar pela regra 3-2-1 no primeiro parto, e o NHS britânico orienta ligar quando as contrações forem a cada cinco minutos ou menos. No segundo parto ou em partos seguintes, se você mora longe ou tem uma gravidez de alto risco, saia mais cedo. Valem as instruções recebidas no pré-natal.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre contrações falsas e contrações do trabalho de parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As contrações falsas, também chamadas de contrações de Braxton Hicks, são irregulares, não ficam mais fortes com o tempo e às vezes aliviam com descanso, água ou mudança de posição. As contrações do trabalho de parto ficam regulares, mais longas e mais fortes. A cronometragem ajuda a ver o padrão, mas não diagnostica.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se eu fechar a página ou o celular bloquear?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As contrações registradas ficam salvas no navegador do dispositivo, e mesmo uma contração em andamento continua sendo medida desde o início. Abra a página e você verá tudo. Na navegação privativa ou depois de limpar os dados do navegador, a lista é apagada.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar a cronometragem para meu parceiro ou acompanhante de parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão do WhatsApp abre uma mensagem pronta com o número de contrações na última hora, a duração e o intervalo médios e as últimas cinco contrações. Você escolhe para quem enviar. Também é possível copiar ou imprimir antes de sair.\"}}, {\"@type\": \"Question\", \"name\": \"É realmente grátis e sem cadastro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, ilimitado, sem cadastro e sem anúncios. Este é um projeto de chéssed (bondade), sem fins lucrativos. Não há versão paga nem recurso bloqueado, e suas contrações não são enviadas a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizmun-tzirim-pt.js\" defer></script>",
+ "og_title": "Cronômetro de Contrações – Grátis, Experimente Agora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Gravidez e parto",
+   "/kelim/herayon/pt/"
+  ],
+  [
+   "Cronômetro de contrações",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cronômetro de contrações online: cronômetro grátis para o trabalho de parto</h1>
+  <p class="sub">Toque quando a contração começar e de novo quando ela terminar, e veja duração, intervalo e quando ligar para a maternidade. Sem instalação, sem cadastro, sem anúncios.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <p class="tz-med"><strong>Não é orientação médica.</strong> O cronômetro não diagnostica trabalho de parto. Em caso de dúvida, ligue para a maternidade; você também pode ligar antes de atingir o limite.</p>
+  <p id="tz-demo-note" class="tz-demo" hidden>Este é um exemplo: uma hora de contrações a cada cinco minutos aproximadamente. Ele não é salvo.</p>
+  <button type="button" id="tz-go">Contração iniciada</button>
+  <p id="tz-clock" aria-hidden="true">0:00</p>
+  <p id="tz-status" role="status" aria-live="polite">Toque no momento em que a contração começar.</p>
+  <div class="tz-btns"><button type="button" class="btn btn-line btn-sm" id="tz-cancel" hidden>Cancelar esta contração</button><button type="button" class="btn btn-line btn-sm" id="tz-example">Mostrar um exemplo completo</button></div>
+  <p id="tz-alert" class="tz-alert" role="alert" hidden></p>
+  <ul class="tz-stats" aria-label="Resumo da última hora">
+    <li><b id="tz-n">0</b>Contrações por hora</li>
+    <li><b id="tz-avgd">–</b>Duração média</li>
+    <li><b id="tz-avgg">–</b>Intervalo médio</li>
+  </ul>
+  <div class="tz-rule">
+    <label>Alertar quando o intervalo for de <select id="tz-gap"><option value="3">3 minutos</option><option value="4">4 minutos</option><option value="5">5 minutos</option><option value="7">7 minutos</option><option value="10">10 minutos</option></select></label>
+    <label>e a duração for de <select id="tz-dur"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option></select></label>
+  </div>
+  <div class="tz-wrap" id="tz-table" hidden>
+    <table><caption>Suas contrações, da mais recente para a mais antiga</caption><thead><tr><th scope="col">Início</th><th scope="col">Duração</th><th scope="col">Intervalo</th><th scope="col">Intensidade</th><th scope="col">Excluir</th></tr></thead><tbody id="tz-rows"></tbody></table>
+  </div>
+  <div class="tz-btns" id="tz-tools" hidden>
+    <a class="btn btn-gold btn-sm" id="tz-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <button type="button" class="btn btn-line btn-sm" id="tz-copy">Copiar resumo</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-print">Imprimir</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-clear">Apagar tudo</button>
+  </div>
+  <div class="tz-urgent">
+    <strong>Não espere o cronômetro</strong> e vá direto para a maternidade ou ligue para <a href="tel:101">101</a> se a sua bolsa estourar, ou se você tiver sangramento, diminuição dos movimentos do bebê, febre, dor forte que não diminui entre as contrações, contrações regulares antes da semana 37, ou qualquer sensação de que algo não está bem.
+  </div>
+  <noscript><p>Para usar o cronômetro, ative o JavaScript no seu navegador.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Como cronometrar contrações com o cronômetro</h2>
+<ol>
+<li>Assim que sentir a contração começar, toque no grande botão "Contração iniciada".</li>
+<li>Quando a onda passar, toque em "Contração terminada".</li>
+<li>Repita com a próxima contração. A tabela calcula a duração e o intervalo para você.</li>
+<li>Você pode marcar a intensidade de cada contração: leve, moderada ou forte.</li>
+</ol>
+<p>Não é preciso decorar números nem fazer contas de cabeça. Seu acompanhante pode segurar o celular e tocar enquanto você se concentra na respiração. Tocou por engano? Um segundo toque em até três segundos não é registrado, e você pode apagar qualquer linha da tabela.</p>
+
+<h2>Duração e intervalo das contrações: qual é a diferença</h2>
+<p><strong>Duração</strong> é quanto tempo a própria contração dura, desde o início até ela passar. <strong>Intervalo</strong>, também chamado de frequência, é o tempo entre o início de uma contração e o início da seguinte. Um erro comum é medir apenas a pausa, o que faz as contrações parecerem mais espaçadas do que são.</p>
+<table class="tz-t"><caption>Exemplo de cronometragem</caption><thead><tr><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Duração</th><th scope="col">Intervalo</th></tr></thead><tbody>
+<tr><td>02:00:00</td><td>02:00:55</td><td>55 segundos</td><td>–</td></tr>
+<tr><td>02:05:10</td><td>02:06:10</td><td>1 minuto</td><td>5 minutos e 10 segundos</td></tr>
+<tr><td>02:09:50</td><td>02:10:55</td><td>1 minuto e 5 segundos</td><td>4 minutos e 40 segundos</td></tr>
+</tbody></table>
+<p>As médias no topo da página são calculadas com base nas contrações que começaram nos últimos 60 minutos, para que as contrações da manhã não confundam o que está acontecendo agora.</p>
+
+<h2>A regra 5-1-1: quando o alerta aparece</h2>
+<p>Uma regra conhecida é 5-1-1: uma contração a cada <strong>5</strong> minutos, durando cerca de<strong>1 minuto</strong>, e mantendo esse ritmo por <strong>cerca de uma hora</strong>. O padrão do cronômetro é exatamente essa regra. Quando o intervalo e a duração atingem o limite, aparece uma mensagem calma; e quando o ritmo se mantém por quase uma hora, aparece uma mensagem em vermelho pedindo que você ligue para a maternidade.</p>
+<p>A regra não é universal e não serve para todas as pessoas. <a class="gold" href="https://www.scripps.org/sparkle-assets/documents/labor-and-when-to-go-to-the-hospital.pdf" rel="noopener" target="_blank">A orientação da rede de hospitais Scripps</a> para um primeiro parto é de contrações a cada 3 minutos, cada uma durando um minuto, por cerca de duas horas; e, após um parto anterior, a cada 4 ou 5 minutos por uma hora. <a class="gold" href="https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/" rel="noopener" target="_blank">O Serviço Nacional de Saúde britânico (NHS)</a> orienta ligar para a sua parteira quando as contrações forem regulares, a cada 5 minutos ou menos. Se lhe disseram para sair quando elas estiverem a cada 7 ou 10 minutos, escolha isso no menu e o alerta será ajustado. As instruções do seu médico ou da sua parteira têm prioridade sobre qualquer número escrito aqui.</p>
+<p>Dois alertas não dependem do limite: uma contração que dure dois minutos ou mais, e contrações a cada dois minutos ou menos. Nos dois casos, não espere. Segundo o NHS, procure atendimento urgente quando uma contração durar mais de dois minutos ou houver 6 ou mais contrações em dez minutos; o alerta aqui aparece um pouco antes.</p>
+
+<h2>As fases do trabalho de parto, em resumo</h2>
+<h3>Fase inicial</h3>
+<p>Contrações relativamente curtas, espaçadas, às vezes irregulares. Pode durar muitas horas, especialmente no primeiro parto. É hora de descansar, comer algo leve, beber líquidos e tomar banho; não é preciso cronometrar cada momento. De tempos em tempos, cronometre algumas contrações para ver se algo mudou.</p>
+<h3>Fase ativa</h3>
+<p>As contrações ficam próximas, longas e fortes, e é difícil falar durante uma delas. É aqui que o cronômetro contínuo ajuda a decidir, e geralmente é hora de sair de casa ou já de estar na maternidade.</p>
+<h3>Contrações falsas</h3>
+<p>Aparecem nos últimos meses, são irregulares e não ficam mais fortes. Se descansar, beber água ou mudar de posição aliviar, provavelmente são elas. Se você estiver antes da semana 37 e as contrações continuarem em ritmo constante, ligue imediatamente.</p>
+
+<h2>O que preparar antes do parto</h2>
+<p>Abra a página uma vez com antecedência e adicione-a à tela inicial do seu celular, para que ela abra com um toque mesmo no meio da noite. Carregue o celular, salve o número da maternidade nos contatos e tenha em mãos seu documento, a carteira de pré-natal e os resultados de exames. Ao chegar, mostre à equipe a tabela ou a impressão: ela responde na hora à pergunta "Com que intervalo e por quanto tempo?"</p>
+
+<h2>Em vez de um aplicativo de cronômetro de contrações</h2>
+<p>Aplicativos de cronômetro de contrações precisam de instalação, e alguns têm anúncios ou recursos pagos. Aqui, o cronômetro, o histórico, o alerta, o compartilhamento e a impressão estão abertos a todos. A tela permanece ligada durante a cronometragem nos navegadores que oferecem suporte a isso. O que você não encontrará aqui: toque com a página fechada, versão para smartwatch ou sincronização automática entre dois celulares. Para compartilhar com seu acompanhante de parto, envie uma mensagem de resumo.</p>
+
+<h2>Privacidade</h2>
+<p>Não há conta nem servidor para as contrações. A lista é salva somente no navegador do seu dispositivo, e "Apagar tudo" a elimina. As estatísticas de visitas do site contam o uso da ferramenta, sem os horários, durações ou intensidades.</p>
+
+<h2>Mais ferramentas de gravidez e parto</h2>
+<ul><li><a class="gold" href="/kelim/herayon/shavua-37/">Semana 37 da gravidez</a></li><li><a class="gold" href="/kelim/herayon/shavua-40/">Semana 40 da gravidez</a></li><li><a class="gold" href="/kelim/herayon/tziud-latinok/">Checklist de equipamentos para bebê</a></li><li><a class="gold" href="/kelim/herayon/machzor/">Calculadora de menstruação</a></li><li><a class="gold" href="/kelim/herayon/biyutz/">Calculadora de ovulação</a></li><li><a class="gold" href="/bait/matana/la-yoledet/">Presente para uma mãe de recém-nascido</a></li><li><a class="gold" href="/kelim/herayon/">Todas as ferramentas de gravidez</a></li></ul>
+<p>As informações aqui são gerais e não são orientação médica, e o cronômetro não diagnostica trabalho de parto. Em qualquer dúvida, entre em contato com a maternidade, seu médico ou sua parteira.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas sobre a cronometragem de contrações</h2>
+  <details><summary>Qual é um bom aplicativo de cronômetro de contrações?</summary><p>Um que você possa iniciar com um único toque, que mostre duração e intervalo sem cálculos e que não atrapalhe com anúncios e cadastros em um momento de estresse. Esta página faz isso no seu navegador, de graça, sem precisar baixar nada.</p></details>
+  <details><summary>Como cronometrar as contrações corretamente?</summary><p>Toque quando a contração começar e de novo quando ela terminar. A duração da contração é o tempo entre os dois toques. O intervalo é medido do início de uma contração até o início da seguinte, e não do fim de uma até o início da outra.</p></details>
+  <details><summary>Como saber que as contrações estão começando?</summary><p>Dor ou pressão que vem em ondas: começa, aumenta e diminui, e durante esse tempo a barriga fica dura. As contrações do trabalho de parto voltam em ritmo cada vez mais frequente, ficam mais longas e mais fortes, e não passam quando você muda de posição ou descansa. Em caso de dúvida, ligue para a maternidade.</p></details>
+  <details><summary>Quando devo sair para a maternidade?</summary><p>Não existe uma regra única. Uma regra conhecida é 5-1-1: uma contração a cada cinco minutos, durando cerca de um minuto, mantendo esse ritmo por cerca de uma hora. Alguns hospitais orientam esperar pela regra 3-2-1 no primeiro parto, e o NHS britânico orienta ligar quando as contrações forem a cada cinco minutos ou menos. No segundo parto ou em partos seguintes, se você mora longe ou tem uma gravidez de alto risco, saia mais cedo. Valem as instruções recebidas no pré-natal.</p></details>
+  <details><summary>Qual é a diferença entre contrações falsas e contrações do trabalho de parto?</summary><p>As contrações falsas, também chamadas de contrações de Braxton Hicks, são irregulares, não ficam mais fortes com o tempo e às vezes aliviam com descanso, água ou mudança de posição. As contrações do trabalho de parto ficam regulares, mais longas e mais fortes. A cronometragem ajuda a ver o padrão, mas não diagnostica.</p></details>
+  <details><summary>O que acontece se eu fechar a página ou o celular bloquear?</summary><p>As contrações registradas ficam salvas no navegador do dispositivo, e mesmo uma contração em andamento continua sendo medida desde o início. Abra a página e você verá tudo. Na navegação privativa ou depois de limpar os dados do navegador, a lista é apagada.</p></details>
+  <details><summary>Posso enviar a cronometragem para meu parceiro ou acompanhante de parto?</summary><p>Sim. O botão do WhatsApp abre uma mensagem pronta com o número de contrações na última hora, a duração e o intervalo médios e as últimas cinco contrações. Você escolhe para quem enviar. Também é possível copiar ou imprimir antes de sair.</p></details>
+  <details><summary>É realmente grátis e sem cadastro?</summary><p>Sim. Grátis, ilimitado, sem cadastro e sem anúncios. Este é um projeto de chéssed (bondade), sem fins lucrativos. Não há versão paga nem recurso bloqueado, e suas contrações não são enviadas a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

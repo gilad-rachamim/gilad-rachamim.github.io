@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/keren-kaspit/pt/",
+ "steps": [
+  {
+   "select": "#g97-when",
+   "value": "year"
+  },
+  {
+   "select": "#g97-acc",
+   "value": "yes"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Compare também com um depósito"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,37 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/yeladim/pt/",
+ "steps": [
+  {
+   "select": "#y-age",
+   "value": "21"
+  },
+  {
+   "fill": "#y-kids > div:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#y-kids > div:nth-child(1) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#y-kids > div:nth-child(1) > input:nth-child(4)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#y-kids > div:nth-child(1) > input:nth-child(5)",
+   "value": "Ana"
+  },
+  {
+   "click": "#y-mode > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Quanto você deposita por mês p"
+ },
+ "inherit": false,
+ "timeout": 20
+}

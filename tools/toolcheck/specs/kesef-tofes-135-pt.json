@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/tofes-135/pt/",
+ "steps": [
+  {
+   "select": "#g99-year",
+   "value": "2024"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O Formulário 135 não serve: quem tem renda de negócio ou do"
+ },
+ "inherit": false,
+ "timeout": 20
+}

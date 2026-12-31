@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/maarechet-haikul/pt/",
+ "steps": [
+  {
+   "select": "#g100e-s",
+   "value": "veshet"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O que acontece: um tubo muscul"
+ },
+ "inherit": false,
+ "timeout": 20
+}

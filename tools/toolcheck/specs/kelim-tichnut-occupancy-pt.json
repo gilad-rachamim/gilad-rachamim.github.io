@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/occupancy/pt/",
+ "steps": [
+  {
+   "select": "#oc-cc",
+   "value": "7.0"
+  },
+  {
+   "fill": "#oc-t",
+   "value": "258"
+  },
+  {
+   "fill": "#oc-r",
+   "value": "66"
+  },
+  {
+   "fill": "#oc-s",
+   "value": "16386"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "42%"
+ },
+ "inherit": false,
+ "timeout": 20
+}

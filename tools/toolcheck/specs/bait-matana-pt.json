@@ -1,0 +1,33 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/pt/",
+ "steps": [
+  {
+   "fill": "#mt-t",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mt-g",
+   "value": "5"
+  },
+  {
+   "fill": "#mt-p",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mt-d",
+   "value": "Ana"
+  },
+  {
+   "click": "#mt-go"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "🎁 Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

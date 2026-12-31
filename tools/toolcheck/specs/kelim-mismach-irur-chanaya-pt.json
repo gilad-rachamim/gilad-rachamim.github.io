@@ -1,0 +1,40 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/mismach/irur-chanaya/pt/",
+ "steps": [
+  {
+   "select": "#md-city",
+   "value": "Tel Aviv-Yafo"
+  },
+  {
+   "fill": "#md-city_other",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-id",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-phone",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-email",
+   "value": "Ana"
+  },
+  {
+   "fill": "#md-drv_name",
+   "value": "Ana"
+  },
+  {
+   "click": "#md-word"
+  }
+ ],
+ "expect": {
+  "download": true
+ },
+ "inherit": false,
+ "timeout": 20
+}

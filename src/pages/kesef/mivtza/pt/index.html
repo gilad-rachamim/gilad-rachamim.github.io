@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mivtza",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "mivtza_pt",
+ "title": "Missão de Poupança em Família com os filhos | Money Tools",
+ "description": "Escolha uma meta da família, defina o valor semanal de cada um e as crianças enchem o pote com um toque. Veja quantas semanas faltam.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como ensinar as crianças a poupar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma meta em comum, um valor fixo por semana e a alegria de ver o pote se encher. A ferramenta deixa tudo simples.\"}}, {\"@type\": \"Question\", \"name\": \"O dinheiro passa pela ferramenta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O dinheiro fica com você, e a ferramenta apenas o contabiliza.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, em um quadro de parede.\"}}, {\"@type\": \"Question\", \"name\": \"Fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, neste celular.\"}}, {\"@type\": \"Question\", \"name\": \"A partir de que idade você pode poupar junto com seus filhos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Assim que a criança entender o que significa \\\"um pouco mais\\\", por volta dos quatro anos. Para os pequenos, ajuda uma meta próxima e a imagem do pote se enchendo.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto cada criança deve colocar por semana?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um valor pequeno que ela realmente consiga separar da mesada, mesmo que sejam apenas alguns shekels. O que importa é a regularidade, não o tamanho.\"}}]}</script>",
+ "og_title": "Missão de Poupança em Família – economizando com as crianças",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "O desafio da família",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>O desafio da família</h1>
+  <p class="sub">Uma meta para toda a família. Cada um põe um pouco por semana, e as crianças acompanham o pote encher.</p>
+</header>
+
+<div class="tool" id="mivtza">
+  <section class="box" id="v-setup">
+    <h2>Nossa meta</h2>
+    <div class="field" style="margin-top:.6rem"><label for="v-goal">Para que estamos economizando?</label><input id="v-goal" type="text" maxlength="40" placeholder="Uma viagem em família para o norte"></div>
+    <div class="grid2" style="margin-top:.6rem">
+      <div class="field"><label for="v-target">Quanto precisamos (₪)</label><input id="v-target" class="num-in" type="text" inputmode="decimal" placeholder="2,000"></div>
+      <div class="field"><label for="v-start">Já temos (₪)</label><input id="v-start" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <h2 style="margin-top:1.1rem">Quem está economizando, e quanto por semana</h2>
+    <div class="lrows" id="v-members"></div>
+    <button class="add" type="button" id="v-add">+ Outro membro da família</button>
+  </section>
+
+  <section class="box" aria-live="polite">
+    <div class="jar-wrap">
+      <div class="jar" aria-hidden="true"><div class="fill" id="v-fill"></div><div class="pct" id="v-pct">0%</div></div>
+      <div class="goal-txt">
+        <div class="what" id="v-what">Nossa meta</div>
+        <div class="nums">Já temos <b id="v-have">₪0</b> de <b id="v-need">₪0</b></div>
+        <div class="nums" id="v-eta"></div>
+      </div>
+    </div>
+    <div class="kids" id="v-kids"></div>
+    <p class="note" style="margin-top:.6rem;text-align:center">Cada toque em "Eu coloco" soma o valor da semana ao pote. Você também pode colocar outro valor.</p>
+  </section>
+
+  <details class="years box"><summary>Quanto já colocamos</summary><div class="log" id="v-log"></div></details>
+
+  <button class="big-btn soft" type="button" id="v-print">Imprimir um quadro de parede</button>
+  <p class="saved" id="v-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Ideia: um dia fixo por semana (por exemplo, sábado à noite, depois do Shabat) em que todos pegam o celular e tocam em "Eu coloco". Quando chegarem a 100%, comemorem juntos.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente neste celular. O dinheiro em si continua com você, em um cofrinho ou na sua conta.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="v-new">Começar uma nova missão</button><button class="linkish" type="button" data-wipe="mivtza">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> Uma ferramenta familiar para contar e incentivar, sem dinheiro real passando por ela.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Economize com seus filhos para uma meta da família</h2>
+  <p>Escolha uma meta em comum, como uma viagem, um presente ou uma bicicleta, e defina quanto precisa e quanto já tem. Cada pessoa da família decide quanto economizar por semana, e as crianças tocam em "Eu coloco" e veem o pote encher.</p>
+  <h3>Quadro de parede</h3>
+  <p>Veja quanto já foi colocado e imprima um quadro para a parede. Uma ideia: definir um dia fixo por semana, como sábado à noite depois do Shabat, quando todos tocam em "Eu coloco", e ao chegar a 100%, comemorar juntos.</p>
+  <p>Isto é uma calculadora para contar e incentivar, não uma recomendação, e nenhum dinheiro passa por ela. Fica salvo somente no seu celular. Mais para crianças: <a class="gold" href="/kesef/yeladim/">Dinheiro para crianças</a>.</p>
+  <h3>Por que funciona com crianças</h3>
+  <p>As crianças entendem o dinheiro pelo que conseguem ver. Um número em uma conta bancária não significa muito para elas, mas um pote que se enche a cada semana e uma meta que todos esperam com ansiedade ensinam paciência, planejamento e a alegria de chegar lá juntos. Quando os pais também colocam um valor próprio, as crianças se sentem parceiras de verdade e não apenas "poupando porque mandaram".</p>
+  <h3>Ideias para uma meta familiar</h3>
+  <p>Uma viagem em família nas férias escolares, um dia divertido em um parque aquático, um jogo de tabuleiro grande para a casa toda, uma bicicleta, um presente para a vovó e o vovô, ou uma doação conjunta para uma causa escolhida pelas crianças. Uma boa meta é aquela que você alcança em poucas semanas ou meses, não em anos. Para a poupança pessoal de cada criança, há <a class="gold" href="/kesef/yeladim/">Dinheiro para crianças</a>, e para o planejamento familiar de grandes objetivos <a class="gold" href="/kesef/taktziv/">O orçamento familiar</a>.</p>
+  <h3>Uma meta que a família inteira consegue ver</h3>
+  <p>Quando a meta é algo real, como uma viagem, uma bicicleta ou um dia divertido, e as crianças veem a cada semana o quanto já avançaram, poupar vira um jogo que todos jogam juntos. Cada criança pode contribuir: deixar de lado um lanche, vender brinquedos antigos, ajudar em casa. É também a primeira lição sobre dinheiro: esperar, planejar e chegar lá. E para a poupança de longo prazo: <a class="gold" href="/kesef/yeladim/">Poupança para cada filho</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como ensinar as crianças a poupar?</summary><p>Uma meta em comum, um valor fixo por semana e a alegria de ver o pote se encher. A ferramenta deixa tudo simples.</p></details>
+  <details><summary>O dinheiro passa pela ferramenta?</summary><p>Não. O dinheiro fica com você, e a ferramenta apenas o contabiliza.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Sim, em um quadro de parede.</p></details>
+  <details><summary>Fica salvo?</summary><p>Sim, neste celular.</p></details>
+  <details><summary>A partir de que idade você pode poupar junto com seus filhos?</summary><p>Assim que a criança entender o que significa "um pouco mais", por volta dos quatro anos. Para os pequenos, ajuda uma meta próxima e a imagem do pote se enchendo.</p></details>
+  <details><summary>Quanto cada criança deve colocar por semana?</summary><p>Um valor pequeno que ela realmente consiga separar da mesada, mesmo que sejam apenas alguns shekels. O que importa é a regularidade, não o tamanho.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:O desafio familiar: poupe junto com seus filhos para uma meta, e eles enchem o pote com um toque. Uma ferramenta gratuita}}

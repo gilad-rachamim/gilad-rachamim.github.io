@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/luach-hakefel/pt/",
+ "steps": [
+  {
+   "click": "#kf-size > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "×\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12"
+ },
+ "inherit": false,
+ "timeout": 20
+}

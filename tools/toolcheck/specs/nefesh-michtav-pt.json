@@ -1,0 +1,33 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/nefesh/michtav/pt/",
+ "steps": [
+  {
+   "fill": "#m-text",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "select": "#m-to",
+   "value": "Quando estou sobrecarregado"
+  },
+  {
+   "fill": "#join-form > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#j-name",
+   "value": "Ana"
+  },
+  {
+   "click": "#m-form > button:nth-child(4)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

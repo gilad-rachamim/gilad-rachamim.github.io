@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "shana",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shana_pt",
+ "title": "Despesas Fixas do Ano: Contas Mensais | Ferramentas",
+ "description": "Reúna suas despesas fixas mensais e anuais em um quadro de 12 meses: veja o que vence neste mês e qual mês pesa mais.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como sei qual mês é caro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liste suas despesas fixas com o mês em que cada uma é cobrada, e o quadro mostra o mês mais pesado.\"}}, {\"@type\": \"Question\", \"name\": \"Posso informar uma despesa anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha a frequência e o mês em que ela é cobrada.\"}}, {\"@type\": \"Question\", \"name\": \"Isto é consultoria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É uma calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"As informações são salvas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, somente no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"O que é uma despesa fixa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma despesa que se repete em valor semelhante e em data conhecida: aluguel, arnona, seguro, creche, assinaturas. Uma despesa anual, como a inspeção do carro, também é fixa, apenas com outra frequência.\"}}, {\"@type\": \"Question\", \"name\": \"Como me preparo para o mês mais caro do ano?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Guarde a média mensal que a ferramenta calcula todo mês. Quando o mês pesado chegar, o dinheiro já estará esperando.\"}}]}</script>",
+ "og_title": "Despesas fixas ao longo do ano",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Despesas ao longo do ano",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Despesas fixas ao longo do ano</h1>
+  <p class="sub">Não apenas o que é cobrado todo mês, mas também o que é cobrado uma vez por ano e pega você de surpresa. Veja o ano inteiro pela frente.</p>
+</header>
+
+<div class="tool" id="shana">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="s-lbl">Suas cobranças deste mês</div>
+    <div class="big" id="s-now">₪0</div>
+    <div class="sub2" id="s-sub"></div>
+    <div class="months" id="s-chart" aria-label="Os próximos 12 meses"></div>
+    <div class="stats">
+      <div><b id="s-year">₪0</b><span>Por ano</span></div>
+      <div><b id="s-avg">₪0</b><span>Média mensal</span></div>
+      <div><b id="s-max">-</b><span>Mês mais pesado</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="s-soon" hidden></section>
+
+  <section class="box">
+    <h2>Despesas fixas</h2>
+    <p class="note">Para cada despesa: quanto, com que frequência e em que mês é cobrada (para cobranças anuais ou trimestrais).</p>
+    <div class="chips" id="s-chips" aria-label="Adição rápida">
+      <button type="button" data-f="m">Aluguel / financiamento</button><button type="button" data-f="2">Arnona (IPTU)</button><button type="button" data-f="2">Eletricidade</button><button type="button" data-f="2">Água</button><button type="button" data-f="y">Seguro do carro</button><button type="button" data-f="y">Inspeção e registro do carro</button><button type="button" data-f="m">Seguro-saúde</button><button type="button" data-f="y">Seguro residencial</button><button type="button" data-f="m">Creche / pré-escola / cuidados após a escola</button><button type="button" data-f="y">Acampamento de férias</button><button type="button" data-f="y">Livros didáticos</button><button type="button" data-f="m">Taxa do condomínio</button><button type="button" data-f="y">Presentes de feriado</button>
+    </div>
+    <div class="lrows" id="s-list"></div>
+    <button class="add" type="button" id="s-add">+ Outra despesa</button>
+    <button class="add" type="button" id="s-import" hidden>Importar assinaturas da ferramenta "Quanto isso realmente me custa"</button>
+    <button class="add" type="button" id="s-import2" hidden>Importar cobranças recorrentes de "Escaneamento do extrato do cartão de crédito"</button>
+  </section>
+
+  <button class="big-btn" type="button" id="s-csv">Salvar em um arquivo que abre no Excel</button>
+  <p class="saved" id="s-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Dica: você pode aliviar o mês mais pesado com antecedência, guardando a média todo mês.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente no seu celular.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="shana">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> O cálculo se baseia apenas no que você informou.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Todas as suas despesas fixas do ano, em um só quadro</h2>
+  <p>Liste cada despesa fixa: quanto, com que frequência e em que mês é cobrada. Aluguel ou financiamento, arnona, eletricidade, água, seguro, inspeção do carro, creche, acampamento de férias, livros didáticos, taxa do condomínio e presentes de feriado.</p>
+  <h3>Sem surpresas</h3>
+  <p>Veja o que vence neste mês, quanto custa por ano, a média mensal e qual mês é o mais pesado. Assim, a cobrança anual do seguro do carro ou do acampamento de férias não pega você de surpresa. Você pode importar assinaturas de <a class="gold" href="/kesef/minuyim/">Quanto isso realmente me custa</a>.</p>
+  <p>Esta é uma calculadora, não uma consultoria. Tudo é salvo no seu celular. Mais: <a class="gold" href="/kesef/taktziv/">orçamento mensal</a> e <a class="gold" href="/kesef/mismachim/">Documentos financeiros</a>.</p>
+  <h3>As despesas que surpreendem você todo ano</h3>
+  <p><b>Agosto–setembro:</b> Livros didáticos, material escolar e pagamentos aos pais. <b>Feriados de Tishrei:</b> Comida, presentes e roupas. <b>Uma vez por ano:</b> Seguro do carro, inspeção e registro do carro, seguro residencial, assinaturas anuais. <b>Verão:</b> Acampamentos de verão e férias. <b>A cada dois meses:</b> Arnona, água e eletricidade, que são cobradas em valores maiores do que as contas mensais. Nenhuma dessas despesas é nova, mas elas ainda pegam você de surpresa, porque não aparecem no orçamento mensal.</p>
+  <h3>O truque: guarde a média</h3>
+  <p>A ferramenta calcula a média mensal de todas as suas despesas fixas, incluindo as anuais. Se você guardar esse valor todo mês (em uma conta separada ou em um depósito de curto prazo), o dinheiro já estará lá quando chegar o mês pesado. Para cobranças escondidas no seu cartão de crédito, há  <a class="gold" href="/kesef/ashrai/">Escaneamento do extrato do cartão de crédito</a>, e para assinaturas  <a class="gold" href="/kesef/minuyim/">Quanto isso realmente me custa</a>.</p>
+  <h3>Um exemplo real</h3>
+  <p>Arnona a cada dois meses, seguro anual do carro, inspeção do carro, livros didáticos em setembro e os feriados de Tishrei – divida tudo por 12 e você saberá quanto guardar todo mês, e setembro não afunda mais a sua conta. Combine com <a class="gold" href="/kesef/taktziv/">Gestão do orçamento familiar</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como sei qual mês é caro?</summary><p>Liste suas despesas fixas com o mês em que cada uma é cobrada, e o quadro mostra o mês mais pesado.</p></details>
+  <details><summary>Posso informar uma despesa anual?</summary><p>Sim. Escolha a frequência e o mês em que ela é cobrada.</p></details>
+  <details><summary>Isto é consultoria?</summary><p>Não. É uma calculadora.</p></details>
+  <details><summary>As informações são salvas?</summary><p>Sim, somente no seu celular.</p></details>
+  <details><summary>O que é uma despesa fixa?</summary><p>Uma despesa que se repete em valor semelhante e em data conhecida: aluguel, arnona, seguro, creche, assinaturas. Uma despesa anual, como a inspeção do carro, também é fixa, apenas com outra frequência.</p></details>
+  <details><summary>Como me preparo para o mês mais caro do ano?</summary><p>Guarde a média mensal que a ferramenta calcula todo mês. Quando o mês pesado chegar, o dinheiro já estará esperando.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Despesas fixas o ano todo: o que é cobrado em cada mês e quando chega uma cobrança grande. Uma ferramenta grátis}}

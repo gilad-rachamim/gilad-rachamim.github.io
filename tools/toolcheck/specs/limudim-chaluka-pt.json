@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-demo] >> nth=0"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/chaluka/pt/",
+ "expect": {
+  "selector": "#ch-demomsg",
+  "contains": "Você recebeu: Avot, capítulo"
+ },
+ "inherit": false
+}

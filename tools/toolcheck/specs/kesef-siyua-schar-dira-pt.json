@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/siyua-schar-dira/pt/",
+ "steps": [
+  {
+   "select": "#g97-job",
+   "value": "self"
+  },
+  {
+   "select": "#g97-home",
+   "value": "yes"
+  },
+  {
+   "select": "#g97-lord",
+   "value": "yes"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Direitos sobre um apartamento "
+ },
+ "inherit": false,
+ "timeout": 20
+}

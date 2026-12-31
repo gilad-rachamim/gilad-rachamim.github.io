@@ -1,0 +1,29 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/pt/",
+ "steps": [
+  {
+   "fill": "#ms-n",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-who",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ms-where",
+   "value": "Ana"
+  },
+  {
+   "click": "#ms-save"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana · Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

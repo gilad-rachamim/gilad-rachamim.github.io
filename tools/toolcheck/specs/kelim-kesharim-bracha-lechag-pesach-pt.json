@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/kesharim/bracha-lechag/pesach/pt/",
+ "steps": [
+  {
+   "select": "#bl-addgrp",
+   "value": "chaverim"
+  },
+  {
+   "fill": "#bl-paste",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#bl-find",
+   "value": "Ana"
+  },
+  {
+   "select": "#bl-gs-mishpacha",
+   "value": "rasmi"
+  },
+  {
+   "select": "#bl-gs-chaverim",
+   "value": "rasmi"
+  },
+  {
+   "select": "#bl-gs-lekochot",
+   "value": "rasmi"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Nenhum resultado encontrado."
+ },
+ "inherit": false,
+ "timeout": 20
+}

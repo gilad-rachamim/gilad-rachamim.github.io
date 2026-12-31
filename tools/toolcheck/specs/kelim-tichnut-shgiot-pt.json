@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tichnut/shgiot/pt/",
+ "steps": [
+  {
+   "click": "#sh-ex > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "📍 O ponto no seu código: app.p"
+ },
+ "inherit": false,
+ "timeout": 20
+}

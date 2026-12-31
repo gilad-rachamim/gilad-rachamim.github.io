@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/nesach-tabu/pt/",
+ "steps": [
+  {
+   "select": "#g99-why",
+   "value": "rent"
+  },
+  {
+   "select": "#g99-where",
+   "value": "yosh"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Para um imóvel na Judeia e Samária há um serviço separado. S"
+ },
+ "inherit": false,
+ "timeout": 20
+}

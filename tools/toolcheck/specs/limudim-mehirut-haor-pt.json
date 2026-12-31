@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/mehirut-haor/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "299792460"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(3) > select:nth-child(1)",
+   "value": "1000"
+  },
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(6) > select:nth-child(1)",
+   "value": "384403"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(7) > input:nth-child(1)",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "299,792,460,000 metros por seg"
+ },
+ "inherit": false,
+ "timeout": 20
+}

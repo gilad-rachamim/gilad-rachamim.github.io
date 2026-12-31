@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "halvaa",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "halvaa_pt",
+ "title": "Calculadora de Financiamento Grátis: Parcela e Juros",
+ "description": "Calculadora grátis de empréstimo e financiamento: veja a parcela mensal, os juros totais e o que muda se a taxa subir ou o prazo encurtar. Teste sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a diferença entre Spitzer e amortização constante?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No Spitzer você paga o mesmo valor todo mês, e este é o método mais comum. Na amortização constante, a parcela começa alta e vai diminuindo com o tempo.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora serve para um financiamento imobiliário real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ela ajuda a entender a ordem de grandeza. O cálculo usa uma taxa de juros fixa, sem correção por índice e sem taxas, enquanto um financiamento imobiliário real tem várias modalidades.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para ver o que acontece se a taxa de juros subir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Na seção \\\"E se?\\\", mude a taxa, os anos ou o valor extra mensal e veja o que muda.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é uma recomendação financeira?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É apenas uma calculadora. Antes de um empréstimo ou financiamento, peça uma proposta ao banco e consulte um assessor qualificado.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto você economiza reduzindo o prazo do empréstimo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do valor e da taxa de juros. Altere o número de anos na ferramenta e você verá imediatamente a parcela mensal e os juros totais.\"}}, {\"@type\": \"Question\", \"name\": \"Como é calculada a parcela mensal de um financiamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Com base no valor do empréstimo, na taxa de juros anual e no número de anos. A calculadora faz as contas e mostra a parcela mensal e os juros totais.\"}}, {\"@type\": \"Question\", \"name\": \"O que afeta mais os juros totais: a taxa de juros ou o número de anos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Os dois têm grande efeito. Quanto maior o prazo, mais anos você paga juros, e uma taxa um ponto percentual mais alta também soma um valor grande. Na calculadora você pode alterar cada um e ver a diferença.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora de financiamento é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro e sem anúncios, e nenhum dado pessoal é solicitado.\"}}]}</script>",
+ "og_title": "Calculadora de empréstimo e financiamento: parcela e simulações",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calculadora de empréstimo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de financiamento e empréstimo</h1>
+  <p class="sub">Quanto você paga por mês, quanto de juros paga no total e o que acontece se você mudar algo.</p>
+</header>
+
+<div class="tool" id="halvaa">
+  <section class="box">
+    <div class="field"><label for="h-amt">Valor do empréstimo (₪)</label><input id="h-amt" class="num-in" type="text" inputmode="decimal" placeholder="500,000"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="h-rate">Taxa de juros anual (%)</label><input id="h-rate" class="num-in" type="text" inputmode="decimal" placeholder="4.5"></div>
+      <div class="field"><label for="h-years">Número de anos</label><input id="h-years" class="num-in" type="text" inputmode="decimal" placeholder="25"></div>
+    </div>
+    <div class="field" style="margin-top:.8rem"><span class="label">Método de pagamento</span>
+      <div class="seg" id="h-method" role="group" aria-label="Método de pagamento">
+        <button type="button" data-m="spitzer" aria-pressed="true">Spitzer (parcela fixa)</button>
+        <button type="button" data-m="keren" aria-pressed="false">Amortização constante</button>
+      </div>
+      <p class="note" id="h-method-note" style="margin-top:.3rem">Spitzer: o mesmo valor todo mês. Este é o método mais comum.</p>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="h-pay-lbl">Parcela mensal</div>
+    <div class="big" id="h-pay">₪0</div>
+    <div class="sub2" id="h-pay-sub"></div>
+    <div class="bar2" id="h-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="h-int">₪0</b><span>Juros totais</span></div>
+      <div><b id="h-total">₪0</b><span>Total pago</span></div>
+      <div><b id="h-ratio">0</b><span>Para cada ₪1 emprestado</span></div>
+    </div>
+  </section>
+
+  <section class="box whatif" aria-labelledby="wi-h">
+    <h2 id="wi-h">E se?</h2>
+    <p class="note">Mova os controles deslizantes e veja o que muda em comparação com o que você informou acima.</p>
+    <div class="slide"><label for="h-wrate">Taxa de juros <b id="h-wrate-v"></b></label><input id="h-wrate" type="range" min="-3" max="3" step="0.25" value="1"></div>
+    <div class="slide"><label for="h-wyears">Anos <b id="h-wyears-v"></b></label><input id="h-wyears" type="range" min="-15" max="10" step="1" value="-5"></div>
+    <div class="slide"><label for="h-wextra">Valor extra por mês <b id="h-wextra-v"></b></label><input id="h-wextra" type="range" min="0" max="3000" step="100" value="500"></div>
+    <table>
+      <thead><tr><th></th><th>Parcela mensal</th><th>Juros totais</th><th>Quitado após</th></tr></thead>
+      <tbody id="h-table"></tbody>
+    </table>
+  </section>
+
+  <details class="years box"><summary>Detalhamento por ano</summary>
+    <div class="whatif"><table><thead><tr><th>Um ano</th><th>Pago</th><th>Dos quais juros</th><th>Saldo devedor</th></tr></thead><tbody id="h-years-t"></tbody></table></div>
+  </details>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>O cálculo considera uma taxa de juros fixa, sem correção por índice e sem taxas. Um financiamento imobiliário real tem várias modalidades, e cada uma se comporta de um jeito. Os números aqui ajudam você a ter uma ideia da ordem de grandeza.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="halvaa">Limpar</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> Antes de fazer um empréstimo ou financiamento, é bom obter uma proposta formal do banco e consultar um assessor qualificado.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como calcular a parcela mensal de um empréstimo ou financiamento</h2>
+  <p>Antes de pegar um empréstimo, vale entender quanto ele vai custar de fato. A calculadora é para casais que estão pensando em um financiamento imobiliário, para quem considera um empréstimo para carro ou reforma e para quem já tem um empréstimo e quer saber quanto está pagando de juros. Ela não substitui a proposta do banco, mas ajuda você a entender a ordem de grandeza.</p>
+  <h3>Como usar</h3>
+  <p>Informe três números: o valor do empréstimo, a taxa de juros anual e o número de anos. Você verá imediatamente a parcela mensal, os juros totais e quanto paga no total para cada shekel emprestado. Abaixo, há um detalhamento por ano: quanto você já pagou, quanto desse valor é juros e quanto ainda deve.</p>
+  <h3>Spitzer ou amortização constante</h3>
+  <p>No método Spitzer você paga o mesmo valor todo mês, e este é o método mais comum. No método de amortização constante, a parcela começa alta e vai diminuindo com o tempo. Escolha um método na calculadora para ver a diferença.</p>
+  <h3>E se?</h3>
+  <p>Na seção "E se?" você pode mudar a taxa de juros ou o número de anos, ou acrescentar um valor fixo todo mês, e ver o que muda: a parcela mensal, os juros totais e quando o empréstimo termina. Assim você pode ver, por exemplo, quanto economiza ao reduzir o prazo em alguns anos.</p>
+  <h3>Bom saber</h3>
+  <p>O cálculo usa uma taxa de juros fixa, sem correção por índice e sem taxas. Um financiamento imobiliário real tem várias modalidades, e cada uma se comporta de um jeito. Esta é uma calculadora, não uma recomendação: antes de fazer um empréstimo ou financiamento, obtenha uma proposta formal do banco e consulte um assessor qualificado. A calculadora é grátis, sem cadastro e sem anúncios.</p>
+  <h3>Spitzer ou amortização constante?</h3>
+  <p>No <b>Spitzer</b> A parcela continua a mesma durante todo o prazo, e no início a maior parte vai para os juros. Com <b>Amortização constante</b> você paga a mesma parte do principal todo mês, então a parcela começa alta e vai diminuindo com o tempo, e você paga menos juros no total. O Spitzer é conveniente para um orçamento fixo, e a amortização constante é mais barata para quem aguenta uma parcela maior no começo. A ferramenta mostra os dois lado a lado. Esta é uma calculadora, não uma recomendação: confira as condições exatas com o seu banco.</p>
+  <h3>O que os resultados mostram</h3>
+  <p>A parcela mensal, a soma de todos os pagamentos ao longo do prazo e quanto desse total são juros. Quanto maior o prazo, menor a parcela mensal, mas maiores os juros totais, e a calculadora mostra esse custo em números. Assim você pode comparar um prazo curto com parcela alta e um prazo longo com parcela baixa, e escolher o que cabe na sua renda.</p>
+  <h3>Antes de fazer um financiamento imobiliário</h3>
+  <p>Um financiamento imobiliário real costuma ser formado por várias modalidades, cada uma com sua própria taxa de juros, e algumas são corrigidas por índice ou têm taxa variável. Esta calculadora ajuda a entender a ordem de grandeza: aproximadamente qual será a parcela e quanto cada ponto percentual de juros ou cada cinco anos a mais vai custar. Você pode calcular cada modalidade separadamente e somar as parcelas. A proposta real vem do banco, e vale comparar vários bancos e consultar um assessor de financiamento. A calculadora é um auxílio, não uma recomendação financeira.</p>
+  <h3>Dica: veja o que acontece se a taxa de juros subir</h3>
+  <p>Antes de se comprometer com uma parcela, aumente a taxa de juros na calculadora em um ou dois pontos e veja se a nova parcela ainda é confortável para você. Se a sua parcela já está no limite hoje, você pode ter dificuldade se as taxas subirem. Da mesma forma, você pode reduzir o número de anos e ver quanto economiza em juros.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a diferença entre Spitzer e amortização constante?</summary><p>No Spitzer você paga o mesmo valor todo mês, e este é o método mais comum. Na amortização constante, a parcela começa alta e vai diminuindo com o tempo.</p></details>
+  <details><summary>A calculadora serve para um financiamento imobiliário real?</summary><p>Ela ajuda a entender a ordem de grandeza. O cálculo usa uma taxa de juros fixa, sem correção por índice e sem taxas, enquanto um financiamento imobiliário real tem várias modalidades.</p></details>
+  <details><summary>Dá para ver o que acontece se a taxa de juros subir?</summary><p>Sim. Na seção "E se?", mude a taxa, os anos ou o valor extra mensal e veja o que muda.</p></details>
+  <details><summary>A calculadora é uma recomendação financeira?</summary><p>Não. É apenas uma calculadora. Antes de um empréstimo ou financiamento, peça uma proposta ao banco e consulte um assessor qualificado.</p></details>
+  <details><summary>Quanto você economiza reduzindo o prazo do empréstimo?</summary><p>Depende do valor e da taxa de juros. Altere o número de anos na ferramenta e você verá imediatamente a parcela mensal e os juros totais.</p></details>
+  <details><summary>Como é calculada a parcela mensal de um financiamento?</summary><p>Com base no valor do empréstimo, na taxa de juros anual e no número de anos. A calculadora faz as contas e mostra a parcela mensal e os juros totais.</p></details>
+  <details><summary>O que afeta mais os juros totais: a taxa de juros ou o número de anos?</summary><p>Os dois têm grande efeito. Quanto maior o prazo, mais anos você paga juros, e uma taxa um ponto percentual mais alta também soma um valor grande. Na calculadora você pode alterar cada um e ver a diferença.</p></details>
+  <details><summary>A calculadora de financiamento é grátis?</summary><p>Sim. É grátis, sem cadastro e sem anúncios, e nenhum dado pessoal é solicitado.</p></details>
+  <p>Veja também: <a class="gold" href="/kesef/halvaa-lelo-ribit/">Empréstimo sem juros</a></p>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">"O que você aprendeu provavelmente são coisas que as pessoas não aprendem em uma vida inteira"</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Avishai Alankri, tio do autor · gerente de equipe de desenvolvimento na Bituach Yashir (Seguros Diretos)</p><a href="/kesef/sefer-kesef/" data-kurs="sefer_kesef_tzitut_halvaa" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Para o livro: How to Live Like Billionaires from a Young Age (em hebraico) – ₪18</a></aside>
+{{K:foot:Calculadora de empréstimo e financiamento: parcela mensal, juros totais e o que acontece se você mudar algo. Uma ferramenta grátis}}

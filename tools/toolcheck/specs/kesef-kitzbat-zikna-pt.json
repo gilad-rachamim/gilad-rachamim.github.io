@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/kitzbat-zikna/pt/",
+ "steps": [
+  {
+   "select": "#kz-status",
+   "value": "couple"
+  },
+  {
+   "select": "#kz-kids",
+   "value": "1"
+  },
+  {
+   "select": "#kz-age",
+   "value": "70"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "₪4.262"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,25 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/kesharim/yomulda/pt/",
+ "steps": [
+  {
+   "fill": "#yd-name",
+   "value": "Ana"
+  },
+  {
+   "select": "#yd-kind",
+   "value": "Aniversário de casamento"
+  },
+  {
+   "click": "#yd-form > button:nth-child(4)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Data faltando."
+ },
+ "inherit": false,
+ "timeout": 20
+}

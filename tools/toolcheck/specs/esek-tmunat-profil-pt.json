@@ -1,0 +1,25 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/esek/tmunat-profil/pt/",
+ "steps": [
+  {
+   "fill": "#pf-text",
+   "value": "Ana"
+  },
+  {
+   "upload": "#pf-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "click": "#pf-mode > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Criando uma foto de perfil par"
+ },
+ "inherit": false,
+ "timeout": 20
+}

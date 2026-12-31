@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/ikuv-yetzia/pt/",
+ "steps": [
+  {
+   "select": "#g101e-who",
+   "value": "child"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Para um filho menor, verifique"
+ },
+ "inherit": false,
+ "timeout": 20
+}
