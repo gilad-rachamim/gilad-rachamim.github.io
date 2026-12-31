@@ -88,7 +88,7 @@
     c.appendChild(el('p', 'g49-out tv-' + it[2] + ' tv-t-' + tone(it), CODES[it[2]]));
     c.appendChild(el('p', 'g49-note', it[3]));
     var p = el('p', 'g49-note');
-    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); if (it[4]) { p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold')); }
     c.appendChild(p);
     return c;
   }
@@ -143,7 +143,7 @@
     var rav = pane('pk-rav', 'לפי הרב שאול עזריאל');
     rav.appendChild(el('p', 'g49-out tv-' + it[2] + ' tv-t-' + tone(it), CODES[it[2]]));
     rav.appendChild(el('p', 'pk-text', it[3]));
-    rav.appendChild(link(it[4], 'לתשובת הרב על זה', 'pk-src'));
+    if (it[4]) rav.appendChild(link(it[4], 'לתשובת הרב על זה', 'pk-src'));
     var seam = el('div', 'pk-seam pk-' + rel);
     seam.appendChild(el('span', 'pk-tag', REL[rel]));
     var pn = pane('pk-pn', 'פניני הלכה');
