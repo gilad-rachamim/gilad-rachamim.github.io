@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/tochen/chatimat-mail/outlook/pt/",
+ "steps": [
+  {
+   "fill": "#cm-address",
+   "value": "Ana"
+  },
+  {
+   "upload": "#cm-logo-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#cm-font",
+   "value": "tahoma"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "✓ Logo do arquivo escolhido."
+ },
+ "inherit": false,
+ "timeout": 20
+}

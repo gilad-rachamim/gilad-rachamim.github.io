@@ -1,0 +1,35 @@
+{
+ "page": "/kelim/tochen/matzeget/pt/",
+ "steps": [
+  {
+   "select": "#mz-ev",
+   "value": "bar"
+  },
+  {
+   "fill": "#mz-names",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mz-date",
+   "value": "Ana"
+  },
+  {
+   "upload": "#mz-files",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#mz-size",
+   "value": "story"
+  },
+  {
+   "select": "#mz-pace",
+   "value": "5.5"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Limpar tudo"
+ },
+ "inherit": false,
+ "timeout": 20
+}

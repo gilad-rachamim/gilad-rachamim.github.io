@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/machshev/tzilum-masach/pt/",
+ "steps": [
+  {
+   "upload": "#tm-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#tm-color",
+   "value": "#ffd400"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A captura de tela está pronta."
+ },
+ "inherit": false,
+ "timeout": 20
+}

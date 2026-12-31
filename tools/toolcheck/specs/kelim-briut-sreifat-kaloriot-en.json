@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/briut/sreifat-kaloriot/en/",
+ "steps": [
+  {
+   "fill": "#g93-kg",
+   "value": "140"
+  },
+  {
+   "select": "#g93-act",
+   "value": "3.8"
+  },
+  {
+   "fill": "#g93-min",
+   "value": "60"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(9) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(7)",
+  "contains": "About 532 calories"
+ },
+ "inherit": false
+}

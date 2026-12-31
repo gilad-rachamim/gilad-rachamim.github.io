@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/briut/targilei-gav/en/",
+ "steps": [
+  {
+   "select": "#g94-level",
+   "value": "45,15"
+  },
+  {
+   "fill": "#g94-rounds",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "0:45"
+ },
+ "inherit": false,
+ "timeout": 20
+}

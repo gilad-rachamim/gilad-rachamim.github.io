@@ -1,0 +1,35 @@
+{
+ "page": "/kelim/tochen/kishur-babio/pt/",
+ "steps": [
+  {
+   "upload": "#kb-img",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#kb-theme",
+   "value": "night"
+  },
+  {
+   "select": "#kb-lang",
+   "value": "en"
+  },
+  {
+   "select": "#kb-i1t",
+   "value": "wa"
+  },
+  {
+   "select": "#kb-i1r",
+   "value": "noshabbat"
+  },
+  {
+   "select": "#kb-i2t",
+   "value": "wa"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Remover foto"
+ },
+ "inherit": false,
+ "timeout": 20
+}

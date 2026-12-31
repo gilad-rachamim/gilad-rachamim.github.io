@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/tochen/memim/pt/",
+ "steps": [
+  {
+   "upload": "#mm-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#mm-color",
+   "value": "#111111"
+  },
+  {
+   "select": "#mm-style",
+   "value": "box"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A imagem carregou. Agora digit"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/pt/",
+ "steps": [
+  {
+   "fill": "#kz-alias",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Verificando…"
+ },
+ "inherit": false,
+ "timeout": 20
+}

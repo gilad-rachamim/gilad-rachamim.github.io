@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/briut/mayim/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(2)",
+   "value": "140"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > input:nth-child(2)",
+   "value": "60"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > select:nth-child(2)",
+   "value": "300"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3)",
+  "contains": "Cerca de 22 a 25 copos (240 ml)"
+ },
+ "inherit": false
+}

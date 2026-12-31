@@ -1,0 +1,172 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "briut_tzom_lesirugin_fr",
+ "title": "Jeûne intermittent : minuteur 16:8 et suivi – essayez",
+ "description": "Jeûne intermittent : minuteur 16:8 précis, eau et historique, mode Chabbat et jours de jeûne, exemple complet et page pour le médecin. Essayez maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tzom-lesirugin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce que le jeûne intermittent 16:8 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est une façon de répartir la journée de 24 heures : 16 heures sans nourriture et 8 heures pendant lesquelles on mange. Par exemple, un dernier repas à 20 h 00 et un premier repas le lendemain à 12 h 00. Le minuteur de la page compte les heures pour vous.\"}}, {\"@type\": \"Question\", \"name\": \"Que puis-je boire pendant le jeûne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il est généralement admis de boire de l'eau, ainsi que du thé et du café sans sucre ni lait. Si vous prenez un médicament qui doit être pris avec de la nourriture, ou si un médecin vous a indiqué autre chose, ses instructions passent en premier.\"}}, {\"@type\": \"Question\", \"name\": \"À qui le jeûne intermittent ne convient-il pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon Maccabi Healthcare Services, il n'est pas recommandé aux enfants, aux adolescents, aux femmes enceintes, aux personnes diabétiques traitées par insuline et aux personnes souffrant de troubles du comportement alimentaire. Nous ajoutons : si vous allaitez, êtes en insuffisance pondérale, prenez régulièrement des médicaments ou souffrez d'une maladie cardiaque ou rénale, ne commencez pas sans avis médical.\"}}, {\"@type\": \"Question\", \"name\": \"Le minuteur continue-t-il de compter quand je ferme la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L'heure de début est enregistrée, et le temps écoulé est calculé à partir de celle-ci chaque fois que vous rouvrez la page. Il n'est pas nécessaire de garder la page ouverte.\"}}, {\"@type\": \"Question\", \"name\": \"Vais-je recevoir un rappel à la fin du jeûne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il n'existe pas d'alerte fiable lorsque la page est fermée, car nous n'avons pas de serveur pour l'envoyer. À la place, vous pouvez télécharger un fichier de rappel (ICS) et l'ajouter au calendrier de votre téléphone ; le calendrier vous rappellera.\"}}, {\"@type\": \"Question\", \"name\": \"Comment la série est-elle calculée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque jour où un jeûne est terminé prolonge la série. Un jour manqué ne la réinitialise pas, et un jour de congé, un jour de maladie ou un arrêt car vous ne vous sentiez pas bien ne comptent pas comme des jours manqués.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire le Chabbat et les jours de jeûne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Activez le mode Chabbat et jeûne public. Les Chabbatot et les jeûnes publics n'interrompent pas votre série, et vous pouvez ensuite saisir les heures de début et de fin. Un jour de jeûne public, n'ajoutez pas de jeûne intermittent.\"}}, {\"@type\": \"Question\", \"name\": \"Où les données sont-elles stockées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement dans le navigateur de votre appareil. Il n'y a pas de compte, et aucune donnée d'heures, de poids ou d'eau n'est envoyée ailleurs. Pour ne pas les perdre, téléchargez de temps en temps un fichier de sauvegarde.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tzom-lesirugin-fr.js\" defer></script>",
+ "og_title": "Jeûne intermittent – minuteur gratuit, essayez maintenant",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Santé",
+   "/kelim/briut/fr/"
+  ],
+  [
+   "Jeûne intermittent",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Jeûne intermittent : minuteur et suivi gratuits</h1>
+  <p class="sub">Choisissez 12:12, 14:10, 16:8, 18:6 ou vos propres heures, appuyez quand vous finissez de manger, et voyez le temps restant. Sans inscription, sans publicité – essayez.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <section class="tz-clock" aria-labelledby="tz-label">
+    <p class="tz-label" id="tz-label">Exemple : un jeûne 16:8 à mi-parcours</p>
+    <p class="tz-time" id="tz-time" role="timer" aria-label="Temps écoulé depuis le début du jeûne">11:30:00</p>
+    <p id="tz-of">Sur 16 heures</p>
+    <div class="tz-bar" id="tz-bar" role="progressbar" aria-label="Progression du jeûne" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i id="tz-fill" style="width:72%"></i></div>
+    <p id="tz-sub">Dernier repas à 20 h 00, il est maintenant 7 h 30, et la fenêtre de repas s'ouvre à 12 h 00. Démo uniquement.</p>
+    <p class="tz-alert" id="tz-over" role="alert" hidden></p>
+    <div class="tz-btns" style="justify-content:center">
+      <button type="button" class="tz-main" id="tz-start" hidden>J'ai commencé le jeûne</button>
+      <button type="button" class="tz-main" id="tz-end" hidden>Terminé – je mange</button>
+      <button type="button" class="tz-warn" id="tz-unwell" hidden>J'ai arrêté parce que je ne me sentais pas bien</button>
+      <button type="button" id="tz-cancel" hidden>Annuler sans enregistrer</button>
+    </div>
+    <div id="tz-when-wrap" hidden><label for="tz-when" id="tz-when-label">Heure de début, si ce n'est pas maintenant</label><input type="datetime-local" id="tz-when"></div>
+    <p class="tz-msg" id="tz-msg" role="status" aria-live="polite"></p>
+    <div class="tz-alert" id="tz-help" tabindex="-1" hidden>
+      <p><b>Heureusement que vous avez arrêté.</b> Mangez et buvez quelque chose, asseyez-vous ou allongez-vous, et ne conduisez pas tant que vous ne vous sentez pas mieux. En cas d'évanouissement, de confusion, de douleur thoracique ou de faiblesse intense, appelez immédiatement le Magen David Adom au 101. Si cela se reproduit, consultez un médecin avant de jeûner à nouveau.</p>
+    </div>
+  </section>
+
+  <fieldset id="tz-gate">
+    <legend>Avant votre premier jeûne : vérification de sécurité</legend>
+    <p>Cochez tout ce qui vous concerne.</p>
+    <label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Je suis enceinte</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>J'allaite</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>J'ai un diabète, ou je suis traité(e) par insuline ou par un médicament qui abaisse la glycémie</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>J'ai, ou j'ai eu, un trouble du comportement alimentaire</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>J'ai moins de 18 ans</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Je suis en insuffisance pondérale</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Je prends régulièrement des médicaments</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>J'ai une maladie cardiaque ou une maladie rénale</span></label>
+    <p class="tz-alert" id="tz-stop" role="alert" hidden>Ne commencez pas le jeûne intermittent sans l'accord de votre médecin. Parlez-en à votre médecin et, en attendant, mangez comme d'habitude.</p>
+    <label class="tz-check"><input type="checkbox" id="tz-none"> <span>J'ai lu ceci, et aucun de ces cas ne me concerne</span></label>
+    <button type="button" class="tz-main" id="tz-pass" disabled>Continuer vers le minuteur</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Programme (heures de jeûne : heures de repas)</legend>
+    <div class="tz-plans"><label><input type="radio" name="tz-plan" value="12"> 12:12</label><label><input type="radio" name="tz-plan" value="14"> 14:10</label><label><input type="radio" name="tz-plan" value="16" checked> 16:8</label><label><input type="radio" name="tz-plan" value="18"> 18:6</label><label><input type="radio" name="tz-plan" id="tz-plan-custom" value="custom"> Autre</label></div>
+    <div id="tz-custom-wrap" hidden><label for="tz-custom">Combien d'heures de jeûne (jusqu'à 24)</label><input type="number" id="tz-custom" min="1" max="24" step="0.5" inputmode="decimal" value="13"></div>
+    <label class="tz-check"><input type="checkbox" id="tz-shabbat"> <span>Mode Chabbat et jour de jeûne (n'interrompt pas la série)</span></label>
+    <p class="tz-small" id="tz-heb"></p>
+    <div class="tz-btns"><button type="button" id="tz-ics">📅 Rappel dans le calendrier</button></div>
+    <p class="tz-small">Il n'existe pas d'alerte fiable lorsque la page est fermée. Un fichier de calendrier (ICS) permet d'obtenir un rappel.</p>
+  </fieldset>
+
+  <section aria-labelledby="tz-ev-h">
+    <h2 id="tz-ev-h">J'ai un événement ce soir</h2>
+    <label for="tz-event">Jusqu'à quelle heure mangerez-vous à l'événement ?</label>
+    <input type="time" id="tz-event">
+    <p id="tz-event-out" aria-live="polite"></p>
+    <button type="button" id="tz-event-ics" disabled>Rappels selon l'événement</button>
+  </section>
+
+  <section aria-labelledby="tz-hist-h">
+    <h2 id="tz-hist-h">Historique et série</h2>
+    <p id="tz-stats"><b>Exemple : une série de 2 jours.</b></p>
+    <ul class="tz-list" id="tz-hist"></ul>
+    <button type="button" id="tz-rest" hidden>Jour de congé / je suis malade aujourd'hui</button>
+  </section>
+
+  <section aria-labelledby="tz-water-h">
+    <h2 id="tz-water-h">Suivi de l'eau</h2>
+    <p id="tz-water" aria-live="polite">0 verre aujourd'hui</p>
+    <div class="tz-btns"><button type="button" id="tz-wplus">+ Verre d'eau</button><button type="button" id="tz-wminus">- Retirer un verre</button></div>
+  </section>
+
+  <section aria-labelledby="tz-kg-h">
+    <h2 id="tz-kg-h">Poids (facultatif)</h2>
+    <label for="tz-kg">Poids du jour en kg</label>
+    <input type="number" id="tz-kg" min="30" max="300" step="0.1" inputmode="decimal" autocomplete="off">
+    <div class="tz-btns"><button type="button" id="tz-wadd">Enregistrer la pesée</button></div>
+    <ul class="tz-list" id="tz-wlist"></ul>
+    <p class="tz-small">Enregistrement uniquement : ni objectif de perte de poids, ni scores.</p>
+  </section>
+
+  <section aria-labelledby="tz-data-h">
+    <h2 id="tz-data-h">Sauvegarde, impression et suppression</h2>
+    <div class="tz-btns"><button type="button" id="tz-print-btn">🖨️ Résumé pour votre médecin</button><button type="button" id="tz-export">⬇️ Télécharger la sauvegarde</button><button type="button" class="tz-warn" id="tz-wipe">Tout supprimer</button></div>
+    <label for="tz-import">Charger un fichier de sauvegarde</label>
+    <input type="file" id="tz-import" accept=".json,application/json">
+    <p class="tz-small">Tout est enregistré uniquement dans votre navigateur. Effacer les données de navigation les supprime, et sur iPhone, un site qui n'a pas été ouvert depuis longtemps peut aussi perdre ses données : ajoutez-le à votre écran d'accueil et téléchargez une sauvegarde.</p>
+  </section>
+  <noscript><p>Pour utiliser le minuteur, vous devez activer JavaScript dans votre navigateur.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Le jeûne intermittent – ce que c'est vraiment</h2>
+<p>Le jeûne intermittent consiste à répartir votre temps entre la prise de repas et une pause alimentaire. Dans la version quotidienne courante, vous définissez une fenêtre de repas et ne mangez pas en dehors. La méthode répond à la question de <b>quand</b> vous mangez, et ne remplace pas la question de ce que vous mangez. Le minuteur ici est un outil pour compter les heures et tenir un registre. Il ne promet pas de perte de poids, ne promet pas de changements dans les analyses sanguines et ne remplace pas un médecin ou un diététicien.</p>
+<p>Si vous cherchez une alternative à des applications comme Zero ou BodyFast, vous trouverez ici l'essentiel : minuteur, programmes, historique, série, eau et poids, directement dans votre navigateur. Aucune installation requise, pas de compte et aucun paiement pour un programme personnalisé.</p>
+
+<h2>Jeûne 16:8, 14:10, 12:12 ou 18:6 – quelle différence ?</h2>
+<table class="tz-t"><thead><tr><th scope="col">Programme</th><th scope="col">Heures de jeûne</th><th scope="col">Exemple de fenêtre de repas</th></tr></thead><tbody>
+<tr><td>12:12</td><td>12</td><td>8 h 00 à 20 h 00</td></tr>
+<tr><td>14:10</td><td>14</td><td>10 h 00 à 20 h 00</td></tr>
+<tr><td>16:8</td><td>16</td><td>12 h 00 à 20 h 00</td></tr>
+<tr><td>18:6</td><td>18</td><td>12 h 00 à 18 h 00</td></tr>
+</tbody></table>
+<p>12:12 correspond à la routine de beaucoup de personnes : dîner, nuit et petit-déjeuner. Plus le premier chiffre augmente, plus la fenêtre de repas se raccourcit, et il devient plus difficile d'y placer des repas convenables. Il n'existe pas de programme « meilleur » ici. Vous pouvez commencer par un programme court, observer comment vous vous sentez, et ensuite décider. Avec l'option « Autre », vous pouvez définir n'importe quel nombre d'heures jusqu'à 24.</p>
+
+<h2>Comment utiliser le minuteur</h2>
+<ol>
+<li>Effectuez la vérification de sécurité. Elle est obligatoire avant votre premier jeûne.</li>
+<li>Choisissez un programme et appuyez sur « J'ai commencé le jeûne » une fois votre dernier repas terminé.</li>
+<li>Vous avez oublié d'appuyer ? Saisissez l'heure réelle dans le champ de l'heure de début.</li>
+<li>Lorsque vous mangez à nouveau, appuyez sur « Terminé ». Le jeûne est enregistré dans votre historique comme complet ou partiel.</li>
+</ol>
+
+<h2>Jeûne intermittent : à qui il ne convient pas</h2>
+<p>Selon <a class="gold" href="https://www.maccabi4u.co.il/maccabi_circles/healthy-and-tasty/intermittent_fasting/" target="_blank" rel="noopener">Maccabi Healthcare Services</a> (mise à jour de mai 2026), le jeûne intermittent n'est pas recommandé aux enfants, aux adolescents, aux femmes enceintes, aux personnes diabétiques traitées par insuline et aux personnes souffrant de troubles du comportement alimentaire ; toute personne prenant de l'insuline ou des médicaments qui abaissent la glycémie a besoin d'un suivi médical étroit.</p>
+<p>De plus, par précaution, toute personne qui allaite, qui est en insuffisance pondérale, qui prend régulièrement des médicaments ou qui souffre d'une maladie cardiaque ou rénale doit également consulter un médecin avant de commencer. Ne modifiez pas de vous-même les horaires de prise de vos médicaments pour les adapter au minuteur.</p>
+
+<h2>Quand arrêter immédiatement</h2>
+<ul><li>Vertiges, tremblements ou sueurs froides</li><li>Évanouissement ou confusion</li><li>Douleur thoracique ou pouls irrégulier</li><li>Faiblesse inhabituelle ou maux de tête intenses</li><li>Pensées obsédantes sur la nourriture, ou crises de suralimentation après le jeûne</li></ul>
+<p>Dans ces cas, mangez et buvez, et si c'est grave, appelez le 101. Le bouton « J'ai arrêté parce que je ne me sentais pas bien » enregistre cela dans votre historique sans nuire à votre série : il n'y a donc aucune raison de vous forcer juste pour un chiffre.</p>
+
+<h2>Jeûne intermittent le Chabbat, les fêtes et les jours de jeûne public</h2>
+<p>Le Chabbat et les fêtes sont organisés autour de repas festifs, ils passent donc avant tout minuteur. Lorsque vous cochez « Mode Chabbat et jour de jeûne », un Chabbat passé sans jeûne ne compte pas comme un jour manqué. Si vous n'utilisez pas votre téléphone le Chabbat, saisissez l'heure de début ou de fin une fois le Chabbat terminé. La page utilise le calendrier hébraïque pour identifier le jeûne de Guedalia, Kippour, le 10 Tevet, le jeûne d'Esther, le 17 Tammouz et Tisha B'Av, y compris leurs reports, et affiche le prochain jeûne à venir. Vous pouvez marquer d'autres fêtes comme « jour de congé ». Un jour de jeûne, n'ajoutez pas d'heures de jeûne intermittent, et la veille, il est préférable de manger et de boire comme d'habitude.</p>
+
+<h2>Un événement, un mariage ou un repas tardif</h2>
+<p>Une soirée de mariage ne doit pas ruiner votre programme. Saisissez l'heure à laquelle vous mangerez pour la dernière fois : la page calcule quand se terminera le jeûne commençant alors, et vous permet de télécharger des rappels de calendrier. Si le jeûne de ce jour-là est plus court, il est enregistré comme partiel, et un jour de ce type ne réinitialise pas votre série.</p>
+
+<h2>Une série indulgente plutôt que la pression</h2>
+<p>De nombreux compteurs se réinitialisent après un seul jour. Ici, un jour manqué est pardonné, et seuls deux jours consécutifs sans jeûne et sans marque interrompent le compte. Marquez un jour de congé ou un jour de maladie d'une seule touche. L'objectif est de voir une habitude sur la durée, et non de jeûner à tout prix.</p>
+
+<h2>Eau, café et thé pendant le jeûne</h2>
+<p>Le compteur suit le nombre de verres d'eau par jour. Il n'existe pas d'objectif unique, car les besoins varient selon le poids, la chaleur et l'activité ; pour une estimation, vous pouvez utiliser le <a class="gold" href="/kelim/briut/mayim/">calculateur d'eau</a>. Le thé et le café sans sucre ni lait sont généralement acceptés pendant un jeûne, tandis qu'une boisson sucrée ou une soupe compte déjà comme un repas pour la plupart des personnes pratiquant la méthode.</p>
+
+<h2>Une page récapitulative pour votre médecin ou diététicien</h2>
+<p>Le bouton « Résumé pour votre médecin » rassemble, sur votre appareil, une page à imprimer ou à enregistrer en PDF : vos jeûnes des 30 derniers jours, les arrêts car vous ne vous sentiez pas bien, et les verres d'eau et pesées si vous les avez saisis. Ainsi, la discussion repose sur des données plutôt que sur la mémoire. La page n'est envoyée à personne.</p>
+
+<h2>Confidentialité, sauvegarde et utilisation sur l'appareil</h2>
+<p>Tout ce que vous saisissez reste dans votre navigateur. Les heures, le poids et les réponses à la vérification de sécurité ne sont pas envoyés. Les statistiques de visite du site comptent l'utilisation de l'outil, sans les valeurs. Pour passer à un autre téléphone, téléchargez un fichier de sauvegarde et chargez-le là-bas ; la vérification de sécurité est refaite sur chaque appareil. Il n'y a pas de synchronisation automatique, pas de prise en charge des montres connectées et aucun lien avec des données de santé.</p>
+
+<h2>Autres outils santé</h2>
+<ul><li><a class="gold" href="/kelim/briut/mayim/">Quelle quantité d'eau boire par jour</a></li><li><a class="gold" href="/kelim/briut/bmi/">Calculateur d'IMC</a></li><li><a class="gold" href="/kelim/briut/kaloriot/">Calculateur de calories</a></li><li><a class="gold" href="/kelim/briut/shena/">Calculateur de sommeil</a></li><li><a class="gold" href="/kelim/briut/tizkorot/">Rappels santé</a></li><li><a class="gold" href="/kelim/briut/">Tous les outils santé</a></li></ul>
+<p class="tz-small">Ces informations sont générales et ne constituent pas un avis médical. Source de la liste des personnes à qui il n'est pas recommandé : Maccabi Healthcare Services. Vérifié le 26 décembre 2026.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses sur le jeûne intermittent</h2>
+  <details><summary>Qu'est-ce que le jeûne intermittent 16:8 ?</summary><p>C'est une façon de répartir la journée de 24 heures : 16 heures sans nourriture et 8 heures pendant lesquelles on mange. Par exemple, un dernier repas à 20 h 00 et un premier repas le lendemain à 12 h 00. Le minuteur de la page compte les heures pour vous.</p></details>
+  <details><summary>Que puis-je boire pendant le jeûne ?</summary><p>Il est généralement admis de boire de l'eau, ainsi que du thé et du café sans sucre ni lait. Si vous prenez un médicament qui doit être pris avec de la nourriture, ou si un médecin vous a indiqué autre chose, ses instructions passent en premier.</p></details>
+  <details><summary>À qui le jeûne intermittent ne convient-il pas ?</summary><p>Selon Maccabi Healthcare Services, il n'est pas recommandé aux enfants, aux adolescents, aux femmes enceintes, aux personnes diabétiques traitées par insuline et aux personnes souffrant de troubles du comportement alimentaire. Nous ajoutons : si vous allaitez, êtes en insuffisance pondérale, prenez régulièrement des médicaments ou souffrez d'une maladie cardiaque ou rénale, ne commencez pas sans avis médical.</p></details>
+  <details><summary>Le minuteur continue-t-il de compter quand je ferme la page ?</summary><p>Oui. L'heure de début est enregistrée, et le temps écoulé est calculé à partir de celle-ci chaque fois que vous rouvrez la page. Il n'est pas nécessaire de garder la page ouverte.</p></details>
+  <details><summary>Vais-je recevoir un rappel à la fin du jeûne ?</summary><p>Il n'existe pas d'alerte fiable lorsque la page est fermée, car nous n'avons pas de serveur pour l'envoyer. À la place, vous pouvez télécharger un fichier de rappel (ICS) et l'ajouter au calendrier de votre téléphone ; le calendrier vous rappellera.</p></details>
+  <details><summary>Comment la série est-elle calculée ?</summary><p>Chaque jour où un jeûne est terminé prolonge la série. Un jour manqué ne la réinitialise pas, et un jour de congé, un jour de maladie ou un arrêt car vous ne vous sentiez pas bien ne comptent pas comme des jours manqués.</p></details>
+  <details><summary>Que faire le Chabbat et les jours de jeûne ?</summary><p>Activez le mode Chabbat et jeûne public. Les Chabbatot et les jeûnes publics n'interrompent pas votre série, et vous pouvez ensuite saisir les heures de début et de fin. Un jour de jeûne public, n'ajoutez pas de jeûne intermittent.</p></details>
+  <details><summary>Où les données sont-elles stockées ?</summary><p>Uniquement dans le navigateur de votre appareil. Il n'y a pas de compte, et aucune donnée d'heures, de poids ou d'eau n'est envoyée ailleurs. Pour ne pas les perdre, téléchargez de temps en temps un fichier de sauvegarde.</p></details>
+</section>

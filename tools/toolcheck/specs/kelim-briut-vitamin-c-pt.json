@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/briut/vitamin-c/pt/",
+ "steps": [
+  {
+   "select": "#g100i-age",
+   "value": "w"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Segundo a MedlinePlus:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

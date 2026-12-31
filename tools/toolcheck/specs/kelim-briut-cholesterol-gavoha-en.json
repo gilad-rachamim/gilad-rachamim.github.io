@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/briut/cholesterol-gavoha/en/",
+ "steps": [
+  {
+   "select": "#g100i-who",
+   "value": "w"
+  },
+  {
+   "select": "#g100i-risk",
+   "value": "low"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Maccabi: testing from age"
+ },
+ "inherit": false,
+ "timeout": 20
+}

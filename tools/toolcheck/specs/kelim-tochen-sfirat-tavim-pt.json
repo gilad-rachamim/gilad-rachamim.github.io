@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/tochen/sfirat-tavim/pt/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > textarea:nth-child(1)",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Excedido em"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,34 @@
+{
+ "page": "/kelim/cheshbon/midot-niyar/fr/",
+ "steps": [
+  {
+   "select": "#g109e-size",
+   "value": "A1"
+  },
+  {
+   "select": "#g109e-dpi",
+   "value": "96"
+  },
+  {
+   "fill": "#g109e-gsm",
+   "value": "160"
+  },
+  {
+   "select": "#g109e-to",
+   "value": "A1"
+  },
+  {
+   "fill": "#g109e-w",
+   "value": "8"
+  },
+  {
+   "fill": "#g109e-h",
+   "value": "8"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(11)",
+  "contains": "DeA1 à A1: Aucune modification (100 %)."
+ },
+ "inherit": false
+}

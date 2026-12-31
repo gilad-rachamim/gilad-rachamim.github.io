@@ -1,0 +1,46 @@
+{
+ "page": "/kelim/briut/rofe/pt/",
+ "steps": [
+  {
+   "fill": "#rf-who",
+   "value": "6"
+  },
+  {
+   "fill": "#rf-doc",
+   "value": "10"
+  },
+  {
+   "fill": "#rf-what",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#rf-since",
+   "value": "Ana"
+  },
+  {
+   "fill": "#rf-better",
+   "value": "Ana"
+  },
+  {
+   "fill": "#rf-q",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#rf-meds",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#rf-allerg",
+   "value": "Ana"
+  },
+  {
+   "fill": "#rf-docs",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#rf-card",
+  "contains": "Para a consulta com o médico – 6"
+ },
+ "inherit": false
+}

@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "briut_kaloriot_pt",
+ "title": "Calculadora de Calorias Diárias: quantas você precisa",
+ "description": "Calculadora de calorias diárias: descubra quanto comer para manter, perder ou ganhar peso, com base nos seus dados. Experimente grátis agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/briut-cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quantas calorias você precisa por dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de sexo, idade, altura, peso e atividade. Em média, uma mulher precisa de cerca de 1.800 a 2.200 e um homem, cerca de 2.200 a 2.800. A calculadora dá uma estimativa personalizada.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas calorias devo comer para emagrecer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 500 calorias a menos do que você precisa para manter o peso, para perder cerca de meio quilo por semana. Não menos que 1.200 para mulher e 1.500 para homem, sem orientação.\"}}, {\"@type\": \"Question\", \"name\": \"Qual fórmula a calculadora usa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A fórmula de Mifflin-St Jeor, multiplicada por um fator de atividade física.\"}}, {\"@type\": \"Question\", \"name\": \"O que é TMB?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quantas calorias o corpo queima em repouso total, apenas para se manter vivo: para respirar, manter a temperatura e fazer funcionar os órgãos.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora serve durante a gravidez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. As necessidades são diferentes na gravidez e na amamentação, então pergunte ao seu médico ou nutricionista.\"}}, {\"@type\": \"Question\", \"name\": \"1.500 calorias por dia é muito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do corpo. Para uma mulher baixa e sedentária, é perto da ingestão diária, e para um homem alto e ativo é pouco. A calculadora dá o seu número personalizado.\"}}, {\"@type\": \"Question\", \"name\": \"7.000 calorias equivalem a um quilo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aproximadamente. Um quilo de gordura corporal equivale a cerca de 7.000 a 7.700 calorias, então um déficit de 500 por dia leva a cerca de meio quilo por semana.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas calorias são recomendadas por dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O número que a calculadora mostra para manutenção, se você quiser manter o mesmo peso. Para emagrecer, cerca de 500 a menos. Em caso de condição médica especial, consulte seu médico.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas calorias você queima andando?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 250 a 350 calorias por hora de caminhada em ritmo acelerado, dependendo do peso e do ritmo.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas calorias tem um grama de gordura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"9 calorias. Um grama de proteína e um grama de carboidrato têm 4 calorias.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem cadastro, e o cálculo é feito somente no seu dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"Posso comer mais no Shabat e ainda emagrecer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, se o total semanal continuar dentro da meta. Acrescente no Shabat e nos feriados e tire um pouco nos dias de semana. A calculadora de \\\"orçamento calórico da semana\\\" divide o total e não fica abaixo de 1.200 calorias para mulher nem de 1.500 para homem nos dias de semana.\"}}]}</script>",
+ "foot": "<script src=\"/assets/briut-cheshbon-pt.js\" defer></script><script src=\"/assets/hk-result-pt.js\" defer></script><script src=\"/assets/kaloriot-shavua-pt.js\" defer></script>",
+ "og_title": "De quantas calorias você precisa por dia?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Saúde",
+   "/kelim/briut/pt/"
+  ],
+  [
+   "Calculadora de calorias",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de calorias diárias</h1>
+  <p class="sub">Quantas calorias o seu corpo precisa por dia, com base na sua idade, altura, peso e atividade.</p>
+</header>
+
+<div class="tool" id="kl">
+<div class="k-form">
+    <div class="bm-row"><div class="field"><label for="kl-sex">Sexo</label><select id="kl-sex"><option value="m">Homem</option><option value="f">Mulher</option></select></div>
+    <div class="field"><label for="kl-age">Idade</label><input id="kl-age" type="number" inputmode="numeric" min="18" max="99" placeholder="35"></div></div>
+    <div class="bm-row"><div class="field"><label for="kl-h">Altura (cm)</label><input id="kl-h" type="number" inputmode="decimal" placeholder="170"></div>
+    <div class="field"><label for="kl-w">Peso (kg)</label><input id="kl-w" type="number" inputmode="decimal" step="0.1" placeholder="70"></div></div>
+    <div class="field"><label for="kl-act">Atividade física</label><select id="kl-act"><option value="1.2">Quase nenhuma (trabalho sentado)</option><option value="1.375" selected>Leve (1–3 vezes por semana)</option><option value="1.55">Moderada (3–5 vezes por semana)</option><option value="1.725">Alta (6–7 vezes por semana)</option><option value="1.9">Muito alta (trabalho físico ou treino duplo)</option></select></div>
+    <button class="btn btn-gold btn-block" type="button" id="kl-go">Calcular calorias</button>
+  </div>
+  <div class="res" id="kl-res" aria-live="polite" hidden></div>
+  <nav class="gr-links" aria-label="Mais ferramentas de saúde"><a href="/kelim/briut/bmi/">⚖️ Calculadora de IMC</a> · <a href="/kelim/briut/kaloriot/">🍽 Calculadora de calorias</a> · <a href="/kelim/briut/madadim/">📈 Registro de métricas de saúde</a> · <a href="/kelim/briut/">Todas as ferramentas de saúde</a></nav>
+  <p class="disclaimer">⚠️ Apenas uma estimativa, não um diagnóstico médico. Para qualquer dúvida sobre peso, nutrição ou saúde, consulte seu médico ou nutricionista.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora gratuita de calorias diárias:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie esta ferramenta para um amigo</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="ks-h">
+  <h2 id="ks-h">Um orçamento de calorias para a semana inteira, incluindo Shabat e feriados</h2>
+  <p>Quer comer mais no Shabat e nos feriados, incluindo a seudá shlishit (a terceira refeição)? Aqui a mesma soma semanal é redistribuída: um pouco mais no Shabat e nos feriados, um pouco menos nos dias úteis, sem ficar abaixo do mínimo seguro. O cálculo usa os dados que você informou acima (um exemplo é mostrado – altere para os seus dados).</p>
+  <div class="k-form">
+    <div class="field"><label for="ks-goal">Objetivo</label><select id="ks-goal"><option value="keep">Manter o peso</option><option value="lose">Perder gradualmente</option><option value="gain">Ganhar gradualmente</option></select></div>
+    <div class="bm-row"><div class="field"><label for="ks-extra">Extra para Shabat e feriados (calorias por dia)</label><input id="ks-extra" type="number" inputmode="numeric" min="0" max="1500" step="50" value="500"></div>
+    <div class="field"><label for="ks-chag">Dias de feriado nesta semana (além do Shabat)</label><select id="ks-chag"><option value="0">Nenhum</option><option value="1">Um dia</option><option value="2">Dois dias</option><option value="3">Três</option></select></div></div>
+  </div>
+  <div id="ks-res" aria-live="polite"></div>
+  <div id="ks-bar"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Quantas calorias você precisa por dia?</h2>
+  <p>Todo corpo gasta energia o tempo todo: para respirar, manter a temperatura, digerir e se movimentar. Essa energia é medida em calorias. A calculadora de calorias diárias estima quantas calorias seu corpo precisa por dia para manter o mesmo peso e, a partir disso, calcula quanto comer para perder ou ganhar peso de forma gradual.</p>
+  <h3>Como é calculado</h3>
+  <p>Primeiro calculamos a energia gasta em repouso total (TMB) com a fórmula de Mifflin-St Jeor, a que os nutricionistas costumam usar hoje: para homem, 10 vezes o peso, mais 6,25 vezes a altura, menos 5 vezes a idade, mais 5. Para mulher é igual, mas com menos 161 no final. O resultado é multiplicado por um fator de atividade, de 1,2 para quem quase não se movimenta até 1,9 para quem faz trabalho físico. Assim se obtém o número diário de calorias para manter seu peso.</p>
+  <p>Quanto há no que você comeu? <a class="gold" href="/kelim/briut/kaloriot/maachalim/">Calorias nos alimentos: tabela e calculadora de prato</a>.</p>
+  <p>Só a taxa metabólica basal, com duas fórmulas? <a class="gold" href="/kelim/briut/bmr/">Calculadora de TMB e TDEE</a>.</p>
+    <h3>Emagrecimento</h3>
+  <p>Um déficit de cerca de 500 calorias por dia costuma levar a perder cerca de meio quilo por semana, um ritmo considerado seguro. A calculadora não vai abaixo de 1.200 calorias para mulher e 1.500 para homem, porque menos que isso exige orientação profissional. Emagrecer rápido demais causa perda de massa muscular e cansaço.</p>
+  <h3>Ganho de peso</h3>
+  <p>Se você precisa ganhar peso, após uma doença ou por estar abaixo do peso, pode acrescentar cerca de 300 calorias por dia, de preferência com alimentos nutritivos e não com doces.</p>
+  <h3>Bom saber</h3>
+  <p>Isto é uma estimativa. Duas pessoas com os mesmos dados às vezes gastam quantidades diferentes. Durante a gravidez, a amamentação, o diabetes, doenças crônicas e a adolescência, consulte seu médico ou nutricionista. Também vale conferir <a href="/kelim/briut/bmi/">a calculadora de IMC</a> e registrar seu peso em <a href="/kelim/briut/madadim/">registro de métricas de saúde</a>. Todas as ferramentas em <a href="/kelim/briut/">Ferramentas de saúde</a>.</p>
+  <h3>Níveis de atividade na calculadora</h3>
+  <p><b>Pouca ou nenhuma atividade</b>: trabalho sentado e sem exercícios. <b>Atividade leve</b>: caminhadas ou um treino leve de uma a três vezes por semana. <b>Atividade moderada</b>: um treino de verdade de três a cinco vezes por semana. <b>Atividade intensa</b>: treino quase todos os dias. <b>Atividade muito intensa</b>: trabalho físico pesado ou treino duas vezes por dia. A maioria das pessoas se avalia um nível acima do real, então, na dúvida entre dois níveis, escolha o mais baixo.</p>
+  <h3>1.500 calorias por dia é muito?</h3>
+  <p>Depende de quem você é. Para uma mulher baixa que fica sentada a maior parte do dia, 1.500 calorias podem estar perto do que ela precisa. Para um homem alto e ativo, é pouco, e ele vai sentir fome e cansaço. Por isso não existe um número único para todos, e é para isso que serve a calculadora: informe seus dados e receba o seu número.</p>
+  <h3>7.000 calorias equivalem a um quilo?</h3>
+  <p>Aproximadamente. Costuma-se considerar que um quilo de gordura corporal equivale a cerca de 7.000 a 7.700 calorias. Daí a regra conhecida: um déficit de 500 calorias por dia, vezes sete dias, dá 3.500 calorias, ou cerca de meio quilo por semana. Na prática, o corpo não funciona como uma calculadora. Nas primeiras semanas você também perde líquidos, e depois o ritmo diminui. Por isso, observe a tendência ao longo de um mês, e não o peso de um único dia.</p>
+  <h3>Quantas calorias têm os alimentos do dia a dia</h3>
+  <p>Alguns números para ajudar na estimativa, todos aproximados: uma fatia de pão, 70 a 80 calorias. Um ovo, 70 a 80. Uma maçã média, 80. Um pão pita, 250. Uma colher de sopa de azeite, 120. Um copo de refrigerante de cola, 100. Um punhado de castanhas, 180. Os valores exatos estão na embalagem, na tabela nutricional, por 100 gramas.</p>
+  <h3>Proteína, carboidrato e gordura</h3>
+  <p>Nem todas as calorias vêm da mesma fonte. Um grama de proteína e um grama de carboidrato fornecem 4 calorias cada, e um grama de gordura fornece 9. Por isso, alimentos gordurosos são "densos" em calorias mesmo em pequena quantidade. Proteínas, vegetais e alimentos ricos em fibras deixam você saciado por mais tempo, o que ajuda a manter a meta sem sentir fome o dia todo.</p>
+  <h3>Quantas calorias você queima se movimentando</h3>
+  <p>Uma hora de caminhada em ritmo acelerado queima cerca de 250 a 350 calorias para a maioria das pessoas, dependendo do peso e do ritmo. É menos do que se imagina, então é difícil "queimar" uma refeição grande só com exercício. Por outro lado, a atividade física regular preserva a massa muscular, melhora o humor e ajuda a manter o peso. Comer um pouco menos e se mover um pouco mais é a combinação que se sustenta.</p>
+  <h3>Uma calculadora de calorias grátis, sem cadastro e sem anúncios</h3>
+  <p>Não precisa abrir conta nem baixar aplicativo. Digite, veja o resultado e pronto. Seus dados não são enviados para lugar nenhum.</p>
+<p><a class="gold" href="/kelim/briut/sreifat-kaloriot/">Calculadora de queima de calorias</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quantas calorias você precisa por dia?</summary><p>Depende de sexo, idade, altura, peso e atividade. Em média, uma mulher precisa de cerca de 1.800 a 2.200 e um homem, cerca de 2.200 a 2.800. A calculadora dá uma estimativa personalizada.</p></details>
+  <details><summary>Quantas calorias devo comer para emagrecer?</summary><p>Cerca de 500 calorias a menos do que você precisa para manter o peso, para perder cerca de meio quilo por semana. Não menos que 1.200 para mulher e 1.500 para homem, sem orientação.</p></details>
+  <details><summary>Qual fórmula a calculadora usa?</summary><p>A fórmula de Mifflin-St Jeor, multiplicada por um fator de atividade física.</p></details>
+  <details><summary>O que é TMB?</summary><p>Quantas calorias o corpo queima em repouso total, apenas para se manter vivo: para respirar, manter a temperatura e fazer funcionar os órgãos.</p></details>
+  <details><summary>A calculadora serve durante a gravidez?</summary><p>Não. As necessidades são diferentes na gravidez e na amamentação, então pergunte ao seu médico ou nutricionista.</p></details>
+  <details><summary>1.500 calorias por dia é muito?</summary><p>Depende do corpo. Para uma mulher baixa e sedentária, é perto da ingestão diária, e para um homem alto e ativo é pouco. A calculadora dá o seu número personalizado.</p></details>
+  <details><summary>7.000 calorias equivalem a um quilo?</summary><p>Aproximadamente. Um quilo de gordura corporal equivale a cerca de 7.000 a 7.700 calorias, então um déficit de 500 por dia leva a cerca de meio quilo por semana.</p></details>
+  <details><summary>Quantas calorias são recomendadas por dia?</summary><p>O número que a calculadora mostra para manutenção, se você quiser manter o mesmo peso. Para emagrecer, cerca de 500 a menos. Em caso de condição médica especial, consulte seu médico.</p></details>
+  <details><summary>Quantas calorias você queima andando?</summary><p>Cerca de 250 a 350 calorias por hora de caminhada em ritmo acelerado, dependendo do peso e do ritmo.</p></details>
+  <details><summary>Quantas calorias tem um grama de gordura?</summary><p>9 calorias. Um grama de proteína e um grama de carboidrato têm 4 calorias.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. É grátis, sem cadastro, e o cálculo é feito somente no seu dispositivo.</p></details>
+  <details><summary>Posso comer mais no Shabat e ainda emagrecer?</summary><p>Sim, se o total semanal continuar dentro da meta. Acrescente no Shabat e nos feriados e tire um pouco nos dias de semana. A calculadora de "orçamento calórico da semana" divide o total e não fica abaixo de 1.200 calorias para mulher nem de 1.500 para homem nos dias de semana.</p></details>
+</section>
+<!--/seo-txt-->

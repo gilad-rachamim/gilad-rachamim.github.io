@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/briut/bedikat-reiya/pt/",
+ "steps": [
+  {
+   "select": "#g94-dist",
+   "value": "2"
+  },
+  {
+   "select": "#g94-eye",
+   "value": "שמאל"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(15) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(17)",
+  "contains": "Toque em \"Iniciar teste\" primeiro."
+ },
+ "inherit": false
+}

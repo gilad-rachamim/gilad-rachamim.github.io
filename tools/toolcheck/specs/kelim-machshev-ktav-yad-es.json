@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/machshev/ktav-yad/es/",
+ "steps": [
+  {
+   "fill": "#ky-first",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ky-text",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#ky-paste"
+  }
+ ],
+ "expect": {
+  "selector": "#ky-msg",
+  "contains": "Mantenga presionado el cuadro y elija \"Pegar\" (en computador"
+ },
+ "inherit": false
+}

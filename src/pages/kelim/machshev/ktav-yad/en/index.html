@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_ktav_yad_en",
+ "title": "Handwriting Transcription: From Photo to Text and Word",
+ "description": "Transcribe Hebrew handwriting with a free Claude account: attach a photo, paste the answer here and download a Word file. Try it now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ky-steps{list-style:none;padding:0;margin:0}.ky-steps>li{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin:.7rem 0}.ky-steps h2{font-size:1.1rem;margin:0 0 .5rem}.ky-note{font-size:.92rem;color:var(--muted)}.ky-modes{border:0;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.ky-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.ky-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.ky-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0}.ky-row .btn{min-height:44px}.ky-msg{text-align:center;min-height:1.4em}.ky-msg.warn{color:#f0a868}.ky-field{width:100%;box-sizing:border-box;padding:.6rem;border-radius:10px;font-size:1.05rem}.ky-text{width:100%;min-height:14rem;font-size:1.1rem;line-height:1.8;border-radius:10px;padding:.7rem;box-sizing:border-box}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I turn handwriting into text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click the button that copies the request and opens Claude, attach a photo of the page there, paste the request and send it. Copy the answer, paste it on this page and download a Word file.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not on this page. The transcription itself is done on claude.ai, where you need an account. There's a free account, with a daily usage limit.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The page is free and ad-free, and you can use Claude's free account. If you have many pages you'll reach the limit, and then you continue after it resets.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on Rashi script?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can choose Rashi script or Torah novellae, and the request is adjusted to match. Accuracy depends on the handwriting and the photo quality, so start with one page and compare it with the original.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do with illegible handwriting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The request instructs it to mark [?] instead of guessing. The page has a button that jumps from mark to mark, so you can check each one against the original.\"}}, {\"@type\": \"Question\", \"name\": \"Can I upload a PDF or several pages?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, attach several images or a PDF file in Claude. It's best to upload a few pages at a time, and paste the answers here one after another.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my image?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The image doesn't pass through us and isn't stored by us. It's sent to Anthropic through your account, under its privacy terms. Don't upload sensitive personal documents.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Copy the request, switch to the Claude app or website, photograph the page straight from the camera, and come back here with the answer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/docx-en.js\" defer></script><script src=\"/assets/machshev-ktav-yad-en.js\" defer></script>",
+ "og_title": "Transcribe handwriting into a Word file, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone",
+   "/kelim/machshev/en/"
+  ],
+  [
+   "Handwriting transcription",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Handwriting Transcription – Hebrew to Text and Word</h1>
+  <p class="sub">Three steps: copy a ready-made request, photograph the page in Claude, and paste the answer here. You get a right-to-left Word file.</p>
+</header>
+
+<div class="tool" id="ky-tool" data-needs-account>
+  <p class="ky-note"><b>Good to know:</b> The transcription is done in <span dir="ltr">claude.ai</span> by Anthropic. You need an account there (there's a free one, age 18 and up), and there's a daily limit.</p>
+  <ol class="ky-steps">
+    <li>
+      <h2>Step 1: Copy the request and open Claude</h2>
+      <fieldset class="ky-modes"><legend>Script type</legend>
+        <label><input type="radio" name="ky-script" value="auto" checked> Not sure</label>
+        <label><input type="radio" name="ky-script" value="cursive"> Regular script</label>
+        <label><input type="radio" name="ky-script" value="rashi"> Rashi script</label>
+        <label><input type="radio" name="ky-script" value="torah"> Torah novellae</label>
+      </fieldset>
+      <p><label for="ky-first"><b>First line of the page (recommended)</b></label><input id="ky-first" class="ky-field" type="text" dir="rtl" maxlength="200" placeholder="For example: BS&quot;D, Sunday. I was asked about the Hanukkah candle"></p>
+      <div class="ky-row"><a class="btn btn-gold" id="ky-open" href="https://claude.ai/new" target="_blank" rel="noopener">📋 Copy the request and open Claude</a></div>
+      <p class="ky-msg" id="ky-msg1" aria-live="polite"></p>
+      <details><summary>See the request being copied</summary><label class="sr-only" for="ky-prompt">The request</label><textarea id="ky-prompt" class="ky-text" dir="rtl" rows="9" readonly></textarea></details>
+    </li>
+    <li>
+      <h2>Step 2: Attach the photo and send</h2>
+      <p>In Claude, tap <b>+</b>, attach the photo of the page (or take one), paste the request and send. When the answer is ready, tap the copy icon below it and come back here.</p>
+    </li>
+    <li>
+      <h2>Step 3: Paste here and download Word</h2>
+      <div class="ky-row"><button type="button" class="btn btn-line" id="ky-paste">📥 Paste the answer</button></div>
+      <label class="sr-only" for="ky-text">The transcription</label>
+      <textarea id="ky-text" class="ky-text" dir="rtl" rows="10" placeholder="Paste what Claude returned here"></textarea>
+      <p class="ky-msg" id="ky-msg" aria-live="polite"></p>
+      <div class="ky-row"><button type="button" class="btn btn-gold" id="ky-word" disabled>⬇️ Download Word file</button> <button type="button" class="btn btn-line" id="ky-next" disabled>🔎 To the next [?] mark</button> <button type="button" class="btn btn-line" id="ky-copy" disabled>Copy the text</button></div>
+    </li>
+  </ol>
+  <p class="disclaimer">Automatic transcription can make mistakes. Check against the original, especially before quoting, ruling on halacha or printing.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Transcribe handwriting into a Word file: https://hakelim.com/kelim/machshev/ktav-yad/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/machshev/ocr/">Printed text from an image</a> · <a href="/kelim/machshev/pdf-word/">PDF to Word</a> · <a href="/kelim/machshev/sorek-mismachim/">Phone document scanner</a> · <a href="/kelim/machshev/pdf-jpg/">PDF to images</a> · <a href="/kelim/machshev/ichud-pdf/">Merge PDF files</a> · <a href="/kelim/machshev/gilayon-rtl/">Right-to-left spreadsheet</a> · <a href="/kelim/machshev/">All computer and phone tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hebrew handwriting to text – who it helps</h2>
+  <p>In the closet wait notebooks of Torah insights, letters from grandma and grandpa, class notes, recipe books or a rabbi's pages, with no one to type them up. Regular scanning software was built for printed letters, and Hebrew handwriting comes out as gibberish. New language models, Claude among them, read handwriting much better, but only when asked for exactly what's needed. Without clear instructions they tend to correct spelling, expand abbreviations and complete a word they didn't see. This page gives the exact instruction, then helps you proofread and export a file.</p>
+  <p>It suits a kollel student who wants to publish his Torah insights, a family typing up parents' memoirs, a student who photographed a friend's notebook, a secretary who received a handwritten form, and anyone who needs things typed so they can search, edit or send them.</p>
+
+  <h2>What's in the request we copy</h2>
+  <p>The request says to transcribe what's written, letter by letter, without improving or interpreting. Line and paragraph breaks are kept. Acronyms and abbreviations keep their gershayim marks. Crossed-out words aren't copied, and additions between the lines go in their place. A word that can't be read is marked [?], and a doubtful word gets [?] right next to it. Finally, it asks for a clean answer, with no introduction or notes, so it can be pasted straight in. You can open the request and read it before sending.</p>
+
+  <h2>The first line – the trick that helps accuracy</h2>
+  <p>Everyone shapes letters their own way: a hey that looks like a chet, an open final mem, a short lamed. When you type the first line exactly as it is, Claude gets a deciphered sample of that same handwriting and can learn from it how the writer draws the letters. This can prevent mistakes that repeat throughout the page. If you're not sure about a word either, don't guess; type only what's clear.</p>
+
+  <h2>How to take the photo for an accurate transcription</h2>
+  <ul>
+    <li><b>Straight from above:</b> not at an angle, so the lines don't get distorted.</li>
+    <li><b>Even light:</b> daylight or a good lamp, without your hand's shadow and without a glaring flash.</li>
+    <li><b>One page per photo:</b> better than an open notebook.</li>
+    <li><b>Dark, plain background:</b> The page is bright, and the margins are easy to trim.</li>
+    <li><b>Faded ink or thin paper:</b> Scan at high resolution, and put a dark sheet behind the page so the writing on the other side doesn't show through.</li>
+  </ul>
+  <p>No scanner? <a href="/kelim/machshev/sorek-mismachim/">Our document scanner</a> straightens a phone photo before you attach it.</p>
+
+  <h2>Deciphering illegible handwriting</h2>
+  <p>When the writing is crowded, scribbled or old, no tool will read all of it. What matters is knowing where there's doubt. That's why the request forbids guessing, and the page counts the [?] marks and jumps you to them one by one. Fix each against the original and delete the mark. If a word is still unclear, you can go back to the chat in Claude, ask what the possible readings are, and decide by context. You can also take a close-up of just the difficult line and attach it.</p>
+
+  <h2>Deciphering Rashi script, Sephardi script and Torah novellae</h2>
+  <p>Rashi script and old Sephardi script are very different from today's handwriting, and even people who read them comfortably find it hard to type dozens of pages. When you choose the script type, the request states up front what it is. For Torah novellae (chiddushim), it adds that the page contains Hebrew and Aramaic, quotations and source references, and that no verse or saying should be completed from memory. Check this when proofreading too: a model that knows the Gemara may write the wording found in printed books rather than what the writer actually wrote.</p>
+
+  <h2>Transcribing long manuscripts – how to split them</h2>
+  <p>Don't upload a whole notebook at once. Attach two or three pages, paste the answer here, and then in the same Claude chat attach the next pages and write "<span lang="he" dir="rtl">להמשיך באותם כללים"</span> (continue by the same rules). Each additional paste goes at the end of the text already in the box. That makes it easy to check each part while the page is still in front of you, and if you hit the daily limit, you continue later from the same place. The page doesn't save the text, so download a Word file before closing it.</p>
+
+  <h2>Download handwriting as a Word file</h2>
+  <p>The file is created in your browser, right to left, with paragraphs as in the text in the box. You can open it in Word, Google Docs or on your phone. Formatting marks such as asterisks, which sometimes come with the answer, are removed automatically. If you only want the text, click "Copy the text". And if you have a scan of printed text rather than handwriting, it's better to use <a href="/kelim/machshev/ocr/">Image to Text</a>, where the image isn't uploaded to a server.</p>
+
+  <h2>Privacy – what gets sent and where</h2>
+  <p>No image is uploaded to our page. The text you paste stays in your browser and isn't sent to us. You attach the photo yourself to your own Claude account, where Anthropic's privacy terms apply. It's worth checking in your account settings whether chats are used for training, and don't upload sensitive medical, legal or personal documents.</p>
+
+  <h2>Frequently asked questions about deciphering handwriting</h2>
+  <details><summary>How do I turn handwriting into text?</summary><p>Click the button that copies the request and opens Claude, attach a photo of the page there, paste the request and send it. Copy the answer, paste it on this page and download a Word file.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>Not on this page. The transcription itself is done on claude.ai, where you need an account. There's a free account, with a daily usage limit.</p></details>
+  <details><summary>How much does it cost?</summary><p>The page is free and ad-free, and you can use Claude's free account. If you have many pages you'll reach the limit, and then you continue after it resets.</p></details>
+  <details><summary>Does it work on Rashi script?</summary><p>You can choose Rashi script or Torah novellae, and the request is adjusted to match. Accuracy depends on the handwriting and the photo quality, so start with one page and compare it with the original.</p></details>
+  <details><summary>What do I do with illegible handwriting?</summary><p>The request instructs it to mark [?] instead of guessing. The page has a button that jumps from mark to mark, so you can check each one against the original.</p></details>
+  <details><summary>Can I upload a PDF or several pages?</summary><p>Yes, attach several images or a PDF file in Claude. It's best to upload a few pages at a time, and paste the answers here one after another.</p></details>
+  <details><summary>What happens to my image?</summary><p>The image doesn't pass through us and isn't stored by us. It's sent to Anthropic through your account, under its privacy terms. Don't upload sensitive personal documents.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. Copy the request, switch to the Claude app or website, photograph the page straight from the camera, and come back here with the answer.</p></details>
+</section>
+<!--/seo-txt-->

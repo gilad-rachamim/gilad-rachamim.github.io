@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/machshev/mi-mitkasher/kidomot/pt/",
+ "steps": [
+  {
+   "fill": "#mi-go-n",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "#mi-n",
+  "contains": "+225 07 00 00 00 00"
+ },
+ "inherit": false
+}

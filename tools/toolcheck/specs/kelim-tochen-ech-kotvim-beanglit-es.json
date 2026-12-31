@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/tochen/ech-kotvim-beanglit/es/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > form:nth-child(1) > div:nth-child(2) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+  "contains": "יעקב"
+ },
+ "inherit": false
+}

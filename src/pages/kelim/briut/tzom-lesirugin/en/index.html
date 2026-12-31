@@ -1,0 +1,172 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "briut_tzom_lesirugin_en",
+ "title": "Intermittent Fasting: 16:8 Timer and Tracker – Try It",
+ "description": "Intermittent fasting: a 16:8 timer that stays accurate, water and history. Try it now, with Shabbat and fast day mode, a full example and a doctor page.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tzom-lesirugin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is 16:8 intermittent fasting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It's a way of dividing the 24-hour day: 16 hours without food and 8 hours in which you eat. For example, a last meal at 20:00 and a first meal the next day at 12:00. The timer on the page counts the hours for you.\"}}, {\"@type\": \"Question\", \"name\": \"What can I drink while fasting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It's generally accepted to drink water, as well as tea and coffee without sugar or milk. If you've taken a medication that needs to be taken with food, or a doctor has instructed you otherwise – their instructions come first.\"}}, {\"@type\": \"Question\", \"name\": \"Who is intermittent fasting not suitable for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to Maccabi Healthcare Services, it's not recommended for children, teenagers, pregnant women, people with diabetes treated with insulin and people with eating disorders. We add: if you're breastfeeding, underweight, on regular medication or have heart or kidney disease – don't start without a doctor.\"}}, {\"@type\": \"Question\", \"name\": \"Does the timer keep counting when I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The start time is saved, and the elapsed time is calculated from it every time you reopen the page. There's no need to keep the page open.\"}}, {\"@type\": \"Question\", \"name\": \"Will I get a reminder when the fast ends?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There's no reliable alert when the page is closed, because we have no server to send it. Instead, you can download a reminder file (ICS) and add it to your phone's calendar, and the calendar will remind you.\"}}, {\"@type\": \"Question\", \"name\": \"How is the streak counted?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Every day on which a fast is completed adds to the streak. One missed day doesn't reset it, and a day off, a sick day or stopping because you didn't feel well don't count as missed days.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do on Shabbat and fast days?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Turn on Shabbat and fast-day mode. Shabbatot and public fasts don't break your streak, and you can enter the start and end times afterward. On a public fast day, don't add an intermittent fast.\"}}, {\"@type\": \"Question\", \"name\": \"Where is the data stored?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only in the browser on your device. There's no account, and no hours, weight or water data is sent anywhere. So you don't lose it, download a backup file from time to time.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tzom-lesirugin-en.js\" defer></script>",
+ "og_title": "Intermittent Fasting – Free Timer, Try It Now",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Health",
+   "/kelim/briut/en/"
+  ],
+  [
+   "Intermittent fasting",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Intermittent Fasting: Free Timer and Tracker</h1>
+  <p class="sub">Pick 12:12, 14:10, 16:8, 18:6 or your own hours, tap when you finish eating, and see how much time is left. No sign-up, no ads – try it.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <section class="tz-clock" aria-labelledby="tz-label">
+    <p class="tz-label" id="tz-label">Example: a 16:8 fast halfway through</p>
+    <p class="tz-time" id="tz-time" role="timer" aria-label="Time since the fast started">11:30:00</p>
+    <p id="tz-of">Out of 16 hours</p>
+    <div class="tz-bar" id="tz-bar" role="progressbar" aria-label="Fast progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i id="tz-fill" style="width:72%"></i></div>
+    <p id="tz-sub">Last meal at 20:00, it's now 07:30, and the eating window opens at 12:00. This is a demo only.</p>
+    <p class="tz-alert" id="tz-over" role="alert" hidden></p>
+    <div class="tz-btns" style="justify-content:center">
+      <button type="button" class="tz-main" id="tz-start" hidden>I started fasting</button>
+      <button type="button" class="tz-main" id="tz-end" hidden>Done – I'm eating</button>
+      <button type="button" class="tz-warn" id="tz-unwell" hidden>I stopped because I didn't feel well</button>
+      <button type="button" id="tz-cancel" hidden>Cancel without saving</button>
+    </div>
+    <div id="tz-when-wrap" hidden><label for="tz-when" id="tz-when-label">Start time, if not now</label><input type="datetime-local" id="tz-when"></div>
+    <p class="tz-msg" id="tz-msg" role="status" aria-live="polite"></p>
+    <div class="tz-alert" id="tz-help" tabindex="-1" hidden>
+      <p><b>Good thing you stopped.</b> Eat and drink something, sit or lie down, and don't drive until you feel better. In case of fainting, confusion, chest pain or severe weakness – call Magen David Adom at 101 immediately. If this happens again, talk to a doctor before fasting again.</p>
+    </div>
+  </section>
+
+  <fieldset id="tz-gate">
+    <legend>Before your first fast: safety check</legend>
+    <p>Check everything that applies to you.</p>
+    <label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I'm pregnant</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I'm breastfeeding</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I have diabetes, or I'm being treated with insulin or a medication that lowers blood sugar</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I have, or have had, an eating disorder</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I'm under 18</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I'm underweight</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I take medication regularly</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>I have heart disease or kidney disease</span></label>
+    <p class="tz-alert" id="tz-stop" role="alert" hidden>Don't start intermittent fasting without a doctor's approval. Talk to your doctor, and in the meantime eat as usual.</p>
+    <label class="tz-check"><input type="checkbox" id="tz-none"> <span>I've read this, and none of these apply to me</span></label>
+    <button type="button" class="tz-main" id="tz-pass" disabled>Continue to the timer</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Plan (fasting hours : eating hours)</legend>
+    <div class="tz-plans"><label><input type="radio" name="tz-plan" value="12"> 12:12</label><label><input type="radio" name="tz-plan" value="14"> 14:10</label><label><input type="radio" name="tz-plan" value="16" checked> 16:8</label><label><input type="radio" name="tz-plan" value="18"> 18:6</label><label><input type="radio" name="tz-plan" id="tz-plan-custom" value="custom"> Other</label></div>
+    <div id="tz-custom-wrap" hidden><label for="tz-custom">How many fasting hours (up to 24)</label><input type="number" id="tz-custom" min="1" max="24" step="0.5" inputmode="decimal" value="13"></div>
+    <label class="tz-check"><input type="checkbox" id="tz-shabbat"> <span>Shabbat and fast day mode (doesn't break the streak)</span></label>
+    <p class="tz-small" id="tz-heb"></p>
+    <div class="tz-btns"><button type="button" id="tz-ics">📅 Calendar reminder</button></div>
+    <p class="tz-small">There's no reliable alert when the page is closed. A calendar file (ICS) is the way to get a reminder.</p>
+  </fieldset>
+
+  <section aria-labelledby="tz-ev-h">
+    <h2 id="tz-ev-h">I have an event this evening</h2>
+    <label for="tz-event">Until what time will you eat at the event?</label>
+    <input type="time" id="tz-event">
+    <p id="tz-event-out" aria-live="polite"></p>
+    <button type="button" id="tz-event-ics" disabled>Reminders based on the event</button>
+  </section>
+
+  <section aria-labelledby="tz-hist-h">
+    <h2 id="tz-hist-h">History and streak</h2>
+    <p id="tz-stats"><b>Example: a 2-day streak.</b></p>
+    <ul class="tz-list" id="tz-hist"></ul>
+    <button type="button" id="tz-rest" hidden>Day off / I'm sick today</button>
+  </section>
+
+  <section aria-labelledby="tz-water-h">
+    <h2 id="tz-water-h">Water tracker</h2>
+    <p id="tz-water" aria-live="polite">0 glasses today</p>
+    <div class="tz-btns"><button type="button" id="tz-wplus">+ Glass of water</button><button type="button" id="tz-wminus">- Remove a glass</button></div>
+  </section>
+
+  <section aria-labelledby="tz-kg-h">
+    <h2 id="tz-kg-h">Weight (optional)</h2>
+    <label for="tz-kg">Today's weight in kg</label>
+    <input type="number" id="tz-kg" min="30" max="300" step="0.1" inputmode="decimal" autocomplete="off">
+    <div class="tz-btns"><button type="button" id="tz-wadd">Save weigh-in</button></div>
+    <ul class="tz-list" id="tz-wlist"></ul>
+    <p class="tz-small">Record only: no weight loss goal and no scores.</p>
+  </section>
+
+  <section aria-labelledby="tz-data-h">
+    <h2 id="tz-data-h">Backup, print and delete</h2>
+    <div class="tz-btns"><button type="button" id="tz-print-btn">🖨️ Summary for your doctor</button><button type="button" id="tz-export">⬇️ Download backup</button><button type="button" class="tz-warn" id="tz-wipe">Delete everything</button></div>
+    <label for="tz-import">Load a backup file</label>
+    <input type="file" id="tz-import" accept=".json,application/json">
+    <p class="tz-small">Everything is saved only in your browser. Clearing your browsing data deletes it, and on iPhone a site that hasn't been opened in a long time may also lose data – add it to your home screen and download a backup.</p>
+  </section>
+  <noscript><p>To run the timer, you need to enable JavaScript in your browser.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Intermittent fasting – what it actually is</h2>
+<p>Intermittent fasting is a way of dividing your time between eating and taking a break from eating. In the common daily version, you set an eating window and don't eat outside it. The method deals with the question of <b>when</b> you eat, and doesn't replace the question of what you eat. The timer here is a tool for counting hours and keeping records. It doesn't promise weight loss, doesn't promise changes in blood tests and doesn't replace a doctor or dietitian.</p>
+<p>If you're looking for an alternative to apps like Zero or BodyFast, you'll find the basics here: timer, plans, history, streak, water and weight, right in your browser. No required installation, no account and no payment for a personalized plan.</p>
+
+<h2>16:8, 14:10, 12:12 or 18:6 fasting – what's the difference</h2>
+<table class="tz-t"><thead><tr><th scope="col">Program</th><th scope="col">Fasting hours</th><th scope="col">Sample eating window</th></tr></thead><tbody>
+<tr><td>12:12</td><td>12</td><td>08:00 to 20:00</td></tr>
+<tr><td>14:10</td><td>14</td><td>10:00 to 20:00</td></tr>
+<tr><td>16:8</td><td>16</td><td>12:00 to 20:00</td></tr>
+<tr><td>18:6</td><td>18</td><td>12:00 to 18:00</td></tr>
+</tbody></table>
+<p>12:12 is close to many people's routine: dinner, the night and breakfast. As the first number gets bigger, the eating window gets shorter and it's harder to fit proper meals into it. There's no "best" plan here. You can start with a short one, see how you feel, and only then decide. With the "Other" option you can set any number of hours up to 24.</p>
+
+<h2>How to use the timer</h2>
+<ol>
+<li>Complete the safety check. It's required before your first fast.</li>
+<li>Choose a plan and tap "I started fasting" when you've finished your last meal.</li>
+<li>Forgot to tap? Enter the actual time in the start time field.</li>
+<li>When you eat again, tap "Done", and the fast is recorded in your history as complete or partial.</li>
+</ol>
+
+<h2>Intermittent fasting: who it isn't suitable for</h2>
+<p>According to <a class="gold" href="https://www.maccabi4u.co.il/maccabi_circles/healthy-and-tasty/intermittent_fasting/" target="_blank" rel="noopener">Maccabi Healthcare Services</a> (updated May 2026), intermittent fasting is not recommended for children, teenagers, pregnant women, people with diabetes treated with insulin and people with eating disorders, and anyone taking insulin or medications that lower blood sugar needs close medical supervision.</p>
+<p>In addition, and as a precaution, anyone who is breastfeeding, is underweight, takes regular medications or has heart or kidney disease should also consult a doctor before starting. Don't change on your own the times you take your medications to fit the timer.</p>
+
+<h2>When to stop immediately</h2>
+<ul><li>Dizziness, shaking or a cold sweat</li><li>Fainting or confusion</li><li>Chest pain or an irregular pulse</li><li>Unusual weakness or a severe headache</li><li>Intrusive thoughts about food, or binge eating after the fast</li></ul>
+<p>In these cases, eat and drink, and if it's serious, call 101. The "I stopped because I didn't feel well" button saves this in your history without hurting your streak, so there's no reason to push yourself just for a number.</p>
+
+<h2>Intermittent fasting on Shabbat, holidays and public fast days</h2>
+<p>Shabbat and holidays are built around festive meals, so they come before any timer. When you check "Shabbat and fast day mode", a Shabbat that passed without a fast doesn't count as a missed day. If you don't use your phone on Shabbat, enter the start or end time after Shabbat is over. The page uses the Hebrew calendar to identify the Fast of Gedaliah, Yom Kippur, the Tenth of Tevet, the Fast of Esther, the Seventeenth of Tammuz and Tisha B'Av, including postponements, and shows the next upcoming fast. You can mark other holidays as a "day off". On a fast day, don't add intermittent fasting hours to it, and on the day before, it's best to eat and drink as usual.</p>
+
+<h2>An event, wedding or late meal</h2>
+<p>A wedding in the evening doesn't have to ruin your plan. Enter the time you'll last eat, and the page calculates when the fast starting then will end and lets you download calendar reminders. If that day's fast comes out shorter, it's recorded as partial, and one day like that doesn't reset your streak.</p>
+
+<h2>A forgiving streak instead of pressure</h2>
+<p>Many counters reset after a single day. Here a single missed day is forgiven, and only two days in a row with no fast and no mark stop the count. Mark a day off or a sick day with one tap. The goal is to see a habit over time, not to fast at any cost.</p>
+
+<h2>Water, coffee and tea while fasting</h2>
+<p>The counter tracks glasses of water per day. It has no one-size-fits-all goal, because needs vary with weight, heat and activity; for an estimate, you can use the <a class="gold" href="/kelim/briut/mayim/">water calculator</a>. Tea and coffee without sugar or milk are generally accepted during a fast, while a sweetened drink or soup already counts as eating for most people who practice the method.</p>
+
+<h2>A summary page for your doctor or dietitian</h2>
+<p>The "Summary for your doctor" button puts together, on your device, a page to print or save as a PDF: your fasts from the last 30 days, stops because you didn't feel well, and glasses of water and weigh-ins if you entered them. That way the conversation starts from data rather than memory. The page isn't sent to anyone.</p>
+
+<h2>Privacy, backup and on-device use</h2>
+<p>Everything you type stays in your browser. Times, weight and safety check answers are not sent. The site's visit analytics count use of the tool, without the values. To move to another phone, download a backup file and load it there; the safety check is done again on each device. There's no automatic sync, no smartwatch support and no connection to health data.</p>
+
+<h2>More health tools</h2>
+<ul><li><a class="gold" href="/kelim/briut/mayim/">How much water to drink a day</a></li><li><a class="gold" href="/kelim/briut/bmi/">BMI calculator</a></li><li><a class="gold" href="/kelim/briut/kaloriot/">Calorie calculator</a></li><li><a class="gold" href="/kelim/briut/shena/">Sleep calculator</a></li><li><a class="gold" href="/kelim/briut/tizkorot/">Health reminders</a></li><li><a class="gold" href="/kelim/briut/">All health tools</a></li></ul>
+<p class="tz-small">This is general information and not medical advice. Source for the list of people it isn't recommended for: Maccabi Healthcare Services. Checked on December 26, 2026.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about intermittent fasting</h2>
+  <details><summary>What is 16:8 intermittent fasting?</summary><p>It's a way of dividing the 24-hour day: 16 hours without food and 8 hours in which you eat. For example, a last meal at 20:00 and a first meal the next day at 12:00. The timer on the page counts the hours for you.</p></details>
+  <details><summary>What can I drink while fasting?</summary><p>It's generally accepted to drink water, as well as tea and coffee without sugar or milk. If you've taken a medication that needs to be taken with food, or a doctor has instructed you otherwise – their instructions come first.</p></details>
+  <details><summary>Who is intermittent fasting not suitable for?</summary><p>According to Maccabi Healthcare Services, it's not recommended for children, teenagers, pregnant women, people with diabetes treated with insulin and people with eating disorders. We add: if you're breastfeeding, underweight, on regular medication or have heart or kidney disease – don't start without a doctor.</p></details>
+  <details><summary>Does the timer keep counting when I close the page?</summary><p>Yes. The start time is saved, and the elapsed time is calculated from it every time you reopen the page. There's no need to keep the page open.</p></details>
+  <details><summary>Will I get a reminder when the fast ends?</summary><p>There's no reliable alert when the page is closed, because we have no server to send it. Instead, you can download a reminder file (ICS) and add it to your phone's calendar, and the calendar will remind you.</p></details>
+  <details><summary>How is the streak counted?</summary><p>Every day on which a fast is completed adds to the streak. One missed day doesn't reset it, and a day off, a sick day or stopping because you didn't feel well don't count as missed days.</p></details>
+  <details><summary>What do I do on Shabbat and fast days?</summary><p>Turn on Shabbat and fast-day mode. Shabbatot and public fasts don't break your streak, and you can enter the start and end times afterward. On a public fast day, don't add an intermittent fast.</p></details>
+  <details><summary>Where is the data stored?</summary><p>Only in the browser on your device. There's no account, and no hours, weight or water data is sent anywhere. So you don't lose it, download a backup file from time to time.</p></details>
+</section>

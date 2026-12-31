@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/machshev/ktav-yad/pt/",
+ "steps": [
+  {
+   "fill": "#ky-first",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ky-text",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#ky-paste"
+  }
+ ],
+ "expect": {
+  "selector": "#ky-msg",
+  "contains": "Pressione e segure a caixa e escolha \"Colar\" (no computador:"
+ },
+ "inherit": false
+}

@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/briut/bmi/pt/",
+ "steps": [
+  {
+   "fill": "#bmi-h",
+   "value": "250"
+  },
+  {
+   "fill": "#bmi-w",
+   "value": "140"
+  },
+  {
+   "click": "#bmi-go"
+  }
+ ],
+ "expect": {
+  "selector": "#bmi-res",
+  "contains": "Informe a altura em centímetros (por exemplo, 170) e o peso"
+ },
+ "inherit": false
+}

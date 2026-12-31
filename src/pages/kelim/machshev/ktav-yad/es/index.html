@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_ktav_yad_es",
+ "title": "Transcripción de manuscritos: de foto a texto y Word",
+ "description": "Transcriba escritura hebrea a mano con una cuenta gratuita de Claude: adjunte una foto, pegue la respuesta aquí y descargue un archivo de Word. Pruébelo ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ky-steps{list-style:none;padding:0;margin:0}.ky-steps>li{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin:.7rem 0}.ky-steps h2{font-size:1.1rem;margin:0 0 .5rem}.ky-note{font-size:.92rem;color:var(--muted)}.ky-modes{border:0;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.ky-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.ky-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.ky-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0}.ky-row .btn{min-height:44px}.ky-msg{text-align:center;min-height:1.4em}.ky-msg.warn{color:#f0a868}.ky-field{width:100%;box-sizing:border-box;padding:.6rem;border-radius:10px;font-size:1.05rem}.ky-text{width:100%;min-height:14rem;font-size:1.1rem;line-height:1.8;border-radius:10px;padding:.7rem;box-sizing:border-box}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo convierto la escritura a texto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Haga clic en el botón que copia la solicitud y abre Claude, adjunte allí una foto de la página, pegue la solicitud y envíela. Copie la respuesta, péguela en esta página y descargue un archivo de Word.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito registrarme?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En esta página no. La transcripción en sí se hace en claude.ai, donde necesita una cuenta. Hay una cuenta gratuita, con un límite de uso diario.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La página es gratuita y no tiene anuncios, y puede usar la cuenta gratuita de Claude. Si tiene muchas páginas, llegará al límite, y entonces continúa cuando se restablezca.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona con letra Rashi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede elegir letra Rashi o novelas de Torá, y la solicitud se ajusta en consecuencia. La precisión depende de la letra y de la calidad de la foto, así que empiece con una página y compárela con el original.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago con la escritura ilegible?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La solicitud indica que marque [?] en lugar de adivinar. La página tiene un botón que salta de marca en marca, para que compruebe cada una contra el original.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo subir un PDF o varias páginas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, adjunte varias imágenes o un archivo PDF en Claude. Lo mejor es subir unas pocas páginas a la vez y pegar las respuestas aquí, una tras otra.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con mi imagen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La imagen no pasa por nosotros ni la almacenamos. Se envía a Anthropic a través de su cuenta, bajo sus condiciones de privacidad. No suba documentos personales sensibles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Copie la solicitud, cambie a la aplicación o al sitio de Claude, fotografíe la página directamente desde la cámara y vuelva aquí con la respuesta.\"}}]}</script>",
+ "foot": "<script src=\"/assets/docx-es.js\" defer></script><script src=\"/assets/machshev-ktav-yad-es.js\" defer></script>",
+ "og_title": "Transcriba manuscritos a un archivo de Word, gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Transcripción de manuscritos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Transcripción de manuscritos: hebreo a texto y Word</h1>
+  <p class="sub">Tres pasos: copie una solicitud lista, fotografíe la página en Claude y pegue la respuesta aquí. Obtendrá un archivo de Word de derecha a izquierda.</p>
+</header>
+
+<div class="tool" id="ky-tool" data-needs-account>
+  <p class="ky-note"><b>Conviene saber:</b> La transcripción la realiza <span dir="ltr">claude.ai</span> de Anthropic. Necesita una cuenta allí (hay una gratuita, para mayores de 18 años), y existe un límite diario.</p>
+  <ol class="ky-steps">
+    <li>
+      <h2>Paso 1: copie la solicitud y abra Claude</h2>
+      <fieldset class="ky-modes"><legend>Tipo de letra</legend>
+        <label><input type="radio" name="ky-script" value="auto" checked> No estoy seguro</label>
+        <label><input type="radio" name="ky-script" value="cursive"> Letra regular</label>
+        <label><input type="radio" name="ky-script" value="rashi"> Letra Rashi</label>
+        <label><input type="radio" name="ky-script" value="torah"> Novelas de Torá</label>
+      </fieldset>
+      <p><label for="ky-first"><b>Primera línea de la página (recomendado)</b></label><input id="ky-first" class="ky-field" type="text" dir="rtl" maxlength="200" placeholder="Por ejemplo: BS&quot;D, domingo. Me preguntaron por la vela de Janucá"></p>
+      <div class="ky-row"><a class="btn btn-gold" id="ky-open" href="https://claude.ai/new" target="_blank" rel="noopener">📋 Copie la solicitud y abra Claude</a></div>
+      <p class="ky-msg" id="ky-msg1" aria-live="polite"></p>
+      <details><summary>Vea cómo se copia la solicitud</summary><label class="sr-only" for="ky-prompt">La solicitud</label><textarea id="ky-prompt" class="ky-text" dir="rtl" rows="9" readonly></textarea></details>
+    </li>
+    <li>
+      <h2>Paso 2: adjunte la foto y envíela</h2>
+      <p>En Claude, toque <b>+</b>, adjunte la foto de la página (o tómela), pegue la solicitud y envíela. Cuando la respuesta esté lista, toque el ícono de copiar debajo de ella y vuelva aquí.</p>
+    </li>
+    <li>
+      <h2>Paso 3: pegue aquí y descargue Word</h2>
+      <div class="ky-row"><button type="button" class="btn btn-line" id="ky-paste">📥 Pegue la respuesta</button></div>
+      <label class="sr-only" for="ky-text">La transcripción</label>
+      <textarea id="ky-text" class="ky-text" dir="rtl" rows="10" placeholder="Pegue aquí lo que devolvió Claude"></textarea>
+      <p class="ky-msg" id="ky-msg" aria-live="polite"></p>
+      <div class="ky-row"><button type="button" class="btn btn-gold" id="ky-word" disabled>⬇️ Descargar archivo de Word</button> <button type="button" class="btn btn-line" id="ky-next" disabled>🔎 Ir a la siguiente marca [?]</button> <button type="button" class="btn btn-line" id="ky-copy" disabled>Copiar el texto</button></div>
+    </li>
+  </ol>
+  <p class="disclaimer">La transcripción automática puede cometer errores. Compárela con el original, sobre todo antes de citar, dictaminar halajá o imprimir.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Transcriba manuscritos a un archivo de Word: https://hakelim.com/kelim/machshev/ktav-yad/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe esta herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kelim/machshev/ocr/">Texto impreso de una imagen</a> · <a href="/kelim/machshev/pdf-word/">PDF a Word</a> · <a href="/kelim/machshev/sorek-mismachim/">Escáner de documentos del teléfono</a> · <a href="/kelim/machshev/pdf-jpg/">PDF a imágenes</a> · <a href="/kelim/machshev/ichud-pdf/">Unir archivos PDF</a> · <a href="/kelim/machshev/gilayon-rtl/">Hoja de cálculo de derecha a izquierda</a> · <a href="/kelim/machshev/">Todas las herramientas de computadora y celular</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Del manuscrito hebreo al texto: a quién le sirve</h2>
+  <p>En el armario hay cuadernos de chidushim de Torá, cartas de la abuela y del abuelo, apuntes de clase, libros de recetas o las hojas de un rabino, sin nadie que los pase a limpio. Los programas de escaneo comunes se hicieron para letras impresas, y la escritura hebrea a mano sale como texto sin sentido. Los nuevos modelos de lenguaje, Claude entre ellos, leen la escritura a mano mucho mejor, pero solo cuando se les pide exactamente lo necesario. Sin instrucciones claras, tienden a corregir la ortografía, expandir las abreviaturas y completar una palabra que no vieron. Esta página le da la instrucción exacta y luego le ayuda a revisar y exportar un archivo.</p>
+  <p>Sirve a un avrej (estudiante de kolel) que quiere publicar sus jidushim, a una familia que pasa a limpio las memorias de sus padres, a un estudiante que fotografió el cuaderno de un amigo, a una secretaria que recibió un formulario manuscrito y a cualquiera que necesite pasar algo a texto para buscarlo, editarlo o enviarlo.</p>
+
+  <h2>Qué contiene la solicitud que copiamos</h2>
+  <p>La solicitud pide transcribir lo escrito, letra por letra, sin mejorar ni interpretar. Se mantienen los saltos de línea y de párrafo. Las siglas y abreviaturas conservan sus comillas de gershayim. Las palabras tachadas no se copian, y las adiciones entre renglones se colocan en su lugar. Una palabra que no se puede leer se marca [?], y una palabra dudosa lleva [?] justo a su lado. Por último, pide una respuesta limpia, sin introducción ni notas, para poder pegarla directamente. Puede abrir la solicitud y leerla antes de enviarla.</p>
+
+  <h2>La primera línea: el truco que ayuda a la precisión</h2>
+  <p>Cada persona traza las letras a su manera: una hei que parece una jet, una mem final abierta, una lamed corta. Cuando escribe la primera línea exactamente como está, Claude recibe una muestra descifrada de esa misma letra y puede aprender de ella cómo traza el autor las letras. Esto puede evitar errores que se repiten en toda la página. Si tampoco está seguro de una palabra, no adivine; escriba solo lo que se ve claro.</p>
+
+  <h2>Cómo tomar la foto para una transcripción precisa</h2>
+  <ul>
+    <li><b>Desde arriba, en línea recta:</b> no en diagonal, para que las líneas no se deformen.</li>
+    <li><b>Luz pareja:</b> luz del día o una buena lámpara, sin la sombra de su mano y sin un flash que deslumbre.</li>
+    <li><b>Una página por foto:</b> mejor que un cuaderno abierto.</li>
+    <li><b>Fondo oscuro y liso:</b> La página queda brillante y los márgenes se recortan fácilmente.</li>
+    <li><b>Tinta desvanecida o papel fino:</b> Escanee en alta resolución y coloque una hoja oscura detrás de la página para que no se vea la escritura del otro lado.</li>
+  </ul>
+  <p>¿No tiene escáner? <a href="/kelim/machshev/sorek-mismachim/">Nuestro escáner de documentos</a> Endereza la foto del celular antes de adjuntarla.</p>
+
+  <h2>Descifrar escritura manuscrita ilegible</h2>
+  <p>Cuando la escritura está apretada, garabateada o es antigua, ninguna herramienta podrá leerla toda. Lo importante es saber dónde hay dudas. Por eso la solicitud prohíbe adivinar, y la página cuenta las marcas [?] y lo lleva a cada una, una por una. Corríjala contra el original y borre la marca. Si una palabra sigue sin estar clara, puede volver al chat en Claude, preguntar cuáles son las posibles lecturas y decidir según el contexto. También puede tomar una foto de cerca solo de la línea difícil y adjuntarla.</p>
+
+  <h2>Descifrar letra Rashi, sefardí y novelas de Torá</h2>
+  <p>La letra Rashi y la letra sefardí antigua son muy distintas de la escritura actual, y hasta a quienes las leen con soltura se les hace difícil transcribir decenas de páginas. Al elegir el tipo de letra, la solicitud indica desde el inicio cuál es. Para jidushim de Torá, agrega que la página contiene hebreo y arameo, citas y referencias a fuentes, y que no se debe completar ningún versículo o dicho de memoria. Revíselo también al corregir: un modelo que conoce la Guemará puede escribir el texto que aparece en los libros impresos y no lo que el autor escribió realmente.</p>
+
+  <h2>Transcribir manuscritos largos: cómo dividirlos</h2>
+  <p>No suba un cuaderno completo de una vez. Adjunte dos o tres páginas, pegue la respuesta aquí y, en el mismo chat de Claude, adjunte las siguientes páginas y escriba "<span lang="he" dir="rtl">להמשיך באותם כללים"</span> (continúe con las mismas reglas). Cada nuevo texto se pega al final de lo que ya está en el cuadro. Así es más fácil revisar cada parte mientras la página sigue a la vista, y si llega al límite diario, puede continuar después desde el mismo punto. La página no guarda el texto, así que descargue un archivo de Word antes de cerrarla.</p>
+
+  <h2>Descargar la escritura como archivo de Word</h2>
+  <p>El archivo se crea en su navegador, de derecha a izquierda, con los párrafos tal como están en el texto del cuadro. Puede abrirlo en Word, Google Docs o en el celular. Las marcas de formato, como los asteriscos, que a veces vienen con la respuesta, se eliminan automáticamente. Si solo quiere el texto, haga clic en "Copiar el texto". Y si tiene un escaneo de texto impreso y no escritura a mano, es mejor usar <a href="/kelim/machshev/ocr/">Imagen a texto</a>, donde la imagen no se sube a ningún servidor.</p>
+
+  <h2>Privacidad: qué se envía y adónde</h2>
+  <p>Ninguna imagen se sube a nuestra página. El texto que pegue se queda en su navegador y no se envía a nosotros. Usted adjunta la foto por su cuenta a su propia cuenta de Claude, donde rigen las condiciones de privacidad de Anthropic. Conviene revisar en la configuración de su cuenta si los chats se usan para entrenamiento, y no suba documentos médicos, legales o personales sensibles.</p>
+
+  <h2>Preguntas frecuentes sobre descifrar escritura</h2>
+  <details><summary>¿Cómo convierto la escritura a texto?</summary><p>Haga clic en el botón que copia la solicitud y abre Claude, adjunte allí una foto de la página, pegue la solicitud y envíela. Copie la respuesta, péguela en esta página y descargue un archivo de Word.</p></details>
+  <details><summary>¿Necesito registrarme?</summary><p>En esta página no. La transcripción en sí se hace en claude.ai, donde necesita una cuenta. Hay una cuenta gratuita, con un límite de uso diario.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>La página es gratuita y no tiene anuncios, y puede usar la cuenta gratuita de Claude. Si tiene muchas páginas, llegará al límite, y entonces continúa cuando se restablezca.</p></details>
+  <details><summary>¿Funciona con letra Rashi?</summary><p>Puede elegir letra Rashi o novelas de Torá, y la solicitud se ajusta en consecuencia. La precisión depende de la letra y de la calidad de la foto, así que empiece con una página y compárela con el original.</p></details>
+  <details><summary>¿Qué hago con la escritura ilegible?</summary><p>La solicitud indica que marque [?] en lugar de adivinar. La página tiene un botón que salta de marca en marca, para que compruebe cada una contra el original.</p></details>
+  <details><summary>¿Puedo subir un PDF o varias páginas?</summary><p>Sí, adjunte varias imágenes o un archivo PDF en Claude. Lo mejor es subir unas pocas páginas a la vez y pegar las respuestas aquí, una tras otra.</p></details>
+  <details><summary>¿Qué pasa con mi imagen?</summary><p>La imagen no pasa por nosotros ni la almacenamos. Se envía a Anthropic a través de su cuenta, bajo sus condiciones de privacidad. No suba documentos personales sensibles.</p></details>
+  <details><summary>¿Funciona en el celular?</summary><p>Sí. Copie la solicitud, cambie a la aplicación o al sitio de Claude, fotografíe la página directamente desde la cámara y vuelva aquí con la respuesta.</p></details>
+</section>
+<!--/seo-txt-->
