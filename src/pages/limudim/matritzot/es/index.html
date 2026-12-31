@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "matritzot_es",
+ "title": "Calculadora de matrices con explicaciones paso a paso",
+ "description": "Calculadora de matrices con explicaciones: multiplique, sume, reste, transponga, determinante e inversa, paso a paso. Calcule ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuándo se pueden multiplicar dos matrices?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando el número de columnas de la primera es igual al número de filas de la segunda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué dice que no tiene inversa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El determinante es cero, lo que significa que una fila es combinación de las otras. Revise que haya escrito correctamente todas las celdas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo escribir fracciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en la forma 3/4, además de decimales y negativos. El resultado se muestra como fracción reducida.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el tamaño máximo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5 filas y 5 columnas en cada matriz.\"}}, {\"@type\": \"Question\", \"name\": \"¿A por B es igual a B por A?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general, no. Intercambie los valores y verá la diferencia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es la matriz identidad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una matriz cuadrada con 1 en la diagonal principal y 0 en todas las demás celdas. Multiplicar una matriz por ella no la cambia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Un proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-es.js\" defer></script><script src=\"/assets/gal92b-es.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal92b.css\">",
+ "og_title": "Calculadora de matrices con explicaciones paso a paso",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Estudios",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de matrices</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed (bondad): gratis, ilimitado, sin registro ni anuncios. Además, cientos de herramientas más como regalo.</p>
+  <p class="sub">Elija una operación, complete las celdas y vea el resultado y el método.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal92b">
+<div class="g73-card"><div class="g73-card" data-gal92b="matrix"><label class="g73-l" for="g92-op">¿Qué operación?</label><select id="g92-op" class="g73-in" data-gal92b-op><option value="mul">Multiplicar A × B</option><option value="add">Sumar A + B</option><option value="sub">Restar A − B</option><option value="t">Transpuesta de A</option><option value="det">Determinante de A</option><option value="inv">Inversa de A</option></select><div class="g92-mats"><div class="g92-mat"><b>Matriz A</b><div class="g92-size"><select aria-label="Número de filas de A" data-gal92b-ar><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> filas × <select aria-label="Número de columnas de A" data-gal92b-ac><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> columnas</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-a></table></div></div><div class="g92-mat" data-gal92b-bbox><b>Matriz B</b><div class="g92-size"><select aria-label="Número de filas de B" data-gal92b-br><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> filas × <select aria-label="Número de columnas de B" data-gal92b-bc><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> columnas</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-b></table></div></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal92b-go>Calcular</button><button type="button" class="g73-b" data-gal92b-clear>Borrar las celdas</button></div><p class="g73-status" data-gal92b-msg aria-live="polite"></p><div data-gal92b-result aria-live="polite"></div><h2 class="g73-h">El método, paso a paso</h2><ol class="g92-steps" data-gal92b-steps></ol></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Multiplicación de matrices: fila por columna</h2>
+  <p>La multiplicación de matrices no es una multiplicación celda por celda. Para hallar el elemento de la fila i y la columna j del resultado, tome la fila i de la primera matriz y la columna j de la segunda, multiplíquelas par a par en orden y sume los productos. Por eso la multiplicación solo está definida cuando el número de columnas de A es igual al número de filas de B. Si A es de 2 por 3 y B es de 3 por 4, el resultado es de 2 por 4.</p><p>Este es el ejemplo que aparece en la calculadora cuando la abre:</p><div class="g92-scroll"><table class="g92-table"><tr><th>Celda del resultado</th><th>Cálculo</th><th>Valor</th></tr><tr><td>Fila 1, columna 1</td><td><bdi dir="ltr">2·1 + 1·4</bdi></td><td>6</td></tr><tr><td>Fila 1, columna 2</td><td><bdi dir="ltr">2·0 + 1·2</bdi></td><td>2</td></tr><tr><td>Fila 2, columna 1</td><td><bdi dir="ltr">5·1 + 3·4</bdi></td><td>17</td></tr><tr><td>Fila 2, columna 2</td><td><bdi dir="ltr">5·0 + 3·2</bdi></td><td>6</td></tr></table></div><p>Tenga en cuenta que el orden importa: normalmente A por B es distinto de B por A, y a veces solo uno de los dos productos está definido.</p>
+<h2>Suma, resta y transpuesta</h2>
+  <p>Solo puede sumar y restar dos matrices del mismo tamaño, y se hace celda por celda. Transponer convierte las filas en columnas: el elemento que estaba en la fila 2, columna 3 pasa a la fila 3, columna 2, y una matriz de 2 por 3 se convierte en una de 3 por 2. Una matriz que es igual a su propia transpuesta se llama simétrica. La transpuesta de un producto es igual al producto de las transpuestas en orden inverso, y usted puede comprobarlo fácilmente aquí.</p>
+<h2>Cómo calcular un determinante</h2>
+  <p>El determinante es un solo número asociado a una matriz cuadrada. Para una matriz de 2 por 2 la fórmula es ad menos bc. Para tamaños mayores la calculadora reduce la matriz por filas: anula todo lo que está debajo de la diagonal principal y luego multiplica los elementos de la diagonal. Restar un múltiplo de una fila a otra no cambia el determinante, y intercambiar dos filas cambia su signo.</p><p>Un determinante igual a cero significa que las filas dependen unas de otras, y una matriz así no tiene inversa.</p>
+<h2>Inversa de una matriz por eliminación de Gauss-Jordan</h2>
+  <p>La inversa de A es la matriz que, multiplicada por A, da la matriz identidad. Para encontrarla, escriba A junto a la matriz identidad y realice operaciones por filas en ambas a la vez hasta que el lado de A se convierta en la identidad. Lo que se forma en el otro lado es la inversa. Cada operación se muestra aquí con la matriz que resulta, para que pueda comparar con la solución de su cuaderno y encontrar exactamente dónde se equivocó.</p><p>Una vez que tenga una inversa, puede comprobarla: copie el resultado en B, elija multiplicación y asegúrese de obtener la identidad.</p>
+<h2>Fracciones, decimales y números negativos</h2>
+  <p>En cada celda puede escribir un número entero, un número negativo, un decimal como 0.5 o una fracción como 2/3. El cálculo usa fracciones exactas, sin redondeo, así que un tercio se mantiene como 1/3 y no se convierte en 0.333. Esto resulta especialmente útil para revisar tareas de álgebra lineal. El tamaño máximo es de 5 por 5, que cubre la mayoría de los ejercicios resueltos a mano. Todo funciona en su navegador y ningún número se envía a un servidor.</p>
+<h2>Cómo usar la calculadora para practicar</h2>
+  <p>Para aprender en lugar de solo copiar una respuesta, primero resuelva el ejercicio usted mismo en papel. Luego ingrese las mismas matrices, presione "Calcular" y compare línea por línea. Si los resultados difieren, busque el primer paso en el que se desvió. Los errores comunes son un signo menos olvidado, confundir filas con columnas y olvidar cambiar el signo al intercambiar filas. En el celular puede desplazar las matrices anchas hacia los lados.</p>
+<h2>Más herramientas de matemáticas</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/">Ecuación cuadrática</a> · <a class="gold" href="/limudim/poter/">Solucionador de ejercicios</a> · <a class="gold" href="/limudim/stiyat-teken/">Desviación estándar</a> · <a class="gold" href="/limudim/memutza/">Promedio</a> · <a class="gold" href="/limudim/matematika/">Matemáticas</a> · <a class="gold" href="/limudim/">Todas las herramientas de estudio</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuándo se pueden multiplicar dos matrices?</summary><p>Cuando el número de columnas de la primera es igual al número de filas de la segunda.</p></details>
+  <details><summary>¿Por qué dice que no tiene inversa?</summary><p>El determinante es cero, lo que significa que una fila es combinación de las otras. Revise que haya escrito correctamente todas las celdas.</p></details>
+  <details><summary>¿Puedo escribir fracciones?</summary><p>Sí, en la forma 3/4, además de decimales y negativos. El resultado se muestra como fracción reducida.</p></details>
+  <details><summary>¿Cuál es el tamaño máximo?</summary><p>5 filas y 5 columnas en cada matriz.</p></details>
+  <details><summary>¿A por B es igual a B por A?</summary><p>Por lo general, no. Intercambie los valores y verá la diferencia.</p></details>
+  <details><summary>¿Qué es la matriz identidad?</summary><p>Es una matriz cuadrada con 1 en la diagonal principal y 0 en todas las demás celdas. Multiplicar una matriz por ella no la cambia.</p></details>
+  <details><summary>¿Es realmente gratis?</summary><p>Sí. Un proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

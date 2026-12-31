@@ -1,0 +1,17 @@
+{
+ "steps": [
+  {
+   "click": "button[data-place=\"warm\"]"
+  },
+  {
+   "click": "button[data-exp=\"old\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/bait/tzmachim-torfim/es/",
+ "expect": {
+  "selector": ".g108h-pick",
+  "contains": "Nuestra sugerencia: Nepenthes "
+ },
+ "inherit": false
+}

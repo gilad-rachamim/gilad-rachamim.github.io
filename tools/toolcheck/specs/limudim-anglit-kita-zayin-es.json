@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/anglit/kita-zayin/es/",
+ "steps": [
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(4) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(6) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(8) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g102-s0 > ol:nth-child(3) > li:nth-child(10) > div:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Cómo usar esta página"
+ },
+ "inherit": false,
+ "timeout": 20
+}
