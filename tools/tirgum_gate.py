@@ -88,9 +88,52 @@ def problems(rel, raw, he_raw):
     return +out
 
 
+def numbers(raw):
+    """Numbers of 2+ digits the reader sees; separators ignored (1,000 = 1.000 = 1 000)."""
+    body = re.sub(r"<[^>]+>", " ", CODE.sub(" ", META.sub("", raw, 1)))
+    body = re.sub(r"(?<=\d)[,.\s\u00a0\u202f](?=\d{3}\b)", "", body)
+    return {n for n in re.findall(r"\d{2,}", body)}
+
+
+def warnings(rels, base):
+    """Not blocking: numbers that exist only in Hebrew, and translations left behind a Hebrew change."""
+    for rel in rels:
+        he_file = ROOT / hebrew_of(rel)
+        if he_file.is_file():
+            lost = numbers(he_file.read_text(encoding="utf-8")) - numbers((ROOT / rel).read_text(encoding="utf-8"))
+            if lost:
+                print(f"::warning file={rel}::numbers on the Hebrew page and not here: {', '.join(sorted(lost)[:8])}")
+    r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=M", f"{base}...HEAD", "--", "src/pages"],
+                       cwd=ROOT, capture_output=True, check=True)
+    changed = set(r.stdout.decode("utf-8").split())
+    for he in sorted(x for x in changed if x.endswith("/index.html") and not lang_of(x)):
+        parts = he.split("/")
+        left = []
+        for lang in LANGS:
+            for i in range(2, len(parts)):
+                cand = "/".join(parts[:i] + [lang] + parts[i:])
+                if (ROOT / cand).is_file() and cand not in changed:
+                    left.append(lang)
+                    break
+        if left:
+            print(f"::warning file={he}::Hebrew page changed; translations not updated: {', '.join(left)}")
+
+
+_cat = None
+
+
 def git_show(rev, rel):
-    r = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=ROOT, capture_output=True)
-    return r.stdout.decode("utf-8") if r.returncode == 0 else None
+    """One long-running `git cat-file --batch` (a process per file is minutes on big PRs)."""
+    global _cat
+    if _cat is None:
+        _cat = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    _cat.stdin.write(f"{rev}:{rel}\n".encode("utf-8"))
+    _cat.stdin.flush()
+    head = _cat.stdout.readline().split()
+    if head[-1] == b"missing":
+        return None
+    data = _cat.stdout.read(int(head[2]) + 1)[:-1]
+    return data.decode("utf-8")
 
 
 def main():
@@ -125,6 +168,8 @@ def main():
         print(rel)
         for k, n in found.items():
             print(f"  {n} x {k}")
+    if not a.all:
+        warnings(rels, a.base or "origin/main")
     print(f"tirgum gate: {len(rels)} translated pages, {len(bad)} fail {dict(kinds)}")
     return 1 if bad else 0
 
