@@ -9,7 +9,7 @@
  ],
  "expect": {
   "selector": "[data-res]",
-  "matches": "[א-ת]{2}"
+  "contains": "НОА"
  },
  "timeout": 40
 }
